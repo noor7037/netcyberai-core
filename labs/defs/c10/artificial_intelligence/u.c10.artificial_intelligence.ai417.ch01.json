@@ -1,0 +1,1018 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.ai417.ch01",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Revisiting AI Project Cycle & Ethical Frameworks for AI",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "The AI project cycle: six stages",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch01-cycle"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Problem scoping with the 4Ws canvas",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch01-canvas"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Data acquisition and data exploration",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch01-explore"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Modelling, evaluation and deployment",
+   "labs": [],
+   "why_no_lab": "Modelling and evaluation get their own labs in Chapters 2 and 3; here the reader's worked example and diagram carry the idea."
+  },
+  {
+   "n": "5",
+   "title": "Ethical frameworks for AI",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch01-values"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Bioethics and a healthcare case study",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch01-review"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-ai417-ch01-cycle",
+   "topic": "1",
+   "template": "sequence",
+   "title": {
+    "en": "Put the AI project cycle in order",
+    "hi": "AI project cycle को क्रम में लगाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "scope",
+      "text": {
+       "en": "Problem scoping: who has the problem, what it is, where it happens, why solving it helps",
+       "hi": "Problem scoping: तय करो किसकी समस्या है, क्या है, कहाँ होती है और हल से क्या फ़ायदा होगा"
+      }
+     },
+     {
+      "id": "acquire",
+      "text": {
+       "en": "Data acquisition: collect reliable data about the problem",
+       "hi": "Data acquisition: समस्या के बारे में भरोसेमंद डेटा इकट्ठा करो"
+      }
+     },
+     {
+      "id": "explore",
+      "text": {
+       "en": "Data exploration: clean the data and draw graphs to see patterns",
+       "hi": "Data exploration: डेटा साफ़ करो और पैटर्न देखने के लिए ग्राफ़ बनाओ"
+      }
+     },
+     {
+      "id": "model",
+      "text": {
+       "en": "Modelling: build or train a model from the data",
+       "hi": "Modelling: डेटा से model बनाओ या सिखाओ"
+      }
+     },
+     {
+      "id": "evaluate",
+      "text": {
+       "en": "Evaluation: test the model on data it has never seen",
+       "hi": "Evaluation: model को ऐसे डेटा पर जाँचो जो उसने कभी नहीं देखा"
+      }
+     },
+     {
+      "id": "deploy",
+      "text": {
+       "en": "Deployment: put the model to work in the real world and keep watching it",
+       "hi": "Deployment: model को असली दुनिया में काम पर लगाओ और उस पर नज़र रखो"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A team has just written its problem statement. What should it do next?",
+      "hi": "टीम ने अभी problem statement लिखा है। अब उसे क्या करना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Collect data",
+       "hi": "डेटा इकट्ठा करना"
+      },
+      {
+       "id": "b",
+       "en": "Train the model",
+       "hi": "model सिखाना"
+      },
+      {
+       "id": "c",
+       "en": "Launch the app",
+       "hi": "app लॉन्च करना"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "item:scope",
+     "expect": "placed:scope",
+     "say": {
+      "en": "Tap the card for problem scoping and put it first.",
+      "hi": "problem scoping वाला कार्ड दबाओ और उसे पहले रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order the other five cards, then tap Check.",
+      "hi": "बाक़ी पाँच कार्ड क्रम में लगाओ, फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each stage needs the one before it. You cannot collect the right data before you know the problem, and you cannot test a model you have not built. Deployment is not the end: feedback from users can send the team back to problem scoping.",
+      "hi": "हर स्टेज को पिछली स्टेज चाहिए। समस्या जाने बिना सही डेटा नहीं जुटा सकते, और जो model बना ही नहीं उसे जाँच नहीं सकते। Deployment आख़िरी नहीं है: users का feedback टीम को फिर problem scoping पर ला सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which stage uses data the model has never seen?",
+        "hi": "किस स्टेज में ऐसा डेटा लगता है जो model ने कभी नहीं देखा?"
+       },
+       "options": [
+        {
+         "en": "Evaluation",
+         "hi": "जाँच (Evaluation)"
+        },
+        {
+         "en": "Data acquisition",
+         "hi": "डेटा जुटाना (Data acquisition)"
+        },
+        {
+         "en": "Problem scoping",
+         "hi": "समस्या तय करना (Problem scoping)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Evaluation tests the model on fresh data to see how it will do in real use.",
+        "hi": "Evaluation model को नए डेटा पर जाँचता है ताकि पता चले असली इस्तेमाल में वह कैसा करेगा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Acquisition collects data; it does not test a model yet.",
+         "hi": "Acquisition डेटा जुटाता है; उसमें अभी model जाँचा नहीं जाता।"
+        },
+        {
+         "en": "Scoping comes before any data or model.",
+         "hi": "Scoping किसी भी डेटा या model से पहले आता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of a problem at your school, such as a long canteen queue. Say what the team would do at each of the six stages.",
+      "hi": "अपने स्कूल की कोई समस्या सोचो, जैसे कैंटीन की लंबी लाइन। हर छह स्टेज पर टीम क्या करेगी, बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch01-canvas",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "Fill the 4Ws problem canvas",
+    "hi": "4Ws problem canvas भरो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "who",
+      "left": {
+       "en": "Who? (stakeholders)",
+       "hi": "Who? (स्टेकहोल्डर्स) (Who? (stakeholders))"
+      },
+      "right": {
+       "en": "Students and canteen staff of a school",
+       "hi": "एक स्कूल के बच्चे और कैंटीन का स्टाफ़"
+      },
+      "why": {
+       "en": "Who is affected by the problem.",
+       "hi": "समस्या से किस पर असर पड़ता है।"
+      }
+     },
+     {
+      "id": "what",
+      "left": {
+       "en": "What? (the problem)",
+       "hi": "What? (समस्या)"
+      },
+      "right": {
+       "en": "About a third of cooked lunch is thrown away each day",
+       "hi": "रोज़ पके हुए लंच का लगभग एक-तिहाई फेंक दिया जाता है"
+      },
+      "why": {
+       "en": "The problem and the evidence that it is real.",
+       "hi": "समस्या, और सबूत कि वह असली है।"
+      }
+     },
+     {
+      "id": "where",
+      "left": {
+       "en": "Where? (context)",
+       "hi": "Where? (हालात)"
+      },
+      "right": {
+       "en": "In the canteen, mostly on days with a test or a trip",
+       "hi": "कैंटीन में, ज़्यादातर टेस्ट या ट्रिप वाले दिन"
+      },
+      "why": {
+       "en": "When and where the problem shows up.",
+       "hi": "समस्या कब और कहाँ दिखती है।"
+      }
+     },
+     {
+      "id": "why",
+      "left": {
+       "en": "Why? (benefit)",
+       "hi": "Why? (फ़ायदा)"
+      },
+      "right": {
+       "en": "Cooking the right amount saves food and money",
+       "hi": "सही मात्रा में पकाने से खाना और पैसे बचते हैं"
+      },
+      "why": {
+       "en": "Why solving it is worth it, and for whom.",
+       "hi": "हल करना क्यों ज़रूरी है, और किसके लिए।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which W asks for proof that the problem is real?",
+      "hi": "कौन-सा W सबूत माँगता है कि समस्या असली है?"
+     },
+     "options": [
+      {
+       "id": "what",
+       "en": "What",
+       "hi": "क्या (What)"
+      },
+      {
+       "id": "who",
+       "en": "Who",
+       "hi": "किसकी (Who)"
+      },
+      {
+       "id": "why",
+       "en": "Why",
+       "hi": "क्यों (Why)"
+      }
+     ],
+     "answer": "what"
+    },
+    {
+     "kind": "do",
+     "target": "left:who",
+     "expect": "matched:who",
+     "say": {
+      "en": "Tap 'Who?' and then the answer it matches.",
+      "hi": "'Who?' दबाओ, फिर उससे मेल खाता जवाब।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other three, then tap Check.",
+      "hi": "बाक़ी तीन मिलाओ, फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The four Ws turn a vague worry into a clear problem: who has it, what exactly it is, where and when it happens, and why a solution would help. Together they give the problem statement: 'Our students and canteen staff have a problem that a third of lunch is wasted on test and trip days. An ideal solution would help them cook the right amount.'",
+      "hi": "चार W एक धुंधली चिंता को साफ़ समस्या बना देते हैं: किसकी है, ठीक-ठीक क्या है, कहाँ और कब होती है, और हल क्यों मदद करेगा। इनसे problem statement बनता है: 'हमारे बच्चों और कैंटीन स्टाफ़ की समस्या है कि टेस्ट और ट्रिप वाले दिन एक-तिहाई लंच बर्बाद होता है। अच्छा हल उन्हें सही मात्रा पकाने में मदद करेगा।'"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "'Saves food and money' answers which W?",
+        "hi": "'खाना और पैसे बचते हैं' किस W का जवाब है?"
+       },
+       "options": [
+        {
+         "en": "Why",
+         "hi": "क्यों (Why)"
+        },
+        {
+         "en": "Where",
+         "hi": "कहाँ (Where)"
+        },
+        {
+         "en": "Who",
+         "hi": "किसकी (Who)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It is the benefit of the solution, which is the Why.",
+        "hi": "यह हल का फ़ायदा है, यानी Why।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Where is about the place and time of the problem.",
+         "hi": "Where समस्या की जगह और समय के बारे में है।"
+        },
+        {
+         "en": "Who names the people affected.",
+         "hi": "Who असर झेलने वाले लोगों का नाम बताता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill a 4Ws canvas for a problem in your locality, such as water-logging after rain.",
+      "hi": "अपने इलाक़े की किसी समस्या के लिए 4Ws canvas भरो, जैसे बारिश के बाद पानी भरना।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch01-explore",
+   "topic": "3",
+   "template": "data",
+   "title": {
+    "en": "Explore survey data with a graph",
+    "hi": "ग्राफ़ से सर्वे डेटा देखो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "chart": "bar",
+    "ask": "max",
+    "show": 3,
+    "title": {
+     "en": "Why lunch was left uneaten: 60 slips from one week (sample data)",
+     "hi": "लंच क्यों बचा: एक हफ़्ते की 60 पर्चियाँ (नमूना डेटा)"
+    },
+    "xlabel": {
+     "en": "Reason",
+     "hi": "कारण"
+    },
+    "ylabel": {
+     "en": "Slips",
+     "hi": "पर्चियाँ"
+    },
+    "data": [
+     {
+      "label": {
+       "en": "Too spicy",
+       "hi": "बहुत तीखा"
+      },
+      "value": 9
+     },
+     {
+      "label": {
+       "en": "Not hungry",
+       "hi": "भूख नहीं"
+      },
+      "value": 12
+     },
+     {
+      "label": {
+       "en": "Portion too big",
+       "hi": "हिस्सा बड़ा"
+      },
+      "value": 24
+     },
+     {
+      "label": {
+       "en": "Ate at home",
+       "hi": "घर पर खाया"
+      },
+      "value": 8
+     },
+     {
+      "label": {
+       "en": "Other",
+       "hi": "और कुछ"
+      },
+      "value": 7
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Tap Add row to plot the next reason.",
+      "hi": "अगला कारण दिखाने के लिए Add row दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you see every bar: which reason do you expect to be the biggest?",
+      "hi": "सारे बार देखने से पहले: कौन-सा कारण सबसे बड़ा होगा?"
+     },
+     "options": [
+      {
+       "id": "p",
+       "en": "Portion too big",
+       "hi": "हिस्सा बड़ा"
+      },
+      {
+       "id": "s",
+       "en": "Too spicy",
+       "hi": "बहुत तीखा"
+      },
+      {
+       "id": "h",
+       "en": "Ate at home",
+       "hi": "घर पर खाया"
+      }
+     ],
+     "answer": "p"
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Add the last row.",
+      "hi": "आख़िरी row जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the biggest bar.",
+      "hi": "सबसे बड़े बार वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Twenty-four of 60 slips, that is 40%, say the portion was too big. A table of 60 slips hides this; one bar graph shows it at once. That is the job of data exploration: find the pattern before you build a model, so the model is built for the right problem.",
+      "hi": "60 में से 24 पर्चियाँ, यानी 40%, कहती हैं कि हिस्सा बड़ा था। 60 पर्चियों की लिस्ट में यह छिप जाता है; एक बार ग्राफ़ फ़ौरन दिखा देता है। यही data exploration का काम है: model बनाने से पहले पैटर्न ढूँढो, ताकि model सही समस्या के लिए बने।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What fraction of the slips said 'Not hungry'?",
+        "hi": "कितने हिस्से की पर्चियों में 'भूख नहीं' लिखा था?"
+       },
+       "options": [
+        {
+         "en": "12 of 60, which is 20%",
+         "hi": "60 में से 12, यानी 20%"
+        },
+        {
+         "en": "12%",
+         "hi": "12 प्रतिशत"
+        },
+        {
+         "en": "24 of 60",
+         "hi": "60 में से 24"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "12 ÷ 60 = 0.2 = 20%.",
+        "hi": "12 ÷ 60 = 0.2 = 20%।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "12 is a count, not a percentage of 60.",
+         "hi": "12 गिनती है, 60 का प्रतिशत नहीं।"
+        },
+        {
+         "en": "24 is the 'portion too big' bar.",
+         "hi": "24 'हिस्सा बड़ा' वाला बार है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Imagine a second week after the canteen serves smaller portions. Which bar should shrink, and what would that tell the team?",
+      "hi": "सोचो दूसरे हफ़्ते कैंटीन छोटे हिस्से देती है। कौन-सा बार छोटा होना चाहिए, और इससे टीम को क्या पता चलेगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch01-values",
+   "topic": "5",
+   "template": "sort",
+   "title": {
+    "en": "Which kind of ethical framework is speaking?",
+    "hi": "कौन-सा ethical framework बोल रहा है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "rights",
+      "label": {
+       "en": "Rights-based",
+       "hi": "हक़ों पर टिका (Rights-based)"
+      }
+     },
+     {
+      "id": "utility",
+      "label": {
+       "en": "Utility-based",
+       "hi": "कुल भले पर टिका (Utility-based)"
+      }
+     },
+     {
+      "id": "virtue",
+      "label": {
+       "en": "Virtue-based",
+       "hi": "अच्छे चरित्र पर टिका (Virtue-based)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "consent",
+      "text": {
+       "en": "Ask each person before using their photo",
+       "hi": "किसी की फ़ोटो लेने से पहले उससे पूछो"
+      },
+      "bin": "rights",
+      "why": {
+       "en": "Consent protects each person's right to privacy.",
+       "hi": "सहमति हर इंसान के निजता के हक़ की रक्षा करती है।"
+      }
+     },
+     {
+      "id": "privacy",
+      "text": {
+       "en": "Never sell students' marks to advertisers",
+       "hi": "बच्चों के मार्क्स विज्ञापन वालों को मत बेचो"
+      },
+      "bin": "rights",
+      "why": {
+       "en": "Personal data belongs to the person; the right comes first.",
+       "hi": "निजी डेटा उसी इंसान का है; हक़ सबसे पहले।"
+      }
+     },
+     {
+      "id": "most",
+      "text": {
+       "en": "Pick the bus route that helps the most riders",
+       "hi": "वह बस रूट चुनो जिससे सबसे ज़्यादा सवारियों का भला हो"
+      },
+      "bin": "utility",
+      "why": {
+       "en": "It weighs total benefit across everyone.",
+       "hi": "यह सबको मिलने वाले कुल फ़ायदे को तौलता है।"
+      }
+     },
+     {
+      "id": "cost",
+      "text": {
+       "en": "Weigh a flood-alert app's good against its harm",
+       "hi": "बाढ़-चेतावनी ऐप के फ़ायदे को नुक़सान के सामने तौलो"
+      },
+      "bin": "utility",
+      "why": {
+       "en": "Weighing benefits against costs is the utility way.",
+       "hi": "फ़ायदे को नुक़सान के सामने तौलना utility का तरीक़ा है।"
+      }
+     },
+     {
+      "id": "honest",
+      "text": {
+       "en": "Tell users plainly when they are chatting with a bot",
+       "hi": "साफ़ बताओ कि users bot से बात कर रहे हैं"
+      },
+      "bin": "virtue",
+      "why": {
+       "en": "Honesty is a virtue the makers should show.",
+       "hi": "ईमानदारी वह गुण है जो बनाने वालों में दिखना चाहिए।"
+      }
+     },
+     {
+      "id": "care",
+      "text": {
+       "en": "Ask: would a fair, caring person build this?",
+       "hi": "पूछो: क्या एक निष्पक्ष, नेक इंसान यह बनाता?"
+      },
+      "bin": "virtue",
+      "why": {
+       "en": "Virtue ethics asks what a good person would do.",
+       "hi": "Virtue ethics पूछती है कि एक अच्छा इंसान क्या करता।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'Choose the plan that helps the most people' sounds like which framework?",
+      "hi": "'वह प्लान चुनो जिससे सबसे ज़्यादा लोगों को फ़ायदा हो' किस framework जैसा लगता है?"
+     },
+     "options": [
+      {
+       "id": "u",
+       "en": "Utility-based",
+       "hi": "कुल भले पर टिका (Utility-based)"
+      },
+      {
+       "id": "r",
+       "en": "Rights-based",
+       "hi": "हक़ों पर टिका (Rights-based)"
+      },
+      {
+       "id": "v",
+       "en": "Virtue-based",
+       "hi": "अच्छे चरित्र पर टिका (Virtue-based)"
+      }
+     ],
+     "answer": "u"
+    },
+    {
+     "kind": "do",
+     "target": "card:most",
+     "expect": "correct:most",
+     "say": {
+      "en": "Put the bus-route card in its group.",
+      "hi": "बस रूट वाला कार्ड उसके समूह में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:consent",
+     "expect": "correct:consent",
+     "say": {
+      "en": "Now place the photo-consent card.",
+      "hi": "अब फ़ोटो-सहमति वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the rest and tap Check.",
+      "hi": "बाक़ी रखो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Rights-based thinking protects each person (privacy, consent, dignity) even when breaking the rule would help many. Utility-based thinking adds up good and harm for everyone. Virtue-based thinking asks what an honest, caring, fair maker would do. Real teams use all three together.",
+      "hi": "Rights-based सोच हर इंसान की रक्षा करती है (निजता, सहमति, इज़्ज़त), चाहे नियम तोड़ने से बहुतों का फ़ायदा हो। Utility-based सोच सबके फ़ायदे और नुक़सान जोड़ती है। Virtue-based सोच पूछती है कि एक ईमानदार, परवाह करने वाला, निष्पक्ष बनाने वाला क्या करता। असली टीमें तीनों साथ इस्तेमाल करती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A rule 'never use a face without permission' is mainly…",
+        "hi": "नियम 'बिना इजाज़त चेहरा इस्तेमाल मत करो' मुख्य रूप से…"
+       },
+       "options": [
+        {
+         "en": "rights-based",
+         "hi": "rights-based है"
+        },
+        {
+         "en": "utility-based",
+         "hi": "utility-based है"
+        },
+        {
+         "en": "virtue-based",
+         "hi": "virtue-based है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It protects one person's right, whatever the total gain.",
+        "hi": "यह एक इंसान के हक़ की रक्षा करता है, कुल फ़ायदा कुछ भी हो।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Utility would weigh gains, and might allow it if many gained.",
+         "hi": "Utility फ़ायदे तौलता, और बहुतों के फ़ायदे पर इजाज़त दे सकता था।"
+        },
+        {
+         "en": "Virtue looks at the maker's character, not the person's right.",
+         "hi": "Virtue बनाने वाले के चरित्र को देखता है, इंसान के हक़ को नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take one card and argue it from a second framework. Do both frameworks agree?",
+      "hi": "एक कार्ड लो और उसे दूसरे framework से सोचो। क्या दोनों सहमत हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch01-review",
+   "topic": "6",
+   "template": "scenario",
+   "title": {
+    "en": "Sit on a hospital's AI review panel",
+    "hi": "अस्पताल के AI review पैनल में बैठो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "setting": "office",
+    "role": {
+     "en": "A member of a hospital's AI review panel",
+     "hi": "एक अस्पताल के AI review पैनल के सदस्य"
+    },
+    "scenes": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "A company offers an AI that ranks patients for a nurse's follow-up call. It learnt from past hospital bills: patients who cost more were marked 'needs more care'. What do you ask first?",
+       "hi": "एक कंपनी ऐसा AI देती है जो nurse के follow-up कॉल के लिए मरीज़ों को क्रम में लगाता है। उसने पुराने अस्पताल बिलों से सीखा: जिन मरीज़ों पर ज़्यादा ख़र्च हुआ, उन्हें 'ज़्यादा देखभाल चाहिए' माना गया। तुम पहले क्या पूछोगे?"
+      },
+      "choices": [
+       {
+        "id": "groups",
+        "text": {
+         "en": "Does it work equally well for every group of patients?",
+         "hi": "क्या यह मरीज़ों के हर समूह के लिए बराबर अच्छा काम करता है?"
+        },
+        "next": "s2",
+        "good": true,
+        "feedback": {
+         "en": "Good: justice means checking each group, not only the average.",
+         "hi": "बढ़िया: justice का मतलब है हर समूह को जाँचना, सिर्फ़ औसत को नहीं।"
+        }
+       },
+       {
+        "id": "price",
+        "text": {
+         "en": "How cheap is it?",
+         "hi": "यह कितना सस्ता है?"
+        },
+        "next": "s2",
+        "good": false,
+        "feedback": {
+         "en": "Cost matters, but the first duty is to do no harm to patients.",
+         "hi": "ख़र्च मायने रखता है, पर पहला फ़र्ज़ है मरीज़ों को नुक़सान न हो।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "Testing shows that two patients who are equally ill get different scores if less money was spent on one of them in the past. What does this mean?",
+       "hi": "जाँच में दिखता है कि बराबर बीमार दो मरीज़ों को अलग स्कोर मिलता है, अगर पहले उनमें से एक पर कम पैसा ख़र्च हुआ हो। इसका मतलब क्या है?"
+      },
+      "choices": [
+       {
+        "id": "proxy",
+        "text": {
+         "en": "Money spent is a poor stand-in for health need, so the AI is biased",
+         "hi": "ख़र्च हुआ पैसा सेहत की ज़रूरत का ग़लत पैमाना है, इसलिए AI में bias है"
+        },
+        "next": "s3",
+        "good": true,
+        "feedback": {
+         "en": "Right: the label itself carried the old unfairness into the model.",
+         "hi": "सही: label ही पुरानी नाइंसाफ़ी को model में ले आया।"
+        }
+       },
+       {
+        "id": "fine",
+        "text": {
+         "en": "Scores differ a little; that is normal",
+         "hi": "स्कोर थोड़ा अलग है; यह आम बात है"
+        },
+        "next": "s3",
+        "good": false,
+        "feedback": {
+         "en": "Equal need should get equal attention. The gap is a warning sign.",
+         "hi": "बराबर ज़रूरत को बराबर ध्यान मिलना चाहिए। यह फ़र्क़ ख़तरे का निशान है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "What should the panel recommend?",
+       "hi": "पैनल को क्या सलाह देनी चाहिए?"
+      },
+      "choices": [
+       {
+        "id": "fix",
+        "text": {
+         "en": "Retrain it on real health measures, test every group again, and keep doctors in charge of the final call",
+         "hi": "असली सेहत के पैमानों पर दोबारा सिखाओ, हर समूह को फिर जाँचो, और आख़िरी फ़ैसला डॉक्टरों के हाथ में रखो"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "This follows all four principles: benefit, no harm, justice and the patient's autonomy.",
+         "hi": "यह चारों सिद्धांत मानता है: फ़ायदा, नुक़सान नहीं, justice और मरीज़ की autonomy।"
+        }
+       },
+       {
+        "id": "use",
+        "text": {
+         "en": "Use it as it is; it is right most of the time",
+         "hi": "जैसा है वैसे इस्तेमाल करो; ज़्यादातर बार सही होता है"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "'Mostly right' can still mean the same group is always missed.",
+         "hi": "'ज़्यादातर सही' का मतलब यह भी हो सकता है कि एक ही समूह हमेशा छूट जाए।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:s1:groups",
+     "expect": "chose:groups",
+     "say": {
+      "en": "Choose your first question for the company.",
+      "hi": "कंपनी से अपना पहला सवाल चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If the AI learnt 'more money spent means more need', who might it overlook?",
+      "hi": "अगर AI ने सीखा 'ज़्यादा ख़र्च यानी ज़्यादा ज़रूरत', तो वह किसे नज़रअंदाज़ कर सकता है?"
+     },
+     "options": [
+      {
+       "id": "less",
+       "en": "Patients on whom less was spent",
+       "hi": "जिन मरीज़ों पर कम ख़र्च हुआ"
+      },
+      {
+       "id": "rich",
+       "en": "Patients who paid the most",
+       "hi": "जिन्होंने सबसे ज़्यादा पैसे दिए"
+      },
+      {
+       "id": "none",
+       "en": "Nobody",
+       "hi": "किसी को नहीं"
+      }
+     ],
+     "answer": "less"
+    },
+    {
+     "kind": "do",
+     "target": "choice:s2:proxy",
+     "expect": "chose:proxy",
+     "say": {
+      "en": "Explain what the test result means.",
+      "hi": "बताओ जाँच के नतीजे का मतलब क्या है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:s3:fix",
+     "expect": "ended:good",
+     "say": {
+      "en": "Make the panel's recommendation.",
+      "hi": "पैनल की सलाह दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "This is close to a real case reported in 2019: a widely used hospital tool predicted health need from past spending, and it gave less attention to patients on whom less had been spent, even when they were just as ill. When the makers switched to real health measures, the bias fell sharply. The lesson: check what the label really measures, and test every group.",
+      "hi": "यह 2019 में बताए गए एक असली मामले जैसा है: बहुत इस्तेमाल होने वाला एक अस्पताल tool पुराने ख़र्च से सेहत की ज़रूरत का अंदाज़ा लगाता था, और जिन मरीज़ों पर कम ख़र्च हुआ था उन्हें कम ध्यान देता था, भले वे उतने ही बीमार हों। जब बनाने वालों ने असली सेहत के पैमाने लगाए, तो bias बहुत घट गया। सीख: देखो label असल में क्या नाप रहा है, और हर समूह को जाँचो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which bioethics principle is broken when one group is always ranked lower for the same need?",
+        "hi": "जब बराबर ज़रूरत पर एक समूह हमेशा नीचे आए, तो bioethics का कौन-सा सिद्धांत टूटता है?"
+       },
+       "options": [
+        {
+         "en": "Justice",
+         "hi": "इंसाफ़ (Justice)"
+        },
+        {
+         "en": "Autonomy",
+         "hi": "अपनी पसंद का हक़ (Autonomy)"
+        },
+        {
+         "en": "Beneficence only",
+         "hi": "सिर्फ़ beneficence"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Justice asks that benefits and burdens be shared fairly across groups.",
+        "hi": "Justice कहता है कि फ़ायदे और बोझ सब समूहों में निष्पक्ष बँटें।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Autonomy is about the patient's own choice, not group fairness.",
+         "hi": "Autonomy मरीज़ की अपनी पसंद के बारे में है, समूहों की बराबरी के बारे में नहीं।"
+        },
+        {
+         "en": "Less benefit is part of it, but unfairness between groups is justice.",
+         "hi": "कम फ़ायदा भी है, पर समूहों के बीच नाइंसाफ़ी justice का मामला है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Play again and pick the weaker choices. Notice which principle each one breaks.",
+      "hi": "फिर से खेलो और कमज़ोर विकल्प चुनो। देखो हर एक कौन-सा सिद्धांत तोड़ता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

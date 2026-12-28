@@ -2,7 +2,7 @@ import { familyClaims } from '@/lib/family/db';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ChapterRequestPanel } from '@/components/family/ChapterRequestPanel';
-import { ChildSyllabusEditor } from '@/components/family/parent/LazyLearning';
+import { ChildSyllabusEditor, StudyPrioritiesSection } from '@/components/family/parent/LazyLearning';
 import { listRequests, readSourceModes } from '@/lib/family/chapter-requests';
 import { FamIcon } from '@/components/family/FamIcon';
 import { GateFrame } from '@/components/family/GateFrame';
@@ -19,7 +19,7 @@ import { vapidPublicKey } from '@/lib/family/web-push';
 import { SchoolSection } from '@/components/family/SchoolSection';
 import { SCHOOL_FEES_KEYS } from '@/lib/family/school-fees-words';
 import { activeLinks, linkedSchool, notifyOff, schoolOverview, studyBrainFor } from '@/lib/family/school';
-import { StudyPrioritiesSection, type PriorityChild } from '@/components/family/StudyPrioritiesSection';
+import type { PriorityChild } from '@/components/family/StudyPrioritiesSection';
 import { STUDY_PRIORITY_KEYS } from '@/lib/family/study-priority-words';
 import { listPriorities } from '@/lib/family/study-priorities';
 import { LearningMemorySection, type MemoryChild } from '@/components/family/LearningMemorySection';
@@ -95,7 +95,7 @@ const AREA_KEYS: MessageKey[] = [
   ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.parent.ov.title', 'fam.parent.ov.from', 'fam.parent.ov.attendance', 'fam.parent.ov.attendanceNone', 'fam.parent.ov.fees', 'fam.parent.ov.feesNone', 'fam.parent.ov.results', 'fam.parent.ov.resultsNone', 'fam.parent.ov.homework', 'fam.parent.ov.homeworkNone',
   'fam.err.confirm', 'fam.err.bad_request', 'fam.parent.freeSubject', 'fam.parent.freeSubjectTooSoon',
   'fam.calm.title', 'fam.calm.nothingYet', 'fam.calm.week', 'fam.calm.mastered', 'fam.calm.recent', 'fam.profile.title',
-  'fam.consent.purpose.english_programme', 'fam.english.parent.section', 'fam.english.parent.open', 'fam.tech.parent.section', 'fam.tech.parent.open', 'fam.consent.purpose.photo_input', 'fam.consent.changed.photo_input', 'fam.consent.purpose.voice_practice', 'fam.consent.purpose.offers',
+  'fam.consent.purpose.english_programme', 'fam.english.parent.section', 'fam.english.parent.open', 'fam.tech.parent.section', 'fam.consent.purpose.photo_input', 'fam.consent.changed.photo_input', 'fam.consent.purpose.voice_practice', 'fam.consent.purpose.offers',
   // m2-3: the habit section.
   'fam.habit.parent.title', 'fam.habit.parent.goal', 'fam.habit.parent.goalHelp', 'fam.habit.parent.goalOption', 'fam.habit.parent.jarTitle', 'fam.habit.parent.jarNone',
   'fam.habit.parent.reward', 'fam.habit.parent.target', 'fam.habit.parent.jarSet', 'fam.habit.parent.jarProgress', 'fam.habit.parent.jarFullNote', 'fam.habit.parent.given',

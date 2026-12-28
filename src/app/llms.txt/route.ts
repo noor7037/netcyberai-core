@@ -9,6 +9,7 @@ import {
   brandByline,
   brandSlogan,
   brandTagline,
+  companyContactEmail,
   companyName,
   companyUrl,
   contactEmail,
@@ -19,6 +20,7 @@ import {
   studentAppName,
   teacherAppName,
 } from '@/lib/site-config';
+import { companySocialChannels, productSocialChannels } from '@/lib/social-profiles';
 
 export const dynamic = 'force-static';
 
@@ -106,9 +108,14 @@ export function GET() {
     '## Full AI reference',
     `- [llms-full.txt](${absoluteUrl('/llms-full.txt')}): complete structured product, solution, pricing and standing-fact reference for AI search engines.`,
     '',
+    `## Official ${productName} channels`,
+    ...productSocialChannels.map((c) => `- ${productName} ${c.label}: ${c.url}`),
+    '',
     '## Parent company & contact',
     `- [${companyName}](${companyUrl}): engineering and AI studio behind ${productName} and ${focusAppName}.`,
-    `- Email: ${contactEmail}`,
+    ...companySocialChannels.map((c) => `- ${companyName} ${c.label}: ${c.url}`),
+    `- ${companyName} Contact: ${companyContactEmail}`,
+    `- ${productName} Contact: ${contactEmail}`,
     '',
   ].join('\n');
 

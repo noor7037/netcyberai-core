@@ -1,0 +1,1411 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.aiemp.ch03",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "ICT Skills-II",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "The operating system and its functions",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch03-osjobs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "User interfaces and types of operating system",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch03-cuigui"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Files, folders and file extensions",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch03-extensions"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Basic file operations",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch03-fileops"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Computer care and maintenance",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch03-care"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Computer security: threats and protection",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch03-safety"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch03-osjobs",
+   "topic": "1",
+   "template": "match",
+   "title": {
+    "en": "What does the operating system do?",
+    "hi": "Operating system क्या करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "process",
+      "left": {
+       "en": "Process management",
+       "hi": "Process management (प्रोसेस)"
+      },
+      "right": {
+       "en": "Decides which program uses the processor and when",
+       "hi": "तय करता है कौन-सा program processor कब इस्तेमाल करे"
+      }
+     },
+     {
+      "id": "memory",
+      "left": {
+       "en": "Memory management",
+       "hi": "Memory management (मेमोरी)"
+      },
+      "right": {
+       "en": "Gives each open program its share of RAM",
+       "hi": "हर खुले program को RAM का हिस्सा देता है"
+      }
+     },
+     {
+      "id": "file",
+      "left": {
+       "en": "File management",
+       "hi": "File management (फ़ाइल)"
+      },
+      "right": {
+       "en": "Keeps files and folders organised on storage",
+       "hi": "Storage पर files और folders व्यवस्थित रखता है"
+      }
+     },
+     {
+      "id": "device",
+      "left": {
+       "en": "Device management",
+       "hi": "Device management (डिवाइस)"
+      },
+      "right": {
+       "en": "Talks to the printer, keyboard and other devices",
+       "hi": "Printer, keyboard और दूसरे devices से बात करता है"
+      }
+     },
+     {
+      "id": "security",
+      "left": {
+       "en": "Security",
+       "hi": "Security (सुरक्षा)"
+      },
+      "right": {
+       "en": "Asks for a password and protects data",
+       "hi": "Password माँगता है और data बचाता है"
+      }
+     },
+     {
+      "id": "ui",
+      "left": {
+       "en": "User interface",
+       "hi": "User interface (यूज़र इंटरफ़ेस)"
+      },
+      "right": {
+       "en": "Lets you give commands through icons or typed text",
+       "hi": "Icons या लिखे text से commands देने देता है"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When you print a page, which part of the computer software talks to the printer?",
+      "hi": "Page print करने पर कौन-सा software printer से बात करता है?"
+     },
+     "options": [
+      {
+       "id": "os",
+       "en": "The operating system",
+       "hi": "ऑपरेटिंग सिस्टम"
+      },
+      {
+       "id": "game",
+       "en": "A game",
+       "hi": "कोई game"
+      },
+      {
+       "id": "none",
+       "en": "No software at all",
+       "hi": "कोई software नहीं"
+      }
+     ],
+     "answer": "os"
+    },
+    {
+     "kind": "do",
+     "target": "left:memory",
+     "expect": "matched:memory",
+     "say": {
+      "en": "Tap Memory management, then its job.",
+      "hi": "Memory management दबाओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:device",
+     "expect": "matched:device",
+     "say": {
+      "en": "Now match Device management.",
+      "hi": "अब Device management मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An operating system (OS) is the main software that runs a computer or phone. It manages processes, memory, files and devices, keeps the system secure and gives you a user interface. Every other program runs on top of it.",
+      "hi": "Operating system (OS) वह मुख्य software है जो कंप्यूटर या phone चलाता है। यह processes, memory, files और devices सँभालता है, system सुरक्षित रखता है और तुम्हें user interface देता है। बाकी हर program इसी के ऊपर चलता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which function keeps files and folders in order?",
+        "hi": "कौन-सा काम files और folders को क्रम में रखता है?"
+       },
+       "options": [
+        {
+         "en": "File management",
+         "hi": "फ़ाइल (File management)"
+        },
+        {
+         "en": "Device management",
+         "hi": "डिवाइस (Device management)"
+        },
+        {
+         "en": "Process management",
+         "hi": "प्रोसेस (Process management)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "File management organises storage.",
+        "hi": "File management storage व्यवस्थित करता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That handles printers and other devices.",
+         "hi": "वह printers और devices सँभालता है।"
+        },
+        {
+         "en": "That shares the processor.",
+         "hi": "वह processor बाँटता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open the settings of a phone or computer and find the name and version of its operating system.",
+      "hi": "किसी phone या कंप्यूटर की settings खोलो और उसके operating system का नाम और version ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch03-cuigui",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "Command line or graphical?",
+    "hi": "Command line या graphical?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "cui",
+      "label": {
+       "en": "CUI: type commands",
+       "hi": "CUI: commands टाइप करो"
+      }
+     },
+     {
+      "id": "gui",
+      "label": {
+       "en": "GUI: icons and windows",
+       "hi": "GUI: icons और windows"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "type",
+      "text": {
+       "en": "You type a command and press Enter",
+       "hi": "Command टाइप करके Enter दबाते हो"
+      },
+      "bin": "cui",
+      "why": {
+       "en": "Text commands are CUI.",
+       "hi": "लिखे commands CUI हैं।"
+      }
+     },
+     {
+      "id": "learn",
+      "text": {
+       "en": "You must remember exact command words",
+       "hi": "सटीक command शब्द याद रखने पड़ते हैं"
+      },
+      "bin": "cui",
+      "why": {
+       "en": "CUI needs memorised commands.",
+       "hi": "CUI में commands याद रखने पड़ते हैं।"
+      }
+     },
+     {
+      "id": "light",
+      "text": {
+       "en": "Uses very little memory and power",
+       "hi": "बहुत कम memory और power लेता है"
+      },
+      "bin": "cui",
+      "why": {
+       "en": "No pictures to draw.",
+       "hi": "कोई चित्र नहीं बनाने।"
+      }
+     },
+     {
+      "id": "black",
+      "text": {
+       "en": "A plain screen with a blinking cursor",
+       "hi": "टिमटिमाते cursor वाली सादी screen"
+      },
+      "bin": "cui",
+      "why": {
+       "en": "That is a command line.",
+       "hi": "वह command line है।"
+      }
+     },
+     {
+      "id": "icons",
+      "text": {
+       "en": "You click icons and menus",
+       "hi": "Icons और menus पर click करते हो"
+      },
+      "bin": "gui",
+      "why": {
+       "en": "Pictures to click are GUI.",
+       "hi": "Click करने वाले चित्र GUI हैं।"
+      }
+     },
+     {
+      "id": "touch",
+      "text": {
+       "en": "You tap and swipe on a phone screen",
+       "hi": "Phone screen पर tap और swipe करते हो"
+      },
+      "bin": "gui",
+      "why": {
+       "en": "Touch screens are graphical.",
+       "hi": "Touch screens graphical हैं।"
+      }
+     },
+     {
+      "id": "easy",
+      "text": {
+       "en": "Easy for beginners to learn",
+       "hi": "नए लोगों के लिए सीखना आसान"
+      },
+      "bin": "gui",
+      "why": {
+       "en": "Icons are easy to recognise.",
+       "hi": "Icons पहचानना आसान है।"
+      }
+     },
+     {
+      "id": "windows",
+      "text": {
+       "en": "Programs open in resizable windows",
+       "hi": "Programs छोटी-बड़ी होने वाली windows में खुलते हैं"
+      },
+      "bin": "gui",
+      "why": {
+       "en": "Windows are part of a GUI.",
+       "hi": "Windows, GUI का हिस्सा हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A phone that you use by tapping icons has which kind of interface?",
+      "hi": "जिस phone को icons पर tap करके चलाते हो, उसका interface कैसा है?"
+     },
+     "options": [
+      {
+       "id": "gui",
+       "en": "Graphical (GUI)",
+       "hi": "ग्राफ़िकल (GUI)"
+      },
+      {
+       "id": "cui",
+       "en": "Command (CUI)",
+       "hi": "कमांड (CUI)"
+      }
+     ],
+     "answer": "gui"
+    },
+    {
+     "kind": "do",
+     "target": "card:type",
+     "expect": "correct:type",
+     "say": {
+      "en": "Place the typed-command card.",
+      "hi": "Command टाइप करने वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:touch",
+     "expect": "correct:touch",
+     "say": {
+      "en": "Place the tap-and-swipe card.",
+      "hi": "Tap और swipe वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A character user interface (CUI) takes typed commands; it is fast and light but you must remember commands. A graphical user interface (GUI) uses icons, menus, windows and touch; it is easy to learn but needs more memory and power. Most computers and phones today use a GUI.",
+      "hi": "Character user interface (CUI) लिखे commands लेता है; यह तेज़ और हल्का है पर commands याद रखने पड़ते हैं। Graphical user interface (GUI) icons, menus, windows और touch इस्तेमाल करता है; यह सीखना आसान है पर ज़्यादा memory और power लेता है। आज ज़्यादातर कंप्यूटर और phones GUI इस्तेमाल करते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is an advantage of a GUI?",
+        "hi": "GUI का एक फ़ायदा कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Needs no memory at all",
+         "hi": "बिल्कुल memory नहीं चाहिए"
+        },
+        {
+         "en": "Easy for beginners",
+         "hi": "नए लोगों के लिए आसान"
+        },
+        {
+         "en": "Needs exact commands",
+         "hi": "सटीक commands चाहिए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Icons and menus are easy to recognise and use.",
+        "hi": "Icons और menus पहचानना और चलाना आसान है।"
+       },
+       "wrong": [
+        {
+         "en": "A GUI needs more memory.",
+         "hi": "GUI को ज़्यादा memory चाहिए।"
+        },
+        "",
+        {
+         "en": "That is a CUI.",
+         "hi": "वह CUI है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Count the icons on your phone's home screen. Each one is a part of a GUI.",
+      "hi": "अपने phone की home screen के icons गिनो। हर एक GUI का हिस्सा है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch03-extensions",
+   "topic": "3",
+   "template": "sort",
+   "title": {
+    "en": "What kind of file is it?",
+    "hi": "यह किस तरह की file है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "doc",
+      "label": {
+       "en": "Document or text",
+       "hi": "Document या text"
+      }
+     },
+     {
+      "id": "img",
+      "label": {
+       "en": "Picture",
+       "hi": "चित्र (picture)"
+      }
+     },
+     {
+      "id": "av",
+      "label": {
+       "en": "Sound or video",
+       "hi": "आवाज़ या video"
+      }
+     },
+     {
+      "id": "prog",
+      "label": {
+       "en": "Program",
+       "hi": "प्रोग्राम"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "docx",
+      "text": {
+       "en": "letter.docx",
+       "hi": "letter.docx फ़ाइल"
+      },
+      "bin": "doc",
+      "why": {
+       "en": ".docx is a word-processor document.",
+       "hi": ".docx एक word-processor document है।"
+      }
+     },
+     {
+      "id": "pdf",
+      "text": {
+       "en": "result.pdf",
+       "hi": "result.pdf फ़ाइल"
+      },
+      "bin": "doc",
+      "why": {
+       "en": ".pdf keeps a page layout fixed.",
+       "hi": ".pdf पन्ने का layout पक्का रखता है।"
+      }
+     },
+     {
+      "id": "txt",
+      "text": {
+       "en": "notes.txt",
+       "hi": "notes.txt फ़ाइल"
+      },
+      "bin": "doc",
+      "why": {
+       "en": ".txt is plain text.",
+       "hi": ".txt सादा text है।"
+      }
+     },
+     {
+      "id": "jpg",
+      "text": {
+       "en": "holi.jpg",
+       "hi": "holi.jpg फ़ाइल"
+      },
+      "bin": "img",
+      "why": {
+       "en": ".jpg is a photo format.",
+       "hi": ".jpg photo का format है।"
+      }
+     },
+     {
+      "id": "png",
+      "text": {
+       "en": "logo.png",
+       "hi": "logo.png फ़ाइल"
+      },
+      "bin": "img",
+      "why": {
+       "en": ".png is a picture format.",
+       "hi": ".png चित्र का format है।"
+      }
+     },
+     {
+      "id": "mp3",
+      "text": {
+       "en": "song.mp3",
+       "hi": "song.mp3 फ़ाइल"
+      },
+      "bin": "av",
+      "why": {
+       "en": ".mp3 is sound.",
+       "hi": ".mp3 आवाज़ है।"
+      }
+     },
+     {
+      "id": "mp4",
+      "text": {
+       "en": "match.mp4",
+       "hi": "match.mp4 फ़ाइल"
+      },
+      "bin": "av",
+      "why": {
+       "en": ".mp4 is video.",
+       "hi": ".mp4 video है।"
+      }
+     },
+     {
+      "id": "exe",
+      "text": {
+       "en": "setup.exe",
+       "hi": "setup.exe फ़ाइल"
+      },
+      "bin": "prog",
+      "why": {
+       "en": ".exe is a program that runs on Windows.",
+       "hi": ".exe एक program है जो Windows पर चलता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does the part after the dot in 'holi.jpg' tell you?",
+      "hi": "'holi.jpg' में dot के बाद वाला हिस्सा क्या बताता है?"
+     },
+     "options": [
+      {
+       "id": "type",
+       "en": "The type of file",
+       "hi": "File का प्रकार"
+      },
+      {
+       "id": "size",
+       "en": "The size of the file",
+       "hi": "File का size"
+      }
+     ],
+     "answer": "type"
+    },
+    {
+     "kind": "do",
+     "target": "card:pdf",
+     "expect": "correct:pdf",
+     "say": {
+      "en": "Place result.pdf.",
+      "hi": "result.pdf रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:exe",
+     "expect": "correct:exe",
+     "say": {
+      "en": "Place setup.exe.",
+      "hi": "setup.exe रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A file name has two parts: the name and the extension after the dot. The extension tells the operating system what kind of file it is and which program should open it: .docx and .txt for text, .jpg and .png for pictures, .mp3 for sound, .mp4 for video, .exe for a Windows program.",
+      "hi": "File के नाम के दो हिस्से होते हैं: नाम और dot के बाद extension। Extension, operating system को बताता है file किस तरह की है और कौन-सा program उसे खोलेगा: text के लिए .docx और .txt, चित्रों के लिए .jpg और .png, आवाज़ के लिए .mp3, video के लिए .mp4, Windows program के लिए .exe।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In 'report.pdf', the extension is…",
+        "hi": "'report.pdf' में extension है…"
+       },
+       "options": [
+        {
+         "en": "report",
+         "hi": "report वाला हिस्सा"
+        },
+        {
+         "en": "the dot",
+         "hi": "dot का निशान"
+        },
+        {
+         "en": "pdf",
+         "hi": "pdf वाला हिस्सा"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The extension comes after the last dot.",
+        "hi": "Extension आख़िरी dot के बाद आता है।"
+       },
+       "wrong": [
+        {
+         "en": "That is the name.",
+         "hi": "वह नाम है।"
+        },
+        {
+         "en": "The dot only separates the parts.",
+         "hi": "Dot सिर्फ़ हिस्सों को अलग करता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at five files on a computer or phone. Can you tell their type from the extension?",
+      "hi": "कंप्यूटर या phone पर पाँच files देखो। क्या extension से उनका प्रकार बता सकते हो?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch03-fileops",
+   "topic": "4",
+   "template": "match",
+   "title": {
+    "en": "File operations and their shortcuts",
+    "hi": "File operations और उनके shortcuts"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "copy",
+      "left": {
+       "en": "Copy",
+       "hi": "Copy (कॉपी)"
+      },
+      "right": {
+       "en": "Ctrl + C: a copy stays in both places",
+       "hi": "Ctrl + C: दोनों जगह एक-एक कॉपी"
+      }
+     },
+     {
+      "id": "cut",
+      "left": {
+       "en": "Cut",
+       "hi": "Cut (कट)"
+      },
+      "right": {
+       "en": "Ctrl + X: ready to move the file",
+       "hi": "Ctrl + X: file हटाने को तैयार"
+      }
+     },
+     {
+      "id": "paste",
+      "left": {
+       "en": "Paste",
+       "hi": "Paste (पेस्ट)"
+      },
+      "right": {
+       "en": "Ctrl + V: put it in the new place",
+       "hi": "Ctrl + V: नई जगह पर रखो"
+      }
+     },
+     {
+      "id": "undo",
+      "left": {
+       "en": "Undo",
+       "hi": "Undo (अनडू)"
+      },
+      "right": {
+       "en": "Ctrl + Z: take back the last action",
+       "hi": "Ctrl + Z: पिछला काम वापस"
+      }
+     },
+     {
+      "id": "rename",
+      "left": {
+       "en": "Rename",
+       "hi": "Rename (नाम बदलो)"
+      },
+      "right": {
+       "en": "F2: change the name of the file",
+       "hi": "F2: file का नाम बदलो"
+      }
+     },
+     {
+      "id": "delete",
+      "left": {
+       "en": "Delete",
+       "hi": "Delete (हटाओ)"
+      },
+      "right": {
+       "en": "Delete key: send it to the Recycle Bin",
+       "hi": "Delete key: Recycle Bin में भेजो"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You want the photo in a new folder and NOT in the old one. Which pair do you use?",
+      "hi": "तुम्हें photo नए folder में चाहिए, पुराने में नहीं। कौन-सी जोड़ी इस्तेमाल करोगे?"
+     },
+     "options": [
+      {
+       "id": "cutpaste",
+       "en": "Cut, then Paste",
+       "hi": "Cut, फिर Paste"
+      },
+      {
+       "id": "copypaste",
+       "en": "Copy, then Paste",
+       "hi": "Copy, फिर Paste"
+      }
+     ],
+     "answer": "cutpaste"
+    },
+    {
+     "kind": "do",
+     "target": "left:cut",
+     "expect": "matched:cut",
+     "say": {
+      "en": "Tap Cut, then its shortcut.",
+      "hi": "Cut दबाओ, फिर उसका shortcut।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:rename",
+     "expect": "matched:rename",
+     "say": {
+      "en": "Now match Rename.",
+      "hi": "अब Rename मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Basic file operations are create, open, rename, copy, move (cut and paste) and delete. Copy leaves the original in place; cut and paste moves it. A deleted file goes to the Recycle Bin (Trash on some systems), where it can be restored until the bin is emptied. These shortcuts are for Windows; other systems use similar keys.",
+      "hi": "बुनियादी file operations हैं: बनाना, खोलना, नाम बदलना, copy, move (cut और paste) और delete। Copy से असली file अपनी जगह रहती है; cut और paste उसे हटाकर नई जगह ले जाता है। Delete की गई file Recycle Bin (कुछ systems में Trash) में जाती है, जहाँ bin ख़ाली होने तक उसे वापस लाया जा सकता है। ये shortcuts Windows के हैं; दूसरे systems में मिलती-जुलती keys हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You deleted a file by mistake a minute ago. Where can you look for it first?",
+        "hi": "तुमने एक मिनट पहले ग़लती से एक file delete की। सबसे पहले उसे कहाँ ढूँढोगे?"
+       },
+       "options": [
+        {
+         "en": "The Recycle Bin",
+         "hi": "Recycle Bin में"
+        },
+        {
+         "en": "The printer",
+         "hi": "Printer में"
+        },
+        {
+         "en": "Nowhere: it is gone",
+         "hi": "कहीं नहीं: वह गई"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Restore it from the Recycle Bin, or press Ctrl + Z straight away.",
+        "hi": "Recycle Bin से वापस लाओ, या तुरंत Ctrl + Z दबाओ।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Printers do not store deleted files.",
+         "hi": "Printer delete की files नहीं रखता।"
+        },
+        {
+         "en": "It is usually in the Recycle Bin.",
+         "hi": "वह आमतौर पर Recycle Bin में होती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a folder named after your class, copy one picture into it and rename the copy.",
+      "hi": "अपनी class के नाम का folder बनाओ, उसमें एक चित्र copy करो और copy का नाम बदलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch03-care",
+   "topic": "5",
+   "template": "sort",
+   "title": {
+    "en": "Good care or harmful habit?",
+    "hi": "अच्छी देखभाल या नुक़सान वाली आदत?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "good",
+      "label": {
+       "en": "Good care",
+       "hi": "अच्छी देखभाल"
+      }
+     },
+     {
+      "id": "bad",
+      "label": {
+       "en": "Harmful habit",
+       "hi": "नुक़सान वाली आदत"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "brush",
+      "text": {
+       "en": "Cleaning the keyboard with a soft brush",
+       "hi": "Keyboard को मुलायम brush से साफ़ करना"
+      },
+      "bin": "good",
+      "why": {
+       "en": "Removes dust and crumbs.",
+       "hi": "धूल और टुकड़े हटते हैं।"
+      }
+     },
+     {
+      "id": "cloth",
+      "text": {
+       "en": "Wiping the screen with a dry, soft cloth",
+       "hi": "Screen को सूखे, मुलायम कपड़े से पोंछना"
+      },
+      "bin": "good",
+      "why": {
+       "en": "Safe for the screen.",
+       "hi": "Screen के लिए सुरक्षित।"
+      }
+     },
+     {
+      "id": "shut",
+      "text": {
+       "en": "Shutting down properly from the menu",
+       "hi": "Menu से ठीक तरह shut down करना"
+      },
+      "bin": "good",
+      "why": {
+       "en": "Protects files and the system.",
+       "hi": "Files और system बचते हैं।"
+      }
+     },
+     {
+      "id": "update",
+      "text": {
+       "en": "Installing updates and antivirus updates",
+       "hi": "Updates और antivirus updates install करना"
+      },
+      "bin": "good",
+      "why": {
+       "en": "Fixes problems and blocks new threats.",
+       "hi": "दिक़्क़तें ठीक होती हैं और नए ख़तरे रुकते हैं।"
+      }
+     },
+     {
+      "id": "backup",
+      "text": {
+       "en": "Backing up important files",
+       "hi": "ज़रूरी files का backup रखना"
+      },
+      "bin": "good",
+      "why": {
+       "en": "A copy survives if the computer fails.",
+       "hi": "कंप्यूटर ख़राब हो तो copy बची रहती है।"
+      }
+     },
+     {
+      "id": "food",
+      "text": {
+       "en": "Eating and drinking over the keyboard",
+       "hi": "Keyboard के ऊपर खाना-पीना"
+      },
+      "bin": "bad",
+      "why": {
+       "en": "Spills and crumbs damage keys.",
+       "hi": "गिरा पानी और टुकड़े keys ख़राब करते हैं।"
+      }
+     },
+     {
+      "id": "spray",
+      "text": {
+       "en": "Spraying water straight onto the screen",
+       "hi": "Screen पर सीधे पानी छिड़कना"
+      },
+      "bin": "bad",
+      "why": {
+       "en": "Water can seep inside.",
+       "hi": "पानी अंदर जा सकता है।"
+      }
+     },
+     {
+      "id": "plug",
+      "text": {
+       "en": "Switching off at the wall while it is working",
+       "hi": "चलते-चलते दीवार से switch बंद करना"
+      },
+      "bin": "bad",
+      "why": {
+       "en": "Can damage files.",
+       "hi": "Files ख़राब हो सकती हैं।"
+      }
+     },
+     {
+      "id": "vents",
+      "text": {
+       "en": "Using a laptop on a soft bed that blocks the vents",
+       "hi": "Laptop को मुलायम बिस्तर पर चलाना जिससे हवा के छेद बंद हों"
+      },
+      "bin": "bad",
+      "why": {
+       "en": "It overheats.",
+       "hi": "यह ज़्यादा गर्म होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is it safe to spray glass cleaner straight onto a computer screen?",
+      "hi": "क्या computer screen पर सीधे glass cleaner छिड़कना सुरक्षित है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No",
+       "hi": "नहीं"
+      },
+      {
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:brush",
+     "expect": "correct:brush",
+     "say": {
+      "en": "Place the brush card.",
+      "hi": "Brush वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:vents",
+     "expect": "correct:vents",
+     "say": {
+      "en": "Place the laptop-on-bed card.",
+      "hi": "बिस्तर पर laptop वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Regular care keeps a computer working longer: keep it free of dust, food and water; clean the keyboard with a brush and the screen with a dry soft cloth; shut down properly; keep vents open; use a surge protector; install updates; run antivirus scans; back up files; and remove programs and temporary files you no longer need.",
+      "hi": "नियमित देखभाल से कंप्यूटर ज़्यादा दिन चलता है: इसे धूल, खाने और पानी से दूर रखो; keyboard brush से और screen सूखे मुलायम कपड़े से साफ़ करो; ठीक तरह shut down करो; हवा के छेद खुले रखो; surge protector लगाओ; updates install करो; antivirus scan चलाओ; files का backup रखो; और जो programs और temporary files अब नहीं चाहिए उन्हें हटाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why back up files?",
+        "hi": "Files का backup क्यों रखें?"
+       },
+       "options": [
+        {
+         "en": "To make the computer faster",
+         "hi": "कंप्यूटर तेज़ करने के लिए"
+        },
+        {
+         "en": "So a copy is safe if the computer fails or is lost",
+         "hi": "ताकि कंप्यूटर ख़राब हो या खो जाए तो copy सुरक्षित रहे"
+        },
+        {
+         "en": "To clean the screen",
+         "hi": "Screen साफ़ करने के लिए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A backup is a second copy kept somewhere else.",
+        "hi": "Backup दूसरी जगह रखी एक और copy है।"
+       },
+       "wrong": [
+        {
+         "en": "A backup does not speed it up.",
+         "hi": "Backup से रफ़्तार नहीं बढ़ती।"
+        },
+        "",
+        {
+         "en": "Unrelated.",
+         "hi": "इससे जुड़ा नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a care checklist for a computer at home or school: what to do every day, every week and every month.",
+      "hi": "घर या स्कूल के कंप्यूटर की देखभाल की लिस्ट बनाओ: रोज़, हर हफ़्ते और हर महीने क्या करना है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch03-safety",
+   "topic": "6",
+   "template": "scenario",
+   "title": {
+    "en": "Keep your data safe",
+    "hi": "अपना data सुरक्षित रखो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "office",
+    "role": {
+     "en": "A new assistant at a travel agency",
+     "hi": "एक travel agency में नए assistant"
+    },
+    "scenes": [
+     {
+      "id": "start",
+      "text": {
+       "en": "Your manager asks you to set a password for the office computer. You think of a few options.",
+       "hi": "तुम्हारे manager office कंप्यूटर का password रखने को कहते हैं। तुम कुछ options सोचते हो।"
+      },
+      "choices": [
+       {
+        "id": "strong",
+        "text": {
+         "en": "A long password that mixes words, numbers and symbols, such as Blue#Kite47Rain",
+         "hi": "शब्द, नंबर और symbols मिलाकर लंबा password, जैसे Blue#Kite47Rain"
+        },
+        "good": true,
+        "next": "mail",
+        "feedback": {
+         "en": "Long, mixed passwords are hard to guess. Never share them.",
+         "hi": "लंबे, मिले-जुले passwords का अंदाज़ा लगाना मुश्किल है। इन्हें कभी साझा मत करो।"
+        }
+       },
+       {
+        "id": "weak",
+        "text": {
+         "en": "Your birth date, 12052010",
+         "hi": "अपनी जन्मतिथि, 12052010"
+        },
+        "good": false,
+        "next": "mail",
+        "feedback": {
+         "en": "Dates and names are easy to guess.",
+         "hi": "तारीख़ें और नाम का अंदाज़ा आसानी से लगता है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "mail",
+      "text": {
+       "en": "An email says: 'Your account will close today! Click here and enter your bank details.' The sender's address looks strange.",
+       "hi": "एक email कहता है: 'आपका account आज बंद होगा! यहाँ click करें और bank details डालें।' भेजने वाले का पता अजीब लगता है।"
+      },
+      "choices": [
+       {
+        "id": "report",
+        "text": {
+         "en": "Do not click; delete it and tell your manager",
+         "hi": "Click मत करो; delete करो और manager को बताओ"
+        },
+        "good": true,
+        "next": "usb",
+        "feedback": {
+         "en": "This is phishing: a fake message to steal details. Real companies do not ask for details like this.",
+         "hi": "यह phishing है: details चुराने वाला नक़ली संदेश। असली companies इस तरह details नहीं माँगतीं।"
+        }
+       },
+       {
+        "id": "click",
+        "text": {
+         "en": "Click quickly so the account does not close",
+         "hi": "जल्दी click करो ताकि account बंद न हो"
+        },
+        "good": false,
+        "next": "usb",
+        "feedback": {
+         "en": "Fake urgency is a trick to make you act without thinking.",
+         "hi": "नक़ली जल्दबाज़ी एक चाल है ताकि तुम बिना सोचे काम करो।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "usb",
+      "text": {
+       "en": "You find an unknown pen drive in the waiting area.",
+       "hi": "तुम्हें waiting area में एक अनजान pen drive मिलती है।"
+      },
+      "choices": [
+       {
+        "id": "hand",
+        "text": {
+         "en": "Hand it to the manager without plugging it in",
+         "hi": "बिना लगाए manager को दे दो"
+        },
+        "good": true,
+        "next": "update",
+        "feedback": {
+         "en": "Unknown drives can carry viruses or Trojans.",
+         "hi": "अनजान drives में virus या Trojan हो सकते हैं।"
+        }
+       },
+       {
+        "id": "plug",
+        "text": {
+         "en": "Plug it in to see whose it is",
+         "hi": "लगाकर देखो किसकी है"
+        },
+        "good": false,
+        "next": "update",
+        "feedback": {
+         "en": "Plugging in unknown drives can infect the computer.",
+         "hi": "अनजान drive लगाने से कंप्यूटर में virus आ सकता है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "update",
+      "text": {
+       "en": "The computer shows: 'Security update ready. Install now?' from the operating system's own settings.",
+       "hi": "कंप्यूटर की अपनी settings से संदेश आता है: 'Security update तैयार है। अभी install करें?'"
+      },
+      "choices": [
+       {
+        "id": "install",
+        "text": {
+         "en": "Install it at the end of the day and restart",
+         "hi": "दिन के अंत में install करके restart करो"
+        },
+        "good": true,
+        "next": "end",
+        "feedback": {
+         "en": "Updates fix weaknesses that attackers use. Together with a strong password, care with emails and drives, and a working antivirus, the office data stays safe.",
+         "hi": "Updates वे कमज़ोरियाँ ठीक करते हैं जिनका हमलावर फ़ायदा उठाते हैं। मज़बूत password, emails और drives में सावधानी, और चालू antivirus के साथ office का data सुरक्षित रहता है।"
+        }
+       },
+       {
+        "id": "never",
+        "text": {
+         "en": "Turn off updates forever",
+         "hi": "Updates हमेशा के लिए बंद कर दो"
+        },
+        "good": false,
+        "next": "end",
+        "feedback": {
+         "en": "An out-of-date system is easier to attack.",
+         "hi": "पुराना system हमले के लिए आसान होता है।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which password is harder to guess?",
+      "hi": "किस password का अंदाज़ा लगाना ज़्यादा मुश्किल है?"
+     },
+     "options": [
+      {
+       "id": "mix",
+       "en": "Blue#Kite47Rain",
+       "hi": "Blue#Kite47Rain वाला"
+      },
+      {
+       "id": "date",
+       "en": "12052010",
+       "hi": "12052010 वाला"
+      }
+     ],
+     "answer": "mix"
+    },
+    {
+     "kind": "do",
+     "target": "choice:start:strong",
+     "expect": "chose:strong",
+     "say": {
+      "en": "Choose the password to set.",
+      "hi": "रखने वाला password चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "ended:good",
+     "say": {
+      "en": "Make the safe choice in each scene and reach the end.",
+      "hi": "हर दृश्य में सुरक्षित चुनाव करो और अंत तक पहुँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Protect data with strong passwords that you never share, care with unexpected emails and links (phishing), no unknown pen drives, regular updates, an up-to-date antivirus, a firewall, backups, and logging out of shared computers.",
+      "hi": "Data बचाओ: मज़बूत password जो कभी साझा न हो, अचानक आए emails और links में सावधानी (phishing), अनजान pen drives नहीं, नियमित updates, नया antivirus, firewall, backups, और साझा कंप्यूटर पर log out।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A message creates panic and asks for your OTP. What is it most likely?",
+        "hi": "एक संदेश घबराहट पैदा करता है और तुम्हारा OTP माँगता है। यह सबसे ज़्यादा क्या हो सकता है?"
+       },
+       "options": [
+        {
+         "en": "An update",
+         "hi": "अपडेट"
+        },
+        {
+         "en": "A backup",
+         "hi": "बैकअप"
+        },
+        {
+         "en": "Phishing",
+         "hi": "फ़िशिंग (Phishing)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Never share an OTP or password with anyone.",
+        "hi": "OTP या password कभी किसी से साझा मत करो।"
+       },
+       "wrong": [
+        {
+         "en": "Updates do not ask for OTPs.",
+         "hi": "Updates OTP नहीं माँगते।"
+        },
+        {
+         "en": "Unrelated.",
+         "hi": "इससे जुड़ा नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Check whether the devices at home have automatic updates and screen locks turned on.",
+      "hi": "देखो घर के devices में automatic updates और screen lock चालू हैं या नहीं।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

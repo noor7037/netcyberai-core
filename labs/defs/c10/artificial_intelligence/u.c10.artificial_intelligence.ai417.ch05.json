@@ -1,0 +1,863 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.ai417.ch05",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Computer Vision",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "What computer vision is, and where it is used",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch05-uses"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Computer vision tasks",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch05-tasks"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Pixels, resolution and grayscale images",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch05-grey"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "RGB colour images",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch05-rgb"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Image features: edges, corners and blobs",
+   "labs": [],
+   "why_no_lab": "The patch diagram and the patch-matching questions teach features better than a simulation here."
+  },
+  {
+   "n": "6",
+   "title": "Convolution and convolutional neural networks",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch05-conv"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-ai417-ch05-uses",
+   "topic": "1",
+   "template": "match",
+   "title": {
+    "en": "Match each app to what its computer vision does",
+    "hi": "हर app को उसके computer vision के काम से मिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "face",
+      "left": {
+       "en": "Phone face unlock",
+       "hi": "फ़ोन का face unlock"
+      },
+      "right": {
+       "en": "Recognises the owner's face before opening",
+       "hi": "खुलने से पहले मालिक का चेहरा पहचानता है"
+      },
+      "why": {
+       "en": "Facial recognition compares the face with a stored one.",
+       "hi": "Facial recognition चेहरे को रखे हुए चेहरे से मिलाती है।"
+      }
+     },
+     {
+      "id": "car",
+      "left": {
+       "en": "Self-driving car",
+       "hi": "ख़ुद चलने वाली कार"
+      },
+      "right": {
+       "en": "Finds lanes, people and signals in camera frames",
+       "hi": "कैमरा फ़्रेम में लेन, लोग और signals ढूँढती है"
+      },
+      "why": {
+       "en": "Object detection runs on every frame.",
+       "hi": "हर फ़्रेम पर object detection चलता है।"
+      }
+     },
+     {
+      "id": "scan",
+      "left": {
+       "en": "Medical imaging",
+       "hi": "मेडिकल इमेजिंग"
+      },
+      "right": {
+       "en": "Marks areas in an X-ray that a doctor should check",
+       "hi": "X-ray में वे हिस्से चिह्नित करता है जो डॉक्टर को देखने चाहिए"
+      },
+      "why": {
+       "en": "CV helps doctors spot patterns; the doctor decides.",
+       "hi": "CV डॉक्टरों को पैटर्न पहचानने में मदद करता है; फ़ैसला डॉक्टर करते हैं।"
+      }
+     },
+     {
+      "id": "search",
+      "left": {
+       "en": "Search by image",
+       "hi": "तस्वीर से खोज"
+      },
+      "right": {
+       "en": "Finds pictures that look like the one you upload",
+       "hi": "आपकी डाली तस्वीर जैसी दिखने वाली तस्वीरें ढूँढता है"
+      },
+      "why": {
+       "en": "It compares image features, not words.",
+       "hi": "यह शब्द नहीं, तस्वीर के features मिलाता है।"
+      }
+     },
+     {
+      "id": "crop",
+      "left": {
+       "en": "Crop-health app",
+       "hi": "फ़सल-सेहत app"
+      },
+      "right": {
+       "en": "Spots leaf disease from a photo of a plant",
+       "hi": "पौधे की फ़ोटो से पत्ती की बीमारी पहचानता है"
+      },
+      "why": {
+       "en": "Image classification sorts leaves into healthy or diseased.",
+       "hi": "Image classification पत्तियों को स्वस्थ या बीमार में बाँटती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A camera app reads the number plate of a car at a toll gate. Which ability is that?",
+      "hi": "Toll gate पर कैमरा app गाड़ी का नंबर पढ़ता है। यह कौन-सी क्षमता है?"
+     },
+     "options": [
+      {
+       "id": "cv",
+       "en": "Computer vision reading text in an image",
+       "hi": "Computer vision, तस्वीर में लिखा पढ़ना"
+      },
+      {
+       "id": "nlp",
+       "en": "Only natural language processing",
+       "hi": "सिर्फ़ natural language processing"
+      },
+      {
+       "id": "none",
+       "en": "Not AI at all",
+       "hi": "AI नहीं"
+      }
+     ],
+     "answer": "cv"
+    },
+    {
+     "kind": "do",
+     "target": "left:face",
+     "expect": "matched:face",
+     "say": {
+      "en": "Tap 'Phone face unlock' and then what it does.",
+      "hi": "'फ़ोन का face unlock' दबाओ, फिर वह क्या करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other four and tap Check.",
+      "hi": "बाक़ी चार मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every one of these apps turns pixels into a decision: whose face it is, where the lane is, which area looks unusual, which pictures look alike, whether a leaf is sick. That is computer vision: getting useful information from images and videos. In health and safety uses, a person still checks the result.",
+      "hi": "हर app pixels को फ़ैसले में बदलता है: किसका चेहरा है, लेन कहाँ है, कौन-सा हिस्सा अजीब दिखता है, कौन-सी तस्वीरें एक जैसी हैं, पत्ती बीमार है या नहीं। यही computer vision है: तस्वीरों और वीडियो से काम की जानकारी निकालना। सेहत और सुरक्षा वाले कामों में नतीजा इंसान भी जाँचता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does every computer vision system take as input?",
+        "hi": "हर computer vision सिस्टम input में क्या लेता है?"
+       },
+       "options": [
+        {
+         "en": "Images or video frames (pixels)",
+         "hi": "तस्वीरें या वीडियो फ़्रेम (pixels)"
+        },
+        {
+         "en": "Only typed text",
+         "hi": "सिर्फ़ टाइप किया टेक्स्ट"
+        },
+        {
+         "en": "Only sound",
+         "hi": "सिर्फ़ आवाज़"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "CV works on pixels from cameras or files.",
+        "hi": "CV कैमरा या files के pixels पर काम करता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Text is the input of NLP.",
+         "hi": "टेक्स्ट NLP का input है।"
+        },
+        {
+         "en": "Sound is handled by speech systems.",
+         "hi": "आवाज़ speech सिस्टम संभालते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look around your home. Name two more devices or apps that use computer vision.",
+      "hi": "अपने घर में देखो। दो और उपकरण या apps बताओ जो computer vision इस्तेमाल करते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch05-tasks",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "Which computer vision task is it?",
+    "hi": "यह कौन-सा computer vision काम है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "cls",
+      "label": {
+       "en": "Classification",
+       "hi": "क्लासिफ़िकेशन: क्या है"
+      }
+     },
+     {
+      "id": "loc",
+      "label": {
+       "en": "Classification + localisation",
+       "hi": "क्लासिफ़िकेशन + लोकलाइज़ेशन"
+      }
+     },
+     {
+      "id": "det",
+      "label": {
+       "en": "Object detection",
+       "hi": "ऑब्जेक्ट डिटेक्शन"
+      }
+     },
+     {
+      "id": "seg",
+      "label": {
+       "en": "Instance segmentation",
+       "hi": "इंस्टेंस सेगमेंटेशन"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "catdog",
+      "text": {
+       "en": "Is this photo a cat or a dog?",
+       "hi": "यह फ़ोटो बिल्ली की है या कुत्ते की?"
+      },
+      "bin": "cls",
+      "why": {
+       "en": "One label for the whole image.",
+       "hi": "पूरी तस्वीर का एक label।"
+      }
+     },
+     {
+      "id": "leaf",
+      "text": {
+       "en": "Is this leaf healthy or diseased?",
+       "hi": "यह पत्ती स्वस्थ है या बीमार?"
+      },
+      "bin": "cls",
+      "why": {
+       "en": "One label, no position needed.",
+       "hi": "एक label, जगह की ज़रूरत नहीं।"
+      }
+     },
+     {
+      "id": "onebox",
+      "text": {
+       "en": "Name the one bird and draw a box around it",
+       "hi": "एक चिड़िया का नाम बताओ और उसके चारों ओर box बनाओ"
+      },
+      "bin": "loc",
+      "why": {
+       "en": "One object: its label and its location.",
+       "hi": "एक चीज़: उसका label और जगह।"
+      }
+     },
+     {
+      "id": "traffic",
+      "text": {
+       "en": "Box every car, bus and person on the road",
+       "hi": "सड़क पर हर कार, बस और इंसान को box करो"
+      },
+      "bin": "det",
+      "why": {
+       "en": "Many objects, each with a box and label.",
+       "hi": "बहुत-सी चीज़ें, हर एक का box और label।"
+      }
+     },
+     {
+      "id": "count",
+      "text": {
+       "en": "Count the mangoes on a tree, each in a box",
+       "hi": "पेड़ पर आम गिनो, हर एक box में"
+      },
+      "bin": "det",
+      "why": {
+       "en": "Several objects found and boxed.",
+       "hi": "कई चीज़ें ढूँढकर box की गईं।"
+      }
+     },
+     {
+      "id": "outline",
+      "text": {
+       "en": "Colour each person's exact outline separately",
+       "hi": "हर इंसान की ठीक-ठीक आकृति अलग रंग से भरो"
+      },
+      "bin": "seg",
+      "why": {
+       "en": "Pixel-level shape for each separate object.",
+       "hi": "हर अलग चीज़ का pixel स्तर का आकार।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A model draws a box around every cow in a field and labels each 'cow'. Which task?",
+      "hi": "Model खेत की हर गाय के चारों ओर box बनाकर हर एक को 'गाय' लिखता है। कौन-सा काम?"
+     },
+     "options": [
+      {
+       "id": "det",
+       "en": "Object detection",
+       "hi": "ऑब्जेक्ट डिटेक्शन"
+      },
+      {
+       "id": "cls",
+       "en": "Classification",
+       "hi": "क्लासिफ़िकेशन"
+      },
+      {
+       "id": "seg",
+       "en": "Instance segmentation",
+       "hi": "इंस्टेंस सेगमेंटेशन"
+      }
+     ],
+     "answer": "det"
+    },
+    {
+     "kind": "do",
+     "target": "card:traffic",
+     "expect": "correct:traffic",
+     "say": {
+      "en": "Place the traffic card.",
+      "hi": "Traffic वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:outline",
+     "expect": "correct:outline",
+     "say": {
+      "en": "Now place the outline card.",
+      "hi": "अब आकृति वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The four tasks ask for more and more detail. Classification gives one label for the whole image. Classification + localisation also boxes that one object. Object detection finds and boxes many objects. Instance segmentation marks the exact pixels of each separate object.",
+      "hi": "चारों काम बढ़ती बारीकी माँगते हैं। Classification पूरी तस्वीर को एक label देती है। Classification + localisation उस एक चीज़ को box भी करती है। Object detection बहुत-सी चीज़ें ढूँढकर box करता है। Instance segmentation हर अलग चीज़ के ठीक-ठीक pixels चिह्नित करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which task gives the most detail?",
+        "hi": "कौन-सा काम सबसे ज़्यादा बारीकी देता है?"
+       },
+       "options": [
+        {
+         "en": "Instance segmentation",
+         "hi": "इंस्टेंस सेगमेंटेशन"
+        },
+        {
+         "en": "Classification",
+         "hi": "क्लासिफ़िकेशन"
+        },
+        {
+         "en": "Object detection",
+         "hi": "ऑब्जेक्ट डिटेक्शन"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It labels the exact pixels of each object.",
+        "hi": "यह हर चीज़ के ठीक-ठीक pixels बताता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Classification gives only one label.",
+         "hi": "Classification सिर्फ़ एक label देती है।"
+        },
+        {
+         "en": "Detection gives boxes, not exact shapes.",
+         "hi": "Detection box देता है, ठीक आकार नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick a photo from a festival. Describe what each of the four tasks would output for it.",
+      "hi": "किसी त्योहार की फ़ोटो चुनो। बताओ चारों काम उसके लिए क्या output देंगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch05-grey",
+   "topic": "3",
+   "template": "logic",
+   "title": {
+    "en": "One grey pixel is one byte",
+    "hi": "एक सलेटी pixel एक byte है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "binary",
+    "value": 200
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "bit:7",
+     "expect": "converted",
+     "say": {
+      "en": "Switch on the 128 bit.",
+      "hi": "128 वाला bit चालू करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A grayscale pixel has the value 200. Which other bits make 200 with 128?",
+      "hi": "Grayscale pixel का मान 200 है। 128 के साथ कौन-से bits मिलकर 200 बनाएँगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "64 and 8",
+       "hi": "64 और 8"
+      },
+      {
+       "id": "b",
+       "en": "64 and 16",
+       "hi": "64 और 16"
+      },
+      {
+       "id": "c",
+       "en": "32 and 32",
+       "hi": "32 और 32"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "bit:6",
+     "expect": "converted",
+     "say": {
+      "en": "Switch on the 64 bit.",
+      "hi": "64 वाला bit चालू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bit:3",
+     "expect": "converted",
+     "say": {
+      "en": "Switch on the 8 bit.",
+      "hi": "8 वाला bit चालू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Check that the bits make 200.",
+      "hi": "जाँचो कि bits 200 बनाते हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A grayscale pixel is stored in one byte of 8 bits, so it can hold 2⁸ = 256 values, from 0 (black) to 255 (white). 128 + 64 + 8 = 200, a light grey. A computer 'sees' a photo only as a grid of such numbers.",
+      "hi": "Grayscale pixel एक byte यानी 8 bits में रखा जाता है, इसलिए वह 2⁸ = 256 मान रख सकता है, 0 (काला) से 255 (सफ़ेद) तक। 128 + 64 + 8 = 200, एक हल्का सलेटी। कंप्यूटर किसी फ़ोटो को सिर्फ़ ऐसी संख्याओं के जाल की तरह 'देखता' है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the largest value one grayscale pixel can have?",
+        "hi": "एक grayscale pixel का सबसे बड़ा मान क्या हो सकता है?"
+       },
+       "options": [
+        {
+         "en": "255, white",
+         "hi": "255, सफ़ेद"
+        },
+        {
+         "en": "256, white",
+         "hi": "256, सफ़ेद"
+        },
+        {
+         "en": "100, white",
+         "hi": "100, सफ़ेद"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "8 bits hold 0 to 255: 256 values in all.",
+        "hi": "8 bits में 0 से 255: कुल 256 मान।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "256 is the count of values; the largest is 255.",
+         "hi": "256 मानों की गिनती है; सबसे बड़ा 255 है।"
+        },
+        {
+         "en": "Pixel values are not percentages.",
+         "hi": "Pixel मान प्रतिशत नहीं हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Switch on every bit. What number and what shade do you get? Then switch them all off.",
+      "hi": "हर bit चालू करो। कौन-सी संख्या और कौन-सा रंग मिलता है? फिर सब बंद करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch05-rgb",
+   "topic": "4",
+   "template": "logic",
+   "title": {
+    "en": "Mix a colour from three channels",
+    "hi": "तीन channels से एक रंग मिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "encoding"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "tab:colour",
+     "expect": "converted",
+     "say": {
+      "en": "Open the Colour tab.",
+      "hi": "Colour वाला tab खोलो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Each colour pixel has a red, a green and a blue value. What do red 255, green 255, blue 255 make?",
+      "hi": "हर रंगीन pixel का एक लाल, एक हरा और एक नीला मान होता है। लाल 255, हरा 255, नीला 255 से क्या बनेगा?"
+     },
+     "options": [
+      {
+       "id": "w",
+       "en": "White",
+       "hi": "सफ़ेद"
+      },
+      {
+       "id": "k",
+       "en": "Black",
+       "hi": "काला"
+      },
+      {
+       "id": "g",
+       "en": "Grey",
+       "hi": "सलेटी"
+      }
+     ],
+     "answer": "w"
+    },
+    {
+     "kind": "do",
+     "target": "preset:white",
+     "expect": "converted",
+     "say": {
+      "en": "Tap the White preset and read its three values.",
+      "hi": "White preset दबाओ और उसके तीनों मान पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "preset:saffron",
+     "expect": "converted",
+     "say": {
+      "en": "Now tap Saffron.",
+      "hi": "अब Saffron दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A screen mixes red, green and blue light. A colour pixel stores three bytes, one per channel, each from 0 to 255. All three at 255 give white, all at 0 give black, and saffron is about (255, 153, 51). So a colour image has three numbers per pixel instead of one.",
+      "hi": "स्क्रीन लाल, हरी और नीली रोशनी मिलाती है। रंगीन pixel तीन bytes रखता है, हर channel का एक, हर एक 0 से 255। तीनों 255 पर सफ़ेद, तीनों 0 पर काला, और केसरिया लगभग (255, 153, 51) है। इसलिए रंगीन तस्वीर में हर pixel के एक की जगह तीन मान होते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A colour image is 10 × 10 pixels. How many numbers does it store?",
+        "hi": "एक रंगीन तस्वीर 10 × 10 pixels की है। उसमें कितनी संख्याएँ रखी जाती हैं?"
+       },
+       "options": [
+        {
+         "en": "300",
+         "hi": "300 संख्याएँ"
+        },
+        {
+         "en": "100",
+         "hi": "100 संख्याएँ"
+        },
+        {
+         "en": "30",
+         "hi": "30 संख्याएँ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "100 pixels × 3 channels = 300.",
+        "hi": "100 pixels × 3 channels = 300।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "100 would be a grayscale image.",
+         "hi": "100, grayscale तस्वीर के लिए होता।"
+        },
+        {
+         "en": "That multiplies 10 by 3 only.",
+         "hi": "उसमें सिर्फ़ 10 को 3 से गुणा किया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide the red bar down to 0 with green and blue at 255. Which colour appears?",
+      "hi": "हरा और नीला 255 रखकर लाल को 0 तक खिसकाओ। कौन-सा रंग आता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch05-conv",
+   "topic": "6",
+   "template": "code",
+   "title": {
+    "en": "Slide a kernel: one step of convolution",
+    "hi": "Kernel खिसकाओ: convolution का एक क़दम"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "patch = [[10, 10, 10], [10, 50, 10], [10, 10, 10]]",
+     "kernel = [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]",
+     "total = 0",
+     "for r in range(3):",
+     "    for c in range(3):",
+     "        total = total + patch[r][c] * kernel[r][c]",
+     "print('output pixel:', total)"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step a few times and watch total change.",
+      "hi": "कुछ बार Step दबाओ और total को बदलते देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The centre pixel 50 is multiplied by 5 and its four neighbours (10 each) by −1. What will the output be?",
+      "hi": "बीच का pixel 50, 5 से गुणा होता है और उसके चार पड़ोसी (हर एक 10) −1 से। Output क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "210",
+       "en": "210",
+       "hi": "210 आएगा"
+      },
+      {
+       "id": "250",
+       "en": "250",
+       "hi": "250 आएगा"
+      },
+      {
+       "id": "50",
+       "en": "50",
+       "hi": "50 (वैसा ही)"
+      }
+     ],
+     "answer": "210"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to finish all nine multiplications.",
+      "hi": "नौ गुणा पूरे करने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about total.",
+      "hi": "total वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Convolution multiplies each pixel in the patch by the matching kernel number and adds the nine products: 50 × 5 − 4 × 10 = 250 − 40 = 210. The corner products are 0. This 'sharpen' kernel makes the bright centre stand out even more. Sliding the kernel over the whole image builds a new image, a feature map.",
+      "hi": "Convolution, patch के हर pixel को kernel की मेल खाती संख्या से गुणा करके नौ गुणनफल जोड़ता है: 50 × 5 − 4 × 10 = 250 − 40 = 210। कोनों के गुणनफल 0 हैं। यह 'sharpen' kernel चमकते बीच को और उभार देता है। Kernel को पूरी तस्वीर पर खिसकाने से नई तस्वीर बनती है, जिसे feature map कहते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If every pixel in the patch were 10, what would this kernel output?",
+        "hi": "अगर patch का हर pixel 10 होता, तो यह kernel क्या output देता?"
+       },
+       "options": [
+        {
+         "en": "10",
+         "hi": "10 (वैसा ही)"
+        },
+        {
+         "en": "50",
+         "hi": "50 आएगा"
+        },
+        {
+         "en": "0",
+         "hi": "0 आएगा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "10 × 5 − 4 × 10 = 10: a flat area stays the same.",
+        "hi": "10 × 5 − 4 × 10 = 10: सपाट हिस्सा वैसा ही रहता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The neighbours subtract 40, so it cannot reach 50.",
+         "hi": "पड़ोसी 40 घटाते हैं, इसलिए 50 नहीं बनता।"
+        },
+        {
+         "en": "The kernel numbers add to 1, not 0.",
+         "hi": "Kernel की संख्याएँ जुड़कर 1 होती हैं, 0 नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the centre kernel number from 5 to 4 in your head. What would a flat patch of 10s give now, and why is that an edge detector?",
+      "hi": "मन में kernel का बीच वाला अंक 5 से 4 करो। अब 10 वाला सपाट patch क्या देगा, और यह edge detector क्यों है?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

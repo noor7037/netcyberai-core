@@ -84,13 +84,13 @@ describe('Tech Lab read-aloud blocks', () => {
 
 describe('Tech Lab catalog', () => {
   it('loads every written lesson and keeps the three levels', () => {
-    expect(lessonCount()).toBe(304);
+    expect(lessonCount()).toBe(325);
     const course = courseCatalog();
-    expect(course.units).toHaveLength(50);
+    expect(course.units).toHaveLength(51);
     expect(course.units.filter((unit) => unit.level === 1)).toHaveLength(14);
-    expect(course.units.filter((unit) => unit.level === 2)).toHaveLength(15);
+    expect(course.units.filter((unit) => unit.level === 2)).toHaveLength(16);
     expect(course.units.filter((unit) => unit.level === 3)).toHaveLength(21);
-    expect(course.labs.length).toBeGreaterThanOrEqual(39);
+    expect(course.labs.length).toBeGreaterThanOrEqual(40);
     const nursery = course.units.filter((unit) => unit.level === 1 && unit.classes.includes(-2));
     expect(nursery.length).toBeGreaterThan(0);
   });

@@ -543,7 +543,7 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                   {slots.childSettings}
                   {english?.granted && selChild && linkRow(`/family/parent/english/${selChild.childId}`, 'data-parent-english', 'chat', w['fam.english.parent.section'])}
                   {/* C557: the parent's choices for this child's Tech & AI Lab (class, topic areas), like the English course's. */}
-                  {tech && selChild && linkRow(`/family/parent/tech/${selChild.childId}`, 'data-parent-tech', 'flask', w['fam.tech.parent.section'])}
+                  {tech && selChild && linkRow(`/family/parent/tech/${selChild.childId}`, 'data-parent-tech', 'flask', fill(w['fam.tech.parent.section'], { name: selChild.firstName }))}
                   {habit && habit.length > 0 && row('habit', w['fam.habit.parent.title'], 'star', <HabitParent w={w} habit={habit} names={Object.fromEntries(children.map((c) => [c.childId, c.firstName]))} />)}
                   {slots.children && row('phones', w['fam.parent.app.phones'], 'link', slots.children)}
                 </div>

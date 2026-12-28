@@ -1,0 +1,169 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.thinking-logic.06",
+ "level": 1,
+ "classes": [3,4,5],
+ "unit": "thinking-logic",
+ "title": {"en":"Break a big job into small jobs","hinglish":"Bade kaam ke chhote tukde karo","hi":"बड़े काम के छोटे टुकड़े करो"},
+ "minutes": 8,
+ "xp": 30,
+ "prereq": ["L1.thinking-logic.03"],
+ "topics": ["prog.sequence"],
+ "outcomes": [
+  {"en":"Split a big job into small jobs.","hinglish":"Bade kaam ko chhote kaamon mein baant sakte ho.","hi":"बड़े काम को छोटे कामों में बाँट सकते हो।"},
+  {"en":"Say which small jobs come first, and which can happen together.","hinglish":"Bata sakte ho kaun sa kaam pehle hoga aur kaun se saath mein ho sakte hain.","hi":"बता सकते हो कौन सा काम पहले होगा और कौन से साथ में हो सकते हैं।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, your class will run a lemonade stall at the school mela, and everyone is asking, \"What do we do first?\"","hinglish":"{{name}}, tumhari class school mele mein nimbu paani ka stall lagayegi, aur sab poochh rahe hain, \"Pehle kya karein?\"","hi":"{{name}}, तुम्हारी क्लास स्कूल मेले में नींबू पानी का स्टॉल लगाएगी, और सब पूछ रहे हैं, \"पहले क्या करें?\""},
+  "question": {"en":"How do you begin a job that feels too big?","hinglish":"Jo kaam bahut bada lage, use shuru kaise karein?","hi":"जो काम बहुत बड़ा लगे, उसे शुरू कैसे करें?"}
+ },
+ "predict": {
+  "prompt": {"en":"The stall is a big job for five friends. What should they do first?","hinglish":"Stall paanch doston ke liye bada kaam hai. Pehle kya karein?","hi":"स्टॉल पाँच दोस्तों के लिए बड़ा काम है। पहले क्या करें?"},
+  "options": [
+   {"en":"All five start squeezing lemons","hinglish":"Paancho nimbu nichodna shuru kar dein","hi":"पाँचों नींबू निचोड़ना शुरू कर दें"},
+   {"en":"Wait for the mela day and then think","hinglish":"Mele ke din tak ruko, phir socho","hi":"मेले के दिन तक रुको, फिर सोचो"},
+   {"en":"Write the small jobs and give one to each friend","hinglish":"Chhote kaam likho aur har dost ko ek do","hi":"छोटे काम लिखो और हर दोस्त को एक दो"}
+  ],
+  "answer": 2,
+  "explain": {"en":"A small job is easy to start and easy to finish. When every small job is done, the big job is done too.","hinglish":"Chhota kaam shuru karna bhi aasaan, khatam karna bhi. Jab saare chhote kaam ho gaye, to bada kaam bhi ho gaya.","hi":"छोटा काम शुरू करना भी आसान, ख़त्म करना भी। जब सारे छोटे काम हो गए, तो बड़ा काम भी हो गया।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Tell someone at home how you would break up the job \"clean my room\".","hinglish":"Ghar mein kisi ko batao ki \"kamra saaf karna\" ke chhote tukde kaise karoge.","hi":"घर में किसी को बताओ कि \"कमरा साफ़ करना\" के छोटे टुकड़े कैसे करोगे।"},
+  "checklist": [
+   {"en":"I named at least three small jobs.","hinglish":"Maine kam se kam teen chhote kaam bataye.","hi":"मैंने कम से कम तीन छोटे काम बताए।"},
+   {"en":"I said which one comes first.","hinglish":"Maine bataya kaun sa pehle hoga.","hi":"मैंने बताया कौन सा पहले होगा।"},
+   {"en":"I found two jobs that can happen together.","hinglish":"Maine do kaam dhoondhe jo saath mein ho sakte hain.","hi":"मैंने दो काम ढूँढे जो साथ में हो सकते हैं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Decomposition","en":"Breaking a big problem into small parts","hinglish":"Badi problem ko chhote hisson mein todna","hi":"बड़ी समस्या को छोटे हिस्सों में तोड़ना"},
+  {"term":"Task","en":"One small job that can be finished","hinglish":"Ek chhota kaam jo poora ho sake","hi":"एक छोटा काम जो पूरा हो सके"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"One big job: the lemonade stall.","hinglish":"Ek bada kaam: nimbu paani ka stall.","hi":"एक बड़ा काम: नींबू पानी का स्टॉल।"},
+   "visual": "diagram",
+   "narration": {"en":"The big job is hard to see. So we cut it into three parts.","hinglish":"Bada kaam ek saath samajh nahi aata. Isliye use teen hisson mein kaato.","hi":"बड़ा काम एक साथ समझ नहीं आता। इसलिए उसे तीन हिस्सों में काटो।"},
+   "diagram": {
+    "parts": [
+     {"id":"big","icon":"🎪","label":{"en":"Mela stall","hinglish":"Mele ka stall","hi":"मेले का स्टॉल"}},
+     {"id":"pre","icon":"📋","label":{"en":"Before","hinglish":"Pehle","hi":"पहले"}},
+     {"id":"day","icon":"🥤","label":{"en":"On the day","hinglish":"Mele ke din","hi":"मेले के दिन"}},
+     {"id":"end","icon":"🧹","label":{"en":"After","hinglish":"Baad mein","hi":"बाद में"}}
+    ],
+    "rows": [["big"],["pre","day","end"]]
+   },
+   "beats": [
+    {"narration":{"en":"This is the whole job. Nobody can do it in one go.","hinglish":"Yeh poora kaam hai. Ise koi ek baar mein nahi kar sakta.","hi":"यह पूरा काम है। इसे कोई एक बार में नहीं कर सकता।"},"focus":"big"},
+    {"narration":{"en":"Before the mela: buy lemons, make the price board.","hinglish":"Mele se pehle: nimbu kharido, rate ka board banao.","hi":"मेले से पहले: नींबू ख़रीदो, रेट का बोर्ड बनाओ।"},"focus":"pre"},
+    {"narration":{"en":"On the day: pour, sell, bring more water.","hinglish":"Mele ke din: glass bharo, becho, paani lao.","hi":"मेले के दिन: गिलास भरो, बेचो, पानी लाओ।"},"focus":"day"},
+    {"narration":{"en":"After: count the money and clean the place.","hinglish":"Baad mein: paise gino aur jagah saaf karo.","hi":"बाद में: पैसे गिनो और जगह साफ़ करो।"},"focus":"end"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Some small jobs wait for others. Some can go together.","hinglish":"Kuch kaam doosre ka intezaar karte hain. Kuch saath mein ho sakte hain.","hi":"कुछ काम दूसरे का इंतज़ार करते हैं। कुछ साथ में हो सकते हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"Look at who has to wait for whom.","hinglish":"Dekho kis kaam ko kiska intezaar karna hai.","hi":"देखो किस काम को किसका इंतज़ार करना है।"},
+   "diagram": {
+    "parts": [
+     {"id":"buy","icon":"🍋","label":{"en":"Buy lemons","hinglish":"Nimbu kharido","hi":"नींबू ख़रीदो"}},
+     {"id":"squeeze","icon":"🥤","label":{"en":"Make the drink","hinglish":"Sharbat banao","hi":"शरबत बनाओ"}},
+     {"id":"board","icon":"🪧","label":{"en":"Paint the board","hinglish":"Board banao","hi":"बोर्ड बनाओ"}},
+     {"id":"sell","icon":"💰","label":{"en":"Sell","hinglish":"Becho","hi":"बेचो"}}
+    ],
+    "rows": [["buy","squeeze","sell"],["board"]],
+    "links": [{"from":"board","to":"sell","label":{"en":"needed before selling","hinglish":"bechne se pehle chahiye","hi":"बेचने से पहले चाहिए"}}]
+   },
+   "beats": [
+    {"narration":{"en":"No lemons, no drink. Buying comes first.","hinglish":"Nimbu nahi to sharbat nahi. Pehle kharidna hai.","hi":"नींबू नहीं तो शरबत नहीं। पहले ख़रीदना है।"},"focus":"buy"},
+    {"narration":{"en":"The board needs no lemons. One friend can paint it while others shop.","hinglish":"Board ko nimbu nahi chahiye. Ek dost board banaye, baaki bazaar jaayein.","hi":"बोर्ड को नींबू नहीं चाहिए। एक दोस्त बोर्ड बनाए, बाक़ी बाज़ार जाएँ।"},"focus":"board"},
+    {"narration":{"en":"Selling waits for both: the drink and the board.","hinglish":"Bechna dono ka intezaar karta hai: sharbat aur board.","hi":"बेचना दोनों का इंतज़ार करता है: शरबत और बोर्ड।"},"focus":"sell"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"split"},
+  "goal": {"en":"Put each small job of the mela stall in its place: before, on the day, or after.","hinglish":"Mele ke stall ka har chhota kaam uski jagah rakho: pehle, mele ke din, ya baad mein.","hi":"मेले के स्टॉल का हर छोटा काम उसकी जगह रखो: पहले, मेले के दिन, या बाद में।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Why small jobs work","hinglish":"Chhote kaam kyun achhe hain","hi":"छोटे काम क्यों अच्छे हैं"},
+   "body": {"en":"A big job makes you say \"I don't know where to start\". A small job tells you exactly what to do. Computer programmers work this way too. A game is too big to make at once, so they make the jump, then the score, then the sound.","hinglish":"Bada kaam dekhkar lagta hai, \"Shuru kahan se karoon?\" Chhota kaam saaf batata hai ki kya karna hai. Computer programmer bhi aise hi kaam karte hain. Poora game ek saath nahi banta, isliye pehle jump, phir score, phir sound banate hain.","hi":"बड़ा काम देखकर लगता है, \"शुरू कहाँ से करूँ?\" छोटा काम साफ़ बताता है कि क्या करना है। कंप्यूटर प्रोग्रामर भी ऐसे ही काम करते हैं। पूरा गेम एक साथ नहीं बनता, इसलिए पहले जंप, फिर स्कोर, फिर साउंड बनाते हैं।"},
+   "analogy": {"en":"You do not eat a whole roti in one bite. You tear it into pieces.","hinglish":"Poori roti ek baar mein nahi khaate. Tukde karke khaate ho.","hi":"पूरी रोटी एक बार में नहीं खाते। टुकड़े करके खाते हो।"}
+  },
+  {
+   "heading": {"en":"How small is small enough?","hinglish":"Kitna chhota kaafi hai?","hi":"कितना छोटा काफ़ी है?"},
+   "body": {"en":"Ask two questions. Can one person do it? Will I know when it is finished? \"Do the food\" fails both. \"Buy 20 lemons\" passes both.","hinglish":"Do sawaal poochho. Kya ek insaan ise kar sakta hai? Kya pata chalega ki kaam poora hua? \"Khaane ka kaam karo\" dono mein fail. \"20 nimbu kharido\" dono mein pass.","hi":"दो सवाल पूछो। क्या एक इंसान इसे कर सकता है? क्या पता चलेगा कि काम पूरा हुआ? \"खाने का काम करो\" दोनों में फ़ेल। \"20 नींबू ख़रीदो\" दोनों में पास।"},
+   "realExample": {"en":"At a wedding, one person looks after food, one after lights, one after guests. That is a big job in small parts.","hinglish":"Shaadi mein ek insaan khaana dekhta hai, ek light, ek mehmaan. Yahi hai bada kaam, chhote hisson mein.","hi":"शादी में एक इंसान खाना देखता है, एक लाइट, एक मेहमान। यही है बड़ा काम, छोटे हिस्सों में।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Choose one big job at home, like getting ready for a trip. Write its small jobs on slips of paper and put the slips in order.","hinglish":"Ghar ka ek bada kaam chuno, jaise safar ki taiyaari. Uske chhote kaam parchi par likho aur parchiyan order mein lagao.","hi":"घर का एक बड़ा काम चुनो, जैसे सफ़र की तैयारी। उसके छोटे काम पर्ची पर लिखो और पर्चियाँ क्रम में लगाओ।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"Which of these is a small job?","hinglish":"Inmein chhota kaam kaun sa hai?","hi":"इनमें छोटा काम कौन सा है?"},
+    "options": [{"en":"Hold the sports day","hinglish":"Sports day karvao","hi":"स्पोर्ट्स डे करवाओ"},{"en":"Draw the starting line","hinglish":"Start ki line kheencho","hi":"स्टार्ट की लाइन खींचो"},{"en":"Win everything","hinglish":"Sab kuch jeeto","hi":"सब कुछ जीतो"}],
+    "answer": 1,
+    "explain": {"en":"One person can do it, and you can see when it is finished.","hinglish":"Ek insaan kar sakta hai, aur dikhta hai ki kaam poora hua.","hi":"एक इंसान कर सकता है, और दिखता है कि काम पूरा हुआ।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {"en":"Put these in order for the stall.","hinglish":"Stall ke liye inhe order mein lagao.","hi":"स्टॉल के लिए इन्हें क्रम में लगाओ।"},
+    "options": [
+     {"en":"Make the drink","hinglish":"Sharbat banao","hi":"शरबत बनाओ"},
+     {"en":"Count the money","hinglish":"Paise gino","hi":"पैसे गिनो"},
+     {"en":"Sell the drink","hinglish":"Sharbat becho","hi":"शरबत बेचो"},
+     {"en":"Buy lemons","hinglish":"Nimbu kharido","hi":"नींबू ख़रीदो"}
+    ],
+    "answer": [3,0,2,1],
+    "explain": {"en":"Each job needs the one before it.","hinglish":"Har kaam ko usse pehle wala kaam chahiye.","hi":"हर काम को उससे पहले वाला काम चाहिए।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {"en":"While Mummy cooks, which jobs can others do at the same time? Choose all.","hinglish":"Mummy khaana bana rahi hain. Usi samay doosre kaun se kaam kar sakte hain? Sab chuno.","hi":"मम्मी खाना बना रही हैं। उसी समय दूसरे कौन से काम कर सकते हैं? सब चुनो।"},
+    "options": [
+     {"en":"Fill the water glasses","hinglish":"Paani ke glass bharna","hi":"पानी के गिलास भरना"},
+     {"en":"Eat the food that is not cooked yet","hinglish":"Jo khaana bana nahi, use khaana","hi":"जो खाना बना नहीं, उसे खाना"},
+     {"en":"Spread the mat","hinglish":"Chataai bichhana","hi":"चटाई बिछाना"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"Water and the mat do not need the cooked food. Eating does.","hinglish":"Paani aur chataai ko bana hua khaana nahi chahiye. Khaane ko chahiye.","hi":"पानी और चटाई को बना हुआ खाना नहीं चाहिए। खाने को चाहिए।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"\"Do the decoration\" is still too big. Which is the best way to break it?","hinglish":"\"Decoration karo\" abhi bhi bada hai. Ise todne ka sabse achha tareeka?","hi":"\"सजावट करो\" अभी भी बड़ा है। इसे तोड़ने का सबसे अच्छा तरीक़ा?"},
+    "options": [
+     {"en":"Blow 10 balloons, hang 2 paper chains, draw one rangoli","hinglish":"10 gubbare phulao, 2 kaagaz ki ladi lagao, ek rangoli banao","hi":"10 गुब्बारे फुलाओ, 2 काग़ज़ की लड़ी लगाओ, एक रंगोली बनाओ"},
+     {"en":"Do it very fast","hinglish":"Bahut jaldi karo","hi":"बहुत जल्दी करो"},
+     {"en":"Ask one friend to do everything","hinglish":"Ek dost se sab karvao","hi":"एक दोस्त से सब करवाओ"}
+    ],
+    "answer": 0,
+    "explain": {"en":"Now three friends can start at once, and each knows when to stop.","hinglish":"Ab teen dost ek saath shuru kar sakte hain, aur har ek ko pata hai kab rukna hai.","hi":"अब तीन दोस्त एक साथ शुरू कर सकते हैं, और हर एक को पता है कब रुकना है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"split"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Classes 3 to 8 (decomposition)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

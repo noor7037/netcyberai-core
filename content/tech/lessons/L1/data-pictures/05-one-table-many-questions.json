@@ -1,0 +1,158 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.data-pictures.05",
+ "level": 1,
+ "classes": [4,5],
+ "unit": "data-pictures",
+ "title": {"en":"One table, many answers","hinglish":"Ek table, kai jawab","hi":"एक तालिका, कई जवाब"},
+ "minutes": 8,
+ "xp": 30,
+ "prereq": ["L1.data-pictures.03"],
+ "topics": ["data.tables"],
+ "outcomes": [
+  {"en":"Find one box in a table by its row and its column.","hinglish":"Row aur column se table ka sahi box dhoondh sakte ho.","hi":"पंक्ति और कॉलम से तालिका का सही ख़ाना ढूँढ सकते हो।"},
+  {"en":"Use two clues together to choose.","hinglish":"Do clue saath mein lagakar chun sakte ho.","hi":"दो संकेत साथ में लगाकर चुन सकते हो।"},
+  {"en":"Work out something the table does not say directly.","hinglish":"Aisi baat nikaal sakte ho jo table mein seedhi nahi likhi.","hi":"ऐसी बात निकाल सकते हो जो तालिका में सीधी नहीं लिखी।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, you and two friends want to go to the city museum. The bus board is full of numbers.","hinglish":"{{name}}, tum do doston ke saath shehar ka museum dekhne jaana chahte ho. Bus ke board par number hi number hain.","hi":"{{name}}, तुम दो दोस्तों के साथ शहर का म्यूज़ियम देखने जाना चाहते हो। बस के बोर्ड पर नंबर ही नंबर हैं।"},
+  "question": {"en":"How do you find the one bus that is right for you?","hinglish":"Tumhare liye sahi bus kaise dhoondhoge?","hi":"तुम्हारे लिए सही बस कैसे ढूँढोगे?"}
+ },
+ "predict": {
+  "prompt": {"en":"You need 3 seats and must arrive before 9. How many columns must you read?","hinglish":"Tumhe 3 seat chahiye aur 9 se pehle pahunchna hai. Kitne column padhne honge?","hi":"तुम्हें 3 सीट चाहिए और 9 से पहले पहुँचना है। कितने कॉलम पढ़ने होंगे?"},
+  "options": [
+   {"en":"Two, the seats and the arrival time","hinglish":"Do, seat aur pahunchne ka time","hi":"दो, सीट और पहुँचने का समय"},
+   {"en":"One, the seats","hinglish":"Ek, seat wala","hi":"एक, सीट वाला"},
+   {"en":"None, just take the first bus","hinglish":"Ek bhi nahi, pehli bus le lo","hi":"एक भी नहीं, पहली बस ले लो"}
+  ],
+  "answer": 0,
+  "explain": {"en":"Each clue lives in its own column. A bus is right only if it passes both.","hinglish":"Har clue apne column mein hai. Bus tabhi sahi hai jab dono mein pass ho.","hi":"हर संकेत अपने कॉलम में है। बस तभी सही है जब दोनों में पास हो।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Show someone at home how to read a table, using a calendar page.","hinglish":"Calendar ka panna lekar ghar mein kisi ko table padhna sikhao.","hi":"कैलेंडर का पन्ना लेकर घर में किसी को तालिका पढ़ना सिखाओ।"},
+  "checklist": [
+   {"en":"A row goes across, a column goes down.","hinglish":"Row aadi jaati hai, column neeche.","hi":"पंक्ति आड़ी जाती है, कॉलम नीचे।"},
+   {"en":"The heading tells what a column means.","hinglish":"Heading batati hai column ka matlab.","hi":"शीर्षक बताता है कॉलम का मतलब।"},
+   {"en":"Where my row and my column meet is my answer.","hinglish":"Jahan meri row aur mera column mile, wahi jawab.","hi":"जहाँ मेरी पंक्ति और मेरा कॉलम मिले, वही जवाब।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Row","en":"A line of boxes going across","hinglish":"Aadi line mein boxes","hi":"आड़ी लाइन में ख़ाने"},
+  {"term":"Column","en":"A line of boxes going down","hinglish":"Khadi line mein boxes","hi":"खड़ी लाइन में ख़ाने"},
+  {"term":"Heading","en":"The name on top that says what the column holds","hinglish":"Upar likha naam jo batata hai column mein kya hai","hi":"ऊपर लिखा नाम जो बताता है कॉलम में क्या है"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Go across, go down, and stop where they meet.","hinglish":"Aade jao, neeche jao, jahan milein wahan ruko.","hi":"आड़े जाओ, नीचे जाओ, जहाँ मिलें वहाँ रुको।"},
+   "visual": "diagram",
+   "narration": {"en":"Every box has one row and one column.","hinglish":"Har box ki ek row aur ek column hota hai.","hi":"हर ख़ाने की एक पंक्ति और एक कॉलम होता है।"},
+   "diagram": {
+    "parts": [
+     {"id":"row","icon":"🟢","label":{"en":"Row: green bus","hinglish":"Row: hari bus","hi":"पंक्ति: हरी बस"}},
+     {"id":"col","icon":"🕗","label":{"en":"Column: leaves","hinglish":"Column: chalti hai","hi":"कॉलम: चलती है"}},
+     {"id":"box","icon":"🎯","label":{"en":"8:00","hinglish":"8:00","hi":"8:00"}}
+    ],
+    "rows": [["row","col"],["box"]],
+    "links": [{"from":"row","to":"box","label":{"en":"meet here","hinglish":"yahan milte hain","hi":"यहाँ मिलते हैं"}}]
+   },
+   "beats": [
+    {"narration":{"en":"First find the green bus. Put one finger on its row.","hinglish":"Pehle hari bus dhoondho. Ek ungli uski row par rakho.","hi":"पहले हरी बस ढूँढो। एक उँगली उसकी पंक्ति पर रखो।"},"focus":"row"},
+    {"narration":{"en":"Now find the heading \"Leaves\". Put another finger there.","hinglish":"Ab \"Chalti hai\" heading dhoondho. Doosri ungli wahan rakho.","hi":"अब \"चलती है\" शीर्षक ढूँढो। दूसरी उँगली वहाँ रखो।"},"focus":"col"},
+    {"narration":{"en":"Bring your fingers together. The box says 8:00.","hinglish":"Ungliyan milao. Box mein likha hai 8:00.","hi":"उँगलियाँ मिलाओ। ख़ाने में लिखा है 8:00।"},"focus":"box"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Two clues: cross out what fails.","hinglish":"Do clue: jo fail ho use kaat do.","hi":"दो संकेत: जो फ़ेल हो उसे काट दो।"},
+   "visual": "diagram",
+   "narration": {"en":"We need 3 seats, and we must reach before 9.","hinglish":"3 seat chahiye, aur 9 se pehle pahunchna hai.","hi":"3 सीट चाहिए, और 9 से पहले पहुँचना है।"},
+   "diagram": {
+    "parts": [
+     {"id":"r","icon":"🔴","label":{"en":"4 seats, 8:30","hinglish":"4 seat, 8:30","hi":"4 सीट, 8:30"}},
+     {"id":"b","icon":"🔵","label":{"en":"0 seats, 8:15","hinglish":"0 seat, 8:15","hi":"0 सीट, 8:15"}},
+     {"id":"g","icon":"🟢","label":{"en":"12 seats, 9:00","hinglish":"12 seat, 9:00","hi":"12 सीट, 9:00"}}
+    ],
+    "rows": [["r"],["b"],["g"]]
+   },
+   "beats": [
+    {"narration":{"en":"Blue is quick, but it has no seat. Cross it out.","hinglish":"Neeli jaldi pahunchti hai, par seat nahi. Kaat do.","hi":"नीली जल्दी पहुँचती है, पर सीट नहीं। काट दो।"},"focus":"b"},
+    {"narration":{"en":"Green has seats, but it reaches at 9, not before 9. Cross it out.","hinglish":"Hari mein seat hai, par 9 baje pahunchti hai, 9 se pehle nahi. Kaat do.","hi":"हरी में सीट है, पर 9 बजे पहुँचती है, 9 से पहले नहीं। काट दो।"},"focus":"g"},
+    {"narration":{"en":"Red passes both clues. That is your bus!","hinglish":"Laal dono mein pass. Yahi tumhari bus hai!","hi":"लाल दोनों में पास। यही तुम्हारी बस है!"},"focus":"r"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"table"},
+  "goal": {"en":"Answer four questions by tapping the right box in the bus table.","hinglish":"Bus ki table mein sahi box tap karke chaar sawaalon ke jawab do.","hi":"बस की तालिका में सही ख़ाना टैप करके चार सवालों के जवाब दो।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"The heading is half the answer","hinglish":"Heading aadha jawab hai","hi":"शीर्षक आधा जवाब है"},
+   "body": {"en":"The number 12 means nothing alone. Under \"Seats left\" it means 12 seats. Under \"Fare\" it would mean 12 rupees. So read the headings first, always.","hinglish":"Akela 12 kuch nahi batata. \"Khaali seat\" ke neeche ho to 12 seat. \"Kiraya\" ke neeche ho to 12 rupaye. Isliye hamesha pehle heading padho.","hi":"अकेला 12 कुछ नहीं बताता। \"ख़ाली सीट\" के नीचे हो तो 12 सीट। \"किराया\" के नीचे हो तो 12 रुपये। इसलिए हमेशा पहले शीर्षक पढ़ो।"},
+   "analogy": {"en":"A table is like a building. The row is the floor and the column is the door. You need both to reach the right room.","hinglish":"Table ek building jaisi hai. Row manzil hai, column darwaza. Sahi kamre tak pahunchne ko dono chahiye.","hi":"तालिका एक बिल्डिंग जैसी है। पंक्ति मंज़िल है, कॉलम दरवाज़ा। सही कमरे तक पहुँचने को दोनों चाहिए।"}
+  },
+  {
+   "heading": {"en":"Some answers are hidden","hinglish":"Kuch jawab chhupe hote hain","hi":"कुछ जवाब छिपे होते हैं"},
+   "body": {"en":"The table does not say how long a bus takes. But it gives the start and the end, so you can work it out. 8:30 to 10:30 is two hours. Good readers ask what else a table can tell.","hinglish":"Table yeh nahi batati ki bus kitna time leti hai. Par shuru aur ant deti hai, to tum nikaal sakte ho. 8:30 se 10:30 yaani do ghante. Achha padhne wala sochta hai ki table aur kya bata sakti hai.","hi":"तालिका यह नहीं बताती कि बस कितना समय लेती है। पर शुरू और अंत देती है, तो तुम निकाल सकते हो। 8:30 से 10:30 यानी दो घंटे। अच्छा पढ़ने वाला सोचता है कि तालिका और क्या बता सकती है।"},
+   "realExample": {"en":"A cricket scorecard is a table. It does not say who scored fastest, but runs and balls let you find out.","hinglish":"Cricket ka scorecard ek table hai. Usmein nahi likha ki sabse tez kisne khela, par runs aur balls se pata chal jaata hai.","hi":"क्रिकेट का स्कोरकार्ड एक तालिका है। उसमें नहीं लिखा कि सबसे तेज़ किसने खेला, पर रन और गेंदों से पता चल जाता है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Make a table of your family: name, age, favourite food, wake-up time. Then write three questions for someone else to answer from it.","hinglish":"Apne parivaar ki table banao: naam, umar, pasand ka khaana, uthne ka time. Phir teen sawaal likho jinka jawab koi aur table se de.","hi":"अपने परिवार की तालिका बनाओ: नाम, उम्र, पसंद का खाना, उठने का समय। फिर तीन सवाल लिखो जिनका जवाब कोई और तालिका से दे।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"You want to know what the numbers in a column mean. Where do you look?","hinglish":"Column ke numbers ka matlab jaanna hai. Kahan dekhoge?","hi":"कॉलम के नंबरों का मतलब जानना है। कहाँ देखोगे?"},
+    "options": [{"en":"At the heading on top","hinglish":"Upar ki heading par","hi":"ऊपर के शीर्षक पर"},{"en":"At the last row","hinglish":"Aakhri row par","hi":"आख़िरी पंक्ति पर"},{"en":"At the biggest number","hinglish":"Sabse bade number par","hi":"सबसे बड़े नंबर पर"}],
+    "answer": 0,
+    "explain": {"en":"The heading names what every box below it holds.","hinglish":"Heading batati hai ki neeche ke har box mein kya hai.","hi":"शीर्षक बताता है कि नीचे के हर ख़ाने में क्या है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Shop A: pen ₹10, open till 6. Shop B: pen ₹8, open till 5. It is 5:30 and you need a pen. Where?","hinglish":"Dukaan A: pen ₹10, 6 baje tak. Dukaan B: pen ₹8, 5 baje tak. Abhi 5:30 hai aur pen chahiye. Kahan jaoge?","hi":"दुकान A: पेन ₹10, 6 बजे तक। दुकान B: पेन ₹8, 5 बजे तक। अभी 5:30 है और पेन चाहिए। कहाँ जाओगे?"},
+    "options": [{"en":"Shop B, it is cheaper","hinglish":"Dukaan B, sasti hai","hi":"दुकान B, सस्ती है"},{"en":"Shop A, it is still open","hinglish":"Dukaan A, abhi khuli hai","hi":"दुकान A, अभी खुली है"},{"en":"Neither","hinglish":"Kahin nahi","hi":"कहीं नहीं"}],
+    "answer": 1,
+    "explain": {"en":"Two clues again: price and closing time. B fails the second.","hinglish":"Phir do clue: daam aur band hone ka time. B doosre mein fail.","hi":"फिर दो संकेत: दाम और बंद होने का समय। B दूसरे में फ़ेल।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "short",
+    "prompt": {"en":"A train leaves at 6:15 and reaches at 7:00. How many minutes does it take?","hinglish":"Train 6:15 par chalti hai aur 7:00 par pahunchti hai. Kitne minute lagte hain?","hi":"ट्रेन 6:15 पर चलती है और 7:00 पर पहुँचती है। कितने मिनट लगते हैं?"},
+    "answer": ["45","45 minutes","45 minute","45 मिनट"],
+    "explain": {"en":"From 6:15 to 7:00 is 45 minutes. The table gave you two times and you found the third fact.","hinglish":"6:15 se 7:00 tak 45 minute. Table ne do time diye, teesri baat tumne nikaali.","hi":"6:15 से 7:00 तक 45 मिनट। तालिका ने दो समय दिए, तीसरी बात तुमने निकाली।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {"en":"Which of these can you find from a class attendance table (names and dates)? Choose all.","hinglish":"Class ki attendance table (naam aur tareekh) se kya-kya pata chal sakta hai? Sab chuno.","hi":"क्लास की उपस्थिति तालिका (नाम और तारीख़) से क्या-क्या पता चल सकता है? सब चुनो।"},
+    "options": [
+     {"en":"Who came every day","hinglish":"Kaun roz aaya","hi":"कौन रोज़ आया"},
+     {"en":"On which day most children were absent","hinglish":"Kis din sabse zyada bachche nahi aaye","hi":"किस दिन सबसे ज़्यादा बच्चे नहीं आए"},
+     {"en":"Why a child was absent","hinglish":"Bachcha kyun nahi aaya","hi":"बच्चा क्यों नहीं आया"}
+    ],
+    "answer": [0,1],
+    "explain": {"en":"The table knows who and when. It does not know why.","hinglish":"Table ko \"kaun\" aur \"kab\" pata hai. \"Kyun\" pata nahi.","hi":"तालिका को \"कौन\" और \"कब\" पता है। \"क्यों\" पता नहीं।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"table"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Classes 3 to 8 (tables with several clues)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

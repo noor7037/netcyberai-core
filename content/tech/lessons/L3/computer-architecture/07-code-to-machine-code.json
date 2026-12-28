@@ -1,0 +1,180 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.computer-architecture.07",
+ "level": 3,
+ "classes": [11,12],
+ "unit": "computer-architecture",
+ "title": {"en":"From your code to machine code","hinglish":"Tumhare code se machine code tak","hi":"तुम्हारे कोड से मशीन कोड तक"},
+ "minutes": 13,
+ "xp": 60,
+ "prereq": ["L3.computer-architecture.05"],
+ "topics": ["hw.cpu","sw.how-made"],
+ "outcomes": [
+  {"en":"Explain the work of a compiler, an interpreter, an assembler and a linker.","hinglish":"Compiler, interpreter, assembler aur linker ka kaam samjha sakte ho.","hi":"कंपाइलर, इंटरप्रेटर, असेंबलर और लिंकर का काम समझा सकते हो।"},
+  {"en":"Say why a Windows program does not run on an Android phone.","hinglish":"Bata sakte ho ki Windows ka program Android phone par kyun nahi chalta.","hi":"बता सकते हो कि Windows का प्रोग्राम Android फ़ोन पर क्यों नहीं चलता।"},
+  {"en":"Tell a syntax error from an error while running.","hinglish":"Syntax error aur chalte samay ke error mein fark bata sakte ho.","hi":"सिंटैक्स एरर और चलते समय के एरर में फ़र्क़ बता सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, you write total = a + b and press Run. The CPU has never heard of \"total\", and it does not know English.","hinglish":"{{name}}, tum total = a + b likhkar Run dabate ho. CPU ne \"total\" ka naam kabhi suna nahi, aur use English aati nahi.","hi":"{{name}}, तुम total = a + b लिखकर Run दबाते हो। CPU ने \"total\" का नाम कभी सुना नहीं, और उसे अंग्रेज़ी आती नहीं।"},
+  "question": {"en":"Who translates between you and the CPU, and when?","hinglish":"Tumhare aur CPU ke beech translate kaun karta hai, aur kab?","hi":"तुम्हारे और CPU के बीच अनुवाद कौन करता है, और कब?"}
+ },
+ "predict": {
+  "prompt": {"en":"Line 50 of a C program has a missing semicolon. You compile it. What happens to lines 1 to 49?","hinglish":"C program ki line 50 mein semicolon chhoot gaya. Compile kiya. Line 1 se 49 ka kya hoga?","hi":"C प्रोग्राम की लाइन 50 में सेमीकोलन छूट गया। कंपाइल किया। लाइन 1 से 49 का क्या होगा?"},
+  "options": [
+   {"en":"They run, then it stops at line 50","hinglish":"Woh chalengi, phir line 50 par rukega","hi":"वे चलेंगी, फिर लाइन 50 पर रुकेगा"},
+   {"en":"Nothing runs: no program file is made","hinglish":"Kuch nahi chalega: program file bani hi nahi","hi":"कुछ नहीं चलेगा: प्रोग्राम फ़ाइल बनी ही नहीं"},
+   {"en":"The compiler adds the semicolon itself","hinglish":"Compiler khud semicolon laga dega","hi":"कंपाइलर ख़ुद सेमीकोलन लगा देगा"}
+  ],
+  "answer": 1,
+  "explain": {"en":"A compiler reads the whole file first. If the grammar is broken anywhere, it reports the error and makes nothing to run.","hinglish":"Compiler pehle poori file padhta hai. Kahin bhi grammar galat ho, to error batata hai aur chalane layak kuch nahi banata.","hi":"कंपाइलर पहले पूरी फ़ाइल पढ़ता है। कहीं भी ग्रामर ग़लत हो, तो एरर बताता है और चलाने लायक़ कुछ नहीं बनाता।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain to a friend why C feels faster than Python, using the word \"translate\".","hinglish":"Dost ko \"translate\" shabd use karke samjhao ki C, Python se tez kyun lagta hai.","hi":"दोस्त को \"translate\" शब्द इस्तेमाल करके समझाओ कि C, Python से तेज़ क्यों लगता है।"},
+  "checklist": [
+   {"en":"C is translated fully before it runs.","hinglish":"C chalne se pehle poora translate hota hai.","hi":"C चलने से पहले पूरा अनुवाद होता है।"},
+   {"en":"Python becomes bytecode, and another program runs that bytecode.","hinglish":"Python bytecode banta hai, aur ek aur program us bytecode ko chalata hai.","hi":"Python बाइटकोड बनता है, और एक और प्रोग्राम उस बाइटकोड को चलाता है।"},
+   {"en":"Machine code belongs to one kind of CPU.","hinglish":"Machine code ek hi tarah ke CPU ka hota hai.","hi":"मशीन कोड एक ही तरह के CPU का होता है।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Source code","en":"The program as you write it, in text","hinglish":"Program jaisa tum likhte ho, text mein","hi":"प्रोग्राम जैसा तुम लिखते हो, टेक्स्ट में"},
+  {"term":"Machine code","en":"Instructions as numbers that one kind of CPU can run","hinglish":"Number mein likhe instructions jo ek tarah ka CPU chala sake","hi":"नंबर में लिखे निर्देश जो एक तरह का CPU चला सके"},
+  {"term":"Compiler","en":"Translates the whole program before it runs","hinglish":"Chalne se pehle poora program translate karta hai","hi":"चलने से पहले पूरा प्रोग्राम अनुवाद करता है"},
+  {"term":"Interpreter","en":"Reads and carries out the program while it is running","hinglish":"Program ko chalte-chalte padhkar poora karta hai","hi":"प्रोग्राम को चलते-चलते पढ़कर पूरा करता है"},
+  {"term":"Linker","en":"Joins your code with ready-made code from libraries","hinglish":"Tumhare code ko library ke taiyaar code se jodta hai","hi":"तुम्हारे कोड को लाइब्रेरी के तैयार कोड से जोड़ता है"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"The road of a C program.","hinglish":"C program ka raasta.","hi":"C प्रोग्राम का रास्ता।"},
+   "visual": "diagram",
+   "narration": {"en":"Translate once, run many times.","hinglish":"Ek baar translate, baar-baar chalao.","hi":"एक बार अनुवाद, बार-बार चलाओ।"},
+   "diagram": {
+    "parts": [
+     {"id":"src","icon":"⌨️","label":{"en":"Source: add.c","hinglish":"Source: add.c","hi":"सोर्स: add.c"}},
+     {"id":"cmp","icon":"🔎","label":{"en":"Compiler","hinglish":"Compiler","hi":"कंपाइलर"}},
+     {"id":"asm","icon":"⚙️","label":{"en":"Assembler","hinglish":"Assembler","hi":"असेंबलर"}},
+     {"id":"lnk","icon":"🔗","label":{"en":"Linker","hinglish":"Linker","hi":"लिंकर"}},
+     {"id":"exe","icon":"📦","label":{"en":"Program file","hinglish":"Program file","hi":"प्रोग्राम फ़ाइल"}},
+     {"id":"cpu","icon":"🧠","label":{"en":"CPU","hinglish":"CPU","hi":"CPU"}}
+    ],
+    "rows": [["src","cmp"],["asm","lnk"],["exe","cpu"]]
+   },
+   "beats": [
+    {"narration":{"en":"It checks the grammar, then writes assembly: short words such as \"mov\" and \"add\".","hinglish":"Grammar check karta hai, phir assembly likhta hai: \"mov\", \"add\" jaise chhote shabd.","hi":"ग्रामर जाँचता है, फिर असेंबली लिखता है: \"mov\", \"add\" जैसे छोटे शब्द।"},"focus":"cmp"},
+    {"narration":{"en":"The assembler turns each of those words into numbers: an object file.","hinglish":"Assembler un shabdon ko number mein badalta hai: object file.","hi":"असेंबलर उन शब्दों को नंबर में बदलता है: ऑब्जेक्ट फ़ाइल।"},"focus":"asm"},
+    {"narration":{"en":"You called printf but never wrote it. The linker connects it from the library.","hinglish":"Tumne printf bulaya par likha nahi. Linker use library se jodta hai.","hi":"तुमने printf बुलाया पर लिखा नहीं। लिंकर उसे लाइब्रेरी से जोड़ता है।"},"focus":"lnk"},
+    {"narration":{"en":"Now you can give this file to someone who has no compiler.","hinglish":"Ab yeh file us insaan ko de sakte ho jiske paas compiler nahi.","hi":"अब यह फ़ाइल उस इंसान को दे सकते हो जिसके पास कंपाइलर नहीं।"},"focus":"exe"},
+    {"narration":{"en":"The CPU fetches, decodes and executes one instruction after another.","hinglish":"CPU ek-ek instruction ko fetch, decode aur execute karta hai.","hi":"CPU एक-एक निर्देश को fetch, decode और execute करता है।"},"focus":"cpu"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"The road of a Python program.","hinglish":"Python program ka raasta.","hi":"Python प्रोग्राम का रास्ता।"},
+   "visual": "diagram",
+   "narration": {"en":"Python does both: a quick compile, and then an interpreter.","hinglish":"Python dono karta hai: pehle jaldi se compile, phir interpreter.","hi":"Python दोनों करता है: पहले जल्दी से कंपाइल, फिर इंटरप्रेटर।"},
+   "diagram": {
+    "parts": [
+     {"id":"py","icon":"🐍","label":{"en":"add.py","hinglish":"add.py","hi":"add.py"}},
+     {"id":"byt","icon":"📜","label":{"en":"Bytecode","hinglish":"Bytecode","hi":"बाइटकोड"}},
+     {"id":"vm","icon":"🔁","label":{"en":"Python virtual machine","hinglish":"Python virtual machine","hi":"Python वर्चुअल मशीन"}},
+     {"id":"cpu","icon":"🧠","label":{"en":"CPU","hinglish":"CPU","hi":"CPU"}}
+    ],
+    "rows": [["py","byt"],["vm","cpu"]]
+   },
+   "beats": [
+    {"narration":{"en":"Python checks the grammar of the file and writes bytecode: small steps for an imaginary machine.","hinglish":"Python file ki grammar check karke bytecode likhta hai: ek kaalpanik machine ke chhote step.","hi":"Python फ़ाइल की ग्रामर जाँचकर बाइटकोड लिखता है: एक काल्पनिक मशीन के छोटे कदम।"},"focus":"byt"},
+    {"narration":{"en":"A loop reads each step and does it. This program is itself machine code.","hinglish":"Ek loop har step padhkar use karta hai. Yeh program khud machine code hai.","hi":"एक लूप हर कदम पढ़कर उसे करता है। यह प्रोग्राम ख़ुद मशीन कोड है।"},"focus":"vm"},
+    {"narration":{"en":"So for one of your lines, the CPU does the extra work of reading the steps too. That is the price.","hinglish":"Isliye tumhari ek line ke liye CPU ko step padhne ka extra kaam bhi karna padta hai. Yahi keemat hai.","hi":"इसलिए तुम्हारी एक लाइन के लिए CPU को कदम पढ़ने का अतिरिक्त काम भी करना पड़ता है। यही क़ीमत है।"},"focus":"cpu"},
+    {"narration":{"en":"And the gain: the same add.py runs on Windows, Linux and a Mac.","hinglish":"Aur fayda: wahi add.py Windows, Linux aur Mac par chalti hai.","hi":"और फ़ायदा: वही add.py Windows, Linux और Mac पर चलती है।"},"focus":"py"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"compile"},
+  "goal": {"en":"Put the six steps from C source code to the running CPU in order.","hinglish":"C source code se chalte CPU tak ke chhah step order mein lagao.","hi":"C सोर्स कोड से चलते CPU तक के छह कदम क्रम में लगाओ।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"See it yourself","hinglish":"Khud dekho","hi":"ख़ुद देखो"},
+   "body": {"en":"Save this as add.py: def add(a, b): return a + b. Then run python -m dis add.py. You will see steps such as \"load a\", \"load b\", \"add\", \"return\". The exact names change with the Python version. In C, gcc -S add.c stops after the compiler and leaves you the assembly in add.s.","hinglish":"Yeh add.py mein save karo: def add(a, b): return a + b. Phir python -m dis add.py chalao. \"Load a\", \"load b\", \"add\", \"return\" jaise step dikhenge. Sahi naam Python version ke saath badalte hain. C mein gcc -S add.c compiler ke baad ruk jaata hai aur add.s mein assembly de deta hai.","hi":"इसे add.py में सेव करो: def add(a, b): return a + b। फिर python -m dis add.py चलाओ। \"Load a\", \"load b\", \"add\", \"return\" जैसे कदम दिखेंगे। सही नाम Python वर्शन के साथ बदलते हैं। C में gcc -S add.c कंपाइलर के बाद रुक जाता है और add.s में असेंबली दे देता है।"},
+   "analogy": {"en":"A compiler is a translated book: slow to make, quick to read. An interpreter is a person translating a speech live.","hinglish":"Compiler translate ki hui kitaab hai: banane mein der, padhne mein tezi. Interpreter woh insaan hai jo bhaashan ko live translate kare.","hi":"कंपाइलर अनुवाद की हुई किताब है: बनाने में देर, पढ़ने में तेज़ी। इंटरप्रेटर वह इंसान है जो भाषण को लाइव अनुवाद करे।"},
+   "limit": {"en":"\"Compiled\" and \"interpreted\" describe a tool, not a language. Java compiles to bytecode and then turns busy parts into machine code while running; that is called just-in-time (JIT) compilation.","hinglish":"\"Compiled\" ya \"interpreted\" tool ki baat hai, language ki nahi. Java pehle bytecode banta hai, phir chalte samay zyada chalne wale hisse machine code ban jaate hain; ise just-in-time (JIT) compilation kehte hain.","hi":"\"Compiled\" या \"interpreted\" टूल की बात है, भाषा की नहीं। Java पहले बाइटकोड बनता है, फिर चलते समय ज़्यादा चलने वाले हिस्से मशीन कोड बन जाते हैं; इसे just-in-time (JIT) compilation कहते हैं।"}
+  },
+  {
+   "heading": {"en":"Why a .exe does not run on your phone","hinglish":".exe phone par kyun nahi chalti","hi":".exe फ़ोन पर क्यों नहीं चलती"},
+   "body": {"en":"Two things must match. First the CPU family: many PCs use x86-64 chips, most phones use ARM, and their instruction numbers are different. Then the operating system: the program asks Windows to open files and draw windows, and Android answers to other calls. So the maker compiles the same source again for each kind of machine.","hinglish":"Do cheezein milni chahiye. Pehli, CPU family: bahut se PC mein x86-64 chip hai, zyaadatar phone mein ARM, aur dono ke instruction number alag hain. Doosri, operating system: program Windows se file kholne aur window banane ko kehta hai, Android ke call alag hain. Isliye banane wala wahi source har machine ke liye phir compile karta hai.","hi":"दो चीज़ें मिलनी चाहिए। पहली, CPU परिवार: बहुत से PC में x86-64 चिप है, ज़्यादातर फ़ोन में ARM, और दोनों के निर्देश नंबर अलग हैं। दूसरी, ऑपरेटिंग सिस्टम: प्रोग्राम Windows से फ़ाइल खोलने और विंडो बनाने को कहता है, Android के कॉल अलग हैं। इसलिए बनाने वाला वही सोर्स हर मशीन के लिए फिर कंपाइल करता है।"},
+   "realExample": {"en":"Download pages often ask \"x64 or ARM64?\" They are asking which machine code you need.","hinglish":"Download page aksar poochhta hai \"x64 ya ARM64?\" Woh poochh raha hai ki tumhe kaun sa machine code chahiye.","hi":"डाउनलोड पेज अक्सर पूछता है \"x64 या ARM64?\" वह पूछ रहा है कि तुम्हें कौन सा मशीन कोड चाहिए।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"On any computer with Python, run python -m dis on a two-line program of yours. Write down each step in your own words. No computer? Do it on paper for total = a + b * c.","hinglish":"Python wale kisi computer par apne do line ke program par python -m dis chalao. Har step apne shabdon mein likho. Computer nahi hai? Kaagaz par total = a + b * c ke liye karo.","hi":"Python वाले किसी कंप्यूटर पर अपने दो लाइन के प्रोग्राम पर python -m dis चलाओ। हर कदम अपने शब्दों में लिखो। कंप्यूटर नहीं है? काग़ज़ पर total = a + b * c के लिए करो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {"en":"Match each tool to its work.","hinglish":"Har tool ko uske kaam se milao.","hi":"हर टूल को उसके काम से मिलाओ।"},
+    "options": {
+     "left": [{"en":"Compiler","hinglish":"Compiler","hi":"कंपाइलर"},{"en":"Assembler","hinglish":"Assembler","hi":"असेंबलर"},{"en":"Linker","hinglish":"Linker","hi":"लिंकर"}],
+     "right": [
+      {"en":"Joins library code such as printf","hinglish":"printf jaisa library code jodna","hi":"printf जैसा लाइब्रेरी कोड जोड़ना"},
+      {"en":"Translates the whole program before running","hinglish":"Chalne se pehle poora program translate","hi":"चलने से पहले पूरा प्रोग्राम अनुवाद"},
+      {"en":"Turns assembly words into numbers","hinglish":"Assembly ke shabd number mein","hi":"असेंबली के शब्द नंबर में"}
+     ]
+    },
+    "answer": [[0,1],[1,2],[2,0]],
+    "explain": {"en":"Translate, turn into numbers, join.","hinglish":"Translate, number, jodna.","hi":"अनुवाद, नंबर, जोड़ना।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"A Python file prints \"Hi\" on line 1 and divides by zero on line 2. What do you see?","hinglish":"Python file line 1 par \"Hi\" print karti hai aur line 2 par zero se divide. Kya dikhega?","hi":"Python फ़ाइल लाइन 1 पर \"Hi\" प्रिंट करती है और लाइन 2 पर ज़ीरो से भाग। क्या दिखेगा?"},
+    "options": [{"en":"Only the error","hinglish":"Sirf error","hi":"सिर्फ़ एरर"},{"en":"Hi, and then the error","hinglish":"Hi, phir error","hi":"Hi, फिर एरर"},{"en":"Nothing","hinglish":"Kuch nahi","hi":"कुछ नहीं"}],
+    "answer": 1,
+    "explain": {"en":"The grammar is fine, so it starts. The trouble comes only when line 2 runs: a runtime error.","hinglish":"Grammar theek hai, isliye chalna shuru hota hai. Dikkat line 2 chalne par aati hai: runtime error.","hi":"ग्रामर ठीक है, इसलिए चलना शुरू होता है। दिक़्क़त लाइन 2 चलने पर आती है: रनटाइम एरर।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {"en":"Now line 2 has a missing bracket instead. What do you see?","hinglish":"Ab line 2 mein bracket chhoot gaya hai. Kya dikhega?","hi":"अब लाइन 2 में ब्रैकेट छूट गया है। क्या दिखेगा?"},
+    "options": [
+     {"en":"Only a SyntaxError; \"Hi\" is not printed","hinglish":"Sirf SyntaxError; \"Hi\" print nahi hoga","hi":"सिर्फ़ SyntaxError; \"Hi\" प्रिंट नहीं होगा"},
+     {"en":"Hi, and then the error","hinglish":"Hi, phir error","hi":"Hi, फिर एरर"},
+     {"en":"Hi, twice","hinglish":"Hi, do baar","hi":"Hi, दो बार"}
+    ],
+    "answer": 0,
+    "explain": {"en":"Python makes bytecode for the whole file before the first line runs, so a grammar mistake stops everything.","hinglish":"Pehli line chalne se pehle Python poori file ka bytecode banata hai, isliye grammar ki galti sab rok deti hai.","hi":"पहली लाइन चलने से पहले Python पूरी फ़ाइल का बाइटकोड बनाता है, इसलिए ग्रामर की ग़लती सब रोक देती है।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {"en":"You want one app for Windows PCs and Android phones, written in C. What is true? Choose all.","hinglish":"C mein ek app Windows PC aur Android phone dono ke liye chahiye. Kya sach hai? Sab chuno.","hi":"C में एक ऐप Windows PC और Android फ़ोन दोनों के लिए चाहिए। क्या सच है? सब चुनो।"},
+    "options": [
+     {"en":"You compile it separately for each","hinglish":"Har ek ke liye alag compile karna hoga","hi":"हर एक के लिए अलग कंपाइल करना होगा"},
+     {"en":"One .exe file runs on both","hinglish":"Ek .exe dono par chalegi","hi":"एक .exe दोनों पर चलेगी"},
+     {"en":"Much of the source can stay the same","hinglish":"Source ka bada hissa wahi reh sakta hai","hi":"सोर्स का बड़ा हिस्सा वही रह सकता है"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"Source travels easily. Machine code does not.","hinglish":"Source aasaani se har jagah jaata hai. Machine code nahi.","hi":"सोर्स आसानी से हर जगह जाता है। मशीन कोड नहीं।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"compile"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"Python documentation: dis, disassembler for Python bytecode","url":"https://docs.python.org/3/library/dis.html","licence":"fact reference"},
+  {"title":"GCC manual: options controlling the kind of output","url":"https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

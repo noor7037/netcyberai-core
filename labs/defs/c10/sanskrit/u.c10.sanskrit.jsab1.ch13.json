@@ -7,624 +7,53 @@
  "topics": [
   {
    "n": "13.1",
-   "title": "Mixed practice on sandhi, samasa, pratyaya, avyaya and vachya",
-   "labs": [
-    "c10-sanskrit-jsab1-ch13-sort",
-    "c10-sanskrit-jsab1-ch13-tag"
-   ],
-   "why_no_lab": null
-  },
-  {
-   "n": "13.2",
-   "title": "A mixed reading passage with questions",
+   "title": "अभ्यास I.1: the first passage (the ant on the wall) and its three question types",
    "labs": [
     "c10-sanskrit-jsab1-ch13-ant"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab113 p94"
+  },
+  {
+   "n": "13.2",
+   "title": "अभ्यास II.1: the second passage (प्रसन्नता) and its questions",
+   "labs": [
+    "c10-sanskrit-jsab1-ch13-ant2"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab113 p97"
+  },
+  {
+   "n": "13.3",
+   "title": "सन्धि, समास and प्रत्यय: drills from अभ्यास I.4-6 and II.4-6 (a grouping of mine, not a printed heading)",
+   "labs": [
+    "c10-sanskrit-jsab1-ch13-sandhi",
+    "c10-sanskrit-jsab1-ch13-samasa",
+    "c10-sanskrit-jsab1-ch13-pratyaya"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab113 p95, p96, p99, p100"
+  },
+  {
+   "n": "13.4",
+   "title": "वाच्य, अनुवाद and अशुद्धि-संशोधन: drills from अभ्यास I.7-9 and II.7-9 (a grouping of mine, not a printed heading)",
+   "labs": [
+    "c10-sanskrit-jsab1-ch13-vachya",
+    "c10-sanskrit-jsab1-ch13-anuvada",
+    "c10-sanskrit-jsab1-ch13-shuddhi"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab113 p95, p96, p100"
   }
  ],
  "labs": [
   {
-   "id": "c10-sanskrit-jsab1-ch13-sort",
-   "topic": "13.1",
-   "template": "sort",
-   "title": {
-    "en": "Which topic is it?",
-    "hi": "यह कौन-सा विषय है?"
-   },
-   "minutes": 8,
-   "level": "core",
-   "config": {
-    "bins": [
-     {
-      "id": "sa",
-      "label": {
-       "en": "Sandhi",
-       "hi": "सन्धि"
-      }
-     },
-     {
-      "id": "sm",
-      "label": {
-       "en": "Samasa",
-       "hi": "समास"
-      }
-     },
-     {
-      "id": "pr",
-      "label": {
-       "en": "Pratyaya",
-       "hi": "प्रत्यय"
-      }
-     },
-     {
-      "id": "av",
-      "label": {
-       "en": "Avyaya",
-       "hi": "अव्यय"
-      }
-     },
-     {
-      "id": "vc",
-      "label": {
-       "en": "Vachya",
-       "hi": "वाच्य"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "s1",
-      "text": {
-       "en": "तत्र + अपि = तत्रापि",
-       "hi": "तत्र + अपि = तत्रापि"
-      },
-      "bin": "sa",
-      "why": {
-       "en": "Two sounds join: आ is formed.",
-       "hi": "दो ध्वनियाँ जुड़ीं: आ बना।"
-      }
-     },
-     {
-      "id": "s2",
-      "text": {
-       "en": "सत् + जनः = सज्जनः",
-       "hi": "सत् + जनः = सज्जनः"
-      },
-      "bin": "sa",
-      "why": {
-       "en": "The last consonant of the first word changed.",
-       "hi": "पहले शब्द का अंतिम व्यंजन बदला।"
-      }
-     },
-     {
-      "id": "s3",
-      "text": {
-       "en": "हरिः + चन्द्रः = हरिश्चन्द्रः",
-       "hi": "हरिः + चन्द्रः = हरिश्चन्द्रः"
-      },
-      "bin": "sa",
-      "why": {
-       "en": "A visarga changed to श्.",
-       "hi": "विसर्ग का श् हुआ।"
-      }
-     },
-     {
-      "id": "m1",
-      "text": {
-       "en": "राज्ञः पुत्रः = राजपुत्रः",
-       "hi": "राज्ञः पुत्रः = राजपुत्रः"
-      },
-      "bin": "sm",
-      "why": {
-       "en": "Words joined into one, endings dropped.",
-       "hi": "शब्द एक में जुड़े, विभक्तियाँ हटीं।"
-      }
-     },
-     {
-      "id": "m2",
-      "text": {
-       "en": "सीता च रामश्च = सीतारामौ",
-       "hi": "सीता च रामश्च = सीतारामौ"
-      },
-      "bin": "sm",
-      "why": {
-       "en": "Two names joined by 'and': dvandva.",
-       "hi": "'और' से जुड़े दो नाम: द्वन्द्व।"
-      }
-     },
-     {
-      "id": "m3",
-      "text": {
-       "en": "पीतम् अम्बरं यस्य सः = पीताम्बरः",
-       "hi": "पीतम् अम्बरं यस्य सः = पीताम्बरः"
-      },
-      "bin": "sm",
-      "why": {
-       "en": "'He whose': bahuvrihi.",
-       "hi": "'जिसका वह': बहुव्रीहि।"
-      }
-     },
-     {
-      "id": "p1",
-      "text": {
-       "en": "पठ् + क्त्वा = पठित्वा",
-       "hi": "पठ् + क्त्वा = पठित्वा"
-      },
-      "bin": "pr",
-      "why": {
-       "en": "A suffix added to a root: having read.",
-       "hi": "धातु में प्रत्यय जुड़ा: पढ़कर।"
-      }
-     },
-     {
-      "id": "p2",
-      "text": {
-       "en": "गम् + तुमुन् = गन्तुम्",
-       "hi": "गम् + तुमुन् = गन्तुम्"
-      },
-      "bin": "pr",
-      "why": {
-       "en": "A suffix added to a root: to go.",
-       "hi": "धातु में प्रत्यय जुड़ा: जाने के लिए।"
-      }
-     },
-     {
-      "id": "p3",
-      "text": {
-       "en": "कृ + क्तवतु = कृतवान्",
-       "hi": "कृ + क्तवतु = कृतवान्"
-      },
-      "bin": "pr",
-      "why": {
-       "en": "A suffix added to a root: he did.",
-       "hi": "धातु में प्रत्यय जुड़ा: उसने किया।"
-      }
-     },
-     {
-      "id": "a1",
-      "text": {
-       "en": "सदा",
-       "hi": "सदा"
-      },
-      "bin": "av",
-      "why": {
-       "en": "Always: never changes.",
-       "hi": "हमेशा: कभी नहीं बदलता।"
-      }
-     },
-     {
-      "id": "a2",
-      "text": {
-       "en": "अत्र",
-       "hi": "अत्र"
-      },
-      "bin": "av",
-      "why": {
-       "en": "Here: never changes.",
-       "hi": "यहाँ: कभी नहीं बदलता।"
-      }
-     },
-     {
-      "id": "a3",
-      "text": {
-       "en": "यदा – तदा",
-       "hi": "यदा – तदा"
-      },
-      "bin": "av",
-      "why": {
-       "en": "When – then: a pair that never changes.",
-       "hi": "जब – तब: जोड़ा जो कभी नहीं बदलता।"
-      }
-     },
-     {
-      "id": "v1",
-      "text": {
-       "en": "बालकेन पाठः पठ्यते",
-       "hi": "बालकेन पाठः पठ्यते"
-      },
-      "bin": "vc",
-      "why": {
-       "en": "Third-case doer and -यते verb: karma voice.",
-       "hi": "तृतीया का कर्ता और -यते क्रिया: कर्मवाच्य।"
-      }
-     },
-     {
-      "id": "v2",
-      "text": {
-       "en": "मया गृहं गम्यते",
-       "hi": "मया गृहं गम्यते"
-      },
-      "bin": "vc",
-      "why": {
-       "en": "By me, it is gone to: karma voice.",
-       "hi": "मेरे द्वारा जाया जाता है: कर्मवाच्य।"
-      }
-     },
-     {
-      "id": "v3",
-      "text": {
-       "en": "तेन हस्यते",
-       "hi": "तेन हस्यते"
-      },
-      "bin": "vc",
-      "why": {
-       "en": "By him it is laughed: bhava voice.",
-       "hi": "उसके द्वारा हँसा जाता है: भाववाच्य।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:s1",
-     "expect": "placed:s1",
-     "say": {
-      "en": "Tap तत्र + अपि = तत्रापि and choose its topic.",
-      "hi": "तत्र + अपि = तत्रापि छुओ और उसका विषय चुनो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Which clue tells you a word is made by adding a suffix to a verb root?",
-      "hi": "कौन-सा संकेत बताता है कि शब्द धातु में प्रत्यय जोड़कर बना है?"
-     },
-     "options": [
-      {
-       "id": "root",
-       "en": "A root (like पठ्) plus क्त्वा, तुमुन् or क्तवतु",
-       "hi": "धातु (जैसे पठ्) के साथ क्त्वा, तुमुन् या क्तवतु"
-      },
-      {
-       "id": "and",
-       "en": "The word 'and' (च)",
-       "hi": "'और' (च) शब्द"
-      },
-      {
-       "id": "visarga",
-       "en": "A visarga",
-       "hi": "विसर्ग"
-      }
-     ],
-     "answer": "root"
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Place all fifteen cards, then press Check.",
-      "hi": "सभी पंद्रह कार्ड रखो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "When a mixed exercise gives you a word or a phrase, ask three quick questions. Does it show two sounds joining (sandhi)? Does it shorten a phrase into one word (samasa)? Does it add a suffix to a verb root (pratyaya)? A word that never changes is an avyaya. A verb with the doer in the third case is in karma or bhava voice (vachya). Naming the topic first tells you which rules to use.",
-      "hi": "मिश्रित अभ्यास में कोई शब्द या वाक्यांश मिले तो तीन प्रश्न पूछो। क्या दो ध्वनियाँ जुड़ रही हैं (सन्धि)? क्या वाक्यांश छोटा होकर एक शब्द बना (समास)? क्या धातु में प्रत्यय जुड़ा (प्रत्यय)? जो शब्द कभी नहीं बदलता वह अव्यय है। जिस क्रिया का कर्ता तृतीया में हो वह कर्म या भाववाच्य (वाच्य) है। पहले विषय पहचानो, फिर पता चलता है कि कौन-से नियम लगेंगे।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which one is a samasa?",
-        "hi": "इनमें समास कौन-सा है?"
-       },
-       "options": [
-        {
-         "en": "सीता च रामश्च = सीतारामौ",
-         "hi": "सीता च रामश्च = सीतारामौ"
-        },
-        {
-         "en": "गम् + तुमुन् = गन्तुम्",
-         "hi": "गम् + तुमुन् = गन्तुम्"
-        },
-        {
-         "en": "सत् + जनः = सज्जनः",
-         "hi": "सत् + जनः = सज्जनः"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A phrase became one word: this is dvandva, a samasa.",
-        "hi": "एक वाक्यांश एक शब्द बना: यह द्वन्द्व है, यानी समास।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "This adds a suffix to a root: pratyaya.",
-         "hi": "इसमें धातु में प्रत्यय जुड़ा: प्रत्यय।"
-        },
-        {
-         "en": "This joins two sounds: sandhi.",
-         "hi": "इसमें दो ध्वनियाँ जुड़ीं: सन्धि।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which one is a vachya example?",
-        "hi": "इनमें वाच्य का उदाहरण कौन-सा है?"
-       },
-       "options": [
-        {
-         "en": "बालकेन पाठः पठ्यते",
-         "hi": "बालकेन पाठः पठ्यते"
-        },
-        {
-         "en": "सदा",
-         "hi": "सदा"
-        },
-        {
-         "en": "पठित्वा",
-         "hi": "पठित्वा"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The doer is in the third case with a -यते verb: karma voice.",
-        "hi": "कर्ता तृतीया में है और क्रिया -यते: कर्मवाच्य।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "सदा is an avyaya.",
-         "hi": "सदा अव्यय है।"
-        },
-        {
-         "en": "पठित्वा is made with the suffix क्त्वा.",
-         "hi": "पठित्वा क्त्वा प्रत्यय से बना है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Make one new example for each of the five topics and test a friend.",
-      "hi": "पाँचों विषयों के लिए एक-एक नया उदाहरण बनाओ और मित्र की परीक्षा लो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c10-sanskrit-jsab1-ch13-tag",
-   "topic": "13.1",
-   "template": "grammar",
-   "title": {
-    "en": "Name each word",
-    "hi": "हर शब्द का भेद बताओ"
-   },
-   "minutes": 7,
-   "level": "core",
-   "config": {
-    "mode": "tag",
-    "lang": "sa",
-    "tagset": [
-     "संज्ञा",
-     "सर्वनाम",
-     "क्रिया",
-     "अव्यय"
-    ],
-    "items": [
-     {
-      "id": "t1",
-      "sentence": "सः सदा सत्यं वदति",
-      "tags": [
-       "सर्वनाम",
-       "अव्यय",
-       "संज्ञा",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "सः (he) is a pronoun; सदा (always) is an avyaya; सत्यम् (truth) is a noun; वदति (speaks) is the verb.",
-       "hi": "सः (वह) सर्वनाम है; सदा (हमेशा) अव्यय है; सत्यम् (सच) संज्ञा है; वदति (बोलता है) क्रिया है।"
-      }
-     },
-     {
-      "id": "t2",
-      "sentence": "अहं तत्र न गच्छामि",
-      "tags": [
-       "सर्वनाम",
-       "अव्यय",
-       "अव्यय",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "अहम् (I) is a pronoun; तत्र (there) and न (not) are avyayas; गच्छामि (go) is the verb.",
-       "hi": "अहम् (मैं) सर्वनाम है; तत्र (वहाँ) और न (नहीं) अव्यय हैं; गच्छामि (जाता हूँ) क्रिया है।"
-      }
-     },
-     {
-      "id": "t3",
-      "sentence": "बालकः पुस्तकं पठति च",
-      "tags": [
-       "संज्ञा",
-       "संज्ञा",
-       "क्रिया",
-       "अव्यय"
-      ],
-      "rule": {
-       "en": "बालकः (boy) and पुस्तकम् (book) are nouns; पठति (reads) is the verb; च (and) is an avyaya.",
-       "hi": "बालकः (लड़का) और पुस्तकम् (किताब) संज्ञाएँ हैं; पठति (पढ़ता है) क्रिया है; च (और) अव्यय है।"
-      }
-     },
-     {
-      "id": "t4",
-      "sentence": "ते यदा आगच्छन्ति तदा वयं गच्छामः",
-      "tags": [
-       "सर्वनाम",
-       "अव्यय",
-       "क्रिया",
-       "अव्यय",
-       "सर्वनाम",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "ते (they) and वयम् (we) are pronouns; यदा and तदा (when, then) are avyayas; आगच्छन्ति and गच्छामः are verbs.",
-       "hi": "ते (वे) और वयम् (हम) सर्वनाम हैं; यदा और तदा (जब, तब) अव्यय हैं; आगच्छन्ति और गच्छामः क्रियाएँ हैं।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "word:0",
-     "expect": "tagged:t1",
-     "say": {
-      "en": "Pick the right tag and tap each word of the first sentence.",
-      "hi": "सही भेद चुनकर पहले वाक्य का हर शब्द छुओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "In 'सः सदा सत्यं वदति', which word never changes its form?",
-      "hi": "'सः सदा सत्यं वदति' में किस शब्द का रूप कभी नहीं बदलता?"
-     },
-     "options": [
-      {
-       "id": "sada",
-       "en": "सदा",
-       "hi": "सदा"
-      },
-      {
-       "id": "sah",
-       "en": "सः",
-       "hi": "सः"
-      },
-      {
-       "id": "vadati",
-       "en": "वदति",
-       "hi": "वदति"
-      }
-     ],
-     "answer": "sada"
-    },
-    {
-     "kind": "do",
-     "target": "word:0",
-     "expect": "tagged:t2",
-     "say": {
-      "en": "Tag the second sentence.",
-      "hi": "दूसरा वाक्य पहचानो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:0",
-     "expect": "done",
-     "say": {
-      "en": "Finish all four sentences.",
-      "hi": "चारों वाक्य पूरे करो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Four kinds of words explain most sentences. A noun names something (बालकः, पुस्तकम्). A pronoun stands in for a noun (सः, अहम्, ते, वयम्). A verb tells the action (वदति, गच्छामि). An avyaya never changes (सदा, तत्र, न, च, यदा, तदा). Tagging each word first shows you which words must agree with each other (the verb with the doer) and which can be left alone (the avyayas).",
-      "hi": "चार प्रकार के शब्द अधिकतर वाक्यों को समझा देते हैं। संज्ञा किसी का नाम बताती है (बालकः, पुस्तकम्)। सर्वनाम संज्ञा की जगह आता है (सः, अहम्, ते, वयम्)। क्रिया काम बताती है (वदति, गच्छामि)। अव्यय कभी नहीं बदलता (सदा, तत्र, न, च, यदा, तदा)। हर शब्द का भेद पहचानने से पता चलता है कि कौन-से शब्द आपस में मेल खाने चाहिए (क्रिया कर्ता से) और किन्हें अकेला छोड़ा जा सकता है (अव्यय)।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which word is an avyaya?",
-        "hi": "कौन-सा शब्द अव्यय है?"
-       },
-       "options": [
-        {
-         "en": "तत्र",
-         "hi": "तत्र"
-        },
-        {
-         "en": "बालकः",
-         "hi": "बालकः"
-        },
-        {
-         "en": "गच्छामि",
-         "hi": "गच्छामि"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "तत्र means there and never changes.",
-        "hi": "तत्र का अर्थ वहाँ है और वह कभी नहीं बदलता।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "बालकः is a noun; it changes with number and case.",
-         "hi": "बालकः संज्ञा है; वह वचन और विभक्ति से बदलता है।"
-        },
-        {
-         "en": "गच्छामि is a verb; it changes with the doer.",
-         "hi": "गच्छामि क्रिया है; वह कर्ता के अनुसार बदलती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which word is a pronoun in 'ते यदा आगच्छन्ति'?",
-        "hi": "'ते यदा आगच्छन्ति' में सर्वनाम कौन-सा है?"
-       },
-       "options": [
-        {
-         "en": "ते",
-         "hi": "ते"
-        },
-        {
-         "en": "यदा",
-         "hi": "यदा"
-        },
-        {
-         "en": "आगच्छन्ति",
-         "hi": "आगच्छन्ति"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "ते means they and stands in for a noun.",
-        "hi": "ते का अर्थ वे है और वह संज्ञा की जगह आता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "यदा is an avyaya.",
-         "hi": "यदा अव्यय है।"
-        },
-        {
-         "en": "आगच्छन्ति is a verb.",
-         "hi": "आगच्छन्ति क्रिया है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Tag the words of your favourite Sanskrit verse.",
-      "hi": "अपने प्रिय संस्कृत श्लोक के शब्दों का भेद बताओ।"
-     }
-    }
-   ]
-  },
-  {
    "id": "c10-sanskrit-jsab1-ch13-ant",
-   "topic": "13.2",
+   "topic": "13.1",
    "template": "reader",
    "title": {
-    "en": "The ant that did not give up",
-    "hi": "हार न मानने वाली चींटी"
+    "en": "The ant on the wall: passage one",
+    "hi": "दीवार पर चींटी: पहला गद्यांश"
    },
    "minutes": 6,
    "level": "core",
@@ -835,6 +264,1589 @@
      "say": {
       "en": "Retell the story in two lines of your own Sanskrit.",
       "hi": "इस कथा को अपने संस्कृत के दो वाक्यों में सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-ant2",
+   "topic": "13.2",
+   "template": "reader",
+   "title": {
+    "en": "प्रसन्नता: passage two",
+    "hi": "प्रसन्नता: दूसरा गद्यांश"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "read-along",
+    "lang": "sa",
+    "passage": {
+     "title": {
+      "en": "The ant that did not give up",
+      "hi": "हार न मानने वाली चींटी"
+     },
+     "lines": [
+      "सुवीरः पठनेन निराशः अभवत्।",
+      "सः एकां पिपीलिकां भित्तिम् आरोहन्तीं पश्यति।",
+      "सा पुनः पुनः पतति, परन्तु प्रयत्नं न त्यजति।",
+      "अन्ते सा भित्तिम् आरुह्य मिष्टान्नं प्राप्नोति।",
+      "सुवीरः शिक्षां गृह्णाति, पुनः पठति च।"
+     ]
+    },
+    "words": [
+     {
+      "w": "निराशः",
+      "meaning": {
+       "en": "disappointed",
+       "hi": "निराश"
+      }
+     },
+     {
+      "w": "प्रयत्नं",
+      "meaning": {
+       "en": "effort",
+       "hi": "प्रयास"
+      }
+     },
+     {
+      "w": "त्यजति",
+      "meaning": {
+       "en": "gives up",
+       "hi": "छोड़ता है"
+      }
+     }
+    ],
+    "question": {
+     "q": {
+      "en": "What does Suvir learn from the ant?",
+      "hi": "सुवीर चींटी से क्या सीखता है?"
+     },
+     "options": [
+      {
+       "en": "To keep trying and not give up",
+       "hi": "प्रयत्न करते रहना और हार न मानना"
+      },
+      {
+       "en": "To stop studying",
+       "hi": "पढ़ना छोड़ देना"
+      },
+      {
+       "en": "To run away from the wall",
+       "hi": "दीवार से भाग जाना"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "The ant falls again and again but never gives up, and Suvir studies again.",
+      "hi": "चींटी बार-बार गिरती है पर हार नहीं मानती, और सुवीर फिर पढ़ने लगता है।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "played",
+     "say": {
+      "en": "Press play and follow the lines.",
+      "hi": "चलाओ दबाओ और पंक्तियाँ साथ-साथ पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A boy is disappointed with his studies and sees an ant climbing a wall. What do you think happens?",
+      "hi": "एक लड़का पढ़ाई से निराश है और एक चींटी को दीवार चढ़ते देखता है। तुम्हें क्या लगता है, आगे क्या होता है?"
+     },
+     "options": [
+      {
+       "id": "learn",
+       "en": "He learns something from the ant",
+       "hi": "वह चींटी से कुछ सीखता है"
+      },
+      {
+       "id": "quit",
+       "en": "He quits school",
+       "hi": "वह विद्यालय छोड़ देता है"
+      },
+      {
+       "id": "angry",
+       "en": "He gets angry at the ant",
+       "hi": "वह चींटी पर क्रोधित होता है"
+      }
+     ],
+     "answer": "learn"
+    },
+    {
+     "kind": "do",
+     "target": "word:प्रयत्नं",
+     "expect": "found:प्रयत्नं",
+     "say": {
+      "en": "Find the word प्रयत्नं in the passage.",
+      "hi": "गद्यांश में प्रयत्नं शब्द ढूँढो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the passage.",
+      "hi": "गद्यांश के बारे में प्रश्न का उत्तर दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "This mixed-practice passage lets you spot many topics at once. आरुह्य is a ल्यप् form (having climbed), पतति is a present verb, परन्तु and पुनः पुनः are avyayas, and निराशः is a word that describes Suvir. When you meet an unseen passage, read it for its message first, then look for the grammar you have learned.",
+      "hi": "यह मिश्रित अभ्यास का गद्यांश एक साथ कई विषय पहचानने देता है। आरुह्य ल्यप् रूप है (चढ़कर), पतति वर्तमान काल की क्रिया है, परन्तु और पुनः पुनः अव्यय हैं, और निराशः सुवीर का वर्णन करने वाला शब्द है। अपठित गद्यांश मिले तो पहले उसका संदेश पढ़ो, फिर जो व्याकरण सीखा है उसे ढूँढो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word in the passage is an avyaya?",
+        "hi": "गद्यांश में अव्यय कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "परन्तु",
+         "hi": "परन्तु"
+        },
+        {
+         "en": "पिपीलिकां",
+         "hi": "पिपीलिकां"
+        },
+        {
+         "en": "सुवीरः",
+         "hi": "सुवीरः"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "परन्तु means but and never changes.",
+        "hi": "परन्तु का अर्थ किन्तु है और वह कभी नहीं बदलता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पिपीलिकाम् is a noun in the second case.",
+         "hi": "पिपीलिकाम् द्वितीया की संज्ञा है।"
+        },
+        {
+         "en": "सुवीरः is a noun, a name.",
+         "hi": "सुवीरः संज्ञा है, एक नाम।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does 'आरुह्य' mean?",
+        "hi": "'आरुह्य' का क्या अर्थ है?"
+       },
+       "options": [
+        {
+         "en": "Having climbed",
+         "hi": "चढ़कर"
+        },
+        {
+         "en": "To climb",
+         "hi": "चढ़ने के लिए"
+        },
+        {
+         "en": "Climbing now",
+         "hi": "चढ़ता हुआ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "ल्यप् is the form of क्त्वा used when a prefix (आ) comes before the root.",
+        "hi": "ल्यप् क्त्वा का वह रूप है जो उपसर्ग (आ) लगने पर आता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "'To climb' would be आरोढुम्.",
+         "hi": "'चढ़ने के लिए' आरोढुम् होता।"
+        },
+        {
+         "en": "'Climbing now' would be आरोहन्.",
+         "hi": "'अभी चढ़ता हुआ' आरोहन् होता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Retell the story in two lines of your own Sanskrit.",
+      "hi": "इस कथा को अपने संस्कृत के दो वाक्यों में सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-sandhi",
+   "topic": "13.3",
+   "template": "match",
+   "title": {
+    "en": "सन्धि and its split",
+    "hi": "सन्धि और उसका विच्छेद"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "स:+अन्ततः",
+       "hi": "स:+अन्ततः"
+      },
+      "right": {
+       "en": "सोऽन्ततः",
+       "hi": "सोऽन्ततः"
+      },
+      "why": {
+       "en": "सः + अन्ततः: the visarga becomes ओ before a vowel.",
+       "hi": "सः + अन्ततः: स्वर से पहले विसर्ग ओ बनता है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "एतद्+विचिन्त्य",
+       "hi": "एतद्+विचिन्त्य"
+      },
+      "right": {
+       "en": "एतद्विचिन्त्य",
+       "hi": "एतद्विचिन्त्य"
+      },
+      "why": {
+       "en": "एतद् + विचिन्त्य joins as printed in the passage.",
+       "hi": "एतद् + विचिन्त्य गद्यांश में ऐसे जुड़ता है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "यदि+एषः",
+       "hi": "यदि+एषः"
+      },
+      "right": {
+       "en": "यद्येष",
+       "hi": "यद्येष"
+      },
+      "why": {
+       "en": "यदि + एषः: इ before ए becomes य्.",
+       "hi": "यदि + एषः: ए से पहले इ य् बनता है।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "पुनः+पुनः",
+       "hi": "पुनः+पुनः"
+      },
+      "right": {
+       "en": "पुनः पुनः",
+       "hi": "पुनः पुनः"
+      },
+      "why": {
+       "en": "Two पुनः stand side by side, each keeping its visarga.",
+       "hi": "दो पुनः साथ रहते हैं, दोनों का विसर्ग बना रहता है।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "न+किमपि",
+       "hi": "न+किमपि"
+      },
+      "right": {
+       "en": "न किमपि",
+       "hi": "न किमपि"
+      },
+      "why": {
+       "en": "न and किमपि stay two words.",
+       "hi": "न और किमपि दो पद रहते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:p1",
+     "expect": "matched:p1",
+     "say": {
+      "en": "Match सः + अन्ततः with the joined word.",
+      "hi": "सः + अन्ततः को जुड़े हुए शब्द से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "यदि + एषः. What happens to the इ of यदि before ए?",
+      "hi": "यदि + एषः। ए से पहले यदि का इ क्या बनता है?"
+     },
+     "options": [
+      {
+       "id": "ya",
+       "en": "It becomes य्",
+       "hi": "य् बन जाता है"
+      },
+      {
+       "id": "e",
+       "en": "It becomes ए",
+       "hi": "ए बन जाता है"
+      },
+      {
+       "id": "gone",
+       "en": "It disappears",
+       "hi": "गायब हो जाता है"
+      }
+     ],
+     "answer": "ya"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "सः before अ becomes सो, and the lost अ is shown by ऽ (अवग्रह): सोऽन्ततः. इ before a different vowel becomes य् (यण् सन्धि), as in इति + आदि = इत्यादि. Where the sounds do not join, the words just stand side by side: पुनः पुनः, न किमपि.",
+      "hi": "अ से पहले सः सो बन जाता है, और हटे हुए अ को ऽ (अवग्रह) से दिखाते हैं: सोऽन्ततः। किसी दूसरे स्वर से पहले इ य् बन जाता है (यण् सन्धि), जैसे इति + आदि = इत्यादि। जहाँ ध्वनियाँ नहीं जुड़तीं, वहाँ शब्द पास-पास अलग ही रहते हैं: पुनः पुनः, न किमपि।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "सः + अपि = ?",
+        "hi": "सः + अपि = ?"
+       },
+       "options": [
+        {
+         "en": "सोऽपि",
+         "hi": "सोऽपि"
+        },
+        {
+         "en": "सःअपि",
+         "hi": "सःअपि"
+        },
+        {
+         "en": "सापि",
+         "hi": "सापि"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "सः before अ becomes सो, and ऽ marks the dropped अ.",
+        "hi": "अ से पहले सः सो बनता है, और ऽ हटे हुए अ को दिखाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The two words do join here; visarga before अ does not stay.",
+         "hi": "यहाँ दोनों शब्द जुड़ते हैं; अ से पहले विसर्ग नहीं रहता।"
+        },
+        {
+         "en": "सः does not become सा; सा is the feminine 'she'.",
+         "hi": "सः सा नहीं बनता; सा तो स्त्रीलिंग 'वह' है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "इति + आदि = ?",
+        "hi": "इति + आदि = ?"
+       },
+       "options": [
+        {
+         "en": "इत्यादि",
+         "hi": "इत्यादि"
+        },
+        {
+         "en": "इतीआदि",
+         "hi": "इतीआदि"
+        },
+        {
+         "en": "इतादि",
+         "hi": "इतादि"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "इ before आ becomes य्: इत् + य् + आदि = इत्यादि.",
+        "hi": "आ से पहले इ य् बनता है: इत् + य् + आदि = इत्यादि।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The vowels cannot just sit together; इ turns into य्.",
+         "hi": "स्वर ऐसे साथ नहीं रहते; इ य् में बदलता है।"
+        },
+        {
+         "en": "The इ does not vanish; it becomes य्.",
+         "hi": "इ गायब नहीं होता; वह य् बनता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Split words from your book: नमस्ते = नमः + ते, सोऽहम् = सः + अहम्, प्रत्येकम् = प्रति + एकम्.",
+      "hi": "अपनी पुस्तक के शब्द तोड़ो: नमस्ते = नमः + ते, सोऽहम् = सः + अहम्, प्रत्येकम् = प्रति + एकम्।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-samasa",
+   "topic": "13.3",
+   "template": "match",
+   "title": {
+    "en": "समास and its विग्रह",
+    "hi": "समास और उसका विग्रह"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "वीरभोग्या वसुन्धरा",
+       "hi": "वीरभोग्या वसुन्धरा"
+      },
+      "right": {
+       "en": "वीरैः भोग्या वसुन्धरा",
+       "hi": "वीरैः भोग्या वसुन्धरा"
+      },
+      "why": {
+       "en": "The compound opens into वीरैः भोग्या: the earth is to be enjoyed by the brave.",
+       "hi": "समास खुलकर वीरैः भोग्या बनता है: पृथ्वी वीरों द्वारा भोगने योग्य है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "परिश्रमशीलाः वीराः",
+       "hi": "परिश्रमशीलाः वीराः"
+      },
+      "right": {
+       "en": "परिश्रमः शीलं येषां ते",
+       "hi": "परिश्रमः शीलं येषां ते"
+      },
+      "why": {
+       "en": "परिश्रमशील is a बहुव्रीहि: those whose nature is hard work.",
+       "hi": "परिश्रमशील बहुव्रीहि है: जिनका स्वभाव परिश्रम है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "सततप्रयासेन",
+       "hi": "सततप्रयासेन"
+      },
+      "right": {
+       "en": "सततेन प्रयासेन",
+       "hi": "सततेन प्रयासेन"
+      },
+      "why": {
+       "en": "सततप्रयास is a कर्मधारय (सततः प्रयासः), opened here in तृतीया.",
+       "hi": "सततप्रयास कर्मधारय है (सततः प्रयासः), यहाँ तृतीया में खोला गया।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "हतोत्साहः",
+       "hi": "हतोत्साहः"
+      },
+      "right": {
+       "en": "हतः उत्साहः यस्य सः",
+       "hi": "हतः उत्साहः यस्य सः"
+      },
+      "why": {
+       "en": "हतोत्साह is a बहुव्रीहि: whose enthusiasm is struck down.",
+       "hi": "हतोत्साह बहुव्रीहि है: जिसका उत्साह मारा गया।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "तत्रस्थम्",
+       "hi": "तत्रस्थम्"
+      },
+      "right": {
+       "en": "तत्र स्थितम्",
+       "hi": "तत्र स्थितम्"
+      },
+      "why": {
+       "en": "तत्रस्थ opens as तत्र स्थितम्, 'standing there'.",
+       "hi": "तत्रस्थ तत्र स्थितम् बनता है, 'वहाँ खड़ा'।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:p4",
+     "expect": "matched:p4",
+     "say": {
+      "en": "Match हतोत्साहः with its विग्रह.",
+      "hi": "हतोत्साहः को उसके विग्रह से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "वीरभोग्या वसुन्धरा. In the विग्रह, which case links वीर to भोग्या?",
+      "hi": "वीरभोग्या वसुन्धरा। विग्रह में वीर किस विभक्ति से भोग्या से जुड़ता है?"
+     },
+     "options": [
+      {
+       "id": "tritiya",
+       "en": "तृतीया (वीरैः)",
+       "hi": "तृतीया (वीरैः)"
+      },
+      {
+       "id": "shashthi",
+       "en": "षष्ठी (वीराणाम्)",
+       "hi": "षष्ठी (वीराणाम्)"
+      },
+      {
+       "id": "prathama",
+       "en": "प्रथमा (वीराः)",
+       "hi": "प्रथमा (वीराः)"
+      }
+     ],
+     "answer": "tritiya"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A समास packs two or more words into one; its विग्रह opens it again. वीरभोग्या opens as वीरैः भोग्या: a तत्पुरुष with the first word in तृतीया, 'to be enjoyed by the brave'. हतोत्साहः opens as हतः उत्साहः यस्य सः: a बहुव्रीहि, because it names someone else, the person whose enthusiasm is broken. When you open a compound, ask which case joins the parts, or whether it points to a third person.",
+      "hi": "समास दो या अधिक शब्दों को एक बनाता है; विग्रह उसे फिर से खोलता है। वीरभोग्या का विग्रह वीरैः भोग्या है: पहला शब्द तृतीया में होने से तत्पुरुष, 'वीरों द्वारा भोगी जाने वाली'। हतोत्साहः का विग्रह हतः उत्साहः यस्य सः है: यह बहुव्रीहि है, क्योंकि यह किसी और को बताता है, जिसका उत्साह टूट गया। समास खोलते समय पूछो कि कौन-सी विभक्ति भागों को जोड़ती है, या क्या यह किसी तीसरे की ओर इशारा करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "हतः उत्साहः यस्य सः. Which समास is it?",
+        "hi": "हतः उत्साहः यस्य सः। यह कौन-सा समास है?"
+       },
+       "options": [
+        {
+         "en": "बहुव्रीहि",
+         "hi": "बहुव्रीहि"
+        },
+        {
+         "en": "द्वन्द्व",
+         "hi": "द्वन्द्व"
+        },
+        {
+         "en": "द्विगु",
+         "hi": "द्विगु"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The words point to a third person (यस्य सः), so it is बहुव्रीहि.",
+        "hi": "शब्द किसी तीसरे व्यक्ति (यस्य सः) को बताते हैं, इसलिए बहुव्रीहि।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "द्वन्द्व joins words with च, like रामश्च लक्ष्मणश्च.",
+         "hi": "द्वन्द्व में शब्द च से जुड़ते हैं, जैसे रामश्च लक्ष्मणश्च।"
+        },
+        {
+         "en": "द्विगु begins with a number, like त्रिलोकी.",
+         "hi": "द्विगु संख्या से शुरू होता है, जैसे त्रिलोकी।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "राजपुत्रः opens as…",
+        "hi": "राजपुत्रः का विग्रह है…"
+       },
+       "options": [
+        {
+         "en": "राज्ञः पुत्रः",
+         "hi": "राज्ञः पुत्रः"
+        },
+        {
+         "en": "राजा पुत्रः",
+         "hi": "राजा पुत्रः"
+        },
+        {
+         "en": "राजानं पुत्रः",
+         "hi": "राजानं पुत्रः"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "'The king's son': the first word is in षष्ठी, राज्ञः.",
+        "hi": "'राजा का पुत्र': पहला शब्द षष्ठी में है, राज्ञः।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "राजा is प्रथमा; this would say 'the king, a son', not 'the king's son'.",
+         "hi": "राजा प्रथमा है; इससे 'राजा, पुत्र' होगा, 'राजा का पुत्र' नहीं।"
+        },
+        {
+         "en": "राजानम् is द्वितीया; nothing here acts on the king.",
+         "hi": "राजानम् द्वितीया है; यहाँ राजा पर कोई क्रिया नहीं हो रही।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open these: पीताम्बरः (पीतम् अम्बरं यस्य सः), रामलक्ष्मणौ (रामः च लक्ष्मणः च), त्रिलोकी (त्रयाणां लोकानां समाहारः).",
+      "hi": "इन्हें खोलो: पीताम्बरः (पीतम् अम्बरं यस्य सः), रामलक्ष्मणौ (रामः च लक्ष्मणः च), त्रिलोकी (त्रयाणां लोकानां समाहारः)।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-pratyaya",
+   "topic": "13.3",
+   "template": "match",
+   "title": {
+    "en": "प्रत्यय in the passage",
+    "hi": "गद्यांश के प्रत्यय"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "आरोहन्तम्",
+       "hi": "आरोहन्तम्"
+      },
+      "right": {
+       "en": "आ + रुह् + शतृ",
+       "hi": "आ + रुह् + शतृ"
+      },
+      "why": {
+       "en": "आरोहन्तम् carries शतृ on आ + रुह्, the present participle.",
+       "hi": "आरोहन्तम् में आ + रुह् पर शतृ है, वर्तमानकालिक कृदन्त।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "कुर्वन्",
+       "hi": "कुर्वन्"
+      },
+      "right": {
+       "en": "कृ + शतृ",
+       "hi": "कृ + शतृ"
+      },
+      "why": {
+       "en": "कुर्वन् is शतृ of कृ.",
+       "hi": "कुर्वन् कृ का शतृ है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "भवितुम्",
+       "hi": "भवितुम्"
+      },
+      "right": {
+       "en": "भू + तुमुन्",
+       "hi": "भू + तुमुन्"
+      },
+      "why": {
+       "en": "भवितुम् carries तुमुन्, 'to be'.",
+       "hi": "भवितुम् में तुमुन् है, 'होना'।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "दृष्ट्वा",
+       "hi": "दृष्ट्वा"
+      },
+      "right": {
+       "en": "दृश् + क्त्वा",
+       "hi": "दृश् + क्त्वा"
+      },
+      "why": {
+       "en": "दृष्ट्वा carries क्त्वा, the act already done.",
+       "hi": "दृष्ट्वा में क्त्वा है, जो काम हो चुका।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "गन्तव्यम्",
+       "hi": "गन्तव्यम्"
+      },
+      "right": {
+       "en": "गम् + तव्यत्",
+       "hi": "गम् + तव्यत्"
+      },
+      "why": {
+       "en": "गन्तव्यम् carries तव्यत्: 'that which should be gone to'.",
+       "hi": "गन्तव्यम् में तव्यत् है: 'जहाँ जाना चाहिए'।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:p4",
+     "expect": "matched:p4",
+     "say": {
+      "en": "Match दृष्ट्वा with its root and प्रत्यय.",
+      "hi": "दृष्ट्वा को उसकी धातु और प्रत्यय से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "भवितुम् means 'to be'. Which प्रत्यय gives the sense 'in order to'?",
+      "hi": "भवितुम् का अर्थ है 'होने के लिए'। 'के लिए' का भाव कौन-सा प्रत्यय देता है?"
+     },
+     "options": [
+      {
+       "id": "tumun",
+       "en": "तुमुन्",
+       "hi": "तुमुन्"
+      },
+      {
+       "id": "ktva",
+       "en": "क्त्वा",
+       "hi": "क्त्वा"
+      },
+      {
+       "id": "shatr",
+       "en": "शतृ",
+       "hi": "शतृ"
+      }
+     ],
+     "answer": "tumun"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Find the root, then the ending. -त्वा after a root is क्त्वा: दृश् + क्त्वा = दृष्ट्वा, 'having seen'. -तुम् is तुमुन्: भू + तुमुन् = भवितुम्, 'to be'. A word in -अत् or -अन् that tells what someone is doing now is शतृ: कृ + शतृ = कुर्वत्, कुर्वन्.",
+      "hi": "पहले धातु पहचानो, फिर अंत। धातु के बाद -त्वा क्त्वा है: दृश् + क्त्वा = दृष्ट्वा, 'देखकर'। -तुम् तुमुन् है: भू + तुमुन् = भवितुम्, 'होने के लिए'। -अत् या -अन् वाला शब्द, जो बताए कि कोई अभी कर रहा है, शतृ है: कृ + शतृ = कुर्वत्, कुर्वन्।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "गन्तुम् = ?",
+        "hi": "गन्तुम् = ?"
+       },
+       "options": [
+        {
+         "en": "गम् + तुमुन्",
+         "hi": "गम् + तुमुन्"
+        },
+        {
+         "en": "गम् + क्त्वा",
+         "hi": "गम् + क्त्वा"
+        },
+        {
+         "en": "गम् + शतृ",
+         "hi": "गम् + शतृ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "-तुम् marks तुमुन्: गन्तुम्, 'to go'.",
+        "hi": "-तुम् तुमुन् का चिह्न है: गन्तुम्, 'जाने के लिए'।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "गम् + क्त्वा gives गत्वा, 'having gone'.",
+         "hi": "गम् + क्त्वा से गत्वा बनता है, 'जाकर'।"
+        },
+        {
+         "en": "गम् + शतृ gives गच्छत्, 'going'.",
+         "hi": "गम् + शतृ से गच्छत् बनता है, 'जाता हुआ'।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "पठित्वा = ?",
+        "hi": "पठित्वा = ?"
+       },
+       "options": [
+        {
+         "en": "पठ् + क्त्वा",
+         "hi": "पठ् + क्त्वा"
+        },
+        {
+         "en": "पठ् + तुमुन्",
+         "hi": "पठ् + तुमुन्"
+        },
+        {
+         "en": "पठ् + शतृ",
+         "hi": "पठ् + शतृ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "-त्वा marks क्त्वा: पठित्वा, 'having read'.",
+        "hi": "-त्वा क्त्वा का चिह्न है: पठित्वा, 'पढ़कर'।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पठ् + तुमुन् gives पठितुम्, 'to read'.",
+         "hi": "पठ् + तुमुन् से पठितुम् बनता है, 'पढ़ने के लिए'।"
+        },
+        {
+         "en": "पठ् + शतृ gives पठत्, 'reading'.",
+         "hi": "पठ् + शतृ से पठत् बनता है, 'पढ़ता हुआ'।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Hunt the passage for more: find one word each ending in -त्वा, -तुम् and -अन्, and split it into root and प्रत्यय.",
+      "hi": "गद्यांश में और ढूँढो: -त्वा, -तुम् और -अन् से खत्म होने वाला एक-एक शब्द खोजो और उसे धातु व प्रत्यय में तोड़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-vachya",
+   "topic": "13.4",
+   "template": "match",
+   "title": {
+    "en": "वाच्य across the two अभ्यास",
+    "hi": "दोनों अभ्यासों का वाच्य"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "शिक्षकेण तस्य प्रशंसा क्रियते।",
+       "hi": "शिक्षकेण तस्य प्रशंसा क्रियते।"
+      },
+      "right": {
+       "en": "तस्य प्रशंसा क्रियते",
+       "hi": "तस्य प्रशंसा क्रियते"
+      },
+      "why": {
+       "en": "The passive is built on प्रशंसा, so the verb is क्रियते.",
+       "hi": "कर्मवाच्य प्रशंसा पर बना है, इसलिए क्रिया क्रियते।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "परिश्रमशीलैः वीरैः एव वसूनि प्राप्यन्ते।",
+       "hi": "परिश्रमशीलैः वीरैः एव वसूनि प्राप्यन्ते।"
+      },
+      "right": {
+       "en": "वसूनि प्राप्यन्ते",
+       "hi": "वसूनि प्राप्यन्ते"
+      },
+      "why": {
+       "en": "वसूनि is neuter plural, so प्राप्यन्ते is plural.",
+       "hi": "वसूनि नपुंसक बहुवचन है, इसलिए प्राप्यन्ते बहुवचन।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "सः पाठं पठति।",
+       "hi": "सः पाठं पठति।"
+      },
+      "right": {
+       "en": "तेन पाठः पठ्यते",
+       "hi": "तेन पाठः पठ्यते"
+      },
+      "why": {
+       "en": "The active becomes passive: doer to तृतीया, object to प्रथमा.",
+       "hi": "कर्तरि से कर्मवाच्य: कर्ता तृतीया में, कर्म प्रथमा में।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "मया पाठः स्मर्यते।",
+       "hi": "मया पाठः स्मर्यते।"
+      },
+      "right": {
+       "en": "पाठः स्मर्यते",
+       "hi": "पाठः स्मर्यते"
+      },
+      "why": {
+       "en": "The doer मया is in तृतीया and the verb follows पाठः.",
+       "hi": "कर्ता मया तृतीया में है और क्रिया पाठः के अनुसार।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "बालिका गीतं गायति।",
+       "hi": "बालिका गीतं गायति।"
+      },
+      "right": {
+       "en": "बालिकया गीतं गीयते",
+       "hi": "बालिकया गीतं गीयते"
+      },
+      "why": {
+       "en": "कर्तरि becomes कर्मवाच्य: doer in तृतीया, object गीतम् in प्रथमा, verb गीयते.",
+       "hi": "कर्तरि से कर्मवाच्य: कर्ता तृतीया में, कर्म गीतम् प्रथमा में, क्रिया गीयते।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:p3",
+     "expect": "matched:p3",
+     "say": {
+      "en": "Match सः पाठं पठति with its passive form.",
+      "hi": "सः पाठं पठति को उसके कर्मवाच्य रूप से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "सः पाठं पठति turned into कर्मवाच्य: which case does the doer सः go to?",
+      "hi": "सः पाठं पठति को कर्मवाच्य में बदलें तो कर्ता सः किस विभक्ति में जाएगा?"
+     },
+     "options": [
+      {
+       "id": "tritiya",
+       "en": "तृतीया (तेन)",
+       "hi": "तृतीया (तेन)"
+      },
+      {
+       "id": "dvitiya",
+       "en": "द्वितीया (तम्)",
+       "hi": "द्वितीया (तम्)"
+      },
+      {
+       "id": "shashthi",
+       "en": "षष्ठी (तस्य)",
+       "hi": "षष्ठी (तस्य)"
+      }
+     ],
+     "answer": "tritiya"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "To find the voice, look at the doer and the verb. In सः पाठं पठति the doer is in प्रथमा: कर्तृवाच्य. In तेन पाठः पठ्यते the doer is in तृतीया, the object पाठः is in प्रथमा, and the verb takes -यते: कर्मवाच्य. The verb follows the object's number: वसूनि प्राप्यन्ते, पाठः स्मर्यते.",
+      "hi": "वाच्य पहचानने के लिए कर्ता और क्रिया देखो। सः पाठं पठति में कर्ता प्रथमा में है: कर्तृवाच्य। तेन पाठः पठ्यते में कर्ता तृतीया में, कर्म पाठः प्रथमा में है, और क्रिया में -यते है: कर्मवाच्य। क्रिया कर्म के वचन के अनुसार चलती है: वसूनि प्राप्यन्ते, पाठः स्मर्यते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "रामः ग्रन्थं पठति. Its कर्मवाच्य is…",
+        "hi": "रामः ग्रन्थं पठति। इसका कर्मवाच्य है…"
+       },
+       "options": [
+        {
+         "en": "रामेण ग्रन्थः पठ्यते",
+         "hi": "रामेण ग्रन्थः पठ्यते"
+        },
+        {
+         "en": "रामः ग्रन्थः पठ्यते",
+         "hi": "रामः ग्रन्थः पठ्यते"
+        },
+        {
+         "en": "रामेण ग्रन्थं पठति",
+         "hi": "रामेण ग्रन्थं पठति"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Doer to तृतीया (रामेण), object to प्रथमा (ग्रन्थः), verb to पठ्यते.",
+        "hi": "कर्ता तृतीया में (रामेण), कर्म प्रथमा में (ग्रन्थः), क्रिया पठ्यते।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The doer stayed in प्रथमा; in कर्मवाच्य it must go to तृतीया.",
+         "hi": "कर्ता प्रथमा में ही रह गया; कर्मवाच्य में वह तृतीया में जाता है।"
+        },
+        {
+         "en": "Only the doer changed; the object and the verb must change too.",
+         "hi": "केवल कर्ता बदला; कर्म और क्रिया भी बदलने चाहिए।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "मया पाठः स्मर्यते. Which voice is it?",
+        "hi": "मया पाठः स्मर्यते। यह कौन-सा वाच्य है?"
+       },
+       "options": [
+        {
+         "en": "कर्मवाच्य",
+         "hi": "कर्मवाच्य"
+        },
+        {
+         "en": "कर्तृवाच्य",
+         "hi": "कर्तृवाच्य"
+        },
+        {
+         "en": "भाववाच्य",
+         "hi": "भाववाच्य"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The doer मया is in तृतीया and the verb follows the object पाठः.",
+        "hi": "कर्ता मया तृतीया में है और क्रिया कर्म पाठः के अनुसार है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "In कर्तृवाच्य the doer would be अहम्, in प्रथमा.",
+         "hi": "कर्तृवाच्य में कर्ता अहम् होता, प्रथमा में।"
+        },
+        {
+         "en": "भाववाच्य has no object, but here पाठः is the object.",
+         "hi": "भाववाच्य में कर्म नहीं होता, पर यहाँ पाठः कर्म है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Turn three sentences of your own into कर्मवाच्य: अहं फलं खादामि → मया फलं खाद्यते।",
+      "hi": "अपने तीन वाक्य कर्मवाच्य में बदलो: अहं फलं खादामि → मया फलं खाद्यते।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-anuvada",
+   "topic": "13.4",
+   "template": "match",
+   "title": {
+    "en": "Translation pairs",
+    "hi": "अनुवाद के जोड़े"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "हमें पुनः पुनः पाठों का अभ्यास करना चाहिए।",
+       "hi": "हमें पुनः पुनः पाठों का अभ्यास करना चाहिए।"
+      },
+      "right": {
+       "en": "वयं पुनः पुनः पाठानाम् अभ्यासं कुर्याम",
+       "hi": "वयं पुनः पुनः पाठानाम् अभ्यासं कुर्याम"
+      },
+      "why": {
+       "en": "'We should practise the lessons again and again.'",
+       "hi": "'हमें बार-बार पाठों का अभ्यास करना चाहिए।'"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "मुझे पढ़ना अच्छा लगता है।",
+       "hi": "मुझे पढ़ना अच्छा लगता है।"
+      },
+      "right": {
+       "en": "मह्यं पठनं रोचते",
+       "hi": "मह्यं पठनं रोचते"
+      },
+      "why": {
+       "en": "'Reading pleases me': रुच् takes the person who is pleased in चतुर्थी.",
+       "hi": "'मुझे पढ़ना अच्छा लगता है': रुच् के साथ जिसे अच्छा लगे वह चतुर्थी में।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "वसुधायां बहूनि वस्तूनि सन्ति।",
+       "hi": "वसुधायां बहूनि वस्तूनि सन्ति।"
+      },
+      "right": {
+       "en": "पृथ्वी पर बहुत सी वस्तुएँ हैं।",
+       "hi": "पृथ्वी पर बहुत सी वस्तुएँ हैं।"
+      },
+      "why": {
+       "en": "The earth has many things.",
+       "hi": "पृथ्वी पर बहुत सी वस्तुएँ हैं।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "परिश्रमशीलाः एव वसूनि प्राप्नुवन्ति।",
+       "hi": "परिश्रमशीलाः एव वसूनि प्राप्नुवन्ति।"
+      },
+      "right": {
+       "en": "मेहनती ही धन पाते हैं।",
+       "hi": "मेहनती ही धन पाते हैं।"
+      },
+      "why": {
+       "en": "Only the hard-working obtain wealth.",
+       "hi": "मेहनती ही धन पाते हैं।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "सः कक्षायां विशिष्टं स्थानं प्राप्तवान्।",
+       "hi": "सः कक्षायां विशिष्टं स्थानं प्राप्तवान्।"
+      },
+      "right": {
+       "en": "उसने कक्षा में विशिष्ट स्थान पाया।",
+       "hi": "उसने कक्षा में विशिष्ट स्थान पाया।"
+      },
+      "why": {
+       "en": "He obtained a distinguished place in the class.",
+       "hi": "उसने कक्षा में विशिष्ट स्थान पाया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:p3",
+     "expect": "matched:p3",
+     "say": {
+      "en": "Match the Sanskrit sentence about वसुधा with its Hindi meaning.",
+      "hi": "वसुधा वाले संस्कृत वाक्य को उसके हिंदी अर्थ से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "हमें ... अभ्यास करना चाहिए. 'Should' becomes which form in Sanskrit?",
+      "hi": "हमें ... अभ्यास करना चाहिए। 'चाहिए' संस्कृत में किस रूप में आता है?"
+     },
+     "options": [
+      {
+       "id": "vidhi",
+       "en": "विधिलिङ् (कुर्याम)",
+       "hi": "विधिलिङ् (कुर्याम)"
+      },
+      {
+       "id": "lat",
+       "en": "लट् (कुर्मः)",
+       "hi": "लट् (कुर्मः)"
+      },
+      {
+       "id": "lrt",
+       "en": "लृट् (करिष्यामः)",
+       "hi": "लृट् (करिष्यामः)"
+      }
+     ],
+     "answer": "vidhi"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Translation is not word for word. First find the doer and the verb, then the case each word needs. 'Should' is विधिलिङ्: वयं ... अभ्यासं कुर्याम. 'There are' with a plural subject is सन्ति: बहूनि वस्तूनि सन्ति. Hindi 'पाया' becomes the past form प्राप्तवान्, which agrees with the doer सः.",
+      "hi": "अनुवाद शब्द-दर-शब्द नहीं होता। पहले कर्ता और क्रिया पहचानो, फिर हर शब्द की विभक्ति। 'चाहिए' के लिए विधिलिङ् आता है: वयं ... अभ्यासं कुर्याम। बहुवचन कर्ता के साथ 'हैं' के लिए सन्ति: बहूनि वस्तूनि सन्ति। हिंदी का 'पाया' भूतकाल रूप प्राप्तवान् बनता है, जो कर्ता सः के अनुसार है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "'हम पढ़ते हैं' in Sanskrit is…",
+        "hi": "'हम पढ़ते हैं' संस्कृत में है…"
+       },
+       "options": [
+        {
+         "en": "वयं पठामः",
+         "hi": "वयं पठामः"
+        },
+        {
+         "en": "वयं पठन्ति",
+         "hi": "वयं पठन्ति"
+        },
+        {
+         "en": "अहं पठामि",
+         "hi": "अहं पठामि"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "वयम् is उत्तम पुरुष बहुवचन, so the verb is पठामः.",
+        "hi": "वयम् उत्तम पुरुष बहुवचन है, इसलिए क्रिया पठामः।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पठन्ति is for 'they' (ते); with वयम् it must be पठामः.",
+         "hi": "पठन्ति 'वे' (ते) के लिए है; वयम् के साथ पठामः होगा।"
+        },
+        {
+         "en": "अहं पठामि means 'I read', not 'we read'.",
+         "hi": "अहं पठामि का अर्थ 'मैं पढ़ता हूँ' है, 'हम' नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "'वह विद्यालय जाती है' in Sanskrit is…",
+        "hi": "'वह विद्यालय जाती है' संस्कृत में है…"
+       },
+       "options": [
+        {
+         "en": "सा विद्यालयं गच्छति",
+         "hi": "सा विद्यालयं गच्छति"
+        },
+        {
+         "en": "सः विद्यालयं गच्छति",
+         "hi": "सः विद्यालयं गच्छति"
+        },
+        {
+         "en": "सा विद्यालयं गच्छन्ति",
+         "hi": "सा विद्यालयं गच्छन्ति"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "'जाती' shows a girl, so सा; one doer, so गच्छति.",
+        "hi": "'जाती' से पता चलता है कि कर्ता स्त्री है, इसलिए सा; एक कर्ता, इसलिए गच्छति।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "सः is masculine, but 'जाती' tells you the doer is feminine.",
+         "hi": "सः पुल्लिंग है, पर 'जाती' बताता है कि कर्ता स्त्रीलिंग है।"
+        },
+        {
+         "en": "गच्छन्ति is plural, but सा is one person.",
+         "hi": "गच्छन्ति बहुवचन है, पर सा एक ही है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Translate your own day: मैं सुबह उठता हूँ = अहं प्रातः उत्तिष्ठामि। Make three more sentences.",
+      "hi": "अपने दिन का अनुवाद करो: मैं सुबह उठता हूँ = अहं प्रातः उत्तिष्ठामि। तीन और वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch13-shuddhi",
+   "topic": "13.4",
+   "template": "match",
+   "title": {
+    "en": "Correcting a printed sentence",
+    "hi": "छपे वाक्य को शुद्ध करना"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "बालक: एकस्मिन् कोणे तिष्ठति ।",
+       "hi": "बालक: एकस्मिन् कोणे तिष्ठति ।"
+      },
+      "right": {
+       "en": "बालक: एकस्मिन् कोणे तिष्ठति।",
+       "hi": "बालक: एकस्मिन् कोणे तिष्ठति।"
+      },
+      "why": {
+       "en": "The printed form needs only its punctuation, as the exercise asks for the शुद्ध sentence.",
+       "hi": "छपे रूप में केवल विराम ठीक करना है, जैसा अभ्यास शुद्ध वाक्य माँगता है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "स: भित्तिम् आरोहन्तं पिपीलकं पश्यति ।",
+       "hi": "स: भित्तिम् आरोहन्तं पिपीलकं पश्यति ।"
+      },
+      "right": {
+       "en": "स: भित्तिम् आरोहन्तं पिपीलकं पश्यति।",
+       "hi": "स: भित्तिम् आरोहन्तं पिपीलकं पश्यति।"
+      },
+      "why": {
+       "en": "The sentence is already शुद्ध; the exercise asks you to write it out again.",
+       "hi": "वाक्य पहले से शुद्ध है; अभ्यास उसे फिर लिखने को कहता है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "वसुधायां बहूनि वसूनि सन्ति ।",
+       "hi": "वसुधायां बहूनि वसूनि सन्ति ।"
+      },
+      "right": {
+       "en": "वसुधायां बहूनि वसूनि सन्ति।",
+       "hi": "वसुधायां बहूनि वसूनि सन्ति।"
+      },
+      "why": {
+       "en": "Plural वसूनि with सन्ति is already correct.",
+       "hi": "बहुवचन वसूनि के साथ सन्ति पहले से सही है।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "अहम् उत्साहित: भूत्वा तत्रागच्छम् ।",
+       "hi": "अहम् उत्साहित: भूत्वा तत्रागच्छम् ।"
+      },
+      "right": {
+       "en": "अहम् उत्साहित: भूत्वा तत्रागच्छम्।",
+       "hi": "अहम् उत्साहित: भूत्वा तत्रागच्छम्।"
+      },
+      "why": {
+       "en": "The past अगच्छम् matches भूत्वा, so only punctuation is settled.",
+       "hi": "भूत्वा के साथ भूत अगच्छम् मिलता है, इसलिए केवल विराम तय होता है।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "एतद्विचिन्त्य स: पठनस्य पुन: पुन: अभ्यासं कुर्वन् विशिष्टं स्थानं प्राप्तवान् ।",
+       "hi": "एतद्विचिन्त्य स: पठनस्य पुन: पुन: अभ्यासं कुर्वन् विशिष्टं स्थानं प्राप्तवान् ।"
+      },
+      "right": {
+       "en": "एतद्विचिन्त्य स: पठनस्य पुन: पुन: अभ्यासं कुर्वन् विशिष्टं स्थानं प्राप्तवान्।",
+       "hi": "एतद्विचिन्त्य स: पठनस्य पुन: पुन: अभ्यासं कुर्वन् विशिष्टं स्थानं प्राप्तवान्।"
+      },
+      "why": {
+       "en": "The sentence as printed is शुद्ध.",
+       "hi": "छपा वाक्य शुद्ध है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:p3",
+     "expect": "matched:p3",
+     "say": {
+      "en": "Match the वसुधा sentence with its शुद्ध form.",
+      "hi": "वसुधा वाले वाक्य को उसके शुद्ध रूप से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "वसुधायां बहूनि वसूनि सन्ति. Is any word wrong?",
+      "hi": "वसुधायां बहूनि वसूनि सन्ति। क्या कोई शब्द अशुद्ध है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, every word agrees",
+       "hi": "नहीं, हर शब्द मेल खाता है"
+      },
+      {
+       "id": "santi",
+       "en": "Yes, सन्ति should be अस्ति",
+       "hi": "हाँ, सन्ति के स्थान पर अस्ति"
+      },
+      {
+       "id": "bahu",
+       "en": "Yes, बहूनि should be बहवः",
+       "hi": "हाँ, बहूनि के स्थान पर बहवः"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Before you correct, test each word: does the verb match the doer in person and number? Does the adjective match its noun? Is each case right? These sentences pass every test, so the शुद्ध form is the same sentence with the danda (।) written straight after the last word. Never change a word that is already right.",
+      "hi": "शुद्ध करने से पहले हर शब्द जाँचो: क्या क्रिया पुरुष और वचन में कर्ता से मेल खाती है? क्या विशेषण अपनी संज्ञा से मेल खाता है? क्या हर विभक्ति सही है? ये वाक्य हर जाँच में खरे हैं, इसलिए शुद्ध रूप वही वाक्य है, बस अंतिम शब्द के ठीक बाद पूर्णविराम (।) लिखा जाए। जो शब्द पहले से सही है, उसे कभी मत बदलो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "अहम् उत्साहितः भूत्वा तत्रागच्छम्. Which word shows that the doer is अहम्?",
+        "hi": "अहम् उत्साहितः भूत्वा तत्रागच्छम्। कौन-सा शब्द बताता है कि कर्ता अहम् है?"
+       },
+       "options": [
+        {
+         "en": "अगच्छम्",
+         "hi": "अगच्छम्"
+        },
+        {
+         "en": "भूत्वा",
+         "hi": "भूत्वा"
+        },
+        {
+         "en": "तत्र",
+         "hi": "तत्र"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "अगच्छम् is the उत्तम पुरुष एकवचन past: 'I went'.",
+        "hi": "अगच्छम् उत्तम पुरुष एकवचन भूतकाल है: 'मैं गया'।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "भूत्वा is a क्त्वा word and stays the same for every doer.",
+         "hi": "भूत्वा क्त्वा वाला शब्द है और हर कर्ता के साथ एक-सा रहता है।"
+        },
+        {
+         "en": "तत्र is an अव्यय meaning 'there'; it says nothing about the doer.",
+         "hi": "तत्र अव्यय है, अर्थ 'वहाँ'; यह कर्ता के बारे में कुछ नहीं बताता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "बालकाः एकस्मिन् कोणे तिष्ठति. What is the error?",
+        "hi": "बालकाः एकस्मिन् कोणे तिष्ठति। अशुद्धि क्या है?"
+       },
+       "options": [
+        {
+         "en": "तिष्ठति should be तिष्ठन्ति",
+         "hi": "तिष्ठति के स्थान पर तिष्ठन्ति"
+        },
+        {
+         "en": "कोणे should be कोणम्",
+         "hi": "कोणे के स्थान पर कोणम्"
+        },
+        {
+         "en": "एकस्मिन् should be एकः",
+         "hi": "एकस्मिन् के स्थान पर एकः"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "बालकाः is plural, so the verb must be plural: तिष्ठन्ति.",
+        "hi": "बालकाः बहुवचन है, इसलिए क्रिया भी बहुवचन: तिष्ठन्ति।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "कोणे is सप्तमी, 'in a corner', and that is right.",
+         "hi": "कोणे सप्तमी है, 'कोने में', और यह सही है।"
+        },
+        {
+         "en": "एकस्मिन् matches कोणे in सप्तमी, so it is right.",
+         "hi": "एकस्मिन् सप्तमी में कोणे से मेल खाता है, इसलिए सही है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write three sentences, put one mistake in each, and ask a friend to find and correct it.",
+      "hi": "तीन वाक्य लिखो, हर एक में एक गलती डालो, और किसी मित्र से उसे ढूँढकर शुद्ध करवाओ।"
      }
     }
    ]

@@ -7,13 +7,13 @@ import sitemap from '@/app/sitemap';
 import { GET as getLlmsTxt } from '@/app/llms.txt/route';
 import { plans } from '@/content/pricing';
 
-// The Hindi landing pages (C659): Hindi-marked, priced from src/content/pricing.ts, honest about WhatsApp, and found.
+// The Hindi landing pages (C663): Hindi-marked, priced from src/content/pricing.ts, honest about WhatsApp, and found.
 const PAGES = [
   { Page: HindiSchoolManagementPage, meta: smMeta, path: '/hi/school-management-software', english: '/products/school-management' },
   { Page: HindiSchoolFeesPage, meta: feeMeta, path: '/hi/school-fee-software', english: '/products/fees-billing' },
 ];
 
-describe('Hindi landing pages (C659)', () => {
+describe('Hindi landing pages (C663)', () => {
   it.each(PAGES)('$path is marked Hindi, links its English page and states WhatsApp honestly', ({ Page, meta, path, english }) => {
     const html = renderToStaticMarkup(h(Page));
     expect(html.startsWith('<div lang="hi">')).toBe(true);

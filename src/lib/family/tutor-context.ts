@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { readPacked } from "./packed-files";
 import { bookChapter, bookFor, type Book, type BookChapter } from "./books";
 import { syllabusBoardOf } from "./children";
 import { isSubject } from "./subjects";
@@ -113,7 +113,7 @@ const ROOT = process.cwd();
 export const diskFiles: Files = {
   read: async (rel) => {
     try {
-      return await readFile(path.join(ROOT, rel), "utf8");
+      return (await readPacked(path.join(ROOT, rel))).toString("utf8");
     } catch {
       return null;
     }

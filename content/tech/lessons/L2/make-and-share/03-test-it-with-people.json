@@ -1,0 +1,173 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.make-and-share.03",
+ "level": 2,
+ "classes": [7,8],
+ "unit": "make-and-share",
+ "title": {"en":"Test it with real people, then make it better","hinglish":"Asli logon par test karo, phir behtar banao","hi":"असली लोगों पर जाँचो, फिर बेहतर बनाओ"},
+ "minutes": 11,
+ "xp": 45,
+ "prereq": ["L2.make-and-share.01"],
+ "topics": ["sw.ux","sw.testing"],
+ "outcomes": [
+  {"en":"Make a paper model and test it in ten minutes.","hinglish":"Kaagaz ka model banakar das minute mein test kar sakte ho.","hi":"काग़ज़ का मॉडल बनाकर दस मिनट में जाँच सकते हो।"},
+  {"en":"Keep what you saw apart from what you guess.","hinglish":"Jo dekha aur jo andaaza hai, use alag rakh sakte ho.","hi":"जो देखा और जो अंदाज़ा है, उसे अलग रख सकते हो।"},
+  {"en":"Choose what to fix first.","hinglish":"Tay kar sakte ho pehle kya theek karna hai.","hi":"तय कर सकते हो पहले क्या ठीक करना है।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, you made an app that reminds people to drink water. It works perfectly for you. You give it to Dadi, and she holds it and waits.","hinglish":"{{name}}, tumne paani peene ki yaad dilane wala app banaya. Tumhare liye ekdum sahi chalta hai. Dadi ko diya, aur woh phone pakadkar ruki rahi.","hi":"{{name}}, तुमने पानी पीने की याद दिलाने वाला ऐप बनाया। तुम्हारे लिए एकदम सही चलता है। दादी को दिया, और वे फ़ोन पकड़कर रुकी रहीं।"},
+  "question": {"en":"The app has no bug. So why did it fail?","hinglish":"App mein koi bug nahi. To fail kyun hua?","hi":"ऐप में कोई बग नहीं। तो फ़ेल क्यों हुआ?"}
+ },
+ "predict": {
+  "prompt": {"en":"Dadi does not know what to tap. What should you do at that moment?","hinglish":"Dadi ko samajh nahi aa raha kya tap karein. Us pal tum kya karoge?","hi":"दादी को समझ नहीं आ रहा क्या टैप करें। उस पल तुम क्या करोगे?"},
+  "options": [
+   {"en":"Quickly show her the button","hinglish":"Jaldi se button dikha do","hi":"जल्दी से बटन दिखा दो"},
+   {"en":"Tell her it is easy","hinglish":"Kaho, yeh to aasaan hai","hi":"कहो, यह तो आसान है"},
+   {"en":"Stay quiet and write down where she looks","hinglish":"Chup raho aur likho woh kahan dekh rahi hain","hi":"चुप रहो और लिखो वे कहाँ देख रही हैं"}
+  ],
+  "answer": 2,
+  "explain": {"en":"The moment you help, you lose the most useful thing you could learn. Help her afterwards, and thank her.","hinglish":"Madad karte hi woh baat kho jaati hai jo sabse zyada seekhne layak thi. Madad baad mein karo, aur shukriya bolo.","hi":"मदद करते ही वह बात खो जाती है जो सबसे ज़्यादा सीखने लायक़ थी। मदद बाद में करो, और शुक्रिया बोलो।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Tell a friend the three rules for watching someone test your work.","hinglish":"Dost ko batao ki test dekhte samay teen rule kya hain.","hi":"दोस्त को बताओ कि जाँच देखते समय तीन नियम क्या हैं।"},
+  "checklist": [
+   {"en":"I give a task, not instructions.","hinglish":"Kaam batate hain, tareeka nahi.","hi":"काम बताते हैं, तरीक़ा नहीं।"},
+   {"en":"I stay quiet and write what I see.","hinglish":"Chup rehkar jo dikhe woh likhte hain.","hi":"चुप रहकर जो दिखे वह लिखते हैं।"},
+   {"en":"I blame the design, never the person.","hinglish":"Galti design ki maante hain, insaan ki nahi.","hi":"ग़लती डिज़ाइन की मानते हैं, इंसान की नहीं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Prototype","en":"A quick, cheap first version made to be tested","hinglish":"Jaldi aur saste mein bana pehla version, test karne ke liye","hi":"जल्दी और सस्ते में बना पहला वर्शन, जाँचने के लिए"},
+  {"term":"Feedback","en":"What people do and say when they use your work","hinglish":"Tumhara kaam istemaal karte samay log jo karein aur kahein","hi":"तुम्हारा काम इस्तेमाल करते समय लोग जो करें और कहें"},
+  {"term":"Iteration","en":"One round of make, test and change","hinglish":"Banao, test karo, badlo: iska ek chakkar","hi":"बनाओ, जाँचो, बदलो: इसका एक चक्कर"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Make, test, change, and again.","hinglish":"Banao, test karo, badlo, aur phir se.","hi":"बनाओ, जाँचो, बदलो, और फिर से।"},
+   "visual": "diagram",
+   "narration": {"en":"Each round is small and quick.","hinglish":"Har chakkar chhota aur tez.","hi":"हर चक्कर छोटा और तेज़।"},
+   "diagram": {
+    "parts": [
+     {"id":"mk","icon":"✂️","label":{"en":"Paper model","hinglish":"Kaagaz ka model","hi":"काग़ज़ का मॉडल"}},
+     {"id":"ts","icon":"👵","label":{"en":"Dadi tries it","hinglish":"Dadi try karti hain","hi":"दादी आज़माती हैं"}},
+     {"id":"nt","icon":"📝","label":{"en":"Write what you saw","hinglish":"Jo dekha woh likho","hi":"जो देखा वह लिखो"}},
+     {"id":"ch","icon":"🔧","label":{"en":"Change one thing","hinglish":"Ek cheez badlo","hi":"एक चीज़ बदलो"}}
+    ],
+    "rows": [["mk","ts"],["nt","ch"]],
+    "links": [{"from":"ch","to":"mk","label":{"en":"next round","hinglish":"agla chakkar","hi":"अगला चक्कर"}}]
+   },
+   "beats": [
+    {"narration":{"en":"Draw each screen on a card. Your finger is the computer: when Dadi taps, you change the card.","hinglish":"Har screen ek card par banao. Tumhari ungli computer hai: Dadi tap karein, tum card badlo.","hi":"हर स्क्रीन एक कार्ड पर बनाओ। तुम्हारी उँगली कंप्यूटर है: दादी टैप करें, तुम कार्ड बदलो।"},"focus":"mk"},
+    {"narration":{"en":"Give a task: \"Please set a reminder for 4 o'clock.\" Then be quiet.","hinglish":"Kaam do: \"4 baje ka reminder laga dijiye.\" Phir chup.","hi":"काम दो: \"4 बजे का रिमाइंडर लगा दीजिए।\" फिर चुप।"},"focus":"ts"},
+    {"narration":{"en":"\"She tapped the picture of the glass, not the button.\"","hinglish":"\"Unhone glass ki picture par tap kiya, button par nahi.\"","hi":"\"उन्होंने गिलास की तस्वीर पर टैप किया, बटन पर नहीं।\""},"focus":"nt"},
+    {"narration":{"en":"So make the glass itself the button. Test again.","hinglish":"To glass ko hi button bana do. Phir test karo.","hi":"तो गिलास को ही बटन बना दो। फिर जाँचो।"},"focus":"ch"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"What do you fix first?","hinglish":"Pehle kya theek karoge?","hi":"पहले क्या ठीक करोगे?"},
+   "visual": "diagram",
+   "narration": {"en":"You cannot fix everything. Count how many people it stops.","hinglish":"Sab kuch theek nahi ho sakta. Gino kitne log ruk gaye.","hi":"सब कुछ ठीक नहीं हो सकता। गिनो कितने लोग रुक गए।"},
+   "diagram": {
+    "parts": [
+     {"id":"f1","icon":"🛑","label":{"en":"3 of 4 could not start","hinglish":"4 mein 3 shuru nahi kar paaye","hi":"4 में 3 शुरू नहीं कर पाए"}},
+     {"id":"f2","icon":"🔤","label":{"en":"2 of 4: letters too small","hinglish":"4 mein 2: akshar chhote","hi":"4 में 2: अक्षर छोटे"}},
+     {"id":"f3","icon":"🎨","label":{"en":"1 of 4 wants purple","hinglish":"4 mein 1 ko purple chahiye","hi":"4 में 1 को बैंगनी चाहिए"}}
+    ],
+    "rows": [["f1"],["f2"],["f3"]]
+   },
+   "beats": [
+    {"narration":{"en":"First: this stops people completely.","hinglish":"Pehle yeh: log bilkul ruk jaate hain.","hi":"पहले यह: लोग बिल्कुल रुक जाते हैं।"},"focus":"f1"},
+    {"narration":{"en":"Next: they can go on, but it hurts.","hinglish":"Phir yeh: aage badh sakte hain, par takleef hai.","hi":"फिर यह: आगे बढ़ सकते हैं, पर तकलीफ़ है।"},"focus":"f2"},
+    {"narration":{"en":"Last: a wish, not a problem.","hinglish":"Aakhir mein: yeh pasand hai, problem nahi.","hi":"आख़िर में: यह पसंद है, समस्या नहीं।"},"focus":"f3"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"saw"},
+  "goal": {"en":"Six notes from a test: which did you see, and which are you only guessing?","hinglish":"Test ke chhah note: kaun se tumne dekhe, aur kaun se sirf andaaze hain?","hi":"जाँच के छह नोट: कौन से तुमने देखे, और कौन से सिर्फ़ अंदाज़े हैं?"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Why paper first","hinglish":"Pehle kaagaz kyun","hi":"पहले काग़ज़ क्यों"},
+   "body": {"en":"A paper model takes twenty minutes. If it fails, you lose a sheet of paper. People also speak more honestly about paper, because it looks unfinished. When something looks perfect, they do not want to hurt you.","hinglish":"Kaagaz ka model bees minute mein banta hai. Fail hua to ek kaagaz gaya. Log kaagaz ke baare mein sach bhi zyada bolte hain, kyunki woh adhoora dikhta hai. Cheez perfect dikhe to log tumhara dil dukhana nahi chahte.","hi":"काग़ज़ का मॉडल बीस मिनट में बनता है। फ़ेल हुआ तो एक काग़ज़ गया। लोग काग़ज़ के बारे में सच भी ज़्यादा बोलते हैं, क्योंकि वह अधूरा दिखता है। चीज़ परफ़ेक्ट दिखे तो लोग तुम्हारा दिल दुखाना नहीं चाहते।"},
+   "analogy": {"en":"A tailor pins the cloth and lets you try it before stitching. Pins are easy to move.","hinglish":"Darzi silne se pehle pin lagakar pehnata hai. Pin hataana aasaan hai.","hi":"दर्ज़ी सिलने से पहले पिन लगाकर पहनाता है। पिन हटाना आसान है।"}
+  },
+  {
+   "heading": {"en":"How many people are enough?","hinglish":"Kitne log kaafi hain?","hi":"कितने लोग काफ़ी हैं?"},
+   "body": {"en":"You do not need a hundred. Test with about five people who are like your real users, fix what you saw, then test with new people. The first few show most of the big problems. Friends who already know your idea do not count, because they know where to tap.","hinglish":"Sau logon ki zaroorat nahi. Lagbhag paanch aise logon par test karo jo asli user jaise hon, jo dekha woh theek karo, phir naye logon par test karo. Pehle kuch log hi zyaadatar badi problem dikha dete hain. Jin doston ko idea pehle se pata hai woh nahi ginte, kyunki unhe pata hai kahan tap karna hai.","hi":"सौ लोगों की ज़रूरत नहीं। लगभग पाँच ऐसे लोगों पर जाँचो जो असली यूज़र जैसे हों, जो देखा वह ठीक करो, फिर नए लोगों पर जाँचो। पहले कुछ लोग ही ज़्यादातर बड़ी समस्या दिखा देते हैं। जिन दोस्तों को आइडिया पहले से पता है वे नहीं गिने जाते, क्योंकि उन्हें पता है कहाँ टैप करना है।"},
+   "realExample": {"en":"Testing with small groups of about five, several times, is a common habit in teams that design websites.","hinglish":"Website design karne wali teams mein lagbhag paanch logon par, kai baar test karna aam aadat hai.","hi":"वेबसाइट डिज़ाइन करने वाली टीमों में लगभग पाँच लोगों पर, कई बार जाँचना आम आदत है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Draw three screens of an app on cards. Give someone one task and stay silent for two minutes. Write three things you saw and no guesses.","hinglish":"Card par app ki teen screen banao. Kisi ko ek kaam do aur do minute chup raho. Teen baatein likho jo dekhi, andaaza koi nahi.","hi":"कार्ड पर ऐप की तीन स्क्रीन बनाओ। किसी को एक काम दो और दो मिनट चुप रहो। तीन बातें लिखो जो देखीं, अंदाज़ा कोई नहीं।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"Which note is something you saw?","hinglish":"Kaun sa note dekhi hui baat hai?","hi":"कौन सा नोट देखी हुई बात है?"},
+    "options": [
+     {"en":"She found it boring","hinglish":"Use boring laga","hi":"उसे बोरिंग लगा"},
+     {"en":"She pressed \"Back\" four times","hinglish":"Usne \"Back\" chaar baar dabaya","hi":"उसने \"Back\" चार बार दबाया"},
+     {"en":"She will not use it","hinglish":"Woh ise istemaal nahi karegi","hi":"वह इसे इस्तेमाल नहीं करेगी"}
+    ],
+    "answer": 1,
+    "explain": {"en":"You can count presses. Boring is a guess unless she said it.","hinglish":"Dabana gin sakte ho. Boring andaaza hai, jab tak usne kaha na ho.","hi":"दबाना गिन सकते हो। बोरिंग अंदाज़ा है, जब तक उसने कहा न हो।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Which is a task, and not an instruction?","hinglish":"Kaun sa kaam hai, tareeka nahi?","hi":"कौन सा काम है, तरीक़ा नहीं?"},
+    "options": [
+     {"en":"\"Please set a reminder for 4 o'clock\"","hinglish":"\"4 baje ka reminder laga dijiye\"","hi":"\"4 बजे का रिमाइंडर लगा दीजिए\""},
+     {"en":"\"Tap the green button, then the clock\"","hinglish":"\"Hara button dabaiye, phir ghadi\"","hi":"\"हरा बटन दबाइए, फिर घड़ी\""},
+     {"en":"\"Look at the top right corner\"","hinglish":"\"Upar daayein kone mein dekhiye\"","hi":"\"ऊपर दाएँ कोने में देखिए\""}
+    ],
+    "answer": 0,
+    "explain": {"en":"The other two give away the answer.","hinglish":"Baaki do jawab hi bata dete hain.","hi":"बाक़ी दो जवाब ही बता देते हैं।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "order",
+    "prompt": {"en":"What do you fix first? Put the most urgent on top.","hinglish":"Pehle kya theek karoge? Sabse zaroori upar rakho.","hi":"पहले क्या ठीक करोगे? सबसे ज़रूरी ऊपर रखो।"},
+    "options": [
+     {"en":"4 of 5 could not open the app","hinglish":"5 mein 4 app khol hi nahi paaye","hi":"5 में 4 ऐप खोल ही नहीं पाए"},
+     {"en":"1 of 5 wants another colour","hinglish":"5 mein 1 ko doosra rang chahiye","hi":"5 में 1 को दूसरा रंग चाहिए"},
+     {"en":"2 of 5 found the letters small","hinglish":"5 mein 2 ko akshar chhote lage","hi":"5 में 2 को अक्षर छोटे लगे"}
+    ],
+    "answer": [0,2,1],
+    "explain": {"en":"What stops the most people comes first.","hinglish":"Jo sabse zyada logon ko roke, woh pehle.","hi":"जो सबसे ज़्यादा लोगों को रोके, वह पहले।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"You changed five things at once and the test went better. What do you not know?","hinglish":"Paanch cheezein ek saath badli aur test behtar hua. Kya pata nahi chala?","hi":"पाँच चीज़ें एक साथ बदलीं और जाँच बेहतर हुई। क्या पता नहीं चला?"},
+    "options": [
+     {"en":"If it is better","hinglish":"Behtar hua ya nahi","hi":"बेहतर हुआ या नहीं"},
+     {"en":"How many people tested","hinglish":"Kitne logon ne test kiya","hi":"कितने लोगों ने जाँचा"},
+     {"en":"Which of the five changes helped","hinglish":"Paanch mein se kaun sa badlaav kaam aaya","hi":"पाँच में से कौन सा बदलाव काम आया"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Change one thing at a time when you want to learn why.","hinglish":"Wajah jaanni ho to ek baar mein ek cheez badlo.","hi":"वजह जाननी हो तो एक बार में एक चीज़ बदलो।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"saw"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"Nielsen Norman Group: Why you only need to test with 5 users","url":"https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

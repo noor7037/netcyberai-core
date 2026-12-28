@@ -1,0 +1,174 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.make-and-share.01",
+ "level": 2,
+ "classes": [6,7,8],
+ "unit": "make-and-share",
+ "title": {"en":"Start with someone's problem","hinglish":"Kisi ki problem se shuru karo","hi":"किसी की समस्या से शुरू करो"},
+ "minutes": 11,
+ "xp": 40,
+ "prereq": [],
+ "topics": ["sw.ux","sw.design"],
+ "outcomes": [
+  {"en":"Find a real problem by watching and asking.","hinglish":"Dekhkar aur poochhkar asli problem dhoondh sakte ho.","hi":"देखकर और पूछकर असली समस्या ढूँढ सकते हो।"},
+  {"en":"Ask questions that do not push your own answer.","hinglish":"Aise sawaal poochh sakte ho jo apna jawab na thopein.","hi":"ऐसे सवाल पूछ सकते हो जो अपना जवाब न थोपें।"},
+  {"en":"Write the problem in one clear line.","hinglish":"Problem ko ek saaf line mein likh sakte ho.","hi":"समस्या को एक साफ़ लाइन में लिख सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, you want to make an app. A friend says, \"Make a game!\" Another says, \"Make a chat app!\"","hinglish":"{{name}}, tum ek app banana chahte ho. Ek dost kehta hai, \"Game banao!\" Doosra kehta hai, \"Chat app banao!\"","hi":"{{name}}, तुम एक ऐप बनाना चाहते हो। एक दोस्त कहता है, \"गेम बनाओ!\" दूसरा कहता है, \"चैट ऐप बनाओ!\""},
+  "question": {"en":"How do makers decide what is really worth making?","hinglish":"Banane wale kaise tay karte hain ki sach mein kya banana chahiye?","hi":"बनाने वाले कैसे तय करते हैं कि सच में क्या बनाना चाहिए?"}
+ },
+ "predict": {
+  "prompt": {"en":"What should you do first?","hinglish":"Sabse pehle kya karna chahiye?","hi":"सबसे पहले क्या करना चाहिए?"},
+  "options": [
+   {"en":"Watch and talk to the people you want to help","hinglish":"Jinki madad karni hai unhe dekho aur unse baat karo","hi":"जिनकी मदद करनी है उन्हें देखो और उनसे बात करो"},
+   {"en":"Choose the colours and the name","hinglish":"Rang aur naam chuno","hi":"रंग और नाम चुनो"},
+   {"en":"Start writing code","hinglish":"Code likhna shuru karo","hi":"कोड लिखना शुरू करो"}
+  ],
+  "answer": 0,
+  "explain": {"en":"Many things get built that nobody needed. Ten minutes of listening can save weeks of work.","hinglish":"Bahut si cheezein banti hain jinki kisi ko zaroorat nahi thi. Das minute sunna hafton ki mehnat bacha sakta hai.","hi":"बहुत सी चीज़ें बनती हैं जिनकी किसी को ज़रूरत नहीं थी। दस मिनट सुनना हफ़्तों की मेहनत बचा सकता है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Tell a friend the difference between a problem and an idea for an app.","hinglish":"Dost ko batao ki problem aur app ke idea mein kya fark hai.","hi":"दोस्त को बताओ कि समस्या और ऐप के आइडिया में क्या फ़र्क़ है।"},
+  "checklist": [
+   {"en":"A problem is about a person, not about my app.","hinglish":"Problem insaan ki hoti hai, mere app ki nahi.","hi":"समस्या इंसान की होती है, मेरे ऐप की नहीं।"},
+   {"en":"I ask about the last time it happened.","hinglish":"Poochhte hain ki pichhli baar kya hua tha.","hi":"पूछते हैं कि पिछली बार क्या हुआ था।"},
+   {"en":"I can say who, what goes wrong, and why it matters.","hinglish":"Bata sakte hain: kaun, kya gadbad, aur kyun zaroori.","hi":"बता सकते हैं: कौन, क्या गड़बड़, और क्यों ज़रूरी।"}
+  ]
+ },
+ "vocab": [
+  {"term":"User","en":"The person who will use what you make","hinglish":"Woh insaan jo tumhari banayi cheez istemaal karega","hi":"वह इंसान जो तुम्हारी बनाई चीज़ इस्तेमाल करेगा"},
+  {"term":"Open question","en":"A question that cannot be answered with only yes or no","hinglish":"Sawaal jiska jawab sirf haan ya nahi mein na ho","hi":"सवाल जिसका जवाब सिर्फ़ हाँ या नहीं में न हो"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Watch, ask, then write one line.","hinglish":"Dekho, poochho, phir ek line likho.","hi":"देखो, पूछो, फिर एक लाइन लिखो।"},
+   "visual": "diagram",
+   "narration": {"en":"Follow the maker at a bus stop.","hinglish":"Bus stop par banane wale ke saath chalo.","hi":"बस स्टॉप पर बनाने वाले के साथ चलो।"},
+   "diagram": {
+    "parts": [
+     {"id":"see","icon":"👀","label":{"en":"Watch","hinglish":"Dekho","hi":"देखो"}},
+     {"id":"ask","icon":"👂","label":{"en":"Ask","hinglish":"Poochho","hi":"पूछो"}},
+     {"id":"line","icon":"✏️","label":{"en":"One line","hinglish":"Ek line","hi":"एक लाइन"}},
+     {"id":"make","icon":"🛠️","label":{"en":"Then make","hinglish":"Phir banao","hi":"फिर बनाओ"}}
+    ],
+    "rows": [["see","ask"],["line","make"]]
+   },
+   "beats": [
+    {"narration":{"en":"People keep stepping onto the road to look for the bus.","hinglish":"Log baar-baar sadak par aakar bus dekhte hain.","hi":"लोग बार-बार सड़क पर आकर बस देखते हैं।"},"focus":"see"},
+    {"narration":{"en":"\"What happened the last time you missed it?\" One says: \"I reached my exam late.\"","hinglish":"\"Pichhli baar chhooti to kya hua?\" Ek bola: \"Exam mein der se pahuncha.\"","hi":"\"पिछली बार छूटी तो क्या हुआ?\" एक बोला: \"परीक्षा में देर से पहुँचा।\""},"focus":"ask"},
+    {"narration":{"en":"\"Students at this stop cannot tell if the bus has already gone.\"","hinglish":"\"Is stop ke students ko pata nahi chalta ki bus nikal chuki hai ya nahi.\"","hi":"\"इस स्टॉप के छात्रों को पता नहीं चलता कि बस निकल चुकी है या नहीं।\""},"focus":"line"},
+    {"narration":{"en":"Only now do you think of an answer. It may not even be an app!","hinglish":"Ab jaakar jawab socho. Ho sakta hai app ki zaroorat hi na ho!","hi":"अब जाकर जवाब सोचो। हो सकता है ऐप की ज़रूरत ही न हो!"},"focus":"make"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"One problem can have many answers.","hinglish":"Ek problem ke kai jawab ho sakte hain.","hi":"एक समस्या के कई जवाब हो सकते हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"If you fall in love with the first idea, you never see the others.","hinglish":"Pehle idea se pyaar ho gaya to baaki dikhte hi nahi.","hi":"पहले आइडिया से प्यार हो गया तो बाक़ी दिखते ही नहीं।"},
+   "diagram": {
+    "parts": [
+     {"id":"prob","icon":"❓","label":{"en":"Has the bus gone?","hinglish":"Bus nikal gayi kya?","hi":"बस निकल गई क्या?"}},
+     {"id":"brd","icon":"🪧","label":{"en":"A board the driver ticks","hinglish":"Board jis par driver tick kare","hi":"बोर्ड जिस पर ड्राइवर टिक करे"}},
+     {"id":"grp","icon":"💬","label":{"en":"A message group","hinglish":"Message group","hi":"मैसेज ग्रुप"}},
+     {"id":"app","icon":"📱","label":{"en":"A tracking app","hinglish":"Tracking app","hi":"ट्रैकिंग ऐप"}}
+    ],
+    "rows": [["prob"],["brd","grp","app"]]
+   },
+   "beats": [
+    {"narration":{"en":"Keep the problem in the middle.","hinglish":"Problem ko beech mein rakho.","hi":"समस्या को बीच में रखो।"},"focus":"prob"},
+    {"narration":{"en":"A board and a chalk: done by tomorrow, almost free.","hinglish":"Board aur chalk: kal tak taiyaar, lagbhag muft.","hi":"बोर्ड और चॉक: कल तक तैयार, लगभग मुफ़्त।"},"focus":"brd"},
+    {"narration":{"en":"A group: the first person who sees the bus tells the rest.","hinglish":"Group: jo pehle bus dekhe, baaki ko bata de.","hi":"ग्रुप: जो पहले बस देखे, बाक़ी को बता दे।"},"focus":"grp"},
+    {"narration":{"en":"An app: useful for many stops, but it takes months.","hinglish":"App: bahut se stops ke liye achha, par mahine lagenge.","hi":"ऐप: बहुत से स्टॉप के लिए अच्छा, पर महीने लगेंगे।"},"focus":"app"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"listen"},
+  "goal": {"en":"Sort six questions: which ones help you understand people, and which push your own answer?","hinglish":"Chhah sawaal baanto: kaun se samajhne mein madad karte hain, aur kaun se apna jawab thopte hain?","hi":"छह सवाल बाँटो: कौन से समझने में मदद करते हैं, और कौन से अपना जवाब थोपते हैं?"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Why \"Would you use my app?\" is a bad question","hinglish":"\"Mera app istemaal karoge?\" kharaab sawaal kyun hai","hi":"\"मेरा ऐप इस्तेमाल करोगे?\" ख़राब सवाल क्यों है"},
+   "body": {"en":"People are kind. They say yes so that you feel good. Ask about the past, not the future: \"Tell me about the last time.\" The past really happened. If the trouble has not happened even once this month, it may not be a big problem.","hinglish":"Log achhe hote hain. Tumhe bura na lage, isliye haan bol dete hain. Aage ka nahi, peeche ka poochho: \"Pichhli baar ki baat batao.\" Jo ho chuka woh sach hai. Agar is mahine ek baar bhi dikkat nahi aayi, to shayad problem badi nahi.","hi":"लोग अच्छे होते हैं। तुम्हें बुरा न लगे, इसलिए हाँ बोल देते हैं। आगे का नहीं, पीछे का पूछो: \"पिछली बार की बात बताओ।\" जो हो चुका वह सच है। अगर इस महीने एक बार भी दिक़्क़त नहीं आई, तो शायद समस्या बड़ी नहीं।"},
+   "analogy": {"en":"A good doctor asks \"Where does it hurt?\" and does not begin with \"You need this tablet, yes?\"","hinglish":"Achha doctor poochhta hai \"Dard kahan hai?\" Yeh nahi kehta ki \"Yeh goli chahiye na?\"","hi":"अच्छा डॉक्टर पूछता है \"दर्द कहाँ है?\" यह नहीं कहता कि \"यह गोली चाहिए न?\""}
+  },
+  {
+   "heading": {"en":"The one-line problem","hinglish":"Ek line ki problem","hi":"एक लाइन की समस्या"},
+   "body": {"en":"Fill the blanks: ____ (who) finds it hard to ____ (do what) because ____ (why). For example: \"My grandmother finds it hard to take her medicine on time because the letters on the strip are tiny.\" If the line has the word \"app\" in it, you wrote an answer, not a problem.","hinglish":"Khaali jagah bharo: ____ (kaun) ko ____ (kya karne) mein mushkil hoti hai kyunki ____ (kyun). Jaise: \"Meri dadi ko time par dawa lene mein mushkil hoti hai kyunki patte par akshar bahut chhote hain.\" Line mein \"app\" shabd aa gaya, to tumne jawab likha hai, problem nahi.","hi":"ख़ाली जगह भरो: ____ (कौन) को ____ (क्या करने) में मुश्किल होती है क्योंकि ____ (क्यों)। जैसे: \"मेरी दादी को समय पर दवा लेने में मुश्किल होती है क्योंकि पत्ते पर अक्षर बहुत छोटे हैं।\" लाइन में \"ऐप\" शब्द आ गया, तो तुमने जवाब लिखा है, समस्या नहीं।"},
+   "realExample": {"en":"For Dadi's medicine, a paper chart with big suns and moons may beat any app.","hinglish":"Dadi ki dawa ke liye bade suraj aur chaand wala kaagaz ka chart kisi bhi app se achha ho sakta hai.","hi":"दादी की दवा के लिए बड़े सूरज और चाँद वाला काग़ज़ का चार्ट किसी भी ऐप से अच्छा हो सकता है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"With a grown-up's permission, watch one place for ten minutes: a tap, a gate, a shop. Ask two people one good question. Write one problem line.","hinglish":"Bade se poochhkar ek jagah das minute dekho: nal, gate ya dukaan. Do logon se ek achha sawaal poochho. Problem ki ek line likho.","hi":"बड़े से पूछकर एक जगह दस मिनट देखो: नल, गेट या दुकान। दो लोगों से एक अच्छा सवाल पूछो। समस्या की एक लाइन लिखो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"Which line is a problem, not an answer?","hinglish":"Kaun si line problem hai, jawab nahi?","hi":"कौन सी लाइन समस्या है, जवाब नहीं?"},
+    "options": [
+     {"en":"We need a library app","hinglish":"Hamein library app chahiye","hi":"हमें लाइब्रेरी ऐप चाहिए"},
+     {"en":"Let us put up a screen","hinglish":"Ek screen lagate hain","hi":"एक स्क्रीन लगाते हैं"},
+     {"en":"Students cannot find out if a book is already taken","hinglish":"Students ko pata nahi chalta ki kitaab koi le gaya hai ya nahi","hi":"छात्रों को पता नहीं चलता कि किताब कोई ले गया है या नहीं"}
+    ],
+    "answer": 2,
+    "explain": {"en":"It names who has trouble and what goes wrong, and leaves the answer open.","hinglish":"Yeh batati hai kise dikkat hai aur kya gadbad hai, aur jawab khula chhodti hai.","hi":"यह बताती है किसे दिक़्क़त है और क्या गड़बड़ है, और जवाब खुला छोड़ती है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {"en":"Put the maker's work in order.","hinglish":"Banane wale ke kaam ko order mein lagao.","hi":"बनाने वाले के काम को क्रम में लगाओ।"},
+    "options": [
+     {"en":"Ask what happened last time","hinglish":"Poochho pichhli baar kya hua","hi":"पूछो पिछली बार क्या हुआ"},
+     {"en":"Watch people","hinglish":"Logon ko dekho","hi":"लोगों को देखो"},
+     {"en":"Write the problem in one line","hinglish":"Problem ek line mein likho","hi":"समस्या एक लाइन में लिखो"},
+     {"en":"Think of many answers","hinglish":"Kai jawab socho","hi":"कई जवाब सोचो"}
+    ],
+    "answer": [1,0,2,3],
+    "explain": {"en":"Answers come last, and more than one.","hinglish":"Jawab sabse baad mein, aur ek se zyada.","hi":"जवाब सबसे बाद में, और एक से ज़्यादा।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {"en":"Change \"Is the canteen line too long?\" into an open question.","hinglish":"\"Kya canteen ki line bahut lambi hai?\" ko khula sawaal banao.","hi":"\"क्या कैंटीन की लाइन बहुत लंबी है?\" को खुला सवाल बनाओ।"},
+    "options": [
+     {"en":"\"What happens when you go to the canteen?\"","hinglish":"\"Canteen jaate ho to kya hota hai?\"","hi":"\"कैंटीन जाते हो तो क्या होता है?\""},
+     {"en":"\"The line is long, right?\"","hinglish":"\"Line lambi hai na?\"","hi":"\"लाइन लंबी है न?\""},
+     {"en":"\"Do you hate the line?\"","hinglish":"\"Line se chidh hoti hai?\"","hi":"\"लाइन से चिढ़ होती है?\""}
+    ],
+    "answer": 0,
+    "explain": {"en":"Now they may tell you something you never thought of.","hinglish":"Ab woh aisi baat bata sakte hain jo tumne sochi hi nahi.","hi":"अब वे ऐसी बात बता सकते हैं जो तुमने सोची ही नहीं।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"Your class wants an app so that taps are not left open. A cheaper answer to try this week?","hinglish":"Class ko aisa app chahiye ki nal khula na chhoote. Isi hafte try karne layak sasta jawab?","hi":"क्लास को ऐसा ऐप चाहिए कि नल खुला न छूटे। इसी हफ़्ते आज़माने लायक़ सस्ता जवाब?"},
+    "options": [
+     {"en":"Wait until the app is ready","hinglish":"App banne tak ruko","hi":"ऐप बनने तक रुको"},
+     {"en":"A picture above the tap and one student on tap duty","hinglish":"Nal ke upar picture aur ek student ki tap duty","hi":"नल के ऊपर तस्वीर और एक छात्र की नल ड्यूटी"},
+     {"en":"Remove all the taps","hinglish":"Saare nal hata do","hi":"सारे नल हटा दो"}
+    ],
+    "answer": 1,
+    "explain": {"en":"Try the small answer first. If it works, you did not need the app.","hinglish":"Pehle chhota jawab try karo. Chal gaya, to app ki zaroorat hi nahi.","hi":"पहले छोटा जवाब आज़माओ। चल गया, तो ऐप की ज़रूरत ही नहीं।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"listen"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Classes 6 to 8 (projects across subjects)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

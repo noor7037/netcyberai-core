@@ -1,0 +1,1253 @@
+{
+ "chapter_key": "u.c10.information_technology.it402.ch03",
+ "class": 10,
+ "subject_id": "information_technology",
+ "title": "Database Management System using LibreOffice Base",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Data, information, database and DBMS",
+   "labs": [
+    "c10-information_technology-it402-ch03-datainfo"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Tables, fields, records and keys",
+   "labs": [
+    "c10-information_technology-it402-ch03-primarykey"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Creating tables in Base and data types",
+   "labs": [
+    "c10-information_technology-it402-ch03-datatypes"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Relationships and referential integrity",
+   "labs": [
+    "c10-information_technology-it402-ch03-relation"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Queries and SQL",
+   "labs": [
+    "c10-information_technology-it402-ch03-sql"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Forms and reports",
+   "labs": [
+    "c10-information_technology-it402-ch03-reportwiz"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-information_technology-it402-ch03-datainfo",
+   "topic": "1",
+   "template": "sort",
+   "title": {
+    "en": "Data or information?",
+    "hi": "Data या information?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "data",
+      "label": {
+       "en": "Data: raw facts",
+       "hi": "Data: कच्चे तथ्य"
+      }
+     },
+     {
+      "id": "info",
+      "label": {
+       "en": "Information: processed, with meaning",
+       "hi": "Information: प्रोसेस किया, मतलब वाला"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "m1",
+      "text": {
+       "en": "88, 72, 91, 65",
+       "hi": "88, 72, 91, 65 (बस अंक)"
+      },
+      "bin": "data",
+      "why": {
+       "en": "Numbers alone, with no meaning attached.",
+       "hi": "सिर्फ़ संख्याएँ, कोई मतलब नहीं जुड़ा।"
+      }
+     },
+     {
+      "id": "n1",
+      "text": {
+       "en": "Riya, Kabir, Dev",
+       "hi": "रिया, कबीर, देव (बस नाम)"
+      },
+      "bin": "data",
+      "why": {
+       "en": "A list of names tells us nothing more yet.",
+       "hi": "नामों की लिस्ट अभी और कुछ नहीं बताती।"
+      }
+     },
+     {
+      "id": "d1",
+      "text": {
+       "en": "12/04, 13/04, 14/04",
+       "hi": "12/04, 13/04, 14/04 (बस तारीख़ें)"
+      },
+      "bin": "data",
+      "why": {
+       "en": "Dates with no event are raw facts.",
+       "hi": "बिना घटना की तारीख़ें कच्चे तथ्य हैं।"
+      }
+     },
+     {
+      "id": "t1",
+      "text": {
+       "en": "36, 38, 41",
+       "hi": "36, 38, 41 (बस संख्याएँ)"
+      },
+      "bin": "data",
+      "why": {
+       "en": "We do not even know what these measure.",
+       "hi": "हमें यह भी नहीं पता कि ये क्या नाप रही हैं।"
+      }
+     },
+     {
+      "id": "i1",
+      "text": {
+       "en": "Zoya topped Class 10 with 93",
+       "hi": "ज़ोया 93 के साथ Class 10 में सबसे आगे"
+      },
+      "bin": "info",
+      "why": {
+       "en": "Marks were compared and given meaning.",
+       "hi": "अंकों की तुलना करके मतलब दिया गया।"
+      }
+     },
+     {
+      "id": "i2",
+      "text": {
+       "en": "Average of Class 9 is 76",
+       "hi": "Class 9 का औसत 76 है"
+      },
+      "bin": "info",
+      "why": {
+       "en": "The marks were processed into an average.",
+       "hi": "अंकों को प्रोसेस करके औसत बनाया गया।"
+      }
+     },
+     {
+      "id": "i3",
+      "text": {
+       "en": "Three students paid fees late in April",
+       "hi": "अप्रैल में तीन छात्रों ने फ़ीस देर से दी"
+      },
+      "bin": "info",
+      "why": {
+       "en": "Fee records were counted and explained.",
+       "hi": "फ़ीस records गिनकर समझाए गए।"
+      }
+     },
+     {
+      "id": "i4",
+      "text": {
+       "en": "It is hottest on 14 April at 41 °C",
+       "hi": "14 अप्रैल को सबसे ज़्यादा गर्मी, 41 °C"
+      },
+      "bin": "info",
+      "why": {
+       "en": "Dates and readings were joined and compared.",
+       "hi": "तारीख़ें और रीडिंग जोड़कर तुलना की गई।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is the list 88, 72, 91, 65 data or information?",
+      "hi": "88, 72, 91, 65 की लिस्ट data है या information?"
+     },
+     "options": [
+      {
+       "id": "data",
+       "en": "Data, because it has no meaning yet",
+       "hi": "Data, क्योंकि अभी इसका कोई मतलब नहीं"
+      },
+      {
+       "id": "info",
+       "en": "Information",
+       "hi": "इन्फ़ॉर्मेशन"
+      }
+     ],
+     "answer": "data"
+    },
+    {
+     "kind": "do",
+     "target": "card:m1",
+     "expect": "correct:m1",
+     "say": {
+      "en": "Put the card 88, 72, 91, 65 in its bin.",
+      "hi": "88, 72, 91, 65 वाला कार्ड उसके बिन में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:i2",
+     "expect": "correct:i2",
+     "say": {
+      "en": "Now place the card about the Class 9 average.",
+      "hi": "अब Class 9 के औसत वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Data are raw facts: numbers, names and dates with no meaning yet. When data are organised and processed (counted, compared, averaged), they become information that helps someone decide. A DBMS stores data so that it can be turned into information quickly.",
+      "hi": "Data कच्चे तथ्य हैं: संख्याएँ, नाम और तारीख़ें, जिनका अभी कोई मतलब नहीं। जब data को व्यवस्थित और प्रोसेस किया जाता है (गिनना, तुलना करना, औसत निकालना), तो वह information बनता है जो किसी को फ़ैसला लेने में मदद करता है। DBMS, data को इसलिए रखता है कि उसे जल्दी information में बदला जा सके।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is information?",
+        "hi": "इनमें information कौन-सी है?"
+       },
+       "options": [
+        {
+         "en": "Ravi scored the highest marks in the class",
+         "hi": "Class में रवि के सबसे ज़्यादा अंक आए"
+        },
+        {
+         "en": "72",
+         "hi": "72 (एक संख्या)"
+        },
+        {
+         "en": "Ravi",
+         "hi": "रवि (एक नाम)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Comparing marks gave a meaningful result.",
+        "hi": "अंकों की तुलना से मतलब वाला नतीजा मिला।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A bare number is data.",
+         "hi": "अकेली संख्या data है।"
+        },
+        {
+         "en": "A bare name is data.",
+         "hi": "अकेला नाम data है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at your school timetable. Which parts are data, and what information can you get from them?",
+      "hi": "अपना स्कूल का timetable देखो। कौन-से हिस्से data हैं, और उनसे क्या information मिल सकती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch03-primarykey",
+   "topic": "2",
+   "template": "table",
+   "title": {
+    "en": "Which column can be the primary key?",
+    "hi": "कौन-सा column primary key हो सकता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "sort-filter",
+    "tables": {
+     "STUDENT": {
+      "columns": [
+       "ROLLNO",
+       "NAME",
+       "CLASS",
+       "MARKS"
+      ],
+      "rows": [
+       [
+        1,
+        "Riya",
+        10,
+        88
+       ],
+       [
+        2,
+        "Kabir",
+        10,
+        72
+       ],
+       [
+        3,
+        "Riya",
+        9,
+        91
+       ],
+       [
+        4,
+        "Dev",
+        10,
+        65
+       ],
+       [
+        5,
+        "Meher",
+        9,
+        79
+       ],
+       [
+        6,
+        "Aman",
+        10,
+        84
+       ],
+       [
+        7,
+        "Tara",
+        9,
+        58
+       ],
+       [
+        8,
+        "Zoya",
+        10,
+        93
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample table. A primary key must be different in every row. Filter NAME = Riya, then filter ROLLNO = 3, and see how many rows each filter keeps.",
+     "hi": "नमूना तालिका। Primary key हर row में अलग होनी चाहिए। NAME = Riya से फ़िल्टर करो, फिर ROLLNO = 3 से, और देखो हर फ़िल्टर कितनी rows रखता है।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two students are called Riya. Can NAME be the primary key?",
+      "hi": "दो छात्रों का नाम Riya है। क्या NAME primary key हो सकता है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, a primary key cannot repeat",
+       "hi": "नहीं, primary key दोहराई नहीं जा सकती"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, names are good keys",
+       "hi": "हाँ, नाम अच्छी keys हैं"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "filter",
+     "expect": "result",
+     "say": {
+      "en": "Filter NAME = Riya and press Apply.",
+      "hi": "NAME = Riya फ़िल्टर करो और Apply दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "filter",
+     "expect": "result",
+     "say": {
+      "en": "Clear it, then filter ROLLNO = 3 and press Apply.",
+      "hi": "उसे हटाओ, फिर ROLLNO = 3 फ़िल्टर करके Apply दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "NAME = Riya kept two rows, so a name cannot tell students apart. ROLLNO = 3 kept exactly one row: every roll number is different and none is empty, so ROLLNO is the primary key. CLASS repeats too. A key that uniquely picks one record is what lets other tables point to it.",
+      "hi": "NAME = Riya ने दो rows रखीं, यानी नाम से छात्र अलग नहीं पहचाने जाते। ROLLNO = 3 ने ठीक एक row रखी: हर roll number अलग है और कोई ख़ाली नहीं, इसलिए ROLLNO primary key है। CLASS भी दोहराता है। जो key एक ही record को चुन ले, उसी से दूसरी तालिकाएँ उसकी ओर इशारा कर पाती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is CLASS not a primary key here?",
+        "hi": "यहाँ CLASS primary key क्यों नहीं है?"
+       },
+       "options": [
+        {
+         "en": "It is a number",
+         "hi": "यह एक संख्या है"
+        },
+        {
+         "en": "Many students share the same class",
+         "hi": "कई छात्रों की class एक ही है"
+        },
+        {
+         "en": "It is too short",
+         "hi": "यह बहुत छोटा है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A primary key must be unique for every record.",
+        "hi": "Primary key हर record के लिए अनोखी होनी चाहिए।"
+       },
+       "wrong": [
+        {
+         "en": "Numbers can be keys; ROLLNO is a number.",
+         "hi": "संख्याएँ keys हो सकती हैं; ROLLNO भी संख्या है।"
+        },
+        "",
+        {
+         "en": "Length does not matter.",
+         "hi": "लंबाई से फ़र्क़ नहीं पड़ता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Would NAME and CLASS together be unique in this sample? Look for two rows with the same pair.",
+      "hi": "क्या इस नमूने में NAME और CLASS मिलकर अनोखे होंगे? एक जैसी जोड़ी वाली दो rows ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch03-datatypes",
+   "topic": "3",
+   "template": "sort",
+   "title": {
+    "en": "Pick the field type",
+    "hi": "Field का type चुनो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "num",
+      "label": {
+       "en": "Numeric (Integer, Decimal)",
+       "hi": "Numeric (संख्या)"
+      }
+     },
+     {
+      "id": "txt",
+      "label": {
+       "en": "Text (VarChar)",
+       "hi": "Text (अक्षर)"
+      }
+     },
+     {
+      "id": "dt",
+      "label": {
+       "en": "Date/Time",
+       "hi": "Date/Time (तारीख़-समय)"
+      }
+     },
+     {
+      "id": "bool",
+      "label": {
+       "en": "Yes/No (Boolean)",
+       "hi": "Yes/No (हाँ-ना)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "roll",
+      "text": {
+       "en": "Roll number such as 23",
+       "hi": "Roll number, जैसे 23"
+      },
+      "bin": "num",
+      "why": {
+       "en": "A whole number you may sort or count.",
+       "hi": "पूरी संख्या, जिसे छाँट या गिन सकते हो।"
+      }
+     },
+     {
+      "id": "fee",
+      "text": {
+       "en": "Fee paid such as 2500.50",
+       "hi": "दी गई फ़ीस, जैसे 2500.50"
+      },
+      "bin": "num",
+      "why": {
+       "en": "Money with decimals needs Decimal or Numeric.",
+       "hi": "दशमलव वाली रक़म के लिए Decimal या Numeric।"
+      }
+     },
+     {
+      "id": "name",
+      "text": {
+       "en": "Student name",
+       "hi": "छात्र का नाम"
+      },
+      "bin": "txt",
+      "why": {
+       "en": "Names are letters: VarChar.",
+       "hi": "नाम अक्षर हैं: VarChar।"
+      }
+     },
+     {
+      "id": "phone",
+      "text": {
+       "en": "Phone number such as 98100 12345",
+       "hi": "फ़ोन नंबर, जैसे 98100 12345"
+      },
+      "bin": "txt",
+      "why": {
+       "en": "You never add phone numbers, and they may start with 0.",
+       "hi": "फ़ोन नंबर कभी जोड़े नहीं जाते, और 0 से शुरू हो सकते हैं।"
+      }
+     },
+     {
+      "id": "pin",
+      "text": {
+       "en": "Address with house number",
+       "hi": "मकान नंबर वाला पता"
+      },
+      "bin": "txt",
+      "why": {
+       "en": "Mixed letters and numbers are text.",
+       "hi": "अक्षर और अंक मिले हों तो text।"
+      }
+     },
+     {
+      "id": "dob",
+      "text": {
+       "en": "Date of birth",
+       "hi": "जन्म की तारीख़"
+      },
+      "bin": "dt",
+      "why": {
+       "en": "Dates use the Date type.",
+       "hi": "तारीख़ के लिए Date type।"
+      }
+     },
+     {
+      "id": "time",
+      "text": {
+       "en": "Bus arrival time",
+       "hi": "बस आने का समय"
+      },
+      "bin": "dt",
+      "why": {
+       "en": "Times use the Time type.",
+       "hi": "समय के लिए Time type।"
+      }
+     },
+     {
+      "id": "paid",
+      "text": {
+       "en": "Has the fee been paid?",
+       "hi": "क्या फ़ीस दे दी गई?"
+      },
+      "bin": "bool",
+      "why": {
+       "en": "Only two answers: yes or no.",
+       "hi": "सिर्फ़ दो जवाब: हाँ या ना।"
+      }
+     },
+     {
+      "id": "hostel",
+      "text": {
+       "en": "Stays in hostel?",
+       "hi": "हॉस्टल में रहता है?"
+      },
+      "bin": "bool",
+      "why": {
+       "en": "Yes or no again.",
+       "hi": "फिर से हाँ या ना।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A phone number is made of digits. Which type should it get?",
+      "hi": "फ़ोन नंबर अंकों से बनता है। उसे कौन-सा type मिलना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "txt",
+       "en": "Text, because we never do sums with it",
+       "hi": "Text, क्योंकि उससे कभी हिसाब नहीं करते"
+      },
+      {
+       "id": "num",
+       "en": "Integer, because it is digits",
+       "hi": "Integer, क्योंकि उसमें अंक हैं"
+      }
+     ],
+     "answer": "txt"
+    },
+    {
+     "kind": "do",
+     "target": "card:phone",
+     "expect": "correct:phone",
+     "say": {
+      "en": "Place the phone number card.",
+      "hi": "फ़ोन नंबर वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:paid",
+     "expect": "correct:paid",
+     "say": {
+      "en": "Place the fee-paid card.",
+      "hi": "फ़ीस दी गई वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Choose a field type by what you will do with the value. Numbers you add or compare get a numeric type (Integer, Decimal). Words and codes get text (VarChar). Dates and times get Date or Time. Two-answer questions get Boolean (Yes/No). The right type saves space and stops wrong entries.",
+      "hi": "Field type इस हिसाब से चुनो कि मान के साथ क्या करोगे। जिन संख्याओं को जोड़ोगे या तुलना करोगे, उन्हें numeric type (Integer, Decimal)। शब्द और codes को text (VarChar)। तारीख़ और समय को Date या Time। दो जवाब वाले सवालों को Boolean (Yes/No)। सही type से जगह बचती है और ग़लत entries रुकती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A student's photo would be stored as which type?",
+        "hi": "छात्र की फ़ोटो किस type में रखी जाएगी?"
+       },
+       "options": [
+        {
+         "en": "VarChar",
+         "hi": "वारचार"
+        },
+        {
+         "en": "Boolean",
+         "hi": "बूलियन"
+        },
+        {
+         "en": "Image (a binary type)",
+         "hi": "इमेज (binary टाइप)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Pictures and files go in binary types such as Image (LongVarBinary).",
+        "hi": "चित्र और फ़ाइलें Image (LongVarBinary) जैसे binary types में जाती हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Text cannot hold a picture.",
+         "hi": "Text में चित्र नहीं रखा जा सकता।"
+        },
+        {
+         "en": "Boolean holds only yes or no.",
+         "hi": "Boolean सिर्फ़ हाँ या ना रखता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Plan a table for your school library. Give each field a type.",
+      "hi": "अपनी स्कूल लाइब्रेरी के लिए एक तालिका सोचो। हर field को एक type दो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch03-relation",
+   "topic": "4",
+   "template": "table",
+   "title": {
+    "en": "A relationship joins STUDENT and FEES",
+    "hi": "Relationship, STUDENT और FEES को जोड़ती है"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "join",
+    "tables": {
+     "STUDENT": {
+      "columns": [
+       "ROLLNO",
+       "NAME",
+       "CLASS"
+      ],
+      "rows": [
+       [
+        1,
+        "Riya",
+        10
+       ],
+       [
+        2,
+        "Kabir",
+        10
+       ],
+       [
+        3,
+        "Riya",
+        9
+       ],
+       [
+        4,
+        "Dev",
+        10
+       ],
+       [
+        5,
+        "Meher",
+        9
+       ],
+       [
+        6,
+        "Aman",
+        10
+       ]
+      ]
+     },
+     "FEES": {
+      "columns": [
+       "RECEIPT",
+       "ROLLNO",
+       "MONTH",
+       "AMOUNT"
+      ],
+      "rows": [
+       [
+        101,
+        1,
+        "Apr",
+        2500
+       ],
+       [
+        102,
+        2,
+        "Apr",
+        2500
+       ],
+       [
+        103,
+        1,
+        "May",
+        2500
+       ],
+       [
+        104,
+        4,
+        "Apr",
+        2500
+       ],
+       [
+        105,
+        3,
+        "Apr",
+        2400
+       ],
+       [
+        106,
+        1,
+        "Jun",
+        2500
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample tables. ROLLNO is the primary key of STUDENT and a foreign key in FEES. Join them on ROLLNO to see each receipt beside its student.",
+     "hi": "नमूना तालिकाएँ। ROLLNO, STUDENT की primary key है और FEES में foreign key। हर रसीद को उसके छात्र के पास देखने के लिए उन्हें ROLLNO पर जोड़ो।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "ROLLNO 1 appears in three FEES rows. What kind of relationship is STUDENT to FEES?",
+      "hi": "ROLLNO 1, FEES की तीन rows में है। STUDENT और FEES में कैसी relationship है?"
+     },
+     "options": [
+      {
+       "id": "om",
+       "en": "One-to-many: one student, many receipts",
+       "hi": "One-to-many: एक छात्र, कई रसीदें"
+      },
+      {
+       "id": "oo",
+       "en": "One-to-one",
+       "hi": "वन-टू-वन"
+      },
+      {
+       "id": "mm",
+       "en": "Many-to-many",
+       "hi": "मेनी-टू-मेनी"
+      }
+     ],
+     "answer": "om"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Press Run to join the tables on ROLLNO.",
+      "hi": "ROLLNO पर तालिकाएँ जोड़ने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question under the result.",
+      "hi": "नतीजे के नीचे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each FEES row holds a ROLLNO, the foreign key, that points to one row of STUDENT. The join puts the name beside every receipt, so the name is stored only once. Riya (ROLLNO 1) has three receipts: one-to-many. Referential integrity means FEES may not hold a ROLLNO that STUDENT does not have.",
+      "hi": "FEES की हर row में ROLLNO है, यानी foreign key, जो STUDENT की एक row की ओर इशारा करती है। Join हर रसीद के पास नाम रख देता है, इसलिए नाम सिर्फ़ एक बार रखना पड़ता है। Riya (ROLLNO 1) की तीन रसीदें हैं: one-to-many। Referential integrity का मतलब है कि FEES में ऐसा ROLLNO नहीं हो सकता जो STUDENT में न हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which field is the foreign key?",
+        "hi": "Foreign key कौन-सा field है?"
+       },
+       "options": [
+        {
+         "en": "ROLLNO in FEES",
+         "hi": "FEES में ROLLNO"
+        },
+        {
+         "en": "RECEIPT in FEES",
+         "hi": "FEES में RECEIPT"
+        },
+        {
+         "en": "NAME in STUDENT",
+         "hi": "STUDENT में NAME"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A foreign key is a field that refers to the primary key of another table.",
+        "hi": "Foreign key वह field है जो दूसरी तालिका की primary key का reference देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "RECEIPT is FEES's own primary key.",
+         "hi": "RECEIPT, FEES की अपनी primary key है।"
+        },
+        {
+         "en": "NAME is not a key.",
+         "hi": "NAME कोई key नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Count the receipts for each student. Who has none in this sample?",
+      "hi": "हर छात्र की रसीदें गिनो। इस नमूने में किसकी कोई रसीद नहीं है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch03-sql",
+   "topic": "5",
+   "template": "table",
+   "title": {
+    "en": "Ask the table with SQL",
+    "hi": "SQL से तालिका से पूछो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "sql",
+    "tables": {
+     "STUDENT": {
+      "columns": [
+       "ROLLNO",
+       "NAME",
+       "CLASS",
+       "MARKS"
+      ],
+      "rows": [
+       [
+        1,
+        "Riya",
+        10,
+        88
+       ],
+       [
+        2,
+        "Kabir",
+        10,
+        72
+       ],
+       [
+        3,
+        "Riya",
+        9,
+        91
+       ],
+       [
+        4,
+        "Dev",
+        10,
+        65
+       ],
+       [
+        5,
+        "Meher",
+        9,
+        79
+       ],
+       [
+        6,
+        "Aman",
+        10,
+        84
+       ],
+       [
+        7,
+        "Tara",
+        9,
+        58
+       ],
+       [
+        8,
+        "Zoya",
+        10,
+        93
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample table. Run the query, then change it: show only Class 9, or sort by NAME.",
+     "hi": "नमूना तालिका। Query चलाओ, फिर उसे बदलो: सिर्फ़ Class 9 दिखाओ, या NAME से छाँटो।"
+    },
+    "query": "SELECT NAME, MARKS FROM STUDENT WHERE MARKS >= 80 ORDER BY MARKS DESC"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many students have MARKS of 80 or more?",
+      "hi": "कितने छात्रों के MARKS 80 या ज़्यादा हैं?"
+     },
+     "options": [
+      {
+       "id": "four",
+       "en": "4",
+       "hi": "4 छात्र"
+      },
+      {
+       "id": "three",
+       "en": "3",
+       "hi": "3 छात्र"
+      },
+      {
+       "id": "six",
+       "en": "6",
+       "hi": "6 छात्र"
+      }
+     ],
+     "answer": "four"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Press Run.",
+      "hi": "Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question under the result.",
+      "hi": "नतीजे के नीचे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "SELECT names the columns to show, FROM names the table, WHERE keeps only rows that meet the condition, and ORDER BY sorts them, DESC meaning high to low. The result is Zoya 93, Riya 91, Riya 88 and Aman 84. In Base you run such a query from the Queries section; commands that change data, such as UPDATE, go through Tools > SQL.",
+      "hi": "SELECT दिखाने वाले columns बताता है, FROM तालिका बताता है, WHERE सिर्फ़ शर्त पूरी करने वाली rows रखता है, और ORDER BY उन्हें छाँटता है, DESC यानी बड़े से छोटे। नतीजा: Zoya 93, Riya 91, Riya 88 और Aman 84। Base में ऐसी query, Queries वाले हिस्से से चलती है; data बदलने वाले commands, जैसे UPDATE, Tools > SQL से चलते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which clause sorts the result?",
+        "hi": "कौन-सा हिस्सा नतीजे को छाँटता है?"
+       },
+       "options": [
+        "WHERE",
+        "ORDER BY",
+        "FROM"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "ORDER BY column ASC or DESC sorts the rows.",
+        "hi": "ORDER BY column ASC या DESC rows छाँटता है।"
+       },
+       "wrong": [
+        {
+         "en": "WHERE filters rows.",
+         "hi": "WHERE rows फ़िल्टर करता है।"
+        },
+        "",
+        {
+         "en": "FROM names the table.",
+         "hi": "FROM तालिका बताता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write SELECT * FROM STUDENT WHERE CLASS = 9 and run it. How many rows?",
+      "hi": "SELECT * FROM STUDENT WHERE CLASS = 9 लिखकर चलाओ। कितनी rows?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch03-reportwiz",
+   "topic": "6",
+   "template": "sequence",
+   "title": {
+    "en": "The Report Wizard, step by step",
+    "hi": "Report Wizard, स्टेप दर स्टेप"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "fs",
+      "text": {
+       "en": "Field selection: pick the table or query and the fields.",
+       "hi": "Field selection: तालिका या query और fields चुनो।"
+      }
+     },
+     {
+      "id": "lab",
+      "text": {
+       "en": "Labeling fields: set how each field's heading reads.",
+       "hi": "Labeling fields: हर field की heading कैसी दिखे, सेट करो।"
+      }
+     },
+     {
+      "id": "grp",
+      "text": {
+       "en": "Grouping: group records, for example by CLASS.",
+       "hi": "Grouping: records को group करो, जैसे CLASS से।"
+      }
+     },
+     {
+      "id": "sort",
+      "text": {
+       "en": "Sort options: choose the order, for example by NAME.",
+       "hi": "Sort options: क्रम चुनो, जैसे NAME से।"
+      }
+     },
+     {
+      "id": "lay",
+      "text": {
+       "en": "Choose layout: pick a layout and its header and footer.",
+       "hi": "Choose layout: layout और उसका header-footer चुनो।"
+      }
+     },
+     {
+      "id": "make",
+      "text": {
+       "en": "Create report: give a title, choose static or dynamic, Finish.",
+       "hi": "Create report: title दो, static या dynamic चुनो, Finish।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A report is mainly for…",
+      "hi": "Report मुख्य रूप से किसके लिए है?"
+     },
+     "options": [
+      {
+       "id": "show",
+       "en": "Showing and printing data neatly",
+       "hi": "Data को साफ़ दिखाने और print करने के लिए"
+      },
+      {
+       "id": "enter",
+       "en": "Typing new records",
+       "hi": "नए records टाइप करने के लिए"
+      },
+      {
+       "id": "key",
+       "en": "Setting primary keys",
+       "hi": "Primary keys तय करने के लिए"
+      }
+     ],
+     "answer": "show"
+    },
+    {
+     "kind": "do",
+     "target": "item:grp",
+     "expect": "placed:grp",
+     "say": {
+      "en": "Place the Grouping step.",
+      "hi": "Grouping वाला स्टेप रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order all the steps and press Check.",
+      "hi": "सारे स्टेप्स क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Report Wizard builds a report from a table or query in six steps: choose fields, label them, group, sort, choose a layout and create. A dynamic report shows the latest data each time it opens; a static one keeps the data as it was. Forms, made with the Form Wizard, are for entering and editing data.",
+      "hi": "Report Wizard छह स्टेप्स में तालिका या query से report बनाता है: fields चुनो, उनके labels दो, group, sort, layout चुनो और बनाओ। Dynamic report हर बार खुलने पर ताज़ा data दिखाती है; static report data को वैसा ही रखती है जैसा था। Forms, जो Form Wizard से बनते हैं, data डालने और बदलने के लिए हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You want the monthly fee report to always show the newest payments. Which choice?",
+        "hi": "तुम चाहते हो कि महीने की फ़ीस report हमेशा नए भुगतान दिखाए। कौन-सा विकल्प?"
+       },
+       "options": [
+        {
+         "en": "Static report",
+         "hi": "स्टैटिक रिपोर्ट"
+        },
+        {
+         "en": "A form",
+         "hi": "एक form"
+        },
+        {
+         "en": "Dynamic report",
+         "hi": "डायनेमिक रिपोर्ट"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A dynamic report reads the table again whenever it opens.",
+        "hi": "Dynamic report हर बार खुलने पर तालिका दोबारा पढ़ती है।"
+       },
+       "wrong": [
+        {
+         "en": "Static keeps the old data.",
+         "hi": "Static पुराना data रखती है।"
+        },
+        {
+         "en": "A form is for entering data.",
+         "hi": "Form, data डालने के लिए है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which report would your class teacher want from a STUDENT table? List its fields and grouping.",
+      "hi": "STUDENT तालिका से तुम्हारी class teacher कौन-सी report चाहेंगी? उसके fields और grouping लिखो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

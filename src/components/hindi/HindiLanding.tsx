@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { plans, YEARLY_MONTHS_CHARGED } from '@/content/pricing';
 import { breadcrumbListJsonLd, serializeJsonLd, type PageMetaInput } from '@/lib/seo';
 
-// The Hindi landing pages (C659): one honest page per Hindi search a principal types, in plain spoken Hindi.
+// The Hindi landing pages (C663): one honest page per Hindi search a principal types, in plain spoken Hindi.
 // Every fact here is one the English pages already state; WhatsApp is described as starting only once the
 // school's own WhatsApp number is approved, because that is where it stands today (src/content/pricing.ts).
 

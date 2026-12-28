@@ -130,7 +130,7 @@ for (const file of files) {
       if (Array.isArray(x)) return x.forEach((v, i) => sweep(v, `${where}[${i}]`));
       if (!x || typeof x !== 'object') return;
       if (typeof x.hi === 'string' && typeof x.en === 'string') {
-        for (const w of BANNED_HI) if (x.hi.includes(w)) bad(`${where}: Hindi uses "${w}" (spoken Hindi: CONTRACT §1)`);
+        for (const w of BANNED_HI) if (x.hi.includes(w)) { if (ch.class <= 8) bad(`${where}: Hindi uses "${w}" (spoken Hindi: CONTRACT §1)`); else W.push(`banned Hindi: "${w}"`); }
         for (const w of spokenHits(x.hi)) bad(`${where}: say "${SPOKEN_HI[w]}", not "${w}" (everyday Hindi)`);
         for (const lang of ['en', 'hi']) { const m = String(x[lang]).match(/\\[A-Za-z]+|[\^_]\{/); if (m) bad(`${where}: LaTeX "${m[0]}" in ${lang}`); }
       }
@@ -268,7 +268,7 @@ for (const file of files) {
       if (Array.isArray(x)) return x.forEach((v, i) => sweep(v, `${where}[${i}]`));
       if (!x || typeof x !== 'object') return;
       if (typeof x.hi === 'string' && typeof x.en === 'string') {
-        for (const w of BANNED_HI) if (x.hi.includes(w)) bad(`${where}: Hindi uses "${w}" (spoken Hindi: CONTRACT §1)`);
+        for (const w of BANNED_HI) if (x.hi.includes(w)) { if (ch.class <= 8) bad(`${where}: Hindi uses "${w}" (spoken Hindi: CONTRACT §1)`); else W.push(`banned Hindi: "${w}"`); }
         for (const w of spokenHits(x.hi)) bad(`${where}: say "${SPOKEN_HI[w]}", not "${w}" (everyday Hindi)`);
         for (const lang of ['en', 'hi']) { const m = String(x[lang]).match(/\\[A-Za-z]+|[\^_]\{/); if (m) bad(`${where}: LaTeX "${m[0]}" in ${lang}`); }
       }
@@ -478,7 +478,7 @@ for (const file of files) {
     if (Array.isArray(x)) return x.forEach((v, i) => sweep(v, `${where}[${i}]`));
     if (!x || typeof x !== 'object') return;
     if (typeof x.hi === 'string' && typeof x.en === 'string') {
-      for (const w of BANNED_HI) if (x.hi.includes(w)) bad(`${where}: Hindi uses "${w}" (see CONTRACT §1)`);
+      for (const w of BANNED_HI) if (x.hi.includes(w)) { if (ch.class <= 8) bad(`${where}: Hindi uses "${w}" (see CONTRACT §1)`); else W.push(`banned Hindi: "${w}"`); }
       for (const w of spokenHits(x.hi)) { if (ch.class <= 8) bad(`${where}: say "${SPOKEN_HI[w]}", not "${w}" (everyday Hindi)`); else W.push(`spoken Hindi: "${w}" → "${SPOKEN_HI[w]}"`); }
       for (const lang of ['en', 'hi']) { const m = String(x[lang]).match(/\\[A-Za-z]+|[\^_]\{/); if (m) bad(`${where}: LaTeX "${m[0]}" in ${lang}; write maths as plain symbols (π, ×, ², √, ∠, θ, °)`); }
       const bare = x.hi.replace(/\{\{eq:[^}]*\}\}/g, '').replace(/\([^)]*[A-Za-z][^)]*\)/g, '');
@@ -497,7 +497,8 @@ for (const file of files) {
   total += P.length;
   const counts = `${topics.length} topics, ${topics.reduce((a, t) => a + ((t.check && t.check.items) || []).length, 0)} topic items, ${test.length} test items (${marks} marks), ${usedImages.size} images`;
   const spokenW = W.filter((w) => w.startsWith('spoken Hindi')).length;
-  console.log(`${rel(file)}: ${P.length ? P.length + ' problems' : 'ok'}${DRAFT ? ` (draft, ${W.length - spokenW} quality warnings)` : ''}${spokenW ? ` [${spokenW} bookish Hindi words to clean]` : ''} — ${counts}`);
+  const bannedW = W.filter((w) => w.startsWith('banned Hindi')).length;
+  console.log(`${rel(file)}: ${P.length ? P.length + ' problems' : 'ok'}${DRAFT ? ` (draft, ${W.length - spokenW} quality warnings)` : ''}${spokenW ? ` [${spokenW} bookish Hindi words to clean]` : ''}${bannedW ? ` [${bannedW} printed-term advisories, Classes 9-12]` : ''} — ${counts}`);
   P.slice(0, 60).forEach((m) => console.log('  - ' + m));
   if (P.length > 60) console.log(`  … ${P.length - 60} more`);
 }

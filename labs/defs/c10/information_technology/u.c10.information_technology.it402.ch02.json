@@ -1,0 +1,1337 @@
+{
+ "chapter_key": "u.c10.information_technology.it402.ch02",
+ "class": 10,
+ "subject_id": "information_technology",
+ "title": "Electronic Spreadsheet (Advanced) using LibreOffice Calc",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Consolidating data",
+   "labs": [
+    "c10-information_technology-it402-ch02-consolidate"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Subtotals",
+   "labs": [
+    "c10-information_technology-it402-ch02-subtotals"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "What-if analysis: scenarios and multiple operations",
+   "labs": [
+    "c10-information_technology-it402-ch02-whatif"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Goal Seek and Solver",
+   "labs": [
+    "c10-information_technology-it402-ch02-goalseek"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Linking sheets, files, hyperlinks and external data",
+   "labs": [
+    "c10-information_technology-it402-ch02-links"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Sharing and reviewing a spreadsheet",
+   "labs": [
+    "c10-information_technology-it402-ch02-review"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7",
+   "title": "Macros",
+   "labs": [
+    "c10-information_technology-it402-ch02-macro"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-information_technology-it402-ch02-consolidate",
+   "topic": "1",
+   "template": "table",
+   "title": {
+    "en": "Consolidate three branches by item",
+    "hi": "तीन ब्रांचों को item के हिसाब से consolidate करो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "group",
+    "tables": {
+     "SALES": {
+      "columns": [
+       "Branch",
+       "Item",
+       "Qty"
+      ],
+      "rows": [
+       [
+        "North",
+        "Pens",
+        120
+       ],
+       [
+        "North",
+        "Notebooks",
+        80
+       ],
+       [
+        "North",
+        "Bags",
+        15
+       ],
+       [
+        "South",
+        "Pens",
+        95
+       ],
+       [
+        "South",
+        "Notebooks",
+        110
+       ],
+       [
+        "South",
+        "Bags",
+        22
+       ],
+       [
+        "East",
+        "Pens",
+        140
+       ],
+       [
+        "East",
+        "Notebooks",
+        60
+       ],
+       [
+        "East",
+        "Bags",
+        18
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample data: three shop branches sold pens, notebooks and bags. Consolidate means one total for each item label, adding up the matching rows of every branch. Pick Item as the group and SUM of Qty, then Run.",
+     "hi": "नमूना डेटा: तीन दुकान ब्रांचों ने pens, notebooks और bags बेचे। Consolidate यानी हर item label का एक total, हर ब्रांच की मिलती rows जोड़कर। Item को group चुनो और Qty का SUM, फिर Run दबाओ।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Each branch has its own Pens row. After consolidating by label, how many Pens rows will you see?",
+      "hi": "हर ब्रांच की अपनी Pens row है। Label के हिसाब से consolidate करने के बाद Pens की कितनी rows दिखेंगी?"
+     },
+     "options": [
+      {
+       "id": "one",
+       "en": "One row, the total of all branches",
+       "hi": "एक row, सारी ब्रांचों का total"
+      },
+      {
+       "id": "three",
+       "en": "Three rows, one per branch",
+       "hi": "तीन rows, हर ब्रांच की एक"
+      },
+      {
+       "id": "zero",
+       "en": "No row",
+       "hi": "कोई row नहीं"
+      }
+     ],
+     "answer": "one"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Choose Item as the group, SUM of Qty, and press Run.",
+      "hi": "Item को group चुनो, Qty का SUM, और Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question under the table.",
+      "hi": "तालिका के नीचे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Data > Consolidate does this for ranges on different sheets or files: it matches rows by their labels and applies one function, here Sum. Pens = 120 + 95 + 140 = 355. Tick 'Link to source data' and the result updates when a branch sheet changes.",
+      "hi": "Data > Consolidate यही काम अलग sheets या फ़ाइलों की ranges पर करता है: rows को उनके labels से मिलाकर एक function लगाता है, यहाँ Sum। Pens = 120 + 95 + 140 = 355। 'Link to source data' पर टिक करो, तो किसी ब्रांच की sheet बदलने पर नतीजा अपने-आप बदल जाएगा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the consolidated total of Notebooks?",
+        "hi": "Notebooks का consolidated total क्या है?"
+       },
+       "options": [
+        {
+         "en": "250",
+         "hi": "250 नग"
+        },
+        {
+         "en": "110",
+         "hi": "110 नग"
+        },
+        {
+         "en": "355",
+         "hi": "355 नग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "80 + 110 + 60 = 250.",
+        "hi": "80 + 110 + 60 = 250।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is South alone.",
+         "hi": "वह सिर्फ़ South है।"
+        },
+        {
+         "en": "That is Pens.",
+         "hi": "वह Pens है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Group by Branch instead. Which branch sold the most items in all?",
+      "hi": "अब Branch से group करो। किस ब्रांच ने कुल मिलाकर सबसे ज़्यादा बेचा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch02-subtotals",
+   "topic": "2",
+   "template": "table",
+   "title": {
+    "en": "Subtotals by section",
+    "hi": "Section के हिसाब से subtotals"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "group",
+    "tables": {
+     "RESULT": {
+      "columns": [
+       "Section",
+       "Student",
+       "Marks"
+      ],
+      "rows": [
+       [
+        "A",
+        "Riya",
+        78
+       ],
+       [
+        "A",
+        "Kabir",
+        64
+       ],
+       [
+        "A",
+        "Zoya",
+        85
+       ],
+       [
+        "B",
+        "Dev",
+        72
+       ],
+       [
+        "B",
+        "Meher",
+        90
+       ],
+       [
+        "B",
+        "Aman",
+        58
+       ],
+       [
+        "C",
+        "Tara",
+        81
+       ],
+       [
+        "C",
+        "Ravi",
+        69
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample marks of eight students in three sections. A subtotal adds up each group of rows. Group by Section, SUM of Marks, and Run.",
+     "hi": "तीन sections के आठ छात्रों के नमूना अंक। Subtotal हर group की rows का जोड़ है। Section से group करो, Marks का SUM, और Run दबाओ।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Section C has only two students. Will its subtotal be the largest?",
+      "hi": "Section C में सिर्फ़ दो छात्र हैं। क्या उसका subtotal सबसे बड़ा होगा?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, fewer rows give a smaller sum here",
+       "hi": "नहीं, कम rows से यहाँ जोड़ छोटा होगा"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, it is always the largest",
+       "hi": "हाँ, वह हमेशा सबसे बड़ा होता है"
+      },
+      {
+       "id": "same",
+       "en": "All subtotals are equal",
+       "hi": "सारे subtotals बराबर होते हैं"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Pick Section as the group, SUM of Marks, and press Run.",
+      "hi": "Section को group चुनो, Marks का SUM, और Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer: which section has the largest total?",
+      "hi": "जवाब दो: किस section का total सबसे बड़ा है?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Data > Subtotals sorts the rows into groups (here by Section), inserts a subtotal row after each group and a grand total at the end. A: 227, B: 220, C: 150. You can group by up to three columns using the 1st, 2nd and 3rd Group tabs.",
+      "hi": "Data > Subtotals rows को groups में छाँटता है (यहाँ Section से), हर group के बाद subtotal row और आख़िर में grand total जोड़ता है। A: 227, B: 220, C: 150। 1st, 2nd और 3rd Group tabs से तीन columns तक group कर सकते हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which function would show each section's average instead of its sum?",
+        "hi": "हर section का जोड़ नहीं, औसत किस function से दिखेगा?"
+       },
+       "options": [
+        {
+         "en": "Count",
+         "hi": "Count फ़ंक्शन"
+        },
+        {
+         "en": "Average",
+         "hi": "Average फ़ंक्शन"
+        },
+        {
+         "en": "Max",
+         "hi": "Max फ़ंक्शन"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Choose Average in Use function.",
+        "hi": "Use function में Average चुनो।"
+       },
+       "wrong": [
+        {
+         "en": "Count tells how many students, not their average.",
+         "hi": "Count बताता है कितने छात्र, उनका औसत नहीं।"
+        },
+        "",
+        {
+         "en": "Max gives the top mark only.",
+         "hi": "Max सिर्फ़ सबसे ऊँचा अंक देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try COUNT by Section. Does the count match the number of students?",
+      "hi": "Section से COUNT आज़माओ। क्या गिनती छात्रों की संख्या से मिलती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch02-whatif",
+   "topic": "3",
+   "template": "table",
+   "title": {
+    "en": "What if the bus costs more?",
+    "hi": "अगर bus महँगी हो जाए तो?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "spreadsheet",
+    "tables": {
+     "TRIP": {
+      "columns": [
+       "Item",
+       "Cost"
+      ],
+      "rows": [
+       [
+        "Bus",
+        6000
+       ],
+       [
+        "Entry",
+        4500
+       ],
+       [
+        "Lunch",
+        7500
+       ],
+       [
+        "Guide",
+        1500
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample class-trip budget. First find the total with =SUM(B2:B5). Then change the Bus cost and calculate again: that is a what-if question.",
+     "hi": "Class trip का नमूना बजट। पहले =SUM(B2:B5) से total निकालो। फिर Bus की लागत बदलो और दोबारा calculate करो: यही what-if सवाल है।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If the bus cost goes up by ₹1,000 and nothing else changes, what happens to the total?",
+      "hi": "अगर bus की लागत ₹1,000 बढ़े और बाकी कुछ न बदले, तो total का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "up",
+       "en": "It also goes up by ₹1,000",
+       "hi": "वह भी ₹1,000 बढ़ेगा"
+      },
+      {
+       "id": "same",
+       "en": "It stays the same",
+       "hi": "वह वैसा ही रहेगा"
+      },
+      {
+       "id": "double",
+       "en": "It doubles",
+       "hi": "वह दोगुना हो जाएगा"
+      }
+     ],
+     "answer": "up"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Type =SUM(B2:B5) in the formula box and press Calculate.",
+      "hi": "Formula बॉक्स में =SUM(B2:B5) लिखो और Calculate दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Change the Bus cost to 7000, then press Calculate again.",
+      "hi": "Bus की लागत 7000 करो, फिर दोबारा Calculate दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The total went from ₹19,500 to ₹20,500. Asking 'what if this input changes?' is what-if analysis. Calc's Scenarios save whole sets of inputs (say, Cheap plan and Comfort plan) so you can switch between them, and Data > Multiple Operations shows the formula's result for many input values in one table.",
+      "hi": "Total ₹19,500 से ₹20,500 हो गया। 'अगर यह input बदले तो?' पूछना ही what-if analysis है। Calc के Scenarios inputs के पूरे सेट (जैसे Cheap plan और Comfort plan) सेव करते हैं ताकि उनमें बदल सको, और Data > Multiple Operations कई input values के लिए formula का नतीजा एक तालिका में दिखाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which tool saves a named set of input values that you can switch to later?",
+        "hi": "कौन-सा टूल inputs का नाम वाला सेट सेव करता है, जिस पर बाद में जा सको?"
+       },
+       "options": [
+        {
+         "en": "Subtotals",
+         "hi": "Subtotals टूल"
+        },
+        {
+         "en": "Hyperlink",
+         "hi": "Hyperlink टूल"
+        },
+        {
+         "en": "Scenarios",
+         "hi": "Scenarios टूल"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Tools > Scenarios creates named scenarios.",
+        "hi": "Tools > Scenarios नाम वाले scenarios बनाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Subtotals add up groups of rows.",
+         "hi": "Subtotals rows के groups जोड़ते हैं।"
+        },
+        {
+         "en": "A hyperlink jumps to a place.",
+         "hi": "Hyperlink किसी जगह पर ले जाता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a 'cheap plan' in your head: lunch 5000, guide 0. What would the total be?",
+      "hi": "मन में 'cheap plan' बनाओ: lunch 5000, guide 0। Total क्या होगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch02-goalseek",
+   "topic": "4",
+   "template": "table",
+   "title": {
+    "en": "Goal seek by hand: what mark do I need?",
+    "hi": "हाथ से goal seek: मुझे कितने अंक चाहिए?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "spreadsheet",
+    "tables": {
+     "TESTS": {
+      "columns": [
+       "Test",
+       "Marks"
+      ],
+      "rows": [
+       [
+        "Test1",
+        72
+       ],
+       [
+        "Test2",
+        78
+       ],
+       [
+        "Test3",
+        85
+       ],
+       [
+        "Test4",
+        70
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample marks. Ana wants an average of 80 over four tests. Test4 is not written yet; it shows 70 as a guess. Find =AVERAGE(B2:B5), then change Test4 until the average is exactly 80.",
+     "hi": "नमूना अंक। आना को चार टेस्ट में 80 का औसत चाहिए। Test4 अभी हुआ नहीं; अंदाज़े से 70 लिखा है। =AVERAGE(B2:B5) निकालो, फिर Test4 तब तक बदलो जब तक औसत ठीक 80 न हो जाए।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Her first three marks average about 78. Will she need more or less than 80 in Test4?",
+      "hi": "पहले तीन अंकों का औसत लगभग 78 है। Test4 में उसे 80 से ज़्यादा चाहिए या कम?"
+     },
+     "options": [
+      {
+       "id": "more",
+       "en": "More than 80",
+       "hi": "80 से ज़्यादा"
+      },
+      {
+       "id": "less",
+       "en": "Less than 80",
+       "hi": "80 से कम"
+      },
+      {
+       "id": "same",
+       "en": "Exactly 80",
+       "hi": "ठीक 80"
+      }
+     ],
+     "answer": "more"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Type =AVERAGE(B2:B5) and press Calculate.",
+      "hi": "=AVERAGE(B2:B5) लिखो और Calculate दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Set Test4 to 85 and press Calculate again.",
+      "hi": "Test4 को 85 करो और दोबारा Calculate दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "With 70 the average is 76.25; with 85 it is exactly 80, because 72 + 78 + 85 + 85 = 320 and 320 ÷ 4 = 80. You searched for the input that gives a target result. Tools > Goal Seek does this search for you: Formula cell B6, Target value 80, Variable cell B5.",
+      "hi": "70 पर औसत 76.25 है; 85 पर ठीक 80, क्योंकि 72 + 78 + 85 + 85 = 320 और 320 ÷ 4 = 80। तुमने वह input ढूँढा जो तय नतीजा दे। Tools > Goal Seek यह खोज तुम्हारे लिए करता है: Formula cell B6, Target value 80, Variable cell B5।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In Goal Seek, the cell you allow Calc to change is called the…",
+        "hi": "Goal Seek में जिस cell को Calc बदल सकता है, उसे क्या कहते हैं?"
+       },
+       "options": [
+        {
+         "en": "variable cell",
+         "hi": "वेरिएबल सेल"
+        },
+        {
+         "en": "formula cell",
+         "hi": "फ़ॉर्मूला सेल"
+        },
+        {
+         "en": "target value",
+         "hi": "टारगेट वैल्यू"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Goal Seek changes the variable cell until the formula cell reaches the target value.",
+        "hi": "Goal Seek, variable cell को तब तक बदलता है जब तक formula cell, target value तक न पहुँचे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That holds the formula whose result you want.",
+         "hi": "उसमें वह formula है जिसका नतीजा चाहिए।"
+        },
+        {
+         "en": "That is the result you want, a number.",
+         "hi": "वह चाहा हुआ नतीजा है, एक संख्या।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "What mark in Test4 would give an average of 75? Try it.",
+      "hi": "Test4 में कितने अंकों से औसत 75 होगा? आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch02-links",
+   "topic": "5",
+   "template": "match",
+   "title": {
+    "en": "Linking sheets, files and the web",
+    "hi": "Sheets, फ़ाइलें और वेब जोड़ना"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "rel",
+      "left": {
+       "en": "=Sheet2.B4",
+       "hi": "=Sheet2.B4"
+      },
+      "right": {
+       "en": "The value of cell B4 on Sheet2 of this file",
+       "hi": "इसी फ़ाइल की Sheet2 के cell B4 का मान"
+      },
+      "why": {
+       "en": "In Calc a dot separates the sheet name from the cell.",
+       "hi": "Calc में sheet के नाम और cell के बीच डॉट आता है।"
+      }
+     },
+     {
+      "id": "abs",
+      "left": {
+       "en": "=$Sheet2.$B$4",
+       "hi": "=$Sheet2.$B$4"
+      },
+      "right": {
+       "en": "The same cell, fixed even when the formula is copied",
+       "hi": "वही cell, formula कॉपी करने पर भी तय"
+      },
+      "why": {
+       "en": "$ makes the reference absolute.",
+       "hi": "$ से reference absolute बनता है।"
+      }
+     },
+     {
+      "id": "file",
+      "left": {
+       "en": "='file:///D:/Sales.ods'#$Sheet1.A1",
+       "hi": "='file:///D:/Sales.ods'#$Sheet1.A1"
+      },
+      "right": {
+       "en": "A cell in another spreadsheet file",
+       "hi": "किसी दूसरी spreadsheet फ़ाइल का cell"
+      },
+      "why": {
+       "en": "The file path, then # and the cell.",
+       "hi": "पहले फ़ाइल का path, फिर # और cell।"
+      }
+     },
+     {
+      "id": "hyp",
+      "left": {
+       "en": "Ctrl+K",
+       "hi": "Ctrl+K दबाना"
+      },
+      "right": {
+       "en": "Insert a hyperlink to a web page, file or cell",
+       "hi": "वेब पेज, फ़ाइल या cell का hyperlink लगाना"
+      },
+      "why": {
+       "en": "It is Insert > Hyperlink.",
+       "hi": "यह Insert > Hyperlink है।"
+      }
+     },
+     {
+      "id": "ext",
+      "left": {
+       "en": "Sheet > Link to External Data",
+       "hi": "Sheet > Link to External Data"
+      },
+      "right": {
+       "en": "Bring a table from an HTML page or another file, and refresh it",
+       "hi": "HTML पेज या दूसरी फ़ाइल से तालिका लाना और ताज़ा करना"
+      },
+      "why": {
+       "en": "It can update every few seconds.",
+       "hi": "यह हर कुछ सेकंड में update हो सकता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which symbol joins a sheet name to a cell in a Calc formula?",
+      "hi": "Calc formula में sheet के नाम को cell से कौन-सा चिह्न जोड़ता है?"
+     },
+     "options": [
+      {
+       "id": "dot",
+       "en": "A dot, as in Sheet2.B4",
+       "hi": "डॉट, जैसे Sheet2.B4"
+      },
+      {
+       "id": "ex",
+       "en": "An exclamation mark, Sheet2!B4",
+       "hi": "विस्मयादिबोधक चिह्न, Sheet2!B4"
+      },
+      {
+       "id": "colon",
+       "en": "A colon, Sheet2:B4",
+       "hi": "कोलन, Sheet2:B4"
+      }
+     ],
+     "answer": "dot"
+    },
+    {
+     "kind": "do",
+     "target": "left:rel",
+     "expect": "matched:rel",
+     "say": {
+      "en": "Tap =Sheet2.B4, then its meaning.",
+      "hi": "=Sheet2.B4 दबाओ, फिर उसका मतलब।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:file",
+     "expect": "matched:file",
+     "say": {
+      "en": "Now match the reference with file:///.",
+      "hi": "अब file:/// वाला reference मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Calc links data at three distances: another sheet (=Sheet2.B4), another file (='file:///…'#$Sheet1.A1) and the outside world (hyperlinks with Ctrl+K, and tables pulled in with Sheet > Link to External Data). A $ before the sheet, column or row keeps that part fixed when you copy the formula. Some spreadsheets use ! instead of a dot.",
+      "hi": "Calc तीन दूरी पर data जोड़ता है: दूसरी sheet (=Sheet2.B4), दूसरी फ़ाइल (='file:///…'#$Sheet1.A1) और बाहर की दुनिया (Ctrl+K से hyperlinks, और Sheet > Link to External Data से लाई गई तालिकाएँ)। Sheet, column या row से पहले $ लगाने पर formula कॉपी करते समय वह हिस्सा नहीं बदलता। कुछ spreadsheets में डॉट की जगह ! आता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A teacher's file must always show the total from cell D10 of the sheet Marks. Which formula?",
+        "hi": "टीचर की फ़ाइल में हमेशा Marks sheet के cell D10 का total दिखना है। कौन-सा formula?"
+       },
+       "options": [
+        {
+         "en": "=D10",
+         "hi": "=D10 वाला"
+        },
+        {
+         "en": "=Marks.D10",
+         "hi": "=Marks.D10 वाला"
+        },
+        {
+         "en": "=Marks+D10",
+         "hi": "=Marks+D10 वाला"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Sheet name, dot, cell: =Marks.D10.",
+        "hi": "Sheet का नाम, डॉट, cell: =Marks.D10।"
+       },
+       "wrong": [
+        {
+         "en": "That is D10 of the current sheet.",
+         "hi": "वह मौजूदा sheet का D10 है।"
+        },
+        "",
+        {
+         "en": "+ adds; it does not refer to a sheet.",
+         "hi": "+ जोड़ता है; sheet का reference नहीं देता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "In a Calc file, type = then click a cell on another sheet and press Enter. Read the reference Calc wrote.",
+      "hi": "Calc फ़ाइल में = लिखो, फिर दूसरी sheet के किसी cell पर क्लिक करके Enter दबाओ। Calc ने जो reference लिखा, उसे पढ़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch02-review",
+   "topic": "6",
+   "template": "scenario",
+   "title": {
+    "en": "Reviewing a shared budget",
+    "hi": "Shared बजट की review"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "Treasurer of the eco club checking the budget sheet",
+     "hi": "Eco club का treasurer, बजट sheet जाँच रहा"
+    },
+    "scenes": [
+     {
+      "id": "start",
+      "text": {
+       "en": "Three members will edit the club's budget spreadsheet on the school network this week. You must see later who changed what. What do you do first?",
+       "hi": "इस हफ़्ते तीन सदस्य स्कूल नेटवर्क पर क्लब की बजट spreadsheet बदलेंगे। तुम्हें बाद में देखना है कि किसने क्या बदला। पहले क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "share",
+        "text": {
+         "en": "Tools > Share Spreadsheet, and Edit > Track Changes > Record",
+         "hi": "Tools > Share Spreadsheet, और Edit > Track Changes > Record"
+        },
+        "next": "edits",
+        "good": true,
+        "feedback": {
+         "en": "Now everyone can edit, and each change is marked with the author and time.",
+         "hi": "अब सब बदल सकते हैं, और हर बदलाव पर लेखक और समय दर्ज होगा।"
+        }
+       },
+       {
+        "id": "copies",
+        "text": {
+         "en": "Email each member a separate copy",
+         "hi": "हर सदस्य को अलग कॉपी email करो"
+        },
+        "next": "merge",
+        "feedback": {
+         "en": "Possible, but you will have to combine the copies afterwards.",
+         "hi": "हो सकता है, पर बाद में कॉपियाँ मिलानी पड़ेंगी।"
+        }
+       },
+       {
+        "id": "nothing",
+        "text": {
+         "en": "Just let them edit; you will remember",
+         "hi": "बस बदलने दो; तुम याद रख लोगे"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "Without recording, you cannot tell who changed a cell.",
+         "hi": "Record किए बिना पता नहीं चलेगा कि cell किसने बदला।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "merge",
+      "text": {
+       "en": "Three edited copies come back. How do you bring their changes into your file?",
+       "hi": "तीन बदली हुई कॉपियाँ वापस आईं। उनके बदलाव अपनी फ़ाइल में कैसे लाओगे?"
+      },
+      "choices": [
+       {
+        "id": "merged",
+        "text": {
+         "en": "Edit > Track Changes > Merge Document, one copy at a time",
+         "hi": "Edit > Track Changes > Merge Document, एक-एक कॉपी"
+        },
+        "next": "edits",
+        "good": true,
+        "feedback": {
+         "en": "Merge shows every member's changes in your file for review.",
+         "hi": "Merge हर सदस्य के बदलाव तुम्हारी फ़ाइल में review के लिए दिखाता है।"
+        }
+       },
+       {
+        "id": "retype",
+        "text": {
+         "en": "Retype their numbers by hand",
+         "hi": "उनके numbers हाथ से दोबारा लिखो"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "Slow, and mistakes creep in.",
+         "hi": "धीमा, और ग़लतियाँ होती हैं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "edits",
+      "text": {
+       "en": "Riya raised 'Plants' from ₹800 to ₹1,500 and left a note asking why. Dev deleted the 'Posters' row by mistake. What do you do?",
+       "hi": "रिया ने 'Plants' को ₹800 से ₹1,500 किया और एक note में पूछा क्यों। देव ने ग़लती से 'Posters' वाली row मिटा दी। अब क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "manage",
+        "text": {
+         "en": "Open Edit > Track Changes > Manage: accept Riya's change, reject Dev's",
+         "hi": "Edit > Track Changes > Manage खोलो: रिया का बदलाव accept, देव का reject"
+        },
+        "next": "note",
+        "good": true,
+        "feedback": {
+         "en": "Accept keeps a change; reject undoes it, so the Posters row comes back.",
+         "hi": "Accept बदलाव रखता है; reject उसे वापस करता है, तो Posters row लौट आती है।"
+        }
+       },
+       {
+        "id": "all",
+        "text": {
+         "en": "Accept All",
+         "hi": "Accept All"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "That also keeps Dev's mistake.",
+         "hi": "इससे देव की ग़लती भी रह जाएगी।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "note",
+      "text": {
+       "en": "You want to answer Riya's question right next to the cell. How?",
+       "hi": "रिया के सवाल का जवाब उसी cell के पास देना है। कैसे?"
+      },
+      "choices": [
+       {
+        "id": "comment",
+        "text": {
+         "en": "Insert > Comment (Ctrl+Alt+C) on the cell",
+         "hi": "Cell पर Insert > Comment (Ctrl+Alt+C)"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "A comment sits on the cell and shows when you point at it.",
+         "hi": "Comment cell पर रहता है और pointer ले जाने पर दिखता है।"
+        }
+       },
+       {
+        "id": "typecell",
+        "text": {
+         "en": "Type the answer into the cell itself",
+         "hi": "जवाब उसी cell में लिख दो"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "That overwrites the number.",
+         "hi": "इससे number मिट जाएगा।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:start:share",
+     "expect": "chose:share",
+     "say": {
+      "en": "Choose how to start the week.",
+      "hi": "चुनो कि हफ़्ता कैसे शुरू करोगे।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Dev's deleted row is shown as a recorded change. If you reject that change, what happens?",
+      "hi": "देव की मिटाई row एक recorded change के रूप में दिखती है। उसे reject करो तो क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "back",
+       "en": "The row comes back",
+       "hi": "Row वापस आ जाती है"
+      },
+      {
+       "id": "gone",
+       "en": "It is deleted for ever",
+       "hi": "वह हमेशा के लिए मिट जाती है"
+      },
+      {
+       "id": "dev",
+       "en": "Dev's account is removed",
+       "hi": "देव का account हट जाता है"
+      }
+     ],
+     "answer": "back"
+    },
+    {
+     "kind": "do",
+     "target": "choice:edits:manage",
+     "expect": "chose:manage",
+     "say": {
+      "en": "Choose what to do with the two changes.",
+      "hi": "दोनों बदलावों का क्या करोगे, चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:note:comment",
+     "expect": "chose:comment",
+     "say": {
+      "en": "Choose how to answer Riya.",
+      "hi": "रिया को कैसे जवाब दोगे, चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Reviewing has four tools. Share Spreadsheet lets several people edit. Record Changes (Ctrl+Shift+C) marks every change with its author and time. Manage lets you accept or reject each one. Comments hold notes on cells. Merge Document joins changes from copies, and Compare Document shows the differences between two versions.",
+      "hi": "Review के चार टूल हैं। Share Spreadsheet से कई लोग बदल सकते हैं। Record Changes (Ctrl+Shift+C) हर बदलाव पर लेखक और समय दर्ज करता है। Manage से हर बदलाव accept या reject कर सकते हो। Comments, cells पर notes रखते हैं। Merge Document कॉपियों के बदलाव जोड़ता है, और Compare Document दो versions का अंतर दिखाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which keys switch on Record Changes in Calc?",
+        "hi": "Calc में Record Changes कौन-सी keys चालू करती हैं?"
+       },
+       "options": [
+        {
+         "en": "Ctrl+Alt+C",
+         "hi": "Ctrl+Alt+C वाली"
+        },
+        {
+         "en": "Ctrl+C",
+         "hi": "Ctrl+C वाली"
+        },
+        {
+         "en": "Ctrl+Shift+C",
+         "hi": "Ctrl+Shift+C वाली"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Ctrl+Shift+C records changes; Ctrl+Alt+C adds a comment.",
+        "hi": "Ctrl+Shift+C बदलाव record करता है; Ctrl+Alt+C comment जोड़ता है।"
+       },
+       "wrong": [
+        {
+         "en": "That inserts a comment.",
+         "hi": "उससे comment लगता है।"
+        },
+        {
+         "en": "That copies.",
+         "hi": "उससे कॉपी होता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Restart and choose to email copies. How does the story still end well?",
+      "hi": "फिर से शुरू करो और कॉपियाँ email करना चुनो। कहानी फिर भी अच्छे से कैसे ख़त्म होती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch02-macro",
+   "topic": "7",
+   "template": "sequence",
+   "title": {
+    "en": "Record a macro",
+    "hi": "Macro record करो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "opt",
+      "text": {
+       "en": "Tools > Options > LibreOffice > Advanced: tick Enable macro recording.",
+       "hi": "Tools > Options > LibreOffice > Advanced: Enable macro recording पर टिक करो।"
+      }
+     },
+     {
+      "id": "rec",
+      "text": {
+       "en": "Choose Tools > Macros > Record Macro.",
+       "hi": "Tools > Macros > Record Macro चुनो।"
+      }
+     },
+     {
+      "id": "do",
+      "text": {
+       "en": "Do the steps once, for example bold the header row and set its colour.",
+       "hi": "स्टेप्स एक बार करो, जैसे header row को bold करके उसका रंग बदलो।"
+      }
+     },
+     {
+      "id": "stop",
+      "text": {
+       "en": "Click Stop Recording.",
+       "hi": "Stop Recording पर क्लिक करो।"
+      }
+     },
+     {
+      "id": "save",
+      "text": {
+       "en": "Choose a library and module, such as Standard and Module1, type a macro name and Save.",
+       "hi": "Standard और Module1 जैसी library और module चुनो, macro का नाम लिखो और Save करो।"
+      }
+     },
+     {
+      "id": "run",
+      "text": {
+       "en": "Later, run it from Tools > Macros > Run Macro.",
+       "hi": "बाद में Tools > Macros > Run Macro से चलाओ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "While recording, you click the wrong cell. What does the macro do with that click?",
+      "hi": "Record करते समय तुमने ग़लत cell पर क्लिक किया। Macro उस क्लिक का क्या करेगा?"
+     },
+     "options": [
+      {
+       "id": "keep",
+       "en": "Records it and repeats it every time",
+       "hi": "उसे record करेगा और हर बार दोहराएगा"
+      },
+      {
+       "id": "skip",
+       "en": "Ignores it",
+       "hi": "उसे छोड़ देगा"
+      },
+      {
+       "id": "fix",
+       "en": "Corrects it",
+       "hi": "उसे ठीक कर देगा"
+      }
+     ],
+     "answer": "keep"
+    },
+    {
+     "kind": "do",
+     "target": "item:stop",
+     "expect": "placed:stop",
+     "say": {
+      "en": "Place 'Stop Recording' in its slot.",
+      "hi": "'Stop Recording' उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order all the cards and press Check.",
+      "hi": "सारे कार्ड क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A macro is a saved set of commands. The recorder writes down every action as LibreOffice Basic code, mistakes included, and Run Macro replays it. Macros are stored in libraries and modules, either in the document or in My Macros. You can also write a macro as a function in the Basic IDE (Tools > Macros > Edit Macros) and use it in a cell.",
+      "hi": "Macro, commands का एक सेव किया हुआ सेट है। Recorder हर action को LibreOffice Basic code में लिखता जाता है, ग़लतियाँ भी, और Run Macro उसे दोहराता है। Macros, libraries और modules में रखे जाते हैं, document के अंदर या My Macros में। Basic IDE (Tools > Macros > Edit Macros) में macro को function की तरह लिखकर cell में भी इस्तेमाल कर सकते हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where are recorded macros kept?",
+        "hi": "Record किए macros कहाँ रखे जाते हैं?"
+       },
+       "options": [
+        {
+         "en": "In a module inside a library",
+         "hi": "किसी library के अंदर module में"
+        },
+        {
+         "en": "In a cell comment",
+         "hi": "Cell के comment में"
+        },
+        {
+         "en": "In the Gallery",
+         "hi": "Gallery में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Library > module > macro, for example Standard > Module1.",
+        "hi": "Library > module > macro, जैसे Standard > Module1।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Comments hold notes, not macros.",
+         "hi": "Comments में notes होते हैं, macros नहीं।"
+        },
+        {
+         "en": "The Gallery holds pictures.",
+         "hi": "Gallery में चित्र होते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which job do you repeat every week in a spreadsheet? That job is a good macro.",
+      "hi": "Spreadsheet में कौन-सा काम तुम हर हफ़्ते दोहराते हो? वही अच्छा macro है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

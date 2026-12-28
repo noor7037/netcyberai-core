@@ -1,0 +1,1549 @@
+{
+ "chapter_key": "u.c10.hindi.jhgr1.ch02",
+ "class": 10,
+ "subject_id": "hindi",
+ "title": "वाच्य",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Voice and its three kinds",
+   "labs": [
+    "c10-hindi-jhgr1-ch02-three-voices"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "The active voice, and transitive and intransitive verbs",
+   "labs": [
+    "c10-hindi-jhgr1-ch02-transitive"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "The passive voice",
+   "labs": [
+    "c10-hindi-jhgr1-ch02-to-passive"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "The impersonal voice",
+   "labs": [
+    "c10-hindi-jhgr1-ch02-to-impersonal"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Changing the voice: tense and agreement",
+   "labs": [
+    "c10-hindi-jhgr1-ch02-fix-agreement"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Back to the active voice, the board way",
+   "labs": [
+    "c10-hindi-jhgr1-ch02-to-active"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-hindi-jhgr1-ch02-three-voices",
+   "topic": "1",
+   "template": "sort",
+   "title": {
+    "en": "Which voice is it?",
+    "hi": "कौन-सा वाच्य है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "kartri",
+      "label": {
+       "en": "Active voice",
+       "hi": "कर्तृवाच्य"
+      }
+     },
+     {
+      "id": "karm",
+      "label": {
+       "en": "Passive voice",
+       "hi": "कर्मवाच्य"
+      }
+     },
+     {
+      "id": "bhav",
+      "label": {
+       "en": "Impersonal voice",
+       "hi": "भाववाच्य"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "v1",
+      "text": {
+       "en": "माँ खाना बनाती है।",
+       "hi": "माँ खाना बनाती है।"
+      },
+      "bin": "kartri",
+      "why": {
+       "en": "The doer माँ leads and the verb follows her.",
+       "hi": "कर्ता माँ प्रधान है और क्रिया उसके अनुसार है।"
+      }
+     },
+     {
+      "id": "v2",
+      "text": {
+       "en": "माँ द्वारा खाना बनाया जाता है।",
+       "hi": "माँ द्वारा खाना बनाया जाता है।"
+      },
+      "bin": "karm",
+      "why": {
+       "en": "द्वारा with the doer, बनाया जाता है, and the verb follows खाना.",
+       "hi": "कर्ता के साथ द्वारा, बनाया जाता है, और क्रिया खाना के अनुसार।"
+      }
+     },
+     {
+      "id": "v3",
+      "text": {
+       "en": "दादी से अब तेज़ चला नहीं जाता।",
+       "hi": "दादी से अब तेज़ चला नहीं जाता।"
+      },
+      "bin": "bhav",
+      "why": {
+       "en": "An intransitive verb (चलना) with से and जाना: the action itself leads.",
+       "hi": "अकर्मक क्रिया (चलना) के साथ से और जाना: भाव प्रधान है।"
+      }
+     },
+     {
+      "id": "v4",
+      "text": {
+       "en": "रवि ने पत्र लिखा।",
+       "hi": "रवि ने पत्र लिखा।"
+      },
+      "bin": "kartri",
+      "why": {
+       "en": "ने does not make it passive; the doer still leads.",
+       "hi": "ने से वाक्य कर्मवाच्य नहीं बनता; कर्ता ही प्रधान है।"
+      }
+     },
+     {
+      "id": "v5",
+      "text": {
+       "en": "चोर पकड़ा गया।",
+       "hi": "चोर पकड़ा गया।"
+      },
+      "bin": "karm",
+      "why": {
+       "en": "The object चोर leads; the doer is left out.",
+       "hi": "कर्म चोर प्रधान है; कर्ता छोड़ दिया गया है।"
+      }
+     },
+     {
+      "id": "v6",
+      "text": {
+       "en": "बच्चों से रात भर सोया नहीं गया।",
+       "hi": "बच्चों से रात भर सोया नहीं गया।"
+      },
+      "bin": "bhav",
+      "why": {
+       "en": "सोना is intransitive; सोया stays masculine singular.",
+       "hi": "सोना अकर्मक है; सोया पुल्लिंग एकवचन ही रहता है।"
+      }
+     },
+     {
+      "id": "v7",
+      "text": {
+       "en": "बच्चे पार्क में दौड़ रहे हैं।",
+       "hi": "बच्चे पार्क में दौड़ रहे हैं।"
+      },
+      "bin": "kartri",
+      "why": {
+       "en": "The doer बच्चे leads; the verb is plural for them.",
+       "hi": "कर्ता बच्चे प्रधान है; क्रिया उनके अनुसार बहुवचन है।"
+      }
+     },
+     {
+      "id": "v8",
+      "text": {
+       "en": "दीदी द्वारा कविता सुनाई गई।",
+       "hi": "दीदी द्वारा कविता सुनाई गई।"
+      },
+      "bin": "karm",
+      "why": {
+       "en": "The verb सुनाई गई follows कविता (feminine).",
+       "hi": "क्रिया सुनाई गई कविता (स्त्रीलिंग) के अनुसार है।"
+      }
+     },
+     {
+      "id": "v9",
+      "text": {
+       "en": "चलो, अब सोया जाए।",
+       "hi": "चलो, अब सोया जाए।"
+      },
+      "bin": "bhav",
+      "why": {
+       "en": "No doer, an intransitive verb, सोया जाए: the action leads.",
+       "hi": "कोई कर्ता नहीं, अकर्मक क्रिया, सोया जाए: भाव प्रधान है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:v1",
+     "expect": "placed:v1",
+     "say": {
+      "en": "Tap the first sentence, then its voice.",
+      "hi": "पहला वाक्य छुओ, फिर उसका वाच्य।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"रवि ने पत्र लिखा।\" Which voice is it?",
+      "hi": "\"रवि ने पत्र लिखा।\" कौन-सा वाच्य है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Active (कर्तृवाच्य): ने does not change the voice",
+       "hi": "कर्तृवाच्य: ने से वाच्य नहीं बदलता"
+      },
+      {
+       "id": "b",
+       "en": "Passive (कर्मवाच्य)",
+       "hi": "कर्मवाच्य"
+      },
+      {
+       "id": "c",
+       "en": "Impersonal (भाववाच्य)",
+       "hi": "भाववाच्य"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:v4",
+     "expect": "placed:v4",
+     "say": {
+      "en": "Place \"रवि ने पत्र लिखा।\"",
+      "hi": "\"रवि ने पत्र लिखा।\" रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all nine, then press Check.",
+      "hi": "नौ के नौ छाँटो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Voice (वाच्य) is the form of the verb that shows what leads the sentence. If the doer leads, it is कर्तृवाच्य. If the object leads, with से or द्वारा after the doer and a form of जाना after the verb, it is कर्मवाच्य; the verb follows the object. If the action itself leads, with an intransitive verb, से and जाना, and the verb always masculine singular, it is भाववाच्य.",
+      "hi": "वाच्य क्रिया का वह रूप है जिससे पता चले कि वाक्य में प्रधान कौन है। कर्ता प्रधान हो तो कर्तृवाच्य। कर्म प्रधान हो, कर्ता के बाद से या द्वारा और क्रिया के बाद जाना का रूप हो, तो कर्मवाच्य; क्रिया कर्म के अनुसार होती है। भाव ख़ुद प्रधान हो, अकर्मक क्रिया, से और जाना के साथ, और क्रिया हमेशा पुल्लिंग एकवचन, तो भाववाच्य।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "\"मुझसे यह भारी बक्सा नहीं उठाया जाता।\" Which voice?",
+        "hi": "\"मुझसे यह भारी बक्सा नहीं उठाया जाता।\" कौन-सा वाच्य?"
+       },
+       "options": [
+        {
+         "en": "कर्मवाच्य",
+         "hi": "कर्मवाच्य"
+        },
+        {
+         "en": "भाववाच्य",
+         "hi": "भाववाच्य"
+        },
+        {
+         "en": "कर्तृवाच्य",
+         "hi": "कर्तृवाच्य"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "उठाना has an object (बक्सा), so it is transitive.",
+         "hi": "उठाना का कर्म (बक्सा) है, इसलिए यह सकर्मक है।"
+        },
+        {
+         "en": "मुझसे and उठाया जाता show the object leads.",
+         "hi": "मुझसे और उठाया जाता बताते हैं कि कर्म प्रधान है।"
+        }
+       ],
+       "why": {
+        "en": "A transitive verb with से and जाना: passive.",
+        "hi": "सकर्मक क्रिया, से और जाना: कर्मवाच्य।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"उससे हँसा नहीं गया।\" Which voice?",
+        "hi": "\"उससे हँसा नहीं गया।\" कौन-सा वाच्य?"
+       },
+       "options": [
+        {
+         "en": "भाववाच्य",
+         "hi": "भाववाच्य"
+        },
+        {
+         "en": "कर्मवाच्य",
+         "hi": "कर्मवाच्य"
+        },
+        {
+         "en": "कर्तृवाच्य",
+         "hi": "कर्तृवाच्य"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "हँसना has no object.",
+         "hi": "हँसना का कोई कर्म नहीं।"
+        },
+        {
+         "en": "The doer has से after it.",
+         "hi": "कर्ता के बाद से लगा है।"
+        }
+       ],
+       "why": {
+        "en": "An intransitive verb with से and जाना: impersonal.",
+        "hi": "अकर्मक क्रिया, से और जाना: भाववाच्य।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one sentence of your own in each voice about a cricket match.",
+      "hi": "क्रिकेट मैच पर हर वाच्य में अपना एक वाक्य लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi-jhgr1-ch02-transitive",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "Does the verb take an object?",
+    "hi": "क्या क्रिया का कर्म है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "sak",
+      "label": {
+       "en": "Transitive verb",
+       "hi": "सकर्मक क्रिया"
+      }
+     },
+     {
+      "id": "aka",
+      "label": {
+       "en": "Intransitive verb",
+       "hi": "अकर्मक क्रिया"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "मीरा चिट्ठी लिखती है।",
+       "hi": "मीरा चिट्ठी लिखती है।"
+      },
+      "bin": "sak",
+      "why": {
+       "en": "Ask \"क्या लिखती है?\": चिट्ठी. There is an object.",
+       "hi": "\"क्या लिखती है?\" पूछो: चिट्ठी। कर्म है।"
+      }
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "बच्चा सो रहा है।",
+       "hi": "बच्चा सो रहा है।"
+      },
+      "bin": "aka",
+      "why": {
+       "en": "\"क्या सो रहा है?\" has no answer: no object.",
+       "hi": "\"क्या सो रहा है?\" का कोई जवाब नहीं: कर्म नहीं।"
+      }
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "किसान खेत जोतता है।",
+       "hi": "किसान खेत जोतता है।"
+      },
+      "bin": "sak",
+      "why": {
+       "en": "जोतता है what? खेत.",
+       "hi": "क्या जोतता है? खेत।"
+      }
+     },
+     {
+      "id": "s4",
+      "text": {
+       "en": "घोड़ा तेज़ दौड़ता है।",
+       "hi": "घोड़ा तेज़ दौड़ता है।"
+      },
+      "bin": "aka",
+      "why": {
+       "en": "तेज़ tells how, not what: no object.",
+       "hi": "तेज़ बताता है कैसे, क्या नहीं: कर्म नहीं।"
+      }
+     },
+     {
+      "id": "s5",
+      "text": {
+       "en": "दादाजी अख़बार पढ़ रहे हैं।",
+       "hi": "दादाजी अख़बार पढ़ रहे हैं।"
+      },
+      "bin": "sak",
+      "why": {
+       "en": "पढ़ रहे हैं what? अख़बार.",
+       "hi": "क्या पढ़ रहे हैं? अख़बार।"
+      }
+     },
+     {
+      "id": "s6",
+      "text": {
+       "en": "फूल खिल गए।",
+       "hi": "फूल खिल गए।"
+      },
+      "bin": "aka",
+      "why": {
+       "en": "खिलना needs no object.",
+       "hi": "खिलना को कर्म नहीं चाहिए।"
+      }
+     },
+     {
+      "id": "s7",
+      "text": {
+       "en": "राहुल ने गेंद फेंकी।",
+       "hi": "राहुल ने गेंद फेंकी।"
+      },
+      "bin": "sak",
+      "why": {
+       "en": "फेंकी what? गेंद.",
+       "hi": "क्या फेंकी? गेंद।"
+      }
+     },
+     {
+      "id": "s8",
+      "text": {
+       "en": "पंछी आसमान में उड़ रहे हैं।",
+       "hi": "पंछी आसमान में उड़ रहे हैं।"
+      },
+      "bin": "aka",
+      "why": {
+       "en": "आसमान में tells where; उड़ना has no object here.",
+       "hi": "आसमान में बताता है कहाँ; यहाँ उड़ना का कोई कर्म नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:s1",
+     "expect": "placed:s1",
+     "say": {
+      "en": "Tap the first sentence, then its group.",
+      "hi": "पहला वाक्य छुओ, फिर उसका समूह।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"घोड़ा तेज़ दौड़ता है।\" Is तेज़ the object?",
+      "hi": "\"घोड़ा तेज़ दौड़ता है।\" में क्या तेज़ कर्म है?"
+     },
+     "options": [
+      {
+       "id": "n",
+       "en": "No: it tells how, so दौड़ना is intransitive here",
+       "hi": "नहीं: यह बताता है कैसे, इसलिए यहाँ दौड़ना अकर्मक है"
+      },
+      {
+       "id": "y",
+       "en": "Yes, it is the object",
+       "hi": "हाँ, यह कर्म है"
+      }
+     ],
+     "answer": "n"
+    },
+    {
+     "kind": "do",
+     "target": "card:s4",
+     "expect": "placed:s4",
+     "say": {
+      "en": "Place the horse sentence.",
+      "hi": "घोड़े वाला वाक्य रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all eight, then press Check.",
+      "hi": "आठों छाँटो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Put \"क्या?\" or \"किसे?\" before the verb. If there is an answer, the verb has an object and is transitive (सकर्मक). If there is none, it is intransitive (अकर्मक). This matters for voice: only a transitive verb can make a कर्मवाच्य, and only an intransitive verb makes a भाववाच्य. A कर्तृवाच्य can have either.",
+      "hi": "क्रिया से पहले \"क्या?\" या \"किसे?\" लगाकर पूछो। जवाब मिले तो क्रिया का कर्म है और वह सकर्मक है। जवाब न मिले तो वह अकर्मक है। वाच्य के लिए यह ज़रूरी है: कर्मवाच्य सिर्फ़ सकर्मक क्रिया से बनता है, और भाववाच्य सिर्फ़ अकर्मक से। कर्तृवाच्य में दोनों हो सकती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which verb is intransitive?",
+        "hi": "कौन-सी क्रिया अकर्मक है?"
+       },
+       "options": [
+        {
+         "en": "हँसना",
+         "hi": "हँसना"
+        },
+        {
+         "en": "खाना",
+         "hi": "खाना"
+        },
+        {
+         "en": "लिखना",
+         "hi": "लिखना"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "खाना takes an object: खाना खाना.",
+         "hi": "खाना का कर्म होता है: खाना खाना।"
+        },
+        {
+         "en": "लिखना takes an object: पत्र.",
+         "hi": "लिखना का कर्म होता है: पत्र।"
+        }
+       ],
+       "why": {
+        "en": "हँसना needs no object.",
+        "hi": "हँसना को कर्म नहीं चाहिए।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which voice can be made only from a transitive verb?",
+        "hi": "कौन-सा वाच्य सिर्फ़ सकर्मक क्रिया से बनता है?"
+       },
+       "options": [
+        {
+         "en": "कर्मवाच्य",
+         "hi": "कर्मवाच्य"
+        },
+        {
+         "en": "भाववाच्य",
+         "hi": "भाववाच्य"
+        },
+        {
+         "en": "कर्तृवाच्य",
+         "hi": "कर्तृवाच्य"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That needs an intransitive verb.",
+         "hi": "उसे अकर्मक क्रिया चाहिए।"
+        },
+        {
+         "en": "That can have either kind.",
+         "hi": "उसमें दोनों तरह की क्रिया हो सकती है।"
+        }
+       ],
+       "why": {
+        "en": "A passive needs an object to lead.",
+        "hi": "कर्मवाच्य में प्रधान होने के लिए कर्म चाहिए।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "List five things you did this morning and mark each verb सकर्मक or अकर्मक.",
+      "hi": "आज सुबह किए पाँच काम लिखो और हर क्रिया को सकर्मक या अकर्मक बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi-jhgr1-ch02-to-passive",
+   "topic": "3",
+   "template": "grammar",
+   "title": {
+    "en": "Active to passive",
+    "hi": "कर्तृवाच्य से कर्मवाच्य"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "transform",
+    "lang": "hi",
+    "items": [
+     {
+      "id": "p1",
+      "sentence": "रवि ने पत्र लिखा।",
+      "words": [
+       "रवि द्वारा",
+       "पत्र",
+       "लिखा गया।",
+       "रवि ने",
+       "लिखा।"
+      ],
+      "answer": "रवि द्वारा पत्र लिखा गया।",
+      "task": {
+       "en": "Change into the passive voice.",
+       "hi": "कर्मवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "ने becomes द्वारा, and लिखा takes गया in the same past tense.",
+       "hi": "ने की जगह द्वारा, और उसी भूतकाल में लिखा के साथ गया।"
+      }
+     },
+     {
+      "id": "p2",
+      "sentence": "माँ खाना बनाती है।",
+      "words": [
+       "माँ द्वारा",
+       "खाना",
+       "बनाया जाता है।",
+       "बनाती है।"
+      ],
+      "answer": "माँ द्वारा खाना बनाया जाता है।",
+      "task": {
+       "en": "Change into the passive voice.",
+       "hi": "कर्मवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "Present tense: बनाया जाता है, masculine like खाना.",
+       "hi": "वर्तमानकाल: बनाया जाता है, खाना की तरह पुल्लिंग।"
+      }
+     },
+     {
+      "id": "p3",
+      "sentence": "दीदी ने कविता सुनाई।",
+      "words": [
+       "दीदी द्वारा",
+       "कविता",
+       "सुनाई गई।",
+       "सुनाया गया।"
+      ],
+      "answer": "दीदी द्वारा कविता सुनाई गई।",
+      "task": {
+       "en": "Change into the passive voice.",
+       "hi": "कर्मवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "The verb follows the object कविता, which is feminine: सुनाई गई.",
+       "hi": "क्रिया कर्म कविता के अनुसार चलती है, जो स्त्रीलिंग है: सुनाई गई।"
+      }
+     },
+     {
+      "id": "p4",
+      "sentence": "बच्चे पतंगें उड़ा रहे हैं।",
+      "words": [
+       "बच्चों द्वारा",
+       "पतंगें",
+       "उड़ाई जा रही हैं।",
+       "बच्चे",
+       "उड़ाया जा रहा है।"
+      ],
+      "answer": "बच्चों द्वारा पतंगें उड़ाई जा रही हैं।",
+      "task": {
+       "en": "Change into the passive voice.",
+       "hi": "कर्मवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "बच्चे becomes बच्चों द्वारा; the verb follows पतंगें (feminine plural) and keeps the continuous tense.",
+       "hi": "बच्चे से बच्चों द्वारा; क्रिया पतंगें (स्त्रीलिंग बहुवचन) के अनुसार और काल अपूर्ण ही रहता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In the passive, the verb agrees with...",
+      "hi": "कर्मवाच्य में क्रिया किसके अनुसार होती है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the object",
+       "hi": "कर्म"
+      },
+      {
+       "id": "b",
+       "en": "the doer",
+       "hi": "कर्ता"
+      },
+      {
+       "id": "c",
+       "en": "nothing",
+       "hi": "किसी के नहीं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Build the passive sentence from the tiles, then press the answer button.",
+      "hi": "टाइलों से कर्मवाच्य वाला वाक्य बनाओ, फिर उत्तर बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "done",
+     "say": {
+      "en": "Do the other three.",
+      "hi": "बाक़ी तीन भी करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Active to passive in four steps. (1) Put द्वारा or से after the doer, dropping ने (रवि ने → रवि द्वारा; मैं → मेरे द्वारा or मुझसे). (2) Let the object lead. (3) Turn the main verb into its past form (लिखा, बनाया, सुनाई) and add जाना in the SAME tense (गया, जाता है, जा रही है, जाएगा). (4) Make the verb follow the object in gender and number.",
+      "hi": "कर्तृवाच्य से कर्मवाच्य चार क़दमों में। (1) कर्ता के बाद द्वारा या से लगाओ, ने हटाओ (रवि ने → रवि द्वारा; मैं → मेरे द्वारा या मुझसे)। (2) कर्म को प्रधान बनाओ। (3) मुख्य क्रिया को उसके भूतकालिक रूप (लिखा, बनाया, सुनाई) में बदलो और उसी काल में जाना जोड़ो (गया, जाता है, जा रही है, जाएगा)। (4) क्रिया को कर्म के लिंग और वचन के अनुसार करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Passive of \"सरकार नई सड़क बनाएगी।\"?",
+        "hi": "\"सरकार नई सड़क बनाएगी।\" का कर्मवाच्य?"
+       },
+       "options": [
+        {
+         "en": "सरकार द्वारा नई सड़क बनाई जाएगी।",
+         "hi": "सरकार द्वारा नई सड़क बनाई जाएगी।"
+        },
+        {
+         "en": "सरकार द्वारा नई सड़क बनाया जाएगा।",
+         "hi": "सरकार द्वारा नई सड़क बनाया जाएगा।"
+        },
+        {
+         "en": "सरकार द्वारा नई सड़क बनाई गई।",
+         "hi": "सरकार द्वारा नई सड़क बनाई गई।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "सड़क is feminine: बनाई.",
+         "hi": "सड़क स्त्रीलिंग है: बनाई।"
+        },
+        {
+         "en": "The tense changed to past.",
+         "hi": "काल भूत में बदल गया।"
+        }
+       ],
+       "why": {
+        "en": "Future stays future, and the verb follows सड़क.",
+        "hi": "भविष्य भविष्य ही रहता है, और क्रिया सड़क के अनुसार।"
+       }
+      },
+      {
+       "q": {
+        "en": "In the passive, what comes after the doer?",
+        "hi": "कर्मवाच्य में कर्ता के बाद क्या आता है?"
+       },
+       "options": [
+        {
+         "en": "से or द्वारा",
+         "hi": "से या द्वारा"
+        },
+        {
+         "en": "ने",
+         "hi": "ने"
+        },
+        {
+         "en": "को",
+         "hi": "को"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "ने belongs to the active past.",
+         "hi": "ने कर्तृवाच्य के भूतकाल का है।"
+        },
+        {
+         "en": "को marks an object, not the doer here.",
+         "hi": "को यहाँ कर्म का चिह्न है, कर्ता का नहीं।"
+        }
+       ],
+       "why": {
+        "en": "से or द्वारा shows the doer has stepped back.",
+        "hi": "से या द्वारा दिखाता है कि कर्ता पीछे हो गया।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Turn a notice into the passive: \"हम आज पुस्तकालय बंद रखेंगे।\"",
+      "hi": "एक सूचना को कर्मवाच्य में बदलो: \"हम आज पुस्तकालय बंद रखेंगे।\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi-jhgr1-ch02-to-impersonal",
+   "topic": "4",
+   "template": "grammar",
+   "title": {
+    "en": "Active to impersonal",
+    "hi": "कर्तृवाच्य से भाववाच्य"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "transform",
+    "lang": "hi",
+    "items": [
+     {
+      "id": "b1",
+      "sentence": "दादी तेज़ नहीं चल पातीं।",
+      "words": [
+       "दादी से",
+       "तेज़",
+       "नहीं",
+       "चला जाता।",
+       "चली जाती।",
+       "दादी"
+      ],
+      "answer": "दादी से तेज़ नहीं चला जाता।",
+      "task": {
+       "en": "Change into the impersonal voice.",
+       "hi": "भाववाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "से after the doer, and चला जाता stays masculine singular even for दादी.",
+       "hi": "कर्ता के बाद से, और दादी होने पर भी चला जाता पुल्लिंग एकवचन रहता है।"
+      }
+     },
+     {
+      "id": "b2",
+      "sentence": "वह हँस नहीं सका।",
+      "words": [
+       "उससे",
+       "हँसा",
+       "नहीं गया।",
+       "वह",
+       "हँसी"
+      ],
+      "answer": "उससे हँसा नहीं गया।",
+      "task": {
+       "en": "Change into the impersonal voice.",
+       "hi": "भाववाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "वह becomes उससे; हँसना becomes हँसा गया in the past.",
+       "hi": "वह से उससे; भूतकाल में हँसना से हँसा गया।"
+      }
+     },
+     {
+      "id": "b3",
+      "sentence": "बच्चे गर्मी में सो नहीं पाते।",
+      "words": [
+       "बच्चों से",
+       "गर्मी में",
+       "सोया",
+       "नहीं जाता।",
+       "सोए",
+       "नहीं जाते।"
+      ],
+      "answer": "बच्चों से गर्मी में सोया नहीं जाता।",
+      "task": {
+       "en": "Change into the impersonal voice.",
+       "hi": "भाववाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "Even for many children the verb stays सोया नहीं जाता: masculine, singular.",
+       "hi": "बहुत से बच्चों के लिए भी क्रिया सोया नहीं जाता रहती है: पुल्लिंग, एकवचन।"
+      }
+     },
+     {
+      "id": "b4",
+      "sentence": "घायल पक्षी उड़ नहीं पाया।",
+      "words": [
+       "घायल पक्षी से",
+       "उड़ा",
+       "नहीं गया।",
+       "घायल पक्षी",
+       "उड़ी"
+      ],
+      "answer": "घायल पक्षी से उड़ा नहीं गया।",
+      "task": {
+       "en": "Change into the impersonal voice.",
+       "hi": "भाववाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "उड़ना is intransitive here, so the sentence becomes impersonal: उड़ा नहीं गया.",
+       "hi": "यहाँ उड़ना अकर्मक है, इसलिए वाक्य भाववाच्य बनता है: उड़ा नहीं गया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"लड़कियों से हँसा नहीं गया।\" Why हँसा and not हँसी?",
+      "hi": "\"लड़कियों से हँसा नहीं गया।\" में हँसी क्यों नहीं, हँसा क्यों?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "In भाववाच्य the verb is always masculine singular",
+       "hi": "भाववाच्य में क्रिया हमेशा पुल्लिंग एकवचन होती है"
+      },
+      {
+       "id": "b",
+       "en": "It is a mistake",
+       "hi": "यह ग़लती है"
+      },
+      {
+       "id": "c",
+       "en": "हँसा follows लड़कियों",
+       "hi": "हँसा लड़कियों के अनुसार है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Build the impersonal sentence from the tiles.",
+      "hi": "टाइलों से भाववाच्य वाला वाक्य बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "done",
+     "say": {
+      "en": "Do the other three.",
+      "hi": "बाक़ी तीन भी करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Only an intransitive verb (चलना, हँसना, सोना, उड़ना, बैठना) makes a भाववाच्य. Steps: put से after the doer (वह → उससे, मैं → मुझसे, बच्चे → बच्चों से); turn the verb into its past form and add जाना in the same tense; keep the verb masculine, singular and third person whoever the doer is. It is used mostly for being unable: \"मुझसे चला नहीं जाता.\"",
+      "hi": "भाववाच्य सिर्फ़ अकर्मक क्रिया (चलना, हँसना, सोना, उड़ना, बैठना) से बनता है। क़दम: कर्ता के बाद से लगाओ (वह → उससे, मैं → मुझसे, बच्चे → बच्चों से); क्रिया को भूतकालिक रूप में बदलकर उसी काल में जाना जोड़ो; कर्ता कोई भी हो, क्रिया पुल्लिंग, एकवचन और अन्य पुरुष रखो। इसका इस्तेमाल ज़्यादातर असमर्थता के लिए होता है: \"मुझसे चला नहीं जाता।\""
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Impersonal form of \"मैं अब और नहीं बैठ सकता।\"?",
+        "hi": "\"मैं अब और नहीं बैठ सकता।\" का भाववाच्य?"
+       },
+       "options": [
+        {
+         "en": "मुझसे अब और नहीं बैठा जा सकता।",
+         "hi": "मुझसे अब और नहीं बैठा जा सकता।"
+        },
+        {
+         "en": "मेरे द्वारा अब और नहीं बैठा जाता।",
+         "hi": "मेरे द्वारा अब और नहीं बैठा जाता।"
+        },
+        {
+         "en": "मुझसे अब और नहीं बैठी जा सकती।",
+         "hi": "मुझसे अब और नहीं बैठी जा सकती।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "सकता is lost, and द्वारा is unusual in भाववाच्य.",
+         "hi": "सकता छूट गया, और भाववाच्य में द्वारा नहीं चलता।"
+        },
+        {
+         "en": "The verb must stay masculine singular.",
+         "hi": "क्रिया पुल्लिंग एकवचन ही रहनी चाहिए।"
+        }
+       ],
+       "why": {
+        "en": "मुझसे + बैठा जा सकता, masculine singular.",
+        "hi": "मुझसे + बैठा जा सकता, पुल्लिंग एकवचन।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which verb CANNOT make a भाववाच्य?",
+        "hi": "किस क्रिया से भाववाच्य नहीं बन सकता?"
+       },
+       "options": [
+        {
+         "en": "पढ़ना (पुस्तक पढ़ना)",
+         "hi": "पढ़ना (पुस्तक पढ़ना)"
+        },
+        {
+         "en": "सोना",
+         "hi": "सोना"
+        },
+        {
+         "en": "चलना",
+         "hi": "चलना"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "सोना is intransitive, so it can.",
+         "hi": "सोना अकर्मक है, इसलिए बन सकता है।"
+        },
+        {
+         "en": "चलना is intransitive, so it can.",
+         "hi": "चलना अकर्मक है, इसलिए बन सकता है।"
+        }
+       ],
+       "why": {
+        "en": "पढ़ना with an object is transitive; it makes a कर्मवाच्य instead.",
+        "hi": "कर्म के साथ पढ़ना सकर्मक है; उससे कर्मवाच्य बनता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write two sentences about a hot afternoon in the impersonal voice, using सोना and खेलना.",
+      "hi": "गर्म दोपहर पर भाववाच्य में दो वाक्य लिखो, सोना और खेलना से।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi-jhgr1-ch02-fix-agreement",
+   "topic": "5",
+   "template": "grammar",
+   "title": {
+    "en": "Fix the tense and agreement",
+    "hi": "काल और मेल ठीक करो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "fix",
+    "lang": "hi",
+    "items": [
+     {
+      "id": "f1",
+      "sentence": "राधा द्वारा चिट्ठी लिखा गया।",
+      "words": [
+       "राधा द्वारा",
+       "चिट्ठी",
+       "लिखी गई।",
+       "लिखा गया।"
+      ],
+      "answer": "राधा द्वारा चिट्ठी लिखी गई।",
+      "task": {
+       "en": "Fix the agreement with the object.",
+       "hi": "कर्म के साथ मेल ठीक करो।"
+      },
+      "rule": {
+       "en": "चिट्ठी is feminine, so the passive verb is लिखी गई.",
+       "hi": "चिट्ठी स्त्रीलिंग है, इसलिए कर्मवाच्य की क्रिया लिखी गई होगी।"
+      }
+     },
+     {
+      "id": "f2",
+      "sentence": "लड़कियों से हँसी नहीं गई।",
+      "words": [
+       "लड़कियों से",
+       "हँसा",
+       "नहीं गया।",
+       "हँसी",
+       "नहीं गई।"
+      ],
+      "answer": "लड़कियों से हँसा नहीं गया।",
+      "task": {
+       "en": "Fix the impersonal verb.",
+       "hi": "भाववाच्य की क्रिया ठीक करो।"
+      },
+      "rule": {
+       "en": "In भाववाच्य the verb is always masculine singular: हँसा नहीं गया.",
+       "hi": "भाववाच्य में क्रिया हमेशा पुल्लिंग एकवचन होती है: हँसा नहीं गया।"
+      }
+     },
+     {
+      "id": "f3",
+      "sentence": "माली द्वारा पौधे सींचा जाता है।",
+      "words": [
+       "माली द्वारा",
+       "पौधे",
+       "सींचे जाते हैं।",
+       "सींचा जाता है।"
+      ],
+      "answer": "माली द्वारा पौधे सींचे जाते हैं।",
+      "task": {
+       "en": "Fix the number of the verb.",
+       "hi": "क्रिया का वचन ठीक करो।"
+      },
+      "rule": {
+       "en": "पौधे is plural, so the verb is सींचे जाते हैं.",
+       "hi": "पौधे बहुवचन है, इसलिए क्रिया सींचे जाते हैं होगी।"
+      }
+     },
+     {
+      "id": "f4",
+      "sentence": "अध्यापक कल परिणाम घोषित करेंगे। → अध्यापक द्वारा कल परिणाम घोषित किया गया।",
+      "words": [
+       "अध्यापक द्वारा",
+       "कल",
+       "परिणाम",
+       "घोषित किया जाएगा।",
+       "घोषित किया गया।"
+      ],
+      "answer": "अध्यापक द्वारा कल परिणाम घोषित किया जाएगा।",
+      "task": {
+       "en": "The change lost the future tense. Fix it.",
+       "hi": "बदलने में भविष्यकाल छूट गया। ठीक करो।"
+      },
+      "rule": {
+       "en": "करेंगे is future, so the passive is किया जाएगा.",
+       "hi": "करेंगे भविष्यकाल है, इसलिए कर्मवाच्य किया जाएगा होगा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In \"राधा द्वारा चिट्ठी लिखा गया।\", what is wrong?",
+      "hi": "\"राधा द्वारा चिट्ठी लिखा गया।\" में क्या ग़लत है?"
+     },
+     "options": [
+      {
+       "id": "g",
+       "en": "The verb must follow चिट्ठी: लिखी गई",
+       "hi": "क्रिया चिट्ठी के अनुसार होनी चाहिए: लिखी गई"
+      },
+      {
+       "id": "d",
+       "en": "द्वारा should be ने",
+       "hi": "द्वारा की जगह ने होना चाहिए"
+      },
+      {
+       "id": "t",
+       "en": "The tense",
+       "hi": "काल"
+      }
+     ],
+     "answer": "g"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Rebuild the sentence correctly from the tiles.",
+      "hi": "टाइलों से वाक्य सही बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "done",
+     "say": {
+      "en": "Fix the other three.",
+      "hi": "बाक़ी तीन भी ठीक करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Two checks catch most voice mistakes. Agreement: in कर्मवाच्य the verb follows the object (चिट्ठी लिखी गई, पौधे सींचे जाते हैं); in भाववाच्य it is always masculine singular (हँसा नहीं गया). Tense: जाना goes in the same tense as the active verb: लिखा → लिखा गया; लिखता है → लिखा जाता है; लिख रहा है → लिखा जा रहा है; लिखेगा → लिखा जाएगा; लिख सकता है → लिखा जा सकता है.",
+      "hi": "दो जाँचें वाच्य की ज़्यादातर ग़लतियाँ पकड़ लेती हैं। मेल: कर्मवाच्य में क्रिया कर्म के अनुसार (चिट्ठी लिखी गई, पौधे सींचे जाते हैं); भाववाच्य में हमेशा पुल्लिंग एकवचन (हँसा नहीं गया)। काल: जाना उसी काल में लगता है जिसमें कर्तृवाच्य की क्रिया थी: लिखा → लिखा गया; लिखता है → लिखा जाता है; लिख रहा है → लिखा जा रहा है; लिखेगा → लिखा जाएगा; लिख सकता है → लिखा जा सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Passive of \"वह गीत गा रही है।\"?",
+        "hi": "\"वह गीत गा रही है।\" का कर्मवाच्य?"
+       },
+       "options": [
+        {
+         "en": "उसके द्वारा गीत गाया जा रहा है।",
+         "hi": "उसके द्वारा गीत गाया जा रहा है।"
+        },
+        {
+         "en": "उसके द्वारा गीत गाई जा रही है।",
+         "hi": "उसके द्वारा गीत गाई जा रही है।"
+        },
+        {
+         "en": "उसके द्वारा गीत गाया गया।",
+         "hi": "उसके द्वारा गीत गाया गया।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "गीत is masculine.",
+         "hi": "गीत पुल्लिंग है।"
+        },
+        {
+         "en": "The tense changed.",
+         "hi": "काल बदल गया।"
+        }
+       ],
+       "why": {
+        "en": "Continuous stays continuous; the verb follows गीत.",
+        "hi": "अपूर्ण अपूर्ण ही रहता है; क्रिया गीत के अनुसार।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which is correct भाववाच्य?",
+        "hi": "कौन-सा भाववाच्य सही है?"
+       },
+       "options": [
+        {
+         "en": "रोगी से उठा नहीं जाता।",
+         "hi": "रोगी से उठा नहीं जाता।"
+        },
+        {
+         "en": "रोगी से उठी नहीं जाती।",
+         "hi": "रोगी से उठी नहीं जाती।"
+        },
+        {
+         "en": "रोगी उठ नहीं पाता।",
+         "hi": "रोगी उठ नहीं पाता।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The verb must be masculine singular.",
+         "hi": "क्रिया पुल्लिंग एकवचन होनी चाहिए।"
+        },
+        {
+         "en": "That is कर्तृवाच्य.",
+         "hi": "यह कर्तृवाच्य है।"
+        }
+       ],
+       "why": {
+        "en": "से + intransitive + जाना, masculine singular.",
+        "hi": "से + अकर्मक + जाना, पुल्लिंग एकवचन।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write \"हम पेड़ लगाते हैं\" in the passive in three tenses: present, past and future.",
+      "hi": "\"हम पेड़ लगाते हैं\" को तीन कालों में कर्मवाच्य में लिखो: वर्तमान, भूत और भविष्य।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi-jhgr1-ch02-to-active",
+   "topic": "6",
+   "template": "grammar",
+   "title": {
+    "en": "Back to the active voice",
+    "hi": "वापस कर्तृवाच्य में"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "transform",
+    "lang": "hi",
+    "items": [
+     {
+      "id": "a1",
+      "sentence": "पुलिस द्वारा चोर पकड़ा गया।",
+      "words": [
+       "पुलिस ने",
+       "चोर",
+       "पकड़ा।",
+       "पुलिस द्वारा",
+       "पकड़ा गया।"
+      ],
+      "answer": "पुलिस ने चोर पकड़ा।",
+      "task": {
+       "en": "Change into the active voice.",
+       "hi": "कर्तृवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "द्वारा becomes ने in the past, and गया is dropped.",
+       "hi": "भूतकाल में द्वारा की जगह ने, और गया हट जाता है।"
+      }
+     },
+     {
+      "id": "a2",
+      "sentence": "माँ द्वारा रोज़ पौधों में पानी डाला जाता है।",
+      "words": [
+       "माँ",
+       "रोज़",
+       "पौधों में",
+       "पानी",
+       "डालती हैं।",
+       "डाला जाता है।"
+      ],
+      "answer": "माँ रोज़ पौधों में पानी डालती हैं।",
+      "task": {
+       "en": "Change into the active voice.",
+       "hi": "कर्तृवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "Present tense, so no ने; the verb now follows माँ (feminine, shown with respect).",
+       "hi": "वर्तमानकाल है, इसलिए ने नहीं; क्रिया अब माँ के अनुसार (स्त्रीलिंग, आदर के साथ)।"
+      }
+     },
+     {
+      "id": "a3",
+      "sentence": "मुझसे इतनी दूर नहीं चला जाता।",
+      "words": [
+       "मैं",
+       "इतनी दूर",
+       "नहीं चल पाता।",
+       "मुझसे",
+       "चला जाता।"
+      ],
+      "answer": "मैं इतनी दूर नहीं चल पाता।",
+      "task": {
+       "en": "Change into the active voice.",
+       "hi": "कर्तृवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "मुझसे becomes मैं, and \"नहीं चला जाता\" becomes \"नहीं चल पाता\", which keeps the sense of being unable.",
+       "hi": "मुझसे से मैं, और \"नहीं चला जाता\" से \"नहीं चल पाता\", जिससे असमर्थता का अर्थ बना रहता है।"
+      }
+     },
+     {
+      "id": "a4",
+      "sentence": "बच्चों द्वारा गीत गाया जाएगा।",
+      "words": [
+       "बच्चे",
+       "गीत",
+       "गाएँगे।",
+       "बच्चों द्वारा",
+       "गाया जाएगा।"
+      ],
+      "answer": "बच्चे गीत गाएँगे।",
+      "task": {
+       "en": "Change into the active voice.",
+       "hi": "कर्तृवाच्य में बदलो।"
+      },
+      "rule": {
+       "en": "Future stays future: बच्चे गाएँगे.",
+       "hi": "भविष्य भविष्य ही रहता है: बच्चे गाएँगे।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"पुलिस द्वारा चोर पकड़ा गया।\" In the active, what replaces द्वारा?",
+      "hi": "\"पुलिस द्वारा चोर पकड़ा गया।\" के कर्तृवाच्य में द्वारा की जगह क्या आएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "ने, because the tense is past",
+       "hi": "ने, क्योंकि काल भूत है"
+      },
+      {
+       "id": "b",
+       "en": "को",
+       "hi": "को"
+      },
+      {
+       "id": "c",
+       "en": "से",
+       "hi": "से"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Build the active sentence from the tiles.",
+      "hi": "टाइलों से कर्तृवाच्य वाला वाक्य बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "done",
+     "say": {
+      "en": "Do the other three.",
+      "hi": "बाक़ी तीन भी करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Passive or impersonal back to active: remove से or द्वारा and give the doer its plain form (मुझसे → मैं, उससे → वह, बच्चों द्वारा → बच्चे); add ने only in the past with a transitive verb; drop जाना and put the verb in the same tense, now agreeing with the doer (or with the object after ने). For \"नहीं...जाता\" of being unable, use नहीं...पाता or नहीं...सकता.",
+      "hi": "कर्मवाच्य या भाववाच्य से वापस कर्तृवाच्य: से या द्वारा हटाओ और कर्ता को सीधा रूप दो (मुझसे → मैं, उससे → वह, बच्चों द्वारा → बच्चे); ने सिर्फ़ भूतकाल में सकर्मक क्रिया के साथ लगाओ; जाना हटाओ और क्रिया उसी काल में रखो, अब कर्ता के अनुसार (या ने के बाद कर्म के अनुसार)। असमर्थता वाले \"नहीं...जाता\" के लिए नहीं...पाता या नहीं...सकता लिखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Active form of \"उससे यह दर्द सहा नहीं गया।\"?",
+        "hi": "\"उससे यह दर्द सहा नहीं गया।\" का कर्तृवाच्य?"
+       },
+       "options": [
+        {
+         "en": "वह यह दर्द सह नहीं सका।",
+         "hi": "वह यह दर्द सह नहीं सका।"
+        },
+        {
+         "en": "उसने यह दर्द सहा गया।",
+         "hi": "उसने यह दर्द सहा गया।"
+        },
+        {
+         "en": "उसके द्वारा यह दर्द नहीं सहा गया।",
+         "hi": "उसके द्वारा यह दर्द नहीं सहा गया।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Broken: गया must go, and the sense of not being able is lost.",
+         "hi": "टूटा हुआ: गया हटना चाहिए, और न सह पाने का अर्थ खो गया।"
+        },
+        {
+         "en": "Still passive.",
+         "hi": "अब भी कर्मवाच्य।"
+        }
+       ],
+       "why": {
+        "en": "उससे → वह, and \"सहा नहीं गया\" → \"सह नहीं सका\".",
+        "hi": "उससे → वह, और \"सहा नहीं गया\" → \"सह नहीं सका\"।"
+       }
+      },
+      {
+       "q": {
+        "en": "Active form of \"किसानों द्वारा फ़सल काटी जा रही है।\"?",
+        "hi": "\"किसानों द्वारा फ़सल काटी जा रही है।\" का कर्तृवाच्य?"
+       },
+       "options": [
+        {
+         "en": "किसान फ़सल काट रहे हैं।",
+         "hi": "किसान फ़सल काट रहे हैं।"
+        },
+        {
+         "en": "किसानों ने फ़सल काटी।",
+         "hi": "किसानों ने फ़सल काटी।"
+        },
+        {
+         "en": "किसान फ़सल काट रही है।",
+         "hi": "किसान फ़सल काट रही है।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The tense changed to past.",
+         "hi": "काल भूत में बदल गया।"
+        },
+        {
+         "en": "The verb must follow किसान (plural).",
+         "hi": "क्रिया किसान (बहुवचन) के अनुसार होनी चाहिए।"
+        }
+       ],
+       "why": {
+        "en": "Continuous present, verb agreeing with किसान.",
+        "hi": "अपूर्ण वर्तमान, क्रिया किसान के अनुसार।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a passive notice at your school or station, such as \"टिकट यहाँ दिए जाते हैं\", and write it in the active voice.",
+      "hi": "अपने स्कूल या स्टेशन की कोई कर्मवाच्य वाली सूचना ढूँढो, जैसे \"टिकट यहाँ दिए जाते हैं\", और उसे कर्तृवाच्य में लिखो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

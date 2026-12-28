@@ -1,0 +1,786 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.ai417.ch02",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Advanced Concepts of Modeling in AI",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "AI, machine learning and deep learning; data terms",
+   "labs": [],
+   "why_no_lab": "A definitions topic: the nested diagram and the labelled table teach it better than a simulation."
+  },
+  {
+   "n": "2",
+   "title": "Rule-based and learning-based approaches",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch02-rules"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Supervised learning: classification and regression",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch02-tasks"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Unsupervised learning: clustering and association",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch02-cluster"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Reinforcement learning",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch02-reward"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Neural networks and deep learning basics",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch02-neuron"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-ai417-ch02-rules",
+   "topic": "2",
+   "template": "code",
+   "title": {
+    "en": "A rule-based spam filter",
+    "hi": "नियमों वाला spam फ़िल्टर (Rule-based spam filter)"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "msgs = ['win a free prize', 'meet at 4 pm']",
+     "msgs = msgs + ['free entry, win cash', 'exam timetable']",
+     "spam = 0",
+     "for m in msgs:",
+     "    if 'free' in m or 'win' in m:",
+     "        print('SPAM:', m)",
+     "        spam = spam + 1",
+     "    else:",
+     "        print('OK:', m)",
+     "print('spam found:', spam)"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The rule says: a message with 'free' or 'win' is spam. How many of the four will it mark as spam?",
+      "hi": "नियम कहता है: जिस message में 'free' या 'win' हो वह spam है। चार में से कितने को spam मानेगा?"
+     },
+     "options": [
+      {
+       "id": "two",
+       "en": "2",
+       "hi": "2 संदेश"
+      },
+      {
+       "id": "one",
+       "en": "1",
+       "hi": "1 संदेश"
+      },
+      {
+       "id": "four",
+       "en": "4",
+       "hi": "4 संदेश"
+      }
+     ],
+     "answer": "two"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to check all four messages.",
+      "hi": "चारों messages जाँचने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A person wrote this rule, and the computer only follows it. It caught two messages because they contain 'free' or 'win'. A new spam such as 'claim your reward today' has neither word, so it would slip through until someone writes a new rule. That is the limit of the rule-based approach: it cannot learn from new examples.",
+      "hi": "यह नियम इंसान ने लिखा, और कंप्यूटर बस उसे मानता है। दो messages पकड़े गए क्योंकि उनमें 'free' या 'win' है। 'claim your reward today' जैसा नया spam इनमें से कोई शब्द नहीं रखता, इसलिए तब तक निकल जाएगा जब तक कोई नया नियम न लिखे। यही rule-based तरीक़े की सीमा है: वह नए उदाहरणों से सीख नहीं सकता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A spam message says 'claim your reward today'. What will this program do?",
+        "hi": "एक spam कहता है 'claim your reward today'। यह प्रोग्राम क्या करेगा?"
+       },
+       "options": [
+        {
+         "en": "Mark it OK, because no rule matches",
+         "hi": "उसे OK मानेगा, क्योंकि कोई नियम मेल नहीं खाता"
+        },
+        {
+         "en": "Mark it SPAM",
+         "hi": "उसे SPAM मानेगा"
+        },
+        {
+         "en": "Learn a new rule by itself",
+         "hi": "ख़ुद नया नियम सीख लेगा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The rule only looks for 'free' and 'win'.",
+        "hi": "नियम सिर्फ़ 'free' और 'win' ढूँढता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No word in it matches the rule.",
+         "hi": "इसका कोई शब्द नियम से मेल नहीं खाता।"
+        },
+        {
+         "en": "A rule-based program never changes its own rules.",
+         "hi": "Rule-based प्रोग्राम अपने नियम ख़ुद कभी नहीं बदलता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Imagine adding 'reward' to the rule. Which honest message might it now catch by mistake?",
+      "hi": "सोचो नियम में 'reward' जोड़ दिया। अब कौन-सा सच्चा message ग़लती से पकड़ा जा सकता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch02-tasks",
+   "topic": "3",
+   "template": "sort",
+   "title": {
+    "en": "Classification or regression?",
+    "hi": "Classification या regression?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "cls",
+      "label": {
+       "en": "Classification: a category",
+       "hi": "Classification: कोई श्रेणी"
+      }
+     },
+     {
+      "id": "reg",
+      "label": {
+       "en": "Regression: a number",
+       "hi": "Regression: कोई संख्या"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "spam",
+      "text": {
+       "en": "Is this email spam or not spam?",
+       "hi": "यह email spam है या नहीं?"
+      },
+      "bin": "cls",
+      "why": {
+       "en": "Two labels to choose from: a category.",
+       "hi": "दो labels में से चुनना: श्रेणी।"
+      }
+     },
+     {
+      "id": "fruit",
+      "text": {
+       "en": "Is this fruit a mango, guava or banana?",
+       "hi": "यह फल आम, अमरूद या केला है?"
+      },
+      "bin": "cls",
+      "why": {
+       "en": "The answer is one of three names.",
+       "hi": "जवाब तीन नामों में से एक है।"
+      }
+     },
+     {
+      "id": "pass",
+      "text": {
+       "en": "Will this student pass or fail?",
+       "hi": "यह बच्चा पास होगा या फ़ेल?"
+      },
+      "bin": "cls",
+      "why": {
+       "en": "Pass and fail are categories.",
+       "hi": "पास और फ़ेल श्रेणियाँ हैं।"
+      }
+     },
+     {
+      "id": "price",
+      "text": {
+       "en": "What will this flat sell for, in rupees?",
+       "hi": "यह फ़्लैट कितने रुपये में बिकेगा?"
+      },
+      "bin": "reg",
+      "why": {
+       "en": "A price is a number on a scale.",
+       "hi": "क़ीमत पैमाने पर एक संख्या है।"
+      }
+     },
+     {
+      "id": "temp",
+      "text": {
+       "en": "What will tomorrow's top temperature be?",
+       "hi": "कल का सबसे ऊँचा तापमान कितना होगा?"
+      },
+      "bin": "reg",
+      "why": {
+       "en": "Temperature is a continuous number.",
+       "hi": "तापमान लगातार बदलने वाली संख्या है।"
+      }
+     },
+     {
+      "id": "marks",
+      "text": {
+       "en": "How many marks will she score out of 80?",
+       "hi": "वह 80 में से कितने मार्क्स लाएगी?"
+      },
+      "bin": "reg",
+      "why": {
+       "en": "The output is a number, not a label.",
+       "hi": "Output एक संख्या है, label नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'Will it rain tomorrow: yes or no?' is which kind of task?",
+      "hi": "'कल बारिश होगी: हाँ या ना?' किस तरह का काम है?"
+     },
+     "options": [
+      {
+       "id": "c",
+       "en": "Classification",
+       "hi": "Classification (श्रेणी)"
+      },
+      {
+       "id": "r",
+       "en": "Regression",
+       "hi": "Regression (संख्या)"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "card:temp",
+     "expect": "correct:temp",
+     "say": {
+      "en": "Put the temperature card in its group.",
+      "hi": "तापमान वाला कार्ड उसके समूह में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:spam",
+     "expect": "correct:spam",
+     "say": {
+      "en": "Now place the spam card.",
+      "hi": "अब spam वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Both are supervised learning: the model learns from examples whose right answers are known. If the answer is a category (spam, mango, pass), it is classification. If the answer is a number on a scale (price, temperature, marks), it is regression. 'Rain: yes or no' is a category, but 'how many millimetres of rain' would be regression.",
+      "hi": "दोनों supervised learning हैं: model ऐसे उदाहरणों से सीखता है जिनके सही जवाब पता हैं। अगर जवाब श्रेणी है (spam, आम, पास), तो classification। अगर जवाब पैमाने पर संख्या है (क़ीमत, तापमान, मार्क्स), तो regression। 'बारिश: हाँ या ना' श्रेणी है, पर 'कितने mm बारिश' regression होता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "'Predict a cricket team's final score' is…",
+        "hi": "'क्रिकेट टीम का आख़िरी स्कोर बताओ' क्या है?"
+       },
+       "options": [
+        {
+         "en": "regression",
+         "hi": "regression (संख्या)"
+        },
+        {
+         "en": "classification",
+         "hi": "classification (श्रेणी)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A score is a number.",
+        "hi": "स्कोर एक संख्या है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It would be classification only for 'win or lose'.",
+         "hi": "Classification तभी होता अगर 'जीत या हार' पूछा जाता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Turn one regression card into a classification question, for example 'Will the flat cost more than ₹50 lakh?'.",
+      "hi": "किसी regression कार्ड को classification सवाल में बदलो, जैसे 'क्या फ़्लैट ₹50 लाख से महँगा होगा?'।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch02-cluster",
+   "topic": "4",
+   "template": "code",
+   "title": {
+    "en": "Find two groups with no labels",
+    "hi": "बिना labels के दो समूह ढूँढो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "minutes = [5, 7, 6, 30, 28, 32]",
+     "c1 = 10",
+     "c2 = 20",
+     "g1 = []",
+     "g2 = []",
+     "for m in minutes:",
+     "    if abs(m - c1) <= abs(m - c2):",
+     "        g1.append(m)",
+     "    else:",
+     "        g2.append(m)",
+     "c1 = sum(g1) // len(g1)",
+     "c2 = sum(g2) // len(g2)",
+     "print(g1, 'centre', c1)",
+     "print(g2, 'centre', c2)"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Six students read for 5, 7, 6, 30, 28 and 32 minutes a day. The program puts each number with the nearer of two centres, 10 and 20. Where will 30 go?",
+      "hi": "छह बच्चे रोज़ 5, 7, 6, 30, 28 और 32 मिनट पढ़ते हैं। प्रोग्राम हर संख्या को दो केंद्रों, 10 और 20, में से पास वाले के साथ रखता है। 30 कहाँ जाएगा?"
+     },
+     "options": [
+      {
+       "id": "g2",
+       "en": "With centre 20",
+       "hi": "केंद्र 20 के साथ"
+      },
+      {
+       "id": "g1",
+       "en": "With centre 10",
+       "hi": "केंद्र 10 के साथ"
+      }
+     ],
+     "answer": "g2"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to group all six numbers and move the centres.",
+      "hi": "छहों संख्याओं का समूह बनाने और केंद्र खिसकाने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "No one told the program which students are 'short readers' or 'long readers'. It only measured distance to two centres, made two groups, then moved each centre to the middle of its group (6 and 30). This is clustering, the main unsupervised learning task: it finds groups in data that has no labels.",
+      "hi": "किसी ने प्रोग्राम को नहीं बताया कि कौन 'कम पढ़ने वाले' हैं और कौन 'ज़्यादा पढ़ने वाले'। उसने सिर्फ़ दो केंद्रों से दूरी नापी, दो समूह बनाए, फिर हर केंद्र को अपने समूह के बीच में खिसकाया (6 और 30)। यही clustering है, unsupervised learning का मुख्य काम: बिना labels वाले डेटा में समूह ढूँढना।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A seventh student reads 9 minutes. Which group fits, using the new centres 6 and 30?",
+        "hi": "सातवाँ बच्चा 9 मिनट पढ़ता है। नए केंद्र 6 और 30 से, कौन-सा समूह सही है?"
+       },
+       "options": [
+        {
+         "en": "The group with centre 6",
+         "hi": "केंद्र 6 वाला समूह"
+        },
+        {
+         "en": "The group with centre 30",
+         "hi": "केंद्र 30 वाला समूह"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "9 is 3 away from 6 and 21 away from 30.",
+        "hi": "9, 6 से 3 दूर है और 30 से 21 दूर।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "21 is much farther than 3.",
+         "hi": "21, 3 से बहुत ज़्यादा दूर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the starting centres in your head to 1 and 2. Would the final groups be the same after one more round?",
+      "hi": "मन में शुरुआती केंद्र 1 और 2 करो। क्या एक और चक्कर के बाद आख़िरी समूह वही होंगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch02-reward",
+   "topic": "5",
+   "template": "code",
+   "title": {
+    "en": "Learn from rewards by trial and error",
+    "hi": "कोशिश और इनाम से सीखो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "right = [3, 2, 3, 4]",
+     "left = [1, 0, 1, 0]",
+     "score_right = 0",
+     "score_left = 0",
+     "for i in range(4):",
+     "    score_right = score_right + right[i]",
+     "    score_left = score_left + left[i]",
+     "print('right', score_right, 'left', score_left)",
+     "if score_right > score_left:",
+     "    print('learnt: go right')",
+     "else:",
+     "    print('learnt: go left')"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A robot in a maze tries going right and going left four times each. The lists show the reward it got each time. Which way will it learn to prefer?",
+      "hi": "भूलभुलैया में एक robot चार-चार बार दाएँ और बाएँ जाकर देखता है। लिस्ट में हर बार मिला इनाम है। वह कौन-सी दिशा पसंद करना सीखेगा?"
+     },
+     "options": [
+      {
+       "id": "r",
+       "en": "Right",
+       "hi": "दाएँ"
+      },
+      {
+       "id": "l",
+       "en": "Left",
+       "hi": "बाएँ"
+      },
+      {
+       "id": "n",
+       "en": "Neither",
+       "hi": "कोई नहीं"
+      }
+     ],
+     "answer": "r"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to add up all the rewards.",
+      "hi": "सारे इनाम जोड़ने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Nobody gave the robot labelled examples. It acted, got a reward from the environment each time, and kept a running score for each action. Right earned 12, left earned 2, so it learnt 'go right'. Real reinforcement learning works the same way over thousands of tries, balancing trying new moves against repeating the best one.",
+      "hi": "किसी ने robot को label वाले उदाहरण नहीं दिए। उसने काम किया, हर बार environment से इनाम पाया, और हर action का चलता स्कोर रखा। दाएँ से 12, बाएँ से 2 मिले, इसलिए उसने 'दाएँ जाओ' सीखा। असली reinforcement learning हज़ारों कोशिशों में ऐसे ही चलती है, नए क़दम आज़माने और सबसे अच्छे को दोहराने के बीच संतुलन रखकर।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What plays the role of the 'teacher' in reinforcement learning?",
+        "hi": "Reinforcement learning में 'टीचर' का काम कौन करता है?"
+       },
+       "options": [
+        {
+         "en": "The rewards from the environment",
+         "hi": "environment से मिलने वाले इनाम"
+        },
+        {
+         "en": "A table of labelled answers",
+         "hi": "label वाले जवाबों की टेबल"
+        },
+        {
+         "en": "Nothing at all",
+         "hi": "कुछ भी नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Rewards and penalties tell the agent which actions were good.",
+        "hi": "इनाम और सज़ा agent को बताते हैं कौन-से action अच्छे थे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Labelled answers belong to supervised learning.",
+         "hi": "Label वाले जवाब supervised learning के हैं।"
+        },
+        {
+         "en": "Without feedback the agent could not learn.",
+         "hi": "Feedback के बिना agent सीख ही नहीं सकता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the left rewards in your head to [5, 5, 5, 5]. Which way would the robot learn now?",
+      "hi": "मन में बाएँ के इनाम [5, 5, 5, 5] कर दो। अब robot कौन-सी दिशा सीखेगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch02-neuron",
+   "topic": "6",
+   "template": "code",
+   "title": {
+    "en": "One artificial neuron decides",
+    "hi": "एक artificial neuron फ़ैसला करता है"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "inputs = [1, 1, 0]",
+     "weights = [2, 3, -4]",
+     "bias = -3",
+     "total = bias",
+     "for i in range(3):",
+     "    total = total + inputs[i] * weights[i]",
+     "print('weighted sum:', total)",
+     "if total > 0:",
+     "    print('output 1: go and play')",
+     "else:",
+     "    print('output 0: stay in')"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Inputs: sunny = 1, homework done = 1, raining = 0. Weights 2, 3 and -4, bias -3. Will the neuron say 'go and play'?",
+      "hi": "Inputs: धूप = 1, होमवर्क हुआ = 1, बारिश = 0। Weights 2, 3 और -4, bias -3। क्या neuron 'जाकर खेलो' कहेगा?"
+     },
+     "options": [
+      {
+       "id": "y",
+       "en": "Yes, output 1",
+       "hi": "हाँ, output 1"
+      },
+      {
+       "id": "n",
+       "en": "No, output 0",
+       "hi": "नहीं, output 0"
+      }
+     ],
+     "answer": "y"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to finish the weighted sum.",
+      "hi": "Weighted sum पूरा करने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The neuron multiplies each input by its weight, adds them and adds the bias: (1 × 2) + (1 × 3) + (0 × -4) + (-3) = 2. Because 2 is above 0, it fires: output 1. A negative weight, like -4 for rain, pushes the answer towards 'no'. A neural network joins many such neurons in layers, and training means finding good weights.",
+      "hi": "Neuron हर input को उसके weight से गुणा करता है, सब जोड़ता है और bias जोड़ता है: (1 × 2) + (1 × 3) + (0 × -4) + (-3) = 2। 2, 0 से ऊपर है, इसलिए वह fire करता है: output 1। बारिश के -4 जैसा negative weight जवाब को 'नहीं' की तरफ़ धकेलता है। Neural network ऐसे बहुत-से neurons को परतों में जोड़ता है, और training का मतलब है अच्छे weights ढूँढना।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If it starts raining (raining = 1), what is the new weighted sum?",
+        "hi": "अगर बारिश शुरू हो जाए (बारिश = 1), तो नया weighted sum क्या होगा?"
+       },
+       "options": [
+        {
+         "en": "-2, so output 0",
+         "hi": "-2, इसलिए output 0"
+        },
+        {
+         "en": "2, so output 1",
+         "hi": "2, इसलिए output 1"
+        },
+        {
+         "en": "6, so output 1",
+         "hi": "6, इसलिए output 1"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "2 + 3 - 4 - 3 = -2, which is not above 0.",
+        "hi": "2 + 3 - 4 - 3 = -2, जो 0 से ऊपर नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That was the sum before the rain input changed.",
+         "hi": "यह बारिश बदलने से पहले का sum था।"
+        },
+        {
+         "en": "Rain's weight is negative, so the sum must fall.",
+         "hi": "बारिश का weight negative है, इसलिए sum घटना चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try other weights in your head. What weight for 'homework done' would make homework matter most?",
+      "hi": "मन में दूसरे weights आज़माओ। 'होमवर्क हुआ' का कौन-सा weight होमवर्क को सबसे अहम बनाएगा?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

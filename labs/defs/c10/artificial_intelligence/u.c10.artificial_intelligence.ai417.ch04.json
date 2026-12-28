@@ -1,0 +1,902 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.ai417.ch04",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Statistical Data",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Statistical data and its types",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch04-types"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Mean, median and mode",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch04-centre"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Spread: range, variance and standard deviation",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch04-spread"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Graphs and correlation",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch04-corr"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "No-code AI tools and Orange",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch04-orange"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "A no-code project: train and evaluate a classifier",
+   "labs": [],
+   "why_no_lab": "The project needs Orange itself on a computer; the reader walks through each widget and its real output."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-ai417-ch04-types",
+   "topic": "1",
+   "template": "sort",
+   "title": {
+    "en": "Numerical or categorical?",
+    "hi": "Numerical या categorical?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "num",
+      "label": {
+       "en": "Numerical: numbers you can measure",
+       "hi": "Numerical: नापने वाली संख्याएँ"
+      }
+     },
+     {
+      "id": "cat",
+      "label": {
+       "en": "Categorical: names or groups",
+       "hi": "Categorical: नाम या समूह"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "marks",
+      "text": {
+       "en": "Marks out of 100",
+       "hi": "100 में से मार्क्स"
+      },
+      "bin": "num",
+      "why": {
+       "en": "You can add, average and compare marks.",
+       "hi": "मार्क्स जोड़ सकते, औसत ले सकते, तुलना कर सकते हो।"
+      }
+     },
+     {
+      "id": "height",
+      "text": {
+       "en": "Height in cm",
+       "hi": "cm में लंबाई"
+      },
+      "bin": "num",
+      "why": {
+       "en": "Height is a measured quantity.",
+       "hi": "लंबाई एक नापी हुई मात्रा है।"
+      }
+     },
+     {
+      "id": "sib",
+      "text": {
+       "en": "Number of siblings",
+       "hi": "भाई-बहनों की गिनती"
+      },
+      "bin": "num",
+      "why": {
+       "en": "A count is numerical.",
+       "hi": "गिनती numerical होती है।"
+      }
+     },
+     {
+      "id": "blood",
+      "text": {
+       "en": "Blood group (A, B, AB, O)",
+       "hi": "ब्लड ग्रुप (A, B, AB, O)"
+      },
+      "bin": "cat",
+      "why": {
+       "en": "These are labels; you cannot average them.",
+       "hi": "ये labels हैं; इनका औसत नहीं होता।"
+      }
+     },
+     {
+      "id": "city",
+      "text": {
+       "en": "Home city",
+       "hi": "अपना शहर"
+      },
+      "bin": "cat",
+      "why": {
+       "en": "City names are categories.",
+       "hi": "शहरों के नाम श्रेणियाँ हैं।"
+      }
+     },
+     {
+      "id": "sport",
+      "text": {
+       "en": "Favourite sport",
+       "hi": "पसंदीदा खेल"
+      },
+      "bin": "cat",
+      "why": {
+       "en": "Sports are named groups.",
+       "hi": "खेल नाम वाले समूह हैं।"
+      }
+     },
+     {
+      "id": "roll",
+      "text": {
+       "en": "Roll number",
+       "hi": "रोल नंबर"
+      },
+      "bin": "cat",
+      "why": {
+       "en": "It is a label written in digits: the average roll number means nothing.",
+       "hi": "यह अंकों में लिखा label है: औसत रोल नंबर का कोई मतलब नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is a PIN code numerical or categorical?",
+      "hi": "PIN code numerical है या categorical?"
+     },
+     "options": [
+      {
+       "id": "cat",
+       "en": "Categorical: it names an area",
+       "hi": "Categorical: यह इलाक़े का नाम है"
+      },
+      {
+       "id": "num",
+       "en": "Numerical: it has digits",
+       "hi": "Numerical: इसमें अंक हैं"
+      }
+     ],
+     "answer": "cat"
+    },
+    {
+     "kind": "do",
+     "target": "card:roll",
+     "expect": "correct:roll",
+     "say": {
+      "en": "Place the roll-number card first.",
+      "hi": "पहले रोल नंबर वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:height",
+     "expect": "correct:height",
+     "say": {
+      "en": "Now place the height card.",
+      "hi": "अब लंबाई वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Numerical data measures or counts something, so maths such as the mean makes sense. Categorical data puts things in named groups; even if it is written with digits, like a roll number or a PIN code, an average of it means nothing. Knowing the type tells you which statistics and graphs to use.",
+      "hi": "Numerical डेटा कुछ नापता या गिनता है, इसलिए औसत जैसा गणित समझ में आता है। Categorical डेटा चीज़ों को नाम वाले समूहों में रखता है; अंकों में लिखा हो तब भी, जैसे रोल नंबर या PIN code, उसके औसत का कोई मतलब नहीं। क़िस्म जानने से पता चलता है कौन-से आँकड़े और ग्राफ़ लगाने हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which statistic makes sense for 'favourite sport'?",
+        "hi": "'पसंदीदा खेल' के लिए कौन-सा आँकड़ा समझ में आता है?"
+       },
+       "options": [
+        {
+         "en": "The mode (most common sport)",
+         "hi": "Mode (सबसे आम खेल)"
+        },
+        {
+         "en": "The mean",
+         "hi": "Mean (औसत)"
+        },
+        {
+         "en": "The variance",
+         "hi": "Variance (फैलाव)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "For categories you can count which one appears most.",
+        "hi": "श्रेणियों में गिन सकते हो कौन-सी सबसे ज़्यादा आती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "You cannot add sport names.",
+         "hi": "खेलों के नाम जोड़ नहीं सकते।"
+        },
+        {
+         "en": "Variance needs numbers.",
+         "hi": "Variance को संख्याएँ चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at a form you have filled, such as a school admission form. Mark each field numerical or categorical.",
+      "hi": "कोई भरा हुआ फ़ॉर्म देखो, जैसे स्कूल दाख़िले का फ़ॉर्म। हर खाने को numerical या categorical चिह्नित करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch04-centre",
+   "topic": "2",
+   "template": "data",
+   "title": {
+    "en": "Mean or median? Pocket money with one big value",
+    "hi": "Mean या median? एक बड़े मान वाला जेब-ख़र्च"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "chart": "bar",
+    "ask": "median",
+    "show": 3,
+    "title": {
+     "en": "Weekly pocket money of five friends in ₹ (sample data)",
+     "hi": "पाँच दोस्तों का हफ़्ते का जेब-ख़र्च ₹ में (नमूना डेटा)"
+    },
+    "xlabel": {
+     "en": "Friend",
+     "hi": "दोस्त"
+    },
+    "ylabel": {
+     "en": "₹ per week",
+     "hi": "₹ हर हफ़्ते"
+    },
+    "data": [
+     {
+      "label": {
+       "en": "Riya",
+       "hi": "रिया"
+      },
+      "value": 20
+     },
+     {
+      "label": {
+       "en": "Kabir",
+       "hi": "कबीर"
+      },
+      "value": 25
+     },
+     {
+      "label": {
+       "en": "Tara",
+       "hi": "तारा"
+      },
+      "value": 20
+     },
+     {
+      "label": {
+       "en": "Dev",
+       "hi": "देव"
+      },
+      "value": 30
+     },
+     {
+      "label": {
+       "en": "Aman",
+       "hi": "अमन"
+      },
+      "value": 200
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Tap Add row to plot the fourth friend.",
+      "hi": "चौथे दोस्त को दिखाने के लिए Add row दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The last friend gets ₹200. Which number will describe a typical friend better?",
+      "hi": "आख़िरी दोस्त को ₹200 मिलते हैं। आम दोस्त को कौन-सी संख्या बेहतर बताएगी?"
+     },
+     "options": [
+      {
+       "id": "med",
+       "en": "The median",
+       "hi": "Median (बीच का मान)"
+      },
+      {
+       "id": "mean",
+       "en": "The mean",
+       "hi": "Mean (औसत)"
+      }
+     ],
+     "answer": "med"
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Add the last friend.",
+      "hi": "आख़िरी दोस्त जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the median.",
+      "hi": "Median वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Sorted, the values are 20, 20, 25, 30, 200, so the median is the middle one: ₹25. The mean is 295 ÷ 5 = ₹59, pulled up by the one big value. Four of five friends get ₹30 or less, so the median describes them far better. Use the median when there are extreme values (outliers).",
+      "hi": "क्रम में मान हैं 20, 20, 25, 30, 200, इसलिए median बीच वाला है: ₹25। Mean है 295 ÷ 5 = ₹59, जिसे एक बड़े मान ने ऊपर खींच लिया। पाँच में से चार दोस्तों को ₹30 या कम मिलते हैं, इसलिए median उन्हें कहीं बेहतर बताता है। जब बहुत बड़े या छोटे मान (outliers) हों, तब median लो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the mode of 20, 25, 20, 30, 200?",
+        "hi": "20, 25, 20, 30, 200 का mode क्या है?"
+       },
+       "options": [
+        {
+         "en": "₹20",
+         "hi": "₹20 (सबसे ज़्यादा बार)"
+        },
+        {
+         "en": "₹25",
+         "hi": "₹25 (बीच वाला)"
+        },
+        {
+         "en": "₹59",
+         "hi": "₹59 (औसत)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "20 appears twice; every other value once.",
+        "hi": "20 दो बार आता है; बाक़ी हर मान एक बार।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "25 is the median, not the mode.",
+         "hi": "25, median है, mode नहीं।"
+        },
+        {
+         "en": "59 is the mean.",
+         "hi": "59, mean है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Imagine Aman's ₹200 became ₹2,000. Which changes, the mean or the median?",
+      "hi": "सोचो Aman के ₹200 की जगह ₹2,000 हो जाएँ। क्या बदलेगा, mean या median?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch04-spread",
+   "topic": "3",
+   "template": "code",
+   "title": {
+    "en": "Compute variance and standard deviation",
+    "hi": "Variance और standard deviation निकालो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "scores = [4, 8, 6, 5, 7]",
+     "mean = sum(scores) // len(scores)",
+     "total = 0",
+     "for s in scores:",
+     "    total = total + (s - mean) ** 2",
+     "variance = total / len(scores)",
+     "sd = variance ** 0.5",
+     "print('mean', mean, 'variance', variance)",
+     "print('standard deviation', round(sd, 2))"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step a few times and watch total grow.",
+      "hi": "कुछ बार Step दबाओ और total को बढ़ते देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The scores are 4, 8, 6, 5, 7 and the mean is 6. What is the squared distance of 8 from the mean?",
+      "hi": "स्कोर 4, 8, 6, 5, 7 हैं और mean 6 है। 8 की mean से दूरी का वर्ग क्या है?"
+     },
+     "options": [
+      {
+       "id": "4",
+       "en": "4",
+       "hi": "4 (यानी 2²)"
+      },
+      {
+       "id": "2",
+       "en": "2",
+       "hi": "2 (सिर्फ़ दूरी)"
+      },
+      {
+       "id": "64",
+       "en": "64",
+       "hi": "64, यानी 8²"
+      }
+     ],
+     "answer": "4"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to finish.",
+      "hi": "पूरा करने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about total.",
+      "hi": "total वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The squared distances from the mean are 4, 4, 0, 1 and 1, adding to 10. Variance = 10 ÷ 5 = 2, the average squared distance. Standard deviation = √2 ≈ 1.41, back in the same units as the scores. A small SD means the scores sit close to the mean.",
+      "hi": "Mean से दूरियों के वर्ग हैं 4, 4, 0, 1 और 1, जिनका जोड़ 10 है। Variance = 10 ÷ 5 = 2, यानी दूरी के वर्ग का औसत। Standard deviation = √2 ≈ 1.41, फिर से स्कोर वाली इकाई में। छोटा SD मतलब स्कोर mean के पास हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why are the distances squared before adding?",
+        "hi": "जोड़ने से पहले दूरियों का वर्ग क्यों करते हैं?"
+       },
+       "options": [
+        {
+         "en": "So that values below and above the mean do not cancel",
+         "hi": "ताकि mean से नीचे और ऊपर वाले मान एक-दूसरे को न काटें"
+        },
+        {
+         "en": "To make the answer bigger",
+         "hi": "जवाब बड़ा करने के लिए"
+        },
+        {
+         "en": "Because Python needs it",
+         "hi": "क्योंकि Python को चाहिए"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Raw distances (−2, 2, 0, −1, 1) add to 0 and would hide the spread.",
+        "hi": "सीधी दूरियाँ (−2, 2, 0, −1, 1) जुड़कर 0 हो जातीं और फैलाव छिपा लेतीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Size is not the aim; fairness is.",
+         "hi": "आकार मक़सद नहीं; सही नाप मक़सद है।"
+        },
+        {
+         "en": "It is a maths reason, not a Python rule.",
+         "hi": "यह गणित की वजह है, Python का नियम नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the list to [6, 6, 6, 6, 6] in your head. What would the variance be, and why?",
+      "hi": "मन में लिस्ट को [6, 6, 6, 6, 6] करो। Variance कितना होगा, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch04-corr",
+   "topic": "4",
+   "template": "data",
+   "title": {
+    "en": "Study hours and marks: read the pattern",
+    "hi": "पढ़ाई के घंटे और मार्क्स: पैटर्न पढ़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "chart": "scatter",
+    "ask": "correlation",
+    "show": 3,
+    "title": {
+     "en": "Hours of study a week and test marks (sample data)",
+     "hi": "हफ़्ते में पढ़ाई के घंटे और test के मार्क्स (नमूना डेटा)"
+    },
+    "xlabel": {
+     "en": "Hours of study a week",
+     "hi": "हफ़्ते में पढ़ाई के घंटे"
+    },
+    "ylabel": {
+     "en": "Marks out of 100",
+     "hi": "100 में से मार्क्स"
+    },
+    "data": {
+     "rows": [
+      [
+       1,
+       35
+      ],
+      [
+       2,
+       45
+      ],
+      [
+       3,
+       50
+      ],
+      [
+       4,
+       62
+      ],
+      [
+       5,
+       70
+      ],
+      [
+       6,
+       78
+      ]
+     ]
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Tap Add row to plot another student.",
+      "hi": "एक और बच्चे को दिखाने के लिए Add row दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "As study hours go up, what do you expect the dots to do?",
+      "hi": "पढ़ाई के घंटे बढ़ने पर बिंदु क्या करेंगे?"
+     },
+     "options": [
+      {
+       "id": "up",
+       "en": "Climb from left to right",
+       "hi": "बाएँ से दाएँ ऊपर चढ़ेंगे"
+      },
+      {
+       "id": "down",
+       "en": "Fall from left to right",
+       "hi": "बाएँ से दाएँ नीचे गिरेंगे"
+      },
+      {
+       "id": "none",
+       "en": "Scatter with no pattern",
+       "hi": "बिना पैटर्न बिखरेंगे"
+      }
+     ],
+     "answer": "up"
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Add the next student.",
+      "hi": "अगला बच्चा जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the pattern.",
+      "hi": "पैटर्न वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The dots climb steadily, so the correlation is strongly positive (r is close to +1). In this sample, more study goes with higher marks. Correlation only shows that two things move together; it does not prove that one causes the other, though here the link is easy to believe.",
+      "hi": "बिंदु लगातार ऊपर चढ़ते हैं, इसलिए correlation बहुत positive है (r, +1 के पास)। इस नमूने में ज़्यादा पढ़ाई के साथ ज़्यादा मार्क्स आते हैं। Correlation सिर्फ़ दिखाता है कि दो चीज़ें साथ बदलती हैं; यह साबित नहीं करता कि एक दूसरे की वजह है, हालाँकि यहाँ रिश्ता मानना आसान है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Ice-cream sales and sunburn cases both rise in summer. What can we say?",
+        "hi": "आइसक्रीम की बिक्री और धूप से जलने के मामले दोनों गर्मी में बढ़ते हैं। क्या कह सकते हैं?"
+       },
+       "options": [
+        {
+         "en": "They are correlated, but ice-cream does not cause sunburn",
+         "hi": "इनमें correlation है, पर आइसक्रीम से धूप नहीं लगती"
+        },
+        {
+         "en": "Ice-cream causes sunburn",
+         "hi": "आइसक्रीम से धूप से जलना होता है"
+        },
+        {
+         "en": "There is no pattern",
+         "hi": "कोई पैटर्न नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Hot weather drives both; correlation is not causation.",
+        "hi": "गर्म मौसम दोनों को बढ़ाता है; correlation वजह नहीं होता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A third factor, summer heat, causes both.",
+         "hi": "एक तीसरी चीज़, गर्मी, दोनों की वजह है।"
+        },
+        {
+         "en": "Both rise together, so there is a pattern.",
+         "hi": "दोनों साथ बढ़ते हैं, इसलिए पैटर्न है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of two things that should have a negative correlation, such as hours of screen time at night and hours of sleep.",
+      "hi": "ऐसी दो चीज़ें सोचो जिनमें negative correlation हो, जैसे रात में screen के घंटे और नींद के घंटे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch04-orange",
+   "topic": "5",
+   "template": "sequence",
+   "title": {
+    "en": "Build a no-code workflow in Orange",
+    "hi": "Orange में no-code workflow बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "file",
+      "text": {
+       "en": "File widget: load the dataset (for example iris)",
+       "hi": "File widget: dataset खोलो (जैसे iris)"
+      }
+     },
+     {
+      "id": "table",
+      "text": {
+       "en": "Data Table widget: look at the rows, features and target",
+       "hi": "Data Table widget: rows, features और target देखो"
+      }
+     },
+     {
+      "id": "viz",
+      "text": {
+       "en": "Scatter Plot or Distributions: explore patterns",
+       "hi": "Scatter Plot या Distributions: पैटर्न देखो"
+      }
+     },
+     {
+      "id": "learner",
+      "text": {
+       "en": "A learner widget such as kNN or Tree: the model",
+       "hi": "kNN या Tree जैसा learner widget: model"
+      }
+     },
+     {
+      "id": "score",
+      "text": {
+       "en": "Test and Score: split or cross-validate and get CA, precision, recall, F1",
+       "hi": "Test and Score: बाँटकर जाँचो, CA, precision, recall, F1 पाओ"
+      }
+     },
+     {
+      "id": "cm",
+      "text": {
+       "en": "Confusion Matrix: see which classes get mixed up",
+       "hi": "Confusion Matrix: देखो कौन-सी श्रेणियाँ उलझती हैं"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which widget must come first in every Orange workflow?",
+      "hi": "हर Orange workflow में सबसे पहले कौन-सा widget आता है?"
+     },
+     "options": [
+      {
+       "id": "file",
+       "en": "File (load the data)",
+       "hi": "File (डेटा खोलो)"
+      },
+      {
+       "id": "cm",
+       "en": "Confusion Matrix",
+       "hi": "Confusion Matrix (नतीजे की टेबल)"
+      },
+      {
+       "id": "learner",
+       "en": "kNN",
+       "hi": "kNN (मॉडल)"
+      }
+     ],
+     "answer": "file"
+    },
+    {
+     "kind": "do",
+     "target": "item:file",
+     "expect": "placed:file",
+     "say": {
+      "en": "Put the File widget first.",
+      "hi": "File widget सबसे पहले रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order the other widgets and tap Check.",
+      "hi": "बाक़ी widgets क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Orange follows the AI project cycle without code: load data (File), explore it (Data Table, Scatter Plot, Distributions), choose a model (kNN, Tree, Logistic Regression), then evaluate it (Test and Score, Confusion Matrix). Each widget is a box on the canvas, and the lines between them carry data from left to right.",
+      "hi": "Orange बिना code के AI project cycle मानता है: डेटा खोलो (File), परखो (Data Table, Scatter Plot, Distributions), model चुनो (kNN, Tree, Logistic Regression), फिर जाँचो (Test and Score, Confusion Matrix)। हर widget canvas पर एक डिब्बा है, और उनके बीच की लाइनें डेटा को बाएँ से दाएँ ले जाती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In Orange, 'CA' in Test and Score stands for…",
+        "hi": "Orange के Test and Score में 'CA' का मतलब…"
+       },
+       "options": [
+        {
+         "en": "classification accuracy",
+         "hi": "classification accuracy (सही होने की दर)"
+        },
+        {
+         "en": "cluster analysis",
+         "hi": "cluster analysis (समूह जाँच)"
+        },
+        {
+         "en": "cross average",
+         "hi": "cross average (कोई पैमाना नहीं)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "CA is the share of test rows classified correctly.",
+        "hi": "CA, test rows में सही श्रेणी पाने वालों का हिस्सा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Clustering has other widgets.",
+         "hi": "Clustering के अलग widgets हैं।"
+        },
+        {
+         "en": "There is no such Orange measure.",
+         "hi": "Orange में ऐसा कोई पैमाना नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which AI project cycle stage does each card belong to? Say it aloud for all six.",
+      "hi": "हर कार्ड AI project cycle की किस स्टेज का है? छहों के लिए बोलकर बताओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
