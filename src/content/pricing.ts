@@ -156,11 +156,11 @@ export const commercialClaims: CommercialClaim[] = [
   {
     id: 'money-back-6m',
     title: 'Six-month 100% money-back guarantee',
-    body: 'Six-month 100% money-back guarantee if you see no overall growth, including student learning growth and institutional development.',
+    body: 'Six-month 100% money-back guarantee if, after six months of daily use, neither attendance nor the same students’ average exam marks have improved.',
     icon: 'shield',
     tone: 'success',
     status: 'confirmed',
-    evidence: 'Source: founder commitment (Noor), 2026-09-28, Decision Log C80. Published as a commercial term; the measurement of "overall growth" must be written into the school agreement before the first paid term.',
+    evidence: 'Source: founder commitment (Noor), 2026-09-28, Decision Log C80; measured by two numbers since 2026-12-28 (founder, C664), both read from Growth so far (/app/reports/growth). What counts as daily use, and the refund steps, go in the school agreement before the first paid term (docs/growth/guarantee-clause.md, a draft for the lawyer).',
   },
   {
     id: 'migration-24h',

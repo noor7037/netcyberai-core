@@ -51,6 +51,11 @@ export const GET_STARTED_FAQS: FaqItem[] = [
     question: 'Are there setup fees or a contract lock-in?',
     answer: 'No setup fees, and you can cancel anytime with no questions asked. Your first month is free, with full capabilities.',
   },
+  {
+    question: 'How does the money-back guarantee work?',
+    answer:
+      'We compare two numbers from your school’s own records after six months of daily use. One is attendance: your first 30 days beside your latest 30. The other is learning: the same students’ first and latest published exams, in the same subject. If neither has improved, you get your money back. Growth and Compass schools see both numbers on the “Growth so far” page. What counts as daily use, and the refund steps, are written into your school’s agreement.',
+  },
   goLive,
   noExcel,
   training,
