@@ -16,7 +16,7 @@ const faqs = [
   {
     question: 'Can a school export all of its own data?',
     answer:
-      `The main records, yes. The principal and the school admin can download ${datasetCount} kinds of records as CSV files, for any dates: students, guardians, staff, classes, attendance, homework, marks, fees, payments, admissions and more. This is on the Growth and Compass plans and in every free first month. One file holding everything, uploaded documents and message history included, is planned and not live yet.`,
+      `The main records, yes. The principal and the school admin can download ${datasetCount} kinds of records as CSV files, for any dates: students, guardians, staff, classes, attendance, homework, marks, fees, payments, admissions and more. This is on every paid plan and in the free first month. One file holding everything, uploaded documents and message history included, is planned and not live yet.`,
   },
   {
     question: 'Where is school data stored?',
@@ -31,7 +31,7 @@ const faqs = [
   {
     question: 'What happens to our data if we leave?',
     answer:
-      'On Growth and Compass you can download the main records as CSV files yourself before you go. The rest is planned, not live today: on offboarding, a school is intended to receive a full export of its data before deletion, with a specific retention and deletion timeline published once that operational process actually exists and has been tested.',
+      'You can download the main records as CSV files yourself before you go. The rest is planned, not live today: on offboarding, a school is intended to receive a full export of its data before deletion, with a specific retention and deletion timeline published once that operational process actually exists and has been tested.',
   },
   {
     question: 'Does SchoolingRoot use third-party analytics?',
@@ -49,8 +49,8 @@ export default function DataOwnershipPage() {
         </h1>
         <p className="text-lg text-slate">
           {productName} keeps each school&rsquo;s data isolated from every other school, and that
-          isolation is enforced today by row-level security in the database itself. A school on
-          Growth or Compass can download its main records as CSV files today. One full copy of everything, uploaded
+          isolation is enforced today by row-level security in the database itself. A school can
+          download its main records as CSV files today. One full copy of everything, uploaded
           documents included, is planned but not live yet. This page separates the two plainly.
         </p>
       </div>
@@ -133,7 +133,7 @@ export default function DataOwnershipPage() {
           <strong>Live today:</strong> the principal and the school admin open Reports, then Download
           data, and take any of {datasetCount} kinds of records as a CSV file for the dates they choose.
           The files open in Excel, and each download is kept in the audit log.
-          Reports is part of the Growth and Compass plans and of every free first month.{' '}
+          Reports is part of every paid plan and of the free first month.{' '}
           <strong>Planned, not live yet:</strong> one full copy of everything, uploaded documents and
           message history included.
         </p>

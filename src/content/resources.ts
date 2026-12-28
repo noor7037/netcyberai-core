@@ -76,7 +76,7 @@ export const resourceSections: ResourceSection[] = [
     items: [],
     faqs: [
       { question: 'Do parents need to install an app?', answer: 'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home can use TopperRoot.' },
-      { question: 'Who owns the data?', answer: 'The school. The principal and the school admin can download the main records as CSV files today, on the Growth and Compass plans and in every free first month; one file holding everything is planned but not live yet.' },
+      { question: 'Who owns the data?', answer: 'The school. The principal and the school admin can download the main records as CSV files today, on every paid plan; one file holding everything is planned but not live yet.' },
       { question: 'How does a pilot work?', answer: 'Your school is set up with outbound messaging switched off until you are ready, so nothing reaches parents early.' },
       { question: 'Are teachers ranked?', answer: 'No. Each teacher has a private Impact Card, visible only to them and their principal.' },
       { question: 'What does it cost?', answer: 'Starter, Growth and Compass are each priced per enrolled student, monthly or yearly with two months free. Today’s prices are on the Pricing page. Your first month is free and there is no setup fee. Larger schools and groups can agree their own price.' },
@@ -163,7 +163,7 @@ export const resourceSections: ResourceSection[] = [
     heroLead:
       'There is no public API for SchoolingRoot yet, and we would rather say so than publish documentation for something that does not exist. Full data export in standard formats is also planned rather than live, and we will say so here when it ships. If you need an integration, tell us during onboarding and we will discuss it.',
     items: [
-      { title: 'Download your data', body: 'The main records as CSV files today, on Growth and Compass. One file holding everything is planned, not live yet.', href: '/security/data-ownership' },
+      { title: 'Download your data', body: 'The main records as CSV files today, on every paid plan. One file holding everything is planned, not live yet.', href: '/security/data-ownership' },
       { title: 'Integration requests', body: 'Tell us what you need to connect.', href: '/contact' },
     ],
   },

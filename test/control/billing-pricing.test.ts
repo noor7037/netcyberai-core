@@ -69,10 +69,10 @@ const due = (school: string, onDay = TODAY) => platform((c) => amountDue(c, scho
 
 // The founder's mapping (the migration's header table, and the PR).
 const ALWAYS = ['setup', 'compliance', 'help-center', 'raise-ticket'];
-const STARTER = ['students', 'attendance', 'fees', 'communication', 'pulse', 'dashboard', 'academics', 'homework', 'timetable', 'recovery', 'staff', ...ALWAYS];
+const STARTER = ['students', 'attendance', 'fees', 'communication', 'pulse', 'dashboard', 'academics', 'homework', 'timetable', 'recovery', 'staff', ...ALWAYS, 'exams', 'reports'];
 // C226 (C223-A answer 1): Admissions is in Growth, and so in Compass. The student data check stays in Starter (it is
 // part of Students and Compliance); the RTE claim desk, the compliance desk and the timetable generator are features.
-const GROWTH_ADDS = ['exams', 'ptm', 'events', 'complaints', 'parents', 'proxy', 'reports', 'documents', 'admissions'];
+const GROWTH_ADDS = ['ptm', 'events', 'complaints', 'parents', 'proxy', 'documents', 'admissions'];
 const COMPASS_ADDS = ['parent-ai', 'early-warning', 'school-auditor', 'learning-genome', 'curriculum-gap', 'teacher-copilot'];
 const IN_NO_PLAN = ['payroll', 'career', 'career', 'automation'];
 // The features C226 places in Growth and Compass, each a part of a module both plans give (FEATURE_MODULE).
@@ -153,7 +153,9 @@ describe('the three plans are data: per-student prices a month and a year, and t
       { target_id: 'compass', actor_user_id: null, had: false, has: true, was: ['principal-dashboard', 'staff-leave', 'personal-best'], now: COMPASS_FEATURES },
       { target_id: 'growth', actor_user_id: null, had: false, has: true, was: ['principal-dashboard', 'staff-leave'], now: GROWTH_FEATURES },
     ]);
-    // Starter keeps the student data check (Students and Compliance) and gains nothing.
+    // C665 (founder): exams and reports join Starter, audited the same way.
+    expect(await rows(`select actor_user_id, before_state -> 'module_ids' ?| array['exams', 'reports'] as had, after_state -> 'module_ids' ?& array['exams', 'reports'] as has from audit_log where event_action = 'billing.plan_changed' and target_id = 'starter' and after_state ->> 'by' like 'c665:%'`)).toEqual([{ actor_user_id: null, had: false, has: true }]);
+    // C226 gave Starter nothing: it keeps the student data check (Students and Compliance) and has no admissions.
     expect(listed.starter.module_ids).toEqual(expect.arrayContaining(['students', 'compliance']));
     expect(listed.starter.module_ids).not.toContain('admissions');
     // Modules a plan sells that are not built yet wait: applying Compass switches on only what works today. Exams

@@ -54,7 +54,7 @@ export const GET_STARTED_FAQS: FaqItem[] = [
   {
     question: 'How does the money-back guarantee work?',
     answer:
-      'We compare two numbers from your school’s own records after six months of daily use. One is attendance: your first 30 days beside your latest 30. The other is learning: the same students’ first and latest published exams, in the same subject. If neither has improved, you get your money back. Growth and Compass schools see both numbers on the “Growth so far” page. What counts as daily use, and the refund steps, are written into your school’s agreement.',
+      'We compare two numbers from your school’s own records after six months of daily use. One is attendance: your first 30 days beside your latest 30. The other is learning: the same students’ first and latest published exams, in the same subject. If neither has improved, you get your money back. You see both numbers yourself, on the “Growth so far” page, on every paid plan. What counts as daily use, and the refund steps, are written into your school’s agreement.',
   },
   goLive,
   noExcel,

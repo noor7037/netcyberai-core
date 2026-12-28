@@ -36,5 +36,4 @@ The refund is due only if **neither** has improved.
 - **Season:** attendance moves with weather, festivals and exams. The first 30 days and the latest 30 are different
   months, so the change is not proof of cause.
 - **Exam difficulty:** one exam can be harder than another. The page says so.
-- **Starter:** Growth so far, and exams, are not in the Starter plan. A Starter school cannot check
-  the two numbers itself, so it needs the page added to Starter, or its own measure.
+- **Plans:** every paid plan has exams and Growth so far (C665), so every paying school can check both numbers.

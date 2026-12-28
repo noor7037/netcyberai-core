@@ -480,11 +480,11 @@ export const pricingTiers = [
   },
   {
     name: 'Starter',
-    description: 'Student records, attendance, homework, fees with UPI collection to the school’s own account, receipts, notices and the Daily Learning Pulse.',
+    description: 'Student records, attendance, homework, fees with UPI collection to the school’s own account, receipts, exams, report cards, reports, notices and the Daily Learning Pulse.',
   },
   {
     name: 'Growth',
-    description: 'Starter, plus the principal dashboard and reports, staff leave with automatic cover, meetings, events, complaints, exams and report cards.',
+    description: 'Starter, plus the principal dashboard, staff leave with automatic cover, admissions, certificates, meetings, events and complaints.',
   },
   {
     name: 'Compass',
