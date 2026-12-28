@@ -66,11 +66,14 @@ export interface CatalogPage {
   outcomes: string[];
   related: string[];
   faqs: Faq[];
+  // The same page in Hindi, under /hi (C659): linked from the hero, in Hindi.
+  hindiPage?: string;
 }
 
 export const products: CatalogPage[] = [
   {
     slug: 'school-management',
+    hindiPage: '/hi/school-management-software',
     name: 'School Management',
     tone: 'trust',
     icon: 'school',
@@ -327,6 +330,7 @@ export const products: CatalogPage[] = [
   },
   {
     slug: 'fees-billing',
+    hindiPage: '/hi/school-fee-software',
     name: 'Fees & Billing',
     tone: 'action',
     icon: 'fees',

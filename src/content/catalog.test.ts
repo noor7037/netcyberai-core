@@ -27,6 +27,17 @@ describe('product catalogue', () => {
   }
 });
 
+describe('Hindi page links (C659)', () => {
+  it('links only the two English pages that have a Hindi page', () => {
+    const linked = Object.fromEntries(products.filter((p) => p.hindiPage).map((p) => [p.slug, p.hindiPage]));
+    expect(linked).toEqual({
+      'school-management': '/hi/school-management-software',
+      'fees-billing': '/hi/school-fee-software',
+    });
+    expect(solutions.some((s) => s.hindiPage)).toBe(false);
+  });
+});
+
 describe('solution catalogue', () => {
   it('has unique slugs', () => {
     expect(new Set(solutions.map((p) => p.slug)).size).toBe(solutions.length);
