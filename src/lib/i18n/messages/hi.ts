@@ -9541,6 +9541,10 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.prio.skill.speaking': "बोलना",
   'fam.prio.skill.exam_prep': "परीक्षा की तैयारी",
   // Improvement groups (C668).
+  'tour.improvement.1.title': 'दो टेस्ट, एक महीने के अंतर पर',
+  'tour.improvement.1.text': 'ऑफ़िस बच्चे और इस महीने के चैप्टर चुनता है। पहला टेस्ट अभी प्रिंट करें और दूसरा एक महीने बाद।',
+  'tour.improvement.2.title': 'हर बच्चा अपनी ही शुरुआत से',
+  'tour.improvement.2.text': 'हर बच्चे ने जो चुना, उसे टैप करें। अंक अपने आप गिने जाते हैं, और पेज दिखाता है कि हर बच्चा कितना आगे बढ़ा।',
   'imp.title': 'सुधार समूह',
   'imp.purpose': 'जिन बच्चों को मदद चाहिए उन्हें चुनें, अभी और एक महीने बाद टेस्ट लें, और देखें कि हर बच्चा कितना आगे बढ़ा।',
   'imp.exams': 'सभी परीक्षाएँ',

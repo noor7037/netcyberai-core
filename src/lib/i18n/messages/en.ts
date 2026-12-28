@@ -9550,6 +9550,10 @@ export const en = {
   'fam.prio.skill.speaking': "Speaking",
   'fam.prio.skill.exam_prep': "Exam preparation",
   // Improvement groups (C668).
+  'tour.improvement.1.title': 'Two tests, a month apart',
+  'tour.improvement.1.text': 'The office chooses the children and this month’s chapters. Print the first test now and the second one after a month.',
+  'tour.improvement.2.title': 'Each child against their own start',
+  'tour.improvement.2.text': 'Tap in what each child marked. The marks are counted for you, and the page shows how far each child has come.',
   'imp.title': 'Improvement groups',
   'imp.purpose': 'Pick children who need help, test them now and again after a month, and see how far each one has come.',
   'imp.exams': 'All exams',

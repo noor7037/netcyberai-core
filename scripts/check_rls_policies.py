@@ -795,6 +795,9 @@ REQUIRED_RESTRICTIVE = {
     ("recovery_plans", "recovery_plans_teacher_scope"),
     ("recovery_plans", "recovery_plans_decide_as_self"),
     # C668: improvement groups: staff only (a teacher, their own classes); made and stopped by the office; answers entered in one's own name.
+    ("improvement_groups", "improvement_groups_no_parent"),
+    ("improvement_members", "improvement_members_no_parent"),
+    ("improvement_answers", "improvement_answers_no_parent"),
     ("improvement_groups", "improvement_groups_staff"),
     ("improvement_groups", "improvement_groups_office_insert"),
     ("improvement_groups", "improvement_groups_office_update"),
