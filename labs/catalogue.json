@@ -2560,6 +2560,54 @@
       "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
       "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
       "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
-      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." },
+    { "id": "allocate", "colour": "#C2410C", "tier": "easy",
+      "name": { "en": "Share it out", "hi": "बाँटकर देखो" }, "about": { "en": "Share a limited resource among alternative uses and see what you give up each time.", "hi": "सीमित संसाधन को अलग-अलग कामों में बाँटो और देखो हर बार क्या छोड़ना पड़ता है।" },
+      "subjects": "economics 9–12 (scarcity, choice, opportunity cost), business studies, geography (land use)",
+      "config": "{ resource: {en,hi}, unit: {en,hi}, total: 2–12, uses: [2–3 { id, name: {en,hi}, output: {en,hi}, yields: [total+1 numbers from 0, never falling], start }] }",
+      "targets": ["plus:<id>", "minus:<id>", "reset"], "events": ["changed", "nofree", "freed", "full", "traded"],
+      "notes": "Outputs are read from the tables given; numbers are sample numbers, never presented as real data." },
+
+    { "id": "avgtrap", "colour": "#B42318", "tier": "easy",
+      "name": { "en": "The average trap", "hi": "औसत का जाल" }, "about": { "en": "Compare an average height with an average depth, then walk across and see what the averages hid.", "hi": "औसत लंबाई और औसत गहराई मिलाओ, फिर नदी पार करके देखो कि औसत ने क्या छिपाया।" },
+      "subjects": "economics 11 (statistics), maths 7–12 (limits of an average)",
+      "config": "{ people: [2–5 { name: {en,hi}, h: cm }], depths: [3–8 depths in cm] }",
+      "targets": ["average:height", "average:depth", "walk", "say:safe", "say:unsafe", "reset"], "events": ["avg:height", "avg:depth", "stepped", "crossed", "verdict:right", "verdict:wrong"],
+      "notes": "Averages and who goes under are computed. Two averages alone never show that a crossing is safe." },
+
+    { "id": "causepolicy", "colour": "#0F766E", "tier": "easy",
+      "name": { "en": "Survey, then act", "hi": "पहले सर्वे, फिर क़दम" }, "about": { "en": "Collect records of a problem, find the largest cause and test which policy removes the most cases.", "hi": "समस्या के रिकॉर्ड जमा करो, सबसे बड़ी वजह खोजो और परखो कि कौन सी नीति सबसे ज़्यादा मामले घटाती है।" },
+      "subjects": "economics 11 (statistics and policy), political science, business studies, geography",
+      "config": "{ what: {en,hi}, batch, causes: [2–4 { id, name, policy, count }] }",
+      "targets": ["survey", "policy:<id>", "reset"], "events": ["surveyed", "collected", "tried:<id>", "best"],
+      "notes": "Sample records. A policy removes only the cases from its own cause." },
+
+    { "id": "claimtest", "colour": "#0369A1", "tier": "easy",
+      "name": { "en": "Test the claim", "hi": "दावा परखो" }, "about": { "en": "Compare observations pair by pair and decide whether the data supports a claimed relationship.", "hi": "आँकड़ों को जोड़ी-जोड़ी मिलाकर तय करो कि दावा किया गया संबंध टिकता है या नहीं।" },
+      "subjects": "economics 11 (statistics), maths and science 8–12 (testing a relationship against data)",
+      "config": "{ x: {en,hi}, y: {en,hi}, claim: 'rises'|'falls', claimText: {en,hi}, rows: [[x, y] × 3–7, x rising] }",
+      "targets": ["pair:<i>", "say:up", "say:down", "say:same", "verdict:holds", "verdict:fails"], "events": ["picked", "judged:right", "judged:wrong", "judged:all", "verdict:right", "verdict:wrong"],
+      "notes": "The verdict is worked out from the rows. Data that moves together is never called proof of cause." },
+
+    { "id": "classbins", "colour": "#0369A1", "tier": "easy",
+      "name": { "en": "Make classes", "hi": "वर्ग बनाओ" }, "about": { "en": "Group raw data into classes, change the width or the rule, and see what grouping hides.", "hi": "कच्चे आँकड़ों को वर्गों में बाँटो, चौड़ाई या नियम बदलो, और देखो वर्गीकरण क्या छिपाता है।" },
+      "subjects": "economics 11 and mathematics 9–11 (frequency distribution)",
+      "config": "{ mode: 'width'|'rule'|'loss', values[] } or { mode: 'grid', pairs[[x,y]], x: {from,size,n,label}, y: {…} }",
+      "targets": ["width:<5|10|20>", "rule:<exclusive|inclusive>", "marks", "cell:<r>-<c>", "totals", "reset"], "events": ["tried:<width>", "chose:<rule>", "marks", "actual", "opened", "allopened", "totals"],
+      "notes": "Widths divide 0-100, so the classes are always exclusive and equal." },
+
+    { "id": "incomeshare", "colour": "#C2410C", "tier": "easy",
+      "name": { "en": "Share the income", "hi": "आय का बँटवारा" }, "about": { "en": "Change sales, inputs, wages, rent or interest and see the profit that is left.", "hi": "बिक्री, सामान, मज़दूरी, लगान या ब्याज बदलो और देखो लाभ कितना बचता है।" },
+      "subjects": "economics 9–12 (distribution of income, value added), business studies, accountancy",
+      "config": "{ sales, inputs, wages, rent, interest, step } in whole rupees",
+      "targets": ["up:<sales|inputs|wages|rent|interest>", "down:<…>", "reset"], "events": ["changed", "loss"],
+      "notes": "profit = sales − inputs − wages − rent − interest. Sample amounts only." },
+
+    { "id": "villagesurvey", "colour": "#0369A1", "tier": "easy",
+      "name": { "en": "Survey a village", "hi": "गाँव का सर्वे" }, "about": { "en": "Draw samples from a village of 40 houses, or try ways of collecting data, and see what each misses.", "hi": "40 घरों के गाँव से नमूने लो, या आँकड़े जुटाने के तरीक़े आज़माओ, और देखो किसमें क्या छूटता है।" },
+      "subjects": "economics 11 and mathematics 9–12 (sampling and collection of data), geography",
+      "config": "{ mode: 'sample', incomes[40] } or { mode: 'reach', noPhone[], noRead[], cost: { visit, post, phone } }",
+      "targets": ["method:lottery", "method:road", "size:<5|10|20>", "draw", "census", "way:<visit|post|phone>", "reset"], "events": ["drawn", "lottery", "road", "census", "tried:<way>"],
+      "notes": "Sample figures. The lottery draws are a fixed shuffled order." }
   ]
 }

@@ -7,191 +7,383 @@
  "topics": [
   {
    "n": "1",
-   "title": "Introduction",
-   "labs": [],
-   "why_no_lab": "Explains why raw data must be organised; best read."
+   "title": "Raw data and how to classify them",
+   "labs": [
+    "c11-economics-kest1-ch03-kinds"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2",
-   "title": "Raw data and the frequency array",
+   "title": "Continuous and discrete variables",
    "labs": [
-    "c11-economics-kest1-ch03-family-size"
+    "c11-economics-kest1-ch03-array"
    ],
    "why_no_lab": null
   },
   {
    "n": "3",
-   "title": "Classification of data: chronological, spatial, qualitative, quantitative",
+   "title": "The frequency distribution",
    "labs": [
-    "c11-economics-kest1-ch03-classify"
+    "c11-economics-kest1-ch03-width"
    ],
    "why_no_lab": null
   },
   {
    "n": "4",
-   "title": "Variables: continuous and discrete",
+   "title": "Exclusive, inclusive and tally marks",
    "labs": [
-    "c11-economics-kest1-ch03-variables"
+    "c11-economics-kest1-ch03-rule"
    ],
    "why_no_lab": null
   },
   {
    "n": "5",
-   "title": "Frequency distribution: class limits, class marks, exclusive and inclusive methods, tally",
+   "title": "Loss of information and unequal classes",
    "labs": [
-    "c11-economics-kest1-ch03-frequency"
+    "c11-economics-kest1-ch03-loss"
    ],
    "why_no_lab": null
   },
   {
    "n": "6",
-   "title": "Bivariate frequency distribution",
-   "labs": [],
-   "why_no_lab": "A two-way table is best read and filled on paper; the reader shows one."
-  },
-  {
-   "n": "7",
-   "title": "Conclusion",
-   "labs": [],
-   "why_no_lab": "A summary best read."
+   "title": "Two variables at once",
+   "labs": [
+    "c11-economics-kest1-ch03-cells"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-economics-kest1-ch03-family-size",
-   "topic": "2",
-   "template": "data",
+   "id": "c11-economics-kest1-ch03-kinds",
+   "topic": "1",
+   "template": "sort",
    "title": {
-    "en": "From raw data to a tally",
-    "hi": "कच्चे आँकड़ों से मिलान चिह्न तक"
+    "en": "File the tables",
+    "hi": "तालिकाएँ सही जगह रखो"
    },
-   "minutes": 6,
+   "minutes": 5,
    "level": "core",
    "config": {
-    "chart": "tally",
-    "views": [
-     "tally",
-     "bar"
-    ],
-    "ask": "max",
-    "title": {
-     "en": "Members per family in 30 houses of one lane (sample)",
-     "hi": "एक गली के 30 घरों में प्रति परिवार सदस्य (नमूना)"
-    },
-    "xlabel": {
-     "en": "Family size",
-     "hi": "परिवार का आकार"
-    },
-    "ylabel": {
-     "en": "Number of families",
-     "hi": "परिवारों की संख्या"
-    },
-    "data": [
+    "bins": [
      {
+      "id": "t",
       "label": {
-       "en": "2 members",
-       "hi": "2 सदस्य"
-      },
-      "value": 4
+       "en": "Time",
+       "hi": "समय"
+      }
      },
      {
+      "id": "p",
       "label": {
-       "en": "3 members",
-       "hi": "3 सदस्य"
-      },
-      "value": 7
+       "en": "Place",
+       "hi": "जगह"
+      }
      },
      {
+      "id": "q",
       "label": {
-       "en": "4 members",
-       "hi": "4 सदस्य"
-      },
-      "value": 10
+       "en": "Quality",
+       "hi": "गुण"
+      }
      },
      {
+      "id": "n",
       "label": {
-       "en": "5 members",
-       "hi": "5 सदस्य"
-      },
-      "value": 6
-     },
-     {
-      "label": {
-       "en": "6 members",
-       "hi": "6 सदस्य"
-      },
-      "value": 3
+       "en": "Number",
+       "hi": "संख्या"
+      }
      }
     ],
-    "show": 3
+    "cards": [
+     {
+      "id": "a",
+      "bin": "t",
+      "text": {
+       "en": "Population in 1991, 2001, 2011",
+       "hi": "1991, 2001, 2011 की जनसंख्या"
+      },
+      "why": {
+       "en": "The classes are years.",
+       "hi": "वर्ग साल हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "bin": "p",
+      "text": {
+       "en": "Literacy rate of each state",
+       "hi": "हर राज्य की साक्षरता दर"
+      },
+      "why": {
+       "en": "The classes are states.",
+       "hi": "वर्ग राज्य हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "bin": "q",
+      "text": {
+       "en": "Employed and unemployed persons",
+       "hi": "रोज़गार वाले और बेरोज़गार लोग"
+      },
+      "why": {
+       "en": "The classes are a quality.",
+       "hi": "वर्ग गुण हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "bin": "n",
+      "text": {
+       "en": "Families by monthly income group",
+       "hi": "मासिक आय समूह के हिसाब से परिवार"
+      },
+      "why": {
+       "en": "The classes are number ranges.",
+       "hi": "वर्ग संख्याओं के दायरे हैं।"
+      }
+     },
+     {
+      "id": "e",
+      "bin": "t",
+      "text": {
+       "en": "Weekly sales of March",
+       "hi": "मार्च की हफ़्तेवार बिक्री"
+      },
+      "why": {
+       "en": "The classes are weeks.",
+       "hi": "वर्ग हफ़्ते हैं।"
+      }
+     },
+     {
+      "id": "f",
+      "bin": "p",
+      "text": {
+       "en": "Tea output of Assam and Kerala",
+       "hi": "असम और केरल की चाय पैदावार"
+      },
+      "why": {
+       "en": "The classes are places.",
+       "hi": "वर्ग जगहें हैं।"
+      }
+     },
+     {
+      "id": "g",
+      "bin": "q",
+      "text": {
+       "en": "Homes with and without a toilet",
+       "hi": "शौचालय वाले और बिना शौचालय वाले घर"
+      },
+      "why": {
+       "en": "Present or absent: a quality.",
+       "hi": "है या नहीं: एक गुण।"
+      }
+     },
+     {
+      "id": "h",
+      "bin": "n",
+      "text": {
+       "en": "Students by height group",
+       "hi": "ऊँचाई समूह के हिसाब से छात्र"
+      },
+      "why": {
+       "en": "Height is measured.",
+       "hi": "ऊँचाई नापी जाती है।"
+      }
+     }
+    ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap \"Add\" to tally the families with 5 members.",
-      "hi": "\"जोड़ो\" पर टैप करो और 5 सदस्यों वाले परिवारों का मिलान चिह्न बनाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap \"Add\" again for families with 6 members.",
-      "hi": "फिर \"जोड़ो\" पर टैप करो और 6 सदस्यों वाले परिवार जोड़ो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which family size is the most common in this lane?",
-      "hi": "इस गली में कौन-सा परिवार आकार सबसे आम है?"
+      "en": "\"Population in 1991, 2001, 2011.\" On what basis is it classified?",
+      "hi": "\"1991, 2001, 2011 की जनसंख्या।\" यह किस आधार पर वर्गीकृत है?"
      },
      "options": [
       {
-       "id": "four",
-       "en": "4 members",
-       "hi": "4 सदस्य"
+       "id": "a",
+       "en": "Number of people",
+       "hi": "लोगों की संख्या"
       },
       {
-       "id": "three",
-       "en": "3 members",
-       "hi": "3 सदस्य"
+       "id": "b",
+       "en": "Place",
+       "hi": "जगह"
       },
       {
-       "id": "six",
+       "id": "c",
+       "en": "Time",
+       "hi": "समय"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the population card, then tap \"Time\".",
+      "hi": "जनसंख्या वाला कार्ड टैप करो, फिर \"समय\"।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:d",
+     "expect": "correct:d",
+     "say": {
+      "en": "Tap the income group card, then tap \"Number\".",
+      "hi": "आय समूह वाला कार्ड टैप करो, फिर \"संख्या\"।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Ask what names the rows. Years give chronological, places spatial, qualities qualitative, number ranges quantitative.",
+      "hi": "पूछो कि पंक्तियों का नाम किससे बना। साल से कालानुक्रमिक, जगह से स्थानिक, गुण से गुणात्मक, संख्या के दायरे से मात्रात्मक।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "\"Cars sold in Delhi, Mumbai and Chennai\" is",
+        "hi": "\"दिल्ली, मुंबई और चेन्नई में बिकी कारें\" है"
+       },
+       "options": [
+        {
+         "en": "spatial",
+         "hi": "स्थानिक"
+        },
+        {
+         "en": "quantitative",
+         "hi": "मात्रात्मक"
+        },
+        {
+         "en": "chronological",
+         "hi": "कालानुक्रमिक"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The rows are cities, so it is by place.",
+        "hi": "पंक्तियाँ शहर हैं, इसलिए जगह के आधार पर।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Cars are counted, but the classes are cities.",
+         "hi": "कारें गिनी हैं, पर वर्ग शहर हैं।"
+        },
+        {
+         "en": "No time is named.",
+         "hi": "समय नहीं बताया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then think of one table of your own for each box.",
+      "hi": "बाक़ी छाँटो, फिर हर डिब्बे के लिए अपनी एक तालिका सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch03-array",
+   "topic": "2",
+   "template": "data",
+   "title": {
+    "en": "Size of households",
+    "hi": "घरों का आकार"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "chart": "bar",
+    "data": [
+     {
+      "label": "1",
+      "value": 3
+     },
+     {
+      "label": "2",
+      "value": 7
+     },
+     {
+      "label": "3",
+      "value": 11
+     },
+     {
+      "label": "4",
+      "value": 12
+     },
+     {
+      "label": "5",
+      "value": 5
+     },
+     {
+      "label": "6",
+      "value": 2
+     }
+    ],
+    "ask": "max",
+    "xlabel": {
+     "en": "Members in a household",
+     "hi": "घर में सदस्य"
+    },
+    "ylabel": {
+     "en": "Households (sample figures)",
+     "hi": "घर (नमूना आँकड़े)"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In a town, which household size do you expect to be most common?",
+      "hi": "किसी क़स्बे में कौन सा घर-आकार सबसे आम होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "1 member",
+       "hi": "1 सदस्य"
+      },
+      {
+       "id": "b",
+       "en": "3 or 4 members",
+       "hi": "3 या 4 सदस्य"
+      },
+      {
+       "id": "c",
        "en": "6 members",
        "hi": "6 सदस्य"
       }
      ],
-     "answer": "four"
-    },
-    {
-     "kind": "do",
-     "target": "chart:bar",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap \"Bar graph\" to see the same counts as bars.",
-      "hi": "\"दंड आलेख\" पर टैप करो और वही गिनती दंडों में देखो।"
-     }
+     "answer": "b"
     },
     {
      "kind": "do",
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Answer below: which family size has the most families?",
-      "hi": "नीचे उत्तर दो: किस परिवार आकार में सबसे ज़्यादा परिवार हैं?"
+      "en": "Find the tallest bar and tap that household size below.",
+      "hi": "सबसे ऊँचा दंड ढूँढो और नीचे घर का वही आकार टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A long list of family sizes as you collected them is raw data, hard to read. Tally marks group each count in fives, so you can count quickly. The result is a frequency array: each value of a discrete variable and how often it occurs, its frequency. Here 4 members is the most common size. The frequencies add up to 30 families.",
-      "hi": "जैसे इकट्ठा किए वैसे ही परिवार के आकारों की लंबी सूची कच्चे आँकड़े हैं, जिन्हें पढ़ना कठिन है। मिलान चिह्न हर गिनती को पाँच-पाँच में समूहित करते हैं, ताकि जल्दी गिन सको। नतीजा एक बारंबारता सारणी है: विविक्त चर का हर मान और वह कितनी बार आता है, यानी उसकी बारंबारता। यहाँ 4 सदस्य सबसे आम आकार है। बारंबारताओं का योग 30 परिवार है।"
+      "en": "12 households have 4 members. The variable is the size (1 to 6). The frequency is how many households have it.",
+      "hi": "12 घरों में 4 सदस्य हैं। चर घर का आकार (1 से 6) है। बारंबारता यह है कि कितने घरों में वह आकार है।"
      }
     },
     {
@@ -199,56 +391,38 @@
      "items": [
       {
        "q": {
-        "en": "How many families have 3 or fewer members?",
-        "hi": "कितने परिवारों में 3 या कम सदस्य हैं?"
+        "en": "In this table, what is the discrete variable?",
+        "hi": "इस तालिका में विविक्त चर क्या है?"
        },
        "options": [
-        "11",
-        "7",
-        "21"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "4 families of 2 + 7 families of 3 = 11.",
-        "hi": "2 सदस्यों वाले 4 + 3 सदस्यों वाले 7 = 11।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "7 is only the families with exactly 3 members.",
-         "hi": "7 केवल ठीक 3 सदस्यों वाले परिवार हैं।"
+         "en": "number of households",
+         "hi": "घरों की संख्या"
         },
         {
-         "en": "21 includes the families of 4 as well.",
-         "hi": "21 में 4 सदस्यों वाले परिवार भी जुड़ गए हैं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What does a tally mark \"||||\" with a line across it stand for?",
-        "hi": "एक आड़ी रेखा वाला मिलान चिह्न \"||||\" किसे दर्शाता है?"
-       },
-       "options": [
-        "5",
-        "4",
-        "10"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Four upright strokes and a fifth across them make a bundle of 5.",
-        "hi": "चार खड़ी रेखाएँ और उन पर पाँचवीं आड़ी रेखा मिलकर 5 का समूह बनाती हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The crossing stroke is the fifth one, so it is 5, not 4.",
-         "hi": "आड़ी रेखा पाँचवीं है, इसलिए यह 5 है, 4 नहीं।"
+         "en": "the town",
+         "hi": "क़स्बा"
         },
         {
-         "en": "One bundle is 5; two bundles make 10.",
-         "hi": "एक समूह 5 है; दो समूह 10 बनाते हैं।"
+         "en": "members in a household",
+         "hi": "घर के सदस्य"
         }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The variable is what each home was asked; the frequency counts the homes.",
+        "hi": "चर वह है जो हर घर से पूछा गया; बारंबारता घरों की गिनती है।"
+       },
+       "wrong": [
+        {
+         "en": "That is the frequency.",
+         "hi": "वह बारंबारता है।"
+        },
+        {
+         "en": "The town does not change here.",
+         "hi": "क़स्बा यहाँ बदलता नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -256,176 +430,116 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the counts with the sliders and watch the tally update. Make 3 members the most common size.",
-      "hi": "स्लाइडरों से गिनती बदलो और मिलान चिह्न बदलते देखो। 3 सदस्यों को सबसे आम आकार बनाओ।"
+      "en": "Change a bar and watch the total number of households change.",
+      "hi": "कोई दंड बदलो और घरों का कुल जोड़ बदलते देखो।"
      }
     }
    ]
   },
   {
-   "id": "c11-economics-kest1-ch03-classify",
+   "id": "c11-economics-kest1-ch03-width",
    "topic": "3",
-   "template": "scenario",
+   "template": "classbins",
    "title": {
-    "en": "Four ways to classify data",
-    "hi": "आँकड़ों के वर्गीकरण के चार तरीक़े"
+    "en": "Change the class width",
+    "hi": "वर्ग अंतराल बदलो"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "setting": "statistics office",
-    "role": {
-     "en": "Junior statistician",
-     "hi": "कनिष्ठ सांख्यिकीविद"
-    },
-    "scenes": [
-     {
-      "id": "years",
-      "text": {
-       "en": "A table shows India's population in 1951, 1961, 1971 and so on. How is it classified?",
-       "hi": "एक तालिका 1951, 1961, 1971 आदि में भारत की जनसंख्या दिखाती है। इसका वर्गीकरण कैसे हुआ है?"
-      },
-      "choices": [
-       {
-        "id": "chrono",
-        "text": {
-         "en": "Chronological: by time",
-         "hi": "कालानुक्रमिक: समय के अनुसार"
-        },
-        "next": "states",
-        "feedback": {
-         "en": "Yes. Data arranged by years or months are chronological.",
-         "hi": "हाँ। सालों या महीनों के अनुसार लगे आँकड़े कालानुक्रमिक हैं।"
-        },
-        "good": true
-       },
-       {
-        "id": "spatial",
-        "text": {
-         "en": "Spatial: by place",
-         "hi": "स्थानिक: स्थान के अनुसार"
-        },
-        "next": "states",
-        "feedback": {
-         "en": "The table changes by year, not by place.",
-         "hi": "तालिका साल के अनुसार बदलती है, स्थान के अनुसार नहीं।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "states",
-      "text": {
-       "en": "Another table shows rice output of West Bengal, Punjab, Uttar Pradesh and Andhra Pradesh in one year. How is it classified?",
-       "hi": "दूसरी तालिका एक साल में पश्चिम बंगाल, पंजाब, उत्तर प्रदेश और आंध्र प्रदेश का चावल उत्पादन दिखाती है। इसका वर्गीकरण कैसे हुआ है?"
-      },
-      "choices": [
-       {
-        "id": "spatial2",
-        "text": {
-         "en": "Spatial: by place",
-         "hi": "स्थानिक: स्थान के अनुसार"
-        },
-        "next": "gender",
-        "feedback": {
-         "en": "Right. Data arranged by states, cities or countries are spatial.",
-         "hi": "सही। राज्यों, शहरों या देशों के अनुसार लगे आँकड़े स्थानिक हैं।"
-        },
-        "good": true
-       },
-       {
-        "id": "qual2",
-        "text": {
-         "en": "Qualitative",
-         "hi": "गुणात्मक"
-        },
-        "next": "gender",
-        "feedback": {
-         "en": "States are places; this is spatial classification.",
-         "hi": "राज्य स्थान हैं; यह स्थानिक वर्गीकरण है।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "gender",
-      "text": {
-       "en": "A third table counts workers as men and women, and as literate and illiterate. How is it classified?",
-       "hi": "तीसरी तालिका श्रमिकों को पुरुष और महिला, और साक्षर और निरक्षर के रूप में गिनती है। इसका वर्गीकरण कैसे हुआ है?"
-      },
-      "choices": [
-       {
-        "id": "qual3",
-        "text": {
-         "en": "Qualitative: by attributes",
-         "hi": "गुणात्मक: गुणों के अनुसार"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Yes. Gender and literacy are qualities, not numbers.",
-         "hi": "हाँ। लिंग और साक्षरता गुण हैं, अंक नहीं।"
-        },
-        "good": true
-       },
-       {
-        "id": "quant3",
-        "text": {
-         "en": "Quantitative",
-         "hi": "मात्रात्मक"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Quantitative classes use measured values such as income or marks.",
-         "hi": "मात्रात्मक वर्ग आय या अंक जैसे मापे गए मानों से बनते हैं।"
-        },
-        "good": false
-       }
-      ]
-     }
+    "mode": "width",
+    "values": [
+     4,
+     9,
+     12,
+     18,
+     20,
+     21,
+     26,
+     30,
+     33,
+     35,
+     37,
+     40,
+     40,
+     42,
+     44,
+     45,
+     47,
+     48,
+     50,
+     51,
+     52,
+     54,
+     55,
+     57,
+     59,
+     60,
+     61,
+     63,
+     64,
+     66,
+     68,
+     70,
+     72,
+     75,
+     78,
+     80,
+     84,
+     88,
+     90,
+     95
     ]
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Marks of students grouped as 0–10, 10–20, 20–30 are classified in which way?",
-      "hi": "0–10, 10–20, 20–30 में समूहित विद्यार्थियों के अंक किस तरह वर्गीकृत हैं?"
+      "en": "If class width goes from 10 to 20, the number of classes",
+      "hi": "अंतराल 10 से 20 करने पर वर्गों की संख्या"
      },
      "options": [
       {
-       "id": "quant",
-       "en": "Quantitative",
-       "hi": "मात्रात्मक"
+       "id": "a",
+       "en": "doubles",
+       "hi": "दोगुनी हो जाती है"
       },
       {
-       "id": "chrono",
-       "en": "Chronological",
-       "hi": "कालानुक्रमिक"
+       "id": "b",
+       "en": "stays the same",
+       "hi": "वही रहती है"
       },
       {
-       "id": "spatial",
-       "en": "Spatial",
-       "hi": "स्थानिक"
+       "id": "c",
+       "en": "halves",
+       "hi": "आधी हो जाती है"
       }
      ],
-     "answer": "quant"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "choice:years:chrono",
-     "expect": "chose:chrono",
+     "target": "width:20",
+     "expect": "tried:20",
      "say": {
-      "en": "Tap how the population table is classified.",
-      "hi": "जनसंख्या तालिका का वर्गीकरण कैसे हुआ है, उस पर टैप करो।"
+      "en": "Choose width 20 and watch the dots regroup.",
+      "hi": "चौड़ाई 20 चुनो और बिंदुओं को दोबारा जुटते देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "width:5",
+     "expect": "tried:5",
+     "say": {
+      "en": "Now choose width 5.",
+      "hi": "अब चौड़ाई 5 चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Classification arranges raw data into groups so they are easy to compare. Chronological classification is by time, spatial by place, qualitative by attributes such as gender or literacy, and quantitative by measured values such as marks or income. Classifying is the first step from a heap of numbers to useful information.",
-      "hi": "वर्गीकरण कच्चे आँकड़ों को समूहों में लगाता है ताकि उनकी तुलना आसान हो। कालानुक्रमिक वर्गीकरण समय के अनुसार, स्थानिक स्थान के अनुसार, गुणात्मक लिंग या साक्षरता जैसे गुणों के अनुसार, और मात्रात्मक अंक या आय जैसे मापे गए मानों के अनुसार होता है। वर्गीकरण अंकों के ढेर से उपयोगी जानकारी तक पहला कदम है।"
+      "en": "Width 20 gives 5 tall columns: the shape is simple but detail is gone. Width 5 gives 20 small ones: detail, but the shape is ragged.",
+      "hi": "चौड़ाई 20 से 5 ऊँचे स्तंभ: आकार सरल, पर बारीकी ग़ायब। चौड़ाई 5 से 20 छोटे स्तंभ: बारीकी है, पर आकार ऊबड़-खाबड़।"
      }
     },
     {
@@ -433,37 +547,37 @@
      "items": [
       {
        "q": {
-        "en": "Monthly price of onions from January to December is classified…",
-        "hi": "जनवरी से दिसंबर तक प्याज़ का मासिक दाम वर्गीकृत है…"
+        "en": "Marks run from 0 to 100. With width 5 there are how many classes?",
+        "hi": "अंक 0 से 100 तक हैं। चौड़ाई 5 पर कितने वर्ग?"
        },
        "options": [
         {
-         "en": "Chronologically",
-         "hi": "कालानुक्रमिक रूप से"
+         "en": "20 classes",
+         "hi": "20 वर्ग"
         },
         {
-         "en": "Spatially",
-         "hi": "स्थानिक रूप से"
+         "en": "5 classes",
+         "hi": "5 वर्ग"
         },
         {
-         "en": "Qualitatively",
-         "hi": "गुणात्मक रूप से"
+         "en": "10 classes",
+         "hi": "10 वर्ग"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The groups are months, which are units of time.",
-        "hi": "समूह महीने हैं, जो समय की इकाइयाँ हैं।"
+        "en": "100 ÷ 5 = 20.",
+        "hi": "100 ÷ 5 = 20।"
        },
        "wrong": [
         "",
         {
-         "en": "One place is used; it is the time that changes.",
-         "hi": "एक ही स्थान है; समय बदल रहा है।"
+         "en": "That is the width.",
+         "hi": "यह चौड़ाई है।"
         },
         {
-         "en": "Price is a number, and the groups are months, not qualities.",
-         "hi": "दाम एक अंक है, और समूह महीने हैं, गुण नहीं।"
+         "en": "That is for width 10.",
+         "hi": "यह चौड़ाई 10 के लिए है।"
         }
        ]
       }
@@ -472,141 +586,116 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Classify the other two tables. Then think of one table from your school that is spatial.",
-      "hi": "बाक़ी दो तालिकाओं का वर्गीकरण करो। फिर अपने स्कूल की एक ऐसी तालिका सोचो जो स्थानिक हो।"
+      "en": "Which width would you use for a class report, and why?",
+      "hi": "कक्षा की रिपोर्ट के लिए कौन सी चौड़ाई लोगे, और क्यों?"
      }
     }
    ]
   },
   {
-   "id": "c11-economics-kest1-ch03-variables",
+   "id": "c11-economics-kest1-ch03-rule",
    "topic": "4",
-   "template": "scenario",
+   "template": "classbins",
    "title": {
-    "en": "Discrete or continuous?",
-    "hi": "विविक्त या संतत?"
+    "en": "Values on the limit",
+    "hi": "सीमा पर पड़े मान"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "setting": "class survey",
-    "role": {
-     "en": "Student sorting variables",
-     "hi": "चरों को छाँटता विद्यार्थी"
-    },
-    "scenes": [
-     {
-      "id": "kids",
-      "text": {
-       "en": "Number of children in a family: 1, 2, 3… Can it be 2.5?",
-       "hi": "परिवार में बच्चों की संख्या: 1, 2, 3… क्या यह 2.5 हो सकती है?"
-      },
-      "choices": [
-       {
-        "id": "discrete",
-        "text": {
-         "en": "No, it jumps in whole numbers: a discrete variable",
-         "hi": "नहीं, यह पूर्ण संख्याओं में बढ़ती है: विविक्त चर"
-        },
-        "next": "height",
-        "feedback": {
-         "en": "Right. A discrete variable takes only certain values, with gaps between them.",
-         "hi": "सही। विविक्त चर केवल कुछ निश्चित मान लेता है, जिनके बीच अंतर होता है।"
-        },
-        "good": true
-       },
-       {
-        "id": "cont",
-        "text": {
-         "en": "Yes, a continuous variable",
-         "hi": "हाँ, संतत चर"
-        },
-        "next": "height",
-        "feedback": {
-         "en": "You cannot have half a child; the count jumps from 2 to 3.",
-         "hi": "आधा बच्चा नहीं हो सकता; गिनती 2 से सीधे 3 पर जाती है।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "height",
-      "text": {
-       "en": "Height of a student can be 152 cm, 152.4 cm, 152.43 cm… What kind of variable is it?",
-       "hi": "विद्यार्थी की लंबाई 152 सेमी, 152.4 सेमी, 152.43 सेमी… हो सकती है। यह किस तरह का चर है?"
-      },
-      "choices": [
-       {
-        "id": "cont2",
-        "text": {
-         "en": "Continuous: it can take any value in a range",
-         "hi": "संतत: यह किसी दायरे में कोई भी मान ले सकता है"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Yes. Height, weight and time are continuous.",
-         "hi": "हाँ। लंबाई, वज़न और समय संतत हैं।"
-        },
-        "good": true
-       },
-       {
-        "id": "disc2",
-        "text": {
-         "en": "Discrete",
-         "hi": "विविक्त"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Height can take fractional values, so it is continuous.",
-         "hi": "लंबाई भिन्नात्मक मान ले सकती है, इसलिए यह संतत है।"
-        },
-        "good": false
-       }
-      ]
-     }
+    "mode": "rule",
+    "values": [
+     4,
+     9,
+     12,
+     18,
+     20,
+     21,
+     26,
+     30,
+     33,
+     35,
+     37,
+     40,
+     40,
+     42,
+     44,
+     45,
+     47,
+     48,
+     50,
+     51,
+     52,
+     54,
+     55,
+     57,
+     59,
+     60,
+     61,
+     63,
+     64,
+     66,
+     68,
+     70,
+     72,
+     75,
+     78,
+     80,
+     84,
+     88,
+     90,
+     95
     ]
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Which is a continuous variable?",
-      "hi": "कौन-सा संतत चर है?"
+      "en": "A mark of exactly 20 is in which class under the inclusive method (11–20, 21–30)?",
+      "hi": "समावेशी विधि (11–20, 21–30) में ठीक 20 किस वर्ग में है?"
      },
      "options": [
       {
-       "id": "weight",
-       "en": "Weight of a baby",
-       "hi": "शिशु का वज़न"
+       "id": "a",
+       "en": "21–30",
+       "hi": "21 से 30"
       },
       {
-       "id": "cars",
-       "en": "Number of cars in a lane",
-       "hi": "एक गली में कारों की संख्या"
+       "id": "b",
+       "en": "11–20",
+       "hi": "11 से 20"
       },
       {
-       "id": "books",
-       "en": "Number of books in a bag",
-       "hi": "बस्ते में किताबों की संख्या"
+       "id": "c",
+       "en": "both",
+       "hi": "दोनों में"
       }
      ],
-     "answer": "weight"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "choice:kids:discrete",
-     "expect": "chose:discrete",
+     "target": "rule:inclusive",
+     "expect": "chose:inclusive",
      "say": {
-      "en": "Tap your answer about the number of children.",
-      "hi": "बच्चों की संख्या के बारे में अपना उत्तर टैप करो।"
+      "en": "Choose Inclusive and watch the orange dots.",
+      "hi": "\"समावेशी\" चुनो और नारंगी बिंदु देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:exclusive",
+     "expect": "chose:exclusive",
+     "say": {
+      "en": "Go back to Exclusive.",
+      "hi": "वापस \"अपवर्जी\" पर आओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A variable is a quantity that changes from one unit to another. A discrete variable changes in jumps and takes only certain values, usually whole numbers, such as the number of children or rooms. A continuous variable can take any value in a range, including fractions, such as height, weight, time or income. Continuous data are grouped into class intervals.",
-      "hi": "चर वह मात्रा है जो एक इकाई से दूसरी इकाई में बदलती है। विविक्त चर छलाँगों में बदलता है और केवल कुछ मान लेता है, आमतौर पर पूर्ण संख्याएँ, जैसे बच्चों या कमरों की संख्या। संतत चर किसी दायरे में कोई भी मान ले सकता है, भिन्न भी, जैसे लंबाई, वज़न, समय या आय। संतत आँकड़ों को वर्ग अंतरालों में समूहित किया जाता है।"
+      "en": "Only the orange dots moved. The blue ones never sit on a limit, so no rule can move them.",
+      "hi": "सिर्फ़ नारंगी बिंदु हिले। नीले कभी सीमा पर नहीं, इसलिए कोई नियम उन्हें नहीं हिलाता।"
      }
     },
     {
@@ -614,38 +703,38 @@
      "items": [
       {
        "q": {
-        "en": "The time taken to run 100 metres is…",
-        "hi": "100 मीटर दौड़ने में लगा समय है…"
+        "en": "Exclusive classes, upper limit left out. A mark of 50 goes in",
+        "hi": "अपवर्जी वर्ग, ऊपरी सीमा बाहर। 50 अंक जाएँगे"
        },
        "options": [
         {
-         "en": "A continuous variable",
-         "hi": "संतत चर"
+         "en": "40–50",
+         "hi": "40 से 50"
         },
         {
-         "en": "A discrete variable",
-         "hi": "विविक्त चर"
+         "en": "both",
+         "hi": "दोनों में"
         },
         {
-         "en": "Not a variable",
-         "hi": "चर नहीं"
+         "en": "50–60",
+         "hi": "50 से 60"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Time can be 12.3 or 12.34 seconds, any value in a range.",
-        "hi": "समय 12.3 या 12.34 सेकंड, किसी दायरे में कोई भी मान हो सकता है।"
+        "en": "The lower limit belongs to the class.",
+        "hi": "निचली सीमा वर्ग की होती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Time does not jump in whole steps.",
-         "hi": "समय पूर्ण छलाँगों में नहीं बदलता।"
+         "en": "50 is the excluded upper limit there.",
+         "hi": "वहाँ 50 बाहर रखी ऊपरी सीमा है।"
         },
         {
-         "en": "It changes from runner to runner, so it is a variable.",
-         "hi": "यह हर धावक के लिए बदलता है, इसलिए यह चर है।"
-        }
+         "en": "A value is counted once.",
+         "hi": "मान एक बार गिनते हैं।"
+        },
+        ""
        ]
       }
      ]
@@ -653,131 +742,116 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try the height scene. Then list two discrete and two continuous variables about your family.",
-      "hi": "लंबाई वाला दृश्य आज़माओ। फिर अपने परिवार के बारे में दो विविक्त और दो संतत चर लिखो।"
+      "en": "Count how many columns changed height, and say why.",
+      "hi": "गिनो कितने स्तंभों की ऊँचाई बदली, और बताओ क्यों।"
      }
     }
    ]
   },
   {
-   "id": "c11-economics-kest1-ch03-frequency",
+   "id": "c11-economics-kest1-ch03-loss",
    "topic": "5",
-   "template": "data",
+   "template": "classbins",
    "title": {
-    "en": "Building a frequency distribution",
-    "hi": "बारंबारता बंटन बनाना"
+    "en": "What does grouping hide?",
+    "hi": "समूह क्या छिपाता है?"
    },
-   "minutes": 7,
-   "level": "core",
+   "minutes": 6,
+   "level": "stretch",
    "config": {
-    "chart": "histogram",
-    "views": [
-     "histogram",
-     "frequency-polygon"
-    ],
-    "show": 2,
-    "title": {
-     "en": "Marks of 40 students in an economics test (sample)",
-     "hi": "अर्थशास्त्र परीक्षा में 40 विद्यार्थियों के अंक (नमूना)"
-    },
-    "xlabel": {
-     "en": "Marks (class interval)",
-     "hi": "अंक (वर्ग अंतराल)"
-    },
-    "ylabel": {
-     "en": "Number of students",
-     "hi": "विद्यार्थियों की संख्या"
-    },
-    "data": [
-     {
-      "label": "0-10",
-      "value": 3
-     },
-     {
-      "label": "10-20",
-      "value": 6
-     },
-     {
-      "label": "20-30",
-      "value": 13
-     },
-     {
-      "label": "30-40",
-      "value": 11
-     },
-     {
-      "label": "40-50",
-      "value": 7
-     }
+    "mode": "loss",
+    "values": [
+     4,
+     9,
+     12,
+     18,
+     20,
+     21,
+     26,
+     30,
+     33,
+     35,
+     37,
+     40,
+     40,
+     42,
+     44,
+     45,
+     47,
+     48,
+     50,
+     51,
+     52,
+     54,
+     55,
+     57,
+     59,
+     60,
+     61,
+     63,
+     64,
+     66,
+     68,
+     70,
+     72,
+     75,
+     78,
+     80,
+     84,
+     88,
+     90,
+     95
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap \"Add\" to plot the class 20–30.",
-      "hi": "\"जोड़ो\" पर टैप करो और वर्ग 20–30 दिखाओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which class interval do you think will have the most students?",
-      "hi": "तुम्हें क्या लगता है, किस वर्ग अंतराल में सबसे ज़्यादा विद्यार्थी होंगे?"
+      "en": "If every mark is moved to its class mark, the mean will",
+      "hi": "हर अंक को वर्ग चिह्न पर ले जाएँ तो माध्य"
      },
      "options": [
       {
-       "id": "c20",
-       "en": "20–30",
-       "hi": "वर्ग 20–30"
+       "id": "a",
+       "en": "stay exactly the same",
+       "hi": "बिल्कुल वही रहेगा"
       },
       {
-       "id": "c40",
-       "en": "40–50",
-       "hi": "वर्ग 40–50"
+       "id": "b",
+       "en": "change a little",
+       "hi": "थोड़ा बदलेगा"
       },
       {
-       "id": "c0",
-       "en": "0–10",
-       "hi": "वर्ग 0–10"
+       "id": "c",
+       "en": "become double",
+       "hi": "दोगुना हो जाएगा"
       }
      ],
-     "answer": "c20"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
+     "target": "marks",
+     "expect": "marks",
      "say": {
-      "en": "Tap \"Add\" to plot the class 30–40.",
-      "hi": "\"जोड़ो\" पर टैप करो और वर्ग 30–40 दिखाओ।"
+      "en": "Press \"Move to class marks\".",
+      "hi": "\"वर्ग चिह्न पर ले जाओ\" दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
+     "target": "width:20",
+     "expect": "tried:20",
      "say": {
-      "en": "Tap \"Add\" to plot the class 40–50.",
-      "hi": "\"जोड़ो\" पर टैप करो और वर्ग 40–50 दिखाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "chart:frequency-polygon",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap \"Frequency polygon\" to join the middle points of the bars.",
-      "hi": "\"बारंबारता बहुभुज\" पर टैप करो और दंडों के मध्य बिंदुओं को जोड़ो।"
+      "en": "Now choose width 20 and compare the gap.",
+      "hi": "अब चौड़ाई 20 चुनो और अंतर मिलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A frequency distribution groups continuous data into class intervals and shows how many values fall in each. Each class has a lower and an upper class limit; the difference is the class width, here 10. The class mark is the middle value: (lower + upper) ÷ 2. Here the classes are exclusive: a mark of exactly 20 goes in 20–30, not 10–20. The class 20–30 has the highest frequency, 13.",
-      "hi": "बारंबारता बंटन संतत आँकड़ों को वर्ग अंतरालों में समूहित करता है और दिखाता है कि हर एक में कितने मान आते हैं। हर वर्ग की एक निम्न और एक उच्च वर्ग सीमा होती है; इनका अंतर वर्ग विस्तार है, यहाँ 10। वर्ग चिह्न बीच का मान है: (निम्न + उच्च) ÷ 2। यहाँ वर्ग अपवर्जी हैं: ठीक 20 अंक 20–30 में जाते हैं, 10–20 में नहीं। वर्ग 20–30 की बारंबारता सबसे ज़्यादा, 13, है।"
+      "en": "Real mean 51.08. With width 10 the class marks give 52.25; with width 20 they give 52.5. The gap comes from forgetting where each mark sat.",
+      "hi": "असली माध्य 51.08। चौड़ाई 10 पर वर्ग चिह्न से 52.25, चौड़ाई 20 पर 52.5। अंतर इसलिए कि हर अंक की असली जगह भुला दी गई।"
      }
     },
     {
@@ -785,64 +859,251 @@
      "items": [
       {
        "q": {
-        "en": "What is the class mark of 30–40?",
-        "hi": "30–40 का वर्ग चिह्न क्या है?"
+        "en": "Which step causes the difference?",
+        "hi": "फ़र्क़ किस क़दम से आता है?"
        },
        "options": [
-        "35",
-        "10",
-        "70"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "(30 + 40) ÷ 2 = 35.",
-        "hi": "(30 + 40) ÷ 2 = 35।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "10 is the class width, not the class mark.",
-         "hi": "10 वर्ग विस्तार है, वर्ग चिह्न नहीं।"
+         "en": "counting the students",
+         "hi": "छात्रों को गिनना"
         },
         {
-         "en": "70 is the sum of the limits; divide it by 2.",
-         "hi": "70 सीमाओं का योग है; इसे 2 से भाग दो।"
+         "en": "writing the marks in order",
+         "hi": "अंकों को क्रम में लिखना"
+        },
+        {
+         "en": "using the class mark for every value in a class",
+         "hi": "वर्ग के हर मान की जगह वर्ग चिह्न लेना"
         }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The mean of the marks used is not the mean of the real values.",
+        "hi": "इस्तेमाल हुए चिह्नों का माध्य असली मानों का माध्य नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "The count is still 40.",
+         "hi": "गिनती अब भी 40 है।"
+        },
+        {
+         "en": "Order does not change a mean.",
+         "hi": "क्रम से माध्य नहीं बदलता।"
+        },
+        ""
        ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try width 5: how close does the mean come now?",
+      "hi": "चौड़ाई 5 आज़माओ: अब माध्य कितना पास आता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch03-cells",
+   "topic": "6",
+   "template": "classbins",
+   "title": {
+    "en": "Count the two-way table",
+    "hi": "दोतरफ़ा तालिका गिनो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "grid",
+    "pairs": [
+     [
+      12,
+      3
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      25,
+      5
+     ],
+     [
+      27,
+      4
+     ],
+     [
+      28,
+      6
+     ],
+     [
+      31,
+      5
+     ],
+     [
+      33,
+      7
+     ],
+     [
+      35,
+      6
+     ],
+     [
+      36,
+      4
+     ],
+     [
+      38,
+      7
+     ],
+     [
+      41,
+      8
+     ],
+     [
+      43,
+      6
+     ],
+     [
+      45,
+      8
+     ],
+     [
+      47,
+      9
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      34,
+      7
+     ],
+     [
+      44,
+      9
+     ]
+    ],
+    "x": {
+     "from": 10,
+     "size": 10,
+     "n": 4,
+     "label": {
+      "en": "Daily sales, ₹ thousand (sample)",
+      "hi": "रोज़ की बिक्री, हज़ार ₹ (नमूना)"
+     }
+    },
+    "y": {
+     "from": 2,
+     "size": 2,
+     "n": 4,
+     "label": {
+      "en": "Advertisement, ₹ thousand",
+      "hi": "विज्ञापन, हज़ार ₹"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Shops that advertise more will mostly show",
+      "hi": "ज़्यादा विज्ञापन वाली दुकानों में ज़्यादातर दिखेगी"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "higher sales",
+       "hi": "ज़्यादा बिक्री"
       },
       {
+       "id": "b",
+       "en": "lower sales",
+       "hi": "कम बिक्री"
+      },
+      {
+       "id": "c",
+       "en": "any sales, with no pattern",
+       "hi": "कोई भी बिक्री, बिना पैटर्न"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "cell:0-0",
+     "expect": "opened",
+     "say": {
+      "en": "Tap the top-left cell and count its shops.",
+      "hi": "सबसे ऊपर बाएँ खाने पर टैप करके उसकी दुकानें गिनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "totals",
+     "expect": "totals",
+     "say": {
+      "en": "Press \"Add totals\".",
+      "hi": "\"जोड़ दिखाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Row totals give advertisement alone, column totals give sales alone, and both add to 20. The big counts run from top-left to bottom-right: they rise together.",
+      "hi": "पंक्ति जोड़ सिर्फ़ विज्ञापन बताते हैं, स्तंभ जोड़ सिर्फ़ बिक्री, और दोनों का कुल 20 है। बड़ी गिनतियाँ ऊपर-बाएँ से नीचे-दाएँ हैं: दोनों साथ बढ़ते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
        "q": {
-        "en": "In the exclusive method, where does a mark of exactly 30 go?",
-        "hi": "अपवर्जी विधि में ठीक 30 अंक कहाँ जाते हैं?"
+        "en": "The column totals of this table give the distribution of",
+        "hi": "इस तालिका के स्तंभ जोड़ किसका बंटन देते हैं"
        },
        "options": [
         {
-         "en": "In 30–40",
-         "hi": "30–40 में"
+         "en": "advertisement alone",
+         "hi": "सिर्फ़ विज्ञापन"
         },
         {
-         "en": "In 20–30",
-         "hi": "20–30 में"
+         "en": "sales alone",
+         "hi": "सिर्फ़ बिक्री"
         },
         {
-         "en": "In both",
-         "hi": "दोनों में"
+         "en": "both together",
+         "hi": "दोनों साथ"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The upper limit is excluded, so 30 belongs to the class that starts at 30.",
-        "hi": "उच्च सीमा शामिल नहीं होती, इसलिए 30 उस वर्ग में जाता है जो 30 से शुरू होता है।"
+        "en": "Columns are sales classes.",
+        "hi": "स्तंभ बिक्री के वर्ग हैं।"
        },
        "wrong": [
+        {
+         "en": "Those are the row totals.",
+         "hi": "वे पंक्ति जोड़ हैं।"
+        },
         "",
         {
-         "en": "20–30 does not include its upper limit, 30.",
-         "hi": "20–30 अपनी उच्च सीमा 30 को शामिल नहीं करता।"
-        },
-        {
-         "en": "Each value must be counted only once.",
-         "hi": "हर मान केवल एक बार गिना जाना चाहिए।"
+         "en": "That is what the cells give.",
+         "hi": "वह खाने देते हैं।"
         }
        ]
       }
@@ -851,8 +1112,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Drag the bars to make a different class the most common. Does the frequency polygon follow?",
-      "hi": "दंड खींचकर किसी दूसरे वर्ग को सबसे आम बनाओ। क्या बारंबारता बहुभुज भी बदलता है?"
+      "en": "Open every cell and find the fullest one.",
+      "hi": "हर खाना खोलो और सबसे भरा खाना ढूँढो।"
      }
     }
    ]
@@ -862,7 +1123,7 @@
   {
    "n": 1,
    "kind": "SCN",
-   "topic": "2",
+   "topic": "1",
    "use": "Hook of the chapter: a pile of raw data",
    "shows": "A desk covered with untidy handwritten survey slips beside a neat ruled register",
    "view": "Top-down view, soft light, 16:9",
@@ -872,7 +1133,7 @@
   {
    "n": 2,
    "kind": "OBJ",
-   "topic": "5",
+   "topic": "1",
    "use": "Tally marks on a board",
    "shows": "A small chalkboard with groups of chalk tally marks in bundles of five",
    "view": "Front view, transparent background around the board",
@@ -882,7 +1143,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "4",
+   "topic": "1",
    "use": "Discrete and continuous",
    "shows": "Left: a row of school bags to count; right: a child's height being measured against a wall chart with a pencil mark, only the head and hand visible",
    "view": "Two-panel layout, 16:9",
@@ -892,7 +1153,7 @@
   {
    "n": 4,
    "kind": "DIA",
-   "topic": "5",
+   "topic": "1",
    "use": "Base for class intervals",
    "shows": "A plain horizontal ruler from 0 to 50 with tick marks every 10, soft blue on white",
    "view": "Flat, 16:9",
@@ -902,7 +1163,7 @@
   {
    "n": 5,
    "kind": "SCN",
-   "topic": "3",
+   "topic": "1",
    "use": "Spatial data: a map on a wall",
    "shows": "A plain wall map of India in an office, with coloured pins placed on states",
    "view": "Eye level, 4:3",
