@@ -643,6 +643,15 @@ export async function readSchoolSyllabus(claims: Claims, linkId: string, student
   });
 }
 
+// C666: the days of a consented student's coming papers, from today, for the parent's connected assistant: the subject and
+// the day only, never the exam's name (a school may put its own in it) or the seat number.
+export async function readExamDates(claims: Claims, linkId: string, studentId: string, today: string): Promise<{ subject: string; date: string }[]> {
+  return withGuardianContext(claims, linkId, async (db, link) => {
+    if (!(await consented(db, link.schoolId, studentId))) return [];
+    return (await examSchedule(db, studentId)).filter((p) => p.date >= today).map((p) => ({ subject: p.subject, date: p.date }));
+  });
+}
+
 // C561: the ids of the books the linked student's school reads for the student's own class (a publisher's book in place of
 // the board's), read as the guardian (school_books_no_parent lets a guardian read the books of their own children's
 // school). Only for a consented child.

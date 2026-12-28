@@ -168,3 +168,24 @@ The model always sees `[CHILD]` and codes, never a name (Daily Brain rules, name
 - Grants end at 30 days. A disconnect ends the grant at once.
 - Rate limits and audit rows match staff behaviour.
 - Screenshots of the card and consent at 390 and 1440 px.
+
+---
+
+## 9. The child's books (C666). What the connection could and could not do
+
+| Need | Before | Now |
+|---|---|---|
+| Who the child is: class, board, language | `context` | same |
+| The school's own book and its chapters | Missing | `syllabus` |
+| Coming exam days, the school's chapter list | Missing | `syllabus`, with the parent's yes to `school_link` |
+| Learning objectives, a lesson in full | Missing | `chapter` |
+| Questions by kind (multiple choice, short, long, case, assertion and reason) | Missing | `questions`, without answers |
+| Checked answers with reasons, model answers with marking points | Missing | `answers` |
+| Progress in a chapter | Overall only | `chapter_progress`, and book topics have titles in `child_snapshot` |
+| Saving practice done in the outside assistant | Missing | Still missing, by decision: the connection reads only |
+
+**Files:** `src/lib/family/assistant-curriculum.ts` (the reads), `src/lib/mcp/family-server.ts` (the tools), the packed
+chapters for the route in `next.config.js`. **Tests:** `test/mcp/family-curriculum.test.ts`.
+
+**Gap in the content:** the books of Classes 1 to 5 have multiple-choice questions only; short questions start at Class 6
+and long ones at Class 9.
