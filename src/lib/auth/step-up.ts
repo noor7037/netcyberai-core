@@ -4,7 +4,7 @@ import type { SessionClaims } from './types';
 
 // Step-up for sensitive actions (F1-1b, C260): saving or replacing any credential (AI, payments, WhatsApp), viewing as
 // a school, and the founder's actions on another person's sign-in ask for the authenticator again (the password and
-// an emailed code for an account without one), and the proof lasts 15 minutes. Nothing else asks again. The proof is
+// an emailed code for an account without one; the password alone for a username account, which has no mailbox, C667), and the proof lasts 15 minutes. Nothing else asks again. The proof is
 // a short signed token in its own cookie, bound to the person and their token_version, so "sign out everywhere" or a
 // password reset ends it. It is not bound to the session id, which rotates at every refresh.
 export const STEP_UP_COOKIE = 'nca_step_up';

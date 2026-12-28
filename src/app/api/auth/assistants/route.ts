@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { withTenantContext } from '@/lib/auth/db';
 import { sessionErrorResponse } from '@/lib/auth/session-error-response';
 import { canAccessApp } from '@/lib/auth/guards';
-import { requireStepUp } from '@/lib/auth/step-up';
 import { sessionOf } from '@/lib/auth/surfaces';
 import type { AppSessionClaims } from '@/lib/auth/types';
 import { writeAuditLog } from '@/lib/audit/log';
@@ -12,8 +11,10 @@ import { areasFor } from '@/lib/mcp/tools';
 // "Connected assistants" on the account page (docs/45 §2): the staff MCP grants still standing. A person sees and
 // disconnects their own, and may pause or resume them, set an earlier end date and choose the parts of the school they
 // see (C625; the same for the principal and the office on any of the school's); the principal and the office admin see and disconnect any of the school's, and switch
-// assistants off (or on again, after a step-up) for the whole school. The principal alone lets teachers connect. Disconnecting needs no step-up: it only takes
-// access away. The School app's own session only.
+// assistants off or on for the whole school. The principal alone lets teachers connect. No change here
+// asks for the password again (C667): the signed-in session is the proof, as for connecting (C628), and every change is
+// in the audit log. A support session (viewing as someone) can take access away, never give it.
+// The School app's own session only.
 export const dynamic = 'force-dynamic';
 const NO_STORE = { 'Cache-Control': 'no-store' };
 const answer = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: NO_STORE });
@@ -21,6 +22,13 @@ const answer = (body: unknown, status = 200) => NextResponse.json(body, { status
 async function session(req: NextRequest): Promise<AppSessionClaims | null> {
   const claims = await sessionOf((name) => req.cookies.get(name)?.value, 'app');
   return claims && canAccessApp(claims) && !claims.mcp ? claims : null;
+}
+
+// A switch turned on or off, in the school's audit log.
+async function switched(claims: AppSessionClaims, eventAction: string, enabled: boolean): Promise<void> {
+  await withTenantContext(claims, (db) =>
+    writeAuditLog(db, { schoolId: claims.schoolId, actorUserId: claims.sub, actorRole: claims.role, eventAction, targetType: 'mcp_school_switches', targetId: claims.schoolId, afterState: { enabled } })
+  );
 }
 
 export async function GET(req: NextRequest) {
@@ -75,8 +83,8 @@ export async function POST(req: NextRequest) {
     const done = await disconnect(body.grantId, { userId: claims.sub, schoolId: claims.schoolId, office });
     return done ? answer({ ok: true }) : answer({ error: 'not_found' }, 404);
   }
-  // C625: one connection's own controls. Resuming and widening what it sees give access back, so they ask for the
-  // authenticator like turning assistants on; pausing, narrowing and an earlier end take access away and ask for nothing.
+  // C625: one connection's own controls. Resuming and widening what it sees give access back, so a support session
+  // may not do them.
   if (typeof body?.grantId === 'string' && (body.action === 'pause' || body.action === 'resume' || body.action === 'end' || body.action === 'areas')) {
     const mine = (await standingGrants(claims.schoolId, claims.sub, office)).find((g) => g.grantId === body.grantId);
     if (!mine) return answer({ error: 'not_found' }, 404);
@@ -93,11 +101,7 @@ export async function POST(req: NextRequest) {
       change = { kind: 'areas', areas: asked };
       widens = mine.areas !== null && (asked === null || asked.some((a) => !mine.areas!.includes(a)));
     }
-    if (widens) {
-      if (claims.impersonation) return answer({ error: 'forbidden' }, 403);
-      const stepUp = await requireStepUp(req, claims);
-      if (stepUp) return stepUp;
-    }
+    if (widens && claims.impersonation) return answer({ error: 'forbidden' }, 403);
     const done = await changeConnection(mine.grantId, { userId: claims.sub, schoolId: claims.schoolId, office }, change, areasFor);
     if (!done.ok) return answer({ error: done.error }, done.error === 'not_found' ? 404 : 400);
     await withTenantContext(claims, (db) =>
@@ -116,24 +120,17 @@ export async function POST(req: NextRequest) {
   }
   if (body?.action === 'school' && typeof body.enabled === 'boolean') {
     if (!office) return answer({ error: 'forbidden' }, 403);
-    if (body.enabled) {
-      if (claims.impersonation) return answer({ error: 'forbidden' }, 403);
-      const stepUp = await requireStepUp(req, claims);
-      if (stepUp) return stepUp;
-    }
+    if (body.enabled && claims.impersonation) return answer({ error: 'forbidden' }, 403);
     await setSchoolSwitch(claims.schoolId, body.enabled, claims.sub);
+    await switched(claims, 'mcp.school_switch', body.enabled);
     return answer({ ok: true });
   }
-  // Teachers' assistants (Slice 2B, docs/47): the principal's own choice, not the office's. On asks for the
-  // authenticator; off takes access away at once and needs none.
+  // Teachers' assistants (Slice 2B, docs/47): the principal's own choice, not the office's.
   if (body?.action === 'teachers' && typeof body.enabled === 'boolean') {
     if (claims.role !== 'principal') return answer({ error: 'forbidden' }, 403);
-    if (body.enabled) {
-      if (claims.impersonation) return answer({ error: 'forbidden' }, 403);
-      const stepUp = await requireStepUp(req, claims);
-      if (stepUp) return stepUp;
-    }
+    if (body.enabled && claims.impersonation) return answer({ error: 'forbidden' }, 403);
     await setTeacherSwitch(claims.schoolId, body.enabled, claims.sub);
+    await switched(claims, 'mcp.teachers_switch', body.enabled);
     return answer({ ok: true });
   }
   return answer({ error: 'bad_request' }, 400);

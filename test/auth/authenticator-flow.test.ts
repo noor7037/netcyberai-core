@@ -563,6 +563,15 @@ describe('F1-1b: step-up for sensitive actions', () => {
     expect(await ok.json()).toEqual({ status: 'ok' });
   });
 
+  it('a username account has no mailbox: the right password is enough, and no code is emailed (C667)', async () => {
+    const user = fake.addUser({ email: 'ravi.k@login.netcyberai.com', password: PASSWORD, role: 'principal' });
+    const cookies = await accessCookie(user);
+    expect((await stepUpRoute(post('/api/auth/step-up', { password: 'not it at all' }, cookies))).status).toBe(401);
+    const ok = await stepUpRoute(post('/api/auth/step-up', { password: PASSWORD }, cookies));
+    expect(await ok.json()).toEqual({ status: 'ok' });
+    expect(fake.sentCodes).toEqual([]);
+  });
+
   it('the proof is the person’s own, ends after 15 minutes or when the token version moves, and never in a support session', async () => {
     const user = fake.addUser({ email: 'a@test.invalid', password: PASSWORD, role: 'super_admin' });
     const other = fake.addUser({ email: 'b@test.invalid', password: PASSWORD, role: 'super_admin' });
