@@ -2560,6 +2560,19 @@
       "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
       "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
       "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
-      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." },
+    { "id": "homebench", "colour": "#0F766E", "tier": "easy",
+      "name": { "en": "Home bench", "hi": "होम बेंच" }, "about": { "en": "Change the choices, watch the totals, and see which stated rules are met.", "hi": "चुनाव बदलो, जोड़ देखो, और जानो कि कौन-से नियम पूरे हुए।" },
+      "subjects": "home science, business studies, civics, economics, any plan or claim that stated rules can test",
+      "config": "{ controls: [{ id, label, options: [{ id, label, values?: {field: n}, tags?: [word], group?: word }] }], totals?: [{ field, label, unit? }], rules: [{ id, label, pass, fail, type: 'max'|'min'|'needs'|'same', field?, limit?, tag?, from? }], done }",
+      "targets": ["pick:<control>:<option>"], "events": ["set:<control>:<option>", "all-met", "broken"],
+      "notes": "Every control starts on its first option. validate() refuses a config whose start already passes or that no choice can pass." },
+
+    { "id": "scenebench", "colour": "#0F766E", "tier": "easy",
+      "name": { "en": "Scene bench", "hi": "सीन बेंच" }, "about": { "en": "Tap a picture, watch the drawing change, and see which stated rules are met.", "hi": "तस्वीर दबाओ, चित्र बदलते देखो, और जानो कि कौन-से नियम पूरे हुए।" },
+      "subjects": "home science, psychology, civics, any idea that can be drawn as a scene with choices",
+      "config": "{ height, backdrop: [shape], controls: [{ id, label, options: [{ id, label, art: [shape], icon: [shape], values?, tags? }] }], rules: [{ id, label, pass, fail, type: 'max'|'min'|'needs', field?, limit?, tag? }], done }",
+      "targets": ["pick:<control>:<option>"], "events": ["set:<control>:<option>", "all-met", "broken"],
+      "notes": "Shapes are arrays (see the file header). Every control starts on its first option." }
   ]
 }
