@@ -30,6 +30,7 @@ export default async function GrowthPage() {
     <ModulePage
       moduleId="reports"
       help="run-a-report"
+      tour="growth"
       title={t(lang, 'grow.page.title')}
       purpose={t(lang, 'grow.page.purpose')}
       about={t(lang, 'grow.page.about')}

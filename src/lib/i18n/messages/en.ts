@@ -7528,6 +7528,10 @@ export const en = {
   'xport.to': 'To',
   'xport.rangeHint': 'Optional. Leave both empty for every day.',
   // C664 Growth so far (src/lib/reports/growth.ts)
+  'tour.growth.1.title': 'Two sets of 30 days',
+  'tour.growth.1.text': 'Your first 30 days here beside your latest 30. The comparison opens after 60 days, so no day is counted twice.',
+  'tour.growth.2.title': 'The same children, two exams',
+  'tour.growth.2.text': 'Each student is compared only with their own first exam in that subject. Nobody is named or ranked.',
   'grow.open': 'Growth so far',
   'grow.page.title': 'Growth so far',
   'grow.page.purpose': 'Your first 30 days here beside your latest 30, from your own records.',

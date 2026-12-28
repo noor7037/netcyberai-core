@@ -7520,6 +7520,10 @@ export const hi: Record<keyof typeof en, string> = {
   'xport.to': 'तक',
   'xport.rangeHint': 'ज़रूरी नहीं। दोनों खाली छोड़ें तो सभी दिन।',
   // C664 Growth so far (src/lib/reports/growth.ts)
+  'tour.growth.1.title': '30-30 दिन, साथ-साथ',
+  'tour.growth.1.text': 'यहाँ आपके पहले 30 दिन और हाल के 30 दिन। तुलना 60 दिन बाद खुलती है, ताकि कोई दिन दो बार न गिना जाए।',
+  'tour.growth.2.title': 'वही बच्चे, दो परीक्षाएँ',
+  'tour.growth.2.text': 'हर विद्यार्थी की तुलना सिर्फ़ उसी विषय की अपनी पहली परीक्षा से होती है। किसी का नाम या क्रम नहीं दिखता।',
   'grow.open': 'अब तक की प्रगति',
   'grow.page.title': 'अब तक की प्रगति',
   'grow.page.purpose': 'आपके पहले 30 दिन और हाल के 30 दिन साथ-साथ, आपके अपने रिकॉर्ड से।',
