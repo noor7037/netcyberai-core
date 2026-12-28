@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAppSession } from '@/lib/auth/require-app-session';
-import { requireStepUp } from '@/lib/auth/step-up';
 import { withPlatformService, withTenantContext } from '@/lib/auth/db';
 import { sessionErrorResponse } from '@/lib/auth/session-error-response';
 import { signOutEverywhere } from '@/lib/auth/account';
@@ -26,20 +25,17 @@ import type { AppSessionClaims } from '@/lib/auth/types';
 // answer as an id that does not exist). Never yourself, never a principal by a school admin, never the school's last
 // active principal (loginActionRefusal).
 //
-// Step-up (F1-1b, C260): acting on another person's sign-in asks for the authenticator again, exactly as the founder's
-// own deactivate / reactivate / remove do in Control (/api/control/users/[userId]/account-action). So a stolen cookie
-// alone cannot lock a school's staff out or let a switched-off person back in. "View as" never passes it.
+// One tap after the screen's own "are you sure" (C667, founder): the signed-in session is the proof, and each action is in
+// the audit log. "View as" never may. Control's own actions on a person still ask for the authenticator.
 export const dynamic = 'force-dynamic';
 
 type Target = { membershipId: string; role: string; isActive: boolean };
 
-async function act(req: NextRequest, claims: AppSessionClaims, userId: string, readAction: () => Promise<LoginAction | null>): Promise<NextResponse> {
+async function act(claims: AppSessionClaims, userId: string, readAction: () => Promise<LoginAction | null>): Promise<NextResponse> {
   if (!SCHOOL_ACCOUNT_ADMINS.includes(claims.role) || claims.impersonation) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   if (!isUserId(userId)) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   const action = await readAction();
   if (!action) return NextResponse.json({ error: 'bad_request' }, { status: 400 });
-  const stepUp = await requireStepUp(req, claims);
-  if (stepUp) return stepUp;
   const schoolId = claims.schoolId;
 
   try {
@@ -130,7 +126,7 @@ async function act(req: NextRequest, claims: AppSessionClaims, userId: string, r
 export async function PATCH(req: NextRequest, { params }: { params: { userId: string } }) {
   const guard = await requireAppSession(req);
   if ('error' in guard) return guard.error;
-  return act(req, guard.claims, params.userId, async () => {
+  return act(guard.claims, params.userId, async () => {
     const body = await req.json().catch(() => null);
     return typeof body?.active === 'boolean' ? (body.active ? 'on' : 'off') : null;
   });
@@ -139,5 +135,5 @@ export async function PATCH(req: NextRequest, { params }: { params: { userId: st
 export async function DELETE(req: NextRequest, { params }: { params: { userId: string } }) {
   const guard = await requireAppSession(req);
   if ('error' in guard) return guard.error;
-  return act(req, guard.claims, params.userId, async () => 'delete');
+  return act(guard.claims, params.userId, async () => 'delete');
 }

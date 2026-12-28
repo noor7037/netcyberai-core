@@ -498,6 +498,8 @@ export async function stepUp(userId: string, password: string, code?: string): P
     await passTotp(client, code);
     return 'ok';
   }
+  // A username account has no mailbox (C230-D), so a code could never arrive: its password is the proof, as at sign-in.
+  if (isUsernameEmail(email)) return 'ok';
   if (!code) {
     await sendSignInCode(email);
     return 'email_sent';

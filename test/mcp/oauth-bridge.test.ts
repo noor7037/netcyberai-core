@@ -429,11 +429,11 @@ describe('Connected assistants (the account page)', () => {
     expect((await call('POST', await staffToken(B_PRINCIPAL, 'principal', B, M_B_PRINCIPAL), { action: 'disconnect', grantId: mine })).status).toBe(404);
   });
 
-  it('the school switch: off at once; on again only after a step-up; not for a teacher', async () => {
+  it('the school switch: off at once; on again with one tap; not for a teacher', async () => {
     expect((await call('POST', await staffToken(TEACHER, 'teacher', A, M_TEACHER), { action: 'school', enabled: false })).status).toBe(403);
     expect((await call('POST', await staffToken(), { action: 'school', enabled: false })).status).toBe(200);
     expect((await call('GET', await staffToken())).json.open).toEqual({ platform: true, school: false, teachers: false });
-    expect((await call('POST', await staffToken(), { action: 'school', enabled: true })).json.error).toBe('step_up_required');
+    expect((await call('POST', await staffToken(), { action: 'school', enabled: true })).status).toBe(200); // one tap (C667)
     expect((await call('POST', await staffToken(), { action: 'school', enabled: true }, await stepUpFor(PRINCIPAL))).status).toBe(200);
     expect((await call('GET', await staffToken())).json.open).toEqual({ platform: true, school: true, teachers: false });
   });
