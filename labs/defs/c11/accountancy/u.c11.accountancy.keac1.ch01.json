@@ -7,172 +7,239 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Meaning of accounting: economic events; identifying, measuring, recording and communicating; the organisation; interested users",
-   "labs": [],
-   "why_no_lab": "The meaning and the four steps of accounting are best seen in the reader with the photo sequence of a shop’s day; the child records real events in the basic-terms labs of 1.5."
-  },
-  {
-   "n": "1.2",
-   "title": "Accounting as a source of information: reliability, relevance, understandability and comparability",
-   "labs": [],
-   "why_no_lab": "These qualities are judgements about information, best taught through the reader’s short cases and questions rather than by moving entries."
-  },
-  {
-   "n": "1.3",
-   "title": "Objectives of accounting: records, profit or loss, financial position, information to users",
+   "title": "What accounting is",
    "labs": [
-    "c11-accountancy-keac1-ch01-shop-profit"
+    "c11-accountancy-keac1-ch01-first-week"
    ],
    "why_no_lab": null
   },
   {
-   "n": "1.4",
-   "title": "Role of accounting: the language of business and the changing role of the accountant",
-   "labs": [],
-   "why_no_lab": "A discussion topic about what accountants do; a story and photos in the reader teach it better than a lab."
+   "n": "1.1.4",
+   "title": "Who uses accounting information",
+   "labs": [
+    "c11-accountancy-keac1-ch01-who-agrees"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2",
+   "title": "Accounting as an information system",
+   "labs": [
+    "c11-accountancy-keac1-ch01-three-desks"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2.1",
+   "title": "Qualities of good accounting information",
+   "labs": [
+    "c11-accountancy-keac1-ch01-broken-report"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3",
+   "title": "Objectives of accounting",
+   "labs": [
+    "c11-accountancy-keac1-ch01-first-month"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.5",
-   "title": "Basic terms: entity, transaction, assets, liabilities, capital, drawings, sales, purchases, revenue, expense, profit, loss, stock, debtors, creditors, voucher, discount",
+   "title": "Words of trade: goods, purchases, sales, stock, discount",
    "labs": [
-    "c11-accountancy-keac1-ch01-terms",
-    "c11-accountancy-keac1-ch01-drawings"
+    "c11-accountancy-keac1-ch01-bill-desk"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5.3",
+   "title": "Assets, liabilities and capital",
+   "labs": [
+    "c11-accountancy-keac1-ch01-own-owe"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5.7",
+   "title": "Revenue, expense, gain and loss",
+   "labs": [
+    "c11-accountancy-keac1-ch01-april-result"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-accountancy-keac1-ch01-shop-profit",
-   "topic": "1.3",
-   "template": "ledger",
+   "id": "c11-accountancy-keac1-ch01-first-week",
+   "topic": "1.1",
+   "template": "shopbook",
    "title": {
-    "en": "From records to profit",
-    "hi": "हिसाब से लाभ तक"
+    "en": "Asha’s first week",
+    "hi": "आशा का पहला हफ़्ता"
    },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "final-accounts",
+    "mode": "record",
     "business": {
-     "en": "Riya Stationers",
-     "hi": "रिया स्टेशनर्स"
+     "en": "Asha Book Shop, April",
+     "hi": "आशा बुक शॉप, अप्रैल"
     },
-    "transactions": [
+    "events": [
      {
-      "id": "t1",
-      "date": "2024-04-01",
+      "id": "invest",
+      "date": "2026-04-01",
+      "kind": "invest",
+      "amount": 100000,
       "text": {
-       "en": "Riya started the shop with cash",
-       "hi": "रिया ने नकद लगाकर दुकान शुरू की"
-      },
-      "amount": 40000,
-      "debit": "cash",
-      "credit": "capital"
+       "en": "Asha puts ₹1,00,000 of her savings into the shop",
+       "hi": "आशा अपनी बचत के ₹1,00,000 दुकान में लगाती है"
+      }
      },
      {
-      "id": "t2",
-      "date": "2024-04-05",
+      "id": "shelves",
+      "date": "2026-04-02",
+      "kind": "buy",
+      "thing": "furniture",
+      "qty": 2,
+      "rate": 20000,
       "text": {
-       "en": "Bought notebooks and pens for cash",
-       "hi": "नकद में कॉपियाँ और पेन ख़रीदे"
-      },
-      "amount": 25000,
-      "debit": "purchases",
-      "credit": "cash"
+       "en": "Buys 2 shelves at ₹20,000 each, cash",
+       "hi": "₹20,000 वाली 2 शेल्फ़ नकद ख़रीदती है"
+      }
      },
      {
-      "id": "t3",
-      "date": "2024-12-31",
+      "id": "hire",
+      "date": "2026-04-03",
+      "kind": "appoint",
       "text": {
-       "en": "Sold goods for cash during the year",
-       "hi": "साल भर में नकद माल बेचा"
-      },
-      "amount": 35000,
-      "debit": "cash",
-      "credit": "sales"
+       "en": "Appoints Rafiq as shop assistant",
+       "hi": "रफ़ीक़ को दुकान में सहायक रखती है"
+      }
      },
      {
-      "id": "t4",
-      "date": "2025-03-31",
+      "id": "books",
+      "date": "2026-04-04",
+      "kind": "buy",
+      "qty": 300,
+      "rate": 150,
       "text": {
-       "en": "Paid shop rent for the year",
-       "hi": "साल भर का दुकान किराया दिया"
-      },
-      "amount": 6000,
-      "debit": "rent",
-      "credit": "cash"
+       "en": "Buys 300 books at ₹150 each, cash",
+       "hi": "₹150 वाली 300 किताबें नकद ख़रीदती है"
+      }
+     },
+     {
+      "id": "credit",
+      "date": "2026-04-05",
+      "kind": "buy",
+      "credit": true,
+      "qty": 100,
+      "rate": 150,
+      "text": {
+       "en": "Buys 100 more books at ₹150 each, to pay next month",
+       "hi": "₹150 वाली 100 और किताबें लेती है, पैसा अगले महीने देगी"
+      }
+     },
+     {
+      "id": "praise",
+      "date": "2026-04-05",
+      "kind": "talk",
+      "text": {
+       "en": "A teacher praises the shop",
+       "hi": "एक टीचर दुकान की तारीफ़ करती हैं"
+      }
+     },
+     {
+      "id": "fees",
+      "date": "2026-04-06",
+      "kind": "personal",
+      "text": {
+       "en": "Pays her son’s school fee of ₹5,000 from her own bank account",
+       "hi": "अपने निजी बैंक खाते से बेटे की स्कूल फ़ीस के ₹5,000 देती है"
+      }
+     },
+     {
+      "id": "sale",
+      "date": "2026-04-07",
+      "kind": "sell",
+      "qty": 40,
+      "rate": 200,
+      "text": {
+       "en": "Sells 40 books at ₹200 each, cash",
+       "hi": "₹200 वाली 40 किताबें नकद बेचती है"
+      }
      }
-    ],
-    "closingStock": 5000
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "account:sales",
-     "expect": "chose:sales",
+     "target": "book:event:invest",
+     "expect": "picked:invest",
      "say": {
-      "en": "Tap the Sales balance in the list.",
-      "hi": "सूची में विक्रय के शेष पर टैप करो।"
+      "en": "Identify: tap 1 April and see what happened that day.",
+      "hi": "पहचानो: 1 अप्रैल पर टैप करो और देखो उस दिन क्या हुआ।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "book:record",
+     "expect": "decided:right",
      "say": {
-      "en": "Choose where it goes.",
-      "hi": "चुनो कि यह कहाँ जाएगा।"
+      "en": "Money has come into the shop. Tap Record it.",
+      "hi": "दुकान में पैसा आया है। \"दर्ज करो\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "book:amount",
+     "expect": "written:invest",
+     "say": {
+      "en": "Measure: write 100000 in the box and tap Write it.",
+      "hi": "मापो: डिब्बे में 100000 लिखो और \"लिखो\" पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Rent is paid to run the shop; it is not about buying or selling the goods. Where will it go?",
-      "hi": "किराया दुकान चलाने के लिए दिया जाता है; यह माल ख़रीदने-बेचने से जुड़ा नहीं है। यह कहाँ जाएगा?"
+      "en": "There are seven more events. How many of them will stay out of the book?",
+      "hi": "सात घटनाएँ और हैं। इनमें से कितनी बही से बाहर रहेंगी?"
      },
      "options": [
       {
-       "id": "trading",
-       "en": "Trading account",
-       "hi": "व्यापार खाता"
+       "id": "a",
+       "en": "3",
+       "hi": "3 घटनाएँ"
       },
       {
-       "id": "pl",
-       "en": "Profit and loss account",
-       "hi": "लाभ-हानि खाता"
+       "id": "b",
+       "en": "1",
+       "hi": "1 घटना"
       },
       {
-       "id": "bs",
-       "en": "Balance sheet",
-       "hi": "तुलन पत्र"
+       "id": "c",
+       "en": "5",
+       "hi": "5 घटनाएँ"
       }
      ],
-     "answer": "pl"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "account:rent",
-     "expect": "chose:rent",
+     "target": "book:*",
+     "expect": "done:all",
      "say": {
-      "en": "Now tap the Rent balance.",
-      "hi": "अब किराया के शेष पर टैप करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Choose where it goes.",
-      "hi": "चुनो कि यह कहाँ जाएगा।"
+      "en": "Now do the rest: tap a date, look at the picture, decide, and write the amount. For a purchase, multiply quantity by price.",
+      "hi": "अब बाक़ी करो: तारीख़ पर टैप करो, तस्वीर देखो, तय करो और रक़म लिखो। ख़रीद में मात्रा को दाम से गुणा करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Sales and purchases are about the goods, so they go to the trading account and give the gross profit. Rent is a cost of running the shop, so it goes to the profit and loss account. What the shop owns and owes on the last day goes to the balance sheet. So the records lead to two answers: the profit, and the financial position.",
-      "hi": "विक्रय और क्रय माल से जुड़े हैं, इसलिए ये व्यापार खाते में जाते हैं और सकल लाभ बताते हैं। किराया दुकान चलाने का ख़र्च है, इसलिए यह लाभ-हानि खाते में जाता है। आख़िरी दिन दुकान के पास क्या है और उस पर क्या देना है, यह तुलन पत्र में जाता है। इस तरह हिसाब से दो उत्तर मिलते हैं: लाभ, और वित्तीय स्थिति।"
+      "en": "Three events stayed out: the appointment, the praise and the school fee. The first two have no rupee amount. The fee has one, but it is Asha’s own money, not the shop’s. The books on credit went in although no cash moved.",
+      "hi": "तीन घटनाएँ बाहर रहीं: नियुक्ति, तारीफ़ और स्कूल फ़ीस। पहली दो की रुपयों में रक़म नहीं है। फ़ीस की रक़म है, पर वह आशा का निजी पैसा है, दुकान का नहीं। उधार वाली किताबें बही में आईं, हालाँकि नकद नहीं गया।"
      }
     },
     {
@@ -180,72 +247,243 @@
      "items": [
       {
        "q": {
-        "en": "Riya wants to know whether her shop earned money this year. Which objective of accounting answers this?",
-        "hi": "रिया जानना चाहती है कि इस साल दुकान ने कमाई की या नहीं। लेखांकन का कौन-सा उद्देश्य इसका उत्तर देता है?"
+        "en": "Why was the credit purchase of ₹15,000 recorded?",
+        "hi": "₹15,000 की उधार ख़रीद क्यों दर्ज हुई?"
        },
        "options": [
         {
-         "en": "Calculating the profit or loss",
-         "hi": "लाभ या हानि की गणना"
+         "en": "Because cash was paid that day",
+         "hi": "क्योंकि उस दिन नकद दिया गया"
         },
         {
-         "en": "Showing the financial position",
-         "hi": "वित्तीय स्थिति दिखाना"
+         "en": "The shop got books and now owes money",
+         "hi": "दुकान को किताबें मिलीं और अब पैसा देना है"
         },
         {
-         "en": "Paying the income tax",
-         "hi": "आयकर भरना"
+         "en": "Because every event is recorded",
+         "hi": "क्योंकि हर घटना दर्ज होती है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The profit and loss account compares the year’s incomes with its expenses and tells whether there was a profit or a loss.",
-        "hi": "लाभ-हानि खाता साल की आय और व्यय की तुलना करके बताता है कि लाभ हुआ या हानि।"
+        "en": "A transaction can be recorded before cash is paid.",
+        "hi": "नकद देने से पहले भी लेन-देन दर्ज हो सकता है।"
        },
        "wrong": [
+        {
+         "en": "No cash was paid on 5 April.",
+         "hi": "5 अप्रैल को नकद नहीं दिया गया।"
+        },
         "",
         {
-         "en": "The financial position shows what the shop owns and owes on one date. It does not say whether the year earned money.",
-         "hi": "वित्तीय स्थिति बताती है कि एक तिथि पर दुकान के पास क्या है और क्या देना है। इससे यह पता नहीं चलता कि साल में कमाई हुई या नहीं।"
+         "en": "The praise and the appointment were not.",
+         "hi": "तारीफ़ और नियुक्ति तो दर्ज नहीं हुईं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Read the report at the bottom. Which of its three lines would the bookseller who gave credit want to see?",
+      "hi": "नीचे की रिपोर्ट पढ़ो। जिस विक्रेता ने उधार दिया, वह तीन में से कौन सी लाइन देखना चाहेगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-accountancy-keac1-ch01-who-agrees",
+   "topic": "1.1.4",
+   "template": "whoreads",
+   "title": {
+    "en": "Who will say yes?",
+    "hi": "कौन हाँ कहेगा?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "business": {
+     "en": "Nafisa Shirts, yearly report",
+     "hi": "नफ़ीसा शर्ट्स, सालाना रिपोर्ट"
+    },
+    "readers": [
+     "supplier",
+     "bank",
+     "investor",
+     "union"
+    ],
+    "profit": {
+     "start": 160000,
+     "max": 200000
+    },
+    "cash": {
+     "start": 50000,
+     "max": 200000
+    },
+    "step": 10000,
+    "due": 80000,
+    "interest": 40000,
+    "capital": 1000000,
+    "want": 15,
+    "last": 110000
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "read:who:*",
+     "expect": "met:all",
+     "say": {
+      "en": "Tap all four readers one by one. Read what each one says and the rule.",
+      "hi": "चारों पढ़ने वालों पर एक-एक करके टैप करो। हर एक की बात और उसका नियम पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The profit is ₹1,60,000, yet the supplier refuses credit. Why?",
+      "hi": "लाभ ₹1,60,000 है, फिर भी माल देने वाला उधार से मना करता है। क्यों?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Profit is less than the bills due now",
+       "hi": "लाभ अभी के बिलों से कम है"
+      },
+      {
+       "id": "b",
+       "en": "Profit is lower than last year",
+       "hi": "लाभ पिछले साल से कम है"
+      },
+      {
+       "id": "c",
+       "en": "Cash is less than the bills due now",
+       "hi": "नकद अभी के बिलों से कम है"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "read:set:cash",
+     "expect": "yes:supplier",
+     "say": {
+      "en": "Slide the cash up until the supplier agrees.",
+      "hi": "नकद को तब तक बढ़ाओ, जब तक माल देने वाला मान न जाए।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now suppose the profit falls to ₹1,00,000 and the cash stays. Who will change to no?",
+      "hi": "अब मान लो लाभ घटकर ₹1,00,000 रह जाए और नकद उतना ही रहे। किसका जवाब \"नहीं\" हो जाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The investor and the union",
+       "hi": "निवेशक और कर्मचारी संघ का"
+      },
+      {
+       "id": "b",
+       "en": "The bank and the investor",
+       "hi": "बैंक और निवेशक का"
+      },
+      {
+       "id": "c",
+       "en": "The supplier and the union",
+       "hi": "माल देने वाले और कर्मचारी संघ का"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "read:set:profit",
+     "expect": "says:supplier+bank",
+     "say": {
+      "en": "Slide the profit down to ₹1,00,000 and check.",
+      "hi": "लाभ को ₹1,00,000 तक घटाओ और जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The supplier needs ₹80,000 of cash: that is liquidity. The bank needs a profit of 2 × 40,000 = ₹80,000, so it still agrees. The investor wants 15% of ₹10,00,000 = ₹1,50,000, and the union compares with last year’s ₹1,10,000. These are simple rules for this lab; real readers look at much more.",
+      "hi": "माल देने वाले को ₹80,000 नकद चाहिए: यही तरलता है। बैंक को 2 × 40,000 = ₹80,000 का लाभ चाहिए, इसलिए वह अब भी मानती है। निवेशक ₹10,00,000 का 15% = ₹1,50,000 चाहता है, और कर्मचारी संघ पिछले साल के ₹1,10,000 से तुलना करता है। ये इस लैब के आसान नियम हैं; असल में लोग और भी बहुत कुछ देखते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A business has a large profit but very little cash today. What is weak?",
+        "hi": "एक व्यवसाय का लाभ बड़ा है, पर आज नकद बहुत कम है। क्या कमज़ोर है?"
+       },
+       "options": [
+        {
+         "en": "Its yearly result",
+         "hi": "उसका साल का नतीजा"
         },
         {
-         "en": "Tax is worked out from the profit, but paying tax is not one of the objectives of accounting.",
-         "hi": "कर लाभ से निकाला जाता है, पर कर भरना लेखांकन का उद्देश्य नहीं है।"
+         "en": "Its liquidity",
+         "hi": "उसकी तरलता"
+        },
+        {
+         "en": "Its return to investors",
+         "hi": "निवेशकों की कमाई"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It may not pay the bills that fall due now.",
+        "hi": "हो सकता है वह अभी के बिल न चुका पाए।"
+       },
+       "wrong": [
+        {
+         "en": "The result is a large profit.",
+         "hi": "नतीजा तो बड़ा लाभ है।"
+        },
+        "",
+        {
+         "en": "Return is measured from profit, and that is large.",
+         "hi": "कमाई लाभ से नापी जाती है, और लाभ बड़ा है।"
         }
        ]
       },
       {
        "q": {
-        "en": "At the year end Riya has ₹44,000 cash left. Where does it appear?",
-        "hi": "साल के अंत में रिया के पास ₹44,000 नकद बचा है। यह कहाँ दिखेगा?"
+        "en": "Who among these is an internal user of the same report?",
+        "hi": "इनमें से उसी रिपोर्ट का आंतरिक उपयोगकर्ता कौन है?"
        },
        "options": [
         {
-         "en": "Trading account",
-         "hi": "व्यापार खाता"
+         "en": "The cloth supplier",
+         "hi": "कपड़ा देने वाला"
         },
         {
-         "en": "Profit and loss account",
-         "hi": "लाभ-हानि खाता"
+         "en": "The bank manager",
+         "hi": "बैंक मैनेजर"
         },
         {
-         "en": "Balance sheet",
-         "hi": "तुलन पत्र"
+         "en": "The production manager",
+         "hi": "प्रोडक्शन मैनेजर"
         }
        ],
        "answer": 2,
        "why": {
-        "en": "Cash in hand is something the shop owns on the last day: an asset, shown in the balance sheet.",
-        "hi": "हाथ में नकद आख़िरी दिन दुकान की संपत्ति है: एक परिसंपत्ति, जो तुलन पत्र में दिखती है।"
+        "en": "The manager runs the business from inside.",
+        "hi": "मैनेजर व्यवसाय को अंदर से चलाता है।"
        },
        "wrong": [
         {
-         "en": "The trading account shows the buying and selling of goods, not what is left in the cash box.",
-         "hi": "व्यापार खाता माल की ख़रीद-बिक्री दिखाता है, गल्ले में बचा नकद नहीं।"
+         "en": "The supplier is outside and waits to be paid.",
+         "hi": "वह बाहर का है और पैसे का इंतज़ार करता है।"
         },
         {
-         "en": "The profit and loss account holds the year’s incomes and expenses; cash in hand is neither.",
-         "hi": "लाभ-हानि खाते में साल की आय और व्यय आते हैं; हाथ में नकद इनमें से कोई नहीं है।"
+         "en": "This manager runs the bank, not Nafisa Shirts.",
+         "hi": "यह मैनेजर बैंक चलाता है, नफ़ीसा शर्ट्स नहीं।"
         },
         ""
        ]
@@ -255,152 +493,187 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Tap the other balances and place each one, then tap “Find the profit”. Is the net profit ₹9,000? Does the balance sheet agree?",
-      "hi": "बाक़ी शेषों पर टैप करके हर एक को सही जगह रखो, फिर “लाभ निकालो” दबाओ। क्या शुद्ध लाभ ₹9,000 है? क्या तुलन पत्र मिलता है?"
+      "en": "Find the lowest profit and the lowest cash at which all four still say yes.",
+      "hi": "सबसे कम लाभ और सबसे कम नकद ढूँढो, जिस पर चारों अब भी हाँ कहें।"
      }
     }
    ]
   },
   {
-   "id": "c11-accountancy-keac1-ch01-terms",
-   "topic": "1.5",
-   "template": "ledger",
+   "id": "c11-accountancy-keac1-ch01-three-desks",
+   "topic": "1.2",
+   "template": "unitcost",
    "title": {
-    "en": "Assets, liabilities and capital",
-    "hi": "परिसंपत्तियाँ, देयताएँ और पूँजी"
+    "en": "Three desks at the bakery",
+    "hi": "बेकरी के तीन डेस्क"
    },
-   "minutes": 5,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "equation",
-    "business": {
-     "en": "Riya Stationers",
-     "hi": "रिया स्टेशनर्स"
+    "product": {
+     "en": "cakes",
+     "hi": "केक"
     },
-    "accounts": [
+    "one": {
+     "en": "one cake",
+     "hi": "एक केक"
+    },
+    "period": {
+     "en": "Gurpreet’s bakery, February",
+     "hi": "गुरप्रीत की बेकरी, फ़रवरी"
+    },
+    "fixed": [
      {
-      "id": "mehta",
       "name": {
-       "en": "Mehta Traders",
-       "hi": "मेहता ट्रेडर्स"
+       "en": "Wages",
+       "hi": "मज़दूरी"
       },
-      "kind": "creditor"
+      "amount": 25000
+     },
+     {
+      "name": {
+       "en": "Other factory costs",
+       "hi": "फ़ैक्टरी की दूसरी लागत"
+      },
+      "amount": 15000
      }
     ],
-    "transactions": [
+    "each": [
      {
-      "id": "t1",
-      "date": "2024-04-01",
-      "text": {
-       "en": "Riya brings cash into the business as capital",
-       "hi": "रिया पूँजी के रूप में व्यापार में नकद लाती है"
+      "name": {
+       "en": "Material",
+       "hi": "सामान"
       },
-      "amount": 50000,
-      "debit": "cash",
-      "credit": "capital"
+      "amount": 120
+     }
+    ],
+    "last": {
+     "units": 400,
+     "price": 260
+    },
+    "range": {
+     "min": 200,
+     "max": 1000,
+     "step": 100
+    },
+    "plans": [
+     {
+      "id": "same",
+      "name": {
+       "en": "Go on as now",
+       "hi": "जैसा है वैसा ही"
+      },
+      "units": 400,
+      "price": 260,
+      "extra": 0
      },
      {
-      "id": "t2",
-      "date": "2024-04-03",
-      "text": {
-       "en": "Buys goods on credit from Mehta Traders",
-       "hi": "मेहता ट्रेडर्स से उधार माल ख़रीदती है"
+      "id": "lower",
+      "name": {
+       "en": "Lower price",
+       "hi": "दाम कम करो"
       },
-      "amount": 15000,
-      "debit": "stock",
-      "credit": "mehta"
+      "units": 600,
+      "price": 230,
+      "extra": 0
      },
      {
-      "id": "t3",
-      "date": "2024-04-06",
-      "text": {
-       "en": "Buys a steel almirah for the shop, paying cash",
-       "hi": "दुकान के लिए नकद देकर स्टील की अलमारी ख़रीदती है"
+      "id": "second",
+      "name": {
+       "en": "Second shop",
+       "hi": "दूसरी दुकान"
       },
-      "amount": 8000,
-      "debit": "furniture",
-      "credit": "cash"
-     },
-     {
-      "id": "t4",
-      "date": "2024-04-10",
-      "text": {
-       "en": "Takes a loan from the bank; the money goes into the bank account",
-       "hi": "बैंक से ऋण लेती है; पैसा बैंक खाते में आता है"
-      },
-      "amount": 20000,
-      "debit": "bank",
-      "credit": "loan"
+      "units": 900,
+      "price": 260,
+      "extra": 64000
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "post",
-     "expect": "posted:t1",
+     "target": "desk:write:profit",
+     "expect": "found:profit",
      "say": {
-      "en": "Tap “Post to the equation” to record Riya’s first transaction.",
-      "hi": "रिया का पहला लेन-देन दर्ज करने के लिए “समीकरण में दर्ज करो” दबाओ।"
+      "en": "Financial desk. February is over. Take the total expenses from the sales and write the profit.",
+      "hi": "वित्तीय डेस्क। फ़रवरी बीत चुकी है। विक्रय में से कुल व्यय घटाओ और लाभ लिखो।"
      }
     },
     {
      "kind": "do",
-     "target": "txn:t2",
-     "expect": "selected:t2",
+     "target": "desk:open:cost",
+     "expect": "opened:cost",
      "say": {
-      "en": "Tap the transaction “Buys goods on credit from Mehta Traders”.",
-      "hi": "लेन-देन “मेहता ट्रेडर्स से उधार माल ख़रीदती है” पर टैप करो।"
+      "en": "Now open the Cost desk.",
+      "hi": "अब लागत वाला डेस्क खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "desk:write:one",
+     "expect": "found:one",
+     "say": {
+      "en": "Share ₹40,000 among 400 cakes, add ₹120 of material, and write the cost of one cake.",
+      "hi": "₹40,000 को 400 केक में बाँटो, सामान के ₹120 जोड़ो, और एक केक की लागत लिखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Goods worth ₹15,000 come in, but Riya has not paid yet. What will happen?",
-      "hi": "₹15,000 का माल आता है, पर रिया ने अभी पैसे नहीं दिए। क्या होगा?"
+      "en": "Suppose she bakes 1,000 cakes with the same wages and factory costs. What happens to the cost of one cake?",
+      "hi": "मान लो वह उसी मज़दूरी और फ़ैक्टरी लागत में 1,000 केक बनाए। एक केक की लागत का क्या होगा?"
      },
      "options": [
       {
-       "id": "both",
-       "en": "Assets and liabilities both go up by ₹15,000",
-       "hi": "परिसंपत्तियाँ और देयताएँ दोनों ₹15,000 बढ़ेंगी"
+       "id": "a",
+       "en": "It falls below ₹220",
+       "hi": "₹220 से कम हो जाएगी"
       },
       {
-       "id": "cap",
-       "en": "Assets go up and capital goes down",
-       "hi": "परिसंपत्तियाँ बढ़ेंगी और पूँजी घटेगी"
+       "id": "b",
+       "en": "It stays at ₹220",
+       "hi": "₹220 ही रहेगी"
       },
       {
-       "id": "none",
-       "en": "Nothing changes until she pays",
-       "hi": "पैसे देने तक कुछ नहीं बदलेगा"
+       "id": "c",
+       "en": "It rises above ₹220",
+       "hi": "₹220 से बढ़ जाएगी"
       }
      ],
-     "answer": "both"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "post",
-     "expect": "posted:t2",
+     "target": "desk:units",
+     "expect": "units:most",
      "say": {
-      "en": "Tap “Post to the equation” and watch both pans of the scale.",
-      "hi": "“समीकरण में दर्ज करो” दबाओ और तराज़ू के दोनों पलड़े देखो।"
+      "en": "Press + until you reach 1,000 cakes. Watch the yellow part of the bar.",
+      "hi": "1,000 केक तक + दबाते जाओ। पट्टी के पीले हिस्से को देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "desk:open:plan",
+     "expect": "opened:plan",
      "say": {
-      "en": "Answer the question below the scale: what is the capital now?",
-      "hi": "तराज़ू के नीचे के प्रश्न का उत्तर दो: अब पूँजी कितनी है?"
+      "en": "Open the Management desk. It looks ahead.",
+      "hi": "प्रबंधकीय डेस्क खोलो। वह आगे देखता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "desk:plan:*",
+     "expect": "chose:best",
+     "say": {
+      "en": "For each plan take expected expenses from expected sales. Choose the plan with the best result.",
+      "hi": "हर योजना में अनुमानित विक्रय से अनुमानित व्यय घटाओ। सबसे अच्छे नतीजे वाली योजना चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The goods (stock) are an asset: something the business owns. Mehta Traders is now a creditor: someone the business owes, so liabilities rose by the same ₹15,000. Capital is the owner’s claim, assets minus liabilities, and it is still ₹50,000. Every transaction changes two things, so the scale stays level.",
-      "hi": "माल (स्टॉक) एक परिसंपत्ति है: जो व्यापार के पास है। मेहता ट्रेडर्स अब लेनदार है: जिसका व्यापार को पैसा देना है, इसलिए देयताएँ भी ₹15,000 बढ़ीं। पूँजी स्वामी का दावा है, यानी परिसंपत्तियाँ घटा देयताएँ, और यह अब भी ₹50,000 है। हर लेन-देन दो चीज़ें बदलता है, इसलिए तराज़ू बराबर रहता है।"
+      "en": "February’s profit was ₹16,000: that is financial accounting. One cake cost ₹220, and only ₹160 at 1,000 cakes: that is cost accounting. The second shop has the highest sales, but its forecast profit is ₹22,000 against ₹26,000 for the lower price: that is management accounting.",
+      "hi": "फ़रवरी का लाभ ₹16,000 था: यह वित्तीय लेखांकन है। एक केक ₹220 का पड़ा, और 1,000 केक पर सिर्फ़ ₹160 का: यह लागत लेखांकन है। दूसरी दुकान में विक्रय सबसे ज़्यादा है, पर उसका अनुमानित लाभ ₹22,000 है और कम दाम वाली योजना का ₹26,000: यह प्रबंधकीय लेखांकन है।"
      }
     },
     {
@@ -408,8 +681,1043 @@
      "items": [
       {
        "q": {
-        "en": "Mehta Traders gave goods and is waiting to be paid. For Riya’s business, Mehta Traders is a …",
-        "hi": "मेहता ट्रेडर्स ने माल दिया और भुगतान की प्रतीक्षा कर रहा है। रिया के व्यापार के लिए मेहता ट्रेडर्स है …"
+        "en": "Why did the cost of one cake fall when more cakes were baked?",
+        "hi": "ज़्यादा केक बनाने पर एक केक की लागत क्यों घटी?"
+       },
+       "options": [
+        {
+         "en": "The material for each cake became cheaper",
+         "hi": "हर केक का सामान सस्ता हो गया"
+        },
+        {
+         "en": "The same ₹40,000 was shared by more cakes",
+         "hi": "वही ₹40,000 ज़्यादा केक में बँट गए"
+        },
+        {
+         "en": "The selling price was reduced",
+         "hi": "बेचने का दाम घटाया गया"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Material stayed at ₹120 a cake; only the shared part became smaller.",
+        "hi": "सामान ₹120 प्रति केक ही रहा; सिर्फ़ बँटने वाला हिस्सा छोटा हुआ।"
+       },
+       "wrong": [
+        {
+         "en": "It stayed at ₹120 throughout.",
+         "hi": "वह पूरे समय ₹120 ही रहा।"
+        },
+        "",
+        {
+         "en": "The price has no part in the cost of a cake.",
+         "hi": "बेचने का दाम केक की लागत में नहीं जुड़ता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Go back to the Cost desk. At how many cakes does one cake cost more than its price of ₹260?",
+      "hi": "लागत वाले डेस्क पर लौटो। कितने केक पर एक केक की लागत उसके दाम ₹260 से ज़्यादा हो जाती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-accountancy-keac1-ch01-broken-report",
+   "topic": "1.2.1",
+   "template": "reportfix",
+   "title": {
+    "en": "Repair two reports",
+    "hi": "दो रिपोर्ट सुधारो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "question": {
+     "en": "Which tiffin service earns more in a month?",
+     "hi": "कौन सी टिफ़िन सर्विस एक महीने में ज़्यादा कमाती है?"
+    },
+    "repairs": [
+     "layout",
+     "period",
+     "unit",
+     "proof",
+     "latest"
+    ],
+    "reports": [
+     {
+      "id": "kavya",
+      "name": {
+       "en": "Kavya Tiffins",
+       "hi": "काव्या टिफ़िन"
+      },
+      "months": 6,
+      "unit": 1000,
+      "lines": [
+       {
+        "name": {
+         "en": "Food items",
+         "hi": "राशन"
+        },
+        "amount": -330
+       },
+       {
+        "name": {
+         "en": "Sales",
+         "hi": "विक्रय"
+        },
+        "amount": 540
+       },
+       {
+        "name": {
+         "en": "Rent",
+         "hi": "किराया"
+        },
+        "amount": -60
+       },
+       {
+        "name": {
+         "en": "Staff",
+         "hi": "कर्मचारी"
+        },
+        "amount": -90
+       }
+      ]
+     },
+     {
+      "id": "harpreet",
+      "name": {
+       "en": "Harpreet Tiffins",
+       "hi": "हरप्रीत टिफ़िन"
+      },
+      "months": 12,
+      "unit": 1,
+      "lines": [
+       {
+        "name": {
+         "en": "Rent",
+         "hi": "किराया"
+        },
+        "amount": -84000
+       },
+       {
+        "name": {
+         "en": "Food items",
+         "hi": "राशन"
+        },
+        "amount": -540000
+       },
+       {
+        "name": {
+         "en": "Sales",
+         "hi": "विक्रय"
+        },
+        "amount": 840000
+       },
+       {
+        "name": {
+         "en": "Staff",
+         "hi": "कर्मचारी"
+        },
+        "amount": -144000
+       }
+      ],
+      "latest": {
+       "months": 12,
+       "lines": [
+        {
+         "name": {
+          "en": "Rent",
+          "hi": "किराया"
+         },
+         "amount": -96000
+        },
+        {
+         "name": {
+          "en": "Food items",
+          "hi": "राशन"
+         },
+         "amount": -600000
+        },
+        {
+         "name": {
+          "en": "Sales",
+          "hi": "विक्रय"
+         },
+         "amount": 960000
+        },
+        {
+         "name": {
+          "en": "Party orders",
+          "hi": "पार्टी के ऑर्डर"
+         },
+         "amount": 120000,
+         "proof": false
+        },
+        {
+         "name": {
+          "en": "Staff",
+          "hi": "कर्मचारी"
+         },
+         "amount": -180000
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Kavya’s bar is almost invisible. What is the most likely reason?",
+      "hi": "काव्या की पट्टी लगभग दिखती ही नहीं। सबसे ठीक कारण क्या लगता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Kavya sells almost nothing",
+       "hi": "काव्या लगभग कुछ नहीं बेचती"
+      },
+      {
+       "id": "b",
+       "en": "Kavya’s report covers fewer months",
+       "hi": "काव्या की रिपोर्ट कम महीनों की है"
+      },
+      {
+       "id": "c",
+       "en": "The two reports use different units",
+       "hi": "दोनों रिपोर्ट की इकाई अलग है"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "fix:do:unit",
+     "expect": "fixed:unit",
+     "say": {
+      "en": "The two papers use different units. Tap the red mark \"in ₹ thousand\" and watch the bars.",
+      "hi": "दोनों काग़ज़ों की इकाई अलग है। लाल निशान \"रक़म हज़ार ₹\" पर टैप करो और पट्टियाँ देखो। दोनों रिपोर्ट रुपयों में लिखो और पट्टियाँ देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "fix:do:latest",
+     "expect": "fixed:latest",
+     "say": {
+      "en": "Harpreet’s paper is stamped two years old. Tap the stamp to bring the latest one.",
+      "hi": "हरप्रीत के काग़ज़ पर दो साल पुरानी की मुहर है। सबसे नई रिपोर्ट लाने के लिए मुहर पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "fix:do:proof",
+     "expect": "fixed:proof",
+     "say": {
+      "en": "One income has no bill. Tap that mark to strike it out.",
+      "hi": "एक आय का बिल नहीं है। उस निशान पर टैप करके उसे काट दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now Harpreet is ahead, ₹84,000 to ₹60,000. But look at the months. Who earns more in one month?",
+      "hi": "अब हरप्रीत आगे है, ₹84,000 और ₹60,000। पर महीने देखो। एक महीने में कौन ज़्यादा कमाता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Kavya",
+       "hi": "काव्या"
+      },
+      {
+       "id": "b",
+       "en": "Harpreet",
+       "hi": "हरप्रीत"
+      },
+      {
+       "id": "c",
+       "en": "Both the same",
+       "hi": "दोनों बराबर"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "fix:do:period",
+     "expect": "fixed:period",
+     "say": {
+      "en": "Tap the months on a paper to work out one month for both.",
+      "hi": "काग़ज़ पर लिखे महीनों पर टैप करो और दोनों का एक महीने का नतीजा निकालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "fix:do:layout",
+     "expect": "fixed:layout",
+     "say": {
+      "en": "The lines are still jumbled. Tap that mark to group and total them.",
+      "hi": "लाइनें अब भी मिली-जुली हैं। उस निशान पर टैप करो, लाइनें छँटेंगी और कुल लगेगा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "fix:choose:*",
+     "expect": "chose:right",
+     "say": {
+      "en": "Every repair is done. Choose the service that earns more.",
+      "hi": "सारे सुधार हो गए। जो सर्विस ज़्यादा कमाती है उसे चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Kavya: 60,000 ÷ 6 = ₹10,000 a month. Harpreet: 84,000 ÷ 12 = ₹7,000 a month. Same unit and same period gave comparability, the latest report gave relevance, the bill gave reliability, and the grouping gave understandability.",
+      "hi": "काव्या: 60,000 ÷ 6 = ₹10,000 महीना। हरप्रीत: 84,000 ÷ 12 = ₹7,000 महीना। एक इकाई और एक अवधि से तुलनीयता आई, नई रिपोर्ट से प्रासंगिकता, बिल से विश्वसनीयता, और छाँटने से बोधगम्यता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Harpreet’s ₹1,20,000 of party orders may be real. Why was it still struck out?",
+        "hi": "हो सकता है हरप्रीत के ₹1,20,000 के पार्टी ऑर्डर सच में हुए हों। फिर भी उन्हें क्यों काटा?"
+       },
+       "options": [
+        {
+         "en": "It is too large to compare",
+         "hi": "वह तुलना के लिए बहुत बड़ी है"
+        },
+        {
+         "en": "No one else can verify it",
+         "hi": "कोई और उसकी जाँच नहीं कर सकता"
+        },
+        {
+         "en": "It came too late in the year",
+         "hi": "वह साल में बहुत देर से आई"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Without a bill the figure is not reliable.",
+        "hi": "बिना बिल के रक़म पर भरोसा नहीं किया जा सकता।"
+       },
+       "wrong": [
+        {
+         "en": "Size does not break a quality; missing proof does.",
+         "hi": "रक़म बड़ी होने से गुण नहीं टूटता; सबूत न होने से टूटता है।"
+        },
+        "",
+        {
+         "en": "Nothing says when the orders came.",
+         "hi": "ऑर्डर कब आए, यह कहीं नहीं लिखा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at the two repaired reports. Which bill would you ask to see first, and why?",
+      "hi": "सुधरी हुई दोनों रिपोर्ट देखो। तुम सबसे पहले कौन सा बिल देखना चाहोगे, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-accountancy-keac1-ch01-first-month",
+   "topic": "1.3",
+   "template": "shopbook",
+   "title": {
+    "en": "A month in two pictures",
+    "hi": "एक महीना, दो तस्वीरें"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "place",
+    "statement": "summary",
+    "business": {
+     "en": "Imran Cycle Repairs, first month",
+     "hi": "इमरान साइकिल रिपेयर, पहला महीना"
+    },
+    "opening": 50000,
+    "items": [
+     {
+      "id": "fees",
+      "item": "fees",
+      "amount": 38000,
+      "name": {
+       "en": "Repair charges earned",
+       "hi": "रिपेयर से कमाई"
+      }
+     },
+     {
+      "id": "cash",
+      "item": "cash",
+      "amount": 31500
+     },
+     {
+      "id": "rent",
+      "item": "rent",
+      "amount": 8000
+     },
+     {
+      "id": "tools",
+      "item": "machinery",
+      "amount": 30000,
+      "name": {
+       "en": "Tools and air pump",
+       "hi": "औज़ार और हवा का पंप"
+      }
+     },
+     {
+      "id": "salary",
+      "item": "salary",
+      "amount": 12000,
+      "name": {
+       "en": "Helper’s salary",
+       "hi": "हेल्पर का वेतन"
+      }
+     },
+     {
+      "id": "creditors",
+      "item": "creditors",
+      "amount": 5000,
+      "name": {
+       "en": "Unpaid bill for spare parts",
+       "hi": "पुर्ज़ों का बक़ाया बिल"
+      }
+     },
+     {
+      "id": "light",
+      "item": "light",
+      "amount": 1500
+     },
+     {
+      "id": "stock",
+      "item": "stock",
+      "amount": 12000,
+      "name": {
+       "en": "Spare parts in stock",
+       "hi": "स्टॉक में रखे पुर्ज़े"
+      }
+     },
+     {
+      "id": "commission",
+      "item": "commission",
+      "amount": 2000,
+      "name": {
+       "en": "Commission from a cycle company",
+       "hi": "साइकिल कंपनी से कमीशन"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:item:fees",
+     "expect": "picked:fees",
+     "say": {
+      "en": "Tap the repair charges he earned.",
+      "hi": "रिपेयर से हुई कमाई पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:box:earned",
+     "expect": "placed:fees",
+     "say": {
+      "en": "Now tap the box \"Earned\".",
+      "hi": "अब \"कमाया\" वाले डिब्बे पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "He began with ₹50,000 and has ₹31,500 in cash. What do you expect?",
+      "hi": "उसने ₹50,000 से शुरू किया और नकद ₹31,500 है। तुम्हें क्या लगता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "He may still have a profit",
+       "hi": "फिर भी लाभ हो सकता है"
+      },
+      {
+       "id": "b",
+       "en": "He has surely lost ₹18,500",
+       "hi": "पक्का ₹18,500 की हानि हुई"
+      },
+      {
+       "id": "c",
+       "en": "Nothing can be known",
+       "hi": "कुछ पता नहीं चल सकता"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "place:*",
+     "expect": "placed:all",
+     "say": {
+      "en": "Place all the other figures. Tap a figure, then its box.",
+      "hi": "बाक़ी सब रक़में रखो। रक़म पर टैप करो, फिर उसके डिब्बे पर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:answer:net",
+     "expect": "answered:net",
+     "say": {
+      "en": "First picture, the whole month: earned minus used up. Write the result.",
+      "hi": "पहली तस्वीर, पूरा महीना: जो कमाया उसमें से जो ख़र्च हुआ वह घटाओ। नतीजा लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:answer:claim",
+     "expect": "answered:claim",
+     "say": {
+      "en": "Second picture, the last day: owns minus owes. Write what is left for Imran.",
+      "hi": "दूसरी तस्वीर, आख़िरी दिन: जो पास है उसमें से जो चुकाना है वह घटाओ। इमरान के लिए क्या बचा, लिखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Profit: 40,000 − 21,500 = ₹18,500. Position: 73,500 − 5,000 = ₹68,500. His opening ₹50,000 plus the profit also gives ₹68,500. The cash fell because it turned into tools and spare parts.",
+      "hi": "लाभ: 40,000 − 21,500 = ₹18,500। स्थिति: 73,500 − 5,000 = ₹68,500। शुरू के ₹50,000 में लाभ जोड़ो तो भी ₹68,500 आता है। नकद इसलिए घटा क्योंकि वह औज़ार और पुर्ज़ों में बदल गया।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why are the tools not in the box \"Used up\"?",
+        "hi": "औज़ार \"ख़र्च हो गया\" वाले डिब्बे में क्यों नहीं हैं?"
+       },
+       "options": [
+        {
+         "en": "Because he paid for them in cash",
+         "hi": "क्योंकि उसने नकद पैसे दिए"
+        },
+        {
+         "en": "He still has them and will use them for years",
+         "hi": "वे अब भी उसके पास हैं और सालों काम आएँगे"
+        },
+        {
+         "en": "Because tools do not earn anything",
+         "hi": "क्योंकि औज़ारों से कमाई नहीं होती"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "They are something owned on the last day.",
+        "hi": "वे आख़िरी दिन उसके पास की चीज़ हैं।"
+       },
+       "wrong": [
+        {
+         "en": "The rent was paid in cash too, and it is used up.",
+         "hi": "किराया भी नकद दिया था, और वह ख़र्च हो गया।"
+        },
+        "",
+        {
+         "en": "He earns his repair charges with them.",
+         "hi": "उन्हीं से वह रिपेयर की कमाई करता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at the two bars again. Which one would change tomorrow if Imran only paid the spare parts bill?",
+      "hi": "दोनों पट्टियाँ फिर से देखो। अगर इमरान कल सिर्फ़ पुर्ज़ों का बिल चुका दे, तो कौन सी बदलेगी?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-accountancy-keac1-ch01-bill-desk",
+   "topic": "1.5",
+   "template": "billdesk",
+   "title": {
+    "en": "Make the bill, then get paid",
+    "hi": "बिल बनाओ, फिर पैसा लो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "seller": {
+     "en": "Kaveri Fans, wholesaler",
+     "hi": "कावेरी फ़ैन्स, थोक विक्रेता"
+    },
+    "buyer": {
+     "en": "Asif Electricals",
+     "hi": "आसिफ़ इलेक्ट्रिकल्स"
+    },
+    "lines": [
+     {
+      "name": {
+       "en": "Table fans",
+       "hi": "टेबल फ़ैन"
+      },
+      "qty": 10,
+      "rate": 1200
+     },
+     {
+      "name": {
+       "en": "Wall fans",
+       "hi": "दीवार वाले फ़ैन"
+      },
+      "qty": 5,
+      "rate": 1600
+     }
+    ],
+    "trade": 20,
+    "cash": {
+     "rate": 5,
+     "days": 10
+    },
+    "day": 8
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "bill:write:list",
+     "expect": "filled:list",
+     "say": {
+      "en": "Work out the total at list price: 10 × 1,200 and 5 × 1,600, then add.",
+      "hi": "सूची मूल्य पर कुल निकालो: 10 × 1,200 और 5 × 1,600, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bill:write:trade",
+     "expect": "filled:trade",
+     "say": {
+      "en": "Trade discount is 20% of that total. Write it.",
+      "hi": "व्यापारिक बट्टा उस कुल का 20% है। लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bill:write:price",
+     "expect": "filled:price",
+     "say": {
+      "en": "Write the price after trade discount. This is the amount of the sale.",
+      "hi": "व्यापारिक बट्टे के बाद का मूल्य लिखो। यही बिक्री की रक़म है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The buyer pays on day 8. The 5% cash discount will be taken on which amount?",
+      "hi": "ख़रीदार 8वें दिन पैसा देता है। 5% नकद बट्टा किस रक़म पर लगेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "₹20,000, the list total",
+       "hi": "₹20,000, यानी सूची मूल्य के कुल पर"
+      },
+      {
+       "id": "b",
+       "en": "₹4,000, the trade discount",
+       "hi": "₹4,000, यानी व्यापारिक बट्टे पर"
+      },
+      {
+       "id": "c",
+       "en": "₹16,000, the bill",
+       "hi": "₹16,000, यानी बिल पर"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "bill:write:cash",
+     "expect": "filled:cash",
+     "say": {
+      "en": "Day 8 is in time. Write the cash discount.",
+      "hi": "8वाँ दिन समय पर है। नकद बट्टा लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bill:write:received",
+     "expect": "paid:intime",
+     "say": {
+      "en": "Now write the money received.",
+      "hi": "अब मिला पैसा लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bill:day",
+     "expect": "day:late",
+     "say": {
+      "en": "Now tap a day after the 10th day on the calendar.",
+      "hi": "अब कैलेंडर पर 10वें दिन के बाद का कोई दिन चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bill:write:*",
+     "expect": "paid:late",
+     "say": {
+      "en": "Payment is late. Write the cash discount again, then the money received.",
+      "hi": "भुगतान देर से हुआ। नकद बट्टा फिर से लिखो, फिर मिला पैसा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In time: 16,000 − 800 = ₹15,200. Late: 16,000 − 0 = ₹16,000. The sale was ₹16,000 on both days, because trade discount belongs to the sale and cash discount belongs to the payment.",
+      "hi": "समय पर: 16,000 − 800 = ₹15,200। देर से: 16,000 − 0 = ₹16,000। दोनों हालत में बिक्री ₹16,000 की थी, क्योंकि व्यापारिक बट्टा बिक्री का हिस्सा है और नकद बट्टा भुगतान का।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which discount encourages the buyer to pay quickly?",
+        "hi": "कौन सा बट्टा ख़रीदार को जल्दी पैसा देने के लिए बढ़ावा देता है?"
+       },
+       "options": [
+        {
+         "en": "Cash discount",
+         "hi": "नकद बट्टा"
+        },
+        {
+         "en": "Trade discount",
+         "hi": "व्यापारिक बट्टा"
+        },
+        {
+         "en": "Both equally",
+         "hi": "दोनों बराबर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It is lost if payment is late.",
+        "hi": "देर होने पर यह नहीं मिलता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It is given at the sale whatever the day of payment.",
+         "hi": "यह बिक्री के समय मिलता है, भुगतान का दिन कुछ भी हो।"
+        },
+        {
+         "en": "Only one of them depends on the day.",
+         "hi": "इनमें से सिर्फ़ एक दिन पर टिका है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try day 10 and day 11. What does one day cost the buyer?",
+      "hi": "10वाँ और 11वाँ दिन आज़माओ। एक दिन की देर ख़रीदार को कितने की पड़ती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-accountancy-keac1-ch01-own-owe",
+   "topic": "1.5.3",
+   "template": "shopbook",
+   "title": {
+    "en": "What is really hers?",
+    "hi": "असल में कितना उसका है?"
+   },
+   "minutes": 9,
+   "level": "core",
+   "config": {
+    "mode": "post",
+    "business": {
+     "en": "Meher Boutique, first month",
+     "hi": "मेहर बुटीक, पहला महीना"
+    },
+    "items": [
+     "cash",
+     "stock",
+     "debtors",
+     "furniture",
+     "machinery",
+     "creditors",
+     "longloan",
+     "capital",
+     "drawings"
+    ],
+    "events": [
+     {
+      "id": "start",
+      "text": {
+       "en": "Meher puts ₹3,00,000 cash into the shop",
+       "hi": "मेहर दुकान में ₹3,00,000 नकद लगाती है"
+      },
+      "lines": [
+       {
+        "item": "cash",
+        "by": 300000
+       },
+       {
+        "item": "capital",
+        "by": 300000
+       }
+      ]
+     },
+     {
+      "id": "furniture",
+      "text": {
+       "en": "Buys furniture for ₹60,000, cash",
+       "hi": "₹60,000 का फ़र्नीचर नकद ख़रीदती है"
+      },
+      "lines": [
+       {
+        "item": "furniture",
+        "by": 60000
+       },
+       {
+        "item": "cash",
+        "by": -60000
+       }
+      ]
+     },
+     {
+      "id": "cloth",
+      "text": {
+       "en": "Buys cloth worth ₹80,000 on credit, to sell",
+       "hi": "बेचने के लिए ₹80,000 का कपड़ा उधार ख़रीदती है"
+      },
+      "lines": [
+       {
+        "item": "stock",
+        "by": 80000
+       },
+       {
+        "item": "creditors",
+        "by": 80000
+       }
+      ]
+     },
+     {
+      "id": "loan",
+      "text": {
+       "en": "Takes a five-year bank loan of ₹1,50,000 in cash",
+       "hi": "बैंक से पाँच साल के लिए ₹1,50,000 का क़र्ज़ नकद लेती है"
+      },
+      "lines": [
+       {
+        "item": "cash",
+        "by": 150000
+       },
+       {
+        "item": "longloan",
+        "by": 150000
+       }
+      ]
+     },
+     {
+      "id": "machine",
+      "text": {
+       "en": "Buys sewing machines for ₹1,20,000, cash",
+       "hi": "₹1,20,000 की सिलाई मशीनें नकद ख़रीदती है"
+      },
+      "lines": [
+       {
+        "item": "machinery",
+        "by": 120000
+       },
+       {
+        "item": "cash",
+        "by": -120000
+       }
+      ]
+     },
+     {
+      "id": "pay",
+      "text": {
+       "en": "Pays ₹30,000 to the cloth supplier",
+       "hi": "कपड़े वाले को ₹30,000 देती है"
+      },
+      "lines": [
+       {
+        "item": "creditors",
+        "by": -30000
+       },
+       {
+        "item": "cash",
+        "by": -30000
+       }
+      ]
+     },
+     {
+      "id": "home",
+      "text": {
+       "en": "Takes ₹10,000 cash home for her family",
+       "hi": "परिवार के लिए ₹10,000 नकद घर ले जाती है"
+      },
+      "lines": [
+       {
+        "item": "drawings",
+        "by": 10000
+       },
+       {
+        "item": "cash",
+        "by": -10000
+       }
+      ]
+     },
+     {
+      "id": "atcost",
+      "text": {
+       "en": "Sells cloth costing ₹20,000 to Tenzin for ₹20,000 on credit",
+       "hi": "₹20,000 का कपड़ा तेनज़िन को ₹20,000 में ही उधार बेचती है"
+      },
+      "lines": [
+       {
+        "item": "debtors",
+        "by": 20000
+       },
+       {
+        "item": "stock",
+        "by": -20000
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "post:up:cash",
+     "expect": "line:up:cash",
+     "say": {
+      "en": "Cash comes into the shop. Tap the cash in the picture, then \"goes up\".",
+      "hi": "दुकान में नकद आया। तस्वीर में नकद पर टैप करो, फिर \"बढ़ा\" पर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "post:amount",
+     "expect": "line:written",
+     "say": {
+      "en": "Write 300000 and tap Write it.",
+      "hi": "300000 लिखो और लिखने वाला बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "post:*",
+     "expect": "posted:start",
+     "say": {
+      "en": "The same amount is now Meher’s claim. Tap Capital in the picture, raise it by ₹3,00,000 and post the entry.",
+      "hi": "उतनी ही रक़म अब मेहर का दावा है। तस्वीर में पूँजी पर टैप करो, उसे ₹3,00,000 बढ़ाओ और प्रविष्टि दर्ज करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Next she buys furniture for ₹60,000 in cash. What will happen to her claim?",
+      "hi": "अब वह ₹60,000 का फ़र्नीचर नकद ख़रीदेगी। उसके दावे का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It will fall to ₹2,40,000",
+       "hi": "घटकर ₹2,40,000 रह जाएगा"
+      },
+      {
+       "id": "b",
+       "en": "It will stay at ₹3,00,000",
+       "hi": "₹3,00,000 ही रहेगा"
+      },
+      {
+       "id": "c",
+       "en": "It will rise to ₹3,60,000",
+       "hi": "बढ़कर ₹3,60,000 हो जाएगा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "post:*",
+     "expect": "posted:all",
+     "say": {
+      "en": "Post the other seven events. Each time ask: what came, and what went or is now owed?",
+      "hi": "बाक़ी सात घटनाएँ दर्ज करो। हर बार पूछो: क्या आया, और क्या गया या अब चुकाना है?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The shop now has assets of ₹4,90,000. The bank must get ₹1,50,000 and the supplier ₹50,000. That leaves ₹2,90,000, which is her ₹3,00,000 less the ₹10,000 she took home.",
+      "hi": "दुकान में अब ₹4,90,000 की परिसंपत्ति है। बैंक को ₹1,50,000 और कपड़े वाले को ₹50,000 देने हैं। बचे ₹2,90,000, यानी उसके ₹3,00,000 में से घर ले गए ₹10,000 घटाकर।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Paying the supplier ₹30,000 did not change Meher’s claim. Why?",
+        "hi": "कपड़े वाले को ₹30,000 देने से मेहर का दावा नहीं बदला। क्यों?"
+       },
+       "options": [
+        {
+         "en": "Cash is not counted in her claim",
+         "hi": "नकद उसके दावे में नहीं गिना जाता"
+        },
+        {
+         "en": "The cloth had already been sold",
+         "hi": "कपड़ा पहले ही बिक चुका था"
+        },
+        {
+         "en": "Cash and the debt fell together",
+         "hi": "नकद और उधार साथ-साथ घटे"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Assets and liabilities both fell by 30,000.",
+        "hi": "परिसंपत्ति और देयता दोनों 30,000 घटीं।"
+       },
+       "wrong": [
+        {
+         "en": "Cash is an asset, so it is counted.",
+         "hi": "नकद परिसंपत्ति है, इसलिए गिना जाता है।"
+        },
+        {
+         "en": "Most of it was still in stock.",
+         "hi": "ज़्यादातर कपड़ा अब भी स्टॉक में था।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Tenzin is now the shop’s",
+        "hi": "तेनज़िन अब दुकान का है"
        },
        "options": [
         {
@@ -421,60 +1729,24 @@
          "hi": "लेनदार"
         },
         {
-         "en": "owner",
-         "hi": "स्वामी"
+         "en": "investor",
+         "hi": "निवेशक"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "A creditor is a person the business owes money to, usually for goods or services bought on credit.",
-        "hi": "लेनदार वह है जिसका व्यापार को पैसा देना है, प्रायः उधार ख़रीदे माल या सेवा के लिए।"
+        "en": "He will pay the shop ₹20,000.",
+        "hi": "वह दुकान को ₹20,000 देगा।"
        },
        "wrong": [
-        {
-         "en": "A debtor owes money to the business. Here it is the other way round: the business owes Mehta Traders.",
-         "hi": "देनदार वह है जिस पर व्यापार का पैसा बाक़ी है। यहाँ उल्टा है: व्यापार को मेहता ट्रेडर्स का पैसा देना है।"
-        },
         "",
         {
-         "en": "The owner is Riya, who brought in the capital. Mehta Traders is an outsider who supplied goods.",
-         "hi": "स्वामी रिया है, जिसने पूँजी लगाई। मेहता ट्रेडर्स बाहर का व्यक्ति है जिसने माल दिया।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Riya buys a steel almirah for ₹8,000 cash. What happens to her total assets?",
-        "hi": "रिया ₹8,000 नकद देकर स्टील की अलमारी ख़रीदती है। उसकी कुल परिसंपत्तियों का क्या होगा?"
-       },
-       "options": [
-        {
-         "en": "They go up by ₹8,000",
-         "hi": "वे ₹8,000 बढ़ेंगी"
+         "en": "A creditor is paid by the shop.",
+         "hi": "लेनदार को दुकान पैसा देती है।"
         },
         {
-         "en": "They stay the same",
-         "hi": "वे उतनी ही रहेंगी"
-        },
-        {
-         "en": "They go down by ₹8,000",
-         "hi": "वे ₹8,000 घटेंगी"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "One asset (furniture) comes in and another (cash) goes out by the same amount, so the total does not change.",
-        "hi": "एक परिसंपत्ति (फ़र्नीचर) आती है और दूसरी (नकद) उतनी ही जाती है, इसलिए कुल नहीं बदलता।"
-       },
-       "wrong": [
-        {
-         "en": "The almirah comes in, but ₹8,000 of cash goes out, so the total cannot grow.",
-         "hi": "अलमारी आती है, पर ₹8,000 नकद भी जाता है, इसलिए कुल नहीं बढ़ सकता।"
-        },
-        "",
-        {
-         "en": "Cash falls, but furniture worth the same comes in; nothing has left the business.",
-         "hi": "नकद घटता है, पर उतने ही मूल्य का फ़र्नीचर आता है; व्यापार से कुछ बाहर नहीं गया।"
+         "en": "He bought cloth; he put in no capital.",
+         "hi": "उसने कपड़ा ख़रीदा; पूँजी नहीं लगाई।"
         }
        ]
       }
@@ -483,151 +1755,250 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Post the almirah and the bank loan yourself. For each one, say which pan of the scale moves, and why the scale stays level.",
-      "hi": "अलमारी और बैंक ऋण ख़ुद दर्ज करो। हर एक के लिए बताओ कि तराज़ू का कौन-सा पलड़ा हिलता है, और तराज़ू बराबर क्यों रहता है।"
+      "en": "Look at the bars. Which items would become cash within a year, and which would not?",
+      "hi": "पट्टियाँ देखो। कौन सी चीज़ें साल भर में नकद बनेंगी और कौन सी नहीं?"
      }
     }
    ]
   },
   {
-   "id": "c11-accountancy-keac1-ch01-drawings",
-   "topic": "1.5",
-   "template": "ledger",
+   "id": "c11-accountancy-keac1-ch01-april-result",
+   "topic": "1.5.7",
+   "template": "shopbook",
    "title": {
-    "en": "Drawings, expenses and income",
-    "hi": "आहरण, व्यय और आय"
+    "en": "Did Asha lose ₹78,000?",
+    "hi": "क्या आशा ने ₹78,000 गँवाए?"
    },
-   "minutes": 5,
+   "minutes": 9,
    "level": "core",
    "config": {
-    "mode": "equation",
+    "mode": "post",
     "business": {
-     "en": "Sahil Mobile Repairs",
-     "hi": "साहिल मोबाइल रिपेयर्स"
+     "en": "Asha Book Shop, rest of April",
+     "hi": "आशा बुक शॉप, बाक़ी अप्रैल"
     },
-    "transactions": [
+    "items": [
+     "cash",
+     "stock",
+     "debtors",
+     "furniture",
+     "creditors",
+     "capital",
+     "drawings",
+     "sales",
+     "goodssold",
+     "rent",
+     "salary",
+     "theft"
+    ],
+    "start": {
+     "cash": 15000,
+     "stock": 60000,
+     "furniture": 40000,
+     "creditors": 15000,
+     "capital": 100000
+    },
+    "events": [
      {
-      "id": "t1",
-      "date": "2024-04-01",
+      "id": "sale",
       "text": {
-       "en": "Sahil starts the business with cash",
-       "hi": "साहिल नकद लगाकर व्यापार शुरू करता है"
+       "en": "Sells 240 books at ₹200 each: ₹20,000 in cash, ₹28,000 on credit",
+       "hi": "₹200 वाली 240 किताबें बेचती है: ₹20,000 नकद, ₹28,000 उधार"
       },
-      "amount": 30000,
-      "debit": "cash",
-      "credit": "capital"
+      "lines": [
+       {
+        "item": "cash",
+        "by": 20000
+       },
+       {
+        "item": "debtors",
+        "by": 28000
+       },
+       {
+        "item": "sales",
+        "by": 48000
+       }
+      ]
      },
      {
-      "id": "t2",
-      "date": "2024-04-12",
+      "id": "cost",
       "text": {
-       "en": "Sahil takes cash home for his family’s use",
-       "hi": "साहिल परिवार के ख़र्च के लिए नकद घर ले जाता है"
+       "en": "Those 240 books had cost ₹150 each. They have left the stock",
+       "hi": "वे 240 किताबें ₹150 की पड़ी थीं। अब वे स्टॉक से निकल गईं"
       },
-      "amount": 2000,
-      "debit": "drawings",
-      "credit": "cash"
+      "lines": [
+       {
+        "item": "goodssold",
+        "by": 36000
+       },
+       {
+        "item": "stock",
+        "by": -36000
+       }
+      ]
      },
      {
-      "id": "t3",
-      "date": "2024-04-20",
+      "id": "rent",
       "text": {
-       "en": "Pays the rent of the shop",
-       "hi": "दुकान का किराया देता है"
+       "en": "Pays rent of ₹6,000, cash",
+       "hi": "₹6,000 किराया नकद देती है"
       },
-      "amount": 1500,
-      "debit": "rent",
-      "credit": "cash"
+      "lines": [
+       {
+        "item": "rent",
+        "by": 6000
+       },
+       {
+        "item": "cash",
+        "by": -6000
+       }
+      ]
      },
      {
-      "id": "t4",
-      "date": "2024-04-28",
+      "id": "salary",
       "text": {
-       "en": "Receives commission in cash",
-       "hi": "नकद कमीशन मिलता है"
+       "en": "Pays Rafiq’s salary of ₹4,000, cash",
+       "hi": "रफ़ीक़ का ₹4,000 वेतन नकद देती है"
       },
-      "amount": 3000,
-      "debit": "cash",
-      "credit": "commission"
+      "lines": [
+       {
+        "item": "salary",
+        "by": 4000
+       },
+       {
+        "item": "cash",
+        "by": -4000
+       }
+      ]
+     },
+     {
+      "id": "home",
+      "text": {
+       "en": "Takes ₹3,000 cash for her home",
+       "hi": "घर के लिए ₹3,000 नकद लेती है"
+      },
+      "lines": [
+       {
+        "item": "drawings",
+        "by": 3000
+       },
+       {
+        "item": "cash",
+        "by": -3000
+       }
+      ]
+     },
+     {
+      "id": "theft",
+      "text": {
+       "en": "Finds that 6 books costing ₹150 each have been stolen",
+       "hi": "पता चलता है कि ₹150 की लागत वाली 6 किताबें चोरी हो गईं"
+      },
+      "lines": [
+       {
+        "item": "theft",
+        "by": 900
+       },
+       {
+        "item": "stock",
+        "by": -900
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "post",
-     "expect": "posted:t1",
+     "kind": "predict",
      "say": {
-      "en": "Tap “Post to the equation” to start Sahil’s business.",
-      "hi": "साहिल का व्यापार शुरू करने के लिए “समीकरण में दर्ज करो” दबाओ।"
+      "en": "At the end of April the cash is ₹22,000. She began with ₹1,00,000. What do you expect?",
+      "hi": "अप्रैल के आख़िर में नकद ₹22,000 है। उसने ₹1,00,000 से शुरू किया था। तुम्हें क्या लगता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Her claim has fallen to ₹22,000",
+       "hi": "उसका दावा घटकर ₹22,000 रह गया है"
+      },
+      {
+       "id": "b",
+       "en": "Her claim is still close to ₹1,00,000",
+       "hi": "उसका दावा अब भी ₹1,00,000 के आसपास है"
+      },
+      {
+       "id": "c",
+       "en": "She has made a loss of ₹78,000",
+       "hi": "उसे ₹78,000 की हानि हुई है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "post:*",
+     "expect": "posted:sale",
+     "say": {
+      "en": "Post the sale. Three figures change: cash, debtors and sales. For sales multiply 240 by 200.",
+      "hi": "विक्रय दर्ज करो। तीन रक़में बदलेंगी: नकद, देनदार और विक्रय। विक्रय के लिए 240 को 200 से गुणा करो।"
      }
     },
     {
      "kind": "do",
-     "target": "txn:t2",
-     "expect": "selected:t2",
+     "target": "post:*",
+     "expect": "posted:cost",
      "say": {
-      "en": "Tap the transaction “Sahil takes cash home for his family’s use”.",
-      "hi": "लेन-देन “साहिल परिवार के ख़र्च के लिए नकद घर ले जाता है” पर टैप करो।"
+      "en": "The profit so far looks like ₹48,000. Now post the cost of those books: 240 × 150.",
+      "hi": "अभी लाभ ₹48,000 दिख रहा है। अब उन किताबों की लागत दर्ज करो: 240 × 150।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "post:*",
+     "expect": "posted:salary",
+     "say": {
+      "en": "Post the rent and the salary. Watch the profit fall.",
+      "hi": "किराया और वेतन दर्ज करो। लाभ घटते देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Sahil takes ₹2,000 of the business cash home. What happens to his capital?",
-      "hi": "साहिल व्यापार का ₹2,000 नकद घर ले जाता है। उसकी पूँजी का क्या होगा?"
+      "en": "Next, Asha takes ₹3,000 for her home. What will change?",
+      "hi": "अब आशा घर के लिए ₹3,000 लेगी। क्या बदलेगा?"
      },
      "options": [
       {
-       "id": "down",
-       "en": "It falls by ₹2,000",
-       "hi": "यह ₹2,000 घटेगी"
+       "id": "a",
+       "en": "The profit, but not her claim",
+       "hi": "लाभ, पर उसका दावा नहीं"
       },
       {
-       "id": "up",
-       "en": "It rises by ₹2,000",
-       "hi": "यह ₹2,000 बढ़ेगी"
+       "id": "b",
+       "en": "Both the profit and her claim",
+       "hi": "लाभ और दावा दोनों"
       },
       {
-       "id": "same",
-       "en": "It stays the same, because it is his own money",
-       "hi": "यह वही रहेगी, क्योंकि पैसा उसी का है"
+       "id": "c",
+       "en": "Her claim, but not the profit",
+       "hi": "उसका दावा, पर लाभ नहीं"
       }
      ],
-     "answer": "down"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "post",
-     "expect": "posted:t2",
+     "target": "post:*",
+     "expect": "posted:all",
      "say": {
-      "en": "Tap “Post to the equation”.",
-      "hi": "“समीकरण में दर्ज करो” दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "post",
-     "expect": "posted:t3",
-     "say": {
-      "en": "Tap “Post to the equation” again to record the rent.",
-      "hi": "किराया दर्ज करने के लिए फिर से “समीकरण में दर्ज करो” दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "What is the capital now? Answer below the scale.",
-      "hi": "अब पूँजी कितनी है? तराज़ू के नीचे उत्तर दो।"
+      "en": "Post the drawings, then the stolen books: 6 × 150.",
+      "hi": "आहरण दर्ज करो, फिर चोरी हुई किताबें: 6 × 150।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Money or goods the owner takes for personal use are drawings. Drawings lower cash and lower capital. Rent is an expense: it is used up in running the shop, so it also lowers capital. Capital is now ₹30,000 − ₹2,000 − ₹1,500 = ₹26,500.",
-      "hi": "स्वामी जो पैसा या माल निजी उपयोग के लिए लेता है, उसे आहरण कहते हैं। आहरण से नकद और पूँजी दोनों घटते हैं। किराया एक व्यय है: यह दुकान चलाने में ख़र्च होता है, इसलिए यह भी पूँजी घटाता है। अब पूँजी ₹30,000 − ₹2,000 − ₹1,500 = ₹26,500 है।"
+      "en": "Profit: 48,000 − 36,000 − 6,000 − 4,000 − 900 = ₹1,100. Her claim: 1,00,000 + 1,100 − 3,000 = ₹98,100. Of the missing cash, most sits in shelves, books and debtors.",
+      "hi": "लाभ: 48,000 − 36,000 − 6,000 − 4,000 − 900 = ₹1,100। उसका दावा: 1,00,000 + 1,100 − 3,000 = ₹98,100। जो नकद नहीं दिखता, उसका बड़ा हिस्सा शेल्फ़, किताबों और देनदारों में है।"
      }
     },
     {
@@ -635,73 +2006,37 @@
      "items": [
       {
        "q": {
-        "en": "Which of these is an expense of the business, not drawings?",
-        "hi": "इनमें से कौन व्यापार का व्यय है, आहरण नहीं?"
+        "en": "Why are the stolen books not part of \"cost of goods sold\"?",
+        "hi": "चोरी हुई किताबें \"बिके माल की लागत\" में क्यों नहीं आतीं?"
        },
        "options": [
         {
-         "en": "The shop’s electricity bill",
-         "hi": "दुकान का बिजली बिल"
+         "en": "They brought no revenue in return",
+         "hi": "उनके बदले कोई आगम नहीं मिला"
         },
         {
-         "en": "Sahil pays his son’s tuition fee from shop cash",
-         "hi": "साहिल दुकान के नकद से बेटे की ट्यूशन फ़ीस भरता है"
+         "en": "Their amount is too small",
+         "hi": "उनकी रक़म बहुत छोटी है"
         },
         {
-         "en": "Sahil takes a new phone cover from the shop for himself",
-         "hi": "साहिल दुकान से अपने लिए नया फ़ोन कवर ले लेता है"
+         "en": "They were bought on credit",
+         "hi": "वे उधार ख़रीदी गई थीं"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The shop uses electricity to do its work, so the bill is a business expense.",
-        "hi": "दुकान अपना काम करने के लिए बिजली लेती है, इसलिए बिल व्यापार का व्यय है।"
+        "en": "Value lost with nothing in return is a loss.",
+        "hi": "बदले में कुछ मिले बिना गई क़ीमत हानि है।"
        },
        "wrong": [
         "",
         {
-         "en": "The tuition fee is a personal cost of Sahil’s family. Paid from shop cash, it is drawings.",
-         "hi": "ट्यूशन फ़ीस साहिल के परिवार का निजी ख़र्च है। दुकान के नकद से दी गई तो यह आहरण है।"
+         "en": "Small amounts are recorded too.",
+         "hi": "छोटी रक़में भी दर्ज होती हैं।"
         },
         {
-         "en": "Goods taken for the owner’s own use are drawings of goods, not a cost of running the shop.",
-         "hi": "स्वामी द्वारा अपने उपयोग के लिए लिया गया माल आहरण है, दुकान चलाने का ख़र्च नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Sahil receives ₹3,000 commission in cash. What happens to his capital?",
-        "hi": "साहिल को ₹3,000 कमीशन नकद मिलता है। उसकी पूँजी का क्या होगा?"
-       },
-       "options": [
-        {
-         "en": "It rises by ₹3,000",
-         "hi": "यह ₹3,000 बढ़ेगी"
-        },
-        {
-         "en": "It falls by ₹3,000",
-         "hi": "यह ₹3,000 घटेगी"
-        },
-        {
-         "en": "It does not change",
-         "hi": "यह नहीं बदलेगी"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Cash goes up and nothing is owed to anyone, so the owner’s claim, capital, goes up.",
-        "hi": "नकद बढ़ता है और किसी का कुछ देना नहीं है, इसलिए स्वामी का दावा, पूँजी, बढ़ती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "An income adds to what belongs to the owner; it never lowers capital.",
-         "hi": "आय स्वामी के हिस्से में जुड़ती है; यह पूँजी कभी नहीं घटाती।"
-        },
-        {
-         "en": "Cash, an asset, rises with no new liability, so capital must rise to keep the two sides equal.",
-         "hi": "नकद, एक परिसंपत्ति, बढ़ता है और कोई नई देयता नहीं, इसलिए दोनों पक्ष बराबर रखने के लिए पूँजी बढ़नी चाहिए।"
+         "en": "How they were bought does not matter here.",
+         "hi": "कैसे ख़रीदी थीं, इससे यहाँ फ़र्क़ नहीं पड़ता।"
         }
        ]
       }
@@ -710,8 +2045,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Post the commission yourself. Does the scale still balance? Try to say, for each transaction, whether it was income, expense or drawings.",
-      "hi": "कमीशन ख़ुद दर्ज करो। क्या तराज़ू अब भी बराबर है? हर लेन-देन के लिए बताओ कि वह आय था, व्यय था या आहरण।"
+      "en": "Look at the profit line and the cash figure once more. Tell a friend in two sentences why they are different.",
+      "hi": "लाभ वाली लाइन और नकद की रक़म फिर देखो। दोस्त को दो वाक्यों में बताओ कि दोनों अलग क्यों हैं।"
      }
     }
    ]

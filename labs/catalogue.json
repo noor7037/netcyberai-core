@@ -2560,6 +2560,39 @@
       "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
       "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
       "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
-      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." },
+    { "id": "billdesk", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "Bill desk", "hi": "बिल डेस्क" }, "about": { "en": "Make a bill: list price, trade discount, GST, then the cash discount that depends on the day of payment.", "hi": "बिल बनाओ: सूची मूल्य, व्यापारिक बट्टा, GST, फिर नकद बट्टा जो पैसा मिलने के दिन पर टिका है।" },
+      "subjects": "accountancy 11, business studies 11, mathematics 7–8 (discount and tax)",
+      "config": "{ seller: {en,hi}, buyer: {en,hi}, lines: [{ name, qty, rate } ×1–4], trade: percent, cash?: { rate, days }, gst?: { rate: 5|12|18|28|40, place: 'same'|'other' }, day?: starting day of payment }",
+      "targets": ["bill:*", "bill:write:<field>", "bill:day", "bill:day:less", "bill:day:more"], "events": ["filled:<field>", "figure:wrong", "bill:done", "day:intime", "day:late", "paid:intime", "paid:late"],
+      "notes": "Fields in order: list, trade, price, cgst + sgst or igst, total, cash, received (only those the config uses). The child types every figure. bill:* opens the whole desk in a guided step. Moving the day after payment asks for the cash discount again." },
+
+    { "id": "reportfix", "colour": "#0369A1", "tier": "medium",
+      "name": { "en": "Report repair", "hi": "रिपोर्ट सुधारो" }, "about": { "en": "Repair two reports fault by fault and see the comparison change until a fair decision is possible.", "hi": "दो रिपोर्टों की गड़बड़ी एक-एक करके सुधारो और देखो तुलना कैसे बदलती है, जब तक सही फ़ैसला न हो सके।" },
+      "subjects": "accountancy 11 (qualities of information), business studies, economics and statistics 11 (comparing data)",
+      "config": "{ question: {en,hi}, repairs: ['unit'|'latest'|'proof'|'period'|'layout' ×2–5], reports: [{ id, name, months, unit: 1|1000|100000, lines: [{ name, amount, proof?: false } ×2–6], latest?: { months, lines } } ×2] }",
+      "targets": ["fix:*", "fix:do:<repair>", "fix:do:*", "fix:choose:<report>", "fix:choose:*"], "events": ["fixed:<repair>", "fixed:all", "chose:right", "chose:wrong", "chose:early"],
+      "notes": "Income is positive and expenses negative, in the unit of the report. Only income may lack proof. validate refuses reports whose faults have no repair button." },
+
+    { "id": "shopbook", "colour": "#C2410C", "tier": "medium",
+      "name": { "en": "Shop book", "hi": "दुकान की बही" }, "about": { "en": "Decide which events a business records, write their amounts in the book, and place figures to find the profit and the owner’s claim.", "hi": "तय करो कि कौन सी घटना बही में आएगी, उसकी रक़म लिखो, और रक़में सही जगह रखकर लाभ और मालिक का दावा निकालो।" },
+      "subjects": "accountancy 11 (before debit and credit), business studies 11, economics, financial literacy 6–10",
+      "config": "{ mode: 'record', business: {en,hi}, events: [{ id, date: 'YYYY-MM-DD', kind, text: {en,hi}, amount | qty + rate, credit? } ×2–10] } | { mode: 'place', statement: 'position'|'result'|'summary', business, opening? (summary), items: [{ id, item, amount, name? } ×3–14] } | { mode: 'post', business, items: [item ids ×3–12], start?: { item: rupees }, events: [{ id, text, lines: [{ item, by: ±rupees } ×2–4] } ×1–8] }. Kinds: invest, loan, sell, receive, buy, pay, withdraw, transfer, appoint, policy, talk, personal. Items: cash, bank, stock, debtors, billsreceivable, prepaid, furniture, machinery, land, vehicle, computer, ac, software, goodwill, patents, longloan, debentures, creditors, billspayable, overdraft, salarydue, sales, commission, interestearned, fees, goodssold, rent, salary, light, phone, depreciation, interestpaid, gainasset, courtcase, fire, theft, lossasset, drawings, capital",
+      "targets": ["book:*", "book:event:<id>", "book:record", "book:leave", "book:amount", "place:*", "place:item:<id>", "place:box:<box>", "place:answer:net", "place:answer:claim", "post:*", "post:up:<item>", "post:down:<item>", "post:amount", "post:enter", "post:clear"], "events": ["line:up:<item>", "line:down:<item>", "line:written", "posted:<id>", "posted:all", "post:wrong", "picked:<id>", "decided:right", "decided:wrong", "written:<id>", "left:<id>", "amount:wrong", "done:all", "placed:<id>", "misplaced", "placed:all", "answered:net", "answered:claim", "answer:wrong"],
+      "notes": "The library decides what is recorded and where an item belongs. Boxes: position nca, ca, ncl, cl; result revenue, expense, gain, loss, none; summary earned, used, owns, owes. post mode is double entry before debit and credit: nothing is posted until assets − liabilities equal the owner’s claim. book:*, place:* and post:* open the whole bench in a guided step." },
+
+    { "id": "unitcost", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Unit cost desk", "hi": "यूनिट लागत डेस्क" }, "about": { "en": "Find last month’s profit, see how the cost of one unit changes with the number made, and choose a plan by its forecast.", "hi": "पिछले महीने का लाभ निकालो, देखो कि गिनती बदलने से एक यूनिट की लागत कैसे बदलती है, और अनुमान से योजना चुनो।" },
+      "subjects": "accountancy 11 (branches of accounting), business studies 11–12, economics 11 (average cost)",
+      "config": "{ product, one, period: {en,hi}, fixed: [{ name, amount } ×1–4], each: [{ name, amount } ×1–4], last: { units, price }, range: { min, max, step }, plans: [{ id, name, units, price, extra } ×2–3] }",
+      "targets": ["desk:*", "desk:open:<result|cost|plan>", "desk:write:profit", "desk:write:one", "desk:units", "desk:plan:<id>", "desk:plan:*"], "events": ["opened:<desk>", "found:profit", "found:one", "figure:wrong", "units:more", "units:less", "units:most", "chose:best", "chose:other"],
+      "notes": "Profit = units × price − fixed − running cost × units. The + and − for units appear after the child has found the cost of one." },
+    { "id": "whoreads", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Who reads the report?", "hi": "रिपोर्ट कौन पढ़ता है?" }, "about": { "en": "Change the profit and the cash of a report and see which readers say yes, each by a stated rule.", "hi": "रिपोर्ट का लाभ और नकद बदलो और देखो कौन हाँ कहता है। हर एक का अपना नियम है।" },
+      "subjects": "accountancy 11 (users, solvency, liquidity), accountancy 12 (ratios), business studies 11–12",
+      "config": "{ business: {en,hi}, readers: ['supplier'|'bank'|'investor'|'union' ×2–4], profit: { start, max }, cash: { start, max }, step, due, interest, capital, want: percent, last }",
+      "targets": ["read:*", "read:who:<reader>", "read:who:*", "read:set:profit", "read:set:cash", "read:set:*"], "events": ["met:<reader>", "met:all", "yes:<reader>", "no:<reader>", "says:<those who say yes, joined by +, or none>"],
+      "notes": "yes, no and says fire only when an answer changes. The rules are simple teaching rules, not real lending rules." }
   ]
 }
