@@ -4,15 +4,19 @@ import { Button } from '@/components/ui/Button';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { SourceLink } from '@/components/content/SourceLink';
 import { productName, contactEmail, whatsappLink } from '@/lib/site-config';
+import { DATASETS } from '@/lib/export/datasets';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.dataOwnership);
+
+// Counted from the download screen's own list, so this page cannot say more than the product does.
+const datasetCount = DATASETS.length;
 
 const faqs = [
   {
     question: 'Can a school export all of its own data?',
     answer:
-      'This is planned, not live today. It is intended to be exportable in standard formats — CSV or SQL — rather than a proprietary format, so a school is never locked into the platform.',
+      `The main records, yes. The principal and the school admin can download ${datasetCount} kinds of records as CSV files, for any dates: students, guardians, staff, classes, attendance, homework, marks, fees, payments, admissions and more. This is on the Growth and Compass plans and in every free first month. One file holding everything, uploaded documents and message history included, is planned and not live yet.`,
   },
   {
     question: 'Where is school data stored?',
@@ -27,7 +31,7 @@ const faqs = [
   {
     question: 'What happens to our data if we leave?',
     answer:
-      'This is planned, not live today: on offboarding, a school is intended to receive a full export of its data before deletion, with a specific retention and deletion timeline published once that operational process actually exists and has been tested.',
+      'On Growth and Compass you can download the main records as CSV files yourself before you go. The rest is planned, not live today: on offboarding, a school is intended to receive a full export of its data before deletion, with a specific retention and deletion timeline published once that operational process actually exists and has been tested.',
   },
   {
     question: 'Does SchoolingRoot use third-party analytics?',
@@ -45,9 +49,9 @@ export default function DataOwnershipPage() {
         </h1>
         <p className="text-lg text-slate">
           {productName} keeps each school&rsquo;s data isolated from every other school, and that
-          isolation is enforced today by row-level security in the database itself. Letting a school
-          export a full copy of its own records, so it is never locked in, is a locked design
-          commitment that is planned but not live yet. This page separates the two plainly.
+          isolation is enforced today by row-level security in the database itself. A school on
+          Growth or Compass can download its main records as CSV files today. One full copy of everything, uploaded
+          documents included, is planned but not live yet. This page separates the two plainly.
         </p>
       </div>
 
@@ -126,10 +130,12 @@ export default function DataOwnershipPage() {
       <div className="flex flex-col gap-3">
         <h2 className="text-xl font-bold text-slate">Exporting your data</h2>
         <p className="text-base leading-relaxed text-slate">
-          <strong>Planned, not live yet:</strong> a school will be able to take a full export of
-          its own records in standard formats (CSV / SQL), not a proprietary format that locks you
-          into the platform. The database exists, but the export itself has not been built, so we
-          are not claiming an export button exists today.
+          <strong>Live today:</strong> the principal and the school admin open Reports, then Download
+          data, and take any of {datasetCount} kinds of records as a CSV file for the dates they choose.
+          The files open in Excel, and each download is kept in the audit log.
+          Reports is part of the Growth and Compass plans and of every free first month.{' '}
+          <strong>Planned, not live yet:</strong> one full copy of everything, uploaded documents and
+          message history included.
         </p>
       </div>
 

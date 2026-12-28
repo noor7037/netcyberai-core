@@ -7853,6 +7853,8 @@ const SCREENS = [
   ['principal', 'app-reports-accountant', '/app/reports', reportsAsAccountant, reportsAsAccountantDone],
   ['principal', 'app-reports-hindi', '/app/reports?report=absentees&range=30d', reportsHindi, reportsHindiDone],
   ['principal', 'app-data-download', '/app/reports/download', dataDownloadScreen, dataDownloadDone],
+  // Growth so far (C664): the first 30 days beside the latest 30, or the day the comparison opens.
+  ['principal', 'app-growth', '/app/reports/growth'],
   // p5-8h end
   // p5-8i begin
   ['principal', 'app-school-auditor-first', '/app/school-auditor', auditorFirst],
