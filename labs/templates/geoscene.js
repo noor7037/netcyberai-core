@@ -9,6 +9,7 @@
 //   'drift'    continents as plain shapes, not real outlines, from one land mass to today (3 or 4 stages).
 //   'india'    India as a marker moving north from the southern hemisphere to Asia (3 or 4 stages).
 //   'fit'      two facing coasts closing: matching rock belts line up (3 stages).
+//   'spread'   new sea floor forms at a mid-ocean ridge and pushes older rock out on both sides, 2.5 cm a year each side (4 stages).
 //   'probe'    a slice of the earth drawn to scale: how far down rock, mine, deepest drill and the centre are (4 stages).
 //   'crack'    water freezing in a rock crack, night after night (model: the rock splits on the 8th night).
 //   'slope'    loose material on a slope (model: it holds up to 35 degrees; water takes 10 away, roots add 5).
@@ -16,7 +17,7 @@
   const { esc } = window.NCA_LIB;
   const t2 = (en, hi) => ({ en, hi });
   const isBi = (x) => !!x && typeof x.en === 'string' && typeof x.hi === 'string' && !!x.en.trim() && !!x.hi.trim();
-  const STAGED = { collapse: [4, 4], sink: [3, 3], history: [5, 5], drift: [3, 4], india: [3, 4], fit: [3, 3], probe: [4, 4] };
+  const STAGED = { collapse: [4, 4], sink: [3, 3], history: [5, 5], drift: [3, 4], india: [3, 4], fit: [3, 3], probe: [4, 4], spread: [4, 4] };
   const SCENES = ['expand', 'light', 'crack', 'slope', ...Object.keys(STAGED)];
   const GAL = [['A', 214, 92], ['B', 122, 134], ['C', 206, 160], ['D', 132, 80]];
   const HOME = [176, 116];
@@ -168,6 +169,20 @@
         g += TX(180, 228, W('a sketch, not real coastlines', 'स्केच है, असली तट नहीं'));
         return [g, null];
       },
+      spread() {
+        const n = S.v, cx = 180, w = 34;
+        let g = `<rect width="360" height="230" fill="#E3EEF9"/>` + P('M0 190H360V230H0Z', '#C2410C', 1, '#FBE6E3');
+        const band = (j) => (j % 2 ? '#FBF1D3' : '#EFE9FB');
+        for (let j = 0; j <= n; j++) {
+          const age = n - j, off = age * w, tone = band(j);
+          g += `<g class="gs-mv">${P(`M${cx - off - w} 120H${cx - off}V190H${cx - off - w}Z`, '#C2410C', 1.5, tone)}${P(`M${cx + off} 120H${cx + off + w}V190H${cx + off}Z`, '#C2410C', 1.5, tone)}</g>`;
+          if (age) g += TX(cx - off - w / 2, 160, String(age * 2)) + TX(cx + off + w / 2, 160, String(age * 2));
+        }
+        g += TX(cx - w / 2, 160, '0') + TX(cx + w / 2, 160, '0');
+        g += P(`M${cx} 196V126`, '#B42318', 5) + P(`M${cx - 18} 112L${cx} 96L${cx + 18} 112`, '#E8702A', 3) + TX(cx, 86, W('ridge', 'कटक'));
+        g += TX(180, 216, W('numbers: age in million years', 'संख्या: उम्र, मिलियन साल'));
+        return [g, `${W('years passed', 'बीते साल')}: ${n * 2} ${W('million', 'मिलियन')}. ${W('ocean widened by', 'महासागर चौड़ा हुआ')} ${n * 100} ${W('km', 'किमी')}`];
+      },
       probe() {
         const km = [0, 4, 12, 6378][S.v];
         const R0 = 190, cy = 222, cx = 180, d = (km / 6378) * R0;
@@ -251,7 +266,7 @@
       id: 'geoscene', colour: '#C2410C', tier: 'light', name: t2('Geography scene', 'भूगोल का दृश्य'),
       about: t2('Move a slider or tap a drawing and watch the Earth scene change by a stated rule.', 'स्लाइडर खिसकाओ या चित्र पर टैप करो और लिखे नियम से दृश्य को बदलते देखो।'),
       subjects: 'geography 11, science 8–10 (universe, Earth history, drift, weathering, mass movement)',
-      config: "{ scene:'expand'|'light'|'collapse'|'sink'|'history'|'drift'|'india'|'fit'|'probe'|'crack'|'slope', rule, control, stages? }",
+      config: "{ scene:'expand'|'light'|'collapse'|'sink'|'history'|'drift'|'india'|'fit'|'probe'|'spread'|'crack'|'slope', rule, control, stages? }",
       targets: ['slider:v', 'toggle:water', 'toggle:plants', 'galaxy:<A-D>'], events: ['stage:<id>', 'measured:<id>', 'stretched:<n>', 'years:<n>', 'split', 'held', 'slide', 'holds'],
       notes: 'Drawings are schematic. crack and slope are simple models with the numbers stated in the file header and in the lab rule.',
     },

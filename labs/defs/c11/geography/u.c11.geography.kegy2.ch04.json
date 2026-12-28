@@ -7,33 +7,33 @@
  "topics": [
   {
    "n": "4.1",
-   "title": "Continental drift: Pangaea and its break-up",
+   "title": "Continental drift: Wegener's idea",
    "labs": [
-    "c11-geography-kegy2-ch04-pangaea"
+    "c11-geography-kegy2-ch04-drift"
    ],
    "why_no_lab": null
   },
   {
    "n": "4.2",
-   "title": "Evidence in support of continental drift",
+   "title": "Evidence for continental drift",
    "labs": [
-    "c11-geography-kegy2-ch04-evidence"
+    "c11-geography-kegy2-ch04-fit"
    ],
    "why_no_lab": null
   },
   {
    "n": "4.3",
-   "title": "Sea-floor spreading and mid-ocean ridges",
+   "title": "The ocean floor and sea floor spreading",
    "labs": [
-    "c11-geography-kegy2-ch04-seafloor"
+    "c11-geography-kegy2-ch04-spread"
    ],
    "why_no_lab": null
   },
   {
    "n": "4.4",
-   "title": "Plate tectonics and the types of plate boundary",
+   "title": "Plate tectonics and plate boundaries",
    "labs": [
-    "c11-geography-kegy2-ch04-boundaries"
+    "c11-geography-kegy2-ch04-seafloor"
    ],
    "why_no_lab": null
   },
@@ -41,58 +41,65 @@
    "n": "4.5",
    "title": "Movement of the Indian plate",
    "labs": [
-    "c11-geography-kegy2-ch04-himalaya",
-    "c11-geography-kegy2-ch04-indian-plate"
+    "c11-geography-kegy2-ch04-india",
+    "c11-geography-kegy2-ch04-himalaya"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-geography-kegy2-ch04-pangaea",
+   "id": "c11-geography-kegy2-ch04-drift",
    "topic": "4.1",
-   "template": "sequence",
+   "template": "geoscene",
    "title": {
-    "en": "The breaking up of Pangaea",
-    "hi": "पैंजिया का टूटना"
+    "en": "Break Pangaea apart",
+    "hi": "पैंजिया को तोड़ो"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "items": [
+    "scene": "drift",
+    "rule": {
+     "en": "Plain shapes, not real outlines: they start together and move apart over time.",
+     "hi": "सादी आकृतियाँ, असली सीमा नहीं: पहले साथ, फिर समय के साथ अलग।"
+    },
+    "control": {
+     "en": "Move through time",
+     "hi": "समय में आगे बढ़ो"
+    },
+    "stages": [
      {
       "id": "pangaea",
-      "text": {
-       "en": "One giant supercontinent, Pangaea, is surrounded by one ocean",
-       "hi": "एक विशाल महाद्वीप पैंजिया एक ही महासागर से घिरा था"
+      "label": {
+       "en": "200 million years ago: Pangaea",
+       "hi": "20 करोड़ साल पहले: पैंजिया"
+      },
+      "note": {
+       "en": "One landmass in one ocean.",
+       "hi": "एक महासागर में एक भूभाग।"
       }
      },
      {
       "id": "split",
-      "text": {
-       "en": "Pangaea splits in two: Laurasia in the north, Gondwanaland in the south",
-       "hi": "पैंजिया दो हिस्सों में बँटा: उत्तर में लॉरेशिया, दक्षिण में गोंडवानालैंड"
-      }
-     },
-     {
-      "id": "break",
-      "text": {
-       "en": "Both pieces break up further into smaller land masses",
-       "hi": "दोनों हिस्से और छोटे भू-खंडों में टूटे"
-      }
-     },
-     {
-      "id": "drift",
-      "text": {
-       "en": "The pieces drift apart, and new oceans open between them",
-       "hi": "खंड दूर खिसके और उनके बीच नए महासागर बने"
+      "label": {
+       "en": "Laurasia and Gondwanaland",
+       "hi": "लॉरेशिया और गोंडवानालैंड"
+      },
+      "note": {
+       "en": "The first split: north and south.",
+       "hi": "पहला टूटना: उत्तर और दक्षिण।"
       }
      },
      {
       "id": "today",
-      "text": {
-       "en": "The continents reach the positions they have today, and still move slowly",
-       "hi": "महाद्वीप अपनी वर्तमान स्थिति में पहुँचे और अब भी धीरे-धीरे खिसक रहे हैं"
+      "label": {
+       "en": "today: separate continents",
+       "hi": "आज: अलग महाद्वीप"
+      },
+      "note": {
+       "en": "The pieces have moved far apart.",
+       "hi": "टुकड़े दूर चले गए।"
       }
      }
     ]
@@ -100,61 +107,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:pangaea",
-     "expect": "placed:pangaea",
+     "target": "slider:v",
+     "expect": "stage:split",
      "say": {
-      "en": "Tap the step you think comes first, then tap slot 1.",
-      "hi": "जो चरण तुम्हें सबसे पहले लगे, उस पर टैप करो, फिर खाना 1 पर टैप करो।"
+      "en": "Move to the first split.",
+      "hi": "पहले टूटने तक जाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What comes right after \"One giant supercontinent, Pangaea, is surrounded by one ocean\"?",
-      "hi": "\"एक विशाल महाद्वीप पैंजिया एक ही महासागर से घिरा था\" के ठीक बाद क्या आता है?"
+      "en": "What happens to the gap between pieces after this?",
+      "hi": "इसके बाद टुकड़ों के बीच की जगह का क्या होगा?"
      },
      "options": [
       {
-       "id": "break",
-       "en": "Both pieces break up further into smaller land masses",
-       "hi": "दोनों हिस्से और छोटे भू-खंडों में टूटे"
+       "id": "a",
+       "en": "It closes completely",
+       "hi": "पूरी भर जाएगी"
       },
       {
-       "id": "split",
-       "en": "Pangaea splits in two: Laurasia in the north, Gondwanaland in the south",
-       "hi": "पैंजिया दो हिस्सों में बँटा: उत्तर में लॉरेशिया, दक्षिण में गोंडवानालैंड"
+       "id": "b",
+       "en": "It stays the same size",
+       "hi": "वैसी ही रहेगी"
       },
       {
-       "id": "drift",
-       "en": "The pieces drift apart, and new oceans open between them",
-       "hi": "खंड दूर खिसके और उनके बीच नए महासागर बने"
+       "id": "c",
+       "en": "It widens",
+       "hi": "चौड़ी होगी"
       }
      ],
-     "answer": "split"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "item:split",
-     "expect": "placed:split",
+     "target": "slider:v",
+     "expect": "stage:today",
      "say": {
-      "en": "Now place the next step in slot 2.",
-      "hi": "अब अगला चरण खाना 2 में रखो।"
+      "en": "Now move to today.",
+      "hi": "अब आज तक जाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "slider:v",
+     "expect": "stage:pangaea",
      "say": {
-      "en": "Place all the steps in order, then press Check.",
-      "hi": "सब चरण क्रम से रखो, फिर \"जाँचो\" दबाओ।"
+      "en": "Go back and see them joined.",
+      "hi": "पीछे जाकर जुड़े हुए देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Alfred Wegener, a German scientist, suggested that all the continents were once joined as one landmass called Pangaea. Over a very long time it broke apart and the pieces drifted to where they are today. This idea is called continental drift. The continents are still moving, a few centimetres each year.",
-      "hi": "जर्मन वैज्ञानिक अल्फ़्रेड वेगनर ने सुझाया कि सारे महाद्वीप कभी एक ही भूखंड पैंजिया के रूप में जुड़े थे। बहुत लंबे समय में यह टूटा और खंड खिसककर आज की जगह पहुँचे। इस विचार को महाद्वीपीय विस्थापन कहते हैं। महाद्वीप अब भी हर साल कुछ सेंटीमीटर खिसकते हैं।"
+      "en": "Drift theory says the continents moved apart from one mass; the map you know is a moment in that movement.",
+      "hi": "विस्थापन सिद्धांत कहता है महाद्वीप एक भूभाग से अलग हुए; आज का नक़्शा उसी गति का एक पल है।"
      }
     },
     {
@@ -162,37 +169,29 @@
      "items": [
       {
        "q": {
-        "en": "In Wegener's idea, which two parts did Pangaea split into first?",
-        "hi": "वेगनर के विचार में पैंजिया पहले किन दो भागों में बँटा?"
+        "en": "The single supercontinent was",
+        "hi": "एक विशाल महाद्वीप था"
        },
        "options": [
         {
-         "en": "Laurasia and Gondwanaland",
-         "hi": "लॉरेशिया और गोंडवानालैंड"
+         "en": "Pangaea",
+         "hi": "पैंजिया"
         },
         {
-         "en": "Asia and Africa",
-         "hi": "एशिया और अफ़्रीका"
-        },
-        {
-         "en": "India and Australia",
-         "hi": "भारत और ऑस्ट्रेलिया"
+         "en": "Panthalassa",
+         "hi": "पैंथालासा"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The northern part was Laurasia and the southern part Gondwanaland.",
-        "hi": "उत्तरी भाग लॉरेशिया और दक्षिणी भाग गोंडवानालैंड था।"
+        "en": "Surrounded by Panthalassa.",
+        "hi": "पैंथालासा से घिरा।"
        },
        "wrong": [
         "",
         {
-         "en": "Asia and Africa are present-day regions, not the first two big pieces.",
-         "hi": "एशिया और अफ़्रीका आज के क्षेत्र हैं, पहले दो बड़े खंड नहीं।"
-        },
-        {
-         "en": "India was part of Gondwanaland, along with Australia; they were not the two halves.",
-         "hi": "भारत और ऑस्ट्रेलिया गोंडवानालैंड के ही भाग थे; वे दो हिस्से नहीं थे।"
+         "en": "That is the ocean.",
+         "hi": "वह महासागर है।"
         }
        ]
       }
@@ -201,98 +200,64 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a world map. Which two coasts do you think were once joined, and why?",
-      "hi": "विश्व का नक्शा देखो। तुम्हें कौन-से दो तट कभी जुड़े लगते हैं, और क्यों?"
+      "en": "Slide again and name each stage.",
+      "hi": "फिर खिसकाओ और हर चरण का नाम लो।"
      }
     }
    ]
   },
   {
-   "id": "c11-geography-kegy2-ch04-evidence",
+   "id": "c11-geography-kegy2-ch04-fit",
    "topic": "4.2",
-   "template": "match",
+   "template": "geoscene",
    "title": {
-    "en": "Clues that the continents moved",
-    "hi": "संकेत कि महाद्वीप खिसके"
+    "en": "Fit the two sides",
+    "hi": "दोनों किनारे मिलाओ"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "scene": "fit",
+    "rule": {
+     "en": "Sketch shapes, not real coastlines: close the gap and see if the rock belts meet.",
+     "hi": "स्केच आकृतियाँ: दूरी घटाओ और देखो कि पट्टियाँ मिलती हैं या नहीं।"
+    },
+    "control": {
+     "en": "Close the gap",
+     "hi": "दूरी घटाओ"
+    },
+    "stages": [
      {
-      "id": "fit",
-      "left": {
-       "en": "Jig-saw fit",
-       "hi": "जिग-सॉ जैसा मेल"
+      "id": "far",
+      "label": {
+       "en": "far apart",
+       "hi": "दूर"
       },
-      "right": {
-       "en": "The coasts of Africa and South America fit together like puzzle pieces",
-       "hi": "अफ़्रीका और दक्षिण अमेरिका के तट पहेली के टुकड़ों की तरह मिलते हैं"
-      },
-      "why": {
-       "en": "The matching shapes suggest the two coasts were once joined.",
-       "hi": "आकारों का मेल बताता है कि ये दोनों तट कभी जुड़े थे।"
+      "note": {
+       "en": "The belts stop at the coasts.",
+       "hi": "पट्टियाँ तट पर रुकती हैं।"
       }
      },
      {
-      "id": "rocks",
-      "left": {
-       "en": "Rocks of the same age",
-       "hi": "समान आयु की चट्टानें"
+      "id": "near",
+      "label": {
+       "en": "closer",
+       "hi": "पास"
       },
-      "right": {
-       "en": "Belts of rock about the same age on both sides of the Atlantic",
-       "hi": "अटलांटिक के दोनों ओर लगभग एक ही आयु की चट्टानों की पट्टियाँ"
-      },
-      "why": {
-       "en": "Matching rock belts on two continents suggest they were once one belt.",
-       "hi": "दो महाद्वीपों पर मिलती-जुलती चट्टानी पट्टियाँ बताती हैं कि वे कभी एक थीं।"
+      "note": {
+       "en": "The shapes look alike.",
+       "hi": "आकार मिलते दिखते हैं।"
       }
      },
      {
-      "id": "tillite",
-      "left": {
-       "en": "Tillite",
-       "hi": "टिलाइट"
+      "id": "joined",
+      "label": {
+       "en": "joined",
+       "hi": "जुड़े"
       },
-      "right": {
-       "en": "Glacial deposits found in India, Africa, South America and Australia",
-       "hi": "भारत, अफ़्रीका, दक्षिण अमेरिका और ऑस्ट्रेलिया में मिले हिमनद-निक्षेप"
-      },
-      "why": {
-       "en": "Ice sheets once covered these now-separate lands, so they must have been together near the south.",
-       "hi": "इन अब अलग भूखंडों पर कभी बर्फ़ की चादर थी, इसलिए वे दक्षिण के पास साथ रहे होंगे।"
-      }
-     },
-     {
-      "id": "placer",
-      "left": {
-       "en": "Placer deposits",
-       "hi": "जलोढ़ निक्षेप (प्लेसर)"
-      },
-      "right": {
-       "en": "Gold in Ghana's coast with no source rock there, but a matching source in Brazil",
-       "hi": "घाना के तट पर सोना, पर वहाँ स्रोत चट्टान नहीं; स्रोत ब्राज़ील में मिलता है"
-      },
-      "why": {
-       "en": "The gold must have come from Brazil when the two were joined.",
-       "hi": "सोना तब ब्राज़ील से आया होगा जब दोनों जुड़े थे।"
-      }
-     },
-     {
-      "id": "fossils",
-      "left": {
-       "en": "Distribution of fossils",
-       "hi": "जीवाश्मों का वितरण"
-      },
-      "right": {
-       "en": "The same kind of freshwater reptile fossil on separate continents",
-       "hi": "अलग महाद्वीपों पर एक ही प्रकार के मीठे पानी के सरीसृप के जीवाश्म"
-      },
-      "why": {
-       "en": "Such a creature could not swim across an ocean, so the lands were joined.",
-       "hi": "ऐसा जीव समुद्र तैरकर पार नहीं कर सकता था, इसलिए भूमि जुड़ी थी।"
+      "note": {
+       "en": "The belts continue across.",
+       "hi": "पट्टियाँ आर-पार जारी।"
       }
      }
     ]
@@ -300,61 +265,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:fit",
-     "expect": "matched:fit",
+     "target": "slider:v",
+     "expect": "stage:near",
      "say": {
-      "en": "Match \"Jig-saw fit\" with its meaning.",
-      "hi": "\"जिग-सॉ जैसा मेल\" को उसके सही अर्थ से मिलाओ।"
+      "en": "Bring the shapes closer.",
+      "hi": "आकृतियाँ पास लाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What goes with \"Tillite\"?",
-      "hi": "\"टिलाइट\" के साथ क्या जुड़ेगा?"
+      "en": "If they were once joined, what will the belts do when they touch?",
+      "hi": "अगर वे कभी जुड़े थे, तो मिलने पर पट्टियाँ क्या करेंगी?"
      },
      "options": [
       {
-       "id": "fit",
-       "en": "The coasts of Africa and South America fit together like puzzle pieces",
-       "hi": "अफ़्रीका और दक्षिण अमेरिका के तट पहेली के टुकड़ों की तरह मिलते हैं"
+       "id": "a",
+       "en": "Line up across the join",
+       "hi": "जोड़ के पार मिल जाएँगी"
       },
       {
-       "id": "tillite",
-       "en": "Glacial deposits found in India, Africa, South America and Australia",
-       "hi": "भारत, अफ़्रीका, दक्षिण अमेरिका और ऑस्ट्रेलिया में मिले हिमनद-निक्षेप"
+       "id": "b",
+       "en": "Stop with a mismatch",
+       "hi": "बेमेल रहेंगी"
       },
       {
-       "id": "rocks",
-       "en": "Belts of rock about the same age on both sides of the Atlantic",
-       "hi": "अटलांटिक के दोनों ओर लगभग एक ही आयु की चट्टानों की पट्टियाँ"
+       "id": "c",
+       "en": "Disappear",
+       "hi": "ग़ायब हो जाएँगी"
       }
      ],
-     "answer": "tillite"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:tillite",
-     "expect": "matched:tillite",
+     "target": "slider:v",
+     "expect": "stage:joined",
      "say": {
-      "en": "Now match \"Tillite\".",
-      "hi": "अब \"टिलाइट\" को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match all the remaining pairs, then press Check.",
-      "hi": "बाकी सब जोड़ियाँ मिलाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Join them.",
+      "hi": "उन्हें जोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Wegener gathered clues from many fields. Coastlines, rocks, glacial deposits, minerals and fossils on different continents match as if they were once together. No single clue is proof, but together they make a strong case that the continents have moved.",
-      "hi": "वेगनर ने कई क्षेत्रों से संकेत जुटाए। अलग महाद्वीपों के तट, चट्टानें, हिमनद-निक्षेप, खनिज और जीवाश्म ऐसे मिलते हैं मानो वे कभी साथ थे। कोई एक संकेत प्रमाण नहीं है, पर सब मिलकर पक्का तर्क देते हैं कि महाद्वीप खिसके हैं।"
+      "en": "A match in shape and rock belts is the kind of clue geologists look for.",
+      "hi": "आकार और पट्टियों का मेल वही सुराग़ है जो भूवैज्ञानिक खोजते हैं।"
      }
     },
     {
@@ -362,37 +318,189 @@
      "items": [
       {
        "q": {
-        "en": "Why does the same freshwater reptile fossil on two continents suggest they were joined?",
-        "hi": "दो महाद्वीपों पर एक ही मीठे पानी के सरीसृप का जीवाश्म मिलने से जुड़े होने का संकेत क्यों मिलता है?"
+        "en": "The computer fit used the",
+        "hi": "कंप्यूटर मेल किस रेखा पर था?"
        },
        "options": [
         {
-         "en": "It could not have crossed salty ocean",
-         "hi": "वह खारा समुद्र पार नहीं कर सकता था"
+         "en": "present shoreline",
+         "hi": "आज की तट रेखा"
         },
         {
-         "en": "Reptiles can fly",
-         "hi": "सरीसृप उड़ सकते हैं"
+         "en": "1,000-fathom line",
+         "hi": "1,000 फ़ैदम रेखा"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Not the present shore.",
+        "hi": "आज का तट नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Bullard used a depth line.",
+         "hi": "बुलार्ड ने गहराई रेखा ली।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Separate them again and describe what breaks.",
+      "hi": "फिर अलग करो और बताओ क्या टूटता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-spread",
+   "topic": "4.3",
+   "template": "geoscene",
+   "title": {
+    "en": "Grow the sea floor",
+    "hi": "सागर तल बढ़ाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "scene": "spread",
+    "rule": {
+     "en": "The floor moves 2.5 cm a year on each side, so it widens by 5 cm a year.",
+     "hi": "तल हर ओर 2.5 cm साल खिसकता है, यानी कुल 5 cm साल चौड़ा।"
+    },
+    "control": {
+     "en": "Let time pass",
+     "hi": "समय बीतने दो"
+    },
+    "stages": [
+     {
+      "id": "start",
+      "label": {
+       "en": "now: fresh lava at the ridge",
+       "hi": "अभी: कटक पर ताज़ा लावा"
+      },
+      "note": {
+       "en": "Newest rock, age 0.",
+       "hi": "सबसे नई चट्टान, उम्र 0।"
+      }
+     },
+     {
+      "id": "two",
+      "label": {
+       "en": "after 2 million years",
+       "hi": "20 लाख साल बाद"
+      },
+      "note": {
+       "en": "The first band has split in two and moved out.",
+       "hi": "पहली पट्टी दो होकर बाहर गई।"
+      }
+     },
+     {
+      "id": "four",
+      "label": {
+       "en": "after 4 million years",
+       "hi": "40 लाख साल बाद"
+      },
+      "note": {
+       "en": "Older bands are farther out.",
+       "hi": "पुरानी पट्टियाँ और दूर।"
+      }
+     },
+     {
+      "id": "six",
+      "label": {
+       "en": "after 6 million years",
+       "hi": "60 लाख साल बाद"
+      },
+      "note": {
+       "en": "The ocean is 300 km wider.",
+       "hi": "महासागर 300 km चौड़ा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:two",
+     "say": {
+      "en": "Let 2 million years pass.",
+      "hi": "20 लाख साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "After 6 million years, where will the oldest band be?",
+      "hi": "60 लाख साल बाद सबसे पुरानी पट्टी कहाँ होगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Right at the ridge",
+       "hi": "ठीक कटक पर"
+      },
+      {
+       "id": "b",
+       "en": "Farthest from the ridge, on both sides",
+       "hi": "कटक से सबसे दूर, दोनों ओर"
+      },
+      {
+       "id": "c",
+       "en": "Only on one side",
+       "hi": "सिर्फ़ एक ओर"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:six",
+     "say": {
+      "en": "Move to 6 million years.",
+      "hi": "60 लाख साल पर जाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Ages rise away from the ridge and mirror each other on the two sides, which is what rock samples show.",
+      "hi": "कटक से दूर उम्र बढ़ती है और दोनों ओर एक सी रहती है, यही नमूने दिखाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At 5 cm a year, 6 million years widens the ocean by",
+        "hi": "5 cm साल से 60 लाख साल में महासागर कितना चौड़ा?"
+       },
+       "options": [
+        {
+         "en": "300 km",
+         "hi": "300 किमी"
         },
         {
-         "en": "Fossils move by themselves",
-         "hi": "जीवाश्म अपने आप चलते हैं"
+         "en": "30 km",
+         "hi": "30 किमी"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A freshwater animal cannot cross a salty ocean, so the lands must have been connected.",
-        "hi": "मीठे पानी का जीव खारे समुद्र को पार नहीं कर सकता, इसलिए भूमि जुड़ी रही होगी।"
+        "en": "5 × 6,000,000 cm = 300 km.",
+        "hi": "5 × 60,00,000 cm = 300 km।"
        },
        "wrong": [
         "",
         {
-         "en": "These reptiles did not fly.",
-         "hi": "ये सरीसृप उड़ते नहीं थे।"
-        },
-        {
-         "en": "Fossils are remains of dead animals; they do not move on their own.",
-         "hi": "जीवाश्म मृत जीवों के अवशेष हैं; वे अपने आप नहीं चलते।"
+         "en": "Ten times too small.",
+         "hi": "दस गुना कम।"
         }
        ]
       }
@@ -401,15 +509,184 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Which clue would a child in Brazil and a child in Ghana both be able to check by looking at the ground?",
-      "hi": "कौन-सा संकेत ऐसा है जिसे ब्राज़ील और घाना के दो बच्चे ज़मीन देखकर जाँच सकते हैं?"
+      "en": "Compare bands on both sides.",
+      "hi": "दोनों ओर की पट्टियाँ मिलाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-india",
+   "topic": "4.5",
+   "template": "geoscene",
+   "title": {
+    "en": "India travels north",
+    "hi": "भारत उत्तर की ओर"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "scene": "india",
+    "rule": {
+     "en": "A plain triangle stands for India; watch its latitude change.",
+     "hi": "एक सादा त्रिकोण भारत है; उसका अक्षांश बदलता देखो।"
+    },
+    "control": {
+     "en": "Move through time",
+     "hi": "समय में आगे बढ़ो"
+    },
+    "stages": [
+     {
+      "id": "far",
+      "label": {
+       "en": "about 140 million years ago, near 50° S",
+       "hi": "क़रीब 14 करोड़ साल पहले, 50° S"
+      },
+      "note": {
+       "en": "An island in a wide sea.",
+       "hi": "चौड़े सागर में एक द्वीप।"
+      }
+     },
+     {
+      "id": "deccan",
+      "label": {
+       "en": "about 60 million years ago: Deccan Traps",
+       "hi": "क़रीब 6 करोड़ साल पहले: दक्कन ट्रैप"
+      },
+      "note": {
+       "en": "Near the equator, lava pouring.",
+       "hi": "भूमध्य रेखा के पास, लावा निकलता।"
+      }
+     },
+     {
+      "id": "collide",
+      "label": {
+       "en": "40 to 50 million years ago: collision",
+       "hi": "4-5 करोड़ साल पहले: टक्कर"
+      },
+      "note": {
+       "en": "India meets Asia.",
+       "hi": "भारत एशिया से मिलता है।"
+      }
+     },
+     {
+      "id": "today",
+      "label": {
+       "en": "today: Himalaya still rising",
+       "hi": "आज: हिमालय अब भी उठ रहा"
+      },
+      "note": {
+       "en": "The push continues.",
+       "hi": "धक्का जारी है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:deccan",
+     "say": {
+      "en": "Move to the time of the Deccan lava.",
+      "hi": "दक्कन लावा के समय पर जाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where will India be next?",
+      "hi": "भारत आगे कहाँ होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Back to the far south",
+       "hi": "वापस दूर दक्षिण"
+      },
+      {
+       "id": "b",
+       "en": "Farther north, meeting Asia",
+       "hi": "और उत्तर, एशिया से मिलता"
+      },
+      {
+       "id": "c",
+       "en": "Where it is now, forever",
+       "hi": "हमेशा यहीं"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:collide",
+     "say": {
+      "en": "Move to the collision.",
+      "hi": "टक्कर तक जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:today",
+     "say": {
+      "en": "Come to today.",
+      "hi": "आज तक आओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A plate moving a few centimetres a year covers thousands of kilometres over tens of millions of years.",
+      "hi": "कुछ सेंटीमीटर साल चलने वाली प्लेट करोड़ों साल में हज़ारों km तय करती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "India collided with Asia about",
+        "hi": "भारत एशिया से कब टकराया?"
+       },
+       "options": [
+        {
+         "en": "40 to 50 million years ago",
+         "hi": "4-5 करोड़ साल पहले"
+        },
+        {
+         "en": "200 million years ago",
+         "hi": "20 करोड़ साल पहले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Himalaya then rose.",
+        "hi": "तब हिमालय उठा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is when it set out.",
+         "hi": "तब वह चला था।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide back and tell the story aloud.",
+      "hi": "पीछे खिसकाओ और कहानी बोलकर सुनाओ।"
      }
     }
    ]
   },
   {
    "id": "c11-geography-kegy2-ch04-seafloor",
-   "topic": "4.3",
+   "topic": "4.4",
    "template": "earth",
    "title": {
     "en": "A new ocean floor is born",
@@ -509,249 +786,6 @@
      "say": {
       "en": "Try the other boundary buttons: ocean meets continent, continent meets continent, and sliding past. What forms in each?",
       "hi": "दूसरे सीमा-बटन आज़माओ: महासागर-महाद्वीप, महाद्वीप-महाद्वीप, और एक-दूसरे से रगड़ती प्लेटें। हर एक में क्या बनता है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-geography-kegy2-ch04-boundaries",
-   "topic": "4.4",
-   "template": "sort",
-   "title": {
-    "en": "Three kinds of plate boundary",
-    "hi": "प्लेट-सीमाओं के तीन प्रकार"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "bins": [
-     {
-      "id": "div",
-      "label": {
-       "en": "Divergent (moving apart)",
-       "hi": "अपसारी (दूर जाती)"
-      }
-     },
-     {
-      "id": "conv",
-      "label": {
-       "en": "Convergent (colliding)",
-       "hi": "अभिसारी (टकराती)"
-      }
-     },
-     {
-      "id": "trans",
-      "label": {
-       "en": "Transform (sliding past)",
-       "hi": "रूपांतर (रगड़ती)"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "d1",
-      "bin": "div",
-      "text": {
-       "en": "New crust forms between the plates",
-       "hi": "प्लेटों के बीच नई भूपर्पटी बनती है"
-      },
-      "why": {
-       "en": "When plates pull apart, magma fills the gap and makes new crust.",
-       "hi": "प्लेटें दूर जाएँ तो मैग्मा दरार भरकर नई भूपर्पटी बनाता है।"
-      }
-     },
-     {
-      "id": "d2",
-      "bin": "div",
-      "text": {
-       "en": "Mid-Atlantic Ridge",
-       "hi": "मध्य-अटलांटिक कटक"
-      },
-      "why": {
-       "en": "This ridge is where the American plates and the Eurasian and African plates move apart.",
-       "hi": "यहाँ अमेरिकी प्लेटें और यूरेशियाई व अफ़्रीकी प्लेटें अलग हो रही हैं।"
-      }
-     },
-     {
-      "id": "c1",
-      "bin": "conv",
-      "text": {
-       "en": "One plate dives under another",
-       "hi": "एक प्लेट दूसरी के नीचे धँसती है"
-      },
-      "why": {
-       "en": "This is subduction: the heavier plate sinks into the mantle.",
-       "hi": "इसे प्रति-अधःक्षेपण (सबडक्शन) कहते हैं: भारी प्लेट मैंटल में धँसती है।"
-      }
-     },
-     {
-      "id": "c2",
-      "bin": "conv",
-      "text": {
-       "en": "The Himalaya, still rising",
-       "hi": "हिमालय, जो अब भी उठ रहा है"
-      },
-      "why": {
-       "en": "The Indian plate is pushing into the Eurasian plate and crumpling the land upwards.",
-       "hi": "भारतीय प्लेट यूरेशियाई प्लेट में धँसकर ज़मीन को ऊपर मोड़ रही है।"
-      }
-     },
-     {
-      "id": "c3",
-      "bin": "conv",
-      "text": {
-       "en": "Peru-Chile Trench and the Andes volcanoes",
-       "hi": "पेरू-चिली खाई और एंडीज़ के ज्वालामुखी"
-      },
-      "why": {
-       "en": "The Nazca plate sinks under South America, making a trench and a line of volcanoes.",
-       "hi": "नाज़्का प्लेट दक्षिण अमेरिका के नीचे धँसती है, जिससे खाई और ज्वालामुखियों की कतार बनती है।"
-      }
-     },
-     {
-      "id": "t1",
-      "bin": "trans",
-      "text": {
-       "en": "Plates grind sideways past each other",
-       "hi": "प्लेटें बग़ल से एक-दूसरे को रगड़ती हैं"
-      },
-      "why": {
-       "en": "Plates slide past, so crust is neither made nor destroyed.",
-       "hi": "प्लेटें सरकती हैं, इसलिए भूपर्पटी न बनती है न नष्ट होती है।"
-      }
-     },
-     {
-      "id": "t2",
-      "bin": "trans",
-      "text": {
-       "en": "San Andreas Fault, California",
-       "hi": "सैन एंड्रियास भ्रंश, कैलिफ़ोर्निया"
-      },
-      "why": {
-       "en": "The Pacific and North American plates slide past each other along this fault.",
-       "hi": "इस भ्रंश पर प्रशांत और उत्तर अमेरिकी प्लेटें एक-दूसरे के पास से खिसकती हैं।"
-      }
-     },
-     {
-      "id": "t3",
-      "bin": "trans",
-      "text": {
-       "en": "Quakes happen when locked rocks suddenly slip",
-       "hi": "जमी चट्टानें अचानक खिसकने पर भूकंप आते हैं"
-      },
-      "why": {
-       "en": "The rocks lock, strain builds up, and then they slip in a sudden earthquake.",
-       "hi": "चट्टानें अटकती हैं, तनाव जमता है और अचानक खिसकने पर भूकंप आता है।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:d1",
-     "expect": "correct:d1",
-     "say": {
-      "en": "Tap the card \"New crust forms between the plates\", then tap the group where it belongs.",
-      "hi": "कार्ड \"प्लेटों के बीच नई भूपर्पटी बनती है\" पर टैप करो, फिर उस समूह पर टैप करो जहाँ वह आता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Next card: \"The Himalaya, still rising\". Which group do you think it belongs to?",
-      "hi": "अगला कार्ड: \"हिमालय, जो अब भी उठ रहा है\"। तुम्हें क्या लगता है, यह किस समूह में आएगा?"
-     },
-     "options": [
-      {
-       "id": "div",
-       "en": "Divergent (moving apart)",
-       "hi": "अपसारी (दूर जाती)"
-      },
-      {
-       "id": "conv",
-       "en": "Convergent (colliding)",
-       "hi": "अभिसारी (टकराती)"
-      },
-      {
-       "id": "trans",
-       "en": "Transform (sliding past)",
-       "hi": "रूपांतर (रगड़ती)"
-      }
-     ],
-     "answer": "conv"
-    },
-    {
-     "kind": "do",
-     "target": "card:c2",
-     "expect": "correct:c2",
-     "say": {
-      "en": "Now sort the card \"The Himalaya, still rising\".",
-      "hi": "अब कार्ड \"हिमालय, जो अब भी उठ रहा है\" को छाँटो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort all the other cards, then press Check.",
-      "hi": "बाकी सब कार्ड छाँटो, फिर \"जाँचो\" दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Plates meet in three ways. At divergent boundaries they move apart and new crust forms. At convergent boundaries they push together: one sinks, or both crumple into mountains. At transform boundaries they slide past each other. Earthquakes and volcanoes are common along all the edges.",
-      "hi": "प्लेटें तीन तरह से मिलती हैं। अपसारी सीमाओं पर वे दूर जाती हैं और नई भूपर्पटी बनती है। अभिसारी सीमाओं पर वे टकराती हैं: एक धँसती है या दोनों मुड़कर पर्वत बनाती हैं। रूपांतर सीमाओं पर वे एक-दूसरे के पास से खिसकती हैं। सभी किनारों पर भूकंप और ज्वालामुखी आम हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which boundary makes fold mountains like the Himalaya?",
-        "hi": "कौन-सी सीमा हिमालय जैसे वलित पर्वत बनाती है?"
-       },
-       "options": [
-        {
-         "en": "Convergent, where continents collide",
-         "hi": "अभिसारी, जहाँ महाद्वीप टकराते हैं"
-        },
-        {
-         "en": "Divergent, where plates pull apart",
-         "hi": "अपसारी, जहाँ प्लेटें दूर जाती हैं"
-        },
-        {
-         "en": "Transform, where plates slide past",
-         "hi": "रूपांतर, जहाँ प्लेटें रगड़ती हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "When two continents push together neither sinks, so the crust folds upwards.",
-        "hi": "जब दो महाद्वीप टकराते हैं तो कोई नहीं धँसता, इसलिए भूपर्पटी ऊपर की ओर मुड़ती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Pulling apart makes ridges and rift valleys, not high fold mountains.",
-         "hi": "अलग होने से कटक और दरार घाटियाँ बनती हैं, ऊँचे वलित पर्वत नहीं।"
-        },
-        {
-         "en": "Sliding past makes faults and earthquakes, not mountain ranges.",
-         "hi": "रगड़ने से भ्रंश और भूकंप बनते हैं, पर्वतमालाएँ नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Which boundary type is closest to your own state, and what could happen there?",
-      "hi": "तुम्हारे राज्य के सबसे पास किस प्रकार की सीमा है, और वहाँ क्या हो सकता है?"
      }
     }
    ]
@@ -858,165 +892,6 @@
      "say": {
       "en": "Use the time slider and watch the Tethys Sea close. About how much time passes before the Himalaya appear?",
       "hi": "समय स्लाइडर चलाकर देखो कि टेथिस सागर कैसे बंद होता है। हिमालय के दिखने तक लगभग कितना समय बीतता है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-geography-kegy2-ch04-indian-plate",
-   "topic": "4.5",
-   "template": "sequence",
-   "title": {
-    "en": "The journey of the Indian plate",
-    "hi": "भारतीय प्लेट की यात्रा"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "items": [
-     {
-      "id": "gond",
-      "text": {
-       "en": "India is part of Gondwanaland, in the southern hemisphere",
-       "hi": "भारत गोंडवानालैंड का भाग था, दक्षिणी गोलार्ध में"
-      }
-     },
-     {
-      "id": "away",
-      "text": {
-       "en": "India breaks away from Gondwanaland and begins to move north",
-       "hi": "भारत गोंडवानालैंड से टूटकर उत्तर की ओर बढ़ने लगा"
-      }
-     },
-     {
-      "id": "lava",
-      "text": {
-       "en": "On the way, huge lava flows pour out and form the Deccan Traps",
-       "hi": "रास्ते में विशाल लावा बहा और दक्कन ट्रैप बने"
-      }
-     },
-     {
-      "id": "tethys",
-      "text": {
-       "en": "India reaches Asia and the Tethys Sea between them is squeezed shut",
-       "hi": "भारत एशिया तक पहुँचा और बीच का टेथिस सागर दब गया"
-      }
-     },
-     {
-      "id": "rise",
-      "text": {
-       "en": "The sediments of the sea are pushed up to make the Himalaya",
-       "hi": "सागर के अवसाद ऊपर उठकर हिमालय बने"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "item:gond",
-     "expect": "placed:gond",
-     "say": {
-      "en": "Tap the step you think comes first, then tap slot 1.",
-      "hi": "जो चरण तुम्हें सबसे पहले लगे, उस पर टैप करो, फिर खाना 1 पर टैप करो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "What comes right after \"India is part of Gondwanaland, in the southern hemisphere\"?",
-      "hi": "\"भारत गोंडवानालैंड का भाग था, दक्षिणी गोलार्ध में\" के ठीक बाद क्या आता है?"
-     },
-     "options": [
-      {
-       "id": "lava",
-       "en": "On the way, huge lava flows pour out and form the Deccan Traps",
-       "hi": "रास्ते में विशाल लावा बहा और दक्कन ट्रैप बने"
-      },
-      {
-       "id": "away",
-       "en": "India breaks away from Gondwanaland and begins to move north",
-       "hi": "भारत गोंडवानालैंड से टूटकर उत्तर की ओर बढ़ने लगा"
-      },
-      {
-       "id": "tethys",
-       "en": "India reaches Asia and the Tethys Sea between them is squeezed shut",
-       "hi": "भारत एशिया तक पहुँचा और बीच का टेथिस सागर दब गया"
-      }
-     ],
-     "answer": "away"
-    },
-    {
-     "kind": "do",
-     "target": "item:away",
-     "expect": "placed:away",
-     "say": {
-      "en": "Now place the next step in slot 2.",
-      "hi": "अब अगला चरण खाना 2 में रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Place all the steps in order, then press Check.",
-      "hi": "सब चरण क्रम से रखो, फिर \"जाँचो\" दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The Indian plate has travelled thousands of kilometres. It moved north faster than most plates, and lava poured out as it passed over a hot spot, building the Deccan Traps. When it met Asia, the Tethys Sea closed and the Himalaya began to rise. The plate is still pushing north today.",
-      "hi": "भारतीय प्लेट हज़ारों किलोमीटर चली है। वह अधिकांश प्लेटों से तेज़ उत्तर की ओर बढ़ी और एक तप्त स्थल के ऊपर से गुज़रते समय लावा बहा, जिससे दक्कन ट्रैप बने। एशिया से मिलने पर टेथिस सागर बंद हुआ और हिमालय उठने लगा। प्लेट आज भी उत्तर की ओर धँस रही है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "What made the Deccan Traps?",
-        "hi": "दक्कन ट्रैप किससे बने?"
-       },
-       "options": [
-        {
-         "en": "Lava flows during India's journey",
-         "hi": "भारत की यात्रा के दौरान लावा के प्रवाह"
-        },
-        {
-         "en": "The Himalaya falling down",
-         "hi": "हिमालय के गिरने से"
-        },
-        {
-         "en": "Wind blowing sand",
-         "hi": "रेत उड़ाती हवा"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Lava poured out as the Indian plate moved north, and hardened into the black basalt plateau.",
-        "hi": "भारतीय प्लेट के उत्तर बढ़ते समय लावा बहा और काले बेसाल्ट पठार के रूप में जम गया।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The Himalaya rose; they did not fall to make the traps.",
-         "hi": "हिमालय उठा; उसके गिरने से ट्रैप नहीं बने।"
-        },
-        {
-         "en": "Sand dunes are made by wind, but the Deccan Traps are volcanic rock.",
-         "hi": "बालू के टीले हवा से बनते हैं, पर दक्कन ट्रैप ज्वालामुखी चट्टान है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Tell the journey of the Indian plate to a friend in five sentences, using your own words.",
-      "hi": "भारतीय प्लेट की यात्रा अपने शब्दों में पाँच वाक्यों में किसी दोस्त को सुनाओ।"
      }
     }
    ]
