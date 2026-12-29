@@ -5,6 +5,7 @@ import { writeAuditLog } from '@/lib/audit/log';
 import type { SchoolRole } from '@/lib/contracts/modules';
 import { bookFor, BOOKS, type Book } from '@/lib/contracts/reader-books';
 import { readerChapter, type ReaderChapter } from '@/lib/family/reader-library';
+import { writtenOf, type WrittenQuestion } from './practice';
 import { countRight, groupResult, makeTests, type GroupResult, type TestQuestion, type Words } from './tests';
 
 // Improvement groups (C668): the one-month pilot. The office chooses a class, a subject, the chapters due and the
@@ -215,6 +216,19 @@ export async function readGroup(db: Sql, actor: Actor, groupId: string, today: s
   const open: TestName = today >= head.endOpensOn ? 'end' : 'start';
   // The second paper is not sent before it opens, so nobody teaches to its questions.
   return { ...head, children: childrenOf(row), open, papers: { start: paper(row.start_test), end: open === 'end' ? paper(row.end_test) : null }, mayStop: IMPROVEMENT_MAKERS.includes(actor.role) && !head.stopped };
+}
+
+// One chapter's written practice (C670). Null when the person may not see the group (the table's own row security
+// decides) or the chapter is not one of its own.
+export async function practiceFor(db: Sql, actor: Actor, groupId: string, chapterKey: string, read: Read = readerChapter, books: readonly Book[] = BOOKS): Promise<WrittenQuestion[] | null> {
+  if (!IMPROVEMENT_READERS.includes(actor.role)) return null;
+  const row = (await db.query(`select book_id, chapters from improvement_groups where school_id = $1 and group_id = $2`, [actor.schoolId, groupId])).rows[0] as { book_id: string; chapters: { key: string }[] } | undefined;
+  if (!row?.chapters.some((c) => c.key === chapterKey)) return null;
+  const book = books.find((b) => b.id === row.book_id);
+  const chapter = book?.chapters.find((c) => c.key === chapterKey);
+  const raw = book && chapter ? await read(book, chapter) : null;
+  if (!raw) throw new Error('chapter file missing');
+  return writtenOf(raw);
 }
 
 // ---- answers and stopping -----------------------------------------------------------------------------------------

@@ -44,6 +44,10 @@ Class 3 is the Preparatory stage (NCF-SE 2023 / NEP 2020, ages 8–11). It bridg
 - **Calm retry**: If fewer than 3 items are correct, the child receives warm feedback ("Not yet. Every try helps you learn.") with an unlimited, calm retry without penalty or lock out.
 - **Item format**: Picture-supported MCQs with 3–4 options. Bloom levels: `remember`, `understand`, `apply`, `analyse`. Every option must have a helpful, encouraging `why` explanation.
 - **Chapter check (never "exam")**: Up to **10 items** (`test.items`, length $\le 10$) auto-marked or simple rubrics. Pass target 60% (`pass: 0.6`). Presented gently as "Chapter Check" / "चैप्टर चेक" rather than an examination.
+- **Write your answers** (`written.items`, C670; Classes 3–5): exactly **4 `short`** (2 marks) and **2 `long`** (marks
+  equal to the class: 3, 4 or 5), beside the Chapter Check and never counted in it. Fields as in §4 plus `topic` (a topic
+  id); one `rubric` point per mark; questions from at least 3 topics. Each must stand alone on paper (no picture, nothing
+  "above"): the school prints them. The child compares with the model answer; there is no score and no lock.
 - **No external links or LaTeX**: Pure Unicode mathematical symbols (₹, ➕, ➖, ×, ÷, ½); strictly no external URLs.
 
 ## 1. Text

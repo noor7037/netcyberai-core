@@ -77,7 +77,18 @@ function run(ch: Json): { ok: boolean; out: string } {
 }
 
 const prepTest = () => ({ pass: 0.6, items: EXAMPLE.check.items.map((it: Json, i: number) => freshItem(it, i)) });
-const prepChapter = (cls = 4) => chapter(cls, [1, 2, 3].map((n) => topic(n, { retrieve: n > 1 })), prepTest());
+const writtenItems = (cls: number): Json[] =>
+  ['short', 'short', 'short', 'short', 'long', 'long'].map((type, i) => ({
+    id: `written-q0${i + 1}`,
+    type,
+    topic: `t0${(i % 3) + 1}`,
+    bloom: 'apply',
+    marks: type === 'long' ? cls : 2,
+    q: T(`Share ${8 + i} rotis between 2 children. Show how.`, `${8 + i} रोटियाँ 2 बच्चों में बाँटो। तरीक़ा दिखाओ।`),
+    model: T('Each child gets half.', 'हर बच्चे को आधा मिलता है।'),
+    rubric: Array.from({ length: type === 'long' ? cls : 2 }, () => T('Writes the share.', 'हिस्सा लिखता है।')),
+  }));
+const prepChapter = (cls = 4): Json => ({ ...chapter(cls, [1, 2, 3].map((n) => topic(n, { retrieve: n > 1 })), prepTest()), written: { items: writtenItems(cls) } });
 
 const shortItem = (): Json => ({
   type: 'short', id: `fx-${++seq}`, bloom: 'understand', marks: 2,
@@ -132,6 +143,17 @@ describe('Classes 4–5: Preparatory band plus the handover pack', () => {
     const out = run(ch).out;
     expect(out).toContain('needs 8–10 items');
     expect(out).toContain('must not include exam tips');
+  });
+  it('refuses written questions that are too few, need a picture, or have fewer points than marks', () => {
+    const few = prepChapter();
+    few.written.items.pop();
+    expect(run(few).out).toContain('4 short and 2 long');
+    const picture = prepChapter();
+    picture.written.items[0].q.en = 'What does the picture show?';
+    expect(run(picture).out).toContain('must stand alone on paper');
+    const points = prepChapter();
+    points.written.items[4].rubric.pop();
+    expect(run(points).out).toContain('needs 4 marking points');
   });
   it('refuses more than 30% of topics without a lab', () => {
     const ch = prepChapter();
