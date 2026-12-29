@@ -84,6 +84,8 @@ const nextConfig = {
       // A route that later runs the coach's pack (src/lib/family/coach/pack.ts reads every chapter of the child's books)
       // needs the same line.
       '/api/family/book/check': ['./packed/reader/content/**'],
+      // C673: a written answer is checked against the chapter file's own marking points.
+      '/api/family/book/answer-check': ['./packed/reader/content/**'],
       // C666: a parent's connected assistant reads the child's chapters from the same files.
       '/api/family/mcp': ['./packed/reader/content/**'],
       // C668: an improvement group's two tests are made from the chapters' questions.

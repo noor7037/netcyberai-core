@@ -13824,6 +13824,9 @@ export const en = {
   'fam.book.ask': 'Ask the tutor',
   // w22-s2 end
   // w23-b begin
+  'control.m6.sys.meaning.family_answer_check_daily_requests': 'Written or spoken answers one Family account may have checked in a day.',
+  'control.ai.profile.name.family.answer_check': 'Answer check (a child’s written or spoken answer)',
+  'control.ai.profile.about.family.answer_check': 'Reads a child’s practice answer against the book’s own marking points and says which points it has. The app counts the stars. The answer is not stored. It sees a child’s own words, so only a service cleared for children can be chosen. Until it has its own, it uses the tutor’s service.',
   'control.m6.sys.meaning.family_word_help_daily_requests': 'Fresh word helps (meaning and translation of a tapped word) one Family account may ask for in a day. Answers already kept are free.',
   'control.ai.profile.name.family.word_help': 'Word help (meaning and translation of a tapped word)',
   'control.ai.profile.about.family.word_help': 'Gives the meaning and the translation of a word or sentence a child taps, in the language the child chose. It is sent the tapped text and its sentence, never a name, and answers are kept for every child. It sees a child’s own words, so only a service cleared for children can be chosen. Until it has its own, it uses the tutor’s service.',

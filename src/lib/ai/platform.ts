@@ -61,6 +61,7 @@ export type ProfileId =
   | 'family.parent_report'
   | 'family.qc'
   | 'family.word_help'
+  | 'family.answer_check'
   | 'family.voice_call'
   | 'family.video_review'
   | 'copilot.draft'
@@ -133,6 +134,10 @@ export const PROFILES: readonly AiProfile[] = [
   // Control gives it one. besideCall: it takes no place in the family's daily AI requests (the tutor's); the route counts
   // its own generous per-account allowance (family.ai_daily.word_helps) before it asks.
   { id: 'family.word_help', carriesChildWords: true, capability: 'text', audience: 'family', callMs: 12_000, firstTextMs: 6_000, chainFrom: 'family.resolver', besideCall: true },
+  // C673: a child's spoken or typed answer read against the book's own marking points. The child's own words, so only a
+  // provider cleared for minors; it follows the tutor's chain until Control gives it one. besideCall, like word help: the
+  // route counts its own daily allowance (family.ai_daily.answer_checks).
+  { id: 'family.answer_check', carriesChildWords: true, capability: 'text', audience: 'family', callMs: 16_000, firstTextMs: 8_000, chainFrom: 'family.resolver', besideCall: true },
   // W16-A4: the call's realtime leg, a live two-way voice the phone opens straight to the provider with a token the
   // server mints (src/app/api/family/voice/call/token). The child's voice goes to that provider, so only one cleared for
   // minors may serve it. No provider today: the call then uses the chain (listen, answer, speak) and says nothing of it.
