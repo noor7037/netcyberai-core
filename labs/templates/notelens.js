@@ -1,25 +1,26 @@
 // NetCyberAI Labs: reading a rupee note with a lens. A note lies on the table and a round lens waits beside it. Tap
 // anywhere on the note and the lens slides there and magnifies that patch. Five spots carry a name: the portrait, the
-// emblem, the number in the corner, the panel of languages along the side, and the security thread. Find all five and
+// emblem, the number in the corner, the panel of languages on the back, and the security thread. Find all five and
 // the note is read.
 // Config: { spots: [five names] }
 (function () {
   const { esc } = window.NCA_LIB;
   const W = 370, H = 385;
-  const NOTE = { x: 35, y: 56, w: 300, h: 150 };
+  const NOTE = { x: 35, y: 32, w: 300, h: 108 };   // the front; the back sits below it
+  const BACK = { x: 35, y: 148, w: 130, h: 58 };
   const SPOT = {
-    portrait: { x: 82, y: 128, r: 27, name: { en: 'the portrait', hi: 'तस्वीर' } },
-    emblem: { x: 130, y: 104, r: 20, name: { en: 'the emblem', hi: 'राजचिह्न' } },
-    numeral: { x: 298, y: 100, r: 22, name: { en: 'the number', hi: 'अंक' } },
-    panel: { x: 55, y: 176, r: 24, name: { en: 'the panel of languages', hi: 'भाषाओं की पट्टी' } },
-    thread: { x: 214, y: 132, r: 20, name: { en: 'the security thread', hi: 'सुरक्षा धागा' } },
+    portrait: { x: 185, y: 86, r: 27, name: { en: 'the portrait', hi: 'तस्वीर' } },
+    emblem: { x: 298, y: 74, r: 20, name: { en: 'the emblem', hi: 'राजचिह्न' } },
+    numeral: { x: 296, y: 118, r: 22, name: { en: 'the number', hi: 'अंक' } },
+    panel: { x: 100, y: 177, r: 26, name: { en: 'the panel of languages', hi: 'भाषाओं की पट्टी' } },
+    thread: { x: 236, y: 86, r: 20, name: { en: 'the security thread', hi: 'सुरक्षा धागा' } },
   };
   const ALL = ['portrait', 'emblem', 'numeral', 'panel', 'thread'];
   const FACT = {
-    portrait: { en: 'Mahatma Gandhi is on every note, in the same place on the right of the panel.', hi: 'हर नोट पर महात्मा गांधी की तस्वीर होती है।' },
-    emblem: { en: 'The emblem of India is printed above the portrait: the Lion Capital.', hi: 'तस्वीर के ऊपर भारत का राजचिह्न छपा है: सिंह-मुद्रा।' },
+    portrait: { en: 'Mahatma Gandhi is in the middle of the front of every note.', hi: 'हर नोट के सामने वाले हिस्से के बीच में महात्मा गांधी की तस्वीर होती है।' },
+    emblem: { en: 'The emblem of India, the Lion Capital, is printed on the right of the front.', hi: 'सामने दाईं ओर भारत का राजचिह्न छपा है: सिंह-मुद्रा।' },
     numeral: { en: 'The value is written as a number in the corner, so you can read it at a glance.', hi: 'कोने में अंकों में मूल्य लिखा है, जिससे वह तुरंत पढ़ा जा सके।' },
-    panel: { en: 'The panel along the side carries the value in many Indian languages.', hi: 'किनारे की पट्टी पर मूल्य कई भारतीय भाषाओं में लिखा है।' },
+    panel: { en: 'The panel on the back carries the value in many Indian languages.', hi: 'पीछे की पट्टी पर मूल्य कई भारतीय भाषाओं में लिखा है।' },
     thread: { en: 'The thread is inside the paper, not printed on it. Hold a real note to the light and it shows.', hi: 'धागा कागज़ के अंदर है, छपा नहीं। असली नोट को रोशनी में देखो।' },
   };
 
@@ -80,7 +81,8 @@
       function noteBody() {
         let s = '<rect x="' + NOTE.x + '" y="' + NOTE.y + '" width="' + NOTE.w + '" height="' + NOTE.h + '" rx="9" fill="#E4DCF0" stroke="#6B5B8A" stroke-width="2"/>';
         s += '<rect x="' + (NOTE.x + 6) + '" y="' + (NOTE.y + 6) + '" width="' + (NOTE.w - 12) + '" height="' + (NOTE.h - 12) + '" rx="6" fill="none" stroke="#A99BC4" stroke-width="1.2"/>';
-        // the portrait in its oval frame
+        // the portrait in its oval frame, in the middle of the front
+        s += '<g transform="translate(103,-42)">';
         s += '<ellipse cx="82" cy="128" rx="27" ry="34" fill="#F3EEF9" stroke="#6B5B8A" stroke-width="1.6"/>';
         // the head: bald crown, two ears, round spectacles on the nose, and the shawl across the shoulders
         s += '<path d="M70 120 q0 -14 12 -14 q12 0 12 14 v8 q0 12 -12 12 q-12 0 -12 -12 z" fill="#E0D3F0" stroke="#6B5B8A" stroke-width="1.4"/>';
@@ -92,7 +94,9 @@
         s += '<path d="M82 120 v3 M79.6 125 q2.4 2 4.8 0" fill="none" stroke="#6B5B8A" stroke-width="1.1"/>';
         s += '<path d="M64 150 q18 -14 36 0 q-18 8 -36 0 z" fill="#CDBFE4" stroke="#6B5B8A" stroke-width="1.3"/>';
         s += '<path d="M72 140 q10 6 20 0" fill="none" stroke="#8B7BAE" stroke-width="1.1"/>';
-        // the emblem above the portrait: a small pillar with three heads and a base
+        s += '</g>';
+        // the emblem on the right: a small pillar with three heads and a base
+        s += '<g transform="translate(168,-26)">';
         s += '<rect x="119" y="100" width="22" height="7" rx="1.6" fill="#CDBFE4" stroke="#6B5B8A" stroke-width="1.2"/>';
         s += '<circle cx="130" cy="103.5" r="1.7" fill="none" stroke="#6B5B8A" stroke-width="0.9"/>';
         [-6.5, 0, 6.5].forEach((dx, i) => {
@@ -100,17 +104,19 @@
           s += '<path d="M' + (130 + dx - 4) + ' ' + (cy + 5) + ' q0 -6 4 -6 q4 0 4 6 z" fill="#CDBFE4" stroke="#6B5B8A" stroke-width="1"/>';
           s += '<circle cx="' + (130 + dx) + '" cy="' + (cy + 3) + '" r="1" fill="#6B5B8A"/>';
         });
-        s += '<path d="M119 110 h22" stroke="#6B5B8A" stroke-width="1.4"/>';
-        // the number in the corner
-        s += '<text x="298" y="108" text-anchor="middle" font-size="26" font-weight="800" fill="#4B3A6B">100</text>';
-        s += '<text x="298" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#4B3A6B">भारत</text>';
-        s += '<text x="298" y="87" text-anchor="middle" font-size="8" font-weight="700" fill="#4B3A6B">INDIA</text>';
-        // the panel of languages down the left edge
-        s += '<rect x="44" y="150" width="22" height="52" rx="2" fill="#F3EEF9" stroke="#6B5B8A" stroke-width="1.2"/>';
-        for (let i = 0; i < 9; i++) s += '<path d="M47 ' + (155 + i * 5.4) + ' h16" stroke="#8B7BAE" stroke-width="1.2"/>';
+        s += '<path d="M119 110 h22" stroke="#6B5B8A" stroke-width="1.4"/></g>';
+        // the number in two corners
+        s += '<text x="64" y="58" text-anchor="middle" font-size="17" font-weight="800" fill="#4B3A6B">100</text>';
+        s += '<text x="296" y="128" text-anchor="middle" font-size="26" font-weight="800" fill="#4B3A6B">100</text>';
+        s += '<text x="98" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#4B3A6B">भारत</text>';
+        s += '<text x="98" y="87" text-anchor="middle" font-size="8" font-weight="700" fill="#4B3A6B">INDIA</text>';
+        // the back of the note, with the panel of languages in the middle
+        s += '<rect x="' + BACK.x + '" y="' + BACK.y + '" width="' + BACK.w + '" height="' + BACK.h + '" rx="6" fill="#E4DCF0" stroke="#6B5B8A" stroke-width="1.8"/>';
+        s += '<rect x="89" y="151" width="22" height="52" rx="2" fill="#F3EEF9" stroke="#6B5B8A" stroke-width="1.2"/>';
+        for (let i = 0; i < 9; i++) s += '<path d="M92 ' + (156 + i * 5.4) + ' h16" stroke="#8B7BAE" stroke-width="1.2"/>';
         // the security thread: inside the paper, so it is dashed and faint
-        s += '<path d="M214 62 v138" stroke="#9C8CBE" stroke-width="4" stroke-dasharray="3 3"/>';
-        s += '<text x="150" y="196" text-anchor="middle" font-size="9" font-weight="700" fill="#4B3A6B">एक सौ रुपये</text>';
+        s += '<path d="M236 38 v96" stroke="#9C8CBE" stroke-width="4" stroke-dasharray="3 3"/>';
+        s += '<text x="98" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#4B3A6B">एक सौ रुपये</text>';
         return s;
       }
 
@@ -118,6 +124,7 @@
         let s = '<rect width="' + W + '" height="' + H + '" fill="#F7F4FB"/>';
         s += '<text x="14" y="22" font-size="10.5" font-weight="800" fill="#4B3A6B">' + esc(api.t({ en: 'a note and a lens', hi: 'एक नोट और एक लेंस' })) + '</text>';
         s += '<g class="nt-note" data-key="note">' + noteBody() + '</g>';
+        s += '<text x="174" y="181" font-size="10.5" font-weight="700" fill="#4B3A6B">' + esc(api.t({ en: 'the back of the note', hi: 'नोट का पीछे वाला हिस्सा' })) + '</text>';
         spots.forEach((k) => {
           const p = SPOT[k];
           s += '<g class="nt-row" data-key="spot:' + k + '" role="button" tabindex="0" aria-label="' + esc(nm(k)) + '">';

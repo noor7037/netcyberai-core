@@ -1,5 +1,5 @@
 // NetCyberAI Labs: a boat down the island chain. The Bay of Bengal holds two island groups of India: the Andamans in
-// the north and the Nicobars in the south, with the Ten Degree Channel between them. A boat waits at Port Blair. Tap the
+// the north and the Nicobars in the south, with the Ten Degree Channel between them. A boat waits at Sri Vijaya Puram. Tap the
 // next island down the chain and the boat sails to it, leaving a wake, and the card says what is there. The last stop is
 // Indira Point on Great Nicobar, the southernmost tip of India.
 // Config: { stops: [five names] }
@@ -9,9 +9,9 @@
 
   // north to south, the order the boat must keep
   const STOP = {
-    portblair: { x: 156, y: 96, r: 23, name: { en: 'Port Blair', hi: 'पोर्ट ब्लेयर' },
-      fact: { en: 'Port Blair is the capital of the islands. It sits in the Andaman group, in the Bay of Bengal.',
-              hi: 'पोर्ट ब्लेयर द्वीपों की राजधानी है। यह अंडमान समूह में, बंगाल की खाड़ी में है।' } },
+    portblair: { x: 156, y: 96, r: 23, name: { en: 'Sri Vijaya Puram', hi: 'श्री विजयपुरम' },
+      fact: { en: 'This town, once called Port Blair, is the capital of the islands. It sits in the Andaman group, in the Bay of Bengal.',
+              hi: 'यह शहर, जिसका पुराना नाम पोर्ट ब्लेयर था, द्वीपों की राजधानी है। यह अंडमान समूह में, बंगाल की खाड़ी में है।' } },
     barren: { x: 214, y: 142, r: 17, name: { en: 'Barren Island', hi: 'बैरन द्वीप' },
       fact: { en: 'Barren Island is the only active volcano in India. Smoke still comes out of it.',
               hi: 'बैरन द्वीप भारत का एकमात्र जीवित ज्वालामुखी है। उसमें से अब भी धुआँ निकलता है।' } },
@@ -33,13 +33,13 @@
       colour: '#0E7490',
       tier: 'mid',
       name: { en: 'A boat down the islands', hi: 'द्वीपों से नीचे नाव' },
-      about: { en: 'Sail south from Port Blair to Indira Point, island by island, and see what each stop holds: the capital, a live volcano, the channel between the two groups, and the southern tip of India.',
-               hi: 'पोर्ट ब्लेयर से इंदिरा पॉइंट तक द्वीप-द्वीप दक्षिण की ओर चलो और देखो हर पड़ाव पर क्या है: राजधानी, जीवित ज्वालामुखी, दोनों समूहों के बीच का चैनल, और भारत का दक्षिणी सिरा।' },
+      about: { en: 'Sail south from Sri Vijaya Puram to Indira Point, island by island, and see what each stop holds: the capital, a live volcano, the channel between the two groups, and the southern tip of India.',
+               hi: 'श्री विजयपुरम से इंदिरा पॉइंट तक द्वीप-द्वीप दक्षिण की ओर चलो और देखो हर पड़ाव पर क्या है: राजधानी, जीवित ज्वालामुखी, दोनों समूहों के बीच का चैनल, और भारत का दक्षिणी सिरा।' },
       subjects: 'evs 4-6 (our country, islands, landforms), social science 6-7 (map of India)',
       config: '{ stops: [five names] }',
       targets: ['stop:portblair', 'stop:barren', 'stop:channel', 'stop:greatnicobar', 'stop:indirapoint', 'reset'],
       events: ['sailed:portblair', 'sailed:barren', 'sailed:channel', 'sailed:greatnicobar', 'sailed:indirapoint', 'wrong:portblair', 'wrong:barren', 'wrong:channel', 'wrong:greatnicobar', 'wrong:indirapoint', 'all-sailed', 'reset'],
-      notes: 'The order is the domain rule: the boat only sails south, so the stops are visited Port Blair, Barren Island, the Ten Degree Channel, Great Nicobar, Indira Point. The channel is drawn as water, not land, so a child never taps a gap expecting an island.',
+      notes: 'The order is the domain rule: the boat only sails south, so the stops are visited Sri Vijaya Puram, Barren Island, the Ten Degree Channel, Great Nicobar, Indira Point. The channel is drawn as water, not land, so a child never taps a gap expecting an island.',
     },
     css: `
 .im-hit { cursor: pointer; }
@@ -149,7 +149,7 @@
           lines.push(line.trim());
           lines.slice(0, 2).forEach((l, i) => { s += '<text x="22" y="' + (352 + i * 13) + '" font-size="9.5" fill="#2F5C56">' + esc(l) + '</text>'; });
         } else {
-          s += '<text x="185" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7A8B85">' + esc(api.t({ en: 'tap Port Blair to start sailing south', hi: 'दक्षिण चलने के लिए पोर्ट ब्लेयर दबाओ' })) + '</text>';
+          s += '<text x="185" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7A8B85">' + esc(api.t({ en: 'tap Sri Vijaya Puram to start sailing south', hi: 'दक्षिण चलने के लिए श्री विजयपुरम दबाओ' })) + '</text>';
         }
         s += '<g data-key="reset" role="button" tabindex="0" aria-label="' + esc(api.t({ en: 'start again', hi: 'फिर से शुरू' })) + '">';
         s += '<rect x="292" y="56" width="64" height="22" rx="5" fill="#D7EDE8" stroke="#0F766E" stroke-width="1.6"/>';
