@@ -3520,6 +3520,48 @@ const impHindi = async (page) => {
   await speak('हिन्दी')(page);
   await page.waitForTimeout(500);
 };
+// c669 begin: the weekly view of the same group: lessons recorded, three children's parents connected, two said yes.
+const impWeeks = (hindi) => async (page) => {
+  await impGroup(page);
+  const { rows } = await db.pg.query(`select group_id, class_id, subject, created_by from improvement_groups where school_id = '${SCHOOL}' order by created_at desc limit 1`);
+  const g = rows[0];
+  await db.pg.query(`update improvement_groups set starts_on = starts_on - 9, ends_on = ends_on - 9 where group_id = $1`, [g.group_id]);
+  await db.pg.query(
+    `insert into syllabus_progress (school_id, teacher_id, class_id, subject_id, topic, status, date)
+     select '${SCHOOL}', (select teacher_id from teachers where school_id = '${SCHOOL}' limit 1), $1, s.subject_id, 'Lesson', 'taught', (now() at time zone 'Asia/Kolkata')::date - d
+       from subjects s, unnest(array[1, 2, 5, 6, 7]) d where s.school_id = '${SCHOOL}' and lower(s.name) in ($2, 'maths') on conflict do nothing`,
+    [g.class_id, String(g.subject).replace(/_/g, ' ')]
+  );
+  const kids = (await db.pg.query(`select m.student_id, (select p.parent_id from parent_student_map p where p.student_id = m.student_id limit 1) as parent_id from improvement_members m where m.group_id = $1 order by 1 limit 3`, [g.group_id])).rows;
+  for (const [i, k] of kids.entries()) {
+    const uid = (n) => `f0000000-0000-4000-8000-0000000c66${n}${i}`;
+    const [acc, kid, link] = ['1', '2', '3'].map(uid);
+    if (!k.parent_id) {
+      k.parent_id = uid('4');
+      await db.pg.query(`insert into parents (parent_id, school_id, name, phone, relation) values ($1, '${SCHOOL}', 'Example Guardian', $2, 'Mother') on conflict do nothing`, [k.parent_id, `980000066${i}`]);
+      await db.pg.query(`insert into parent_student_map (school_id, parent_id, student_id) values ('${SCHOOL}', $1, $2) on conflict do nothing`, [k.parent_id, k.student_id]);
+    }
+    await db.pg.query(`insert into family.accounts (account_id, email) values ($1, $2) on conflict do nothing`, [acc, `c669-${i}@example.org`]);
+    await db.pg.query(`insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values ($1, $2, 'Child', 6, 'CBSE', 'en', 'en', 'IN-HR') on conflict do nothing`, [kid, acc]);
+    await db.pg.query(`insert into family.school_links (link_id, account_id, school_id, parent_id) values ($1, $2, '${SCHOOL}', $3) on conflict do nothing`, [link, acc, k.parent_id]);
+    await db.pg.query(`insert into family.child_links (child_id, link_id, account_id, student_id) values ($1, $2, $3, $4) on conflict do nothing`, [kid, link, acc, k.student_id]);
+    if (i === 2) continue;
+    await db.pg.query(`insert into family.consents (account_id, purpose, granted, verification_method, notice_version) values ($1, 'practice_share', true, 'parent_tap', 'fam-notice-6'), ($1, 'study_core', true, 'parent_tap', 'fam-notice-6')`, [acc]);
+    await db.pg.query(
+      `insert into family.attempts (account_id, child_id, subject, topic_key, item_key, kind, answer, correct, answered_on)
+       select $1, $2, $3, 'u.harness.t01', 'i' || d, 'practice', 'a', true, (now() at time zone 'Asia/Kolkata')::date - d from generate_series($4::int, 8, 2) d`,
+      [acc, kid, g.subject, i]
+    );
+    if (i === 0) await db.pg.query(`insert into family.practice_checks (account_id, child_id, group_id, week) values ($1, $2, $3, 1), ($1, $2, $3, 2) on conflict do nothing`, [acc, kid, g.group_id]);
+  }
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-imp-group] button').first().click();
+  if (hindi) await speak('हिन्दी')(page);
+  await page.locator('[data-imp-weeks]').scrollIntoViewIfNeeded({ timeout: 20000 });
+  await page.waitForTimeout(400);
+};
+const impWeeksDone = async (page) => ((await page.locator('[data-imp-weeks] details').count()) === 2 ? null : 'the two weeks are not shown');
+// c669 end
 // c668 end
 const progressDone = (hindi) => async (page) => {
   if (hindi) await backToEnglish(page);
@@ -7970,6 +8012,8 @@ const SCREENS = [
   ['principal', 'c668-answers', '/app/exams/improvement', impAnswers, impAnswersDone],
   ['principal', 'c668-result', '/app/exams/improvement', impResult, impResultDone],
   ['principal', 'c668-hindi', '/app/exams/improvement', impHindi, async () => null],
+  ['principal', 'c669-weeks', '/app/exams/improvement', impWeeks(false), impWeeksDone],
+  ['principal', 'c669-weeks-hindi', '/app/exams/improvement', impWeeks(true), impWeeksDone],
   ['teacher', 'app-exams-teacher', '/app/exams', examsTeacher, examsTeacherDone],
   ['teacher', 'app-exams-entry', `/app/exams/papers/${X_MATHS}`, examsEntry, examsEntryDone],
   // p6-9b end

@@ -625,6 +625,7 @@ ALLOWED_PERMISSIVE = (
         ("family.child_settings", "child_settings_own"),
         # Slice 3 (docs/48): a parent's study priorities for a child; own account only (restrictive twins below).
         ("family.study_priorities", "study_priorities_own"),
+        ("family.practice_checks", "practice_checks_own"),
         # C644 follow-up: the answer a child was shown for a tapped topic, for that child only (restrictive twins below).
         ("family.child_topic_answers", "child_topic_answers_own"),
         # C656: the live call's one-time relay tickets. family_app may only insert a ticket for its own account; no role
@@ -1373,6 +1374,8 @@ REQUIRED_RESTRICTIVE = {
     ("family.child_settings", "child_settings_own_only"),
     ("family.child_settings", "child_settings_one_child"),
     # Slice 3 (docs/48): own account; on a child's own phone that child only, and only the parent writes.
+    ("family.practice_checks", "practice_checks_own_only"),
+    ("family.practice_checks", "practice_checks_parent_only"),
     ("family.study_priorities", "study_priorities_own_only"),
     ("family.study_priorities", "study_priorities_one_child"),
     ("family.study_priorities", "study_priorities_parent_adds"),

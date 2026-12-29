@@ -44,6 +44,8 @@ import {
   readSchoolBooks,
   readExamDates,
   readSchoolTutors,
+  readPracticeGroups,
+  type PracticeGroup,
   readSchoolToday,
   readSchoolWeek,
   redeemConnectCode,
@@ -241,6 +243,21 @@ export async function studyBrainFor(claims: Claims, links: readonly FamilySchool
     if (e instanceof SchoolLinkGoneError) return null;
     throw e;
   }
+}
+
+// C669: the running improvement groups of the children matched to the account's schools. A school that closed its link
+// meanwhile has none.
+export type FamilyPracticeGroup = PracticeGroup & { childId: string };
+export async function practiceGroupsFor(claims: Claims, links: readonly FamilySchoolLink[]): Promise<FamilyPracticeGroup[]> {
+  const out: FamilyPracticeGroup[] = [];
+  for (const l of links.filter((x) => x.children.length > 0)) {
+    const groups = await readPracticeGroups(claims, l.linkId).catch((e) => {
+      if (e instanceof SchoolLinkGoneError) return [];
+      throw e;
+    });
+    for (const g of groups) for (const c of l.children) if (c.studentId === g.studentId) out.push({ ...g, childId: c.childId });
+  }
+  return out;
 }
 
 export async function schoolSyllabusFor(claims: Claims, linkId: string, studentId: string): Promise<SchoolSyllabus | null> {

@@ -1402,6 +1402,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'Read the result: the average before and after, how many children went up, and whether the agreed points are reached.', hi: 'नतीजा पढ़ें: पहले और बाद का औसत, कितने बच्चे आगे बढ़े, और तय अंक पूरे हुए या नहीं।' },
     ],
     tips: [
+      { en: 'Each week, “Who did their part” shows the days a lesson was recorded, the days each child practised at home, and whether the parent checked. Home practice shows only after the parent connects TopperRoot to the school and says yes.', hi: 'हर हफ़्ते “Who did their part” दिखाता है कि कितने दिन पाठ दर्ज हुआ, हर बच्चे ने घर पर कितने दिन अभ्यास किया, और माता-पिता ने देखा या नहीं। घर का अभ्यास तभी दिखता है जब माता-पिता TopperRoot को स्कूल से जोड़ें और हाँ कहें।' },
       { en: 'The questions and the children cannot be changed after the group starts, so the result stays fair.', hi: 'समूह शुरू होने के बाद सवाल और बच्चे बदले नहीं जा सकते, ताकि नतीजा सही रहे।' },
       { en: 'The agreed points are judged only when every child still in the class has sat both tests.', hi: 'तय अंकों का फ़ैसला तभी होता है जब क्लास का हर चुना हुआ बच्चा दोनों टेस्ट दे दे।' },
       { en: 'A teacher sees only the groups of their own classes. Children are never ranked, and families do not see this page.', hi: 'शिक्षक सिर्फ़ अपनी क्लास के समूह देखते हैं। बच्चों की रैंक नहीं बनती, और परिवार यह पेज नहीं देखते।' },
