@@ -86,6 +86,8 @@ const nextConfig = {
       '/api/family/book/check': ['./packed/reader/content/**'],
       // C666: a parent's connected assistant reads the child's chapters from the same files.
       '/api/family/mcp': ['./packed/reader/content/**'],
+      // C668: an improvement group's two tests are made from the chapters' questions.
+      '/api/app/exams/improvement': ['./packed/reader/content/**'],
       // Tech Lab lessons and the lab pages are read from disk (content/tech), not imported.
       '/family/tech': ['./content/tech/**'],
       '/family/tech/**/*': ['./content/tech/**'],

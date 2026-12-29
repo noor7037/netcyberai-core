@@ -3477,6 +3477,50 @@ const progressScreen = (hindi) => async (page) => {
     await page.waitForTimeout(500);
   }
 };
+// c668 begin: improvement groups, made through the real screen, then the answers and the result.
+const impMake = async (page) => {
+  await page.locator('[data-imp-new]').click();
+  const cls = page.locator('[data-imp-class]');
+  for (const v of (await cls.locator('option').evaluateAll((o) => o.map((x) => [x.value, x.textContent]))).filter((x) => /^6|^5/.test(x[1]))) {
+    await cls.selectOption(v[0]);
+    if (await page.locator('[data-imp-subject]').waitFor({ timeout: 8000 }).then(() => true, () => false)) break;
+  }
+  await page.locator('[data-imp-subject]').selectOption({ index: 1 });
+  for (const n of [0, 1]) await page.locator('[data-imp-chapters] input').nth(n).check();
+  const kids = page.locator('[data-imp-children] input');
+  for (let n = 0; n < Math.min(4, await kids.count()); n += 1) await kids.nth(n).check();
+};
+const impMakeDone = async (page) => (await page.locator('[data-imp-make]').isDisabled() ? 'the group cannot be made' : null);
+const impGroup = async (page) => {
+  await impMake(page);
+  await page.locator('[data-imp-make]').click();
+  await page.locator('[data-imp-panel]').waitFor({ timeout: 30000 });
+};
+const impGroupDone = async (page) => ((await page.locator('[data-imp-enter]').count()) > 0 ? null : 'no child to enter answers for');
+const impAnswers = async (page) => {
+  await impGroup(page);
+  await page.locator('[data-imp-enter]').first().click();
+  for (const li of await page.locator('[data-imp-answers] ol > li').all()) await li.locator('button').first().click();
+};
+const impAnswersDone = async (page) => ((await page.locator('[data-imp-answers] button[aria-pressed="true"]').count()) >= 10 ? null : 'the answers were not marked');
+const impResult = async (page) => {
+  await impAnswers(page);
+  await page.locator('[data-imp-save]').click();
+  await page.locator('[data-imp-panel]').waitFor();
+  await db.pg.query(`update improvement_groups set starts_on = starts_on - 29, ends_on = ends_on - 29 where school_id = '${SCHOOL}' and ends_on > current_date + 5`);
+  await db.pg.query(`insert into improvement_answers (school_id, group_id, class_id, student_id, test, answers, entered_by)
+    select a.school_id, a.group_id, a.class_id, a.student_id, 'end', (select array_agg((q ->> 'answer')::smallint order by n) from jsonb_array_elements(g.end_test) with ordinality x(q, n)), a.entered_by
+      from improvement_answers a join improvement_groups g using (group_id) where a.school_id = '${SCHOOL}' and a.test = 'start' on conflict do nothing`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-imp-result]').first().waitFor({ timeout: 20000 });
+};
+const impResultDone = async (page) => ((await page.locator('[data-imp-result]').count()) > 0 ? null : 'no result is shown');
+const impHindi = async (page) => {
+  await impGroup(page);
+  await speak('हिन्दी')(page);
+  await page.waitForTimeout(500);
+};
+// c668 end
 const progressDone = (hindi) => async (page) => {
   if (hindi) await backToEnglish(page);
   const seen = aj5Seen;
@@ -7921,6 +7965,11 @@ const SCREENS = [
   ['principal', 'app-exams-progress', `/app/exams/progress/${xKid(1)}`, progressScreen(false), progressDone(false)],
   ['principal', 'app-exams-progress-hindi', `/app/exams/progress/${xKid(1)}`, progressScreen(true), progressDone(true)],
   // aj-5 end
+  ['principal', 'c668-make', '/app/exams/improvement', impMake, impMakeDone],
+  ['principal', 'c668-group', '/app/exams/improvement', impGroup, impGroupDone],
+  ['principal', 'c668-answers', '/app/exams/improvement', impAnswers, impAnswersDone],
+  ['principal', 'c668-result', '/app/exams/improvement', impResult, impResultDone],
+  ['principal', 'c668-hindi', '/app/exams/improvement', impHindi, async () => null],
   ['teacher', 'app-exams-teacher', '/app/exams', examsTeacher, examsTeacherDone],
   ['teacher', 'app-exams-entry', `/app/exams/papers/${X_MATHS}`, examsEntry, examsEntryDone],
   // p6-9b end
