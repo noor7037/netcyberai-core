@@ -62,9 +62,27 @@ export function writtenQuestion(chapter: ReaderChapter, at: Pick<AnswerCheckInpu
 
 export type Judged = { about: boolean; points: PointMark[]; well: string | null; fix: string | null };
 
+// The words of a text, for comparing: letters, their vowel signs and digits only.
+const wordsOf = (s: string): string[] => s.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+
+// Whether the child really said the words the model calls wrong: most of them are in the answer (it may tidy a spelling).
+function saidIn(quote: unknown, answer: string): boolean {
+  const quoted = typeof quote === 'string' ? wordsOf(quote) : [];
+  const said = new Set(wordsOf(answer));
+  return quoted.length > 0 && quoted.filter((w) => said.has(w)).length / quoted.length >= 0.6;
+}
+
+// The question said back and nothing more: four words or more, all in the question's own order.
+const repeats = (answer: string, question: string): boolean => {
+  const a = wordsOf(answer);
+  return a.length >= 4 && ` ${wordsOf(question).join(' ')} `.includes(` ${a.join(' ')} `);
+};
+
 // Read strictly: one mark for every point, in order, and two short plain lines. Anything else is null (the route says
 // it could not check, and the child compares with the model answer as before).
-export function parseJudged(raw: string, points: number): Judged | null {
+// From prompt v2 a correction must name the child's own wrong words (C676); one that does not is dropped, so a right
+// answer is not told to fix something and keeps its fifth star.
+export function parseJudged(raw: string, points: number, asked: { question: string; answer: string }): Judged | null {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
   if (start < 0 || end <= start) return null;
@@ -81,7 +99,9 @@ export function parseJudged(raw: string, points: number): Judged | null {
     const s = clean(v.replace(/<[^>]*>/g, ' ').replace(/[*_\u0060#]+/g, '').replace(/https?:\S+/gi, ''));
     return s === '' || s.toLowerCase() === 'null' ? null : s.length > LINE_MAX ? `${s.slice(0, LINE_MAX - 1).trimEnd()}…` : s;
   };
-  return { about: o.about, points: o.points, well: line(o.well), fix: line(o.fix) };
+  const about = o.about && !(o.points.every((p) => p === 'no') && repeats(asked.answer, asked.question));
+  const fix = !('wrong' in o) || saidIn(o.wrong, asked.answer) ? line(o.fix) : null;
+  return { about, points: o.points, well: line(o.well), fix };
 }
 
 // One to five stars from the points: a real try always earns one, five only when every point is there and nothing said
@@ -121,7 +141,7 @@ async function giveBackAnswerCheck(db: Db, accountId: string, day: string) {
 // ---- the check: two short transactions with the AI between them (F1-3: no connection is held while it reads) ----------
 
 export type AnswerCheckError = 'daily_limit' | 'failed' | 'not_suitable';
-export type ReadyCheck = { ai: AiContext; answer: string; points: number; text: PreparedText; moderation: PreparedModeration };
+export type ReadyCheck = { ai: AiContext; answer: string; question: string; points: number; text: PreparedText; moderation: PreparedModeration };
 
 // 1. In the family's transaction: a place from the day, and the gateway's own checks.
 export async function prepareAnswerCheck(db: Db, ai: AiContext, classLevel: number | null, q: WrittenQuestion, input: AnswerCheckInput): Promise<{ ok: true; ready: ReadyCheck } | { ok: false; error: AnswerCheckError }> {
@@ -141,14 +161,14 @@ export async function prepareAnswerCheck(db: Db, ai: AiContext, classLevel: numb
     await giveBackAnswerCheck(db, ai.accountId, ai.day);
     return { ok: false, error: 'failed' };
   }
-  return { ok: true, ready: { ai, answer: input.answer, points: q.points.length, text: out.text, moderation: safety.moderation } };
+  return { ok: true, ready: { ai, answer: input.answer, question: q.question, points: q.points.length, text: out.text, moderation: safety.moderation } };
 }
 
 // 2. With no transaction open: the reading, then the safety check on the child's words and the lines together.
 // 3. `finish`, in the next transaction: the metering, and the place given back when nothing could be said.
 export async function runAnswerCheck(r: ReadyCheck): Promise<{ result: { ok: true; review: AnswerReview } | { ok: false; error: AnswerCheckError }; finish: (db: Db) => Promise<void> }> {
   const sent = await r.text.send().catch(() => null);
-  const judged = sent?.result.ok ? parseJudged(sent.result.text, r.points) : null;
+  const judged = sent?.result.ok ? parseJudged(sent.result.text, r.points, r) : null;
   const verdict = judged ? await r.moderation.check({ user: r.answer, assistant: [judged.well, judged.fix].filter(Boolean).join('\n') || undefined }).catch(() => null) : null;
   const result =
     !judged || !verdict
