@@ -14,7 +14,7 @@ import {
 } from "@/lib/family/elaboration";
 import { type Words } from "@/lib/family/fill";
 import { useReducedMotion } from "./InteractiveViews";
-import { showcaseSrc } from "./ShowcaseView";
+import { usePictureSrc } from "./ShowcaseView";
 import { Model3dPic } from "./Model3dPic";
 
 // v21: our own SVG animation for a step, in its own small chunk (only an answer that has one loads it).
@@ -39,6 +39,7 @@ function Pic({
   className?: string;
 }) {
   const reduced = useReducedMotion();
+  const src = usePictureSrc(pic?.svg ?? "", reduced);
   if (!pic) return null;
   void n;
   // A 3D model (a still picture stays on Data saver and weak phones).
@@ -59,7 +60,7 @@ function Pic({
     // eslint-disable-next-line @next/next/no-img-element -- our own drawn SVG as a data URL
     <img
       data-elab-img={pic.kind}
-      src={showcaseSrc(pic.svg, reduced)}
+      src={src}
       alt={pic.caption}
       className={className ?? "mx-auto block h-auto max-h-[34vh] w-full object-contain"}
     />
