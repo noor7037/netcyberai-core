@@ -80,7 +80,7 @@ export const products: CatalogPage[] = [
       'School management on one validated record: students, guardians, classes, admissions and certificates, audited from the first entry and built for schools.',
     heroTitle: 'One validated record for the whole school',
     heroLead:
-      'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record. Every other module reads from it, so attendance, fees and parent messages never disagree, and nothing has to be typed twice. Every change is audited, and self-serve full export is planned but not live yet.',
+      'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record. Every other module reads from it, so attendance, fees and parent messages never disagree, and nothing has to be typed twice. Every change is audited, and the principal can download the main records as CSV files.',
     problem: [
       'The same student is typed into three registers, two spreadsheets and a WhatsApp group.',
       'Guardian numbers go stale, so messages reach the wrong person or nobody.',
@@ -114,7 +114,7 @@ export const products: CatalogPage[] = [
       { question: 'Can we import our existing student list?', answer: 'Yes. A CSV import validates every row before anything is saved, and shows you exactly which rows need fixing.' },
       { question: 'Can one student have several guardians?', answer: 'Yes. Each guardian has their own verified WhatsApp number and their own consent record.' },
       { question: 'Who can issue a Transfer Certificate?', answer: 'Only an authorised person, and only after financial clearance or a formal waiver is recorded.' },
-      { question: 'Can we take all our data out?', answer: 'That is our commitment. PostgreSQL is the single source of truth, and self-serve full export in standard formats is planned but not live yet. The data ownership page tracks what exists today.' },
+      { question: 'Can we take all our data out?', answer: 'Yes, for the main records. The principal and the school admin download students, guardians, staff, attendance, homework, marks, fees, payments and more as CSV files, on every paid plan. One file holding everything, uploaded documents included, is planned but not live yet.' },
     ],
   },
   {
@@ -528,7 +528,7 @@ export const products: CatalogPage[] = [
       'Security built into the product: school-level data isolation, a per-purpose consent ledger, an append-only audit trail and a clear plan for full data export.',
     heroTitle: 'Children’s data, protected by the product itself',
     heroLead:
-      'SchoolingRoot isolates every school at the database layer, records consent per student and purpose, keeps an append-only audit trail of changes, and commits to full data export, which is planned but not live yet. These rules are enforced in the product, not in a policy document, and they apply to every module and every person who signs in.',
+      'SchoolingRoot isolates every school at the database layer, records consent per student and purpose, keeps an append-only audit trail of changes, and offers the main records as CSV downloads on every paid plan. These rules are enforced in the product, not in a policy document, and they apply to every module and every person who signs in.',
     problem: [
       'Student data sits in shared drives and personal phones.',
       'Nobody can say who changed a record, or when.',
@@ -561,7 +561,7 @@ export const products: CatalogPage[] = [
       { question: 'Can another school see our data?', answer: 'No. Row-level security scopes every query to one school at the database layer.' },
       { question: 'Is SchoolingRoot certified for DPDP?', answer: 'We do not claim a certification. The product records consent per purpose and lets schools honour choices; your own legal review decides compliance.' },
       { question: 'Can staff edit the audit trail?', answer: 'No. School staff cannot update or delete audit entries.' },
-      { question: 'Can we leave and take our data?', answer: 'That is the commitment: full export in standard formats is planned but not live yet. The data ownership page states exactly what exists today.' },
+      { question: 'Can we leave and take our data?', answer: 'Yes. You can cancel anytime, and the main school records download as CSV files today, on every paid plan. One file holding everything, uploaded documents included, is planned but not live yet. The data ownership page states exactly what exists.' },
     ],
   },
   {
@@ -575,7 +575,7 @@ export const products: CatalogPage[] = [
       'Reports and analytics from real school records: a live school health score, attendance, results, parent engagement and fee trends, all from one record.',
     heroTitle: 'The whole school, visible without chasing',
     heroLead:
-      'SchoolingRoot turns validated records into the views a principal actually uses: a school health score, attendance and results trends, Pulse coverage and parent replies, fee collection and open exceptions. Every chart comes from the same record the school works in every day, and full export of the underlying data is planned but not live yet.',
+      'SchoolingRoot turns validated records into the views a principal actually uses: a school health score, attendance and results trends, Pulse coverage and parent replies, fee collection and open exceptions. Every chart comes from the same record the school works in every day, and the underlying records can be downloaded as CSV files.',
     problem: [
       'Status comes from asking five people for five spreadsheets.',
       'Reports are assembled once a term, already out of date.',
@@ -606,7 +606,7 @@ export const products: CatalogPage[] = [
     related: ['ai-insights', 'academics', 'attendance-safety'],
     faqs: [
       { question: 'Where do the numbers come from?', answer: 'Only from records entered and validated in the SchoolingRoot portal for your school.' },
-      { question: 'Can we export the data behind a chart?', answer: 'Not yet. Full export of the underlying records is planned but not live; today the numbers are viewed inside SchoolingRoot.' },
+      { question: 'Can we export the data behind a chart?', answer: 'Yes. Each report downloads as a CSV of exactly the rows on screen, and the principal and the school admin can download the underlying records too, for the dates they choose.' },
       { question: 'What is the school health score?', answer: 'A summary of attendance, Pulse coverage, homework, fee follow-ups and open exceptions, with each part shown.' },
       { question: 'Can a group of schools compare them?', answer: 'A group account can see each school it owns, while each school’s data stays isolated.' },
     ],

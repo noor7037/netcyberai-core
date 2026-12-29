@@ -219,6 +219,8 @@ const nextConfig = {
       '/start-pilot',
       '/compare',
       '/compare/:path*',
+      '/hi',
+      '/hi/:path*',
       '/school-app',
       '/teacher-app',
       '/get-started',

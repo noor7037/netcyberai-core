@@ -63,6 +63,8 @@ export function GET() {
     `- [${focusAppName} (by ${companyName})](${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android app that keeps games and distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- [Product Tour](${absoluteUrl('/product-tour')}): interactive walkthrough of the school platform, ${teacherAppName}, ${studentAppName} and parent WhatsApp flows.`,
     link('compareSchoolDay'),
+    link('hiSchoolManagement'),
+    link('hiSchoolFees'),
     '',
     '## Products',
     `- [All Products](${absoluteUrl('/products')}): overview of the connected ${productName} suite.`,
