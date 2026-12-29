@@ -456,7 +456,13 @@ for (const file of files) {
     if (!types.includes('diagram')) bad(`${w}: no diagram step — every topic needs a full-topic visual`);
     else {
       // "Everything is defined, everything is visual": each key term of the topic appears in the topic's diagrams.
-      const words = steps.filter((x) => x.type === 'diagram').flatMap((x) => Object.values(x.texts || {}).map((v) => (v && v.en ? v.en.toLowerCase() : ''))).join(' | ');
+      // A label too long for one line is written as k, k_2, k_3 (C674), so its lines are also read as one phrase.
+      const wrapped = (texts) => Object.keys(texts).filter((k) => texts[`${k}_2`]).map((k) => {
+        const lines = [texts[k]];
+        for (let n = 2; texts[`${k}_${n}`]; n++) lines.push(texts[`${k}_${n}`]);
+        return lines.map((v) => String(v?.en ?? '').toLowerCase()).join(' ');
+      });
+      const words = steps.filter((x) => x.type === 'diagram').flatMap((x) => [...Object.values(x.texts || {}).map((v) => (v && v.en ? v.en.toLowerCase() : '')), ...wrapped(x.texts || {})]).join(' | ');
       for (const term of t.terms || []) {
         const stem = String(term.en || '').toLowerCase().replace(/\(.*?\)/g, '').trim().replace(/(es|s)$/, '');
         if (stem && !words.includes(stem)) bad(`${w}: key term "${term.en}" is not shown in any of the topic's diagrams`);
