@@ -134,7 +134,7 @@ export async function assistantSyllabus(ctx: AssistantReader, q: { subject?: str
 type Step = Json & { type: string };
 type RawItem = Json & { id: string; type: string };
 type RawTopic = Json & { id: string; steps?: Step[]; check?: { items?: RawItem[] } };
-type RawChapter = Json & { topics: RawTopic[]; test?: { items?: RawItem[] } };
+type RawChapter = Json & { topics: RawTopic[]; test?: { items?: RawItem[] }; written?: { items?: RawItem[] } };
 type Opened = { m: Mine; book: Book; chapter: BookChapter; raw: RawChapter };
 
 // A chapter of the child's own book, or the plain reason it cannot be read. Another class's or another school's chapter
@@ -221,11 +221,12 @@ export type QuestionType = (typeof QUESTION_TYPES)[number];
 export const MAX_QUESTIONS = 20;
 const typeOf = (t: string): string => (t === 'ar' ? 'assertion_reason' : t);
 
-// Every checked question of the chapter: its topics' checks, then the chapter test. An id is unique only in its own set,
-// so a question is named "<set>:<id>", the set being the topic's id or "test".
+// Every checked question of the chapter: its topics' checks, then the chapter test, then the short and long questions of Classes 3–5
+// (C670). An id is unique only in its own set, so a question is named "<set>:<id>", the set being the topic's id, "test"
+// or "written".
 function bank(raw: RawChapter): { ref: string; set: string; item: RawItem }[] {
   const of = (set: string, items: RawItem[] | undefined) => (items ?? []).map((item) => ({ ref: `${set}:${item.id}`, set, item }));
-  return [...raw.topics.flatMap((t) => of(t.id, t.check?.items)), ...of('test', raw.test?.items)];
+  return [...raw.topics.flatMap((t) => of(t.id, t.check?.items)), ...of('test', raw.test?.items), ...of('written', raw.written?.items)];
 }
 
 function asked(item: RawItem, lang: Lang): Json {
@@ -286,7 +287,7 @@ export async function assistantQuestions(ctx: AssistantReader, q: QuestionAsk): 
   const o = await open(ctx, q.chapterKey);
   if (!isOpen(o)) return o;
   const lang = langOf(o.m, q.language);
-  if (q.set && q.set !== 'test' && !o.raw.topics.some((t) => t.id === q.set)) return noTopic(o);
+  if (q.set && q.set !== 'test' && q.set !== 'written' && !o.raw.topics.some((t) => t.id === q.set)) return noTopic(o);
   const inSet = bank(o.raw).filter((b) => !q.set || b.set === q.set);
   const byType: Record<string, number> = {};
   for (const b of inSet) byType[typeOf(b.item.type)] = (byType[typeOf(b.item.type)] ?? 0) + 1;

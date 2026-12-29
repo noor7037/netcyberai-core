@@ -59,6 +59,8 @@
     test: { en: 'Chapter test', hi: 'चैप्टर टेस्ट' }, testNote: { en: '20 questions in the board pattern: case-based, assertion-reason, multiple choice, short and long answers. 70% passes. Mark your written answers honestly against the model.', hi: 'बोर्ड पैटर्न में 20 सवाल: केस-बेस्ड, अभिकथन-कारण, MCQ, छोटे और लंबे उत्तर। 70% पर पास। अपने लिखे उत्तरों को मॉडल आंसर से ईमानदारी से मिलाओ।' },
     chapterCheck: { en: 'Chapter Check', hi: 'चैप्टर चेक' }, chapterCheckNote: { en: 'A short check on what you learned in this chapter. Try your best!', hi: 'इस चैप्टर में सीखी बातों का एक छोटा अभ्यास। अपनी समझ से करो!' },
     startChapterCheck: { en: 'Start the chapter check', hi: 'चैप्टर चेक शुरू करो' },
+    written: { en: 'Write your answers', hi: 'लिखकर जवाब दो' }, writtenNote: { en: '4 short and 2 long questions. Write in your notebook or here. Then see the model answer and tick each point you wrote.', hi: '4 छोटे और 2 लंबे सवाल। कॉपी में या यहीं जवाब लिखो। फिर मॉडल आंसर देखो और जो पॉइंट तुमने लिखे हैं, उन पर टिक लगाओ।' },
+    startWritten: { en: 'Start writing', hi: 'लिखना शुरू करो' }, writtenDone: { en: 'You have compared {a} of {b} answers.', hi: 'तुमने {b} में से {a} जवाब मिला लिए हैं।' }, shortQ: { en: 'Short answer', hi: 'छोटा जवाब' }, longQ: { en: 'Long answer', hi: 'लंबा जवाब' },
     testLocked: { en: 'Opens when every topic is complete.', hi: 'सारे टॉपिक पूरे होने पर खुलेगा।' }, startTest: { en: 'Start the chapter test', hi: 'चैप्टर टेस्ट शुरू करो' }, finishTest: { en: 'See my result', hi: 'मेरा रिज़ल्ट दिखाओ' },
     testPass: { en: 'Chapter complete. You understood this chapter.', hi: 'चैप्टर पूरा हुआ। तुमने यह चैप्टर समझ लिया।' }, testAgain: { en: 'Not yet. Look at the explanations, revisit the topics you missed, and try again.', hi: 'अभी नहीं। जवाब समझो, जो टॉपिक कमज़ोर रहे उन्हें दोबारा पढ़ो, और फिर कोशिश करो।' },
     answerAll: { en: 'Answer every question first ({n} left).', hi: 'पहले सारे सवालों के जवाब दो ({n} बाक़ी)।' },
@@ -758,7 +760,8 @@
       ${due ? `<section class="card remember noread"><h3>🧠 ${esc(t(U.remember))}</h3><p>${esc(fill(t(U.rememberNote), { t: t(due.short) }))}</p><div class="row"><button type="button" class="btn-go" data-review="${due.id}">${esc(t(U.rememberGo))}</button><button type="button" class="btn" data-later="${due.id}">${esc(t(U.later))}</button></div></section>` : ''}
       <section class="card"><div class="eyebrow">${esc(t(U.bigIdea))}</div><p style="font-weight:700" ${L()}>${rt(ch.big_idea)}</p><ul class="pts">${ch.outcomes.map((o) => `<li ${L()}>${rt(o)}</li>`).join('')}</ul></section>
       <section class="card noread"><div class="eyebrow">${esc(t(U.topics))} · ${done}/${ch.topics.length}</div><div class="progressline"><i style="width:${Math.round((done / ch.topics.length) * 100)}%"></i></div><p class="mini" style="margin:0 0 4px">${esc(t(U.chRead))}</p>${readBar('chapter', chapterShare())}${topicList()}</section>
-      ${ch.class <= 2 ? `<section class="card noread"><h3>🌱 ${esc(t(U.bigIdea))}</h3><p class="mini">${esc(t(U.formativeNoTest))}</p></section>` : ch.class === 3 ? `<section class="card noread"><h3>📝 ${esc(t(U.chapterCheck))}</h3><p class="mini">${esc(t(U.chapterCheckNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startChapterCheck))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>` : `<section class="card noread"><h3>📝 ${esc(t(U.test))}</h3><p class="mini">${esc(t(U.testNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startTest))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>`}
+      ${ch.class <= 2 ? `<section class="card noread"><h3>🌱 ${esc(t(U.bigIdea))}</h3><p class="mini">${esc(t(U.formativeNoTest))}</p></section>` : ch.class <= 5 ? `<section class="card noread"><h3>📝 ${esc(t(U.chapterCheck))}</h3><p class="mini">${esc(t(U.chapterCheckNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startChapterCheck))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>` : `<section class="card noread"><h3>📝 ${esc(t(U.test))}</h3><p class="mini">${esc(t(U.testNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startTest))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>`}
+      ${writtenItems().length ? `<section class="card noread"><h3>✏️ ${esc(t(U.written))}</h3><p class="mini">${esc(t(U.writtenNote))}</p>${writtenDone() ? `<p><b>${esc(fill(t(U.writtenDone), { a: writtenDone(), b: writtenItems().length }))}</b></p>` : ''}<div class="row"><button type="button" class="btn-go" data-written>${esc(t(U.startWritten))}</button></div></section>` : ''}
       <section class="card noread"><label class="parent"><input type="checkbox" data-parent ${S.parentOpen ? 'checked' : ''}><span>${esc(t(U.parent))}</span></label></section>`;
     layout(body, null);
     whereAmI();
@@ -897,7 +900,7 @@
     if (!S.ch || !Array.isArray(S.ch.test?.items) || !S.ch.test.items.length) return overview();
     S.view = 'test'; S.test = { ns: 'test' + Date.now() };
     hash(`${S.chFile.replace(/\.json$/, '')}~test`);
-    const title = S.ch.class === 3 ? t(U.chapterCheck) : t(U.test);
+    const title = S.ch.class <= 5 ? t(U.chapterCheck) : t(U.test);
     topbar({ title, sub: t(S.ch.title), back: 'overview' });
     renderTest(true);
   }
@@ -912,8 +915,8 @@
       const p = P(); if (!p.test || got / of > p.test.got / p.test.of) { p.test = { got, of, at: Date.now() }; save(); }
       res = `<div class="card result" id="result" aria-live="polite"><div class="big">${Math.round((got / of) * 100)}%</div><p><b>${esc(fill(t(U.score), { a: got, b: of }))}</b></p><p>${esc(t(ok ? U.testPass : U.testAgain))}</p><div class="row" style="justify-content:center"><button type="button" class="btn-go" data-overview>${esc(t(U.chOverview))}</button></div></div>`;
     }
-    const headerTitle = S.ch.class === 3 ? esc(t(U.chapterCheck)) : esc(t(U.test));
-    const headerNote = S.ch.class === 3 ? esc(t(U.chapterCheckNote)) : esc(t(U.testNote));
+    const headerTitle = S.ch.class <= 5 ? esc(t(U.chapterCheck)) : esc(t(U.test));
+    const headerNote = S.ch.class <= 5 ? esc(t(U.chapterCheckNote)) : esc(t(U.testNote));
     const body = `<header class="card"><h1 style="font-size:1.45rem">📝 ${headerTitle}</h1><p class="mini">${headerNote}</p></header>
       ${items.map((it, i) => `<section class="card"><span class="chip">${i + 1}/${items.length} · ${esc(it.type === 'ar' ? 'A–R' : it.type)}</span>${itemHTML(it, ns)}</section>`).join('')}
       ${res || `<div class="continue"><button type="button" class="btn-go" data-finishtest>${esc(t(U.finishTest))}</button></div>${left && showResult ? `<p class="mini" style="text-align:center">${esc(fill(t(U.answerAll), { n: left }))}</p>` : ''}`}`;
@@ -921,6 +924,26 @@
     layout(body, null);
     if (!top) window.scrollTo({ top: y, behavior: 'auto' });
     if (res) document.getElementById('result').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  // "Write your answers" (C670, Classes 3–5): short and long questions the child marks against the model answer. Open at
+  // any time, never scored and never a gate; the phone keeps only which ones were compared.
+  const writtenItems = () => (S.ch && S.ch.written && S.ch.written.items) || [];
+  const writtenDone = () => { const w = P().written || {}; return writtenItems().filter((it) => w[it.id]).length; };
+  function openWritten() {
+    if (!writtenItems().length) return overview();
+    sayHalt();
+    S.view = 'written'; S.written = { ns: 'wr' + Date.now() };
+    hash(`${S.chFile.replace(/\.json$/, '')}~written`);
+    topbar({ title: t(U.written), sub: t(S.ch.title), back: 'overview' });
+    renderWritten(true);
+  }
+  function renderWritten(top) {
+    const items = writtenItems(), p = P();
+    items.forEach((it) => { const a = S.answers[`${S.written.ns}:${it.id}`]; if (a && a.shown && !(p.written && p.written[it.id])) { p.written = Object.assign({}, p.written, { [it.id]: Date.now() }); save(); } });
+    const body = `<header class="card"><h1 style="font-size:1.45rem">✏️ ${esc(t(U.written))}</h1><p class="mini">${esc(t(U.writtenNote))}</p></header>
+      ${items.map((it, i) => `<section class="card"><span class="chip">${i + 1}/${items.length} · ${esc(t(it.type === 'long' ? U.longQ : U.shortQ))}</span>${itemHTML(it, S.written.ns)}</section>`).join('')}
+      <div class="continue"><button type="button" class="btn-go" data-overview>${esc(t(U.chOverview))}</button></div>`;
+    const y = window.scrollY; layout(body, null); if (!top) window.scrollTo({ top: y, behavior: 'auto' });
   }
   function dueReview() {
     const p = P(), week = 7 * 864e5;
@@ -945,6 +968,7 @@
     if (S.view === 'topic') renderTopic(false);
     else if (S.view === 'test') renderTest(false);
     else if (S.view === 'review') renderReview(false);
+    else if (S.view === 'written') { topbar({ title: t(U.written), sub: t(S.ch.title), back: 'overview' }); renderWritten(false); }
     else if (S.view === 'overview') overview();
     else home();
   }
@@ -1018,6 +1042,7 @@
     if (d.model) { const a = S.answers[d.model] || (S.answers[d.model] = { ticks: [] }); a.shown = true; const ta = document.querySelector(`[data-ta="${CSS.escape(d.model)}"]`); if (ta) a.text = ta.value; afterAnswer(true); return; }
     if (d.startcheck !== undefined) { const tp = S.ch.topics[S.ti]; S.check = { tp: tp.id, items: draw(tp), ns: 'chk' + Date.now() }; renderTopic(false); const c = document.getElementById('check'); if (c) c.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); return; }
     if (d.test !== undefined) return openTest();
+    if (d.written !== undefined) return openWritten();
     if (d.finishtest !== undefined) { document.querySelectorAll('[data-ta]').forEach((ta) => { const a = S.answers[ta.dataset.ta]; if (a) a.text = ta.value; }); return renderTest(false, true); }
     if (d.review) return openReview(d.review);
     if (d.later) { P().reviewed[d.later] = Date.now() - 6 * 864e5; save(); return overview(); }
@@ -1038,6 +1063,7 @@
       if (S.check || rerenderAll) renderTopic(false);
     } else if (S.view === 'test' && rerenderAll) renderTest(false);
     else if (S.view === 'review') renderReview(false);
+    else if (S.view === 'written' && rerenderAll) renderWritten(false);
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); document.querySelectorAll('.lightbox').forEach((x) => x.remove()); } });
   window.addEventListener('message', (e) => {
@@ -1085,6 +1111,7 @@
     Promise.all([loadIndex().catch(() => null), openChapter(file + '.json', null)]).then(() => {
       if (!S.ch) return;
       if (sub === 'test') openTest();
+      else if (sub === 'written') openWritten();
       else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0) { S.asked = `${S.ch.chapter_key}~${sub}`; openTopic(i); } }
     }).catch(() => home());
   } else home();
