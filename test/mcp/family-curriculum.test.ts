@@ -129,6 +129,15 @@ describe('parent MCP: the child’s own books', () => {
     got.answers.forEach((a: { answer: string }, i: number) => expect(asked.body.questions[i].options).toContain(a.answer));
   });
 
+  it('gives the short and long questions of a Class 3 chapter, and their marking points only on asking', async () => {
+    const asked = await tool(CHILD, 'questions', { chapterKey: CH1, set: 'written' });
+    expect(asked.body.availableByType).toEqual({ short: 4, long: 2 });
+    expect(asked.text).not.toContain('modelAnswer');
+    const { answers } = (await tool(CHILD, 'answers', { chapterKey: CH1, questionIds: [asked.body.questions[5].questionId] })).body;
+    expect(answers[0].modelAnswer).toBeTruthy();
+    expect(answers[0].markingPoints).toHaveLength(3);
+  });
+
   it('pages through every question once', async () => {
     const seen: string[] = [];
     let from: number | null = 0;
@@ -144,7 +153,7 @@ describe('parent MCP: the child’s own books', () => {
   });
 
   it('says plainly when a kind of question or a topic is not there', async () => {
-    expect((await tool(CHILD, 'questions', { chapterKey: CH1, type: 'long' })).body).toMatchObject({ available: false, reason: 'no_such_questions', total: 0 });
+    expect((await tool(CHILD, 'questions', { chapterKey: CH1, type: 'case' })).body).toMatchObject({ available: false, reason: 'no_such_questions', total: 0 });
     expect((await tool(CHILD, 'chapter', { chapterKey: CH1, topicId: 't99' })).body).toMatchObject({ available: false, reason: 'no_such_topic' });
     expect((await tool(CHILD, 'syllabus', { subject: 'physics' })).body).toMatchObject({ available: false, reason: 'no_book', books: [] });
   });

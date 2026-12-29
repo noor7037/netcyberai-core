@@ -3,7 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { BOOKS } from '@/lib/family/books';
 import { readerChapter, type ReaderChapter } from '@/lib/family/reader-library';
-import { groupOptions, listGroups, makeGroup, readGroup, saveAnswers, stopGroup } from '@/lib/improvement/groups';
+import { groupOptions, listGroups, makeGroup, practiceFor, readGroup, saveAnswers, stopGroup } from '@/lib/improvement/groups';
+import { writtenOf } from '@/lib/improvement/practice';
 import { countRight, groupResult, makeTests, TEST_LENGTH } from '@/lib/improvement/tests';
 import { indiaDate } from '@/lib/time/india';
 
@@ -40,6 +41,24 @@ describe('the two tests', () => {
     if (!made.ok) throw new Error('no tests');
     for (const q of [...made.start, ...made.end]) expect(q.options[q.answer].en).toBe(truth.get(q.q.en));
   });
+
+  it('every chapter of Classes 3 to 5 gives a sheet of 4 short and 2 long questions, one point for each mark; Classes 6 to 10 use their own', async () => {
+    const empty: string[] = [];
+    for (const book of BOOKS.filter((b) => b.classLevel >= 3 && b.classLevel <= 10)) {
+      for (const chapter of book.chapters) {
+        const raw = await readerChapter(book, chapter);
+        const sheet = writtenOf(raw);
+        if (book.classLevel > 5) {
+          if (raw && !sheet.length) empty.push(chapter.key);
+          continue;
+        }
+        expect(sheet.map((q) => q.long), chapter.key).toEqual([false, false, false, false, true, true]);
+        for (const q of sheet) expect(q.points.length, chapter.key).toBe(q.marks);
+      }
+    }
+    // Both of its questions need the book open; the screen says there are none.
+    expect(empty).toEqual(['u.c06.english.fepr1.ch13']);
+  }, 60_000);
 
   it('too few questions is said, not padded', () => {
     expect(makeTests([{ chapter_key: 'u.x', topics: [] }])).toEqual({ ok: false, reason: 'too_few_questions' });
@@ -138,6 +157,16 @@ describe('the groups', () => {
     expect(await view(accountant)).toBeNull();
     expect(await view(other)).toBeNull();
     expect(await as(t2, (c) => listGroups(c, actor(t2)))).toEqual([]);
+  });
+
+  it('the written practice is for those who see the group, and only its own chapters', async () => {
+    const practice = (who: Who, key = keys[0]) => as(who, (c) => practiceFor(c, actor(who), group, key));
+    const sheet = (await practice(t1))!;
+    expect(sheet.length).toBeGreaterThan(0);
+    expect(sheet[0].model.en).toBeTruthy();
+    expect(await practice(principal)).toEqual(sheet);
+    for (const who of [t2, accountant, other]) expect(await practice(who)).toBeNull();
+    expect(await practice(t1, 'u.c10.science.jesc1.ch09')).toBeNull();
   });
 
   it('the database itself keeps the tests, the children and other people’s rows as they are', async () => {

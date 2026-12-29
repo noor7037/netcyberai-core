@@ -7,6 +7,7 @@ import { useToast } from '@/components/ui/Toast';
 import { t as say } from '@/lib/i18n';
 import type { GroupChild, GroupView, PaperQuestion, TestName } from '@/lib/improvement/groups';
 import type { GroupWeek } from '@/lib/improvement/weeks';
+import { Practice } from './Practice';
 import { Weeks } from './Weeks';
 import { CARD, PRIMARY, QUIET, Result, dayWords, subjectKey } from './ImprovementView';
 
@@ -101,6 +102,7 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
           ))}
         </ul>
       </div>
+      {!group.stopped && <Practice group={group} />}
       <Weeks weeks={weeks} />
       {group.mayStop &&
         (asking ? (

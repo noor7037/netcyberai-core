@@ -11,7 +11,7 @@ export const TEST_LENGTH = 20;
 export const TEST_MIN = 10;
 
 type Pick = TestQuestion & { kind: string };
-const words = (v: unknown): Words | null => {
+export const words = (v: unknown): Words | null => {
   if (typeof v === 'string') return v.trim() ? { en: v.trim(), hi: v.trim() } : null;
   const o = (v ?? {}) as { en?: unknown; hi?: unknown };
   const en = typeof o.en === 'string' ? o.en.trim() : '';
@@ -19,7 +19,7 @@ const words = (v: unknown): Words | null => {
   return en || hi ? { en: en || hi, hi: hi || en } : null;
 };
 // A printed paper carries no picture, passage or lab, so a question that points at one is left out.
-const NEEDS_MORE = /\b(picture|figure|diagram|image|graph|map|passage|shown|above|below|lab)\b|चित्र|आरेख|ग्राफ|गद्यांश|नक्श/i;
+export const NEEDS_MORE = /\b(picture|figure|diagram|image|graph|map|passage|shown|above|below|lab)\b|चित्र|आरेख|ग्राफ|गद्यांश|नक्श/i;
 // Options that speak of the other options keep their places.
 const FIXED_ORDER = /\b(all|none|both|neither|above)\b|सभी|दोनों|कोई नहीं|इनमें से/i;
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();

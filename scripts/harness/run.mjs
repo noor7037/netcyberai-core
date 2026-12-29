@@ -3562,6 +3562,24 @@ const impWeeks = (hindi) => async (page) => {
 };
 const impWeeksDone = async (page) => ((await page.locator('[data-imp-weeks] details').count()) === 2 ? null : 'the two weeks are not shown');
 // c669 end
+// c670 begin: the written practice card, then the sheet and the answers as they print.
+const impPractice = (hindi) => async (page) => {
+  await page.emulateMedia({ media: 'screen' });
+  await impGroup(page);
+  if (hindi) await speak('हिन्दी')(page);
+  await page.locator('[data-imp-practice]').scrollIntoViewIfNeeded({ timeout: 20000 });
+};
+const impPracticeDone = async (page) => ((await page.locator('[data-imp-practice] option').count()) === 2 ? null : 'the chapters are not offered');
+const impSheet = (answers) => async (page) => {
+  await impGroup(page);
+  await page.evaluate(() => { window.print = () => {}; const real = window.setTimeout; window.setTimeout = (fn, ms, ...x) => real(fn, ms === 1000 ? 60000 : ms, ...x); });
+  await page.locator(answers ? '[data-imp-practice-answers]' : '[data-imp-practice-print]').click();
+  await page.locator('#nca-print-root li').first().waitFor({ state: 'attached', timeout: 20000 });
+  await page.emulateMedia({ media: 'print' });
+  await page.waitForTimeout(400);
+};
+const impSheetDone = async (page) => ((await page.locator('#nca-print-root ol > li').count()) >= 1 ? null : 'the sheet has no questions');
+// c670 end
 // c668 end
 const progressDone = (hindi) => async (page) => {
   if (hindi) await backToEnglish(page);
@@ -8012,6 +8030,10 @@ const SCREENS = [
   ['principal', 'c668-answers', '/app/exams/improvement', impAnswers, impAnswersDone],
   ['principal', 'c668-result', '/app/exams/improvement', impResult, impResultDone],
   ['principal', 'c668-hindi', '/app/exams/improvement', impHindi, async () => null],
+  ['principal', 'c670-practice', '/app/exams/improvement', impPractice(false), impPracticeDone],
+  ['principal', 'c670-sheet', '/app/exams/improvement', impSheet(false), impSheetDone],
+  ['principal', 'c670-answers', '/app/exams/improvement', impSheet(true), impSheetDone],
+  ['principal', 'c670-practice-hindi', '/app/exams/improvement', impPractice(true), impPracticeDone],
   ['principal', 'c669-weeks', '/app/exams/improvement', impWeeks(false), impWeeksDone],
   ['principal', 'c669-weeks-hindi', '/app/exams/improvement', impWeeks(true), impWeeksDone],
   ['teacher', 'app-exams-teacher', '/app/exams', examsTeacher, examsTeacherDone],

@@ -112,7 +112,7 @@ function serverFor(ctx: Ctx): McpServer {
       description: 'Questions from TopperRoot’s checked bank for this chapter, without their answers: multiple choice, short, long, case and assertion-reason, with how many there are of each.',
       inputSchema: {
         chapterKey,
-        set: z.union([topicId, z.literal('test')]).optional().describe('A topicId for that topic’s questions, or test for the chapter test. All when left out.'),
+        set: z.union([topicId, z.literal('test'), z.literal('written')]).optional().describe('A topicId for that topic’s questions, test for the chapter test, or written for the short and long questions of Classes 3 to 5. All when left out.'),
         type: z.enum(QUESTION_TYPES).optional(),
         from: z.number().int().min(0).max(5000).optional().describe('Where to start; use nextFrom of the last answer.'),
         count: z.number().int().min(1).max(MAX_QUESTIONS).optional(),
