@@ -588,8 +588,10 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
 
     # 3. Locale ---------------------------------------------------------
     locale_contents = meta_content(p.metas, property="og:locale")
-    if locale_contents != ["en_IN"]:
-        problems.append(Problem(route, "og:locale", "en_IN", str(locale_contents)))
+    # The Hindi landing pages under /hi are Hindi (C663); every other page is English.
+    expected_locale = "hi_IN" if route == "/hi" or route.startswith("/hi/") else "en_IN"
+    if locale_contents != [expected_locale]:
+        problems.append(Problem(route, "og:locale", expected_locale, str(locale_contents)))
 
     hreflang_links = [l for l in p.links if l.get("rel") == "alternate" and l.get("hreflang")]
     if not hreflang_links:

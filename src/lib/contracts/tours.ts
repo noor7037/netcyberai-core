@@ -75,6 +75,7 @@ export const TOURS = {
   // p5-8h begin
   reports: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   // p5-8h end
+  'growth-so-far': { steps: [{ slot: 'body' }, { slot: 'body' }] }, // Growth so far (C664)
   // p5-8i begin
   'school-auditor': { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   // w16-a3 begin
