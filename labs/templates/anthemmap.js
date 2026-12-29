@@ -1,4 +1,4 @@
-// NetCyberAI Labs: the map the National Anthem sings about. A rough map of India carries two mountain ranges
+// NetCyberAI Labs: the big rivers and ranges of India, four of them named in the National Anthem. A rough map of India carries two mountain ranges
 // (the Himalaya along the top, the Vindhya across the middle) and five rivers (Ganga, Yamuna, Godavari, Krishna,
 // Kaveri). The names wait as chips below the map. Pick a name, tap the shape it belongs to, and the name tags
 // that shape: a river then runs a blue drop down its course to the sea, a range lifts its peaks.
@@ -9,7 +9,7 @@
 
   const RIVERS = {
     ganga: { pts: [[150, 82], [172, 94], [200, 104], [228, 114], [262, 130]], tag: [203, 96] },
-    yamuna: { pts: [[146, 76], [156, 94], [168, 104]], tag: [142, 108] },
+    yamuna: { pts: [[146, 76], [154, 96], [168, 101], [186, 99]], tag: [142, 108] },
     godavari: { pts: [[172, 160], [196, 174], [222, 184], [252, 196]], tag: [236, 176] },
     krishna: { pts: [[158, 178], [184, 192], [212, 202], [240, 214]], tag: [172, 202] },
     kaveri: { pts: [[168, 216], [186, 230], [210, 244]], tag: [188, 252] },
@@ -48,14 +48,14 @@
     meta: {
       colour: '#0E7490',
       tier: 'mid',
-      name: { en: 'The map in the anthem', hi: 'राष्ट्रगान का नक्शा' },
-      about: { en: 'The anthem names rivers and mountains. Pick a name, tap the shape on the map, and watch the name settle: rivers run a drop down to the sea, ranges lift their peaks.',
-               hi: 'राष्ट्रगान नदियों और पहाड़ों के नाम लेता है। नाम चुनो, नक्शे पर उसका आकार दबाओ और देखो: नदी की बूँद समुद्र तक दौड़ती है, पहाड़ अपनी चोटियाँ उठाते हैं।' },
+      name: { en: 'Rivers and mountains on the map', hi: 'नक्शे पर नदियाँ और पहाड़' },
+      about: { en: 'Five big rivers and two mountain ranges. Pick a name, tap the shape on the map, and watch the name settle: rivers run, ranges lift their peaks.',
+               hi: 'पाँच बड़ी नदियाँ और दो पर्वत। नाम चुनो, नक्शे पर उसका आकार दबाओ और देखो: नदी बहती है, पहाड़ अपनी चोटियाँ उठाते हैं।' },
       subjects: 'evs 4-6 (our country, water), social science 6-7 (physical map of India)',
       config: '{ chips: [seven names] }',
       targets: ['chip:ganga', 'chip:yamuna', 'chip:godavari', 'chip:krishna', 'chip:kaveri', 'chip:himalaya', 'chip:vindhya', 'map:ganga', 'map:yamuna', 'map:godavari', 'map:krishna', 'map:kaveri', 'map:himalaya', 'map:vindhya', 'reset'],
       events: ['picked:ganga', 'picked:yamuna', 'picked:godavari', 'picked:krishna', 'picked:kaveri', 'picked:himalaya', 'picked:vindhya', 'placed:ganga', 'placed:yamuna', 'placed:godavari', 'placed:krishna', 'placed:kaveri', 'placed:himalaya', 'placed:vindhya', 'wrong:ganga', 'wrong:yamuna', 'wrong:godavari', 'wrong:krishna', 'wrong:kaveri', 'wrong:himalaya', 'wrong:vindhya', 'all-placed', 'reset'],
-      notes: 'The five rivers and two ranges are exactly the ones the anthem calls on, so the config may only hold those seven names. Chips are shuffled away from the map order so a name is never in the place the answer sits, and the answer is the shape itself: a wavy line that reaches the edge of the land is a river, a band of peaks is a range.',
+      notes: 'The anthem names only the Yamuna, the Ganga, the Vindhya and the Himalaya; the Godavari, Krishna and Kaveri are other big rivers on the map. The config may only hold these seven names. Chips are shuffled away from the map order so a name is never in the place the answer sits, and the answer is the shape itself: a wavy line that reaches the edge of the land is a river, a band of peaks is a range.',
     },
     css: `
 .am-hit { cursor: pointer; }
@@ -77,11 +77,11 @@
       const c = config || {};
       if (c.chips !== undefined) {
         if (!Array.isArray(c.chips) || c.chips.length !== 7) {
-          e.push('chips must list exactly the seven names the anthem uses: five rivers and two ranges');
+          e.push('chips must list exactly the seven names on the map: five rivers and two ranges');
         } else {
           const seen = {};
           c.chips.forEach((k) => {
-            if (ALL.indexOf(k) < 0) e.push('unknown name "' + k + '": the anthem names Ganga, Yamuna, Godavari, Krishna, Kaveri, Himalaya, Vindhya');
+            if (ALL.indexOf(k) < 0) e.push('unknown name "' + k + '": use Ganga, Yamuna, Godavari, Krishna, Kaveri, Himalaya, Vindhya');
             if (seen[k]) e.push('"' + k + '" is listed twice');
             seen[k] = 1;
           });
@@ -108,9 +108,11 @@
       let newest = null;   // only the river just placed runs the flow, so a redraw never re-runs the others
       const nm = (k) => api.t(NAME[k]);
 
+      // a tap counts for the line it lands on: the frames overlap, so they only show the keyboard focus
+      const HIT = (d) => '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity="0" stroke-width="16" stroke-linecap="round" pointer-events="stroke"/>';
       function ridge(kind, done) {
         const r = RANGES[kind];
-        let g = '<path d="' + r.path + '" fill="none" stroke="#8C6A4A" stroke-width="2.6" stroke-linecap="round"/>';
+        let g = HIT(r.path) + '<path d="' + r.path + '" fill="none" stroke="#8C6A4A" stroke-width="2.6" stroke-linecap="round"/>';
         const pts = kind === 'himalaya' ? [[130, 72], [154, 74], [178, 74], [202, 76], [226, 80], [248, 86], [266, 92]]
                                         : [[150, 144], [168, 148], [188, 150], [204, 150]];
         pts.forEach((p) => {
@@ -124,7 +126,7 @@
         const r = RIVERS[kind];
         const d = r.pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
         const flow = done && newest === kind;
-        return '<path d="' + d + '" pathLength="100" class="' + (flow ? 'am-flow' : '') + '" fill="none" stroke="' + (done ? '#1D6FB8' : '#5B93C4') + '" stroke-width="' + (done ? 4.4 : 3) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+        return HIT(d) + '<path d="' + d + '" pathLength="100" class="' + (flow ? 'am-flow' : '') + '" fill="none" stroke="' + (done ? '#1D6FB8' : '#5B93C4') + '" stroke-width="' + (done ? 4.4 : 3) + '" stroke-linecap="round" stroke-linejoin="round"/>';
       }
       function scene() {
         let s = '<defs><linearGradient id="amSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEFF7"/><stop offset="1" stop-color="#BFE0EF"/></linearGradient></defs>';
@@ -144,7 +146,7 @@
         Object.keys(RANGES).forEach((k) => {
           const on = !!placed[k];
           s += '<g class="am-hit" data-key="map:' + k + '" role="button" tabindex="0" aria-label="' + esc(api.t({ en: 'the ' + NAME[k].en + ' range', hi: NAME[k].hi + ' पर्वत' })) + '">';
-          s += '<rect class="am-ring" x="' + (RANGES[k].tag[0] - 70) + '" y="' + (RANGES[k].tag[1] - 26) + '" width="150" height="46" fill="transparent"/>';
+          s += '<rect class="am-ring" pointer-events="none" x="' + (RANGES[k].tag[0] - 70) + '" y="' + (RANGES[k].tag[1] - 26) + '" width="150" height="46" fill="transparent"/>';
           s += '<g class="' + (on ? 'am-lift' : '') + '">' + ridge(k, on) + '</g>';
           if (on) s += '<text x="' + RANGES[k].tag[0] + '" y="' + RANGES[k].tag[1] + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5B3A1E">' + esc(nm(k)) + '</text>';
           s += '</g>';
@@ -155,7 +157,7 @@
           const r = RIVERS[k];
           s += '<g class="am-hit" data-key="map:' + k + '" role="button" tabindex="0" aria-label="' + esc(api.t({ en: 'a river', hi: 'एक नदी' })) + '">';
           const xs = r.pts.map((p) => p[0]), ys = r.pts.map((p) => p[1]);
-          s += '<rect class="am-ring" x="' + (Math.min.apply(null, xs) - 10) + '" y="' + (Math.min.apply(null, ys) - 10) + '" width="' + (Math.max.apply(null, xs) - Math.min.apply(null, xs) + 20) + '" height="' + (Math.max.apply(null, ys) - Math.min.apply(null, ys) + 20) + '" fill="transparent"/>';
+          s += '<rect class="am-ring" pointer-events="none" x="' + (Math.min.apply(null, xs) - 10) + '" y="' + (Math.min.apply(null, ys) - 10) + '" width="' + (Math.max.apply(null, xs) - Math.min.apply(null, xs) + 20) + '" height="' + (Math.max.apply(null, ys) - Math.min.apply(null, ys) + 20) + '" fill="transparent"/>';
           s += riverLine(k, on);
           if (on) {
             const mouth = r.pts[r.pts.length - 1];
