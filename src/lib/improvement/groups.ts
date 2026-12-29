@@ -9,8 +9,8 @@ import { countRight, groupResult, makeTests, type GroupResult, type TestQuestion
 
 // Improvement groups (C668): the one-month pilot. The office chooses a class, a subject, the chapters due and the
 // children; the first test is given on paper, the teacher taps in what each child marked, and after a month the second
-// test is given the same way. Each child is compared only with their own first test. No child is ranked, and nothing
-// here is shown to a family.
+// test is given the same way. Each child is compared only with their own first test. No child is ranked, and no
+// test, mark or target is shown to a family (C669 tells a parent only that the group runs, its subject and its dates).
 
 export const IMPROVEMENT_READERS: readonly SchoolRole[] = ['principal', 'school_admin', 'academic_coordinator', 'teacher'];
 export const IMPROVEMENT_MAKERS: readonly SchoolRole[] = ['principal', 'school_admin', 'academic_coordinator'];

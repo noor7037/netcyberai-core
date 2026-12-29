@@ -695,3 +695,13 @@ export { bookFamilySlot, cancelFamilyBooking, familyPtmFeed, familyPtmFor, type 
 // Certificate requests from the Family app, as the guardian: src/lib/school-link/certificates.ts.
 export { familyCertificateLink, familyCertificatesFeed, familyCertificatesFor, openFamilyCertificate, requestFamilyCertificate, type FamilyCertificateResult, type GuardianRequest, type OpenedFile } from './certificates';
 // W21-M7 end
+
+// C669: the running improvement groups (the one-month pilot) of the guardian's own children, so the family app can ask the
+// parent once and show the weekly tap. Which child, the subject and the dates only: no test, mark or other child.
+export type PracticeGroup = { studentId: string; groupId: string; subject: string; startsOn: string; endsOn: string };
+export async function readPracticeGroups(claims: Claims, linkId: string): Promise<PracticeGroup[]> {
+  return withGuardianContext(claims, linkId, async (db) => {
+    const { rows } = await db.query(`select student_id, group_id, subject, starts_on::text as starts_on, ends_on::text as ends_on from public.guardian_improvement_groups()`);
+    return (rows as Record<string, string>[]).map((r) => ({ studentId: r.student_id, groupId: r.group_id, subject: r.subject, startsOn: r.starts_on, endsOn: r.ends_on }));
+  });
+}

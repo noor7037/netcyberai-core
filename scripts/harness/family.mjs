@@ -226,6 +226,17 @@ async function serverVoiceOn(db, aiKey) {
 const FAMILY_MCP_CLIENT = 'mcp_' + 'F'.repeat(32);
 const FAMILY_MCP_ON = `update control.settings set value = '"on"'::jsonb where key = 'mcp.parents'; insert into mcp_clients (client_id, client_name, redirect_uris, first_used_at) values ('${FAMILY_MCP_CLIENT}', 'Claude', array['https://claude.ai/api/mcp/auth_callback'], now()) on conflict do nothing;`;
 const FAMILY_MCP_OFF = `delete from mcp_family_grants where client_id = '${FAMILY_MCP_CLIENT}'; delete from mcp_clients where client_id = '${FAMILY_MCP_CLIENT}'; update control.settings set value = '"off"'::jsonb where key = 'mcp.parents';`;
+// C669: a running one-month practice group with the linked child in it; the parent has said yes when `yes`.
+const PRACTICE_GROUP = '00000000-0000-4000-8000-0000000c6690';
+const PRACTICE_OFF = `delete from family.practice_checks where group_id = '${PRACTICE_GROUP}'; delete from family.attempts where topic_key = 'u.harness.c669'; delete from family.consents where purpose = 'practice_share'; delete from improvement_members where group_id = '${PRACTICE_GROUP}'; delete from improvement_groups where group_id = '${PRACTICE_GROUP}';`;
+const PRACTICE_ON = (yes) => `${PRACTICE_OFF}
+  insert into improvement_groups (group_id, school_id, class_id, subject, book_id, chapters, starts_on, ends_on, target_points, start_test, end_test, created_by)
+    select '${PRACTICE_GROUP}', 'a0000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-0000000c0051', 'mathematics', 'a-book', '[{}]', d - 3, d + 27, 15, t, t, '00000000-0000-4000-8000-00000000a001'
+      from (select (now() at time zone 'Asia/Kolkata')::date as d, (select jsonb_agg('{}'::jsonb) from generate_series(1, 10)) as t) x;
+  insert into improvement_members (school_id, group_id, class_id, student_id) values ('a0000000-0000-4000-8000-000000000001', '${PRACTICE_GROUP}', '00000000-0000-4000-8000-0000000c0051', '00000000-0000-4000-8000-000000500001');
+  ${yes ? `insert into family.consents (account_id, purpose, granted, verification_method, notice_version) select account_id, 'practice_share', true, 'parent_tap', 'fam-notice-6' from family.accounts where email = 'linked.family@example.org';
+  insert into family.attempts (account_id, child_id, subject, topic_key, item_key, kind, answer, correct, answered_on)
+    select c.account_id, c.child_id, 'mathematics', 'u.harness.c669', 'i' || n, 'practice', 'a', true, (now() at time zone 'Asia/Kolkata')::date - n from family.children c join family.accounts a using (account_id), generate_series(1, 3) n where a.email = 'linked.family@example.org';` : ''}`;
 const FAMILY_MCP_QUERY = new URLSearchParams({ response_type: 'code', client_id: FAMILY_MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read', resource: '__BASE__/api/family/mcp' }).toString(); // __BASE__: the harness's own address, put in when the page opens
 
 export const FAMILY_SCREENS = [
@@ -551,6 +562,10 @@ export const FAMILY_SCREENS = [
   // palette shows both marks), and the done screen; each picture starts afresh (`reset`), since a child sits it once.
   // C617: a linked parent is asked once, Yes / Not now, before the tutor uses school days and marks.
   ['linked', 'family-parent-school-link', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="school_link"]' }],
+  // C669: the school's practice group: the one question, the week's card, and the card gone after the tap.
+  ['linked', 'c669-parent-ask', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="practice_share"]', prep: PRACTICE_ON(false), reset: PRACTICE_OFF }],
+  ['linked', 'c669-parent-week', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="practice_week"]', prep: PRACTICE_ON(true), reset: PRACTICE_OFF }],
+  ['linked', 'c669-parent-checked', '/family/parent', { parent: true, settle: '[data-parent-need^="practice_week"]', prep: PRACTICE_ON(true), reset: PRACTICE_OFF, steps: [{ tap: '[data-parent-need^="practice_week"] button', wait: '[data-parent-needs]:not(:has([data-parent-need^="practice_week"]))' }] }],
   ['linked', 'family-school-tests', '/family/study', { child: LINKED_CHILD, settle: '[data-school-tests]' }],
   ['linked', 'family-school-test-start', `/family/study/tests/${ON.test}`, { child: LINKED_CHILD, settle: '[data-test-start]' }],
   ['linked', 'family-school-test-sitting', `/family/study/tests/${ON.test}`, { child: LINKED_CHILD, settle: '[data-test-start]', steps: [{ tap: '[data-test-start]', wait: '[data-test-question]' }, { tap: '[data-test-question] label' }, { wait: '[data-palette="answered"]' }, { wait: '[data-test-save="idle"]' }], reset: 'online' }],

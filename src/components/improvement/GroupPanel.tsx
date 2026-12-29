@@ -6,6 +6,8 @@ import { usePrint } from '@/components/free-tools/PrintPortal';
 import { useToast } from '@/components/ui/Toast';
 import { t as say } from '@/lib/i18n';
 import type { GroupChild, GroupView, PaperQuestion, TestName } from '@/lib/improvement/groups';
+import type { GroupWeek } from '@/lib/improvement/weeks';
+import { Weeks } from './Weeks';
 import { CARD, PRIMARY, QUIET, Result, dayWords, subjectKey } from './ImprovementView';
 
 // One improvement group (C668): print the open paper, tap in what each child marked, read the result.
@@ -18,6 +20,7 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
   const toast = useToast();
   const { print, portal } = usePrint();
   const [group, setGroup] = useState<GroupView | null>(null);
+  const [weeks, setWeeks] = useState<GroupWeek[]>([]);
   const [failed, setFailed] = useState(false);
   const [entering, setEntering] = useState<GroupChild | null>(null);
   const [asking, setAsking] = useState(false);
@@ -25,7 +28,9 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
   const load = useCallback(async () => {
     const res = await fetch(`/api/app/exams/improvement/${groupId}`, { cache: 'no-store' }).catch(() => null);
     if (!res?.ok) return setFailed(true);
-    setGroup(((await res.json()) as { group: GroupView }).group);
+    const got = (await res.json()) as { group: GroupView; weeks: GroupWeek[] };
+    setGroup(got.group);
+    setWeeks(got.weeks);
   }, [groupId]);
   useEffect(() => void load(), [load]);
 
@@ -96,6 +101,7 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
           ))}
         </ul>
       </div>
+      <Weeks weeks={weeks} />
       {group.mayStop &&
         (asking ? (
           <div role="group" className={CARD}>
