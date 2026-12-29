@@ -34,7 +34,7 @@
   addP('srinagar', 'Srinagar', 'श्रीनगर', 34.08, 74.8, 330, 1);
   addP('shimla', 'Shimla', 'शिमला', 31.1, 77.17, 330, 1);
   addP('leh', 'Leh', 'लेह', 34.16, 77.58, 330, 1);
-  addP('port_blair', 'Port Blair', 'पोर्ट ब्लेयर', 11.62, 92.73, 330, 1);
+  addP('port_blair', 'Sri Vijaya Puram', 'श्री विजयपुरम', 11.62, 92.73, 330, 1);
   addP('kanyakumari', 'Kanyakumari', 'कन्याकुमारी', 8.08, 77.54, 330, 1);
   addP('amritsar', 'Amritsar', 'अमृतसर', 31.63, 74.87, 330, 1);
   addP('panaji', 'Panaji', 'पणजी', 15.5, 73.83, 330, 1);

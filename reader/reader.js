@@ -678,11 +678,40 @@
     }
     return out;
   }
+  // Every label stays inside its picture (C672). A line too long for the frame, or for this phone's font, is first made a
+  // little smaller where it stands, then moved in; a sentence far too long for one line is set on two or three. A turned label is left alone.
+  function fitLabels(svg) {
+    const vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width) return;
+    const pad = vb.width * 0.012, left = vb.x + pad, right = vb.x + vb.width - pad, room = right - left;
+    svg.querySelectorAll('text').forEach((el) => {
+      if (el.closest('[transform]') || !el.hasAttribute('x') || el.children.length) return;
+      const box = () => { try { return el.getBBox(); } catch (e) { return { width: 0 }; } };
+      let b = box(); if (!b.width || (b.x >= left - pad && b.x + b.width <= right + pad)) return;
+      const size = parseFloat(getComputedStyle(el).fontSize) || 13, x = parseFloat(el.getAttribute('x'));
+      const words = el.textContent.trim().split(/\s+/);
+      if (b.width * 0.75 > room && words.length > 3) {
+        const rows = Math.min(3, Math.ceil(b.width * 0.8 / room)), lines = [''], full = words.join(' ').length / rows;
+        words.forEach((w) => { const now = lines[lines.length - 1]; if (now && lines.length < rows && now.length + w.length / 2 > full) lines.push(w); else lines[lines.length - 1] = (now + ' ' + w).trim(); });
+        el.textContent = '';
+        lines.forEach((w, i) => { const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); span.setAttribute('x', x); span.setAttribute('dy', i ? '1.1em' : (-0.55 * (lines.length - 1)).toFixed(2) + 'em'); span.textContent = w; el.appendChild(span); });
+        b = box();
+      }
+      // how much of the line fits on each side of the point it is set from
+      const fits = Math.min(x - b.x > 1 ? (x - left) / (x - b.x) : 9, b.x + b.width - x > 1 ? (right - x) / (b.x + b.width - x) : 9);
+      if (fits < 1) { el.style.fontSize = (size * Math.max(fits, 0.8)).toFixed(2) + 'px'; b = box(); }
+      if (b.width > room) { el.style.fontSize = Math.max(size * 0.7, parseFloat(el.style.fontSize) * room / b.width).toFixed(2) + 'px'; b = box(); }
+      const by = b.x < left ? left - b.x : Math.min(0, right - b.x - b.width);
+      if (Math.abs(by) > 0.5) [el, ...el.children].forEach((n) => n.setAttribute('x', (x + by).toFixed(1)));
+    });
+  }
+  const fitAll = () => document.querySelectorAll('.dgm svg:not([data-fit])').forEach((svg) => { if (svg.getBoundingClientRect().width) { svg.setAttribute('data-fit', ''); fitLabels(svg); } });
+  new MutationObserver(() => requestAnimationFrame(fitAll)).observe(app, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll('.dgm svg[data-fit]').forEach((svg) => svg.removeAttribute('data-fit')); fitAll(); });
   function svgFill(s) {
     let svg = String(s.svg || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/(href|xlink:href)\s*=\s*("(?!#)[^"]*"|'(?!#)[^']*')/gi, '');
     const id = `dgm${++dgmSeq}`;
     svg = svg.replace(/<svg\b([^>]*?)\sid="[^"]*"/i, '<svg$1').replace(/<svg\b/i, `<svg id="${id}"`).replace(/<style>([\s\S]*?)<\/style>/gi, (_, css) => `<style>${scopeCss(css, id)}</style>`);
-    return svg.replace(/<text([^>]*?)\sdata-t="([^"]+)"([^>]*?)(\/>|>\s*<\/text>)/g, (_, a, k, b) => `<text${a} data-t="${k}"${b}>${esc(t((s.texts || {})[k]))}</text>`);
+    return svg.replace(/<text([^>]*?)\sdata-t="([^"]+)"([^>]*?)(\/>|>[^<]*<\/text>)/g, (_, a, k, b) => `<text${a} data-t="${k}"${b}>${esc(t((s.texts || {})[k]))}</text>`);
   }
   const stepTitle = (s) => t(s.title || s.caption || U[s.type] || { en: s.type, hi: s.type });
   const needsAnswer = (s, si, tp) => {
