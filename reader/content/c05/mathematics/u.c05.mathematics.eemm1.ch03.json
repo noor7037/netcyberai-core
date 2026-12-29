@@ -136,15 +136,19 @@
       "en": "The body turns step by step",
       "hi": "शरीर कदम-दर-कदम घूमता है"
      },
-     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes tn-spin{0%,10%{transform:rotate(0)}25%,35%{transform:rotate(90deg)}50%,60%{transform:rotate(180deg)}75%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}\n@keyframes tn-hi{0%,100%{opacity:.3}50%{opacity:1}}\n.tn-b{animation:tn-spin 8s ease-in-out infinite;transform-box:view-box;transform-origin:180px 130px}\n.tn-h{animation:tn-hi 2.6s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"250\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"2\"/>\n<line x1=\"100\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<line x1=\"180\" y1=\"50\" x2=\"180\" y2=\"210\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<g font-size=\"13\" text-anchor=\"middle\" fill=\"#8A8580\">\n <text x=\"180\" y=\"44\">north</text><text x=\"272\" y=\"134\">east</text><text x=\"180\" y=\"226\">south</text><text x=\"88\" y=\"134\">west</text>\n</g>\n<g class=\"tn-b\"><circle cx=\"180\" cy=\"130\" r=\"15\" fill=\"#E8702A\"/><path d=\"M180 104 l9 14 -18 0 z\" fill=\"#C2410C\"/></g>\n<g class=\"tn-h\"><circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></g>\n<text data-t=\"cap\" x=\"180\" y=\"244\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 296\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes tn-spin{0%,10%{transform:rotate(0)}25%,35%{transform:rotate(90deg)}50%,60%{transform:rotate(180deg)}75%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}\n@keyframes tn-hi{0%,100%{opacity:.3}50%{opacity:1}}\n.tn-b{animation:tn-spin 8s ease-in-out infinite;transform-box:view-box;transform-origin:180px 130px}\n.tn-h{animation:tn-hi 2.6s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"296\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"2\"/>\n<line x1=\"100\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<line x1=\"180\" y1=\"50\" x2=\"180\" y2=\"210\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<g font-size=\"13\" text-anchor=\"middle\" fill=\"#8A8580\">\n <text x=\"180\" y=\"44\">north</text><text x=\"284\" y=\"134\">east</text><text x=\"180\" y=\"228\">south</text><text x=\"76\" y=\"134\">west</text>\n</g>\n<g class=\"tn-b\"><circle cx=\"180\" cy=\"130\" r=\"15\" fill=\"#E8702A\"/><path d=\"M180 104 l9 14 -18 0 z\" fill=\"#C2410C\"/></g>\n<g class=\"tn-h\"><circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></g>\n<text data-t=\"cap\" x=\"180\" y=\"254\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/><text data-t=\"cap_2\" x=\"180\" y=\"269.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
      "texts": {
       "h": {
        "en": "A quarter turn, then a half, then a full turn",
        "hi": "पहले चौथाई, फिर आधा, फिर पूरा घुमाव"
       },
       "cap": {
-       "en": "each quarter turn moves the body one direction; two of them make a half turn and four make a full turn",
-       "hi": "हर चौथाई घुमाव शरीर को एक दिशा आगे ले जाता है; चार मिलकर पूरा घुमाव बनाते हैं"
+       "en": "each quarter turn moves the body one direction; two",
+       "hi": "हर चौथाई घुमाव शरीर को एक दिशा आगे"
+      },
+      "cap_2": {
+       "en": "of them make a half turn and four make a full turn",
+       "hi": "ले जाता है; चार मिलकर पूरा घुमाव बनाते हैं"
       }
      },
      "caption": {
@@ -2140,7 +2144,7 @@
       "en": "A fan, scissors and a door opening",
       "hi": "पंखा, कैंची और दरवाज़ा खुलते हुए"
      },
-     "svg": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes fn-open{0%{transform:rotate(-8deg)}50%,70%{transform:rotate(0deg)}100%{transform:rotate(-8deg)}}\n@keyframes fn-sc{0%{transform:rotate(-4deg)}50%,70%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}\n@keyframes fn-dt{0%,100%{opacity:.35}50%{opacity:1}}\n.fn-f{animation:fn-open 7s ease-in-out infinite;transform-box:view-box;transform-origin:60px 190px}\n.fn-s{animation:fn-sc 7s ease-in-out infinite;transform-box:view-box;transform-origin:250px 190px}\n.fn-d{animation:fn-dt 3.5s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"240\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-f\">\n <path d=\"M60 190 L16 74 A130 130 0 0 1 104 74 Z\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\"/>\n <line x1=\"60\" y1=\"190\" x2=\"34\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"60\" y2=\"70\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"86\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n</g>\n<text data-t=\"fan\" x=\"60\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<g class=\"fn-s\"><line x1=\"250\" y1=\"190\" x2=\"216\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/><line x1=\"250\" y1=\"190\" x2=\"286\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/></g>\n<circle cx=\"250\" cy=\"192\" r=\"6\" fill=\"#6B6560\"/>\n<text data-t=\"scissors\" x=\"250\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-d\"><path d=\"M150 186 L150 120 A40 40 0 0 1 190 160\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"3\"/></g>\n<text data-t=\"obj\" x=\"168\" y=\"112\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<text data-t=\"cap\" x=\"180\" y=\"234\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 284\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes fn-open{0%{transform:rotate(-8deg)}50%,70%{transform:rotate(0deg)}100%{transform:rotate(-8deg)}}\n@keyframes fn-sc{0%{transform:rotate(-4deg)}50%,70%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}\n@keyframes fn-dt{0%,100%{opacity:.35}50%{opacity:1}}\n.fn-f{animation:fn-open 7s ease-in-out infinite;transform-box:view-box;transform-origin:60px 190px}\n.fn-s{animation:fn-sc 7s ease-in-out infinite;transform-box:view-box;transform-origin:250px 190px}\n.fn-d{animation:fn-dt 3.5s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"284\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-f\">\n <path d=\"M60 190 L16 74 A130 130 0 0 1 104 74 Z\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\"/>\n <line x1=\"60\" y1=\"190\" x2=\"34\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"60\" y2=\"70\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"86\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n</g>\n<text data-t=\"fan\" x=\"60\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<g class=\"fn-s\"><line x1=\"250\" y1=\"190\" x2=\"216\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/><line x1=\"250\" y1=\"190\" x2=\"286\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/></g>\n<circle cx=\"250\" cy=\"192\" r=\"6\" fill=\"#6B6560\"/>\n<text data-t=\"scissors\" x=\"250\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-d\"><path d=\"M150 186 L150 120 A40 40 0 0 1 190 160\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"3\"/></g>\n<text data-t=\"obj\" x=\"156\" y=\"60\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"obj_2\" x=\"156\" y=\"75.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"obj_3\" x=\"156\" y=\"91.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<text data-t=\"cap\" x=\"180\" y=\"240\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/><text data-t=\"cap_2\" x=\"180\" y=\"255.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
      "texts": {
       "h": {
        "en": "Angles open and close in things you use",
@@ -2155,12 +2159,24 @@
        "hi": "कैंची"
       },
       "obj": {
-       "en": "the opening between the arms is an angle",
-       "hi": "बीच का फ़ासला एक कोण है"
+       "en": "the opening",
+       "hi": "बीच"
       },
       "cap": {
-       "en": "every opening of a fan, a pair of scissors or a door is an angle in an object, and that angle has a name",
-       "hi": "पंखा, कैंची और दरवाज़ा सब एक कोण तक खुलते हैं, और उस कोण का एक नाम है"
+       "en": "every opening of a fan, a pair of scissors or a door",
+       "hi": "पंखा, कैंची और दरवाज़ा सब एक कोण तक"
+      },
+      "cap_2": {
+       "en": "is an angle in an object, and that angle has a name",
+       "hi": "खुलते हैं, और उस कोण का एक नाम है"
+      },
+      "obj_2": {
+       "en": "between the",
+       "hi": "का फ़ासला"
+      },
+      "obj_3": {
+       "en": "arms is an angle",
+       "hi": "एक कोण है"
       }
      },
      "caption": {

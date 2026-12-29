@@ -76,7 +76,9 @@ for (const name of fs.readdirSync(patchDir).filter((f) => f.endsWith('.json')).s
     for (const m of svg.matchAll(/@keyframes\s+([\w-]+)/g)) if (!m[1].startsWith(`${id}`) && !/^[a-z]+\d+[a-z0-9-]*-/i.test(m[1])) problems.push(`${at}: keyframes "${m[1]}" must start with the topic id "${id}-"`);
     if (/@keyframes/.test(svg) === false) problems.push(`${at}: no motion (add a gentle @keyframes step-by-step reveal or movement)`);
   });
-  const said = steps.flatMap((s) => Object.values(s.texts ?? {})).map((x) => `${x.en}`.toLowerCase()).join(' | ');
+  // A label written over several lines (k, k_2, k_3) is also read as one phrase (C674).
+  const phrase = (texts, k) => { const out = [texts[k].en]; for (let n = 2; texts[`${k}_${n}`]; n++) out.push(texts[`${k}_${n}`].en); return { en: out.join(' ') }; };
+  const said = steps.flatMap((s) => { const x = s.texts ?? {}; return [...Object.values(x), ...Object.keys(x).filter((k) => x[`${k}_2`]).map((k) => phrase(x, k))]; }).map((x) => `${x.en}`.toLowerCase()).join(' | ');
   for (const term of topic.terms ?? []) if (!said.includes(term.en.toLowerCase())) problems.push(`${name}: term "${term.en}" is not in any label`);
   if (problems.length > before) continue;
   const first = topic.steps.findIndex((s) => s.type === 'diagram');
