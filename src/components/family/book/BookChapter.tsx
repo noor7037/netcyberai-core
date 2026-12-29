@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { setAvatarMood } from '@/lib/family/avatar-state';
@@ -13,8 +14,12 @@ import { haltLine, prefetchLine, speakLine, stopLine } from '../voice/lineVoice'
 import { WordMenu, type Tap } from '../words/WordMenu';
 import { readWordSettings } from '../words/settings';
 import { familyApi } from '../client';
-import { aboutLine, cleanChecked, cleanSpeak, cleanState, cleanTap, cleanWrong, type FromReader } from './messages';
+import { aboutLine, cleanAnswer, cleanChecked, cleanMic, cleanSpeak, cleanState, cleanTap, cleanWrong, type FromReader } from './messages';
+import type { MicAsk } from './ReaderMic';
 import { sayBookLines, type BookLines, type BookReading } from './reading';
+
+// Loaded on the first tap of an answer box's microphone (C673).
+const ReaderMic = dynamic(() => import('./ReaderMic').then((m) => m.ReaderMic), { ssr: false });
 
 // The book chapter page (W22-S2): the chapter reader framed under a slim bar that always shows the tutor's face, and the
 // Family voice for the reader. The reader (reader/reader.js) is plain files in a frame; it posts the sentences of what
@@ -35,13 +40,16 @@ type Props = {
   serverVoice?: boolean;
   // The tutor's gates, decided on the server (the same as the chapter page's); null: no tutor here.
   tutor: { voice: { secondsLeft: number } | null; files: boolean; homework: boolean; call?: boolean } | null;
+  // C673: written answers in the reader: whether they can be checked, and the microphone ('ask': only the parent's
+  // yes to speaking is missing).
+  answers?: { check: boolean; mic: { secondsLeft: number } | 'ask' | null };
   // The child's first name: "Teach me" greets the child by it (founder, 12 Nov 2026). Sent to our own reader only.
   childName?: string;
   // C514: the chapter's "Draw it" button (a drawing template of this chapter), in the bar; absent when it has none.
   draw?: ReactNode;
 };
 
-export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, childName, draw, serverVoice = false }: Props) {
+export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, answers, childName, draw, serverVoice = false }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const run = useRef(0);
   const last = useRef(0);
@@ -57,6 +65,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
   // The reader's bars step aside while the child reads down (reader.js); this page's bar does too, so the chapter has the screen.
   const [chromeHidden, setChromeHidden] = useState(false);
   const [ask, setAsk] = useState<{ n: number; text: string } | null>(null);
+  const [mic, setMic] = useState<MicAsk | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -69,6 +78,14 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
     stopLine();
     setAvatarMood('idle');
   }, []);
+
+  // One microphone at a time: opening the tutor drops what an answer box was recording (nothing is sent).
+  const micId = useRef('');
+  const dropMic = useCallback(() => {
+    setMic(null);
+    if (micId.current) to({ type: 'mic', id: micId.current, state: 'idle', seconds: 0, problem: null });
+    micId.current = '';
+  }, [to]);
 
   const play = useCallback(
     async (say: BookLines) => {
@@ -104,7 +121,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
       if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
       const m = e.data as FromReader | null;
       if (!m || m.source !== 'nca-reader') return;
-      if (m.type === 'ready') to({ type: 'hello', tutor: !!tutor, name: childName ?? '', report: true });
+      if (m.type === 'ready') to({ type: 'hello', tutor: !!tutor, name: childName ?? '', report: true, check: answers?.check === true, mic: answers?.mic ? (answers.mic === 'ask' ? 'ask' : 'on') : null });
       else if (m.type === 'where') {
         topic.current = /^t\d{2}$/.test(String(m.topicId ?? '')) ? String(m.topicId) : '';
         setWhere({ chapter: String(m.chapter ?? '').slice(0, 100), topic: String(m.topic ?? '').slice(0, 100), topicId: String(m.topicId ?? '').slice(0, 40), lab: '' });
@@ -122,6 +139,18 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
         const at = cleanWrong(m);
         if (at) void familyApi('/api/family/report', 'POST', at).then((r) => to({ type: 'wrongsent', chapter: at.chapterKey, topic: at.topicId, ok: r.ok }));
       }
+      else if (m.type === 'mic') {
+        const at = cleanMic(m);
+        if (!at || !answers?.mic || answers.mic === 'ask') return;
+        // The reading and the child do not talk at once.
+        if (at.on) stop();
+        micId.current = at.id;
+        setMic({ ...at, n: Date.now() });
+      }
+      else if (m.type === 'answer') {
+        const a = cleanAnswer(m);
+        if (a) void familyApi<Record<string, unknown>>('/api/family/book/answer-check', 'POST', a.body).then((r) => to({ type: 'reviewed', id: a.id, chapter: a.body.chapterKey, ok: r.ok, ...(r.ok ? r.data : { error: r.error }) }));
+      }
       else if (m.type === 'tap') {
         const t = cleanTap(m);
         if (!t) return;
@@ -138,6 +167,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
         if (say) void play(say);
       } else if (m.type === 'ask' && tutor) {
         stop();
+        dropMic();
         const q = String(m.question ?? '').trim();
         const ctx = String(m.context ?? '').trim();
         // A question typed in the lab is asked at once; a bare tap on the lab's tutor button opens the tutor about that lab.
@@ -163,12 +193,13 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
       stopLine();
       setAvatarMood('idle');
     };
-  }, [play, stop, to, tutor, childName]);
+  }, [play, stop, dropMic, to, tutor, answers, childName]);
 
   const show = () => {
     opener.current = document.activeElement as HTMLElement | null;
     // The tutor and the reader do not talk at once.
     stop();
+    dropMic();
     to({ type: 'stopped', id: last.current });
     // A tap on the tutor's face is about the topic the child is on, not the lab a question came from earlier.
     setWhere((p) => (p && p.lab ? { ...p, lab: '' } : p));
@@ -263,6 +294,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
         )}
       </div>
       <iframe ref={frame} title={title} src={src} className="min-h-0 w-full flex-1 border-0 bg-white" allow="fullscreen" />
+      {mic && answers?.mic && answers.mic !== 'ask' && <ReaderMic ask={mic} secondsLeft={answers.mic.secondsLeft} to={to} />}
       {tap && <WordMenu tap={tap} w={w} onClose={() => setTap(null)} />}
       {open && tutor && (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" data-tutor-drawer>

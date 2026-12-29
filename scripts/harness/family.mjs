@@ -345,6 +345,9 @@ export const FAMILY_SCREENS = [
   // C649: the button at the end of a lesson, then its thank-you line.
   ['full', 'family-lesson-wrong', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-wrong]' }, { frame: true, scroll: '[data-wrong]', center: true }, { pause: 800 }] }],
   ['full', 'family-lesson-wrong-sent', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-wrong]' }, { frame: true, tap: '[data-wrong]', wait: '[data-wrongbox] .mini' }, { frame: true, scroll: '[data-wrongbox]', center: true }, { pause: 800 }] }],
+  // C673: a topic told in the child's own words: the microphone listening, then the words checked, with stars.
+  ['full', 'family-own-words-mic', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, answerCheck: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-mode="read"]', wait: '.own [data-mic]' }, { frame: true, scroll: '.own [data-mic]', center: true }, { frame: true, tap: '.own [data-mic]', wait: '.own .live' }, { pause: 1500 }] }],
+  ['full', 'family-own-words-stars', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, answerCheck: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-mode="read"]', wait: '.own [data-mic]' }, { frame: true, scroll: '.own [data-mic]', center: true }, { frame: true, tap: '.own [data-mic]', wait: '.own .live' }, { pause: 1500 }, { frame: true, tap: '.own [data-mic]', wait: '.own [data-clear]' }, { frame: true, tap: '.own [data-check-answer]', wait: '.own .stars' }, { frame: true, scroll: '.own .stars', center: true }, { pause: 800 }] }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
   // Two children on one phone and none chosen: search, the chapter test and Attach answer 409 choose_child and each says who
@@ -814,6 +817,14 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           if (opts.pictures) await routeScriptPictures(context);
           // `answer`: the tutor's answer, scripted (W10, C411): the harness calls no model, so a typed question's
           // NDJSON stream is answered here; what follows it (the chats read again) is the app's own.
+          // C673: what the microphone heard and the check of it, scripted; everything between them is the app's own.
+          if (opts.answerCheck) {
+            await context.route('**/api/family/voice', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: lang === 'hi' ? 'दोनों तरफ़ परमाणु बराबर होने चाहिए' : 'the atoms should be the same on both sides', left: 100, maxSeconds: 60 }) }));
+            await context.route('**/api/family/book/answer-check', (r) => {
+              const points = JSON.parse(readFileSync('reader/content/c10/science/u.c10.science.jesc1.ch01.json', 'utf8')).topics.find((x) => x.id === r.request().postDataJSON().topicId).steps.filter((x) => x.type === 'keypoints').flatMap((x) => x.points);
+              return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ stars: 3, points: points.map((_, i) => (i === 0 ? 'yes' : i === 1 ? 'partly' : 'no')), well: lang === 'hi' ? 'तुमने सही बताया कि दोनों तरफ़ परमाणु बराबर होते हैं।' : 'You said rightly that atoms are the same on both sides.', fix: null }) });
+            });
+          }
           if (opts.answer) await context.route('**/api/family/understand', (r) => r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: typeof opts.answer === 'function' ? opts.answer(lang) : opts.answer }));
           // `filesChoose`: the file door answers 409 choose_child, as it does on a phone shared by two children with none chosen.
           if (opts.filesChoose) await context.route('**/api/family/tutor/files', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'choose_child' }) }) : r.continue()));

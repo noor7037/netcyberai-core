@@ -4,7 +4,7 @@
 
 export type FromReader = {
   source: 'nca-reader';
-  type: 'ready' | 'where' | 'stop' | 'speak' | 'ask' | 'tap' | 'state' | 'chrome' | 'checked' | 'wrong';
+  type: 'ready' | 'where' | 'stop' | 'speak' | 'ask' | 'tap' | 'state' | 'chrome' | 'checked' | 'wrong' | 'mic' | 'answer';
   hidden?: unknown; // 'chrome': the reader's bars stepped aside while reading down (or came back)
   id?: unknown;
   lang?: unknown;
@@ -25,6 +25,8 @@ export type FromReader = {
   playing?: unknown;
   percent?: unknown;
   can?: unknown;
+  // C673: the microphone of an answer box ('mic', on or off) and an answer to check ('answer', its words in `text`).
+  on?: unknown;
   // 'checked' (docs/50 §1a): a finished topic check's chosen options.
   answers?: unknown;
 };
@@ -103,4 +105,33 @@ export function cleanChecked(m: Pick<FromReader, 'chapter' | 'topic' | 'answers'
 export function cleanWrong(m: Pick<FromReader, 'chapter' | 'topic'>): { chapterKey: string; topicId: string } | null {
   if (typeof m.chapter !== 'string' || !/^[a-z0-9][a-z0-9._-]{2,119}$/.test(m.chapter)) return null;
   return typeof m.topic === 'string' && /^t\d{2}$/.test(m.topic) ? { chapterKey: m.chapter, topicId: m.topic } : null;
+}
+
+// C673: an answer box in the reader, `<where>:<question id>`, or `own:t03` for "tell it in your own words".
+const BOX = /^([A-Za-z0-9_.-]{1,40}):([A-Za-z0-9_-]{1,60})$/;
+
+// 'mic': a tap on the microphone of an answer box.
+export function cleanMic(m: Pick<FromReader, 'id' | 'lang' | 'on'>): { id: string; lang: 'en' | 'hi'; on: boolean } | null {
+  return typeof m.id === 'string' && BOX.test(m.id) && (m.lang === 'en' || m.lang === 'hi') ? { id: m.id, lang: m.lang, on: m.on === true } : null;
+}
+
+// 'answer': the child asks for their answer to be checked. The shape only; the server reads the question and its marking
+// points from the chapter file and decides whether the chapter is the child's.
+export type ReaderAnswer = { id: string; body: { chapterKey: string; itemId?: string; topicId?: string; answer: string; lang: 'en' | 'hi' } };
+export function cleanAnswer(m: Pick<FromReader, 'id' | 'chapter' | 'text' | 'lang'>): ReaderAnswer | null {
+  const at = typeof m.id === 'string' ? BOX.exec(m.id) : null;
+  if (!at || (m.lang !== 'en' && m.lang !== 'hi') || typeof m.text !== 'string') return null;
+  if (typeof m.chapter !== 'string' || !/^[a-z0-9][a-z0-9._-]{2,119}$/.test(m.chapter)) return null;
+  const answer = m.text.replace(/\s+/g, ' ').trim().slice(0, 1500);
+  if (!answer) return null;
+  return { id: at[0], body: { chapterKey: m.chapter, ...(at[1] === 'own' ? { topicId: at[2] } : { itemId: at[2] }), answer, lang: m.lang } };
+}
+
+// What went wrong with the microphone, as the few things the reader can say about it.
+export type MicProblem = 'denied' | 'used_up' | 'nothing' | 'parent' | 'failed';
+export function micProblem(key: string): MicProblem {
+  if (key === 'fam.voice.err.denied' || key === 'fam.voice.err.unsupported') return 'denied';
+  if (key === 'fam.voice.err.voice_cap') return 'used_up';
+  if (key === 'fam.voice.nothingHeard' || key === 'fam.voice.err.not_heard') return 'nothing';
+  return key === 'fam.voice.err.consent_required' ? 'parent' : 'failed';
 }

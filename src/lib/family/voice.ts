@@ -16,6 +16,8 @@ export const LIVE_GRANT_SECONDS = 180;
 // About two megabytes: 60 seconds of the phone's compressed recording is far smaller; a 16 kHz WAV just fits.
 export const VOICE_MAX_BYTES = 2_000_000;
 export const VOICE_TEXT_MAX = 500;
+// C673: a spoken answer to a written question is longer than a question; a minute of speech fits.
+export const VOICE_ANSWER_MAX = 1200;
 // The floor under a recording worth hearing (W17-B4): a recording of a quiet room is a few hundred bytes of near-silent
 // frames, and Whisper turns silence into words ("Thank you."). Under 2 kB (about half a second of the phone's opus) or
 // under 1 second by the phone's own timer, no provider is called and nothing is counted. The phone checks the energy
@@ -83,9 +85,9 @@ export function leastSeconds(bytes: Uint8Array, type: AudioType): number {
 
 // The words as the child will see them: one line of plain text, at most 500 characters, with any number the
 // 12-digit rule refuses (an Aadhaar-like number) taken out before it leaves the server.
-export function cleanTranscript(text: string): string {
+export function cleanTranscript(text: string, max = VOICE_TEXT_MAX): string {
   const flat = text.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
   const hidden = hideAadhaarNumbers(flat, '').replace(/\s+/g, ' ').trim();
   // Again after the cut: cutting a longer number short could leave twelve digits behind.
-  return hideAadhaarNumbers(hidden.slice(0, VOICE_TEXT_MAX), '').replace(/\s+/g, ' ').trim();
+  return hideAadhaarNumbers(hidden.slice(0, max), '').replace(/\s+/g, ' ').trim();
 }
