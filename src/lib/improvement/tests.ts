@@ -85,13 +85,14 @@ export function makeTests(chapters: readonly BankChapter[], random: () => number
 export const countRight = (test: readonly TestQuestion[], answers: readonly number[]): number => test.filter((q, i) => answers[i] === q.answer).length;
 
 export type ChildResult = { start: number | null; end: number | null };
-export type GroupResult = { both: number; children: number; startPercent: number | null; endPercent: number | null; points: number | null; rose: number; same: number; fell: number; met: boolean | null };
+export type GroupResult = { both: number; children: number; enough: boolean; startPercent: number | null; endPercent: number | null; points: number | null; rose: number; same: number; fell: number; met: boolean | null };
 const tenth = (n: number) => Math.round(n * 10) / 10;
 
 // The group's result: only the children who sat both tests count, and how many that is stays beside it. `met` is judged
 // once, when the answers are closed for good (C679), so a part result never reads as the promise kept or broken, a
-// result once given never changes, and a child who misses a test cannot hold it up.
-export function groupResult(children: readonly ChildResult[], questions: number, targetPoints: number, final: boolean): GroupResult {
+// result once given never changes, and a child who misses a test cannot hold it up. When
+// fewer than the agreed number sat both tests (C680), the points are not judged at all: a handful is not the group.
+export function groupResult(children: readonly ChildResult[], questions: number, targetPoints: number, final: boolean, minChildren: number): GroupResult {
   const both = children.filter((c): c is { start: number; end: number } => c.start !== null && c.end !== null);
   const percent = (sum: number) => tenth((sum / (both.length * questions)) * 100);
   const before = both.reduce((n, c) => n + c.start, 0);
@@ -100,12 +101,13 @@ export function groupResult(children: readonly ChildResult[], questions: number,
   return {
     both: both.length,
     children: children.length,
+    enough: both.length >= minChildren,
     startPercent: both.length ? percent(before) : null,
     endPercent: both.length ? percent(after) : null,
     points,
     rose: both.filter((c) => c.end > c.start).length,
     same: both.filter((c) => c.end === c.start).length,
     fell: both.filter((c) => c.end < c.start).length,
-    met: points !== null && final ? points >= targetPoints : null,
+    met: points !== null && final && both.length >= minChildren ? points >= targetPoints : null,
   };
 }
