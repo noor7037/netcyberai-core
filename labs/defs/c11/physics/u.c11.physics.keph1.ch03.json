@@ -6,60 +6,52 @@
  "source": "https://ncert.nic.in/textbook/pdf/keph1ps.pdf",
  "topics": [
   {
-   "n": "3.1",
-   "title": "Introduction",
-   "labs": [],
-   "why_no_lab": "An overview of why one line is not enough for motion; the reader's photos of a kite and a cricket ball set the scene."
-  },
-  {
    "n": "3.2",
-   "title": "Scalars and vectors: position, displacement and equal vectors",
-   "labs": [],
-   "why_no_lab": "Telling scalars from vectors is a matter of definitions, best taught by the reader's everyday examples and a short quiz."
-  },
-  {
-   "n": "3.3",
-   "title": "Multiplication of vectors by real numbers",
-   "labs": [],
-   "why_no_lab": "A short rule shown by the reader's arrow animation; there is nothing to experiment with."
-  },
-  {
-   "n": "3.4",
-   "title": "Addition and subtraction of vectors: graphical method",
-   "labs": [],
-   "why_no_lab": "It needs head-to-tail arrow drawing; the reader's step-by-step animated diagrams teach it, and no vector-drawing template exists yet."
-  },
-  {
-   "n": "3.5",
-   "title": "Resolution of vectors",
+   "title": "Scalars, vectors and equal arrows",
    "labs": [
-    "c11-physics-keph1-ch03-components"
+    "c11-physics-keph1-ch03-equal-arrows"
    ],
    "why_no_lab": null
   },
   {
-   "n": "3.6",
-   "title": "Vector addition: analytical method",
-   "labs": [],
-   "why_no_lab": "This is worked algebra with components, taught by the reader's worked examples."
+   "n": "3.4",
+   "title": "Adding and subtracting vectors",
+   "labs": [
+    "c11-physics-keph1-ch03-add-arrows"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.5",
+   "title": "Components and unit vectors",
+   "labs": [
+    "c11-physics-keph1-ch03-split-arrow"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "3.7",
-   "title": "Motion in a plane: position vector, displacement, velocity and acceleration",
-   "labs": [],
-   "why_no_lab": "The definitions are written work in the reader; the projectile and circular labs show these vectors moving."
-  },
-  {
-   "n": "3.8",
-   "title": "Motion in a plane with constant acceleration",
-   "labs": [],
-   "why_no_lab": "The components lab already shows the two motions going on independently; the equations are written work."
+   "title": "Velocity and acceleration in a plane",
+   "labs": [
+    "c11-physics-keph1-ch03-curved-path"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "3.9",
-   "title": "Projectile motion",
+   "title": "Projectile: two motions at once",
    "labs": [
-    "c11-physics-keph1-ch03-range-45"
+    "c11-physics-keph1-ch03-drop-and-throw",
+    "c11-physics-keph1-ch03-two-velocity-lines"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.9.2",
+   "title": "Time of flight, height and range",
+   "labs": [
+    "c11-physics-keph1-ch03-range-45",
+    "c11-physics-keph1-ch03-twice-the-speed"
    ],
    "why_no_lab": null
   },
@@ -67,6 +59,7 @@
    "n": "3.10",
    "title": "Uniform circular motion",
    "labs": [
+    "c11-physics-keph1-ch03-towards-centre",
     "c11-physics-keph1-ch03-whirl-release"
    ],
    "why_no_lab": null
@@ -74,12 +67,786 @@
  ],
  "labs": [
   {
-   "id": "c11-physics-keph1-ch03-components",
+   "id": "c11-physics-keph1-ch03-equal-arrows",
+   "topic": "3.2",
+   "template": "vectorbench",
+   "title": {
+    "en": "Make B equal to A",
+    "hi": "B को A के बराबर बनाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "equal",
+    "a": [
+     3,
+     2
+    ],
+    "b": [
+     2,
+     -1
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "drag:b",
+     "expect": "same",
+     "say": {
+      "en": "Drag the orange tip of B until B = A. Watch the length and the direction.",
+      "hi": "B का नारंगी सिरा खींचो, जब तक B = A न हो जाए। लंबाई और दिशा पर नज़र रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "B starts from another point, but it has the same length and the same direction. So B = A.",
+      "hi": "B दूसरे बिंदु से शुरू होता है, पर लंबाई और दिशा वही है। इसलिए B = A।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You will now make B = −A. What will change?",
+      "hi": "अब तुम B = −A बनाओगे। क्या बदलेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the length, not the direction",
+       "hi": "लंबाई, दिशा नहीं"
+      },
+      {
+       "id": "b",
+       "en": "both of them",
+       "hi": "दोनों"
+      },
+      {
+       "id": "c",
+       "en": "the direction, not the length",
+       "hi": "दिशा, लंबाई नहीं"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "drag:b",
+     "expect": "opposite",
+     "say": {
+      "en": "Drag the tip so that B is exactly opposite to A.",
+      "hi": "सिरा ऐसे खींचो कि B, A के ठीक उल्टा हो जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drag:b",
+     "expect": "double",
+     "say": {
+      "en": "Now make B = 2A.",
+      "hi": "अब B = 2A बनाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A is 3 to the right and 2 up. Then 2A is",
+        "hi": "A दाईं तरफ़ 3 और ऊपर 2 है। तब 2A है"
+       },
+       "options": [
+        {
+         "en": "6 right and 4 up",
+         "hi": "6 दाएँ और 4 ऊपर"
+        },
+        {
+         "en": "5 right and 4 up",
+         "hi": "5 दाएँ और 4 ऊपर"
+        },
+        {
+         "en": "6 right and 2 up",
+         "hi": "6 दाएँ और 2 ऊपर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Both parts are doubled, so the direction stays.",
+        "hi": "दोनों हिस्से दोगुने हुए, इसलिए दिशा वही रही।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "2 was added to 3 instead of doubling it.",
+         "hi": "3 को दोगुना करने की जगह 2 जोड़ दिया।"
+        },
+        {
+         "en": "Only one part was doubled, so the arrow turned.",
+         "hi": "एक ही हिस्सा दोगुना किया, इसलिए तीर घूम गया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make an arrow with the length of A in another direction. How many can you find on the grid points?",
+      "hi": "A जितनी लंबाई का तीर किसी दूसरी दिशा में बनाओ। जाल के बिंदुओं पर ऐसे कितने मिलते हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-add-arrows",
+   "topic": "3.4",
+   "template": "vectorbench",
+   "title": {
+    "en": "From longest to nothing",
+    "hi": "सबसे लंबे से शून्य तक"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "add",
+    "a": [
+     3,
+     0
+    ],
+    "b": [
+     0,
+     4
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "tri",
+     "expect": "shown:tri",
+     "say": {
+      "en": "A is 3 units and B is 4 units, at 90°. Join them head to tail.",
+      "hi": "A, 3 इकाई और B, 4 इकाई है, बीच में 90°। इन्हें सिरे से पूँछ जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "par",
+     "expect": "shown:par",
+     "say": {
+      "en": "Now see the same sum as a parallelogram.",
+      "hi": "अब वही जोड़ समांतर चतुर्भुज से देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Both give R = √(3² + 4²) = 5. Only the drawing differs.",
+      "hi": "दोनों से R = √(3² + 4²) = 5 मिलता है। बस चित्र अलग है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How must B point to make A + B as long as possible?",
+      "hi": "A + B सबसे लंबा हो, इसके लिए B किधर होना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "at 90° to A",
+       "hi": "A से 90° पर"
+      },
+      {
+       "id": "b",
+       "en": "the same way as A",
+       "hi": "A की ही तरफ़"
+      },
+      {
+       "id": "c",
+       "en": "opposite to A",
+       "hi": "A से उल्टी तरफ़"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "drag:b",
+     "expect": "longest",
+     "say": {
+      "en": "Drag the tip of B and make the sum the longest: |A + B| = |A| + |B|.",
+      "hi": "B का सिरा खींचकर जोड़ को सबसे लंबा करो: |A + B| = |A| + |B|।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drag:b",
+     "expect": "null",
+     "say": {
+      "en": "Now drag B so that A + B becomes zero.",
+      "hi": "अब B को ऐसे खींचो कि A + B शून्य हो जाए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A and B are 3 and 4 units long. Which length can A + B not have?",
+        "hi": "A और B, 3 और 4 इकाई लंबे हैं। A + B की लंबाई कौन सी नहीं हो सकती?"
+       },
+       "options": [
+        "1",
+        "5",
+        "0.5"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "It stays between 1 and 7.",
+        "hi": "वह 1 और 7 के बीच रहती है।"
+       },
+       "wrong": [
+        {
+         "en": "This is when they are opposite.",
+         "hi": "यह तब, जब वे उल्टी तरफ़ हों।"
+        },
+        {
+         "en": "This is at 90°.",
+         "hi": "यह 90° पर है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "For A + B to be zero, B must be",
+        "hi": "A + B शून्य हो, इसके लिए B होना चाहिए"
+       },
+       "options": [
+        {
+         "en": "equal in length and opposite to A",
+         "hi": "लंबाई में A के बराबर और उल्टा"
+        },
+        {
+         "en": "equal to A",
+         "hi": "A के बराबर"
+        },
+        {
+         "en": "at 90° to A",
+         "hi": "A से 90° पर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Then B = −A.",
+        "hi": "तब B = −A है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Then the sum is 2A.",
+         "hi": "तब जोड़ 2A है।"
+        },
+        {
+         "en": "Then the sum is longer than either.",
+         "hi": "तब जोड़ दोनों से लंबा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press A − B and drag the tips. When are A + B and A − B equally long?",
+      "hi": "A − B दबाओ और सिरे खींचो। A + B और A − B की लंबाई कब बराबर होती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-split-arrow",
    "topic": "3.5",
+   "template": "vectorbench",
+   "title": {
+    "en": "One arrow, many pairs of components",
+    "hi": "एक तीर, घटकों की कई जोड़ियाँ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "resolve",
+    "a": [
+     4,
+     3
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The arrow A is 4 across and 3 up. How long is it?",
+      "hi": "तीर A, 4 आगे और 3 ऊपर है। उसकी लंबाई कितनी है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "5 units",
+       "hi": "5 इकाई"
+      },
+      {
+       "id": "b",
+       "en": "7 units",
+       "hi": "7 इकाई"
+      },
+      {
+       "id": "c",
+       "en": "3.5 units",
+       "hi": "3.5 इकाई"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:tilt",
+     "expect": "tilt:30",
+     "say": {
+      "en": "Leave the arrow alone and turn the axes by 30°. Watch the green and purple parts.",
+      "hi": "तीर को मत छेड़ो, अक्ष 30° घुमाओ। हरे और बैंगनी हिस्से देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The parts became 4.96 and 0.6, yet √(4.96² + 0.6²) is still 5. Axes are our choice; the arrow is real.",
+      "hi": "हिस्से 4.96 और 0.6 हो गए, फिर भी √(4.96² + 0.6²) अब भी 5 है। अक्ष हमारी पसंद हैं; तीर असली है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:tilt",
+     "expect": "tilt:0",
+     "say": {
+      "en": "Turn the axes back to 0°.",
+      "hi": "अक्ष वापस 0° पर लाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drag:a",
+     "expect": "yzero",
+     "say": {
+      "en": "Drag the tip so that the y component is zero.",
+      "hi": "सिरा ऐसे खींचो कि y घटक शून्य हो जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drag:a",
+     "expect": "equal",
+     "say": {
+      "en": "Now make both components equal. Read the angle.",
+      "hi": "अब दोनों घटक बराबर करो। कोण पढ़ो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The two components are equal when θ is",
+        "hi": "दोनों घटक बराबर होते हैं जब θ हो"
+       },
+       "options": [
+        "30°",
+        "45°",
+        "90°"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "cos 45° = sin 45°.",
+        "hi": "cos 45° = sin 45°।"
+       },
+       "wrong": [
+        {
+         "en": "cos 30° is much larger than sin 30°.",
+         "hi": "cos 30°, sin 30° से काफ़ी बड़ा है।"
+        },
+        "",
+        {
+         "en": "Then the x component is zero.",
+         "hi": "तब x घटक शून्य है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A 10 N force is at 30° to the x-axis. Its y component is",
+        "hi": "10 N का बल x-अक्ष से 30° पर है। उसका y घटक है"
+       },
+       "options": [
+        "8.7 N",
+        "3 N",
+        "5 N"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "10 sin 30° = 5.",
+        "hi": "10 sin 30° = 5।"
+       },
+       "wrong": [
+        {
+         "en": "This is the x component.",
+         "hi": "यह x घटक है।"
+        },
+        {
+         "en": "This is 30 ÷ 10.",
+         "hi": "यह 30 ÷ 10 है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Drag the tip into the other three quarters. Which signs do the components have in each?",
+      "hi": "सिरे को बाक़ी तीन चौथाइयों में ले जाओ। हर एक में घटकों के चिह्न क्या हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-curved-path",
+   "topic": "3.7",
+   "template": "mechbench",
+   "title": {
+    "en": "A velocity that turns",
+    "hi": "मुड़ता हुआ वेग"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "plane",
+    "vx": 4,
+    "ay": 1,
+    "t": 0
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:t",
+     "expect": "t:2",
+     "say": {
+      "en": "Move the time to 2 s. Green is v_x and purple is v_y.",
+      "hi": "समय 2 s करो। हरा v_x है और बैंगनी v_y।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When will v_x and v_y be equal?",
+      "hi": "v_x और v_y कब बराबर होंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "at 4 s",
+       "hi": "4 s पर"
+      },
+      {
+       "id": "b",
+       "en": "at 2 s",
+       "hi": "2 s पर"
+      },
+      {
+       "id": "c",
+       "en": "at 8 s",
+       "hi": "8 s पर"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:t",
+     "expect": "equal",
+     "say": {
+      "en": "Find the time at which both parts are equal.",
+      "hi": "वह समय ढूँढो जब दोनों हिस्से बराबर हों।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "v_y = 1 × t reaches 4 m/s at 4 s. Then v = √(16 + 16) ≈ 5.7 m/s, at 45°. The x part never changed.",
+      "hi": "v_y = 1 × t, 4 s पर 4 m/s होता है। तब v = √(16 + 16) ≈ 5.7 m/s, 45° पर। x हिस्सा कभी नहीं बदला।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:ay",
+     "expect": "ay:0",
+     "say": {
+      "en": "Set the acceleration to 0 and look at the path.",
+      "hi": "त्वरण 0 करो और पथ देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:ay",
+     "expect": "ay:-1",
+     "say": {
+      "en": "Now make it −1 m/s².",
+      "hi": "अब उसे −1 m/s² करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "With a = 0 the path is",
+        "hi": "a = 0 हो तो पथ है"
+       },
+       "options": [
+        {
+         "en": "a parabola",
+         "hi": "परवलय"
+        },
+        {
+         "en": "a straight line",
+         "hi": "सीधी रेखा"
+        },
+        {
+         "en": "a circle",
+         "hi": "वृत्त"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The velocity does not change at all.",
+        "hi": "वेग बिल्कुल नहीं बदलता।"
+       },
+       "wrong": [
+        {
+         "en": "That needs an acceleration at an angle to v.",
+         "hi": "उसके लिए v से कोण पर त्वरण चाहिए।"
+        },
+        "",
+        {
+         "en": "That needs an acceleration that keeps turning.",
+         "hi": "उसके लिए घूमता हुआ त्वरण चाहिए।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "v = 4i and a = 1j. After 3 s the speed is",
+        "hi": "v = 4i और a = 1j है। 3 s बाद चाल है"
+       },
+       "options": [
+        "7 m/s",
+        "4 m/s",
+        "5 m/s"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "√(4² + 3²) = 5.",
+        "hi": "√(4² + 3²) = 5।"
+       },
+       "wrong": [
+        {
+         "en": "4 and 3 are at right angles.",
+         "hi": "4 और 3 समकोण पर हैं।"
+        },
+        {
+         "en": "v_y is now 3 m/s.",
+         "hi": "अब v_y 3 m/s है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Set the velocity along x to 0. What is the path now, and which chapter does it remind you of?",
+      "hi": "x की तरफ़ वेग 0 करो। अब पथ कैसा है, और यह कौन से अध्याय की याद दिलाता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-drop-and-throw",
+   "topic": "3.9",
+   "template": "mechbench",
+   "title": {
+    "en": "Which ball lands first?",
+    "hi": "पहले कौन सी गेंद गिरेगी?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "twoballs",
+    "u": 10
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Both balls leave the 20 m tower together. Which one lands first?",
+      "hi": "दोनों गेंदें 20 m ऊँची मीनार से साथ छूटती हैं। पहले कौन सी गिरेगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the dropped one",
+       "hi": "छोड़ी गई"
+      },
+      {
+       "id": "b",
+       "en": "the thrown one",
+       "hi": "फेंकी गई"
+      },
+      {
+       "id": "c",
+       "en": "both together",
+       "hi": "दोनों साथ"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Let both go. Compare their heights at each flash.",
+      "hi": "दोनों छोड़ो। हर फ़्लैश पर ऊँचाई मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The dotted lines are level: the heights always match. Both fall 20 m in 2 s. The sideways speed only adds 20 m along the ground.",
+      "hi": "टूटी लाइनें समतल हैं: ऊँचाइयाँ हमेशा मिलती हैं। दोनों 2 s में 20 m गिरती हैं। सामने की चाल बस ज़मीन पर 20 m जोड़ती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:u",
+     "expect": "u:20",
+     "say": {
+      "en": "Double the sideways speed to 20 m/s.",
+      "hi": "सामने की चाल दोगुनी, 20 m/s, करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Let them go again.",
+      "hi": "फिर से छोड़ो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "When u was doubled, the time of fall",
+        "hi": "u दोगुना करने पर गिरने का समय"
+       },
+       "options": [
+        {
+         "en": "stayed at 2 s",
+         "hi": "2 s ही रहा"
+        },
+        {
+         "en": "doubled to 4 s",
+         "hi": "दोगुना, 4 s हो गया"
+        },
+        {
+         "en": "halved to 1 s",
+         "hi": "आधा, 1 s हो गया"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Only the height decides it.",
+        "hi": "इसे सिर्फ़ ऊँचाई तय करती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The distance doubled, not the time.",
+         "hi": "दूरी दोगुनी हुई, समय नहीं।"
+        },
+        {
+         "en": "A faster sideways motion does not pull it down faster.",
+         "hi": "सामने की तेज़ी उसे नीचे जल्दी नहीं खींचती।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "For u = 15 m/s the ball lands at",
+        "hi": "u = 15 m/s हो तो गेंद गिरती है"
+       },
+       "options": [
+        {
+         "en": "15 m",
+         "hi": "15 m दूर"
+        },
+        {
+         "en": "30 m",
+         "hi": "30 m दूर"
+        },
+        {
+         "en": "20 m",
+         "hi": "20 m दूर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "15 × 2 = 30.",
+        "hi": "15 × 2 = 30।"
+       },
+       "wrong": [
+        {
+         "en": "This is the distance in 1 s.",
+         "hi": "यह 1 s की दूरी है।"
+        },
+        "",
+        {
+         "en": "This is the height of the tower.",
+         "hi": "यह मीनार की ऊँचाई है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Set u to 0 and let both go. What do you see, and why?",
+      "hi": "u को 0 करो और दोनों छोड़ो। क्या दिखता है, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-two-velocity-lines",
+   "topic": "3.9",
    "template": "motion",
    "title": {
-    "en": "Splitting a velocity into two parts",
-    "hi": "वेग को दो भागों में बाँटना"
+    "en": "The two lines of a throw",
+    "hi": "एक थ्रो की दो लाइनें"
    },
    "minutes": 7,
    "level": "core",
@@ -88,41 +855,41 @@
     "vehicle": "ball",
     "speed": 20,
     "angle": 30,
-    "g": 9.8
+    "g": 10
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A cricket ball leaves the bat at 20 m/s, 30° above the ground. How fast is it moving along the ground (its horizontal component)?",
-      "hi": "क्रिकेट की गेंद बल्ले से 20 m/s की चाल से ज़मीन से 30° ऊपर निकलती है। ज़मीन के साथ-साथ (क्षैतिज घटक) उसकी चाल कितनी है?"
+      "en": "The ball leaves at 20 m/s, 30° above the ground. What is v_x at the start?",
+      "hi": "गेंद 20 m/s से, ज़मीन से 30° ऊपर छूटती है। शुरू में v_x कितना है?"
      },
      "options": [
       {
-       "id": "cos",
-       "en": "About 17.3 m/s (20 cos 30°)",
-       "hi": "लगभग 17.3 m/s (20 cos 30°)"
+       "id": "a",
+       "en": "10 m/s",
+       "hi": "10 मीटर/सेकंड"
       },
       {
-       "id": "sin",
-       "en": "10 m/s (20 sin 30°)",
-       "hi": "केवल 10 m/s (20 sin 30°)"
+       "id": "b",
+       "en": "20 m/s",
+       "hi": "20 मीटर/सेकंड"
       },
       {
-       "id": "all",
-       "en": "The full 20 m/s",
-       "hi": "पूरी 20 m/s"
+       "id": "c",
+       "en": "17.3 m/s",
+       "hi": "17.3 मीटर/सेकंड"
       }
      ],
-     "answer": "cos"
+     "answer": "c"
     },
     {
      "kind": "do",
      "target": "graph",
      "expect": "graph:vt",
      "say": {
-      "en": "Tap the velocity–time tab: one line shows vx, the other vy.",
-      "hi": "वेग–समय टैब पर टैप करो: एक रेखा vx दिखाती है, दूसरी vy।"
+      "en": "Open the v–t graph. One line will show v_x and the other v_y.",
+      "hi": "v–t ग्राफ़ खोलो। एक लाइन v_x और दूसरी v_y दिखाएगी।"
      }
     },
     {
@@ -130,15 +897,15 @@
      "target": "play",
      "expect": "range",
      "say": {
-      "en": "Press Launch and watch both lines until the ball lands.",
-      "hi": "छोड़ो दबाओ और गेंद गिरने तक दोनों रेखाएँ देखो।"
+      "en": "Launch the ball and watch both lines until it lands.",
+      "hi": "गेंद छोड़ो और उसके गिरने तक दोनों लाइनें देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Any vector can be split into two perpendicular components. Here vx = v cos θ = 20 × 0.866 ≈ 17.3 m/s and vy = v sin θ = 20 × 0.5 = 10 m/s, and vx² + vy² = v². Gravity acts only downward, so vx stays flat while vy falls by 9.8 m/s every second.",
-      "hi": "किसी भी सदिश को दो लंबवत घटकों में बाँटा जा सकता है। यहाँ vx = v cos θ = 20 × 0.866 ≈ 17.3 m/s और vy = v sin θ = 20 × 0.5 = 10 m/s है, और vx² + vy² = v²। गुरुत्व केवल नीचे की ओर लगता है, इसलिए vx सपाट रहता है जबकि vy हर सेकंड 9.8 m/s घटता है।"
+      "en": "v_x stays at 20 cos 30° = 17.3 m/s: a flat line. v_y starts at +10, passes zero at 1 s and ends at −10 m/s: slope −g.",
+      "hi": "v_x, 20 cos 30° = 17.3 m/s पर टिका रहता है: सपाट लाइन। v_y, +10 से शुरू होकर 1 s पर शून्य और अंत में −10 m/s होता है: ढाल −g।"
      }
     },
     {
@@ -146,64 +913,67 @@
      "items": [
       {
        "q": {
-        "en": "A 10 N pull acts at 60° to the x-axis. What is its x-component?",
-        "hi": "10 N का खिंचाव x-अक्ष से 60° पर लगता है। उसका x-घटक क्या है?"
+        "en": "The slope of the v_y line is",
+        "hi": "v_y वाली लाइन की ढाल है"
        },
        "options": [
-        "5 N",
-        "About 8.66 N",
-        "10 N"
+        "−10 m/s²",
+        {
+         "en": "0",
+         "hi": "0 है"
+        },
+        "+10 m/s²"
        ],
        "answer": 0,
        "why": {
-        "en": "The x-component is F cos θ = 10 × cos 60° = 10 × 0.5 = 5 N.",
-        "hi": "x-घटक F cos θ = 10 × cos 60° = 10 × 0.5 = 5 N है।"
+        "en": "It is the acceleration −g.",
+        "hi": "यह त्वरण −g है।"
        },
        "wrong": [
         "",
         {
-         "en": "8.66 N is 10 sin 60°, the y-component, the side opposite the angle.",
-         "hi": "8.66 N तो 10 sin 60° है, यानी y-घटक, जो कोण के सामने वाली भुजा है।"
+         "en": "That is the slope of the v_x line.",
+         "hi": "वह v_x वाली लाइन की ढाल है।"
         },
         {
-         "en": "Only a vector lying along the x-axis has its whole size as the x-component.",
-         "hi": "केवल x-अक्ष पर पड़े सदिश का पूरा परिमाण ही x-घटक होता है।"
+         "en": "v_y keeps decreasing.",
+         "hi": "v_y लगातार घटता है।"
         }
        ]
       },
       {
        "q": {
-        "en": "While the ball is in the air, what happens to vx?",
-        "hi": "गेंद हवा में रहते vx का क्या होता है?"
+        "en": "When v_y is zero, the ball is",
+        "hi": "जब v_y शून्य है, तब गेंद है"
        },
        "options": [
         {
-         "en": "It stays the same",
-         "hi": "वह वैसा ही रहता है"
+         "en": "back on the ground",
+         "hi": "वापस ज़मीन पर"
         },
         {
-         "en": "It falls by 9.8 m/s each second",
-         "hi": "वह हर सेकंड 9.8 m/s घटता है"
+         "en": "at the highest point",
+         "hi": "सबसे ऊँचे बिंदु पर"
         },
         {
-         "en": "It becomes zero at the top",
-         "hi": "वह सबसे ऊपर शून्य हो जाता है"
+         "en": "at rest",
+         "hi": "रुकी हुई"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "No force acts sideways (no air resistance), so the horizontal velocity does not change.",
-        "hi": "बग़ल में कोई बल नहीं लगता (हवा का प्रतिरोध नहीं), इसलिए क्षैतिज वेग नहीं बदलता।"
+        "en": "It is changing from going up to going down.",
+        "hi": "वह ऊपर जाने से नीचे आने पर बदल रही है।"
        },
        "wrong": [
+        {
+         "en": "There v_y is −10 m/s.",
+         "hi": "वहाँ v_y −10 m/s है।"
+        },
         "",
         {
-         "en": "That is what happens to vy; gravity acts only on the vertical part.",
-         "hi": "ऐसा vy के साथ होता है; गुरुत्व केवल ऊर्ध्वाधर भाग पर लगता है।"
-        },
-        {
-         "en": "At the top it is vy that becomes zero; the ball is still moving forward at vx.",
-         "hi": "सबसे ऊपर vy शून्य होता है; गेंद तब भी vx से आगे बढ़ रही होती है।"
+         "en": "v_x is still 17.3 m/s.",
+         "hi": "v_x अब भी 17.3 m/s है।"
         }
        ]
       }
@@ -212,74 +982,103 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try 60° at the same speed: how do vx and vy swap? At 90°, what is vx?",
-      "hi": "उसी चाल पर 60° आज़माओ: vx और vy कैसे अदल-बदल होते हैं? 90° पर vx क्या है?"
+      "en": "Change the angle to 60° at the same speed. Which line moves up and which moves down?",
+      "hi": "चाल वही रखकर कोण 60° करो। कौन सी लाइन ऊपर गई और कौन सी नीचे?"
      }
     }
    ]
   },
   {
    "id": "c11-physics-keph1-ch03-range-45",
-   "topic": "3.9",
-   "template": "motion",
+   "topic": "3.9.2",
+   "template": "mechbench",
    "title": {
-    "en": "Projectile: which angle goes farthest?",
-    "hi": "प्रक्षेप्य: कौन-सा कोण सबसे दूर?"
+    "en": "Find the farthest throw",
+    "hi": "सबसे दूर का थ्रो ढूँढो"
    },
-   "minutes": 7,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "projectile",
-    "vehicle": "ball",
-    "speed": 20,
-    "angle": 45,
-    "g": 9.8
+    "mode": "launch",
+    "v": 20,
+    "a": 30
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Launch at 30° and note the range.",
+      "hi": "30° पर छोड़ो और परास नोट करो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "You throw a ball at the same speed each time, with no air resistance. Which angle sends it farthest?",
-      "hi": "तुम हर बार एक ही चाल से गेंद फेंकते हो, हवा का प्रतिरोध नहीं। कौन-सा कोण उसे सबसे दूर भेजता है?"
+      "en": "Which other angle will land at the same place?",
+      "hi": "दूसरा कौन सा कोण उसी जगह गिराएगा?"
      },
      "options": [
       {
-       "id": "30",
-       "en": "30°",
-       "hi": "30° का कोण"
-      },
-      {
-       "id": "45",
+       "id": "a",
        "en": "45°",
-       "hi": "45° का कोण"
+       "hi": "45 डिग्री"
       },
       {
-       "id": "60",
+       "id": "b",
+       "en": "75°",
+       "hi": "75 डिग्री"
+      },
+      {
+       "id": "c",
        "en": "60°",
-       "hi": "60° का कोण"
-      },
-      {
-       "id": "90",
-       "en": "90°",
-       "hi": "90° का कोण"
+       "hi": "60 डिग्री"
       }
      ],
-     "answer": "45"
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "a:60",
+     "say": {
+      "en": "Set the angle to 60°.",
+      "hi": "कोण 60° करो।"
+     }
     },
     {
      "kind": "do",
      "target": "play",
-     "expect": "range",
+     "expect": "pair",
      "say": {
-      "en": "Press Launch and watch the path until the ball lands.",
-      "hi": "छोड़ो दबाओ और गेंद गिरने तक उसका रास्ता देखो।"
+      "en": "Launch. Does it land where the first one did?",
+      "hi": "छोड़ो। क्या यह वहीं गिरी जहाँ पहली गिरी थी?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The path is a parabola. The range is R = u² sin 2θ ÷ g, which is largest when sin 2θ = 1, at θ = 45°. Here R = 400 ÷ 9.8 ≈ 40.8 m. The greatest height is H = u² sin²θ ÷ 2g ≈ 10.2 m, and the flight time is T = 2u sin θ ÷ g ≈ 2.9 s.",
-      "hi": "रास्ता एक परवलय है। परास R = u² sin 2θ ÷ g है, जो sin 2θ = 1 पर, यानी θ = 45° पर सबसे बड़ी होती है। यहाँ R = 400 ÷ 9.8 ≈ 40.8 m। अधिकतम ऊँचाई H = u² sin²θ ÷ 2g ≈ 10.2 m और उड़ान का समय T = 2u sin θ ÷ g ≈ 2.9 s है।"
+      "en": "sin 60° = sin 120°, so the two ranges are equal. The 60° ball goes higher and stays longer in the air.",
+      "hi": "sin 60° = sin 120°, इसलिए दोनों परास बराबर हैं। 60° वाली गेंद ऊपर जाती है और हवा में ज़्यादा देर रहती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "a:45",
+     "say": {
+      "en": "Now set 45°.",
+      "hi": "अब 45° करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "best",
+     "say": {
+      "en": "Launch and compare the three landing points.",
+      "hi": "छोड़ो और तीनों के गिरने की जगह मिलाओ।"
      }
     },
     {
@@ -287,73 +1086,73 @@
      "items": [
       {
        "q": {
-        "en": "A ball is thrown at 30° and then at 60°, at the same speed. How do the ranges compare?",
-        "hi": "गेंद एक ही चाल से पहले 30° पर और फिर 60° पर फेंकी जाती है। परास की तुलना कैसी है?"
+        "en": "Which pair of angles has equal ranges?",
+        "hi": "किस जोड़ी के परास बराबर हैं?"
        },
        "options": [
         {
-         "en": "They are equal",
-         "hi": "दोनों बराबर हैं"
+         "en": "25° and 65°",
+         "hi": "25° और 65°"
         },
         {
-         "en": "60° goes farther",
-         "hi": "60° वाली दूर जाती है"
+         "en": "30° and 50°",
+         "hi": "30° और 50°"
         },
         {
-         "en": "30° goes farther",
-         "hi": "30° वाली दूर जाती है"
+         "en": "40° and 45°",
+         "hi": "40° और 45°"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "sin 2θ is sin 60° for 30° and sin 120° for 60°, and these are equal, so the ranges match. The 60° throw goes higher and stays up longer.",
-        "hi": "30° के लिए sin 2θ = sin 60° और 60° के लिए sin 120° है, और ये बराबर हैं, इसलिए परास बराबर है। 60° वाली गेंद ऊँची जाती है और देर तक हवा में रहती है।"
+        "en": "They add up to 90°.",
+        "hi": "उनका जोड़ 90° है।"
        },
        "wrong": [
         "",
         {
-         "en": "It goes higher, but its forward speed u cos 60° is smaller, which balances the longer flight.",
-         "hi": "वह ऊँची जाती है, पर उसकी आगे की चाल u cos 60° कम है, जो लंबी उड़ान की भरपाई कर देती है।"
+         "en": "They add up to 80°.",
+         "hi": "उनका जोड़ 80° है।"
         },
         {
-         "en": "It moves forward faster, but it lands sooner, and the two effects cancel.",
-         "hi": "वह आगे तेज़ चलती है, पर जल्दी गिर जाती है, और दोनों असर बराबर हो जाते हैं।"
+         "en": "45° has no partner.",
+         "hi": "45° का कोई जोड़ीदार नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "At the highest point of the path, the ball's velocity is:",
-        "hi": "रास्ते के सबसे ऊँचे बिंदु पर गेंद का वेग है:"
+        "en": "Of 30° and 60°, which ball lands first?",
+        "hi": "30° और 60° में से कौन सी गेंद पहले गिरती है?"
        },
        "options": [
         {
-         "en": "Horizontal, equal to u cos θ",
-         "hi": "क्षैतिज, u cos θ के बराबर"
+         "en": "the 60° ball",
+         "hi": "60° वाली"
         },
         {
-         "en": "Zero",
-         "hi": "शून्य"
+         "en": "the 30° ball",
+         "hi": "30° वाली"
         },
         {
-         "en": "Straight down",
-         "hi": "सीधा नीचे"
+         "en": "both together",
+         "hi": "दोनों साथ"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "At the top vy = 0, but vx = u cos θ never changes, so the velocity is horizontal.",
-        "hi": "सबसे ऊपर vy = 0 होता है, पर vx = u cos θ कभी नहीं बदलता, इसलिए वेग क्षैतिज है।"
+        "en": "Its v_y is smaller.",
+        "hi": "उसका v_y कम है।"
        },
        "wrong": [
+        {
+         "en": "It goes higher, so it takes longer.",
+         "hi": "वह ऊपर जाती है, इसलिए ज़्यादा समय लेती है।"
+        },
         "",
         {
-         "en": "Only a ball thrown straight up stops at the top; this one keeps moving sideways.",
-         "hi": "केवल सीधी ऊपर फेंकी गेंद सबसे ऊपर रुकती है; यह गेंद बग़ल में चलती रहती है।"
-        },
-        {
-         "en": "It moves straight down only if it had no sideways speed, which it does have.",
-         "hi": "सीधा नीचे तभी जाती जब उसकी बग़ल वाली चाल न होती, जो उसकी है।"
+         "en": "The place is the same, not the time.",
+         "hi": "जगह वही है, समय नहीं।"
         }
        ]
       }
@@ -362,8 +1161,293 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Launch at 30°, then 60°, then 75° and 15°: old paths stay, so compare them. Which pairs land at the same spot?",
-      "hi": "30°, फिर 60°, फिर 75° और 15° पर छोड़ो: पुराने रास्ते बने रहते हैं, उनकी तुलना करो। कौन-सी जोड़ियाँ एक ही जगह गिरती हैं?"
+      "en": "Clear the paths and find the partner of 20°. Then of 35°.",
+      "hi": "पथ हटाओ और 20° का जोड़ीदार ढूँढो। फिर 35° का।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-twice-the-speed",
+   "topic": "3.9.2",
+   "template": "mechbench",
+   "title": {
+    "en": "What twice the speed does",
+    "hi": "दोगुनी चाल क्या करती है"
+   },
+   "minutes": 6,
+   "level": "stretch",
+   "config": {
+    "mode": "launch",
+    "v": 10,
+    "a": 45
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Launch at 10 m/s, 45°. Write down the three readings.",
+      "hi": "10 m/s, 45° पर छोड़ो। तीनों मान लिख लो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "At 20 m/s, how many times will the range become?",
+      "hi": "20 m/s पर परास कितने गुना होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "2 times",
+       "hi": "2 गुना"
+      },
+      {
+       "id": "b",
+       "en": "8 times",
+       "hi": "8 गुना"
+      },
+      {
+       "id": "c",
+       "en": "4 times",
+       "hi": "4 गुना"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "v:20",
+     "say": {
+      "en": "Set the speed to 20 m/s.",
+      "hi": "चाल 20 m/s करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Launch again and compare.",
+      "hi": "फिर छोड़ो और मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The ball is in the air twice as long and also moves ahead twice as fast. 2 × 2 = 4 times the range: 10 m became 40 m.",
+      "hi": "गेंद दोगुनी देर हवा में रहती है और दोगुनी तेज़ी से आगे भी जाती है। 2 × 2 = 4 गुना परास: 10 m से 40 m।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At 30 m/s, compared with 10 m/s, the greatest height is",
+        "hi": "10 m/s के मुक़ाबले 30 m/s पर अधिकतम ऊँचाई है"
+       },
+       "options": [
+        {
+         "en": "9 times",
+         "hi": "9 गुना"
+        },
+        {
+         "en": "3 times",
+         "hi": "3 गुना"
+        },
+        {
+         "en": "6 times",
+         "hi": "6 गुना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "h goes as v₀²: 3² = 9.",
+        "hi": "h, v₀² के साथ बढ़ता है: 3² = 9।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The time becomes 3 times, not the height.",
+         "hi": "समय 3 गुना होता है, ऊँचाई नहीं।"
+        },
+        {
+         "en": "Squaring 3 gives 9.",
+         "hi": "3 का वर्ग 9 है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Test your answer at 30 m/s.",
+      "hi": "30 m/s पर अपना जवाब जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch03-towards-centre",
+   "topic": "3.10",
+   "template": "mechbench",
+   "title": {
+    "en": "Where does the change point?",
+    "hi": "बदलाव किस तरफ़ है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "deltav",
+    "d": 90
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The body turned by 90° at a steady speed. Is Δv zero?",
+      "hi": "चीज़ एक जैसी चाल से 90° घूमी। क्या Δv शून्य है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "yes, the speed is the same",
+       "hi": "हाँ, चाल वही है"
+      },
+      {
+       "id": "b",
+       "en": "yes, the circle is the same",
+       "hi": "हाँ, वृत्त वही है"
+      },
+      {
+       "id": "c",
+       "en": "no, the direction changed",
+       "hi": "नहीं, दिशा बदल गई"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:d",
+     "expect": "d:60",
+     "say": {
+      "en": "Make the angle 60°. See the triangle of v, v′ and Δv.",
+      "hi": "कोण 60° करो। v, v′ और Δv का त्रिभुज देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:d",
+     "expect": "d:30",
+     "say": {
+      "en": "Now 30°. Compare |Δv| ÷ v with Δθ.",
+      "hi": "अब 30°। |Δv| ÷ v को Δθ से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:d",
+     "expect": "tiny",
+     "say": {
+      "en": "Make the angle 10° or less.",
+      "hi": "कोण 10° या उससे कम करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "|Δv| ÷ (v Δθ) is now almost 1. So |Δv| = v Δθ, and a = v Δθ/Δt = vω = v²/R. Δv points to the centre.",
+      "hi": "|Δv| ÷ (v Δθ) अब लगभग 1 है। इसलिए |Δv| = v Δθ, और a = v Δθ/Δt = vω = v²/R। Δv केंद्र की तरफ़ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "For Δθ = 60°, |Δv| is",
+        "hi": "Δθ = 60° के लिए |Δv| है"
+       },
+       "options": [
+        {
+         "en": "equal to v",
+         "hi": "v के बराबर"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "equal to 2v",
+         "hi": "2v के बराबर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "v, v′ and Δv make an equilateral triangle.",
+        "hi": "v, v′ और Δv समबाहु त्रिभुज बनाते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The two arrows point in different directions.",
+         "hi": "दोनों तीर अलग दिशाओं में हैं।"
+        },
+        {
+         "en": "This is for half a turn, 180°.",
+         "hi": "यह आधे चक्कर, 180°, के लिए है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why must Δθ be made very small?",
+        "hi": "Δθ को बहुत छोटा क्यों करना पड़ता है?"
+       },
+       "options": [
+        {
+         "en": "to make the speed constant",
+         "hi": "चाल को स्थिर करने के लिए"
+        },
+        {
+         "en": "to get the acceleration at one moment",
+         "hi": "एक पल का त्वरण पाने के लिए"
+        },
+        {
+         "en": "to make Δv point outward",
+         "hi": "Δv को बाहर की तरफ़ करने के लिए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A large angle gives only the average acceleration.",
+        "hi": "बड़ा कोण सिर्फ़ औसत त्वरण देता है।"
+       },
+       "wrong": [
+        {
+         "en": "The speed is constant at any angle.",
+         "hi": "चाल हर कोण पर स्थिर है।"
+        },
+        "",
+        {
+         "en": "Δv points inward at every angle.",
+         "hi": "Δv हर कोण पर अंदर की तरफ़ है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide slowly from 90° to 5°. Does Δv ever point away from the centre?",
+      "hi": "90° से 5° तक धीरे-धीरे खिसकाओ। क्या Δv कभी केंद्र से दूर की तरफ़ हुआ?"
      }
     }
    ]
@@ -371,67 +1455,76 @@
   {
    "id": "c11-physics-keph1-ch03-whirl-release",
    "topic": "3.10",
-   "template": "motion",
+   "template": "mechbench",
    "title": {
-    "en": "Uniform circular motion: whirl and let go",
-    "hi": "एकसमान वृत्तीय गति: घुमाओ और छोड़ो"
+    "en": "Let go of the string",
+    "hi": "डोरी छोड़ दो"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "circular",
-    "speed": 3,
-    "r": 2
+    "mode": "whirl",
+    "v": 4,
+    "q": 60
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A stone tied to a string is whirled in a circle at a steady speed. Is it accelerating?",
-      "hi": "डोरी से बँधे पत्थर को एक-सी चाल से वृत्त में घुमाया जाता है। क्या उसमें त्वरण है?"
+      "en": "The stone whirls at 4 m/s. The string is let go at the purple ring. Which way will the stone fly?",
+      "hi": "पत्थर 4 m/s से घूमता है। डोरी बैंगनी घेरे पर छूटती है। पत्थर किस तरफ़ उड़ेगा?"
      },
      "options": [
       {
-       "id": "centre",
-       "en": "Yes, towards the centre",
-       "hi": "हाँ, केंद्र की ओर"
+       "id": "a",
+       "en": "straight away from the centre",
+       "hi": "केंद्र से सीधे दूर"
       },
       {
-       "id": "no",
-       "en": "No, its speed is constant",
-       "hi": "नहीं, उसकी चाल स्थिर है"
+       "id": "b",
+       "en": "on along the circle",
+       "hi": "वृत्त पर ही आगे"
       },
       {
-       "id": "along",
-       "en": "Yes, along its direction of motion",
-       "hi": "हाँ, उसकी गति की दिशा में"
+       "id": "c",
+       "en": "along the tangent",
+       "hi": "स्पर्श रेखा की दिशा में"
       }
      ],
-     "answer": "centre"
+     "answer": "c"
     },
     {
      "kind": "do",
      "target": "play",
-     "expect": "moving",
+     "expect": "done",
      "say": {
-      "en": "Press Whirl and watch the green velocity arrow keep turning.",
-      "hi": "घुमाओ दबाओ और देखो कि हरा वेग-तीर लगातार घूमता रहता है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "release",
-     "expect": "stopped",
-     "say": {
-      "en": "Now press Let go of the string and watch where the stone flies.",
-      "hi": "अब डोरी छोड़ दो दबाओ और देखो कि पत्थर किधर उड़ता है।"
+      "en": "Whirl it and let go. Watch both arrows.",
+      "hi": "घुमाओ और छोड़ो। दोनों तीर देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The speed stays the same, but the direction of velocity changes every moment, so there is an acceleration. It points to the centre and has size a = v² ÷ r = 3² ÷ 2 = 4.5 m/s². The string supplies the force for it. When you let go, that force vanishes and the stone flies off along the tangent.",
-      "hi": "चाल वही रहती है, पर वेग की दिशा हर पल बदलती है, इसलिए त्वरण है। यह केंद्र की ओर है और इसका परिमाण a = v² ÷ r = 3² ÷ 2 = 4.5 m/s² है। डोरी इसके लिए बल देती है। छोड़ते ही वह बल हट जाता है और पत्थर स्पर्श-रेखा की दिशा में उड़ जाता है।"
+      "en": "While it whirled, a = 4² ÷ 2 = 8 m/s² towards the centre, given by the string. Without the string a = 0, so the velocity stays as it was.",
+      "hi": "घूमते समय a = 4² ÷ 2 = 8 m/s², केंद्र की तरफ़; यह डोरी दे रही थी। डोरी के बिना a = 0, इसलिए वेग जैसा था वैसा ही रहा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:q",
+     "expect": "q:180",
+     "say": {
+      "en": "Now let go after half a turn: set 180°.",
+      "hi": "अब आधे चक्कर पर छोड़ो: 180° करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Try it. Compare the direction with your first throw.",
+      "hi": "करके देखो। दिशा को पहले वाले से मिलाओ।"
      }
     },
     {
@@ -439,73 +1532,64 @@
      "items": [
       {
        "q": {
-        "en": "If the stone goes twice as fast on the same circle, its centripetal acceleration becomes:",
-        "hi": "अगर पत्थर उसी वृत्त पर दोगुनी चाल से घूमे, तो उसका अभिकेंद्र त्वरण होगा:"
+        "en": "After the string is let go, the stone has",
+        "hi": "डोरी छूटने के बाद पत्थर में है"
        },
        "options": [
         {
-         "en": "4 times",
-         "hi": "4 गुना"
+         "en": "its velocity, but no centripetal acceleration",
+         "hi": "वेग, पर अभिकेंद्र त्वरण नहीं"
         },
         {
-         "en": "2 times",
-         "hi": "2 गुना"
+         "en": "centripetal acceleration, but no velocity",
+         "hi": "अभिकेंद्र त्वरण, पर वेग नहीं"
         },
         {
-         "en": "The same",
-         "hi": "उतना ही"
+         "en": "both of them, as before",
+         "hi": "दोनों, पहले की तरह"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "a = v² ÷ r, so doubling v makes a four times larger.",
-        "hi": "a = v² ÷ r, इसलिए v दोगुना होने पर a चार गुना हो जाता है।"
+        "en": "So it goes on in a straight line.",
+        "hi": "इसलिए वह सीधी रेखा में जाता है।"
        },
        "wrong": [
         "",
         {
-         "en": "That would be true if a grew with v, but it grows with v².",
-         "hi": "यह तब सही होता जब a, v के अनुपात में बढ़ता, पर वह v² के अनुपात में बढ़ता है।"
+         "en": "It would then stop where it is.",
+         "hi": "तब वह वहीं रुक जाता।"
         },
         {
-         "en": "A faster turn changes direction faster, so it needs more acceleration, not the same.",
-         "hi": "तेज़ घूमने पर दिशा जल्दी बदलती है, इसलिए ज़्यादा त्वरण चाहिए, उतना ही नहीं।"
+         "en": "Then it would stay on the circle.",
+         "hi": "तब वह वृत्त पर ही रहता।"
         }
        ]
       },
       {
        "q": {
-        "en": "When the string is let go, the stone moves:",
-        "hi": "डोरी छोड़ने पर पत्थर चलता है:"
+        "en": "At 8 m/s on the same circle, a would be",
+        "hi": "उसी वृत्त पर 8 m/s हो, तो a होगा"
        },
        "options": [
-        {
-         "en": "Along the tangent, in a straight line",
-         "hi": "स्पर्श-रेखा पर, सीधी रेखा में"
-        },
-        {
-         "en": "Straight out from the centre",
-         "hi": "केंद्र से सीधा बाहर की ओर"
-        },
-        {
-         "en": "On round the same circle",
-         "hi": "उसी वृत्त पर घूमता हुआ"
-        }
+        "16 m/s²",
+        "32 m/s²",
+        "4 m/s²"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "With no force, it keeps the velocity it had at that instant, which points along the tangent.",
-        "hi": "बल न रहने पर वह उस पल का वेग बनाए रखता है, जो स्पर्श-रेखा की दिशा में है।"
+        "en": "64 ÷ 2 = 32.",
+        "hi": "64 ÷ 2 = 32।"
        },
        "wrong": [
+        {
+         "en": "a becomes 4 times, not 2 times.",
+         "hi": "a 4 गुना होता है, 2 गुना नहीं।"
+        },
         "",
         {
-         "en": "Nothing pushes it outward; \"flying out\" is only how it looks from the centre.",
-         "hi": "उसे कोई बाहर नहीं धकेलता; \"बाहर उड़ना\" केवल केंद्र से देखने पर ऐसा लगता है।"
-        },
-        {
-         "en": "It needs the string's pull to keep turning; without it the path is straight.",
-         "hi": "घूमते रहने के लिए डोरी का खिंचाव चाहिए; उसके बिना रास्ता सीधा होता है।"
+         "en": "This is 8 ÷ 2; v must be squared.",
+         "hi": "यह 8 ÷ 2 है; v का वर्ग करना है।"
         }
        ]
       }
@@ -514,8 +1598,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the speed and whirl again. Watch the period of one turn and the size of the acceleration in the readings.",
-      "hi": "चाल बदलकर फिर घुमाओ। मापों में एक चक्कर का समय और त्वरण का परिमाण देखो।"
+      "en": "At which angle must you let go so that the stone flies straight down the screen?",
+      "hi": "किस कोण पर छोड़ो कि पत्थर स्क्रीन पर सीधा नीचे जाए?"
      }
     }
    ]
@@ -525,7 +1609,7 @@
   {
    "n": 1,
    "kind": "SCN",
-   "topic": "3.1",
+   "topic": "3.2",
    "use": "Hook of the chapter: motion in two dimensions",
    "shows": "A cricket ball in flight high over a dusty school maidan, the batter finishing the shot far below",
    "view": "Low angle from behind the boundary, ball sharp against the sky",

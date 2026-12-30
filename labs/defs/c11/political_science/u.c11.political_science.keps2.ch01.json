@@ -7,138 +7,1072 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Why do we need a constitution?",
+   "title": "Basic rules: coordination and who decides",
    "labs": [
-    "c11-political_science-keps2-ch01-why-constitution"
+    "c11-political_science-keps2-ch01-rule-colony"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "The authority of a constitution",
+   "title": "Limits, hopes and identity",
    "labs": [
-    "c11-political_science-keps2-ch01-why-constitution"
+    "c11-political_science-keps2-ch01-limits-and-goals"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "How was the Indian Constitution made?",
+   "title": "What a constitution is, and how it comes into being",
    "labs": [
-    "c11-political_science-keps2-ch01-how-it-was-made"
+    "c11-political_science-keps2-ch01-make-it"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
-   "title": "Procedures: how decisions were taken and how it can be amended",
+   "title": "Fair rules and balanced design",
    "labs": [
-    "c11-political_science-keps2-ch01-amend-it"
+    "c11-political_science-keps2-ch01-design-test"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.5",
-   "title": "Balance of institutional design",
+   "title": "Who made the Indian Constitution?",
    "labs": [
-    "c11-political_science-keps2-ch01-three-organs"
+    "c11-political_science-keps2-ch01-share-seats"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.6",
-   "title": "The philosophy of the Constitution",
-   "labs": [],
-   "why_no_lab": "The philosophy is best met by reading the Preamble and its values together in the reader."
+   "title": "Public reason and procedures",
+   "labs": [
+    "c11-political_science-keps2-ch01-give-a-reason"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "The national movement and the Objectives Resolution",
+   "labs": [
+    "c11-political_science-keps2-ch01-resolution-pairs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.8",
+   "title": "Learning from other constitutions",
+   "labs": [
+    "c11-political_science-keps2-ch01-sources"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-political_science-keps2-ch01-why-constitution",
+   "id": "c11-political_science-keps2-ch01-rule-colony",
    "topic": "1.1",
+   "template": "statecraft",
+   "title": {
+    "en": "Will the colony follow its rule?",
+    "hi": "क्या कॉलोनी अपना नियम मानेगी?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "colony",
+    "levers": [
+     "known",
+     "penalty",
+     "decider"
+    ],
+    "events": [
+     "month"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:month",
+     "expect": "ran:month",
+     "say": {
+      "en": "Run a month with the starting settings. Read the result.",
+      "hi": "शुरू वाली सेटिंग पर एक महीना चलाओ। नतीजा पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:known:public",
+     "expect": "picked:known:public",
+     "say": {
+      "en": "Now announce the rule to all.",
+      "hi": "अब नियम सबको बताओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With a fine for everyone, what will happen?",
+      "hi": "सब पर जुर्माना होने से क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Nothing changes",
+       "hi": "कुछ नहीं बदलेगा"
+      },
+      {
+       "id": "b",
+       "en": "Nobody follows",
+       "hi": "कोई नहीं मानेगा"
+      },
+      {
+       "id": "c",
+       "en": "Many more follow",
+       "hi": "बहुत ज़्यादा लोग मानेंगे"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "pick:penalty:all",
+     "expect": "picked:penalty:all",
+     "say": {
+      "en": "Choose \"everyone is fined alike\".",
+      "hi": "\"सब पर एक जैसा जुर्माना\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:decider:elected",
+     "expect": "picked:decider:elected",
+     "say": {
+      "en": "Let an elected committee make the rules.",
+      "hi": "नियम चुनी हुई समिति बनाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:month",
+     "expect": "ran:month",
+     "say": {
+      "en": "Run the month again and compare.",
+      "hi": "महीना फिर चलाओ और तुलना करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A known rule, fair enforcement and an agreed decision-maker give assurance. Even then not everyone follows.",
+      "hi": "पता नियम, बराबर सज़ा और मानी हुई फ़ैसला करने वाली संस्था से भरोसा बनता है। फिर भी हर कोई नहीं मानता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In this model, why did a secret rule fail?",
+        "hi": "इस मॉडल में छिपा नियम क्यों नाकाम हुआ?"
+       },
+       "options": [
+        {
+         "en": "People could not know what to follow",
+         "hi": "लोगों को पता ही नहीं था कि मानना क्या है"
+        },
+        {
+         "en": "The fine was too small to matter",
+         "hi": "जुर्माना इतना छोटा था कि असर नहीं"
+        },
+        {
+         "en": "The committee was not elected",
+         "hi": "समिति चुनी हुई नहीं थी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Rules must be publicly known.",
+        "hi": "नियम सबको पता होने चाहिए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "With a secret rule the fine does not even come into it.",
+         "hi": "छिपे नियम में जुर्माने की बारी ही नहीं आती।"
+        },
+        {
+         "en": "Election helps, but knowledge comes first.",
+         "hi": "चुनाव मदद करता है, पर पहले पता होना ज़रूरी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try a fine for only some families. Why does it help less?",
+      "hi": "बस कुछ परिवारों पर जुर्माना आज़माओ। उससे कम मदद क्यों मिलती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-limits-and-goals",
+   "topic": "1.2",
+   "template": "statecraft",
+   "title": {
+    "en": "Limit it, or ask it to act",
+    "hi": "रोको, या काम कराओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "charter",
+    "levers": [
+     "rights",
+     "amend",
+     "duty"
+    ],
+    "events": [
+     "ban",
+     "school"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:ban",
+     "expect": "ran:ban",
+     "say": {
+      "en": "With no rights written, try the ban on the songs.",
+      "hi": "जब अधिकार लिखे नहीं हैं, गानों पर रोक आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:rights:written",
+     "expect": "picked:rights:written",
+     "say": {
+      "en": "Write and protect fundamental rights.",
+      "hi": "मौलिक अधिकार लिखो और सुरक्षित करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A simple vote can still change anything. Will the right hold?",
+      "hi": "साधारण वोट से अब भी सब बदल सकता है। क्या अधिकार टिकेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Not for long",
+       "hi": "ज़्यादा देर नहीं"
+      },
+      {
+       "id": "b",
+       "en": "Yes, for ever",
+       "hi": "हाँ, हमेशा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "run:ban",
+     "expect": "ran:ban",
+     "say": {
+      "en": "Try the ban again.",
+      "hi": "रोक फिर आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:amend:harder",
+     "expect": "picked:amend:harder",
+     "say": {
+      "en": "Make changes need wide agreement.",
+      "hi": "बदलाव के लिए बड़ी सहमति ज़रूरी करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:ban",
+     "expect": "ran:ban",
+     "say": {
+      "en": "Try the ban once more.",
+      "hi": "रोक एक बार और आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:school",
+     "expect": "ran:school",
+     "say": {
+      "en": "Now test the children with no school.",
+      "hi": "अब बिना स्कूल वाले बच्चों की घटना आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:duty:written",
+     "expect": "picked:duty:written",
+     "say": {
+      "en": "Write a goal for schooling.",
+      "hi": "शिक्षा का लक्ष्य लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:school",
+     "expect": "ran:school",
+     "say": {
+      "en": "Run the event again.",
+      "hi": "घटना फिर चलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A protected right stops government and majority. A written goal enables government and asks it to act.",
+      "hi": "सुरक्षित अधिकार सरकार और बहुमत को रोकता है। लिखा लक्ष्य सरकार को शक्ति देता और काम कराता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A right is written, but a simple vote can remove it. How safe is a small group?",
+        "hi": "अधिकार लिखा है, पर साधारण वोट उसे हटा सकता है। छोटा समूह कितना सुरक्षित है?"
+       },
+       "options": [
+        {
+         "en": "Fully safe, because the right is written down",
+         "hi": "पूरा सुरक्षित, क्योंकि अधिकार लिखा है"
+        },
+        {
+         "en": "Safe as long as courts exist, whatever the vote",
+         "hi": "जब तक अदालत है, वोट कुछ भी हो, सुरक्षित"
+        },
+        {
+         "en": "Not very: the majority can take the right away",
+         "hi": "ज़्यादा नहीं: बहुमत अधिकार छीन सकता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A right protects only if it cannot be removed at will.",
+        "hi": "अधिकार तभी बचाता है जब उसे मनमर्ज़ी से हटाया न जा सके।"
+       },
+       "wrong": [
+        {
+         "en": "Writing it is not enough if it can be erased by a simple vote.",
+         "hi": "साधारण वोट से मिट सके तो बस लिखना काफ़ी नहीं।"
+        },
+        {
+         "en": "A court enforces the rights that exist; a removed right cannot be enforced.",
+         "hi": "अदालत मौजूद अधिकार लागू करती है; हटाया हुआ नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Set the rules so that both events end well.",
+      "hi": "नियम ऐसे तय करो कि दोनों घटनाओं का अंत अच्छा हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-make-it",
+   "topic": "1.3",
+   "template": "statecraft",
+   "title": {
+    "en": "How should it be made?",
+    "hi": "वह कैसे बने?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "making",
+    "levers": [
+     "writer",
+     "debate",
+     "movement"
+    ],
+    "events": [
+     "stand"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:stand",
+     "expect": "ran:stand",
+     "say": {
+      "en": "Army officers, closed doors, a sudden order. See what happens.",
+      "hi": "सेना के अफ़सर, बंद कमरा, अचानक आदेश। देखो क्या होता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:writer:assembly",
+     "expect": "picked:writer:assembly",
+     "say": {
+      "en": "Give the writing to an assembly of many groups.",
+      "hi": "लिखने का काम कई समूहों की सभा को दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is that enough on its own?",
+      "hi": "क्या बस इतना काफ़ी है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, it is shaky",
+       "hi": "नहीं, डगमग रहेगा"
+      },
+      {
+       "id": "b",
+       "en": "Yes, fully",
+       "hi": "हाँ, पूरी तरह"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "run:stand",
+     "expect": "ran:stand",
+     "say": {
+      "en": "Test it in a crisis.",
+      "hi": "संकट में आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:debate:open",
+     "expect": "picked:debate:open",
+     "say": {
+      "en": "Open the debate and give reasons.",
+      "hi": "बहस खुली करो और वजहें दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:stand",
+     "expect": "ran:stand",
+     "say": {
+      "en": "Test it again.",
+      "hi": "फिर आज़माओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Who makes it, how openly, and what came before it all change how far people stand by it.",
+      "hi": "कौन बनाता है, कितना खुलकर, और पहले क्या हुआ था, इनसे तय होता है कि लोग कितना साथ देंगे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "India made its Constitution without a referendum. What still gave it authority?",
+        "hi": "भारत ने जनमत संग्रह के बिना संविधान बनाया। फिर भी अधिकार किससे मिला?"
+       },
+       "options": [
+        {
+         "en": "An order from the British government",
+         "hi": "ब्रिटिश सरकार का एक आदेश"
+        },
+        {
+         "en": "Trusted makers and the people abiding by it",
+         "hi": "भरोसेमंद निर्माता और लोगों का उसे मानना"
+        },
+        {
+         "en": "A vote by every adult on each article",
+         "hi": "हर अनुच्छेद पर हर वयस्क का वोट"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "These are the reasons the chapter gives.",
+        "hi": "चैप्टर यही वजहें देता है।"
+       },
+       "wrong": [
+        {
+         "en": "The authority came from within India.",
+         "hi": "अधिकार भारत के भीतर से आया।"
+        },
+        "",
+        {
+         "en": "No such vote was held.",
+         "hi": "ऐसा कोई वोट नहीं हुआ।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find two different ways to reach 3 points.",
+      "hi": "3 पॉइंट तक पहुँचने के दो अलग रास्ते खोजो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-design-test",
+   "topic": "1.4",
+   "template": "statecraft",
+   "title": {
+    "en": "Can one person take over?",
+    "hi": "क्या कोई एक हावी हो सकता है?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "charter",
+    "levers": [
+     "power",
+     "elections",
+     "amend"
+    ],
+    "events": [
+     "seize",
+     "need"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:seize",
+     "expect": "ran:seize",
+     "say": {
+      "en": "All power is with one leader. Let him try.",
+      "hi": "सारी शक्ति एक नेता के पास है। उसे कोशिश करने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:power:split",
+     "expect": "picked:power:split",
+     "say": {
+      "en": "Split power into three bodies.",
+      "hi": "शक्ति तीन संस्थाओं में बाँटो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With split power but the government running elections, the seizure is",
+      "hi": "शक्ति बँटी है पर चुनाव सरकार कराती है, तो हथियाना"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "slowed, not surely stopped",
+       "hi": "धीमा होगा, पक्का रुकेगा नहीं"
+      },
+      {
+       "id": "b",
+       "en": "impossible",
+       "hi": "नामुमकिन होगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "run:seize",
+     "expect": "ran:seize",
+     "say": {
+      "en": "Let him try again.",
+      "hi": "उसे फिर कोशिश करने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:elections:indep",
+     "expect": "picked:elections:indep",
+     "say": {
+      "en": "Add an independent election commission.",
+      "hi": "स्वतंत्र निर्वाचन आयोग जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:seize",
+     "expect": "ran:seize",
+     "say": {
+      "en": "Try once more.",
+      "hi": "एक बार और आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:need",
+     "expect": "ran:need",
+     "say": {
+      "en": "Amendment is still by a simple vote. See what a changing world does.",
+      "hi": "बदलाव अब भी साधारण वोट से होता है। देखो बदलती दुनिया क्या करती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:amend:harder",
+     "expect": "picked:amend:harder",
+     "say": {
+      "en": "Allow change with wide agreement.",
+      "hi": "बड़ी सहमति से बदलाव की इजाज़त दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:need",
+     "expect": "ran:need",
+     "say": {
+      "en": "Run the event again.",
+      "hi": "घटना फिर चलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Divided power lets one body refuse another. A balanced way of change keeps the text both firm and useful.",
+      "hi": "बँटी शक्ति से एक संस्था दूसरी को मना कर सकती है। बदलाव का संतुलित तरीक़ा पाठ को मज़बूत और काम का रखता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Courts are separate, but the government runs elections. What is the weak point?",
+        "hi": "अदालतें अलग हैं, पर चुनाव सरकार कराती है। कमज़ोर कड़ी क्या है?"
+       },
+       "options": [
+        {
+         "en": "The government controls the contest that decides who stays in power",
+         "hi": "जिस मुक़ाबले से सत्ता तय होती है वही सरकार के हाथ में है"
+        },
+        {
+         "en": "Courts cannot hear any case about elections",
+         "hi": "अदालतें चुनाव का कोई मामला सुन ही नहीं सकतीं"
+        },
+        {
+         "en": "The legislature has too little to do",
+         "hi": "विधायिका के पास बहुत कम काम है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "An independent commission keeps that out of the government's hands.",
+        "hi": "स्वतंत्र आयोग उसे सरकार के हाथ से बाहर रखता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The model does not say so; the problem is who runs the elections.",
+         "hi": "मॉडल ऐसा नहीं कहता; दिक़्क़त यह है कि चुनाव कौन कराता है।"
+        },
+        {
+         "en": "The workload of the legislature is not the issue.",
+         "hi": "विधायिका का काम मुद्दा नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the weakest design that still stops the seizure.",
+      "hi": "वह सबसे कमज़ोर रचना खोजो जो फिर भी क़ब्ज़ा रोक ले।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-share-seats",
+   "topic": "1.5",
+   "template": "seatcount",
+   "title": {
+    "en": "Share out a province's seats",
+    "hi": "एक प्रांत की सीटें बाँटो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "share",
+    "pop": 300,
+    "shares": [
+     25,
+     10
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A province has 300 lakh people. About how many seats?",
+      "hi": "एक प्रांत में 300 लाख लोग हैं। लगभग कितनी सीटें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "300 seats",
+       "hi": "300 सीटें"
+      },
+      {
+       "id": "b",
+       "en": "30 seats",
+       "hi": "30 सीटें"
+      },
+      {
+       "id": "c",
+       "en": "3 seats",
+       "hi": "3 सीटें"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "count",
+     "expect": "counted",
+     "say": {
+      "en": "Share out the seats and check your guess.",
+      "hi": "सीटें बाँटो और अपना अंदाज़ा जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "up:pop",
+     "expect": "changed:pop",
+     "say": {
+      "en": "Add 10 lakh people.",
+      "hi": "10 लाख लोग जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "count",
+     "expect": "counted",
+     "say": {
+      "en": "Share out again. Who got the extra seat?",
+      "hi": "फिर बाँटो। बढ़ी सीट किसे मिली?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "up:g2",
+     "expect": "changed:g2",
+     "say": {
+      "en": "Raise the Sikh share by 5 points.",
+      "hi": "सिखों का हिस्सा 5 पॉइंट बढ़ाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "count",
+     "expect": "counted",
+     "say": {
+      "en": "Share out once more.",
+      "hi": "एक बार और बाँटो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Seats follow population, about 1 for 10 lakh, and each community's share follows its population.",
+      "hi": "सीटें आबादी के हिसाब से, लगभग 10 लाख पर 1, और हर समुदाय का हिस्सा उसकी आबादी के हिसाब से।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A province of 450 lakh gets about how many seats?",
+        "hi": "450 लाख वाले प्रांत को लगभग कितनी सीटें?"
+       },
+       "options": [
+        "450",
+        "4",
+        "45"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "450 ÷ 10 = 45.",
+        "hi": "450 ÷ 10 = 45।"
+       },
+       "wrong": [
+        {
+         "en": "This is one seat per lakh.",
+         "hi": "यह हर लाख पर एक सीट है।"
+        },
+        {
+         "en": "This divides by 100.",
+         "hi": "इसमें 100 से भाग हो गया।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make one group's share very small. When does it still get a seat?",
+      "hi": "किसी समूह का हिस्सा बहुत छोटा करो। उसे कब भी सीट मिलती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-give-a-reason",
+   "topic": "1.6",
+   "template": "statecraft",
+   "title": {
+    "en": "Which reason can others accept?",
+    "hi": "कौन सी वजह दूसरे मान सकें?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "reason",
+    "levers": [
+     "argument"
+    ],
+    "events": [
+     "ask"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:ask",
+     "expect": "ran:ask",
+     "say": {
+      "en": "Ask the members about \"because it is mine\".",
+      "hi": "\"क्योंकि वह मेरी है\" पर सदस्यों से पूछो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:argument:group",
+     "expect": "picked:argument:group",
+     "say": {
+      "en": "Try the landowners' argument.",
+      "hi": "ज़मींदारों वाला तर्क आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:ask",
+     "expect": "ran:ask",
+     "say": {
+      "en": "Ask again.",
+      "hi": "फिर पूछो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will the third argument do?",
+      "hi": "तीसरा तर्क क्या करेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It reaches every member",
+       "hi": "हर सदस्य तक पहुँचेगा"
+      },
+      {
+       "id": "b",
+       "en": "It reaches only you",
+       "hi": "बस तुम तक पहुँचेगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:argument:all",
+     "expect": "picked:argument:all",
+     "say": {
+      "en": "Choose the argument about everyone's home or field.",
+      "hi": "सबके घर या खेत वाला तर्क चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:ask",
+     "expect": "ran:ask",
+     "say": {
+      "en": "Ask the members.",
+      "hi": "सदस्यों से पूछो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A reason that protects everyone can be weighed by everyone. That is public reason.",
+      "hi": "जो वजह सबको बचाती है, उसे हर कोई तौल सकता है। यही सार्वजनिक विवेक है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A member says, \"My village needs it, so pass it.\" What is missing?",
+        "hi": "एक सदस्य कहता है, \"मेरे गाँव को चाहिए, इसलिए पास करो।\" क्या कमी है?"
+       },
+       "options": [
+        {
+         "en": "A louder show of support from the village",
+         "hi": "गाँव से और ज़्यादा समर्थन दिखाना"
+        },
+        {
+         "en": "A reason that others outside the village can accept too",
+         "hi": "ऐसी वजह जिसे गाँव के बाहर वाले भी मान सकें"
+        },
+        {
+         "en": "A promise that the village will benefit a lot",
+         "hi": "यह वादा कि गाँव को बहुत फ़ायदा होगा"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Public reason must speak to those who do not share the interest.",
+        "hi": "सार्वजनिक विवेक को उनसे भी बात करनी होती है जिनका वह हित नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "More support for the same interest is still not a reason for others.",
+         "hi": "उसी हित के लिए ज़्यादा समर्थन से दूसरों को वजह नहीं मिलती।"
+        },
+        "",
+        {
+         "en": "This still speaks only about the village.",
+         "hi": "यह अब भी बस गाँव की बात है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write your own reason for protecting land. Would a tenant accept it?",
+      "hi": "ज़मीन बचाने की अपनी वजह लिखो। क्या काश्तकार उसे मानेगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-resolution-pairs",
+   "topic": "1.7",
    "template": "match",
    "title": {
-    "en": "Why a constitution?",
-    "hi": "संविधान क्यों?"
+    "en": "Read the Objectives Resolution",
+    "hi": "उद्देश्य प्रस्ताव पढ़ो"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "style": "lines",
     "pairs": [
      {
-      "id": "assurance",
+      "id": "power",
       "left": {
-       "en": "Coordination and assurance",
-       "hi": "तालमेल और भरोसा"
+       "en": "Source of all power",
+       "hi": "सारी शक्ति का स्रोत"
       },
       "right": {
-       "en": "People can expect others to follow common rules, like keeping to the left on the road",
-       "hi": "लोग भरोसा कर सकते हैं कि दूसरे साझा नियम मानेंगे, जैसे सड़क पर बाईं ओर चलना"
+       "en": "The people",
+       "hi": "जनता"
       },
       "why": {
-       "en": "Shared rules let strangers cooperate safely.",
-       "hi": "साझा नियमों से अजनबी भी सुरक्षित रूप से सहयोग कर पाते हैं।"
+       "en": "All authority was to flow from the people.",
+       "hi": "सारा अधिकार जनता से आना था।"
       }
      },
      {
-      "id": "decisions",
+      "id": "state",
       "left": {
-       "en": "Who decides what",
-       "hi": "कौन क्या तय करता है"
+       "en": "Kind of state",
+       "hi": "राज्य का रूप"
       },
       "right": {
-       "en": "It settles who makes the laws and who carries them out",
-       "hi": "यह तय करता है कि क़ानून कौन बनाए और कौन लागू करे"
+       "en": "Independent, sovereign republic",
+       "hi": "स्वतंत्र, संप्रभु गणराज्य"
       },
       "why": {
-       "en": "Without this, rulers could claim any power.",
-       "hi": "इसके बिना शासक कोई भी शक्ति जता सकते थे।"
+       "en": "No outside ruler and no hereditary head.",
+       "hi": "न बाहरी शासक, न वंश वाला मुखिया।"
       }
      },
      {
-      "id": "limits",
+      "id": "just",
       "left": {
-       "en": "Limits on government",
-       "hi": "सरकार पर सीमाएँ"
+       "en": "Justice promised",
+       "hi": "न्याय का वादा"
       },
       "right": {
-       "en": "It stops rulers from misusing power over citizens",
-       "hi": "यह शासकों को नागरिकों पर शक्ति के दुरुपयोग से रोकता है"
+       "en": "Social, economic and political",
+       "hi": "सामाजिक, आर्थिक और राजनीतिक"
       },
       "why": {
-       "en": "Rights keep the state from crossing a line.",
-       "hi": "अधिकार राज्य को सीमा पार करने से रोकते हैं।"
+       "en": "Justice was to reach every part of life.",
+       "hi": "न्याय जीवन के हर हिस्से तक पहुँचना था।"
       }
      },
      {
-      "id": "aspirations",
+      "id": "safe",
       "left": {
-       "en": "Aspirations of a people",
-       "hi": "लोगों की आकांक्षाएँ"
+       "en": "Who needs safeguards",
+       "hi": "किसे सुरक्षा"
       },
       "right": {
-       "en": "It states the ideals a society wants to reach, such as justice and equality",
-       "hi": "यह उन आदर्शों को बताता है जिन तक समाज पहुँचना चाहता है, जैसे न्याय और समानता"
+       "en": "Minorities, tribal areas, backward classes",
+       "hi": "अल्पसंख्यक, जनजातीय क्षेत्र, पिछड़े वर्ग"
       },
       "why": {
-       "en": "The Preamble is where India states its hopes.",
-       "hi": "प्रस्तावना में भारत अपनी आशाएँ बताता है।"
+       "en": "Vulnerable groups were to be protected.",
+       "hi": "कमज़ोर समूहों को बचाना था।"
       }
      },
      {
-      "id": "identity",
+      "id": "world",
       "left": {
-       "en": "Fundamental identity",
-       "hi": "मौलिक पहचान"
+       "en": "Duty to the world",
+       "hi": "दुनिया के प्रति काम"
       },
       "right": {
-       "en": "It tells who the people are as a political community",
-       "hi": "यह बताता है कि लोग एक राजनीतिक समुदाय के रूप में कौन हैं"
+       "en": "World peace and human welfare",
+       "hi": "विश्व शांति और मानव कल्याण"
       },
       "why": {
-       "en": "It binds people into one body of citizens.",
-       "hi": "यह लोगों को नागरिकों के एक समूह में बाँधता है।"
+       "en": "India was to contribute to both.",
+       "hi": "भारत को दोनों में योगदान देना था।"
       }
      }
     ]
@@ -146,56 +1080,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:assurance",
-     "expect": "matched:assurance",
+     "target": "left:power",
+     "expect": "matched:power",
      "say": {
-      "en": "Tap \"Coordination and assurance\", then its meaning.",
-      "hi": "\"तालमेल और भरोसा\" छुओ, फिर उसका अर्थ।"
+      "en": "Tap \"Source of all power\", then its partner.",
+      "hi": "\"सारी शक्ति का स्रोत\" छुओ, फिर उसकी जोड़ी।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which job of a constitution settles who makes laws and who carries them out?",
-      "hi": "संविधान का कौन-सा काम तय करता है कि क़ानून कौन बनाए और कौन लागू करे?"
+      "en": "Whom did the Resolution promise safeguards?",
+      "hi": "प्रस्ताव ने किसे सुरक्षा का वादा किया?"
      },
      "options": [
       {
-       "id": "dec",
-       "en": "Who decides what",
-       "hi": "कौन क्या तय करता है"
+       "id": "a",
+       "en": "Minorities and backward groups",
+       "hi": "अल्पसंख्यक और पिछड़े समूह"
       },
       {
-       "id": "asp",
-       "en": "Aspirations of a people",
-       "hi": "लोगों की आकांक्षाएँ"
+       "id": "b",
+       "en": "Only rulers",
+       "hi": "बस शासक"
       }
      ],
-     "answer": "dec"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:limits",
-     "expect": "matched:limits",
+     "target": "left:safe",
+     "expect": "matched:safe",
      "say": {
-      "en": "Now match \"Limits on government\".",
-      "hi": "अब \"सरकार पर सीमाएँ\" मिलाओ।"
+      "en": "Now match \"Who needs safeguards\".",
+      "hi": "अब \"किसे सुरक्षा\" की जोड़ी मिलाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "left:*",
      "expect": "all-matched",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाकर जाँचो छुओ।"
+      "en": "Match the other pairs too.",
+      "hi": "बाक़ी जोड़ियाँ भी मिलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A constitution is a set of basic rules a country accepts. It lets people cooperate with trust, decides who holds which power, puts limits on the government, shows the ideals of the people, and gives them an identity as one political community. Its authority comes from the people, who accept it.",
-      "hi": "संविधान उन बुनियादी नियमों का समूह है जिन्हें देश स्वीकार करता है। वह लोगों को भरोसे के साथ सहयोग करने देता है, तय करता है कि किसके पास कौन-सी शक्ति है, सरकार पर सीमाएँ लगाता है, लोगों के आदर्श दिखाता है और उन्हें एक राजनीतिक समुदाय की पहचान देता है। उसका अधिकार जनता से आता है, जो उसे स्वीकार करती है।"
+      "en": "The Resolution, moved by Nehru in 1946, set out who holds power, what people get and what India stands for.",
+      "hi": "1946 में नेहरू के रखे प्रस्ताव ने बताया कि शक्ति किसकी है, लोगों को क्या मिलेगा और भारत किस बात के लिए खड़ा है।"
      }
     },
     {
@@ -203,73 +1137,37 @@
      "items": [
       {
        "q": {
-        "en": "Why do rulers need limits in a constitution?",
-        "hi": "संविधान में शासकों पर सीमाएँ क्यों चाहिए?"
+        "en": "The Resolution says all power flows from",
+        "hi": "प्रस्ताव के अनुसार सारी शक्ति आती है"
        },
        "options": [
         {
-         "en": "To stop misuse of power over citizens",
-         "hi": "नागरिकों पर शक्ति के दुरुपयोग को रोकने के लिए"
+         "en": "the people",
+         "hi": "जनता से"
         },
         {
-         "en": "To make rulers more powerful",
-         "hi": "शासकों को और शक्तिशाली बनाने के लिए"
+         "en": "a king",
+         "hi": "राजा से"
         },
         {
-         "en": "To end all laws",
-         "hi": "सब क़ानूनों को ख़त्म करने के लिए"
+         "en": "the army",
+         "hi": "सेना से"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Rights and limits keep the government from acting without rules.",
-        "hi": "अधिकार और सीमाएँ सरकार को बिना नियमों के काम करने से रोकते हैं।"
+        "en": "This is the root of democracy.",
+        "hi": "लोकतंत्र की जड़ यही है।"
        },
        "wrong": [
         "",
         {
-         "en": "Limits do the opposite: they restrain rulers.",
-         "hi": "सीमाएँ उलटा करती हैं: वे शासकों को रोकती हैं।"
+         "en": "It declared a republic.",
+         "hi": "उसने गणराज्य घोषित किया।"
         },
         {
-         "en": "Limits make laws stronger, not end them.",
-         "hi": "सीमाएँ क़ानूनों को मज़बूत करती हैं, ख़त्म नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Where does the authority of the Indian Constitution come from?",
-        "hi": "भारतीय संविधान का अधिकार कहाँ से आता है?"
-       },
-       "options": [
-        {
-         "en": "From the people who accepted it",
-         "hi": "उन लोगों से जिन्होंने उसे स्वीकार किया"
-        },
-        {
-         "en": "From one ruler alone",
-         "hi": "किसी एक शासक से"
-        },
-        {
-         "en": "From a foreign country",
-         "hi": "किसी विदेशी देश से"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The Constitution begins with \"We, the people\", so its authority comes from them.",
-        "hi": "संविधान \"हम, भारत के लोग\" से शुरू होता है, इसलिए उसका अधिकार लोगों से आता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "India’s Constitution was framed by representatives of the people, not by one ruler.",
-         "hi": "भारत का संविधान जनता के प्रतिनिधियों ने बनाया, किसी एक शासक ने नहीं।"
-        },
-        {
-         "en": "It was framed in India, by Indians.",
-         "hi": "इसे भारत में, भारतीयों ने बनाया।"
+         "en": "The army is not named as a source.",
+         "hi": "सेना को स्रोत नहीं कहा गया।"
         }
        ]
       }
@@ -278,496 +1176,176 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Pick one job of a constitution. How would your class use it in its own rules?",
-      "hi": "संविधान का कोई एक काम चुनो। तुम्हारी कक्षा अपने नियमों में उसे कैसे उपयोग करेगी?"
+      "en": "Which promise do you see working around you?",
+      "hi": "कौन सा वादा तुम्हें अपने आसपास दिखता है?"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch01-how-it-was-made",
-   "topic": "1.3",
-   "template": "timeline",
+   "id": "c11-political_science-keps2-ch01-sources",
+   "topic": "1.8",
+   "template": "sort",
    "title": {
-    "en": "How the Constitution was made",
-    "hi": "संविधान कैसे बना"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "range": [
-     1945,
-     1951
-    ],
-    "task": "order",
-    "events": [
-     {
-      "id": "first",
-      "year": 1946,
-      "label": {
-       "en": "The Constituent Assembly meets for the first time",
-       "hi": "संविधान सभा की पहली बैठक"
-      },
-      "detail": {
-       "en": "It met on 9 December 1946 to frame the Constitution.",
-       "hi": "यह 9 दिसंबर 1946 को संविधान बनाने के लिए बैठी।"
-      }
-     },
-     {
-      "id": "free",
-      "year": 1947,
-      "label": {
-       "en": "India becomes independent",
-       "hi": "भारत स्वतंत्र हुआ"
-      },
-      "detail": {
-       "en": "The Assembly went on working for a free India.",
-       "hi": "सभा स्वतंत्र भारत के लिए काम करती रही।"
-      }
-     },
-     {
-      "id": "adopt",
-      "year": 1949,
-      "label": {
-       "en": "The Constitution is adopted",
-       "hi": "संविधान अंगीकार किया गया"
-      },
-      "detail": {
-       "en": "The Assembly adopted the Constitution on 26 November 1949.",
-       "hi": "सभा ने 26 नवंबर 1949 को संविधान अपनाया।"
-      }
-     },
-     {
-      "id": "force",
-      "year": 1950,
-      "label": {
-       "en": "The Constitution comes into force",
-       "hi": "संविधान लागू हुआ"
-      },
-      "detail": {
-       "en": "It came into force on 26 January 1950, now celebrated as Republic Day.",
-       "hi": "यह 26 जनवरी 1950 को लागू हुआ, जिसे अब गणतंत्र दिवस के रूप में मनाते हैं।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Was the Constitution adopted before or after India became independent?",
-      "hi": "क्या संविधान भारत की स्वतंत्रता से पहले अपनाया गया या बाद में?"
-     },
-     "options": [
-      {
-       "id": "after",
-       "en": "After independence",
-       "hi": "स्वतंत्रता के बाद"
-      },
-      {
-       "id": "before",
-       "en": "Before independence",
-       "hi": "स्वतंत्रता से पहले"
-      }
-     ],
-     "answer": "after"
-    },
-    {
-     "kind": "do",
-     "target": "event:first",
-     "expect": "placed:first",
-     "say": {
-      "en": "Tap the earliest event: the first meeting of the Constituent Assembly.",
-      "hi": "सबसे पहली घटना छुओ: संविधान सभा की पहली बैठक।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "event:free",
-     "expect": "placed:free",
-     "say": {
-      "en": "Tap the next event: India becomes independent.",
-      "hi": "अगली घटना छुओ: भारत स्वतंत्र हुआ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "ordered",
-     "say": {
-      "en": "Tap the other two in order, then tap the check button.",
-      "hi": "बाक़ी दो क्रम से छुओ, फिर जाँच बटन छुओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The Constituent Assembly first met in December 1946, before independence. It worked for almost three years, with long debates, and adopted the Constitution on 26 November 1949. The Constitution came into force on 26 January 1950. About 299 members, from many regions and views, took part.",
-      "hi": "संविधान सभा की पहली बैठक दिसंबर 1946 में हुई, स्वतंत्रता से पहले। उसने लगभग तीन साल लंबी बहसों के साथ काम किया और 26 नवंबर 1949 को संविधान अपनाया। संविधान 26 जनवरी 1950 को लागू हुआ। लगभग 299 सदस्य, कई क्षेत्रों और विचारों से, इसमें शामिल थे।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "When did the Constitution come into force?",
-        "hi": "संविधान कब लागू हुआ?"
-       },
-       "options": [
-        {
-         "en": "26 January 1950",
-         "hi": "26 जनवरी 1950"
-        },
-        {
-         "en": "26 November 1949",
-         "hi": "26 नवंबर 1949"
-        },
-        {
-         "en": "15 August 1947",
-         "hi": "15 अगस्त 1947"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "It was adopted in November 1949 and came into force on 26 January 1950.",
-        "hi": "यह नवंबर 1949 में अपनाया गया और 26 जनवरी 1950 को लागू हुआ।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "That is the date it was adopted, not the date it came into force.",
-         "hi": "यह उसे अपनाने की तिथि है, लागू होने की नहीं।"
-        },
-        {
-         "en": "That is the date of independence.",
-         "hi": "यह स्वतंत्रता की तिथि है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who drafted the Constitution?",
-        "hi": "संविधान का मसौदा किसने बनाया?"
-       },
-       "options": [
-        {
-         "en": "The Constituent Assembly, helped by its Drafting Committee",
-         "hi": "संविधान सभा ने, अपनी प्रारूप समिति की मदद से"
-        },
-        {
-         "en": "A single king",
-         "hi": "किसी एक राजा ने"
-        },
-        {
-         "en": "A foreign government",
-         "hi": "किसी विदेशी सरकार ने"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Representatives from across the country debated it clause by clause.",
-        "hi": "पूरे देश के प्रतिनिधियों ने उस पर अनुच्छेद-दर-अनुच्छेद बहस की।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "India had no king writing its Constitution.",
-         "hi": "भारत का संविधान किसी राजा ने नहीं लिखा।"
-        },
-        {
-         "en": "It was made by Indians in the Assembly.",
-         "hi": "इसे सभा में भारतीयों ने बनाया।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Tap an event to read its detail. Why do you think the Assembly took almost three years?",
-      "hi": "किसी घटना को छुओ और विवरण पढ़ो। तुम्हारे विचार से सभा ने लगभग तीन साल क्यों लगाए?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-political_science-keps2-ch01-three-organs",
-   "topic": "1.5",
-   "template": "govern",
-   "title": {
-    "en": "Three organs, balanced power",
-    "hi": "तीन अंग, संतुलित शक्ति"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "mode": "organs",
-    "options": {
-     "cards": [
-      "debate-bill",
-      "no-confidence",
-      "run-scheme",
-      "police-order",
-      "judicial-review",
-      "punish"
-     ]
-    }
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:debate-bill",
-     "expect": "picked:debate-bill",
-     "say": {
-      "en": "Tap the job \"Debates a bill and votes on it\".",
-      "hi": "\"विधेयक पर बहस करके मतदान करती है\" काम छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "stage:legislature",
-     "expect": "placed",
-     "say": {
-      "en": "Tap the organ that does it.",
-      "hi": "वह अंग छुओ जो यह काम करता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "The power to declare a law invalid if it breaks the Constitution belongs to which organ?",
-      "hi": "संविधान के विरुद्ध क़ानून को अमान्य घोषित करने की शक्ति किस अंग के पास है?"
-     },
-     "options": [
-      {
-       "id": "jud",
-       "en": "The judiciary",
-       "hi": "न्यायपालिका"
-      },
-      {
-       "id": "leg",
-       "en": "The legislature",
-       "hi": "विधायिका"
-      },
-      {
-       "id": "exe",
-       "en": "The executive",
-       "hi": "कार्यपालिका"
-      }
-     ],
-     "answer": "jud"
-    },
-    {
-     "kind": "do",
-     "target": "card:judicial-review",
-     "expect": "picked:judicial-review",
-     "say": {
-      "en": "Now tap the judicial review job.",
-      "hi": "अब न्यायिक समीक्षा वाला काम छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "stage:judiciary",
-     "expect": "placed",
-     "say": {
-      "en": "Tap the organ that does it.",
-      "hi": "वह अंग छुओ जो यह करता है।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The Constitution divides power among three organs: the legislature makes laws, the executive carries them out, and the judiciary settles disputes and checks that laws follow the Constitution. When each organ can watch the others, no single one can become too powerful.",
-      "hi": "संविधान शक्ति को तीन अंगों में बाँटता है: विधायिका क़ानून बनाती है, कार्यपालिका उन्हें लागू करती है और न्यायपालिका विवाद सुलझाती है तथा देखती है कि क़ानून संविधान के अनुसार हों। जब हर अंग दूसरों पर नज़र रख सकता है, तो कोई एक बहुत शक्तिशाली नहीं बन पाता।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Why does the Constitution divide power among three organs?",
-        "hi": "संविधान शक्ति को तीन अंगों में क्यों बाँटता है?"
-       },
-       "options": [
-        {
-         "en": "So no single organ becomes too powerful",
-         "hi": "ताकि कोई एक अंग बहुत शक्तिशाली न बन जाए"
-        },
-        {
-         "en": "To make government slower for no reason",
-         "hi": "बिना कारण सरकार को धीमा करने के लिए"
-        },
-        {
-         "en": "To give all power to the courts",
-         "hi": "सारी शक्ति अदालतों को देने के लिए"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Shared power and mutual checks guard against misuse.",
-        "hi": "बँटी हुई शक्ति और आपसी निगरानी दुरुपयोग से बचाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The aim is balance, not delay.",
-         "hi": "उद्देश्य संतुलन है, देरी नहीं।"
-        },
-        {
-         "en": "No organ is given all the power.",
-         "hi": "किसी एक अंग को सारी शक्ति नहीं दी गई।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who carries out the laws made by the legislature?",
-        "hi": "विधायिका के बनाए क़ानून कौन लागू करता है?"
-       },
-       "options": [
-        {
-         "en": "The executive",
-         "hi": "कार्यपालिका"
-        },
-        {
-         "en": "The legislature itself",
-         "hi": "स्वयं विधायिका"
-        },
-        {
-         "en": "The judiciary",
-         "hi": "न्यायपालिका"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Ministries, officers and the police form the executive that puts laws into practice.",
-        "hi": "मंत्रालय, अधिकारी और पुलिस मिलकर कार्यपालिका बनाते हैं जो क़ानूनों को अमल में लाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The legislature makes laws; it does not run them.",
-         "hi": "विधायिका क़ानून बनाती है; उन्हें चलाती नहीं।"
-        },
-        {
-         "en": "Courts settle disputes about laws rather than carrying them out.",
-         "hi": "अदालतें क़ानूनों से जुड़े विवाद सुलझाती हैं, उन्हें लागू नहीं करतीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Place the other cards too. Which job would be dangerous if one organ did everything?",
-      "hi": "बाक़ी कार्ड भी रखो। अगर एक ही अंग सब करे तो कौन-सा काम ख़तरनाक होगा?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-political_science-keps2-ch01-amend-it",
-   "topic": "1.4",
-   "template": "govern",
-   "title": {
-    "en": "Changing the Constitution",
-    "hi": "संविधान में बदलाव"
+    "en": "Where did it come from?",
+    "hi": "यह कहाँ से आया?"
    },
    "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "law-making",
-    "options": {
-     "bill": "amendment",
-     "supportLs": 55,
-     "supportRs": 80
-    }
+    "bins": [
+     {
+      "id": "br",
+      "label": {
+       "en": "Britain",
+       "hi": "ब्रिटेन"
+      }
+     },
+     {
+      "id": "us",
+      "label": {
+       "en": "United States",
+       "hi": "अमेरिका"
+      }
+     },
+     {
+      "id": "ir",
+      "label": {
+       "en": "Ireland",
+       "hi": "आयरलैंड"
+      }
+     },
+     {
+      "id": "fr",
+      "label": {
+       "en": "France",
+       "hi": "फ़्रांस"
+      }
+     },
+     {
+      "id": "ca",
+      "label": {
+       "en": "Canada",
+       "hi": "कनाडा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "speaker",
+      "bin": "br",
+      "text": {
+       "en": "Office of the Speaker",
+       "hi": "स्पीकर का पद"
+      },
+      "why": {
+       "en": "Adapted from the British system.",
+       "hi": "ब्रिटेन की व्यवस्था से लिया।"
+      }
+     },
+     {
+      "id": "review",
+      "bin": "us",
+      "text": {
+       "en": "Judicial review",
+       "hi": "न्यायिक पुनरावलोकन"
+      },
+      "why": {
+       "en": "Adapted from the US constitution.",
+       "hi": "अमेरिकी संविधान से लिया।"
+      }
+     },
+     {
+      "id": "dpsp",
+      "bin": "ir",
+      "text": {
+       "en": "Directive Principles",
+       "hi": "नीति निदेशक तत्व"
+      },
+      "why": {
+       "en": "Adapted from the Irish constitution.",
+       "hi": "आयरलैंड के संविधान से लिया।"
+      }
+     },
+     {
+      "id": "lef",
+      "bin": "fr",
+      "text": {
+       "en": "Liberty, equality, fraternity",
+       "hi": "स्वतंत्रता, समानता, बंधुता"
+      },
+      "why": {
+       "en": "Principles from the French constitution.",
+       "hi": "फ़्रांस के संविधान के सिद्धांत।"
+      }
+     },
+     {
+      "id": "residual",
+      "bin": "ca",
+      "text": {
+       "en": "Residual powers",
+       "hi": "अवशिष्ट शक्तियाँ"
+      },
+      "why": {
+       "en": "Adapted from Canada.",
+       "hi": "कनाडा से लिया।"
+      }
+     }
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "play",
-     "expect": "advanced:introduce",
+     "target": "card:speaker",
+     "expect": "correct:speaker",
      "say": {
-      "en": "Tap the button to introduce the amendment bill.",
-      "hi": "संशोधन विधेयक पेश करने के लिए बटन छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "advanced:committee",
-     "say": {
-      "en": "Let the committee study it.",
-      "hi": "समिति को उसकी जाँच करने दो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "advanced:ls-debate",
-     "say": {
-      "en": "Let the Lok Sabha debate it.",
-      "hi": "लोक सभा को उस पर बहस करने दो।"
+      "en": "Tap the Speaker card, then its country.",
+      "hi": "स्पीकर वाला कार्ड छुओ, फिर देश।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "55 out of every 100 Lok Sabha members support the amendment. Will it pass?",
-      "hi": "लोक सभा में हर 100 में से 55 सदस्य संशोधन के पक्ष में हैं। क्या वह पास होगा?"
+      "en": "Directive Principles were adapted from which country?",
+      "hi": "नीति निदेशक तत्व किस देश से लिए गए?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, it needs two-thirds",
-       "hi": "नहीं, दो-तिहाई चाहिए"
+       "id": "a",
+       "en": "Ireland",
+       "hi": "आयरलैंड"
       },
       {
-       "id": "yes",
-       "en": "Yes, a simple majority is enough",
-       "hi": "हाँ, साधारण बहुमत काफ़ी है"
+       "id": "b",
+       "en": "Canada",
+       "hi": "कनाडा"
       }
      ],
-     "answer": "no"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "rejected",
+     "target": "card:dpsp",
+     "expect": "correct:dpsp",
      "say": {
-      "en": "Hold the vote in the Lok Sabha.",
-      "hi": "लोक सभा में मतदान कराओ।"
+      "en": "Now place Directive Principles.",
+      "hi": "अब नीति निदेशक तत्व रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "slider:ls",
-     "expect": "moved:ls",
+     "target": "card:*",
+     "expect": "sorted",
      "say": {
-      "en": "Slide the Lok Sabha support up above two-thirds, about 70.",
-      "hi": "लोक सभा का समर्थन दो-तिहाई से ऊपर, लगभग 70, तक बढ़ाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "passed",
-     "say": {
-      "en": "Hold the vote again.",
-      "hi": "फिर से मतदान कराओ।"
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "An ordinary law needs more yes than no votes. A change to the Constitution needs more: two-thirds of the members present and voting, and also a majority of all members of the House (Article 368). This keeps the basic rules steady, yet lets them change with the times when most people agree.",
-      "hi": "साधारण क़ानून के लिए \"हाँ\" वोट \"न\" से अधिक चाहिए। संविधान में बदलाव के लिए और अधिक चाहिए: उपस्थित और मतदान करने वाले सदस्यों का दो-तिहाई, और सदन के कुल सदस्यों का बहुमत भी (अनुच्छेद 368)। इससे बुनियादी नियम स्थिर रहते हैं, फिर भी अधिकांश लोग सहमत हों तो समय के साथ बदल सकते हैं।"
+      "en": "Five sources, but each provision had to suit India.",
+      "hi": "पाँच स्रोत, पर हर प्रावधान भारत पर ठीक बैठना चाहिए था।"
      }
     },
     {
@@ -775,74 +1353,38 @@
      "items": [
       {
        "q": {
-        "en": "How much support does a constitutional amendment need in the Lok Sabha?",
-        "hi": "संविधान संशोधन के लिए लोक सभा में कितना समर्थन चाहिए?"
+        "en": "A quasi-federal form of government came from",
+        "hi": "अर्ध-संघीय सरकार का रूप आया"
        },
        "options": [
         {
-         "en": "Two-thirds of those present and voting, and a majority of all members",
-         "hi": "उपस्थित और मतदान करने वालों का दो-तिहाई, और कुल सदस्यों का बहुमत"
+         "en": "France",
+         "hi": "फ़्रांस से"
         },
         {
-         "en": "Just one more yes than no",
-         "hi": "\"न\" से सिर्फ़ एक \"हाँ\" अधिक"
+         "en": "Ireland",
+         "hi": "आयरलैंड से"
         },
         {
-         "en": "Nobody votes",
-         "hi": "कोई मतदान नहीं"
+         "en": "Canada",
+         "hi": "कनाडा से"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "A bigger agreement is needed for the basic rules.",
-        "hi": "बुनियादी नियमों के लिए बड़ी सहमति चाहिए।"
+        "en": "It has a strong centre.",
+        "hi": "इसमें केंद्र मज़बूत है।"
        },
        "wrong": [
-        "",
         {
-         "en": "That is enough for an ordinary law, not for an amendment.",
-         "hi": "यह साधारण क़ानून के लिए काफ़ी है, संशोधन के लिए नहीं।"
+         "en": "France gave liberty, equality, fraternity.",
+         "hi": "फ़्रांस से स्वतंत्रता, समानता, बंधुता।"
         },
         {
-         "en": "Parliament votes on every amendment.",
-         "hi": "हर संशोधन पर संसद मतदान करती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is it harder to change the Constitution than an ordinary law?",
-        "hi": "संविधान बदलना साधारण क़ानून से कठिन क्यों है?"
-       },
-       "options": [
-        {
-         "en": "The basic rules should not be changed by a small majority in a hurry",
-         "hi": "बुनियादी नियम जल्दबाज़ी में छोटे बहुमत से नहीं बदलने चाहिए"
+         "en": "Ireland gave Directive Principles.",
+         "hi": "आयरलैंड से नीति निदेशक तत्व।"
         },
-        {
-         "en": "Nobody ever wants changes",
-         "hi": "कोई बदलाव कभी नहीं चाहता"
-        },
-        {
-         "en": "Ordinary laws are not written down",
-         "hi": "साधारण क़ानून लिखे नहीं जाते"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Stability protects rights; wide agreement lets sound changes in.",
-        "hi": "स्थिरता अधिकारों की रक्षा करती है; व्यापक सहमति से उचित बदलाव आ सकते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "People do seek changes. The rule only asks for wide agreement.",
-         "hi": "लोग बदलाव चाहते हैं। नियम सिर्फ़ व्यापक सहमति माँगता है।"
-        },
-        {
-         "en": "Ordinary laws are written too.",
-         "hi": "साधारण क़ानून भी लिखित होते हैं।"
-        }
+        ""
        ]
       }
      ]
@@ -850,8 +1392,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try 80 for the Lok Sabha and 55 for the Rajya Sabha. Where does the amendment stop?",
-      "hi": "लोक सभा के लिए 80 और राज्य सभा के लिए 55 आज़माओ। संशोधन कहाँ रुकता है?"
+      "en": "Which borrowed idea do you meet in news about courts or Parliament?",
+      "hi": "अदालत या संसद की ख़बरों में कौन सा लिया हुआ विचार दिखता है?"
      }
     }
    ]
@@ -871,7 +1413,7 @@
   {
    "n": 2,
    "kind": "OBJ",
-   "topic": "1.3",
+   "topic": "1.4",
    "use": "Cut-out for the making lab",
    "shows": "A handwritten manuscript book with a quill and inkwell, cut out on a transparent background",
    "view": "Three-quarter view",
@@ -891,7 +1433,7 @@
   {
    "n": 4,
    "kind": "DIA",
-   "topic": "1.5",
+   "topic": "1.4",
    "use": "Base for the organs lab",
    "shows": "Three tall pillars of different colours under one roof, no words",
    "view": "Flat, 16:9, white background",
@@ -901,7 +1443,7 @@
   {
    "n": 5,
    "kind": "DIA",
-   "topic": "1.5",
+   "topic": "1.4",
    "use": "Base for the amendment lab",
    "shows": "A vote bar with a two-thirds mark, no numbers or words",
    "view": "Flat, 16:9",

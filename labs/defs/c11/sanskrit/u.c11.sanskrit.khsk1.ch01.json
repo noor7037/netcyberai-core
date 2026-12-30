@@ -7,183 +7,434 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Setting: Rama meets Bharata at Chitrakuta and asks about how the kingdom is run",
-   "labs": [],
-   "why_no_lab": "Best told as a story with pictures and read aloud; the labs below practise the ideas it teaches."
+   "title": "Two brothers meet at Chitrakuta",
+   "labs": [
+    "c11-sanskrit-khsk1-ch01-lyap"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "The questions on ministers, army, treasury and people",
+   "title": "What kind of ministers?",
    "labs": [
-    "c11-sanskrit-khsk1-ch01-duties"
+    "c11-sanskrit-khsk1-ch01-samasa"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "Words of governance: मन्त्री, कोशः, दुर्गम्, चरः, वेतनम्",
+   "title": "Counsel: the root of victory",
    "labs": [
-    "c11-sanskrit-khsk1-ch01-words"
+    "c11-sanskrit-khsk1-ch01-counsel"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
-   "title": "Asking polite questions with कच्चित्",
+   "title": "The ruler’s day: wake, think, act",
    "labs": [
-    "c11-sanskrit-khsk1-ch01-kachchit"
+    "c11-sanskrit-khsk1-ch01-tin"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.5",
-   "title": "Reading the shlokas aloud",
-   "labs": [],
-   "why_no_lab": "Chanting is learnt by listening to the teacher and the audio, not by dragging cards."
+   "title": "One wise person, and the right place for each",
+   "labs": [
+    "c11-sanskrit-khsk1-ch01-sup"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6",
+   "title": "The commander and the army’s pay",
+   "labs": [
+    "c11-sanskrit-khsk1-ch01-pay"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "Opening the sandhi of the lesson",
+   "labs": [
+    "c11-sanskrit-khsk1-ch01-sandhi"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.8",
+   "title": "Word building and word meanings",
+   "labs": [
+    "c11-sanskrit-khsk1-ch01-forms"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-sanskrit-khsk1-ch01-duties",
+   "id": "c11-sanskrit-khsk1-ch01-lyap",
+   "topic": "1.1",
+   "template": "rupayantra",
+   "title": {
+    "en": "Make “having done” words",
+    "hi": "“करके” वाले शब्द बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "krt",
+    "roots": [
+     "ghra",
+     "jna",
+     "ruh",
+     "grah"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pre:on",
+     "expect": "made:ghra-on-ger",
+     "say": {
+      "en": "घ्रात्वा has no prefix. Add the prefix आ and watch the word change.",
+      "hi": "घ्रात्वा में उपसर्ग नहीं है। उपसर्ग आ लगाओ और शब्द बदलता देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With the prefixes अभि + वि, what will ज्ञा become?",
+      "hi": "अभि + वि के साथ ज्ञा से क्या बनेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "अभिविज्ञात्वा",
+       "hi": "अभिविज्ञात्वा"
+      },
+      {
+       "id": "b",
+       "en": "अभिविज्ञाय",
+       "hi": "अभिविज्ञाय"
+      },
+      {
+       "id": "c",
+       "en": "अभिविज्ञातम्",
+       "hi": "अभिविज्ञातम्"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "word:jna",
+     "expect": "made:jna-on-ger",
+     "say": {
+      "en": "Choose the root ज्ञा.",
+      "hi": "धातु ज्ञा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:ruh",
+     "expect": "made:ruh-on-ger",
+     "say": {
+      "en": "Choose the causative of रुह्, for seating someone.",
+      "hi": "बिठाने के लिए रुह् का णिजन्त चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pre:off",
+     "expect": "made:ruh-off-ger",
+     "say": {
+      "en": "Now remove the prefix and see which suffix returns.",
+      "hi": "अब उपसर्ग हटाओ और देखो कौन-सा प्रत्यय लौटता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Without a prefix “having done” takes क्त्वा; with a prefix it takes ल्यप्. आघ्राय, अभिविज्ञाय and आरोप्य in verses 2 and 3 all have prefixes.",
+      "hi": "उपसर्ग न हो तो “करके” के लिए क्त्वा, हो तो ल्यप्। श्लोक 2 और 3 के आघ्राय, अभिविज्ञाय और आरोप्य, सबमें उपसर्ग है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "परि + ग्रह्, “having held”, is:",
+        "hi": "परि + ग्रह् से “पकड़कर” होगा:"
+       },
+       "options": [
+        {
+         "en": "परिगृहीत्वा",
+         "hi": "परिगृहीत्वा"
+        },
+        {
+         "en": "परिगृहीतम्",
+         "hi": "परिगृहीतम्"
+        },
+        {
+         "en": "परिगृह्य",
+         "hi": "परिगृह्य"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A prefix, so ल्यप्.",
+        "hi": "उपसर्ग है, इसलिए ल्यप्।"
+       },
+       "wrong": [
+        {
+         "en": "क्त्वा does not stay after a prefix.",
+         "hi": "उपसर्ग के बाद क्त्वा नहीं रहता।"
+        },
+        {
+         "en": "That is क्त: held.",
+         "hi": "वह क्त है: पकड़ा हुआ।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try all four roots with क्त and तव्यत्. Which part never changes with the prefix?",
+      "hi": "चारों धातुओं पर क्त और तव्यत् लगाकर देखो। उपसर्ग से कौन-सा हिस्सा नहीं बदलता?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch01-samasa",
    "topic": "1.2",
+   "template": "rupayantra",
+   "title": {
+    "en": "Open the compounds",
+    "hi": "समास खोलो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "samasa",
+    "words": [
+     "jitendriya",
+     "atmasama",
+     "shastrakovida"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "read:2",
+     "expect": "right:jitendriya",
+     "say": {
+      "en": "The line speaks of ministers, who are people. Choose बहुव्रीहि.",
+      "hi": "पंक्ति मंत्रियों की, यानी लोगों की बात करती है। बहुव्रीहि चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How will आत्मसमाः open?",
+      "hi": "आत्मसमाः कैसे खुलेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "आत्मना समाः",
+       "hi": "आत्मना समाः"
+      },
+      {
+       "id": "b",
+       "en": "आत्मा च समः च",
+       "hi": "आत्मा च समः च"
+      },
+      {
+       "id": "c",
+       "en": "समः आत्मा येषां ते",
+       "hi": "समः आत्मा येषां ते"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "word:atmasama",
+     "expect": "opened:atmasama",
+     "say": {
+      "en": "Choose the word आत्मसमाः.",
+      "hi": "शब्द आत्मसमाः चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "read:*",
+     "expect": "right:atmasama",
+     "say": {
+      "en": "Try the readings and find the one that fits ministers.",
+      "hi": "विग्रह आज़माओ और वह खोजो जो मंत्रियों पर ठीक बैठे।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A compound can often be opened in more than one way on paper. The sentence decides which reading is meant.",
+      "hi": "काग़ज़ पर एक समास कई तरह खुल सकता है। कौन-सा अर्थ है, यह वाक्य तय करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "जितेन्द्रियाः is बहुव्रीहि because:",
+        "hi": "जितेन्द्रियाः बहुव्रीहि है क्योंकि:"
+       },
+       "options": [
+        {
+         "en": "the last part is the main one",
+         "hi": "आख़िरी पद मुख्य है"
+        },
+        {
+         "en": "the whole word names people other than its parts",
+         "hi": "पूरा शब्द अपने पदों से अलग, लोगों को बताता है"
+        },
+        {
+         "en": "both parts are equally main",
+         "hi": "दोनों पद बराबर मुख्य हैं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The people have the senses conquered.",
+        "hi": "लोगों की इंद्रियाँ जीती हुई हैं।"
+       },
+       "wrong": [
+        {
+         "en": "That is तत्पुरुष.",
+         "hi": "वह तत्पुरुष है।"
+        },
+        "",
+        {
+         "en": "That is द्वन्द्व.",
+         "hi": "वह द्वन्द्व है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open शास्त्रकोविदैः and check why it is not “by shastras and experts”.",
+      "hi": "शास्त्रकोविदैः खोलो और देखो कि यह “शास्त्रों और जानकारों से” क्यों नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch01-counsel",
+   "topic": "1.3",
    "template": "sort",
    "title": {
-    "en": "What a good king looks after",
-    "hi": "अच्छा राजा किसका ध्यान रखता है"
+    "en": "Is the plan safe?",
+    "hi": "योजना सुरक्षित है?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
     "bins": [
      {
-      "id": "adv",
+      "id": "safe",
       "label": {
-       "en": "Ministers and advice",
-       "hi": "मंत्री और सलाह"
+       "en": "Guards the counsel",
+       "hi": "सलाह सुरक्षित"
       }
      },
      {
-      "id": "army",
+      "id": "risk",
       "label": {
-       "en": "Army and pay",
-       "hi": "सेना और वेतन"
-      }
-     },
-     {
-      "id": "peo",
-      "label": {
-       "en": "Money and people",
-       "hi": "धन और प्रजा"
+       "en": "Spoils the counsel",
+       "hi": "सलाह बिगड़े"
       }
      }
     ],
     "cards": [
      {
-      "id": "c1",
+      "id": "few",
       "text": {
-       "en": "Choose wise, honest ministers",
-       "hi": "समझदार, ईमानदार मंत्री चुनो"
+       "en": "A few able amatyas discuss it",
+       "hi": "कुछ योग्य अमात्य उस पर विचार करें"
       },
-      "bin": "adv",
+      "bin": "safe",
       "why": {
-       "en": "A kingdom is steered by its advisers, so they must be wise and trustworthy.",
-       "hi": "राज्य की दिशा सलाहकारों से तय होती है, इसलिए उनका समझदार और भरोसेमंद होना ज़रूरी है।"
+       "en": "Verse 5 asks for guarding by able amatyas.",
+       "hi": "श्लोक 5 योग्य अमात्यों से रक्षा चाहता है।"
       }
      },
      {
-      "id": "c2",
+      "id": "alone",
       "text": {
-       "en": "Keep your plan secret until the work is done",
-       "hi": "काम पूरा होने तक अपनी योजना गुप्त रखो"
+       "en": "The king decides it all alone",
+       "hi": "राजा सब कुछ अकेले तय करे"
       },
-      "bin": "adv",
+      "bin": "risk",
       "why": {
-       "en": "A plan that leaks can be spoiled by enemies before it works.",
-       "hi": "जो योजना खुल जाए, उसे शत्रु काम होने से पहले बिगाड़ सकते हैं।"
+       "en": "Verse 7 says not alone.",
+       "hi": "श्लोक 7: अकेले नहीं।"
       }
      },
      {
-      "id": "c3",
+      "id": "crowd",
       "text": {
-       "en": "Ask many wise people, not just one",
-       "hi": "केवल एक से नहीं, कई समझदार लोगों से पूछो"
+       "en": "A huge crowd joins the talk",
+       "hi": "बातचीत में बड़ी भीड़ जुड़े"
       },
-      "bin": "adv",
+      "bin": "risk",
       "why": {
-       "en": "Good advice comes from listening to several experienced people.",
-       "hi": "अच्छी सलाह कई अनुभवी लोगों की बात सुनने से मिलती है।"
+       "en": "Verse 7 says not with many.",
+       "hi": "श्लोक 7: बहुतों के साथ नहीं।"
       }
      },
      {
-      "id": "c4",
+      "id": "quiet",
       "text": {
-       "en": "Pay the soldiers their salary on time",
-       "hi": "सैनिकों को समय पर वेतन दो"
+       "en": "It stays secret till the work is done",
+       "hi": "काम होने तक बात गुप्त रहे"
       },
-      "bin": "army",
+      "bin": "safe",
       "why": {
-       "en": "Soldiers who are paid late lose heart and may turn against the king.",
-       "hi": "जिन सैनिकों को वेतन देर से मिले, वे निराश हो जाते हैं और राजा के विरुद्ध भी हो सकते हैं।"
+       "en": "That is a well-covered counsel.",
+       "hi": "यही सुसंवृत मन्त्र है।"
       }
      },
      {
-      "id": "c5",
+      "id": "run",
       "text": {
-       "en": "Give the soldiers proper food",
-       "hi": "सैनिकों को ठीक से भोजन दो"
+       "en": "The plan is heard all over the kingdom",
+       "hi": "योजना पूरे राज्य में सुनाई दे"
       },
-      "bin": "army",
+      "bin": "risk",
       "why": {
-       "en": "An army that is well fed stays strong and loyal.",
-       "hi": "जिस सेना को अच्छा भोजन मिलता है, वह बलवान और वफ़ादार रहती है।"
+       "en": "Rama hopes it does not run about.",
+       "hi": "राम की आशा है कि बात न दौड़े।"
       }
      },
      {
-      "id": "c6",
+      "id": "learn",
       "text": {
-       "en": "Honour soldiers who did brave deeds",
-       "hi": "वीर काम करने वाले सैनिकों का सम्मान करो"
+       "en": "Advisers know the shastras",
+       "hi": "सलाहकार शास्त्र जानते हों"
       },
-      "bin": "army",
+      "bin": "safe",
       "why": {
-       "en": "Honour encourages the army to serve with courage.",
-       "hi": "सम्मान मिलने से सेना साहस से सेवा करने को प्रेरित होती है।"
-      }
-     },
-     {
-      "id": "c7",
-      "text": {
-       "en": "Spend only a part of what you earn",
-       "hi": "जितना कमाओ, उसका केवल एक भाग खर्च करो"
-      },
-      "bin": "peo",
-      "why": {
-       "en": "Spending less than the income keeps the treasury safe in hard times.",
-       "hi": "आय से कम खर्च करने पर कठिन समय में भी कोश सुरक्षित रहता है।"
-      }
-     },
-     {
-      "id": "c8",
-      "text": {
-       "en": "Look after the farmers and cowherds",
-       "hi": "किसानों और ग्वालों का ध्यान रखो"
-      },
-      "bin": "peo",
-      "why": {
-       "en": "Farmers and cattle keepers feed the whole kingdom.",
-       "hi": "किसान और पशुपालक पूरे राज्य का पेट भरते हैं।"
-      }
-     },
-     {
-      "id": "c9",
-      "text": {
-       "en": "Keep the treasury full and guarded",
-       "hi": "कोश भरा हुआ और सुरक्षित रखो"
-      },
-      "bin": "peo",
-      "why": {
-       "en": "The treasury pays for roads, wells and the army, so it must be protected.",
-       "hi": "कोश से सड़क, कुएँ और सेना का खर्च चलता है, इसलिए उसकी रक्षा ज़रूरी है।"
+       "en": "Verse 5: शास्त्रकोविदैः.",
+       "hi": "श्लोक 5: शास्त्रकोविदैः।"
       }
      }
     ]
@@ -191,52 +442,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:c4",
-     "expect": "placed:c4",
+     "target": "card:few",
+     "expect": "placed:few",
      "say": {
-      "en": "Tap the first card, then tap the group where it belongs.",
-      "hi": "पहला कार्ड छुओ, फिर वह समूह छुओ जिसमें वह आता है।"
+      "en": "Tap the card about a few able amatyas, then its group.",
+      "hi": "योग्य अमात्यों वाला कार्ड दबाओ, फिर उसका समूह।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Rama asks Bharata whether the soldiers get their pay on time. Why does a king care about that?",
-      "hi": "राम भरत से पूछते हैं कि सैनिकों को वेतन समय पर मिलता है या नहीं। राजा को इसकी चिंता क्यों होती है?"
+      "en": "Where does a huge crowd belong?",
+      "hi": "बड़ी भीड़ किस समूह में जाएगी?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Unpaid, hungry soldiers lose heart and the kingdom becomes weak",
-       "hi": "भूखे, बिना वेतन के सैनिक हिम्मत खो देते हैं और राज्य कमज़ोर हो जाता है"
+       "en": "Spoils the counsel",
+       "hi": "सलाह बिगड़े"
       },
       {
        "id": "b",
-       "en": "Soldiers enjoy counting money",
-       "hi": "सैनिकों को पैसे गिनना अच्छा लगता है"
-      },
-      {
-       "id": "c",
-       "en": "It helps the king save more coins",
-       "hi": "इससे राजा अधिक सिक्के बचा पाता है"
+       "en": "Guards the counsel",
+       "hi": "सलाह सुरक्षित"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "sorted",
      "say": {
-      "en": "Place all the other cards, then press Check.",
-      "hi": "बाकी सब कार्ड रखो, फिर जाँचो दबाओ।"
+      "en": "Now put every other card into its group.",
+      "hi": "अब बाक़ी हर कार्ड को उसके समूह में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The questions Rama asks are really a check-list for a good ruler. Ministers give advice, the army protects, and the treasury and farmers keep the kingdom alive. If one part is ignored, the whole kingdom suffers. That is why a good ruler asks about every part.",
-      "hi": "राम के प्रश्न असल में अच्छे शासक की जाँच-सूची हैं। मंत्री सलाह देते हैं, सेना रक्षा करती है, और कोश तथा किसान राज्य को जीवित रखते हैं। किसी एक भाग की अनदेखी हो तो पूरा राज्य कष्ट पाता है। इसीलिए अच्छा शासक हर भाग के बारे में पूछता है।"
+      "en": "Rama’s test has two sides: enough good heads to think well, and few enough to keep the plan covered.",
+      "hi": "राम की कसौटी के दो पक्ष हैं: अच्छा सोचने को काफ़ी दिमाग़, और बात ढकी रखने को कम लोग।"
      }
     },
     {
@@ -244,73 +490,37 @@
      "items": [
       {
        "q": {
-        "en": "Which group does 'Spend only a part of what you earn' belong to?",
-        "hi": "'जितना कमाओ उसका केवल एक भाग खर्च करो' किस समूह में आता है?"
+        "en": "मन्त्र in verse 5 means:",
+        "hi": "श्लोक 5 में मन्त्र का अर्थ है:"
        },
        "options": [
         {
-         "en": "Army and pay",
-         "hi": "सेना और वेतन"
+         "en": "a chant",
+         "hi": "जपने का मंत्र"
         },
         {
-         "en": "Money and people",
-         "hi": "धन और प्रजा"
+         "en": "counsel about a plan",
+         "hi": "योजना की सलाह"
         },
         {
-         "en": "Ministers and advice",
-         "hi": "मंत्री और सलाह"
+         "en": "the minister who advises",
+         "hi": "सलाह देने वाला मंत्री"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "It is about income and spending, which is about the kingdom's money.",
-        "hi": "यह आय और खर्च की बात है, यानी राज्य के धन की।"
+        "en": "It is what amatyas guard.",
+        "hi": "इसी की रक्षा अमात्य करते हैं।"
        },
        "wrong": [
         {
-         "en": "Pay is only one use of money; this card is about saving and spending in general.",
-         "hi": "वेतन धन का केवल एक उपयोग है; यह कार्ड सामान्य बचत और खर्च की बात करता है।"
+         "en": "The verse is about ruling.",
+         "hi": "श्लोक राज-काज के बारे में है।"
         },
         "",
         {
-         "en": "Ministers give advice; they do not decide how much money is spent here.",
-         "hi": "मंत्री सलाह देते हैं; यहाँ खर्च की मात्रा की बात है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why should a king keep his plans secret until they are done?",
-        "hi": "राजा अपनी योजनाएँ काम पूरा होने तक गुप्त क्यों रखे?"
-       },
-       "options": [
-        {
-         "en": "So that enemies cannot spoil them",
-         "hi": "ताकि शत्रु उन्हें बिगाड़ न सकें"
-        },
-        {
-         "en": "So that his ministers feel unimportant",
-         "hi": "ताकि मंत्री अपने को छोटा समझें"
-        },
-        {
-         "en": "Because plans are never useful",
-         "hi": "क्योंकि योजनाएँ कभी काम की नहीं होतीं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A plan that is known too early can be blocked before it works.",
-        "hi": "जो योजना बहुत पहले पता चल जाए, उसे काम होने से पहले रोका जा सकता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Good rulers trust and respect their ministers; secrecy is about enemies, not insulting ministers.",
-         "hi": "अच्छे शासक मंत्रियों का सम्मान करते हैं; गोपनीयता शत्रुओं से है, मंत्रियों का अपमान करने के लिए नहीं।"
-        },
-        {
-         "en": "Plans are what turn ideas into action, so they are very useful.",
-         "hi": "योजनाएँ ही विचार को काम में बदलती हैं, इसलिए वे बहुत उपयोगी हैं।"
+         "en": "The person is मन्त्री; मन्त्र is what is discussed.",
+         "hi": "व्यक्ति मन्त्री है; मन्त्र वह है जिस पर बात होती है।"
         }
        ]
       }
@@ -319,396 +529,710 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of your own class as a small kingdom. Which of these three groups does the class monitor need to look after?",
-      "hi": "अपनी कक्षा को एक छोटा राज्य मानो। कक्षा के मॉनिटर को इन तीनों में से किसका ध्यान रखना चाहिए?"
+      "en": "Name one plan at home or school that should stay quiet till it is done.",
+      "hi": "घर या स्कूल की एक बात बताओ जो पूरी होने तक चुप रहनी चाहिए।"
      }
     }
    ]
   },
   {
-   "id": "c11-sanskrit-khsk1-ch01-words",
-   "topic": "1.3",
-   "template": "match",
-   "title": {
-    "en": "Words of governance",
-    "hi": "शासन के शब्द"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "mantri",
-      "left": {
-       "en": "मन्त्री",
-       "hi": "मन्त्री"
-      },
-      "right": {
-       "en": "minister, adviser",
-       "hi": "मंत्री, सलाहकार"
-      },
-      "why": {
-       "en": "The mantri gives the king advice.",
-       "hi": "मन्त्री राजा को सलाह देता है।"
-      }
-     },
-     {
-      "id": "kosha",
-      "left": {
-       "en": "कोशः",
-       "hi": "कोशः"
-      },
-      "right": {
-       "en": "treasury",
-       "hi": "खज़ाना"
-      },
-      "why": {
-       "en": "The kosha keeps the kingdom's wealth.",
-       "hi": "कोश राज्य का धन सँभालता है।"
-      }
-     },
-     {
-      "id": "durga",
-      "left": {
-       "en": "दुर्गम्",
-       "hi": "दुर्गम्"
-      },
-      "right": {
-       "en": "fort",
-       "hi": "किला"
-      },
-      "why": {
-       "en": "A durga protects the city from attack.",
-       "hi": "दुर्ग नगर को हमले से बचाता है।"
-      }
-     },
-     {
-      "id": "chara",
-      "left": {
-       "en": "चरः",
-       "hi": "चरः"
-      },
-      "right": {
-       "en": "spy, secret messenger",
-       "hi": "गुप्तचर, गुप्त दूत"
-      },
-      "why": {
-       "en": "A chara brings news from far places.",
-       "hi": "चर दूर की ख़बरें लाता है।"
-      }
-     },
-     {
-      "id": "vetana",
-      "left": {
-       "en": "वेतनम्",
-       "hi": "वेतनम्"
-      },
-      "right": {
-       "en": "salary, wages",
-       "hi": "वेतन, मज़दूरी"
-      },
-      "why": {
-       "en": "Soldiers are paid vetanam.",
-       "hi": "सैनिकों को वेतन दिया जाता है।"
-      }
-     },
-     {
-      "id": "krishi",
-      "left": {
-       "en": "कृषिः",
-       "hi": "कृषिः"
-      },
-      "right": {
-       "en": "farming",
-       "hi": "खेती"
-      },
-      "why": {
-       "en": "Krishi grows the food of the kingdom.",
-       "hi": "कृषि से राज्य का अन्न उगता है।"
-      }
-     },
-     {
-      "id": "praja",
-      "left": {
-       "en": "प्रजाः",
-       "hi": "प्रजाः"
-      },
-      "right": {
-       "en": "the people, subjects",
-       "hi": "प्रजा, जनता"
-      },
-      "why": {
-       "en": "The king must protect his prajah.",
-       "hi": "राजा को अपनी प्रजा की रक्षा करनी चाहिए।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:kosha",
-     "expect": "matched:kosha",
-     "say": {
-      "en": "Pick the first word in the list and match it with its meaning.",
-      "hi": "सूची का पहला शब्द चुनो और उसे उसके अर्थ से मिलाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Which word is the Sanskrit name for the king's money-store?",
-      "hi": "राजा के धन-भंडार का संस्कृत नाम कौन-सा शब्द है?"
-     },
-     "options": [
-      {
-       "id": "kosha",
-       "en": "कोशः",
-       "hi": "कोशः"
-      },
-      {
-       "id": "durga",
-       "en": "दुर्गम्",
-       "hi": "दुर्गम्"
-      },
-      {
-       "id": "chara",
-       "en": "चरः",
-       "hi": "चरः"
-      }
-     ],
-     "answer": "kosha"
-    },
-    {
-     "kind": "do",
-     "target": "left:mantri",
-     "expect": "all-matched",
-     "say": {
-      "en": "Now match all the other pairs.",
-      "hi": "अब बाकी सब जोड़ियाँ मिलाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Many words of governance are still in use today. कोश lives on in 'koshagar' and 'kosh', and प्रजा in 'prajatantra' (democracy). Knowing the root word helps you understand the new ones.",
-      "hi": "शासन के कई शब्द आज भी चलते हैं। कोश से 'कोषागार' और 'कोष' बने, और प्रजा से 'प्रजातंत्र'। मूल शब्द जानने से नए शब्द समझना आसान हो जाता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "What is a दुर्गम् used for?",
-        "hi": "दुर्गम् किस काम आता है?"
-       },
-       "options": [
-        {
-         "en": "To protect the city",
-         "hi": "नगर की रक्षा के लिए"
-        },
-        {
-         "en": "To store grain for cooking",
-         "hi": "रसोई का अनाज रखने के लिए"
-        },
-        {
-         "en": "To carry messages",
-         "hi": "संदेश ले जाने के लिए"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A durga is a fort with strong walls.",
-        "hi": "दुर्ग मज़बूत दीवारों वाला किला होता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Grain is stored in a granary; a fort is built for defence.",
-         "hi": "अनाज अन्नागार में रखा जाता है; किला रक्षा के लिए बनता है।"
-        },
-        {
-         "en": "Messages are carried by a messenger, not a fort.",
-         "hi": "संदेश दूत ले जाता है, किला नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who is a चरः?",
-        "hi": "चरः कौन है?"
-       },
-       "options": [
-        {
-         "en": "A soldier of the front line",
-         "hi": "अग्रिम पंक्ति का सैनिक"
-        },
-        {
-         "en": "A spy who brings secret news",
-         "hi": "गुप्त ख़बर लाने वाला गुप्तचर"
-        },
-        {
-         "en": "A farmer in the field",
-         "hi": "खेत में काम करता किसान"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "चर comes from the root चर्, 'to move about'; he moves about and brings news.",
-        "hi": "चर शब्द चर् धातु से बना है, 'घूमना'; वह घूम-घूमकर ख़बर लाता है।"
-       },
-       "wrong": [
-        {
-         "en": "A soldier fights openly; a chara works quietly to gather news.",
-         "hi": "सैनिक खुलकर लड़ता है; चर चुपचाप ख़बरें इकट्ठी करता है।"
-        },
-        "",
-        {
-         "en": "A farmer is called कृषकः, not चरः.",
-         "hi": "किसान को कृषकः कहते हैं, चरः नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Say each word aloud and use it in a short Hindi sentence about your school or town.",
-      "hi": "हर शब्द ज़ोर से बोलो और अपने स्कूल या शहर के बारे में एक छोटा हिंदी वाक्य बनाओ।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-sanskrit-khsk1-ch01-kachchit",
+   "id": "c11-sanskrit-khsk1-ch01-tin",
    "topic": "1.4",
-   "template": "grammar",
+   "template": "rupayantra",
    "title": {
-    "en": "Polite questions with कच्चित्",
-    "hi": "कच्चित् से विनम्र प्रश्न"
+    "en": "Change the doer, watch the verb",
+    "hi": "कर्ता बदलो, क्रिया देखो"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "build",
-    "lang": "sa",
-    "items": [
-     {
-      "id": "q1",
-      "words": [
-       "कच्चित्",
-       "त्वं",
-       "कृषकान्",
-       "रक्षसि",
-       "रक्षति"
-      ],
-      "answer": "कच्चित् त्वं कृषकान् रक्षसि",
-      "rule": {
-       "en": "The ending -सि goes with त्वम् (you): do you protect the farmers?",
-       "hi": "त्वम् (तुम) के साथ क्रिया में -सि लगता है: क्या तुम किसानों की रक्षा करते हो?"
-      }
-     },
-     {
-      "id": "q2",
-      "words": [
-       "कच्चित्",
-       "त्वं",
-       "मन्त्रिणः",
-       "पृच्छसि",
-       "पृच्छति"
-      ],
-      "answer": "कच्चित् त्वं मन्त्रिणः पृच्छसि",
-      "rule": {
-       "en": "पृच्छसि means 'you ask'. The question begins with कच्चित्.",
-       "hi": "पृच्छसि का अर्थ है 'तुम पूछते हो'। प्रश्न कच्चित् से शुरू होता है।"
-      }
-     },
-     {
-      "id": "q3",
-      "words": [
-       "कच्चित्",
-       "त्वं",
-       "सैनिकेभ्यः",
-       "वेतनं",
-       "ददासि",
-       "ददाति"
-      ],
-      "answer": "कच्चित् त्वं सैनिकेभ्यः वेतनं ददासि",
-      "rule": {
-       "en": "'To the soldiers' is सैनिकेभ्यः (fourth case). Do you give them their pay?",
-       "hi": "'सैनिकों को' के लिए सैनिकेभ्यः (चतुर्थी) आता है। क्या तुम उन्हें वेतन देते हो?"
-      }
-     },
-     {
-      "id": "q4",
-      "words": [
-       "कच्चित्",
-       "सः",
-       "राजा",
-       "प्रजाः",
-       "पालयति",
-       "पालयसि"
-      ],
-      "answer": "कच्चित् सः राजा प्रजाः पालयति",
-      "rule": {
-       "en": "With सः (he) the verb takes -ति: does that king protect his people?",
-       "hi": "सः (वह) के साथ क्रिया में -ति लगता है: क्या वह राजा प्रजा का पालन करता है?"
-      }
-     }
+    "mode": "tin",
+    "verbs": [
+     "budh",
+     "chint",
+     "rabh"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "built:q1",
+     "target": "doer:tvam",
+     "expect": "made:budh-tvam-lat",
      "say": {
-      "en": "Tap the word tiles in the right order to build the first sentence.",
-      "hi": "शब्द-पट्टियाँ सही क्रम में छुओ और पहला वाक्य बनाओ।"
+      "en": "Rama is speaking to Bharata. Set the doer to त्वम्.",
+      "hi": "राम भरत से बोल रहे हैं। कर्ता त्वम् रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Rama's questions begin with कच्चित्. What kind of question do you expect to follow?",
-      "hi": "राम के प्रश्न कच्चित् से शुरू होते हैं। इसके बाद कैसा प्रश्न आने की उम्मीद है?"
+      "en": "With त्वम्, what will चिन्त् give?",
+      "hi": "त्वम् के साथ चिन्त् से क्या बनेगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "A gentle question hoping the answer is yes",
-       "hi": "एक कोमल प्रश्न, जिसमें 'हाँ' की आशा हो"
+       "en": "चिन्तयसे",
+       "hi": "चिन्तयसे"
       },
       {
        "id": "b",
-       "en": "A rude order",
-       "hi": "एक रूखा आदेश"
+       "en": "चिन्तयति",
+       "hi": "चिन्तयति"
       },
       {
        "id": "c",
-       "en": "A sentence about the weather",
-       "hi": "मौसम के बारे में वाक्य"
+       "en": "चिन्तयसि",
+       "hi": "चिन्तयसि"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "word:chint",
+     "expect": "made:chint-tvam-lat",
+     "say": {
+      "en": "Choose the root चिन्त्.",
+      "hi": "धातु चिन्त् चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:rabh",
+     "expect": "made:rabh-tvam-lat",
+     "say": {
+      "en": "Now choose आ + रभ्.",
+      "hi": "अब आ + रभ् चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "mood:vidhi",
+     "expect": "made:rabh-tvam-vidhi",
+     "say": {
+      "en": "Turn “you begin” into “you should begin”.",
+      "hi": "“तुम शुरू करते हो” को “तुम्हें शुरू करना चाहिए” बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The doer fixes person and number. The root fixes the set of endings: चिन्त् takes -सि, रभ् takes -से.",
+      "hi": "कर्ता से पुरुष और वचन तय होते हैं। धातु से अंत का समूह: चिन्त् में -सि, रभ् में -से।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "With ते, अव + बुध् in लट् is:",
+        "hi": "ते के साथ अव + बुध् का लट् रूप है:"
+       },
+       "options": [
+        {
+         "en": "अवबुध्यन्ते",
+         "hi": "अवबुध्यन्ते"
+        },
+        {
+         "en": "अवबुध्यन्ति",
+         "hi": "अवबुध्यन्ति"
+        },
+        {
+         "en": "अवबुध्यध्वे",
+         "hi": "अवबुध्यध्वे"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "आत्मनेपद third person plural.",
+        "hi": "आत्मनेपद, प्रथम पुरुष, बहुवचन।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "This root does not take -न्ति here.",
+         "hi": "इस धातु में यहाँ -न्ति नहीं लगता।"
+        },
+        {
+         "en": "That goes with यूयम्.",
+         "hi": "वह यूयम् के साथ आता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Set the doer to अहम् and वयम् and say each sentence about your own morning.",
+      "hi": "कर्ता अहम् और वयम् रखकर अपनी सुबह के बारे में वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch01-sup",
+   "topic": "1.5",
+   "template": "rupayantra",
+   "title": {
+    "en": "Which work, which worker?",
+    "hi": "कौन-सा काम, कौन करने वाला?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "sup",
+    "stems": [
+     "madhyama",
+     "jaghanya",
+     "mukhya"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "case:7",
+     "expect": "made:madhyama-7-1",
+     "say": {
+      "en": "You want to say “in the middle work”. Choose सप्तमी.",
+      "hi": "“बीच वाले काम में” कहना है। सप्तमी चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "num:3",
+     "expect": "made:madhyama-7-3",
+     "say": {
+      "en": "Make it many: choose बहुवचन.",
+      "hi": "इसे बहुत बनाओ: बहुवचन चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now the workers themselves are the doers. What will the word be?",
+      "hi": "अब करने वाले लोग कर्ता हैं। शब्द क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "मध्यमान्",
+       "hi": "मध्यमान्"
+      },
+      {
+       "id": "b",
+       "en": "मध्यमैः",
+       "hi": "मध्यमैः"
+      },
+      {
+       "id": "c",
+       "en": "मध्यमाः",
+       "hi": "मध्यमाः"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "case:1",
+     "expect": "made:madhyama-1-3",
+     "say": {
+      "en": "Choose प्रथमा for the doers.",
+      "hi": "कर्ता के लिए प्रथमा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:jaghanya",
+     "expect": "made:jaghanya-1-3",
+     "say": {
+      "en": "Choose जघन्य.",
+      "hi": "जघन्य चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "case:7",
+     "expect": "made:jaghanya-7-3",
+     "say": {
+      "en": "Now make “in the lowest tasks”.",
+      "hi": "अब “सबसे छोटे कामों में” बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The same base gives the worker (मध्यमाः) and the place of work (मध्यमेषु). The ending carries the job of the word.",
+      "hi": "एक ही आधार से करने वाले (मध्यमाः) और काम की जगह (मध्यमेषु) दोनों बनते हैं। शब्द का काम अंत बताता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In मुख्या महत्स्वेव, मुख्याः is:",
+        "hi": "मुख्या महत्स्वेव में मुख्याः है:"
+       },
+       "options": [
+        {
+         "en": "प्रथमा बहुवचन, those who work",
+         "hi": "प्रथमा बहुवचन, काम करने वाले"
+        },
+        {
+         "en": "द्वितीया बहुवचन, the work",
+         "hi": "द्वितीया बहुवचन, काम"
+        },
+        {
+         "en": "सप्तमी एकवचन, the place",
+         "hi": "सप्तमी एकवचन, जगह"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The visarga drops before म in the line.",
+        "hi": "पंक्ति में म से पहले विसर्ग हट जाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That would be मुख्यान्.",
+         "hi": "वह मुख्यान् होता।"
+        },
+        {
+         "en": "That would be मुख्ये.",
+         "hi": "वह मुख्ये होता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make मुख्यैः and मुख्येभ्यः and say what each one means.",
+      "hi": "मुख्यैः और मुख्येभ्यः बनाओ और दोनों का अर्थ बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch01-pay",
+   "topic": "1.6",
+   "template": "pada",
+   "title": {
+    "en": "The chain of late pay",
+    "hi": "देर से वेतन की कड़ी"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "order",
+    "task": {
+     "en": "Put verses 14 and 15 into a chain",
+     "hi": "श्लोक 14 और 15 को एक कड़ी में लगाओ"
+    },
+    "items": [
+     {
+      "id": "due",
+      "text": {
+       "en": "Ration and pay are due",
+       "hi": "राशन और वेतन देय है"
+      }
+     },
+     {
+      "id": "time",
+      "text": {
+       "en": "The due time arrives",
+       "hi": "तय समय आ जाता है"
+      }
+     },
+     {
+      "id": "late",
+      "text": {
+       "en": "The time is crossed",
+       "hi": "समय निकल जाता है"
+      }
+     },
+     {
+      "id": "anger",
+      "text": {
+       "en": "Soldiers grow very angry",
+       "hi": "सैनिक बहुत कुपित होते हैं"
+      }
+     },
+     {
+      "id": "harm",
+      "text": {
+       "en": "A very great harm",
+       "hi": "बहुत बड़ा अनर्थ"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "c:due",
+     "expect": "placed:due",
+     "say": {
+      "en": "Tap the first link: pay is due.",
+      "hi": "पहली कड़ी दबाओ: वेतन देय है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What follows when the time is crossed?",
+      "hi": "समय निकलने के बाद क्या होता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Soldiers become more loyal",
+       "hi": "सैनिक और वफ़ादार होते हैं"
+      },
+      {
+       "id": "b",
+       "en": "Soldiers grow angry",
+       "hi": "सैनिक कुपित होते हैं"
+      },
+      {
+       "id": "c",
+       "en": "Nothing changes",
+       "hi": "कुछ नहीं बदलता"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "c:*",
+     "expect": "ordered",
+     "say": {
+      "en": "Place the other four links.",
+      "hi": "बाक़ी चार कड़ियाँ लगाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The harm does not start with anger. It starts with the missed date, so the king can stop it there.",
+      "hi": "नुक़सान ग़ुस्से से शुरू नहीं होता। वह चूकी हुई तारीख़ से शुरू होता है, इसलिए राजा उसे वहीं रोक सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "कालातिक्रमण means:",
+        "hi": "कालातिक्रमण का अर्थ है:"
+       },
+       "options": [
+        {
+         "en": "paying early",
+         "hi": "समय से पहले देना"
+        },
+        {
+         "en": "a long march",
+         "hi": "लंबी यात्रा"
+        },
+        {
+         "en": "the due time passing",
+         "hi": "तय समय का निकल जाना"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "काल + अतिक्रमण.",
+        "hi": "काल + अतिक्रमण।"
+       },
+       "wrong": [
+        {
+         "en": "अतिक्रमण is crossing over, being late.",
+         "hi": "अतिक्रमण यानी सीमा पार होना, देर।"
+        },
+        {
+         "en": "No march here.",
+         "hi": "यहाँ कोई यात्रा नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Who around you is paid for work? Say in one Sanskrit-style question whether they are paid on time: कच्चित् … ददासि?",
+      "hi": "तुम्हारे आसपास किसे काम के पैसे मिलते हैं? कच्चित् … ददासि? से एक सवाल बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch01-sandhi",
+   "topic": "1.7",
+   "template": "sandhisutra",
+   "title": {
+    "en": "Which rule joins them?",
+    "hi": "कौन-सा नियम जोड़ेगा?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "a": "हि",
+      "b": "अर्थकृच्छ्रेषु"
+     },
+     {
+      "a": "सः",
+      "b": "अनर्थः"
+     },
+     {
+      "a": "श्रेष्ठान्",
+      "b": "श्रेष्ठेषु"
+     },
+     {
+      "a": "कच्चित्",
+      "b": "धृष्टः"
+     },
+     {
+      "a": "न",
+      "b": "एषि"
+     },
+     {
+      "a": "भर्तुः",
+      "b": "अपि"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "rule:yan",
+     "expect": "joined:1",
+     "say": {
+      "en": "हि ends in इ and अ follows. Tap yan.",
+      "hi": "हि के आख़िर में इ है और आगे अ। यण् दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will सः + अनर्थः give?",
+      "hi": "सः + अनर्थः से क्या बनेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "सानर्थः",
+       "hi": "सानर्थः"
+      },
+      {
+       "id": "b",
+       "en": "सोऽनर्थः",
+       "hi": "सोऽनर्थः"
+      },
+      {
+       "id": "c",
+       "en": "सस्नर्थः",
+       "hi": "सस्नर्थः"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "moved",
+     "say": {
+      "en": "Tap Next pair.",
+      "hi": "अगली जोड़ी दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:*",
+     "expect": "joined:2",
+     "say": {
+      "en": "Now choose the rule for सः + अनर्थः.",
+      "hi": "अब सः + अनर्थः का नियम चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "moved",
+     "say": {
+      "en": "Tap Next pair.",
+      "hi": "अगली जोड़ी दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:*",
+     "expect": "joined:3",
+     "say": {
+      "en": "Choose the rule for न् meeting श्.",
+      "hi": "न् और श् के जोड़ का नियम चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Only the last sound of the first word and the first sound of the second decide the rule.",
+      "hi": "नियम सिर्फ़ पहले शब्द की आख़िरी और दूसरे की पहली ध्वनि से तय होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "मतिमान् + शुचिः = ?",
+        "hi": "मतिमान् + शुचिः = ?"
+       },
+       "options": [
+        {
+         "en": "मतिमान्शुचिः",
+         "hi": "मतिमान्शुचिः"
+        },
+        {
+         "en": "मतिमाश्शुचिः",
+         "hi": "मतिमाश्शुचिः"
+        },
+        {
+         "en": "मतिमाञ्छुचिः",
+         "hi": "मतिमाञ्छुचिः"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "न् + श् → ञ् + छ्.",
+        "hi": "न् + श् → ञ् + छ्।"
+       },
+       "wrong": [
+        {
+         "en": "The sounds change at this joint.",
+         "hi": "इस जोड़ पर ध्वनियाँ बदलती हैं।"
+        },
+        {
+         "en": "There is no visarga.",
+         "hi": "विसर्ग नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap Next pair and solve the other three joints: त् + ध, अ + ए, and ः + अ after उ.",
+      "hi": "अगली जोड़ी दबाकर बाक़ी तीन जोड़ हल करो: त् + ध, अ + ए, और उ के बाद ः + अ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch01-forms",
+   "topic": "1.8",
+   "template": "rupayantra",
+   "title": {
+    "en": "Change the suffix, change the job",
+    "hi": "प्रत्यय बदलो, काम बदलो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "krt",
+    "roots": [
+     "pat",
+     "da",
+     "smr"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "suf:kta",
+     "expect": "made:pat-off-kta",
+     "say": {
+      "en": "पतित्वा means having fallen. Change the suffix to क्त.",
+      "hi": "पतित्वा यानी गिरकर। प्रत्यय क्त करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will दा + तव्यत् give?",
+      "hi": "दा + तव्यत् से क्या बनेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "दातव्यम्",
+       "hi": "दातव्यम्"
+      },
+      {
+       "id": "b",
+       "en": "दत्तव्यम्",
+       "hi": "दत्तव्यम्"
+      },
+      {
+       "id": "c",
+       "en": "दत्तम्",
+       "hi": "दत्तम्"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "done",
+     "target": "word:da",
+     "expect": "made:da-off-kta",
      "say": {
-      "en": "Build the other sentences too.",
-      "hi": "बाकी वाक्य भी बनाओ।"
+      "en": "Choose the root दा.",
+      "hi": "धातु दा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "suf:tavya",
+     "expect": "made:da-off-tavya",
+     "say": {
+      "en": "Now say it should be given.",
+      "hi": "अब कहो कि देना चाहिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:smr",
+     "expect": "made:smr-off-tavya",
+     "say": {
+      "en": "Choose स्मृ.",
+      "hi": "स्मृ चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "suf:kta",
+     "expect": "made:smr-off-kta",
+     "say": {
+      "en": "Make the form behind स्मृतः in verse 15.",
+      "hi": "श्लोक 15 के स्मृतः वाला रूप बनाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "कच्चित् is a small word that makes a question polite. It means 'I hope that...?' and Rama uses it again and again. The verb must agree with the doer: त्वम् takes -सि, while सः takes -ति.",
-      "hi": "कच्चित् एक छोटा शब्द है जो प्रश्न को विनम्र बनाता है। इसका अर्थ है 'आशा है कि...?' और राम इसे बार-बार प्रयोग करते हैं। क्रिया कर्ता के अनुसार चलती है: त्वम् के साथ -सि और सः के साथ -ति।"
+      "en": "क्त tells what has happened, तव्यत् what should be done. The root stays; the suffix gives the job.",
+      "hi": "क्त बताता है जो हो चुका, तव्यत् जो करना चाहिए। धातु वही रहती है; काम प्रत्यय देता है।"
      }
     },
     {
@@ -716,37 +1240,37 @@
      "items": [
       {
        "q": {
-        "en": "Which verb fits: कच्चित् त्वं विद्यालयं ___ ?",
-        "hi": "कौन-सी क्रिया ठीक बैठती है: कच्चित् त्वं विद्यालयं ___ ?"
+        "en": "स्मृतः = ?",
+        "hi": "स्मृतः = ?"
        },
        "options": [
         {
-         "en": "गच्छति",
-         "hi": "गच्छति"
+         "en": "√स्मृ + तव्यत्",
+         "hi": "√स्मृ + तव्यत्"
         },
         {
-         "en": "गच्छसि",
-         "hi": "गच्छसि"
+         "en": "√स्मृ + क्त",
+         "hi": "√स्मृ + क्त"
         },
         {
-         "en": "गच्छामि",
-         "hi": "गच्छामि"
+         "en": "√स्मृ + क्त्वा",
+         "hi": "√स्मृ + क्त्वा"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "त्वम् (you) needs the ending -सि, so गच्छसि: do you go to school?",
-        "hi": "त्वम् (तुम) के साथ -सि आता है, इसलिए गच्छसि: क्या तुम विद्यालय जाते हो?"
+        "en": "The participle ending is -त.",
+        "hi": "कृदन्त का अंत -त है।"
        },
        "wrong": [
         {
-         "en": "गच्छति is for he or she, not for 'you'.",
-         "hi": "गच्छति वह/वह (स्त्री) के लिए है, 'तुम' के लिए नहीं।"
+         "en": "That gives स्मर्तव्यः.",
+         "hi": "उससे स्मर्तव्यः बनता है।"
         },
         "",
         {
-         "en": "गच्छामि means 'I go'.",
-         "hi": "गच्छामि का अर्थ है 'मैं जाता हूँ'।"
+         "en": "That gives स्मृत्वा.",
+         "hi": "उससे स्मृत्वा बनता है।"
         }
        ]
       }
@@ -755,8 +1279,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make your own question: change कृषकान् to छात्रान् (students) and रक्षसि to पाठयसि (you teach). Say it aloud.",
-      "hi": "अपना प्रश्न बनाओ: कृषकान् की जगह छात्रान् (विद्यार्थियों को) और रक्षसि की जगह पाठयसि (तुम पढ़ाते हो) रखकर ज़ोर से बोलो।"
+      "en": "Add the prefix to each root and watch which suffix changes.",
+      "hi": "हर धातु में उपसर्ग लगाओ और देखो कौन-सा प्रत्यय बदलता है।"
      }
     }
    ]
@@ -776,7 +1300,7 @@
   {
    "n": 2,
    "kind": "SCN",
-   "topic": "1.2",
+   "topic": "1.3",
    "use": "Council of ministers and advice",
    "shows": "Elders in white and saffron cloth seated in a half circle in an old stone court hall, one speaking with a raised hand",
    "view": "Eye level from the front-left, warm afternoon light through pillars",
@@ -786,7 +1310,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "1.2",
+   "topic": "1.6",
    "use": "Soldiers and their pay",
    "shows": "Foot soldiers resting and eating a meal from clay bowls in a camp beside a river, tents and horses behind",
    "view": "Slightly raised eye level, evening light",
@@ -796,7 +1320,7 @@
   {
    "n": 4,
    "kind": "SCN",
-   "topic": "1.2",
+   "topic": "1.5",
    "use": "Farmers and cowherds who feed the kingdom",
    "shows": "Farmers ploughing with a pair of bullocks and a cowherd walking cattle on a village track at golden hour",
    "view": "Wide shot, 16:9, low sun from the left",
@@ -806,7 +1330,7 @@
   {
    "n": 5,
    "kind": "OBJ",
-   "topic": "1.3",
+   "topic": "1.6",
    "use": "Treasury word card",
    "shows": "A closed wooden treasure chest with iron bands, a few old-style silver coins spilling at its base",
    "view": "Three-quarter front view, soft top-left light, transparent background",

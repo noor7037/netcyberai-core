@@ -1,0 +1,1403 @@
+{
+ "chapter_key": "u.c11.fine_arts.kefa1.ch01",
+ "class": 11,
+ "subject_id": "fine_arts",
+ "title": "Prehistoric Rock Paintings",
+ "source": "https://ncert.nic.in/textbook/pdf/kefa1ps.pdf",
+ "topics": [
+  {
+   "n": "1.1",
+   "title": "Before writing: why people painted",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-clues"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2",
+   "title": "Finding India’s rock paintings",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-finds"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3",
+   "title": "Lakhudiyar and the granite country",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-two-sites"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": "Bhimbetka and the first paintings",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-panel-one"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5",
+   "title": "The Mesolithic: a crowded world",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-periods"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6",
+   "title": "How well did they draw, and why?",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-size-parts"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "Colours from the earth and stone",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-make-paint"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.8",
+   "title": "Layer upon layer: what the walls tell us",
+   "labs": [
+    "c11-fine_arts-kefa1-ch01-layers"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c11-fine_arts-kefa1-ch01-clues",
+   "topic": "1.1",
+   "template": "evidence",
+   "title": {
+    "en": "What can the finds show?",
+    "hi": "चीज़ें क्या साबित कर सकती हैं?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "finds": [
+     {
+      "id": "tool",
+      "name": {
+       "en": "stone tool",
+       "hi": "पत्थर का औज़ार"
+      }
+     },
+     {
+      "id": "bone",
+      "name": {
+       "en": "animal bones",
+       "hi": "जानवरों की हड्डियाँ"
+      }
+     },
+     {
+      "id": "pot",
+      "name": {
+       "en": "pottery",
+       "hi": "बर्तन के टुकड़े"
+      }
+     },
+     {
+      "id": "art",
+      "name": {
+       "en": "wall drawing",
+       "hi": "दीवार का चित्र"
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "animals",
+      "text": {
+       "en": "People here knew animals and handled them.",
+       "hi": "यहाँ के लोग जानवरों को जानते थे और उनसे उनका काम पड़ता था।"
+      },
+      "needs": [
+       "bone",
+       "art"
+      ],
+      "because": {
+       "en": "Bones at the living place and animals drawn on the wall support each other.",
+       "hi": "ठिकाने की हड्डियाँ और दीवार पर बने जानवर एक-दूसरे को मज़बूत करते हैं।"
+      }
+     },
+     {
+      "id": "made",
+      "text": {
+       "en": "People here shaped things for use.",
+       "hi": "यहाँ के लोग काम की चीज़ें गढ़ते थे।"
+      },
+      "needs": [
+       "tool",
+       "pot"
+      ],
+      "because": {
+       "en": "A shaped tool and pottery were made by hands.",
+       "hi": "गढ़ा औज़ार और बर्तन हाथों से बने हैं।"
+      }
+     },
+     {
+      "id": "song",
+      "text": {
+       "en": "They named their painter in a song.",
+       "hi": "वे अपने चित्रकार का नाम गीत में लेते थे।"
+      },
+      "needs": [],
+      "because": {
+       "en": "Nothing written or recorded was left.",
+       "hi": "कुछ लिखा या दर्ज किया हुआ नहीं बचा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "dig:bone",
+     "expect": "dug:bone",
+     "say": {
+      "en": "Uncover the animal bones.",
+      "hi": "जानवरों की हड्डियाँ खोजो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Bones only. Is the claim about knowing animals supported yet?",
+      "hi": "सिर्फ़ हड्डियाँ हैं। क्या जानवरों वाला दावा अभी टिकता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, fully",
+       "hi": "हाँ, पूरी तरह"
+      },
+      {
+       "id": "b",
+       "en": "Not yet, one more find is needed",
+       "hi": "अभी नहीं, एक और चीज़ चाहिए"
+      },
+      {
+       "id": "c",
+       "en": "No find can ever show it",
+       "hi": "कोई चीज़ इसे कभी नहीं दिखा सकती"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "test:animals",
+     "expect": "notyet:animals",
+     "say": {
+      "en": "Test the animal claim now.",
+      "hi": "अब जानवर वाला दावा परखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "dig:art",
+     "expect": "dug:art",
+     "say": {
+      "en": "Uncover the wall drawing.",
+      "hi": "दीवार का चित्र खोजो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "test:animals",
+     "expect": "supported:animals",
+     "say": {
+      "en": "Test the same claim again.",
+      "hi": "वही दावा फिर परखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A claim grows stronger when different finds point the same way. Some claims cannot be tested by any find.",
+      "hi": "जब अलग-अलग चीज़ें एक ही तरफ़ इशारा करती हैं तो दावा मज़बूत होता है। कुछ दावे किसी चीज़ से नहीं परखे जा सकते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which claim needs writing to be shown?",
+        "hi": "किस दावे को दिखाने के लिए लिखाई चाहिए?"
+       },
+       "options": [
+        {
+         "en": "That people shaped stone",
+         "hi": "लोग पत्थर गढ़ते थे"
+        },
+        {
+         "en": "That people drew animals",
+         "hi": "लोग जानवर बनाते थे"
+        },
+        {
+         "en": "The name a person was called by",
+         "hi": "किसी इंसान को किस नाम से बुलाते थे"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A name is a word, and no words were written.",
+        "hi": "नाम एक शब्द है, और कोई शब्द लिखा नहीं गया।"
+       },
+       "wrong": [
+        {
+         "en": "A shaped tool shows this.",
+         "hi": "गढ़ा औज़ार यह दिखाता है।"
+        },
+        {
+         "en": "The drawing shows this.",
+         "hi": "चित्र यह दिखाता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Uncover everything and test the song claim. Why does it still fail?",
+      "hi": "सब कुछ खोजो और गीत वाला दावा परखो। वह फिर भी क्यों नहीं टिकता?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-finds",
+   "topic": "1.2",
+   "template": "match",
+   "title": {
+    "en": "Who found what, and where",
+    "hi": "किसने क्या और कहाँ खोजा"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "pairs": [
+     {
+      "id": "car",
+      "left": {
+       "en": "Carlleyle",
+       "hi": "कार्लाइल"
+      },
+      "right": {
+       "en": "First find in India, 1867–68",
+       "hi": "भारत में पहली खोज, 1867–68"
+      },
+      "why": {
+       "en": "Twelve years before Altamira.",
+       "hi": "अल्टामीरा से बारह साल पहले।"
+      }
+     },
+     {
+      "id": "wak",
+      "left": {
+       "en": "V.S. Wakankar",
+       "hi": "वी.एस. वाकणकर"
+      },
+      "right": {
+       "en": "Bhimbetka caves, 1957–58",
+       "hi": "भीमबेटका की गुफाएँ, 1957–58"
+      },
+      "why": {
+       "en": "He surveyed the hills and jungles for years.",
+       "hi": "उन्होंने सालों तक पहाड़ियों और जंगलों का सर्वे किया।"
+      }
+     },
+     {
+      "id": "kas",
+      "left": {
+       "en": "Kashmir",
+       "hi": "कश्मीर"
+      },
+      "right": {
+       "en": "Two slabs with engravings",
+       "hi": "उत्कीर्णन वाली दो पटियाँ"
+      },
+      "why": {
+       "en": "These are cut into the stone.",
+       "hi": "ये पत्थर में खुरचे गए हैं।"
+      }
+     },
+     {
+      "id": "kum",
+      "left": {
+       "en": "Kumaon hills",
+       "hi": "कुमाऊँ पहाड़ियाँ"
+      },
+      "right": {
+       "en": "Lakhudiyar rock shelters",
+       "hi": "लखुडियार के शैलाश्रय"
+      },
+      "why": {
+       "en": "On the banks of the River Suyal.",
+       "hi": "सुयाल नदी के किनारे।"
+      }
+     },
+     {
+      "id": "spa",
+      "left": {
+       "en": "Altamira",
+       "hi": "अल्टामीरा"
+      },
+      "right": {
+       "en": "Rock paintings in Spain",
+       "hi": "स्पेन के शैल चित्र"
+      },
+      "why": {
+       "en": "Found after India’s first find.",
+       "hi": "भारत की पहली खोज के बाद मिले।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:car",
+     "expect": "matched:car",
+     "say": {
+      "en": "Tap Carlleyle, then his partner.",
+      "hi": "कार्लाइल को टैप करो, फिर उसका जोड़ीदार।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which came first?",
+      "hi": "पहले क्या हुआ?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "India’s first find",
+       "hi": "भारत की पहली खोज"
+      },
+      {
+       "id": "b",
+       "en": "The Altamira discovery",
+       "hi": "अल्टामीरा की खोज"
+      },
+      {
+       "id": "c",
+       "en": "Both in the same year",
+       "hi": "दोनों एक ही साल"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other four.",
+      "hi": "बाक़ी चार मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The story starts in 1867–68 and continues with new finds, such as Bhimbetka in 1957–58.",
+      "hi": "कहानी 1867–68 से शुरू होती है और नई खोजों के साथ चलती रहती है, जैसे 1957–58 में भीमबेटका।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where are the engraved slabs from?",
+        "hi": "उकेरी पटियाँ कहाँ की हैं?"
+       },
+       "options": [
+        {
+         "en": "Spain",
+         "hi": "स्पेन"
+        },
+        {
+         "en": "Kashmir",
+         "hi": "कश्मीर"
+        },
+        {
+         "en": "Bihar",
+         "hi": "बिहार"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Two slabs are reported from there.",
+        "hi": "वहाँ से दो पटियाँ बताई गई हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Spain has Altamira.",
+         "hi": "स्पेन में अल्टामीरा है।"
+        },
+        "",
+        {
+         "en": "Bihar is listed for painting remains.",
+         "hi": "बिहार चित्रों के निशान वाली लिस्ट में है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say the five pairs aloud without looking.",
+      "hi": "पाँचों जोड़ियाँ बिना देखे बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-two-sites",
+   "topic": "1.3",
+   "template": "sort",
+   "title": {
+    "en": "Which place is it?",
+    "hi": "यह किस जगह की बात है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "lak",
+      "label": {
+       "en": "Lakhudiyar",
+       "hi": "लखुडियार"
+      }
+     },
+     {
+      "id": "sou",
+      "label": {
+       "en": "Karnataka and Andhra",
+       "hi": "कर्नाटक और आंध्र"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "liz",
+      "text": {
+       "en": "A lizard with many legs",
+       "hi": "कई टाँगों वाली छिपकली"
+      },
+      "bin": "lak",
+      "why": {
+       "en": "One of Lakhudiyar’s main animal motifs.",
+       "hi": "लखुडियार के मुख्य जानवर मोटिफ़ में है।"
+      }
+     },
+     {
+      "id": "gran",
+      "text": {
+       "en": "Painted on granite rocks",
+       "hi": "ग्रेनाइट चट्टानों पर चित्र"
+      },
+      "bin": "sou",
+      "why": {
+       "en": "The granite gave Neolithic people their canvas.",
+       "hi": "ग्रेनाइट नवपाषाण लोगों का कैनवस था।"
+      }
+     },
+     {
+      "id": "suyal",
+      "text": {
+       "en": "Shelters beside the River Suyal",
+       "hi": "सुयाल नदी के पास शैलाश्रय"
+      },
+      "bin": "lak",
+      "why": {
+       "en": "Lakhudiyar is on its banks.",
+       "hi": "लखुडियार उसके किनारे है।"
+      }
+     },
+     {
+      "id": "tri",
+      "text": {
+       "en": "Tridents, bulls and horses",
+       "hi": "त्रिशूल, बैल और घोड़े"
+      },
+      "bin": "sou",
+      "why": {
+       "en": "These are reported from the southern sites.",
+       "hi": "ये दक्षिणी जगहों से बताए गए हैं।"
+      }
+     },
+     {
+      "id": "whiteb",
+      "text": {
+       "en": "Red ochre over a white background",
+       "hi": "सफ़ेद पृष्ठभूमि पर लाल गेरू"
+      },
+      "bin": "sou",
+      "why": {
+       "en": "One of the three southern types.",
+       "hi": "तीन दक्षिणी क़िस्मों में से एक।"
+      }
+     },
+     {
+      "id": "order",
+      "text": {
+       "en": "Black, then red, then white",
+       "hi": "काला, फिर लाल, फिर सफ़ेद"
+      },
+      "bin": "lak",
+      "why": {
+       "en": "This is the order of layers at Lakhudiyar.",
+       "hi": "लखुडियार में परतों का यही क्रम है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:suyal",
+     "expect": "placed:suyal",
+     "say": {
+      "en": "Tap the River Suyal card, then its place.",
+      "hi": "सुयाल नदी वाला कार्ड टैप करो, फिर उसकी जगह।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where are tridents reported?",
+      "hi": "त्रिशूल कहाँ बताए गए हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Karnataka and Andhra",
+       "hi": "कर्नाटक और आंध्र"
+      },
+      {
+       "id": "b",
+       "en": "Lakhudiyar",
+       "hi": "लखुडियार"
+      },
+      {
+       "id": "c",
+       "en": "Kashmir",
+       "hi": "कश्मीर"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:tri",
+     "expect": "placed:tri",
+     "say": {
+      "en": "Now place the trident card.",
+      "hi": "अब त्रिशूल वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the other cards.",
+      "hi": "बाक़ी कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each site has its own set of motifs and colours. The southern paintings also run into historical times.",
+      "hi": "हर जगह के अपने मोटिफ़ और रंग हैं। दक्षिण के चित्र ऐतिहासिक काल तक भी जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which colour is painted last at Lakhudiyar?",
+        "hi": "लखुडियार में सबसे आख़िर में कौन-सा रंग लगा?"
+       },
+       "options": [
+        {
+         "en": "Black",
+         "hi": "काला"
+        },
+        {
+         "en": "White",
+         "hi": "सफ़ेद"
+        },
+        {
+         "en": "Red ochre",
+         "hi": "लाल गेरू"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "White is the last group.",
+        "hi": "सफ़ेद आख़िरी समूह है।"
+       },
+       "wrong": [
+        {
+         "en": "Black is the earliest.",
+         "hi": "काला सबसे पुराना है।"
+        },
+        "",
+        {
+         "en": "Red is in the middle.",
+         "hi": "लाल बीच वाला है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say one thing the two places share and one thing that differs.",
+      "hi": "दोनों जगहों की एक मिलती और एक अलग बात बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-panel-one",
+   "topic": "1.4",
+   "template": "rockpanel",
+   "title": {
+    "en": "Paint a Period I panel",
+    "hi": "काल I का पैनल बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "goals": [
+     "p1-hunt",
+     "p1-dance"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "set:size:huge",
+     "expect": "changed",
+     "say": {
+      "en": "Make the animal huge.",
+      "hi": "जानवर को विशाल बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "set:draw:lines",
+     "expect": "changed",
+     "say": {
+      "en": "Draw it in lines and patterns.",
+      "hi": "उसे लाइनों और पैटर्न में बनाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which colour goes with Period I hunters?",
+      "hi": "काल I के शिकारियों का रंग कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Green",
+       "hi": "हरा"
+      },
+      {
+       "id": "b",
+       "en": "White",
+       "hi": "सफ़ेद"
+      },
+      {
+       "id": "c",
+       "en": "Dark red",
+       "hi": "गहरा लाल"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "set:colour:red",
+     "expect": "changed",
+     "say": {
+      "en": "Choose dark red.",
+      "hi": "गहरा लाल चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "set:people:hunt",
+     "expect": "changed",
+     "say": {
+      "en": "Set the people to hunting.",
+      "hi": "लोगों को शिकार पर लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:p1-hunt",
+     "say": {
+      "en": "Check which period it fits.",
+      "hi": "जाँचो यह किस काल से मिलता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Huge linear animal, dark red and hunters match Period I. Green would go with dancers.",
+      "hi": "विशाल रेखीय जानवर, गहरा लाल और शिकारी काल I से मिलते हैं। हरा रंग डांसरों के साथ आता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In Period I, the green paintings show",
+        "hi": "काल I में हरे चित्र किनके हैं?"
+       },
+       "options": [
+        {
+         "en": "dancers",
+         "hi": "डांसर"
+        },
+        {
+         "en": "hunters",
+         "hi": "शिकारी"
+        },
+        {
+         "en": "people grinding grain",
+         "hi": "अनाज पीसते लोग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Green is for dancers.",
+        "hi": "हरा डांसरों का है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Hunters are in red.",
+         "hi": "शिकारी लाल रंग में हैं।"
+        },
+        {
+         "en": "That is a later, Mesolithic theme.",
+         "hi": "वह बाद का, मध्यपाषाण वाला विषय है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now make the Period I dancers. Then change one feature and read why it stops fitting.",
+      "hi": "अब काल I के डांसर बनाओ। फिर एक ख़ासियत बदलो और पढ़ो कि वह क्यों नहीं मिलता।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-periods",
+   "topic": "1.5",
+   "template": "rockpanel",
+   "title": {
+    "en": "Paint a Mesolithic scene",
+    "hi": "मध्यपाषाण का सीन बनाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "goals": [
+     "p2-hunt",
+     "p2-food"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "set:people:hunt",
+     "expect": "changed",
+     "say": {
+      "en": "Set the people to hunting.",
+      "hi": "लोगों को शिकार पर लगाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One small hunter and one small animal. Is that enough for a Mesolithic group hunt?",
+      "hi": "एक छोटा शिकारी और एक छोटा जानवर। क्या यह मध्यपाषाण के टोली-शिकार के लिए काफ़ी है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, small size is enough",
+       "hi": "हाँ, छोटा साइज़ काफ़ी है"
+      },
+      {
+       "id": "b",
+       "en": "No, the animal must be huge",
+       "hi": "नहीं, जानवर विशाल होना चाहिए"
+      },
+      {
+       "id": "c",
+       "en": "No, a group is needed",
+       "hi": "नहीं, टोली चाहिए"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "fits:none",
+     "say": {
+      "en": "Check it first.",
+      "hi": "पहले इसे जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "set:crowd:many",
+     "expect": "changed",
+     "say": {
+      "en": "Make it a group.",
+      "hi": "उसे टोली बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:p2-hunt",
+     "say": {
+      "en": "Check again.",
+      "hi": "फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Period II scenes are smaller and crowded, and group hunting leads them.",
+      "hi": "काल II के सीन छोटे और भीड़-भरे हैं, और टोली का शिकार सबसे आगे है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which change turns this hunt towards Period I?",
+        "hi": "कौन-सा बदलाव इस शिकार को काल I की तरफ़ ले जाता है?"
+       },
+       "options": [
+        {
+         "en": "A huge animal drawn in lines",
+         "hi": "लाइनों में बना विशाल जानवर"
+        },
+        {
+         "en": "More people in the group",
+         "hi": "टोली में और लोग"
+        },
+        {
+         "en": "Smaller bows and spears",
+         "hi": "छोटे धनुष और भाले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Period I is known for huge linear animals.",
+        "hi": "काल I विशाल रेखीय जानवरों से पहचाना जाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Crowded scenes belong to Period II.",
+         "hi": "भीड़ वाले सीन काल II के हैं।"
+        },
+        {
+         "en": "Small figures point to Period II.",
+         "hi": "छोटी आकृतियाँ काल II की तरफ़ इशारा करती हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now paint the food scene, then try the Period I colours on it. What does the bench say?",
+      "hi": "अब खाना बनाने वाला सीन बनाओ, फिर उस पर काल I के रंग आज़माओ। बेंच क्या कहती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-size-parts",
+   "topic": "1.6",
+   "template": "proportion",
+   "title": {
+    "en": "Get the proportion right",
+    "hi": "अनुपात सही करो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "start": {
+     "body": 100,
+     "head": 150,
+     "legs": 75
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "down:head",
+     "expect": "changed",
+     "say": {
+      "en": "Make the head smaller.",
+      "hi": "सिर छोटा करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "down:head",
+     "expect": "changed",
+     "say": {
+      "en": "Once more, so head ÷ body is 1.00.",
+      "hi": "एक बार और, ताकि सिर ÷ शरीर 1.00 हो जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "up:legs",
+     "expect": "in-proportion",
+     "say": {
+      "en": "Lengthen the legs.",
+      "hi": "टाँगें लंबी करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If only the body now grows, what happens?",
+      "hi": "अब सिर्फ़ शरीर बड़ा हो, तो क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It stays in proportion",
+       "hi": "अनुपात बना रहेगा"
+      },
+      {
+       "id": "b",
+       "en": "The proportion breaks",
+       "hi": "अनुपात बिगड़ जाएगा"
+      },
+      {
+       "id": "c",
+       "en": "Only the legs ratio changes",
+       "hi": "सिर्फ़ टाँगों का अनुपात बदलेगा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "up:body",
+     "expect": "changed",
+     "say": {
+      "en": "Make only the body bigger.",
+      "hi": "सिर्फ़ शरीर बड़ा करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Head ÷ body and legs ÷ body both fell, so the head and legs now look too small.",
+      "hi": "सिर ÷ शरीर और टाँगें ÷ शरीर दोनों घट गए, इसलिए अब सिर और टाँगें छोटी लगती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A large and a small drawing of one animal can both be in proportion when",
+        "hi": "एक जानवर का बड़ा और छोटा चित्र दोनों कब अनुपात में हो सकते हैं?"
+       },
+       "options": [
+        {
+         "en": "their heads are the same length",
+         "hi": "जब उनके सिर बराबर लंबे हों"
+        },
+        {
+         "en": "they use the same colour",
+         "hi": "जब उनका रंग एक हो"
+        },
+        {
+         "en": "their parts compare in the same way",
+         "hi": "जब उनके हिस्सों की आपसी तुलना एक जैसी हो"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Proportion is a comparison, not a size.",
+        "hi": "अनुपात तुलना है, साइज़ नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Equal heads on unequal bodies give different ratios.",
+         "hi": "अलग शरीरों पर बराबर सिर से अनुपात अलग होता है।"
+        },
+        {
+         "en": "Colour concerns tone, not proportion.",
+         "hi": "रंग टोन की बात है, अनुपात की नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make the whole animal 200% and keep both ratios at 1.00.",
+      "hi": "पूरा जानवर 200% करो और दोनों अनुपात 1.00 रखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-make-paint",
+   "topic": "1.7",
+   "template": "pigment",
+   "title": {
+    "en": "Make rock paint",
+    "hi": "चट्टानी पेंट बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "rocks": [
+     "haematite",
+     "chalcedony",
+     "limestone"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "rock:haematite",
+     "expect": "picked:haematite",
+     "say": {
+      "en": "Tap the haematite rock.",
+      "hi": "हेमेटाइट पत्थर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "grind",
+     "expect": "powder",
+     "say": {
+      "en": "Tap Grind until it is a powder.",
+      "hi": "\"पीसो\" तब तक टैप करो जब तक पाउडर न बने।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What colour will this paint be?",
+      "hi": "इस पेंट का रंग क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Green",
+       "hi": "हरा"
+      },
+      {
+       "id": "b",
+       "en": "Red",
+       "hi": "लाल"
+      },
+      {
+       "id": "c",
+       "en": "Blue",
+       "hi": "नीला"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "water",
+     "expect": "watered",
+     "say": {
+      "en": "Add water.",
+      "hi": "पानी डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "binder:*",
+     "expect": "bound",
+     "say": {
+      "en": "Choose a sticky binder.",
+      "hi": "एक चिपचिपा बाइंडर चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "paint",
+     "expect": "painted:red",
+     "say": {
+      "en": "Brush it on the rock.",
+      "hi": "चट्टान पर ब्रश से लगाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The colour is the mineral’s own colour. Water and binder turn the powder into paint; the sticky binder may have been fat, gum or resin.",
+      "hi": "रंग खनिज का अपना रंग है। पानी और बाइंडर पाउडर को पेंट बनाते हैं; चिपचिपा बाइंडर शायद चर्बी, गोंद या राल था।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which rock gives green?",
+        "hi": "हरा रंग किस पत्थर से मिलता है?"
+       },
+       "options": [
+        {
+         "en": "Haematite",
+         "hi": "हेमेटाइट"
+        },
+        {
+         "en": "Limestone",
+         "hi": "चूना पत्थर"
+        },
+        {
+         "en": "Green chalcedony",
+         "hi": "हरा कैल्सेडनी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Its green kind gave green.",
+        "hi": "उसकी हरी क़िस्म से हरा।"
+       },
+       "wrong": [
+        {
+         "en": "It gives red.",
+         "hi": "इससे लाल।"
+        },
+        {
+         "en": "It may give white.",
+         "hi": "इससे शायद सफ़ेद।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make green and white too. Which one is only a \"might have been\"?",
+      "hi": "हरा और सफ़ेद भी बनाओ। कौन-सा वाला सिर्फ़ \"शायद\" है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch01-layers",
+   "topic": "1.8",
+   "template": "overpaint",
+   "title": {
+    "en": "Which paint came first?",
+    "hi": "पहले कौन-सा पेंट?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "layers": [
+     {
+      "id": "black",
+      "paint": "black",
+      "motif": "wavy",
+      "name": {
+       "en": "Black wavy lines",
+       "hi": "काली लहरें"
+      }
+     },
+     {
+      "id": "red",
+      "paint": "red",
+      "motif": "animal",
+      "name": {
+       "en": "Red animal",
+       "hi": "लाल जानवर"
+      }
+     },
+     {
+      "id": "white",
+      "paint": "white",
+      "motif": "dancers",
+      "name": {
+       "en": "White dancers",
+       "hi": "सफ़ेद डांसर"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "On the found rock white covers red, and red covers black. What must you paint first?",
+      "hi": "मिली चट्टान पर सफ़ेद लाल को ढकता है और लाल काले को। सबसे पहले क्या लगाना होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Black",
+       "hi": "काला"
+      },
+      {
+       "id": "b",
+       "en": "White",
+       "hi": "सफ़ेद"
+      },
+      {
+       "id": "c",
+       "en": "Red",
+       "hi": "लाल"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "paint:white",
+     "expect": "painted:white",
+     "say": {
+      "en": "First test an idea: paint white first.",
+      "hi": "पहले एक अंदाज़ा परखो: सफ़ेद सबसे पहले लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "paint:*",
+     "expect": "differs",
+     "say": {
+      "en": "Add the other two and compare.",
+      "hi": "बाक़ी दोनों लगाओ और मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wipe",
+     "expect": "wiped",
+     "say": {
+      "en": "Wipe the test rock.",
+      "hi": "टेस्ट चट्टान साफ़ करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "paint:*",
+     "expect": "matched",
+     "say": {
+      "en": "Now paint in the order you think is right.",
+      "hi": "अब उस क्रम में पेंट करो जो तुम्हें सही लगता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The lowest paint was there first. This mirrors the Lakhudiyar order of black, red, then white.",
+      "hi": "सबसे नीचे वाला पेंट पहले लगा था। यही लखुडियार का क्रम है: काला, लाल, फिर सफ़ेद।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What can layers not tell you by themselves?",
+        "hi": "परतें अकेले क्या नहीं बता सकतीं?"
+       },
+       "options": [
+        {
+         "en": "Which is on top",
+         "hi": "कौन ऊपर है"
+        },
+        {
+         "en": "The number of years between them",
+         "hi": "उनके बीच कितने साल गुज़रे"
+        },
+        {
+         "en": "Which came first",
+         "hi": "पहले कौन आया"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Order is not a measure of time.",
+        "hi": "क्रम समय का नाप नहीं है।"
+       },
+       "wrong": [
+        {
+         "en": "That is exactly what they show.",
+         "hi": "यही तो वे दिखाती हैं।"
+        },
+        "",
+        {
+         "en": "The lowest came first.",
+         "hi": "सबसे नीचे वाला पहले आया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say the three possible reasons for painting again at one spot.",
+      "hi": "एक जगह दोबारा पेंट करने की तीनों संभावित वजहें बोलो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

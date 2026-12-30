@@ -7,43 +7,1561 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "The story in order (कहानी का क्रम)",
+   "title": "Premchand and his way of telling",
    "labs": [
-    "c11-hindi-khar1-ch01-story"
+    "c11-hindi-khar1-ch01-salt-real"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "The three forces: father, wealth, conscience (पात्र)",
+   "title": "The salt office and a father’s advice",
    "labs": [
-    "c11-hindi-khar1-ch01-people"
+    "c11-hindi-khar1-ch01-salt-father"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "Words of the story (शब्द)",
+   "title": "The night on the bridge",
    "labs": [
-    "c11-hindi-khar1-ch01-words"
+    "c11-hindi-khar1-ch01-salt-night"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
-   "title": "Theme: honesty beats money (संदेश)",
-   "labs": [],
-   "why_no_lab": "The theme is best drawn out in a class talk after the story is read."
+   "title": "The offer and the refusal",
+   "labs": [
+    "c11-hindi-khar1-ch01-salt-feeling"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5",
+   "title": "The court and the town",
+   "labs": [
+    "c11-hindi-khar1-ch01-salt-truths"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6",
+   "title": "Home, the visitor and the two sides of Alopideen",
+   "labs": [
+    "c11-hindi-khar1-ch01-salt-choice"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "The language of the story",
+   "labs": [
+    "c11-hindi-khar1-ch01-salt-idioms"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.8",
+   "title": "The whole story: shape, titles and your answer",
+   "labs": [
+    "c11-hindi-khar1-ch01-salt-plot"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-hindi-khar1-ch01-story",
+   "id": "c11-hindi-khar1-ch01-salt-real",
    "topic": "1.1",
+   "template": "textproof",
+   "title": {
+    "en": "Only darkness in this story?",
+    "hi": "क्या कहानी में सिर्फ़ अँधेरा है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "claim": {
+     "en": "This story only shows wrongdoing and leaves no hope.",
+     "hi": "यह कहानी सिर्फ़ बुराई दिखाती है, कोई उम्मीद नहीं छोड़ती।"
+    },
+    "cards": [
+     {
+      "id": "court",
+      "text": {
+       "en": "The court favours the rich man",
+       "hi": "अदालत अमीर आदमी का पक्ष लेती है"
+      },
+      "side": "for",
+      "weight": 2,
+      "why": {
+       "en": "A harsh truth, shown openly.",
+       "hi": "कड़वा सच, खुलकर दिखाया गया।"
+      }
+     },
+     {
+      "id": "refuse",
+      "text": {
+       "en": "The daroga refuses forty thousand rupees",
+       "hi": "दारोगा चालीस हज़ार रुपये ठुकराता है"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "One person stands firm: that is hope.",
+       "hi": "एक आदमी अडिग रहता है: यही उम्मीद है।"
+      }
+     },
+     {
+      "id": "diary",
+      "text": {
+       "en": "Officials write false diaries",
+       "hi": "अफ़सर झूठी डायरी भरते हैं"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "Everyday dishonesty.",
+       "hi": "रोज़ की बेईमानी।"
+      }
+     },
+     {
+      "id": "born",
+      "text": {
+       "en": "Premchand was born in Lamhi",
+       "hi": "प्रेमचंद का जन्म लमही में हुआ"
+      },
+      "side": "none",
+      "why": {
+       "en": "A fact about the writer, not about what the story shows.",
+       "hi": "यह लेखक के बारे में बात है, कहानी क्या दिखाती है इस पर नहीं।"
+      }
+     },
+     {
+      "id": "offer",
+      "text": {
+       "en": "Alopideen offers the honest daroga a high post",
+       "hi": "अलोपीदीन ईमानदार दारोगा को ऊँचा पद देते हैं"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "Honesty is honoured at the end.",
+       "hi": "अंत में ईमान को सम्मान मिलता है।"
+      }
+     },
+     {
+      "id": "praise",
+      "text": {
+       "en": "Alopideen says only the daroga ever defeated him",
+       "hi": "अलोपीदीन मानते हैं कि उन्हें हराने वाला बस दारोगा निकला"
+      },
+      "side": "against",
+      "weight": 1,
+      "why": {
+       "en": "Even the other side admits the strength of honesty.",
+       "hi": "दूसरा पक्ष भी ईमान की ताक़त मानता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:court",
+     "expect": "added:court",
+     "say": {
+      "en": "Put the court fact on the scale.",
+      "hi": "अदालत वाला तथ्य तराज़ू पर रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With only the court fact and the diary fact, what will the verdict be?",
+      "hi": "सिर्फ़ अदालत और डायरी वाले तथ्य हों तो फ़ैसला क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The claim falls",
+       "hi": "दावा गिरेगा"
+      },
+      {
+       "id": "b",
+       "en": "The claim stands",
+       "hi": "दावा टिकेगा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:diary",
+     "expect": "verdict:stands",
+     "say": {
+      "en": "Add the false diaries and watch the beam.",
+      "hi": "झूठी डायरी वाला तथ्य जोड़ो और तराज़ू देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "verdict:falls",
+     "say": {
+      "en": "Now add facts until the claim falls.",
+      "hi": "अब ऐसे तथ्य जोड़ो कि दावा गिर जाए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Picking only the dark facts makes the claim look true. Once the refusal and the ending are weighed, it falls. A reading of a story has to face the facts on both sides.",
+      "hi": "सिर्फ़ अँधेरे वाले तथ्य चुनो तो दावा सच लगता है। इनकार और अंत को तौलते ही वह गिर जाता है। कहानी की व्याख्या को दोनों तरफ़ के तथ्य देखने होते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why did the claim seem true at first?",
+        "hi": "पहले दावा सच क्यों लगा?"
+       },
+       "options": [
+        {
+         "en": "The facts on the scale were false",
+         "hi": "तराज़ू के तथ्य झूठे थे"
+        },
+        {
+         "en": "The ending had been weighed first",
+         "hi": "अंत पहले तौला गया था"
+        },
+        {
+         "en": "Only facts on one side had been weighed",
+         "hi": "सिर्फ़ एक तरफ़ के तथ्य तौले गए थे"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The other side was still off the scale.",
+        "hi": "दूसरी तरफ़ के तथ्य तराज़ू से बाहर थे।"
+       },
+       "wrong": [
+        {
+         "en": "They were true, just one-sided.",
+         "hi": "वे सच्चे थे, बस एकतरफ़ा।"
+        },
+        {
+         "en": "It had not been weighed yet.",
+         "hi": "वह अभी तौला ही नहीं गया था।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap a card again to take it off. Which single fact changes the verdict most?",
+      "hi": "कार्ड दोबारा दबाकर हटाओ। कौन-सा एक तथ्य फ़ैसला सबसे ज़्यादा बदलता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-father",
+   "topic": "1.2",
+   "template": "match",
+   "title": {
+    "en": "The father’s pictures",
+    "hi": "पिता की उपमाएँ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "moon",
+      "left": {
+       "en": "Salary as the full moon",
+       "hi": "तनख़्वाह: पूरा चाँद"
+      },
+      "right": {
+       "en": "Big once, then shrinks",
+       "hi": "एक दिन पूरा, फिर घटता है"
+      }
+     },
+     {
+      "id": "spring",
+      "left": {
+       "en": "Extra income as a spring",
+       "hi": "ऊपरी आय: बहता स्रोत"
+      },
+      "right": {
+       "en": "It keeps coming",
+       "hi": "आती रहती है"
+      }
+     },
+     {
+      "id": "tree",
+      "left": {
+       "en": "Father as a tree on a riverbank",
+       "hi": "पिता: कगार का पेड़"
+      },
+      "right": {
+       "en": "Old, may fall any day",
+       "hi": "बूढ़े, कभी भी गिर सकते हैं"
+      }
+     },
+     {
+      "id": "grass",
+      "left": {
+       "en": "Daughters growing like grass",
+       "hi": "बेटियाँ: घास जैसी बढ़ती"
+      },
+      "right": {
+       "en": "A worry about their marriage",
+       "hi": "शादी की चिंता"
+      }
+     },
+     {
+      "id": "mazar",
+      "left": {
+       "en": "Rank as a pir’s tomb",
+       "hi": "ओहदा: पीर का मज़ार"
+      },
+      "right": {
+       "en": "Watch the offerings on it",
+       "hi": "उस पर चढ़ावा देखो"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:moon",
+     "expect": "tapped:left:moon",
+     "say": {
+      "en": "Tap the full moon card.",
+      "hi": "पूरे चाँद वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:moon",
+     "expect": "matched:moon",
+     "say": {
+      "en": "Now tap its meaning.",
+      "hi": "अब उसका मतलब छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does the riverbank tree stand for?",
+      "hi": "कगार का पेड़ किसके लिए है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The new daroga",
+       "hi": "नया दारोगा"
+      },
+      {
+       "id": "b",
+       "en": "The ageing father",
+       "hi": "बूढ़े पिता"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match all the other pairs.",
+      "hi": "बाक़ी सारी जोड़ियाँ मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each picture makes money or age easy to see. The father wants his son to think about the family’s need first.",
+      "hi": "हर उपमा पैसे या उम्र को आँखों के सामने रख देती है। पिता चाहते हैं कि बेटा पहले घर की ज़रूरत सोचे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does the father praise extra income?",
+        "hi": "पिता ऊपरी आय की तारीफ़ क्यों करते हैं?"
+       },
+       "options": [
+        {
+         "en": "The family’s money troubles",
+         "hi": "घर की पैसों की तंगी"
+        },
+        {
+         "en": "He wants to be a daroga too",
+         "hi": "वे भी दारोगा बनना चाहते हैं"
+        },
+        {
+         "en": "He hates his son",
+         "hi": "वे बेटे से नफ़रत करते हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Debt and daughters weigh on him.",
+        "hi": "क़र्ज़ और बेटियों की चिंता उन पर भारी है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "He is old and not seeking the post.",
+         "hi": "वे बूढ़े हैं, पद नहीं चाहते।"
+        },
+        {
+         "en": "He advises out of worry, not hate.",
+         "hi": "वे चिंता से सलाह देते हैं, नफ़रत से नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say in two lines what you would reply to this father.",
+      "hi": "दो वाक्यों में बताओ कि तुम इन पिता से क्या कहोगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-night",
+   "topic": "1.3",
+   "template": "scenario",
+   "title": {
+    "en": "Your night on the bridge",
+    "hi": "पुल पर तुम्हारी रात"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "road",
+    "role": {
+     "en": "The salt daroga on night duty",
+     "hi": "रात में नमक का दारोगा"
+    },
+    "scenes": [
+     {
+      "id": "wake",
+      "text": {
+       "en": "Past midnight you hear carts and boatmen near the bridge.",
+       "hi": "आधी रात के बाद पुल के पास गाड़ियों और मल्लाहों का शोर सुनाई देता है।"
+      },
+      "choices": [
+       {
+        "id": "go",
+        "text": {
+         "en": "Take your pistol and ride to the bridge",
+         "hi": "पिस्तौल लेकर पुल पर जाओ"
+        },
+        "next": "ask",
+        "feedback": {
+         "en": "As Vanshidhar does: he reasons that carts crossing so late need a look.",
+         "hi": "वंशीधर यही करते हैं: इतनी रात गाड़ियाँ पार होना जाँच माँगता है।"
+        },
+        "good": true
+       },
+       {
+        "id": "sleep",
+        "text": {
+         "en": "Think it is only trade and sleep on",
+         "hi": "मामूली व्यापार समझकर सो जाओ"
+        },
+        "next": "missed",
+        "feedback": {
+         "en": "Nothing is checked.",
+         "hi": "कुछ भी जाँचा नहीं जाता।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "missed",
+      "text": {
+       "en": "By morning the carts are gone. A clerk asks what passed in the night.",
+       "hi": "सुबह तक गाड़ियाँ निकल चुकी हैं। मुंशी पूछता है कि रात में क्या गुज़रा।"
+      },
+      "choices": [
+       {
+        "id": "own",
+        "text": {
+         "en": "Admit you did not check",
+         "hi": "मान लो कि जाँच नहीं की"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Honest, but the salt is gone and there is no case at all.",
+         "hi": "सच्ची बात, पर माल जा चुका है और कोई मामला बनता ही नहीं।"
+        }
+       },
+       {
+        "id": "fake",
+        "text": {
+         "en": "Write that all was quiet",
+         "hi": "लिख दो कि सब शांत था"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "That is the kind of false diary the story mocks.",
+         "hi": "यही झूठी डायरी है जिस पर कहानी व्यंग्य करती है।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "ask",
+      "text": {
+       "en": "A drover says the carts belong to Pandit Alopideen, the richest man of the area.",
+       "hi": "एक गाड़ीवान कहता है कि गाड़ियाँ पंडित अलोपीदीन की हैं, इलाक़े के सबसे धनी आदमी।"
+      },
+      "choices": [
+       {
+        "id": "open",
+        "text": {
+         "en": "Check a sack anyway",
+         "hi": "फिर भी बोरी जाँचो"
+        },
+        "next": "salt",
+        "feedback": {
+         "en": "A name is not proof. Vanshidhar checks the goods.",
+         "hi": "नाम सबूत नहीं। वंशीधर माल जाँचते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "trust",
+        "text": {
+         "en": "Trust the big name and let them pass",
+         "hi": "बड़े नाम पर भरोसा करके जाने दो"
+        },
+        "next": "passed",
+        "feedback": {
+         "en": "The law now bends for a name.",
+         "hi": "अब क़ानून एक नाम के आगे झुक गया।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "passed",
+      "text": {
+       "en": "The last cart is about to leave the bridge.",
+       "hi": "आख़िरी गाड़ी पुल छोड़ने वाली है।"
+      },
+      "choices": [
+       {
+        "id": "halt",
+        "text": {
+         "en": "Stop it and check after all",
+         "hi": "रोककर आख़िर जाँच करो"
+        },
+        "next": "salt",
+        "feedback": {
+         "en": "A late check is still a check.",
+         "hi": "देर से हुई जाँच भी जाँच है।"
+        },
+        "good": true
+       },
+       {
+        "id": "letgo",
+        "text": {
+         "en": "Let it go",
+         "hi": "जाने दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "No salt is found, so nobody is ever asked anything.",
+         "hi": "नमक मिलता ही नहीं, इसलिए किसी से कुछ पूछा नहीं जाता।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "salt",
+      "text": {
+       "en": "The sack holds salt, which may not be moved like this. Alopideen is being woken.",
+       "hi": "बोरी में नमक है, जिसे ऐसे ले जाने पर रोक है। अलोपीदीन को जगाया जा रहा है।"
+      },
+      "choices": [
+       {
+        "id": "hold",
+        "text": {
+         "en": "Keep the carts and wait for him",
+         "hi": "गाड़ियाँ रोके रखो और उनका इंतज़ार करो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Proof is in hand. Now the harder test begins: his money.",
+         "hi": "सबूत हाथ में है। अब असली परीक्षा शुरू होती है: उनका पैसा।"
+        },
+        "good": true
+       },
+       {
+        "id": "note",
+        "text": {
+         "en": "Note it down and let the carts move",
+         "hi": "लिख लो और गाड़ियाँ जाने दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "A note without the goods is weak against a powerful man.",
+         "hi": "माल के बिना सिर्फ़ लिखा हुआ, ताक़तवर आदमी के आगे कमज़ोर है।"
+        },
+        "good": false
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:wake:go",
+     "expect": "chose:go",
+     "say": {
+      "en": "Choose to go to the bridge.",
+      "hi": "पुल पर जाने वाला विकल्प चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will turn your doubt into proof?",
+      "hi": "तुम्हारा शक सबूत कैसे बनेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Knowing the owner’s name",
+       "hi": "मालिक का नाम जानने से"
+      },
+      {
+       "id": "b",
+       "en": "Checking the sacks",
+       "hi": "बोरियाँ जाँचने से"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Press \"Next\" after each decision. A sound raises doubt, a name adds pressure, and only the salt in the sack is proof.",
+      "hi": "हर फ़ैसले के बाद \"आगे\" दबाओ। आवाज़ से शक होता है, नाम से दबाव बढ़ता है, और सबूत सिर्फ़ बोरी का नमक है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which step turns doubt into proof?",
+        "hi": "किस कदम से शक सबूत बनता है?"
+       },
+       "options": [
+        {
+         "en": "Hearing the carts",
+         "hi": "गाड़ियों का शोर सुनना"
+        },
+        {
+         "en": "Checking a sack",
+         "hi": "बोरी जाँचना"
+        },
+        {
+         "en": "Learning the owner’s name",
+         "hi": "मालिक का नाम जानना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "He sees the salt himself.",
+        "hi": "वे ख़ुद नमक देखते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A sound only raises doubt.",
+         "hi": "आवाज़ से सिर्फ़ शक होता है।"
+        },
+        "",
+        {
+         "en": "The name says who, not what is inside.",
+         "hi": "नाम बताता है कौन, अंदर क्या है यह नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Play again and take the other road. Where does each path end differently?",
+      "hi": "फिर से खेलो और दूसरा रास्ता लो। हर रास्ता कहाँ अलग ख़त्म होता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-feeling",
+   "topic": "1.4",
+   "template": "reader",
+   "title": {
+    "en": "Alopideen’s feelings that night",
+    "hi": "उस रात अलोपीदीन के भाव"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "emotion-map",
+    "lang": "hi",
+    "passage": {
+     "title": {
+      "en": "As the offer grows",
+      "hi": "पेशकश बढ़ती गई"
+     },
+     "lines": [
+      "रथ में लेटे अलोपीदीन निश्चिंत हैं, उन्हें कोई फ़िक्र नहीं।",
+      "वे गर्व से सोचते हैं कि पैसे से हर काम बन जाता है।",
+      "गिरफ़्तारी का हुक्म सुनकर वे हैरान रह जाते हैं।",
+      "रक़म बढ़ाते हुए उन्हें चिंता होने लगती है।",
+      "हथकड़ी पास आती देखकर वे डर से काँप उठते हैं।"
+     ]
+    },
+    "emotions": [
+     "calm",
+     "pride",
+     "surprise",
+     "worry",
+     "fear"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Line 1: pick how he feels.",
+      "hi": "पंक्ति 1: उनका भाव चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where will the feeling line end?",
+      "hi": "भाव-रेखा कहाँ ख़त्म होगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "On joy",
+       "hi": "ख़ुशी पर"
+      },
+      {
+       "id": "b",
+       "en": "On a hard feeling",
+       "hi": "मुश्किल भाव पर"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Pick the feeling for every remaining line.",
+      "hi": "बाक़ी हर पंक्ति का भाव चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "He begins calm and proud because money has always worked. Surprise, worry and fear follow as it fails.",
+      "hi": "पैसा हमेशा चला था, इसलिए शुरू में वे निश्चिंत और गर्वीले हैं। पैसा बेअसर होते ही हैरानी, चिंता और डर आते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word in line 3 tells the feeling?",
+        "hi": "पंक्ति 3 में भाव किस शब्द से पता चलता है?"
+       },
+       "options": [
+        "रथ",
+        "हुक्म",
+        "हैरान"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "It names surprise.",
+        "hi": "यह अचरज बताता है।"
+       },
+       "wrong": [
+        {
+         "en": "A chariot is a vehicle, not a feeling.",
+         "hi": "रथ सवारी है, भाव नहीं।"
+        },
+        {
+         "en": "The order causes the feeling but is not it.",
+         "hi": "हुक्म से भाव पैदा हुआ, वह ख़ुद भाव नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now draw Vanshidhar’s feelings in your mind. Does his line fall too?",
+      "hi": "अब मन में वंशीधर की भाव-रेखा सोचो। क्या वह भी गिरती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-truths",
+   "topic": "1.5",
+   "template": "textproof",
+   "title": {
+    "en": "Was the verdict built on evidence?",
+    "hi": "क्या फ़ैसला सबूत पर टिका था?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "claim": {
+     "en": "The court’s verdict rested on the evidence.",
+     "hi": "अदालत का फ़ैसला सबूत पर टिका था।"
+    },
+    "cards": [
+     {
+      "id": "said",
+      "text": {
+       "en": "The magistrate calls the evidence against Alopideen baseless",
+       "hi": "मजिस्ट्रेट अलोपीदीन के ख़िलाफ़ सबूत को बेबुनियाद कहते हैं"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "It is what the court said; saying so is not the same as weighing it.",
+       "hi": "यह अदालत का कहना है; कह देना और तौलना अलग है।"
+      }
+     },
+     {
+      "id": "sack",
+      "text": {
+       "en": "Salt was found in the carts that night",
+       "hi": "उस रात गाड़ियों में नमक मिला था"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "Direct evidence that the verdict sets aside.",
+       "hi": "सीधा सबूत, जिसे फ़ैसला किनारे कर देता है।"
+      }
+     },
+     {
+      "id": "big",
+      "text": {
+       "en": "The verdict says a man of his standing would not do this",
+       "hi": "फ़ैसले में कहा गया कि इतने बड़े आदमी ऐसा काम नहीं करेंगे"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "Standing is not evidence.",
+       "hi": "रुतबा सबूत नहीं होता।"
+      }
+     },
+     {
+      "id": "milk",
+      "text": {
+       "en": "A milk seller in the town adds water to milk",
+       "hi": "शहर का एक ग्वाला दूध में पानी मिलाता है"
+      },
+      "side": "none",
+      "why": {
+       "en": "It shows the town, not how the court judged.",
+       "hi": "इससे शहर का पता चलता है, अदालत के फ़ैसले का नहीं।"
+      }
+     },
+     {
+      "id": "army",
+      "text": {
+       "en": "Alopideen’s money brings a whole army of lawyers",
+       "hi": "अलोपीदीन का पैसा वकीलों की पूरी फ़ौज ले आता है"
+      },
+      "side": "against",
+      "weight": 1,
+      "why": {
+       "en": "The weight came from money.",
+       "hi": "वज़न पैसे से आया।"
+      }
+     },
+     {
+      "id": "rash",
+      "text": {
+       "en": "The magistrate says the daroga acted rashly",
+       "hi": "मजिस्ट्रेट कहते हैं कि दारोगा ने जल्दबाज़ी की"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "The court’s own reason, but it is about the daroga, not the salt.",
+       "hi": "अदालत की अपनी दलील, पर यह दारोगा के बारे में है, नमक के बारे में नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:said",
+     "expect": "added:said",
+     "say": {
+      "en": "Put the magistrate’s statement on the scale.",
+      "hi": "मजिस्ट्रेट का कथन तराज़ू पर रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With the magistrate’s two statements only, will the claim stand?",
+      "hi": "सिर्फ़ मजिस्ट्रेट की दो बातों से क्या दावा टिकेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, it falls",
+       "hi": "नहीं, गिरेगा"
+      },
+      {
+       "id": "b",
+       "en": "Yes, it stands",
+       "hi": "हाँ, टिकेगा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:rash",
+     "expect": "verdict:stands",
+     "say": {
+      "en": "Add the second statement of the magistrate.",
+      "hi": "मजिस्ट्रेट की दूसरी बात जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "verdict:falls",
+     "say": {
+      "en": "Now weigh what happened on the bridge and in court, until the claim falls.",
+      "hi": "अब पुल और अदालत में जो हुआ उसे तौलो, जब तक दावा गिर न जाए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Listen only to the court and it sounds fair. Put the salt and the power of money on the scale and the claim falls: the verdict leaned towards wealth.",
+      "hi": "सिर्फ़ अदालत को सुनो तो फ़ैसला ठीक लगता है। नमक और पैसे की ताक़त तराज़ू पर रखो तो दावा गिर जाता है: फ़ैसला धन की ओर झुका था।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is direct evidence in this case?",
+        "hi": "इस मामले में सीधा सबूत कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "The salt found in the carts",
+         "hi": "गाड़ियों में मिला नमक"
+        },
+        {
+         "en": "The high standing of Alopideen",
+         "hi": "अलोपीदीन का ऊँचा रुतबा"
+        },
+        {
+         "en": "The number of his lawyers",
+         "hi": "उनके वकीलों की गिनती"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It was seen and checked.",
+        "hi": "उसे देखा और जाँचा गया।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Standing proves nothing about the salt.",
+         "hi": "रुतबा नमक के बारे में कुछ साबित नहीं करता।"
+        },
+        {
+         "en": "Lawyers argue; they are not evidence.",
+         "hi": "वकील दलील देते हैं, वे सबूत नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take one card off at a time. Which one does the claim depend on most?",
+      "hi": "एक-एक कार्ड हटाओ। दावा किस पर सबसे ज़्यादा टिका है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-choice",
+   "topic": "1.6",
+   "template": "scenario",
+   "title": {
+    "en": "The paper on the table",
+    "hi": "मेज़ पर रखा काग़ज़"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "home",
+    "role": {
+     "en": "Vanshidhar, after losing the job",
+     "hi": "वंशीधर, नौकरी जाने के बाद"
+    },
+    "scenes": [
+     {
+      "id": "door",
+      "text": {
+       "en": "A week has passed. Alopideen is at your door. What do you do first?",
+       "hi": "एक हफ़्ता बीत गया। अलोपीदीन दरवाज़े पर हैं। पहले क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "listen",
+        "text": {
+         "en": "Hear him out calmly",
+         "hi": "शांति से उनकी बात सुनो"
+        },
+        "next": "paper",
+        "feedback": {
+         "en": "In the story Vanshidhar receives him politely but keeps his self-respect.",
+         "hi": "कहानी में वंशीधर आदर से मिलते हैं, पर स्वाभिमान के साथ।"
+        },
+        "good": true
+       },
+       {
+        "id": "shout",
+        "text": {
+         "en": "Turn him away in anger",
+         "hi": "ग़ुस्से में लौटा दो"
+        },
+        "next": "gone",
+        "feedback": {
+         "en": "Anger is understandable after the court. Now see what you do not learn.",
+         "hi": "अदालत के बाद ग़ुस्सा समझ आता है। अब देखो क्या पता नहीं चलता।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "gone",
+      "text": {
+       "en": "The chariot waits outside. Your father is upset, and you still do not know why he came.",
+       "hi": "रथ बाहर खड़ा है। पिता परेशान हैं, और तुम्हें अब भी नहीं पता कि वे क्यों आए।"
+      },
+      "choices": [
+       {
+        "id": "back",
+        "text": {
+         "en": "Ask him in after all",
+         "hi": "आख़िर उन्हें अंदर बुलाओ"
+        },
+        "next": "paper",
+        "feedback": {
+         "en": "Listening does not mean agreeing.",
+         "hi": "सुनने का मतलब मान लेना नहीं।"
+        },
+        "good": true
+       },
+       {
+        "id": "stay",
+        "text": {
+         "en": "Keep the door shut",
+         "hi": "दरवाज़ा बंद ही रखो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The offer is never heard, and the story’s turn from defeat to respect cannot happen.",
+         "hi": "पेशकश सुनी ही नहीं जाती, और हार से सम्मान वाला मोड़ आ ही नहीं पाता।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "paper",
+      "text": {
+       "en": "He places a stamped paper before you: manager of all his property, six thousand a year, a horse and a bungalow.",
+       "hi": "वे मुहर वाला काग़ज़ रखते हैं: पूरी जायदाद का प्रबंधक, साल में छह हज़ार, घोड़ा और बँगला।"
+      },
+      "choices": [
+       {
+        "id": "say",
+        "text": {
+         "en": "Say honestly that you are not fit for it",
+         "hi": "ईमानदारी से कहो कि मैं इस लायक़ नहीं"
+        },
+        "next": "reply",
+        "feedback": {
+         "en": "This is what Vanshidhar says first.",
+         "hi": "वंशीधर पहले यही कहते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "refuse",
+        "text": {
+         "en": "Refuse: you will not serve a smuggler",
+         "hi": "मना करो: तस्कर की नौकरी नहीं"
+        },
+        "next": "after",
+        "feedback": {
+         "en": "A serious reason a reader may hold. The story goes another way.",
+         "hi": "यह गंभीर तर्क है जो कोई पाठक रख सकता है। कहानी का रास्ता दूसरा है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "reply",
+      "text": {
+       "en": "He answers that he wants exactly such a rough, righteous man, and offers you the pen.",
+       "hi": "वे कहते हैं कि उन्हें ऐसा ही खरा, धर्म पर टिका आदमी चाहिए, और क़लम बढ़ाते हैं।"
+      },
+      "choices": [
+       {
+        "id": "sign",
+        "text": {
+         "en": "Sign",
+         "hi": "दस्तख़त करो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "As in the story: tears come to his eyes and Alopideen embraces him.",
+         "hi": "कहानी की तरह: उनकी आँखें भर आती हैं और अलोपीदीन गले लगा लेते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "time",
+        "text": {
+         "en": "Ask for time to think",
+         "hi": "सोचने का समय माँगो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "A careful choice. The story does not show it, so what follows is open.",
+         "hi": "सोचा-समझा चुनाव। कहानी में ऐसा नहीं होता, तो आगे क्या होगा, खुला है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after",
+      "text": {
+       "en": "He leaves. The debts and your father’s anger are still there.",
+       "hi": "वे चले जाते हैं। क़र्ज़ और पिता का ग़ुस्सा वहीं हैं।"
+      },
+      "choices": [
+       {
+        "id": "work",
+        "text": {
+         "en": "Look for other honest work",
+         "hi": "कोई और ईमानदार काम ढूँढो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Your self-respect stays; the cost is real and falls on the family too.",
+         "hi": "स्वाभिमान बचता है; क़ीमत असली है और घर वाले भी चुकाते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "side",
+        "text": {
+         "en": "Take a post with side income now",
+         "hi": "अब ऊपरी आय वाली नौकरी पकड़ो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "That is the father’s advice, and it gives up what you stood for.",
+         "hi": "यह पिता वाली सीख है, और जिस बात पर टिके थे वही छूट जाती है।"
+        },
+        "good": false
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:door:listen",
+     "expect": "chose:listen",
+     "say": {
+      "en": "Choose to hear him out.",
+      "hi": "उनकी बात सुनने वाला विकल्प चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will Alopideen offer?",
+      "hi": "अलोपीदीन क्या देंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "A sack of salt",
+       "hi": "नमक की बोरी"
+      },
+      {
+       "id": "b",
+       "en": "A post looking after his property",
+       "hi": "अपनी जायदाद सँभालने का पद"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Tap आगे to see the next decision. Alopideen is offering the post because he trusts the honesty he could not buy.",
+      "hi": "अगला निर्णय देखने के लिए आगे दबाओ। अलोपीदीन वही ईमान देखकर पद देते हैं जिसे वे ख़रीद न सके।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What did Vanshidhar do before signing?",
+        "hi": "दस्तख़त से पहले वंशीधर ने क्या किया?"
+       },
+       "options": [
+        {
+         "en": "Asked for double salary",
+         "hi": "दोगुना वेतन माँगा"
+        },
+        {
+         "en": "Said he was not fit for the post",
+         "hi": "कहा कि मैं इस पद के लायक़ नहीं"
+        },
+        {
+         "en": "Sent him away",
+         "hi": "उन्हें भगा दिया"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "He was honest even then.",
+        "hi": "तब भी वे सच बोले।"
+       },
+       "wrong": [
+        {
+         "en": "He asked for nothing.",
+         "hi": "उन्होंने कुछ नहीं माँगा।"
+        },
+        "",
+        {
+         "en": "He accepted.",
+         "hi": "उन्होंने स्वीकार किया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Play again and take the other choices. Which would you really pick, and why?",
+      "hi": "फिर से खेलो और दूसरे विकल्प लो। तुम असल में क्या चुनोगे, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-idioms",
+   "topic": "1.7",
+   "template": "muhavara",
+   "title": {
+    "en": "Idioms from the story",
+    "hi": "कहानी के मुहावरे"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "idioms": [
+     {
+      "id": "pau",
+      "words": "पौ-बारह होना",
+      "literal": {
+       "en": "to throw a winning twelve at dice",
+       "hi": "पासे में बड़ा दाँव पड़ना"
+      },
+      "meaning": {
+       "en": "to have great gain",
+       "hi": "भारी फ़ायदा होना"
+      },
+      "fits": {
+       "en": "Sales doubled and the shopkeeper was in luck.",
+       "hi": "बिक्री दोगुनी हुई, दुकानदार के पौ-बारह हो गए।"
+      },
+      "notFits": [
+       {
+        "en": "I counted twelve stars.",
+        "hi": "मैंने बारह तारे गिने।"
+       },
+       {
+        "en": "My pencil broke.",
+        "hi": "मेरी पेंसिल टूट गई।"
+       }
+      ],
+      "why": {
+       "en": "It is about gain, not counting.",
+       "hi": "बात फ़ायदे की है, गिनती की नहीं।"
+      }
+     },
+     {
+      "id": "phool",
+      "words": "फूले न समाना",
+      "literal": {
+       "en": "to swell until one cannot fit",
+       "hi": "इतना फूलना कि समा न सके"
+      },
+      "meaning": {
+       "en": "to be overjoyed",
+       "hi": "बेहद ख़ुश होना"
+      },
+      "fits": {
+       "en": "Hearing the result, Mother was overjoyed.",
+       "hi": "रिज़ल्ट सुनकर माँ फूली न समाईं।"
+      },
+      "notFits": [
+       {
+        "en": "The balloon burst.",
+        "hi": "गुब्बारा फट गया।"
+       },
+       {
+        "en": "He ate too many laddoos.",
+        "hi": "उसने बहुत लड्डू खा लिए।"
+       }
+      ],
+      "why": {
+       "en": "It is about joy, not size.",
+       "hi": "बात ख़ुशी की है, आकार की नहीं।"
+      }
+     },
+     {
+      "id": "sir",
+      "words": "सिर पीट लेना",
+      "literal": {
+       "en": "to strike one’s own head",
+       "hi": "अपना सिर पीटना"
+      },
+      "meaning": {
+       "en": "to feel deep regret",
+       "hi": "गहरा अफ़सोस करना"
+      },
+      "fits": {
+       "en": "When the savings were lost, he beat his head in regret.",
+       "hi": "बचत डूबने पर उसने सिर पीट लिया।"
+      },
+      "notFits": [
+       {
+        "en": "He scratched his head to think.",
+        "hi": "उसने सोचने के लिए सिर खुजाया।"
+       },
+       {
+        "en": "She washed her hair.",
+        "hi": "उसने बाल धोए।"
+       }
+      ],
+      "why": {
+       "en": "It is grief, not a hit.",
+       "hi": "बात दुख की है, मारने की नहीं।"
+      }
+     },
+     {
+      "id": "mitti",
+      "words": "मिट्टी में मिल जाना",
+      "literal": {
+       "en": "to mix into the soil",
+       "hi": "मिट्टी में घुल जाना"
+      },
+      "meaning": {
+       "en": "hopes to be ruined",
+       "hi": "उम्मीदें ख़त्म हो जाना"
+      },
+      "fits": {
+       "en": "The flood washed away the crop, and our hopes were ruined.",
+       "hi": "बाढ़ में फ़सल बह गई और हमारी उम्मीदें मिट्टी में मिल गईं।"
+      },
+      "notFits": [
+       {
+        "en": "The potter mixed clay.",
+        "hi": "कुम्हार ने मिट्टी सानी।"
+       },
+       {
+        "en": "The seed lay in the field.",
+        "hi": "बीज खेत में पड़ा था।"
+       }
+      ],
+      "why": {
+       "en": "It is about ruin, not soil.",
+       "hi": "बात बर्बादी की है, ज़मीन की नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "reveal",
+     "expect": "revealed",
+     "say": {
+      "en": "Tap \"देखो\" to see the real meaning.",
+      "hi": "असली मतलब देखने के लिए \"देखो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does पौ-बारह होना mean?",
+      "hi": "पौ-बारह होना का क्या मतलब है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Great loss",
+       "hi": "भारी नुक़सान"
+      },
+      {
+       "id": "b",
+       "en": "Great gain",
+       "hi": "भारी फ़ायदा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "pick:fit",
+     "expect": "picked:right",
+     "say": {
+      "en": "Tap the sentence where the idiom fits.",
+      "hi": "वह वाक्य चुनो जिसमें मुहावरा ठीक बैठता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "idiom:phool",
+     "expect": "idiom:phool",
+     "say": {
+      "en": "Now choose फूले न समाना.",
+      "hi": "अब फूले न समाना चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Words alone give a silly picture. The idiom’s real meaning comes from long use.",
+      "hi": "सिर्फ़ शब्द पढ़ो तो अटपटी तस्वीर बनती है। मुहावरे का असली मतलब लंबे इस्तेमाल से आता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is an idiom, not a plain statement?",
+        "hi": "इनमें से मुहावरा कौन-सा है, सीधी बात नहीं?"
+       },
+       "options": [
+        "सिर पीट लेना",
+        "सिर धोना",
+        "सिर झुकाकर पढ़ना"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Its meaning is regret, not a blow.",
+        "hi": "इसका मतलब अफ़सोस है, चोट नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "This says only what is done.",
+         "hi": "यह बस काम बताता है।"
+        },
+        {
+         "en": "This describes a posture.",
+         "hi": "यह बैठने का ढंग बताता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open the other idioms and make your own sentence for each.",
+      "hi": "बाक़ी मुहावरे भी खोलो और हर एक से अपना वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch01-salt-plot",
+   "topic": "1.8",
    "template": "sequence",
    "title": {
-    "en": "The salt inspector's story in order",
-    "hi": "नमक के दारोगा की कहानी का क्रम"
+    "en": "The story in order",
+    "hi": "कहानी का क्रम"
    },
    "minutes": 7,
    "level": "core",
@@ -52,43 +1570,43 @@
      {
       "id": "job",
       "text": {
-       "en": "Vanshidhar, from a poor family, takes the post of salt inspector",
-       "hi": "वंशीधर ग़रीब परिवार से हैं और नमक विभाग में दारोगा की नौकरी पाते हैं"
+       "en": "Vanshidhar becomes salt daroga",
+       "hi": "वंशीधर नमक के दारोगा बनते हैं"
       }
      },
      {
-      "id": "night",
+      "id": "stop",
       "text": {
-       "en": "One night he stops carts of salt crossing the river without a permit",
-       "hi": "एक रात वह बिना अनुमति के नदी पार करती नमक की गाड़ियाँ रोक लेते हैं"
-      }
-     },
-     {
-      "id": "owner",
-      "text": {
-       "en": "The owner turns out to be the powerful Pandit Alopideen",
-       "hi": "पता चलता है कि मालिक प्रभावशाली पंडित अलोपीदीन हैं"
+       "en": "He stops the salt carts at night",
+       "hi": "रात में नमक की गाड़ियाँ रोकते हैं"
       }
      },
      {
       "id": "bribe",
       "text": {
-       "en": "Alopideen offers a huge bribe, but Vanshidhar refuses and arrests him",
-       "hi": "अलोपीदीन भारी रिश्वत देते हैं, पर वंशीधर मना करके उन्हें गिरफ़्तार कर लेते हैं"
+       "en": "He refuses bribes and arrests Alopideen",
+       "hi": "रिश्वत ठुकराकर अलोपीदीन को पकड़ते हैं"
       }
      },
      {
       "id": "court",
       "text": {
-       "en": "In court, wealth and lawyers set Alopideen free and Vanshidhar is dismissed",
-       "hi": "अदालत में धन और वकीलों के बल पर अलोपीदीन छूट जाते हैं और वंशीधर बर्खास्त हो जाते हैं"
+       "en": "The court frees Alopideen",
+       "hi": "अदालत अलोपीदीन को छोड़ देती है"
+      }
+     },
+     {
+      "id": "out",
+      "text": {
+       "en": "Vanshidhar is suspended",
+       "hi": "वंशीधर मुअत्तल होते हैं"
       }
      },
      {
       "id": "offer",
       "text": {
-       "en": "Alopideen comes to his door and makes him manager of all his estate",
-       "hi": "अलोपीदीन उनके घर आकर उन्हें अपनी सारी जायदाद का प्रबंधक बनाते हैं"
+       "en": "Alopideen makes him manager",
+       "hi": "अलोपीदीन उन्हें प्रबंधक बनाते हैं"
       }
      }
     ]
@@ -106,46 +1624,46 @@
     {
      "kind": "predict",
      "say": {
-      "en": "What do you think Alopideen finally does?",
-      "hi": "तुम्हें क्या लगता है अलोपीदीन अंत में क्या करते हैं?"
+      "en": "What comes at the end?",
+      "hi": "सबसे आख़िर में क्या आता है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Punish Vanshidhar again",
-       "hi": "वंशीधर को फिर सज़ा देते हैं"
+       "en": "The manager offer",
+       "hi": "प्रबंधक की पेशकश"
       },
       {
        "id": "b",
-       "en": "Honour his honesty",
-       "hi": "उनकी ईमानदारी का सम्मान करते हैं"
+       "en": "The court case",
+       "hi": "अदालत का मुक़दमा"
       }
      ],
-     "answer": "b"
+     "answer": "a"
     },
     {
      "kind": "do",
      "target": "item:offer",
      "expect": "placed:offer",
      "say": {
-      "en": "Place the last card.",
-      "hi": "अंतिम कार्ड रखो।"
+      "en": "Place the last event.",
+      "hi": "आख़िरी घटना वाला कार्ड रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "item:*",
      "expect": "ordered",
      "say": {
-      "en": "Put all the cards in order and tap Check.",
-      "hi": "सारे कार्ड क्रम में लगाओ और जाँचो पर टैप करो।"
+      "en": "Put all the other cards in order.",
+      "hi": "बाक़ी सारे कार्ड क्रम में लगाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Premchand shows that money can buy courts but not respect. In the end the very man who was caught bows before the honest officer and trusts him with all he owns.",
-      "hi": "प्रेमचंद दिखाते हैं कि धन अदालतें ख़रीद सकता है, सम्मान नहीं। अंत में जिसे पकड़ा गया था वही ईमानदार अफ़सर के आगे झुकता है और उसे अपना सब कुछ सौंप देता है।"
+      "en": "The road goes: job, carts, refusal, court, suspension, offer. Each event is caused by the one before.",
+      "hi": "राह यह है: नौकरी, गाड़ियाँ, इनकार, अदालत, मुअत्तली, पेशकश। हर घटना पहले वाली से निकलती है।"
      }
     },
     {
@@ -153,73 +1671,37 @@
      "items": [
       {
        "q": {
-        "en": "Why does Vanshidhar lose his job after the arrest?",
-        "hi": "गिरफ़्तारी के बाद वंशीधर की नौकरी क्यों जाती है?"
+        "en": "Which event causes the suspension?",
+        "hi": "मुअत्तली किस घटना के बाद होती है?"
        },
        "options": [
         {
-         "en": "The court, swayed by wealth, finds fault with him",
-         "hi": "अदालत ने धन के प्रभाव में उन्हीं में दोष निकाला"
+         "en": "He reads love stories",
+         "hi": "वे प्रेम-कथाएँ पढ़ते हैं"
         },
         {
-         "en": "He resigned himself",
-         "hi": "उन्होंने स्वयं इस्तीफ़ा दे दिया"
+         "en": "The court blames him and sides with Alopideen",
+         "hi": "अदालत उन्हें दोषी ठहराती है और अलोपीदीन का पक्ष लेती है"
         },
         {
-         "en": "He was too lazy",
-         "hi": "वे बहुत आलसी थे"
+         "en": "The offer of a manager’s post",
+         "hi": "प्रबंधक की पेशकश"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Wealth had power over the court, and the honest man was punished.",
-        "hi": "धन का अदालत पर असर था और ईमानदार को दंड मिला।"
+        "en": "The letter comes after the verdict.",
+        "hi": "परवाना फ़ैसले के बाद आता है।"
        },
        "wrong": [
+        {
+         "en": "That is long before.",
+         "hi": "वह बहुत पहले की बात है।"
+        },
         "",
         {
-         "en": "He did not resign; he was dismissed.",
-         "hi": "उन्होंने इस्तीफ़ा नहीं दिया, उन्हें हटाया गया।"
-        },
-        {
-         "en": "The story praises his diligence.",
-         "hi": "कहानी उनकी लगन की प्रशंसा करती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why does Alopideen finally appoint him manager?",
-        "hi": "अलोपीदीन अंत में उन्हें प्रबंधक क्यों बनाते हैं?"
-       },
-       "options": [
-        {
-         "en": "He trusts his honesty most",
-         "hi": "वे उनकी ईमानदारी पर सबसे अधिक भरोसा करते हैं"
-        },
-        {
-         "en": "He fears him",
-         "hi": "वे उनसे डरते हैं"
-        },
-        {
-         "en": "Vanshidhar asked for money",
-         "hi": "वंशीधर ने पैसे माँगे थे"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A man who could not be bought is the best person to guard one's wealth.",
-        "hi": "जो बिक न सका, वही धन की रक्षा के लिए सबसे अच्छा व्यक्ति है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Respect, not fear, moves him.",
-         "hi": "उन्हें डर नहीं, सम्मान प्रेरित करता है।"
-        },
-        {
-         "en": "Vanshidhar never asks for money.",
-         "hi": "वंशीधर कभी पैसा नहीं माँगते।"
+         "en": "The offer comes after.",
+         "hi": "पेशकश बाद में आती है।"
         }
        ]
       }
@@ -228,368 +1710,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Retell the story from Alopideen's side in four sentences.",
-      "hi": "अलोपीदीन की दृष्टि से कहानी चार वाक्यों में सुनाओ।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-hindi-khar1-ch01-people",
-   "topic": "1.2",
-   "template": "reader",
-   "title": {
-    "en": "The people of the story",
-    "hi": "कहानी के पात्र"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "mode": "character",
-    "lang": "hi",
-    "passage": {
-     "title": {
-      "en": "Honesty and wealth",
-      "hi": "ईमानदारी और धन"
-     },
-     "lines": [
-      "वंशीधर के पिता ने समझाया था कि नौकरी में ऊपर की कमाई ही असली है।",
-      "फिर भी नमक के दारोगा बने वंशीधर ने रिश्वत लेने से साफ़ मना कर दिया।",
-      "पंडित अलोपीदीन नगर के सबसे धनी ज़मींदार थे और पैसे से सब कुछ ख़रीदना जानते थे।",
-      "अदालत में वकीलों ने भी अलोपीदीन की ही सहायता की।",
-      "अंत में अलोपीदीन ने वंशीधर की सच्चाई के सामने सिर झुका दिया।"
-     ]
-    },
-    "characters": [
-     {
-      "id": "vanshi",
-      "name": "वंशीधर",
-      "traits": [
-       {
-        "en": "An honest officer who refuses a bribe",
-        "hi": "ईमानदार अफ़सर जो रिश्वत लेने से मना करता है"
-       }
-      ]
-     },
-     {
-      "id": "alopi",
-      "name": "अलोपीदीन",
-      "traits": [
-       {
-        "en": "A rich landlord who thinks money can buy everything",
-        "hi": "धनी ज़मींदार जो मानता है कि पैसे से सब मिलता है"
-       }
-      ]
-     },
-     {
-      "id": "pita",
-      "name": "पिता",
-      "traits": [
-       {
-        "en": "A father who advises taking extra income",
-        "hi": "पिता जो ऊपर की कमाई की सलाह देता है"
-       }
-      ]
-     },
-     {
-      "id": "vakil",
-      "name": "वकीलों",
-      "traits": [
-       {
-        "en": "The lawyers who work for the wealthy",
-        "hi": "धनवानों के लिए काम करने वाले वकील"
-       }
-      ]
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "character:vanshi",
-     "expect": "picked:vanshi",
-     "say": {
-      "en": "Pick the honest officer.",
-      "hi": "ईमानदार अफ़सर को चुनो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Who finally bows before honesty?",
-      "hi": "ईमानदारी के आगे अंत में कौन झुकता है?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "en": "Alopideen",
-       "hi": "अलोपीदीन"
-      },
-      {
-       "id": "b",
-       "en": "Vanshidhar",
-       "hi": "वंशीधर"
-      }
-     ],
-     "answer": "a"
-    },
-    {
-     "kind": "do",
-     "target": "character:alopi",
-     "expect": "picked:alopi",
-     "say": {
-      "en": "Pick the rich landlord.",
-      "hi": "धनी ज़मींदार को चुनो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "character:pita",
-     "expect": "picked:pita",
-     "say": {
-      "en": "Pick the one who advises extra income.",
-      "hi": "ऊपर की कमाई की सलाह देने वाले को चुनो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "character:vakil",
-     "expect": "picked:vakil",
-     "say": {
-      "en": "Pick those who work for the wealthy.",
-      "hi": "जो धनवानों के लिए काम करते हैं, उन्हें चुनो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The father stands for the world's way, Alopideen for the power of money, and Vanshidhar for the power of conscience. Premchand sets them against each other and lets conscience win.",
-      "hi": "पिता दुनिया की रीत हैं, अलोपीदीन धन की शक्ति और वंशीधर अंतरात्मा की शक्ति। प्रेमचंद उन्हें आमने-सामने रखकर अंतरात्मा की जीत दिखाते हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which trait best describes Vanshidhar?",
-        "hi": "वंशीधर के लिए कौन-सा गुण सबसे ठीक है?"
-       },
-       "options": [
-        {
-         "en": "Honesty and courage",
-         "hi": "ईमानदारी और साहस"
-        },
-        {
-         "en": "Greed",
-         "hi": "लालच"
-        },
-        {
-         "en": "Cunning",
-         "hi": "चालाकी"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "He refuses a huge bribe and bears the loss.",
-        "hi": "वह भारी रिश्वत ठुकराता है और नुकसान सहता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A greedy man would have taken the money.",
-         "hi": "लालची आदमी पैसा ले लेता।"
-        },
-        {
-         "en": "He acts openly, not through tricks.",
-         "hi": "वह खुलकर काम करता है, चालाकी से नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Which of the three do you think the author admires most? Say why.",
-      "hi": "तुम्हें क्या लगता है लेखक तीनों में किसे सबसे अधिक सराहता है? कारण बताओ।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-hindi-khar1-ch01-words",
-   "topic": "1.3",
-   "template": "reader",
-   "title": {
-    "en": "Words of the story",
-    "hi": "कहानी के शब्द"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "mode": "vocab",
-    "lang": "hi",
-    "passage": {
-     "title": {
-      "en": "The salt department",
-      "hi": "नमक विभाग"
-     },
-     "lines": [
-      "नमक विभाग के दारोगा का काम था कर चुराने वालों को पकड़ना।",
-      "रात में जब गाड़ियाँ पुल पर आईं तो उसने उन्हें रोक लिया।",
-      "मालिक ने रिश्वत देकर बात दबाने की कोशिश की।",
-      "अदालत में धन के आगे सच्चाई हार गई, पर अंत में विजय ईमान की हुई।"
-     ]
-    },
-    "words": [
-     {
-      "w": "दारोगा",
-      "meaning": {
-       "en": "an inspector, an officer in charge",
-       "hi": "निरीक्षक, किसी विभाग का अधिकारी"
-      }
-     },
-     {
-      "w": "रिश्वत",
-      "meaning": {
-       "en": "illegal money given to get work done",
-       "hi": "काम कराने के लिए दिया गया अवैध धन"
-      }
-     },
-     {
-      "w": "अदालत",
-      "meaning": {
-       "en": "a court of law",
-       "hi": "न्याय करने वाली संस्था"
-      }
-     },
-     {
-      "w": "ईमान",
-      "meaning": {
-       "en": "honesty, integrity",
-       "hi": "सच्चाई और ईमानदारी"
-      }
-     },
-     {
-      "w": "विभाग",
-      "meaning": {
-       "en": "a department of government",
-       "hi": "सरकार का एक अलग विभाजन"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "played",
-     "say": {
-      "en": "Press play and listen.",
-      "hi": "चलाओ दबाकर सुनो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "What is a 'रिश्वत'?",
-      "hi": "'रिश्वत' क्या है?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "en": "Illegal money given for favour",
-       "hi": "काम कराने के लिए दिया गया अवैध धन"
-      },
-      {
-       "id": "b",
-       "en": "A gift on Diwali",
-       "hi": "दिवाली का उपहार"
-      }
-     ],
-     "answer": "a"
-    },
-    {
-     "kind": "do",
-     "target": "word:रिश्वत",
-     "expect": "found:रिश्वत",
-     "say": {
-      "en": "Find the word for a bribe.",
-      "hi": "रिश्वत का शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:ईमान",
-     "expect": "found:ईमान",
-     "say": {
-      "en": "Find the word for honesty.",
-      "hi": "ईमानदारी वाला शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:अदालत",
-     "expect": "found:अदालत",
-     "say": {
-      "en": "Find the word for a court.",
-      "hi": "न्यायालय का शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Four words carry the story: दारोगा, रिश्वत, अदालत and ईमान. ईमान is the one that finally wins.",
-      "hi": "चार शब्द कहानी को थामे हैं: दारोगा, रिश्वत, अदालत और ईमान। अंत में ईमान ही जीतता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "What does ईमान mean?",
-        "hi": "ईमान का क्या अर्थ है?"
-       },
-       "options": [
-        {
-         "en": "Honesty and integrity",
-         "hi": "सच्चाई और ईमानदारी"
-        },
-        {
-         "en": "A kind of salt",
-         "hi": "एक प्रकार का नमक"
-        },
-        {
-         "en": "A job post",
-         "hi": "नौकरी का पद"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "ईमान is the inner truth a person keeps.",
-        "hi": "ईमान वह भीतरी सच्चाई है जो व्यक्ति निभाता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "It is an inner quality, not a substance.",
-         "hi": "यह भीतरी गुण है, कोई पदार्थ नहीं।"
-        },
-        {
-         "en": "A post is something one holds; ईमान is something one is.",
-         "hi": "पद वह है जो मिलता है; ईमान वह है जो हम हैं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Use रिश्वत and ईमान in a sentence of your own.",
-      "hi": "रिश्वत और ईमान को अपने वाक्य में प्रयोग करो।"
+      "en": "Retell the story to a friend in six sentences, one for each card.",
+      "hi": "किसी दोस्त को छह वाक्यों में कहानी सुनाओ, हर कार्ड का एक।"
      }
     }
    ]
@@ -599,7 +1721,7 @@
   {
    "n": 1,
    "kind": "SCN",
-   "topic": "1.1",
+   "topic": "1.3",
    "use": "Hook of the chapter",
    "shows": "A night scene by a river bridge with several bullock carts and a lantern, a figure on a horse at a distance",
    "view": "Wide, moonlit",
@@ -609,7 +1731,7 @@
   {
    "n": 2,
    "kind": "OBJ",
-   "topic": "1.3",
+   "topic": "1.2",
    "use": "Word card: नमक की बोरी",
    "shows": "A hessian sack of coarse salt with a scoop, cut-out",
    "view": "Three-quarter view",
@@ -629,7 +1751,7 @@
   {
    "n": 4,
    "kind": "SCN",
-   "topic": "1.1",
+   "topic": "1.5",
    "use": "The court",
    "shows": "An old court room with wooden benches and a high bench, empty, late afternoon",
    "view": "Wide",
@@ -639,7 +1761,7 @@
   {
    "n": 5,
    "kind": "DIA",
-   "topic": "1.2",
+   "topic": "1.6",
    "use": "Three forces",
    "shows": "A DIA triangle with three blank corners for the app to label",
    "view": "Flat, white",
@@ -649,7 +1771,7 @@
   {
    "n": 6,
    "kind": "SEQ",
-   "topic": "1.1",
+   "topic": "1.4",
    "use": "The bribe in coins",
    "shows": "Four frames of a pile of coins growing, then a hand pushing it away (hands only)",
    "view": "Same camera",

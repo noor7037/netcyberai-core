@@ -7,157 +7,228 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Introduction: why sets are the language of mathematics",
-   "labs": [],
-   "why_no_lab": "A short reading idea; the labs that follow put it to work."
+   "title": "What makes a set",
+   "labs": [
+    "c11-mathematics-kemh1-ch01-well-defined"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "Sets and their representations: roster and set-builder form",
+   "title": "Two ways to write a set",
    "labs": [
-    "c11-mathematics-kemh1-ch01-set-builder"
+    "c11-mathematics-kemh1-ch01-rule-to-list",
+    "c11-mathematics-kemh1-ch01-find-the-rule"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "The empty set",
-   "labs": [],
-   "why_no_lab": "One definition with everyday examples; the subsets lab shows φ as the all-OFF pattern and the finite-sets lab counts its 0 members."
-  },
-  {
-   "n": "1.4",
-   "title": "Finite and infinite sets",
+   "title": "Empty, finite, infinite and equal sets",
    "labs": [
-    "c11-mathematics-kemh1-ch01-finite-infinite"
+    "c11-mathematics-kemh1-ch01-does-it-end",
+    "c11-mathematics-kemh1-ch01-same-or-not"
    ],
    "why_no_lab": null
-  },
-  {
-   "n": "1.5",
-   "title": "Equal sets",
-   "labs": [],
-   "why_no_lab": "Equal sets means the same members in any order; the set-builder lab and the reader cover it."
   },
   {
    "n": "1.6",
-   "title": "Subsets, subsets of R and intervals",
+   "title": "Subsets",
    "labs": [
-    "c11-mathematics-kemh1-ch01-subsets-bits",
-    "c11-mathematics-kemh1-ch01-intervals"
+    "c11-mathematics-kemh1-ch01-all-subsets"
    ],
    "why_no_lab": null
   },
   {
-   "n": "1.7",
-   "title": "Universal set",
-   "labs": [],
-   "why_no_lab": "Explained with the class as U in the complement lab; no separate activity needed."
-  },
-  {
-   "n": "1.8",
-   "title": "Venn diagrams",
-   "labs": [],
-   "why_no_lab": "A Venn diagram is a picture to read; the drawn diagrams in the reader and the gate labs that model its regions teach it."
-  },
-  {
-   "n": "1.9",
-   "title": "Operations on sets: union, intersection, difference",
+   "n": "1.6.2",
+   "title": "Intervals on the number line",
    "labs": [
-    "c11-mathematics-kemh1-ch01-union-intersection"
+    "c11-mathematics-kemh1-ch01-build-interval"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.9.1",
+   "title": "Venn diagrams, union and intersection",
+   "labs": [
+    "c11-mathematics-kemh1-ch01-place-and-read",
+    "c11-mathematics-kemh1-ch01-interval-overlap"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.10",
-   "title": "Complement of a set and De Morgan's laws",
+   "title": "Difference and complement",
    "labs": [
-    "c11-mathematics-kemh1-ch01-complement-de-morgan"
+    "c11-mathematics-kemh1-ch01-shade-difference"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.10b",
+   "title": "Laws of sets and how to prove them",
+   "labs": [
+    "c11-mathematics-kemh1-ch01-test-the-law",
+    "c11-mathematics-kemh1-ch01-three-circles"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.11",
+   "title": "Counting with two sets",
+   "labs": [
+    "c11-mathematics-kemh1-ch01-fill-the-counts"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-mathematics-kemh1-ch01-set-builder",
-   "topic": "1.2",
-   "template": "code",
+   "id": "c11-mathematics-kemh1-ch01-well-defined",
+   "topic": "1.1",
+   "template": "sort",
    "title": {
-    "en": "From a rule to a list: set-builder and roster form",
-    "hi": "नियम से सूची तक: समुच्चय-निर्माण और सारणी रूप"
+    "en": "Set or only an opinion?",
+    "hi": "समुच्चय या सिर्फ़ राय?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "trace",
-    "program": [
-     "A = []",
-     "for x in range(1, 10):",
-     "    if x * x < 30:",
-     "        A.append(x)",
-     "print(A)",
-     "n = len(A)",
-     "print(n)"
+    "bins": [
+     {
+      "id": "set",
+      "label": {
+       "en": "A set",
+       "hi": "समुच्चय है"
+      }
+     },
+     {
+      "id": "not",
+      "label": {
+       "en": "Not a set",
+       "hi": "समुच्चय नहीं है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "primes",
+      "bin": "set",
+      "text": {
+       "en": "Prime numbers below 50",
+       "hi": "50 से छोटी अभाज्य संख्याएँ"
+      },
+      "why": {
+       "en": "Every number can be tested: does it have exactly two divisors, and is it below 50?",
+       "hi": "हर संख्या की जाँच हो सकती है: क्या उसके ठीक दो भाजक हैं और वह 50 से छोटी है?"
+      }
+     },
+     {
+      "id": "songs",
+      "bin": "not",
+      "text": {
+       "en": "The most beautiful songs",
+       "hi": "सबसे सुंदर गाने"
+      },
+      "why": {
+       "en": "Beautiful is an opinion, so two people make two lists.",
+       "hi": "सुंदर होना एक राय है, इसलिए दो लोग दो लिस्ट बनाएँगे।"
+      }
+     },
+     {
+      "id": "pin",
+      "bin": "set",
+      "text": {
+       "en": "Houses in your lane with a blue door",
+       "hi": "तुम्हारी गली के नीले दरवाज़े वाले घर"
+      },
+      "why": {
+       "en": "Look at the door: blue or not blue.",
+       "hi": "दरवाज़ा देखो: नीला है या नहीं।"
+      }
+     },
+     {
+      "id": "near",
+      "bin": "not",
+      "text": {
+       "en": "Numbers close to 100",
+       "hi": "100 के पास की संख्याएँ"
+      },
+      "why": {
+       "en": "Close has no limit here. \"Within 5 of 100\" would be a set.",
+       "hi": "पास की कोई हद नहीं बताई। \"100 से 5 के अंदर\" कहते तो समुच्चय होता।"
+      }
+     },
+     {
+      "id": "even",
+      "bin": "set",
+      "text": {
+       "en": "All even integers",
+       "hi": "सारे सम पूर्णांक"
+      },
+      "why": {
+       "en": "The list never ends, but the test is clear, so it is a set.",
+       "hi": "लिस्ट ख़त्म नहीं होती, पर जाँच साफ़ है, इसलिए यह समुच्चय है।"
+      }
+     },
+     {
+      "id": "writers",
+      "bin": "not",
+      "text": {
+       "en": "Ten most talented writers",
+       "hi": "दस सबसे प्रतिभाशाली लेखक"
+      },
+      "why": {
+       "en": "Ten is fixed, talented is not.",
+       "hi": "दस तय है, प्रतिभाशाली होना तय नहीं है।"
+      }
+     }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "step",
-     "expect": "stepped",
+     "kind": "explain",
      "say": {
-      "en": "Tap Step once. A starts as an empty list: no members yet.",
-      "hi": "एक बार Step दबाओ। A एक ख़ाली सूची से शुरू होता है: अभी कोई सदस्य नहीं।"
+      "en": "Ask one question for every card: would everyone give the same yes or no for every object? If so, the collection is well-defined and is a set.",
+      "hi": "हर कार्ड पर एक सवाल पूछो: क्या हर वस्तु के लिए सबका जवाब एक ही होगा, हाँ या नहीं? अगर हाँ, तो संग्रह सुपरिभाषित है और समुच्चय है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "correct:primes",
+     "say": {
+      "en": "Tap the card \"Prime numbers below 50\", then tap its group.",
+      "hi": "\"50 से छोटी अभाज्य संख्याएँ\" कार्ड पर टैप करो, फिर उसके समूह पर।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The program keeps every x from 1 to 9 with x × x less than 30. Which set will A become?",
-      "hi": "प्रोग्राम 1 से 9 तक हर वह x रखता है जिसका x × x, 30 से कम है। A कौन-सा समुच्चय बनेगा?"
+      "en": "\"All even integers\" never ends. Is it a set?",
+      "hi": "\"सारे सम पूर्णांक\" कभी ख़त्म नहीं होते। क्या यह समुच्चय है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "A = {1, 2, 3, 4, 5}",
-       "hi": "A = {1, 2, 3, 4, 5} बनेगा"
+       "en": "Yes, the test is clear",
+       "hi": "हाँ, जाँच साफ़ है"
       },
       {
        "id": "b",
-       "en": "A = {1, 2, 3, 4, 5, 6}",
-       "hi": "A = {1, 2, 3, 4, 5, 6} बनेगा"
-      },
-      {
-       "id": "c",
-       "en": "A = {1, 4, 9, 16, 25}",
-       "hi": "A = {1, 4, 9, 16, 25} बनेगा"
+       "en": "No, we cannot finish the list",
+       "hi": "नहीं, लिस्ट पूरी नहीं हो सकती"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "run",
-     "expect": "done",
+     "target": "card:*",
+     "expect": "sorted",
      "say": {
-      "en": "Tap Run and watch A collect its members one by one.",
-      "hi": "Run दबाओ और देखो कि A एक-एक करके अपने सदस्य कैसे जोड़ता है।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The rule \"x is a natural number and x² < 30\" is the set-builder form: {x : x ∈ N, x² < 30}. The list the program printed, {1, 2, 3, 4, 5}, is the roster form of the same set. 6 is left out because 6 × 6 = 36 is not less than 30. A rule must be well defined, so for every x we can say yes or no.",
-      "hi": "नियम \"x एक प्राकृत संख्या है और x² < 30\" समुच्चय-निर्माण रूप है: {x : x ∈ N, x² < 30}। प्रोग्राम ने जो सूची छापी, {1, 2, 3, 4, 5}, वही समुच्चय सारणी रूप में है। 6 बाहर रह गया क्योंकि 6 × 6 = 36, 30 से कम नहीं है। नियम सुपरिभाषित होना चाहिए, ताकि हर x के लिए हाँ या ना कह सकें।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Answer the question in the lab.",
-      "hi": "लैब के प्रश्न का उत्तर दो।"
+      "en": "Sort the other cards. Read the reason on each one.",
+      "hi": "बाक़ी कार्ड छाँटो। हर कार्ड का कारण पढ़ो।"
      }
     },
     {
@@ -165,64 +236,37 @@
      "items": [
       {
        "q": {
-        "en": "Which is the set-builder form of {2, 4, 6, 8}?",
-        "hi": "{2, 4, 6, 8} का समुच्चय-निर्माण रूप कौन-सा है?"
+        "en": "Which change makes \"numbers close to 100\" a set?",
+        "hi": "किस बदलाव से \"100 के पास की संख्याएँ\" समुच्चय बन जाएगा?"
        },
        "options": [
         {
-         "en": "{x : x is an even natural number, x < 10}",
-         "hi": "{x : x एक सम प्राकृत संख्या है, x < 10}"
+         "en": "Integers from 95 to 105",
+         "hi": "95 से 105 तक के पूर्णांक"
         },
         {
-         "en": "{x : x is an even natural number, x ≤ 10}",
-         "hi": "{x : x एक सम प्राकृत संख्या है, x ≤ 10}"
+         "en": "Numbers very close to 100",
+         "hi": "100 के बहुत पास की संख्याएँ"
         },
         {
-         "en": "{x : x is a natural number, x < 10}",
-         "hi": "{x : x एक प्राकृत संख्या है, x < 10}"
+         "en": "Five numbers close to 100",
+         "hi": "100 के पास की पाँच संख्याएँ"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Even natural numbers below 10 are exactly 2, 4, 6 and 8.",
-        "hi": "10 से छोटी सम प्राकृत संख्याएँ ठीक 2, 4, 6 और 8 हैं।"
+        "en": "Now every number gets a clear yes or no.",
+        "hi": "अब हर संख्या को साफ़ हाँ या नहीं मिलता है।"
        },
        "wrong": [
         "",
         {
-         "en": "\"≤ 10\" lets 10 in too, so the set would be {2, 4, 6, 8, 10}.",
-         "hi": "\"≤ 10\" से 10 भी आ जाता है, तब समुच्चय {2, 4, 6, 8, 10} होता।"
+         "en": "Very is still an opinion.",
+         "hi": "बहुत भी एक राय है।"
         },
         {
-         "en": "Without \"even\", odd numbers like 1, 3, 5 also get in.",
-         "hi": "\"सम\" के बिना 1, 3, 5 जैसी विषम संख्याएँ भी आ जातीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "In roster form, how is the set of letters of the word \"KANPUR\" written?",
-        "hi": "सारणी रूप में \"KANPUR\" शब्द के अक्षरों का समुच्चय कैसे लिखते हैं?"
-       },
-       "options": [
-        "{K, A, N, P, U, R}",
-        "{K, A, N, P, U, R, K}",
-        "{KANPUR}"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Each different letter is listed once, separated by commas, inside braces.",
-        "hi": "हर अलग अक्षर एक बार, अल्पविराम से अलग करके, कोष्ठक { } के अंदर लिखा जाता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A member is never repeated in a set; K appears in the word only once anyway.",
-         "hi": "समुच्चय में कोई सदस्य दोहराया नहीं जाता; और K शब्द में एक ही बार है।"
-        },
-        {
-         "en": "That is a set with one member, the whole word, not its letters.",
-         "hi": "यह एक ही सदस्य वाला समुच्चय है, पूरा शब्द, अक्षर नहीं।"
+         "en": "The count is fixed, but which five is still open.",
+         "hi": "गिनती तय है, पर कौन सी पाँच, यह तय नहीं।"
         }
        ]
       }
@@ -231,239 +275,116 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Tap Reset and Step slowly. Before each line runs, say whether x will join A. Then think: what would change if the rule were x² < 50?",
-      "hi": "Reset दबाओ और धीरे-धीरे Step करो। हर पंक्ति से पहले बोलो कि x, A में जुड़ेगा या नहीं। फिर सोचो: नियम x² < 50 होता तो क्या बदलता?"
+      "en": "Take a card from the second group and say it again so that it becomes a set.",
+      "hi": "दूसरे समूह का एक कार्ड लो और उसे ऐसे बोलो कि वह समुच्चय बन जाए।"
      }
     }
    ]
   },
   {
-   "id": "c11-mathematics-kemh1-ch01-finite-infinite",
-   "topic": "1.4",
-   "template": "code",
+   "id": "c11-mathematics-kemh1-ch01-rule-to-list",
+   "topic": "1.2",
+   "template": "setbuilder",
    "title": {
-    "en": "Can you finish listing it? Finite and infinite sets",
-    "hi": "क्या सूची पूरी होगी? परिमित और अपरिमित समुच्चय"
+    "en": "From a rule to a list",
+    "hi": "नियम से लिस्ट तक"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "trace",
-    "program": [
-     "n = 1",
-     "while n > 0:",
-     "    n = n + 1"
+    "mode": "collect",
+    "rules": [
+     {
+      "k": "squareLess",
+      "of": "Z",
+      "n": 10
+     },
+     {
+      "k": "letters",
+      "word": "BANANA"
+     },
+     {
+      "k": "multiples",
+      "n": 3
+     }
     ]
    },
    "steps": [
     {
-     "kind": "explain",
-     "say": {
-      "en": "This tiny program tries to list the natural numbers N = {1, 2, 3, …}. Each time round the loop, n becomes the next natural number.",
-      "hi": "यह छोटा प्रोग्राम प्राकृत संख्याओं N = {1, 2, 3, …} की सूची बनाने की कोशिश करता है। लूप के हर चक्कर में n अगली प्राकृत संख्या बन जाता है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "step",
-     "expect": "stepped",
-     "say": {
-      "en": "Tap Step and watch n in the variables box.",
-      "hi": "Step दबाओ और वेरिएबल वाले डिब्बे में n देखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "step",
-     "expect": "stepped",
-     "say": {
-      "en": "Tap Step again. The loop checks: is n > 0?",
-      "hi": "फिर Step दबाओ। लूप जाँचता है: क्या n > 0 है?"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "step",
-     "expect": "stepped",
-     "say": {
-      "en": "One more Step: n grows by 1.",
-      "hi": "एक और Step: n में 1 जुड़ जाता है।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Will n > 0 ever become false?",
-      "hi": "क्या n > 0 कभी ग़लत होगा?"
-     },
-     "options": [
-      {
-       "id": "no",
-       "en": "No, n only gets bigger",
-       "hi": "नहीं, n बस बड़ा होता जाता है"
-      },
-      {
-       "id": "yes",
-       "en": "Yes, after 100 rounds",
-       "hi": "हाँ, 100 चक्करों के बाद"
-      }
-     ],
-     "answer": "no"
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Answer the question in the lab: will this program stop on its own?",
-      "hi": "लैब के प्रश्न का उत्तर दो: क्या यह प्रोग्राम अपने-आप रुकेगा?"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A set is finite when counting its members comes to an end, like the days of a week (7) or the states of India. N never ends, so it is infinite: we write it as {1, 2, 3, …}, and the dots mean \"and so on for ever\". The empty set φ is finite, with 0 members.",
-      "hi": "समुच्चय परिमित होता है जब उसके सदस्यों की गिनती कहीं ख़त्म हो जाती है, जैसे सप्ताह के दिन (7) या भारत के राज्य। N कभी ख़त्म नहीं होता, इसलिए अपरिमित है: हम इसे {1, 2, 3, …} लिखते हैं, और बिंदुओं का अर्थ है \"इसी तरह हमेशा\"। रिक्त समुच्चय φ परिमित है, उसमें 0 सदस्य हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which set is infinite?",
-        "hi": "कौन-सा समुच्चय अपरिमित है?"
-       },
-       "options": [
-        {
-         "en": "The set of points on a straight line",
-         "hi": "एक सरल रेखा के बिंदुओं का समुच्चय"
-        },
-        {
-         "en": "The set of students in your school",
-         "hi": "तुम्हारे विद्यालय के छात्रों का समुच्चय"
-        },
-        {
-         "en": "The set of months in a year",
-         "hi": "वर्ष के महीनों का समुच्चय"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Between any two points of a line there is always another, so the points never run out.",
-        "hi": "रेखा के किन्हीं दो बिंदुओं के बीच हमेशा एक और बिंदु होता है, इसलिए बिंदु कभी ख़त्म नहीं होते।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A school may be big, but its students can be counted to the end.",
-         "hi": "विद्यालय बड़ा हो सकता है, पर उसके छात्र पूरे गिने जा सकते हैं।"
-        },
-        {
-         "en": "There are exactly 12 months, so this set is finite.",
-         "hi": "ठीक 12 महीने हैं, इसलिए यह समुच्चय परिमित है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Think of three sets from your home or town: one finite, one infinite, and one that is empty. Say why each is so.",
-      "hi": "अपने घर या शहर से तीन समुच्चय सोचो: एक परिमित, एक अपरिमित और एक रिक्त। हर एक का कारण बताओ।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-mathematics-kemh1-ch01-subsets-bits",
-   "topic": "1.6",
-   "template": "logic",
-   "title": {
-    "en": "Every subset is a row of switches",
-    "hi": "हर उपसमुच्चय स्विचों की एक पंक्ति है"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "mode": "binary",
-    "value": 13
-   },
-   "steps": [
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Think of the set A = {a, b, c, d}. Give each member one switch: ON means the member is in the subset, OFF means it is out. The four switches on the right stand for a, b, c and d.",
-      "hi": "समुच्चय A = {a, b, c, d} सोचो। हर सदस्य को एक स्विच दो: ON मतलब सदस्य उपसमुच्चय में है, OFF मतलब बाहर है। दाईं ओर के चार स्विच a, b, c और d हैं।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "bit:0",
-     "expect": "toggled",
-     "say": {
-      "en": "Turn on the rightmost switch. That subset is {a}.",
-      "hi": "सबसे दाएँ वाला स्विच चालू करो। यह उपसमुच्चय {a} है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "bit:2",
-     "expect": "toggled",
-     "say": {
-      "en": "Now turn on the third switch from the right as well. The subset is {a, c}.",
-      "hi": "अब दाएँ से तीसरा स्विच भी चालू करो। उपसमुच्चय {a, c} है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Each of the 4 switches can be ON or OFF. How many different subsets can A = {a, b, c, d} have?",
-      "hi": "4 में से हर स्विच ON या OFF हो सकता है। A = {a, b, c, d} के कितने अलग उपसमुच्चय हो सकते हैं?"
+      "en": "x is an integer and x² < 10. How many members will the set have?",
+      "hi": "x पूर्णांक है और x² < 10। समुच्चय में कितने अवयव होंगे?"
      },
      "options": [
       {
        "id": "a",
-       "en": "8 subsets",
-       "hi": "8 उपसमुच्चय"
+       "en": "3",
+       "hi": "3 अवयव"
       },
       {
        "id": "b",
-       "en": "16 subsets",
-       "hi": "16 उपसमुच्चय"
+       "en": "7",
+       "hi": "7 अवयव"
       },
       {
        "id": "c",
-       "en": "4 subsets",
-       "hi": "4 उपसमुच्चय"
+       "en": "6",
+       "hi": "6 अवयव"
       }
      ],
      "answer": "b"
     },
     {
      "kind": "do",
-     "target": "bit:3",
-     "expect": "toggled",
+     "target": "chip:*",
+     "expect": "roster:0",
      "say": {
-      "en": "Turn on the fourth switch too. Now the subset is {a, c, d}.",
-      "hi": "चौथा स्विच भी चालू करो। अब उपसमुच्चय {a, c, d} है।"
+      "en": "Tap every number that obeys the rule. The note shows the test.",
+      "hi": "नियम मानने वाली हर संख्या पर टैप करो। नीचे जाँच लिखी आएगी।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "rule:1",
+     "expect": "picked:1",
      "say": {
-      "en": "The switches now make the number 13. Tap Check: 13 is the code of the subset {a, c, d}.",
-      "hi": "अब स्विच संख्या 13 बनाते हैं। Check दबाओ: 13, उपसमुच्चय {a, c, d} का कोड है।"
+      "en": "Tap Set 2: the letters of BANANA.",
+      "hi": "समुच्चय 2 पर टैप करो: BANANA के अक्षर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "chip:*",
+     "expect": "roster:1",
+     "say": {
+      "en": "Put the letters in. Try the second A as well.",
+      "hi": "अक्षर अंदर डालो। दूसरा A भी डालकर देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:2",
+     "expect": "picked:2",
+     "say": {
+      "en": "Tap Set 3. This one never ends.",
+      "hi": "समुच्चय 3 पर टैप करो। यह कभी ख़त्म नहीं होता।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "chip:*",
+     "expect": "roster:2",
+     "say": {
+      "en": "Collect the multiples of 3, then tap the chip with three dots.",
+      "hi": "3 के गुणज डालो, फिर तीन बिंदु वाले बटन पर टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "With 4 switches the patterns run from 0000 to 1111, that is 0 to 15: 16 patterns. All OFF is the empty set φ, all ON is A itself, and both count as subsets. So a set with n members has 2ⁿ subsets, and the set of all of them is the power set P(A).",
-      "hi": "4 स्विचों से पैटर्न 0000 से 1111 तक, यानी 0 से 15 तक बनते हैं: 16 पैटर्न। सब OFF रिक्त समुच्चय φ है, सब ON स्वयं A है, और दोनों उपसमुच्चय गिने जाते हैं। इसलिए n सदस्यों वाले समुच्चय के 2ⁿ उपसमुच्चय होते हैं, और इन सबका समुच्चय घात समुच्चय P(A) है।"
+      "en": "The rule decides who is in. Negative integers can pass too, because (−3)² = 9. A repeated letter adds nothing. Three dots say that the pattern goes on.",
+      "hi": "कौन अंदर है, यह नियम तय करता है। ऋणात्मक पूर्णांक भी पास हो सकते हैं, क्योंकि (−3)² = 9। दोहराए अक्षर से कुछ नहीं जुड़ता। तीन बिंदु बताते हैं कि पैटर्न चलता रहेगा।"
      }
     },
     {
@@ -471,62 +392,38 @@
      "items": [
       {
        "q": {
-        "en": "How many subsets does {1, 2, 3} have?",
-        "hi": "{1, 2, 3} के कितने उपसमुच्चय हैं?"
-       },
-       "options": [
-        "8",
-        "6",
-        "3",
-        "7"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "3 members, so 2³ = 8 subsets: φ, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}.",
-        "hi": "3 सदस्य, इसलिए 2³ = 8 उपसमुच्चय: φ, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "6 forgets φ and the whole set {1, 2, 3}, which are subsets too.",
-         "hi": "6 में φ और पूरा समुच्चय {1, 2, 3} छूट गए, जो भी उपसमुच्चय हैं।"
-        },
-        {
-         "en": "3 counts only the one-member subsets.",
-         "hi": "3 केवल एक सदस्य वाले उपसमुच्चय गिनता है।"
-        },
-        {
-         "en": "7 leaves out the empty set; φ is a subset of every set.",
-         "hi": "7 में रिक्त समुच्चय छूट गया; φ हर समुच्चय का उपसमुच्चय है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Is {a, e} a subset of {a, b, c, d}?",
-        "hi": "क्या {a, e}, {a, b, c, d} का उपसमुच्चय है?"
+        "en": "The rule is x ∈ N, x² < 10. Which set is it?",
+        "hi": "नियम है x ∈ N, x² < 10। यह कौन सा समुच्चय है?"
        },
        "options": [
         {
-         "en": "No",
-         "hi": "नहीं"
+         "en": "{−3, −2, −1, 0, 1, 2, 3}",
+         "hi": "{−3, −2, −1, 0, 1, 2, 3} है"
         },
         {
-         "en": "Yes",
-         "hi": "हाँ"
+         "en": "{1, 2, 3, 4}",
+         "hi": "{1, 2, 3, 4} है"
+        },
+        {
+         "en": "{1, 2, 3}",
+         "hi": "{1, 2, 3} है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "For B ⊂ A every member of B must be in A; e is not in A.",
-        "hi": "B ⊂ A के लिए B का हर सदस्य A में होना चाहिए; e, A में नहीं है।"
+        "en": "Natural numbers leave out 0 and the negatives.",
+        "hi": "प्राकृत संख्याओं में 0 और ऋणात्मक नहीं हैं।"
        },
        "wrong": [
-        "",
         {
-         "en": "Sharing one member (a) is not enough; every member must be inside A.",
-         "hi": "एक सदस्य (a) साझा होना काफ़ी नहीं; हर सदस्य A में होना चाहिए।"
-        }
+         "en": "That is the answer for integers.",
+         "hi": "यह पूर्णांकों का जवाब है।"
+        },
+        {
+         "en": "4² = 16 is not less than 10.",
+         "hi": "4² = 16, 10 से छोटा नहीं है।"
+        },
+        ""
        ]
       }
      ]
@@ -534,237 +431,97 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Tap Reset, then tap + 1 again and again. Each press gives the next subset, from φ (0) to the whole set (15). How many of them have exactly two members?",
-      "hi": "Reset दबाओ, फिर बार-बार + 1 दबाओ। हर बार अगला उपसमुच्चय मिलता है, φ (0) से पूरे समुच्चय (15) तक। इनमें से कितनों में ठीक दो सदस्य हैं?"
+      "en": "Go back to Set 1 and tap a wrong number on purpose. Read why it is refused.",
+      "hi": "समुच्चय 1 पर लौटो और जानकर ग़लत संख्या पर टैप करो। पढ़ो कि वह क्यों नहीं आई।"
      }
     }
    ]
   },
   {
-   "id": "c11-mathematics-kemh1-ch01-intervals",
-   "topic": "1.6",
-   "template": "grapher",
+   "id": "c11-mathematics-kemh1-ch01-find-the-rule",
+   "topic": "1.2",
+   "template": "setbuilder",
    "title": {
-    "en": "Intervals: which end is in?",
-    "hi": "अंतराल: कौन-सा सिरा अंदर है?"
+    "en": "Which rule made this list?",
+    "hi": "यह लिस्ट किस नियम से बनी?"
    },
-   "minutes": 6,
-   "level": "core",
+   "minutes": 5,
+   "level": "stretch",
    "config": {
-    "mode": "inequality",
-    "expr": "x >= a; x < b",
-    "params": {
-     "a": [
-      -5,
-      5,
-      -2
-     ],
-     "b": [
-      -5,
-      5,
-      3
-     ]
-    }
-   },
-   "steps": [
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The shaded strip is every point whose x obeys −2 ≤ x < 3. Read only the x of a point: here the y does not matter. In interval notation this is [−2, 3): the square bracket keeps −2 in, the round bracket leaves 3 out.",
-      "hi": "रंगी हुई पट्टी वे सारे बिंदु हैं जिनका x, −2 ≤ x < 3 मानता है। बिंदु का केवल x देखो: यहाँ y से फ़र्क नहीं पड़ता। अंतराल रूप में यह [−2, 3) है: वर्गाकार कोष्ठक −2 को अंदर रखता है, गोल कोष्ठक 3 को बाहर।"
-     }
+    "mode": "name",
+    "target": {
+     "k": "powers",
+     "b": 2,
+     "max": 32
     },
-    {
-     "kind": "do",
-     "target": "point:add",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap a point inside the strip to test it.",
-      "hi": "पट्टी के अंदर किसी बिंदु पर टैप करके उसे जाँचो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Is a point with x = 3 in the interval [−2, 3)?",
-      "hi": "क्या x = 3 वाला बिंदु अंतराल [−2, 3) में है?"
+    "options": [
+     {
+      "k": "multiples",
+      "n": 2,
+      "max": 10
      },
-     "options": [
-      {
-       "id": "n",
-       "en": "No, 3 is left out",
-       "hi": "नहीं, 3 बाहर है"
-      },
-      {
-       "id": "y",
-       "en": "Yes, 3 is the end, so it is in",
-       "hi": "हाँ, 3 सिरा है, इसलिए अंदर है"
-      }
-     ],
-     "answer": "n"
-    },
-    {
-     "kind": "do",
-     "target": "point:add",
-     "expect": "plotted",
-     "say": {
-      "en": "Now tap a point on the right edge, where x = 3, and see what the lab says.",
-      "hi": "अब दाएँ किनारे पर, जहाँ x = 3 है, किसी बिंदु पर टैप करो और देखो लैब क्या कहती है।"
+     {
+      "k": "powers",
+      "b": 2,
+      "max": 32
+     },
+     {
+      "k": "divisors",
+      "n": 32
+     },
+     {
+      "k": "powers",
+      "b": 2
      }
-    },
-    {
-     "kind": "do",
-     "target": "slider:b",
-     "expect": "changed",
-     "say": {
-      "en": "Move the slider b to make the interval longer.",
-      "hi": "स्लाइडर b खिसकाकर अंतराल लंबा करो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A closed end like −2 is drawn as a solid boundary: x = −2 passes the test −2 ≥ −2. An open end like 3 is dashed: 3 < 3 is false. So [a, b) = {x : a ≤ x < b}. [a, b] keeps both ends, (a, b) keeps neither. Every interval is a subset of the real numbers R.",
-      "hi": "−2 जैसा बंद सिरा ठोस सीमा से दिखता है: x = −2, −2 ≥ −2 की जाँच में पास है। 3 जैसा खुला सिरा टूटी रेखा से: 3 < 3 ग़लत है। इसलिए [a, b) = {x : a ≤ x < b}। [a, b] दोनों सिरे रखता है, (a, b) कोई नहीं। हर अंतराल वास्तविक संख्याओं R का उपसमुच्चय है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which interval is {x : 4 < x ≤ 9}?",
-        "hi": "{x : 4 < x ≤ 9} कौन-सा अंतराल है?"
-       },
-       "options": [
-        "(4, 9]",
-        "[4, 9)",
-        "[4, 9]",
-        "(4, 9)"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "4 is not included (round bracket), 9 is included (square bracket).",
-        "hi": "4 शामिल नहीं (गोल कोष्ठक), 9 शामिल है (वर्गाकार कोष्ठक)।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "This swaps the ends: it keeps 4 and drops 9.",
-         "hi": "यह सिरे उलट देता है: 4 रखता है और 9 हटाता है।"
-        },
-        {
-         "en": "This keeps 4, but 4 < x means x can never be 4.",
-         "hi": "यह 4 रखता है, पर 4 < x का अर्थ है x कभी 4 नहीं हो सकता।"
-        },
-        {
-         "en": "This drops 9, but x ≤ 9 allows x = 9.",
-         "hi": "यह 9 हटाता है, पर x ≤ 9 में x = 9 चलता है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Move a and b. Can you make the strip vanish? What does it mean when a is bigger than b?",
-      "hi": "a और b खिसकाओ। क्या पट्टी गायब कर सकते हो? जब a, b से बड़ा हो तो इसका क्या अर्थ है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-mathematics-kemh1-ch01-union-intersection",
-   "topic": "1.9",
-   "template": "logic",
-   "title": {
-    "en": "Union and intersection as OR and AND",
-    "hi": "सम्मिलन और सर्वनिष्ठ: OR और AND की तरह"
-   },
-   "minutes": 7,
-   "level": "core",
-   "config": {
-    "mode": "gates",
-    "gates": [
-     "AND",
-     "OR"
     ]
    },
    "steps": [
     {
      "kind": "explain",
      "say": {
-      "en": "Pick any student x in your class. Let A be the set of students who play cricket and B those who play kabaddi. Switch A = 1 means \"x is in A\", switch B = 1 means \"x is in B\".",
-      "hi": "अपनी कक्षा का कोई छात्र x चुनो। A उन छात्रों का समुच्चय है जो क्रिकेट खेलते हैं, B उनका जो कबड्डी खेलते हैं। स्विच A = 1 का अर्थ \"x, A में है\", स्विच B = 1 का अर्थ \"x, B में है\"।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "gate:OR",
-     "expect": "output:0",
-     "say": {
-      "en": "Tap the OR gate to look at it.",
-      "hi": "OR गेट पर टैप करके उसे देखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "input:A",
-     "expect": "toggled",
-     "say": {
-      "en": "Turn switch A on: x plays cricket but not kabaddi.",
-      "hi": "स्विच A चालू करो: x क्रिकेट खेलता है पर कबड्डी नहीं।"
+      "en": "The list is {2, 4, 8, 16, 32}. Several rules look right. Only one makes exactly this set.",
+      "hi": "लिस्ट {2, 4, 8, 16, 32} है। कई नियम सही लगते हैं। सिर्फ़ एक नियम ठीक यही समुच्चय बनाता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "x plays cricket only. Is x in A ∪ B? Is x in A ∩ B?",
-      "hi": "x केवल क्रिकेट खेलता है। क्या x, A ∪ B में है? क्या x, A ∩ B में है?"
+      "en": "What does \"x divides 32\" add to the list?",
+      "hi": "\"x से 32 कटती है\" लिस्ट में क्या जोड़ देगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "In A ∪ B, not in A ∩ B",
-       "hi": "A ∪ B में, A ∩ B में नहीं"
+       "en": "The number 1",
+       "hi": "संख्या 1"
       },
       {
        "id": "b",
-       "en": "In both",
-       "hi": "दोनों में"
+       "en": "The number 6",
+       "hi": "संख्या 6"
       },
       {
        "id": "c",
-       "en": "In neither",
-       "hi": "किसी में नहीं"
+       "en": "Nothing",
+       "hi": "कुछ नहीं"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "gate:AND",
-     "expect": "output:0",
+     "target": "option:*",
+     "expect": "match",
      "say": {
-      "en": "Now tap the AND gate and compare its output.",
-      "hi": "अब AND गेट पर टैप करो और उसका आउटपुट मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "input:B",
-     "expect": "output:1",
-     "say": {
-      "en": "Turn switch B on too: x plays both games.",
-      "hi": "स्विच B भी चालू करो: x दोनों खेल खेलता है।"
+      "en": "Tap rules until one makes the same set. Read what the others make.",
+      "hi": "नियमों पर टैप करो जब तक कोई यही समुच्चय न बना दे। पढ़ो कि बाक़ी क्या बनाते हैं।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "x is in A ∪ B when x is in A OR in B (or both): that is the OR gate. x is in A ∩ B only when x is in A AND in B: the AND gate. So A ∩ B ⊂ A ∪ B always. If A ∩ B = φ, the sets are disjoint.",
-      "hi": "x, A ∪ B में तब है जब x, A में या B में है (या दोनों में): यही OR गेट है। x, A ∩ B में तभी है जब x, A में और B में दोनों में है: AND गेट। इसलिए हमेशा A ∩ B ⊂ A ∪ B। यदि A ∩ B = φ हो, तो समुच्चय असंयुक्त हैं।"
+      "en": "A good rule lets in every member and nothing else. 2ⁿ without a limit never stops. Divisors of 32 also let in 1.",
+      "hi": "अच्छा नियम हर अवयव को आने देता है और किसी फ़ालतू को नहीं। हद के बिना 2ⁿ रुकता ही नहीं। 32 के भाजकों में 1 भी आ जाता है।"
      }
     },
     {
@@ -772,55 +529,37 @@
      "items": [
       {
        "q": {
-        "en": "A = {1, 2, 3, 4}, B = {3, 4, 5}. What is A ∩ B?",
-        "hi": "A = {1, 2, 3, 4}, B = {3, 4, 5}। A ∩ B क्या है?"
+        "en": "Which rule gives {1, 4, 9, 16}?",
+        "hi": "कौन सा नियम {1, 4, 9, 16} देता है?"
        },
        "options": [
-        "{3, 4}",
-        "{1, 2, 3, 4, 5}",
-        "{1, 2}"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Only 3 and 4 are in both sets.",
-        "hi": "केवल 3 और 4 दोनों समुच्चयों में हैं।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "That is A ∪ B: everything in either set.",
-         "hi": "यह A ∪ B है: किसी भी समुच्चय में जो कुछ है।"
+         "en": "x = 2n, n ∈ N, n ≤ 4",
+         "hi": "x = 2n, n ∈ N और n ≤ 4"
         },
         {
-         "en": "That is A − B: in A but not in B.",
-         "hi": "यह A − B है: A में पर B में नहीं।"
+         "en": "x = n², n ∈ N, n ≤ 4",
+         "hi": "x = n², n ∈ N और n ≤ 4"
+        },
+        {
+         "en": "x = n², n ∈ N",
+         "hi": "x = n², जहाँ n ∈ N"
         }
-       ]
-      },
-      {
-       "q": {
-        "en": "For the same sets, what is A − B?",
-        "hi": "उन्हीं समुच्चयों के लिए A − B क्या है?"
-       },
-       "options": [
-        "{1, 2}",
-        "{5}",
-        "{3, 4}"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "A − B keeps the members of A that are not in B: 1 and 2.",
-        "hi": "A − B, A के वे सदस्य रखता है जो B में नहीं हैं: 1 और 2।"
+        "en": "1², 2², 3² and 4².",
+        "hi": "1², 2², 3² और 4²।"
        },
        "wrong": [
+        {
+         "en": "This gives 2, 4, 6, 8.",
+         "hi": "इससे 2, 4, 6, 8 मिलता है।"
+        },
         "",
         {
-         "en": "{5} is B − A; the order of the difference matters.",
-         "hi": "{5}, B − A है; अंतर में क्रम मायने रखता है।"
-        },
-        {
-         "en": "{3, 4} is what A and B share, the part A − B removes.",
-         "hi": "{3, 4} वह है जो A और B में साझा है, जिसे A − B हटाता है।"
+         "en": "Without a limit it goes on to 25, 36 and more.",
+         "hi": "हद के बिना यह 25, 36 और आगे जाता है।"
         }
        ]
       }
@@ -829,89 +568,905 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try all four switch settings (0 0, 0 1, 1 0, 1 1) on both gates. In how many settings is x in A ∪ B but not in A ∩ B?",
-      "hi": "दोनों गेटों पर चारों स्थितियाँ (0 0, 0 1, 1 0, 1 1) आज़माओ। कितनी स्थितियों में x, A ∪ B में है पर A ∩ B में नहीं?"
+      "en": "Tap each of the other rules and say what one word or limit would have to change.",
+      "hi": "बाक़ी हर नियम पर टैप करो और बताओ कि कौन सा शब्द या हद बदलनी होगी।"
      }
     }
    ]
   },
   {
-   "id": "c11-mathematics-kemh1-ch01-complement-de-morgan",
-   "topic": "1.10",
-   "template": "logic",
+   "id": "c11-mathematics-kemh1-ch01-does-it-end",
+   "topic": "1.3",
+   "template": "setbuilder",
    "title": {
-    "en": "Complement and De Morgan's law",
-    "hi": "पूरक और डी मॉर्गन का नियम"
+    "en": "Nothing, a few, or for ever?",
+    "hi": "कुछ नहीं, कुछ, या कभी न ख़त्म?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "collect",
+    "rules": [
+     {
+      "k": "between",
+      "of": "N",
+      "lo": 4,
+      "hi": 5,
+      "loIn": false,
+      "hiIn": false
+     },
+     {
+      "k": "roots",
+      "of": "N",
+      "a": 1,
+      "b": 0,
+      "c": -9
+     },
+     {
+      "k": "primes"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many natural numbers lie strictly between 4 and 5?",
+      "hi": "4 और 5 के बीच कितनी प्राकृत संख्याएँ हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "One",
+       "hi": "एक"
+      },
+      {
+       "id": "b",
+       "en": "None",
+       "hi": "एक भी नहीं"
+      },
+      {
+       "id": "c",
+       "en": "Two",
+       "hi": "दो"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "chip:*",
+     "expect": "roster:0",
+     "say": {
+      "en": "Test the numbers. If nothing fits, tap the φ button.",
+      "hi": "संख्याएँ जाँचो। कुछ न आए तो φ वाला बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Tap Set 2 and read its rule.",
+      "hi": "समुच्चय 2 पर टैप करो और नियम पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "chip:*",
+     "expect": "roster:1",
+     "say": {
+      "en": "Find every natural number that solves the equation. Test −3 too.",
+      "hi": "समीकरण हल करने वाली हर प्राकृत संख्या ढूँढो। −3 को भी जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:2",
+     "expect": "picked:2",
+     "say": {
+      "en": "Tap Set 3: the prime numbers.",
+      "hi": "समुच्चय 3 पर टैप करो: अभाज्य संख्याएँ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "chip:*",
+     "expect": "roster:2",
+     "say": {
+      "en": "Collect the primes you see. Then show that they never end.",
+      "hi": "जो अभाज्य संख्याएँ दिखें उन्हें डालो। फिर दिखाओ कि वे ख़त्म नहीं होतीं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Set 1 is empty, so n = 0. Set 2 is {3}, so n = 1; −3 solves the equation but is not in N. Both are finite. The primes go on for ever, so Set 3 is infinite.",
+      "hi": "समुच्चय 1 रिक्त है, इसलिए n = 0। समुच्चय 2 {3} है, इसलिए n = 1; −3 समीकरण हल करता है पर N में नहीं है। दोनों परिमित हैं। अभाज्य संख्याएँ कभी ख़त्म नहीं होतीं, इसलिए समुच्चय 3 अपरिमित है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many elements has {φ}?",
+        "hi": "{φ} में कितने अवयव हैं?"
+       },
+       "options": [
+        {
+         "en": "0",
+         "hi": "0 अवयव"
+        },
+        {
+         "en": "Infinitely many",
+         "hi": "अनगिनत"
+        },
+        {
+         "en": "1",
+         "hi": "1 अवयव"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The one element is φ itself.",
+        "hi": "एक अवयव ख़ुद φ है।"
+       },
+       "wrong": [
+        {
+         "en": "φ has 0 elements, but {φ} is a box with φ inside.",
+         "hi": "φ में 0 अवयव हैं, पर {φ} वह डिब्बा है जिसमें φ रखा है।"
+        },
+        {
+         "en": "Only one thing is written inside the braces.",
+         "hi": "{ } के अंदर एक ही चीज़ लिखी है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "In Set 2, imagine the rule said x ∈ Z. Which number would join?",
+      "hi": "समुच्चय 2 में सोचो कि नियम x ∈ Z होता। कौन सी संख्या और आ जाती?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-same-or-not",
+   "topic": "1.3",
+   "template": "setbuilder",
+   "title": {
+    "en": "Two rules, one set?",
+    "hi": "दो नियम, एक समुच्चय?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "equal",
+    "pairs": [
+     [
+      {
+       "k": "letters",
+       "word": "CATARACT"
+      },
+      {
+       "k": "letters",
+       "word": "TRACT"
+      }
+     ],
+     [
+      {
+       "k": "roots",
+       "of": "Z",
+       "a": 1,
+       "b": 0,
+       "c": -4
+      },
+      {
+       "k": "divisors",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "k": "primes",
+       "max": 6
+      },
+      {
+       "k": "between",
+       "of": "N",
+       "lo": 2,
+       "hi": 5,
+       "loIn": true,
+       "hiIn": true
+      }
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "CATARACT has 8 letters and TRACT has 5. Can their sets of letters be equal?",
+      "hi": "CATARACT में 8 अक्षर हैं और TRACT में 5। क्या उनके अक्षरों के समुच्चय समान हो सकते हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes",
+       "hi": "हाँ"
+      },
+      {
+       "id": "b",
+       "en": "No",
+       "hi": "नहीं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "unpack:*",
+     "expect": "unpacked:both",
+     "say": {
+      "en": "List the members of A and of B. Repeats are crossed out.",
+      "hi": "A और B के अवयव लिखो। दोहराए अक्षर कट जाएँगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "say:*",
+     "expect": "verdict:right",
+     "say": {
+      "en": "Decide: is A = B or A ≠ B?",
+      "hi": "तय करो: A = B या A ≠ B?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pair:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Tap Pair 2.",
+      "hi": "जोड़ी 2 पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "unpack:*",
+     "expect": "unpacked:both",
+     "say": {
+      "en": "List both sets. Watch the signs.",
+      "hi": "दोनों समुच्चय लिखो। चिह्नों पर ध्यान दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "say:*",
+     "expect": "verdict:right",
+     "say": {
+      "en": "Decide again. Find one element that is in only one set.",
+      "hi": "फिर तय करो। ऐसा अवयव ढूँढो जो सिर्फ़ एक समुच्चय में हो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Pair 1: both sets are {C, A, T, R}, so they are equal. Pair 2: {−2, 2} and {1, 2} share 2, but −2 is only in A. One such element is a full proof that A ≠ B.",
+      "hi": "जोड़ी 1: दोनों समुच्चय {C, A, T, R} हैं, इसलिए समान हैं। जोड़ी 2: {−2, 2} और {1, 2} दोनों में 2 है, पर −2 सिर्फ़ A में है। ऐसा एक अवयव ही A ≠ B का पूरा प्रमाण है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A = {0} and B = {x : x > 15 and x < 5}. Then",
+        "hi": "A = {0} और B = {x : x > 15 और x < 5}। तब"
+       },
+       "options": [
+        {
+         "en": "A = B, because both mean nothing",
+         "hi": "A = B, क्योंकि दोनों का मतलब कुछ नहीं"
+        },
+        {
+         "en": "A ≠ B, because B is empty",
+         "hi": "A ≠ B, क्योंकि B रिक्त है"
+        },
+        {
+         "en": "A = B, because 0 < 5",
+         "hi": "A = B, क्योंकि 0 < 5"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "No number is above 15 and below 5. A has the element 0.",
+        "hi": "कोई संख्या 15 से बड़ी और 5 से छोटी नहीं है। A में 0 है।"
+       },
+       "wrong": [
+        {
+         "en": "0 is a number, so A has one element.",
+         "hi": "0 एक संख्या है, इसलिए A में एक अवयव है।"
+        },
+        "",
+        {
+         "en": "0 must also be more than 15 to be in B.",
+         "hi": "B में होने के लिए 0 को 15 से बड़ा भी होना चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try Pair 3. Which one element decides it?",
+      "hi": "जोड़ी 3 आज़माओ। कौन सा एक अवयव फ़ैसला करता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-all-subsets",
+   "topic": "1.6",
+   "template": "subsets",
+   "title": {
+    "en": "Find every subset",
+    "hi": "हर उपसमुच्चय ढूँढो"
    },
    "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "gates",
-    "gates": [
-     "OR",
-     "NOR"
+    "members": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "keep",
+     "expect": "size:0",
+     "say": {
+      "en": "Leave every element out and tap Keep. This is φ, the first subset.",
+      "hi": "सारे अवयव बाहर रहने दो और \"यह उपसमुच्चय रखो\" दबाओ। यह φ है, पहला उपसमुच्चय।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bench",
+     "expect": "size:1",
+     "say": {
+      "en": "Now make the three singleton sets and keep each one.",
+      "hi": "अब तीनों एकल समुच्चय बनाओ और हर एक को रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many subsets will there be in all?",
+      "hi": "कुल कितने उपसमुच्चय होंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "6",
+       "hi": "6 होंगे"
+      },
+      {
+       "id": "b",
+       "en": "9",
+       "hi": "9 होंगे"
+      },
+      {
+       "id": "c",
+       "en": "8",
+       "hi": "8 होंगे"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "bench",
+     "expect": "all",
+     "say": {
+      "en": "Find the rest. The shelf shows how many you have of each size.",
+      "hi": "बाक़ी ढूँढो। नीचे दिखता है कि हर गिनती के कितने मिले।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each of a, b, c is in or out: 2 × 2 × 2 = 8. The shelf shows 1, 3, 3, 1. The subsets with two elements match those with one, because choosing two to keep is the same as choosing one to leave out.",
+      "hi": "a, b, c में से हर एक अंदर या बाहर है: 2 × 2 × 2 = 8। नीचे 1, 3, 3, 1 दिखता है। दो अवयव वाले उतने ही हैं जितने एक वाले, क्योंकि दो को रखना और एक को छोड़ना एक ही बात है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many subsets of {a, b, c} are proper subsets?",
+        "hi": "{a, b, c} के कितने उपसमुच्चय उचित हैं?"
+       },
+       "options": [
+        {
+         "en": "7",
+         "hi": "7 उचित हैं"
+        },
+        {
+         "en": "8",
+         "hi": "8 उचित हैं"
+        },
+        {
+         "en": "6",
+         "hi": "6 उचित हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "All except {a, b, c} itself.",
+        "hi": "{a, b, c} को छोड़कर सारे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The whole set is a subset but not a proper one.",
+         "hi": "पूरा समुच्चय उपसमुच्चय है, पर उचित नहीं।"
+        },
+        {
+         "en": "φ is a proper subset too.",
+         "hi": "φ भी उचित उपसमुच्चय है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and find a quick order that never misses one.",
+      "hi": "फिर से शुरू करो और ऐसा तेज़ क्रम खोजो जिसमें कोई न छूटे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-build-interval",
+   "topic": "1.6.2",
+   "template": "interval",
+   "title": {
+    "en": "Build the interval",
+    "hi": "अंतराल बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "min": -5,
+    "max": 5,
+    "show": "rule",
+    "asks": [
+     {
+      "lo": -2,
+      "hi": 3,
+      "loIn": true,
+      "hiIn": false
+     },
+     {
+      "lo": -4,
+      "hi": 1,
+      "loIn": false,
+      "hiIn": true
+     },
+     {
+      "lo": 1,
+      "hi": null,
+      "loIn": true,
+      "hiIn": false
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "end:*",
+     "expect": "built:0",
+     "say": {
+      "en": "Move both ends to match −2 ≤ x < 3, and set which end is in.",
+      "hi": "दोनों सिरे −2 ≤ x < 3 के हिसाब से लगाओ, और तय करो कौन सा सिरा शामिल है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "test:*",
+     "expect": "tested:in",
+     "say": {
+      "en": "Tap + or − under the line to test a number. Read the check in the note.",
+      "hi": "रेखा के नीचे + या − दबाकर एक संख्या जाँचो। नोट में जाँच पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is 3 in [−2, 3)?",
+      "hi": "क्या 3, [−2, 3) में है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, 3 < 3 is false",
+       "hi": "नहीं, 3 < 3 ग़लत है"
+      },
+      {
+       "id": "b",
+       "en": "Yes, 3 is written in it",
+       "hi": "हाँ, 3 इसमें लिखा है"
+      },
+      {
+       "id": "c",
+       "en": "Yes, but −2 is not",
+       "hi": "हाँ, पर −2 नहीं है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "test:*",
+     "expect": "tested:out",
+     "say": {
+      "en": "Keep tapping + until the arrow turns red. Which number is it?",
+      "hi": "+ दबाते रहो जब तक तीर लाल न हो जाए। वह कौन सी संख्या है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "ask:2",
+     "expect": "picked:2",
+     "say": {
+      "en": "Tap 3: x ≥ 1, with no upper limit.",
+      "hi": "3 पर टैप करो: x ≥ 1, ऊपर कोई हद नहीं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "end:*",
+     "expect": "built:2",
+     "say": {
+      "en": "Build it. Use the ∞ button for the right end.",
+      "hi": "इसे बनाओ। दाएँ सिरे के लिए ∞ वाला बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A filled dot, ≤ and a square bracket all say \"this end is in\". A hollow dot, < and a round bracket all say \"out\". ∞ is not a number, so that side is always round.",
+      "hi": "भरा बिंदु, ≤ और चौकोर कोष्ठक, तीनों कहते हैं \"यह सिरा शामिल है\"। ख़ाली बिंदु, < और गोल कोष्ठक कहते हैं \"बाहर\"। ∞ संख्या नहीं है, इसलिए उस तरफ़ हमेशा गोल कोष्ठक।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which interval has −12 out and −10 out?",
+        "hi": "किस अंतराल में −12 और −10 दोनों बाहर हैं?"
+       },
+       "options": [
+        {
+         "en": "[−12, −10]",
+         "hi": "[−12, −10] में"
+        },
+        {
+         "en": "(−12, −10)",
+         "hi": "(−12, −10) में"
+        },
+        {
+         "en": "(−12, −10]",
+         "hi": "(−12, −10] में"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Both brackets are round.",
+        "hi": "दोनों कोष्ठक गोल हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Square brackets keep both ends.",
+         "hi": "चौकोर कोष्ठक में दोनों सिरे शामिल हैं।"
+        },
+        "",
+        {
+         "en": "Here −10 is in.",
+         "hi": "यहाँ −10 शामिल है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap 2 and build it. Then find a number just inside and one just outside each end.",
+      "hi": "2 पर टैप करके उसे बनाओ। फिर हर सिरे के ठीक अंदर और ठीक बाहर की एक संख्या ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-place-and-read",
+   "topic": "1.9.1",
+   "template": "venn",
+   "title": {
+    "en": "Place the numbers, then read the sets",
+    "hi": "संख्याएँ रखो, फिर समुच्चय पढ़ो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "place",
+    "sets": 2,
+    "members": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     3,
+     5
+    ],
+    "A": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "B": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "asks": [
+     "A ∪ B",
+     "A ∩ B"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "placed",
+     "say": {
+      "en": "The board asks where 2 goes. Tap that part of the picture.",
+      "hi": "बोर्ड पूछता है कि 2 कहाँ जाएगा। चित्र के उस हिस्से पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "6 is in A and also in B. Where will it go?",
+      "hi": "6, A में है और B में भी। वह कहाँ जाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "In both circles, twice",
+       "hi": "दोनों वृत्तों में, दो बार"
+      },
+      {
+       "id": "b",
+       "en": "Outside both",
+       "hi": "दोनों के बाहर"
+      },
+      {
+       "id": "c",
+       "en": "In the overlap, once",
+       "hi": "साझे हिस्से में, एक बार"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "placed:all",
+     "say": {
+      "en": "Place all the other numbers. 3 and 5 are in U only.",
+      "hi": "बाक़ी सारी संख्याएँ रखो। 3 और 5 सिर्फ़ U में हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "show:0",
+     "expect": "shown:0",
+     "say": {
+      "en": "Tap A ∪ B and read the set.",
+      "hi": "A ∪ B पर टैप करो और समुच्चय पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "show:1",
+     "expect": "shown:1",
+     "say": {
+      "en": "Now tap A ∩ B.",
+      "hi": "अब A ∩ B पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A has 4 elements and B has 4, but A ∪ B has 6, because 6 and 8 are shared and are written once. A ∩ B = {6, 8} is the overlap.",
+      "hi": "A में 4 अवयव हैं और B में 4, पर A ∪ B में 6 हैं, क्योंकि 6 और 8 साझे हैं और एक बार लिखे जाते हैं। A ∩ B = {6, 8} साझा हिस्सा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If 8 is taken out of B, what is A ∩ B?",
+        "hi": "अगर 8 को B से हटा दें, तो A ∩ B क्या होगा?"
+       },
+       "options": [
+        {
+         "en": "{6}",
+         "hi": "{6} होगा"
+        },
+        {
+         "en": "{6, 8}",
+         "hi": "{6, 8} होगा"
+        },
+        {
+         "en": "φ",
+         "hi": "φ होगा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "8 would then be in A only.",
+        "hi": "तब 8 सिर्फ़ A में होगा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "8 is no longer in B.",
+         "hi": "8 अब B में नहीं है।"
+        },
+        {
+         "en": "6 is still in both.",
+         "hi": "6 अब भी दोनों में है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the two sets again. Say in words what each coloured part means.",
+      "hi": "दोनों समुच्चयों पर फिर टैप करो। बोलकर बताओ कि रंगे हिस्से का क्या मतलब है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-interval-overlap",
+   "topic": "1.9.1",
+   "template": "interval",
+   "title": {
+    "en": "Join and overlap two intervals",
+    "hi": "दो अंतराल जोड़ो और साझा करो"
+   },
+   "minutes": 6,
+   "level": "stretch",
+   "config": {
+    "mode": "combine",
+    "min": 0,
+    "max": 10,
+    "asks": [
+     {
+      "a": {
+       "lo": 1,
+       "hi": 7,
+       "loIn": true,
+       "hiIn": false
+      },
+      "b": {
+       "lo": 3,
+       "hi": 9,
+       "loIn": false,
+       "hiIn": true
+      },
+      "op": "∩"
+     },
+     {
+      "a": {
+       "lo": 1,
+       "hi": 7,
+       "loIn": true,
+       "hiIn": false
+      },
+      "b": {
+       "lo": 3,
+       "hi": 9,
+       "loIn": false,
+       "hiIn": true
+      },
+      "op": "∪"
+     }
     ]
    },
    "steps": [
     {
      "kind": "explain",
      "say": {
-      "en": "The universal set U is the whole class. The complement A′ is everyone in U who is not in A. The OR gate answers \"is x in A ∪ B?\". The NOR gate is NOT-OR: it answers \"is x in (A ∪ B)′?\"",
-      "hi": "सार्वत्रिक समुच्चय U पूरी कक्षा है। पूरक A′, U के वे सब हैं जो A में नहीं। OR गेट बताता है \"क्या x, A ∪ B में है?\"। NOR गेट NOT-OR है: वह बताता है \"क्या x, (A ∪ B)′ में है?\""
-     }
-    },
-    {
-     "kind": "do",
-     "target": "gate:NOR",
-     "expect": "output:1",
-     "say": {
-      "en": "Tap the NOR gate. Both switches are 0: x is in neither A nor B.",
-      "hi": "NOR गेट पर टैप करो। दोनों स्विच 0 हैं: x न A में है, न B में।"
+      "en": "A is the blue bar and B the purple bar. A ∩ B is where both bars lie one above the other.",
+      "hi": "A नीली पट्टी है और B बैंगनी। A ∩ B वहाँ है जहाँ दोनों पट्टियाँ एक के ऊपर एक हैं।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Now x joins A (switch A = 1). What will the NOR gate show?",
-      "hi": "अब x, A में आ जाता है (स्विच A = 1)। NOR गेट क्या दिखाएगा?"
+      "en": "Will 3 be in A ∩ B?",
+      "hi": "क्या 3, A ∩ B में होगा?"
      },
      "options": [
       {
-       "id": "0",
-       "en": "0: x is no longer in (A ∪ B)′",
-       "hi": "0: x अब (A ∪ B)′ में नहीं है"
+       "id": "a",
+       "en": "No, 3 is not in B",
+       "hi": "नहीं, 3, B में नहीं है"
       },
       {
-       "id": "1",
-       "en": "1: x is still in (A ∪ B)′",
-       "hi": "1: x अब भी (A ∪ B)′ में है"
+       "id": "b",
+       "en": "Yes, it is in A",
+       "hi": "हाँ, वह A में है"
       }
      ],
-     "answer": "0"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "input:A",
-     "expect": "toggled",
+     "target": "end:*",
+     "expect": "built:0",
      "say": {
-      "en": "Turn switch A on and watch the NOR output.",
-      "hi": "स्विच A चालू करो और NOR का आउटपुट देखो।"
+      "en": "Build A ∩ B on the lower line.",
+      "hi": "नीचे की रेखा पर A ∩ B बनाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "gate:OR",
-     "expect": "output:1",
+     "target": "ask:1",
+     "expect": "picked:1",
      "say": {
-      "en": "Tap the OR gate. Compare its output with NOR for the same switches.",
-      "hi": "OR गेट पर टैप करो। उन्हीं स्विचों पर उसका आउटपुट NOR से मिलाओ।"
+      "en": "Tap 2 for the union.",
+      "hi": "सम्मिलन के लिए 2 पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "end:*",
+     "expect": "built:1",
+     "say": {
+      "en": "Build A ∪ B.",
+      "hi": "A ∪ B बनाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "For every setting, NOR gives the opposite of OR: (A ∪ B)′ holds exactly the members of U that A ∪ B leaves out. Look at its truth table: NOR is 1 only in the row A = 0, B = 0, which is where x is in A′ AND in B′. So (A ∪ B)′ = A′ ∩ B′. In the same way (A ∩ B)′ = A′ ∪ B′. These are De Morgan's laws. Also A ∪ A′ = U and A ∩ A′ = φ.",
-      "hi": "हर स्थिति में NOR, OR का उल्टा देता है: (A ∪ B)′ में ठीक U के वे सदस्य हैं जिन्हें A ∪ B छोड़ देता है। उसकी सत्य सारणी देखो: NOR केवल A = 0, B = 0 वाली पंक्ति में 1 है, जहाँ x, A′ में और B′ में दोनों में है। इसलिए (A ∪ B)′ = A′ ∩ B′। इसी तरह (A ∩ B)′ = A′ ∪ B′। ये डी मॉर्गन के नियम हैं। साथ ही A ∪ A′ = U और A ∩ A′ = φ।"
+      "en": "3 is in A but not in B, so the intersection leaves it out: (3, 7). The union needs only one of them, so it runs from 1 to 9: [1, 9].",
+      "hi": "3, A में है पर B में नहीं, इसलिए सर्वनिष्ठ में नहीं आता: (3, 7)। सम्मिलन के लिए एक में होना काफ़ी है, इसलिए वह 1 से 9 तक है: [1, 9]।"
      }
     },
     {
@@ -919,55 +1474,185 @@
      "items": [
       {
        "q": {
-        "en": "U = {1, 2, …, 10} and A = {1, 3, 5, 7, 9}. What is A′?",
-        "hi": "U = {1, 2, …, 10} और A = {1, 3, 5, 7, 9}। A′ क्या है?"
+        "en": "[0, 3] ∩ [3, 7] is",
+        "hi": "[0, 3] ∩ [3, 7] है"
        },
        "options": [
-        "{2, 4, 6, 8, 10}",
-        "{1, 3, 5, 7, 9}",
-        "φ"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A′ keeps the members of U that are not in A: the even numbers.",
-        "hi": "A′, U के वे सदस्य रखता है जो A में नहीं: सम संख्याएँ।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "That is A itself, not its complement.",
-         "hi": "यह स्वयं A है, उसका पूरक नहीं।"
+         "en": "φ",
+         "hi": "φ है"
         },
         {
-         "en": "φ would be the complement of U, not of A.",
-         "hi": "φ, U का पूरक होगा, A का नहीं।"
+         "en": "[0, 7]",
+         "hi": "[0, 7] है"
+        },
+        {
+         "en": "{3}",
+         "hi": "{3} है"
         }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "3 is in both, and nothing else is.",
+        "hi": "3 दोनों में है, और कुछ नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Both intervals are closed at 3, so 3 is shared.",
+         "hi": "दोनों अंतराल 3 पर संवृत हैं, इसलिए 3 साझा है।"
+        },
+        {
+         "en": "That is the union.",
+         "hi": "वह सम्मिलन है।"
+        },
+        ""
        ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Test 3, 7 and 9 with the arrow for both answers.",
+      "hi": "दोनों जवाबों के लिए तीर से 3, 7 और 9 जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-shade-difference",
+   "topic": "1.10",
+   "template": "venn",
+   "title": {
+    "en": "Colour what is left",
+    "hi": "जो बचा उसे रंगो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "shade",
+    "sets": 2,
+    "asks": [
+     "A − B",
+     "B − A",
+     "A′",
+     "(A ∪ B)′"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "right:0",
+     "say": {
+      "en": "Tap the parts that make A − B: in A but not in B.",
+      "hi": "A − B वाले हिस्सों पर टैप करो: A में है पर B में नहीं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "ask:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Tap 2: B − A.",
+      "hi": "2 पर टैप करो: B − A।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "right:1",
+     "say": {
+      "en": "Colour B − A. Clear the old colour if you need to.",
+      "hi": "B − A रंगो। ज़रूरत हो तो पुराना रंग हटाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now A′. How many parts of the picture will be coloured?",
+      "hi": "अब A′। चित्र के कितने हिस्से रंगे जाएँगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "1 part",
+       "hi": "1 हिस्सा"
       },
       {
+       "id": "b",
+       "en": "3 parts",
+       "hi": "3 हिस्से"
+      },
+      {
+       "id": "c",
+       "en": "2 parts",
+       "hi": "2 हिस्से"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "ask:2",
+     "expect": "picked:2",
+     "say": {
+      "en": "Tap 3: A′.",
+      "hi": "3 पर टैप करो: A′।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "right:2",
+     "say": {
+      "en": "Colour everything in U that is outside A.",
+      "hi": "U में A के बाहर का सब कुछ रंगो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A′ has two parts: the part only in B, and the part outside both circles. Leaving out the outside is the usual slip.",
+      "hi": "A′ के दो हिस्से हैं: सिर्फ़ B वाला, और दोनों वृत्तों के बाहर वाला। बाहर वाला हिस्सा अक्सर छूट जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
        "q": {
-        "en": "Which is always equal to (A ∩ B)′?",
-        "hi": "(A ∩ B)′ हमेशा किसके बराबर है?"
+        "en": "Which two sets have exactly the same picture?",
+        "hi": "किन दो समुच्चयों का चित्र बिल्कुल एक जैसा है?"
        },
        "options": [
-        "A′ ∪ B′",
-        "A′ ∩ B′",
-        "A ∪ B"
+        {
+         "en": "A − B and A ∩ B′",
+         "hi": "A − B और A ∩ B′"
+        },
+        {
+         "en": "A − B and B′",
+         "hi": "A − B और B′"
+        },
+        {
+         "en": "A − B and B − A",
+         "hi": "A − B और B − A"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "Not in both means not in A, or not in B.",
-        "hi": "\"दोनों में नहीं\" का अर्थ है A में नहीं, या B में नहीं।"
+        "en": "Both mean in A and not in B.",
+        "hi": "दोनों का मतलब है A में है और B में नहीं।"
        },
        "wrong": [
         "",
         {
-         "en": "A′ ∩ B′ is (A ∪ B)′: in neither set, which is stricter.",
-         "hi": "A′ ∩ B′, (A ∪ B)′ है: किसी में नहीं, जो ज़्यादा सख़्त है।"
+         "en": "B′ also has the outside part.",
+         "hi": "B′ में बाहर का हिस्सा भी है।"
         },
         {
-         "en": "A ∪ B contains A ∩ B, so it cannot be its complement.",
-         "hi": "A ∪ B में A ∩ B शामिल है, इसलिए वह उसका पूरक नहीं हो सकता।"
+         "en": "They are the two opposite crescents.",
+         "hi": "वे दो अलग तरफ़ के हिस्से हैं।"
         }
        ]
       }
@@ -976,8 +1661,448 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try all four switch settings on both gates. Check that OR and NOR always disagree, and find the only setting where x is in (A ∪ B)′.",
-      "hi": "दोनों गेटों पर चारों स्विच स्थितियाँ आज़माओ। जाँचो कि OR और NOR हमेशा उल्टे रहते हैं, और वह अकेली स्थिति खोजो जहाँ x, (A ∪ B)′ में है।"
+      "en": "Try 4: (A ∪ B)′. Say which numbers from your last example would sit there.",
+      "hi": "4 आज़माओ: (A ∪ B)′। बताओ कि पिछले उदाहरण की कौन सी संख्याएँ वहाँ बैठेंगी।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-test-the-law",
+   "topic": "1.10b",
+   "template": "venn",
+   "title": {
+    "en": "Is this law true?",
+    "hi": "क्या यह नियम सही है?"
+   },
+   "minutes": 9,
+   "level": "core",
+   "config": {
+    "mode": "law",
+    "sets": 2,
+    "laws": [
+     [
+      "(A ∪ B)′",
+      "A′ ∩ B′"
+     ],
+     [
+      "(A ∩ B)′",
+      "A′ ∩ B′"
+     ],
+     [
+      "(A ∩ B)′",
+      "A′ ∪ B′"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which parts will (A ∪ B)′ colour?",
+      "hi": "(A ∪ B)′ कौन से हिस्से रंगेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Everything except the overlap",
+       "hi": "साझे हिस्से को छोड़कर सब कुछ"
+      },
+      {
+       "id": "b",
+       "en": "Only the part outside both circles",
+       "hi": "सिर्फ़ दोनों वृत्तों के बाहर का हिस्सा"
+      },
+      {
+       "id": "c",
+       "en": "The two crescents",
+       "hi": "दोनों तरफ़ के हिस्से"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "same:0",
+     "say": {
+      "en": "Law 1: shade the left side (A ∪ B)′, then the right side A′ ∩ B′. The two pictures are then compared.",
+      "hi": "नियम 1: पहले बायाँ पक्ष (A ∪ B)′ रंगो, फिर दायाँ पक्ष A′ ∩ B′। फिर दोनों चित्र मिलाए जाएँगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "law:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Tap law 2. It looks almost the same.",
+      "hi": "नियम 2 पर टैप करो। यह लगभग वैसा ही लगता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "differ:1",
+     "say": {
+      "en": "Shade its two sides. Which parts do not match?",
+      "hi": "इसके दोनों पक्ष रंगो। कौन से हिस्से नहीं मिलते?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Law 2 is false. (A ∩ B)′ leaves out only the overlap, but A′ ∩ B′ keeps only the outside. An element that is in A and not in B is in the first and not in the second.",
+      "hi": "नियम 2 ग़लत है। (A ∩ B)′ सिर्फ़ साझा हिस्सा छोड़ता है, पर A′ ∩ B′ सिर्फ़ बाहर का हिस्सा रखता है। जो अवयव A में है और B में नहीं, वह पहले में है और दूसरे में नहीं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "law:2",
+     "expect": "picked:2",
+     "say": {
+      "en": "Tap law 3, with ∪ on the right side.",
+      "hi": "नियम 3 पर टैप करो, इसमें दाईं ओर ∪ है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "same:2",
+     "say": {
+      "en": "Shade both sides again and compare.",
+      "hi": "दोनों पक्ष फिर रंगो और मिलाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What happens to the sign when the complement goes inside the bracket?",
+        "hi": "पूरक कोष्ठक के अंदर जाए तो चिह्न का क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "It stays the same",
+         "hi": "वही रहता है"
+        },
+        {
+         "en": "It becomes −",
+         "hi": "वह − हो जाता है"
+        },
+        {
+         "en": "∪ becomes ∩, and ∩ becomes ∪",
+         "hi": "∪ से ∩, और ∩ से ∪ हो जाता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "This is what both true laws show.",
+        "hi": "दोनों सही नियम यही दिखाते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "That was law 2, and it failed.",
+         "hi": "वह नियम 2 था, और वह नहीं मिला।"
+        },
+        {
+         "en": "Neither right side has a difference.",
+         "hi": "किसी दाएँ पक्ष में अंतर नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Go back to law 2 and give a pair of small sets that shows it is false.",
+      "hi": "नियम 2 पर लौटो और दो छोटे समुच्चय बताओ जो इसे ग़लत दिखाएँ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-three-circles",
+   "topic": "1.10b",
+   "template": "venn",
+   "title": {
+    "en": "Three circles, one law",
+    "hi": "तीन वृत्त, एक नियम"
+   },
+   "minutes": 8,
+   "level": "stretch",
+   "config": {
+    "mode": "law",
+    "sets": 3,
+    "laws": [
+     [
+      "A ∩ (B ∪ C)",
+      "(A ∩ B) ∪ (A ∩ C)"
+     ],
+     [
+      "A ∪ (B ∩ C)",
+      "(A ∪ B) ∩ C"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many of the 8 parts make A ∩ (B ∪ C)?",
+      "hi": "8 में से कितने हिस्से A ∩ (B ∪ C) बनाते हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "3 parts",
+       "hi": "3 हिस्से"
+      },
+      {
+       "id": "b",
+       "en": "4 parts",
+       "hi": "4 हिस्से"
+      },
+      {
+       "id": "c",
+       "en": "1 part",
+       "hi": "1 हिस्सा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "same:0",
+     "say": {
+      "en": "Shade the left side: in A, and also in B or C. Then shade the right side.",
+      "hi": "बायाँ पक्ष रंगो: A में, और B या C में भी। फिर दायाँ पक्ष रंगो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "law:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Tap 2. Someone has moved the bracket.",
+      "hi": "2 पर टैप करो। किसी ने कोष्ठक खिसका दिया है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "region:*",
+     "expect": "differ:1",
+     "say": {
+      "en": "Shade both sides and see where they differ.",
+      "hi": "दोनों पक्ष रंगो और देखो वे कहाँ अलग हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The first is the distributive law: both sides colour the same three parts. In the second, an element that is only in A is on the left side but not on the right, because it is not in C. The bracket cannot be moved.",
+      "hi": "पहला बंटन नियम है: दोनों पक्ष वही तीन हिस्से रंगते हैं। दूसरे में, जो अवयव सिर्फ़ A में है वह बाएँ पक्ष में है पर दाएँ में नहीं, क्योंकि वह C में नहीं है। कोष्ठक खिसका नहीं सकते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The correct right side for A ∪ (B ∩ C) is",
+        "hi": "A ∪ (B ∩ C) का सही दायाँ पक्ष है"
+       },
+       "options": [
+        {
+         "en": "(A ∪ B) ∩ C",
+         "hi": "(A ∪ B) ∩ C है"
+        },
+        {
+         "en": "(A ∪ B) ∩ (A ∪ C)",
+         "hi": "(A ∪ B) ∩ (A ∪ C) है"
+        },
+        {
+         "en": "(A ∩ B) ∪ (A ∩ C)",
+         "hi": "(A ∩ B) ∪ (A ∩ C) है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A joins each set in the bracket.",
+        "hi": "A कोष्ठक के हर समुच्चय के साथ जुड़ता है।"
+       },
+       "wrong": [
+        {
+         "en": "You have just seen this one fail.",
+         "hi": "यह अभी ग़लत निकला।"
+        },
+        "",
+        {
+         "en": "That goes with A ∩ (B ∪ C).",
+         "hi": "वह A ∩ (B ∪ C) के साथ है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name one number for each part that did not match, so that the two sides differ.",
+      "hi": "जो हिस्सा नहीं मिला, उसमें एक संख्या रखो ताकि दोनों पक्ष अलग हों।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-mathematics-kemh1-ch01-fill-the-counts",
+   "topic": "1.11",
+   "template": "venn",
+   "title": {
+    "en": "Fill the counts",
+    "hi": "गिनती भरो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "count",
+    "sets": 2,
+    "names": {
+     "A": {
+      "en": "plays cricket",
+      "hi": "क्रिकेट खेलता है"
+     },
+     "B": {
+      "en": "plays football",
+      "hi": "फ़ुटबॉल खेलता है"
+     }
+    },
+    "givens": [
+     {
+      "expr": "U",
+      "n": 80
+     },
+     {
+      "expr": "A",
+      "n": 42
+     },
+     {
+      "expr": "B",
+      "n": 35
+     },
+     {
+      "expr": "(A ∪ B)′",
+      "n": 16
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "explain",
+     "say": {
+      "en": "80 students were asked. 42 play cricket, 35 play football and 16 play neither. You have to find every part of the picture.",
+      "hi": "80 स्टूडेंट से पूछा गया। 42 क्रिकेट खेलते हैं, 35 फ़ुटबॉल और 16 कुछ नहीं। तुम्हें चित्र का हर हिस्सा निकालना है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "count:*",
+     "expect": "changed",
+     "say": {
+      "en": "Start with the part you already know: 16 are outside both circles.",
+      "hi": "उस हिस्से से शुरू करो जो पता है: 16 दोनों वृत्तों के बाहर हैं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many play both games?",
+      "hi": "दोनों खेल कितने खेलते हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "13",
+       "hi": "13 स्टूडेंट"
+      },
+      {
+       "id": "b",
+       "en": "7",
+       "hi": "7 स्टूडेंट"
+      },
+      {
+       "id": "c",
+       "en": "64",
+       "hi": "64 स्टूडेंट"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "count:*",
+     "expect": "solved",
+     "say": {
+      "en": "Set all four parts until every fact is true.",
+      "hi": "चारों हिस्से भरो जब तक हर बात सही न हो जाए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "80 − 16 = 64 play at least one game. 42 + 35 = 77, which is 13 too many, so 13 were counted twice: they play both. Then 42 − 13 = 29 play only cricket and 35 − 13 = 22 only football.",
+      "hi": "80 − 16 = 64 कम से कम एक खेल खेलते हैं। 42 + 35 = 77 है, जो 13 ज़्यादा है, यानी 13 दो बार गिने गए: वे दोनों खेलते हैं। फिर 42 − 13 = 29 सिर्फ़ क्रिकेट और 35 − 13 = 22 सिर्फ़ फ़ुटबॉल खेलते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If the number who play neither were 10, how many would play both?",
+        "hi": "अगर कुछ न खेलने वाले 10 होते, तो दोनों कितने खेलते?"
+       },
+       "options": [
+        {
+         "en": "19",
+         "hi": "19 स्टूडेंट"
+        },
+        {
+         "en": "7",
+         "hi": "7 स्टूडेंट"
+        },
+        {
+         "en": "13",
+         "hi": "13 स्टूडेंट"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The union would be 70, and 77 − 70 = 7.",
+        "hi": "सम्मिलन 70 होता, और 77 − 70 = 7।"
+       },
+       "wrong": [
+        {
+         "en": "A larger union means a smaller overlap, not a larger one.",
+         "hi": "सम्मिलन बड़ा होने पर साझा हिस्सा छोटा होता है, बड़ा नहीं।"
+        },
+        "",
+        {
+         "en": "The union changes, so the overlap changes too.",
+         "hi": "सम्मिलन बदला, तो साझा हिस्सा भी बदलेगा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change one part by 1 and watch which facts stop being true.",
+      "hi": "एक हिस्से को 1 से बदलो और देखो कौन सी बातें सही नहीं रहतीं।"
      }
     }
    ]
@@ -1007,7 +2132,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "1.8",
+   "topic": "1.9.1",
    "use": "Venn diagram base: two overlapping groups",
    "shows": "Two hula hoops lying on a school ground, overlapping, with a few cricket balls in one, kabaddi-style knee pads in the other and both in the overlap",
    "view": "From directly above, early morning light, short soft shadows",
@@ -1017,7 +2142,7 @@
   {
    "n": 4,
    "kind": "DIA",
-   "topic": "1.9",
+   "topic": "1.9.1",
    "use": "Base for union, intersection and difference",
    "shows": "A clean drawing of a rectangle (U) with two overlapping circles, no shading and no letters",
    "view": "Flat, centred, thin dark lines on white",
