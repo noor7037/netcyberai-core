@@ -6,44 +6,36 @@
  "source": "https://ncert.nic.in/textbook/pdf/keph1ps.pdf",
  "topics": [
   {
-   "n": "4.1",
-   "title": "Introduction",
-   "labs": [],
-   "why_no_lab": "An overview of what causes motion; the reader's photos of a football kick and a braking bus set the scene."
-  },
-  {
-   "n": "4.2",
-   "title": "Aristotle's fallacy",
-   "labs": [],
-   "why_no_lab": "A piece of history best told as a story in the reader; the inertia lab right after tests the idea."
-  },
-  {
    "n": "4.3",
-   "title": "The law of inertia",
+   "title": "Inertia and the first law",
    "labs": [
-    "c11-physics-keph1-ch04-inertia-ice"
+    "c11-physics-keph1-ch04-second-slope"
    ],
    "why_no_lab": null
   },
   {
-   "n": "4.4",
-   "title": "Newton's first law of motion",
-   "labs": [],
-   "why_no_lab": "It states the inertia lab's result as a law; the reader's bus and carrom examples complete it."
-  },
-  {
    "n": "4.5",
-   "title": "Newton's second law of motion and impulse",
+   "title": "Momentum and the second law",
    "labs": [
     "c11-physics-keph1-ch04-newton2"
    ],
    "why_no_lab": null
   },
   {
+   "n": "4.5.2",
+   "title": "Impulse: force and time",
+   "labs": [
+    "c11-physics-keph1-ch04-soft-catch"
+   ],
+   "why_no_lab": null
+  },
+  {
    "n": "4.6",
-   "title": "Newton's third law of motion",
-   "labs": [],
-   "why_no_lab": "The equal and opposite pair is felt in the momentum lab of 4.7 and shown by the reader's photos of rowing and a rocket launch."
+   "title": "Third law and free-body diagrams",
+   "labs": [
+    "c11-physics-keph1-ch04-lift-scale"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.7",
@@ -56,87 +48,120 @@
   {
    "n": "4.8",
    "title": "Equilibrium of a particle",
-   "labs": [],
-   "why_no_lab": "Adding concurrent forces to zero is vector work on paper, taught by the reader's worked example."
+   "labs": [
+    "c11-physics-keph1-ch04-three-ropes"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.9",
-   "title": "Common forces in mechanics: friction",
+   "title": "Common forces: friction, tension, spring",
    "labs": [
-    "c11-physics-keph1-ch04-static-kinetic",
+    "c11-physics-keph1-ch04-friction-grip",
     "c11-physics-keph1-ch04-incline-slip"
    ],
    "why_no_lab": null
   },
   {
    "n": "4.10",
-   "title": "Circular motion: cars on level and banked roads",
-   "labs": [],
-   "why_no_lab": "The whirling lab of 3.10 shows the needed centripetal force; banking is taught with the reader's ghat-road photo and a worked example."
-  },
-  {
-   "n": "4.11",
-   "title": "Solving problems in mechanics",
-   "labs": [],
-   "why_no_lab": "A method of free-body diagrams practised through the reader's worked problems."
+   "title": "Circular motion on roads",
+   "labs": [
+    "c11-physics-keph1-ch04-banked-turn"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-physics-keph1-ch04-inertia-ice",
+   "id": "c11-physics-keph1-ch04-second-slope",
    "topic": "4.3",
-   "template": "forces",
+   "template": "mechbench",
    "title": {
-    "en": "Inertia: one push on ice",
-    "hi": "जड़त्व: बर्फ़ पर एक धक्का"
+    "en": "Lower the second slope",
+    "hi": "दूसरी ढाल को कम करो"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "push",
-    "surface": "ice",
-    "object": "box"
+    "mode": "galileo",
+    "a": 60
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Release the ball. Note the height it reaches and the distance it goes.",
+      "hi": "गेंद छोड़ो। पहुँची ऊँचाई और चली दूरी नोट करो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "You give a wooden crate one short push. On which floor will it slide farther: ice or carpet?",
-      "hi": "तुम लकड़ी के बक्से को एक छोटा धक्का देते हो। वह किस फ़र्श पर ज़्यादा दूर फिसलेगा: बर्फ़ या कालीन?"
+      "en": "Now the second slope will be 30°. How high will the ball go?",
+      "hi": "अब दूसरी ढाल 30° होगी। गेंद कितनी ऊँची जाएगी?"
      },
      "options": [
       {
-       "id": "ice",
-       "en": "Ice, because it has much less friction",
-       "hi": "बर्फ़, क्योंकि उस पर घर्षण बहुत कम है"
+       "id": "a",
+       "en": "2.5 m, half of it",
+       "hi": "2.5 मीटर, आधी"
       },
       {
-       "id": "carpet",
-       "en": "Carpet, because it grips the crate",
-       "hi": "कालीन, क्योंकि वह बक्से को पकड़ता है"
+       "id": "b",
+       "en": "5 m, as before",
+       "hi": "5 मीटर, पहले जितनी"
       },
       {
-       "id": "same",
-       "en": "The same on both",
-       "hi": "दोनों पर बराबर"
+       "id": "c",
+       "en": "10 m, twice as high",
+       "hi": "10 मीटर, दोगुनी"
       }
      ],
-     "answer": "ice"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "push",
-     "expect": "stopped",
+     "target": "slider:a",
+     "expect": "a:30",
      "say": {
-      "en": "Press Push to give the crate on ice one shove, and watch until it stops.",
-      "hi": "धक्का दो दबाकर बर्फ़ पर रखे बक्से को एक धक्का दो, और रुकने तक देखो।"
+      "en": "Set the slope to 30°.",
+      "hi": "ढाल 30° करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Release the ball again.",
+      "hi": "गेंद फिर छोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The push lasts only a moment, yet the crate keeps sliding a long way. Nothing is needed to keep it moving; it is friction, an outside force, that slowly stops it. This tendency to keep the same velocity is inertia. Galileo saw that with no friction at all it would go on for ever.",
-      "hi": "धक्का एक पल का ही है, फिर भी बक्सा बहुत दूर तक फिसलता है। उसे चलाए रखने के लिए कुछ नहीं चाहिए; बाहरी बल, घर्षण, उसे धीरे-धीरे रोकता है। वेग बनाए रखने की इसी प्रवृत्ति को जड़त्व कहते हैं। गैलीलियो ने समझा कि घर्षण बिल्कुल न हो तो वह हमेशा चलता रहेगा।"
+      "en": "The height is again 5 m, but the path along the slope grew from 5.8 m to 10 m. A gentler slope needs a longer path.",
+      "hi": "ऊँचाई फिर 5 m है, पर ढाल पर रास्ता 5.8 m से 10 m हो गया। हल्की ढाल पर रास्ता लंबा चाहिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "a:0",
+     "say": {
+      "en": "Now make the second part flat: 0°.",
+      "hi": "अब दूसरा हिस्सा समतल करो: 0°।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "flat",
+     "say": {
+      "en": "Release the ball. When will it reach 5 m?",
+      "hi": "गेंद छोड़ो। वह 5 m पर कब पहुँचेगी?"
      }
     },
     {
@@ -144,73 +169,73 @@
      "items": [
       {
        "q": {
-        "en": "A bus brakes suddenly and the standing passengers lurch forward. Why?",
-        "hi": "बस अचानक ब्रेक लगाती है और खड़े यात्री आगे की ओर झुक जाते हैं। क्यों?"
+        "en": "On the smooth flat part the net force on the ball is",
+        "hi": "चिकने समतल हिस्से पर गेंद पर कुल बल है"
        },
        "options": [
         {
-         "en": "Their bodies tend to keep moving forward",
-         "hi": "उनके शरीर आगे चलते रहने की प्रवृत्ति रखते हैं"
+         "en": "forward",
+         "hi": "आगे की तरफ़"
         },
         {
-         "en": "A force pushes them forward",
-         "hi": "कोई बल उन्हें आगे धकेलता है"
+         "en": "backward",
+         "hi": "पीछे की तरफ़"
         },
         {
-         "en": "The bus pulls them forward",
-         "hi": "बस उन्हें आगे खींचती है"
+         "en": "zero",
+         "hi": "शून्य"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "The bus slows, but the passengers' bodies keep their forward velocity by inertia until their feet and the handles slow them.",
-        "hi": "बस धीमी होती है, पर जड़त्व के कारण यात्रियों के शरीर आगे का वेग बनाए रखते हैं, जब तक पैर और हैंडल उन्हें धीमा न करें।"
+        "en": "Its velocity does not change.",
+        "hi": "उसका वेग नहीं बदलता।"
        },
        "wrong": [
-        "",
         {
-         "en": "No forward force acts on them; they simply keep the velocity they already had.",
-         "hi": "उन पर आगे की ओर कोई बल नहीं लगता; वे बस पहले वाला वेग बनाए रखते हैं।"
+         "en": "Then it would get faster.",
+         "hi": "तब वह तेज़ होती जाती।"
         },
         {
-         "en": "The braking bus actually pulls their feet backward, which is why the top of the body tips forward.",
-         "hi": "ब्रेक लगती बस उनके पैरों को पीछे खींचती है, इसीलिए शरीर का ऊपरी भाग आगे झुकता है।"
-        }
+         "en": "Then it would slow down.",
+         "hi": "तब वह धीमी होती।"
+        },
+        ""
        ]
       },
       {
        "q": {
-        "en": "Why does the crate stop sooner on carpet than on ice?",
-        "hi": "कालीन पर बक्सा बर्फ़ से जल्दी क्यों रुकता है?"
+        "en": "On a real floor the ball stops because of",
+        "hi": "असली फ़र्श पर गेंद रुकती है"
        },
        "options": [
         {
-         "en": "Carpet gives more friction, a larger opposing force",
-         "hi": "कालीन ज़्यादा घर्षण, यानी बड़ा विरोधी बल देता है"
+         "en": "friction",
+         "hi": "घर्षण से"
         },
         {
-         "en": "The crate has less inertia on carpet",
-         "hi": "कालीन पर बक्से का जड़त्व कम हो जाता है"
+         "en": "inertia",
+         "hi": "जड़त्व से"
         },
         {
-         "en": "Moving things always stop by themselves",
-         "hi": "चलती चीज़ें हमेशा अपने-आप रुक जाती हैं"
+         "en": "the end of the push",
+         "hi": "धक्का ख़त्म होने से"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A larger friction force gives a larger deceleration, so the crate loses its speed faster.",
-        "hi": "बड़ा घर्षण बल बड़ा मंदन देता है, इसलिए बक्सा जल्दी अपनी चाल खो देता है।"
+        "en": "It is an outside force against the motion.",
+        "hi": "यह गति के उल्टा बाहरी बल है।"
        },
        "wrong": [
         "",
         {
-         "en": "Inertia depends on mass, and the crate's mass is the same on both floors.",
-         "hi": "जड़त्व द्रव्यमान पर निर्भर करता है, और बक्से का द्रव्यमान दोनों फ़र्शों पर एक-सा है।"
+         "en": "Inertia keeps it going.",
+         "hi": "जड़त्व तो उसे चलाए रखता है।"
         },
         {
-         "en": "That was Aristotle's idea; things stop only because a force such as friction acts on them.",
-         "hi": "यह अरस्तू का विचार था; चीज़ें केवल तब रुकती हैं जब घर्षण जैसा कोई बल उन पर लगे।"
+         "en": "No push is needed to keep moving.",
+         "hi": "चलते रहने के लिए धक्का नहीं चाहिए।"
         }
        ]
       }
@@ -219,8 +244,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try the same push on glass, wood, carpet and sand. Then try the trolley and the football.",
-      "hi": "यही धक्का काँच, लकड़ी, कालीन और रेत पर आज़माओ। फिर ट्रॉली और फ़ुटबॉल आज़माओ।"
+      "en": "Try 15° and 45° too. Which reading never changes?",
+      "hi": "15° और 45° भी करके देखो। कौन सा मान कभी नहीं बदलता?"
      }
     }
    ]
@@ -230,10 +255,10 @@
    "topic": "4.5",
    "template": "forces",
    "title": {
-    "en": "F = ma on a smooth track",
-    "hi": "चिकने पथ पर F = ma"
+    "en": "Force, mass and acceleration",
+    "hi": "बल, द्रव्यमान और त्वरण"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "mode": "newton2",
@@ -241,44 +266,44 @@
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "A steady 10 N pull acts on a 2 kg cart on a smooth track. What will its acceleration be?",
-      "hi": "चिकने पथ पर 2 kg की गाड़ी पर 10 N का एक-सा खिंचाव लगता है। उसका त्वरण कितना होगा?"
-     },
-     "options": [
-      {
-       "id": "5",
-       "en": "5 m/s²",
-       "hi": "5 m/s² होगा"
-      },
-      {
-       "id": "20",
-       "en": "20 m/s²",
-       "hi": "20 m/s² होगा"
-      },
-      {
-       "id": "0.2",
-       "en": "0.2 m/s²",
-       "hi": "0.2 m/s² होगा"
-      }
-     ],
-     "answer": "5"
-    },
-    {
      "kind": "do",
      "target": "push",
      "expect": "measured",
      "say": {
-      "en": "Press Go and watch the dots on the tape spread out as the cart speeds up.",
-      "hi": "चलो दबाओ और गाड़ी के तेज़ होने के साथ टेप पर बिंदुओं को फैलते देखो।"
+      "en": "Push the 2 kg cart and read its acceleration.",
+      "hi": "2 kg की गाड़ी को धकेलो और त्वरण पढ़ो।"
      }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With the same force, the mass is doubled. What happens to the acceleration?",
+      "hi": "बल वही रखकर द्रव्यमान दोगुना किया। त्वरण का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "it is doubled",
+       "hi": "दोगुना हो जाएगा"
+      },
+      {
+       "id": "b",
+       "en": "it is halved",
+       "hi": "आधा हो जाएगा"
+      },
+      {
+       "id": "c",
+       "en": "it stays the same",
+       "hi": "वही रहेगा"
+      }
+     ],
+     "answer": "b"
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The dots get farther apart because the speed rises steadily. Newton's second law says the net force equals the rate of change of momentum, and for a fixed mass F = ma. So a = F ÷ m = 10 ÷ 2 = 5 m/s². Double the mass and the same force gives half the acceleration.",
-      "hi": "बिंदु दूर-दूर होते जाते हैं क्योंकि चाल लगातार बढ़ती है। न्यूटन का दूसरा नियम कहता है कि कुल बल संवेग के बदलने की दर के बराबर है, और स्थिर द्रव्यमान के लिए F = ma। इसलिए a = F ÷ m = 10 ÷ 2 = 5 m/s²। द्रव्यमान दोगुना करो तो उसी बल से आधा त्वरण मिलता है।"
+      "en": "a = F ÷ m. Twice the mass with the same force gives half the acceleration. But the momentum gained each second is the same, because Δp = F Δt.",
+      "hi": "a = F ÷ m। वही बल और दोगुना द्रव्यमान, तो आधा त्वरण। पर हर सेकंड मिला संवेग वही है, क्योंकि Δp = F Δt।"
      }
     },
     {
@@ -286,64 +311,64 @@
      "items": [
       {
        "q": {
-        "en": "The same 10 N pulls a 4 kg cart. What is the acceleration?",
-        "hi": "वही 10 N का बल 4 kg की गाड़ी को खींचता है। त्वरण कितना है?"
+        "en": "A 12 N net force acts on a 3 kg cart. Its acceleration is",
+        "hi": "3 kg की गाड़ी पर 12 N का कुल बल लगता है। त्वरण है"
        },
        "options": [
-        "2.5 m/s²",
-        "5 m/s²",
-        "40 m/s²"
+        "36 m/s²",
+        "0.25 m/s²",
+        "4 m/s²"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "a = F ÷ m = 10 ÷ 4 = 2.5 m/s²: twice the mass, half the acceleration.",
-        "hi": "a = F ÷ m = 10 ÷ 4 = 2.5 m/s²: दोगुना द्रव्यमान, आधा त्वरण।"
+        "en": "12 ÷ 3 = 4.",
+        "hi": "12 ÷ 3 = 4।"
        },
        "wrong": [
-        "",
         {
-         "en": "5 m/s² is the answer for 2 kg; more mass resists the change in motion more.",
-         "hi": "5 m/s² तो 2 kg का उत्तर है; ज़्यादा द्रव्यमान गति के बदलाव का ज़्यादा विरोध करता है।"
+         "en": "The two were multiplied.",
+         "hi": "दोनों को गुणा कर दिया।"
         },
         {
-         "en": "Multiplying force and mass gives N·kg, not an acceleration; divide instead.",
-         "hi": "बल और द्रव्यमान का गुणा N·kg देता है, त्वरण नहीं; भाग देना है।"
-        }
+         "en": "It was turned over: 3 ÷ 12.",
+         "hi": "उलट गया: 3 ÷ 12।"
+        },
+        ""
        ]
       },
       {
        "q": {
-        "en": "Newton's second law, in its general form, says force equals the rate of change of:",
-        "hi": "न्यूटन का दूसरा नियम, अपने सामान्य रूप में, कहता है कि बल बराबर है किसके बदलने की दर के:"
+        "en": "Force and mass are both doubled. The acceleration",
+        "hi": "बल और द्रव्यमान दोनों दोगुने किए। त्वरण"
        },
        "options": [
         {
-         "en": "Momentum",
-         "hi": "संवेग"
+         "en": "stays the same",
+         "hi": "वही रहता है"
         },
         {
-         "en": "Velocity",
-         "hi": "वेग"
+         "en": "becomes 2 times",
+         "hi": "2 गुना होता है"
         },
         {
-         "en": "Position",
-         "hi": "स्थिति"
+         "en": "becomes 4 times",
+         "hi": "4 गुना होता है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "F = dp/dt, with p = mv. When m is constant this becomes F = m dv/dt = ma.",
-        "hi": "F = dp/dt, जहाँ p = mv। m स्थिर हो तो यह F = m dv/dt = ma बन जाता है।"
+        "en": "2F ÷ 2m = F ÷ m.",
+        "hi": "2F ÷ 2m = F ÷ m।"
        },
        "wrong": [
         "",
         {
-         "en": "Rate of change of velocity is acceleration, which still needs the mass to give force.",
-         "hi": "वेग के बदलने की दर त्वरण है, बल पाने के लिए उसमें द्रव्यमान भी चाहिए।"
+         "en": "The mass has also grown.",
+         "hi": "द्रव्यमान भी तो बढ़ा है।"
         },
         {
-         "en": "Rate of change of position is velocity; a body can move with no force at all.",
-         "hi": "स्थिति के बदलने की दर वेग है; कोई वस्तु बिना बल के भी चल सकती है।"
+         "en": "F and m work against each other.",
+         "hi": "F और m एक-दूसरे के उल्टा असर करते हैं।"
         }
        ]
       }
@@ -352,8 +377,330 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the force and the mass and press Go again. Can you find two different pairs that give the same acceleration?",
-      "hi": "बल और द्रव्यमान बदलकर फिर चलो दबाओ। क्या तुम ऐसी दो अलग जोड़ियाँ खोज सकते हो जो एक-सा त्वरण दें?"
+      "en": "Change the force and the mass. Find two different pairs that give the same acceleration.",
+      "hi": "बल और द्रव्यमान बदलो। ऐसी दो अलग जोड़ियाँ ढूँढो जिनसे त्वरण एक ही मिले।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch04-soft-catch",
+   "topic": "4.5.2",
+   "template": "mechbench",
+   "title": {
+    "en": "Make the catch softer",
+    "hi": "कैच को नरम बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "impulse",
+    "v": 12,
+    "T": 0.02
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Throw the ball at stiff hands: it stops in 0.02 s. Read the force.",
+      "hi": "कड़े हाथों पर गेंद फेंको: वह 0.02 s में रुकती है। बल पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The hands now take 0.04 s. What will the force be?",
+      "hi": "अब हाथ 0.04 s लेते हैं। बल कितना होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "180 N",
+       "hi": "180 न्यूटन"
+      },
+      {
+       "id": "b",
+       "en": "45 N",
+       "hi": "45 न्यूटन"
+      },
+      {
+       "id": "c",
+       "en": "90 N",
+       "hi": "90 न्यूटन"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:T",
+     "expect": "T:0.04",
+     "say": {
+      "en": "Set the time to 0.04 s. Watch the box on the graph.",
+      "hi": "समय 0.04 s करो। ग्राफ़ का डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The box is twice as wide and half as high. Its area is still 1.8 N s, the momentum of the ball.",
+      "hi": "डिब्बा दोगुना चौड़ा और आधा ऊँचा है। क्षेत्रफल अब भी 1.8 N s है, यानी गेंद का संवेग।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:T",
+     "expect": "soft",
+     "say": {
+      "en": "Find a time for which the force is 15 N or less.",
+      "hi": "ऐसा समय ढूँढो जिसमें बल 15 N या उससे कम हो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "done",
+     "say": {
+      "en": "Throw the ball and see how far the hands move back.",
+      "hi": "गेंद फेंको और देखो कि हाथ कितना पीछे जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "When the catch became softer, the impulse",
+        "hi": "कैच नरम होने पर आवेग"
+       },
+       "options": [
+        {
+         "en": "became smaller",
+         "hi": "कम हो गया"
+        },
+        {
+         "en": "became larger",
+         "hi": "ज़्यादा हो गया"
+        },
+        {
+         "en": "did not change",
+         "hi": "नहीं बदला"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "It is m v for this ball.",
+        "hi": "इस गेंद के लिए वह m v है।"
+       },
+       "wrong": [
+        {
+         "en": "Only the force became smaller.",
+         "hi": "कम सिर्फ़ बल हुआ।"
+        },
+        {
+         "en": "The time grew and the force fell equally.",
+         "hi": "समय जितना बढ़ा, बल उतना घटा।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "The ball now comes twice as fast. In the same time the force is",
+        "hi": "अब गेंद दोगुनी तेज़ आती है। उतने ही समय में बल है"
+       },
+       "options": [
+        {
+         "en": "doubled",
+         "hi": "दोगुना"
+        },
+        {
+         "en": "the same",
+         "hi": "वही"
+        },
+        {
+         "en": "four times",
+         "hi": "चार गुना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Δp is doubled.",
+        "hi": "Δp दोगुना है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The momentum to be stopped is larger.",
+         "hi": "रोकने वाला संवेग ज़्यादा है।"
+        },
+        {
+         "en": "Momentum has v, not v².",
+         "hi": "संवेग में v है, v² नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Set the speed to 18 m/s and keep the force below 25 N. How much time do you need?",
+      "hi": "चाल 18 m/s करो और बल 25 N से कम रखो। कितना समय चाहिए?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch04-lift-scale",
+   "topic": "4.6",
+   "template": "mechbench",
+   "title": {
+    "en": "What does the scale show?",
+    "hi": "मशीन क्या दिखाती है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "lift",
+    "a": 0,
+    "m": 50
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The lift moves up at a steady speed. What does the scale show for a 50 kg person?",
+      "hi": "लिफ़्ट एक जैसी चाल से ऊपर जा रही है। 50 kg के इंसान के लिए मशीन क्या दिखाएगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "more than 500 N",
+       "hi": "500 न्यूटन से ज़्यादा"
+      },
+      {
+       "id": "b",
+       "en": "500 N",
+       "hi": "500 न्यूटन"
+      },
+      {
+       "id": "c",
+       "en": "less than 500 N",
+       "hi": "500 न्यूटन से कम"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Steady speed means a = 0, so N = mg = 500 N. This is what you see now.",
+      "hi": "एक जैसी चाल यानी a = 0, इसलिए N = mg = 500 N। अभी यही दिख रहा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "a:4",
+     "say": {
+      "en": "Let the lift speed up on its way up: a = +4 m/s².",
+      "hi": "लिफ़्ट ऊपर जाते हुए तेज़ हो: a = +4 m/s² करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "a:-4",
+     "say": {
+      "en": "Now make a = −4 m/s².",
+      "hi": "अब a = −4 m/s² करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "weightless",
+     "say": {
+      "en": "Let the cable break: a = −10 m/s².",
+      "hi": "रस्सी टूट जाए: a = −10 m/s² करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A lift going up slows down at 4 m/s². The 50 kg person sees",
+        "hi": "ऊपर जाती लिफ़्ट 4 m/s² से धीमी होती है। 50 kg के इंसान को दिखेगा"
+       },
+       "options": [
+        "700 N",
+        "500 N",
+        "300 N"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "a is downward, so N = 50 × 6.",
+        "hi": "a नीचे की तरफ़ है, इसलिए N = 50 × 6।"
+       },
+       "wrong": [
+        {
+         "en": "The motion is up, but the acceleration is down.",
+         "hi": "गति ऊपर है, पर त्वरण नीचे है।"
+        },
+        {
+         "en": "It is not at a steady speed.",
+         "hi": "चाल एक जैसी नहीं है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "In free fall the weight mg is",
+        "hi": "मुक्त पतन में भार mg है"
+       },
+       "options": [
+        {
+         "en": "500 N, as always",
+         "hi": "500 N, हमेशा जितना"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "1000 N",
+         "hi": "1000 N, यानी दोगुना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Only N is zero.",
+        "hi": "शून्य सिर्फ़ N है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The earth still pulls.",
+         "hi": "धरती अब भी खींचती है।"
+        },
+        {
+         "en": "mg does not change with the motion.",
+         "hi": "mg गति से नहीं बदलता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the mass too. For which acceleration does everybody see twice their weight? Can the slider reach it?",
+      "hi": "द्रव्यमान भी बदलो। किस त्वरण पर हर किसी को अपने भार का दोगुना दिखेगा? क्या स्लाइडर वहाँ तक पहुँचता है?"
      }
     }
    ]
@@ -363,10 +710,10 @@
    "topic": "4.7",
    "template": "forces",
    "title": {
-    "en": "Carts that stick: momentum is conserved",
-    "hi": "चिपकने वाली गाड़ियाँ: संवेग संरक्षित रहता है"
+    "en": "Carts that stick",
+    "hi": "गाड़ियाँ जो चिपक जाती हैं"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "mode": "collision",
@@ -375,44 +722,62 @@
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "release",
+     "expect": "moved",
+     "say": {
+      "en": "Release cart A and watch the two carts.",
+      "hi": "गाड़ी A छोड़ो और दोनों गाड़ियाँ देखो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Cart A (1 kg) rolls at 2 m/s into cart B (1 kg) at rest, and they stick together. How fast do they move afterwards?",
-      "hi": "गाड़ी A (1 kg) 2 m/s से रुकी हुई गाड़ी B (1 kg) से टकराती है, और दोनों चिपक जाती हैं। बाद में वे कितनी तेज़ चलेंगी?"
+      "en": "Cart A is 1 kg at 2 m/s, cart B is 1 kg at rest. After they stick, the speed will be",
+      "hi": "गाड़ी A 1 kg, 2 m/s पर, गाड़ी B 1 kg रुकी। चिपकने के बाद चाल होगी"
      },
      "options": [
       {
-       "id": "1",
-       "en": "1 m/s",
-       "hi": "1 m/s से"
+       "id": "a",
+       "en": "2 m/s, the same",
+       "hi": "2 m/s, वही"
       },
       {
-       "id": "2",
-       "en": "2 m/s",
-       "hi": "2 m/s से"
+       "id": "b",
+       "en": "zero",
+       "hi": "शून्य"
       },
       {
-       "id": "0",
-       "en": "They stop",
-       "hi": "दोनों रुक जाएँगी"
+       "id": "c",
+       "en": "1 m/s, half",
+       "hi": "1 m/s, आधी"
       }
      ],
-     "answer": "1"
+     "answer": "c"
     },
     {
      "kind": "do",
      "target": "release",
      "expect": "collided",
      "say": {
-      "en": "Press Release and watch the carts meet.",
-      "hi": "छोड़ो दबाओ और गाड़ियों को टकराते देखो।"
+      "en": "Run it again and watch the moment of the collision.",
+      "hi": "फिर चलाओ और टक्कर का पल देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Before: momentum = 1 × 2 = 2 kg·m/s. After: the joined 2 kg must carry the same 2 kg·m/s, so v = 1 m/s. During the bump, A pushes B and B pushes A back with an equal and opposite force for the same time (Newton's third law), so the momentum one gains the other loses.",
-      "hi": "पहले: संवेग = 1 × 2 = 2 kg·m/s। बाद में: जुड़ी हुई 2 kg गाड़ियों का संवेग भी 2 kg·m/s होना चाहिए, इसलिए v = 1 m/s। टक्कर के समय A, B को धकेलता है और B, A को उतने ही समय तक बराबर और उलटे बल से धकेलता है (न्यूटन का तीसरा नियम), इसलिए एक जितना संवेग पाता है, दूसरा उतना खोता है।"
+      "en": "The two carts now move together at 1 m/s. Momentum before is 2 kg m/s and after it is 2 kg m/s, so it is conserved. The kinetic energy fell from 2 J to 1 J.",
+      "hi": "दोनों गाड़ियाँ अब 1 m/s से साथ चलती हैं। संवेग पहले 2 kg m/s और बाद में भी 2 kg m/s है, इसलिए वह संरक्षित है। गतिज ऊर्जा 2 J से 1 J रह गई।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "release",
+     "expect": "stopped",
+     "say": {
+      "en": "Let the run finish and read the two numbers on the screen.",
+      "hi": "चलने दो और स्क्रीन के दोनों नंबर पढ़ो।"
      }
     },
     {
@@ -420,64 +785,73 @@
      "items": [
       {
        "q": {
-        "en": "During the collision, how does the force of A on B compare with the force of B on A?",
-        "hi": "टक्कर के समय A का B पर बल, B के A पर बल से कैसा है?"
+        "en": "Cart B is made 3 kg and cart A stays 1 kg at 2 m/s. After sticking, the common speed is",
+        "hi": "गाड़ी B को 3 kg कर दिया और A 1 kg, 2 m/s पर है। चिपकने पर चाल है"
        },
        "options": [
         {
-         "en": "Equal in size, opposite in direction",
-         "hi": "परिमाण में बराबर, दिशा में उलटा"
+         "en": "0.5 m/s, half",
+         "hi": "0.5 m/s, यानी आधा"
         },
         {
-         "en": "A's force is bigger, since A was moving",
-         "hi": "A का बल बड़ा, क्योंकि A चल रहा था"
+         "en": "2 m/s, unchanged",
+         "hi": "2 m/s, वही"
         },
         {
-         "en": "B's force is bigger, since B was at rest",
-         "hi": "B का बल बड़ा, क्योंकि B रुका था"
+         "en": "1 m/s, half",
+         "hi": "1 m/s, यानी आधा"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Action and reaction are always equal and opposite, whichever body was moving.",
-        "hi": "क्रिया और प्रतिक्रिया हमेशा बराबर और उलटी होती हैं, चाहे कोई भी वस्तु चल रही हो।"
+        "en": "2 ÷ 4 = 0.5.",
+        "hi": "2 ÷ 4 = 0.5।"
        },
        "wrong": [
         "",
         {
-         "en": "Being in motion does not make a force bigger; the pair of forces is always equal.",
-         "hi": "चलते रहने से बल बड़ा नहीं होता; बलों का जोड़ा हमेशा बराबर होता है।"
+         "en": "The mass grew.",
+         "hi": "द्रव्यमान बढ़ा।"
         },
         {
-         "en": "Being at rest does not let B push harder; the third law holds for every pair.",
-         "hi": "रुके होने से B ज़्यादा ज़ोर से नहीं धकेलता; तीसरा नियम हर जोड़े पर लागू है।"
+         "en": "The masses were not added.",
+         "hi": "द्रव्यमान जोड़े नहीं गए।"
         }
        ]
       },
       {
        "q": {
-        "en": "If cart A were 2 kg (still at 2 m/s) and B 1 kg, the joined carts would move at:",
-        "hi": "अगर गाड़ी A 2 kg की होती (2 m/s से) और B 1 kg की, तो जुड़ी गाड़ियाँ चलतीं:"
+        "en": "The kinetic energy after a sticky collision",
+        "hi": "चिपकने वाली टक्कर के बाद गतिज ऊर्जा"
        },
        "options": [
-        "About 1.33 m/s",
-        "2 m/s",
-        "1 m/s"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Momentum 2 × 2 = 4 kg·m/s is shared by 3 kg, so v = 4 ÷ 3 ≈ 1.33 m/s.",
-        "hi": "संवेग 2 × 2 = 4 kg·m/s अब 3 kg में बँटता है, इसलिए v = 4 ÷ 3 ≈ 1.33 m/s।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "Keeping 2 m/s would mean more momentum after than before, because the mass grew.",
-         "hi": "2 m/s बनाए रखने का अर्थ होगा कि बाद में संवेग पहले से ज़्यादा, क्योंकि द्रव्यमान बढ़ गया।"
+         "en": "is the same",
+         "hi": "वही है"
         },
         {
-         "en": "1 m/s is the equal-mass answer; a heavier A brings more momentum.",
-         "hi": "1 m/s बराबर द्रव्यमान का उत्तर है; भारी A ज़्यादा संवेग लाता है।"
+         "en": "is less than before",
+         "hi": "पहले से कम है"
+        },
+        {
+         "en": "is more than before",
+         "hi": "पहले से ज़्यादा है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Some of it became heat and sound.",
+        "hi": "उसका कुछ हिस्सा ऊष्मा और आवाज़ बना।"
+       },
+       "wrong": [
+        {
+         "en": "Only an elastic collision keeps it.",
+         "hi": "सिर्फ़ प्रत्यास्थ टक्कर में वह बचती है।"
+        },
+        "",
+        {
+         "en": "Energy cannot be created here.",
+         "hi": "ऊर्जा यहाँ बन नहीं सकती।"
         }
        ]
       }
@@ -486,21 +860,171 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the masses of A and B and release again. Check that the total momentum before and after is always the same.",
-      "hi": "A और B के द्रव्यमान बदलकर फिर छोड़ो। जाँचो कि पहले और बाद का कुल संवेग हमेशा एक-सा रहता है।"
+      "en": "Make cart A heavy and cart B light, then the other way round. Which total never changes?",
+      "hi": "A को भारी और B को हल्का करो, फिर उल्टा। कौन सा कुल कभी नहीं बदलता?"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch04-static-kinetic",
+   "id": "c11-physics-keph1-ch04-three-ropes",
+   "topic": "4.8",
+   "template": "vectorbench",
+   "title": {
+    "en": "Three ropes on one ring",
+    "hi": "एक छल्ले पर तीन रस्सियाँ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "balance"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "drag:c",
+     "expect": "dragged",
+     "say": {
+      "en": "Drag the tip of the third force F₃ and watch the red arrow.",
+      "hi": "तीसरे बल F₃ का सिरा खींचो और लाल तीर देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What must the three forces add up to for the ring to stay still?",
+      "hi": "छल्ला स्थिर रहे, इसके लिए तीनों बलों का जोड़ क्या होना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the biggest of them",
+       "hi": "उनमें सबसे बड़ा"
+      },
+      {
+       "id": "b",
+       "en": "twice the smallest",
+       "hi": "सबसे छोटे का दोगुना"
+      },
+      {
+       "id": "c",
+       "en": "zero",
+       "hi": "शून्य"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "drag:c",
+     "expect": "balanced",
+     "say": {
+      "en": "Move F₃ until the red arrow disappears.",
+      "hi": "F₃ को तब तक घुमाओ जब लाल तीर गायब हो जाए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The red arrow is the net force. When it vanishes the three concurrent forces add to zero and the ring is in equilibrium.",
+      "hi": "लाल तीर कुल बल है। जब वह गायब होता है, तीनों समवर्ती बलों का जोड़ शून्य होता है और छल्ला संतुलन में है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The ring is in equilibrium. The sum of the x-parts of the three forces is",
+        "hi": "छल्ला संतुलन में है। तीनों बलों के x-घटकों का जोड़ है"
+       },
+       "options": [
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "equal to the biggest force",
+         "hi": "सबसे बड़े बल के बराबर"
+        },
+        {
+         "en": "negative",
+         "hi": "ऋण"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Each component sum must vanish.",
+        "hi": "हर घटक का जोड़ शून्य होना चाहिए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That would leave a net force.",
+         "hi": "तब कुल बल बचा रहता।"
+        },
+        {
+         "en": "It is zero, not negative.",
+         "hi": "वह शून्य है, ऋण नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "If one force is doubled, the ring",
+        "hi": "एक बल दोगुना कर दिया जाए, तो छल्ला"
+       },
+       "options": [
+        {
+         "en": "stays still",
+         "hi": "स्थिर रहता है"
+        },
+        {
+         "en": "is pulled towards that side",
+         "hi": "उस तरफ़ खिंच जाता है"
+        },
+        {
+         "en": "cannot be pushed",
+         "hi": "धकेला नहीं जा सकता"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The sum is no longer zero.",
+        "hi": "जोड़ अब शून्य नहीं है।"
+       },
+       "wrong": [
+        {
+         "en": "Only a balanced set keeps it still.",
+         "hi": "सिर्फ़ संतुलित जोड़ उसे स्थिर रखता है।"
+        },
+        "",
+        {
+         "en": "A net force moves it.",
+         "hi": "कुल बल उसे हिला देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find three different sets of forces that keep the ring still.",
+      "hi": "ऐसे तीन अलग जोड़ ढूँढो जो छल्ले को स्थिर रखें।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch04-friction-grip",
    "topic": "4.9",
    "template": "forces",
    "title": {
-    "en": "Static and kinetic friction",
-    "hi": "स्थैतिक और गतिक घर्षण"
+    "en": "Which surface grips?",
+    "hi": "कौन सी सतह पकड़ती है?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "mode": "friction",
@@ -509,44 +1033,53 @@
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "push",
+     "expect": "moved",
+     "say": {
+      "en": "Pull slowly and watch the balance until the block starts to move.",
+      "hi": "धीरे खींचो और तुला देखो, जब तक गुटका चलना शुरू करे।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "You pull a 2 kg block on a wooden table with a spring balance, harder and harder. What happens to the reading just as the block starts to slide?",
-      "hi": "तुम लकड़ी की मेज़ पर 2 kg के गुटके को कमानीदार तुला से धीरे-धीरे ज़्यादा ज़ोर से खींचते हो। ठीक जब गुटका फिसलना शुरू करता है, तुला के पाठ्यांक का क्या होता है?"
+      "en": "On a smoother surface, the force needed to start the block will be",
+      "hi": "ज़्यादा चिकनी सतह पर गुटके को चलाने के लिए ज़रूरी बल होगा"
      },
      "options": [
       {
-       "id": "drop",
-       "en": "It drops a little",
-       "hi": "थोड़ा कम हो जाता है"
+       "id": "a",
+       "en": "bigger",
+       "hi": "ज़्यादा"
       },
       {
-       "id": "jump",
-       "en": "It jumps up",
-       "hi": "अचानक बढ़ जाता है"
+       "id": "b",
+       "en": "the same",
+       "hi": "वही"
       },
       {
-       "id": "same",
-       "en": "It stays the same",
-       "hi": "वही रहता है"
+       "id": "c",
+       "en": "smaller",
+       "hi": "कम"
       }
      ],
-     "answer": "drop"
+     "answer": "c"
     },
     {
      "kind": "do",
      "target": "push",
      "expect": "measured",
      "say": {
-      "en": "Press Pull slowly and watch the spring balance until the block slides.",
-      "hi": "धीरे खींचो दबाओ और गुटका फिसलने तक कमानीदार तुला देखो।"
+      "en": "Pull again on the same surface and read the two forces at the end.",
+      "hi": "उसी सतह पर फिर खींचो और अंत में दोनों बल पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "While the block is still, static friction grows to match your pull, up to a limit μs N = 0.45 × 2 × 9.8 ≈ 8.8 N. Once it slides, kinetic friction takes over, μk N = 0.30 × 19.6 ≈ 5.9 N, which is less. That is why it is harder to start pushing a heavy almirah than to keep it moving.",
-      "hi": "जब तक गुटका रुका है, स्थैतिक घर्षण तुम्हारे खिंचाव के बराबर बढ़ता है, एक सीमा μs N = 0.45 × 2 × 9.8 ≈ 8.8 N तक। फिसलने के बाद गतिक घर्षण लगता है, μk N = 0.30 × 19.6 ≈ 5.9 N, जो कम है। इसीलिए भारी अलमारी को खिसकाना शुरू करना, उसे खिसकाते रहने से कठिन है।"
+      "en": "The balance shows the static limit first and then the smaller kinetic friction. Both grew with the weight, and neither depended on the area.",
+      "hi": "तुला पहले स्थैतिक सीमा दिखाती है, फिर उससे कम गतिज घर्षण। दोनों वज़न के साथ बढ़े, और किसी का क्षेत्रफल से लेना-देना नहीं।"
      }
     },
     {
@@ -554,64 +1087,73 @@
      "items": [
       {
        "q": {
-        "en": "You pull the still block with only 3 N and it does not move. How big is the friction on it?",
-        "hi": "तुम रुके गुटके को केवल 3 N से खींचते हो और वह नहीं हिलता। उस पर घर्षण कितना है?"
+        "en": "Static friction just before sliding is",
+        "hi": "फिसलने से ठीक पहले स्थैतिक घर्षण है"
        },
        "options": [
-        "3 N",
-        "8.8 N",
-        "Zero"
+        {
+         "en": "μs N, at the limit",
+         "hi": "μs N, सीमा पर"
+        },
+        {
+         "en": "μk N, while sliding",
+         "hi": "μk N, फिसलते समय"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "Static friction is only as large as it needs to be: it balances the 3 N pull exactly.",
-        "hi": "स्थैतिक घर्षण उतना ही होता है जितना ज़रूरी हो: वह 3 N के खिंचाव को ठीक संतुलित करता है।"
+        "en": "It has reached its largest value.",
+        "hi": "वह अपनी सबसे बड़ी कीमत पर है।"
        },
        "wrong": [
         "",
         {
-         "en": "8.8 N is the most static friction can give, reached only when the block is about to slide.",
-         "hi": "8.8 N स्थैतिक घर्षण की अधिकतम सीमा है, जो केवल फिसलने की कगार पर पहुँचती है।"
+         "en": "That is the sliding value.",
+         "hi": "वह फिसलने वाली कीमत है।"
         },
         {
-         "en": "If friction were zero, the 3 N would make the block move; it stays still because friction balances it.",
-         "hi": "घर्षण शून्य होता तो 3 N से गुटका चल पड़ता; वह इसलिए रुका है क्योंकि घर्षण संतुलन करता है।"
+         "en": "It is at its largest.",
+         "hi": "वह सबसे बड़ी है।"
         }
        ]
       },
       {
        "q": {
-        "en": "If the block's mass is doubled, the limiting friction:",
-        "hi": "अगर गुटके का द्रव्यमान दोगुना कर दें, तो सीमांत घर्षण:"
+        "en": "Kinetic friction compared with the static limit is",
+        "hi": "गतिज घर्षण स्थैतिक सीमा से"
        },
        "options": [
         {
-         "en": "Doubles",
-         "hi": "दोगुना होता है"
+         "en": "a little bigger",
+         "hi": "थोड़ा ज़्यादा"
         },
         {
-         "en": "Stays the same",
-         "hi": "वही रहता है"
+         "en": "a little smaller",
+         "hi": "थोड़ा कम"
         },
         {
-         "en": "Halves",
-         "hi": "आधा होता है"
+         "en": "equal",
+         "hi": "बराबर"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Friction is μ times the normal force N = mg, so twice the mass gives twice the friction.",
-        "hi": "घर्षण, अभिलंब बल N = mg का μ गुना है, इसलिए दोगुना द्रव्यमान दोगुना घर्षण देता है।"
+        "en": "μk is less than μs.",
+        "hi": "μk, μs से कम है।"
        },
        "wrong": [
+        {
+         "en": "Then starting would be easier.",
+         "hi": "तब शुरू करना आसान होता।"
+        },
         "",
         {
-         "en": "μ stays the same for the surfaces, but N doubles, so friction does too.",
-         "hi": "सतहों के लिए μ वही रहता है, पर N दोगुना होता है, इसलिए घर्षण भी।"
-        },
-        {
-         "en": "A heavier block presses harder on the table, which increases friction, not decreases it.",
-         "hi": "भारी गुटका मेज़ को ज़्यादा दबाता है, जिससे घर्षण बढ़ता है, घटता नहीं।"
+         "en": "The readings differ.",
+         "hi": "रीडिंग अलग आती हैं।"
         }
        ]
       }
@@ -620,8 +1162,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try ice, glass, carpet and sand, and change the mass. Which surface needs the biggest pull to start?",
-      "hi": "बर्फ़, काँच, कालीन और रेत आज़माओ, और द्रव्यमान बदलो। किस सतह पर शुरू करने के लिए सबसे बड़ा खिंचाव चाहिए?"
+      "en": "Change the mass and the surface. Does the area of the block ever matter?",
+      "hi": "द्रव्यमान और सतह बदलो। क्या गुटके का क्षेत्रफल कभी मायने रखता है?"
      }
     }
    ]
@@ -631,56 +1173,65 @@
    "topic": "4.9",
    "template": "forces",
    "title": {
-    "en": "When does a block slip down a ramp?",
-    "hi": "गुटका ढलान से कब फिसलता है?"
+    "en": "When does a block slip down?",
+    "hi": "गुटका कब नीचे फिसलता है?"
    },
    "minutes": 6,
-   "level": "stretch",
+   "level": "core",
    "config": {
     "mode": "inclined",
-    "surface": "wood",
-    "mass": 5
+    "surface": "glass",
+    "mass": 2
    },
    "steps": [
-    {
-     "kind": "predict",
-     "say": {
-      "en": "A block rests on a wooden ramp tilted at 30°. For wood, μs = 0.45, and tan 30° ≈ 0.58. Will it slide when you let go?",
-      "hi": "एक गुटका 30° झुकी लकड़ी की ढलान पर रखा है। लकड़ी के लिए μs = 0.45, और tan 30° ≈ 0.58। छोड़ने पर क्या वह फिसलेगा?"
-     },
-     "options": [
-      {
-       "id": "slide",
-       "en": "Yes, it slides down",
-       "hi": "हाँ, वह नीचे फिसलेगा"
-      },
-      {
-       "id": "stay",
-       "en": "No, it stays put",
-       "hi": "नहीं, वहीं रहेगा"
-      },
-      {
-       "id": "push",
-       "en": "Only if pushed",
-       "hi": "केवल धक्का देने पर"
-      }
-     ],
-     "answer": "slide"
-    },
     {
      "kind": "do",
      "target": "release",
      "expect": "moved",
      "say": {
-      "en": "Press Let go and watch the block.",
-      "hi": "छोड़ो दबाओ और गुटके को देखो।"
+      "en": "Release the block on the ramp and watch it.",
+      "hi": "ढाल पर गुटका छोड़ो और देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If the ramp is raised further, the block will",
+      "hi": "ढाल और ऊँची करने पर गुटका"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "stay put",
+       "hi": "रुका रहेगा"
+      },
+      {
+       "id": "b",
+       "en": "climb up",
+       "hi": "ऊपर चढ़ेगा"
+      },
+      {
+       "id": "c",
+       "en": "slide sooner",
+       "hi": "जल्दी फिसलेगा"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:angle",
+     "expect": "moved",
+     "say": {
+      "en": "Raise the angle and release again.",
+      "hi": "कोण बढ़ाओ और फिर छोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Gravity pulls the block down the slope with mg sin θ, while the most friction can hold is μs mg cos θ. It slides when mg sin θ > μs mg cos θ, that is when tan θ > μs. Since 0.58 > 0.45, it slips. The angle where tan θ = μs (about 24° for wood) is the angle of repose.",
-      "hi": "गुरुत्व गुटके को ढलान के नीचे mg sin θ से खींचता है, जबकि घर्षण अधिक-से-अधिक μs mg cos θ तक रोक सकता है। वह तब फिसलता है जब mg sin θ > μs mg cos θ, यानी जब tan θ > μs। 0.58 > 0.45 है, इसलिए वह फिसलता है। जिस कोण पर tan θ = μs हो (लकड़ी के लिए लगभग 24°), उसे विराम कोण कहते हैं।"
+      "en": "The block slips when the part of the weight along the ramp, mg sin θ, passes the friction limit μs mg cos θ, that is when tan θ passes μs.",
+      "hi": "गुटका तब फिसलता है जब ढाल के साथ भार का हिस्सा mg sin θ घर्षण सीमा μs mg cos θ से आगे निकल जाए, यानी जब tan θ, μs से बड़ा हो।"
      }
     },
     {
@@ -688,37 +1239,73 @@
      "items": [
       {
        "q": {
-        "en": "The same block on a carpet ramp (μs = 0.65) at 30° will:",
-        "hi": "वही गुटका 30° पर कालीन की ढलान (μs = 0.65) पर:"
+        "en": "On a ramp, the normal reaction is",
+        "hi": "ढाल पर अभिलंब प्रतिक्रिया है"
        },
        "options": [
         {
-         "en": "Stay put",
-         "hi": "वहीं रहेगा"
+         "en": "mg cos θ, across the ramp",
+         "hi": "mg cos θ, ढाल के आड़े"
         },
         {
-         "en": "Slide down",
-         "hi": "नीचे फिसलेगा"
+         "en": "mg sin θ, along the ramp",
+         "hi": "mg sin θ, ढाल के साथ"
         },
         {
-         "en": "Slide faster than on wood",
-         "hi": "लकड़ी से तेज़ फिसलेगा"
+         "en": "mg, the whole weight",
+         "hi": "mg, पूरा भार"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "tan 30° ≈ 0.58 is less than 0.65, so friction can hold it.",
-        "hi": "tan 30° ≈ 0.58, 0.65 से कम है, इसलिए घर्षण उसे रोक सकता है।"
+        "en": "It is across the ramp.",
+        "hi": "वह ढाल के आड़े है।"
        },
        "wrong": [
         "",
         {
-         "en": "It would slide only if tan θ were more than μs, but 0.58 is less than 0.65.",
-         "hi": "वह तभी फिसलता जब tan θ, μs से ज़्यादा होता, पर 0.58, 0.65 से कम है।"
+         "en": "That is the part along the ramp.",
+         "hi": "वह ढाल के साथ वाला हिस्सा है।"
         },
         {
-         "en": "More friction cannot make it faster; carpet grips more than wood.",
-         "hi": "ज़्यादा घर्षण उसे तेज़ नहीं कर सकता; कालीन लकड़ी से ज़्यादा पकड़ता है।"
+         "en": "That is the whole weight.",
+         "hi": "वह पूरा भार है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A heavier block on the same ramp slips at",
+        "hi": "उसी ढाल पर भारी गुटका फिसलता है"
+       },
+       "options": [
+        {
+         "en": "a smaller angle",
+         "hi": "कम कोण पर"
+        },
+        {
+         "en": "the same angle",
+         "hi": "उसी कोण पर"
+        },
+        {
+         "en": "a larger angle",
+         "hi": "ज़्यादा कोण पर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The mass cancels in tan θ = μs.",
+        "hi": "tan θ = μs में द्रव्यमान कट जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "The mass cancels.",
+         "hi": "द्रव्यमान कट जाता है।"
+        },
+        "",
+        {
+         "en": "The mass cancels.",
+         "hi": "द्रव्यमान कट जाता है।"
         }
        ]
       }
@@ -727,8 +1314,170 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the angle and the surface. Find the smallest angle at which the block slips on each surface, and compare it with tan θ = μs.",
-      "hi": "कोण और सतह बदलो। हर सतह पर वह सबसे छोटा कोण खोजो जिस पर गुटका फिसलता है, और उसकी तुलना tan θ = μs से करो।"
+      "en": "Find the angle at which this block just starts to slide, then change the mass and try again.",
+      "hi": "वह कोण ढूँढो जिस पर यह गुटका फिसलना शुरू करे, फिर द्रव्यमान बदलकर दोहराओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch04-banked-turn",
+   "topic": "4.10",
+   "template": "mechbench",
+   "title": {
+    "en": "A turn, flat and banked",
+    "hi": "मोड़, समतल और ढला"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "bank",
+    "v": 10,
+    "b": 0,
+    "mu": 0.5
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "slips",
+     "say": {
+      "en": "Set the speed to 20 m/s on the flat road.",
+      "hi": "समतल सड़क पर चाल 20 m/s करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now the road is banked at 20°. At the same speed the car will",
+      "hi": "अब सड़क 20° पर ढाल दी जाती है। उसी चाल पर कार"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "slip off",
+       "hi": "फिसल जाएगी"
+      },
+      {
+       "id": "b",
+       "en": "need more friction than before",
+       "hi": "पहले से ज़्यादा घर्षण माँगेगी"
+      },
+      {
+       "id": "c",
+       "en": "hold the turn",
+       "hi": "मोड़ ले लेगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:b",
+     "expect": "holds",
+     "say": {
+      "en": "Bank the road to 20°.",
+      "hi": "सड़क को 20° पर ढालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Banking lets the normal reaction itself point inwards, so less friction is needed and the car holds the turn at the same speed.",
+      "hi": "ढाल से अभिलंब प्रतिक्रिया ख़ुद अंदर की तरफ़ हो जाती है, इसलिए कम घर्षण चाहिए और कार उसी चाल पर मोड़ ले लेती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "optimum",
+     "say": {
+      "en": "Now find the speed at which almost no friction is needed.",
+      "hi": "वह चाल ढूँढो जिस पर घर्षण की ज़रूरत लगभग नहीं रहे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At the optimum speed on a banked road",
+        "hi": "ढली सड़क पर सही चाल पर"
+       },
+       "options": [
+        {
+         "en": "no friction is needed",
+         "hi": "घर्षण नहीं चाहिए"
+        },
+        {
+         "en": "friction is at its maximum",
+         "hi": "घर्षण सीमा पर है"
+        },
+        {
+         "en": "the car cannot turn",
+         "hi": "कार मुड़ नहीं सकती"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "N alone turns the car.",
+        "hi": "अकेला N कार मोड़ता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Then the car is about to slip.",
+         "hi": "तब कार फिसलने ही वाली है।"
+        },
+        {
+         "en": "It turns easily.",
+         "hi": "वह आसानी से मुड़ती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The needed centripetal acceleration v² ÷ R grows as",
+        "hi": "चाहिए अभिकेंद्रीय त्वरण v² ÷ R बढ़ता है"
+       },
+       "options": [
+        {
+         "en": "v",
+         "hi": "v से"
+        },
+        {
+         "en": "v squared",
+         "hi": "v के वर्ग से"
+        },
+        {
+         "en": "R",
+         "hi": "R से"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Doubling v needs four times the force.",
+        "hi": "v दोगुना करने पर चार गुना बल चाहिए।"
+       },
+       "wrong": [
+        {
+         "en": "It is not linear.",
+         "hi": "वह सीधा अनुपात नहीं है।"
+        },
+        "",
+        {
+         "en": "A wider turn needs less.",
+         "hi": "चौड़े मोड़ में कम चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try 0° and 30° of banking at the same speed. Which one holds with the least friction?",
+      "hi": "उसी चाल पर 0° और 30° की ढाल आज़माओ। किसमें सबसे कम घर्षण चाहिए?"
      }
     }
    ]
