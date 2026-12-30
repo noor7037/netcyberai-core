@@ -50,6 +50,7 @@ export const TRY_INPUTS: Record<ProfileId, TrySample> = {
   'family.parent_report': plain('Write one short sentence for a parent about the chapter studied this week.', 'Chapter studied: Exploring Magnets.'),
   'family.qc': JSON_TEXT,
   'family.word_help': JSON_TEXT,
+  'family.answer_check': JSON_TEXT,
   'family.voice_call': { kind: 'token' },
   // The video judge's own call watches a YouTube address (video-review.ts); Try it checks the chain answers JSON.
   'family.video_review': JSON_TEXT,

@@ -7,6 +7,7 @@ import { mayDownloadData } from '@/lib/export/datasets';
 import { moduleOffReason } from '@/lib/frameworks/page-access';
 import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
+import { mayReadGrowth } from '@/lib/reports/growth';
 
 // Reports (docs/26 slice 8h, C207): this person's own list of reports; a report opens with its days, its table
 // with the total row, when it was run, the rule in one sentence and a CSV of exactly those rows. The report and
@@ -17,7 +18,14 @@ export default async function ReportsPage() {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   return (
-    <ModulePage moduleId="reports" help="run-a-report" tour="reports" title={t(lang, 'rpt.page.title')} purpose={t(lang, 'rpt.page.purpose')} about={t(lang, 'rpt.page.info')} more={session && mayDownloadData(session.role) ? <Link href="/app/reports/download" className={QUIET_ACTION}>{t(lang, 'dx.open')}</Link> : undefined}>
+    <ModulePage moduleId="reports" help="run-a-report" tour="reports" title={t(lang, 'rpt.page.title')} purpose={t(lang, 'rpt.page.purpose')} about={t(lang, 'rpt.page.info')} more={
+        session && (mayReadGrowth(session.role) || mayDownloadData(session.role)) ? (
+          <>
+            {mayReadGrowth(session.role) && <Link href="/app/reports/growth" className={QUIET_ACTION}>{t(lang, 'grow.open')}</Link>}
+            {mayDownloadData(session.role) && <Link href="/app/reports/download" className={QUIET_ACTION}>{t(lang, 'dx.open')}</Link>}
+          </>
+        ) : undefined
+      }>
       <ReportsView />
     </ModulePage>
   );

@@ -86,8 +86,9 @@ function whereOf(q: AuditQuery): { where: string; args: unknown[] } {
   if (q.schoolId) add('a.school_id = ?::uuid', q.schoolId);
   if (q.actor) add('u.display_name ilike ?', `%${escapeLike(q.actor)}%`);
   if (q.action) add('a.event_action like ?', `${escapeLike(q.action)}%`);
-  if (q.from) add('a.occurred_at >= ?::date', q.from);
-  if (q.to) add('a.occurred_at < (?::date + 1)', q.to);
+  // A day is India's, whatever time zone the database runs in (the live one runs in UTC).
+  if (q.from) add("a.occurred_at >= (?::date)::timestamp at time zone 'Asia/Kolkata'", q.from);
+  if (q.to) add("a.occurred_at < (?::date + 1)::timestamp at time zone 'Asia/Kolkata'", q.to);
   return { where: where.length ? `where ${where.join(' and ')}` : '', args };
 }
 

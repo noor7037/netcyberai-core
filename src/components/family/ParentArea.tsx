@@ -308,9 +308,9 @@ function useTabs() {
 // shows; `notify` is the School tab's second view; `learning` is one row per part of Learning on Me.
 export type LearningRow = { id: string; title: string; icon: PartIcon; body: ReactNode };
 export type ParentSlots = { tools?: ReactNode; week?: ReactNode; childSettings?: ReactNode; children?: ReactNode; school?: ReactNode; notify?: ReactNode; learning?: LearningRow[] | null };
-export type ParentNeed = { kind: 'requests_declined' | 'requests_open' | 'renew' | 'consent' | 'meeting' | 'school_link'; n?: number; name?: string };
+export type ParentNeed = { kind: 'requests_declined' | 'requests_open' | 'renew' | 'consent' | 'meeting' | 'school_link' | 'practice_share' | 'practice_week'; n?: number; name?: string; subject?: string; childId?: string; groupId?: string };
 
-export function ParentArea({ w, lang, children, states, boards, studyCore, calm, english = null, tech = false, photo = null, voice = null, offers = null, schoolLink = null, habit = null, slots = {}, needs = [], schoolNumbers = [], weeks = [] }: { w: Words; lang: Lang; children: Child[]; states: { code: string; name: string }[]; boards?: BoardOption[]; studyCore: boolean; calm: Calm[]; english?: { granted: boolean } | null; tech?: boolean; photo?: { granted: boolean; renew?: boolean } | null; voice?: { granted: boolean } | null; offers?: { granted: boolean } | null; schoolLink?: { granted: boolean } | null; habit?: ParentHabit[] | null; slots?: ParentSlots; needs?: ParentNeed[]; schoolNumbers?: SchoolOverview[]; weeks?: ParentWeek[] }) {
+export function ParentArea({ w, lang, children, states, boards, studyCore, calm, english = null, tech = false, photo = null, voice = null, offers = null, schoolLink = null, practiceShare = null, habit = null, slots = {}, needs = [], schoolNumbers = [], weeks = [] }: { w: Words; lang: Lang; children: Child[]; states: { code: string; name: string }[]; boards?: BoardOption[]; studyCore: boolean; calm: Calm[]; english?: { granted: boolean } | null; tech?: boolean; photo?: { granted: boolean; renew?: boolean } | null; voice?: { granted: boolean } | null; offers?: { granted: boolean } | null; schoolLink?: { granted: boolean } | null; practiceShare?: { granted: boolean } | null; habit?: ParentHabit[] | null; slots?: ParentSlots; needs?: ParentNeed[]; schoolNumbers?: SchoolOverview[]; weeks?: ParentWeek[] }) {
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -345,6 +345,15 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
         return { key, icon: 'shield', tone: 'trust', text: w['fam.parent.needs.consent'], onOpen: () => go('me', 'privacy') };
       case 'meeting':
         return { key, icon: 'school', tone: 'product', text: fill(w['fam.parent.needs.meeting'], { name: n.name ?? '' }), onOpen: () => go('school') };
+      // C669: the school's one-month practice group: asked once, then one tap a week.
+      case 'practice_share': {
+        const answer = (granted: boolean) => () => void post('/api/family/consent', { purpose: 'practice_share', granted, tap: true }, null);
+        return { key, icon: 'school', tone: 'trust', text: fill(w['fam.parent.needs.practiceShare'], { name: n.name ?? '', subject: n.subject ?? '' }), onOpen: () => go('me', 'privacy'), actions: [{ label: w['fam.parent.needs.yes'], onTap: answer(true), primary: true }, { label: w['fam.parent.needs.notNow'], onTap: answer(false) }] };
+      }
+      case 'practice_week': {
+        const words = w[n.n === 0 ? 'fam.parent.needs.practiceNone' : n.n === 1 ? 'fam.parent.needs.practiceDay' : 'fam.parent.needs.practiceDays'];
+        return { key, icon: 'school', tone: 'product', text: fill(words, { name: n.name ?? '', subject: n.subject ?? '', n: n.n ?? 0 }), onOpen: () => go('children'), actions: [{ label: w['fam.parent.needs.checked'], onTap: () => void post('/api/family/practice-check', { childId: n.childId, groupId: n.groupId }, null), primary: true }] };
+      }
       case 'school_link': {
         // C617: one tap answers it; the switch under Privacy changes it later.
         const answer = (granted: boolean) => () => void post('/api/family/consent', { purpose: 'school_link', granted, tap: true }, null);
@@ -543,7 +552,7 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                   {slots.childSettings}
                   {english?.granted && selChild && linkRow(`/family/parent/english/${selChild.childId}`, 'data-parent-english', 'chat', w['fam.english.parent.section'])}
                   {/* C557: the parent's choices for this child's Tech & AI Lab (class, topic areas), like the English course's. */}
-                  {tech && selChild && linkRow(`/family/parent/tech/${selChild.childId}`, 'data-parent-tech', 'flask', w['fam.tech.parent.section'])}
+                  {tech && selChild && linkRow(`/family/parent/tech/${selChild.childId}`, 'data-parent-tech', 'flask', fill(w['fam.tech.parent.section'], { name: selChild.firstName }))}
                   {habit && habit.length > 0 && row('habit', w['fam.habit.parent.title'], 'star', <HabitParent w={w} habit={habit} names={Object.fromEntries(children.map((c) => [c.childId, c.firstName]))} />)}
                   {slots.children && row('phones', w['fam.parent.app.phones'], 'link', slots.children)}
                 </div>
@@ -611,6 +620,9 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                 )}
                 {schoolLink && (
                   <ConsentRow w={w} consent="school_link" granted={schoolLink.granted} data={{ 'data-consent': 'school_link' }} onToggle={() => void post('/api/family/consent', { purpose: 'school_link', granted: !schoolLink.granted, tap: true }, null)} />
+                )}
+                {practiceShare && (
+                  <ConsentRow w={w} consent="practice_share" granted={practiceShare.granted} data={{ 'data-consent': 'practice_share' }} onToggle={() => void post('/api/family/consent', { purpose: 'practice_share', granted: !practiceShare.granted, tap: true }, null)} />
                 )}
                 {offers && (
                   <ConsentRow w={w} consent="offers" granted={offers.granted} data={{ 'data-consent': 'offers' }} onToggle={() => void post('/api/family/consent', { purpose: 'offers', granted: !offers.granted, tap: true }, null)} />

@@ -76,10 +76,10 @@ export const resourceSections: ResourceSection[] = [
     items: [],
     faqs: [
       { question: 'Do parents need to install an app?', answer: 'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home can use TopperRoot.' },
-      { question: 'Who owns the data?', answer: 'The school. PostgreSQL is the single source of truth, and self-serve full export is planned but not live yet.' },
+      { question: 'Who owns the data?', answer: 'The school. The principal and the school admin can download the main records as CSV files today, on every paid plan; one file holding everything is planned but not live yet.' },
       { question: 'How does a pilot work?', answer: 'Your school is set up with outbound messaging switched off until you are ready, so nothing reaches parents early.' },
       { question: 'Are teachers ranked?', answer: 'No. Each teacher has a private Impact Card, visible only to them and their principal.' },
-      { question: 'What does it cost?', answer: 'Pricing is not fixed yet; request pricing and we will quote for your school.' },
+      { question: 'What does it cost?', answer: 'Starter, Growth and Compass are each priced per enrolled student, monthly or yearly with two months free. Today’s prices are on the Pricing page. Your first month is free and there is no setup fee. Larger schools and groups can agree their own price.' },
       { question: 'Which modules are live today?', answer: 'Availability is confirmed with you during the demo; nothing is sold as live until it is.' },
     ],
   },
@@ -158,12 +158,12 @@ export const resourceSections: ResourceSection[] = [
     status: 'coming',
     title: 'API documentation',
     description:
-      'SchoolingRoot does not offer a public API yet. Full data export is planned rather than live yet, and any integration needs are discussed during onboarding.',
+      'SchoolingRoot does not offer a public API yet. Main school records download as CSV files today, and any integration needs are discussed during onboarding.',
     heroTitle: 'No public API yet, said plainly',
     heroLead:
       'There is no public API for SchoolingRoot yet, and we would rather say so than publish documentation for something that does not exist. Full data export in standard formats is also planned rather than live, and we will say so here when it ships. If you need an integration, tell us during onboarding and we will discuss it.',
     items: [
-      { title: 'Full data export', body: 'Planned, not live yet.', href: '/security/data-ownership' },
+      { title: 'Download your data', body: 'The main records as CSV files today, on every paid plan. One file holding everything is planned, not live yet.', href: '/security/data-ownership' },
       { title: 'Integration requests', body: 'Tell us what you need to connect.', href: '/contact' },
     ],
   },

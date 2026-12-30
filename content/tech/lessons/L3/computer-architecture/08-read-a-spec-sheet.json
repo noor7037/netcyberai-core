@@ -1,0 +1,176 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.computer-architecture.08",
+ "level": 3,
+ "classes": [11,12],
+ "unit": "computer-architecture",
+ "title": {"en":"Which computer is right? Read the spec sheet","hinglish":"Kaun sa computer sahi hai? Spec sheet padho","hi":"कौन सा कंप्यूटर सही है? स्पेक शीट पढ़ो"},
+ "minutes": 12,
+ "xp": 60,
+ "prereq": ["L3.computer-architecture.04"],
+ "topics": ["hw.parts","hw.cpu","hw.gpu"],
+ "outcomes": [
+  {"en":"Say what CPU, RAM, storage, GPU and battery numbers mean for real work.","hinglish":"Bata sakte ho ki CPU, RAM, storage, GPU aur battery ke number asli kaam mein kya matlab rakhte hain.","hi":"बता सकते हो कि CPU, RAM, स्टोरेज, GPU और बैटरी के नंबर असली काम में क्या मतलब रखते हैं।"},
+  {"en":"Match a machine to a job and a budget.","hinglish":"Kaam aur budget ke hisaab se machine chun sakte ho.","hi":"काम और बजट के हिसाब से मशीन चुन सकते हो।"},
+  {"en":"Spot numbers that are there only to impress.","hinglish":"Woh number pakad sakte ho jo sirf impress karne ke liye hain.","hi":"वे नंबर पकड़ सकते हो जो सिर्फ़ प्रभावित करने के लिए हैं।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, your cousin is starting college and has one budget for a laptop. The shop wall shouts: \"8 CORES! 5 GHz! GAMING BEAST!\"","hinglish":"{{name}}, tumhari cousin college shuru kar rahi hai aur laptop ka ek hi budget hai. Dukaan ki deewar par likha hai: \"8 CORES! 5 GHz! GAMING BEAST!\"","hi":"{{name}}, तुम्हारी कज़िन कॉलेज शुरू कर रही है और लैपटॉप का एक ही बजट है। दुकान की दीवार पर लिखा है: \"8 CORES! 5 GHz! GAMING BEAST!\""},
+  "question": {"en":"Which of these numbers will matter to her?","hinglish":"Inmein se kaun sa number uske kaam aayega?","hi":"इनमें से कौन सा नंबर उसके काम आएगा?"}
+ },
+ "predict": {
+  "prompt": {"en":"She will write reports, join video classes, and carry it on the bus all day. What matters most?","hinglish":"Woh report likhegi, video class legi, aur din bhar bus mein lekar ghoomegi. Sabse zaroori kya hai?","hi":"वह रिपोर्ट लिखेगी, वीडियो क्लास लेगी, और दिन भर बस में लेकर घूमेगी। सबसे ज़रूरी क्या है?"},
+  "options": [
+   {"en":"Weight, battery life, and enough RAM","hinglish":"Wazan, battery aur kaafi RAM","hi":"वज़न, बैटरी और काफ़ी RAM"},
+   {"en":"The strongest GPU","hinglish":"Sabse taakatvar GPU","hi":"सबसे ताक़तवर GPU"},
+   {"en":"The highest GHz","hinglish":"Sabse zyada GHz","hi":"सबसे ज़्यादा GHz"}
+  ],
+  "answer": 0,
+  "explain": {"en":"Typing and video classes ask little of the CPU. A heavy laptop that dies at noon is useless to her, however quick it is.","hinglish":"Typing aur video class ko CPU se kam chahiye. Jo bhaari laptop dopahar mein band ho jaaye woh kitna bhi tez ho, uske kaam ka nahi.","hi":"टाइपिंग और वीडियो क्लास को CPU से कम चाहिए। जो भारी लैपटॉप दोपहर में बंद हो जाए वह कितना भी तेज़ हो, उसके काम का नहीं।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Help someone in your family choose: ask what work they do, then say which two numbers matter for them.","hinglish":"Parivaar mein kisi ki madad karo: poochho kya kaam karna hai, phir batao kaun se do number zaroori hain.","hi":"परिवार में किसी की मदद करो: पूछो क्या काम करना है, फिर बताओ कौन से दो नंबर ज़रूरी हैं।"},
+  "checklist": [
+   {"en":"I asked about the work before the machine.","hinglish":"Machine se pehle kaam poochha.","hi":"मशीन से पहले काम पूछा।"},
+   {"en":"I explained RAM and storage as two different things.","hinglish":"RAM aur storage ko alag-alag samjhaya.","hi":"RAM और स्टोरेज को अलग-अलग समझाया।"},
+   {"en":"I named one number that does not matter here.","hinglish":"Ek number bataya jo yahan zaroori nahi.","hi":"एक नंबर बताया जो यहाँ ज़रूरी नहीं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Specification","en":"The list of a machine's parts and their numbers","hinglish":"Machine ke parts aur unke numbers ki list","hi":"मशीन के पुर्ज़ों और उनके नंबरों की सूची"},
+  {"term":"Bottleneck","en":"The slowest part, which decides the speed of the whole job","hinglish":"Sabse dheema hissa, jo poore kaam ki speed tay karta hai","hi":"सबसे धीमा हिस्सा, जो पूरे काम की रफ़्तार तय करता है"},
+  {"term":"Benchmark","en":"The same job run on different machines to compare them","hinglish":"Ek hi kaam alag machines par chalakar tulna karna","hi":"एक ही काम अलग मशीनों पर चलाकर तुलना करना"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Five lines of a spec sheet, in plain words.","hinglish":"Spec sheet ki paanch line, saaf shabdon mein.","hi":"स्पेक शीट की पाँच लाइन, साफ़ शब्दों में।"},
+   "visual": "diagram",
+   "narration": {"en":"Read each one as a question about your work.","hinglish":"Har line ko apne kaam ka sawaal samajhkar padho.","hi":"हर लाइन को अपने काम का सवाल समझकर पढ़ो।"},
+   "diagram": {
+    "parts": [
+     {"id":"cpu","icon":"🧠","label":{"en":"CPU: how quickly it thinks","hinglish":"CPU: kitni jaldi sochta hai","hi":"CPU: कितनी जल्दी सोचता है"}},
+     {"id":"ram","icon":"📖","label":{"en":"RAM: how much it keeps open","hinglish":"RAM: kitna khula rakhta hai","hi":"RAM: कितना खुला रखता है"}},
+     {"id":"ssd","icon":"🗄️","label":{"en":"Storage: how much it keeps","hinglish":"Storage: kitna sambhaalta hai","hi":"स्टोरेज: कितना सँभालता है"}},
+     {"id":"gpu","icon":"🎮","label":{"en":"GPU: many sums at once","hinglish":"GPU: bahut se hisaab ek saath","hi":"GPU: बहुत से हिसाब एक साथ"}},
+     {"id":"bat","icon":"🔋","label":{"en":"Battery: how long away from a plug","hinglish":"Battery: plug ke bina kitni der","hi":"बैटरी: प्लग के बिना कितनी देर"}}
+    ],
+    "rows": [["cpu","ram"],["ssd","gpu"],["bat"]]
+   },
+   "beats": [
+    {"narration":{"en":"Compare CPUs with a benchmark of your kind of work, not by GHz alone. A newer chip can do more in each tick.","hinglish":"CPU ko sirf GHz se nahi, apne jaise kaam ke benchmark se compare karo. Nayi chip har tick mein zyada kaam kar sakti hai.","hi":"CPU को सिर्फ़ GHz से नहीं, अपने जैसे काम के बेंचमार्क से तुलना करो। नई चिप हर टिक में ज़्यादा काम कर सकती है।"},"focus":"cpu"},
+    {"narration":{"en":"Too little RAM, and many open tabs start to crawl.","hinglish":"RAM kam ho to bahut se tab khulte hi sab dheema.","hi":"RAM कम हो तो बहुत से टैब खुलते ही सब धीमा।"},"focus":"ram"},
+    {"narration":{"en":"An SSD starts programs much faster than a hard disk. More GB means more space, not more speed.","hinglish":"SSD, hard disk se bahut tez program kholta hai. Zyada GB matlab zyada jagah, zyada speed nahi.","hi":"SSD, हार्ड डिस्क से बहुत तेज़ प्रोग्राम खोलता है। ज़्यादा GB मतलब ज़्यादा जगह, ज़्यादा रफ़्तार नहीं।"},"focus":"ssd"},
+    {"narration":{"en":"Needed for 3D games, 4K editing and training AI. For essays it mostly uses up battery and money.","hinglish":"3D game, 4K editing aur AI training ke liye chahiye. Essay ke liye yeh zyaadatar battery aur paisa khaata hai.","hi":"3D गेम, 4K एडिटिंग और AI ट्रेनिंग के लिए चाहिए। निबंध के लिए यह ज़्यादातर बैटरी और पैसा खाता है।"},"focus":"gpu"},
+    {"narration":{"en":"Read what real users got, not only the number on the box.","hinglish":"Sirf dibbe ka number nahi, asli users ko kitni mili yeh padho.","hi":"सिर्फ़ डिब्बे का नंबर नहीं, असली यूज़र को कितनी मिली यह पढ़ो।"},"focus":"bat"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Start from the job, not from the shop.","hinglish":"Kaam se shuru karo, dukaan se nahi.","hi":"काम से शुरू करो, दुकान से नहीं।"},
+   "visual": "diagram",
+   "narration": {"en":"Four steps to a good choice.","hinglish":"Achhi choice ke chaar step.","hi":"अच्छे चुनाव के चार कदम।"},
+   "diagram": {
+    "parts": [
+     {"id":"job","icon":"📝","label":{"en":"List the work","hinglish":"Kaam ki list","hi":"काम की सूची"}},
+     {"id":"btl","icon":"🐢","label":{"en":"Find the bottleneck","hinglish":"Bottleneck dhoondho","hi":"बॉटलनेक ढूँढो"}},
+     {"id":"bud","icon":"💰","label":{"en":"Spend there","hinglish":"Paisa wahin lagao","hi":"पैसा वहीं लगाओ"}},
+     {"id":"grow","icon":"🔧","label":{"en":"Can it be upgraded?","hinglish":"Kya baad mein badha sakte ho?","hi":"क्या बाद में बढ़ा सकते हो?"}}
+    ],
+    "rows": [["job","btl"],["bud","grow"]]
+   },
+   "beats": [
+    {"narration":{"en":"\"Python, 30 browser tabs, video class.\" That is a list you can shop with.","hinglish":"\"Python, 30 browser tab, video class.\" Is list ke saath dukaan jaao.","hi":"\"Python, 30 ब्राउज़र टैब, वीडियो क्लास।\" इस सूची के साथ दुकान जाओ।"},"focus":"job"},
+    {"narration":{"en":"With 30 tabs open the RAM fills up first. So RAM is the bottleneck.","hinglish":"30 tab khule hon to sabse pehle RAM bharti hai. To RAM hi bottleneck hai.","hi":"30 टैब खुले हों तो सबसे पहले RAM भरती है। तो RAM ही बॉटलनेक है।"},"focus":"btl"},
+    {"narration":{"en":"Money on a stronger GPU would change nothing for this work.","hinglish":"Taakatvar GPU par paisa lagane se is kaam mein kuch nahi badlega.","hi":"ताक़तवर GPU पर पैसा लगाने से इस काम में कुछ नहीं बदलेगा।"},"focus":"bud"},
+    {"narration":{"en":"In some laptops the RAM is fixed on the board. Then buy enough on the first day.","hinglish":"Kuch laptop mein RAM board par hi lagi hoti hai. Tab pehle din hi kaafi lo.","hi":"कुछ लैपटॉप में RAM बोर्ड पर ही लगी होती है। तब पहले दिन ही काफ़ी लो।"},"focus":"grow"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"spec"},
+  "goal": {"en":"Send seven jobs to the machine that fits, not to the costliest one.","hinglish":"Saat kaam sahi machine ko do, sabse mehngi ko nahi.","hi":"सात काम सही मशीन को दो, सबसे महँगी को नहीं।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Numbers that shout","hinglish":"Number jo chillate hain","hi":"नंबर जो चिल्लाते हैं"},
+   "body": {"en":"\"8 cores\" helps only if your program can split its work. A simple Python loop uses one. \"5 GHz\" is often a top speed held for seconds, until the chip gets hot. \"Up to\" on a box means the best case. Ask three things: which exact model of chip, how much RAM, and is the storage an SSD? If the seller cannot say, walk on.","hinglish":"\"8 cores\" tabhi kaam aate hain jab program apna kaam baant sake. Seedha Python loop ek hi core leta hai. \"5 GHz\" aksar kuch second ki top speed hai, jab tak chip garam na ho. Dibbe par \"up to\" matlab sabse achha case. Teen baatein poochho: chip ka sahi model kya hai, RAM kitni hai, aur storage SSD hai? Bechne wala na bata paaye to aage badho.","hi":"\"8 cores\" तभी काम आते हैं जब प्रोग्राम अपना काम बाँट सके। सीधा Python लूप एक ही कोर लेता है। \"5 GHz\" अक्सर कुछ सेकंड की टॉप रफ़्तार है, जब तक चिप गर्म न हो। डिब्बे पर \"up to\" मतलब सबसे अच्छी हालत। तीन बातें पूछो: चिप का सही मॉडल क्या है, RAM कितनी है, और स्टोरेज SSD है? बेचने वाला न बता पाए तो आगे बढ़ो।"},
+   "analogy": {"en":"A racing bike is quick and useless for carrying a gas cylinder. The best vehicle depends on the load.","hinglish":"Racing bike tez hai par gas cylinder laane ke kaam ki nahi. Sabse achhi gaadi saamaan par tay hoti hai.","hi":"रेसिंग बाइक तेज़ है पर गैस सिलेंडर लाने के काम की नहीं। सबसे अच्छी गाड़ी सामान पर तय होती है।"}
+  },
+  {
+   "heading": {"en":"Laptop, server, or no machine at all","hinglish":"Laptop, server, ya koi machine nahi","hi":"लैपटॉप, सर्वर, या कोई मशीन नहीं"},
+   "body": {"en":"A laptop is for one person and sleeps at night. A server is for many people and must not sleep: it has backup power, spare disks, and someone to look after it. For big work that comes only sometimes, like training a model one weekend, renting a cloud machine by the hour can cost less than buying one. And an old laptop with an SSD and more RAM may be all you need.","hinglish":"Laptop ek insaan ke liye hai aur raat ko sota hai. Server bahut logon ke liye hai aur use sona nahi chahiye: uske paas backup bijli, extra disk aur dekhbhaal karne wala hota hai. Bada kaam kabhi-kabhi ho, jaise ek weekend model train karna, to cloud machine ghante ke hisaab se kiraye par lena kharidne se sasta ho sakta hai. Aur SSD aur zyada RAM wala purana laptop bhi kaafi ho sakta hai.","hi":"लैपटॉप एक इंसान के लिए है और रात को सोता है। सर्वर बहुत लोगों के लिए है और उसे सोना नहीं चाहिए: उसके पास बैकअप बिजली, अतिरिक्त डिस्क और देखभाल करने वाला होता है। बड़ा काम कभी-कभी हो, जैसे एक वीकेंड मॉडल ट्रेन करना, तो क्लाउड मशीन घंटे के हिसाब से किराए पर लेना ख़रीदने से सस्ता हो सकता है। और SSD और ज़्यादा RAM वाला पुराना लैपटॉप भी काफ़ी हो सकता है।"},
+   "realExample": {"en":"Before buying, open Task Manager on a computer you use and do your normal work. The part that sits near 100% is the one to improve.","hinglish":"Kharidne se pehle apne computer par Task Manager kholo aur roz ka kaam karo. Jo hissa 100% ke paas rahe, wahi behtar karna hai.","hi":"ख़रीदने से पहले अपने कंप्यूटर पर Task Manager खोलो और रोज़ का काम करो। जो हिस्सा 100% के पास रहे, वही बेहतर करना है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Find the spec sheet of any phone or laptop. Write who it is right for and who it is wrong for, with one number as the reason for each.","hinglish":"Kisi bhi phone ya laptop ki spec sheet lo. Likho yeh kiske liye sahi hai aur kiske liye galat, har baar ek number ko wajah banao.","hi":"किसी भी फ़ोन या लैपटॉप की स्पेक शीट लो। लिखो यह किसके लिए सही है और किसके लिए ग़लत, हर बार एक नंबर को वजह बनाओ।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {"en":"Match the trouble to the part that fixes it.","hinglish":"Dikkat ko sahi part se milao.","hi":"दिक़्क़त को सही पुर्ज़े से मिलाओ।"},
+    "options": {
+     "left": [
+      {"en":"Everything slows when many tabs are open","hinglish":"Bahut tab khulne par sab dheema","hi":"बहुत टैब खुलने पर सब धीमा"},
+      {"en":"Starting the computer takes minutes","hinglish":"Computer shuru hone mein kai minute","hi":"कंप्यूटर शुरू होने में कई मिनट"},
+      {"en":"3D games jerk","hinglish":"3D game atakte hain","hi":"3D गेम अटकते हैं"}
+     ],
+     "right": [{"en":"A stronger GPU","hinglish":"Taakatvar GPU","hi":"ताक़तवर GPU"},{"en":"An SSD in place of a hard disk","hinglish":"Hard disk ki jagah SSD","hi":"हार्ड डिस्क की जगह SSD"},{"en":"More RAM","hinglish":"Zyada RAM","hi":"ज़्यादा RAM"}]
+    },
+    "answer": [[0,2],[1,1],[2,0]],
+    "explain": {"en":"Find the bottleneck, then spend.","hinglish":"Pehle bottleneck dhoondho, phir paisa lagao.","hi":"पहले बॉटलनेक ढूँढो, फिर पैसा लगाओ।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Two laptops cost the same. A: 8 GB RAM, 512 GB SSD. B: 16 GB RAM, 256 GB SSD. For 30 tabs and Python, with files kept in the cloud?","hinglish":"Do laptop, ek hi daam. A: 8 GB RAM, 512 GB SSD. B: 16 GB RAM, 256 GB SSD. 30 tab aur Python ke liye, files cloud mein?","hi":"दो लैपटॉप, एक ही दाम। A: 8 GB RAM, 512 GB SSD। B: 16 GB RAM, 256 GB SSD। 30 टैब और Python के लिए, फ़ाइलें क्लाउड में?"},
+    "options": [
+     {"en":"A, because 512 is bigger","hinglish":"A, kyunki 512 bada hai","hi":"A, क्योंकि 512 बड़ा है"},
+     {"en":"B, because RAM is what runs short here","hinglish":"B, kyunki yahan RAM kam padti hai","hi":"B, क्योंकि यहाँ RAM कम पड़ती है"},
+     {"en":"Neither can do it","hinglish":"Koi nahi kar sakta","hi":"कोई नहीं कर सकता"}
+    ],
+    "answer": 1,
+    "explain": {"en":"Storage is already enough, so extra storage would sit empty.","hinglish":"Storage pehle hi kaafi hai, extra storage khaali padi rahegi.","hi":"स्टोरेज पहले ही काफ़ी है, अतिरिक्त स्टोरेज ख़ाली पड़ी रहेगी।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {"en":"A job is 80% waiting for the hard disk. You buy a CPU that is twice as fast. What happens?","hinglish":"Ek kaam ka 80% samay hard disk ke intezaar mein jaata hai. Tumne do guna tez CPU liya. Kya hoga?","hi":"एक काम का 80% समय हार्ड डिस्क के इंतज़ार में जाता है। तुमने दुगुना तेज़ CPU लिया। क्या होगा?"},
+    "options": [
+     {"en":"The job takes half the time","hinglish":"Kaam aadhe samay mein","hi":"काम आधे समय में"},
+     {"en":"The job becomes slower","hinglish":"Kaam aur dheema","hi":"काम और धीमा"},
+     {"en":"It gets only a little quicker","hinglish":"Bas thoda sa tez","hi":"बस थोड़ा सा तेज़"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Only the 20% is halved: 80 + 10 = 90. The disk is the bottleneck.","hinglish":"Sirf 20% aadha hua: 80 + 10 = 90. Bottleneck disk hai.","hi":"सिर्फ़ 20% आधा हुआ: 80 + 10 = 90। बॉटलनेक डिस्क है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {"en":"A school wants its attendance data on one computer that many staff can open at any hour. What does it need? Choose all.","hinglish":"School ko attendance data ek computer par chahiye jise bahut staff kabhi bhi khol sake. Kya chahiye? Sab chuno.","hi":"स्कूल को उपस्थिति डेटा एक कंप्यूटर पर चाहिए जिसे बहुत स्टाफ़ कभी भी खोल सके। क्या चाहिए? सब चुनो।"},
+    "options": [
+     {"en":"A machine that stays on, with backup power","hinglish":"Hamesha on rehne wali machine, backup bijli ke saath","hi":"हमेशा ऑन रहने वाली मशीन, बैकअप बिजली के साथ"},
+     {"en":"The strongest gaming GPU","hinglish":"Sabse taakatvar gaming GPU","hi":"सबसे ताक़तवर गेमिंग GPU"},
+     {"en":"A daily backup kept somewhere else","hinglish":"Roz ka backup, kahin aur rakha hua","hi":"रोज़ का बैकअप, कहीं और रखा हुआ"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"For shared data, staying on and staying safe beat raw speed.","hinglish":"Saajhe data ke liye hamesha on aur surakshit hona, speed se zyada zaroori hai.","hi":"साझे डेटा के लिए हमेशा ऑन और सुरक्षित होना, रफ़्तार से ज़्यादा ज़रूरी है।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"spec"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [{"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}]
+}

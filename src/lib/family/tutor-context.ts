@@ -637,17 +637,12 @@ export function fillDiagramTexts(
         ? t.en
         : "";
   };
-  return svg
-    .replace(
-      /<text\b([^>]*?)\sdata-t="([A-Za-z0-9_-]+)"([^>]*?)\/>/g,
-      (_m, a: string, id: string, c: string) =>
-        `<text${a}${c}>${escXml(say(id))}</text>`,
-    )
-    .replace(
-      /<text\b([^>]*?)\sdata-t="([A-Za-z0-9_-]+)"([^>]*)>\s*<\/text>/g,
-      (_m, a: string, id: string, c: string) =>
-        `<text${a}${c}>${escXml(say(id))}</text>`,
-    );
+  // Whatever the file already carries inside a label (an old English line, a code) gives way to its own words (C672).
+  return svg.replace(
+    /<text\b([^>]*?)\sdata-t="([^"]+)"([^>]*?)(?:\/>|>[^<]*<\/text>)/g,
+    (_m, a: string, id: string, c: string) =>
+      `<text${a}${c}>${escXml(say(id))}</text>`,
+  );
 }
 const labelTexts = (texts: unknown, lang: Lang): string =>
   Object.values(obj(texts))

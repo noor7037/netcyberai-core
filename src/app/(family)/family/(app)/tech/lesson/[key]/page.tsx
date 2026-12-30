@@ -1,10 +1,13 @@
 import { notFound, redirect } from 'next/navigation';
+import { AREA_TINT, AreaArt, PlaceArt } from '@/components/family/tech/AreaArt';
 import { TechPlayer } from '@/components/family/tech/TechPlayer';
 import { WORD_MENU_KEYS } from '@/lib/family/word-menu-words';
+import { areaById, areaOfStrand } from '@/lib/family/tech/areas';
 import { courseCatalog, LESSON_KEY, lessonForChild } from '@/lib/family/tech/catalog';
 import { isTechLang, langForChild } from '@/lib/family/tech/text';
 import { passPercent, readProgress } from '@/lib/family/tech/progress';
-import { readTechSettings, visibleCatalog } from '@/lib/family/tech/settings';
+import { lessonAfter } from '@/lib/family/tech/course';
+import { courseClassOf, isCourseClass, readTechSettings, visibleCatalog } from '@/lib/family/tech/settings';
 import { readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { familyWords } from '@/lib/family/words';
@@ -12,7 +15,7 @@ import { serverVoiceReady } from '@/lib/family/voice-out';
 
 export const dynamic = 'force-dynamic';
 
-export default async function FamilyTechLessonPage({ params, searchParams }: { params: { key: string }; searchParams: { view?: string; lang?: string } }) {
+export default async function FamilyTechLessonPage({ params, searchParams }: { params: { key: string }; searchParams: { view?: string; lang?: string; via?: string } }) {
   if (!LESSON_KEY.test(params.key)) notFound();
   const page = await requireFamilyPage();
   if (!page) redirect('/family/sign-in');
@@ -32,25 +35,36 @@ export default async function FamilyTechLessonPage({ params, searchParams }: { p
   const unit = catalog.units.find((item) => item.lessons.some((row) => row.key === lesson.id));
   // C557: a topic area the parent switched off is hidden, its lessons too.
   if (!unit) redirect('/family/tech');
-  const index = unit?.lessons.findIndex((row) => row.key === lesson.id) ?? -1;
-  const nextKey = unit && index >= 0 ? unit.lessons[index + 1]?.key ?? null : null;
-  const prev = unit && index > 0 ? unit.lessons[index - 1] : null;
+  const index = unit.lessons.findIndex((row) => row.key === lesson.id);
+  // C661: the button at the end carries on the way the child came: the starter pack, one topic, or the class plan.
+  const via = searchParams.via === 'start' ? 'start' : areaById(searchParams.via)?.id ?? null;
+  const asked = Number(searchParams.view);
+  const away = searchParams.view && isCourseClass(asked) ? asked : null;
+  const after = lessonAfter(catalog, lesson.id, away ?? courseClassOf(open.settings, child.classLevel), via, open.progress);
+  const prev = index > 0 ? unit.lessons[index - 1] : null;
   // Where this lesson sits in this child's path: the lesson before (when passed), the one after, and a revisit.
   const personal = {
     name: child.firstName,
     prevTitle: prev && open.progress.done[prev.key] ? prev.title : null,
-    nextTitle: nextKey ? unit?.lessons[index + 1]?.title ?? null : null,
+    nextTitle: after?.title ?? null,
+    nextFollows: after != null && unit.lessons.some((row) => row.key === after.key),
     returning: !!open.progress.done[lesson.id],
   };
   const lab = catalog.labs.find((item) => item.id === lesson.play?.lab);
-  const view = searchParams.view && /^-?[0-9]+$/.test(searchParams.view) ? `?view=${searchParams.view}` : '';
+  const topic = areaOfStrand(unit.strand);
+  const trail = `${via ? `&via=${via}` : ''}${away != null ? `&view=${away}` : ''}`;
   const lang = isTechLang(searchParams.lang) ? searchParams.lang : langForChild(child.style);
   return (
     <TechPlayer
       lesson={lesson}
-      strand={unit ? catalog.strands[unit.strand] : undefined}
-      nextKey={nextKey}
-      backHref={`/family/tech${view}`}
+      strand={catalog.strands[unit.strand]}
+      tint={AREA_TINT[topic]}
+      art={<AreaArt area={topic} />}
+      places={lesson.around ? { village: <PlaceArt place="village" />, city: <PlaceArt place="city" /> } : null}
+      forClass={unit.lessons[index].home}
+      nextKey={after?.key ?? null}
+      trail={trail}
+      backHref={`/family/tech${via && via !== 'start' ? `/area/${via}` : ''}?lang=${lang}${away != null ? `&view=${away}` : ''}`}
       initialLang={lang}
       voice={open.voice ? 'server' : 'phone'}
       words={familyWords(page.childLang, WORD_MENU_KEYS)}

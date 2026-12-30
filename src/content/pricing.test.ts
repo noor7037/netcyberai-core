@@ -38,8 +38,8 @@ describe('homepage promise row (founder, C80)', () => {
       'Free first month with full capabilities',
       'Seamless move from registers & ledgers to digital',
     ]);
-    // Source: founder commitment, Decision Log C80 (claim money-back-6m).
-    expect(heroGuarantee()).toBe('Six-month 100% money-back guarantee if you see no overall growth, including student learning growth and institutional development.');
+    // Source: founder commitment, Decision Log C80 (claim money-back-6m); its two measures: C664.
+    expect(heroGuarantee()).toBe('Six-month 100% money-back guarantee if, after six months of daily use, neither attendance nor the same students’ average exam marks have improved.');
   });
   it('no page shows the old demo label', () => {
     const { execSync } = require('node:child_process') as typeof import('node:child_process');

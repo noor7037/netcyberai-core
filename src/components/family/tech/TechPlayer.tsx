@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { speak } from '@/components/family/english/speech';
 import { rememberLab, rememberPass } from '@/lib/family/tech/local-progress';
 import { pick, TECH_LANGS, voiceLang, type TechLang } from '@/lib/family/tech/text';
 import type { FinishResult, StrandInfo, TechLesson, TechQuestion } from '@/lib/family/tech/types';
-import { tw } from '@/lib/family/tech/words';
+import { classWord, tw } from '@/lib/family/tech/words';
 import { named, rightLine, toPlayLine, type TechPersonal } from '@/lib/family/tech/personal';
-import { cardsAfterSteps, INTRO_BLOCK, WRAP_BLOCK, type GuideSegment } from '@/lib/family/tech/blocks';
+import { AROUND_BLOCK, cardsAfterSteps, INTRO_BLOCK, WRAP_BLOCK, type GuideSegment } from '@/lib/family/tech/blocks';
 import type { VoiceMode } from '@/components/family/voice/lineVoice';
 import { stopLine } from '@/components/family/voice/lineVoice';
 import { SeeVisual } from './SeeVisual';
@@ -65,9 +65,10 @@ function Burst() {
 }
 
 // One lesson, for one child (C555): `personal` carries the child's first name and where this lesson sits in their path;
-// the lesson file stays the same copy for every child.
+// the lesson file stays the same copy for every child. The pictures (`art`, `places`) are drawn on the server, so a slow
+// phone never downloads the code for all of them (C661).
 
-export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voice, labLevel, childId, personal, passPercent }: { lesson: TechLesson; strand?: StrandInfo; nextKey: string | null; backHref: string; initialLang: TechLang; voice: VoiceMode; words?: unknown; labLevel: string | null; childId: string; personal: TechPersonal; passPercent: number }) {
+export function TechPlayer({ lesson, strand, tint, art, places, forClass, nextKey, trail = '', backHref, initialLang, voice, labLevel, childId, personal, passPercent }: { lesson: TechLesson; strand?: StrandInfo; tint: string; art: ReactNode; places: { village: ReactNode; city: ReactNode } | null; forClass: number; nextKey: string | null; trail?: string; backHref: string; initialLang: TechLang; voice: VoiceMode; words?: unknown; labLevel: string | null; childId: string; personal: TechPersonal; passPercent: number }) {
   const [lang, setLang] = useState<TechLang>(initialLang);
   const [qi, setQi] = useState(0);
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
@@ -107,6 +108,9 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
   const textOf = (blockId: string) => (lines.get(blockId) ?? []).map((line) => line.text);
   const after = useMemo(() => cardsAfterSteps(lesson), [lesson]);
   const steps = lesson.see ?? [];
+  // C661: a Class 1 or 2 lesson shows the comparison and the example first, and keeps the long reading folded for a
+  // grown-up. The voice still reads all of it.
+  const young = forClass <= 2;
 
   useEffect(() => () => stopLine(), []);
   useEffect(() => {
@@ -137,7 +141,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
 
   // The voice reached a block: light the beat's part, mark the block, and bring it into view.
   const showSegment = (segment: GuideSegment) => {
-    if (segment.phase === 'see' && !segment.blockId.endsWith(INTRO_BLOCK)) setBeats((current) => ({ ...current, [segment.step]: segment.beat }));
+    if (segment.phase === 'see' && !segment.blockId.endsWith(INTRO_BLOCK) && !segment.blockId.endsWith(AROUND_BLOCK)) setBeats((current) => ({ ...current, [segment.step]: segment.beat }));
     setReading(segment.blockId);
     window.setTimeout(() => {
       const target = document.querySelector(`[data-block="${CSS.escape(segment.blockId)}"]`);
@@ -253,10 +257,16 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
       <section key={id} data-card={index} {...block(id, 'tl-card tl-pad tl-understand')}>
         <span className="tl-pill">{`💡 ${tw(lang, 'understand')}`}</span>
         <h3>{say(item.heading)}</h3>
-        {say(item.body) && <p>{say(item.body)}</p>}
+        {say(item.body) && !young && <p>{say(item.body)}</p>}
         {say(item.analogy) && <p className="tl-analogy">{say(item.analogy)}</p>}
         {say(item.limit) && <p className="tl-limit"><b>{`${tw(lang, 'limit')} `}</b>{say(item.limit)}</p>}
         {say(item.realExample) && <p className="tl-real">{say(item.realExample)}</p>}
+        {say(item.body) && young && (
+          <details>
+            <summary>{tw(lang, 'readTogether')}</summary>
+            <p>{say(item.body)}</p>
+          </details>
+        )}
         {say(item.advanced) && (
           <details>
             <summary>{tw(lang, 'deeper')}</summary>
@@ -269,22 +279,30 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
 
   return (
     <div className="tl tl-player" lang={lang === 'hi' ? 'hi' : 'en'}>
-      <header className={`tl-band l${level}${level === 1 ? '' : ' on-dark'} tl-band-player`}>
+      <header className="tl-lesson-top" style={{ background: tint }}>
         <div className="tl-wrap tl-player-head">
           <div className="tl-title-row">
             <Link href={backHref} className="tl-iconbtn" aria-label={tw(lang, 'close')}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </Link>
-            <div className="tl-seg" role="group" aria-label={tw(lang, 'language')}>
+            <div className="tl-seg tl-seg-sm" role="group" aria-label={tw(lang, 'language')}>
               {TECH_LANGS.map((item) => (
                 <button key={item.id} type="button" aria-pressed={lang === item.id} onClick={() => { stopLine(); setLang(item.id); }}>{item.label}</button>
               ))}
             </div>
           </div>
-          <span className="tl-kicker">{`${tw(lang, 'level')} ${level} · ${lesson.minutes || 8} min · ${lesson.xp || 20} XP`}</span>
-          <h1>{pick(lang, lesson.title)}</h1>
+          <div className="tl-lesson-title">
+            <div>
+              <p className="tl-lesson-kicker">{`${classWord(lang, forClass)} · ${tw(lang, 'minutes', { n: lesson.minutes || 8 })}`}</p>
+              <h1>{pick(lang, lesson.title)}</h1>
+            </div>
+            {art}
+          </div>
           {!guide.state.on && (
-            <button type="button" className="tl-btn tl-btn-go tl-start" data-guide-start onClick={guide.start}>{`🔊 ${tw(lang, 'guideStart')}`}</button>
+            <button type="button" className="tl-btn tl-btn-go tl-start" data-guide-start onClick={guide.start}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" /></svg>
+              {tw(lang, 'guideStart')}
+            </button>
           )}
         </div>
       </header>
@@ -292,6 +310,19 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
         <section data-intro {...block(`${lesson.id}${INTRO_BLOCK}`, 'tl-card tl-pad tl-intro')}>
           {textOf(`${lesson.id}${INTRO_BLOCK}`).map((line, index) => <p key={index} className={index === 0 ? 'tl-intro-first' : undefined}>{line}</p>)}
         </section>
+        {lesson.around && (
+          <section data-around {...block(`${lesson.id}${AROUND_BLOCK}`, 'tl-card tl-pad tl-around')}>
+            <h2>{tw(lang, 'around')}</h2>
+            <div className="tl-places">
+              {(['village', 'city'] as const).map((place) => (
+                <div key={place} className={`tl-place ${place}`}>
+                  {places?.[place]}
+                  <p><b>{tw(lang, place === 'village' ? 'inVillage' : 'inCity')}</b>{say(lesson.around?.[place])}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
         {lesson.predict && (
           <section className="tl-card tl-pad" data-predict>
             <span className="tl-pill">{`🤔 ${tw(lang, 'predictTitle')}`}</span>
@@ -315,7 +346,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
             )}
           </section>
         )}
-        {(lesson.outcomes ?? []).length > 0 && (
+        {(lesson.outcomes ?? []).length > 0 && forClass > 5 && (
           <section className="tl-card tl-pad">
             <h3>{tw(lang, 'outcomes')}</h3>
             <ul className="tl-outcomes">{(lesson.outcomes ?? []).map((outcome, index) => <li key={index}>{say(outcome)}</li>)}</ul>
@@ -458,7 +489,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
             ))}
             <div className="tl-finish-actions">
               {!finished.passed && <button type="button" className="tl-btn tl-btn-go" onClick={() => { setFinished(null); setQi(0); setAnswers({}); setResults({}); }}>{tw(lang, 'again')}</button>}
-              {finished.passed && nextKey && <Link className="tl-btn tl-btn-go" href={`/family/tech/lesson/${nextKey}?lang=${lang}`}>{`${tw(lang, 'nextLesson')} →`}</Link>}
+              {finished.passed && nextKey && <Link className="tl-btn tl-btn-go" href={`/family/tech/lesson/${nextKey}?lang=${lang}${trail}`}>{`${tw(lang, 'nextLesson')} →`}</Link>}
               <Link className="tl-btn tl-btn-soft" href={backHref}>{tw(lang, 'toCourse')}</Link>
             </div>
           </section>

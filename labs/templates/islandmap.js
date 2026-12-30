@@ -1,18 +1,18 @@
 // NetCyberAI Labs: a boat down the island chain. The Bay of Bengal holds two island groups of India: the Andamans in
-// the north and the Nicobars in the south, with the Ten Degree Channel between them. A boat waits at Port Blair. Tap the
-// next island down the chain and the boat sails to it, leaving a wake, and the card says what is there. The last stop is
+// the north and the Nicobars in the south, with the Ten Degree Channel between them. A boat waits at Sri Vijaya Puram. Barren
+// Island is to its north-east; every later stop is further south. Tap the next stop and the boat sails to it, leaving a wake, and the card says what is there. The last stop is
 // Indira Point on Great Nicobar, the southernmost tip of India.
 // Config: { stops: [five names] }
 (function () {
   const { esc } = window.NCA_LIB;
   const W = 370, H = 385;
 
-  // north to south, the order the boat must keep
+  // the order the boat must keep: north-east to the volcano first, then south
   const STOP = {
-    portblair: { x: 156, y: 96, r: 23, name: { en: 'Port Blair', hi: 'पोर्ट ब्लेयर' },
-      fact: { en: 'Port Blair is the capital of the islands. It sits in the Andaman group, in the Bay of Bengal.',
-              hi: 'पोर्ट ब्लेयर द्वीपों की राजधानी है। यह अंडमान समूह में, बंगाल की खाड़ी में है।' } },
-    barren: { x: 214, y: 142, r: 17, name: { en: 'Barren Island', hi: 'बैरन द्वीप' },
+    portblair: { x: 158, y: 108, r: 23, name: { en: 'Sri Vijaya Puram', hi: 'श्री विजयपुरम' },
+      fact: { en: 'This town, once called Port Blair, is the capital of the islands. It sits in the Andaman group, in the Bay of Bengal.',
+              hi: 'यह शहर, जिसका पुराना नाम पोर्ट ब्लेयर था, द्वीपों की राजधानी है। यह अंडमान समूह में, बंगाल की खाड़ी में है।' } },
+    barren: { x: 232, y: 68, r: 17, name: { en: 'Barren Island', hi: 'बैरन द्वीप' },
       fact: { en: 'Barren Island is the only active volcano in India. Smoke still comes out of it.',
               hi: 'बैरन द्वीप भारत का एकमात्र जीवित ज्वालामुखी है। उसमें से अब भी धुआँ निकलता है।' } },
     channel: { x: 186, y: 190, r: 12, name: { en: 'Ten Degree Channel', hi: 'दस डिग्री चैनल' },
@@ -33,13 +33,13 @@
       colour: '#0E7490',
       tier: 'mid',
       name: { en: 'A boat down the islands', hi: 'द्वीपों से नीचे नाव' },
-      about: { en: 'Sail south from Port Blair to Indira Point, island by island, and see what each stop holds: the capital, a live volcano, the channel between the two groups, and the southern tip of India.',
-               hi: 'पोर्ट ब्लेयर से इंदिरा पॉइंट तक द्वीप-द्वीप दक्षिण की ओर चलो और देखो हर पड़ाव पर क्या है: राजधानी, जीवित ज्वालामुखी, दोनों समूहों के बीच का चैनल, और भारत का दक्षिणी सिरा।' },
+      about: { en: 'Sail from Sri Vijaya Puram to the volcano, then south to Indira Point, island by island, and see what each stop holds: the capital, a live volcano, the channel between the two groups, and the southern tip of India.',
+               hi: 'श्री विजयपुरम से ज्वालामुखी तक जाओ, फिर एक-एक द्वीप करके दक्षिण में इंदिरा पॉइंट तक चलो और देखो हर पड़ाव पर क्या है: राजधानी, जीवित ज्वालामुखी, दोनों समूहों के बीच का चैनल, और भारत का दक्षिणी सिरा।' },
       subjects: 'evs 4-6 (our country, islands, landforms), social science 6-7 (map of India)',
       config: '{ stops: [five names] }',
       targets: ['stop:portblair', 'stop:barren', 'stop:channel', 'stop:greatnicobar', 'stop:indirapoint', 'reset'],
       events: ['sailed:portblair', 'sailed:barren', 'sailed:channel', 'sailed:greatnicobar', 'sailed:indirapoint', 'wrong:portblair', 'wrong:barren', 'wrong:channel', 'wrong:greatnicobar', 'wrong:indirapoint', 'all-sailed', 'reset'],
-      notes: 'The order is the domain rule: the boat only sails south, so the stops are visited Port Blair, Barren Island, the Ten Degree Channel, Great Nicobar, Indira Point. The channel is drawn as water, not land, so a child never taps a gap expecting an island.',
+      notes: 'The order is the domain rule: the boat goes north-east from Sri Vijaya Puram to Barren Island, then turns south to the Ten Degree Channel, Great Nicobar, Indira Point. The channel is drawn as water, not land, so a child never taps a gap expecting an island.',
     },
     css: `
 .im-hit { cursor: pointer; }
@@ -119,7 +119,7 @@
         s += '<path d="M2 34 L96 28 L108 48 L106 70 L100 90 L88 104 L66 90 L44 72 L20 52 Z" fill="#CFE0B4" stroke="#7E8C63" stroke-width="1.8"/>';
         s += '<path d="M96 28 L108 48" stroke="#7E8C63" stroke-width="1.4"/>';
         s += '<text x="52" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#3F5C2E">' + esc(api.t({ en: 'India', hi: 'भारत' })) + '</text>';
-        s += '<text x="88" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4E6B3A">' + esc(api.t({ en: 'the tip', hi: 'सिरा' })) + '</text>';
+        s += '<text x="66" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4E6B3A">' + esc(api.t({ en: 'the tip', hi: 'सिरा' })) + '</text>';
         ORDER.forEach((k) => {
           const p = STOP[k];
           const on = !!visited[k];
@@ -140,20 +140,20 @@
         if (last) {
           s += '<text x="22" y="336" font-size="11" font-weight="800" fill="#0B4F49">' + esc(nm(last)) + '</text>';
           const f = STOP[last].fact;
-          const words = f.en.split(' ');
+          const words = api.t(f).split(' ');
           let line = '', ly = 352;
           const lines = [];
           words.forEach((w) => {
-            if ((line + ' ' + w).trim().length > 46) { lines.push(line.trim()); line = w; } else line = line + ' ' + w;
+            if ((line + ' ' + w).trim().length > 62) { lines.push(line.trim()); line = w; } else line = line + ' ' + w;
           });
           lines.push(line.trim());
-          lines.slice(0, 2).forEach((l, i) => { s += '<text x="22" y="' + (352 + i * 13) + '" font-size="9.5" fill="#2F5C56">' + esc(l) + '</text>'; });
+          lines.slice(0, 3).forEach((l, i) => { s += '<text x="22" y="' + (350 + i * 11) + '" font-size="9.5" fill="#2F5C56">' + esc(l) + '</text>'; });
         } else {
-          s += '<text x="185" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7A8B85">' + esc(api.t({ en: 'tap Port Blair to start sailing south', hi: 'दक्षिण चलने के लिए पोर्ट ब्लेयर दबाओ' })) + '</text>';
+          s += '<text x="185" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7A8B85">' + esc(api.t({ en: 'tap Sri Vijaya Puram to start', hi: 'शुरू करने के लिए श्री विजयपुरम दबाओ' })) + '</text>';
         }
         s += '<g data-key="reset" role="button" tabindex="0" aria-label="' + esc(api.t({ en: 'start again', hi: 'फिर से शुरू' })) + '">';
-        s += '<rect x="292" y="56" width="64" height="22" rx="5" fill="#D7EDE8" stroke="#0F766E" stroke-width="1.6"/>';
-        s += '<text x="324" y="71" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0B4F49">↺ ' + esc(api.t({ en: 'again', hi: 'फिर से' })) + '</text></g>';
+        s += '<rect x="292" y="112" width="64" height="22" rx="5" fill="#D7EDE8" stroke="#0F766E" stroke-width="1.6"/>';
+        s += '<text x="324" y="127" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0B4F49">↺ ' + esc(api.t({ en: 'again', hi: 'फिर से' })) + '</text></g>';
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" role="img" aria-label="' +
           esc(api.t({ en: 'A sea chart with the Andaman and Nicobar islands running north to south, a boat and a fact card',
             hi: 'समुद्र का नक्शा जिसमें अंडमान और निकोबार द्वीप उत्तर से दक्षिण हैं, एक नाव और जानकारी का कार्ड' })) + '">' + s + '</svg>';
@@ -174,7 +174,7 @@
         const next = ORDER[Object.keys(visited).length];
         if (id !== next) {
           api.emit('wrong:' + id);
-          api.nudge(api.t({ en: 'The boat sails south, one stop at a time. Which stop comes next?', hi: 'नाव दक्षिण जाती है, एक-एक पड़ाव। अगला पड़ाव कौन सा है?' }));
+          api.nudge(api.t({ en: 'One stop at a time: first the volcano, then south. Which stop comes next?', hi: 'एक बार में एक पड़ाव: पहले ज्वालामुखी, फिर दक्षिण। अब कौन सा पड़ाव है?' }));
           return;
         }
         visited[id] = true;

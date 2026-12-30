@@ -5,7 +5,7 @@ import { FamilySessionRevokedError, withFamilyContext, familyClaims } from '@/li
 import { requireFamily } from '@/lib/family/request';
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
 import { heardNothing } from '@/lib/family/call-heard';
-import { cleanTranscript, countedSeconds, giveBackVoiceSeconds, leastSeconds, sniffAudio, takeVoiceSeconds, voiceDay, VOICE_MAX_BYTES, VOICE_MAX_SECONDS, VOICE_MIN_BYTES, VOICE_MIN_SECONDS } from '@/lib/family/voice';
+import { cleanTranscript, countedSeconds, giveBackVoiceSeconds, leastSeconds, sniffAudio, takeVoiceSeconds, voiceDay, VOICE_ANSWER_MAX, VOICE_MAX_BYTES, VOICE_MAX_SECONDS, VOICE_MIN_BYTES, VOICE_MIN_SECONDS } from '@/lib/family/voice';
 import { prepareTranscription, type PreparedSpeech } from '@/lib/ai/platform';
 import { indiaDate } from '@/lib/time/india';
 
@@ -42,7 +42,7 @@ export async function hearVoice(req: NextRequest, refusal: VoiceGate, { silenceN
   if (Number(req.headers.get('content-length') ?? 0) > MAX_BODY) return NextResponse.json({ error: 'too_big' }, { status: 413 });
   const raw = await req.text().catch(() => '');
   if (raw.length > MAX_BODY) return NextResponse.json({ error: 'too_big' }, { status: 413 });
-  let body: { audio?: unknown; seconds?: unknown } | null = null;
+  let body: { audio?: unknown; seconds?: unknown; lang?: unknown; answer?: unknown } | null = null;
   try {
     body = JSON.parse(raw);
   } catch {
@@ -51,6 +51,9 @@ export async function hearVoice(req: NextRequest, refusal: VoiceGate, { silenceN
   const b64 = typeof body?.audio === 'string' ? body.audio.replace(/^data:audio\/[a-z0-9.+-]+(;[a-z0-9=.+-]+)*;base64,/i, '') : '';
   if (!b64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) return NextResponse.json({ error: 'not_audio' }, { status: 400 });
   if (b64.length > Math.ceil((VOICE_MAX_BYTES * 4) / 3) + 4) return NextResponse.json({ error: 'too_big' }, { status: 413 });
+  // C673: an answer dictated in the chapter reader: heard in the language the lesson is open in, and longer than a question.
+  const answer = body?.answer === true;
+  const spoken = answer && (body?.lang === 'en' || body?.lang === 'hi') ? body.lang : null;
   const chosen = req.cookies.get(FAMILY_CHILD_COOKIE)?.value;
 
   try {
@@ -84,7 +87,7 @@ export async function hearVoice(req: NextRequest, refusal: VoiceGate, { silenceN
         db,
         { accountId: session.accountId, childFirstNames: r.children.map((c) => c.firstName), parentEmail: account?.email ?? '', day },
         'family.voice_input',
-        { audio: bytes, mediaType, language: r.language }
+        { audio: bytes, mediaType, language: spoken ?? r.language }
       );
       if (!prepared.ok) {
         await giveBackVoiceSeconds(db, session.accountId, r.child.childId, day, seconds);
@@ -100,7 +103,7 @@ export async function hearVoice(req: NextRequest, refusal: VoiceGate, { silenceN
     // 3. The metering, in a second short transaction; then only the words go back.
     return await withFamilyContext(claims, async (db) => {
       await sent.record(db);
-      const text = sent.result.ok ? cleanTranscript(sent.result.text) : '';
+      const text = sent.result.ok ? cleanTranscript(sent.result.text, answer ? VOICE_ANSWER_MAX : undefined) : '';
       if (!text) {
         // Nothing usable heard: the seconds are given back (the AI request stays counted).
         await giveBackVoiceSeconds(db, session.accountId, first.childId, first.day, first.seconds);

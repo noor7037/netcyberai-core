@@ -18,6 +18,7 @@ export const SETTING_SCREENS: Readonly<Record<string, string>> = {
   'family.ai.daily_requests': '/control/ai',
   'family.voice.daily_characters': '/control/family',
   'family.word_help.daily_requests': '/control/family',
+  'family.answer_check.daily_requests': '/control/family',
   'family.draw.daily_creations': '/control/family',
   'family.open_subjects': '/control/family',
   'family.reviewed_only_subjects': '/control/family',
@@ -43,6 +44,7 @@ export const EDITABLE_SETTINGS: readonly EditableSetting[] = [
   { key: 'family.ai.daily_requests', kind: 'number', min: 0, max: 1000, whole: true }, // src/lib/ai/control.ts writeCap
   { key: 'family.voice.daily_characters', kind: 'number', min: 0, max: VOICE_CHARS_MAX, whole: true },
   { key: 'family.word_help.daily_requests', kind: 'number', min: 0, max: 5000, whole: true }, // src/lib/family/word-help.ts
+  { key: 'family.answer_check.daily_requests', kind: 'number', min: 0, max: 5000, whole: true }, // src/lib/family/answer-check.ts
   { key: 'family.draw.daily_creations', kind: 'number', min: 0, max: DRAW_DAILY_MAX, whole: true }, // src/lib/family/draw-daily.ts (C513)
   { key: 'family.plus_open', kind: 'switch', on: true, off: false },
   { key: 'family.tutor.text_turns_per_day', kind: 'number', min: 0, max: CAP_MAX, whole: true },

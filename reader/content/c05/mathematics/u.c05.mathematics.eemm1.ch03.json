@@ -136,15 +136,19 @@
       "en": "The body turns step by step",
       "hi": "शरीर कदम-दर-कदम घूमता है"
      },
-     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes tn-spin{0%,10%{transform:rotate(0)}25%,35%{transform:rotate(90deg)}50%,60%{transform:rotate(180deg)}75%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}\n@keyframes tn-hi{0%,100%{opacity:.3}50%{opacity:1}}\n.tn-b{animation:tn-spin 8s ease-in-out infinite;transform-box:view-box;transform-origin:180px 130px}\n.tn-h{animation:tn-hi 2.6s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"250\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"2\"/>\n<line x1=\"100\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<line x1=\"180\" y1=\"50\" x2=\"180\" y2=\"210\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<g font-size=\"13\" text-anchor=\"middle\" fill=\"#8A8580\">\n <text x=\"180\" y=\"44\">north</text><text x=\"272\" y=\"134\">east</text><text x=\"180\" y=\"226\">south</text><text x=\"88\" y=\"134\">west</text>\n</g>\n<g class=\"tn-b\"><circle cx=\"180\" cy=\"130\" r=\"15\" fill=\"#E8702A\"/><path d=\"M180 104 l9 14 -18 0 z\" fill=\"#C2410C\"/></g>\n<g class=\"tn-h\"><circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></g>\n<text data-t=\"cap\" x=\"180\" y=\"244\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 296\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes tn-spin{0%,10%{transform:rotate(0)}25%,35%{transform:rotate(90deg)}50%,60%{transform:rotate(180deg)}75%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}\n@keyframes tn-hi{0%,100%{opacity:.3}50%{opacity:1}}\n.tn-b{animation:tn-spin 8s ease-in-out infinite;transform-box:view-box;transform-origin:180px 130px}\n.tn-h{animation:tn-hi 2.6s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"296\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"2\"/>\n<line x1=\"100\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<line x1=\"180\" y1=\"50\" x2=\"180\" y2=\"210\" stroke=\"#EDE7DC\" stroke-width=\"1.4\"/>\n<g font-size=\"13\" text-anchor=\"middle\" fill=\"#8A8580\">\n <text x=\"180\" y=\"44\">north</text><text x=\"284\" y=\"134\">east</text><text x=\"180\" y=\"228\">south</text><text x=\"76\" y=\"134\">west</text>\n</g>\n<g class=\"tn-b\"><circle cx=\"180\" cy=\"130\" r=\"15\" fill=\"#E8702A\"/><path d=\"M180 104 l9 14 -18 0 z\" fill=\"#C2410C\"/></g>\n<g class=\"tn-h\"><circle cx=\"180\" cy=\"130\" r=\"80\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></g>\n<text data-t=\"cap\" x=\"180\" y=\"254\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/><text data-t=\"cap_2\" x=\"180\" y=\"269.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
      "texts": {
       "h": {
        "en": "A quarter turn, then a half, then a full turn",
        "hi": "पहले चौथाई, फिर आधा, फिर पूरा घुमाव"
       },
       "cap": {
-       "en": "each quarter turn moves the body one direction; two of them make a half turn and four make a full turn",
-       "hi": "हर चौथाई घुमाव शरीर को एक दिशा आगे ले जाता है; चार मिलकर पूरा घुमाव बनाते हैं"
+       "en": "each quarter turn moves the body one direction; two",
+       "hi": "हर चौथाई घुमाव शरीर को एक दिशा आगे"
+      },
+      "cap_2": {
+       "en": "of them make a half turn and four make a full turn",
+       "hi": "ले जाता है; चार मिलकर पूरा घुमाव बनाते हैं"
       }
      },
      "caption": {
@@ -2140,7 +2144,7 @@
       "en": "A fan, scissors and a door opening",
       "hi": "पंखा, कैंची और दरवाज़ा खुलते हुए"
      },
-     "svg": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes fn-open{0%{transform:rotate(-8deg)}50%,70%{transform:rotate(0deg)}100%{transform:rotate(-8deg)}}\n@keyframes fn-sc{0%{transform:rotate(-4deg)}50%,70%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}\n@keyframes fn-dt{0%,100%{opacity:.35}50%{opacity:1}}\n.fn-f{animation:fn-open 7s ease-in-out infinite;transform-box:view-box;transform-origin:60px 190px}\n.fn-s{animation:fn-sc 7s ease-in-out infinite;transform-box:view-box;transform-origin:250px 190px}\n.fn-d{animation:fn-dt 3.5s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"240\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-f\">\n <path d=\"M60 190 L16 74 A130 130 0 0 1 104 74 Z\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\"/>\n <line x1=\"60\" y1=\"190\" x2=\"34\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"60\" y2=\"70\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"86\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n</g>\n<text data-t=\"fan\" x=\"60\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<g class=\"fn-s\"><line x1=\"250\" y1=\"190\" x2=\"216\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/><line x1=\"250\" y1=\"190\" x2=\"286\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/></g>\n<circle cx=\"250\" cy=\"192\" r=\"6\" fill=\"#6B6560\"/>\n<text data-t=\"scissors\" x=\"250\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-d\"><path d=\"M150 186 L150 120 A40 40 0 0 1 190 160\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"3\"/></g>\n<text data-t=\"obj\" x=\"168\" y=\"112\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<text data-t=\"cap\" x=\"180\" y=\"234\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 284\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n@keyframes fn-open{0%{transform:rotate(-8deg)}50%,70%{transform:rotate(0deg)}100%{transform:rotate(-8deg)}}\n@keyframes fn-sc{0%{transform:rotate(-4deg)}50%,70%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}\n@keyframes fn-dt{0%,100%{opacity:.35}50%{opacity:1}}\n.fn-f{animation:fn-open 7s ease-in-out infinite;transform-box:view-box;transform-origin:60px 190px}\n.fn-s{animation:fn-sc 7s ease-in-out infinite;transform-box:view-box;transform-origin:250px 190px}\n.fn-d{animation:fn-dt 3.5s ease-in-out infinite}\n</style>\n<rect width=\"360\" height=\"284\" fill=\"#FFFDF9\"/>\n<text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-f\">\n <path d=\"M60 190 L16 74 A130 130 0 0 1 104 74 Z\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\"/>\n <line x1=\"60\" y1=\"190\" x2=\"34\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"60\" y2=\"70\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n <line x1=\"60\" y1=\"190\" x2=\"86\" y2=\"86\" stroke=\"#B42318\" stroke-width=\"1.4\"/>\n</g>\n<text data-t=\"fan\" x=\"60\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<g class=\"fn-s\"><line x1=\"250\" y1=\"190\" x2=\"216\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/><line x1=\"250\" y1=\"190\" x2=\"286\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/></g>\n<circle cx=\"250\" cy=\"192\" r=\"6\" fill=\"#6B6560\"/>\n<text data-t=\"scissors\" x=\"250\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<g class=\"fn-d\"><path d=\"M150 186 L150 120 A40 40 0 0 1 190 160\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"3\"/></g>\n<text data-t=\"obj\" x=\"156\" y=\"60\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"obj_2\" x=\"156\" y=\"75.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"obj_3\" x=\"156\" y=\"91.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<text data-t=\"cap\" x=\"180\" y=\"240\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/><text data-t=\"cap_2\" x=\"180\" y=\"255.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#4A4642\"/>\n</svg>",
      "texts": {
       "h": {
        "en": "Angles open and close in things you use",
@@ -2155,12 +2159,24 @@
        "hi": "कैंची"
       },
       "obj": {
-       "en": "the opening between the arms is an angle",
-       "hi": "बीच का फ़ासला एक कोण है"
+       "en": "the opening",
+       "hi": "बीच"
       },
       "cap": {
-       "en": "every opening of a fan, a pair of scissors or a door is an angle in an object, and that angle has a name",
-       "hi": "पंखा, कैंची और दरवाज़ा सब एक कोण तक खुलते हैं, और उस कोण का एक नाम है"
+       "en": "every opening of a fan, a pair of scissors or a door",
+       "hi": "पंखा, कैंची और दरवाज़ा सब एक कोण तक"
+      },
+      "cap_2": {
+       "en": "is an angle in an object, and that angle has a name",
+       "hi": "खुलते हैं, और उस कोण का एक नाम है"
+      },
+      "obj_2": {
+       "en": "between the",
+       "hi": "का फ़ासला"
+      },
+      "obj_3": {
+       "en": "arms is an angle",
+       "hi": "एक कोण है"
       }
      },
      "caption": {
@@ -3047,5 +3063,183 @@
  "sources": {
   "ncert": "eemm103",
   "images": "labs/assets/c05/mathematics/MANIFEST.csv"
+ },
+ "written": {
+  "items": [
+   {
+    "type": "short",
+    "id": "written-q01",
+    "topic": "t01",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "You face north. You take a quarter turn to the right, then a half turn. Which way do you face now?",
+     "hi": "तुम उत्तर की तरफ़ मुँह करके खड़े हो। तुम दाईं तरफ़ चौथाई घुमाव लेते हो, फिर आधा घुमाव। अब तुम्हारा मुँह किस तरफ़ है?"
+    },
+    "model": {
+     "en": "After the quarter turn I face east. After the half turn I face west.",
+     "hi": "चौथाई घुमाव के बाद मेरा मुँह पूरब की तरफ़ है। आधे घुमाव के बाद पश्चिम की तरफ़।"
+    },
+    "rubric": [
+     {
+      "en": "Says east after the quarter turn",
+      "hi": "चौथाई घुमाव के बाद पूरब बताता है"
+     },
+     {
+      "en": "Says west at the end",
+      "hi": "आख़िर में पश्चिम बताता है"
+     }
+    ]
+   },
+   {
+    "type": "short",
+    "id": "written-q02",
+    "topic": "t02",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "An arm turns by 3 eighths of a full turn. How many degrees is that? What kind of angle is it?",
+     "hi": "एक भुजा पूरे घुमाव के 3 आठवें हिस्से जितनी घूमती है। यह कितने डिग्री है? यह कौन सा कोण है?"
+    },
+    "model": {
+     "en": "One eighth is 45 degrees, so 3 eighths is 135 degrees. It is an obtuse angle.",
+     "hi": "एक आठवाँ हिस्सा 45 डिग्री है, इसलिए 3 हिस्से 135 डिग्री। यह obtuse कोण है।"
+    },
+    "rubric": [
+     {
+      "en": "Writes 135 degrees",
+      "hi": "135 डिग्री लिखता है"
+     },
+     {
+      "en": "Says it is obtuse",
+      "hi": "obtuse कोण बताता है"
+     }
+    ]
+   },
+   {
+    "type": "short",
+    "id": "written-q03",
+    "topic": "t03",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Name the kind of each angle: 72 degrees and 90 degrees.",
+     "hi": "72 डिग्री और 90 डिग्री के कोण किस प्रकार के हैं?"
+    },
+    "model": {
+     "en": "72 degrees is an acute angle. 90 degrees is a right angle.",
+     "hi": "72 डिग्री का कोण acute कोण है। 90 डिग्री का कोण समकोण है।"
+    },
+    "rubric": [
+     {
+      "en": "Says 72 degrees is acute",
+      "hi": "72 डिग्री को acute बताता है"
+     },
+     {
+      "en": "Says 90 degrees is a right angle",
+      "hi": "90 डिग्री को समकोण बताता है"
+     }
+    ]
+   },
+   {
+    "type": "short",
+    "id": "written-q04",
+    "topic": "t04",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "How does a pair of scissors make an angle? Name the point and the arms.",
+     "hi": "कैंची से कोण कैसे बनता है? बिंदु और भुजाएँ बताओ।"
+    },
+    "model": {
+     "en": "When scissors open, the two blades make an angle. The joint is the point and the blades are the arms.",
+     "hi": "कैंची खुलती है तो उसके दोनों फल कोण बनाते हैं। जोड़ वाली जगह बिंदु है और दोनों फल भुजाएँ हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Says the joint is the point",
+      "hi": "जोड़ को बिंदु बताता है"
+     },
+     {
+      "en": "Says the two blades are the arms",
+      "hi": "दोनों फलों को भुजाएँ बताता है"
+     }
+    ]
+   },
+   {
+    "type": "long",
+    "id": "written-q05",
+    "topic": "t04",
+    "bloom": "apply",
+    "marks": 5,
+    "q": {
+     "en": "A laptop lid is opened to 70 degrees. What kind of angle is this? It is opened 20 degrees more. What is the angle and its kind? Then it is opened 40 degrees more. What is the angle and its kind now?",
+     "hi": "एक laptop का ढक्कन 70 डिग्री तक खुला है। यह कौन सा कोण है? उसे 20 डिग्री और खोला जाता है। अब कोण कितना है और कौन सा है? फिर 40 डिग्री और खोला जाता है। अब कोण कितना है और कौन सा है?"
+    },
+    "model": {
+     "en": "70 degrees is an acute angle.\n70 + 20 = 90 degrees.\nThat is a right angle.\n90 + 40 = 130 degrees.\nThat is an obtuse angle.",
+     "hi": "70 डिग्री acute कोण है।\n70 + 20 = 90 डिग्री।\nयह समकोण है।\n90 + 40 = 130 डिग्री।\nयह obtuse कोण है।"
+    },
+    "rubric": [
+     {
+      "en": "Says 70 degrees is acute",
+      "hi": "70 डिग्री को acute बताता है"
+     },
+     {
+      "en": "Writes 90 degrees",
+      "hi": "90 डिग्री लिखता है"
+     },
+     {
+      "en": "Says 90 degrees is a right angle",
+      "hi": "90 डिग्री को समकोण बताता है"
+     },
+     {
+      "en": "Writes 130 degrees",
+      "hi": "130 डिग्री लिखता है"
+     },
+     {
+      "en": "Says 130 degrees is obtuse",
+      "hi": "130 डिग्री को obtuse बताता है"
+     }
+    ]
+   },
+   {
+    "type": "long",
+    "id": "written-q06",
+    "topic": "t02",
+    "bloom": "apply",
+    "marks": 5,
+    "q": {
+     "en": "You face east. You take a half turn. Which way do you face? Then you take a quarter turn to the right. Which way now? How many degrees did you turn in all? How many eighths is that? How many more degrees make a full turn?",
+     "hi": "तुम पूरब की तरफ़ मुँह करके खड़े हो। तुम आधा घुमाव लेते हो। अब मुँह किस तरफ़ है? फिर दाईं तरफ़ चौथाई घुमाव लेते हो। अब किस तरफ़? कुल कितने डिग्री घूमे? यह कितने आठवें हिस्से हैं? पूरा घुमाव होने में कितने डिग्री बाक़ी हैं?"
+    },
+    "model": {
+     "en": "After the half turn I face west.\nAfter the quarter turn right I face north.\nI turned 180 + 90 = 270 degrees.\n270 degrees is 6 eighths of a turn.\n360 − 270 = 90 degrees more.",
+     "hi": "आधे घुमाव के बाद मेरा मुँह पश्चिम की तरफ़ है।\nदाईं तरफ़ चौथाई घुमाव के बाद उत्तर की तरफ़।\nमैं 180 + 90 = 270 डिग्री घूमा।\n270 डिग्री घुमाव के 6 आठवें हिस्से हैं।\n360 − 270 = 90 डिग्री बाक़ी।"
+    },
+    "rubric": [
+     {
+      "en": "Says west after the half turn",
+      "hi": "आधे घुमाव के बाद पश्चिम बताता है"
+     },
+     {
+      "en": "Says north after the quarter turn",
+      "hi": "चौथाई घुमाव के बाद उत्तर बताता है"
+     },
+     {
+      "en": "Writes 270 degrees",
+      "hi": "270 डिग्री लिखता है"
+     },
+     {
+      "en": "Says 6 eighths",
+      "hi": "6 आठवें हिस्से बताता है"
+     },
+     {
+      "en": "Writes 90 degrees more",
+      "hi": "90 डिग्री बाक़ी लिखता है"
+     }
+    ]
+   }
+  ]
  }
 }

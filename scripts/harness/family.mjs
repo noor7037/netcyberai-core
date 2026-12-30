@@ -226,6 +226,17 @@ async function serverVoiceOn(db, aiKey) {
 const FAMILY_MCP_CLIENT = 'mcp_' + 'F'.repeat(32);
 const FAMILY_MCP_ON = `update control.settings set value = '"on"'::jsonb where key = 'mcp.parents'; insert into mcp_clients (client_id, client_name, redirect_uris, first_used_at) values ('${FAMILY_MCP_CLIENT}', 'Claude', array['https://claude.ai/api/mcp/auth_callback'], now()) on conflict do nothing;`;
 const FAMILY_MCP_OFF = `delete from mcp_family_grants where client_id = '${FAMILY_MCP_CLIENT}'; delete from mcp_clients where client_id = '${FAMILY_MCP_CLIENT}'; update control.settings set value = '"off"'::jsonb where key = 'mcp.parents';`;
+// C669: a running one-month practice group with the linked child in it; the parent has said yes when `yes`.
+const PRACTICE_GROUP = '00000000-0000-4000-8000-0000000c6690';
+const PRACTICE_OFF = `delete from family.practice_checks where group_id = '${PRACTICE_GROUP}'; delete from family.attempts where topic_key = 'u.harness.c669'; delete from family.consents where purpose = 'practice_share'; delete from improvement_members where group_id = '${PRACTICE_GROUP}'; delete from improvement_groups where group_id = '${PRACTICE_GROUP}';`;
+const PRACTICE_ON = (yes) => `${PRACTICE_OFF}
+  insert into improvement_groups (group_id, school_id, class_id, subject, book_id, chapters, starts_on, ends_on, target_points, start_test, end_test, created_by)
+    select '${PRACTICE_GROUP}', 'a0000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-0000000c0051', 'mathematics', 'a-book', '[{}]', d - 3, d + 27, 15, t, t, '00000000-0000-4000-8000-00000000a001'
+      from (select (now() at time zone 'Asia/Kolkata')::date as d, (select jsonb_agg('{}'::jsonb) from generate_series(1, 10)) as t) x;
+  insert into improvement_members (school_id, group_id, class_id, student_id) values ('a0000000-0000-4000-8000-000000000001', '${PRACTICE_GROUP}', '00000000-0000-4000-8000-0000000c0051', '00000000-0000-4000-8000-000000500001');
+  ${yes ? `insert into family.consents (account_id, purpose, granted, verification_method, notice_version) select account_id, 'practice_share', true, 'parent_tap', 'fam-notice-6' from family.accounts where email = 'linked.family@example.org';
+  insert into family.attempts (account_id, child_id, subject, topic_key, item_key, kind, answer, correct, answered_on)
+    select c.account_id, c.child_id, 'mathematics', 'u.harness.c669', 'i' || n, 'practice', 'a', true, (now() at time zone 'Asia/Kolkata')::date - n from family.children c join family.accounts a using (account_id), generate_series(1, 3) n where a.email = 'linked.family@example.org';` : ''}`;
 const FAMILY_MCP_QUERY = new URLSearchParams({ response_type: 'code', client_id: FAMILY_MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read', resource: '__BASE__/api/family/mcp' }).toString(); // __BASE__: the harness's own address, put in when the page opens
 
 export const FAMILY_SCREENS = [
@@ -284,6 +295,17 @@ export const FAMILY_SCREENS = [
   // class and next lesson; a lesson opens by name and closes with its summary.
   ['full', 'family-tech-asha', '/family/tech', { child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-path-for="7"]' }],
   ['full', 'family-tech-kabir', '/family/tech', { child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-path-for="9"]' }],
+  // C661: one topic's page, a Class 1 lesson with its village and city examples (opened from the starter pack), the whole
+  // class list open, and the parent with one topic tapped.
+  ['full', 'family-tech-area', '/family/tech/area/ai', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-area-labs]' }],
+  ['full', 'family-tech-starter', '/family/tech/lesson/L1.computer-body.01?via=start', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]' }],
+  ['full', 'family-tech-plan', '/family/tech', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-class-plan]', steps: [{ tap: '[data-class-plan] > summary', wait: '[data-class-plan][open]' }] }],
+  ['full', 'family-tech-parent-one', '/family/parent/tech/f0000000-0000-4000-8000-0000000fc002', { parent: true, settle: '[data-tech-parent]', steps: [{ tap: '[data-tech-area="ai"]', wait: '[data-tech-state="saved"]' }], prep: 'delete from family.tech_settings', reset: 'delete from family.tech_settings' }],
+  ['full', 'family-tech-lab', '/family/tech/lesson/L1.computer-body.01?via=start', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]', steps: [{ scroll: '.tl-labframe' }, { pause: 2500 }], viewportShot: true }],
+  // C662: the Create topic of Class 7, a new lesson with its village and city lines, and the idea lab inside a lesson.
+  ['full', 'family-tech-create', '/family/tech/area/create', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-area-labs]' }],
+  ['full', 'family-tech-new-lesson', '/family/tech/lesson/L2.digital-life.07', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]' }],
+  ['full', 'family-tech-idea-lab', '/family/tech/lesson/L2.data.07', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]', steps: [{ scroll: '.tl-labframe' }, { pause: 2500 }], viewportShot: true }],
   ['full', 'family-tech-lesson-intro', '/family/tech/lesson/L2.inside-computer.06', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]' }],
   ['full', 'family-tech-lesson-summary', '/family/tech/lesson/L2.inside-computer.06', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]', steps: [{ scroll: '[data-summary]' }] }],
   // C557 (langs: a lesson reads in the child's own lesson language, not the app's, so the Hindi app run is not a test):
@@ -323,6 +345,9 @@ export const FAMILY_SCREENS = [
   // C649: the button at the end of a lesson, then its thank-you line.
   ['full', 'family-lesson-wrong', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-wrong]' }, { frame: true, scroll: '[data-wrong]', center: true }, { pause: 800 }] }],
   ['full', 'family-lesson-wrong-sent', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-wrong]' }, { frame: true, tap: '[data-wrong]', wait: '[data-wrongbox] .mini' }, { frame: true, scroll: '[data-wrongbox]', center: true }, { pause: 800 }] }],
+  // C673: a topic told in the child's own words: the microphone listening, then the words checked, with stars.
+  ['full', 'family-own-words-mic', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, answerCheck: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-mode="read"]', wait: '.own [data-mic]' }, { frame: true, scroll: '.own [data-mic]', center: true }, { frame: true, tap: '.own [data-mic]', wait: '.own .live' }, { pause: 1500 }] }],
+  ['full', 'family-own-words-stars', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, answerCheck: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-mode="read"]', wait: '.own [data-mic]' }, { frame: true, scroll: '.own [data-mic]', center: true }, { frame: true, tap: '.own [data-mic]', wait: '.own .live' }, { pause: 1500 }, { frame: true, tap: '.own [data-mic]', wait: '.own [data-clear]' }, { frame: true, tap: '.own [data-check-answer]', wait: '.own .stars' }, { frame: true, scroll: '.own .stars', center: true }, { pause: 800 }] }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
   // Two children on one phone and none chosen: search, the chapter test and Attach answer 409 choose_child and each says who
@@ -540,6 +565,10 @@ export const FAMILY_SCREENS = [
   // palette shows both marks), and the done screen; each picture starts afresh (`reset`), since a child sits it once.
   // C617: a linked parent is asked once, Yes / Not now, before the tutor uses school days and marks.
   ['linked', 'family-parent-school-link', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="school_link"]' }],
+  // C669: the school's practice group: the one question, the week's card, and the card gone after the tap.
+  ['linked', 'c669-parent-ask', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="practice_share"]', prep: PRACTICE_ON(false), reset: PRACTICE_OFF }],
+  ['linked', 'c669-parent-week', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="practice_week"]', prep: PRACTICE_ON(true), reset: PRACTICE_OFF }],
+  ['linked', 'c669-parent-checked', '/family/parent', { parent: true, settle: '[data-parent-need^="practice_week"]', prep: PRACTICE_ON(true), reset: PRACTICE_OFF, steps: [{ tap: '[data-parent-need^="practice_week"] button', wait: '[data-parent-needs]:not(:has([data-parent-need^="practice_week"]))' }] }],
   ['linked', 'family-school-tests', '/family/study', { child: LINKED_CHILD, settle: '[data-school-tests]' }],
   ['linked', 'family-school-test-start', `/family/study/tests/${ON.test}`, { child: LINKED_CHILD, settle: '[data-test-start]' }],
   ['linked', 'family-school-test-sitting', `/family/study/tests/${ON.test}`, { child: LINKED_CHILD, settle: '[data-test-start]', steps: [{ tap: '[data-test-start]', wait: '[data-test-question]' }, { tap: '[data-test-question] label' }, { wait: '[data-palette="answered"]' }, { wait: '[data-test-save="idle"]' }], reset: 'online' }],
@@ -788,6 +817,14 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           if (opts.pictures) await routeScriptPictures(context);
           // `answer`: the tutor's answer, scripted (W10, C411): the harness calls no model, so a typed question's
           // NDJSON stream is answered here; what follows it (the chats read again) is the app's own.
+          // C673: what the microphone heard and the check of it, scripted; everything between them is the app's own.
+          if (opts.answerCheck) {
+            await context.route('**/api/family/voice', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: lang === 'hi' ? 'दोनों तरफ़ परमाणु बराबर होने चाहिए' : 'the atoms should be the same on both sides', left: 100, maxSeconds: 60 }) }));
+            await context.route('**/api/family/book/answer-check', (r) => {
+              const points = JSON.parse(readFileSync('reader/content/c10/science/u.c10.science.jesc1.ch01.json', 'utf8')).topics.find((x) => x.id === r.request().postDataJSON().topicId).steps.filter((x) => x.type === 'keypoints').flatMap((x) => x.points);
+              return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ stars: 3, points: points.map((_, i) => (i === 0 ? 'yes' : i === 1 ? 'partly' : 'no')), well: lang === 'hi' ? 'तुमने सही बताया कि दोनों तरफ़ परमाणु बराबर होते हैं।' : 'You said rightly that atoms are the same on both sides.', fix: null }) });
+            });
+          }
           if (opts.answer) await context.route('**/api/family/understand', (r) => r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: typeof opts.answer === 'function' ? opts.answer(lang) : opts.answer }));
           // `filesChoose`: the file door answers 409 choose_child, as it does on a phone shared by two children with none chosen.
           if (opts.filesChoose) await context.route('**/api/family/tutor/files', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'choose_child' }) }) : r.continue()));

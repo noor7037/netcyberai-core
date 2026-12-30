@@ -59,9 +59,23 @@
     test: { en: 'Chapter test', hi: 'चैप्टर टेस्ट' }, testNote: { en: '20 questions in the board pattern: case-based, assertion-reason, multiple choice, short and long answers. 70% passes. Mark your written answers honestly against the model.', hi: 'बोर्ड पैटर्न में 20 सवाल: केस-बेस्ड, अभिकथन-कारण, MCQ, छोटे और लंबे उत्तर। 70% पर पास। अपने लिखे उत्तरों को मॉडल आंसर से ईमानदारी से मिलाओ।' },
     chapterCheck: { en: 'Chapter Check', hi: 'चैप्टर चेक' }, chapterCheckNote: { en: 'A short check on what you learned in this chapter. Try your best!', hi: 'इस चैप्टर में सीखी बातों का एक छोटा अभ्यास। अपनी समझ से करो!' },
     startChapterCheck: { en: 'Start the chapter check', hi: 'चैप्टर चेक शुरू करो' },
+    written: { en: 'Write your answers', hi: 'लिखकर जवाब दो' }, writtenNote: { en: '4 short and 2 long questions. Write in your notebook or here. Then see the model answer and tick each point you wrote.', hi: '4 छोटे और 2 लंबे सवाल। कॉपी में या यहीं जवाब लिखो। फिर मॉडल आंसर देखो और जो पॉइंट तुमने लिखे हैं, उन पर टिक लगाओ।' },
+    startWritten: { en: 'Start writing', hi: 'लिखना शुरू करो' }, writtenDone: { en: 'You have compared {a} of {b} answers.', hi: 'तुमने {b} में से {a} जवाब मिला लिए हैं।' }, shortQ: { en: 'Short answer', hi: 'छोटा जवाब' }, longQ: { en: 'Long answer', hi: 'लंबा जवाब' },
     testLocked: { en: 'Opens when every topic is complete.', hi: 'सारे टॉपिक पूरे होने पर खुलेगा।' }, startTest: { en: 'Start the chapter test', hi: 'चैप्टर टेस्ट शुरू करो' }, finishTest: { en: 'See my result', hi: 'मेरा रिज़ल्ट दिखाओ' },
     testPass: { en: 'Chapter complete. You understood this chapter.', hi: 'चैप्टर पूरा हुआ। तुमने यह चैप्टर समझ लिया।' }, testAgain: { en: 'Not yet. Look at the explanations, revisit the topics you missed, and try again.', hi: 'अभी नहीं। जवाब समझो, जो टॉपिक कमज़ोर रहे उन्हें दोबारा पढ़ो, और फिर कोशिश करो।' },
     answerAll: { en: 'Answer every question first ({n} left).', hi: 'पहले सारे सवालों के जवाब दो ({n} बाक़ी)।' },
+    // C673: say or write an answer, have it checked, see stars
+    sayOrWrite: { en: 'Tap the mic and say your answer, or write it here.', hi: 'माइक दबाकर अपना जवाब बोलो, या यहाँ लिखो।' }, speak: { en: 'Speak', hi: 'बोलो' }, speakMore: { en: 'Speak more', hi: 'और बोलो' }, stopMic: { en: 'Done', hi: 'हो गया' }, hearing: { en: 'Writing your words…', hi: 'तुम्हारी बात लिखी जा रही है…' },
+    micOn: { en: 'Listening. Take your time. Your voice becomes words and is not kept.', hi: 'सुन रहे हैं। आराम से बोलो। आवाज़ सिर्फ़ शब्दों में बदलती है, रखी नहीं जाती।' },
+    micSays: { denied: { en: 'The microphone is not allowed on this phone. Allow it, or write your answer.', hi: 'इस फ़ोन पर माइक की अनुमति नहीं है। अनुमति दो, या जवाब लिखो।' }, used_up: { en: 'That is all the speaking time for today. You can write your answer.', hi: 'आज का बोलने का समय पूरा हो गया। तुम जवाब लिख सकते हो।' }, nothing: { en: 'I did not hear anything. Tap the mic and say it again.', hi: 'कुछ सुनाई नहीं दिया। माइक दबाकर फिर से बोलो।' }, parent: { en: 'Ask a parent to allow speaking in the parent area. You can write your answer now.', hi: 'पेरेंट से कहो कि पेरेंट एरिया में बोलने की अनुमति दें। अभी तुम जवाब लिख सकते हो।' }, failed: { en: 'That did not work. Try again, or write your answer.', hi: 'यह नहीं हो पाया। फिर कोशिश करो, या जवाब लिखो।' } },
+    checkAnswer: { en: 'Check my answer', hi: 'मेरा जवाब चेक करो' }, checkAgain: { en: 'Check again', hi: 'फिर से चेक करो' }, checking: { en: 'Reading your answer…', hi: 'तुम्हारा जवाब पढ़ा जा रहा है…' }, clearText: { en: 'Clear', hi: 'मिटाओ' }, answerFirst: { en: 'Say or write your answer first.', hi: 'पहले अपना जवाब बोलो या लिखो।' },
+    starsN: { en: '{n} of 5 stars', hi: '5 में से {n} तारे' }, bestStars: { en: 'Best: {n} of 5 stars', hi: 'सबसे अच्छा: 5 में से {n} तारे' },
+    starSays: [{ en: 'This does not answer the question yet. Read it once more and try again.', hi: 'यह अभी सवाल का जवाब नहीं है। सवाल एक बार और पढ़ो और फिर कोशिश करो।' }, { en: 'Good that you tried. Look at the points and say it again.', hi: 'अच्छा है कि कोशिश की। पॉइंट देखो और फिर से बोलो।' }, { en: 'A good start. Add the points below.', hi: 'अच्छी शुरुआत। नीचे के पॉइंट जोड़ो।' }, { en: 'Good. Now add what is left.', hi: 'बढ़िया। अब जो बाक़ी है, वह जोड़ो।' }, { en: 'Very good. Just a little more.', hi: 'बहुत बढ़िया। बस थोड़ा सा और।' }, { en: 'Excellent! Every point is there.', hi: 'शाबाश! सारे पॉइंट आ गए।' }],
+    fixThis: { en: 'Look at this again:', hi: 'इसे फिर से देखो:' }, ptYes: { en: 'You said this', hi: 'यह तुमने बताया' }, ptPartly: { en: 'Say a little more', hi: 'थोड़ा और बताओ' }, ptNo: { en: 'Add this', hi: 'यह जोड़ो' },
+    checkSays: { daily_limit: { en: 'That is all the checks for today. Compare with the model answer.', hi: 'आज के सारे चेक पूरे हो गए। मॉडल आंसर से मिलाओ।' }, not_suitable: { en: 'Let us keep to the lesson. If something is worrying you, talk to a grown-up you trust.', hi: 'चलो पढ़ाई की बात करते हैं। अगर कोई बात परेशान कर रही है, तो किसी भरोसेमंद बड़े से बात करो।' }, failed: { en: 'I could not check it just now. Try again in a little while.', hi: 'अभी चेक नहीं हो पाया। थोड़ी देर में फिर कोशिश करो।' } },
+    own: { en: 'Tell it in your own words', hi: 'अपने शब्दों में बताओ' }, ownNote: { en: 'Say what you understood about “{t}”, as if you are telling a friend. This is practice, it locks nothing.', hi: '“{t}” के बारे में जो समझा, वह ऐसे बताओ जैसे किसी दोस्त को बता रहे हो। यह अभ्यास है, इससे कुछ लॉक नहीं होता।' },
+    writtenNoteCheck: { en: '4 short and 2 long questions. Say or write your answer, then tap “Check my answer” to see your stars and what to add.', hi: '4 छोटे और 2 लंबे सवाल। जवाब बोलो या लिखो, फिर “मेरा जवाब चेक करो” दबाओ। तारे दिखेंगे और क्या जोड़ना है, यह भी।' },
+    testNoteCheck: { en: '20 questions in the board pattern: case-based, assertion-reason, multiple choice, short and long answers. 70% passes. Say or write the short and long answers and have them checked.', hi: 'बोर्ड पैटर्न में 20 सवाल: केस-बेस्ड, अभिकथन-कारण, MCQ, छोटे और लंबे उत्तर। 70% पर पास। छोटे और लंबे उत्तर बोलो या लिखो और चेक कराओ।' },
     remember: { en: 'Remember it?', hi: 'याद है?' }, rememberNote: { en: 'You finished “{t}” a week ago. Three quick questions keep it in your memory.', hi: 'तुमने एक हफ़्ता पहले “{t}” पूरा किया था। 3 छोटे सवाल इसे याद रखने में मदद करेंगे।' }, rememberGo: { en: 'Quick review', hi: 'झटपट दोहराओ' }, later: { en: 'Later', hi: 'बाद में' },
     parent: { en: 'Parent or teacher: open every topic', hi: 'पेरेंट या टीचर: सारे टॉपिक खोलो' }, settings: { en: 'Settings', hi: 'सेटिंग्स' }, textSize: { en: 'Text size', hi: 'टेक्स्ट साइज़' },
     back: { en: 'Back', hi: 'वापस' }, home: { en: 'All chapters', hi: 'सारे चैप्टर' }, chOverview: { en: 'Chapter home', hi: 'चैप्टर होम' }, closeX: { en: 'Close', hi: 'बंद करो' },
@@ -526,9 +540,92 @@
     }
     // short / long: write, see the model answer, tick the rubric
     const st = a || {};
+    if (S.canCheck) return answerBox(it, id, st);
     return `<div class="item written" data-box="${esc(id)}"><p class="qq" ${L()}>${rt(it.q)} <span class="chip">${it.marks} ${esc(t(U.marks))}</span></p>
       <label class="sr" for="ta-${esc(id)}">${esc(t(U.writeHere))}</label><textarea id="ta-${esc(id)}" data-ta="${esc(id)}" placeholder="${esc(t(U.writeHere))}">${esc(st.text || '')}</textarea>
-      ${st.shown ? `<div class="answer"><b>${esc(t(U.model))}:</b> <span ${L()}>${rt(it.model)}</span></div><div class="rubric"><p class="mini">${esc(t(U.tick))}</p>${it.rubric.map((r, i) => `<label><input type="checkbox" data-rub="${esc(id)}" data-i="${i}" ${st.ticks && st.ticks[i] ? 'checked' : ''}><span ${L()}>${rt(r)}</span></label>`).join('')}</div>` : `<div class="row"><button type="button" class="btn" data-model="${esc(id)}">${esc(t(U.showModel))}</button></div>`}</div>`;
+      ${st.shown ? `<div class="answer"><b>${esc(t(U.model))}:</b> <span ${L()}>${rt(it.model)}</span></div>${rubricHTML(it, id, st)}` : `<div class="row"><button type="button" class="btn" data-model="${esc(id)}">${esc(t(U.showModel))}</button></div>`}</div>`;
+  }
+  // C673: an answer box in the Family app: say it (the page around us holds the microphone) or write it, have it checked
+  // against the points in this file, see stars and what to add. Practice: the phone keeps only the best stars.
+  function answerBox(it, id, st) {
+    const own = id.startsWith('own:');
+    return `<div class="item written" data-box="${esc(id)}">${own ? '' : `<p class="qq" ${L()}>${rt(it.q)} <span class="chip">${it.marks} ${esc(t(U.marks))}</span></p>`}
+      <label class="sr" for="ta-${esc(id)}">${esc(t(U.sayOrWrite))}</label><textarea id="ta-${esc(id)}" data-ta="${esc(id)}" maxlength="1500" placeholder="${esc(t(U.sayOrWrite))}">${esc(st.text || '')}</textarea>
+      <div data-live="${esc(id)}">${answerLive(it, id, st)}</div></div>`;
+  }
+  const rubricHTML = (it, id, st) => `<div class="rubric"><p class="mini">${esc(t(U.tick))}</p>${it.rubric.map((r, i) => `<label><input type="checkbox" data-rub="${esc(id)}" data-i="${i}" ${st.ticks && st.ticks[i] ? 'checked' : ''}><span ${L()}>${rt(r)}</span></label>`).join('')}</div>`;
+  const starRow = (n) => `<span class="stars" role="img" aria-label="${esc(fill(t(U.starsN), { n }))}">${[1, 2, 3, 4, 5].map((i) => `<span aria-hidden="true" class="${i <= n ? 'on' : ''}">★</span>`).join('')}</span>`;
+  function answerLive(it, id, st) {
+    const mic = S.mic && S.mic.id === id ? S.mic : null, live = mic && mic.state === 'recording', busy = mic && mic.state === 'sending', r = st.review;
+    const say = !S.canMic ? '' : `<button type="button" class="btn mic ${live ? 'live' : ''}" data-mic="${esc(id)}" ${busy || st.checking ? 'disabled' : ''}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${live ? '<path d="M5 13l5 5L20 7"/>' : '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'}</svg>${live ? `${esc(t(U.stopMic))} <span class="sec" aria-hidden="true">${mic.seconds}s</span>` : esc(t(busy ? U.hearing : st.text ? U.speakMore : U.speak))}</button>`;
+    const note = live ? U.micOn : st.note;
+    const marks = { yes: ['✓', U.ptYes], partly: ['◐', U.ptPartly], no: ['+', U.ptNo] };
+    return `<div class="row">${say}<button type="button" class="btn-go" data-check-answer="${esc(id)}" ${st.checking || live || busy ? 'disabled' : ''}>${esc(t(st.checking ? U.checking : r ? U.checkAgain : U.checkAnswer))}</button><button type="button" class="link" data-clear="${esc(id)}">${esc(t(U.clearText))}</button></div>
+      <p class="mini note" aria-live="polite">${note ? esc(t(note)) : ''}</p>
+      ${r ? `<div class="review" tabindex="-1" role="status">${r.stars ? starRow(r.stars) : ''}<p class="big">${esc(t(U.starSays[r.stars]))}</p>${r.well ? `<p>👏 ${esc(r.well)}</p>` : ''}${r.fix ? `<p class="fix"><b>${esc(t(U.fixThis))}</b> ${esc(r.fix)}</p>` : ''}${r.stars ? `<ul class="points">${it.rubric.map((p, i) => { const [icon, word] = marks[r.points[i]] || marks.no; return `<li class="${esc(r.points[i] || 'no')}"><span class="ic" aria-hidden="true">${icon}</span><span ${L()}><b>${esc(t(word))}:</b> ${rt(p)}</span></li>`; }).join('')}</ul>` : ''}</div>` : ''}
+      ${it.model && !st.shown ? `<div class="row"><button type="button" class="link" data-model="${esc(id)}">${esc(t(U.showModel))}</button></div>` : ''}
+      ${it.model && st.shown ? `<div class="answer"><b>${esc(t(U.model))}:</b> <span ${L()}>${rt(it.model)}</span></div>${r ? '' : rubricHTML(it, id, st)}` : ''}`;
+  }
+  const answerOf = (id) => S.answers[id] || (S.answers[id] = { ticks: [] });
+  const ownItem = (tp) => { const points = tp.steps.filter((s) => s.type === 'keypoints').flatMap((s) => s.points || []); return points.length ? { id: tp.id, type: 'own', rubric: points } : null; };
+  const boxItem = (id) => { if (!id.startsWith('own:')) return findItem(id); const tp = S.ch.topics.find((x) => x.id === id.slice(4)); return tp && ownItem(tp); };
+  // Only the part under the text is drawn again, so the child's typing and place are never lost.
+  function redrawBox(id, toReview) {
+    const box = document.querySelector(`[data-live="${CSS.escape(id)}"]`), it = S.ch && boxItem(id); if (!box || !it) return;
+    const on = box.contains(document.activeElement) ? document.activeElement : null, was = on && ['mic', 'checkAnswer'].find((k) => on.dataset[k] !== undefined);
+    box.innerHTML = answerLive(it, id, answerOf(id));
+    const r = toReview && box.querySelector('.review');
+    if (r) { r.focus({ preventScroll: true }); r.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' }); }
+    else if (was) { const b = box.querySelector(was === 'mic' ? '[data-mic]' : '[data-check-answer]'); if (b) b.focus({ preventScroll: true }); }
+  }
+  function micTap(id) {
+    const st = answerOf(id);
+    if (S.canMic === 'ask') { st.note = U.micSays.parent; return redrawBox(id); }
+    const live = S.mic && S.mic.state === 'recording';
+    if (S.mic && S.mic.state !== 'idle' && S.mic.id !== id) return;
+    sayHalt(); st.note = null; S.micIn = S.ch.chapter_key;
+    post({ type: 'mic', id, lang: S.lang, on: !live });
+  }
+  function onMic(m) {
+    const old = S.mic; S.mic = { id: m.id, state: m.state, seconds: m.seconds | 0 };
+    // The child left this question while speaking: the microphone is switched off.
+    if (m.state === 'recording' && !document.querySelector(`[data-live="${CSS.escape(m.id)}"]`)) return post({ type: 'mic', id: m.id, lang: S.lang, on: false });
+    if (m.problem && m.state === 'idle') answerOf(m.id).note = U.micSays[m.problem] || U.micSays.failed;
+    if (old && old.id === m.id && old.state === m.state && !m.problem) { const s = document.querySelector(`[data-live="${CSS.escape(m.id)}"] .sec`); if (s) s.textContent = `${S.mic.seconds}s`; return; }
+    redrawBox(m.id);
+  }
+  function onHeard(id, words) {
+    // Words said in one chapter never land in another opened meanwhile.
+    if (!S.ch || S.ch.chapter_key !== S.micIn) return;
+    const st = answerOf(id), ta = document.querySelector(`[data-ta="${CSS.escape(id)}"]`);
+    st.text = `${(ta ? ta.value : st.text || '').trim()} ${words}`.trim().slice(0, 1500); st.note = null;
+    if (ta) ta.value = st.text;
+    redrawBox(id);
+  }
+  function checkAnswer(id) {
+    const st = answerOf(id), ta = document.querySelector(`[data-ta="${CSS.escape(id)}"]`); if (ta) st.text = ta.value;
+    if (st.checking) return;
+    if (!(st.text || '').trim()) { st.note = U.answerFirst; return redrawBox(id); }
+    st.checking = true; st.note = null; redrawBox(id);
+    post({ type: 'answer', id, chapter: S.ch.chapter_key, text: st.text, lang: S.lang });
+  }
+  function onReviewed(m) {
+    if (!S.ch || m.chapter !== S.ch.chapter_key) return;
+    const st = answerOf(m.id); if (!st.checking) return;
+    st.checking = false;
+    const it = S.ch && boxItem(m.id);
+    if (!m.ok || !it || !Array.isArray(m.points) || m.points.length !== it.rubric.length || !U.starSays[m.stars]) { st.note = U.checkSays[m.error] || U.checkSays.failed; return redrawBox(m.id); }
+    st.review = { stars: m.stars, points: m.points, well: typeof m.well === 'string' ? m.well : '', fix: typeof m.fix === 'string' ? m.fix : '' };
+    const p = P(), key = m.id.startsWith('own:') ? m.id : it.id;
+    if (m.stars > ((p.stars || {})[key] || 0)) { p.stars = Object.assign({}, p.stars, { [key]: m.stars }); save(); }
+    if (S.view === 'written' && !(p.written && p.written[it.id])) { p.written = Object.assign({}, p.written, { [it.id]: Date.now() }); save(); }
+    redrawBox(m.id, true);
+  }
+  // "Tell it in your own words" (C673): after a topic's last step, from Class 3, against that topic's key points.
+  function ownHTML(tp) {
+    const it = S.canCheck && S.ch.class >= 3 && ownItem(tp); if (!it) return '';
+    const id = `own:${tp.id}`, best = (P().stars || {})[id];
+    return `<section class="card own"><h3>🗣️ ${esc(t(U.own))}</h3><p class="mini" ${L()}>${esc(fill(t(U.ownNote), { t: t(tp.title) }))}</p>${best ? `<p class="mini">${esc(fill(t(U.bestStars), { n: best }))}</p>` : ''}${answerBox(it, id, S.answers[id] || {})}</section>`;
   }
   // The chosen option of each choice item (and each case part) of a check: numbers only, never a written answer.
   function checkAnswers(c) {
@@ -544,6 +641,7 @@
     if (it.type === 'mcq' || it.type === 'ar') return { got: S.answers[id] === it.answer ? 1 : 0, of: 1, done: S.answers[id] != null };
     if (it.type === 'case') { let got = 0, done = true; it.parts.forEach((p, i) => { const v = S.answers[`${id}#${i}`]; if (v == null) done = false; else if (v === p.answer) got++; }); return { got, of: it.parts.length, done }; }
     const a = S.answers[id] || {};
+    if (a.review) return { got: a.review.points.reduce((n, p) => n + (p === 'yes' ? 1 : p === 'partly' ? 0.5 : 0), 0), of: it.marks, done: true };
     return { got: (a.ticks || []).filter(Boolean).length, of: it.marks, done: !!a.shown };
   }
   const findItem = (id) => {
@@ -552,6 +650,7 @@
     const all = [];
     S.ch.topics.forEach((tp) => { tp.steps.forEach((s) => { if (s.item) all.push(s.item); if (s.faded && s.faded.item) all.push(s.faded.item); }); (tp.check.items || []).forEach((x) => all.push(x)); });
     (S.ch.test?.items || []).forEach((x) => all.push(x));
+    ((S.ch.written && S.ch.written.items) || []).forEach((x) => all.push(x));
     return all.find((x) => x.id === iid);
   };
 
@@ -676,11 +775,40 @@
     }
     return out;
   }
+  // Every label stays inside its picture (C672). A line too long for the frame, or for this phone's font, is first made a
+  // little smaller where it stands, then moved in; a sentence far too long for one line is set on two or three. A turned label is left alone.
+  function fitLabels(svg) {
+    const vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width) return;
+    const pad = vb.width * 0.012, left = vb.x + pad, right = vb.x + vb.width - pad, room = right - left;
+    svg.querySelectorAll('text').forEach((el) => {
+      if (el.closest('[transform]') || !el.hasAttribute('x') || el.children.length) return;
+      const box = () => { try { return el.getBBox(); } catch (e) { return { width: 0 }; } };
+      let b = box(); if (!b.width || (b.x >= left - pad && b.x + b.width <= right + pad)) return;
+      const size = parseFloat(getComputedStyle(el).fontSize) || 13, x = parseFloat(el.getAttribute('x'));
+      const words = el.textContent.trim().split(/\s+/);
+      if (b.width * 0.75 > room && words.length > 3) {
+        const rows = Math.min(3, Math.ceil(b.width * 0.8 / room)), lines = [''], full = words.join(' ').length / rows;
+        words.forEach((w) => { const now = lines[lines.length - 1]; if (now && lines.length < rows && now.length + w.length / 2 > full) lines.push(w); else lines[lines.length - 1] = (now + ' ' + w).trim(); });
+        el.textContent = '';
+        lines.forEach((w, i) => { const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); span.setAttribute('x', x); span.setAttribute('dy', i ? '1.1em' : (-0.55 * (lines.length - 1)).toFixed(2) + 'em'); span.textContent = w; el.appendChild(span); });
+        b = box();
+      }
+      // how much of the line fits on each side of the point it is set from
+      const fits = Math.min(x - b.x > 1 ? (x - left) / (x - b.x) : 9, b.x + b.width - x > 1 ? (right - x) / (b.x + b.width - x) : 9);
+      if (fits < 1) { el.style.fontSize = (size * Math.max(fits, 0.8)).toFixed(2) + 'px'; b = box(); }
+      if (b.width > room) { el.style.fontSize = Math.max(size * 0.7, parseFloat(el.style.fontSize) * room / b.width).toFixed(2) + 'px'; b = box(); }
+      const by = b.x < left ? left - b.x : Math.min(0, right - b.x - b.width);
+      if (Math.abs(by) > 0.5) [el, ...el.children].forEach((n) => n.setAttribute('x', (x + by).toFixed(1)));
+    });
+  }
+  const fitAll = () => document.querySelectorAll('.dgm svg:not([data-fit])').forEach((svg) => { if (svg.getBoundingClientRect().width) { svg.setAttribute('data-fit', ''); fitLabels(svg); } });
+  new MutationObserver(() => requestAnimationFrame(fitAll)).observe(app, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll('.dgm svg[data-fit]').forEach((svg) => svg.removeAttribute('data-fit')); fitAll(); });
   function svgFill(s) {
     let svg = String(s.svg || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/(href|xlink:href)\s*=\s*("(?!#)[^"]*"|'(?!#)[^']*')/gi, '');
     const id = `dgm${++dgmSeq}`;
     svg = svg.replace(/<svg\b([^>]*?)\sid="[^"]*"/i, '<svg$1').replace(/<svg\b/i, `<svg id="${id}"`).replace(/<style>([\s\S]*?)<\/style>/gi, (_, css) => `<style>${scopeCss(css, id)}</style>`);
-    return svg.replace(/<text([^>]*?)\sdata-t="([^"]+)"([^>]*?)(\/>|>\s*<\/text>)/g, (_, a, k, b) => `<text${a} data-t="${k}"${b}>${esc(t((s.texts || {})[k]))}</text>`);
+    return svg.replace(/<text([^>]*?)\sdata-t="([^"]+)"([^>]*?)(\/>|>[^<]*<\/text>)/g, (_, a, k, b) => `<text${a} data-t="${k}"${b}>${esc(t((s.texts || {})[k]))}</text>`);
   }
   const stepTitle = (s) => t(s.title || s.caption || U[s.type] || { en: s.type, hi: s.type });
   const needsAnswer = (s, si, tp) => {
@@ -758,7 +886,8 @@
       ${due ? `<section class="card remember noread"><h3>🧠 ${esc(t(U.remember))}</h3><p>${esc(fill(t(U.rememberNote), { t: t(due.short) }))}</p><div class="row"><button type="button" class="btn-go" data-review="${due.id}">${esc(t(U.rememberGo))}</button><button type="button" class="btn" data-later="${due.id}">${esc(t(U.later))}</button></div></section>` : ''}
       <section class="card"><div class="eyebrow">${esc(t(U.bigIdea))}</div><p style="font-weight:700" ${L()}>${rt(ch.big_idea)}</p><ul class="pts">${ch.outcomes.map((o) => `<li ${L()}>${rt(o)}</li>`).join('')}</ul></section>
       <section class="card noread"><div class="eyebrow">${esc(t(U.topics))} · ${done}/${ch.topics.length}</div><div class="progressline"><i style="width:${Math.round((done / ch.topics.length) * 100)}%"></i></div><p class="mini" style="margin:0 0 4px">${esc(t(U.chRead))}</p>${readBar('chapter', chapterShare())}${topicList()}</section>
-      ${ch.class <= 2 ? `<section class="card noread"><h3>🌱 ${esc(t(U.bigIdea))}</h3><p class="mini">${esc(t(U.formativeNoTest))}</p></section>` : ch.class === 3 ? `<section class="card noread"><h3>📝 ${esc(t(U.chapterCheck))}</h3><p class="mini">${esc(t(U.chapterCheckNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startChapterCheck))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>` : `<section class="card noread"><h3>📝 ${esc(t(U.test))}</h3><p class="mini">${esc(t(U.testNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startTest))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>`}
+      ${ch.class <= 2 ? `<section class="card noread"><h3>🌱 ${esc(t(U.bigIdea))}</h3><p class="mini">${esc(t(U.formativeNoTest))}</p></section>` : ch.class <= 5 ? `<section class="card noread"><h3>📝 ${esc(t(U.chapterCheck))}</h3><p class="mini">${esc(t(U.chapterCheckNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startChapterCheck))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>` : `<section class="card noread"><h3>📝 ${esc(t(U.test))}</h3><p class="mini">${esc(t(U.testNote))}</p>${p.test ? `<p><b>${esc(fill(t(U.score), { a: p.test.got, b: p.test.of }))}</b> (${Math.round((p.test.got / p.test.of) * 100)}%)</p>` : ''}<div class="row"><button type="button" class="btn-go" data-test ${allPassed() || S.parentOpen ? '' : 'disabled'}>${esc(t(U.startTest))}</button>${allPassed() || S.parentOpen ? '' : `<span class="mini">${esc(t(U.testLocked))}</span>`}</div></section>`}
+      ${writtenItems().length ? `<section class="card noread"><h3>✏️ ${esc(t(U.written))}</h3><p class="mini">${esc(t(S.canCheck ? U.writtenNoteCheck : U.writtenNote))}</p>${writtenDone() ? `<p><b>${esc(fill(t(U.writtenDone), { a: writtenDone(), b: writtenItems().length }))}</b></p>` : ''}<div class="row"><button type="button" class="btn-go" data-written>${esc(t(U.startWritten))}</button></div></section>` : ''}
       <section class="card noread"><label class="parent"><input type="checkbox" data-parent ${S.parentOpen ? 'checked' : ''}><span>${esc(t(U.parent))}</span></label></section>`;
     layout(body, null);
     whereAmI();
@@ -814,7 +943,7 @@
     const body = `<header class="card"><div class="eyebrow">${esc(t(U.topic))} ${S.ti + 1} · ${tp.minutes} ${esc(t(U.min))}</div><h1 style="font-size:1.45rem" ${L()}>${esc(t(tp.title))}</h1><details class="outc"><summary>${esc(t(U.bigIdea))}</summary><ul class="pts">${tp.outcomes.map((o) => `<li ${L()}>${rt(o)}</li>`).join('')}</ul></details>
         <div class="row"><div class="lang" role="group" aria-label="mode" style="border-color:var(--line)"><button type="button" data-mode="teach" aria-pressed="${S.mode === 'teach'}" style="color:var(--ink)">${esc(t(U.teach))}</button><button type="button" data-mode="read" aria-pressed="${S.mode === 'read'}" style="color:var(--ink)">${esc(t(U.read))}</button></div></div>${readBar(tp.id, topicShare(tp))}</header>
       ${tp.steps.slice(0, n).map((s, si) => stepHTML(s, si, tp)).join('')}
-      ${allShown ? checkHTML(tp) : `<div class="continue"><button type="button" class="btn-go" data-continue ${needsAnswer(lastStep, n - 1, tp) ? 'disabled' : ''}>${esc(t(U.cont))} →</button></div>`}${wrongHTML(tp)}`;
+      ${allShown ? ownHTML(tp) + checkHTML(tp) : `<div class="continue"><button type="button" class="btn-go" data-continue ${needsAnswer(lastStep, n - 1, tp) ? 'disabled' : ''}>${esc(t(U.cont))} →</button></div>`}${wrongHTML(tp)}`;
     const y = window.scrollY;
     layout(body, tp);
     if (!top) window.scrollTo({ top: y, behavior: 'auto' });
@@ -897,7 +1026,7 @@
     if (!S.ch || !Array.isArray(S.ch.test?.items) || !S.ch.test.items.length) return overview();
     S.view = 'test'; S.test = { ns: 'test' + Date.now() };
     hash(`${S.chFile.replace(/\.json$/, '')}~test`);
-    const title = S.ch.class === 3 ? t(U.chapterCheck) : t(U.test);
+    const title = S.ch.class <= 5 ? t(U.chapterCheck) : t(U.test);
     topbar({ title, sub: t(S.ch.title), back: 'overview' });
     renderTest(true);
   }
@@ -912,8 +1041,8 @@
       const p = P(); if (!p.test || got / of > p.test.got / p.test.of) { p.test = { got, of, at: Date.now() }; save(); }
       res = `<div class="card result" id="result" aria-live="polite"><div class="big">${Math.round((got / of) * 100)}%</div><p><b>${esc(fill(t(U.score), { a: got, b: of }))}</b></p><p>${esc(t(ok ? U.testPass : U.testAgain))}</p><div class="row" style="justify-content:center"><button type="button" class="btn-go" data-overview>${esc(t(U.chOverview))}</button></div></div>`;
     }
-    const headerTitle = S.ch.class === 3 ? esc(t(U.chapterCheck)) : esc(t(U.test));
-    const headerNote = S.ch.class === 3 ? esc(t(U.chapterCheckNote)) : esc(t(U.testNote));
+    const headerTitle = S.ch.class <= 5 ? esc(t(U.chapterCheck)) : esc(t(U.test));
+    const headerNote = S.ch.class <= 5 ? esc(t(U.chapterCheckNote)) : esc(t(S.canCheck ? U.testNoteCheck : U.testNote));
     const body = `<header class="card"><h1 style="font-size:1.45rem">📝 ${headerTitle}</h1><p class="mini">${headerNote}</p></header>
       ${items.map((it, i) => `<section class="card"><span class="chip">${i + 1}/${items.length} · ${esc(it.type === 'ar' ? 'A–R' : it.type)}</span>${itemHTML(it, ns)}</section>`).join('')}
       ${res || `<div class="continue"><button type="button" class="btn-go" data-finishtest>${esc(t(U.finishTest))}</button></div>${left && showResult ? `<p class="mini" style="text-align:center">${esc(fill(t(U.answerAll), { n: left }))}</p>` : ''}`}`;
@@ -921,6 +1050,26 @@
     layout(body, null);
     if (!top) window.scrollTo({ top: y, behavior: 'auto' });
     if (res) document.getElementById('result').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  // "Write your answers" (C670, Classes 3–5): short and long questions the child marks against the model answer. Open at
+  // any time, never scored and never a gate; the phone keeps only which ones were compared.
+  const writtenItems = () => (S.ch && S.ch.written && S.ch.written.items) || [];
+  const writtenDone = () => { const w = P().written || {}; return writtenItems().filter((it) => w[it.id]).length; };
+  function openWritten() {
+    if (!writtenItems().length) return overview();
+    sayHalt();
+    S.view = 'written'; S.written = { ns: 'wr' + Date.now() };
+    hash(`${S.chFile.replace(/\.json$/, '')}~written`);
+    topbar({ title: t(U.written), sub: t(S.ch.title), back: 'overview' });
+    renderWritten(true);
+  }
+  function renderWritten(top) {
+    const items = writtenItems(), p = P();
+    items.forEach((it) => { const a = S.answers[`${S.written.ns}:${it.id}`]; if (a && a.shown && !(p.written && p.written[it.id])) { p.written = Object.assign({}, p.written, { [it.id]: Date.now() }); save(); } });
+    const body = `<header class="card"><h1 style="font-size:1.45rem">✏️ ${esc(t(U.written))}</h1><p class="mini">${esc(t(S.canCheck ? U.writtenNoteCheck : U.writtenNote))}</p></header>
+      ${items.map((it, i) => `<section class="card"><span class="chip">${i + 1}/${items.length} · ${esc(t(it.type === 'long' ? U.longQ : U.shortQ))}</span>${(p.stars || {})[it.id] ? ` <span class="chip">${esc(fill(t(U.bestStars), { n: p.stars[it.id] }))}</span>` : ''}${itemHTML(it, S.written.ns)}</section>`).join('')}
+      <div class="continue"><button type="button" class="btn-go" data-overview>${esc(t(U.chOverview))}</button></div>`;
+    const y = window.scrollY; layout(body, null); if (!top) window.scrollTo({ top: y, behavior: 'auto' });
   }
   function dueReview() {
     const p = P(), week = 7 * 864e5;
@@ -945,6 +1094,7 @@
     if (S.view === 'topic') renderTopic(false);
     else if (S.view === 'test') renderTest(false);
     else if (S.view === 'review') renderReview(false);
+    else if (S.view === 'written') { topbar({ title: t(U.written), sub: t(S.ch.title), back: 'overview' }); renderWritten(false); }
     else if (S.view === 'overview') overview();
     else home();
   }
@@ -1015,9 +1165,13 @@
       }
       afterAnswer(); return;
     }
+    if (d.mic) return micTap(d.mic);
+    if (d.checkAnswer) return checkAnswer(d.checkAnswer);
+    if (d.clear) { const a = answerOf(d.clear), ta = document.querySelector(`[data-ta="${CSS.escape(d.clear)}"]`); a.text = ''; a.note = null; if (ta) { ta.value = ''; ta.focus(); } return redrawBox(d.clear); }
     if (d.model) { const a = S.answers[d.model] || (S.answers[d.model] = { ticks: [] }); a.shown = true; const ta = document.querySelector(`[data-ta="${CSS.escape(d.model)}"]`); if (ta) a.text = ta.value; afterAnswer(true); return; }
     if (d.startcheck !== undefined) { const tp = S.ch.topics[S.ti]; S.check = { tp: tp.id, items: draw(tp), ns: 'chk' + Date.now() }; renderTopic(false); const c = document.getElementById('check'); if (c) c.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); return; }
     if (d.test !== undefined) return openTest();
+    if (d.written !== undefined) return openWritten();
     if (d.finishtest !== undefined) { document.querySelectorAll('[data-ta]').forEach((ta) => { const a = S.answers[ta.dataset.ta]; if (a) a.text = ta.value; }); return renderTest(false, true); }
     if (d.review) return openReview(d.review);
     if (d.later) { P().reviewed[d.later] = Date.now() - 6 * 864e5; save(); return overview(); }
@@ -1038,6 +1192,7 @@
       if (S.check || rerenderAll) renderTopic(false);
     } else if (S.view === 'test' && rerenderAll) renderTest(false);
     else if (S.view === 'review') renderReview(false);
+    else if (S.view === 'written' && rerenderAll) renderWritten(false);
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); document.querySelectorAll('.lightbox').forEach((x) => x.remove()); } });
   window.addEventListener('message', (e) => {
@@ -1047,12 +1202,15 @@
       if (m.type === 'hello') {
         S.host = true; S.tutor = !!m.tutor;
         const nm = cleanName(m.name);
-        const canReport = m.report === true;
-        if (nm !== S.name || canReport !== !!S.canReport) { S.name = nm; S.canReport = canReport; if (S.view === 'overview') overview(); else if (S.view === 'topic') renderTopic(false); }
+        const canReport = m.report === true, canCheck = m.check === true, canMic = m.mic === 'on' || m.mic === 'ask' ? m.mic : null;
+        if (nm !== S.name || canReport !== !!S.canReport || canCheck !== !!S.canCheck || canMic !== (S.canMic || null)) { S.name = nm; S.canReport = canReport; S.canCheck = canCheck; S.canMic = canMic; if (['overview', 'topic', 'test', 'written'].includes(S.view)) rerender(); }
         if (S.bar) topbar(S.bar); whereAmI(); postState();
       }
       else if (m.type === 'now') onNow(m.id, m.i, m.word || null);
       else if (m.type === 'wrongsent' && typeof m.chapter === 'string' && typeof m.topic === 'string') setWrong(m.chapter, m.topic, m.ok === true ? 'sent' : 'failed');
+      else if (m.type === 'mic' && typeof m.id === 'string') onMic(m);
+      else if (m.type === 'heard' && typeof m.id === 'string' && typeof m.text === 'string') onHeard(m.id, m.text);
+      else if (m.type === 'reviewed' && typeof m.id === 'string') onReviewed(m);
       else if (m.type === 'end') onEnd(m.id);
       else if (m.type === 'novoice') { if (Say.on) sayHalt(true); toast(U.noVoice); }
       else if (m.type === 'stopped') { if (m.id === Say.id && Say.on) sayHalt(true); }
@@ -1085,6 +1243,7 @@
     Promise.all([loadIndex().catch(() => null), openChapter(file + '.json', null)]).then(() => {
       if (!S.ch) return;
       if (sub === 'test') openTest();
+      else if (sub === 'written') openWritten();
       else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0) { S.asked = `${S.ch.chapter_key}~${sub}`; openTopic(i); } }
     }).catch(() => home());
   } else home();

@@ -56,8 +56,12 @@ export default async function BookChapterPage({ params, searchParams }: { params
   const subject = isSubject(found.book.subject) ? found.book.subject : null;
   const [switches, openToAll] = await familyPageRead(page, (db) => Promise.all([readFamilySwitches(db, page.session.accountId), openSubjects(db)]));
   const tutorOn = !!subject && switchOn(switches, 'understand') && subjectAccess(child, subject, openToAll).open;
-  const voice =
-    tutorOn && page.consents.voice_practice && switchOn(switches, 'voice_input') ? { secondsLeft: (await familyPageRead(page, (db) => voiceDay(db, page.session.accountId, child.childId, indiaDate()))).left } : null;
+  const spoken =
+    page.consents.voice_practice && switchOn(switches, 'voice_input') ? { secondsLeft: (await familyPageRead(page, (db) => voiceDay(db, page.session.accountId, child.childId, indiaDate()))).left } : null;
+  const voice = tutorOn ? spoken : null;
+  // C673: a written answer can be spoken and is checked with stars, in every subject. Without the parent's yes to
+  // speaking the microphone says so; the server checks all of it again.
+  const answers = { check: switchOn(switches, 'understand') && page.consents.study_core, mic: spoken ?? (switchOn(switches, 'voice_input') ? ('ask' as const) : null) };
   // W16-B5: "Call <tutor>" in the chapter's tutor window: the call opens on this chapter (and the topic the child is on).
   const callOn = voice !== null && tutorParts(switches).call;
   const files = tutorOn && TUTOR_READS_FILES && (await familyPageRead(page, (db) => photoGate(db, page.session.accountId, child))) === null;
@@ -94,6 +98,7 @@ export default async function BookChapterPage({ params, searchParams }: { params
         serverVoice={serverVoice}
         childName={child.firstName}
         tutor={tutorOn ? { voice, files, homework: switchOn(switches, 'homework'), call: callOn } : null}
+        answers={answers}
         draw={
           drawing ? (
             <DrawItCard variant="pill" childId={child.childId} classLevel={child.classLevel} lang={lang === 'hi' ? 'hi' : 'en'} template={drawing} subject={found.book.subject} allowed={drawOpen} w={familyWords(lang, DRAW_TEMPLATE_KEYS)} />

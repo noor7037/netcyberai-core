@@ -104,7 +104,7 @@ export function publishedBookLine(ask: BookLineAsk): string | null {
   if (!file) return null;
   const topics = file.topics ?? [];
   const topic = topics.find((t) => t.id === ask.topicId);
-  const { topics: _topics, test: _test, ...opening } = file;
+  const { topics: _topics, test: _test, written: _written, ...opening } = file;
   // No topic named (the chapter's opening screen, or a topic the screen has just left): the whole chapter.
   const content = strings(topic ? [opening, topic] : file, ask.lang);
   const titles = [file.title, ...topics.map((t) => t.title)].map((t) => t?.[ask.lang] || t?.en || '').filter(Boolean);

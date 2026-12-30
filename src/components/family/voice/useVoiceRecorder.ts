@@ -32,6 +32,8 @@ export const voiceSay = (w: Words, code: string) => fill(w[ERROR_KEY[code] ?? `f
 
 // Shorter than this is a tap, not a question (W17-B4).
 const MIN_RECORDING_MS = 600;
+// A child explaining something pauses to think: this much quiet ends a dictated answer (C673).
+const ANSWER_SILENCE_MS = 3500;
 // How often the sound is measured while recording.
 const SAMPLE_MS = 100;
 
@@ -46,10 +48,12 @@ export type VoiceState = 'idle' | 'recording' | 'sending';
 // The tutor's sealed acknowledgement of the words (W19-B), made by the voice route; spoken first on a call.
 export type VoiceAck = { text: string; token: string };
 
-export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, endpoint = '/api/family/voice', lang }: { w: Words; onText: (text: string, ack?: VoiceAck) => void; secondsLeft?: number; endpoint?: string; lang?: 'en' | 'hi' }) {
+export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, endpoint = '/api/family/voice', lang, answer = false }: { w: Words; onText: (text: string, ack?: VoiceAck) => void; secondsLeft?: number; endpoint?: string; lang?: 'en' | 'hi'; answer?: boolean }) {
   // Slice 3 (docs/48): the Android voice benchmark: with Control's `phone_hear` on, the tutor's microphone tries the
   // phone's own recognizer first (phoneHear.ts); anything it cannot hear falls back to recording and the server.
-  const phoneHear = usePhoneHear() && endpoint === '/api/family/voice';
+  // C673: `answer` is a child dictating a written answer: they stop to think, so the quiet that ends it is longer, the phone's
+  // own recognizer (which ends at the first pause) is not used, and the words come back longer, in the lesson's language.
+  const phoneHear = usePhoneHear() && endpoint === '/api/family/voice' && !answer;
   const [state, setState] = useState<VoiceState>('idle');
   const [elapsed, setElapsed] = useState(0);
   const [limit, setLimit] = useState(Math.max(0, Math.min(VOICE_MAX_SECONDS, secondsLeft)));
@@ -92,7 +96,7 @@ export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, e
 
   const send = async (blob: Blob, seconds: number) => {
     setState('sending');
-    const r = await familyApi<{ text: string; maxSeconds: number; ack?: VoiceAck }>(endpoint, 'POST', { audio: await toBase64(blob), seconds });
+    const r = await familyApi<{ text: string; maxSeconds: number; ack?: VoiceAck }>(endpoint, 'POST', { audio: await toBase64(blob), seconds, ...(answer ? { answer: true, lang } : {}) });
     setState('idle');
     busy.current = false;
     // The server says how long the next recording may be (the seconds left today, 60 at most).
@@ -205,7 +209,7 @@ export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, e
         analyser.fftSize = 2048;
         ctx.createMediaStreamSource(stream.current).connect(analyser);
         const m = new EnergyMeter();
-        const ep = new Endpointer({ frameMs: SAMPLE_MS, maxMs: max * 1000 });
+        const ep = new Endpointer({ frameMs: SAMPLE_MS, maxMs: max * 1000, ...(answer ? { silenceMs: ANSWER_SILENCE_MS } : {}) });
         const buf = new Float32Array(analyser.fftSize);
         meter.current = m;
         meterTick.current = setInterval(() => {

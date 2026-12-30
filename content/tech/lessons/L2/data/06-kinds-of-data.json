@@ -1,0 +1,174 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.data.06",
+ "level": 2,
+ "classes": [6,7],
+ "unit": "data",
+ "title": {"en":"Numbers, text, pictures, sound: the kinds of data","hinglish":"Number, text, picture, awaaz: data ki kismein","hi":"नंबर, टेक्स्ट, तस्वीर, आवाज़: डेटा की क़िस्में"},
+ "minutes": 10,
+ "xp": 40,
+ "prereq": ["L2.data.01"],
+ "topics": ["data.what-is-data"],
+ "outcomes": [
+  {"en":"Tell the four common kinds of data apart.","hinglish":"Data ki chaar aam kismein pehchaan sakte ho.","hi":"डेटा की चार आम क़िस्में पहचान सकते हो।"},
+  {"en":"Explain why a phone number is stored as text.","hinglish":"Samjha sakte ho ki phone number text ki tarah kyun rakha jaata hai.","hi":"समझा सकते हो कि फ़ोन नंबर टेक्स्ट की तरह क्यों रखा जाता है।"},
+  {"en":"Choose what you can do with each kind.","hinglish":"Bata sakte ho ki har kism ke data ke saath kya kiya ja sakta hai.","hi":"बता सकते हो कि हर क़िस्म के डेटा के साथ क्या किया जा सकता है।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, in one minute you send your cousin a photo of the rain, a voice note, the word \"wow\" and the score 87.","hinglish":"{{name}}, ek minute mein tum cousin ko baarish ki photo, ek voice note, \"wow\" aur score 87 bhejte ho.","hi":"{{name}}, एक मिनट में तुम कज़िन को बारिश की फ़ोटो, एक वॉइस नोट, \"wow\" और स्कोर 87 भेजते हो।"},
+  "question": {"en":"Is it all the same kind of data to the phone?","hinglish":"Kya phone ke liye yeh sab ek hi kism ka data hai?","hi":"क्या फ़ोन के लिए यह सब एक ही क़िस्म का डेटा है?"}
+ },
+ "predict": {
+  "prompt": {"en":"A school list has roll numbers, marks, and phone numbers. Which should the computer be ready to add up?","hinglish":"School ki list mein roll number, marks aur phone number hain. Computer ko kise jodne ke liye taiyaar rehna chahiye?","hi":"स्कूल की सूची में रोल नंबर, मार्क्स और फ़ोन नंबर हैं। कंप्यूटर को किसे जोड़ने के लिए तैयार रहना चाहिए?"},
+  "options": [{"en":"All three, they are all digits","hinglish":"Teeno, sab mein digits hain","hi":"तीनों, सबमें अंक हैं"},{"en":"Phone numbers","hinglish":"Phone number","hi":"फ़ोन नंबर"},{"en":"Only marks","hinglish":"Sirf marks","hi":"सिर्फ़ मार्क्स"}],
+  "answer": 2,
+  "explain": {"en":"Adding marks gives a total that means something. Adding two phone numbers gives nonsense. What you do with it decides its kind, not how it looks.","hinglish":"Marks jodne se total milta hai jiska matlab hai. Do phone number jodne ka koi matlab nahi. Data ki kism uske kaam se tay hoti hai, shakal se nahi.","hi":"मार्क्स जोड़ने से टोटल मिलता है जिसका मतलब है। दो फ़ोन नंबर जोड़ने का कोई मतलब नहीं। डेटा की क़िस्म उसके काम से तय होती है, शक्ल से नहीं।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain to someone at home why a PIN code is not really a number.","hinglish":"Ghar mein kisi ko samjhao ki PIN code asal mein number kyun nahi hai.","hi":"घर में किसी को समझाओ कि पिन कोड असल में नंबर क्यों नहीं है।"},
+  "checklist": [
+   {"en":"I can name four kinds of data with an example each.","hinglish":"Data ki chaar kismein, ek-ek example ke saath bata sakte hain.","hi":"डेटा की चार क़िस्में, एक-एक उदाहरण के साथ बता सकते हैं।"},
+   {"en":"A number is something you can add or compare.","hinglish":"Number woh hai jise jod ya compare kar sakein.","hi":"नंबर वह है जिसे जोड़ या तुलना कर सकें।"},
+   {"en":"A label made of digits is kept as text.","hinglish":"Digits se bana label text ki tarah rakha jaata hai.","hi":"अंकों से बना लेबल टेक्स्ट की तरह रखा जाता है।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Data type","en":"The kind of data, which decides what you can do with it","hinglish":"Data ki kism, jo tay karti hai ki uske saath kya ho sakta hai","hi":"डेटा की क़िस्म, जो तय करती है कि उसके साथ क्या हो सकता है"},
+  {"term":"Pixel","en":"One tiny dot of colour in a digital picture","hinglish":"Digital picture ka ek chhota rang ka dot","hi":"डिजिटल तस्वीर का एक छोटा रंग का बिंदु"},
+  {"term":"Sample","en":"One tiny measurement of sound; a recording has thousands each second","hinglish":"Awaaz ki ek chhoti naap; recording mein har second hazaaron hoti hain","hi":"आवाज़ की एक छोटी नाप; रिकॉर्डिंग में हर सेकंड हज़ारों होती हैं"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"One evening of rain, four kinds of data.","hinglish":"Baarish ki ek shaam, chaar kism ka data.","hi":"बारिश की एक शाम, चार क़िस्म का डेटा।"},
+   "visual": "diagram",
+   "narration": {"en":"The same rain can be saved in four ways.","hinglish":"Ek hi baarish chaar tareekon se save ho sakti hai.","hi":"एक ही बारिश चार तरीक़ों से सेव हो सकती है।"},
+   "diagram": {
+    "parts": [
+     {"id":"num","icon":"🔢","label":{"en":"Number: 42 mm","hinglish":"Number: 42 mm","hi":"नंबर: 42 mm"}},
+     {"id":"txt","icon":"🔤","label":{"en":"Text: \"Heavy rain\"","hinglish":"Text: \"Tez baarish\"","hi":"टेक्स्ट: \"तेज़ बारिश\""}},
+     {"id":"pic","icon":"🖼️","label":{"en":"Picture: the street","hinglish":"Picture: sadak","hi":"तस्वीर: सड़क"}},
+     {"id":"snd","icon":"🔊","label":{"en":"Sound: thunder","hinglish":"Awaaz: bijli kadki","hi":"आवाज़: बिजली कड़की"}}
+    ],
+    "rows": [["num","txt"],["pic","snd"]]
+   },
+   "beats": [
+    {"narration":{"en":"A number lets you compare: was it more than last week?","hinglish":"Number se compare hota hai: kya pichhle hafte se zyada tha?","hi":"नंबर से तुलना होती है: क्या पिछले हफ़्ते से ज़्यादा था?"},"focus":"num"},
+    {"narration":{"en":"Text lets you search and read.","hinglish":"Text mein search kar sakte ho, padh sakte ho.","hi":"टेक्स्ट में खोज सकते हो, पढ़ सकते हो।"},"focus":"txt"},
+    {"narration":{"en":"A picture shows what words miss: which road is under water.","hinglish":"Picture woh dikhati hai jo shabd chhod dete hain: kaun si sadak paani mein hai.","hi":"तस्वीर वह दिखाती है जो शब्द छोड़ देते हैं: कौन सी सड़क पानी में है।"},"focus":"pic"},
+    {"narration":{"en":"Sound keeps what the ear heard.","hinglish":"Awaaz mein woh rehta hai jo kaan ne suna.","hi":"आवाज़ में वह रहता है जो कान ने सुना।"},"focus":"snd"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Inside the phone, everything becomes numbers.","hinglish":"Phone ke andar sab kuch number ban jaata hai.","hi":"फ़ोन के अंदर सब कुछ नंबर बन जाता है।"},
+   "visual": "diagram",
+   "narration": {"en":"To save them, the phone turns each kind into numbers, in its own way.","hinglish":"Save karne ke liye phone har kism ko apne tareeke se number mein badalta hai.","hi":"सेव करने के लिए फ़ोन हर क़िस्म को अपने तरीक़े से नंबर में बदलता है।"},
+   "diagram": {
+    "parts": [
+     {"id":"let","icon":"🅰️","label":{"en":"Letter → a code","hinglish":"Akshar → ek code","hi":"अक्षर → एक कोड"}},
+     {"id":"dot","icon":"🟦","label":{"en":"Pixel → 3 colour values","hinglish":"Pixel → rang ke 3 number","hi":"पिक्सेल → रंग के 3 नंबर"}},
+     {"id":"wav","icon":"〰️","label":{"en":"Sound → many samples","hinglish":"Awaaz → bahut saare sample","hi":"आवाज़ → बहुत सारे सैंपल"}},
+     {"id":"mem","icon":"💾","label":{"en":"0s and 1s","hinglish":"0 aur 1","hi":"0 और 1"}}
+    ],
+    "rows": [["let","dot","wav"],["mem"]]
+   },
+   "beats": [
+    {"narration":{"en":"Every letter has a code. Capital A is 65.","hinglish":"Har akshar ka ek code hota hai. Capital A 65 hai.","hi":"हर अक्षर का एक कोड होता है। Capital A 65 है।"},"focus":"let"},
+    {"narration":{"en":"Each dot is three numbers: how much red, green and blue.","hinglish":"Har dot teen number hai: kitna laal, hara aur neela.","hi":"हर बिंदु तीन नंबर है: कितना लाल, हरा और नीला।"},"focus":"dot"},
+    {"narration":{"en":"Sound is measured thousands of times every second.","hinglish":"Awaaz ko har second hazaaron baar naapa jaata hai.","hi":"आवाज़ को हर सेकंड हज़ारों बार नापा जाता है।"},"focus":"wav"},
+    {"narration":{"en":"At the bottom it is all 0s and 1s. The file's type tells the phone how to read them back.","hinglish":"Sabse neeche sab 0 aur 1 hai. File ka type batata hai ki use wapas kaise padhna hai.","hi":"सबसे नीचे सब 0 और 1 है। फ़ाइल का टाइप बताता है कि उसे वापस कैसे पढ़ना है।"},"focus":"mem"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"kinds"},
+  "goal": {"en":"Sort seven things into number, text, picture and sound. Watch out for the trick.","hinglish":"Saat cheezon ko number, text, picture aur awaaz mein baanto. Trick se bachna.","hi":"सात चीज़ों को नंबर, टेक्स्ट, तस्वीर और आवाज़ में बाँटो। चाल से बचना।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Digits are not always numbers","hinglish":"Digits hamesha number nahi hote","hi":"अंक हमेशा नंबर नहीं होते"},
+   "body": {"en":"Try this in a spreadsheet: type 0987 and press Enter. The zero vanishes, because the sheet thinks you typed the number 987. For a phone number that is a disaster. So phone numbers, PIN codes and roll numbers with a zero in front are kept as text. The test is simple: would you ever add it, or find its average? If not, it is a label.","hinglish":"Spreadsheet mein 0987 likhkar Enter dabao. Zero gaayab, kyunki sheet ko laga tumne number 987 likha. Phone number ke liye yeh badi gadbad hai. Isliye phone number, PIN code aur zero se shuru hone wale roll number text ki tarah rakhe jaate hain. Aasaan test: kya tum ise kabhi jodoge, ya average nikaaloge? Nahi, to yeh label hai.","hi":"स्प्रेडशीट में 0987 लिखकर Enter दबाओ। ज़ीरो ग़ायब, क्योंकि शीट को लगा तुमने नंबर 987 लिखा। फ़ोन नंबर के लिए यह बड़ी गड़बड़ है। इसलिए फ़ोन नंबर, पिन कोड और ज़ीरो से शुरू होने वाले रोल नंबर टेक्स्ट की तरह रखे जाते हैं। आसान टेस्ट: क्या तुम इसे कभी जोड़ोगे, या औसत निकालोगे? नहीं, तो यह लेबल है।"},
+   "analogy": {"en":"The number on a cricketer's shirt is a name. Shirt 18 is not better than shirt 7.","hinglish":"Cricketer ki shirt ka number ek naam hai. Shirt 18, shirt 7 se behtar nahi hoti.","hi":"क्रिकेटर की शर्ट का नंबर एक नाम है। शर्ट 18, शर्ट 7 से बेहतर नहीं होती।"}
+  },
+  {
+   "heading": {"en":"Which kind should you collect?","hinglish":"Kaun si kism collect karein?","hi":"कौन सी क़िस्म इकट्ठा करें?"},
+   "body": {"en":"Begin with your question. \"Is it getting hotter?\" needs numbers. \"What do people say about the canteen?\" needs text. \"Which leaves are sick?\" needs pictures. \"Which bird is singing?\" needs sound. If you collect the wrong kind, no computer can answer your question.","hinglish":"Pehle apna sawaal dekho. \"Kya garmi badh rahi hai?\" ke liye number. \"Log canteen ke baare mein kya kehte hain?\" ke liye text. \"Kaun se patte beemar hain?\" ke liye picture. \"Kaun si chidiya ga rahi hai?\" ke liye awaaz. Galat kism collect ki to koi computer jawab nahi de sakta.","hi":"पहले अपना सवाल देखो। \"क्या गर्मी बढ़ रही है?\" के लिए नंबर। \"लोग कैंटीन के बारे में क्या कहते हैं?\" के लिए टेक्स्ट। \"कौन से पत्ते बीमार हैं?\" के लिए तस्वीर। \"कौन सी चिड़िया गा रही है?\" के लिए आवाज़। ग़लत क़िस्म इकट्ठा की तो कोई कंप्यूटर जवाब नहीं दे सकता।"},
+   "realExample": {"en":"A doctor uses all four: temperature (number), what you say (text), an X-ray (picture) and your heartbeat (sound).","hinglish":"Doctor chaaron istemaal karte hain: bukhaar (number), tumhari baat (text), X-ray (picture) aur dhadkan (awaaz).","hi":"डॉक्टर चारों इस्तेमाल करते हैं: बुख़ार (नंबर), तुम्हारी बात (टेक्स्ट), एक्स-रे (तस्वीर) और धड़कन (आवाज़)।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Pick one thing near you, like a tree or a shop. Write down one number, one line of text, one drawing and one sound about it.","hinglish":"Paas ki ek cheez chuno, jaise ped ya dukaan. Uske baare mein ek number, ek line text, ek chitra aur ek awaaz likho.","hi":"पास की एक चीज़ चुनो, जैसे पेड़ या दुकान। उसके बारे में एक नंबर, एक लाइन टेक्स्ट, एक चित्र और एक आवाज़ लिखो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {"en":"Match each question to the kind of data it needs.","hinglish":"Har sawaal ko sahi data ki kism se milao.","hi":"हर सवाल को सही डेटा की क़िस्म से मिलाओ।"},
+    "options": {
+     "left": [
+      {"en":"Who is the tallest?","hinglish":"Sabse lamba kaun?","hi":"सबसे लंबा कौन?"},
+      {"en":"Which leaf has spots?","hinglish":"Kis patte par daag hain?","hi":"किस पत्ते पर दाग़ हैं?"},
+      {"en":"Is the engine making a strange noise?","hinglish":"Engine ajeeb awaaz kar raha hai?","hi":"इंजन अजीब आवाज़ कर रहा है?"}
+     ],
+     "right": [{"en":"Picture","hinglish":"Picture","hi":"तस्वीर"},{"en":"Number","hinglish":"Number","hi":"नंबर"},{"en":"Sound","hinglish":"Awaaz","hi":"आवाज़"}]
+    },
+    "answer": [[0,1],[1,0],[2,2]],
+    "explain": {"en":"The question comes first, then the kind of data.","hinglish":"Pehle sawaal, phir data ki kism.","hi":"पहले सवाल, फिर डेटा की क़िस्म।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "multi",
+    "prompt": {"en":"Which should be stored as text, although they are made of digits? Choose all.","hinglish":"Digits se bane hain, phir bhi text ki tarah kise rakhna chahiye? Sab chuno.","hi":"अंकों से बने हैं, फिर भी टेक्स्ट की तरह किसे रखना चाहिए? सब चुनो।"},
+    "options": [
+     {"en":"PIN code 110001","hinglish":"PIN code 110001","hi":"पिन कोड 110001"},
+     {"en":"Rainfall 42","hinglish":"Baarish 42","hi":"बारिश 42"},
+     {"en":"Phone number","hinglish":"Phone number","hi":"फ़ोन नंबर"},
+     {"en":"Runs scored 87","hinglish":"Runs 87","hi":"रन 87"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"You add runs and rainfall. You never add PIN codes.","hinglish":"Runs aur baarish jodte ho. PIN code kabhi nahi.","hi":"रन और बारिश जोड़ते हो। पिन कोड कभी नहीं।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {"en":"In a sheet you type 0123 and see 123. What happened?","hinglish":"Sheet mein 0123 likha aur 123 dikha. Kya hua?","hi":"शीट में 0123 लिखा और 123 दिखा। क्या हुआ?"},
+    "options": [
+     {"en":"The sheet took it as a number","hinglish":"Sheet ne ise number maana","hi":"शीट ने इसे नंबर माना"},
+     {"en":"The keyboard is broken","hinglish":"Keyboard kharaab hai","hi":"कीबोर्ड ख़राब है"},
+     {"en":"The sheet took it as a picture","hinglish":"Sheet ne ise picture maana","hi":"शीट ने इसे तस्वीर माना"}
+    ],
+    "answer": 0,
+    "explain": {"en":"A number has no need for a zero in front. Text keeps every character.","hinglish":"Number ko aage zero ki zaroorat nahi. Text har akshar rakhta hai.","hi":"नंबर को आगे ज़ीरो की ज़रूरत नहीं। टेक्स्ट हर अक्षर रखता है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"What is a digital photo made of?","hinglish":"Digital photo kis cheez se bani hai?","hi":"डिजिटल फ़ोटो किस चीज़ से बनी है?"},
+    "options": [
+     {"en":"Tiny drops of ink","hinglish":"Syaahi ki chhoti boondein","hi":"स्याही की छोटी बूँदें"},
+     {"en":"Pixels, each saved as numbers for colour","hinglish":"Pixels, har ek rang ke numbers ki tarah save","hi":"पिक्सेल, हर एक रंग के नंबरों की तरह सेव"},
+     {"en":"Letters","hinglish":"Akshar","hi":"अक्षर"}
+    ],
+    "answer": 1,
+    "explain": {"en":"Zoom in far enough and you will see the squares.","hinglish":"Bahut zoom karo to chaukor dikhne lagenge.","hi":"बहुत ज़ूम करो तो चौकोर दिखने लगेंगे।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"kinds"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 6 AI, Basic Data Concepts","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

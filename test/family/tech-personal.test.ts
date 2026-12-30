@@ -5,7 +5,8 @@ import { narrationScript } from '@/lib/family/blocks';
 import { techlabToBlocks } from '@/lib/family/tech/blocks';
 import { courseCatalog, lessonById } from '@/lib/family/tech/catalog';
 import { readLocalProgress, rememberPass } from '@/lib/family/tech/local-progress';
-import { childPath, introLines, rightLine, unitsForClass, wrapLines, type TechPersonal } from '@/lib/family/tech/personal';
+import { courseView } from '@/lib/family/tech/course';
+import { childPath, introLines, rightLine, wrapLines, type TechPersonal } from '@/lib/family/tech/personal';
 import { EMPTY_PROGRESS, type TechProgress } from '@/lib/family/tech/types';
 
 const lesson = lessonById('L2.inside-computer.06')!;
@@ -27,9 +28,10 @@ describe('the lesson speaks to the child', () => {
     expect(introLines(lesson.id, 'en', me({ returning: true, prevTitle: prev })).join(' ')).toMatch(/revise/i);
   });
 
-  it('names the next lesson, or the end of the unit', () => {
+  it('names the next lesson, says when it turns to something new, and closes the last one', () => {
     expect(wrapLines(lesson.id, 'en', me({ nextTitle: { en: 'Screens' } }), []).join(' ')).toContain('"Screens"');
-    expect(wrapLines(lesson.id, 'en', me(), []).join(' ')).toMatch(/last lesson of this unit/);
+    expect(wrapLines(lesson.id, 'en', me(), []).join(' ')).toMatch(/last lesson here/);
+    expect(wrapLines(lesson.id, 'en', me({ nextTitle: { en: 'Screens' }, nextFollows: false }), []).join(' ')).toMatch(/something new: "Screens"/);
   });
 
   it('praises by name now and then, not after every answer', () => {
@@ -66,33 +68,38 @@ describe('the lesson speaks to the child', () => {
 describe('the child’s own path through the course', () => {
   const catalog = courseCatalog();
 
+  const plan = (level: number, done: TechProgress = EMPTY_PROGRESS) => courseView(catalog, level, done);
+
   it('starts a new child at the first lesson of their own class', () => {
-    const path = childPath(catalog, 7, EMPTY_PROGRESS);
-    const first = unitsForClass(catalog, 7)[0];
-    expect(path.next).toMatchObject({ key: first.lessons[0].key, why: 'start' });
+    const view = plan(7);
+    const path = childPath(view, EMPTY_PROGRESS);
+    expect(path.next).toMatchObject({ lesson: { key: catalog.syllabus.classes['7'].lessons[0] }, why: 'start' });
     expect(path.done).toBe(0);
-    expect(path.total).toBe(unitsForClass(catalog, 7).reduce((sum, unit) => sum + unit.lessons.length, 0));
+    expect(path.total).toBe(catalog.syllabus.classes['7'].lessons.length);
   });
 
-  it('carries on inside a started unit, and offers a low-scored pass for revision', () => {
-    const first = unitsForClass(catalog, 7)[0];
-    const path = childPath(catalog, 7, progress({ [first.lessons[0].key]: 60 }));
-    expect(path.next).toMatchObject({ key: first.lessons[1].key, why: 'continue' });
-    expect(path.revise.map((item) => item.key)).toEqual([first.lessons[0].key]);
+  it('carries on after a passed lesson, and offers a low-scored pass for revision', () => {
+    const [first, second] = plan(7).lessons;
+    const path = childPath(plan(7), progress({ [first.key]: 60 }));
+    expect(path.next).toMatchObject({ lesson: { key: second.key }, why: 'continue' });
+    expect(path.revise.map((item) => item.lesson.key)).toEqual([first.key]);
   });
 
   it('does not suggest a revision for a strong pass, and offers a stretch when the class is done', () => {
-    const rows = unitsForClass(catalog, 5).flatMap((unit) => unit.lessons);
-    const path = childPath(catalog, 5, progress(Object.fromEntries(rows.map((row) => [row.key, 100]))));
+    const all = progress(Object.fromEntries(plan(5).lessons.map((row) => [row.key, 100])));
+    const path = childPath(plan(5, all), all);
     expect(path.revise).toEqual([]);
     expect(path.next).toBeNull();
-    expect(path.stretch?.why).toBe('stretch');
+    expect(path.stretch).toMatchObject({ why: 'stretch', lesson: { home: 6 } });
     expect(path.done).toBe(path.total);
   });
 
-  it('Nursery–UKG children get Level 1 units', () => {
-    expect(unitsForClass(catalog, -2).length).toBeGreaterThan(0);
-    expect(unitsForClass(catalog, -2).every((unit) => unit.level === 1)).toBe(true);
+  it('Nursery to UKG children get the early lessons written for them', () => {
+    for (const level of [-2, -1, 0]) {
+      const lessons = plan(level).lessons;
+      expect(lessons.length).toBeGreaterThan(5);
+      expect(lessons.every((row) => row.home <= 2)).toBe(true);
+    }
   });
 
   it('every unit has its own strand, not one strand for all', () => {

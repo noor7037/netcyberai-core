@@ -84,13 +84,22 @@ const nextConfig = {
       // A route that later runs the coach's pack (src/lib/family/coach/pack.ts reads every chapter of the child's books)
       // needs the same line.
       '/api/family/book/check': ['./packed/reader/content/**'],
+      // C673: a written answer is checked against the chapter file's own marking points.
+      '/api/family/book/answer-check': ['./packed/reader/content/**'],
+      // C666: a parent's connected assistant reads the child's chapters from the same files.
+      '/api/family/mcp': ['./packed/reader/content/**'],
+      // C668: an improvement group's two tests are made from the chapters' questions.
+      '/api/app/exams/improvement': ['./packed/reader/content/**'],
+      // C670: its written practice sheet reads one chapter.
+      '/api/app/exams/improvement/*/practice': ['./packed/reader/content/**'],
       // Tech Lab lessons and the lab pages are read from disk (content/tech), not imported.
       '/family/tech': ['./content/tech/**'],
       '/family/tech/**/*': ['./content/tech/**'],
       '/api/family/tech/**/*': ['./content/tech/**'],
+      '/family/parent/tech/**/*': ['./content/tech/**'],
       // C654: the server voice reads a book line only when it is in the published chapter or the reader's own lines. One
       // key per route: a second key for the same route would replace the first.
-      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/meta.json', './packed/reader/content/**', './reader/reader.js'],
+      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/around/**', './content/tech/meta.json', './content/tech/syllabus.json', './packed/reader/content/**', './reader/reader.js'],
       // The live tutor call (C656): the open chapter's text for its brief, and the book search its tool asks for.
       '/api/family/voice/call/token': ['./packed/reader/content/**/search.json.gz'],
       '/api/family/voice/call/tool': ['./packed/reader/content/**/search.json.gz'],
@@ -210,6 +219,8 @@ const nextConfig = {
       '/start-pilot',
       '/compare',
       '/compare/:path*',
+      '/hi',
+      '/hi/:path*',
       '/school-app',
       '/teacher-app',
       '/get-started',

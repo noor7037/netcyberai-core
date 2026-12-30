@@ -194,6 +194,26 @@ for (const file of files) {
 
     const topics = Array.isArray(ch.topics) ? ch.topics : [];
     if (topics.length < 3 || topics.length > 10) bad('Preparatory chapter needs 3–10 topics');
+
+    // "Write your answers" (C670): 4 short and 2 long questions beside the Chapter Check, never counted in it. They are
+    // also printed for the class, so no question may need a picture, and each mark has its own marking point.
+    const written = (ch.written && ch.written.items) || [];
+    if (written.filter((x) => x.type === 'short').length !== 4 || written.filter((x) => x.type === 'long').length !== 2 || written.length !== 6) bad('written.items needs 4 short and 2 long questions');
+    const topicsAsked = new Set();
+    written.forEach((it, i) => {
+      const w = 'written.items[' + i + ']';
+      if (!it.id || itemIds.has(it.id)) bad(w + ': missing or duplicate id'); else itemIds.add(it.id);
+      if (!['remember', 'understand', 'apply', 'analyse', 'evaluate', 'create'].includes(it.bloom)) bad(w + ': bloom is not one of the six');
+      if (!topics.some((t) => t.id === it.topic)) bad(w + ': topic must be a topic of this chapter'); else topicsAsked.add(it.topic);
+      pair(it.q, w + '.q'); pair(it.model, w + '.model');
+      const marks = it.type === 'long' ? ch.class : 2;
+      if (it.marks !== marks) bad(w + ': a ' + it.type + ' question in Class ' + ch.class + ' carries ' + marks + ' marks');
+      if (!Array.isArray(it.rubric) || it.rubric.length !== marks) bad(w + ': needs ' + marks + ' marking points, one per mark'); else it.rubric.forEach((r, k) => pair(r, w + '.rubric[' + k + ']'));
+      if (/\b(picture|figure|diagram|image|photo|shown|above|below|the lab)\b/i.test((it.q && it.q.en) || '')) bad(w + ': the question must stand alone on paper (no picture, nothing "above")');
+      const most = it.type === 'long' ? 700 : 320;
+      if (it.model && String(it.model.en).length > most) bad(w + ': the model answer is longer than a child of this class writes (' + most + ' letters at most)');
+    });
+    if (written.length && topicsAsked.size < Math.min(3, topics.length)) bad('written questions must come from at least 3 topics');
     if (ch.hook && !topics.some(t=>t.id===ch.hook.answered_in)) bad('hook.answered_in must name a topic');
 
     topics.forEach((t,ti)=>{
@@ -436,7 +456,13 @@ for (const file of files) {
     if (!types.includes('diagram')) bad(`${w}: no diagram step — every topic needs a full-topic visual`);
     else {
       // "Everything is defined, everything is visual": each key term of the topic appears in the topic's diagrams.
-      const words = steps.filter((x) => x.type === 'diagram').flatMap((x) => Object.values(x.texts || {}).map((v) => (v && v.en ? v.en.toLowerCase() : ''))).join(' | ');
+      // A label too long for one line is written as k, k_2, k_3 (C674), so its lines are also read as one phrase.
+      const wrapped = (texts) => Object.keys(texts).filter((k) => texts[`${k}_2`]).map((k) => {
+        const lines = [texts[k]];
+        for (let n = 2; texts[`${k}_${n}`]; n++) lines.push(texts[`${k}_${n}`]);
+        return lines.map((v) => String(v?.en ?? '').toLowerCase()).join(' ');
+      });
+      const words = steps.filter((x) => x.type === 'diagram').flatMap((x) => [...Object.values(x.texts || {}).map((v) => (v && v.en ? v.en.toLowerCase() : '')), ...wrapped(x.texts || {})]).join(' | ');
       for (const term of t.terms || []) {
         const stem = String(term.en || '').toLowerCase().replace(/\(.*?\)/g, '').trim().replace(/(es|s)$/, '');
         if (stem && !words.includes(stem)) bad(`${w}: key term "${term.en}" is not shown in any of the topic's diagrams`);

@@ -27,10 +27,9 @@ beforeEach(async () => {
   await q(`delete from mcp_rate_windows`);
 });
 
-const stepUpFor = async (user: string) => (await import('@/lib/auth/jwt')).signStepUpToken(user, 0, 900);
-async function route(method: 'GET' | 'POST', token: string, body?: unknown, stepUp?: string) {
+async function route(method: 'GET' | 'POST', token: string, body?: unknown) {
   const mod = await import('@/app/api/auth/assistants/route');
-  const cookie = [`nca_access=${token}`, ...(stepUp ? [`nca_step_up=${stepUp}`] : [])].join('; ');
+  const cookie = `nca_access=${token}`;
   const res = await mod[method](new NextRequest(`${ORIGIN}/api/auth/assistants`, { method, headers: { 'content-type': 'application/json', origin: ORIGIN, cookie }, body: body ? JSON.stringify(body) : undefined }));
   return { status: res.status, json: await res.json() };
 }
@@ -69,9 +68,8 @@ describe('pause and resume', () => {
     // A pause is not a way round anything: a revoked connection still reads as ended, and so does a stranger's token.
     expect((await mcp('context', {}, await accessFor(g, OFFICE))).status).toBe(401);
 
-    // Resuming gives access back, so it asks for a step-up; then the same assistant carries on with no new consent.
-    expect((await route('POST', await asPrincipal(), { action: 'resume', grantId: g })).json.error).toBe('step_up_required');
-    expect((await route('POST', await asPrincipal(), { action: 'resume', grantId: g }, await stepUpFor(PRINCIPAL))).status).toBe(200);
+    // Resuming is one tap (C667): the same assistant carries on with no new consent and no password.
+    expect((await route('POST', await asPrincipal(), { action: 'resume', grantId: g })).status).toBe(200);
     expect((await mcp('context', {}, await accessFor(g))).status).toBe(200);
     const again = await refreshTokens({ refreshToken: 'refresh-one', clientId: CLIENT, origin: ORIGIN });
     expect(again.ok).toBe(true);
@@ -120,7 +118,7 @@ describe('parts of the school', () => {
     expect(feeRead && studentRead && CATALOG.length > 0).toBeTruthy();
 
     const g = await grant(db);
-    expect((await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: ['students'] }, await stepUpFor(PRINCIPAL))).status).toBe(200);
+    expect((await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: ['students'] })).status).toBe(200);
     const token = await accessFor(g);
 
     const listed = value(await mcp('list', {}, token));
@@ -137,7 +135,7 @@ describe('parts of the school', () => {
     expect(ctx.may_read).not.toContain(feeRead!.module);
 
     // The same connection with no limit sees the fees again.
-    expect((await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: null }, await stepUpFor(PRINCIPAL))).status).toBe(200);
+    expect((await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: null })).status).toBe(200);
     expect(value(await mcp('list', {}, token)).modules.map((m: { module: string }) => m.module)).toContain(feeRead!.module);
     expect(value(await mcp('context', {}, token)).open_areas).toBeUndefined();
   });
@@ -145,7 +143,7 @@ describe('parts of the school', () => {
   it('a draft step outside the parts is refused', async () => {
     await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.drafts'`);
     const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
-    await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: ['students'] }, await stepUpFor(PRINCIPAL));
+    await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: ['students'] });
     const r = value(await mcp('school_draft_change', { title: 'x', steps: [{ route: 'PUT settings/:moduleId', params: { moduleId: 'timetable' }, body: {} }] }, await accessFor(g)));
     expect(r).toMatchObject({ ok: false, step: 1 });
     expect(r.error).toContain('not open to this connection');
@@ -157,12 +155,26 @@ describe('parts of the school', () => {
     const view = (await route('GET', await asTeacher())).json.grants.find((x: { grantId: string }) => x.grantId === t);
     expect(view.allowedAreas.length).toBeGreaterThan(0);
     expect(view.allowedAreas).not.toContain('fees');
-    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: ['fees'] }, await stepUpFor(TEACHER))).json.error).toBe('bad_areas');
-    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: [] }, await stepUpFor(TEACHER))).json.error).toBe('bad_areas');
-    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: ['nonsense'] }, await stepUpFor(TEACHER))).json.error).toBe('bad_areas');
-    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: [view.allowedAreas[0]] }, await stepUpFor(TEACHER))).status).toBe(200);
-    // Narrowing needs no step-up; widening does.
-    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: null })).json.error).toBe('step_up_required');
+    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: ['fees'] })).json.error).toBe('bad_areas');
+    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: [] })).json.error).toBe('bad_areas');
+    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: ['nonsense'] })).json.error).toBe('bad_areas');
+    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: [view.allowedAreas[0]] })).status).toBe(200);
+    // Widening asks for nothing more either (C667).
+    expect((await route('POST', await asTeacher(), { action: 'areas', grantId: t, areas: null })).status).toBe(200);
+  });
+});
+
+describe('the school and teacher switches (C667)', () => {
+  it('turn on and off with one tap, by the right person only, and are in the audit log', async () => {
+    const flip = async (who: () => Promise<string>, action: string, enabled: boolean) => (await route('POST', await who(), { action, enabled })).status;
+    expect(await flip(asPrincipal, 'school', false)).toBe(200);
+    expect(await flip(asPrincipal, 'school', true)).toBe(200);
+    expect((await q(`select enabled from mcp_school_switches where school_id = $1`, [A]))[0].enabled).toBe(true);
+    expect(await flip(asTeacher, 'school', true)).toBe(403);
+    expect(await flip(asPrincipal, 'teachers', true)).toBe(200);
+    expect(await flip(asOffice, 'teachers', true)).toBe(403);
+    const rows = await q(`select event_action from audit_log where target_id = $1 and event_action like 'mcp.%_switch'`, [A]);
+    expect(rows.map((r: { event_action: string }) => r.event_action).sort()).toEqual(['mcp.school_switch', 'mcp.school_switch', 'mcp.teachers_switch']);
   });
 });
 
@@ -210,16 +222,16 @@ describe('who may change a connection, and the record of it', () => {
     await q(`update mcp_grants set paused_at = null where grant_id = $1`, [mine]);
     expect((await pause(asOffice(), mine)).status).toBe(200); // the office, a teacher's
     expect((await pause(asPrincipal(), mine)).status).toBe(200); // pausing twice is harmless
-    expect((await route('POST', await asOffice(), { action: 'areas', grantId: principals, areas: ['students'] }, await stepUpFor(OFFICE))).status).toBe(200);
-    expect((await route('POST', await asOther(), { action: 'areas', grantId: principals, areas: null }, await stepUpFor(B_PRINCIPAL))).status).toBe(404);
+    expect((await route('POST', await asOffice(), { action: 'areas', grantId: principals, areas: ['students'] })).status).toBe(200);
+    expect((await route('POST', await asOther(), { action: 'areas', grantId: principals, areas: null })).status).toBe(404);
     expect((await q(`select areas from mcp_grants where grant_id = $1`, [principals]))[0].areas).toEqual(['students']);
   });
 
   it('every change is written to the audit log with before and after', async () => {
     const g = await grant(db);
     await route('POST', await asPrincipal(), { action: 'pause', grantId: g });
-    await route('POST', await asPrincipal(), { action: 'resume', grantId: g }, await stepUpFor(PRINCIPAL));
-    await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: ['students'] }, await stepUpFor(PRINCIPAL));
+    await route('POST', await asPrincipal(), { action: 'resume', grantId: g });
+    await route('POST', await asPrincipal(), { action: 'areas', grantId: g, areas: ['students'] });
     const { endMax } = (await route('GET', await asPrincipal())).json.grants.find((x: { grantId: string }) => x.grantId === g);
     await route('POST', await asPrincipal(), { action: 'end', grantId: g, date: endMax });
     const rows = await q(`select event_action, target_id, before_state, after_state, actor_user_id from audit_log where target_id = $1 order by created_at, event_action`, [g]);
