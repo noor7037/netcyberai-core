@@ -1,0 +1,5604 @@
+{
+ "chapter_key": "u.c12.computer_science.lecs1.ch05",
+ "class": 12,
+ "subject_id": "computer_science",
+ "book": "lecs1",
+ "number": 5,
+ "title": {
+  "en": "Sorting",
+  "hi": "छँटाई"
+ },
+ "big_idea": {
+  "en": "Three simple sorts put a list in order in different ways, and time complexity says how the work grows with the list.",
+  "hi": "तीन सादी छँटाइयाँ list को अलग-अलग तरीकों से क्रम में लगाती हैं, और समय जटिलता बताती है कि list के साथ काम कैसे बढ़ता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Say what order makes cheaper.",
+   "hi": "बताना कि क्रम क्या सस्ता करता है।"
+  },
+  {
+   "en": "Trace bubble, selection and insertion sort on a short list.",
+   "hi": "छोटी list पर बबल, selection और insertion छँटाइयाँ चलाना।"
+  },
+  {
+   "en": "Say what one pass of each sort guarantees.",
+   "hi": "बताना कि हर छँटाई का एक पास क्या पक्का करता है।"
+  },
+  {
+   "en": "Count comparisons and read a growth rate.",
+   "hi": "तुलनाएँ गिनना और वृद्धि की दर पढ़ना।"
+  },
+  {
+   "en": "Choose a sort that suits the shape of the input.",
+   "hi": "input के आकार के हिसाब से छँटाई चुनना।"
+  }
+ ],
+ "minutes": 63,
+ "hook": {
+  "scene": {
+   "en": "A class sorts a list of marks by hand three ways and gets the same order with very different amounts of work.",
+   "hi": "एक कक्षा अंकों की list को हाथ से तीन तरीकों से छाँटती है और तीनों में वही क्रम मिलता है, पर काम बहुत अलग लगता है।"
+  },
+  "question": {
+   "en": "Which sort moves items the least, and which one finishes first on a nearly sorted list?",
+   "hi": "कौन सी छँटाई चीज़ें सबसे कम हिलाती है, और लगभग छँटी list पर कौन पहले पूरी होती है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: why sort",
+    "hi": "पहचान: छँटाई क्यों"
+   },
+   "short": {
+    "en": "Why order helps",
+    "hi": "क्रम क्यों काम आता है"
+   },
+   "minutes": 11,
+   "outcomes": [
+    {
+     "en": "Say two things a sorted list makes easy.",
+     "hi": "बताना कि क्रम में लगी list से दो काम आसान कैसे होते हैं।"
+    },
+    {
+     "en": "Name the three sorts this chapter covers.",
+     "hi": "इस चैप्टर की तीन छँटाइयों के नाम बताना।"
+    }
+   ],
+   "ncert": [
+    "5.1"
+   ],
+   "terms": [
+    {
+     "en": "sorted list",
+     "hi": "क्रम में लगी list",
+     "gloss": {
+      "en": "A list whose items stand in a fixed order, small to large or large to small.",
+      "hi": "ऐसी list जिसकी चीज़ें तय क्रम में, छोटे से बड़े या बड़े से छोटे, खड़ी हों।"
+     }
+    },
+    {
+     "en": "order",
+     "hi": "क्रम",
+     "gloss": {
+      "en": "The rule that decides which item comes before which.",
+      "hi": "वह नियम जो तय करता है कौन सी चीज़ किससे पहले आए।"
+     }
+    },
+    {
+     "en": "comparison",
+     "hi": "तुलना",
+     "gloss": {
+      "en": "One look at two items to decide which is smaller.",
+      "hi": "दो चीज़ों को देखकर तय करना कि कौन छोटी है।"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "The gain from order is a counting idea, so the reader meets it in the worked example instead of a lab.",
+    "hi": "क्रम से मिलने वाला फ़ायदा गिनती का विचार है, इसलिए पाठक उसे lab के बजाय हल किए उदाहरण में देखता है।"
+   },
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter opens the topic; the last chapter ended with a queue that serves in arrival order.",
+      "hi": "यह चैप्टर विषय खोलता है; पिछला चैप्टर उस queue पर ख़त्म हुआ जो आने के क्रम में सेवा देती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which structure serves in arrival order?",
+       "hi": "कौन सी संरचना आने के क्रम में सेवा देती है?"
+      },
+      "options": [
+       {
+        "en": "A queue",
+        "hi": "कतार"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "A stack",
+        "hi": "स्टैक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A queue is FIFO.",
+        "hi": "queue FIFO है।"
+       },
+       {
+        "en": "A sorted list is ordered by value, not by arrival.",
+        "hi": "क्रम में लगी list मान से चलती है, आने से नहीं।"
+       },
+       {
+        "en": "One of them does.",
+        "hi": "इनमें से एक करती है।"
+       },
+       {
+        "en": "A stack takes the newest.",
+        "hi": "स्टैक सबसे नई चीज़ लेता है।"
+       }
+      ],
+      "id": "t01-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two students look for one name in a list of forty. One list is in alphabetical order, the other in the order people signed up. The first student finds the name in a few looks.",
+      "hi": "दो छात्र चालीस नामों की list में एक नाम ढूँढ़ते हैं। एक list वर्णमाला के क्रम में है, दूसरी लोगों के जुड़ने के क्रम में। पहला छात्र कुछ ही नज़रों में नाम पा लेता है।"
+     },
+     "question": {
+      "en": "Why does order cut the work so sharply?",
+      "hi": "क्रम से काम इतना कम क्यों हो जाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Order is stored information",
+      "hi": "क्रम में जानकारी छिपी होती है"
+     },
+     "plain": {
+      "en": "Sorting means putting items into a fixed order, small to large or the reverse. Once a list is sorted, its order itself tells you things.",
+      "hi": "छँटाई का मतलब है चीज़ों को तय क्रम में रखना, छोटे से बड़े या उलटा। list क्रम में आ जाए तो उसका क्रम ख़ुद कुछ बता देता है।"
+     },
+     "body": [
+      {
+       "en": "A search can stop as soon as it passes the place where the item should be.",
+       "hi": "खोज उसी जगह के बाद रुक सकती है जहाँ चीज़ होनी चाहिए।"
+      },
+      {
+       "en": "The smallest and the largest are at the two ends, so both are found at once.",
+       "hi": "सबसे छोटी और सबसे बड़ी दोनों सिरों पर हैं, इसलिए दोनों एक साथ मिल जाती हैं।"
+      },
+      {
+       "en": "Equal items sit side by side, so counting them takes one walk.",
+       "hi": "एक जैसी चीज़ें साथ बैठती हैं, इसलिए उन्हें गिनने में एक चक्कर लगता है।"
+      },
+      {
+       "en": "Comparing two sorted lists shows their difference in one pass.",
+       "hi": "दो क्रम में लगी lists की तुलना एक चक्कर में फ़र्क़ दिखा देती है।"
+      }
+     ],
+     "board": {
+      "en": "A sorted list stores its order, and a search uses that order to skip most of the list.",
+      "hi": "क्रम में लगी list अपना क्रम संजोए रखती है, और खोज उसी क्रम से list का बड़ा हिस्सा छोड़ देती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Why a sorted list helps",
+      "hi": "क्रम में लगी list क्यों काम आती है"
+     },
+     "caption": {
+      "en": "Order turns a long hunt into a short one: a search can stop early, equal items sit together and one comparison decides a place.",
+      "hi": "क्रम लंबी खोज को छोटी बना देता है: खोज बीच में रुक सकती है, एक जैसी चीज़ें साथ बैठती हैं और एक तुलना जगह तय कर देती है।"
+     },
+     "alt": {
+      "en": "Four rows: a sorted list keeping order, a search stopping early, equal items sitting together, and one comparison deciding a place.",
+      "hi": "चार पंक्तियाँ: क्रम में लगी list का क्रम रखना, खोज का बीच में रुकना, एक जैसी चीज़ों का साथ बैठना, और एक तुलना से जगह तय होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Why a sorted list helps",
+       "hi": "क्रम में लगी list क्यों काम आती है"
+      },
+      "a0": {
+       "en": "a sorted list keeps items in order",
+       "hi": "क्रम में लगी list चीज़ें क्रम में रखती है"
+      },
+      "b0": {
+       "en": "search can stop early",
+       "hi": "खोज बीच में रुक सकती है"
+      },
+      "c0": {
+       "en": "equal items sit together",
+       "hi": "एक जैसी चीज़ें साथ बैठती हैं"
+      },
+      "d0": {
+       "en": "one comparison decides the place",
+       "hi": "एक तुलना जगह तय कर देती है"
+      },
+      "n": {
+       "en": "Order turns a long hunt into a short one.",
+       "hi": "क्रम लंबी खोज को छोटी बना देता है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Sorting costs time once and saves it many times.",
+       "hi": "छँटाई एक बार समय लेती है और कई बार बचाती है।"
+      },
+      {
+       "en": "The three sorts ahead are bubble, selection and insertion.",
+       "hi": "आगे तीन छँटाइयाँ हैं: बबल, selection और insertion।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A list of 8 numbers is sorted. How many looks does a search need at most, and how many would an unsorted list need?",
+      "hi": "8 संख्याओं की list क्रम में है। खोज को ज़्यादा से ज़्यादा कितनी नज़रें लगेंगी, और बिना क्रम वाली list में कितनी?"
+     },
+     "steps": [
+      {
+       "en": "A sorted list lets the search halve what is left each time: 8, then 4, then 2, then 1.",
+       "hi": "क्रम में लगी list में हर बार बचा हिस्सा आधा होता है: 8, फिर 4, फिर 2, फिर 1।"
+      },
+      {
+       "en": "Three halvings reach one item, so at most 3 looks are needed.",
+       "hi": "तीन बार आधा करने पर एक चीज़ बचती है, इसलिए ज़्यादा से ज़्यादा 3 नज़रें।"
+      },
+      {
+       "en": "An unsorted list gives no clue where to stop, so all 8 items may have to be checked.",
+       "hi": "बिना क्रम वाली list में रुकने का कोई संकेत नहीं, इसलिए 8 चीज़ें देखनी पड़ सकती हैं।"
+      },
+      {
+       "en": "The sorted list saves five looks on eight items, and the saving grows with length.",
+       "hi": "क्रम में लगी list आठ चीज़ों में पाँच नज़रें बचाती है, और लंबाई बढ़ने पर बचत बढ़ती है।"
+      }
+     ],
+     "answer": {
+      "en": "At most 3 looks against 8, and the gap widens as the list grows.",
+      "hi": "ज़्यादा से ज़्यादा 3 नज़रें बनाम 8, और list बढ़ने पर फ़र्क़ बढ़ता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the list has 16 numbers and is sorted.",
+       "hi": "अब list में 16 संख्याएँ हैं और वह क्रम में है।"
+      },
+      "shown": [
+       {
+        "en": "Each look halves what is left.",
+        "hi": "हर नज़र बचा हिस्सा आधा करती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "How many looks at most?",
+        "hi": "ज़्यादा से ज़्यादा कितनी नज़रें?"
+       },
+       "options": [
+        {
+         "en": "2",
+         "hi": "संख्या 2"
+        },
+        {
+         "en": "4",
+         "hi": "संख्या 4"
+        },
+        {
+         "en": "8",
+         "hi": "संख्या 8"
+        },
+        {
+         "en": "16",
+         "hi": "संख्या 16"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Two halvings reach 4 items.",
+         "hi": "दो बार आधा करने पर 4 चीज़ें बचती हैं।"
+        },
+        {
+         "en": "16, 8, 4, 2, 1 is four halvings.",
+         "hi": "16, 8, 4, 2, 1 चार बार आधा होना है।"
+        },
+        {
+         "en": "That is half the list, not the halvings.",
+         "hi": "वह list का आधा है, आधा करना नहीं।"
+        },
+        {
+         "en": "That is every item.",
+         "hi": "वह हर चीज़ है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what the order tells you without looking at every item.",
+      "hi": "पूछो क्रम हर चीज़ देखे बिना क्या बता देता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A list is sorted small to large. Where is the largest item?",
+       "hi": "list छोटे से बड़े क्रम में है। सबसे बड़ी चीज़ कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "Anywhere",
+        "hi": "कहीं भी"
+       },
+       {
+        "en": "At the front",
+        "hi": "सबसे आगे"
+       },
+       {
+        "en": "At the end",
+        "hi": "सबसे अंत में"
+       },
+       {
+        "en": "In the middle",
+        "hi": "बीच में"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The order fixes the place.",
+        "hi": "क्रम जगह तय कर देता है।"
+       },
+       {
+        "en": "The front holds the smallest.",
+        "hi": "सबसे आगे सबसे छोटी है।"
+       },
+       {
+        "en": "The order puts the largest last.",
+        "hi": "क्रम सबसे बड़ी को अंत में रखता है।"
+       },
+       {
+        "en": "The middle holds a middle value.",
+        "hi": "बीच में बीच का मान है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Sorting is only for printing a list neatly.",
+      "hi": "छँटाई सिर्फ़ list सुंदर छापने के लिए है।"
+     },
+     "right": {
+      "en": "Sorting makes later work cheaper: searching, counting and comparing all get faster.",
+      "hi": "छँटाई आगे का काम सस्ता करती है: खोज, गिनती और तुलना सब तेज़ हो जाते हैं।"
+     },
+     "why": {
+      "en": "The order is information the program can use, so the cost is paid once and saved many times.",
+      "hi": "क्रम ऐसी जानकारी है जो प्रोग्राम काम में ले सकता है, इसलिए खर्च एक बार होता है और कई बार बचता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A sorted list keeps its items in a fixed order.",
+       "hi": "क्रम में लगी list अपनी चीज़ें तय क्रम में रखती है।"
+      },
+      {
+       "en": "The order lets a search stop early.",
+       "hi": "क्रम खोज को बीच में रुकने देता है।"
+      },
+      {
+       "en": "Equal items sit together in a sorted list.",
+       "hi": "क्रम में लगी list में एक जैसी चीज़ें साथ बैठती हैं।"
+      },
+      {
+       "en": "Bubble, selection and insertion sort are the three sorts ahead.",
+       "hi": "आगे बबल, selection और insertion छँटाइयाँ हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The alphabetical list gives a place to start and a place to stop, so most of the names never need a look. The sign-up list gives neither, so the search has to walk until the name appears.",
+      "hi": "वर्णमाला वाली list शुरू और रुकने की जगह देती है, इसलिए ज़्यादातर नाम देखने ही नहीं पड़ते। जुड़ने के क्रम वाली list दोनों नहीं देती, इसलिए खोज को नाम मिलने तक चलना पड़ता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does sorting a list do?",
+       "hi": "list को क्रम में लगाने से क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It copies items",
+        "hi": "चीज़ों की नकल बनती है"
+       },
+       {
+        "en": "It hides items",
+        "hi": "चीज़ें छिप जाती हैं"
+       },
+       {
+        "en": "It deletes items",
+        "hi": "चीज़ें हट जाती हैं"
+       },
+       {
+        "en": "It puts items in a fixed order",
+        "hi": "चीज़ें तय क्रम में आ जाती हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The same items stay.",
+        "hi": "वही चीज़ें रहती हैं।"
+       },
+       {
+        "en": "Nothing is hidden.",
+        "hi": "कुछ नहीं छिपता।"
+       },
+       {
+        "en": "Nothing is deleted.",
+        "hi": "कुछ नहीं हटता।"
+       },
+       {
+        "en": "That is what sorting means.",
+        "hi": "यही छँटाई का मतलब है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where is the smallest item in a list sorted small to large?",
+       "hi": "छोटे से बड़े क्रम में सबसे छोटी चीज़ कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "At the front",
+        "hi": "सबसे आगे"
+       },
+       {
+        "en": "At the end",
+        "hi": "सबसे अंत में"
+       },
+       {
+        "en": "In the middle",
+        "hi": "बीच में"
+       },
+       {
+        "en": "Anywhere",
+        "hi": "कहीं भी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The order starts with the smallest.",
+        "hi": "क्रम सबसे छोटी से शुरू होता है।"
+       },
+       {
+        "en": "The end holds the largest.",
+        "hi": "अंत में सबसे बड़ी है।"
+       },
+       {
+        "en": "The middle holds a middle value.",
+        "hi": "बीच में बीच का मान है।"
+       },
+       {
+        "en": "The order fixes the place.",
+        "hi": "क्रम जगह तय करता है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a sorted list let a search do?",
+       "hi": "क्रम में लगी list खोज को क्या करने देती है?"
+      },
+      "options": [
+       {
+        "en": "Delete the item",
+        "hi": "चीज़ हटाना"
+       },
+       {
+        "en": "Stop early",
+        "hi": "बीच में रुकना"
+       },
+       {
+        "en": "Skip nothing",
+        "hi": "कुछ न छोड़ना"
+       },
+       {
+        "en": "Change the items",
+        "hi": "चीज़ें बदलना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A search never deletes.",
+        "hi": "खोज कभी नहीं हटाती।"
+       },
+       {
+        "en": "The order marks the stopping place.",
+        "hi": "क्रम रुकने की जगह बता देता है।"
+       },
+       {
+        "en": "It skips most of the list.",
+        "hi": "वह list का बड़ा हिस्सा छोड़ती है।"
+       },
+       {
+        "en": "A search never changes items.",
+        "hi": "खोज चीज़ें नहीं बदलती।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A sorted list can be searched faster than an unsorted one.",
+       "hi": "क्रम में लगी list को बिना क्रम वाली से तेज़ खोजा जा सकता है।"
+      },
+      "reason": {
+       "en": "The order says where the item should be, so most places need no look.",
+       "hi": "क्रम बताता है चीज़ कहाँ होनी चाहिए, इसलिए ज़्यादातर जगहें देखनी नहीं पड़तीं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Sorting costs nothing.",
+       "hi": "छँटाई में कुछ खर्च नहीं होता।"
+      },
+      "reason": {
+       "en": "Every sort compares items and moves them, and both take time.",
+       "hi": "हर छँटाई चीज़ें तुलना करती और हिलाती है, और दोनों में समय लगता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A teacher has a list of 40 marks in the order students submitted them, and the same marks sorted small to large.",
+       "hi": "एक शिक्षक के पास 40 अंकों की list है, एक जमा होने के क्रम में और वही अंक छोटे से बड़े क्रम में।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "In which list is the highest mark found at once?",
+         "hi": "किस list में सबसे ज़्यादा अंक तुरंत मिल जाते हैं?"
+        },
+        "options": [
+         {
+          "en": "Both equally",
+          "hi": "दोनों में बराबर"
+         },
+         {
+          "en": "Neither",
+          "hi": "किसी में नहीं"
+         },
+         {
+          "en": "The sorted list",
+          "hi": "क्रम में लगी list"
+         },
+         {
+          "en": "The submission list",
+          "hi": "जमा होने के क्रम वाली list"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "One list gives it at once.",
+          "hi": "एक list उसे तुरंत दे देती है।"
+         },
+         {
+          "en": "One list does.",
+          "hi": "एक list देती है।"
+         },
+         {
+          "en": "The highest is at the end of a sorted list.",
+          "hi": "क्रम में लगी list में सबसे ज़्यादा अंत में है।"
+         },
+         {
+          "en": "Its place depends on who submitted first.",
+          "hi": "उसकी जगह इस पर है कि किसने पहले जमा किया।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "In which list do equal marks sit together?",
+         "hi": "किस list में एक जैसे अंक साथ बैठते हैं?"
+        },
+        "options": [
+         {
+          "en": "The submission list",
+          "hi": "जमा होने के क्रम वाली list"
+         },
+         {
+          "en": "Both",
+          "hi": "दोनों"
+         },
+         {
+          "en": "Neither",
+          "hi": "किसी में नहीं"
+         },
+         {
+          "en": "The sorted list",
+          "hi": "क्रम में लगी list"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "They are spread by submission.",
+          "hi": "वे जमा होने के क्रम से बिखरे हैं।"
+         },
+         {
+          "en": "Only one list groups them.",
+          "hi": "सिर्फ़ एक list उन्हें साथ रखती है।"
+         },
+         {
+          "en": "One list does.",
+          "hi": "एक list रखती है।"
+         },
+         {
+          "en": "Equal values share a place in the order.",
+          "hi": "बराबर मान क्रम में एक ही जगह रहते हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A shop keeps its price list sorted and looks up each item as a customer asks.",
+       "hi": "एक दुकान अपनी कीमतों की list क्रम में रखती है और हर चीज़ तब ढूँढ़ती है जब ग्राहक पूछे।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Why does the shop sort the list?",
+         "hi": "दुकान list को क्रम में क्यों रखती है?"
+        },
+        "options": [
+         {
+          "en": "So each look-up is short",
+          "hi": "ताकि हर खोज छोटी हो"
+         },
+         {
+          "en": "So prices rise",
+          "hi": "ताकि कीमतें बढ़ें"
+         },
+         {
+          "en": "So the list gets shorter",
+          "hi": "ताकि list छोटी हो जाए"
+         },
+         {
+          "en": "So items are deleted",
+          "hi": "ताकि चीज़ें हट जाएँ"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "The order shortens every look-up.",
+          "hi": "क्रम हर खोज छोटी करता है।"
+         },
+         {
+          "en": "Sorting changes order, not prices.",
+          "hi": "छँटाई क्रम बदलती है, कीमत नहीं।"
+         },
+         {
+          "en": "The same items stay.",
+          "hi": "वही चीज़ें रहती हैं।"
+         },
+         {
+          "en": "Nothing is deleted.",
+          "hi": "कुछ नहीं हटता।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the cost of sorting the list once?",
+         "hi": "list को एक बार क्रम में लगाने का खर्च क्या है?"
+        },
+        "options": [
+         {
+          "en": "Only deletion",
+          "hi": "सिर्फ़ हटाना"
+         },
+         {
+          "en": "Comparisons and moves",
+          "hi": "तुलनाएँ और खिसकाव"
+         },
+         {
+          "en": "Nothing",
+          "hi": "कुछ नहीं"
+         },
+         {
+          "en": "Only printing",
+          "hi": "सिर्फ़ छपाई"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Nothing is deleted.",
+          "hi": "कुछ नहीं हटता।"
+         },
+         {
+          "en": "Every sort compares and moves.",
+          "hi": "हर छँटाई तुलना और खिसकाव करती है।"
+         },
+         {
+          "en": "No sort is free.",
+          "hi": "कोई छँटाई मुफ़्त नहीं।"
+         },
+         {
+          "en": "Printing is separate.",
+          "hi": "छपाई अलग है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is one of the three sorts in this chapter?",
+       "hi": "इस चैप्टर की तीन छँटाइयों में से एक कौन है?"
+      },
+      "options": [
+       {
+        "en": "Stack sort",
+        "hi": "स्टैक सॉर्ट"
+       },
+       {
+        "en": "Index sort",
+        "hi": "index सॉर्ट"
+       },
+       {
+        "en": "Bubble sort",
+        "hi": "बबल सॉर्ट"
+       },
+       {
+        "en": "Queue sort",
+        "hi": "queue सॉर्ट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There is no stack sort here.",
+        "hi": "यहाँ स्टैक सॉर्ट नहीं है।"
+       },
+       {
+        "en": "Indexing is a different idea.",
+        "hi": "indexing अलग विचार है।"
+       },
+       {
+        "en": "Bubble sort is the first one.",
+        "hi": "बबल सॉर्ट पहली है।"
+       },
+       {
+        "en": "There is no queue sort here.",
+        "hi": "यहाँ queue सॉर्ट नहीं है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Bubble sort",
+    "hi": "बबल सॉर्ट"
+   },
+   "short": {
+    "en": "Neighbours swap until sorted",
+    "hi": "पड़ोसी बदलते हैं जब तक क्रम न बने"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Trace a bubble sort pass over a short list.",
+     "hi": "छोटी list पर बबल सॉर्ट का एक पास चलाना।"
+    },
+    {
+     "en": "Say what one pass guarantees.",
+     "hi": "बताना कि एक पास क्या पक्का करता है।"
+    }
+   ],
+   "ncert": [
+    "5.2"
+   ],
+   "terms": [
+    {
+     "en": "bubble sort",
+     "hi": "बबल सॉर्ट",
+     "gloss": {
+      "en": "A sort that compares neighbours and swaps them until the list is in order.",
+      "hi": "ऐसी छँटाई जो पड़ोसियों की तुलना करती और क्रम बनने तक उन्हें बदलती है।"
+     }
+    },
+    {
+     "en": "pass",
+     "hi": "पास",
+     "gloss": {
+      "en": "One full walk over the part of the list that is still unsorted.",
+      "hi": "बची हुई list पर एक पूरा चक्कर।"
+     }
+    },
+    {
+     "en": "swap",
+     "hi": "अदला-बदली",
+     "gloss": {
+      "en": "Exchanging two items so the smaller one comes first.",
+      "hi": "दो चीज़ें बदलना ताकि छोटी पहले आए।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5.1: order makes searching cheaper",
+      "hi": "इस चैप्टर का टॉपिक 5.1: क्रम खोज सस्ती करता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a sorted list let a search do?",
+       "hi": "क्रम में लगी list खोज को क्या करने देती है?"
+      },
+      "options": [
+       {
+        "en": "Skip nothing",
+        "hi": "कुछ न छोड़ना"
+       },
+       {
+        "en": "Change items",
+        "hi": "चीज़ें बदलना"
+       },
+       {
+        "en": "Delete items",
+        "hi": "चीज़ें हटाना"
+       },
+       {
+        "en": "Stop early",
+        "hi": "बीच में रुकना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It skips most of the list.",
+        "hi": "वह list का बड़ा हिस्सा छोड़ती है।"
+       },
+       {
+        "en": "A search does not change items.",
+        "hi": "खोज चीज़ें नहीं बदलती।"
+       },
+       {
+        "en": "A search does not delete.",
+        "hi": "खोज नहीं हटाती।"
+       },
+       {
+        "en": "The order marks the stopping place.",
+        "hi": "क्रम रुकने की जगह बता देता है।"
+       }
+      ],
+      "id": "t02-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Six numbers stand in a row: 5, 2, 8, 1, 9, 3. A student compares only neighbours, never distant pairs, and after one walk the 9 sits at the far right.",
+      "hi": "छह संख्याएँ कतार में खड़ी हैं: 5, 2, 8, 1, 9, 3। छात्र सिर्फ़ पड़ोसियों की तुलना करता है, दूर वालों की नहीं, और एक चक्कर के बाद 9 सबसे दाएँ पहुँच जाता है।"
+     },
+     "question": {
+      "en": "Why does the biggest number always end up at the right?",
+      "hi": "सबसे बड़ी संख्या हमेशा दाएँ क्यों पहुँच जाती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Compare, swap, move on",
+      "hi": "तुलना करो, बदलो, आगे बढ़ो"
+     },
+     "plain": {
+      "en": "Bubble sort walks along the list and compares each pair of neighbours. If the left one is bigger, the two swap.",
+      "hi": "बबल सॉर्ट list पर चलता है और हर पड़ोसी जोड़े की तुलना करता है। बाईं बड़ी हो तो दोनों बदल जाती हैं।"
+     },
+     "body": [
+      {
+       "en": "After the first pass the biggest item has been carried to the last place, because it wins every comparison it meets.",
+       "hi": "पहले पास के बाद सबसे बड़ी चीज़ आख़िरी जगह पहुँच जाती है, क्योंकि हर तुलना में वह जीतती है।"
+      },
+      {
+       "en": "The second pass can stop one place earlier, and each later pass stops one place earlier again.",
+       "hi": "दूसरा पास एक जगह पहले रुक सकता है, और हर अगला पास एक जगह और पहले।"
+      },
+      {
+       "en": "If a whole pass makes no swap, the list is already in order and the sort stops.",
+       "hi": "अगर पूरा पास बिना अदला-बदली निकल जाए तो list पहले से क्रम में है और छँटाई रुक जाती है।"
+      },
+      {
+       "en": "The name comes from the way big items bubble to the end of the list.",
+       "hi": "नाम इसी से आया है कि बड़ी चीज़ें list के अंत तक उठती जाती हैं।"
+      }
+     ],
+     "board": {
+      "en": "Bubble sort compares neighbours and swaps them, so each pass puts the biggest remaining item in its place.",
+      "hi": "बबल सॉर्ट पड़ोसियों की तुलना करके उन्हें बदलता है, इसलिए हर पास सबसे बड़ी बची चीज़ को उसकी जगह पहुँचा देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Bubble sort moves the biggest right",
+      "hi": "बबल सॉर्ट सबसे बड़ी को दाएँ ले जाता है"
+     },
+     "caption": {
+      "en": "Neighbours are compared, a wrong pair is swapped, and one pass carries the biggest item to the end while the next pass is one shorter.",
+      "hi": "पड़ोसियों की तुलना होती है, गलत जोड़ा बदलता है, और एक पास सबसे बड़ी चीज़ को अंत तक ले जाता है जबकि अगला पास एक कदम छोटा होता है।"
+     },
+     "alt": {
+      "en": "Four rows: neighbours being compared, a swap fixing the order, one pass carrying the biggest to the end, and each pass being one shorter.",
+      "hi": "चार पंक्तियाँ: पड़ोसियों की तुलना, अदला-बदली से क्रम सुधरना, एक पास का सबसे बड़ी को अंत तक ले जाना, और हर पास का एक कदम छोटा होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Bubble sort moves the biggest right",
+       "hi": "बबल सॉर्ट सबसे बड़ी को दाएँ ले जाता है"
+      },
+      "a0": {
+       "en": "bubble sort compares neighbours",
+       "hi": "बबल सॉर्ट पड़ोसियों की तुलना करता है"
+      },
+      "b0": {
+       "en": "a swap fixes the wrong order",
+       "hi": "अदला-बदली गलत क्रम सुधारती है"
+      },
+      "c0": {
+       "en": "one pass carries the biggest to the end",
+       "hi": "एक पास सबसे बड़ी को अंत तक ले जाता है"
+      },
+      "d0": {
+       "en": "each pass is one shorter",
+       "hi": "हर पास एक कदम छोटा होता है"
+      },
+      "n": {
+       "en": "Small swaps, big result.",
+       "hi": "छोटी अदला-बदली, बड़ा नतीजा।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Comparisons are many, moves are fewer.",
+       "hi": "तुलनाएँ ज़्यादा, खिसकाव कम।"
+      },
+      {
+       "en": "A pass with no swap means the work is done.",
+       "hi": "बिना अदला-बदली वाला पास मतलब काम पूरा।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Trace the first pass of bubble sort over 4, 1, 3, 2. Write the list after each comparison.",
+      "hi": "4, 1, 3, 2 पर बबल सॉर्ट के पहले पास को चलाओ। हर तुलना के बाद list लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Compare 4 and 1: 4 is bigger, so they swap and the list is 1, 4, 3, 2.",
+       "hi": "4 और 1 की तुलना: 4 बड़ी है, इसलिए वे बदलती हैं और list 1, 4, 3, 2 बनती है।"
+      },
+      {
+       "en": "Compare 4 and 3: swap, giving 1, 3, 4, 2.",
+       "hi": "4 और 3 की तुलना: अदला-बदली, 1, 3, 4, 2 बनी।"
+      },
+      {
+       "en": "Compare 4 and 2: swap, giving 1, 3, 2, 4.",
+       "hi": "4 और 2 की तुलना: अदला-बदली, 1, 3, 2, 4 बनी।"
+      },
+      {
+       "en": "The pass ends and the 4 is in the last place, where it stays.",
+       "hi": "पास ख़त्म और 4 आख़िरी जगह पर है, जहाँ वह रहेगा।"
+      }
+     ],
+     "answer": {
+      "en": "The list is 1, 3, 2, 4 after one pass, and the 4 will not move again.",
+      "hi": "एक पास के बाद list 1, 3, 2, 4 है, और 4 अब नहीं हिलेगा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the second pass runs over 1, 3, 2.",
+       "hi": "अब दूसरा पास 1, 3, 2 पर चलता है।"
+      },
+      "shown": [
+       {
+        "en": "The pass stops before the last place.",
+        "hi": "पास आख़िरी जगह से पहले रुकता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the list after the second pass?",
+        "hi": "दूसरे पास के बाद list क्या है?"
+       },
+       "options": [
+        {
+         "en": "1, 2, 3, 4",
+         "hi": "1, 2, 3, 4"
+        },
+        {
+         "en": "1, 3, 2, 4",
+         "hi": "1, 3, 2, 4"
+        },
+        {
+         "en": "3, 1, 2, 4",
+         "hi": "3, 1, 2, 4"
+        },
+        {
+         "en": "1, 2, 4, 3",
+         "hi": "1, 2, 4, 3"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "3 and 2 swap and the list is sorted.",
+         "hi": "3 और 2 बदलती हैं और list क्रम में आ जाती है।"
+        },
+        {
+         "en": "That is before the pass.",
+         "hi": "वह पास से पहले है।"
+        },
+        {
+         "en": "The 1 never moves back.",
+         "hi": "1 पीछे नहीं जाता।"
+        },
+        {
+         "en": "The 4 is already last.",
+         "hi": "4 पहले से अंत में है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch05-bubble",
+     "before": {
+      "en": "Predict which number will be at the far right after the very first pass.",
+      "hi": "अंदाज़ा लगाओ पहले पास के बाद सबसे दाएँ कौन सी संख्या होगी।"
+     },
+     "after": {
+      "en": "The 9 reached the end because it won every comparison on the way, and each later pass was shorter.",
+      "hi": "9 अंत तक पहुँचा क्योंकि रास्ते की हर तुलना वह जीता, और हर अगला पास छोटा था।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look at the pair being compared right now, not at the whole list.",
+      "hi": "अभी जिन दो की तुलना हो रही है उन्हें देखो, पूरी list को नहीं।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The list is 2, 7, 4. The pass compares 2 with 7 first. What happens?",
+       "hi": "list 2, 7, 4 है। पास पहले 2 और 7 की तुलना करता है। क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "They swap",
+        "hi": "वे बदलती हैं"
+       },
+       {
+        "en": "They stay as they are",
+        "hi": "वे जैसी हैं वैसी रहती हैं"
+       },
+       {
+        "en": "Both are removed",
+        "hi": "दोनों हट जाती हैं"
+       },
+       {
+        "en": "The 4 moves to the front",
+        "hi": "4 आगे आ जाता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 is smaller, so the order is right.",
+        "hi": "2 छोटी है, इसलिए क्रम सही है।"
+       },
+       {
+        "en": "A swap happens only when the left one is bigger.",
+        "hi": "अदला-बदली तभी होती है जब बाईं बड़ी हो।"
+       },
+       {
+        "en": "Nothing is removed.",
+        "hi": "कुछ नहीं हटता।"
+       },
+       {
+        "en": "The 4 has not been compared yet.",
+        "hi": "4 की तुलना अभी नहीं हुई।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Bubble sort finishes after one pass.",
+      "hi": "बबल सॉर्ट एक पास में पूरा हो जाता है।"
+     },
+     "right": {
+      "en": "One pass places only the biggest item, so the list needs several passes.",
+      "hi": "एक पास सिर्फ़ सबसे बड़ी चीज़ को जगह देता है, इसलिए list को कई पास चाहिए।"
+     },
+     "why": {
+      "en": "Each pass fixes one more place at the end, so a list of six items can need up to five passes.",
+      "hi": "हर पास अंत में एक और जगह पक्की करता है, इसलिए छह चीज़ों की list को पाँच पास तक लग सकते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Bubble sort compares neighbours only.",
+       "hi": "बबल सॉर्ट सिर्फ़ पड़ोसियों की तुलना करता है।"
+      },
+      {
+       "en": "A swap fixes a pair that stands in the wrong order.",
+       "hi": "अदला-बदली गलत क्रम वाला जोड़ा सुधारती है।"
+      },
+      {
+       "en": "One pass carries the biggest item to the end.",
+       "hi": "एक पास सबसे बड़ी चीज़ को अंत तक ले जाता है।"
+      },
+      {
+       "en": "Each pass is one place shorter than the last.",
+       "hi": "हर पास पिछले से एक जगह छोटा होता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The 9 is bigger than every neighbour it meets, so it swaps its way right at every step and nothing can stop it. The same reason fixes one place on every pass.",
+      "hi": "9 हर उस पड़ोसी से बड़ी है जिससे वह मिलता है, इसलिए हर कदम पर दाएँ सरकता जाता है और उसे कोई नहीं रोक सकता। इसी वजह से हर पास एक जगह पक्की करता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does bubble sort compare?",
+       "hi": "बबल सॉर्ट किनकी तुलना करता है?"
+      },
+      "options": [
+       {
+        "en": "Random pairs",
+        "hi": "बेतरतीब जोड़ों की"
+       },
+       {
+        "en": "The middle item only",
+        "hi": "सिर्फ़ बीच वाली चीज़ की"
+       },
+       {
+        "en": "Neighbours",
+        "hi": "पड़ोसियों की"
+       },
+       {
+        "en": "The two ends",
+        "hi": "दोनों सिरों की"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The pairs are neighbours, not random.",
+        "hi": "जोड़े पड़ोसियों के हैं, बेतरतीब नहीं।"
+       },
+       {
+        "en": "Every neighbour pair is compared.",
+        "hi": "हर पड़ोसी जोड़े की तुलना होती है।"
+       },
+       {
+        "en": "It walks along the list.",
+        "hi": "वह list पर चलता है।"
+       },
+       {
+        "en": "The ends are never compared directly.",
+        "hi": "सिरे सीधे नहीं तुलते।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When does a swap happen?",
+       "hi": "अदला-बदली कब होती है?"
+      },
+      "options": [
+       {
+        "en": "When the right item is bigger",
+        "hi": "जब दाईं बड़ी हो"
+       },
+       {
+        "en": "Every time",
+        "hi": "हर बार"
+       },
+       {
+        "en": "Never",
+        "hi": "कभी नहीं"
+       },
+       {
+        "en": "When the left item is bigger",
+        "hi": "जब बाईं चीज़ बड़ी हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Then the order is already right.",
+        "hi": "तब क्रम पहले से सही है।"
+       },
+       {
+        "en": "Only wrong pairs swap.",
+        "hi": "सिर्फ़ गलत जोड़े बदलते हैं।"
+       },
+       {
+        "en": "Wrong pairs do swap.",
+        "hi": "गलत जोड़े बदलते हैं।"
+       },
+       {
+        "en": "The bigger one must move right.",
+        "hi": "बड़ी को दाएँ जाना है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does one full pass of bubble sort guarantee?",
+       "hi": "बबल सॉर्ट का एक पूरा पास क्या पक्का करता है?"
+      },
+      "options": [
+       {
+        "en": "The biggest item is in its final place",
+        "hi": "सबसे बड़ी चीज़ अपनी अंतिम जगह पर है"
+       },
+       {
+        "en": "The list is fully sorted",
+        "hi": "list पूरी क्रम में है"
+       },
+       {
+        "en": "The smallest item is last",
+        "hi": "सबसे छोटी चीज़ अंत में है"
+       },
+       {
+        "en": "Nothing has moved",
+        "hi": "कुछ नहीं हिला"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The biggest wins every comparison.",
+        "hi": "सबसे बड़ी हर तुलना जीतती है।"
+       },
+       {
+        "en": "Only one place is fixed.",
+        "hi": "सिर्फ़ एक जगह पक्की होती है।"
+       },
+       {
+        "en": "The smallest is not pushed right.",
+        "hi": "सबसे छोटी दाएँ नहीं धकेली जाती।"
+       },
+       {
+        "en": "Items do move.",
+        "hi": "चीज़ें हिलती हैं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Each pass of bubble sort can be one comparison shorter.",
+       "hi": "बबल सॉर्ट का हर पास एक तुलना छोटा हो सकता है।"
+      },
+      "reason": {
+       "en": "The last places are already filled by the biggest items, so they need no further comparison.",
+       "hi": "आख़िरी जगहें सबसे बड़ी चीज़ों से भर चुकी हैं, इसलिए उनकी और तुलना नहीं चाहिए।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Bubble sort is fast on a long list.",
+       "hi": "लंबी list पर बबल सॉर्ट तेज़ है।"
+      },
+      "reason": {
+       "en": "It compares every pair again on every pass, so the work grows much faster than the list.",
+       "hi": "वह हर पास पर हर जोड़े की फिर तुलना करता है, इसलिए काम list से कहीं तेज़ बढ़ता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A list 3, 5, 1 is sorted with bubble sort.",
+       "hi": "list 3, 5, 1 को बबल सॉर्ट से छाँटा जाता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What happens in the first comparison?",
+         "hi": "पहली तुलना में क्या होता है?"
+        },
+        "options": [
+         {
+          "en": "Nothing is compared",
+          "hi": "कुछ नहीं तुलता"
+         },
+         {
+          "en": "3 and 5 stay",
+          "hi": "3 और 5 रहते हैं"
+         },
+         {
+          "en": "3 and 5 swap",
+          "hi": "3 और 5 बदलते हैं"
+         },
+         {
+          "en": "1 and 3 swap",
+          "hi": "1 और 3 बदलते हैं"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Neighbours are compared.",
+          "hi": "पड़ोसियों की तुलना होती है।"
+         },
+         {
+          "en": "3 is smaller, so the order is right.",
+          "hi": "3 छोटी है, इसलिए क्रम सही है।"
+         },
+         {
+          "en": "Only a bigger left item swaps.",
+          "hi": "सिर्फ़ बड़ी बाईं चीज़ बदलती है।"
+         },
+         {
+          "en": "The 1 is not in this pair.",
+          "hi": "1 इस जोड़े में नहीं है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the list after the first pass?",
+         "hi": "पहले पास के बाद list क्या है?"
+        },
+        "options": [
+         {
+          "en": "5, 3, 1",
+          "hi": "5, 3, 1"
+         },
+         {
+          "en": "3, 5, 1",
+          "hi": "3, 5, 1"
+         },
+         {
+          "en": "3, 1, 5",
+          "hi": "3, 1, 5"
+         },
+         {
+          "en": "1, 3, 5",
+          "hi": "1, 3, 5"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The biggest goes right, not left.",
+          "hi": "सबसे बड़ी दाएँ जाती है, बाएँ नहीं।"
+         },
+         {
+          "en": "One swap did happen.",
+          "hi": "एक अदला-बदली हुई है।"
+         },
+         {
+          "en": "5 and 1 swap and the 5 reaches the end.",
+          "hi": "5 और 1 बदलते हैं और 5 अंत तक पहुँचता है।"
+         },
+         {
+          "en": "The 1 has not met the 3 yet.",
+          "hi": "1 अभी 3 से नहीं मिला।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A class sorts six names with bubble sort and finds the list already sorted after the first pass.",
+       "hi": "एक कक्षा छह नामों को बबल सॉर्ट से छाँटती है और पहले पास के बाद list पहले से क्रम में मिलती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "How many swaps happened in that pass?",
+         "hi": "उस पास में कितनी अदला-बदलियाँ हुईं?"
+        },
+        "options": [
+         {
+          "en": "One",
+          "hi": "एक"
+         },
+         {
+          "en": "Five",
+          "hi": "पाँच"
+         },
+         {
+          "en": "Six",
+          "hi": "छह"
+         },
+         {
+          "en": "None",
+          "hi": "कोई नहीं"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "One swap would mean a wrong pair.",
+          "hi": "एक अदला-बदली का मतलब गलत जोड़ा।"
+         },
+         {
+          "en": "Five swaps would mean a reversed list.",
+          "hi": "पाँच अदला-बदलियों का मतलब उलटी list।"
+         },
+         {
+          "en": "Six items need five pairs.",
+          "hi": "छह चीज़ों के पाँच जोड़े बनते हैं।"
+         },
+         {
+          "en": "Every pair was already in order.",
+          "hi": "हर जोड़ा पहले से क्रम में था।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What should the program do next?",
+         "hi": "प्रोग्राम को आगे क्या करना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "Stop, the list is sorted",
+          "hi": "रुक जाए, list क्रम में है"
+         },
+         {
+          "en": "Run five more passes",
+          "hi": "पाँच और पास चलाए"
+         },
+         {
+          "en": "Start again from the first pass",
+          "hi": "पहले पास से फिर शुरू करे"
+         },
+         {
+          "en": "Reverse the list",
+          "hi": "list उलट दे"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "A pass with no swap means the work is done.",
+          "hi": "बिना अदला-बदली वाला पास मतलब काम पूरा।"
+         },
+         {
+          "en": "Those passes would change nothing.",
+          "hi": "वे पास कुछ नहीं बदलेंगे।"
+         },
+         {
+          "en": "The result would be the same.",
+          "hi": "नतीजा वही रहेगा।"
+         },
+         {
+          "en": "Nothing asks for a reversal.",
+          "hi": "उलटने की बात नहीं है।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many passes can a list of 6 items need at most?",
+       "hi": "6 चीज़ों की list को ज़्यादा से ज़्यादा कितने पास लग सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "संख्या 12"
+       },
+       {
+        "en": "5",
+        "hi": "संख्या 5"
+       },
+       {
+        "en": "6",
+        "hi": "संख्या 6"
+       },
+       {
+        "en": "3",
+        "hi": "संख्या 3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is twice the items.",
+        "hi": "वह चीज़ों से दुगुना है।"
+       },
+       {
+        "en": "Each pass fixes one place, and the last place is left.",
+        "hi": "हर पास एक जगह पक्की करता है, और आख़िरी जगह बच जाती है।"
+       },
+       {
+        "en": "The sixth item is placed by the fifth pass.",
+        "hi": "छठी चीज़ पाँचवें पास में जगह पाती है।"
+       },
+       {
+        "en": "Three passes leave places unfixed.",
+        "hi": "तीन पास कुछ जगहें छोड़ देते हैं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Selection sort",
+    "hi": "selection सॉर्ट"
+   },
+   "short": {
+    "en": "Find the smallest, put it first",
+    "hi": "सबसे छोटी ढूँढ़ो, आगे रखो"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Trace selection sort over a short list.",
+     "hi": "छोटी list पर selection सॉर्ट चलाना।"
+    },
+    {
+     "en": "Say how many swaps one pass makes.",
+     "hi": "बताना कि एक पास में कितनी अदला-बदलियाँ होती हैं।"
+    }
+   ],
+   "ncert": [
+    "5.3"
+   ],
+   "terms": [
+    {
+     "en": "selection sort",
+     "hi": "selection सॉर्ट",
+     "gloss": {
+      "en": "A sort that finds the smallest item in the unsorted part and puts it at the front.",
+      "hi": "ऐसी छँटाई जो बिना छँटे हिस्से की सबसे छोटी चीज़ ढूँढ़कर आगे रखती है।"
+     }
+    },
+    {
+     "en": "minimum",
+     "hi": "सबसे छोटा मान",
+     "gloss": {
+      "en": "The smallest item of the part being looked at.",
+      "hi": "देखे जा रहे हिस्से की सबसे छोटी चीज़।"
+     }
+    },
+    {
+     "en": "unsorted part",
+     "hi": "बिना छँटा हिस्सा",
+     "gloss": {
+      "en": "The tail of the list that still has to be sorted.",
+      "hi": "list का वह पिछला हिस्सा जो अभी छँटना है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5.2: bubble sort swaps neighbours",
+      "hi": "इस चैप्टर का टॉपिक 5.2: बबल सॉर्ट पड़ोसी बदलता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does one bubble sort pass guarantee?",
+       "hi": "बबल सॉर्ट का एक पास क्या पक्का करता है?"
+      },
+      "options": [
+       {
+        "en": "The smallest is last",
+        "hi": "सबसे छोटी अंत में है"
+       },
+       {
+        "en": "Nothing moved",
+        "hi": "कुछ नहीं हिला"
+       },
+       {
+        "en": "The biggest item is in its final place",
+        "hi": "सबसे बड़ी चीज़ अपनी अंतिम जगह पर है"
+       },
+       {
+        "en": "The list is fully sorted",
+        "hi": "list पूरी क्रम में है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The smallest is not pushed right.",
+        "hi": "सबसे छोटी दाएँ नहीं जाती।"
+       },
+       {
+        "en": "Items do move.",
+        "hi": "चीज़ें हिलती हैं।"
+       },
+       {
+        "en": "The biggest wins every comparison.",
+        "hi": "सबसे बड़ी हर तुलना जीतती है।"
+       },
+       {
+        "en": "Only one place is fixed.",
+        "hi": "सिर्फ़ एक जगह पक्की होती है।"
+       }
+      ],
+      "id": "t03-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A student sorts a hand of cards by scanning the whole hand, taking the lowest card and putting it at the left end, then scanning what is left.",
+      "hi": "छात्र हाथ के पत्ते छाँटता है: पूरा हाथ देखकर सबसे छोटा पत्ता बाएँ रखता है, फिर बचे हुए देखता है।"
+     },
+     "question": {
+      "en": "Why does this take fewer swaps than bubble sort?",
+      "hi": "यह बबल सॉर्ट से कम अदला-बदलियाँ क्यों लेता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Scan for the smallest, then place it",
+      "hi": "सबसे छोटी ढूँढ़ो, फिर जगह दो"
+     },
+     "plain": {
+      "en": "Selection sort looks through the unsorted part, notes the smallest item, and swaps it into the first place of that part.",
+      "hi": "selection सॉर्ट बिना छँटे हिस्से को देखता है, सबसे छोटी चीज़ याद रखता है, और उसे उस हिस्से की पहली जगह पर बदल देता है।"
+     },
+     "body": [
+      {
+       "en": "The scan needs many comparisons but the pass ends with a single swap.",
+       "hi": "देखने में कई तुलनाएँ लगती हैं पर पास एक ही अदला-बदली पर ख़त्म होता है।"
+      },
+      {
+       "en": "After the swap the first place is settled, so the unsorted part starts one place further right.",
+       "hi": "अदला-बदली के बाद पहली जगह तय हो जाती है, इसलिए बिना छँटा हिस्सा एक जगह दाएँ से शुरू होता है।"
+      },
+      {
+       "en": "Fewer swaps help when moving an item is expensive, such as moving a heavy record between places.",
+       "hi": "कम अदला-बदलियाँ तब काम आती हैं जब चीज़ हिलाना महँगा हो, जैसे भारी record को जगह बदलना।"
+      },
+      {
+       "en": "The comparisons stay many, so the total work is still close to bubble sort.",
+       "hi": "तुलनाएँ फिर भी कई रहती हैं, इसलिए कुल काम बबल सॉर्ट के आसपास ही रहता है।"
+      }
+     ],
+     "board": {
+      "en": "Selection sort scans the unsorted part for the minimum and swaps it into the first place of that part.",
+      "hi": "selection सॉर्ट बिना छँटे हिस्से में सबसे छोटा मान ढूँढ़कर उसे उस हिस्से की पहली जगह पर बदल देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Selection sort picks the smallest",
+      "hi": "selection सॉर्ट सबसे छोटी चुनता है"
+     },
+     "caption": {
+      "en": "The scan looks over the unsorted part, notes the minimum, makes one swap and leaves a shorter unsorted part behind.",
+      "hi": "देखना बिना छँटे हिस्से पर चलता है, सबसे छोटा मान याद रखता है, एक अदला-बदली करता है और पीछे छोटा बिना छँटा हिस्सा छोड़ता है।"
+     },
+     "alt": {
+      "en": "Four rows: scanning the unsorted part, noting the minimum, one swap placing it, and the unsorted part shrinking by one.",
+      "hi": "चार पंक्तियाँ: बिना छँटे हिस्से को देखना, सबसे छोटे मान को याद रखना, एक अदला-बदली से उसे जगह देना, और बिना छँटे हिस्से का एक कम होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Selection sort picks the smallest",
+       "hi": "selection सॉर्ट सबसे छोटी चुनता है"
+      },
+      "a0": {
+       "en": "selection sort scans the unsorted part",
+       "hi": "selection सॉर्ट बिना छँटा हिस्सा देखता है"
+      },
+      "b0": {
+       "en": "it notes the minimum",
+       "hi": "वह सबसे छोटे मान को याद रखता है"
+      },
+      "c0": {
+       "en": "one swap puts the minimum in place",
+       "hi": "एक अदला-बदली सबसे छोटे को जगह देती है"
+      },
+      "d0": {
+       "en": "the unsorted part shrinks by one",
+       "hi": "बिना छँटा हिस्सा एक कम हो जाता है"
+      },
+      "n": {
+       "en": "Many looks, one swap.",
+       "hi": "कई नज़रें, एक अदला-बदली।"
+      }
+     },
+     "notice": [
+      {
+       "en": "One swap per pass, many comparisons.",
+       "hi": "हर पास एक अदला-बदली, कई तुलनाएँ।"
+      },
+      {
+       "en": "The sorted part grows from the left.",
+       "hi": "छँटा हिस्सा बाएँ से बढ़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Trace selection sort over 5, 3, 8, 1. Show each pass.",
+      "hi": "5, 3, 8, 1 पर selection सॉर्ट चलाओ। हर पास दिखाओ।"
+     },
+     "steps": [
+      {
+       "en": "Scan all four and note 1 as the minimum; swap it with the 5, giving 1, 3, 8, 5.",
+       "hi": "चारों देखकर 1 सबसे छोटा मिलता है; उसे 5 से बदलो, 1, 3, 8, 5 बनी।"
+      },
+      {
+       "en": "Scan 3, 8, 5 and note 3; it is already in the first place, so no swap is needed.",
+       "hi": "3, 8, 5 देखकर 3 सबसे छोटा मिलता है; वह पहले से पहली जगह पर है, इसलिए अदला-बदली नहीं चाहिए।"
+      },
+      {
+       "en": "Scan 8, 5 and note 5; swap it with the 8, giving 1, 3, 5, 8.",
+       "hi": "8, 5 देखकर 5 सबसे छोटा मिलता है; उसे 8 से बदलो, 1, 3, 5, 8 बनी।"
+      },
+      {
+       "en": "One item is left and it is already in place, so the sort stops.",
+       "hi": "एक चीज़ बची है और वह अपनी जगह पर है, इसलिए छँटाई रुक जाती है।"
+      }
+     ],
+     "answer": {
+      "en": "The list is 1, 3, 5, 8 after two swaps in three passes.",
+      "hi": "तीन पासों में दो अदला-बदलियों के बाद list 1, 3, 5, 8 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the list is 4, 2, 9.",
+       "hi": "अब list 4, 2, 9 है।"
+      },
+      "shown": [
+       {
+        "en": "The first scan covers all three items.",
+        "hi": "पहला देखना तीनों चीज़ों पर है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the list after the first pass?",
+        "hi": "पहले पास के बाद list क्या है?"
+       },
+       "options": [
+        {
+         "en": "4, 2, 9",
+         "hi": "4, 2, 9"
+        },
+        {
+         "en": "2, 9, 4",
+         "hi": "2, 9, 4"
+        },
+        {
+         "en": "9, 4, 2",
+         "hi": "9, 4, 2"
+        },
+        {
+         "en": "2, 4, 9",
+         "hi": "2, 4, 9"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "A swap did happen.",
+         "hi": "अदला-बदली हुई है।"
+        },
+        {
+         "en": "The 4 and 2 swap, not the 9.",
+         "hi": "4 और 2 बदलते हैं, 9 नहीं।"
+        },
+        {
+         "en": "The smallest goes left.",
+         "hi": "सबसे छोटी बाएँ जाती है।"
+        },
+        {
+         "en": "The 2 swaps with the 4.",
+         "hi": "2, 4 से बदलता है।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch05-selection",
+     "before": {
+      "en": "Predict how many swaps the first pass will make.",
+      "hi": "अंदाज़ा लगाओ पहले पास में कितनी अदला-बदलियाँ होंगी।"
+     },
+     "after": {
+      "en": "Each pass made exactly one swap, while the comparisons went on through the whole unsorted part.",
+      "hi": "हर पास में ठीक एक अदला-बदली हुई, जबकि तुलनाएँ पूरे बिना छँटे हिस्से में चलती रहीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which item the scan is remembering as the smallest so far.",
+      "hi": "पूछो देखते हुए अब तक की सबसे छोटी चीज़ कौन याद है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The scan has seen 7 and 4. What is the minimum so far?",
+       "hi": "देखते हुए 7 और 4 मिले। अब तक सबसे छोटा मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "संख्या 4"
+       },
+       {
+        "en": "Both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "7",
+        "hi": "संख्या 7"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The smaller of the two is kept.",
+        "hi": "दोनों में छोटा याद रहता है।"
+       },
+       {
+        "en": "Only one item is kept.",
+        "hi": "सिर्फ़ एक चीज़ याद रहती है।"
+       },
+       {
+        "en": "One of them is the minimum.",
+        "hi": "इनमें से एक सबसे छोटा है।"
+       },
+       {
+        "en": "4 is smaller than 7.",
+        "hi": "4, 7 से छोटा है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Selection sort makes a swap at every comparison.",
+      "hi": "selection सॉर्ट हर तुलना पर अदला-बदली करता है।"
+     },
+     "right": {
+      "en": "It compares many times but swaps once per pass, at the end of the scan.",
+      "hi": "वह कई बार तुलना करता है पर हर पास में एक बार, देखने के अंत में, अदला-बदली करता है।"
+     },
+     "why": {
+      "en": "The minimum is only known once the scan is over, so swapping earlier would be wasted work.",
+      "hi": "सबसे छोटा मान देखना पूरा होने पर ही पता चलता है, इसलिए पहले बदलना बेकार मेहनत होती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Selection sort scans the unsorted part for the minimum.",
+       "hi": "selection सॉर्ट बिना छँटे हिस्से में सबसे छोटा मान ढूँढ़ता है।"
+      },
+      {
+       "en": "One swap places that minimum at the front of the part.",
+       "hi": "एक अदला-बदली उस मान को हिस्से के आगे रख देती है।"
+      },
+      {
+       "en": "The unsorted part shrinks by one each pass.",
+       "hi": "बिना छँटा हिस्सा हर पास में एक कम होता है।"
+      },
+      {
+       "en": "Comparisons stay many, so it suits cases where moving items is costly.",
+       "hi": "तुलनाएँ कई रहती हैं, इसलिए यह वहाँ ठीक है जहाँ चीज़ें हिलाना महँगा हो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The scan does the work and one swap finishes each pass, so the hand is sorted with only a few moves. Bubble sort would have swapped many neighbouring pairs along the way.",
+      "hi": "काम देखना करता है और हर पास एक अदला-बदली पर पूरा होता है, इसलिए हाथ कुछ ही हरकतों में छँट जाता है। बबल सॉर्ट रास्ते में कई पड़ोसी जोड़े बदलता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does selection sort look for?",
+       "hi": "selection सॉर्ट क्या ढूँढ़ता है?"
+      },
+      "options": [
+       {
+        "en": "The middle item",
+        "hi": "बीच वाली चीज़"
+       },
+       {
+        "en": "The smallest item in the unsorted part",
+        "hi": "बिना छँटे हिस्से की सबसे छोटी चीज़"
+       },
+       {
+        "en": "The biggest item overall",
+        "hi": "सबसे बड़ी चीज़"
+       },
+       {
+        "en": "A neighbour pair",
+        "hi": "पड़ोसी जोड़ा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It looks through the whole part.",
+        "hi": "वह पूरा हिस्सा देखता है।"
+       },
+       {
+        "en": "It places the smallest first.",
+        "hi": "वह सबसे छोटी को पहले रखता है।"
+       },
+       {
+        "en": "The biggest is not the target.",
+        "hi": "सबसे बड़ी लक्ष्य नहीं है।"
+       },
+       {
+        "en": "Neighbours belong to bubble sort.",
+        "hi": "पड़ोसी बबल सॉर्ट के हैं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many swaps does one selection sort pass make?",
+       "hi": "selection सॉर्ट का एक पास कितनी अदला-बदलियाँ करता है?"
+      },
+      "options": [
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "As many as comparisons",
+        "hi": "तुलनाओं जितनी"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Many",
+        "hi": "कई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A swap happens when the minimum is not already there.",
+        "hi": "जब सबसे छोटा पहले से वहाँ न हो तब अदला-बदली होती है।"
+       },
+       {
+        "en": "Comparisons are many more.",
+        "hi": "तुलनाएँ कहीं ज़्यादा हैं।"
+       },
+       {
+        "en": "The minimum is placed once.",
+        "hi": "सबसे छोटा मान एक बार जगह पाता है।"
+       },
+       {
+        "en": "The swaps are few.",
+        "hi": "अदला-बदलियाँ कम हैं।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What happens to the unsorted part after each pass?",
+       "hi": "हर पास के बाद बिना छँटे हिस्से का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It grows by one",
+        "hi": "वह एक बढ़ जाता है"
+       },
+       {
+        "en": "It stays the same",
+        "hi": "वह वैसा ही रहता है"
+       },
+       {
+        "en": "It reverses",
+        "hi": "वह उलट जाता है"
+       },
+       {
+        "en": "It shrinks by one",
+        "hi": "वह एक कम हो जाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The settled part grows.",
+        "hi": "तय हिस्सा बढ़ता है।"
+       },
+       {
+        "en": "Each pass settles a place.",
+        "hi": "हर पास एक जगह तय करता है।"
+       },
+       {
+        "en": "Nothing reverses.",
+        "hi": "कुछ उलटता नहीं।"
+       },
+       {
+        "en": "One more place is settled.",
+        "hi": "एक और जगह तय हो जाती है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Selection sort can be better than bubble sort when moving items is expensive.",
+       "hi": "जब चीज़ें हिलाना महँगा हो तो selection सॉर्ट बबल सॉर्ट से बेहतर हो सकता है।"
+      },
+      "reason": {
+       "en": "It makes only one swap per pass, so items move far fewer times.",
+       "hi": "वह हर पास में सिर्फ़ एक अदला-बदली करता है, इसलिए चीज़ें कहीं कम बार हिलती हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Selection sort makes fewer comparisons than bubble sort.",
+       "hi": "selection सॉर्ट बबल सॉर्ट से कम तुलनाएँ करता है।"
+      },
+      "reason": {
+       "en": "Both scan the list again and again, so their comparison counts are of the same kind.",
+       "hi": "दोनों list को बार-बार देखते हैं, इसलिए उनकी तुलनाओं की गिनती एक ही तरह की है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A list 6, 2, 9, 4 is sorted with selection sort.",
+       "hi": "list 6, 2, 9, 4 को selection सॉर्ट से छाँटा जाता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which item is chosen in the first pass?",
+         "hi": "पहले पास में कौन सी चीज़ चुनी जाती है?"
+        },
+        "options": [
+         {
+          "en": "2",
+          "hi": "संख्या 2"
+         },
+         {
+          "en": "6",
+          "hi": "संख्या 6"
+         },
+         {
+          "en": "9",
+          "hi": "संख्या 9"
+         },
+         {
+          "en": "4",
+          "hi": "संख्या 4"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "2 is the smallest of the four.",
+          "hi": "2 चारों में सबसे छोटा है।"
+         },
+         {
+          "en": "6 is bigger than 2.",
+          "hi": "6, 2 से बड़ा है।"
+         },
+         {
+          "en": "9 is the biggest.",
+          "hi": "9 सबसे बड़ा है।"
+         },
+         {
+          "en": "4 is bigger than 2.",
+          "hi": "4, 2 से बड़ा है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the list after the first swap?",
+         "hi": "पहली अदला-बदली के बाद list क्या है?"
+        },
+        "options": [
+         {
+          "en": "4, 2, 9, 6",
+          "hi": "4, 2, 9, 6"
+         },
+         {
+          "en": "2, 6, 9, 4",
+          "hi": "2, 6, 9, 4"
+         },
+         {
+          "en": "2, 4, 9, 6",
+          "hi": "2, 4, 9, 6"
+         },
+         {
+          "en": "6, 2, 9, 4",
+          "hi": "6, 2, 9, 4"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The 4 has not moved yet.",
+          "hi": "4 अभी नहीं हिला।"
+         },
+         {
+          "en": "2 and 6 change places.",
+          "hi": "2 और 6 जगह बदलते हैं।"
+         },
+         {
+          "en": "Only one swap happened.",
+          "hi": "सिर्फ़ एक अदला-बदली हुई।"
+         },
+         {
+          "en": "The 2 moved to the front.",
+          "hi": "2 आगे आ गया।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school sorts a list of 300 student records by roll number, and moving a record between places is slow.",
+       "hi": "एक स्कूल 300 छात्र records की list roll number से छाँटता है, और record को जगह बदलना धीमा है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which sort moves records the fewest times?",
+         "hi": "कौन सी छँटाई records को सबसे कम बार हिलाती है?"
+        },
+        "options": [
+         {
+          "en": "Both the same",
+          "hi": "दोनों बराबर"
+         },
+         {
+          "en": "Neither moves records",
+          "hi": "कोई records नहीं हिलाती"
+         },
+         {
+          "en": "Selection sort",
+          "hi": "selection सॉर्ट"
+         },
+         {
+          "en": "Bubble sort",
+          "hi": "बबल सॉर्ट"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Their swap counts differ.",
+          "hi": "उनकी अदला-बदलियाँ अलग हैं।"
+         },
+         {
+          "en": "Both move records.",
+          "hi": "दोनों records हिलाती हैं।"
+         },
+         {
+          "en": "One swap per pass is the fewest.",
+          "hi": "हर पास एक अदला-बदली सबसे कम है।"
+         },
+         {
+          "en": "Bubble sort swaps many times.",
+          "hi": "बबल सॉर्ट कई बार बदलता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What stays high in selection sort?",
+         "hi": "selection सॉर्ट में क्या ज़्यादा रहता है?"
+        },
+        "options": [
+         {
+          "en": "The number of swaps",
+          "hi": "अदला-बदलियों की गिनती"
+         },
+         {
+          "en": "The list length",
+          "hi": "list की लंबाई"
+         },
+         {
+          "en": "The number of passes",
+          "hi": "पासों की गिनती"
+         },
+         {
+          "en": "The number of comparisons",
+          "hi": "तुलनाओं की गिनती"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Swaps are few.",
+          "hi": "अदला-बदलियाँ कम हैं।"
+         },
+         {
+          "en": "The length never changes.",
+          "hi": "लंबाई नहीं बदलती।"
+         },
+         {
+          "en": "The pass count is the same as any simple sort.",
+          "hi": "पासों की गिनती हर सादी छँटाई जैसी है।"
+         },
+         {
+          "en": "Every pass scans the whole unsorted part.",
+          "hi": "हर पास पूरा बिना छँटा हिस्सा देखता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After the last pass of selection sort, what is left in the unsorted part?",
+       "hi": "selection सॉर्ट के आख़िरी पास के बाद बिना छँटे हिस्से में क्या बचता है?"
+      },
+      "options": [
+       {
+        "en": "One item",
+        "hi": "एक चीज़"
+       },
+       {
+        "en": "Two items",
+        "hi": "दो चीज़ें"
+       },
+       {
+        "en": "The whole list",
+        "hi": "पूरी list"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The last item is already in place.",
+        "hi": "आख़िरी चीज़ पहले से अपनी जगह पर है।"
+       },
+       {
+        "en": "Each pass settles one place.",
+        "hi": "हर पास एक जगह तय करता है।"
+       },
+       {
+        "en": "Most places are settled by then.",
+        "hi": "तब तक ज़्यादातर जगहें तय हो चुकी हैं।"
+       },
+       {
+        "en": "One item still stands.",
+        "hi": "एक चीज़ बची रहती है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Insertion sort",
+    "hi": "insertion सॉर्ट"
+   },
+   "short": {
+    "en": "Slide each card into place",
+    "hi": "हर पत्ता जगह में सरकाओ"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Trace insertion sort over a short list.",
+     "hi": "छोटी list पर insertion सॉर्ट चलाना।"
+    },
+    {
+     "en": "Say why it suits a nearly sorted list.",
+     "hi": "बताना कि लगभग छँटी list के लिए यह क्यों ठीक है।"
+    }
+   ],
+   "ncert": [
+    "5.4"
+   ],
+   "terms": [
+    {
+     "en": "insertion sort",
+     "hi": "insertion सॉर्ट",
+     "gloss": {
+      "en": "A sort that takes one item at a time and slides it left into its place.",
+      "hi": "ऐसी छँटाई जो एक-एक चीज़ लेकर उसे बाएँ उसकी जगह में सरका देती है।"
+     }
+    },
+    {
+     "en": "key",
+     "hi": "चाबी वाला मान",
+     "gloss": {
+      "en": "The item being placed in this step.",
+      "hi": "इस कदम में जगह पाने वाली चीज़।"
+     }
+    },
+    {
+     "en": "sorted part",
+     "hi": "छँटा हिस्सा",
+     "gloss": {
+      "en": "The front of the list that is already in order.",
+      "hi": "list का वह आगे का हिस्सा जो क्रम में है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5.3: selection sort scans for the minimum",
+      "hi": "इस चैप्टर का टॉपिक 5.3: selection सॉर्ट सबसे छोटा मान ढूँढ़ता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many swaps does one selection sort pass make?",
+       "hi": "selection सॉर्ट का एक पास कितनी अदला-बदलियाँ करता है?"
+      },
+      "options": [
+       {
+        "en": "As many as comparisons",
+        "hi": "तुलनाओं जितनी"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Many",
+        "hi": "कई"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Comparisons are many more.",
+        "hi": "तुलनाएँ कहीं ज़्यादा हैं।"
+       },
+       {
+        "en": "The minimum is placed once.",
+        "hi": "सबसे छोटा मान एक बार जगह पाता है।"
+       },
+       {
+        "en": "Swaps are few.",
+        "hi": "अदला-बदलियाँ कम हैं।"
+       },
+       {
+        "en": "A swap happens when the minimum is not already there.",
+        "hi": "जब सबसे छोटा पहले से वहाँ न हो तब अदला-बदली होती है।"
+       }
+      ],
+      "id": "t04-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A card player picks up cards one by one and slides each new card left until it sits among the smaller ones.",
+      "hi": "पत्ते खेलने वाला एक-एक पत्ता उठाकर उसे बाएँ सरकाता है जब तक वह छोटे पत्तों के बीच न बैठ जाए।"
+     },
+     "question": {
+      "en": "Why does a nearly sorted hand need almost no work?",
+      "hi": "लगभग छँटे हाथ में काम लगभग क्यों नहीं लगता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Take one item, slide it left",
+      "hi": "एक चीज़ लो, बाएँ सरकाओ"
+     },
+     "plain": {
+      "en": "Insertion sort keeps the front of the list sorted. It takes the next item as the key and slides it left while the item on its left is bigger.",
+      "hi": "insertion सॉर्ट list के आगे का हिस्सा क्रम में रखता है। वह अगली चीज़ को चाबी वाला मान बनाकर बाएँ सरकाता है जब तक बाईं चीज़ बड़ी हो।"
+     },
+     "body": [
+      {
+       "en": "The key stops as soon as it meets an item that is not bigger, so a sorted list needs one comparison per item.",
+       "hi": "जैसे ही बड़ी न होने वाली चीज़ मिलती है, मान रुक जाता है, इसलिए क्रम में लगी list में हर चीज़ पर एक तुलना लगती है।"
+      },
+      {
+       "en": "A reversed list makes the key travel the whole sorted part every time, which is the worst case.",
+       "hi": "उलटी list में मान हर बार पूरा छँटा हिस्सा पार करता है, यही सबसे बुरी हालत है।"
+      },
+      {
+       "en": "The sorted part grows by one with each key, so after the last key the whole list is sorted.",
+       "hi": "हर चाबी के साथ छँटा हिस्सा एक बढ़ता है, इसलिए आख़िरी चाबी के बाद पूरी list क्रम में होती है।"
+      },
+      {
+       "en": "Nothing is swapped across the list, only slid along, which keeps the moves local.",
+       "hi": "पूरी list में कहीं अदला-बदली नहीं होती, सिर्फ़ सरकाव होता है, इसलिए हरकतें पास-पास रहती हैं।"
+      }
+     ],
+     "board": {
+      "en": "Insertion sort takes each key and slides it left past bigger items into the sorted part.",
+      "hi": "insertion सॉर्ट हर चाबी वाले मान को बड़ी चीज़ों के पार बाएँ छँटे हिस्से में सरका देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Insertion sort grows a sorted part",
+      "hi": "insertion सॉर्ट छँटा हिस्सा बढ़ाता है"
+     },
+     "caption": {
+      "en": "Each key walks left past bigger items, the sorted part grows by one, and a hand of cards shows the same move.",
+      "hi": "हर चाबी वाला मान बड़ी चीज़ों के पार बाएँ चलता है, छँटा हिस्सा एक बढ़ता है, और हाथ के पत्ते वही हरकत दिखाते हैं।"
+     },
+     "alt": {
+      "en": "Four rows: taking the next key, the key walking left, the sorted part growing by one, and a hand of cards being sorted the same way.",
+      "hi": "चार पंक्तियाँ: अगला चाबी वाला मान लेना, उसका बाएँ चलना, छँटे हिस्से का एक बढ़ना, और हाथ के पत्तों का इसी तरह छँटना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Insertion sort grows a sorted part",
+       "hi": "insertion सॉर्ट छँटा हिस्सा बढ़ाता है"
+      },
+      "a0": {
+       "en": "insertion sort takes the next key",
+       "hi": "insertion सॉर्ट अगला चाबी वाला मान लेता है"
+      },
+      "b0": {
+       "en": "the key walks left past bigger items",
+       "hi": "वह मान बड़ी चीज़ों के पार बाएँ चलता है"
+      },
+      "c0": {
+       "en": "the sorted part grows by one",
+       "hi": "छँटा हिस्सा एक बढ़ जाता है"
+      },
+      "d0": {
+       "en": "a hand of cards works the same way",
+       "hi": "हाथ के पत्ते भी इसी तरह छँटते हैं"
+      },
+      "n": {
+       "en": "Like sorting cards in your hand.",
+       "hi": "जैसे हाथ में पत्ते छाँटना।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Nearly sorted input is quick.",
+       "hi": "लगभग छँटा input तेज़ है।"
+      },
+      {
+       "en": "Reversed input is the slow case.",
+       "hi": "उलटा input धीमी हालत है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Trace insertion sort over 4, 2, 7, 1. Show the list after each key.",
+      "hi": "4, 2, 7, 1 पर insertion सॉर्ट चलाओ। हर चाबी के बाद list दिखाओ।"
+     },
+     "steps": [
+      {
+       "en": "The 4 alone is already a sorted part.",
+       "hi": "अकेला 4 पहले से छँटा हिस्सा है।"
+      },
+      {
+       "en": "Key 2 walks left past the 4, giving 2, 4, 7, 1.",
+       "hi": "चाबी 2, 4 के पार बाएँ चलती है, 2, 4, 7, 1 बनी।"
+      },
+      {
+       "en": "Key 7 meets the 4 and stops, so nothing moves.",
+       "hi": "चाबी 7, 4 से मिलकर रुक जाती है, इसलिए कुछ नहीं हिलता।"
+      },
+      {
+       "en": "Key 1 walks past 7, 4 and 2, giving 1, 2, 4, 7.",
+       "hi": "चाबी 1, 7, 4 और 2 के पार चलती है, 1, 2, 4, 7 बनी।"
+      }
+     ],
+     "answer": {
+      "en": "The list is 1, 2, 4, 7, and the second key needed no move at all.",
+      "hi": "list 1, 2, 4, 7 है, और दूसरी चाबी को कोई हरकत नहीं चाहिए थी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the list is 3, 5, 4 and the key is 4.",
+       "hi": "अब list 3, 5, 4 है और चाबी 4 है।"
+      },
+      "shown": [
+       {
+        "en": "The sorted part is 3, 5.",
+        "hi": "छँटा हिस्सा 3, 5 है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Where does the 4 stop?",
+        "hi": "4 कहाँ रुकता है?"
+       },
+       "options": [
+        {
+         "en": "After 5",
+         "hi": "5 के बाद"
+        },
+        {
+         "en": "It does not move",
+         "hi": "वह नहीं हिलता"
+        },
+        {
+         "en": "Between 3 and 5",
+         "hi": "3 और 5 के बीच"
+        },
+        {
+         "en": "Before 3",
+         "hi": "3 से पहले"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "5 is bigger, so the key passes it.",
+         "hi": "5 बड़ा है, इसलिए मान उसे पार करता है।"
+        },
+        {
+         "en": "The key moves left past the 5.",
+         "hi": "मान 5 के पार बाएँ चलता है।"
+        },
+        {
+         "en": "5 is bigger, 3 is not.",
+         "hi": "5 बड़ा है, 3 नहीं।"
+        },
+        {
+         "en": "3 is smaller than 4.",
+         "hi": "3, 4 से छोटा है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch05-insertion",
+     "before": {
+      "en": "Predict how far the last key will travel.",
+      "hi": "अंदाज़ा लगाओ आख़िरी चाबी कितनी दूर चलेगी।"
+     },
+     "after": {
+      "en": "The last key travelled only as far as the first item smaller than it, which is why a nearly sorted list is quick.",
+      "hi": "आख़िरी चाबी उतनी ही दूर चली जितनी दूर पहली छोटी चीज़ थी, इसीलिए लगभग छँटी list तेज़ है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare the key with the item just to its left, then move left one place.",
+      "hi": "मान की तुलना उसकी बाईं चीज़ से करो, फिर एक जगह बाएँ जाओ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The sorted part is 1, 6 and the key is 3. What happens first?",
+       "hi": "छँटा हिस्सा 1, 6 है और चाबी 3 है। पहले क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "3 stays after the 6",
+        "hi": "3, 6 के बाद रुकता है"
+       },
+       {
+        "en": "6 moves past the 3",
+        "hi": "6, 3 के पार जाता है"
+       },
+       {
+        "en": "The 1 moves",
+        "hi": "1 हिलता है"
+       },
+       {
+        "en": "3 moves past the 6",
+        "hi": "3, 6 के पार जाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The key stops only at a smaller item.",
+        "hi": "मान छोटी चीज़ पर ही रुकता है।"
+       },
+       {
+        "en": "The key moves, not the others.",
+        "hi": "मान चलता है, बाकी नहीं।"
+       },
+       {
+        "en": "The 1 is smaller than 3.",
+        "hi": "1, 3 से छोटा है।"
+       },
+       {
+        "en": "6 is bigger than 3, so the key passes it.",
+        "hi": "6, 3 से बड़ा है, इसलिए मान उसे पार करता है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Insertion sort is slow on every list.",
+      "hi": "insertion सॉर्ट हर list पर धीमा है।"
+     },
+     "right": {
+      "en": "It is quick on a nearly sorted list and slow only on a reversed one.",
+      "hi": "वह लगभग छँटी list पर तेज़ है और सिर्फ़ उलटी list पर धीमा।"
+     },
+     "why": {
+      "en": "A key stops at the first smaller item, so a list that is nearly in order lets most keys stop after one comparison.",
+      "hi": "मान पहली छोटी चीज़ पर रुक जाता है, इसलिए लगभग क्रम में लगी list में ज़्यादातर मान एक तुलना पर रुकते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Insertion sort takes one key at a time.",
+       "hi": "insertion सॉर्ट एक बार में एक चाबी वाला मान लेता है।"
+      },
+      {
+       "en": "The key slides left past bigger items.",
+       "hi": "मान बड़ी चीज़ों के पार बाएँ सरकता है।"
+      },
+      {
+       "en": "The sorted part grows by one each step.",
+       "hi": "छँटा हिस्सा हर कदम एक बढ़ता है।"
+      },
+      {
+       "en": "Nearly sorted input needs very few moves.",
+       "hi": "लगभग छँटा input बहुत कम हरकतें माँगता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Each new card stops at the first card smaller than it, so a hand that is already nearly in order lets every card stop after one look. A shuffled hand makes each card travel further left.",
+      "hi": "हर नया पत्ता पहले छोटे पत्ते पर रुक जाता है, इसलिए लगभग क्रम में लगे हाथ में हर पत्ता एक नज़र पर रुक जाता है। बिखरे हाथ में हर पत्ता ज़्यादा बाएँ चलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does insertion sort keep in order as it works?",
+       "hi": "insertion सॉर्ट काम करते हुए किसे क्रम में रखता है?"
+      },
+      "options": [
+       {
+        "en": "The front part of the list",
+        "hi": "list का आगे का हिस्सा"
+       },
+       {
+        "en": "The back part of the list",
+        "hi": "list का पिछला हिस्सा"
+       },
+       {
+        "en": "Every pair",
+        "hi": "हर जोड़े को"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The sorted part grows from the front.",
+        "hi": "छँटा हिस्सा आगे से बढ़ता है।"
+       },
+       {
+        "en": "The back is still unsorted.",
+        "hi": "पिछला हिस्सा अभी बिना छँटा है।"
+       },
+       {
+        "en": "It compares only the key.",
+        "hi": "वह सिर्फ़ मान की तुलना करता है।"
+       },
+       {
+        "en": "The front is always sorted.",
+        "hi": "आगे का हिस्सा हमेशा क्रम में रहता है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When does the key stop moving left?",
+       "hi": "मान बाएँ चलना कब रोकता है?"
+      },
+      "options": [
+       {
+        "en": "It never moves",
+        "hi": "वह कभी नहीं चलता"
+       },
+       {
+        "en": "When the item on its left is smaller",
+        "hi": "जब बाईं चीज़ छोटी हो"
+       },
+       {
+        "en": "When it reaches the end",
+        "hi": "जब वह अंत तक पहुँचे"
+       },
+       {
+        "en": "After three moves",
+        "hi": "तीन हरकतों के बाद"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It moves when the left item is bigger.",
+        "hi": "जब बाईं चीज़ बड़ी हो तब वह चलता है।"
+       },
+       {
+        "en": "A smaller item means the order is right.",
+        "hi": "छोटी चीज़ का मतलब क्रम सही है।"
+       },
+       {
+        "en": "It rarely goes that far.",
+        "hi": "वह वहाँ कम ही पहुँचता है।"
+       },
+       {
+        "en": "There is no such limit.",
+        "hi": "ऐसी कोई सीमा नहीं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which input makes insertion sort slowest?",
+       "hi": "कौन सा input insertion सॉर्ट को सबसे धीमा करता है?"
+      },
+      "options": [
+       {
+        "en": "A list of two items",
+        "hi": "दो चीज़ों की list"
+       },
+       {
+        "en": "An empty list",
+        "hi": "खाली list"
+       },
+       {
+        "en": "A reversed list",
+        "hi": "उलटी list"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two items take one step.",
+        "hi": "दो चीज़ों में एक कदम लगता है।"
+       },
+       {
+        "en": "An empty list needs nothing.",
+        "hi": "खाली list में कुछ नहीं लगता।"
+       },
+       {
+        "en": "Every key travels the whole sorted part.",
+        "hi": "हर मान पूरा छँटा हिस्सा पार करता है।"
+       },
+       {
+        "en": "That is the fastest case.",
+        "hi": "वह सबसे तेज़ हालत है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Insertion sort is a good choice for a list that is already nearly in order.",
+       "hi": "लगभग क्रम में लगी list के लिए insertion सॉर्ट ठीक चुनाव है।"
+      },
+      "reason": {
+       "en": "Most keys stop after one comparison, so very few moves are made.",
+       "hi": "ज़्यादातर मान एक तुलना पर रुक जाते हैं, इसलिए बहुत कम हरकतें होती हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Insertion sort sorts a reversed list quickly.",
+       "hi": "insertion सॉर्ट उलटी list को तेज़ी से छाँटता है।"
+      },
+      "reason": {
+       "en": "Every key has to travel past the whole sorted part, which is the most work it can do.",
+       "hi": "हर मान को पूरा छँटा हिस्सा पार करना पड़ता है, जो सबसे ज़्यादा काम है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A list 5, 3, 8, 1 is sorted with insertion sort.",
+       "hi": "list 5, 3, 8, 1 को insertion सॉर्ट से छाँटा जाता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which key is taken first?",
+         "hi": "पहले कौन सी चाबी ली जाती है?"
+        },
+        "options": [
+         {
+          "en": "5",
+          "hi": "संख्या 5"
+         },
+         {
+          "en": "8",
+          "hi": "संख्या 8"
+         },
+         {
+          "en": "1",
+          "hi": "संख्या 1"
+         },
+         {
+          "en": "3",
+          "hi": "संख्या 3"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The first item starts the sorted part.",
+          "hi": "पहली चीज़ छँटा हिस्सा शुरू करती है।"
+         },
+         {
+          "en": "8 comes later.",
+          "hi": "8 बाद में आता है।"
+         },
+         {
+          "en": "1 is the last key.",
+          "hi": "1 आख़िरी चाबी है।"
+         },
+         {
+          "en": "The second item is the first key.",
+          "hi": "दूसरी चीज़ पहली चाबी है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the list after the second key, the 8?",
+         "hi": "दूसरी चाबी 8 के बाद list क्या है?"
+        },
+        "options": [
+         {
+          "en": "3, 5, 8, 1",
+          "hi": "3, 5, 8, 1"
+         },
+         {
+          "en": "3, 8, 5, 1",
+          "hi": "3, 8, 5, 1"
+         },
+         {
+          "en": "5, 3, 8, 1",
+          "hi": "5, 3, 8, 1"
+         },
+         {
+          "en": "1, 3, 5, 8",
+          "hi": "1, 3, 5, 8"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "The 8 is already bigger than both, so it stays.",
+          "hi": "8 दोनों से बड़ा है, इसलिए वहीं रहता है।"
+         },
+         {
+          "en": "Nothing swaps past the 8.",
+          "hi": "8 के पार कुछ नहीं जाता।"
+         },
+         {
+          "en": "The 3 moved before the 5.",
+          "hi": "3, 5 से पहले आ गया।"
+         },
+         {
+          "en": "The 1 has not been taken yet.",
+          "hi": "1 अभी नहीं लिया गया।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A lab records 20 readings that are almost in increasing order, with one reading out of place.",
+       "hi": "एक lab 20 readings दर्ज करता है जो लगभग बढ़ते क्रम में हैं, सिर्फ़ एक जगह से हटी हुई है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which sort finishes this list with the least work?",
+         "hi": "कौन सी छँटाई इस list को सबसे कम काम में पूरा करती है?"
+        },
+        "options": [
+         {
+          "en": "All the same",
+          "hi": "सब बराबर"
+         },
+         {
+          "en": "Insertion sort",
+          "hi": "insertion सॉर्ट"
+         },
+         {
+          "en": "Bubble sort",
+          "hi": "बबल सॉर्ट"
+         },
+         {
+          "en": "Selection sort",
+          "hi": "selection सॉर्ट"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Their work differs a lot here.",
+          "hi": "यहाँ उनका काम बहुत अलग है।"
+         },
+         {
+          "en": "Nearly in order means most keys stop at once.",
+          "hi": "लगभग क्रम में होने का मतलब ज़्यादातर मान तुरंत रुकते हैं।"
+         },
+         {
+          "en": "It keeps comparing neighbours on every pass.",
+          "hi": "वह हर पास में पड़ोसियों की तुलना करता रहता है।"
+         },
+         {
+          "en": "It scans the whole part every pass.",
+          "hi": "वह हर पास पूरा हिस्सा देखता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "How far does the out-of-place reading travel?",
+         "hi": "हटी हुई reading कितनी दूर चलती है?"
+        },
+        "options": [
+         {
+          "en": "To the very front",
+          "hi": "सबसे आगे तक"
+         },
+         {
+          "en": "Nowhere",
+          "hi": "कहीं नहीं"
+         },
+         {
+          "en": "Only as far as its place",
+          "hi": "सिर्फ़ अपनी जगह तक"
+         },
+         {
+          "en": "To the very end",
+          "hi": "आख़िर तक"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The front would mean it is the smallest.",
+          "hi": "आगे का मतलब वह सबसे छोटी हो।"
+         },
+         {
+          "en": "It moves at least one place.",
+          "hi": "वह कम से कम एक जगह चलती है।"
+         },
+         {
+          "en": "It stops where the order is right.",
+          "hi": "वह वहीं रुकती है जहाँ क्रम सही है।"
+         },
+         {
+          "en": "The end would mean it is the largest.",
+          "hi": "अंत का मतलब वह सबसे बड़ी हो।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the sorted part look like at the start?",
+       "hi": "शुरू में छँटा हिस्सा कैसा होता है?"
+      },
+      "options": [
+       {
+        "en": "The whole list",
+        "hi": "पूरी list"
+       },
+       {
+        "en": "Nothing at all",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "The last item",
+        "hi": "आख़िरी चीज़"
+       },
+       {
+        "en": "Just the first item",
+        "hi": "सिर्फ़ पहली चीज़"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The rest is unsorted.",
+        "hi": "बाकी बिना छँटा है।"
+       },
+       {
+        "en": "One item starts it.",
+        "hi": "एक चीज़ इसे शुरू करती है।"
+       },
+       {
+        "en": "The front item starts it.",
+        "hi": "आगे की चीज़ इसे शुरू करती है।"
+       },
+       {
+        "en": "One item is always in order.",
+        "hi": "एक चीज़ हमेशा क्रम में होती है।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Time complexity of algorithms",
+    "hi": "कलन-विधियों की समय जटिलता"
+   },
+   "short": {
+    "en": "How the work grows",
+    "hi": "काम कैसे बढ़ता है"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Count the comparisons a simple sort makes.",
+     "hi": "सादी छँटाई की तुलनाएँ गिनना।"
+    },
+    {
+     "en": "Read a growth rate such as quadratic.",
+     "hi": "वर्गीय वृद्धि जैसी दर पढ़ना।"
+    }
+   ],
+   "ncert": [
+    "5.5"
+   ],
+   "terms": [
+    {
+     "en": "time complexity",
+     "hi": "समय जटिलता",
+     "gloss": {
+      "en": "How the number of steps grows as the input grows.",
+      "hi": "input बढ़ने पर कदमों की गिनती कैसे बढ़ती है।"
+     }
+    },
+    {
+     "en": "big-O",
+     "hi": "बड़ा O",
+     "gloss": {
+      "en": "The short way of writing a growth rate, such as O of n squared.",
+      "hi": "वृद्धि की दर लिखने का छोटा तरीका, जैसे O of n वर्ग।"
+     }
+    },
+    {
+     "en": "quadratic",
+     "hi": "वर्गीय वृद्धि",
+     "gloss": {
+      "en": "Growing with the square of the input, so twice the items means four times the work.",
+      "hi": "input के वर्ग के साथ बढ़ना, यानी दुगुनी चीज़ें मतलब चौगुना काम।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5.4: insertion sort slides each key into place",
+      "hi": "इस चैप्टर का टॉपिक 5.4: insertion सॉर्ट हर चाबी को जगह में सरकाता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When does the key in insertion sort stop moving left?",
+       "hi": "insertion सॉर्ट में मान बाएँ चलना कब रोकता है?"
+      },
+      "options": [
+       {
+        "en": "When the item on its left is smaller",
+        "hi": "जब बाईं चीज़ छोटी हो"
+       },
+       {
+        "en": "At the end of the list",
+        "hi": "list के अंत में"
+       },
+       {
+        "en": "After three moves",
+        "hi": "तीन हरकतों के बाद"
+       },
+       {
+        "en": "It never moves",
+        "hi": "वह कभी नहीं चलता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A smaller item means the order is right.",
+        "hi": "छोटी चीज़ का मतलब क्रम सही है।"
+       },
+       {
+        "en": "It rarely goes that far.",
+        "hi": "वह वहाँ कम ही पहुँचता है।"
+       },
+       {
+        "en": "There is no such limit.",
+        "hi": "ऐसी सीमा नहीं है।"
+       },
+       {
+        "en": "It moves when the left item is bigger.",
+        "hi": "जब बाईं चीज़ बड़ी हो तब वह चलता है।"
+       }
+      ],
+      "id": "t05-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "One sort finishes a list of 100 numbers in a moment. The same sort on 1000 numbers takes a hundred times longer, not ten.",
+      "hi": "एक छँटाई 100 संख्याओं की list पल में छाँट देती है। वही छँटाई 1000 संख्याओं पर दस गुना नहीं, सौ गुना समय लेती है।"
+     },
+     "question": {
+      "en": "Why does ten times the data cost a hundred times the work?",
+      "hi": "दस गुना डेटा सौ गुना काम क्यों लेता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Count steps, not seconds",
+      "hi": "सेकंड नहीं, कदम गिनो"
+     },
+     "plain": {
+      "en": "Time complexity counts how many steps an algorithm takes as the input grows. It is written with big-O, such as O of n or O of n squared.",
+      "hi": "समय जटिलता गिनती है कि input बढ़ने पर कलन-विधि कितने कदम लेती है। इसे बड़ा O से लिखते हैं, जैसे O of n या O of n वर्ग।"
+     },
+     "body": [
+      {
+       "en": "One pass over n items takes n steps, which is written O of n and called linear.",
+       "hi": "n चीज़ों पर एक चक्कर n कदम लेता है, इसे O of n लिखते हैं और रैखिक कहते हैं।"
+      },
+      {
+       "en": "Bubble sort makes about n passes of about n comparisons, so its work grows with n squared.",
+       "hi": "बबल सॉर्ट लगभग n पास और हर पास में लगभग n तुलनाएँ करता है, इसलिए उसका काम n के वर्ग से बढ़ता है।"
+      },
+      {
+       "en": "Doubling n turns n squared into four times the work, which is why the 1000-item list was a hundred times slower.",
+       "hi": "n दुगुना करने पर n का वर्ग चार गुना काम बनता है, इसीलिए 1000 चीज़ों की list सौ गुना धीमी थी।"
+      },
+      {
+       "en": "The rate matters more than one measurement, because it says what happens when the list grows again.",
+       "hi": "एक माप से दर ज़्यादा मायने रखती है, क्योंकि वह बताती है कि list और बढ़ने पर क्या होगा।"
+      }
+     ],
+     "board": {
+      "en": "Time complexity counts steps as the input grows, and bubble sort is quadratic because it makes about n passes of n comparisons.",
+      "hi": "समय जटिलता input बढ़ने पर कदम गिनती है, और बबल सॉर्ट वर्गीय वृद्धि का है क्योंकि वह लगभग n पास में n तुलनाएँ करता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting the work of a sort",
+      "hi": "छँटाई का काम गिनना"
+     },
+     "caption": {
+      "en": "Time complexity counts steps, bubble sort is quadratic, big-O writes the growth rate, and twice the items means four times the work.",
+      "hi": "समय जटिलता कदम गिनती है, बबल सॉर्ट वर्गीय वृद्धि का है, बड़ा O वृद्धि की दर लिखता है, और दुगुनी चीज़ें चौगुना काम माँगती हैं।"
+     },
+     "alt": {
+      "en": "Four rows: counting steps, bubble sort being quadratic, big-O writing the rate, and twice the items meaning four times the work.",
+      "hi": "चार पंक्तियाँ: कदम गिनना, बबल सॉर्ट का वर्गीय होना, बड़ा O से दर लिखना, और दुगुनी चीज़ों का चौगुना काम माँगना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Counting the work of a sort",
+       "hi": "छँटाई का काम गिनना"
+      },
+      "a0": {
+       "en": "time complexity counts the steps",
+       "hi": "समय जटिलता कदम गिनती है"
+      },
+      "b0": {
+       "en": "bubble sort is quadratic",
+       "hi": "बबल सॉर्ट वर्गीय वृद्धि का है"
+      },
+      "c0": {
+       "en": "big-O writes the growth rate",
+       "hi": "बड़ा O वृद्धि की दर लिखता है"
+      },
+      "d0": {
+       "en": "twice the items, four times the work",
+       "hi": "दुगुनी चीज़ें, चौगुना काम"
+      },
+      "n": {
+       "en": "Growth matters more than one run.",
+       "hi": "एक बार के चलन से बढ़ोतरी ज़्यादा मायने रखती है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "A rate predicts the next size.",
+       "hi": "दर अगले आकार का अंदाज़ा देती है।"
+      },
+      {
+       "en": "Fewer passes beat faster hardware.",
+       "hi": "कम पास तेज़ मशीन से बेहतर हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bubble sort makes 10 comparisons on 5 items. About how many will it make on 10 items, and on 20?",
+      "hi": "बबल सॉर्ट 5 चीज़ों पर 10 तुलनाएँ करता है। 10 चीज़ों पर लगभग कितनी, और 20 पर?"
+     },
+     "steps": [
+      {
+       "en": "The comparisons grow with the square of the count, so doubling the items multiplies the work by four.",
+       "hi": "तुलनाएँ गिनती के वर्ग से बढ़ती हैं, इसलिए चीज़ें दुगुनी करने पर काम चार गुना होता है।"
+      },
+      {
+       "en": "Ten items need about 10 times 10, which is 100 comparisons.",
+       "hi": "दस चीज़ों पर लगभग 10 गुणा 10, यानी 100 तुलनाएँ लगती हैं।"
+      },
+      {
+       "en": "Twenty items need about 20 times 20, which is 400.",
+       "hi": "बीस चीज़ों पर लगभग 20 गुणा 20, यानी 400।"
+      },
+      {
+       "en": "Going from 10 to 20 items, four times the work, matches the square rule.",
+       "hi": "10 से 20 चीज़ों पर चार गुना काम वर्ग के नियम से मिलता है।"
+      }
+     ],
+     "answer": {
+      "en": "About 100 comparisons on 10 items and about 400 on 20.",
+      "hi": "10 चीज़ों पर लगभग 100 तुलनाएँ और 20 पर लगभग 400।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the list has 40 items.",
+       "hi": "अब list में 40 चीज़ें हैं।"
+      },
+      "shown": [
+       {
+        "en": "Twenty items needed about 400 comparisons.",
+        "hi": "बीस चीज़ों पर लगभग 400 तुलनाएँ लगी थीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "About how many comparisons for 40 items?",
+        "hi": "40 चीज़ों पर लगभग कितनी तुलनाएँ?"
+       },
+       "options": [
+        {
+         "en": "About 40",
+         "hi": "लगभग 40"
+        },
+        {
+         "en": "About 1600",
+         "hi": "लगभग 1600"
+        },
+        {
+         "en": "About 800",
+         "hi": "लगभग 800"
+        },
+        {
+         "en": "About 400",
+         "hi": "लगभग 400"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is one comparison per item.",
+         "hi": "वह हर चीज़ पर एक तुलना है।"
+        },
+        {
+         "en": "Doubling again multiplies by four.",
+         "hi": "फिर दुगुना करने पर चार गुना होता है।"
+        },
+        {
+         "en": "That is only double.",
+         "hi": "वह सिर्फ़ दुगुना है।"
+        },
+        {
+         "en": "That is the same as before.",
+         "hi": "वह पहले जितना ही है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch05-count",
+     "before": {
+      "en": "Predict how the comparison count changes when the list doubles.",
+      "hi": "अंदाज़ा लगाओ list दुगुनी होने पर तुलनाओं की गिनती कैसे बदलेगी।"
+     },
+     "after": {
+      "en": "The count went up about four times for twice the items, which is the quadratic growth the chapter describes.",
+      "hi": "दुगुनी चीज़ों पर गिनती लगभग चार गुना बढ़ी, यही चैप्टर की बताई वर्गीय वृद्धि है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the count as n times n before putting numbers in.",
+      "hi": "संख्याएँ डालने से पहले गिनती को n गुणा n लिखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A sort makes about n squared comparisons. What happens when n doubles?",
+       "hi": "एक छँटाई लगभग n वर्ग तुलनाएँ करती है। n दुगुना होने पर क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "The work stays the same",
+        "hi": "काम वही रहता है"
+       },
+       {
+        "en": "The work halves",
+        "hi": "काम आधा हो जाता है"
+       },
+       {
+        "en": "The work becomes four times",
+        "hi": "काम चार गुना हो जाता है"
+       },
+       {
+        "en": "The work doubles",
+        "hi": "काम दुगुना हो जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The count depends on n.",
+        "hi": "गिनती n पर निर्भर है।"
+       },
+       {
+        "en": "It never falls as n grows.",
+        "hi": "n बढ़ने पर वह घटती नहीं।"
+       },
+       {
+        "en": "Twice squared is four.",
+        "hi": "दुगुने का वर्ग चार है।"
+       },
+       {
+        "en": "Only a linear count doubles.",
+        "hi": "सिर्फ़ रैखिक गिनती दुगुनी होती है।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A faster computer removes the need to think about complexity.",
+      "hi": "तेज़ कंप्यूटर जटिलता सोचने की ज़रूरत हटा देता है।"
+     },
+     "right": {
+      "en": "A faster machine multiplies every time by a constant, but a quadratic sort still falls behind as lists grow.",
+      "hi": "तेज़ मशीन हर समय को एक ही गुणक से बाँटती है, पर list बढ़ने पर वर्गीय छँटाई फिर भी पीछे रह जाती है।"
+     },
+     "why": {
+      "en": "The growth rate decides the race at large sizes, and no constant factor can beat a worse rate forever.",
+      "hi": "बड़े आकार पर दौड़ वृद्धि की दर तय करती है, और कोई गुणक बुरी दर को हमेशा नहीं हरा सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Time complexity counts steps as the input grows.",
+       "hi": "समय जटिलता input बढ़ने पर कदम गिनती है।"
+      },
+      {
+       "en": "Big-O is the short way to write the growth rate.",
+       "hi": "बड़ा O वृद्धि की दर लिखने का छोटा तरीका है।"
+      },
+      {
+       "en": "Bubble sort is quadratic: about n passes of n comparisons.",
+       "hi": "बबल सॉर्ट वर्गीय है: लगभग n पास में n तुलनाएँ।"
+      },
+      {
+       "en": "Twice the items means about four times the work.",
+       "hi": "दुगुनी चीज़ें मतलब लगभग चौगुना काम।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Ten times the items turns ten passes of ten comparisons into a hundred passes of a hundred, and that is a hundred times the work. The square is what makes the jump look so large.",
+      "hi": "दस गुनी चीज़ें दस पास की दस तुलनाओं को सौ पास की सौ तुलनाएँ बना देती हैं, और यही सौ गुना काम है। वर्ग ही इस छलांग को इतना बड़ा दिखाता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The count grows with the square of the list, so ten times the items is a hundred times the work. That also answers the chapter question: selection sort moves items the least, and insertion sort finishes first on a nearly sorted list.",
+      "hi": "गिनती list के वर्ग से बढ़ती है, इसलिए दस गुनी चीज़ें सौ गुना काम हैं। इससे चैप्टर का सवाल भी हल होता है: selection सॉर्ट चीज़ें सबसे कम हिलाता है, और लगभग छँटी list पर insertion सॉर्ट पहले पूरा होता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does time complexity count?",
+       "hi": "समय जटिलता क्या गिनती है?"
+      },
+      "options": [
+       {
+        "en": "Seconds on one machine",
+        "hi": "एक मशीन के सेकंड"
+       },
+       {
+        "en": "Lines of code",
+        "hi": "कोड की लाइनें"
+       },
+       {
+        "en": "The memory used",
+        "hi": "लगी memory"
+       },
+       {
+        "en": "Steps as the input grows",
+        "hi": "input बढ़ने पर कदम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Seconds depend on the machine.",
+        "hi": "सेकंड मशीन पर निर्भर हैं।"
+       },
+       {
+        "en": "Code length is not the count.",
+        "hi": "कोड की लंबाई गिनती नहीं है।"
+       },
+       {
+        "en": "Memory is a different question.",
+        "hi": "memory अलग सवाल है।"
+       },
+       {
+        "en": "It counts steps, not time.",
+        "hi": "वह कदम गिनती है, समय नहीं।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which growth rate does bubble sort have?",
+       "hi": "बबल सॉर्ट की वृद्धि दर कौन सी है?"
+      },
+      "options": [
+       {
+        "en": "Quadratic",
+        "hi": "वर्गीय वृद्धि"
+       },
+       {
+        "en": "Linear",
+        "hi": "रैखिक"
+       },
+       {
+        "en": "Constant",
+        "hi": "स्थिर"
+       },
+       {
+        "en": "Halving",
+        "hi": "आधी होती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "About n passes of n comparisons.",
+        "hi": "लगभग n पास में n तुलनाएँ।"
+       },
+       {
+        "en": "Linear means one pass.",
+        "hi": "रैखिक मतलब एक चक्कर।"
+       },
+       {
+        "en": "Constant means no growth.",
+        "hi": "स्थिर मतलब कोई बढ़ोतरी नहीं।"
+       },
+       {
+        "en": "Nothing halves here.",
+        "hi": "यहाँ कुछ आधा नहीं होता।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If n doubles in a quadratic algorithm, the work becomes what?",
+       "hi": "वर्गीय कलन-विधि में n दुगुना होने पर काम क्या बनता है?"
+      },
+      "options": [
+       {
+        "en": "Eight times",
+        "hi": "आठ गुना"
+       },
+       {
+        "en": "Four times",
+        "hi": "चार गुना"
+       },
+       {
+        "en": "Twice",
+        "hi": "दुगुना"
+       },
+       {
+        "en": "The same",
+        "hi": "वही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Eight times would be cubic.",
+        "hi": "आठ गुना घन वाली होती।"
+       },
+       {
+        "en": "Twice squared is four.",
+        "hi": "दुगुने का वर्ग चार है।"
+       },
+       {
+        "en": "That is the linear case.",
+        "hi": "वह रैखिक हालत है।"
+       },
+       {
+        "en": "The count depends on n.",
+        "hi": "गिनती n पर निर्भर है।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A quadratic sort is slower than a linear one on a large list.",
+       "hi": "बड़ी list पर वर्गीय छँटाई रैखिक से धीमी है।"
+      },
+      "reason": {
+       "en": "Its step count grows with the square of the size, so it passes the linear count as the list grows.",
+       "hi": "उसके कदमों की गिनती आकार के वर्ग से बढ़ती है, इसलिए list बढ़ने पर वह रैखिक गिनती से आगे निकल जाती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Big-O measures how long a program takes in seconds.",
+       "hi": "बड़ा O मापता है कि प्रोग्राम कितने सेकंड लेता है।"
+      },
+      "reason": {
+       "en": "It counts steps against the input size and ignores the speed of the machine.",
+       "hi": "वह input के आकार के सामने कदम गिनता है और मशीन की रफ़्तार छोड़ देता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A program sorts 100 items with bubble sort in about 10000 comparisons. The list grows to 200 items.",
+       "hi": "एक प्रोग्राम 100 चीज़ों को बबल सॉर्ट से लगभग 10000 तुलनाओं में छाँटता है। list 200 चीज़ों की हो जाती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "About how many comparisons now?",
+         "hi": "अब लगभग कितनी तुलनाएँ?"
+        },
+        "options": [
+         {
+          "en": "About 10000",
+          "hi": "लगभग 10000"
+         },
+         {
+          "en": "About 1000",
+          "hi": "लगभग 1000"
+         },
+         {
+          "en": "About 40000",
+          "hi": "लगभग 40000"
+         },
+         {
+          "en": "About 20000",
+          "hi": "लगभग 20000"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The work must grow.",
+          "hi": "काम बढ़ना चाहिए।"
+         },
+         {
+          "en": "That is ten times less.",
+          "hi": "वह दस गुना कम है।"
+         },
+         {
+          "en": "Twice the items is four times the work.",
+          "hi": "दुगुनी चीज़ें चौगुना काम हैं।"
+         },
+         {
+          "en": "That is only double.",
+          "hi": "वह सिर्फ़ दुगुना है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What does this show about the growth rate?",
+         "hi": "इससे वृद्धि की दर के बारे में क्या पता चलता है?"
+        },
+        "options": [
+         {
+          "en": "The work grows in a straight line",
+          "hi": "काम सीधी रेखा में बढ़ता है"
+         },
+         {
+          "en": "The work stays fixed",
+          "hi": "काम तय रहता है"
+         },
+         {
+          "en": "The work falls",
+          "hi": "काम घटता है"
+         },
+         {
+          "en": "The work grows with the square",
+          "hi": "काम वर्ग से बढ़ता है"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "A straight line would double.",
+          "hi": "सीधी रेखा दुगुना करती।"
+         },
+         {
+          "en": "The count changed.",
+          "hi": "गिनती बदली है।"
+         },
+         {
+          "en": "It never falls with size.",
+          "hi": "आकार के साथ वह घटती नहीं।"
+         },
+         {
+          "en": "Doubling gave four times.",
+          "hi": "दुगुना करने पर चार गुना मिला।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "Two programs sort the same 1000 items. One is linear and one is quadratic, and both run on the same machine.",
+       "hi": "दो प्रोग्राम वही 1000 चीज़ें छाँटते हैं। एक रैखिक है और एक वर्गीय, और दोनों एक ही मशीन पर चलते हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which one finishes first?",
+         "hi": "कौन सा पहले पूरा होता है?"
+        },
+        "options": [
+         {
+          "en": "The linear one",
+          "hi": "रैखिक वाला"
+         },
+         {
+          "en": "The quadratic one",
+          "hi": "वर्गीय वाला"
+         },
+         {
+          "en": "Both together",
+          "hi": "दोनों साथ"
+         },
+         {
+          "en": "Neither finishes",
+          "hi": "कोई पूरा नहीं होता"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "It takes fewer steps at this size.",
+          "hi": "इस आकार पर वह कम कदम लेता है।"
+         },
+         {
+          "en": "Its step count is the larger one.",
+          "hi": "उसके कदम ज़्यादा हैं।"
+         },
+         {
+          "en": "Their step counts differ.",
+          "hi": "उनके कदम अलग हैं।"
+         },
+         {
+          "en": "Both finish, at different times.",
+          "hi": "दोनों पूरे होते हैं, अलग समय में।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What happens to the gap when the list doubles?",
+         "hi": "list दुगुनी होने पर फ़र्क़ का क्या होता है?"
+        },
+        "options": [
+         {
+          "en": "It reverses",
+          "hi": "वह उलट जाता है"
+         },
+         {
+          "en": "It widens",
+          "hi": "वह बढ़ता है"
+         },
+         {
+          "en": "It stays the same",
+          "hi": "वह वैसा रहता है"
+         },
+         {
+          "en": "It closes",
+          "hi": "वह मिट जाता है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Order does not reverse.",
+          "hi": "क्रम उलटता नहीं।"
+         },
+         {
+          "en": "The quadratic count grows four times as fast.",
+          "hi": "वर्गीय गिनती चार गुना तेज़ बढ़ती है।"
+         },
+         {
+          "en": "The rates are different.",
+          "hi": "दरें अलग हैं।"
+         },
+         {
+          "en": "A worse rate never catches up.",
+          "hi": "बुरी दर कभी बराबरी नहीं करती।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is written as big-O of n?",
+       "hi": "किसे बड़ा O of n लिखा जाता है?"
+      },
+      "options": [
+       {
+        "en": "A list with no items",
+        "hi": "बिना चीज़ों की list"
+       },
+       {
+        "en": "Two nested passes",
+        "hi": "दो अंदर-बाहर चक्कर"
+       },
+       {
+        "en": "One pass over n items",
+        "hi": "n चीज़ों पर एक चक्कर"
+       },
+       {
+        "en": "n passes of n comparisons",
+        "hi": "n पास में n तुलनाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "An empty list has no count.",
+        "hi": "खाली list की कोई गिनती नहीं।"
+       },
+       {
+        "en": "Nested passes multiply.",
+        "hi": "अंदर-बाहर चक्कर गुणा करते हैं।"
+       },
+       {
+        "en": "One pass is linear.",
+        "hi": "एक चक्कर रैखिक है।"
+       },
+       {
+        "en": "That is quadratic.",
+        "hi": "वह वर्गीय है।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What does one bubble sort pass guarantee?",
+     "hi": "बबल सॉर्ट का एक पास क्या पक्का करता है?"
+    },
+    "options": [
+     {
+      "en": "The list is fully sorted",
+      "hi": "list पूरी क्रम में है"
+     },
+     {
+      "en": "The smallest item goes last",
+      "hi": "सबसे छोटी चीज़ अंत में जाती है"
+     },
+     {
+      "en": "Nothing moves",
+      "hi": "कुछ नहीं हिलता"
+     },
+     {
+      "en": "The biggest item reaches its final place",
+      "hi": "सबसे बड़ी चीज़ अपनी अंतिम जगह पहुँचती है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "One place is fixed per pass.",
+      "hi": "हर पास एक जगह पक्की करता है।"
+     },
+     {
+      "en": "The smallest is not pushed right.",
+      "hi": "सबसे छोटी दाएँ नहीं जाती।"
+     },
+     {
+      "en": "Items do move.",
+      "hi": "चीज़ें हिलती हैं।"
+     },
+     {
+      "en": "The biggest wins every comparison.",
+      "hi": "सबसे बड़ी हर तुलना जीतती है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "How many swaps does one selection sort pass make?",
+     "hi": "selection सॉर्ट का एक पास कितनी अदला-बदलियाँ करता है?"
+    },
+    "options": [
+     {
+      "en": "One",
+      "hi": "एक"
+     },
+     {
+      "en": "As many as comparisons",
+      "hi": "तुलनाओं जितनी"
+     },
+     {
+      "en": "Two",
+      "hi": "दो"
+     },
+     {
+      "en": "None at all",
+      "hi": "बिल्कुल नहीं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The minimum is placed once.",
+      "hi": "सबसे छोटा मान एक बार जगह पाता है।"
+     },
+     {
+      "en": "Comparisons are many more.",
+      "hi": "तुलनाएँ कहीं ज़्यादा हैं।"
+     },
+     {
+      "en": "One placement per pass.",
+      "hi": "हर पास एक जगह।"
+     },
+     {
+      "en": "A swap happens when the minimum is elsewhere.",
+      "hi": "जब सबसे छोटा कहीं और हो तब अदला-बदली होती है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which sort takes one key and slides it left?",
+     "hi": "कौन सी छँटाई एक चाबी लेकर उसे बाएँ सरकाती है?"
+    },
+    "options": [
+     {
+      "en": "None of them",
+      "hi": "इनमें से कोई नहीं"
+     },
+     {
+      "en": "Insertion sort",
+      "hi": "insertion सॉर्ट"
+     },
+     {
+      "en": "Selection sort",
+      "hi": "selection सॉर्ट"
+     },
+     {
+      "en": "Bubble sort",
+      "hi": "बबल सॉर्ट"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "One of them does.",
+      "hi": "इनमें से एक करती है।"
+     },
+     {
+      "en": "The key slides into the sorted part.",
+      "hi": "चाबी छँटे हिस्से में सरकती है।"
+     },
+     {
+      "en": "Selection sort swaps the minimum into place.",
+      "hi": "selection सॉर्ट सबसे छोटे को जगह पर बदलता है।"
+     },
+     {
+      "en": "Bubble sort swaps neighbours.",
+      "hi": "बबल सॉर्ट पड़ोसी बदलता है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A sort makes about n squared comparisons. What does that mean?",
+     "hi": "एक छँटाई लगभग n वर्ग तुलनाएँ करती है। इसका क्या मतलब है?"
+    },
+    "options": [
+     {
+      "en": "The work never changes",
+      "hi": "काम कभी नहीं बदलता"
+     },
+     {
+      "en": "The work falls as the list grows",
+      "hi": "list बढ़ने पर काम घटता है"
+     },
+     {
+      "en": "Twice the items means four times the work",
+      "hi": "दुगुनी चीज़ें मतलब चौगुना काम"
+     },
+     {
+      "en": "Twice the items means twice the work",
+      "hi": "दुगुनी चीज़ें मतलब दुगुना काम"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The count depends on n.",
+      "hi": "गिनती n पर निर्भर है।"
+     },
+     {
+      "en": "It never falls with size.",
+      "hi": "आकार के साथ वह घटती नहीं।"
+     },
+     {
+      "en": "Twice squared is four.",
+      "hi": "दुगुने का वर्ग चार है।"
+     },
+     {
+      "en": "That is linear growth.",
+      "hi": "वह रैखिक बढ़ोतरी है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which input makes insertion sort slowest?",
+     "hi": "कौन सा input insertion सॉर्ट को सबसे धीमा करता है?"
+    },
+    "options": [
+     {
+      "en": "A sorted list",
+      "hi": "क्रम में लगी list"
+     },
+     {
+      "en": "A list of two items",
+      "hi": "दो चीज़ों की list"
+     },
+     {
+      "en": "An empty list",
+      "hi": "खाली list"
+     },
+     {
+      "en": "A reversed list",
+      "hi": "उलटी list"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the fastest case.",
+      "hi": "वह सबसे तेज़ हालत है।"
+     },
+     {
+      "en": "Two items take one step.",
+      "hi": "दो चीज़ों में एक कदम लगता है।"
+     },
+     {
+      "en": "An empty list needs nothing.",
+      "hi": "खाली list में कुछ नहीं लगता।"
+     },
+     {
+      "en": "Every key crosses the whole sorted part.",
+      "hi": "हर मान पूरा छँटा हिस्सा पार करता है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does a sorted list make searching cheaper?",
+     "hi": "क्रम में लगी list खोज सस्ती क्यों करती है?"
+    },
+    "options": [
+     {
+      "en": "The order shows where the item should be",
+      "hi": "क्रम बताता है चीज़ कहाँ होनी चाहिए"
+     },
+     {
+      "en": "The list becomes shorter",
+      "hi": "list छोटी हो जाती है"
+     },
+     {
+      "en": "Items are deleted",
+      "hi": "चीज़ें हट जाती हैं"
+     },
+     {
+      "en": "The search skips nothing",
+      "hi": "खोज कुछ नहीं छोड़ती"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The order marks the place to stop.",
+      "hi": "क्रम रुकने की जगह बता देता है।"
+     },
+     {
+      "en": "The same items stay.",
+      "hi": "वही चीज़ें रहती हैं।"
+     },
+     {
+      "en": "Nothing is deleted.",
+      "hi": "कुछ नहीं हटता।"
+     },
+     {
+      "en": "It skips most of the list.",
+      "hi": "वह list का बड़ा हिस्सा छोड़ती है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A list of 4 items is sorted with bubble sort. A program counts the comparisons and finds the biggest item in its place after the first pass, then the second biggest after the second. What does the count of passes show?",
+     "hi": "4 चीज़ों की list बबल सॉर्ट से छँटती है। प्रोग्राम तुलनाएँ गिनता है और देखता है कि पहले पास के बाद सबसे बड़ी चीज़ अपनी जगह पर है, दूसरे के बाद दूसरी सबसे बड़ी। पासों की गिनती क्या दिखाती है?"
+    },
+    "options": [
+     {
+      "en": "The smallest item is settled first",
+      "hi": "सबसे छोटी चीज़ पहले तय होती है"
+     },
+     {
+      "en": "Each pass settles one more place at the end",
+      "hi": "हर पास अंत में एक और जगह तय करता है"
+     },
+     {
+      "en": "Each pass sorts the whole list",
+      "hi": "हर पास पूरी list छाँटता है"
+     },
+     {
+      "en": "The passes change nothing",
+      "hi": "पास कुछ नहीं बदलते"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The biggest is settled first.",
+      "hi": "सबसे बड़ी पहले तय होती है।"
+     },
+     {
+      "en": "The places fill from the right.",
+      "hi": "जगहें दाएँ से भरती हैं।"
+     },
+     {
+      "en": "One place per pass.",
+      "hi": "हर पास एक जगह।"
+     },
+     {
+      "en": "Each pass changes the list.",
+      "hi": "हर पास list बदलता है।"
+     }
+    ],
+    "id": "test-q7",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Selection sort makes fewer moves than bubble sort.",
+     "hi": "selection सॉर्ट बबल सॉर्ट से कम हरकतें करता है।"
+    },
+    "reason": {
+     "en": "It swaps once per pass, while bubble sort swaps whenever a neighbour pair is wrong.",
+     "hi": "वह हर पास एक अदला-बदली करता है, जबकि बबल सॉर्ट हर गलत पड़ोसी जोड़े पर बदलता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Insertion sort is always slower than selection sort.",
+     "hi": "insertion सॉर्ट हमेशा selection सॉर्ट से धीमा है।"
+    },
+    "reason": {
+     "en": "On a nearly sorted list most keys stop after one comparison, so insertion sort does very little work.",
+     "hi": "लगभग छँटी list में ज़्यादातर मान एक तुलना पर रुकते हैं, इसलिए insertion सॉर्ट बहुत कम काम करता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A quadratic sort keeps up with a linear one as the list grows.",
+     "hi": "list बढ़ने पर वर्गीय छँटाई रैखिक के साथ बनी रहती है।"
+    },
+    "reason": {
+     "en": "Its step count grows with the square, so the gap widens at every larger size.",
+     "hi": "उसके कदम वर्ग से बढ़ते हैं, इसलिए हर बड़े आकार पर फ़र्क़ बढ़ता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Sorting a list once can save work many times later.",
+     "hi": "list को एक बार छाँटना आगे कई बार काम बचा सकता है।"
+    },
+    "reason": {
+     "en": "Each later search, count or comparison uses the stored order instead of walking the whole list.",
+     "hi": "आगे की हर खोज, गिनती या तुलना पूरी list पर चलने के बजाय संजोए क्रम का इस्तेमाल करती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A list 8, 3, 5 is sorted with bubble sort.",
+     "hi": "list 8, 3, 5 को बबल सॉर्ट से छाँटा जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the list after the first comparison?",
+       "hi": "पहली तुलना के बाद list क्या है?"
+      },
+      "options": [
+       {
+        "en": "3, 5, 8",
+        "hi": "3, 5, 8"
+       },
+       {
+        "en": "5, 3, 8",
+        "hi": "5, 3, 8"
+       },
+       {
+        "en": "3, 8, 5",
+        "hi": "3, 8, 5"
+       },
+       {
+        "en": "8, 3, 5",
+        "hi": "8, 3, 5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 5 has not been compared.",
+        "hi": "5 की तुलना नहीं हुई।"
+       },
+       {
+        "en": "The 5 is not in this pair.",
+        "hi": "5 इस जोड़े में नहीं है।"
+       },
+       {
+        "en": "8 and 3 swap.",
+        "hi": "8 और 3 बदलते हैं।"
+       },
+       {
+        "en": "A swap did happen.",
+        "hi": "अदला-बदली हुई है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the list after the first pass?",
+       "hi": "पहले पास के बाद list क्या है?"
+      },
+      "options": [
+       {
+        "en": "3, 8, 5",
+        "hi": "3, 8, 5"
+       },
+       {
+        "en": "5, 3, 8",
+        "hi": "5, 3, 8"
+       },
+       {
+        "en": "8, 5, 3",
+        "hi": "8, 5, 3"
+       },
+       {
+        "en": "3, 5, 8",
+        "hi": "3, 5, 8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 8 is still before the 5.",
+        "hi": "8 अभी 5 से पहले है।"
+       },
+       {
+        "en": "The smallest moves left, not right.",
+        "hi": "सबसे छोटी बाएँ जाती है, दाएँ नहीं।"
+       },
+       {
+        "en": "That is the reverse of the input.",
+        "hi": "वह input का उलटा है।"
+       },
+       {
+        "en": "8 passes the 5 as well.",
+        "hi": "8, 5 को भी पार करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many swaps does the first pass make?",
+       "hi": "पहला पास कितनी अदला-बदलियाँ करता है?"
+      },
+      "options": [
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "8 swaps with 3 and later with 5.",
+        "hi": "8, 3 से और बाद में 5 से बदलता है।"
+       },
+       {
+        "en": "A second swap follows.",
+        "hi": "दूसरी अदला-बदली भी होती है।"
+       },
+       {
+        "en": "Three items give two pairs.",
+        "hi": "तीन चीज़ों के दो जोड़े बनते हैं।"
+       },
+       {
+        "en": "The order was wrong twice.",
+        "hi": "क्रम दो बार गलत था।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which item is placed by the first pass?",
+       "hi": "पहला पास किस चीज़ को जगह देता है?"
+      },
+      "options": [
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "8",
+        "hi": "संख्या 8"
+       },
+       {
+        "en": "3",
+        "hi": "संख्या 3"
+       },
+       {
+        "en": "5",
+        "hi": "संख्या 5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One place is fixed.",
+        "hi": "एक जगह तय होती है।"
+       },
+       {
+        "en": "The biggest reaches the end.",
+        "hi": "सबसे बड़ी अंत तक पहुँचती है।"
+       },
+       {
+        "en": "The 3 moves left, not to a fixed place.",
+        "hi": "3 बाएँ जाता है, तय जगह नहीं।"
+       },
+       {
+        "en": "The 5 stays in the middle.",
+        "hi": "5 बीच में रहता है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A list 7, 2, 6, 4 is sorted with selection sort.",
+     "hi": "list 7, 2, 6, 4 को selection सॉर्ट से छाँटा जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which item is chosen first?",
+       "hi": "पहले कौन सी चीज़ चुनी जाती है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "संख्या 6"
+       },
+       {
+        "en": "4",
+        "hi": "संख्या 4"
+       },
+       {
+        "en": "2",
+        "hi": "संख्या 2"
+       },
+       {
+        "en": "7",
+        "hi": "संख्या 7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is bigger.",
+        "hi": "6 बड़ा है।"
+       },
+       {
+        "en": "4 is bigger than 2.",
+        "hi": "4, 2 से बड़ा है।"
+       },
+       {
+        "en": "2 is the smallest.",
+        "hi": "2 सबसे छोटा है।"
+       },
+       {
+        "en": "7 is bigger.",
+        "hi": "7 बड़ा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many swaps does the first pass make?",
+       "hi": "पहला पास कितनी अदला-बदलियाँ करता है?"
+      },
+      "options": [
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only one placement.",
+        "hi": "सिर्फ़ एक जगह।"
+       },
+       {
+        "en": "Each pass places one item.",
+        "hi": "हर पास एक चीज़ जगह देता है।"
+       },
+       {
+        "en": "The 2 is not at the front.",
+        "hi": "2 आगे नहीं है।"
+       },
+       {
+        "en": "The minimum is placed once.",
+        "hi": "सबसे छोटा एक बार जगह पाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the list after the first pass?",
+       "hi": "पहले पास के बाद list क्या है?"
+      },
+      "options": [
+       {
+        "en": "2, 7, 6, 4",
+        "hi": "2, 7, 6, 4"
+       },
+       {
+        "en": "2, 6, 4, 7",
+        "hi": "2, 6, 4, 7"
+       },
+       {
+        "en": "2, 4, 6, 7",
+        "hi": "2, 4, 6, 7"
+       },
+       {
+        "en": "7, 2, 6, 4",
+        "hi": "7, 2, 6, 4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only the minimum changes place.",
+        "hi": "सिर्फ़ सबसे छोटा जगह बदलता है।"
+       },
+       {
+        "en": "The 7 and 6 keep their places.",
+        "hi": "7 और 6 अपनी जगह रहते हैं।"
+       },
+       {
+        "en": "That would be a full sort.",
+        "hi": "वह पूरी छँटाई होती।"
+       },
+       {
+        "en": "The 7 moved to the second place.",
+        "hi": "7 दूसरी जगह चला गया।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which item is placed by the second pass?",
+       "hi": "दूसरा पास किस चीज़ को जगह देता है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "संख्या 2"
+       },
+       {
+        "en": "4",
+        "hi": "संख्या 4"
+       },
+       {
+        "en": "6",
+        "hi": "संख्या 6"
+       },
+       {
+        "en": "7",
+        "hi": "संख्या 7"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 2 is already placed.",
+        "hi": "2 पहले से जगह पर है।"
+       },
+       {
+        "en": "4 is the smallest of 7, 6, 4.",
+        "hi": "4, यानी 7, 6, 4 में सबसे छोटा।"
+       },
+       {
+        "en": "6 is bigger than 4.",
+        "hi": "6, 4 से बड़ा है।"
+       },
+       {
+        "en": "7 is the biggest.",
+        "hi": "7 सबसे बड़ा है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A list 1, 4, 3, 2 is sorted with insertion sort.",
+     "hi": "list 1, 4, 3, 2 को insertion सॉर्ट से छाँटा जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which key needs no move at all?",
+       "hi": "किस चाबी को कोई हरकत नहीं चाहिए?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "संख्या 2"
+       },
+       {
+        "en": "1",
+        "hi": "संख्या 1"
+       },
+       {
+        "en": "4",
+        "hi": "संख्या 4"
+       },
+       {
+        "en": "3",
+        "hi": "संख्या 3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 passes the 3 and the 4.",
+        "hi": "2, 3 और 4 को पार करता है।"
+       },
+       {
+        "en": "The 1 starts the sorted part.",
+        "hi": "1 छँटा हिस्सा शुरू करता है।"
+       },
+       {
+        "en": "4 is bigger than the 1, so it stays.",
+        "hi": "4, 1 से बड़ा है, इसलिए वहीं रहता है।"
+       },
+       {
+        "en": "3 passes the 4.",
+        "hi": "3, 4 को पार करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the list after the key 2 is placed?",
+       "hi": "चाबी 2 रखने के बाद list क्या है?"
+      },
+      "options": [
+       {
+        "en": "1, 3, 4, 2",
+        "hi": "1, 3, 4, 2"
+       },
+       {
+        "en": "1, 4, 2, 3",
+        "hi": "1, 4, 2, 3"
+       },
+       {
+        "en": "2, 1, 3, 4",
+        "hi": "2, 1, 3, 4"
+       },
+       {
+        "en": "1, 2, 3, 4",
+        "hi": "1, 2, 3, 4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 2 is still last.",
+        "hi": "2 अभी अंत में है।"
+       },
+       {
+        "en": "The 3 stays before the 4.",
+        "hi": "3, 4 से पहले रहता है।"
+       },
+       {
+        "en": "The 1 stays first.",
+        "hi": "1 पहले रहता है।"
+       },
+       {
+        "en": "The 2 passes the 4 and the 3.",
+        "hi": "2, 4 और 3 को पार करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the list after the key 3 is placed?",
+       "hi": "चाबी 3 रखने के बाद list क्या है?"
+      },
+      "options": [
+       {
+        "en": "1, 3, 4, 2",
+        "hi": "1, 3, 4, 2"
+       },
+       {
+        "en": "1, 4, 3, 2",
+        "hi": "1, 4, 3, 2"
+       },
+       {
+        "en": "3, 1, 4, 2",
+        "hi": "3, 1, 4, 2"
+       },
+       {
+        "en": "1, 3, 2, 4",
+        "hi": "1, 3, 2, 4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The 3 passes the 4 and stops at the 1.",
+        "hi": "3, 4 को पार करके 1 पर रुकता है।"
+       },
+       {
+        "en": "The 3 is still after the 4.",
+        "hi": "3 अभी 4 के बाद है।"
+       },
+       {
+        "en": "The 1 stays first.",
+        "hi": "1 पहले रहता है।"
+       },
+       {
+        "en": "The 2 has not moved yet.",
+        "hi": "2 अभी नहीं हिला।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many keys move at all in this list?",
+       "hi": "इस list में कितनी चाबियाँ हिलती हैं?"
+      },
+      "options": [
+       {
+        "en": "Four",
+        "hi": "चार"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 1 starts the sorted part.",
+        "hi": "1 छँटा हिस्सा शुरू करता है।"
+       },
+       {
+        "en": "The 3 and the 2 move; the 4 and the 1 stay.",
+        "hi": "3 और 2 हिलते हैं; 4 और 1 रहते हैं।"
+       },
+       {
+        "en": "Two keys travel.",
+        "hi": "दो चाबियाँ चलती हैं।"
+       },
+       {
+        "en": "The 4 does not move.",
+        "hi": "4 नहीं हिलता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop prints 50 bills a day and sorts them at night, then searches the sorted pile all next day for returns.",
+     "hi": "एक दुकान रोज़ 50 बिल छापती है और रात में उन्हें छाँटती है, फिर अगले दिन वापसी के लिए क्रम में लगे ढेर में ढूँढ़ती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Why sort the bills at all?",
+       "hi": "बिल छाँटने की ज़रूरत ही क्यों?"
+      },
+      "options": [
+       {
+        "en": "So the prices change",
+        "hi": "ताकि कीमतें बदलें"
+       },
+       {
+        "en": "So the printer works faster",
+        "hi": "ताकि प्रिंटर तेज़ चले"
+       },
+       {
+        "en": "So each next-day search is short",
+        "hi": "ताकि अगले दिन हर खोज छोटी हो"
+       },
+       {
+        "en": "So the bills become fewer",
+        "hi": "ताकि बिल कम हो जाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Sorting does not change prices.",
+        "hi": "छँटाई कीमतें नहीं बदलती।"
+       },
+       {
+        "en": "The printer is separate.",
+        "hi": "प्रिंटर अलग है।"
+       },
+       {
+        "en": "The order shortens every search.",
+        "hi": "क्रम हर खोज छोटी करता है।"
+       },
+       {
+        "en": "The count stays 50.",
+        "hi": "गिनती 50 ही रहती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which sort suits a pile that is nearly in order from the day before?",
+       "hi": "पिछले दिन से लगभग क्रम में पड़े ढेर के लिए कौन सी छँटाई ठीक है?"
+      },
+      "options": [
+       {
+        "en": "Bubble sort",
+        "hi": "बबल सॉर्ट"
+       },
+       {
+        "en": "Selection sort",
+        "hi": "selection सॉर्ट"
+       },
+       {
+        "en": "Any, all cost the same",
+        "hi": "कोई भी, सबका खर्च बराबर"
+       },
+       {
+        "en": "Insertion sort",
+        "hi": "insertion सॉर्ट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It keeps comparing neighbours.",
+        "hi": "वह पड़ोसियों की तुलना करता रहता है।"
+       },
+       {
+        "en": "It scans the whole part each pass.",
+        "hi": "वह हर पास पूरा हिस्सा देखता है।"
+       },
+       {
+        "en": "Their costs differ here.",
+        "hi": "यहाँ उनका खर्च अलग है।"
+       },
+       {
+        "en": "Most keys stop after one comparison.",
+        "hi": "ज़्यादातर मान एक तुलना पर रुकते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the night sort cost the shop?",
+       "hi": "रात की छँटाई दुकान को क्या लेती है?"
+      },
+      "options": [
+       {
+        "en": "Comparisons and moves, once",
+        "hi": "एक बार तुलनाएँ और हरकतें"
+       },
+       {
+        "en": "Nothing at all",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "The bills themselves",
+        "hi": "बिल ख़ुद"
+       },
+       {
+        "en": "A new printer",
+        "hi": "नया प्रिंटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Every sort compares and moves.",
+        "hi": "हर छँटाई तुलना और हरकत करती है।"
+       },
+       {
+        "en": "No sort is free.",
+        "hi": "कोई छँटाई मुफ़्त नहीं।"
+       },
+       {
+        "en": "The bills stay.",
+        "hi": "बिल रहते हैं।"
+       },
+       {
+        "en": "No printer is involved.",
+        "hi": "कोई प्रिंटर शामिल नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the bills came in random order, which sort would move them the fewest times?",
+       "hi": "अगर बिल बेतरतीब क्रम में आते, तो कौन सी छँटाई उन्हें सबसे कम बार हिलाती?"
+      },
+      "options": [
+       {
+        "en": "All the same",
+        "hi": "सब बराबर"
+       },
+       {
+        "en": "Selection sort",
+        "hi": "selection सॉर्ट"
+       },
+       {
+        "en": "Bubble sort",
+        "hi": "बबल सॉर्ट"
+       },
+       {
+        "en": "Insertion sort",
+        "hi": "insertion सॉर्ट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Their move counts differ.",
+        "hi": "उनकी हरकतें अलग हैं।"
+       },
+       {
+        "en": "One swap per pass is the fewest.",
+        "hi": "हर पास एक अदला-बदली सबसे कम है।"
+       },
+       {
+        "en": "Bubble sort swaps many times.",
+        "hi": "बबल सॉर्ट कई बार बदलता है।"
+       },
+       {
+        "en": "Insertion sort slides many times.",
+        "hi": "insertion सॉर्ट कई बार सरकाता है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two sentences why a bubble sort pass puts the biggest item last.",
+     "hi": "दो वाक्यों में बताओ कि बबल सॉर्ट का एक पास सबसे बड़ी चीज़ को अंत में क्यों रखता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The biggest item is larger than every neighbour it meets, so each comparison swaps it one place right. It therefore reaches the end of the pass.",
+     "hi": "सबसे बड़ी चीज़ हर उस पड़ोसी से बड़ी है जिससे वह मिलती है, इसलिए हर तुलना उसे एक जगह दाएँ बदल देती है। इसलिए वह पास के अंत तक पहुँच जाती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the biggest wins every comparison.",
+      "hi": "कहता है सबसे बड़ी हर तुलना जीतती है।"
+     },
+     {
+      "en": "Says it moves one place right each time.",
+      "hi": "कहता है वह हर बार एक जगह दाएँ जाती है।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give one difference between selection sort and insertion sort.",
+     "hi": "selection सॉर्ट और insertion सॉर्ट में एक फ़र्क़ बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Selection sort scans the whole unsorted part for the minimum before it moves anything, while insertion sort takes the next key and slides it into the sorted part straight away.",
+     "hi": "selection सॉर्ट कुछ हिलाने से पहले पूरा बिना छँटा हिस्सा देखकर सबसे छोटा मान ढूँढ़ता है, जबकि insertion सॉर्ट अगली चाबी लेकर उसे तुरंत छँटे हिस्से में सरका देता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says selection sort scans first.",
+      "hi": "कहता है selection सॉर्ट पहले देखता है।"
+     },
+     {
+      "en": "Says insertion sort takes one key at a time.",
+      "hi": "कहता है insertion सॉर्ट एक-एक चाबी लेता है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does a nearly sorted list suit insertion sort? Answer in two sentences.",
+     "hi": "लगभग छँटी list insertion सॉर्ट के लिए ठीक क्यों है? दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A key stops at the first item smaller than itself, so in a nearly sorted list most keys stop after one comparison. Very few items therefore need to move.",
+     "hi": "चाबी वाला मान पहली छोटी चीज़ पर रुक जाता है, इसलिए लगभग छँटी list में ज़्यादातर मान एक तुलना पर रुकते हैं। इसलिए बहुत कम चीज़ें हिलानी पड़ती हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Says a key stops at the first smaller item.",
+      "hi": "कहता है मान पहली छोटी चीज़ पर रुकता है।"
+     },
+     {
+      "en": "Says few items need to move.",
+      "hi": "कहता है कम चीज़ें हिलानी पड़ती हैं।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "What does it mean to say a sort is quadratic? Answer in one or two sentences.",
+     "hi": "किसी छँटाई को वर्गीय कहने का क्या मतलब है? एक-दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "It means the number of steps grows with the square of the number of items, so twice the items need about four times the work.",
+     "hi": "इसका मतलब है कि कदमों की गिनती चीज़ों की गिनती के वर्ग से बढ़ती है, इसलिए दुगुनी चीज़ों पर लगभग चौगुना काम लगता है।"
+    },
+    "rubric": [
+     {
+      "en": "Mentions the square of the item count.",
+      "hi": "चीज़ों की गिनती के वर्ग का ज़िक्र करता है।"
+     },
+     {
+      "en": "Gives the four times effect of doubling.",
+      "hi": "दुगुना करने पर चार गुना असर बताता है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Take the list 6, 2, 9, 1. Sort it with bubble sort and then with insertion sort, writing the list after every change in each sort, and say which one moved items fewer times on this list.",
+     "hi": "list 6, 2, 9, 1 लो। उसे पहले बबल सॉर्ट से और फिर insertion सॉर्ट से छाँटो, हर बदलाव के बाद list लिखो, और बताओ कि इस list पर किसने चीज़ें कम बार हिलाईं।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Bubble sort: compare 6 and 2, swap to 2, 6, 9, 1; compare 6 and 9, no swap; compare 9 and 1, swap to 2, 6, 1, 9, so pass one ends with the 9 placed. Pass two compares 2 and 6, no swap; 6 and 1 swap to 2, 1, 6, 9. Pass three compares 2 and 1, swap to 1, 2, 6, 9 and the list is sorted: four swaps. Insertion sort: key 2 slides past the 6 to give 2, 6, 9, 1; key 9 stops at once; key 1 slides past 9, 6 and 2 to give 1, 2, 6, 9: four moves. Both moved items four times here, so the count alone does not settle which sort to use; the shape of the input does.",
+     "hi": "बबल सॉर्ट: 6 और 2 की तुलना, अदला-बदली से 2, 6, 9, 1; 6 और 9 की तुलना, अदला-बदली नहीं; 9 और 1 की तुलना, अदला-बदली से 2, 6, 1, 9, यानी पहला पास 9 को जगह देकर ख़त्म। दूसरा पास 2 और 6 देखता है, अदला-बदली नहीं; 6 और 1 बदलकर 2, 1, 6, 9। तीसरा पास 2 और 1 बदलकर 1, 2, 6, 9 और list क्रम में आ जाती है: चार अदला-बदलियाँ। insertion सॉर्ट: चाबी 2, 6 के पार जाकर 2, 6, 9, 1 बनाता है; चाबी 9 तुरंत रुकता है; चाबी 1, 9, 6 और 2 के पार जाकर 1, 2, 6, 9 बनाता है: चार हरकतें। यहाँ दोनों ने चीज़ें चार बार हिलाईं, इसलिए सिर्फ़ गिनती से तय नहीं होता कि कौन सी छँटाई चुनें; input का आकार तय करता है।"
+    },
+    "rubric": [
+     {
+      "en": "Traces bubble sort with each swap written out.",
+      "hi": "बबल सॉर्ट को हर अदला-बदली के साथ चलाता है।"
+     },
+     {
+      "en": "Traces insertion sort with each key's travel written out.",
+      "hi": "insertion सॉर्ट को हर चाबी की चाल के साथ चलाता है।"
+     },
+     {
+      "en": "Reaches the sorted list 1, 2, 6, 9 in both sorts.",
+      "hi": "दोनों छँटाइयों में 1, 2, 6, 9 तक पहुँचता है।"
+     },
+     {
+      "en": "Counts the moves in each sort and compares them.",
+      "hi": "हर छँटाई में हरकतें गिनकर तुलना करता है।"
+     },
+     {
+      "en": "Says the choice depends on the input, not the count alone.",
+      "hi": "कहता है चुनाव input पर है, सिर्फ़ गिनती पर नहीं।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lecs105"
+ }
+}

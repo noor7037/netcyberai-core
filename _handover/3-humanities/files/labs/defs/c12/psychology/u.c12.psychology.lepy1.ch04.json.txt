@@ -1,0 +1,445 @@
+{
+ "chapter_key": "u.c12.psychology.lepy1.ch04",
+ "class": 12,
+ "subject_id": "psychology",
+ "title": "Psychological Disorders",
+ "source": "https://ncert.nic.in/textbook/pdf/lepy1ps.pdf",
+ "topics": [
+  {
+   "n": "4.1",
+   "title": "Concepts of abnormality and psychological disorders",
+   "labs": [],
+   "why_no_lab": "A definitional topic; the reader sets out the criteria"
+  },
+  {
+   "n": "4.2",
+   "title": "Classification of psychological disorders",
+   "labs": [
+    "c12-psychology-lepy1-ch04-groups"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.3",
+   "title": "Factors underlying abnormal behaviour",
+   "labs": [],
+   "why_no_lab": "A multi-factor explanation; the reader carries it"
+  },
+  {
+   "n": "4.4",
+   "title": "Major psychological disorders",
+   "labs": [
+    "c12-psychology-lepy1-ch04-groups"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.5",
+   "title": "Historical background of abnormality",
+   "labs": [],
+   "why_no_lab": "A narrative topic; the reader tells the story"
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-psychology-lepy1-ch04-groups",
+   "topic": "4.4",
+   "template": "sort",
+   "title": {
+    "en": "Which group of disorders?",
+    "hi": "विकारों का कौन-सा समूह?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "anx",
+      "label": {
+       "en": "Anxiety and OCD",
+       "hi": "चिंता और OCD"
+      }
+     },
+     {
+      "id": "mood",
+      "label": {
+       "en": "Mood disorders",
+       "hi": "मनोदशा विकार"
+      }
+     },
+     {
+      "id": "psy",
+      "label": {
+       "en": "Psychotic",
+       "hi": "मनोविकारी"
+      }
+     },
+     {
+      "id": "dev",
+      "label": {
+       "en": "Childhood and developmental",
+       "hi": "बाल्यकाल और विकास"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "fear",
+      "text": {
+       "en": "Fear of lifts that stops you going to class",
+       "hi": "लिफ़्ट का डर जो क्लास जाने से रोके"
+      },
+      "bin": "anx",
+      "why": {
+       "en": "A strong, disabling fear is an anxiety disorder.",
+       "hi": "बहुत तेज़, काम रोकने वाला डर चिंता विकार है।"
+      }
+     },
+     {
+      "id": "wash",
+      "text": {
+       "en": "Washing hands forty times before eating",
+       "hi": "खाने से पहले चालीस बार हाथ धोना"
+      },
+      "bin": "anx",
+      "why": {
+       "en": "A compulsion done to cut anxiety is OCD.",
+       "hi": "चिंता घटाने के लिए बार-बार किया काम OCD है।"
+      }
+     },
+     {
+      "id": "low",
+      "text": {
+       "en": "Two weeks of low mood and no interest",
+       "hi": "दो हफ़्ते उदासी और किसी काम में रुचि नहीं"
+      },
+      "bin": "mood",
+      "why": {
+       "en": "Long low mood with no interest is depression.",
+       "hi": "लंबी उदासी और रुचि की कमी अवसाद है।"
+      }
+     },
+     {
+      "id": "swing",
+      "text": {
+       "en": "Moods swinging from very high to very low",
+       "hi": "मनोदशा बहुत ऊँची से बहुत नीची होना"
+      },
+      "bin": "mood",
+      "why": {
+       "en": "Extreme swings are bipolar disorder.",
+       "hi": "बहुत तेज़ उतार-चढ़ाव द्विध्रुवी विकार है।"
+      }
+     },
+     {
+      "id": "voices",
+      "text": {
+       "en": "Hearing voices that others do not hear",
+       "hi": "वे आवाज़ें सुनना जो दूसरे नहीं सुनते"
+      },
+      "bin": "psy",
+      "why": {
+       "en": "Hearing voices is a psychotic symptom.",
+       "hi": "आवाज़ें सुनना मनोविकारी लक्षण है।"
+      }
+     },
+     {
+      "id": "focus",
+      "text": {
+       "en": "Cannot sit still or focus in class",
+       "hi": "कक्षा में बैठ न पाना या ध्यान न टिकना"
+      },
+      "bin": "dev",
+      "why": {
+       "en": "Attention and activity problems start in childhood.",
+       "hi": "ध्यान और गतिविधि की दिक्कतें बचपन में शुरू होती हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A person believes the neighbours are watching him through the wall, and no one else does. Which group of disorders fits best?",
+      "hi": "एक व्यक्ति मानता है कि पड़ोसी दीवार से उसे देखते हैं, जबकि कोई और नहीं मानता। कौन-सा समूह सबसे उपयुक्त है?"
+     },
+     "options": [
+      {
+       "id": "psy",
+       "en": "Psychotic disorders",
+       "hi": "मनोविकारी विकार"
+      },
+      {
+       "id": "anx",
+       "en": "Anxiety disorders",
+       "hi": "चिंता विकार"
+      }
+     ],
+     "answer": "psy"
+    },
+    {
+     "kind": "do",
+     "target": "card:voices",
+     "expect": "correct:voices",
+     "say": {
+      "en": "Sort the hearing-voices card into its group.",
+      "hi": "आवाज़ें सुनने वाला कार्ड उसके समूह में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Abnormal behaviour is judged by whether it is unusual, distressing and harmful to daily life. The main groups include anxiety and obsessive-compulsive disorders, mood disorders such as depression and bipolar disorder, psychotic disorders such as schizophrenia, and childhood or developmental conditions.",
+      "hi": "असामान्य व्यवहार इससे आँका जाता है कि वह असामान्य, कष्टकारी और रोज़ के जीवन को नुकसान पहुँचाने वाला है या नहीं। मुख्य समूह हैं: चिंता और बाध्यता-विकार, मनोदशा विकार जैसे अवसाद और द्विध्रुवी विकार, मनोविकारी विकार जैसे सिज़ोफ़्रेनिया, और बाल्यकाल या विकास संबंधी स्थितियाँ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Moods swinging between very high and very low suggest which disorder?",
+        "hi": "मनोदशा का बहुत ऊँचा-नीचा होना किस विकार का संकेत है?"
+       },
+       "options": [
+        {
+         "en": "Bipolar disorder",
+         "hi": "द्विध्रुवी विकार"
+        },
+        {
+         "en": "A specific phobia",
+         "hi": "विशिष्ट भय"
+        },
+        {
+         "en": "OCD",
+         "hi": "ओसीडी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Extreme mood swings are the mark of bipolar disorder.",
+        "hi": "बहुत तेज़ मनोदशा उतार-चढ़ाव द्विध्रुवी विकार की पहचान है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A phobia is fear of one thing, not mood swings.",
+         "hi": "भय एक चीज़ का डर है, मनोदशा का उतार-चढ़ाव नहीं।"
+        },
+        {
+         "en": "OCD is about repeated thoughts and actions.",
+         "hi": "ओसीडी बार-बार आने वाले विचार और काम है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then note which symptom would worry you most and why.",
+      "hi": "बाकी डालो, फिर लिखो कौन-सा लक्षण तुम्हें सबसे ज़्यादा चिंता देगा और क्यों।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-psychology-lepy1-ch04-factors-sort",
+   "topic": "4.3",
+   "template": "sort",
+   "title": {
+    "en": "Biological, psychological or social?",
+    "hi": "जैविक, मानसिक या सामाजिक?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "bio",
+      "label": {
+       "en": "Biological",
+       "hi": "जैविक"
+      }
+     },
+     {
+      "id": "psy",
+      "label": {
+       "en": "Psychological",
+       "hi": "मानसिक"
+      }
+     },
+     {
+      "id": "soc",
+      "label": {
+       "en": "Social",
+       "hi": "सामाजिक"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "fam",
+      "text": {
+       "en": "A parent also has the same condition",
+       "hi": "माता-पिता में भी वही हालत है"
+      },
+      "bin": "bio",
+      "why": {
+       "en": "A family history is a biological factor.",
+       "hi": "पारिवारिक इतिहास जैविक कारण है।"
+      }
+     },
+     {
+      "id": "sleep",
+      "text": {
+       "en": "Long stretches without sleep",
+       "hi": "लंबे समय तक नींद न आना"
+      },
+      "bin": "bio",
+      "why": {
+       "en": "The body's sleep system is involved.",
+       "hi": "शरीर की नींद का तंत्र जुड़ा है।"
+      }
+     },
+     {
+      "id": "worst",
+      "text": {
+       "en": "A habit of expecting the worst",
+       "hi": "सबसे बुरा सोचने की आदत"
+      },
+      "bin": "psy",
+      "why": {
+       "en": "A learnt thinking habit is psychological.",
+       "hi": "सीखी हुई सोच मानसिक कारण है।"
+      }
+     },
+     {
+      "id": "control",
+      "text": {
+       "en": "Feeling that nothing you do matters",
+       "hi": "लगना कि तुम्हारे किए से कुछ नहीं बदलता"
+      },
+      "bin": "psy",
+      "why": {
+       "en": "A belief about control is psychological.",
+       "hi": "नियंत्रण पर मान्यता मानसिक कारण है।"
+      }
+     },
+     {
+      "id": "bully",
+      "text": {
+       "en": "Being bullied at school every day",
+       "hi": "रोज़ स्कूल में चिढ़ाया जाना"
+      },
+      "bin": "soc",
+      "why": {
+       "en": "Harm from other people is social.",
+       "hi": "दूसरों से मिली हानि सामाजिक है।"
+      }
+     },
+     {
+      "id": "money",
+      "text": {
+       "en": "Poverty and crowded housing",
+       "hi": "गरीबी और भीड़ भरा घर"
+      },
+      "bin": "soc",
+      "why": {
+       "en": "Living conditions are social.",
+       "hi": "रहने की हालत सामाजिक है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which card do you think is hardest to place, and why?",
+      "hi": "कौन-सा कार्ड रखना सबसे मुश्किल लगता है, और क्यों?"
+     },
+     "options": [
+      {
+       "id": "fam",
+       "en": "A parent also has the condition",
+       "hi": "माता-पिता में भी वही हालत है"
+      },
+      {
+       "id": "bully",
+       "en": "Being bullied at school",
+       "hi": "स्कूल में चिढ़ाया जाना"
+      }
+     ],
+     "answer": "bully"
+    },
+    {
+     "kind": "do",
+     "target": "card:bully",
+     "expect": "correct:bully",
+     "say": {
+      "en": "Sort the bullying card into its group.",
+      "hi": "चिढ़ाने वाला कार्ड उसके समूह में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Biological, psychological and social factors act together, so the same condition can start from genes, from learnt thinking and from living conditions at once. A plan can work on more than one factor at a time.",
+      "hi": "जैविक, मानसिक और सामाजिक कारण साथ काम करते हैं, इसलिए एक ही हालत जीन, सीखी सोच और रहने की हालत से एक साथ शुरू हो सकती है। प्लान एक साथ एक से ज़्यादा कारणों पर काम कर सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which card is a social factor?",
+        "hi": "कौन-सा कार्ड सामाजिक कारण है?"
+       },
+       "options": [
+        {
+         "en": "A parent also has the same condition",
+         "hi": "माता-पिता में भी वही हालत है"
+        },
+        {
+         "en": "Being bullied at school",
+         "hi": "स्कूल में चिढ़ाया जाना"
+        },
+        {
+         "en": "A habit of expecting the worst",
+         "hi": "सबसे बुरा सोचने की आदत"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Harm from other people is social.",
+        "hi": "दूसरों से मिली हानि सामाजिक है।"
+       },
+       "wrong": [
+        {
+         "en": "A family history is biological.",
+         "hi": "पारिवारिक इतिहास जैविक है।"
+        },
+        "",
+        {
+         "en": "A thinking habit is psychological.",
+         "hi": "सोच की आदत मानसिक है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Add one card of your own to each bin and say who could help with it.",
+      "hi": "हर बिन में अपना एक कार्ड जोड़ो और बताओ किससे मदद मिल सकती है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

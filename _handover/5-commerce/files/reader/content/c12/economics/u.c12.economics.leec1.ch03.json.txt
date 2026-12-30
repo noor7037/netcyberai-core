@@ -1,0 +1,5637 @@
+{
+ "chapter_key": "u.c12.economics.leec1.ch03",
+ "class": 12,
+ "subject_id": "economics",
+ "book": "leec1",
+ "number": 3,
+ "title": {
+  "en": "Money and Banking",
+  "hi": "मुद्रा और बैंकिंग"
+ },
+ "big_idea": {
+  "en": "Money works because everyone accepts it, and banks multiply it by lending. The central bank sets the terms of that multiplication, which is how a decision in a boardroom reaches a shopkeeper's till.",
+  "hi": "पैसा इसलिए चलता है कि सब उसे स्वीकार करते हैं, और बैंक उधार देकर उसे कई गुना करते हैं। केंद्रीय बैंक उस गुणा की शर्तें तय करता है, और इसी तरह बोर्डरूम का फ़ैसला दुकानदार के गल्ले तक पहुँचता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Explain the four functions of money and the difficulties of barter.",
+   "hi": "पैसे के चार काम और वस्तु-विनिमय की दिक्कतें समझाना।"
+  },
+  {
+   "en": "Distinguish the three motives for holding money and the measures M1 to M4.",
+   "hi": "पैसा रखने के तीन मक़सद और M1 से M4 तक के नाप अलग करना।"
+  },
+  {
+   "en": "Trace credit creation through a bank's balance sheet and compute the money multiplier.",
+   "hi": "बैंक के तुलन पत्र से साख सृजन दिखाना और मुद्रा गुणक निकालना।"
+  },
+  {
+   "en": "Say which central bank tool moves the money supply in which direction.",
+   "hi": "बताना कि केंद्रीय बैंक का कौन सा औज़ार मुद्रा पूर्ति को किस दिशा में हिलाता है।"
+  }
+ ],
+ "minutes": 90,
+ "hook": {
+  "scene": {
+   "en": "A potter at a haat cannot sell his pots because nobody who wants pots has rice to give. A hundred years later a bank lends a shopkeeper money it does not hold in a vault. The same puzzle sits behind both scenes.",
+   "hi": "हाट में कुम्हार अपने बर्तन नहीं बेच पाता क्योंकि जिसे बर्तन चाहिए उसके पास चावल नहीं। सौ साल बाद बैंक दुकानदार को वह पैसा उधार देता है जो उसकी तिजोरी में नहीं है। दोनों दृश्यों के पीछे एक ही पहेली है।"
+  },
+  "question": {
+   "en": "What has to be true of money for a bank to create it by lending?",
+   "hi": "पैसे में ऐसा क्या होना चाहिए कि बैंक उधार देकर उसे बना सके?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Why money replaced barter",
+    "hi": "पैसे ने वस्तु-विनिमय की जगह क्यों ली"
+   },
+   "short": {
+    "en": "What money does",
+    "hi": "पैसा क्या करता है"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Name the four functions of money.",
+     "hi": "पैसे के चार काम बताना।"
+    },
+    {
+     "en": "Explain the double coincidence of wants and two other problems of barter.",
+     "hi": "माँगों के दोहरे मेल और वस्तु-विनिमय की दो और दिक्कतें समझाना।"
+    },
+    {
+     "en": "Say which function a given use of money is performing.",
+     "hi": "बताना कि पैसे का कोई उपयोग कौन सा काम कर रहा है।"
+    }
+   ],
+   "ncert": [
+    "3.1"
+   ],
+   "terms": [
+    {
+     "en": "Medium of exchange",
+     "hi": "विनिमय का माध्यम",
+     "gloss": {
+      "en": "Money accepted in payment, so a sale and a purchase need not happen together.",
+      "hi": "भुगतान में स्वीकार किया जाने वाला पैसा, जिससे बेचना और ख़रीदना साथ होना ज़रूरी नहीं।"
+     }
+    },
+    {
+     "en": "Unit of account",
+     "hi": "लेखा इकाई",
+     "gloss": {
+      "en": "The common measure in which prices and debts are written.",
+      "hi": "वह साझा नाप जिसमें कीमतें और क़र्ज़ लिखे जाते हैं।"
+     }
+    },
+    {
+     "en": "Store of value",
+     "hi": "मूल्य का भंडार",
+     "gloss": {
+      "en": "Money kept to spend later, holding its worth between the two moments.",
+      "hi": "बाद में ख़र्च के लिए रखा पैसा, दोनों समयों के बीच अपनी कीमत बनाए रखते हुए।"
+     }
+    },
+    {
+     "en": "Standard of deferred payment",
+     "hi": "आस्थगित भुगतान का मान",
+     "gloss": {
+      "en": "Money as the unit in which a payment due later is fixed.",
+      "hi": "वह इकाई जिसमें बाद में देय भुगतान तय होता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: money and prices",
+      "hi": "कक्षा 11: पैसा और कीमतें"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In Class 11 you studied the demand for a good. What happens to the quantity demanded when its price rises, other things equal?",
+       "hi": "कक्षा 11 में तुमने वस्तु की माँग पढ़ी। कीमत बढ़ने पर, बाक़ी बातें वही रहें तो माँगी मात्रा का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It falls",
+        "hi": "वह घटती है"
+       },
+       {
+        "en": "It stays the same",
+        "hi": "वह वही रहती है"
+       },
+       {
+        "en": "It becomes zero",
+        "hi": "वह शून्य हो जाती है"
+       },
+       {
+        "en": "It rises",
+        "hi": "वह बढ़ती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the law of demand.",
+        "hi": "सही: माँग का नियम।"
+       },
+       {
+        "en": "It changes with price.",
+        "hi": "वह कीमत के साथ बदलती है।"
+       },
+       {
+        "en": "Only in a special case.",
+        "hi": "सिर्फ़ ख़ास हालत में।"
+       },
+       {
+        "en": "Price and quantity demanded move opposite ways.",
+        "hi": "कीमत और माँगी मात्रा उलटी दिशा में चलती हैं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "At a village haat a potter wants rice. The rice seller wants cloth. The cloth seller wants a goat. By evening the potter is still carrying his pots home.",
+      "hi": "गाँव के हाट में कुम्हार को चावल चाहिए। चावल बेचने वाले को कपड़ा चाहिए। कपड़ा बेचने वाले को बकरी चाहिए। शाम तक कुम्हार अपने बर्तन वापस घर ले जाता है।"
+     },
+     "question": {
+      "en": "Why does a market without money make people carry goods they cannot sell?",
+      "hi": "बिना पैसे का बाज़ार लोगों से वह माल क्यों ढुलवाता है जो बिक नहीं सकता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The double coincidence",
+      "hi": "दोहरा मेल"
+     },
+     "plain": {
+      "en": "Barter needs a double coincidence of wants: I must have what you want and want what you have, at the same time. Money removes that need.",
+      "hi": "वस्तु-विनिमय में माँगों का दोहरा मेल चाहिए: जो तुम चाहते हो वह मेरे पास हो, और जो मेरे पास है वह तुम चाहो, एक ही समय पर। पैसा यह ज़रूरत हटा देता है।"
+     },
+     "body": [
+      {
+       "en": "With money the potter sells for cash to anyone and buys rice from anyone, so the two halves of the trade separate.",
+       "hi": "पैसे से कुम्हार किसी को नक़द बेचता और किसी से चावल ख़रीदता है, इसलिए सौदे के दो हिस्से अलग हो जाते हैं।"
+      },
+      {
+       "en": "Money also measures value. Every price is written in the same unit, so a pot and a sack of rice can be compared without haggling over a rate for every pair of goods.",
+       "hi": "पैसा मूल्य भी नापता है। हर कीमत एक ही इकाई में लिखी जाती है, इसलिए बर्तन और चावल के बोरे की तुलना हर जोड़ी के लिए भाव तय किए बिना हो जाती है।"
+      },
+      {
+       "en": "And money can be kept. A worker paid on Friday can spend on Monday, and a loan can be fixed in rupees and repaid later.",
+       "hi": "और पैसा रखा भी जा सकता है। शुक्रवार को मज़दूरी पाने वाला सोमवार को ख़र्च कर सकता है, और क़र्ज़ रुपयों में तय होकर बाद में चुकाया जा सकता है।"
+      }
+     ],
+     "board": {
+      "en": "Money works as medium of exchange, unit of account, store of value and standard of deferred payment.",
+      "hi": "पैसा विनिमय का माध्यम, लेखा इकाई, मूल्य का भंडार और आस्थगित भुगतान का मान, चारों काम करता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four jobs of money",
+      "hi": "पैसे के चार काम"
+     },
+     "caption": {
+      "en": "Each row is one function and the everyday act that shows it.",
+      "hi": "हर पंक्ति एक काम और वह रोज़मर्रा की बात जो उसे दिखाती है।"
+     },
+     "alt": {
+      "en": "Four rows. Medium of exchange: paying a shopkeeper. Unit of account: a price tag. Store of value: savings kept for later. Standard of deferred payment: a loan written in rupees.",
+      "hi": "चार पंक्तियाँ। विनिमय का माध्यम: दुकानदार को भुगतान। लेखा इकाई: कीमत का टैग। मूल्य का भंडार: बाद के लिए रखी बचत। आस्थगित भुगतान का मान: रुपयों में लिखा क़र्ज़।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"tt\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "tt": {
+       "en": "What money does",
+       "hi": "पैसा क्या करता है"
+      },
+      "s1": {
+       "en": "Medium of exchange: you pay",
+       "hi": "विनिमय का माध्यम: तुम देते हो"
+      },
+      "s2": {
+       "en": "Unit of account: a price tag",
+       "hi": "लेखा इकाई: कीमत का टैग"
+      },
+      "s3": {
+       "en": "Store of value: money kept",
+       "hi": "मूल्य का भंडार: रखा पैसा"
+      },
+      "s4": {
+       "en": "Standard of deferred payment: a loan",
+       "hi": "आस्थगित भुगतान का मान: क़र्ज़"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Name the function of money in each case. (a) A shop writes 40 rupees on a biscuit packet. (b) A farmer keeps 20,000 rupees aside for the next sowing. (c) A borrower agrees to repay 50,000 rupees in March. (d) A customer hands over coins at the counter.",
+      "hi": "हर मामले में पैसे का काम बताओ। (a) दुकान बिस्किट के पैकेट पर 40 रुपये लिखती है। (b) किसान अगली बुवाई के लिए 20,000 रुपये अलग रखता है। (c) उधार लेने वाला मार्च में 50,000 रुपये लौटाने पर सहमत होता है। (d) ग्राहक काउंटर पर सिक्के देता है।"
+     },
+     "steps": [
+      {
+       "en": "(a) Prices written in one unit: unit of account.",
+       "hi": "(a) कीमतें एक इकाई में: लेखा इकाई।"
+      },
+      {
+       "en": "(b) Value kept for later: store of value.",
+       "hi": "(b) बाद के लिए रखा मूल्य: मूल्य का भंडार।"
+      },
+      {
+       "en": "(c) A future payment fixed in money: standard of deferred payment.",
+       "hi": "(c) भविष्य का भुगतान पैसे में तय: आस्थगित भुगतान का मान।"
+      },
+      {
+       "en": "(d) Coins handed over for goods: medium of exchange.",
+       "hi": "(d) माल के बदले दिए सिक्के: विनिमय का माध्यम।"
+      }
+     ],
+     "answer": {
+      "en": "(a) unit of account, (b) store of value, (c) standard of deferred payment, (d) medium of exchange.",
+      "hi": "(a) लेखा इकाई, (b) मूल्य का भंडार, (c) आस्थगित भुगतान का मान, (d) विनिमय का माध्यम।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: a tailor quotes 800 rupees for a shirt and a customer agrees to pay half now and half next month.",
+       "hi": "तुम्हारी बारी: दर्ज़ी कमीज़ का 800 रुपये बताता है और ग्राहक आधा अब, आधा अगले महीने देने पर सहमत होता है।"
+      },
+      "shown": [
+       {
+        "en": "The same money is measuring now and fixing a later payment",
+        "hi": "वही पैसा अब नाप रहा है और बाद का भुगतान तय कर रहा है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The later half is fixed in money, which uses the function of",
+        "hi": "बाद वाला आधा पैसे में तय है, जो काम है"
+       },
+       "options": [
+        {
+         "en": "unit of account",
+         "hi": "लेखा इकाई"
+        },
+        {
+         "en": "standard of deferred payment",
+         "hi": "आस्थगित भुगतान का मान"
+        },
+        {
+         "en": "store of value",
+         "hi": "मूल्य का भंडार"
+        },
+        {
+         "en": "medium of exchange",
+         "hi": "विनिमय का माध्यम"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The price is measured, but the question is about the later payment.",
+         "hi": "कीमत नापी गई है, पर सवाल बाद के भुगतान का है।"
+        },
+        {
+         "en": "Right: a future payment written in money.",
+         "hi": "सही: भविष्य का भुगतान पैसे में लिखा।"
+        },
+        {
+         "en": "Keeping value is a different act.",
+         "hi": "मूल्य रखना अलग काम है।"
+        },
+        {
+         "en": "No payment is made yet.",
+         "hi": "अभी भुगतान नहीं हुआ।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-economics-leec1-ch03-barter",
+     "before": {
+      "en": "Before you run it, predict what the potter must do if nobody wants pots that day.",
+      "hi": "चलाने से पहले अंदाज़ा लगाओ: उस दिन कोई बर्तन न चाहे तो कुम्हार क्या करेगा?"
+     },
+     "after": {
+      "en": "The scene shows trade stopping without a double coincidence, and starting again once one good is accepted by everyone.",
+      "hi": "दृश्य दिखाता है कि दोहरे मेल के बिना सौदा रुक जाता है, और जब एक वस्तु सब स्वीकार करें तो फिर चल पड़ता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which problem of barter does money solve most directly?",
+       "hi": "पैसा वस्तु-विनिमय की कौन सी दिक्कत सबसे सीधे हल करता है?"
+      },
+      "options": [
+       {
+        "en": "People cannot count",
+        "hi": "लोग गिन नहीं सकते"
+       },
+       {
+        "en": "The goods are too heavy",
+        "hi": "माल बहुत भारी है"
+       },
+       {
+        "en": "Both traders must want what the other has",
+        "hi": "दोनों को वही चाहिए जो दूसरे के पास है"
+       },
+       {
+        "en": "Some goods spoil quickly",
+        "hi": "कुछ माल जल्दी ख़राब होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Counting is not the issue.",
+        "hi": "गिनती मुद्दा नहीं।"
+       },
+       {
+        "en": "Weight is a transport problem.",
+        "hi": "भार ढुलाई की दिक्कत है।"
+       },
+       {
+        "en": "Right: the double coincidence of wants.",
+        "hi": "सही: माँगों का दोहरा मेल।"
+       },
+       {
+        "en": "Money does not stop spoiling.",
+        "hi": "पैसा ख़राब होना नहीं रोकता।"
+       }
+      ],
+      "id": "t01-g1"
+     },
+     "hint": {
+      "en": "Ask what has to be true of two people before they can swap goods.",
+      "hi": "पूछो कि दो लोग माल बदल सकें, इसके लिए क्या सच होना चाहिए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Money has value because the government prints it, so printing more makes a country richer.",
+      "hi": "पैसे की कीमत इसलिए है कि सरकार छापती है, इसलिए ज़्यादा छापने से देश अमीर हो जाता है।"
+     },
+     "right": {
+      "en": "Money has value because people accept it in exchange, and printing more only raises prices.",
+      "hi": "पैसे की कीमत इसलिए है कि लोग उसे बदले में लेते हैं, और ज़्यादा छापने से सिर्फ़ कीमतें बढ़ती हैं।"
+     },
+     "why": {
+      "en": "Money is a means, not output. More notes chasing the same goods raises prices rather than producing anything.",
+      "hi": "पैसा साधन है, उत्पादन नहीं। वही माल और ज़्यादा नोट होने से कीमतें बढ़ती हैं, उत्पादन नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Barter needs a double coincidence of wants; money removes that need.",
+       "hi": "वस्तु-विनिमय में माँगों का दोहरा मेल चाहिए; पैसा यह ज़रूरत हटाता है।"
+      },
+      {
+       "en": "Money is a medium of exchange, a unit of account, a store of value and a standard of deferred payment.",
+       "hi": "पैसा विनिमय का माध्यम, लेखा इकाई, मूल्य का भंडार और आस्थगित भुगतान का मान है।"
+      },
+      {
+       "en": "Money measures value in one unit, which makes every price comparable.",
+       "hi": "पैसा मूल्य एक इकाई में नापता है, इसलिए हर कीमत तुलनीय हो जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "A two-mark question asks for the difficulties of barter. Give the double coincidence plus two others, each in one line.",
+      "hi": "दो अंक का सवाल वस्तु-विनिमय की दिक्कतें पूछता है। दोहरा मेल और दो और दिक्कतें, हर एक एक पंक्ति में लिखो।"
+     },
+     "marks": {
+      "en": "2 marks",
+      "hi": "2 अंक"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The potter needs rice, but the rice seller needs cloth. Without money each trade waits for a matching pair of wants, and the potter carries his pots home. Money lets him sell to anyone and buy from anyone.",
+      "hi": "कुम्हार को चावल चाहिए, पर चावल बेचने वाले को कपड़ा। बिना पैसे के हर सौदा मिलती-जुलती माँगों का इंतज़ार करता है, और कुम्हार बर्तन वापस ले जाता है। पैसा उसे किसी को बेचने और किसी से ख़रीदने देता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The double coincidence of wants means",
+       "hi": "माँगों के दोहरे मेल का मतलब है"
+      },
+      "options": [
+       {
+        "en": "prices are the same everywhere",
+        "hi": "हर जगह कीमतें एक हैं"
+       },
+       {
+        "en": "money is accepted by all",
+        "hi": "पैसा सब स्वीकार करते हैं"
+       },
+       {
+        "en": "two people want the same good",
+        "hi": "दो लोगों को एक ही वस्तु चाहिए"
+       },
+       {
+        "en": "each trader wants what the other has",
+        "hi": "हर व्यापारी को वही चाहिए जो दूसरे के पास है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is price uniformity.",
+        "hi": "वह कीमतों की एकरूपता है।"
+       },
+       {
+        "en": "That is general acceptability of money.",
+        "hi": "वह पैसे की सार्वभौमिक स्वीकार्यता है।"
+       },
+       {
+        "en": "That would not help a swap.",
+        "hi": "इससे बदलाव नहीं होगा।"
+       },
+       {
+        "en": "Right: the condition barter needs and money removes.",
+        "hi": "सही: वह शर्त जो वस्तु-विनिमय चाहता और पैसा हटाता है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Writing a price on a packet uses money as",
+       "hi": "पैकेट पर कीमत लिखना पैसे का कौन सा काम है"
+      },
+      "options": [
+       {
+        "en": "unit of account",
+        "hi": "लेखा इकाई"
+       },
+       {
+        "en": "store of value",
+        "hi": "मूल्य का भंडार"
+       },
+       {
+        "en": "standard of deferred payment",
+        "hi": "आस्थगित भुगतान का मान"
+       },
+       {
+        "en": "medium of exchange",
+        "hi": "विनिमय का माध्यम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a common measure of value.",
+        "hi": "सही: मूल्य का साझा नाप।"
+       },
+       {
+        "en": "Nothing is kept for later.",
+        "hi": "बाद के लिए कुछ नहीं रखा।"
+       },
+       {
+        "en": "No future payment is fixed.",
+        "hi": "कोई भविष्य भुगतान तय नहीं।"
+       },
+       {
+        "en": "No payment is made.",
+        "hi": "भुगतान नहीं हुआ।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Keeping 5,000 rupees in a cupboard for next month uses money as",
+       "hi": "अगले महीने के लिए 5,000 रुपये आलमारी में रखना पैसे का कौन सा काम है"
+      },
+      "options": [
+       {
+        "en": "unit of account",
+        "hi": "लेखा इकाई"
+       },
+       {
+        "en": "store of value",
+        "hi": "मूल्य का भंडार"
+       },
+       {
+        "en": "standard of deferred payment",
+        "hi": "आस्थगित भुगतान का मान"
+       },
+       {
+        "en": "medium of exchange",
+        "hi": "विनिमय का माध्यम"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No price is written.",
+        "hi": "कोई कीमत नहीं लिखी।"
+       },
+       {
+        "en": "Right: value held between two moments.",
+        "hi": "सही: दो समयों के बीच रखा मूल्य।"
+       },
+       {
+        "en": "No payment is due.",
+        "hi": "कोई भुगतान देय नहीं।"
+       },
+       {
+        "en": "Nothing is exchanged now.",
+        "hi": "अभी कुछ बदला नहीं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is not a difficulty of barter?",
+       "hi": "कौन वस्तु-विनिमय की दिक्कत नहीं है?"
+      },
+      "options": [
+       {
+        "en": "No common measure of value",
+        "hi": "मूल्य का साझा नाप न होना"
+       },
+       {
+        "en": "Goods cannot be divided for small trades",
+        "hi": "छोटे सौदों के लिए माल बँट न सकना"
+       },
+       {
+        "en": "Money loses value in inflation",
+        "hi": "महँगाई में पैसे की कीमत घटना"
+       },
+       {
+        "en": "Double coincidence of wants",
+        "hi": "माँगों का दोहरा मेल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Every pair needs its own rate.",
+        "hi": "हर जोड़ी को अपना भाव चाहिए।"
+       },
+       {
+        "en": "A cow cannot be split for a sack of rice.",
+        "hi": "एक बोरे चावल के लिए गाय नहीं बँट सकती।"
+       },
+       {
+        "en": "Right: that is a problem of money, not of barter.",
+        "hi": "सही: वह पैसे की दिक्कत है, वस्तु-विनिमय की नहीं।"
+       },
+       {
+        "en": "That is the main one.",
+        "hi": "वह मुख्य दिक्कत है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Money makes it possible to sell and buy at different times.",
+       "hi": "पैसा अलग-अलग समय पर बेचना और ख़रीदना संभव बनाता है।"
+      },
+      "reason": {
+       "en": "The seller receives money now and can spend it later.",
+       "hi": "बेचने वाले को अब पैसा मिलता है और वह बाद में ख़र्च कर सकता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true and the reason explains it.",
+        "hi": "दोनों सही और कारण समझाता है।"
+       },
+       {
+        "en": "The reason does explain it.",
+        "hi": "कारण इसे समझाता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "The reason is true and it explains the statement.",
+        "hi": "कारण सही है और कथन समझाता है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Money is valuable because it is made of paper and ink.",
+       "hi": "पैसा कीमती है क्योंकि वह काग़ज़ और स्याही से बना है।"
+      },
+      "reason": {
+       "en": "Paper and ink cost very little to produce.",
+       "hi": "काग़ज़ और स्याही बनाने में बहुत कम लगता है।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "The statement is false: value comes from acceptability.",
+        "hi": "कथन ग़लत है: कीमत स्वीकार्यता से आती है।"
+       },
+       {
+        "en": "The statement is false, so this does not fit.",
+        "hi": "कथन ग़लत है, इसलिए यह नहीं बैठता।"
+       },
+       {
+        "en": "Right: the statement is false though the reason is true.",
+        "hi": "सही: कथन ग़लत है, हालाँकि कारण सही है।"
+       },
+       {
+        "en": "The statement is false.",
+        "hi": "कथन ग़लत है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A loan written as 50,000 rupees to be repaid next year uses money as",
+       "hi": "अगले साल लौटाने के लिए 50,000 रुपये का लिखा क़र्ज़ पैसे का कौन सा काम है"
+      },
+      "options": [
+       {
+        "en": "medium of exchange",
+        "hi": "विनिमय का माध्यम"
+       },
+       {
+        "en": "unit of account",
+        "hi": "लेखा इकाई"
+       },
+       {
+        "en": "store of value",
+        "hi": "मूल्य का भंडार"
+       },
+       {
+        "en": "standard of deferred payment",
+        "hi": "आस्थगित भुगतान का मान"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing is paid now.",
+        "hi": "अभी कुछ दिया नहीं।"
+       },
+       {
+        "en": "An amount is fixed, but the point is the future payment.",
+        "hi": "रकम तय है, पर बात भविष्य के भुगतान की है।"
+       },
+       {
+        "en": "Value is not being kept here.",
+        "hi": "यहाँ मूल्य रखा नहीं जा रहा।"
+       },
+       {
+        "en": "Right: a later payment fixed in money.",
+        "hi": "सही: बाद का भुगतान पैसे में तय।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "analyse",
+      "stem": {
+       "en": "A weekly market has no money. A potter brings 20 pots, a rice seller brings 3 sacks, a cloth seller brings 5 metres of cloth, and a goat keeper brings one goat. The potter wants rice, the rice seller wants cloth, the cloth seller wants a goat, and the goat keeper wants pots.",
+       "hi": "साप्ताहिक बाज़ार में पैसा नहीं है। कुम्हार 20 बर्तन, चावल वाला 3 बोरे, कपड़ा वाला 5 मीटर कपड़ा और बकरी वाला एक बकरी लाता है। कुम्हार को चावल चाहिए, चावल वाले को कपड़ा, कपड़ा वाले को बकरी, और बकरी वाले को बर्तन।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "How many pairs of wants must match for the potter to get rice?",
+         "hi": "कुम्हार को चावल मिलने के लिए कितनी माँगों का मेल चाहिए"
+        },
+        "options": [
+         {
+          "en": "three",
+          "hi": "तीन"
+         },
+         {
+          "en": "none",
+          "hi": "कोई नहीं"
+         },
+         {
+          "en": "one",
+          "hi": "एक"
+         },
+         {
+          "en": "two",
+          "hi": "दो"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Right: pot to goat keeper, goat to cloth seller, cloth to rice seller.",
+          "hi": "सही: बर्तन बकरी वाले को, बकरी कपड़ा वाले को, कपड़ा चावल वाले को।"
+         },
+         {
+          "en": "Trade is possible, just slow.",
+          "hi": "सौदा हो सकता है, बस धीमा।"
+         },
+         {
+          "en": "The potter wants rice, but the rice seller wants cloth.",
+          "hi": "कुम्हार को चावल चाहिए, पर चावल वाले को कपड़ा।"
+         },
+         {
+          "en": "Two links are not enough here.",
+          "hi": "यहाँ दो कड़ियाँ काफ़ी नहीं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The goat is hard to divide, so a small trade is difficult. This problem is",
+         "hi": "बकरी बाँटना मुश्किल है, इसलिए छोटा सौदा मुश्किल है। यह दिक्कत है"
+        },
+        "options": [
+         {
+          "en": "the double coincidence of wants",
+          "hi": "माँगों का दोहरा मेल"
+         },
+         {
+          "en": "lack of divisibility",
+          "hi": "बँट न पाना"
+         },
+         {
+          "en": "loss of value in storage",
+          "hi": "रखने में कीमत का घटना"
+         },
+         {
+          "en": "a tax problem",
+          "hi": "कर की दिक्कत"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "That is the matching problem.",
+          "hi": "वह मेल की दिक्कत है।"
+         },
+         {
+          "en": "Right: a goat cannot be cut to buy one sack of rice.",
+          "hi": "सही: एक बोरे चावल के लिए बकरी नहीं काटी जा सकती।"
+         },
+         {
+          "en": "Storage is a different problem.",
+          "hi": "रखना अलग दिक्कत है।"
+         },
+         {
+          "en": "No tax is involved.",
+          "hi": "कोई कर नहीं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "If everyone agreed to accept pots for a while, the potter could",
+         "hi": "अगर सब कुछ समय तक बर्तन लेने पर सहमत हो जाएँ, तो कुम्हार"
+        },
+        "options": [
+         {
+          "en": "raise his prices forever",
+          "hi": "अपनी कीमतें हमेशा बढ़ाता जाएगा"
+         },
+         {
+          "en": "only trade with the goat keeper",
+          "hi": "सिर्फ़ बकरी वाले से सौदा करेगा"
+         },
+         {
+          "en": "buy rice without having rice to offer",
+          "hi": "चावल के बदले चावल दिए बिना चावल ख़रीद सकेगा"
+         },
+         {
+          "en": "stop producing",
+          "hi": "बनाना बंद कर देगा"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Acceptability does not set prices by itself.",
+          "hi": "स्वीकार्यता से कीमतें तय नहीं होतीं।"
+         },
+         {
+          "en": "He could trade with anyone.",
+          "hi": "वह किसी से भी सौदा कर सकता।"
+         },
+         {
+          "en": "Right: that is what a medium of exchange does.",
+          "hi": "सही: विनिमय का माध्यम यही करता है।"
+         },
+         {
+          "en": "He would produce more, not less.",
+          "hi": "वह ज़्यादा बनाएगा, कम नहीं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The market's difficulty shows why money must first be",
+         "hi": "बाज़ार की दिक्कत दिखाती है कि पैसा पहले क्या होना चाहिए"
+        },
+        "options": [
+         {
+          "en": "made of metal",
+          "hi": "धातु का बना"
+         },
+         {
+          "en": "kept in a bank",
+          "hi": "बैंक में रखा"
+         },
+         {
+          "en": "printed by the government",
+          "hi": "सरकार से छपा हुआ"
+         },
+         {
+          "en": "accepted by everyone as payment",
+          "hi": "सबसे भुगतान के तौर पर स्वीकार"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Metal is not necessary.",
+          "hi": "धातु ज़रूरी नहीं।"
+         },
+         {
+          "en": "Bank money comes later.",
+          "hi": "बैंक का पैसा बाद आता है।"
+         },
+         {
+          "en": "Printing is one way it starts, not the requirement.",
+          "hi": "छापना शुरुआत का एक तरीक़ा है, शर्त नहीं।"
+         },
+         {
+          "en": "Right: general acceptability is what makes it money.",
+          "hi": "सही: सार्वभौमिक स्वीकार्यता ही उसे पैसा बनाती है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Demand for money and supply of money",
+    "hi": "पैसे की माँग और पैसे की पूर्ति"
+   },
+   "short": {
+    "en": "Why people hold cash",
+    "hi": "लोग नक़द क्यों रखते हैं"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Give the three reasons people hold money.",
+     "hi": "लोग पैसा क्यों रखते हैं, तीन कारण बताना।"
+    },
+    {
+     "en": "List the measures of money supply from M1 to M4.",
+     "hi": "पैसे की पूर्ति के नाप M1 से M4 तक बताना।"
+    },
+    {
+     "en": "Explain what makes a deposit money.",
+     "hi": "समझाना कि जमा को पैसा क्या बनाता है।"
+    }
+   ],
+   "ncert": [
+    "3.2"
+   ],
+   "terms": [
+    {
+     "en": "Transaction motive",
+     "hi": "लेन-देन का मक़सद",
+     "gloss": {
+      "en": "Holding cash to buy things before the next income arrives.",
+      "hi": "अगली आय आने से पहले चीज़ें ख़रीदने के लिए नक़द रखना।"
+     }
+    },
+    {
+     "en": "Precautionary motive",
+     "hi": "एहतियात का मक़सद",
+     "gloss": {
+      "en": "Holding cash for an unexpected expense.",
+      "hi": "अचानक आने वाले ख़र्च के लिए नक़द रखना।"
+     }
+    },
+    {
+     "en": "Speculative motive",
+     "hi": "सट्टे का मक़सद",
+     "gloss": {
+      "en": "Holding cash while waiting for a better price of an asset such as a bond.",
+      "hi": "बॉन्ड जैसी संपत्ति का बेहतर दाम आने तक नक़द रखना।"
+     }
+    },
+    {
+     "en": "Money supply",
+     "hi": "मुद्रा पूर्ति",
+     "gloss": {
+      "en": "The total stock of money the public holds at a point of time.",
+      "hi": "किसी समय पर जनता के पास मौजूद कुल पैसा।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: functions of money",
+      "hi": "इस चैप्टर का टॉपिक 1: पैसे के काम"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 1: the function that lets a sale and a purchase happen at different times is",
+       "hi": "टॉपिक 1 से: वह काम जो बेचना और ख़रीदना अलग समय पर होने देता है"
+      },
+      "options": [
+       {
+        "en": "medium of exchange",
+        "hi": "विनिमय का माध्यम"
+       },
+       {
+        "en": "store of value",
+        "hi": "मूल्य का भंडार"
+       },
+       {
+        "en": "standard of deferred payment",
+        "hi": "आस्थगित भुगतान का मान"
+       },
+       {
+        "en": "unit of account",
+        "hi": "लेखा इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the two halves separate once money is accepted.",
+        "hi": "सही: पैसा स्वीकार होते ही सौदे के दो हिस्से अलग हो जाते हैं।"
+       },
+       {
+        "en": "Storing keeps value, not the timing of trade.",
+        "hi": "भंडार मूल्य रखता है, सौदे का समय नहीं।"
+       },
+       {
+        "en": "That fixes a future payment, not the timing of a sale.",
+        "hi": "वह भविष्य का भुगतान तय करता है, बिक्री का समय नहीं।"
+       },
+       {
+        "en": "A unit measures, it does not carry a trade.",
+        "hi": "इकाई नापती है, सौदा नहीं ढोती।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper keeps about 8,000 rupees in the till each day, though he could keep it in a fixed deposit and earn interest. He says he needs it for change, for a sudden repair, and because he expects a better rate later.",
+      "hi": "दुकानदार हर दिन गल्ले में लगभग 8,000 रुपये रखता है, जबकि वह उन्हें सावधि जमा में रखकर ब्याज कमा सकता है। वह कहता है यह उसे छुट्टे के लिए, अचानक मरम्मत के लिए, और बाद में बेहतर दर की उम्मीद में चाहिए।"
+     },
+     "question": {
+      "en": "Why does anyone hold cash that earns nothing?",
+      "hi": "कोई ऐसा पैसा क्यों रखेगा जो कुछ नहीं कमाता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three reasons to hold cash",
+      "hi": "नक़द रखने के तीन कारण"
+     },
+     "plain": {
+      "en": "People hold money for three reasons. They need it to buy things, they keep some for surprises, and they wait with cash when they expect a better price for another asset.",
+      "hi": "लोग तीन कारणों से पैसा रखते हैं। ख़रीदने के लिए चाहिए, कुछ अचानक के लिए रखते हैं, और जब दूसरी संपत्ति का बेहतर दाम आने की उम्मीद हो तो नक़द में इंतज़ार करते हैं।"
+     },
+     "body": [
+      {
+       "en": "The need to buy before income arrives is the transaction motive, and it rises with income.",
+       "hi": "आय आने से पहले ख़रीदने की ज़रूरत लेन-देन का मक़सद है, और वह आय के साथ बढ़ता है।"
+      },
+      {
+       "en": "Money kept for an unexpected bill is the precautionary motive.",
+       "hi": "अचानक आए बिल के लिए रखा पैसा एहतियात का मक़सद है।"
+      },
+      {
+       "en": "Cash held while waiting for a better return is the speculative motive, and it rises when the interest rate is low.",
+       "hi": "बेहतर प्रतिफल के इंतज़ार में रखा नक़द सट्टे का मक़सद है, और ब्याज दर कम होने पर वह बढ़ता है।"
+      }
+     ],
+     "board": {
+      "en": "The supply side is a stock, measured on a date. M1 is currency with the public plus demand deposits; M3 adds time deposits and is the measure usually called money supply.",
+      "hi": "पूर्ति की तरफ़ एक स्टॉक है, किसी तारीख़ पर नापा गया। M1 जनता के पास का नोट-सिक्का प्लस माँग जमा है; M3 सावधि जमा जोड़ता है और उसे ही आम तौर पर मुद्रा पूर्ति कहा जाता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Demand reasons and supply measures",
+      "hi": "माँग के कारण और पूर्ति के नाप"
+     },
+     "caption": {
+      "en": "Left: why households and firms hold cash. Right: how the stock of money is counted.",
+      "hi": "बाईं ओर: परिवार और फ़र्म नक़द क्यों रखते हैं। दाईं ओर: पैसे का स्टॉक कैसे गिना जाता है।"
+     },
+     "alt": {
+      "en": "Two columns. The left lists transaction motive, precautionary motive and speculative motive. The right lists money supply measures: M1 with currency and demand deposits, and M3 adding time deposits.",
+      "hi": "दो खाने। बाईं ओर लेन-देन का मक़सद, एहतियात का मक़सद और सट्टे का मक़सद। दाईं ओर मुद्रा पूर्ति के नाप: M1 में नोट-सिक्का और माँग जमा, और M3 में सावधि जमा भी।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 166\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"166\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"tt\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"165\" height=\"126\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><rect x=\"185\" y=\"30\" width=\"165\" height=\"126\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"18\" y=\"50\" text-anchor=\"start\"/><text data-t=\"rh\" class=\"b\" x=\"193\" y=\"50\" text-anchor=\"start\"/><text data-t=\"l1\" class=\"t\" x=\"18\" y=\"74\" text-anchor=\"start\"/><text data-t=\"l2\" class=\"t\" x=\"18\" y=\"104\" text-anchor=\"start\"/><text data-t=\"l3\" class=\"t\" x=\"18\" y=\"134\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"193\" y=\"74\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"193\" y=\"104\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "tt": {
+       "en": "Demand for and supply of money",
+       "hi": "पैसे की माँग और पूर्ति"
+      },
+      "lh": {
+       "en": "Why cash is held",
+       "hi": "नक़द क्यों रखा"
+      },
+      "rh": {
+       "en": "How it is counted",
+       "hi": "कैसे गिना"
+      },
+      "l1": {
+       "en": "Transaction motive",
+       "hi": "लेन-देन का मक़सद"
+      },
+      "l2": {
+       "en": "Precautionary motive",
+       "hi": "एहतियात का मक़सद"
+      },
+      "l3": {
+       "en": "Speculative motive",
+       "hi": "सट्टे का मक़सद"
+      },
+      "r1": {
+       "en": "Money supply M1",
+       "hi": "मुद्रा पूर्ति M1"
+      },
+      "r2": {
+       "en": "M3 adds time deposits",
+       "hi": "M3 सावधि जमा जोड़ता"
+      }
+     },
+     "notice": [
+      {
+       "en": "Money supply is a stock on a date; the demand for money is a decision to hold part of it.",
+       "hi": "मुद्रा पूर्ति किसी तारीख़ का स्टॉक है; पैसे की माँग उसका कुछ हिस्सा रखने का फ़ैसला है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A worker earns 30,000 a month. She keeps 6,000 for the month's spending, 3,000 for emergencies and 5,000 because she expects bond prices to fall soon. Her bank shows demand deposits of 40,000 and time deposits of 60,000. Find her total cash holding and say which motive each part serves.",
+      "hi": "एक मज़दूर महीने के 30,000 कमाती है। वह महीने के ख़र्च के लिए 6,000, आपात के लिए 3,000 और बॉन्ड के दाम गिरने की उम्मीद में 5,000 रखती है। बैंक में उसकी माँग जमा 40,000 और सावधि जमा 60,000 है। उसका कुल नक़द और हर हिस्से का मक़सद बताओ।"
+     },
+     "steps": [
+      {
+       "en": "Step 1: 6,000 is the transaction motive.",
+       "hi": "स्टेप 1: 6,000 लेन-देन का मक़सद है।"
+      },
+      {
+       "en": "Step 2: 3,000 is the precautionary motive.",
+       "hi": "स्टेप 2: 3,000 एहतियात का मक़सद है।"
+      },
+      {
+       "en": "Step 3: 5,000 is the speculative motive.",
+       "hi": "स्टेप 3: 5,000 सट्टे का मक़सद है।"
+      },
+      {
+       "en": "Step 4: her cash holding is 14,000; the deposits are the bank's liability to her, and demand deposits count in M1.",
+       "hi": "स्टेप 4: उसका नक़द 14,000 है; जमा बैंक का उसके प्रति दायित्व है, और माँग जमा M1 में गिनी जाती है।"
+      }
+     ],
+     "answer": {
+      "en": "14,000 held in cash, split 6,000, 3,000 and 5,000 by motive. Her 40,000 of demand deposits are money in M1 even though she is not holding notes.",
+      "hi": "14,000 नक़द, मक़सद के हिसाब से 6,000, 3,000 और 5,000। उसकी 40,000 माँग जमा M1 में पैसा है, चाहे वह नोट नहीं थामे है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: a trader keeps 10,000 in the shop for change and 4,000 for a sudden repair.",
+       "hi": "तुम्हारी बारी: व्यापारी दुकान में छुट्टे के लिए 10,000 और अचानक मरम्मत के लिए 4,000 रखता है।"
+      },
+      "shown": [
+       {
+        "en": "Change for customers is the everyday need; the repair money is the surprise",
+        "hi": "ग्राहकों को छुट्टे रोज़ की ज़रूरत है; मरम्मत का पैसा अचानक के लिए।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The 4,000 kept for a sudden repair serves the",
+        "hi": "अचानक मरम्मत के लिए रखा 4,000 किस मक़सद के हैं"
+       },
+       "options": [
+        {
+         "en": "transaction motive",
+         "hi": "लेन-देन का मक़सद"
+        },
+        {
+         "en": "precautionary motive",
+         "hi": "एहतियात का मक़सद"
+        },
+        {
+         "en": "speculative motive",
+         "hi": "सट्टे का मक़सद"
+        },
+        {
+         "en": "profit motive",
+         "hi": "लाभ का मक़सद"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the change kept for customers.",
+         "hi": "वह ग्राहकों के छुट्टे हैं।"
+        },
+        {
+         "en": "Right: cash against an unexpected expense.",
+         "hi": "सही: अचानक ख़र्च के लिए नक़द।"
+        },
+        {
+         "en": "Speculation waits for an asset's price.",
+         "hi": "सट्टा संपत्ति के दाम का इंतज़ार करता है।"
+        },
+        {
+         "en": "Holding cash earns nothing.",
+         "hi": "नक़द रखने से कुछ नहीं मिलता।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-economics-leec1-ch03-demand",
+     "before": {
+      "en": "Before you sort, ask of each card: is this money for buying, for a surprise, or for waiting?",
+      "hi": "छाँटने से पहले हर पत्ते पर पूछो: यह पैसा ख़रीदने के लिए है, अचानक के लिए, या इंतज़ार के लिए?"
+     },
+     "after": {
+      "en": "The sort shows the three motives side by side and that most cash is held for the first two.",
+      "hi": "छँटाई तीनों मक़सद साथ दिखाती है और यह कि ज़्यादातर नक़द पहले दो के लिए रखा जाता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is counted in M1?",
+       "hi": "M1 में कौन गिना जाता है?"
+      },
+      "options": [
+       {
+        "en": "A government bond",
+        "hi": "सरकारी बॉन्ड"
+       },
+       {
+        "en": "A fixed deposit for two years",
+        "hi": "दो साल की सावधि जमा"
+       },
+       {
+        "en": "Currency with the public",
+        "hi": "जनता के पास का नोट-सिक्का"
+       },
+       {
+        "en": "Post office total deposits",
+        "hi": "डाकघर की सारी जमा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A bond is not money.",
+        "hi": "बॉन्ड पैसा नहीं है।"
+       },
+       {
+        "en": "Time deposits enter M3.",
+        "hi": "सावधि जमा M3 में आती है।"
+       },
+       {
+        "en": "Right: currency and demand deposits make M1.",
+        "hi": "सही: नोट-सिक्का और माँग जमा मिलकर M1।"
+       },
+       {
+        "en": "Post office deposits enter M2 and M4.",
+        "hi": "डाकघर जमा M2 और M4 में आती है।"
+       }
+      ],
+      "id": "t02-g1"
+     },
+     "hint": {
+      "en": "M1 is the narrowest measure: what can be spent at once.",
+      "hi": "M1 सबसे संकरा नाप है: जो तुरंत ख़र्च हो सके।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Money supply means the notes the government has printed.",
+      "hi": "मुद्रा पूर्ति का मतलब है सरकार के छापे नोट।"
+     },
+     "right": {
+      "en": "Money supply is what the public holds, including deposits that can be drawn by cheque or transfer.",
+      "hi": "मुद्रा पूर्ति वह है जो जनता के पास है, जिसमें चेक या ट्रांसफ़र से निकाली जा सकने वाली जमा भी शामिल है।"
+     },
+     "why": {
+      "en": "A demand deposit is spendable at once, so it is money even though no note moves. That is why M1 adds demand deposits to currency.",
+      "hi": "माँग जमा तुरंत ख़र्च हो सकती है, इसलिए वह पैसा है चाहे कोई नोट न हिले। इसीलिए M1 नोट-सिक्के में माँग जमा जोड़ती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Money is held for transactions, for precaution and for speculation.",
+       "hi": "पैसा लेन-देन, एहतियात और सट्टे के लिए रखा जाता है।"
+      },
+      {
+       "en": "M1 is currency with the public plus demand deposits; M3 adds time deposits.",
+       "hi": "M1 जनता का नोट-सिक्का प्लस माँग जमा; M3 सावधि जमा जोड़ता है।"
+      },
+      {
+       "en": "Money supply is a stock at a date, not a flow over a year.",
+       "hi": "मुद्रा पूर्ति किसी तारीख़ का स्टॉक है, साल का प्रवाह नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Questions on M1 to M4 reward the exact list. Write each measure and what it adds, then answer.",
+      "hi": "M1 से M4 के सवालों में सही सूची से अंक मिलते हैं। हर नाप और वह क्या जोड़ता है, लिखकर जवाब दो।"
+     },
+     "marks": {
+      "en": "3 marks",
+      "hi": "3 अंक"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "He holds cash because it buys at once, because a repair cannot wait, and because he wants to be free to buy later. Those are the transaction, precautionary and speculative motives; the interest he gives up is the price of that freedom.",
+      "hi": "वह नक़द इसलिए रखता है कि वह तुरंत ख़रीदता है, मरम्मत इंतज़ार नहीं कर सकती, और वह बाद में ख़रीदने के लिए आज़ाद रहना चाहता है। यही लेन-देन, एहतियात और सट्टे के मक़सद हैं; जो ब्याज वह छोड़ता है, वह उस आज़ादी की क़ीमत है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Money held to meet everyday purchases is the",
+       "hi": "रोज़ की ख़रीद के लिए रखा पैसा है"
+      },
+      "options": [
+       {
+        "en": "precautionary motive",
+        "hi": "एहतियात का मक़सद"
+       },
+       {
+        "en": "speculative motive",
+        "hi": "सट्टे का मक़सद"
+       },
+       {
+        "en": "profit motive",
+        "hi": "लाभ का मक़सद"
+       },
+       {
+        "en": "transaction motive",
+        "hi": "लेन-देन का मक़सद"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is for surprises.",
+        "hi": "वह अचानक के लिए है।"
+       },
+       {
+        "en": "That waits for an asset's price.",
+        "hi": "वह संपत्ति के दाम का इंतज़ार करता है।"
+       },
+       {
+        "en": "Holding cash earns no profit.",
+        "hi": "नक़द से लाभ नहीं।"
+       },
+       {
+        "en": "Right: cash for spending before income arrives.",
+        "hi": "सही: आय आने से पहले ख़र्च का नक़द।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "M1 equals",
+       "hi": "M1 बराबर है"
+      },
+      "options": [
+       {
+        "en": "currency with the public plus demand deposits",
+        "hi": "जनता का नोट-सिक्का प्लस माँग जमा"
+       },
+       {
+        "en": "currency plus time deposits",
+        "hi": "नोट-सिक्का प्लस सावधि जमा"
+       },
+       {
+        "en": "all deposits in banks",
+        "hi": "बैंकों की सारी जमा"
+       },
+       {
+        "en": "currency only",
+        "hi": "सिर्फ़ नोट-सिक्का"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the narrowest measure.",
+        "hi": "सही: सबसे संकरा नाप।"
+       },
+       {
+        "en": "Time deposits enter M3.",
+        "hi": "सावधि जमा M3 में आती है।"
+       },
+       {
+        "en": "Only deposits that can be drawn at once count in M1.",
+        "hi": "M1 में सिर्फ़ तुरंत निकाली जा सकने वाली जमा आती है।"
+       },
+       {
+        "en": "Demand deposits are money too.",
+        "hi": "माँग जमा भी पैसा है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which measure adds time deposits to M2?",
+       "hi": "कौन नाप M2 में सावधि जमा जोड़ता है"
+      },
+      "options": [
+       {
+        "en": "M2",
+        "hi": "M2"
+       },
+       {
+        "en": "M3",
+        "hi": "M3"
+       },
+       {
+        "en": "M4",
+        "hi": "M4"
+       },
+       {
+        "en": "M1",
+        "hi": "M1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "M2 adds post office savings to M1.",
+        "hi": "M2, M1 में डाकघर बचत जोड़ता है।"
+       },
+       {
+        "en": "Right: M3 is M2 plus time deposits.",
+        "hi": "सही: M3, M2 प्लस सावधि जमा है।"
+       },
+       {
+        "en": "M4 adds total post office deposits to M3.",
+        "hi": "M4, M3 में डाकघर की सारी जमा जोड़ता है।"
+       },
+       {
+        "en": "M1 has no time deposits.",
+        "hi": "M1 में सावधि जमा नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The speculative motive rises when",
+       "hi": "सट्टे का मक़सद बढ़ता है जब"
+      },
+      "options": [
+       {
+        "en": "taxes rise",
+        "hi": "कर बढ़ें"
+       },
+       {
+        "en": "income rises",
+        "hi": "आय बढ़े"
+       },
+       {
+        "en": "the interest rate is low",
+        "hi": "ब्याज दर कम हो"
+       },
+       {
+        "en": "prices of goods fall",
+        "hi": "वस्तुओं के दाम गिरें"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Taxes do not decide this motive.",
+        "hi": "कर यह मक़सद तय नहीं करते।"
+       },
+       {
+        "en": "Income raises the transaction motive.",
+        "hi": "आय लेन-देन का मक़सद बढ़ाती है।"
+       },
+       {
+        "en": "Right: a low return makes waiting in cash cheaper.",
+        "hi": "सही: कम प्रतिफल से नक़द में इंतज़ार सस्ता लगता है।"
+       },
+       {
+        "en": "Goods prices are a different matter.",
+        "hi": "वस्तुओं के दाम अलग बात हैं।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A demand deposit is part of the money supply.",
+       "hi": "माँग जमा मुद्रा पूर्ति का हिस्सा है।"
+      },
+      "reason": {
+       "en": "It can be spent at once by cheque or transfer.",
+       "hi": "वह चेक या ट्रांसफ़र से तुरंत ख़र्च हो सकती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true and the reason explains it.",
+        "hi": "दोनों सही और कारण समझाता है।"
+       },
+       {
+        "en": "The reason does explain it.",
+        "hi": "कारण इसे समझाता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "The reason is true and it explains the statement.",
+        "hi": "कारण सही है और कथन समझाता है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Money supply is a flow measured over a year.",
+       "hi": "मुद्रा पूर्ति साल भर में नापा गया प्रवाह है।"
+      },
+      "reason": {
+       "en": "The central bank publishes it every year.",
+       "hi": "केंद्रीय बैंक उसे हर साल छापता है।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "The statement is false: it is a stock.",
+        "hi": "कथन ग़लत है: वह स्टॉक है।"
+       },
+       {
+        "en": "The statement is false, so this does not fit.",
+        "hi": "कथन ग़लत है, इसलिए यह नहीं बैठता।"
+       },
+       {
+        "en": "Right: the statement is false though the reason is true.",
+        "hi": "सही: कथन ग़लत है, हालाँकि कारण सही है।"
+       },
+       {
+        "en": "The statement is false.",
+        "hi": "कथन ग़लत है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is not money in any measure?",
+       "hi": "कौन किसी भी नाप में पैसा नहीं है"
+      },
+      "options": [
+       {
+        "en": "A fixed deposit",
+        "hi": "सावधि जमा"
+       },
+       {
+        "en": "Currency with the public",
+        "hi": "जनता का नोट-सिक्का"
+       },
+       {
+        "en": "A savings deposit",
+        "hi": "बचत जमा"
+       },
+       {
+        "en": "A share of a company",
+        "hi": "कंपनी का शेयर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Time deposits enter M3.",
+        "hi": "सावधि जमा M3 में आती है।"
+       },
+       {
+        "en": "Currency is money in every measure.",
+        "hi": "नोट-सिक्का हर नाप में पैसा है।"
+       },
+       {
+        "en": "Deposits count in M2 and above.",
+        "hi": "जमा M2 और ऊपर गिनी जाती है।"
+       },
+       {
+        "en": "Right: a share is an asset, not money.",
+        "hi": "सही: शेयर संपत्ति है, पैसा नहीं।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A bank's customers hold 500 crore in demand deposits and 900 crore in time deposits. Currency with the public is 1,200 crore. Post office savings deposits are 100 crore and total post office deposits are 150 crore.",
+       "hi": "बैंक के ग्राहकों के पास 500 करोड़ माँग जमा और 900 करोड़ सावधि जमा है। जनता के पास नोट-सिक्का 1,200 करोड़। डाकघर बचत जमा 100 करोड़ और डाकघर की कुल जमा 150 करोड़।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "M1 is",
+         "hi": "M1 है"
+        },
+        "options": [
+         {
+          "en": "1,700 crore",
+          "hi": "1,700 करोड़"
+         },
+         {
+          "en": "2,600 crore",
+          "hi": "2,600 करोड़"
+         },
+         {
+          "en": "1,300 crore",
+          "hi": "1,300 करोड़"
+         },
+         {
+          "en": "1,200 crore",
+          "hi": "1,200 करोड़"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Right: 1,200 + 500.",
+          "hi": "सही: 1,200 + 500।"
+         },
+         {
+          "en": "That adds time deposits.",
+          "hi": "इसमें सावधि जमा जुड़ी।"
+         },
+         {
+          "en": "That adds post office savings.",
+          "hi": "इसमें डाकघर बचत जुड़ी।"
+         },
+         {
+          "en": "That is currency alone.",
+          "hi": "वह सिर्फ़ नोट-सिक्का है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "M2 is",
+         "hi": "M2 है"
+        },
+        "options": [
+         {
+          "en": "1,850 crore",
+          "hi": "1,850 करोड़"
+         },
+         {
+          "en": "1,800 crore",
+          "hi": "1,800 करोड़"
+         },
+         {
+          "en": "1,700 crore",
+          "hi": "1,700 करोड़"
+         },
+         {
+          "en": "2,700 crore",
+          "hi": "2,700 करोड़"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "That uses total post office deposits, which belong to M4.",
+          "hi": "इसमें डाकघर की कुल जमा है, जो M4 में आती है।"
+         },
+         {
+          "en": "Right: 1,700 + 100.",
+          "hi": "सही: 1,700 + 100।"
+         },
+         {
+          "en": "That is M1.",
+          "hi": "वह M1 है।"
+         },
+         {
+          "en": "That adds time deposits.",
+          "hi": "इसमें सावधि जमा जुड़ी।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "M3 is",
+         "hi": "M3 है"
+        },
+        "options": [
+         {
+          "en": "1,800 crore",
+          "hi": "1,800 करोड़"
+         },
+         {
+          "en": "2,600 crore",
+          "hi": "2,600 करोड़"
+         },
+         {
+          "en": "2,700 crore",
+          "hi": "2,700 करोड़"
+         },
+         {
+          "en": "3,500 crore",
+          "hi": "3,500 करोड़"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "That is M2.",
+          "hi": "वह M2 है।"
+         },
+         {
+          "en": "That leaves out the post office savings inside M2.",
+          "hi": "इसमें M2 की डाकघर बचत छूटी।"
+         },
+         {
+          "en": "Right: M2 of 1,800 plus time deposits of 900.",
+          "hi": "सही: M2 का 1,800 प्लस सावधि जमा 900।"
+         },
+         {
+          "en": "That adds currency twice.",
+          "hi": "इसमें नोट-सिक्का दो बार जुड़ा।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "M4 is",
+         "hi": "M4 है"
+        },
+        "options": [
+         {
+          "en": "2,600 crore",
+          "hi": "2,600 करोड़"
+         },
+         {
+          "en": "3,600 crore",
+          "hi": "3,600 करोड़"
+         },
+         {
+          "en": "2,700 crore",
+          "hi": "2,700 करोड़"
+         },
+         {
+          "en": "2,850 crore",
+          "hi": "2,850 करोड़"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "That leaves out post office deposits.",
+          "hi": "इसमें डाकघर जमा छूटी।"
+         },
+         {
+          "en": "That adds savings twice.",
+          "hi": "इसमें बचत दो बार जुड़ी।"
+         },
+         {
+          "en": "That is M3.",
+          "hi": "वह M3 है।"
+         },
+         {
+          "en": "Right: M3 of 2,700 plus total post office deposits of 150.",
+          "hi": "सही: M3 का 2,700 प्लस डाकघर की कुल जमा 150।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "How a bank creates money",
+    "hi": "बैंक पैसा कैसे बनाता है"
+   },
+   "short": {
+    "en": "A bank's balance sheet",
+    "hi": "बैंक का तुलन पत्र"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Read a bank's balance sheet: deposits as liabilities, reserves and loans as assets.",
+     "hi": "बैंक का तुलन पत्र पढ़ना: जमा दायित्व, आरक्षित निधि और क़र्ज़ परिसंपत्ति।"
+    },
+    {
+     "en": "Trace a new deposit through lending into a second deposit.",
+     "hi": "नई जमा को क़र्ज़ से दूसरी जमा तक जाते दिखाना।"
+    },
+    {
+     "en": "Explain why a loan creates a deposit.",
+     "hi": "समझाना कि क़र्ज़ जमा क्यों बनाता है।"
+    }
+   ],
+   "ncert": [
+    "3.3.1"
+   ],
+   "terms": [
+    {
+     "en": "Balance sheet",
+     "hi": "तुलन पत्र",
+     "gloss": {
+      "en": "A statement of what a bank owns and what it owes on a date.",
+      "hi": "किसी तारीख़ पर बैंक के पास क्या है और उस पर क्या बकाया है, यह बताने वाला विवरण।"
+     }
+    },
+    {
+     "en": "Cash reserve ratio",
+     "hi": "नक़द आरक्षित अनुपात",
+     "gloss": {
+      "en": "The share of deposits a bank must keep as cash with the central bank.",
+      "hi": "जमा का वह हिस्सा जो बैंक को केंद्रीय बैंक के पास नक़द रखना पड़ता है।"
+     }
+    },
+    {
+     "en": "Credit creation",
+     "hi": "साख सृजन",
+     "gloss": {
+      "en": "New deposits and loans built on one initial deposit by repeated lending.",
+      "hi": "एक शुरुआती जमा पर बार-बार क़र्ज़ देकर बनाई गई नई जमा और क़र्ज़।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: demand and supply of money",
+      "hi": "इस चैप्टर का टॉपिक 2: पैसे की माँग और पूर्ति"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 2: M1 consists of currency with the public plus",
+       "hi": "टॉपिक 2 से: M1 में जनता का नोट-सिक्का प्लस होता है"
+      },
+      "options": [
+       {
+        "en": "demand deposits",
+        "hi": "माँग जमा"
+       },
+       {
+        "en": "post office savings",
+        "hi": "डाकघर बचत"
+       },
+       {
+        "en": "government bonds",
+        "hi": "सरकारी बॉन्ड"
+       },
+       {
+        "en": "time deposits",
+        "hi": "सावधि जमा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: deposits that can be drawn at once.",
+        "hi": "सही: तुरंत निकाली जा सकने वाली जमा।"
+       },
+       {
+        "en": "Post office savings enter M2.",
+        "hi": "डाकघर बचत M2 में आती है।"
+       },
+       {
+        "en": "Bonds are not money.",
+        "hi": "बॉन्ड पैसा नहीं।"
+       },
+       {
+        "en": "Time deposits enter M3.",
+        "hi": "सावधि जमा M3 में आती है।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A customer walks into a bank and deposits 1,000 rupees in cash. The manager keeps 100 in reserve and lends 900 to a shopkeeper, who pays a wholesaler, who deposits the 900 in another bank. That bank keeps 90 and lends 810.",
+      "hi": "एक ग्राहक बैंक में 1,000 रुपये नक़द जमा करता है। मैनेजर 100 आरक्षित रखकर 900 एक दुकानदार को उधार देता है, जो 900 थोक विक्रेता को देता है, जो उसे दूसरे बैंक में जमा करता है। वह बैंक 90 रखकर 810 उधार देता है।"
+     },
+     "question": {
+      "en": "Where did the second 900 come from, when only 1,000 rupees of notes ever existed?",
+      "hi": "दूसरे 900 कहाँ से आए, जब नोटों में सिर्फ़ 1,000 रुपये थे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Every loan writes a deposit",
+      "hi": "हर क़र्ज़ एक जमा लिखता है"
+     },
+     "plain": {
+      "en": "A bank's deposits are what it owes its customers; its reserves and loans are what it owns. When it lends, it does not hand over cash from one customer's pocket; it writes a deposit in the borrower's name.",
+      "hi": "बैंक की जमा उसका ग्राहकों के प्रति बकाया है; आरक्षित निधि और क़र्ज़ उसकी परिसंपत्ति हैं। जब वह उधार देता है, वह किसी ग्राहक की जेब से नक़द नहीं देता; वह उधार लेने वाले के नाम जमा लिख देता है।"
+     },
+     "body": [
+      {
+       "en": "That new deposit is money, so the total money in the economy grows by the loan.",
+       "hi": "वह नई जमा पैसा है, इसलिए अर्थव्यवस्था का कुल पैसा क़र्ज़ के बराबर बढ़ता है।"
+      },
+      {
+       "en": "The bank can lend only part of its deposits because some must stay as cash reserve with the central bank.",
+       "hi": "बैंक अपनी जमा का कुछ हिस्सा ही उधार दे सकता है, क्योंकि कुछ केंद्रीय बैंक के पास नक़द आरक्षित रखना पड़ता है।"
+      },
+      {
+       "en": "When the borrower spends, the money moves to another bank, which keeps its share and lends the rest, so the process repeats with a smaller amount each time.",
+       "hi": "जब उधार लेने वाला ख़र्च करता है, पैसा दूसरे बैंक में जाता है, जो अपना हिस्सा रखकर बाक़ी उधार देता है, और यह क्रम हर बार छोटी रकम के साथ दोहराता है।"
+      }
+     ],
+     "board": {
+      "en": "Deposits are a liability of the bank and an asset of the customer. A loan is the reverse. Both sides of the balance sheet grow together.",
+      "hi": "जमा बैंक का दायित्व और ग्राहक की परिसंपत्ति है। क़र्ज़ उल्टा है। तुलन पत्र के दोनों पक्ष साथ बढ़ते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One deposit, many loans",
+      "hi": "एक जमा, कई क़र्ज़"
+     },
+     "caption": {
+      "en": "Each bank keeps a tenth as cash reserve and passes the rest on as a loan, so every round adds a smaller deposit.",
+      "hi": "हर बैंक दसवाँ हिस्सा नक़द आरक्षित रखकर बाक़ी क़र्ज़ देता है, इसलिए हर दौर छोटी जमा जोड़ता है।"
+     },
+     "alt": {
+      "en": "A chain of five boxes. A deposit of 1,000 comes in. The bank keeps 100 as cash reserve. It lends 900, which becomes a deposit elsewhere. That bank keeps 90 and lends 810. The chain continues with smaller amounts.",
+      "hi": "पाँच खानों की कड़ी। 1,000 की जमा आती है। बैंक 100 नक़द आरक्षित रखता है। 900 उधार देता है, जो कहीं और जमा बनती है। वह बैंक 90 रखकर 810 उधार देता है। कड़ी छोटी रकमों के साथ चलती रहती है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"280\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"tt\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/><line x1=\"180\" y1=\"218\" x2=\"180\" y2=\"232\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"234\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"s5\" class=\"t\" x=\"26\" y=\"256\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "tt": {
+       "en": "Balance sheet and credit creation",
+       "hi": "तुलन पत्र और साख सृजन"
+      },
+      "s1": {
+       "en": "Deposit 1,000 arrives",
+       "hi": "1,000 की जमा आई"
+      },
+      "s2": {
+       "en": "Keep 100 as cash reserve ratio",
+       "hi": "100 नक़द आरक्षित अनुपात रखो"
+      },
+      "s3": {
+       "en": "Lend 900: credit creation",
+       "hi": "900 उधार: साख सृजन"
+      },
+      "s4": {
+       "en": "900 returns as a deposit",
+       "hi": "900 जमा बनकर लौटी"
+      },
+      "s5": {
+       "en": "Next bank lends 810",
+       "hi": "अगला बैंक 810 देता है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bank receives a new deposit of 2,000. The cash reserve ratio is 10 per cent. How much can this bank lend, and what happens to the money supply if the whole 2,000 had stayed as cash with the public?",
+      "hi": "बैंक को 2,000 की नई जमा मिलती है। नक़द आरक्षित अनुपात 10 प्रतिशत है। यह बैंक कितना उधार दे सकता है, और अगर पूरे 2,000 जनता के पास नक़द रहते तो मुद्रा पूर्ति का क्या होता?"
+     },
+     "steps": [
+      {
+       "en": "Step 1: the bank keeps 10 per cent of 2,000, which is 200, as reserve.",
+       "hi": "स्टेप 1: बैंक 2,000 का 10 प्रतिशत, यानी 200, आरक्षित रखता है।"
+      },
+      {
+       "en": "Step 2: it can lend 1,800, and that loan is a new deposit somewhere.",
+       "hi": "स्टेप 2: वह 1,800 उधार दे सकता है, और वह क़र्ज़ कहीं नई जमा है।"
+      },
+      {
+       "en": "Step 3: if the 2,000 had stayed as currency, money supply would have been unchanged; the deposit converts currency into deposits without adding money.",
+       "hi": "स्टेप 3: अगर 2,000 नक़द रहते, मुद्रा पूर्ति वही रहती; जमा नोट को जमा में बदलती है, पैसा नहीं जोड़ती।"
+      }
+     ],
+     "answer": {
+      "en": "The bank lends 1,800. Money supply rises only when that loan is spent and redeposited, and only by the new deposits created; a mere switch from currency to deposits changes the composition, not the total.",
+      "hi": "बैंक 1,800 उधार देता है। मुद्रा पूर्ति तब बढ़ती है जब वह क़र्ज़ ख़र्च होकर फिर जमा हो, और सिर्फ़ नई जमाओं के बराबर; सिर्फ़ नोट से जमा में बदलना बनावट बदलता है, कुल नहीं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: a deposit of 5,000 with a reserve ratio of 20 per cent.",
+       "hi": "तुम्हारी बारी: 5,000 की जमा और 20 प्रतिशत आरक्षित अनुपात।"
+      },
+      "shown": [
+       {
+        "en": "Keep a fifth and lend the rest",
+        "hi": "पाँचवाँ हिस्सा रखो और बाक़ी उधार दो।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The bank can lend",
+        "hi": "बैंक उधार दे सकता है"
+       },
+       "options": [
+        {
+         "en": "1,000",
+         "hi": "1,000"
+        },
+        {
+         "en": "4,000",
+         "hi": "4,000"
+        },
+        {
+         "en": "5,000",
+         "hi": "5,000"
+        },
+        {
+         "en": "3,000",
+         "hi": "3,000"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That would be a reserve of 80 per cent.",
+         "hi": "तब आरक्षित 80 प्रतिशत होता।"
+        },
+        {
+         "en": "Right: 5,000 minus 1,000 kept as reserve.",
+         "hi": "सही: 5,000 में से 1,000 आरक्षित रखकर।"
+        },
+        {
+         "en": "The whole deposit cannot be lent.",
+         "hi": "पूरी जमा उधार नहीं दी जा सकती।"
+        },
+        {
+         "en": "That leaves a reserve of 40 per cent.",
+         "hi": "तब आरक्षित 40 प्रतिशत बचता।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-economics-leec1-ch03-creation",
+     "before": {
+      "en": "Before you run it, predict whether the second bank can lend more or less than the first.",
+      "hi": "चलाने से पहले अंदाज़ा लगाओ: दूसरा बैंक पहले से ज़्यादा उधार देगा या कम?"
+     },
+     "after": {
+      "en": "The lab shows each round lending less than the last, with the total approaching a limit set by the reserve ratio.",
+      "hi": "लैब दिखाती है कि हर दौर पिछले से कम उधार देता है, और कुल आरक्षित अनुपात से तय सीमा के पास पहुँचता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A loan of 1,000 given by a bank creates",
+       "hi": "बैंक का 1,000 का क़र्ज़ बनाता है"
+      },
+      "options": [
+       {
+        "en": "a government bond",
+        "hi": "एक सरकारी बॉन्ड"
+       },
+       {
+        "en": "1,000 of new currency",
+        "hi": "1,000 नई करेंसी"
+       },
+       {
+        "en": "a deposit of 1,000 for the borrower",
+        "hi": "उधार लेने वाले की 1,000 जमा"
+       },
+       {
+        "en": "a fall in reserves",
+        "hi": "आरक्षित निधि में गिरावट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A loan is not a bond.",
+        "hi": "क़र्ज़ बॉन्ड नहीं है।"
+       },
+       {
+        "en": "No new notes are printed.",
+        "hi": "नए नोट नहीं छपते।"
+       },
+       {
+        "en": "Right: the bank writes a deposit in the borrower's name.",
+        "hi": "सही: बैंक उधार लेने वाले के नाम जमा लिखता है।"
+       },
+       {
+        "en": "Reserves change only if cash moves.",
+        "hi": "आरक्षित निधि तभी बदलती है जब नक़द हिले।"
+       }
+      ],
+      "id": "t03-g1"
+     },
+     "hint": {
+      "en": "Think of what the bank writes in its books when it sanctions a loan.",
+      "hi": "सोचो क़र्ज़ मंज़ूर करते समय बैंक अपनी बही में क्या लिखता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Banks lend out the money their depositors have put in, so deposits and loans must be equal.",
+      "hi": "बैंक जमाकर्ताओं का पैसा उधार देते हैं, इसलिए जमा और क़र्ज़ बराबर होने चाहिए।"
+     },
+     "right": {
+      "en": "A bank keeps a fraction as reserve and lends the rest, and each loan creates a fresh deposit, so deposits grow beyond the cash in the vault.",
+      "hi": "बैंक कुछ हिस्सा आरक्षित रखकर बाक़ी उधार देता है, और हर क़र्ज़ नई जमा बनाता है, इसलिए जमा तिजोरी के नक़द से कहीं ज़्यादा हो जाती है।"
+     },
+     "why": {
+      "en": "Most payments are made by cheque or transfer, so all depositors do not withdraw on the same day. That is why a small reserve is enough and why the same rupee can support several deposits.",
+      "hi": "ज़्यादातर भुगतान चेक या ट्रांसफ़र से होते हैं, इसलिए सारे जमाकर्ता एक ही दिन पैसा नहीं निकालते। इसीलिए थोड़ी आरक्षित निधि काफ़ी है और वही रुपया कई जमाओं को सहारा दे सकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Deposits are a bank's liabilities; reserves and loans are its assets.",
+       "hi": "जमा बैंक का दायित्व; आरक्षित निधि और क़र्ज़ उसकी परिसंपत्ति।"
+      },
+      {
+       "en": "A loan creates a deposit, so lending adds to the money supply.",
+       "hi": "क़र्ज़ जमा बनाता है, इसलिए उधार मुद्रा पूर्ति बढ़ाता है।"
+      },
+      {
+       "en": "The cash reserve ratio decides how much of each deposit can be lent.",
+       "hi": "नक़द आरक्षित अनुपात तय करता है कि हर जमा का कितना उधार दिया जा सकता है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Balance-sheet questions want both sides. Write liabilities first, then assets, and check that they balance.",
+      "hi": "तुलन पत्र के सवालों में दोनों पक्ष चाहिए। पहले दायित्व, फिर परिसंपत्ति लिखो, और जाँचो कि दोनों बराबर हैं।"
+     },
+     "marks": {
+      "en": "3 marks",
+      "hi": "3 अंक"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The second 900 was never printed. The first bank wrote a loan of 900, the shopkeeper's payment moved it to a wholesaler, and the wholesaler's bank wrote a deposit of 900. Each loan is a new deposit, so money grows while the notes stay the same.",
+      "hi": "दूसरे 900 कभी छपे नहीं। पहले बैंक ने 900 का क़र्ज़ लिखा, दुकानदार के भुगतान से वह थोक विक्रेता तक पहुँचा, और उसके बैंक ने 900 की जमा लिखी। हर क़र्ज़ नई जमा है, इसलिए नोट वही रहते हैं और पैसा बढ़ता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A bank's deposits are its",
+       "hi": "बैंक की जमा उसका है"
+      },
+      "options": [
+       {
+        "en": "reserves",
+        "hi": "आरक्षित निधि"
+       },
+       {
+        "en": "capital",
+        "hi": "पूँजी"
+       },
+       {
+        "en": "assets",
+        "hi": "परिसंपत्ति"
+       },
+       {
+        "en": "liabilities",
+        "hi": "दायित्व"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Reserves are assets.",
+        "hi": "आरक्षित निधि परिसंपत्ति है।"
+       },
+       {
+        "en": "Capital is the owners' stake.",
+        "hi": "पूँजी मालिकों का हिस्सा है।"
+       },
+       {
+        "en": "Assets are what it owns.",
+        "hi": "परिसंपत्ति वह है जो उसके पास है।"
+       },
+       {
+        "en": "Right: it owes them to customers.",
+        "hi": "सही: वह ग्राहकों को देय है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When a bank lends, it creates",
+       "hi": "जब बैंक उधार देता है, वह बनाता है"
+      },
+      "options": [
+       {
+        "en": "a new deposit",
+        "hi": "नई जमा"
+       },
+       {
+        "en": "a fall in reserves",
+        "hi": "आरक्षित निधि में गिरावट"
+       },
+       {
+        "en": "a tax liability",
+        "hi": "कर दायित्व"
+       },
+       {
+        "en": "new currency notes",
+        "hi": "नए नोट"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a deposit in the borrower's name.",
+        "hi": "सही: उधार लेने वाले के नाम जमा।"
+       },
+       {
+        "en": "Reserves fall only if cash leaves.",
+        "hi": "आरक्षित निधि तभी घटती है जब नक़द जाए।"
+       },
+       {
+        "en": "No tax arises from a loan.",
+        "hi": "क़र्ज़ से कर नहीं बनता।"
+       },
+       {
+        "en": "Notes are printed by the central bank.",
+        "hi": "नोट केंद्रीय बैंक छापता है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A deposit of 1,000 with a cash reserve ratio of 25 per cent lets the bank lend",
+       "hi": "25 प्रतिशत आरक्षित अनुपात पर 1,000 की जमा से बैंक उधार दे सकता है"
+      },
+      "options": [
+       {
+        "en": "250",
+        "hi": "250"
+       },
+       {
+        "en": "750",
+        "hi": "750"
+       },
+       {
+        "en": "1,000",
+        "hi": "1,000"
+       },
+       {
+        "en": "500",
+        "hi": "500"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the reserve.",
+        "hi": "वह आरक्षित हिस्सा है।"
+       },
+       {
+        "en": "Right: 1,000 minus 250.",
+        "hi": "सही: 1,000 में से 250।"
+       },
+       {
+        "en": "The whole deposit cannot be lent.",
+        "hi": "पूरी जमा उधार नहीं दी जा सकती।"
+       },
+       {
+        "en": "That would be a 50 per cent reserve.",
+        "hi": "तब आरक्षित 50 प्रतिशत होता।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The cash reserve ratio is kept with",
+       "hi": "नक़द आरक्षित अनुपात किसके पास रखा जाता है"
+      },
+      "options": [
+       {
+        "en": "foreign banks",
+        "hi": "विदेशी बैंक"
+       },
+       {
+        "en": "the bank's borrowers",
+        "hi": "बैंक के उधार लेने वाले"
+       },
+       {
+        "en": "the central bank",
+        "hi": "केंद्रीय बैंक"
+       },
+       {
+        "en": "the government's treasury only",
+        "hi": "सिर्फ़ सरकारी ख़ज़ाना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Reserves are held at home, not abroad.",
+        "hi": "आरक्षित निधि घर में रखी जाती है, बाहर नहीं।"
+       },
+       {
+        "en": "Borrowers receive money, they do not hold reserves.",
+        "hi": "उधार लेने वालों को पैसा मिलता है, वे आरक्षित नहीं रखते।"
+       },
+       {
+        "en": "Right: the central bank holds it.",
+        "hi": "सही: केंद्रीय बैंक उसे रखता है।"
+       },
+       {
+        "en": "The central bank holds it for the banking system.",
+        "hi": "केंद्रीय बैंक उसे बैंकिंग व्यवस्था के लिए रखता है।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Credit creation is limited by the cash reserve ratio.",
+       "hi": "साख सृजन नक़द आरक्षित अनुपात से सीमित है।"
+      },
+      "reason": {
+       "en": "A higher ratio leaves less of each deposit to lend.",
+       "hi": "ऊँचा अनुपात हर जमा में उधार देने के लिए कम छोड़ता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true and the reason explains it.",
+        "hi": "दोनों सही और कारण समझाता है।"
+       },
+       {
+        "en": "The reason does explain it.",
+        "hi": "कारण इसे समझाता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "The reason is true and it explains the statement.",
+        "hi": "कारण सही है और कथन समझाता है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A bank can lend all of a new deposit.",
+       "hi": "बैंक नई जमा पूरी उधार दे सकता है।"
+      },
+      "reason": {
+       "en": "Depositors may withdraw at any time.",
+       "hi": "जमाकर्ता कभी भी निकाल सकते हैं।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "The statement is false: a reserve must stay.",
+        "hi": "कथन ग़लत है: कुछ आरक्षित रखना पड़ता है।"
+       },
+       {
+        "en": "The statement is false, so this does not fit.",
+        "hi": "कथन ग़लत है, इसलिए यह नहीं बैठता।"
+       },
+       {
+        "en": "Right: the statement is false though the reason is true.",
+        "hi": "सही: कथन ग़लत है, हालाँकि कारण सही है।"
+       },
+       {
+        "en": "The statement is false.",
+        "hi": "कथन ग़लत है।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair appears on opposite sides of a bank's balance sheet?",
+       "hi": "कौन सी जोड़ी बैंक के तुलन पत्र के उलटे पक्षों पर आती है"
+      },
+      "options": [
+       {
+        "en": "Reserves and cash",
+        "hi": "आरक्षित निधि और नक़द"
+       },
+       {
+        "en": "Loans and buildings",
+        "hi": "क़र्ज़ और इमारतें"
+       },
+       {
+        "en": "Capital and reserves",
+        "hi": "पूँजी और आरक्षित निधि"
+       },
+       {
+        "en": "Deposits and loans",
+        "hi": "जमा और क़र्ज़"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both are assets.",
+        "hi": "दोनों परिसंपत्ति हैं।"
+       },
+       {
+        "en": "Both are assets.",
+        "hi": "दोनों परिसंपत्ति हैं।"
+       },
+       {
+        "en": "Both sit on the same side.",
+        "hi": "दोनों एक ही पक्ष में हैं।"
+       },
+       {
+        "en": "Right: deposits are owed, loans are owned.",
+        "hi": "सही: जमा देनी है, क़र्ज़ मिलना है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A new bank opens with a deposit of 10,000 in cash. The cash reserve ratio is 20 per cent. The bank lends the maximum it can to a trader, who pays a supplier, who deposits the whole amount in a second bank.",
+       "hi": "नया बैंक 10,000 की नक़द जमा से खुलता है। नक़द आरक्षित अनुपात 20 प्रतिशत है। बैंक जितना उधार दे सकता है, व्यापारी को देता है, जो वह पूरा आपूर्तिकर्ता को देता है, जो उसे दूसरे बैंक में जमा करता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "The first bank keeps as reserve",
+         "hi": "पहला बैंक आरक्षित रखता है"
+        },
+        "options": [
+         {
+          "en": "2,000",
+          "hi": "2,000"
+         },
+         {
+          "en": "8,000",
+          "hi": "8,000"
+         },
+         {
+          "en": "5,000",
+          "hi": "5,000"
+         },
+         {
+          "en": "1,000",
+          "hi": "1,000"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Right: 20 per cent of 10,000.",
+          "hi": "सही: 10,000 का 20 प्रतिशत।"
+         },
+         {
+          "en": "That is the amount lent.",
+          "hi": "वह उधार दी रकम है।"
+         },
+         {
+          "en": "That is 50 per cent.",
+          "hi": "वह 50 प्रतिशत है।"
+         },
+         {
+          "en": "That is 10 per cent.",
+          "hi": "वह 10 प्रतिशत है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The first bank lends",
+         "hi": "पहला बैंक उधार देता है"
+        },
+        "options": [
+         {
+          "en": "2,000",
+          "hi": "2,000"
+         },
+         {
+          "en": "8,000",
+          "hi": "8,000"
+         },
+         {
+          "en": "10,000",
+          "hi": "10,000"
+         },
+         {
+          "en": "6,000",
+          "hi": "6,000"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "That is the reserve.",
+          "hi": "वह आरक्षित हिस्सा है।"
+         },
+         {
+          "en": "Right: 10,000 minus 2,000.",
+          "hi": "सही: 10,000 में से 2,000।"
+         },
+         {
+          "en": "The whole deposit cannot be lent.",
+          "hi": "पूरी जमा उधार नहीं दी जा सकती।"
+         },
+         {
+          "en": "That implies a 40 per cent reserve.",
+          "hi": "तब आरक्षित 40 प्रतिशत होता।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The second bank receives a deposit of",
+         "hi": "दूसरे बैंक को जमा मिलती है"
+        },
+        "options": [
+         {
+          "en": "10,000",
+          "hi": "10,000"
+         },
+         {
+          "en": "6,400",
+          "hi": "6,400"
+         },
+         {
+          "en": "8,000",
+          "hi": "8,000"
+         },
+         {
+          "en": "2,000",
+          "hi": "2,000"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "No new deposit of that size is created.",
+          "hi": "उतनी बड़ी नई जमा नहीं बनती।"
+         },
+         {
+          "en": "That is what the second bank can lend.",
+          "hi": "वह दूसरे बैंक का उधार है।"
+         },
+         {
+          "en": "Right: the whole loan returns as a deposit.",
+          "hi": "सही: पूरा क़र्ज़ जमा बनकर लौटता है।"
+         },
+         {
+          "en": "That is the first bank's reserve.",
+          "hi": "वह पहले बैंक की आरक्षित निधि है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The second bank can lend",
+         "hi": "दूसरा बैंक उधार दे सकता है"
+        },
+        "options": [
+         {
+          "en": "1,600",
+          "hi": "1,600"
+         },
+         {
+          "en": "2,000",
+          "hi": "2,000"
+         },
+         {
+          "en": "8,000",
+          "hi": "8,000"
+         },
+         {
+          "en": "6,400",
+          "hi": "6,400"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "That is its reserve.",
+          "hi": "वह उसकी आरक्षित निधि है।"
+         },
+         {
+          "en": "That is the first bank's reserve.",
+          "hi": "वह पहले बैंक की आरक्षित निधि है।"
+         },
+         {
+          "en": "It must keep a fifth.",
+          "hi": "उसे पाँचवाँ हिस्सा रखना है।"
+         },
+         {
+          "en": "Right: 8,000 minus 1,600.",
+          "hi": "सही: 8,000 में से 1,600।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Limits to credit creation and the money multiplier",
+    "hi": "साख सृजन की सीमाएँ और मुद्रा गुणक"
+   },
+   "short": {
+    "en": "How far the chain goes",
+    "hi": "कड़ी कहाँ तक चलती है"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Compute the money multiplier from the reserve ratio.",
+     "hi": "आरक्षित अनुपात से मुद्रा गुणक निकालना।"
+    },
+    {
+     "en": "Say why actual credit creation falls short of the formula.",
+     "hi": "बताना कि असली साख सृजन सूत्र से कम क्यों रहता है।"
+    },
+    {
+     "en": "Explain the effect of a higher reserve ratio on total deposits.",
+     "hi": "समझाना कि ऊँचा आरक्षित अनुपात कुल जमा पर क्या असर डालता है।"
+    }
+   ],
+   "ncert": [
+    "3.3.2"
+   ],
+   "terms": [
+    {
+     "en": "Money multiplier",
+     "hi": "मुद्रा गुणक",
+     "gloss": {
+      "en": "The total deposits one new deposit can support, equal to one divided by the reserve ratio.",
+      "hi": "एक नई जमा कितनी कुल जमा सँभाल सकती है, यानी एक भाग आरक्षित अनुपात।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: credit creation",
+      "hi": "इस चैप्टर का टॉपिक 3: साख सृजन"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 3: a loan given by a bank creates",
+       "hi": "टॉपिक 3 से: बैंक का दिया क़र्ज़ बनाता है"
+      },
+      "options": [
+       {
+        "en": "a new deposit",
+        "hi": "नई जमा"
+       },
+       {
+        "en": "a fall in the money supply",
+        "hi": "मुद्रा पूर्ति में गिरावट"
+       },
+       {
+        "en": "a tax",
+        "hi": "एक कर"
+       },
+       {
+        "en": "new currency",
+        "hi": "नई करेंसी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a deposit in the borrower's name.",
+        "hi": "सही: उधार लेने वाले के नाम जमा।"
+       },
+       {
+        "en": "Lending raises the money supply.",
+        "hi": "उधार मुद्रा पूर्ति बढ़ाता है।"
+       },
+       {
+        "en": "A loan creates no tax.",
+        "hi": "क़र्ज़ से कर नहीं बनता।"
+       },
+       {
+        "en": "Notes come from the central bank.",
+        "hi": "नोट केंद्रीय बैंक से आते हैं।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A bank's manager says: with a reserve ratio of 10 per cent, a new deposit of 1,000 can support 10,000 of total deposits. But in his district the figure is nearer 4,000. He blames people who keep cash at home and banks that hold extra reserves.",
+      "hi": "बैंक मैनेजर कहता है: 10 प्रतिशत आरक्षित अनुपात पर 1,000 की नई जमा 10,000 तक कुल जमा सँभाल सकती है। पर उसके ज़िले में आँकड़ा 4,000 के क़रीब है। वह उन लोगों को दोष देता है जो नक़द घर रखते हैं और उन बैंकों को जो ज़्यादा आरक्षित रखते हैं।"
+     },
+     "question": {
+      "en": "Why does the formula give a ceiling that is rarely reached?",
+      "hi": "सूत्र एक ऊपरी सीमा क्यों देता है जहाँ तक पहुँचा ही नहीं जाता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A ceiling, not a forecast",
+      "hi": "ऊपरी सीमा, भविष्यवाणी नहीं"
+     },
+     "plain": {
+      "en": "With a reserve ratio of r, each round keeps r of the deposit and lends the rest. The total of all rounds settles at one divided by r times the first deposit.",
+      "hi": "आरक्षित अनुपात r हो तो हर दौर जमा का r रखकर बाक़ी उधार देता है। सारे दौरों का जोड़ पहली जमा का 1 भाग r गुणा पर ठहरता है।"
+     },
+     "body": [
+      {
+       "en": "So a 10 per cent ratio gives a multiplier of 10 and a 20 per cent ratio gives 5: a higher reserve means a smaller chain.",
+       "hi": "इसलिए 10 प्रतिशत पर गुणक 10 और 20 प्रतिशत पर 5: ऊँचा आरक्षित यानी छोटी कड़ी।"
+      },
+      {
+       "en": "The formula assumes every loan comes back as a deposit and every bank lends to its limit. In practice the public keeps some cash, which is a currency drain, and banks hold excess reserves.",
+       "hi": "सूत्र मानता है कि हर क़र्ज़ जमा बनकर लौटता है और हर बैंक अपनी सीमा तक उधार देता है। असल में जनता कुछ नक़द रखती है, जो नक़द निकासी है, और बैंक ज़्यादा आरक्षित रखते हैं।"
+      },
+      {
+       "en": "It also assumes borrowers are willing. If nobody wants a loan, a bank with reserves still creates nothing.",
+       "hi": "यह भी मानता है कि उधार लेने वाले तैयार हैं। अगर कोई क़र्ज़ न चाहे, आरक्षित निधि वाला बैंक भी कुछ नहीं बनाता।"
+      }
+     ],
+     "board": {
+      "en": "Total deposits = initial deposit times one divided by the reserve ratio, and only when every assumption holds.",
+      "hi": "कुल जमा = शुरुआती जमा गुणा एक भाग आरक्षित अनुपात, और तभी जब हर शर्त पूरी हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A lower and a higher reserve",
+      "hi": "कम और ज़्यादा आरक्षित"
+     },
+     "caption": {
+      "en": "The same first deposit supports a long chain at a low ratio and a short one at a high ratio.",
+      "hi": "वही पहली जमा कम अनुपात पर लंबी कड़ी और ऊँचे अनुपात पर छोटी कड़ी सँभालती है।"
+     },
+     "alt": {
+      "en": "Two columns. On the left a reserve ratio of 10 per cent giving a money multiplier of 10 and total deposits of 10,000 from 1,000. On the right a ratio of 20 per cent giving a multiplier of 5 and 5,000.",
+      "hi": "दो खाने। बाईं ओर 10 प्रतिशत अनुपात, मुद्रा गुणक 10, और 1,000 से कुल जमा 10,000। दाईं ओर 20 प्रतिशत अनुपात, गुणक 5, और 5,000।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 166\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"166\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"tt\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"165\" height=\"126\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><rect x=\"185\" y=\"30\" width=\"165\" height=\"126\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"18\" y=\"50\" text-anchor=\"start\"/><text data-t=\"rh\" class=\"b\" x=\"193\" y=\"50\" text-anchor=\"start\"/><text data-t=\"l1\" class=\"t\" x=\"18\" y=\"74\" text-anchor=\"start\"/><text data-t=\"l2\" class=\"t\" x=\"18\" y=\"104\" text-anchor=\"start\"/><text data-t=\"l3\" class=\"t\" x=\"18\" y=\"134\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"193\" y=\"74\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"193\" y=\"104\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"193\" y=\"134\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "tt": {
+       "en": "Reserve ratio and multiplier",
+       "hi": "आरक्षित अनुपात और गुणक"
+      },
+      "lh": {
+       "en": "Low reserve",
+       "hi": "कम आरक्षित"
+      },
+      "rh": {
+       "en": "High reserve",
+       "hi": "ज़्यादा आरक्षित"
+      },
+      "l1": {
+       "en": "Reserve 10 per cent",
+       "hi": "आरक्षित 10 प्रतिशत"
+      },
+      "l2": {
+       "en": "Money multiplier 10",
+       "hi": "मुद्रा गुणक 10"
+      },
+      "l3": {
+       "en": "Deposits 10,000",
+       "hi": "जमा 10,000"
+      },
+      "r1": {
+       "en": "Reserve 20 per cent",
+       "hi": "आरक्षित 20 प्रतिशत"
+      },
+      "r2": {
+       "en": "Multiplier 5",
+       "hi": "गुणक 5"
+      },
+      "r3": {
+       "en": "Deposits 5,000",
+       "hi": "जमा 5,000"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A new deposit of 2,000 enters the banking system. The reserve ratio is 25 per cent. Find the multiplier and the maximum total deposits. Then find the same for a ratio of 12.5 per cent.",
+      "hi": "बैंकिंग व्यवस्था में 2,000 की नई जमा आती है। आरक्षित अनुपात 25 प्रतिशत है। गुणक और अधिकतम कुल जमा निकालो। फिर 12.5 प्रतिशत अनुपात के लिए वही निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Step 1: at 25 per cent the multiplier is 1 divided by 0.25, which is 4.",
+       "hi": "स्टेप 1: 25 प्रतिशत पर गुणक 1 भाग 0.25, यानी 4।"
+      },
+      {
+       "en": "Step 2: maximum deposits are 2,000 times 4, which is 8,000.",
+       "hi": "स्टेप 2: अधिकतम जमा 2,000 गुणा 4, यानी 8,000।"
+      },
+      {
+       "en": "Step 3: at 12.5 per cent the multiplier is 8, so deposits can reach 16,000.",
+       "hi": "स्टेप 3: 12.5 प्रतिशत पर गुणक 8 है, इसलिए जमा 16,000 तक पहुँच सकती है।"
+      }
+     ],
+     "answer": {
+      "en": "8,000 at 25 per cent and 16,000 at 12.5 per cent. Halving the reserve ratio doubles the ceiling.",
+      "hi": "25 प्रतिशत पर 8,000 और 12.5 प्रतिशत पर 16,000। आरक्षित अनुपात आधा करने से सीमा दोगुनी हो जाती है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: a deposit of 500 with a reserve ratio of 10 per cent.",
+       "hi": "तुम्हारी बारी: 500 की जमा और 10 प्रतिशत आरक्षित अनुपात।"
+      },
+      "shown": [
+       {
+        "en": "The multiplier is one divided by the ratio",
+        "hi": "गुणक एक भाग अनुपात है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Maximum total deposits are",
+        "hi": "अधिकतम कुल जमा हैं"
+       },
+       "options": [
+        {
+         "en": "500",
+         "hi": "500"
+        },
+        {
+         "en": "5,000",
+         "hi": "5,000"
+        },
+        {
+         "en": "4,500",
+         "hi": "4,500"
+        },
+        {
+         "en": "50",
+         "hi": "50"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the first deposit.",
+         "hi": "वह पहली जमा है।"
+        },
+        {
+         "en": "Right: 500 times 10.",
+         "hi": "सही: 500 गुणा 10।"
+        },
+        {
+         "en": "That subtracts the first deposit without reason.",
+         "hi": "वह बिना कारण पहली जमा घटाता है।"
+        },
+        {
+         "en": "That divides by the ratio twice.",
+         "hi": "वह अनुपात से दो बार भाग देता है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-economics-leec1-ch03-reserve",
+     "before": {
+      "en": "Before you run it, predict what a jump in the reserve ratio does to the number of rounds.",
+      "hi": "चलाने से पहले अंदाज़ा लगाओ: आरक्षित अनुपात बढ़ने से दौरों की संख्या का क्या होगा?"
+     },
+     "after": {
+      "en": "The lab shows the chain getting shorter and the total settling lower as the reserve ratio rises.",
+      "hi": "लैब दिखाती है कि आरक्षित अनुपात बढ़ने पर कड़ी छोटी होती और कुल जोड़ नीचे ठहरता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If the reserve ratio rises from 10 to 20 per cent, the money multiplier",
+       "hi": "अगर आरक्षित अनुपात 10 से 20 प्रतिशत हो जाए, तो मुद्रा गुणक"
+      },
+      "options": [
+       {
+        "en": "becomes zero",
+        "hi": "शून्य होगा"
+       },
+       {
+        "en": "doubles",
+        "hi": "दोगुना होगा"
+       },
+       {
+        "en": "halves",
+        "hi": "आधा होगा"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहेगा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It never reaches zero.",
+        "hi": "वह कभी शून्य नहीं होता।"
+       },
+       {
+        "en": "A higher reserve supports less credit.",
+        "hi": "ऊँचा आरक्षित कम साख सँभालता है।"
+       },
+       {
+        "en": "Right: 10 falls to 5.",
+        "hi": "सही: 10 से 5।"
+       },
+       {
+        "en": "The ratio changed, so the multiplier changes.",
+        "hi": "अनुपात बदला, तो गुणक बदलेगा।"
+       }
+      ],
+      "id": "t04-g1"
+     },
+     "hint": {
+      "en": "Write 1 divided by the ratio for both cases and compare.",
+      "hi": "दोनों के लिए एक भाग अनुपात लिखो और तुलना करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The money multiplier says exactly how much money a deposit will create.",
+      "hi": "मुद्रा गुणक बताता है कि जमा ठीक कितना पैसा बनाएगी।"
+     },
+     "right": {
+      "en": "It gives the maximum, reached only if every loan is redeposited and every bank lends to its limit.",
+      "hi": "वह अधिकतम देता है, जो तभी मिलता है जब हर क़र्ज़ फिर जमा हो और हर बैंक सीमा तक उधार दे।"
+     },
+     "why": {
+      "en": "Cash kept by the public and excess reserves held by banks both leak out of the chain, so the real figure is smaller.",
+      "hi": "जनता का रखा नक़द और बैंकों की ज़्यादा आरक्षित निधि दोनों कड़ी से बाहर रिसते हैं, इसलिए असली आँकड़ा कम होता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The money multiplier is one divided by the reserve ratio.",
+       "hi": "मुद्रा गुणक एक भाग आरक्षित अनुपात है।"
+      },
+      {
+       "en": "A higher reserve ratio means a smaller multiplier and less credit.",
+       "hi": "ऊँचा आरक्षित अनुपात छोटा गुणक और कम साख देता है।"
+      },
+      {
+       "en": "Currency drain, excess reserves and unwilling borrowers keep real credit below the ceiling.",
+       "hi": "नक़द निकासी, ज़्यादा आरक्षित निधि और उधार न चाहने वाले, असली साख को सीमा से नीचे रखते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Numerical questions give the ratio and the deposit. Write the multiplier as a fraction first, then multiply.",
+      "hi": "आँकड़ों वाले सवाल अनुपात और जमा देते हैं। पहले गुणक भिन्न में लिखो, फिर गुणा करो।"
+     },
+     "marks": {
+      "en": "3 marks",
+      "hi": "3 अंक"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The formula assumes the whole loan comes back as a deposit. In his district people keep cash at home and banks keep extra reserves, so each round is smaller than the formula allows. 10,000 is the ceiling; 4,000 is what the district actually reached.",
+      "hi": "सूत्र मानता है कि पूरा क़र्ज़ जमा बनकर लौटता है। उसके ज़िले में लोग नक़द घर रखते हैं और बैंक ज़्यादा आरक्षित रखते हैं, इसलिए हर दौर सूत्र से छोटा है। 10,000 ऊपरी सीमा है; 4,000 ज़िले ने सचमुच छुआ।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The money multiplier equals",
+       "hi": "मुद्रा गुणक बराबर है"
+      },
+      "options": [
+       {
+        "en": "one plus the reserve ratio",
+        "hi": "एक प्लस आरक्षित अनुपात"
+       },
+       {
+        "en": "the deposit times the ratio",
+        "hi": "जमा गुणा अनुपात"
+       },
+       {
+        "en": "the reserve ratio",
+        "hi": "आरक्षित अनुपात"
+       },
+       {
+        "en": "one divided by the reserve ratio",
+        "hi": "एक भाग आरक्षित अनुपात"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would exceed the correct value.",
+        "hi": "वह सही मान से बड़ा होता।"
+       },
+       {
+        "en": "That is not a multiplier.",
+        "hi": "वह गुणक नहीं है।"
+       },
+       {
+        "en": "The ratio itself is a share, not a multiplier.",
+        "hi": "अनुपात ख़ुद एक हिस्सा है, गुणक नहीं।"
+       },
+       {
+        "en": "Right: the reciprocal of the ratio.",
+        "hi": "सही: अनुपात का उलटा।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With a reserve ratio of 20 per cent, a new deposit of 1,000 can support total deposits of",
+       "hi": "20 प्रतिशत आरक्षित अनुपात पर 1,000 की नई जमा कुल जमा सँभाल सकती है"
+      },
+      "options": [
+       {
+        "en": "5,000",
+        "hi": "5,000"
+       },
+       {
+        "en": "1,200",
+        "hi": "1,200"
+       },
+       {
+        "en": "10,000",
+        "hi": "10,000"
+       },
+       {
+        "en": "2,000",
+        "hi": "2,000"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 1,000 times 5.",
+        "hi": "सही: 1,000 गुणा 5।"
+       },
+       {
+        "en": "That adds the ratio only.",
+        "hi": "वह सिर्फ़ अनुपात जोड़ता है।"
+       },
+       {
+        "en": "That is a 10 per cent ratio.",
+        "hi": "वह 10 प्रतिशत अनुपात है।"
+       },
+       {
+        "en": "That is a multiplier of 2.",
+        "hi": "वह गुणक 2 है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Currency drain means",
+       "hi": "नक़द निकासी का मतलब है"
+      },
+      "options": [
+       {
+        "en": "banks keep extra reserves",
+        "hi": "बैंक ज़्यादा आरक्षित रखते हैं"
+       },
+       {
+        "en": "the public keeps cash instead of depositing it",
+        "hi": "जनता जमा की जगह नक़द रखती है"
+       },
+       {
+        "en": "the central bank prints less",
+        "hi": "केंद्रीय बैंक कम छापता है"
+       },
+       {
+        "en": "loans are repaid early",
+        "hi": "क़र्ज़ जल्दी लौटाए जाते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is excess reserves.",
+        "hi": "वह ज़्यादा आरक्षित निधि है।"
+       },
+       {
+        "en": "Right: cash outside the banking chain.",
+        "hi": "सही: बैंकिंग कड़ी से बाहर नक़द।"
+       },
+       {
+        "en": "Printing is a separate decision.",
+        "hi": "छापना अलग फ़ैसला है।"
+       },
+       {
+        "en": "Repayment reduces deposits differently.",
+        "hi": "जल्दी लौटाना जमा को अलग तरह से घटाता है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which factor does not reduce actual credit creation below the multiplier's ceiling?",
+       "hi": "कौन सा कारण असली साख सृजन को गुणक की सीमा से नीचे नहीं लाता"
+      },
+      "options": [
+       {
+        "en": "Excess reserves held by banks",
+        "hi": "बैंकों की ज़्यादा आरक्षित निधि"
+       },
+       {
+        "en": "Borrowers who do not want loans",
+        "hi": "उधार न चाहने वाले"
+       },
+       {
+        "en": "A higher cash reserve ratio",
+        "hi": "ऊँचा नक़द आरक्षित अनुपात"
+       },
+       {
+        "en": "Currency held by the public",
+        "hi": "जनता का रखा नक़द"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Excess reserves are not lent.",
+        "hi": "ज़्यादा आरक्षित निधि उधार नहीं दी जाती।"
+       },
+       {
+        "en": "No borrower means no new deposit.",
+        "hi": "उधार लेने वाला न हो तो नई जमा नहीं।"
+       },
+       {
+        "en": "Right: that changes the ceiling itself rather than falling short of it.",
+        "hi": "सही: वह सीमा ही बदल देता है, उससे नीचे नहीं लाता।"
+       },
+       {
+        "en": "Cash outside banks stops the chain.",
+        "hi": "बैंकों से बाहर नक़द कड़ी रोकता है।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A higher cash reserve ratio reduces the money multiplier.",
+       "hi": "ऊँचा नक़द आरक्षित अनुपात मुद्रा गुणक घटाता है।"
+      },
+      "reason": {
+       "en": "Less of each deposit can be lent on.",
+       "hi": "हर जमा का कम हिस्सा आगे उधार दिया जा सकता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true and the reason explains it.",
+        "hi": "दोनों सही और कारण समझाता है।"
+       },
+       {
+        "en": "The reason does explain it.",
+        "hi": "कारण इसे समझाता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "The reason is true and it explains the statement.",
+        "hi": "कारण सही है और कथन समझाता है।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The multiplier formula tells the exact amount of money a deposit will create.",
+       "hi": "गुणक सूत्र बताता है कि जमा ठीक कितना पैसा बनाएगी।"
+      },
+      "reason": {
+       "en": "Every loan is redeposited in full in the same banking system.",
+       "hi": "हर क़र्ज़ पूरा उसी बैंकिंग व्यवस्था में जमा हो जाता है।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "The statement is false: it gives a maximum.",
+        "hi": "कथन ग़लत है: वह अधिकतम देता है।"
+       },
+       {
+        "en": "The statement is false, so this does not fit.",
+        "hi": "कथन ग़लत है, इसलिए यह नहीं बैठता।"
+       },
+       {
+        "en": "Right: the statement is false though the assumption is the reason it fails.",
+        "hi": "सही: कथन ग़लत है, हालाँकि वही मान्यता इसे ग़लत बनाती है।"
+       },
+       {
+        "en": "The statement is false.",
+        "hi": "कथन ग़लत है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A deposit of 1,000 with a 12.5 per cent reserve ratio can support deposits of",
+       "hi": "12.5 प्रतिशत आरक्षित अनुपात पर 1,000 की जमा जमा सँभाल सकती है"
+      },
+      "options": [
+       {
+        "en": "1,125",
+        "hi": "1,125"
+       },
+       {
+        "en": "4,000",
+        "hi": "4,000"
+       },
+       {
+        "en": "12,500",
+        "hi": "12,500"
+       },
+       {
+        "en": "8,000",
+        "hi": "8,000"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds the ratio only.",
+        "hi": "वह सिर्फ़ अनुपात जोड़ता है।"
+       },
+       {
+        "en": "That is a 25 per cent ratio.",
+        "hi": "वह 25 प्रतिशत अनुपात है।"
+       },
+       {
+        "en": "That is a 8 per cent ratio.",
+        "hi": "वह 8 प्रतिशत अनुपात है।"
+       },
+       {
+        "en": "Right: multiplier of 8.",
+        "hi": "सही: गुणक 8।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "analyse",
+      "stem": {
+       "en": "A district's banks receive a new deposit of 5,000. The central bank has set the cash reserve ratio at 10 per cent. In the same district people keep about a fifth of their money as cash at home, and the banks hold 5 per cent of deposits as extra reserves.",
+       "hi": "ज़िले के बैंकों को 5,000 की नई जमा मिलती है। केंद्रीय बैंक ने नक़द आरक्षित अनुपात 10 प्रतिशत रखा है। उसी ज़िले में लोग अपने पैसे का लगभग पाँचवाँ हिस्सा घर नक़द रखते हैं, और बैंक जमा का 5 प्रतिशत ज़्यादा आरक्षित रखते हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "The multiplier from the official ratio alone is",
+         "hi": "सिर्फ़ सरकारी अनुपात से गुणक है"
+        },
+        "options": [
+         {
+          "en": "10",
+          "hi": "10"
+         },
+         {
+          "en": "20",
+          "hi": "20"
+         },
+         {
+          "en": "15",
+          "hi": "15"
+         },
+         {
+          "en": "5",
+          "hi": "5"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Right: 1 divided by 0.10.",
+          "hi": "सही: 1 भाग 0.10।"
+         },
+         {
+          "en": "That is a 5 per cent ratio.",
+          "hi": "वह 5 प्रतिशत अनुपात है।"
+         },
+         {
+          "en": "That adds the ratio to the multiplier.",
+          "hi": "वह अनुपात गुणक में जोड़ता है।"
+         },
+         {
+          "en": "That is a 20 per cent ratio.",
+          "hi": "वह 20 प्रतिशत अनुपात है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The ceiling on total deposits from the official ratio is",
+         "hi": "सरकारी अनुपात से कुल जमा की सीमा है"
+        },
+        "options": [
+         {
+          "en": "5,000",
+          "hi": "5,000"
+         },
+         {
+          "en": "50,000",
+          "hi": "50,000"
+         },
+         {
+          "en": "25,000",
+          "hi": "25,000"
+         },
+         {
+          "en": "10,000",
+          "hi": "10,000"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "That is the first deposit.",
+          "hi": "वह पहली जमा है।"
+         },
+         {
+          "en": "Right: 5,000 times 10.",
+          "hi": "सही: 5,000 गुणा 10।"
+         },
+         {
+          "en": "That is a multiplier of 5.",
+          "hi": "वह गुणक 5 है।"
+         },
+         {
+          "en": "That is a multiplier of 2.",
+          "hi": "वह गुणक 2 है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The cash people keep at home",
+         "hi": "लोगों का घर में रखा नक़द"
+        },
+        "options": [
+         {
+          "en": "is counted as bank reserves",
+          "hi": "बैंक की आरक्षित निधि गिना जाता है"
+         },
+         {
+          "en": "adds to the chain",
+          "hi": "कड़ी बढ़ाता है"
+         },
+         {
+          "en": "is a currency drain that shortens the chain",
+          "hi": "नक़द निकासी है जो कड़ी छोटी करती है"
+         },
+         {
+          "en": "changes the reserve ratio",
+          "hi": "आरक्षित अनुपात बदलता है"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Reserves sit with the central bank, not at home.",
+          "hi": "आरक्षित निधि केंद्रीय बैंक के पास होती है, घर में नहीं।"
+         },
+         {
+          "en": "It never returns to a bank.",
+          "hi": "वह बैंक में लौटता ही नहीं।"
+         },
+         {
+          "en": "Right: it leaves the banking chain.",
+          "hi": "सही: वह बैंकिंग कड़ी से बाहर चला जाता है।"
+         },
+         {
+          "en": "The ratio is set by the central bank.",
+          "hi": "अनुपात केंद्रीय बैंक तय करता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Actual total deposits will be",
+         "hi": "असली कुल जमा होगी"
+        },
+        "options": [
+         {
+          "en": "equal to 5,000",
+          "hi": "5,000 के बराबर"
+         },
+         {
+          "en": "above 50,000",
+          "hi": "50,000 से ऊपर"
+         },
+         {
+          "en": "exactly 50,000",
+          "hi": "ठीक 50,000"
+         },
+         {
+          "en": "below 50,000",
+          "hi": "50,000 से नीचे"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The chain does create some deposits.",
+          "hi": "कड़ी कुछ जमा बनाती है।"
+         },
+         {
+          "en": "Nothing pushes above the ceiling.",
+          "hi": "कोई चीज़ सीमा से ऊपर नहीं धकेलती।"
+         },
+         {
+          "en": "That needs every rupee redeposited.",
+          "hi": "उसके लिए हर रुपया जमा होना चाहिए।"
+         },
+         {
+          "en": "Right: the drain and excess reserves both reduce it.",
+          "hi": "सही: निकासी और ज़्यादा आरक्षित निधि दोनों इसे घटाते हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "The central bank's tools",
+    "hi": "केंद्रीय बैंक के औज़ार"
+   },
+   "short": {
+    "en": "How the RBI changes the money supply",
+    "hi": "आरबीआई पैसे की पूर्ति कैसे बदलती है"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Name the main quantitative tools of monetary policy.",
+     "hi": "मौद्रिक नीति के मुख्य मात्रात्मक औज़ार बताना।"
+    },
+    {
+     "en": "Say which way each tool moves the money supply.",
+     "hi": "हर औज़ार मुद्रा पूर्ति को किस दिशा में हिलाता है, बताना।"
+    },
+    {
+     "en": "Explain the difference between quantitative and qualitative tools.",
+     "hi": "मात्रात्मक और गुणात्मक औज़ारों का फ़र्क़ समझाना।"
+    }
+   ],
+   "ncert": [
+    "3.4"
+   ],
+   "terms": [
+    {
+     "en": "Repo rate",
+     "hi": "रेपो दर",
+     "gloss": {
+      "en": "The rate at which banks borrow short-term money from the central bank.",
+      "hi": "वह दर जिस पर बैंक केंद्रीय बैंक से अल्पकालीन पैसा उधार लेते हैं।"
+     }
+    },
+    {
+     "en": "Open market operations",
+     "hi": "खुला बाज़ार परिचालन",
+     "gloss": {
+      "en": "The central bank's buying and selling of government securities to change bank reserves.",
+      "hi": "बैंकों की आरक्षित निधि बदलने के लिए केंद्रीय बैंक का सरकारी प्रतिभूतियाँ ख़रीदना और बेचना।"
+     }
+    },
+    {
+     "en": "Statutory liquidity ratio",
+     "hi": "सांविधिक तरलता अनुपात",
+     "gloss": {
+      "en": "The share of deposits banks must hold in liquid assets such as government securities.",
+      "hi": "जमा का वह हिस्सा जो बैंकों को सरकारी प्रतिभूतियों जैसी तरल परिसंपत्तियों में रखना पड़ता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: the multiplier",
+      "hi": "इस चैप्टर का टॉपिक 4: गुणक"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 4: the money multiplier equals",
+       "hi": "टॉपिक 4 से: मुद्रा गुणक बराबर है"
+      },
+      "options": [
+       {
+        "en": "one divided by the reserve ratio",
+        "hi": "एक भाग आरक्षित अनुपात"
+       },
+       {
+        "en": "one plus the reserve ratio",
+        "hi": "एक प्लस आरक्षित अनुपात"
+       },
+       {
+        "en": "deposits times the ratio",
+        "hi": "जमा गुणा अनुपात"
+       },
+       {
+        "en": "the reserve ratio",
+        "hi": "आरक्षित अनुपात"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the reciprocal.",
+        "hi": "सही: उलटा।"
+       },
+       {
+        "en": "That overstates it.",
+        "hi": "वह इसे बढ़ा-चढ़ा देता है।"
+       },
+       {
+        "en": "That is not a multiplier.",
+        "hi": "वह गुणक नहीं है।"
+       },
+       {
+        "en": "The ratio is a share, not a multiplier.",
+        "hi": "अनुपात हिस्सा है, गुणक नहीं।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Prices are rising fast and the central bank's governor says the economy has too much money chasing too few goods. In the next fortnight the bank raises one rate, raises one ratio, and sells securities in the market.",
+      "hi": "कीमतें तेज़ी से बढ़ रही हैं और केंद्रीय बैंक का गवर्नर कहता है कि अर्थव्यवस्था में माल से ज़्यादा पैसा घूम रहा है। अगले पखवाड़े बैंक एक दर बढ़ाता है, एक अनुपात बढ़ाता है, और बाज़ार में प्रतिभूतियाँ बेचता है।"
+     },
+     "question": {
+      "en": "How do three small decisions in a central bank reach a shopkeeper's till?",
+      "hi": "केंद्रीय बैंक के तीन छोटे फ़ैसले दुकानदार के गल्ले तक कैसे पहुँचते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three levers and a rule",
+      "hi": "तीन लीवर और एक नियम"
+     },
+     "plain": {
+      "en": "The central bank cannot tell a bank whom to lend to, but it can change the price of money, the amount banks must hold back, and the cash in the system.",
+      "hi": "केंद्रीय बैंक बैंक को यह नहीं बता सकता कि किसे उधार दे, पर वह पैसे की क़ीमत, बैंकों को रोकनी पड़ने वाली रकम, और व्यवस्था में नक़द बदल सकता है।"
+     },
+     "body": [
+      {
+       "en": "Raising the repo rate makes borrowing from the central bank costlier, so banks lend less and the money supply grows slower.",
+       "hi": "रेपो दर बढ़ाने से केंद्रीय बैंक से उधार महँगा होता है, इसलिए बैंक कम उधार देते हैं और मुद्रा पूर्ति धीरे बढ़ती है।"
+      },
+      {
+       "en": "Raising the cash reserve ratio or the statutory liquidity ratio locks up more of each deposit, which lowers the money multiplier.",
+       "hi": "नक़द आरक्षित अनुपात या सांविधिक तरलता अनुपात बढ़ाने से हर जमा का ज़्यादा हिस्सा बँध जाता है, जिससे मुद्रा गुणक घटता है।"
+      },
+      {
+       "en": "Selling government securities in the open market takes cash out of the banks that buy them, so reserves fall.",
+       "hi": "खुले बाज़ार में सरकारी प्रतिभूतियाँ बेचने से ख़रीदने वाले बैंकों का नक़द निकल जाता है, इसलिए आरक्षित निधि घटती है।"
+      }
+     ],
+     "board": {
+      "en": "Quantitative tools change the amount of money in the system. Qualitative tools change where credit goes: margin requirements, moral suasion, credit rationing and direct action.",
+      "hi": "मात्रात्मक औज़ार व्यवस्था में पैसे की मात्रा बदलते हैं। गुणात्मक औज़ार बदलते हैं कि साख कहाँ जाए: मार्जिन ज़रूरत, नैतिक दबाव, साख की राशनिंग और सीधी कार्रवाई।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Levers that reduce the money supply",
+      "hi": "मुद्रा पूर्ति घटाने वाले लीवर"
+     },
+     "caption": {
+      "en": "Each step is a central bank action and its effect on credit.",
+      "hi": "हर पड़ाव केंद्रीय बैंक की कार्रवाई और साख पर उसका असर है।"
+     },
+     "alt": {
+      "en": "A chain of four boxes. The central bank raises the repo rate. It raises the cash reserve ratio. It sells securities in the open market. Credit and the money supply grow more slowly.",
+      "hi": "चार खानों की कड़ी। केंद्रीय बैंक रेपो दर बढ़ाता है। नक़द आरक्षित अनुपात बढ़ाता है। खुले बाज़ार में प्रतिभूतियाँ बेचता है। साख और मुद्रा पूर्ति धीरे बढ़ते हैं।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"tt\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "tt": {
+       "en": "Tightening the money supply",
+       "hi": "मुद्रा पूर्ति कसना"
+      },
+      "s1": {
+       "en": "Raise the repo rate",
+       "hi": "रेपो दर बढ़ाओ"
+      },
+      "s2": {
+       "en": "Raise the statutory liquidity ratio",
+       "hi": "सांविधिक तरलता अनुपात बढ़ाओ"
+      },
+      "s3": {
+       "en": "Sell securities: open market operations",
+       "hi": "प्रतिभूतियाँ बेचो: खुला बाज़ार परिचालन"
+      },
+      "s4": {
+       "en": "Credit grows slower",
+       "hi": "साख धीरे बढ़ती है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The central bank wants to reduce the money supply. (a) It raises the repo rate from 6 to 6.5 per cent. (b) It raises the cash reserve ratio from 4 to 5 per cent. (c) It sells 5,000 crore of securities. Explain the effect of each and say which works fastest.",
+      "hi": "केंद्रीय बैंक मुद्रा पूर्ति घटाना चाहता है। (a) रेपो दर 6 से 6.5 प्रतिशत करता है। (b) नक़द आरक्षित अनुपात 4 से 5 प्रतिशत करता है। (c) 5,000 करोड़ की प्रतिभूतियाँ बेचता है। हर एक का असर बताओ और कौन सबसे तेज़ काम करता है।"
+     },
+     "steps": [
+      {
+       "en": "(a) A higher repo rate raises the cost of funds, so loans become dearer and credit demand falls.",
+       "hi": "(a) ऊँची रेपो दर से पैसे की लागत बढ़ती है, इसलिए क़र्ज़ महँगा होता और माँग घटती है।"
+      },
+      {
+       "en": "(b) A higher cash reserve ratio locks more of every deposit, so each deposit supports fewer loans.",
+       "hi": "(b) ऊँचा नक़द आरक्षित अनुपात हर जमा का ज़्यादा हिस्सा बाँधता है, इसलिए हर जमा कम क़र्ज़ सँभालती है।"
+      },
+      {
+       "en": "(c) Selling securities takes cash from the buyers at once, so bank reserves fall immediately.",
+       "hi": "(c) प्रतिभूतियाँ बेचने से ख़रीदारों का नक़द तुरंत निकलता है, इसलिए बैंकों की आरक्षित निधि फ़ौरन घटती है।"
+      }
+     ],
+     "answer": {
+      "en": "All three reduce the money supply. Open market operations act most directly and fastest, because they change reserves on the day of the sale; the ratios act through the multiplier over the following weeks.",
+      "hi": "तीनों मुद्रा पूर्ति घटाते हैं। खुला बाज़ार परिचालन सबसे सीधे और तेज़ काम करता है, क्योंकि वह बिक्री के दिन ही आरक्षित निधि बदल देता है; अनुपात गुणक से अगले हफ़्तों में असर डालते हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: the bank cuts the repo rate and buys securities in the market.",
+       "hi": "तुम्हारी बारी: बैंक रेपो दर घटाता है और बाज़ार में प्रतिभूतियाँ ख़रीदता है।"
+      },
+      "shown": [
+       {
+        "en": "Both actions push in the same direction",
+        "hi": "दोनों कार्रवाइयाँ एक ही दिशा में धकेलती हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "These two actions",
+        "hi": "ये दो कार्रवाइयाँ"
+       },
+       "options": [
+        {
+         "en": "reduce the money supply",
+         "hi": "मुद्रा पूर्ति घटाती हैं"
+        },
+        {
+         "en": "expand the money supply",
+         "hi": "मुद्रा पूर्ति बढ़ाती हैं"
+        },
+        {
+         "en": "have opposite effects",
+         "hi": "उलटे असर डालती हैं"
+        },
+        {
+         "en": "change only the exchange rate",
+         "hi": "सिर्फ़ विनिमय दर बदलती हैं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Both loosen credit.",
+         "hi": "दोनों साख ढीली करती हैं।"
+        },
+        {
+         "en": "Right: cheaper borrowing and more reserves both expand money.",
+         "hi": "सही: सस्ता उधार और ज़्यादा आरक्षित निधि, दोनों पैसा बढ़ाते हैं।"
+        },
+        {
+         "en": "They push the same way.",
+         "hi": "वे एक ही दिशा में हैं।"
+        },
+        {
+         "en": "The exchange rate is a separate market.",
+         "hi": "विनिमय दर अलग बाज़ार है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-economics-leec1-ch03-tools",
+     "before": {
+      "en": "Before you match, decide for each tool whether it adds money or takes it away.",
+      "hi": "मिलाने से पहले हर औज़ार के लिए तय करो: वह पैसा जोड़ता है या निकालता है?"
+     },
+     "after": {
+      "en": "The match shows the same three levers working in both directions, tight and easy.",
+      "hi": "मिलान दिखाता है कि वही तीन लीवर दोनों दिशाओं में काम करते हैं, कसते और ढीले।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To reduce the money supply, the central bank should",
+       "hi": "मुद्रा पूर्ति घटाने के लिए केंद्रीय बैंक को"
+      },
+      "options": [
+       {
+        "en": "buy government securities",
+        "hi": "सरकारी प्रतिभूतियाँ ख़रीदनी चाहिए"
+       },
+       {
+        "en": "lower the cash reserve ratio",
+        "hi": "नक़द आरक्षित अनुपात घटाना चाहिए"
+       },
+       {
+        "en": "raise the repo rate",
+        "hi": "रेपो दर बढ़ानी चाहिए"
+       },
+       {
+        "en": "lend more to banks",
+        "hi": "बैंकों को ज़्यादा उधार देना चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Buying adds reserves.",
+        "hi": "ख़रीद आरक्षित निधि जोड़ती है।"
+       },
+       {
+        "en": "A lower ratio frees reserves.",
+        "hi": "कम अनुपात आरक्षित निधि मुक्त करता है।"
+       },
+       {
+        "en": "Right: dearer borrowing slows credit.",
+        "hi": "सही: महँगा उधार साख धीमी करता है।"
+       },
+       {
+        "en": "Lending more adds money.",
+        "hi": "ज़्यादा उधार पैसा जोड़ता है।"
+       }
+      ],
+      "id": "t05-g1"
+     },
+     "hint": {
+      "en": "For each tool ask: does it give banks more cash to lend, or take cash away?",
+      "hi": "हर औज़ार से पूछो: वह बैंकों को उधार देने के लिए ज़्यादा नक़द देता है या नक़द निकालता है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The central bank decides how much each bank lends to each customer.",
+      "hi": "केंद्रीय बैंक तय करता है कि हर बैंक हर ग्राहक को कितना उधार दे।"
+     },
+     "right": {
+      "en": "It changes the price and the quantity of funds available to banks, and banks decide their own lending.",
+      "hi": "वह बैंकों को मिलने वाले पैसे की क़ीमत और मात्रा बदलता है, और उधार देने का फ़ैसला बैंक करते हैं।"
+     },
+     "why": {
+      "en": "Direct lending decisions would need the bank to know every borrower. Monetary policy works through incentives: make credit costlier or cheaper and the totals move.",
+      "hi": "सीधे फ़ैसले के लिए हर उधार लेने वाले को जानना पड़ेगा। मौद्रिक नीति प्रोत्साहन से चलती है: साख महँगी या सस्ती करो और जोड़ हिल जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The repo rate, the cash reserve ratio, the statutory liquidity ratio and open market operations are the main quantitative tools.",
+       "hi": "रेपो दर, नक़द आरक्षित अनुपात, सांविधिक तरलता अनुपात और खुला बाज़ार परिचालन मुख्य मात्रात्मक औज़ार हैं।"
+      },
+      {
+       "en": "Raising a rate or a ratio and selling securities reduce the money supply; the reverse expands it.",
+       "hi": "दर या अनुपात बढ़ाना और प्रतिभूतियाँ बेचना मुद्रा पूर्ति घटाते हैं; उलटा बढ़ाता है।"
+      },
+      {
+       "en": "Qualitative tools change where credit goes, not how much exists.",
+       "hi": "गुणात्मक औज़ार बदलते हैं कि साख कहाँ जाए, कितनी हो, नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Direction questions are common. Write the tool, then the arrow: reserves fall, multiplier falls, money supply falls.",
+      "hi": "दिशा वाले सवाल आम हैं। पहले औज़ार, फिर तीर लिखो: आरक्षित निधि घटी, गुणक घटा, मुद्रा पूर्ति घटी।"
+     },
+     "marks": {
+      "en": "3 marks",
+      "hi": "3 अंक"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The same puzzle sits behind both scenes: money is accepted by everyone, so a bank can write a deposit instead of handing over cash. That is why the potter's trade no longer waits for a matching want, and why a loan can create money the vault never held.",
+      "hi": "दोनों दृश्यों के पीछे एक ही पहेली है: पैसा सब स्वीकार करते हैं, इसलिए बैंक नक़द देने की जगह जमा लिख सकता है। इसीलिए कुम्हार का सौदा मिलती माँग का इंतज़ार नहीं करता, और इसीलिए क़र्ज़ ऐसा पैसा बना सकता है जो तिजोरी में कभी था ही नहीं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The three decisions reach the till through credit. A dearer repo makes the shopkeeper's overdraft costlier, a higher reserve ratio leaves the bank less to lend, and the securities sold take cash out of the system. Less money chases the same goods.",
+      "hi": "तीनों फ़ैसले साख के रास्ते गल्ले तक पहुँचते हैं। महँगा रेपो दुकानदार का ओवरड्राफ़्ट महँगा करता है, ऊँचा आरक्षित अनुपात बैंक के पास उधार देने के लिए कम छोड़ता है, और बेची प्रतिभूतियाँ व्यवस्था से नक़द निकालती हैं। वही माल, कम पैसा।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is a quantitative tool of monetary policy?",
+       "hi": "कौन मौद्रिक नीति का मात्रात्मक औज़ार है?"
+      },
+      "options": [
+       {
+        "en": "Credit rationing",
+        "hi": "साख की राशनिंग"
+       },
+       {
+        "en": "Moral suasion",
+        "hi": "नैतिक दबाव"
+       },
+       {
+        "en": "Margin requirement",
+        "hi": "मार्जिन ज़रूरत"
+       },
+       {
+        "en": "Cash reserve ratio",
+        "hi": "नक़द आरक्षित अनुपात"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is qualitative.",
+        "hi": "वह गुणात्मक है।"
+       },
+       {
+        "en": "That is qualitative.",
+        "hi": "वह गुणात्मक है।"
+       },
+       {
+        "en": "That is qualitative.",
+        "hi": "वह गुणात्मक है।"
+       },
+       {
+        "en": "Right: it changes the quantity of money.",
+        "hi": "सही: वह पैसे की मात्रा बदलता है।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Selling government securities by the central bank",
+       "hi": "केंद्रीय बैंक का सरकारी प्रतिभूतियाँ बेचना"
+      },
+      "options": [
+       {
+        "en": "lowers bank reserves",
+        "hi": "बैंकों की आरक्षित निधि घटाता है"
+       },
+       {
+        "en": "leaves reserves unchanged",
+        "hi": "आरक्षित निधि वैसी रखता है"
+       },
+       {
+        "en": "raises the multiplier",
+        "hi": "गुणक बढ़ाता है"
+       },
+       {
+        "en": "raises bank reserves",
+        "hi": "बैंकों की आरक्षित निधि बढ़ाता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the buyers pay cash out of reserves.",
+        "hi": "सही: ख़रीदार आरक्षित निधि से नक़द देते हैं।"
+       },
+       {
+        "en": "Reserves fall by the value bought.",
+        "hi": "आरक्षित निधि ख़रीदी कीमत के बराबर घटती है।"
+       },
+       {
+        "en": "The multiplier depends on the ratio.",
+        "hi": "गुणक अनुपात पर निर्भर है।"
+       },
+       {
+        "en": "Buying raises reserves.",
+        "hi": "ख़रीद आरक्षित निधि बढ़ाती है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A rise in the repo rate makes credit",
+       "hi": "रेपो दर बढ़ने से साख"
+      },
+      "options": [
+       {
+        "en": "cheaper",
+        "hi": "सस्ती होती है"
+       },
+       {
+        "en": "dearer",
+        "hi": "महँगी होती है"
+       },
+       {
+        "en": "unlimited",
+        "hi": "असीमित होती है"
+       },
+       {
+        "en": "free of risk",
+        "hi": "जोखिम-मुक्त होती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A higher rate raises the cost of funds.",
+        "hi": "ऊँची दर पैसे की लागत बढ़ाती है।"
+       },
+       {
+        "en": "Right: borrowing costs more.",
+        "hi": "सही: उधार महँगा होता है।"
+       },
+       {
+        "en": "Nothing becomes unlimited.",
+        "hi": "कुछ असीमित नहीं होता।"
+       },
+       {
+        "en": "Risk is unchanged by the rate.",
+        "hi": "दर से जोखिम नहीं बदलता।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A margin requirement on loans for consumer durables is",
+       "hi": "उपभोक्ता टिकाऊ वस्तुओं के क़र्ज़ पर मार्जिन ज़रूरत है"
+      },
+      "options": [
+       {
+        "en": "an exchange rate tool",
+        "hi": "एक विनिमय दर औज़ार"
+       },
+       {
+        "en": "a quantitative tool",
+        "hi": "एक मात्रात्मक औज़ार"
+       },
+       {
+        "en": "a qualitative tool",
+        "hi": "एक गुणात्मक औज़ार"
+       },
+       {
+        "en": "a fiscal tool",
+        "hi": "एक राजकोषीय औज़ार"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The exchange rate is separate.",
+        "hi": "विनिमय दर अलग है।"
+       },
+       {
+        "en": "It does not change the total money supply directly.",
+        "hi": "वह कुल मुद्रा पूर्ति सीधे नहीं बदलता।"
+       },
+       {
+        "en": "Right: it directs credit away from one use.",
+        "hi": "सही: वह साख को एक उपयोग से हटाता है।"
+       },
+       {
+        "en": "Fiscal tools are taxes and spending.",
+        "hi": "राजकोषीय औज़ार कर और ख़र्च हैं।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Raising the cash reserve ratio reduces the money multiplier.",
+       "hi": "नक़द आरक्षित अनुपात बढ़ाने से मुद्रा गुणक घटता है।"
+      },
+      "reason": {
+       "en": "Banks can lend a smaller share of each deposit.",
+       "hi": "बैंक हर जमा का छोटा हिस्सा उधार दे सकते हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true and the reason explains it.",
+        "hi": "दोनों सही और कारण समझाता है।"
+       },
+       {
+        "en": "The reason does explain it.",
+        "hi": "कारण इसे समझाता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "The reason is true and it explains the statement.",
+        "hi": "कारण सही है और कथन समझाता है।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Open market operations change bank reserves.",
+       "hi": "खुला बाज़ार परिचालन बैंकों की आरक्षित निधि बदलता है।"
+      },
+      "reason": {
+       "en": "Buying or selling securities is paid for in cash.",
+       "hi": "प्रतिभूतियाँ ख़रीदना या बेचना नक़द में चुकाया जाता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true and the reason explains it.",
+        "hi": "दोनों सही और कारण समझाता है।"
+       },
+       {
+        "en": "The reason does explain it.",
+        "hi": "कारण इसे समझाता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "The reason is true and it explains the statement.",
+        "hi": "कारण सही है और कथन समझाता है।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which action expands the money supply?",
+       "hi": "कौन कार्रवाई मुद्रा पूर्ति बढ़ाती है?"
+      },
+      "options": [
+       {
+        "en": "Raising the cash reserve ratio",
+        "hi": "नक़द आरक्षित अनुपात बढ़ाना"
+       },
+       {
+        "en": "Raising the statutory liquidity ratio",
+        "hi": "सांविधिक तरलता अनुपात बढ़ाना"
+       },
+       {
+        "en": "Selling securities in the open market",
+        "hi": "खुले बाज़ार में प्रतिभूतियाँ बेचना"
+       },
+       {
+        "en": "Lowering the repo rate",
+        "hi": "रेपो दर घटाना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That reduces the multiplier.",
+        "hi": "वह गुणक घटाता है।"
+       },
+       {
+        "en": "That locks up more of each deposit.",
+        "hi": "वह हर जमा का ज़्यादा हिस्सा बाँधता है।"
+       },
+       {
+        "en": "That takes cash out.",
+        "hi": "वह नक़द निकालता है।"
+       },
+       {
+        "en": "Right: cheaper borrowing expands credit.",
+        "hi": "सही: सस्ता उधार साख बढ़ाता है।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "analyse",
+      "stem": {
+       "en": "A central bank's bulletin shows: repo rate raised from 6.0 to 6.5 per cent; cash reserve ratio unchanged at 4 per cent; it sold 20,000 crore of government securities; it advised banks to slow lending for gold.",
+       "hi": "एक केंद्रीय बैंक का बुलेटिन दिखाता है: रेपो दर 6.0 से 6.5 प्रतिशत; नक़द आरक्षित अनुपात 4 प्रतिशत पर वही; उसने 20,000 करोड़ की सरकारी प्रतिभूतियाँ बेचीं; उसने बैंकों को सोने के क़र्ज़ धीमे करने की सलाह दी।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "The repo rate change is meant to",
+         "hi": "रेपो दर का बदलाव किसलिए है"
+        },
+        "options": [
+         {
+          "en": "make credit dearer",
+          "hi": "साख महँगी करने के लिए"
+         },
+         {
+          "en": "change the exchange rate",
+          "hi": "विनिमय दर बदलने के लिए"
+         },
+         {
+          "en": "raise taxes",
+          "hi": "कर बढ़ाने के लिए"
+         },
+         {
+          "en": "expand credit",
+          "hi": "साख बढ़ाने के लिए"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Right: dearer funds, less borrowing.",
+          "hi": "सही: महँगा पैसा, कम उधार।"
+         },
+         {
+          "en": "The exchange rate is a separate market.",
+          "hi": "विनिमय दर अलग बाज़ार है।"
+         },
+         {
+          "en": "Taxes are fiscal.",
+          "hi": "कर राजकोषीय हैं।"
+         },
+         {
+          "en": "A higher rate contracts.",
+          "hi": "ऊँची दर सिकोड़ती है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Selling 20,000 crore of securities",
+         "hi": "20,000 करोड़ की प्रतिभूतियाँ बेचना"
+        },
+        "options": [
+         {
+          "en": "adds reserves to banks",
+          "hi": "बैंकों की आरक्षित निधि जोड़ता है"
+         },
+         {
+          "en": "takes reserves out of banks",
+          "hi": "बैंकों से आरक्षित निधि निकालता है"
+         },
+         {
+          "en": "has no effect on reserves",
+          "hi": "आरक्षित निधि पर असर नहीं"
+         },
+         {
+          "en": "changes the reserve ratio",
+          "hi": "आरक्षित अनुपात बदलता है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Buying would add.",
+          "hi": "ख़रीद जोड़ती।"
+         },
+         {
+          "en": "Right: the buyers pay cash.",
+          "hi": "सही: ख़रीदार नक़द देते हैं।"
+         },
+         {
+          "en": "Reserves fall by the amount sold.",
+          "hi": "आरक्षित निधि बेची रकम के बराबर घटती है।"
+         },
+         {
+          "en": "The ratio is set separately.",
+          "hi": "अनुपात अलग तय होता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "The advice on gold loans is",
+         "hi": "सोने के क़र्ज़ पर सलाह है"
+        },
+        "options": [
+         {
+          "en": "an open market operation",
+          "hi": "एक खुला बाज़ार परिचालन"
+         },
+         {
+          "en": "a quantitative tool",
+          "hi": "एक मात्रात्मक औज़ार"
+         },
+         {
+          "en": "a qualitative tool",
+          "hi": "एक गुणात्मक औज़ार"
+         },
+         {
+          "en": "a fiscal measure",
+          "hi": "एक राजकोषीय क़दम"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "No securities change hands.",
+          "hi": "कोई प्रतिभूति नहीं बदलती।"
+         },
+         {
+          "en": "It does not set the total quantity.",
+          "hi": "वह कुल मात्रा तय नहीं करती।"
+         },
+         {
+          "en": "Right: it directs credit away from one use.",
+          "hi": "सही: वह साख को एक उपयोग से हटाती है।"
+         },
+         {
+          "en": "Fiscal measures are taxes and spending.",
+          "hi": "राजकोषीय क़दम कर और ख़र्च हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Taken together, the bulletin's measures",
+         "hi": "कुल मिलाकर बुलेटिन के क़दम"
+        },
+        "options": [
+         {
+          "en": "leave policy unchanged",
+          "hi": "नीति वैसी रखते हैं"
+         },
+         {
+          "en": "change only fiscal policy",
+          "hi": "सिर्फ़ राजकोषीय नीति बदलते हैं"
+         },
+         {
+          "en": "loosen monetary policy",
+          "hi": "मौद्रिक नीति ढीली करते हैं"
+         },
+         {
+          "en": "tighten monetary policy",
+          "hi": "मौद्रिक नीति कसते हैं"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Three measures moved in one direction.",
+          "hi": "तीन क़दम एक दिशा में हैं।"
+         },
+         {
+          "en": "These are monetary measures.",
+          "hi": "ये मौद्रिक क़दम हैं।"
+         },
+         {
+          "en": "They all contract credit.",
+          "hi": "वे सब साख सिकोड़ते हैं।"
+         },
+         {
+          "en": "Right: every measure works towards less credit.",
+          "hi": "सही: हर क़दम कम साख की ओर है।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Money removes the need for",
+     "hi": "पैसा किसकी ज़रूरत हटाता है"
+    },
+    "options": [
+     {
+      "en": "a double coincidence of wants",
+      "hi": "माँगों के दोहरे मेल की"
+     },
+     {
+      "en": "any price",
+      "hi": "किसी कीमत की"
+     },
+     {
+      "en": "banks",
+      "hi": "बैंकों की"
+     },
+     {
+      "en": "taxes",
+      "hi": "करों की"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: each trade no longer waits for a matching pair.",
+      "hi": "सही: हर सौदा मिलती माँगों का इंतज़ार नहीं करता।"
+     },
+     {
+      "en": "Prices are still needed.",
+      "hi": "कीमतें फिर भी चाहिए।"
+     },
+     {
+      "en": "Banks come after money.",
+      "hi": "बैंक पैसे के बाद आते हैं।"
+     },
+     {
+      "en": "Taxes are unrelated.",
+      "hi": "कर अलग बात हैं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A price tag uses money as",
+     "hi": "कीमत का टैग पैसे का कौन सा काम है"
+    },
+    "options": [
+     {
+      "en": "medium of exchange",
+      "hi": "विनिमय का माध्यम"
+     },
+     {
+      "en": "unit of account",
+      "hi": "लेखा इकाई"
+     },
+     {
+      "en": "store of value",
+      "hi": "मूल्य का भंडार"
+     },
+     {
+      "en": "standard of deferred payment",
+      "hi": "आस्थगित भुगतान का मान"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Nothing is paid.",
+      "hi": "कुछ दिया नहीं जाता।"
+     },
+     {
+      "en": "Right: a common measure.",
+      "hi": "सही: साझा नाप।"
+     },
+     {
+      "en": "Nothing is kept.",
+      "hi": "कुछ रखा नहीं जाता।"
+     },
+     {
+      "en": "No later payment is fixed.",
+      "hi": "कोई बाद का भुगतान तय नहीं।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "M1 consists of currency with the public plus",
+     "hi": "M1 में जनता का नोट-सिक्का प्लस है"
+    },
+    "options": [
+     {
+      "en": "government securities",
+      "hi": "सरकारी प्रतिभूतियाँ"
+     },
+     {
+      "en": "time deposits",
+      "hi": "सावधि जमा"
+     },
+     {
+      "en": "demand deposits",
+      "hi": "माँग जमा"
+     },
+     {
+      "en": "post office total deposits",
+      "hi": "डाकघर की कुल जमा"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Securities are not money.",
+      "hi": "प्रतिभूतियाँ पैसा नहीं।"
+     },
+     {
+      "en": "Those enter M3.",
+      "hi": "वे M3 में आती हैं।"
+     },
+     {
+      "en": "Right: deposits drawn at once.",
+      "hi": "सही: तुरंत निकाली जाने वाली जमा।"
+     },
+     {
+      "en": "Those belong to M4.",
+      "hi": "वे M4 में आती हैं।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A loan given by a bank creates",
+     "hi": "बैंक का दिया क़र्ज़ बनाता है"
+    },
+    "options": [
+     {
+      "en": "gold reserves",
+      "hi": "सोने की निधि"
+     },
+     {
+      "en": "a tax",
+      "hi": "कर"
+     },
+     {
+      "en": "currency notes",
+      "hi": "नोट"
+     },
+     {
+      "en": "a deposit",
+      "hi": "जमा"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Gold is not created by lending.",
+      "hi": "उधार से सोना नहीं बनता।"
+     },
+     {
+      "en": "No tax arises.",
+      "hi": "कोई कर नहीं बनता।"
+     },
+     {
+      "en": "Notes come from the central bank.",
+      "hi": "नोट केंद्रीय बैंक से आते हैं।"
+     },
+     {
+      "en": "Right: the borrower's deposit.",
+      "hi": "सही: उधार लेने वाले की जमा।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The money multiplier is",
+     "hi": "मुद्रा गुणक है"
+    },
+    "options": [
+     {
+      "en": "one divided by the reserve ratio",
+      "hi": "एक भाग आरक्षित अनुपात"
+     },
+     {
+      "en": "one minus the ratio",
+      "hi": "एक माइनस अनुपात"
+     },
+     {
+      "en": "the ratio squared",
+      "hi": "अनुपात का वर्ग"
+     },
+     {
+      "en": "the reserve ratio",
+      "hi": "आरक्षित अनुपात"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the reciprocal.",
+      "hi": "सही: उलटा।"
+     },
+     {
+      "en": "That is less than one for any positive ratio.",
+      "hi": "किसी भी धनात्मक अनुपात पर वह एक से कम है।"
+     },
+     {
+      "en": "That has no economic meaning here.",
+      "hi": "उसका यहाँ अर्थ नहीं।"
+     },
+     {
+      "en": "The ratio is a share.",
+      "hi": "अनुपात हिस्सा है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which tool is qualitative?",
+     "hi": "कौन औज़ार गुणात्मक है?"
+    },
+    "options": [
+     {
+      "en": "Cash reserve ratio",
+      "hi": "नक़द आरक्षित अनुपात"
+     },
+     {
+      "en": "Moral suasion",
+      "hi": "नैतिक दबाव"
+     },
+     {
+      "en": "Open market operations",
+      "hi": "खुला बाज़ार परिचालन"
+     },
+     {
+      "en": "Repo rate",
+      "hi": "रेपो दर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is quantitative.",
+      "hi": "वह मात्रात्मक है।"
+     },
+     {
+      "en": "Right: it persuades rather than fixes a quantity.",
+      "hi": "सही: वह मात्रा तय नहीं करता, समझाता है।"
+     },
+     {
+      "en": "That is quantitative.",
+      "hi": "वह मात्रात्मक है।"
+     },
+     {
+      "en": "That is quantitative.",
+      "hi": "वह मात्रात्मक है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "To expand credit the central bank would",
+     "hi": "साख बढ़ाने के लिए केंद्रीय बैंक"
+    },
+    "options": [
+     {
+      "en": "raise the statutory liquidity ratio",
+      "hi": "सांविधिक तरलता अनुपात बढ़ाएगा"
+     },
+     {
+      "en": "raise the repo rate",
+      "hi": "रेपो दर बढ़ाएगा"
+     },
+     {
+      "en": "buy government securities",
+      "hi": "सरकारी प्रतिभूतियाँ ख़रीदेगा"
+     },
+     {
+      "en": "raise the cash reserve ratio",
+      "hi": "नक़द आरक्षित अनुपात बढ़ाएगा"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "A higher liquidity ratio also locks funds.",
+      "hi": "ऊँचा तरलता अनुपात भी पैसा बाँधता है।"
+     },
+     {
+      "en": "A higher rate contracts credit.",
+      "hi": "ऊँची दर साख सिकोड़ती है।"
+     },
+     {
+      "en": "Right: buying adds reserves.",
+      "hi": "सही: ख़रीद आरक्षित निधि जोड़ती है।"
+     },
+     {
+      "en": "A higher ratio locks deposits.",
+      "hi": "ऊँचा अनुपात जमा बाँधता है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "With a reserve ratio of 10 per cent, a new deposit of 2,000 can support total deposits of",
+     "hi": "10 प्रतिशत आरक्षित अनुपात पर 2,000 की नई जमा कुल जमा सँभाल सकती है"
+    },
+    "options": [
+     {
+      "en": "10,000",
+      "hi": "10,000"
+     },
+     {
+      "en": "2,200",
+      "hi": "2,200"
+     },
+     {
+      "en": "2,000",
+      "hi": "2,000"
+     },
+     {
+      "en": "20,000",
+      "hi": "20,000"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is a multiplier of 5.",
+      "hi": "वह गुणक 5 है।"
+     },
+     {
+      "en": "That adds the ratio only.",
+      "hi": "वह सिर्फ़ अनुपात जोड़ता है।"
+     },
+     {
+      "en": "That is the first deposit.",
+      "hi": "वह पहली जमा है।"
+     },
+     {
+      "en": "Right: 2,000 times 10.",
+      "hi": "सही: 2,000 गुणा 10।"
+     }
+    ],
+    "comp": true,
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Banks create money when they lend.",
+     "hi": "बैंक उधार देते समय पैसा बनाते हैं।"
+    },
+    "reason": {
+     "en": "Each loan is credited as a new deposit.",
+     "hi": "हर क़र्ज़ नई जमा के तौर पर लिखा जाता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "The reason does explain it.",
+      "hi": "कारण इसे समझाता है।"
+     },
+     {
+      "en": "The statement is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "The reason is true and it explains the statement.",
+      "hi": "कारण सही है और कथन समझाता है।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Money supply is a stock measured on a date.",
+     "hi": "मुद्रा पूर्ति किसी तारीख़ पर नापा गया स्टॉक है।"
+    },
+    "reason": {
+     "en": "It is the total money the public holds at that moment.",
+     "hi": "वह उस पल जनता के पास मौजूद कुल पैसा है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "The reason does explain it.",
+      "hi": "कारण इसे समझाता है।"
+     },
+     {
+      "en": "The statement is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "The reason is true and it explains the statement.",
+      "hi": "कारण सही है और कथन समझाता है。"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A higher cash reserve ratio raises the money multiplier.",
+     "hi": "ऊँचा नक़द आरक्षित अनुपात मुद्रा गुणक बढ़ाता है।"
+    },
+    "reason": {
+     "en": "Banks then hold more cash with the central bank.",
+     "hi": "तब बैंक केंद्रीय बैंक के पास ज़्यादा नक़द रखते हैं।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "The statement is false: the multiplier falls.",
+      "hi": "कथन ग़लत है: गुणक घटता है।"
+     },
+     {
+      "en": "The statement is false, so this does not fit.",
+      "hi": "कथन ग़लत है, इसलिए यह नहीं बैठता।"
+     },
+     {
+      "en": "Right: the statement is false though the reason is true.",
+      "hi": "सही: कथन ग़लत है, हालाँकि कारण सही है।"
+     },
+     {
+      "en": "The statement is false.",
+      "hi": "कथन ग़लत है।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Open market operations work faster than a change in the reserve ratio.",
+     "hi": "खुला बाज़ार परिचालन आरक्षित अनुपात के बदलाव से तेज़ काम करता है।"
+    },
+    "reason": {
+     "en": "Buying or selling securities changes reserves on the day of the deal.",
+     "hi": "प्रतिभूतियाँ ख़रीदना या बेचना सौदे के दिन ही आरक्षित निधि बदल देता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "The reason does explain it.",
+      "hi": "कारण इसे समझाता है।"
+     },
+     {
+      "en": "The statement is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "The reason is true and it explains the statement.",
+      "hi": "कारण सही है और कथन समझाता है।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A bank's balance sheet on 31 March shows: deposits 8,000; borrowings from the central bank 500; capital 700; cash and reserves with the central bank 1,200; loans 7,500; buildings 500.",
+     "hi": "31 मार्च को बैंक का तुलन पत्र दिखाता है: जमा 8,000; केंद्रीय बैंक से उधार 500; पूँजी 700; केंद्रीय बैंक के पास नक़द और आरक्षित निधि 1,200; क़र्ज़ 7,500; इमारतें 500।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Total liabilities are",
+       "hi": "कुल दायित्व हैं"
+      },
+      "options": [
+       {
+        "en": "9,200",
+        "hi": "9,200"
+       },
+       {
+        "en": "9,000",
+        "hi": "9,000"
+       },
+       {
+        "en": "8,700",
+        "hi": "8,700"
+       },
+       {
+        "en": "8,000",
+        "hi": "8,000"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 8,000 + 500 + 700.",
+        "hi": "सही: 8,000 + 500 + 700।"
+       },
+       {
+        "en": "That leaves out the capital.",
+        "hi": "इसमें पूँजी छूटी।"
+       },
+       {
+        "en": "That leaves out part of the borrowing.",
+        "hi": "इसमें उधार का कुछ हिस्सा छूटा।"
+       },
+       {
+        "en": "That leaves out the borrowing and capital.",
+        "hi": "इसमें उधार और पूँजी छूटे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Total assets are",
+       "hi": "कुल परिसंपत्ति हैं"
+      },
+      "options": [
+       {
+        "en": "7,500",
+        "hi": "7,500"
+       },
+       {
+        "en": "9,200",
+        "hi": "9,200"
+       },
+       {
+        "en": "8,700",
+        "hi": "8,700"
+       },
+       {
+        "en": "8,000",
+        "hi": "8,000"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is loans only.",
+        "hi": "वह सिर्फ़ क़र्ज़ है।"
+       },
+       {
+        "en": "Right: 1,200 + 7,500 + 500.",
+        "hi": "सही: 1,200 + 7,500 + 500।"
+       },
+       {
+        "en": "That leaves out the buildings.",
+        "hi": "इसमें इमारतें छूटीं।"
+       },
+       {
+        "en": "That is deposits only.",
+        "hi": "वह सिर्फ़ जमा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The cash reserve ratio this bank is keeping is about",
+       "hi": "यह बैंक लगभग कितना नक़द आरक्षित अनुपात रख रहा है"
+      },
+      "options": [
+       {
+        "en": "5 per cent",
+        "hi": "5 प्रतिशत"
+       },
+       {
+        "en": "10 per cent",
+        "hi": "10 प्रतिशत"
+       },
+       {
+        "en": "15 per cent",
+        "hi": "15 प्रतिशत"
+       },
+       {
+        "en": "20 per cent",
+        "hi": "20 प्रतिशत"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That would be 400.",
+        "hi": "तब 400 होता।"
+       },
+       {
+        "en": "That would be 800.",
+        "hi": "तब 800 होता।"
+       },
+       {
+        "en": "Right: 1,200 of 8,000.",
+        "hi": "सही: 8,000 का 1,200।"
+       },
+       {
+        "en": "That would be 1,600.",
+        "hi": "तब 1,600 होता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the central bank raises the reserve ratio, this bank must",
+       "hi": "अगर केंद्रीय बैंक आरक्षित अनुपात बढ़ाए, यह बैंक"
+      },
+      "options": [
+       {
+        "en": "raise its deposits",
+        "hi": "अपनी जमा बढ़ाएगा"
+       },
+       {
+        "en": "sell its buildings at once",
+        "hi": "फ़ौरन इमारतें बेचेगा"
+       },
+       {
+        "en": "lend more",
+        "hi": "ज़्यादा उधार देगा"
+       },
+       {
+        "en": "hold more reserves and lend less",
+        "hi": "ज़्यादा आरक्षित रखेगा और कम उधार देगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Deposits come from customers.",
+        "hi": "जमा ग्राहकों से आती है।"
+       },
+       {
+        "en": "Buildings are not the first adjustment.",
+        "hi": "इमारतें पहला बदलाव नहीं।"
+       },
+       {
+        "en": "The rule forces the opposite.",
+        "hi": "नियम उल्टा करवाता है।"
+       },
+       {
+        "en": "Right: more reserve, less lending.",
+        "hi": "सही: ज़्यादा आरक्षित, कम उधार।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A trader needs 2,000 for stock. Bank A has plenty of deposits and lends at 11 per cent. Bank B has few deposits and lends at 14 per cent. The central bank has just raised the repo rate.",
+     "hi": "व्यापारी को माल के लिए 2,000 चाहिए। बैंक A के पास बहुत जमा है और वह 11 प्रतिशत पर उधार देता है। बैंक B के पास कम जमा है और वह 14 प्रतिशत पर देता है। केंद्रीय बैंक ने अभी रेपो दर बढ़ाई है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The higher repo rate will most likely make both banks",
+       "hi": "ऊँची रेपो दर दोनों बैंकों के लिए सबसे ज़्यादा क्या करेगी"
+      },
+      "options": [
+       {
+        "en": "charge more for loans",
+        "hi": "क़र्ज़ पर ज़्यादा लेना"
+       },
+       {
+        "en": "close their branches",
+        "hi": "शाखाएँ बंद करना"
+       },
+       {
+        "en": "stop taking deposits",
+        "hi": "जमा लेना बंद करना"
+       },
+       {
+        "en": "lend more cheaply",
+        "hi": "सस्ता उधार देना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: dearer funds, dearer loans.",
+        "hi": "सही: महँगा पैसा, महँगा क़र्ज़।"
+       },
+       {
+        "en": "Branches are not affected directly.",
+        "hi": "शाखाएँ सीधे प्रभावित नहीं।"
+       },
+       {
+        "en": "Deposits continue.",
+        "hi": "जमा चलती रहती है।"
+       },
+       {
+        "en": "A higher rate raises costs.",
+        "hi": "ऊँची दर लागत बढ़ाती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The gap between the two banks' rates mainly reflects",
+       "hi": "दोनों बैंकों की दरों का अंतर मुख्य रूप से दिखाता है"
+      },
+      "options": [
+       {
+        "en": "the exchange rate",
+        "hi": "विनिमय दर"
+       },
+       {
+        "en": "their reserve position and cost of funds",
+        "hi": "उनकी आरक्षित निधि और पैसे की लागत"
+       },
+       {
+        "en": "the trader's credit history",
+        "hi": "व्यापारी का क़र्ज़ इतिहास"
+       },
+       {
+        "en": "the tax rate",
+        "hi": "कर की दर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The exchange rate is unrelated here.",
+        "hi": "विनिमय दर से यहाँ संबंध नहीं।"
+       },
+       {
+        "en": "Right: scarce deposits make funds dearer.",
+        "hi": "सही: कम जमा पैसे को महँगा बनाती है।"
+       },
+       {
+        "en": "Both face the same trader.",
+        "hi": "दोनों के सामने वही व्यापारी है।"
+       },
+       {
+        "en": "Tax applies to both equally.",
+        "hi": "कर दोनों पर बराबर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the trader borrows from bank A, the loan creates",
+       "hi": "अगर व्यापारी बैंक A से उधार ले, वह क़र्ज़ बनाता है"
+      },
+      "options": [
+       {
+        "en": "a government security",
+        "hi": "सरकारी प्रतिभूति"
+       },
+       {
+        "en": "new currency",
+        "hi": "नई करेंसी"
+       },
+       {
+        "en": "a deposit of 2,000",
+        "hi": "2,000 की जमा"
+       },
+       {
+        "en": "a fall in bank A's capital",
+        "hi": "बैंक A की पूँजी में गिरावट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A loan is not a security.",
+        "hi": "क़र्ज़ प्रतिभूति नहीं।"
+       },
+       {
+        "en": "No notes are printed.",
+        "hi": "नोट नहीं छपते।"
+       },
+       {
+        "en": "Right: credited to the trader's account.",
+        "hi": "सही: व्यापारी के खाते में जमा।"
+       },
+       {
+        "en": "Capital does not fall at once.",
+        "hi": "पूँजी तुरंत नहीं घटती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the central bank wanted to make the trader's loan cheaper, it would",
+       "hi": "अगर केंद्रीय बैंक व्यापारी का क़र्ज़ सस्ता करना चाहे, वह"
+      },
+      "options": [
+       {
+        "en": "sell securities",
+        "hi": "प्रतिभूतियाँ बेचेगा"
+       },
+       {
+        "en": "raise the reserve ratio",
+        "hi": "आरक्षित अनुपात बढ़ाएगा"
+       },
+       {
+        "en": "raise the repo rate",
+        "hi": "रेपो दर बढ़ाएगा"
+       },
+       {
+        "en": "lower the repo rate",
+        "hi": "रेपो दर घटाएगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Selling takes cash out.",
+        "hi": "बेचना नक़द निकालता है।"
+       },
+       {
+        "en": "A higher ratio reduces lending.",
+        "hi": "ऊँचा अनुपात उधार घटाता है।"
+       },
+       {
+        "en": "That makes credit dearer.",
+        "hi": "वह साख महँगी करता है।"
+       },
+       {
+        "en": "Right: cheaper funds, cheaper loans.",
+        "hi": "सही: सस्ता पैसा, सस्ता क़र्ज़।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A bank has deposits of 5,000 and holds 500 as cash reserve with the central bank. The central bank raises the required ratio from 10 to 12.5 per cent. A customer then withdraws 400 in cash.",
+     "hi": "एक बैंक की जमा 5,000 है और वह केंद्रीय बैंक के पास 500 नक़द आरक्षित रखता है। केंद्रीय बैंक ज़रूरी अनुपात 10 से 12.5 प्रतिशत कर देता है। फिर एक ग्राहक 400 नक़द निकाल लेता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Before the change the bank's reserve ratio was",
+       "hi": "बदलाव से पहले बैंक का आरक्षित अनुपात था"
+      },
+      "options": [
+       {
+        "en": "10 per cent",
+        "hi": "10 प्रतिशत"
+       },
+       {
+        "en": "12.5 per cent",
+        "hi": "12.5 प्रतिशत"
+       },
+       {
+        "en": "20 per cent",
+        "hi": "20 प्रतिशत"
+       },
+       {
+        "en": "5 per cent",
+        "hi": "5 प्रतिशत"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 500 of 5,000.",
+        "hi": "सही: 5,000 का 500।"
+       },
+       {
+        "en": "That is the new requirement.",
+        "hi": "वह नई ज़रूरत है।"
+       },
+       {
+        "en": "That would be 1,000.",
+        "hi": "तब 1,000 होता।"
+       },
+       {
+        "en": "That would be 250.",
+        "hi": "तब 250 होता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "After the rise the required reserve is",
+       "hi": "बढ़ोतरी के बाद ज़रूरी आरक्षित निधि है"
+      },
+      "options": [
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "625",
+        "hi": "625"
+       },
+       {
+        "en": "600",
+        "hi": "600"
+       },
+       {
+        "en": "750",
+        "hi": "750"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the old figure.",
+        "hi": "वह पुराना आँकड़ा है।"
+       },
+       {
+        "en": "Right: 12.5 per cent of 5,000.",
+        "hi": "सही: 5,000 का 12.5 प्रतिशत।"
+       },
+       {
+        "en": "That is 12 per cent.",
+        "hi": "वह 12 प्रतिशत है।"
+       },
+       {
+        "en": "That is 15 per cent.",
+        "hi": "वह 15 प्रतिशत है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The withdrawal of 400",
+       "hi": "400 की निकासी"
+      },
+      "options": [
+       {
+        "en": "has no effect on lending",
+        "hi": "उधार पर असर नहीं डालती"
+       },
+       {
+        "en": "changes only deposits, not reserves",
+        "hi": "सिर्फ़ जमा बदलती है, आरक्षित निधि नहीं"
+       },
+       {
+        "en": "lowers deposits and reserves by 400",
+        "hi": "जमा और आरक्षित निधि दोनों 400 घटाती है"
+       },
+       {
+        "en": "raises the reserve ratio",
+        "hi": "आरक्षित अनुपात बढ़ाती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Less cash means less to lend.",
+        "hi": "कम नक़द का मतलब कम उधार।"
+       },
+       {
+        "en": "Cash leaves the bank, so reserves fall too.",
+        "hi": "नक़द बैंक से जाता है, तो आरक्षित निधि भी घटती है।"
+       },
+       {
+        "en": "Right: both sides of the balance sheet shrink.",
+        "hi": "सही: तुलन पत्र के दोनों पक्ष छोटे होते हैं।"
+       },
+       {
+        "en": "The ratio is set by the central bank.",
+        "hi": "अनुपात केंद्रीय बैंक तय करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "After both events the bank's lending capacity is",
+       "hi": "दोनों घटनाओं के बाद बैंक की उधार क्षमता है"
+      },
+      "options": [
+       {
+        "en": "exactly the same",
+        "hi": "बिल्कुल वही"
+       },
+       {
+        "en": "unlimited",
+        "hi": "असीमित"
+       },
+       {
+        "en": "higher than before",
+        "hi": "पहले से ज़्यादा"
+       },
+       {
+        "en": "lower than before",
+        "hi": "पहले से कम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both changes work the same way.",
+        "hi": "दोनों बदलाव एक ही दिशा में हैं।"
+       },
+       {
+        "en": "Nothing makes lending unlimited.",
+        "hi": "कोई उधार को असीमित नहीं करता।"
+       },
+       {
+        "en": "A higher ratio and a withdrawal both reduce it.",
+        "hi": "ऊँचा अनुपात और निकासी दोनों इसे घटाते हैं।"
+       },
+       {
+        "en": "Right: more must be held back and there is less to hold back from.",
+        "hi": "सही: ज़्यादा रोकना पड़ता है और रोकने के लिए कम है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "remember",
+    "q": {
+     "en": "State the three motives for holding money.",
+     "hi": "पैसा रखने के तीन मक़सद लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Transaction motive, for everyday purchases; precautionary motive, for unexpected needs; speculative motive, waiting for a better price of an asset.",
+     "hi": "लेन-देन का मक़सद, रोज़ की ख़रीद के लिए; एहतियात का मक़सद, अचानक ज़रूरत के लिए; सट्टे का मक़सद, संपत्ति का बेहतर दाम आने की प्रतीक्षा।"
+    },
+    "rubric": [
+     {
+      "en": "Names all three motives.",
+      "hi": "तीनों मक़सद लिखे।"
+     },
+     {
+      "en": "Gives the reason for each in a few words.",
+      "hi": "हर एक का कारण कुछ शब्दों में लिखा।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two lines how a bank creates a deposit when it lends.",
+     "hi": "दो पंक्तियों में बताओ कि बैंक उधार देते समय जमा कैसे बनाता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "When a bank sanctions a loan it does not hand over cash from deposits; it credits the borrower's account with the loan amount. That new deposit is money, so the money supply rises by the loan.",
+     "hi": "बैंक क़र्ज़ मंज़ूर करते समय जमा से नक़द नहीं देता; वह उधार लेने वाले के खाते में क़र्ज़ की रकम जमा कर देता है। वह नई जमा पैसा है, इसलिए मुद्रा पूर्ति क़र्ज़ के बराबर बढ़ती है।"
+    },
+    "rubric": [
+     {
+      "en": "States that a deposit is credited, not cash handed over.",
+      "hi": "लिखा कि जमा लिखी जाती है, नक़द नहीं दिया जाता।"
+     },
+     {
+      "en": "Links the new deposit to a rise in money supply.",
+      "hi": "नई जमा को मुद्रा पूर्ति की बढ़त से जोड़ा।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does a rise in the cash reserve ratio reduce the money supply?",
+     "hi": "नक़द आरक्षित अनुपात बढ़ने से मुद्रा पूर्ति क्यों घटती है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A higher ratio leaves a smaller share of every deposit free to lend, so each round of lending is smaller and the multiplier falls. Fewer new deposits are created for the same initial deposit.",
+     "hi": "ऊँचा अनुपात हर जमा का छोटा हिस्सा उधार देने के लिए छोड़ता है, इसलिए हर दौर छोटा होता और गुणक घटता है। उसी शुरुआती जमा पर कम नई जमा बनती है।"
+    },
+    "rubric": [
+     {
+      "en": "Links the ratio to the lendable share.",
+      "hi": "अनुपात को उधार योग्य हिस्से से जोड़ा।"
+     },
+     {
+      "en": "Links it to the multiplier or the number of rounds.",
+      "hi": "गुणक या दौरों की संख्या से जोड़ा।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Distinguish quantitative from qualitative tools, with one example of each.",
+     "hi": "मात्रात्मक और गुणात्मक औज़ार में फ़र्क़ बताओ, एक-एक उदाहरण के साथ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Quantitative tools change the total amount of money or credit, such as the cash reserve ratio. Qualitative tools change the direction of credit without fixing a total, such as a margin requirement on one kind of loan.",
+     "hi": "मात्रात्मक औज़ार पैसे या साख की कुल मात्रा बदलते हैं, जैसे नक़द आरक्षित अनुपात। गुणात्मक औज़ार कुल तय किए बिना साख की दिशा बदलते हैं, जैसे एक तरह के क़र्ज़ पर मार्जिन ज़रूरत।"
+    },
+    "rubric": [
+     {
+      "en": "Defines quantitative with an example.",
+      "hi": "मात्रात्मक की परिभाषा उदाहरण के साथ।"
+     },
+     {
+      "en": "Defines qualitative with an example.",
+      "hi": "गुणात्मक की परिभाषा उदाहरण के साथ।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "evaluate",
+    "q": {
+     "en": "A district has a cash reserve ratio of 10 per cent, and a new deposit of 10,000 arrives. (a) Work out the maximum total deposits the banking system can support and the multiplier. (b) People in the district keep a fifth of their money as cash and banks hold 5 per cent extra reserves; say what happens to the real figure. (c) The central bank wants to slow credit growth; name two tools and the direction of each. (d) Explain why the district's shopkeepers may still borrow, even after tightening.",
+     "hi": "एक ज़िले में नक़द आरक्षित अनुपात 10 प्रतिशत है और 10,000 की नई जमा आती है। (a) बैंकिंग व्यवस्था की अधिकतम कुल जमा और गुणक निकालो। (b) ज़िले के लोग अपने पैसे का पाँचवाँ हिस्सा नक़द रखते हैं और बैंक 5 प्रतिशत ज़्यादा आरक्षित रखते हैं; असली आँकड़े का क्या होगा, बताओ। (c) केंद्रीय बैंक साख की वृद्धि धीमी करना चाहता है; दो औज़ार और हर एक की दिशा बताओ। (d) कसावट के बाद भी ज़िले के दुकानदार उधार क्यों ले सकते हैं, समझाओ।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) The multiplier is 1 divided by 0.10, which is 10, so maximum total deposits are 10,000 times 10, which is 1,00,000. (b) The cash kept by the public is a currency drain and the extra reserves keep 5 per cent more out of lending, so the real total is well below 1,00,000; the ceiling is not reached. (c) Raise the repo rate, which makes borrowing dearer; sell government securities, which takes reserves out of banks; either raises the cost or lowers the quantity of credit. (d) Borrowing continues because tightening changes the price and the availability of funds, not the demand for stock; a shopkeeper with a profitable order may still borrow at a higher rate, though smaller amounts and fewer borrowers will follow.",
+     "hi": "(a) गुणक 1 भाग 0.10, यानी 10, इसलिए अधिकतम कुल जमा 10,000 गुणा 10, यानी 1,00,000। (b) जनता का रखा नक़द नक़द निकासी है और ज़्यादा आरक्षित निधि 5 प्रतिशत और उधार से बाहर रखती है, इसलिए असली जोड़ 1,00,000 से काफ़ी नीचे रहता है; सीमा तक पहुँचा नहीं जाता। (c) रेपो दर बढ़ाओ, जिससे उधार महँगा हो; सरकारी प्रतिभूतियाँ बेचो, जिससे बैंकों की आरक्षित निधि निकले; दोनों में से कोई साख की क़ीमत बढ़ाता या मात्रा घटाता है। (d) उधार इसलिए चलता रहता है कि कसावट पैसे की क़ीमत और उपलब्धता बदलती है, माल की माँग नहीं; मुनाफ़े वाला ऑर्डर रखने वाला दुकानदार ऊँची दर पर भी उधार ले सकता है, हालाँकि रकमें छोटी और उधार लेने वाले कम होंगे।"
+    },
+    "rubric": [
+     {
+      "en": "(a) Multiplier 10 and total 1,00,000, both correct.",
+      "hi": "(a) गुणक 10 और कुल 1,00,000, दोनों सही।"
+     },
+     {
+      "en": "(b) Names the currency drain.",
+      "hi": "(b) नक़द निकासी का ज़िक्र।"
+     },
+     {
+      "en": "(b) Names excess reserves and says the real figure is lower.",
+      "hi": "(b) ज़्यादा आरक्षित निधि लिखी और असली आँकड़ा कम बताया।"
+     },
+     {
+      "en": "(c) Gives two tools with the correct direction.",
+      "hi": "(c) दो औज़ार सही दिशा के साथ लिखे।"
+     },
+     {
+      "en": "(d) Explains that tightening changes price or availability, not need.",
+      "hi": "(d) समझाया कि कसावट क़ीमत या उपलब्धता बदलती है, ज़रूरत नहीं।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "leec103"
+ }
+}

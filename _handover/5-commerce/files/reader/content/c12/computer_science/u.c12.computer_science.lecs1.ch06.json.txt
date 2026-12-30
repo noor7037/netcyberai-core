@@ -1,0 +1,4758 @@
+{
+ "chapter_key": "u.c12.computer_science.lecs1.ch06",
+ "class": 12,
+ "subject_id": "computer_science",
+ "book": "lecs1",
+ "number": 6,
+ "title": {
+  "en": "Searching",
+  "hi": "खोज"
+ },
+ "big_idea": {
+  "en": "Three searches trade different things: linear search needs no order, binary search halves a sorted list, and hashing jumps straight to a place.",
+  "hi": "तीन खोजें अलग-अलग सौदे करती हैं: लीनियर खोज को क्रम नहीं चाहिए, बाइनरी खोज क्रम में लगी list आधी करती है, और hashing सीधे जगह पर पहुँच जाती है।"
+ },
+ "outcomes": [
+  {
+   "en": "Say what a search does and when it stops.",
+   "hi": "बताना कि खोज क्या करती है और कब रुकती है।"
+  },
+  {
+   "en": "Trace a linear search and count comparisons.",
+   "hi": "लीनियर खोज चलाकर तुलनाएँ गिनना।"
+  },
+  {
+   "en": "Trace a binary search on a sorted list.",
+   "hi": "क्रम में लगी list पर बाइनरी खोज चलाना।"
+  },
+  {
+   "en": "Explain a hash function and a collision.",
+   "hi": "hash फ़ंक्शन और टकराव समझाना।"
+  },
+  {
+   "en": "Choose the search that suits the data.",
+   "hi": "डेटा के हिसाब से खोज चुनना।"
+  }
+ ],
+ "minutes": 51,
+ "hook": {
+  "scene": {
+   "en": "Three students look for the same name in the same list, one by walking it, one by halving a sorted copy and one by jumping to a computed place.",
+   "hi": "तीन छात्र एक ही list में वही नाम ढूँढ़ते हैं, एक उसे चलकर, एक क्रम में लगी नकल को आधा करके और एक गिनी हुई जगह पर सीधे पहुँचकर।"
+  },
+  "question": {
+   "en": "Which of the three finds the name with the fewest looks, and what does each one need to work?",
+   "hi": "तीनों में सबसे कम नज़रों में कौन नाम पाता है, और हर एक को चलने के लिए क्या चाहिए?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: why searching",
+    "hi": "पहचान: खोज क्यों"
+   },
+   "short": {
+    "en": "Finding one item",
+    "hi": "एक चीज़ ढूँढ़ना"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Say what a search does and when it stops.",
+     "hi": "बताना कि खोज क्या करती है और कब रुकती है।"
+    },
+    {
+     "en": "Say why the order of the data matters.",
+     "hi": "बताना कि डेटा का क्रम क्यों मायने रखता है।"
+    }
+   ],
+   "ncert": [
+    "6.1"
+   ],
+   "terms": [
+    {
+     "en": "search",
+     "hi": "खोज",
+     "gloss": {
+      "en": "Looking through a collection for one item.",
+      "hi": "संग्रह में एक चीज़ ढूँढ़ना।"
+     }
+    },
+    {
+     "en": "target",
+     "hi": "ढूँढ़ी जाने वाली चीज़",
+     "gloss": {
+      "en": "The item the search is looking for.",
+      "hi": "वह चीज़ जिसे खोज ढूँढ़ रही है।"
+     }
+    },
+    {
+     "en": "sorted data",
+     "hi": "क्रम में लगा डेटा",
+     "gloss": {
+      "en": "Data kept in a fixed order so a search can skip parts of it.",
+      "hi": "तय क्रम में रखा डेटा जिससे खोज हिस्से छोड़ सके।"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "Looking for one item in a list is an everyday idea, so it is shown in the worked example rather than a lab.",
+    "hi": "list में एक चीज़ ढूँढ़ना रोज़मर्रा का विचार है, इसलिए उसे lab के बजाय हल किए उदाहरण में दिखाया गया है।"
+   },
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter opens the topic; the last chapter ended with sorting a list.",
+      "hi": "यह चैप्टर विषय खोलता है; पिछला चैप्टर list छाँटने पर ख़त्म हुआ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does sorting a list do?",
+       "hi": "list छाँटने से क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It puts items in a fixed order",
+        "hi": "चीज़ें तय क्रम में आ जाती हैं"
+       },
+       {
+        "en": "It deletes items",
+        "hi": "चीज़ें हट जाती हैं"
+       },
+       {
+        "en": "It copies items",
+        "hi": "चीज़ों की नकल बनती है"
+       },
+       {
+        "en": "It hides items",
+        "hi": "चीज़ें छिप जाती हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is what sorting means.",
+        "hi": "यही छँटाई का मतलब है।"
+       },
+       {
+        "en": "Nothing is deleted.",
+        "hi": "कुछ नहीं हटता।"
+       },
+       {
+        "en": "The same items stay.",
+        "hi": "वही चीज़ें रहती हैं।"
+       },
+       {
+        "en": "Nothing is hidden.",
+        "hi": "कुछ नहीं छिपता।"
+       }
+      ],
+      "id": "t01-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "One student looks for a roll number in a list of forty, checking one line at a time. Another opens the list in the middle and halves the rest each time.",
+      "hi": "एक छात्र चालीस की list में roll number ढूँढ़ता है, एक-एक लाइन देखकर। दूसरा list के बीच से खोलता है और हर बार बचा हिस्सा आधा करता जाता है।"
+     },
+     "question": {
+      "en": "Why does the second student find the number with so few looks?",
+      "hi": "दूसरे छात्र को इतनी कम नज़रों में संख्या क्यों मिल जाती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A search compares until it hits",
+      "hi": "खोज तब तक तुलना करती है जब तक मिले"
+     },
+     "plain": {
+      "en": "A search looks through a collection for one target. It stops when the target is found or when there is nothing left to check.",
+      "hi": "खोज संग्रह में एक ढूँढ़ी जाने वाली चीज़ ढूँढ़ती है। वह तब रुकती है जब चीज़ मिल जाए या देखने को कुछ न बचे।"
+     },
+     "body": [
+      {
+       "en": "Every comparison costs time, so the fewer comparisons a search needs, the better it is.",
+       "hi": "हर तुलना समय लेती है, इसलिए खोज को जितनी कम तुलनाएँ चाहिए उतनी बेहतर है।"
+      },
+      {
+       "en": "In unsorted data a search has no clue where to look, so it may have to check every item.",
+       "hi": "बिना क्रम वाले डेटा में खोज को अंदाज़ा नहीं होता कहाँ देखे, इसलिए उसे हर चीज़ देखनी पड़ सकती है।"
+      },
+      {
+       "en": "In sorted data the search can use the order to skip whole parts of the list.",
+       "hi": "क्रम में लगे डेटा में खोज क्रम से list के पूरे हिस्से छोड़ सकती है।"
+      },
+      {
+       "en": "A search that finds nothing is called a miss, and it is still an answer.",
+       "hi": "जो खोज कुछ न पाए उसे न मिलना कहते हैं, और वह भी एक उत्तर है।"
+      }
+     ],
+     "board": {
+      "en": "A search compares items with the target until it hits or runs out, and sorted data lets it skip parts of the list.",
+      "hi": "खोज चीज़ों की ढूँढ़ी जाने वाली चीज़ से तुलना करती है जब तक मिले या सब देख लिया जाए, और क्रम में लगा डेटा उसे हिस्से छोड़ने देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Looking for one item",
+      "hi": "एक चीज़ ढूँढ़ना"
+     },
+     "caption": {
+      "en": "A search checks items until a hit, a miss checks them all, and the order of sorted data decides how much can be skipped.",
+      "hi": "खोज चीज़ें देखती है जब तक मिल जाए, न मिलने पर सब देखनी पड़ती हैं, और क्रम में लगे डेटा का क्रम तय करता है कितना छोड़ा जा सकता है।"
+     },
+     "alt": {
+      "en": "Four rows: checking items, a hit ending the search, a miss checking everything, and the order deciding the speed.",
+      "hi": "चार पंक्तियाँ: चीज़ें देखना, मिल जाने पर खोज का रुकना, न मिलने पर सब देखना, और क्रम से रफ़्तार तय होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Looking for one item",
+       "hi": "एक चीज़ ढूँढ़ना"
+      },
+      "a0": {
+       "en": "searching checks items against the target",
+       "hi": "खोज चीज़ों को लक्ष्य से तुलना करती है"
+      },
+      "b0": {
+       "en": "a hit ends the search",
+       "hi": "मिल जाने पर खोज रुक जाती है"
+      },
+      "c0": {
+       "en": "a miss checks them all",
+       "hi": "न मिलने पर सब देखनी पड़ती हैं"
+      },
+      "d0": {
+       "en": "sorted data decides how fast",
+       "hi": "क्रम में लगा डेटा तय करता है कितनी तेज़"
+      },
+      "n": {
+       "en": "Where the item sits decides the work.",
+       "hi": "चीज़ कहाँ है इससे काम तय होता है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Fewer comparisons means a better search.",
+       "hi": "कम तुलनाएँ मतलब बेहतर खोज।"
+      },
+      {
+       "en": "A miss is a real result.",
+       "hi": "न मिलना भी असली नतीजा है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A list holds 40 marks in random order. How many items may a search have to check to say a mark is not there?",
+      "hi": "list में 40 अंक बेतरतीब क्रम में हैं। यह बताने के लिए कि कोई अंक नहीं है, खोज को कितनी चीज़ें देखनी पड़ सकती हैं?"
+     },
+     "steps": [
+      {
+       "en": "With no order, any place could hold the mark, so no item can be skipped.",
+       "hi": "क्रम न होने पर अंक कहीं भी हो सकता है, इसलिए कोई चीज़ छोड़ी नहीं जा सकती।"
+      },
+      {
+       "en": "The search must compare all 40 items before it can say the mark is absent.",
+       "hi": "अंक न होने की बात कहने से पहले खोज को सभी 40 चीज़ें देखनी पड़ती हैं।"
+      },
+      {
+       "en": "If the list were sorted, the search could stop once it passed the mark's place.",
+       "hi": "list क्रम में होती तो अंक की जगह पार होते ही खोज रुक सकती थी।"
+      },
+      {
+       "en": "So the order changes the cost of the same question.",
+       "hi": "इसलिए क्रम उसी सवाल का खर्च बदल देता है।"
+      }
+     ],
+     "answer": {
+      "en": "All 40 items in random order, against far fewer in a sorted list.",
+      "hi": "बेतरतीब क्रम में सभी 40 चीज़ें, क्रम में लगी list में कहीं कम।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the list of 40 marks is sorted.",
+       "hi": "अब 40 अंकों की list क्रम में है।"
+      },
+      "shown": [
+       {
+        "en": "The search can halve what is left each time.",
+        "hi": "खोज हर बार बचा हिस्सा आधा कर सकती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "How many looks at most?",
+        "hi": "ज़्यादा से ज़्यादा कितनी नज़रें?"
+       },
+       "options": [
+        {
+         "en": "About 2",
+         "hi": "लगभग 2"
+        },
+        {
+         "en": "About 6",
+         "hi": "लगभग 6"
+        },
+        {
+         "en": "About 40",
+         "hi": "लगभग 40"
+        },
+        {
+         "en": "About 20",
+         "hi": "लगभग 20"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Two halvings leave 10 items.",
+         "hi": "दो बार आधा करने पर 10 चीज़ें बचती हैं।"
+        },
+        {
+         "en": "40 halves to 1 in about six steps.",
+         "hi": "40 छह कदमों में 1 तक आधा होता है।"
+        },
+        {
+         "en": "That is the unsorted case.",
+         "hi": "वह बिना क्रम वाली हालत है।"
+        },
+        {
+         "en": "Halving does better than half.",
+         "hi": "आधा करना इससे बेहतर करता है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what the search knows about the place of the item.",
+      "hi": "पूछो खोज चीज़ की जगह के बारे में क्या जानती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A search looks for a mark in a random list. Can it skip an item without looking?",
+       "hi": "खोज बेतरतीब list में अंक ढूँढ़ती है। क्या वह बिना देखे कोई चीज़ छोड़ सकती है?"
+      },
+      "options": [
+       {
+        "en": "Yes, the first half",
+        "hi": "हाँ, पहला आधा"
+       },
+       {
+        "en": "Yes, if the list is long",
+        "hi": "हाँ, अगर list लंबी हो"
+       },
+       {
+        "en": "No, any item could be the one",
+        "hi": "नहीं, कोई भी चीज़ वह हो सकती है"
+       },
+       {
+        "en": "Yes, every second item",
+        "hi": "हाँ, हर दूसरी चीज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The target could be anywhere.",
+        "hi": "चीज़ कहीं भी हो सकती है।"
+       },
+       {
+        "en": "Length does not create order.",
+        "hi": "लंबाई क्रम नहीं बनाती।"
+       },
+       {
+        "en": "Without order there is no clue.",
+        "hi": "क्रम न हो तो कोई संकेत नहीं।"
+       },
+       {
+        "en": "Skipping would lose the target.",
+        "hi": "छोड़ने से चीज़ खो जाएगी।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A search that finds nothing has failed.",
+      "hi": "जो खोज कुछ न पाए वह असफल है।"
+     },
+     "right": {
+      "en": "Saying the item is absent is a correct answer, not a failure.",
+      "hi": "यह कहना कि चीज़ नहीं है सही उत्तर है, असफलता नहीं।"
+     },
+     "why": {
+      "en": "The search was asked whether the item is there, and the answer can be no.",
+      "hi": "खोज से पूछा गया था कि चीज़ है या नहीं, और उत्तर ना भी हो सकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A search compares items with the target.",
+       "hi": "खोज चीज़ों की ढूँढ़ी जाने वाली चीज़ से तुलना करती है।"
+      },
+      {
+       "en": "It stops at a hit or when nothing is left.",
+       "hi": "वह मिलने पर या कुछ न बचने पर रुकती है।"
+      },
+      {
+       "en": "Unsorted data may need every item checked.",
+       "hi": "बिना क्रम वाले डेटा में हर चीज़ देखनी पड़ सकती है।"
+      },
+      {
+       "en": "Sorted data lets a search skip parts of the list.",
+       "hi": "क्रम में लगा डेटा खोज को हिस्से छोड़ने देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The sorted list tells the second student which half cannot hold the number, so half the list disappears at every look. The first student gets no such hint and must keep walking.",
+      "hi": "क्रम में लगी list दूसरे छात्र को बता देती है कौन सा आधा उस संख्या का नहीं हो सकता, इसलिए हर नज़र पर आधी list हट जाती है। पहले छात्र को ऐसा कोई संकेत नहीं मिलता और उसे चलते रहना पड़ता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When does a search stop?",
+       "hi": "खोज कब रुकती है?"
+      },
+      "options": [
+       {
+        "en": "After three items",
+        "hi": "तीन चीज़ों के बाद"
+       },
+       {
+        "en": "When the list is long",
+        "hi": "जब list लंबी हो"
+       },
+       {
+        "en": "Before it starts",
+        "hi": "शुरू होने से पहले"
+       },
+       {
+        "en": "When the target is found or nothing is left",
+        "hi": "जब चीज़ मिल जाए या कुछ न बचे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "There is no such limit.",
+        "hi": "ऐसी कोई सीमा नहीं।"
+       },
+       {
+        "en": "Length does not stop it.",
+        "hi": "लंबाई उसे नहीं रोकती।"
+       },
+       {
+        "en": "It starts by comparing.",
+        "hi": "वह तुलना से शुरू होती है।"
+       },
+       {
+        "en": "Those are the two ends of a search.",
+        "hi": "ये खोज के दो अंत हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a search compare items with?",
+       "hi": "खोज चीज़ों की तुलना किससे करती है?"
+      },
+      "options": [
+       {
+        "en": "The target",
+        "hi": "ढूँढ़ी जाने वाली चीज़"
+       },
+       {
+        "en": "The list length",
+        "hi": "list की लंबाई"
+       },
+       {
+        "en": "The last item",
+        "hi": "आख़िरी चीज़"
+       },
+       {
+        "en": "Nothing",
+        "hi": "किसी से नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The target is what it wants.",
+        "hi": "वही तो चाहिए।"
+       },
+       {
+        "en": "The length is not the target.",
+        "hi": "लंबाई लक्ष्य नहीं है।"
+       },
+       {
+        "en": "Any item may be compared.",
+        "hi": "कोई भी चीज़ तुल सकती है।"
+       },
+       {
+        "en": "Every step compares.",
+        "hi": "हर कदम तुलना करता है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is sorted data easier to search?",
+       "hi": "क्रम में लगा डेटा ढूँढ़ना आसान क्यों है?"
+      },
+      "options": [
+       {
+        "en": "The target changes",
+        "hi": "लक्ष्य बदल जाता है"
+       },
+       {
+        "en": "Whole parts of the list can be skipped",
+        "hi": "list के पूरे हिस्से छोड़े जा सकते हैं"
+       },
+       {
+        "en": "The list gets shorter",
+        "hi": "list छोटी हो जाती है"
+       },
+       {
+        "en": "Items disappear",
+        "hi": "चीज़ें ग़ायब हो जाती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The target is fixed.",
+        "hi": "लक्ष्य तय रहता है।"
+       },
+       {
+        "en": "The order says where to look.",
+        "hi": "क्रम बताता है कहाँ देखें।"
+       },
+       {
+        "en": "The count stays the same.",
+        "hi": "गिनती वही रहती है।"
+       },
+       {
+        "en": "Nothing disappears.",
+        "hi": "कुछ ग़ायब नहीं होता।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A search in unsorted data may have to check every item.",
+       "hi": "बिना क्रम वाले डेटा में खोज को हर चीज़ देखनी पड़ सकती है।"
+      },
+      "reason": {
+       "en": "With no order, no item can be ruled out without looking at it.",
+       "hi": "क्रम न हो तो किसी चीज़ को देखे बिना छोड़ा नहीं जा सकता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A search that finds nothing is useless.",
+       "hi": "जो खोज कुछ न पाए वह बेकार है।"
+      },
+      "reason": {
+       "en": "It answers the question that was asked, and the answer can be that the item is absent.",
+       "hi": "वह वही सवाल हल करती है जो पूछा गया, और उत्तर यह भी हो सकता है कि चीज़ नहीं है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A library catalogue lists 200 book titles in random order, and the same titles sorted A to Z.",
+       "hi": "एक पुस्तकालय की सूची में 200 पुस्तकों के नाम बेतरतीब क्रम में हैं, और वही नाम A से Z क्रम में।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "In which catalogue can a title be ruled out without opening it?",
+         "hi": "किस सूची में नाम खोले बिना छोड़ा जा सकता है?"
+        },
+        "options": [
+         {
+          "en": "Both",
+          "hi": "दोनों"
+         },
+         {
+          "en": "Neither",
+          "hi": "किसी में नहीं"
+         },
+         {
+          "en": "The sorted one",
+          "hi": "क्रम में लगी सूची"
+         },
+         {
+          "en": "The random one",
+          "hi": "बेतरतीब सूची"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Only one gives that clue.",
+          "hi": "सिर्फ़ एक ऐसा संकेत देती है।"
+         },
+         {
+          "en": "One does.",
+          "hi": "एक देती है।"
+         },
+         {
+          "en": "The order says where the title cannot be.",
+          "hi": "क्रम बताता है नाम कहाँ नहीं हो सकता।"
+         },
+         {
+          "en": "Any place could hold it.",
+          "hi": "कहीं भी हो सकता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the worst case in the random catalogue?",
+         "hi": "बेतरतीब सूची में सबसे बुरी हालत क्या है?"
+        },
+        "options": [
+         {
+          "en": "One title is checked",
+          "hi": "एक नाम देखना"
+         },
+         {
+          "en": "No title is checked",
+          "hi": "कोई नाम न देखना"
+         },
+         {
+          "en": "Ten titles are checked",
+          "hi": "दस नाम देखना"
+         },
+         {
+          "en": "Every title is checked",
+          "hi": "हर नाम देखना"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "That is the best case.",
+          "hi": "वह सबसे अच्छी हालत है।"
+         },
+         {
+          "en": "A search always looks at something.",
+          "hi": "खोज कुछ तो देखती है।"
+         },
+         {
+          "en": "There is no such limit.",
+          "hi": "ऐसी सीमा नहीं।"
+         },
+         {
+          "en": "A miss needs the whole list.",
+          "hi": "न मिलने पर पूरी सूची चाहिए।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A student searches a list of 12 marks for the value 45 and finds it at the sixth place.",
+       "hi": "एक छात्र 12 अंकों की list में 45 ढूँढ़ता है और उसे छठी जगह पाता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "How many comparisons did a linear search make?",
+         "hi": "लीनियर खोज ने कितनी तुलनाएँ कीं?"
+        },
+        "options": [
+         {
+          "en": "Six",
+          "hi": "छह"
+         },
+         {
+          "en": "Twelve",
+          "hi": "बारह"
+         },
+         {
+          "en": "One",
+          "hi": "एक"
+         },
+         {
+          "en": "Three",
+          "hi": "तीन"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "It checks in order until the sixth.",
+          "hi": "वह छठी तक क्रम से देखती है।"
+         },
+         {
+          "en": "It stopped at the sixth.",
+          "hi": "वह छठी पर रुक गई।"
+         },
+         {
+          "en": "The target is not first.",
+          "hi": "चीज़ पहली नहीं है।"
+         },
+         {
+          "en": "Sixth place needs six looks.",
+          "hi": "छठी जगह के लिए छह नज़रें।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What if the value were not in the list at all?",
+         "hi": "अगर वह मान list में ही न होता?"
+        },
+        "options": [
+         {
+          "en": "No comparison",
+          "hi": "कोई तुलना नहीं"
+         },
+         {
+          "en": "Twelve comparisons, then a miss",
+          "hi": "बारह तुलनाएँ, फिर न मिलना"
+         },
+         {
+          "en": "Six comparisons",
+          "hi": "छह तुलनाएँ"
+         },
+         {
+          "en": "One comparison",
+          "hi": "एक तुलना"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "It has to look.",
+          "hi": "उसे देखना पड़ता है।"
+         },
+         {
+          "en": "Every item must be ruled out.",
+          "hi": "हर चीज़ को छोड़ना पड़ता है।"
+         },
+         {
+          "en": "Nothing would stop it at six.",
+          "hi": "छह पर रोकने की कोई वजह नहीं।"
+         },
+         {
+          "en": "It cannot know without looking.",
+          "hi": "देखे बिना पता नहीं चल सकता।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a search that finds nothing called?",
+       "hi": "जो खोज कुछ न पाए उसे क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "A sort",
+        "hi": "छँटाई"
+       },
+       {
+        "en": "A hash",
+        "hi": "hash गणना"
+       },
+       {
+        "en": "A miss",
+        "hi": "न मिलना"
+       },
+       {
+        "en": "A hit",
+        "hi": "मिल जाना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Sorting is a different job.",
+        "hi": "छँटाई अलग काम है।"
+       },
+       {
+        "en": "Hashing is a way to store.",
+        "hi": "hashing रखने का तरीका है।"
+       },
+       {
+        "en": "The item was not there.",
+        "hi": "चीज़ वहाँ नहीं थी।"
+       },
+       {
+        "en": "A hit means it was found.",
+        "hi": "मिलना मतलब वह मिल गई।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Linear search",
+    "hi": "लीनियर खोज"
+   },
+   "short": {
+    "en": "Check each item in turn",
+    "hi": "हर चीज़ बारी-बारी देखो"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Trace a linear search over a short list.",
+     "hi": "छोटी list पर लीनियर खोज चलाना।"
+    },
+    {
+     "en": "Say how many comparisons the best and worst cases need.",
+     "hi": "बताना कि सबसे अच्छी और सबसे बुरी हालत में कितनी तुलनाएँ लगती हैं।"
+    }
+   ],
+   "ncert": [
+    "6.2"
+   ],
+   "terms": [
+    {
+     "en": "linear search",
+     "hi": "लीनियर खोज",
+     "gloss": {
+      "en": "A search that checks the items one after another from the start.",
+      "hi": "ऐसी खोज जो शुरू से एक-एक चीज़ देखती है।"
+     }
+    },
+    {
+     "en": "comparison",
+     "hi": "तुलना",
+     "gloss": {
+      "en": "One check of an item against the target.",
+      "hi": "किसी चीज़ की लक्ष्य से एक जाँच।"
+     }
+    },
+    {
+     "en": "unsorted list",
+     "hi": "बिना क्रम वाली list",
+     "gloss": {
+      "en": "A list whose items are in no particular order, so only linear search works.",
+      "hi": "ऐसी list जिसकी चीज़ें किसी क्रम में नहीं, इसलिए सिर्फ़ लीनियर खोज चलती है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 6.1: a search compares items with the target",
+      "hi": "इस चैप्टर का टॉपिक 6.1: खोज चीज़ों की लक्ष्य से तुलना करती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When does a search stop?",
+       "hi": "खोज कब रुकती है?"
+      },
+      "options": [
+       {
+        "en": "After three items",
+        "hi": "तीन चीज़ों के बाद"
+       },
+       {
+        "en": "When the list is long",
+        "hi": "जब list लंबी हो"
+       },
+       {
+        "en": "Before it starts",
+        "hi": "शुरू होने से पहले"
+       },
+       {
+        "en": "When the target is found or nothing is left",
+        "hi": "जब चीज़ मिल जाए या कुछ न बचे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No such limit exists.",
+        "hi": "ऐसी सीमा नहीं।"
+       },
+       {
+        "en": "Length does not stop it.",
+        "hi": "लंबाई नहीं रोकती।"
+       },
+       {
+        "en": "It starts by comparing.",
+        "hi": "वह तुलना से शुरू होती है।"
+       },
+       {
+        "en": "Those are the two ends.",
+        "hi": "ये दोनों अंत हैं।"
+       }
+      ],
+      "id": "t02-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A teacher holds a stack of answer sheets in the order they were collected and looks for one student's sheet, checking each sheet as it comes.",
+      "hi": "शिक्षक उत्तर-पत्रों का ढेर जमा होने के क्रम में रखे हुए एक छात्र का पत्र ढूँढ़ता है, हर पत्र आते ही देखता जाता है।"
+     },
+     "question": {
+      "en": "How many sheets might the teacher have to check?",
+      "hi": "शिक्षक को कितने पत्र देखने पड़ सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Start at the front, keep going",
+      "hi": "आगे से शुरू करो, चलते रहो"
+     },
+     "plain": {
+      "en": "Linear search starts at the first item and compares each item with the target until it finds a match or reaches the end.",
+      "hi": "लीनियर खोज पहली चीज़ से शुरू करती है और हर चीज़ की तुलना लक्ष्य से करती है जब तक मेल मिले या अंत आ जाए।"
+     },
+     "body": [
+      {
+       "en": "It needs no order at all, so it works on an unsorted list.",
+       "hi": "उसे किसी क्रम की ज़रूरत नहीं, इसलिए वह बिना क्रम वाली list पर चलती है।"
+      },
+      {
+       "en": "The best case is one comparison, when the target is the first item.",
+       "hi": "सबसे अच्छी हालत एक तुलना है, जब लक्ष्य पहली चीज़ हो।"
+      },
+      {
+       "en": "The worst case is a miss, which needs every item compared.",
+       "hi": "सबसे बुरी हालत न मिलना है, जिसमें हर चीज़ की तुलना लगती है।"
+      },
+      {
+       "en": "On average about half the list is checked before a hit, so the work grows with the list.",
+       "hi": "औसतन मिलने से पहले लगभग आधी list देखनी पड़ती है, इसलिए काम list के साथ बढ़ता है।"
+      }
+     ],
+     "board": {
+      "en": "Linear search compares items from the first until a match or the end, so it works on an unsorted list and costs up to every item.",
+      "hi": "लीनियर खोज पहली से तुलना करती है जब तक मेल या अंत आए, इसलिए वह बिना क्रम वाली list पर चलती है और ज़्यादा से ज़्यादा हर चीज़ जितनी लगती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Linear search checks one by one",
+      "hi": "लीनियर खोज एक-एक देखती है"
+     },
+     "caption": {
+      "en": "Linear search starts at the first item, compares each one with the target, stops at the first match, and a miss costs the whole unsorted list.",
+      "hi": "लीनियर खोज पहली चीज़ से शुरू करती है, हर चीज़ की लक्ष्य से तुलना करती है, पहले मेल पर रुक जाती है, और न मिलने पर पूरी बिना क्रम वाली list का खर्च उठाती है।"
+     },
+     "alt": {
+      "en": "Four rows: starting at the first item, comparing each item, stopping at the first match, and a miss costing the whole list.",
+      "hi": "चार पंक्तियाँ: पहली चीज़ से शुरू करना, हर चीज़ की तुलना, पहले मेल पर रुकना, और न मिलने पर पूरी list का खर्च।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Linear search checks one by one",
+       "hi": "लीनियर खोज एक-एक देखती है"
+      },
+      "a0": {
+       "en": "linear search starts on an unsorted list",
+       "hi": "लीनियर खोज बिना क्रम वाली list से शुरू करती है"
+      },
+      "b0": {
+       "en": "one comparison per item checked",
+       "hi": "हर देखी चीज़ पर एक तुलना"
+      },
+      "c0": {
+       "en": "it stops at the first match",
+       "hi": "पहले मेल पर रुक जाती है"
+      },
+      "d0": {
+       "en": "a miss costs the whole list",
+       "hi": "न मिलने पर पूरी list का खर्च"
+      },
+      "n": {
+       "en": "Simple, and slow on a long list.",
+       "hi": "सादा, और लंबी list पर धीमा।"
+      }
+     },
+     "notice": [
+      {
+       "en": "No order needed.",
+       "hi": "क्रम की ज़रूरत नहीं।"
+      },
+      {
+       "en": "A miss costs every comparison.",
+       "hi": "न मिलने पर हर तुलना लगती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A list is 14, 7, 22, 9, 31. Find 9 with a linear search and count the comparisons.",
+      "hi": "list है 14, 7, 22, 9, 31। लीनियर खोज से 9 ढूँढ़ो और तुलनाएँ गिनो।"
+     },
+     "steps": [
+      {
+       "en": "Compare 14 with 9: not a match.",
+       "hi": "14 की 9 से तुलना: मेल नहीं।"
+      },
+      {
+       "en": "Compare 7 with 9: not a match.",
+       "hi": "7 की 9 से तुलना: मेल नहीं।"
+      },
+      {
+       "en": "Compare 22 with 9: not a match.",
+       "hi": "22 की 9 से तुलना: मेल नहीं।"
+      },
+      {
+       "en": "Compare 9 with 9: a match, so the search stops at the fourth comparison.",
+       "hi": "9 की 9 से तुलना: मेल, इसलिए खोज चौथी तुलना पर रुक जाती है।"
+      }
+     ],
+     "answer": {
+      "en": "Four comparisons, and the last item was never looked at.",
+      "hi": "चार तुलनाएँ, और आख़िरी चीज़ देखी ही नहीं गई।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the search looks for 5 in the same list.",
+       "hi": "अब वही list में 5 ढूँढ़ा जाता है।"
+      },
+      "shown": [
+       {
+        "en": "No item in the list is 5.",
+        "hi": "list में कोई चीज़ 5 नहीं है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "How many comparisons before the search says no?",
+        "hi": "खोज ना कहने से पहले कितनी तुलनाएँ?"
+       },
+       "options": [
+        {
+         "en": "Five",
+         "hi": "पाँच"
+        },
+        {
+         "en": "Four",
+         "hi": "चार"
+        },
+        {
+         "en": "One",
+         "hi": "एक"
+        },
+        {
+         "en": "None",
+         "hi": "कोई नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Every item must be ruled out.",
+         "hi": "हर चीज़ को छोड़ना पड़ता है।"
+        },
+        {
+         "en": "The 31 is still unchecked.",
+         "hi": "31 अभी नहीं देखा गया।"
+        },
+        {
+         "en": "One comparison cannot rule out five items.",
+         "hi": "एक तुलना पाँच चीज़ें नहीं छोड़ सकती।"
+        },
+        {
+         "en": "It has to look.",
+         "hi": "उसे देखना पड़ता है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch06-linear",
+     "before": {
+      "en": "Predict how many comparisons the search will make for the target 9.",
+      "hi": "अंदाज़ा लगाओ लक्ष्य 9 के लिए कितनी तुलनाएँ होंगी।"
+     },
+     "after": {
+      "en": "The search stopped at the fourth item, because linear search never looks past a match.",
+      "hi": "खोज चौथी चीज़ पर रुक गई, क्योंकि लीनियर खोज मेल के बाद आगे नहीं देखती।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count one comparison for every item the search looks at.",
+      "hi": "हर देखी गई चीज़ के लिए एक तुलना गिनो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The target is the first item. How many comparisons?",
+       "hi": "लक्ष्य पहली चीज़ है। कितनी तुलनाएँ?"
+      },
+      "options": [
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "As many as the list",
+        "hi": "list जितनी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It has to compare once.",
+        "hi": "उसे एक तुलना करनी पड़ती है।"
+       },
+       {
+        "en": "The first comparison is a match.",
+        "hi": "पहली तुलना ही मेल है।"
+       },
+       {
+        "en": "It stops at once.",
+        "hi": "वह तुरंत रुक जाती है।"
+       },
+       {
+        "en": "That is the miss case.",
+        "hi": "वह न मिलने की हालत है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Linear search needs the list to be sorted.",
+      "hi": "लीनियर खोज के लिए list का क्रम में होना ज़रूरी है।"
+     },
+     "right": {
+      "en": "Linear search works on any list, sorted or not, because it checks every item in turn.",
+      "hi": "लीनियर खोज किसी भी list पर चलती है, क्रम में हो या न हो, क्योंकि वह हर चीज़ बारी-बारी देखती है।"
+     },
+     "why": {
+      "en": "Its method never uses the order, so the order cannot matter to it.",
+      "hi": "उसका तरीका क्रम का इस्तेमाल ही नहीं करता, इसलिए क्रम उसके लिए मायने नहीं रखता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Linear search starts at the first item.",
+       "hi": "लीनियर खोज पहली चीज़ से शुरू करती है।"
+      },
+      {
+       "en": "It compares each item with the target in turn.",
+       "hi": "वह हर चीज़ की लक्ष्य से बारी-बारी तुलना करती है।"
+      },
+      {
+       "en": "It stops at the first match.",
+       "hi": "वह पहले मेल पर रुक जाती है।"
+      },
+      {
+       "en": "A miss costs one comparison per item.",
+       "hi": "न मिलने पर हर चीज़ पर एक तुलना लगती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The teacher may have to check every sheet, because a pile in collection order gives no hint where one student's sheet lies. The best case is the first sheet and the worst is the last or a missing one.",
+      "hi": "शिक्षक को हर पत्र देखना पड़ सकता है, क्योंकि जमा होने के क्रम वाला ढेर यह संकेत नहीं देता कि किसी छात्र का पत्र कहाँ है। सबसे अच्छी हालत पहला पत्र है और सबसे बुरी आख़िरी या न मिलना।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where does linear search start?",
+       "hi": "लीनियर खोज कहाँ से शुरू करती है?"
+      },
+      "options": [
+       {
+        "en": "At the last item",
+        "hi": "आख़िरी चीज़ से"
+       },
+       {
+        "en": "Anywhere",
+        "hi": "कहीं से भी"
+       },
+       {
+        "en": "At the first item",
+        "hi": "पहली चीज़ से"
+       },
+       {
+        "en": "In the middle",
+        "hi": "बीच से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The last item is the far end.",
+        "hi": "आख़िरी चीज़ दूसरा सिरा है।"
+       },
+       {
+        "en": "It has a fixed start.",
+        "hi": "उसकी शुरुआत तय है।"
+       },
+       {
+        "en": "It walks from the front.",
+        "hi": "वह आगे से चलती है।"
+       },
+       {
+        "en": "The middle belongs to binary search.",
+        "hi": "बीच बाइनरी खोज का है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the best case for linear search?",
+       "hi": "लीनियर खोज की सबसे अच्छी हालत क्या है?"
+      },
+      "options": [
+       {
+        "en": "The target is last",
+        "hi": "लक्ष्य आख़िरी है"
+       },
+       {
+        "en": "The target is missing",
+        "hi": "लक्ष्य नहीं है"
+       },
+       {
+        "en": "The list is empty",
+        "hi": "list खाली है"
+       },
+       {
+        "en": "The target is the first item",
+        "hi": "लक्ष्य पहली चीज़ है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the worst hit case.",
+        "hi": "वह सबसे बुरी मिलने वाली हालत है।"
+       },
+       {
+        "en": "A miss needs every item.",
+        "hi": "न मिलने पर हर चीज़ चाहिए।"
+       },
+       {
+        "en": "An empty list has nothing to find.",
+        "hi": "खाली list में कुछ मिलता नहीं।"
+       },
+       {
+        "en": "One comparison ends it.",
+        "hi": "एक तुलना में वह रुक जाती है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the worst case for linear search?",
+       "hi": "लीनियर खोज की सबसे बुरी हालत क्या है?"
+      },
+      "options": [
+       {
+        "en": "A miss",
+        "hi": "न मिलना"
+       },
+       {
+        "en": "The first item matches",
+        "hi": "पहली चीज़ मिल जाए"
+       },
+       {
+        "en": "The list has two items",
+        "hi": "list में दो चीज़ें हों"
+       },
+       {
+        "en": "The list is empty",
+        "hi": "list खाली हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Every item must be compared.",
+        "hi": "हर चीज़ की तुलना लगती है।"
+       },
+       {
+        "en": "That is the best case.",
+        "hi": "वह सबसे अच्छी हालत है।"
+       },
+       {
+        "en": "Two items are quick.",
+        "hi": "दो चीज़ें जल्दी हैं।"
+       },
+       {
+        "en": "Nothing is compared there.",
+        "hi": "वहाँ कुछ तुलता नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Linear search works on an unsorted list.",
+       "hi": "लीनियर खोज बिना क्रम वाली list पर चलती है।"
+      },
+      "reason": {
+       "en": "It never uses the order, because it compares the items one after another from the start.",
+       "hi": "वह क्रम का इस्तेमाल ही नहीं करती, क्योंकि वह शुरू से एक-एक चीज़ की तुलना करती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Linear search gets faster as the list grows.",
+       "hi": "list बढ़ने पर लीनियर खोज तेज़ होती है।"
+      },
+      "reason": {
+       "en": "The work grows with the number of items, so a longer list needs more comparisons.",
+       "hi": "काम चीज़ों की गिनती के साथ बढ़ता है, इसलिए लंबी list में ज़्यादा तुलनाएँ लगती हैं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A list is 5, 12, 8, 21, 3 and a search looks for 21.",
+       "hi": "list है 5, 12, 8, 21, 3 और खोज 21 ढूँढ़ती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "How many comparisons before the match?",
+         "hi": "मेल से पहले कितनी तुलनाएँ?"
+        },
+        "options": [
+         {
+          "en": "One",
+          "hi": "एक"
+         },
+         {
+          "en": "Four",
+          "hi": "चार"
+         },
+         {
+          "en": "Three",
+          "hi": "तीन"
+         },
+         {
+          "en": "Five",
+          "hi": "पाँच"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The 21 is not first.",
+          "hi": "21 पहला नहीं है।"
+         },
+         {
+          "en": "5, 12, 8 and then 21.",
+          "hi": "5, 12, 8 और फिर 21।"
+         },
+         {
+          "en": "The 21 is fourth, not third.",
+          "hi": "21 चौथा है, तीसरा नहीं।"
+         },
+         {
+          "en": "It stops at the match.",
+          "hi": "वह मेल पर रुक जाती है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which item is never compared?",
+         "hi": "किस चीज़ की तुलना नहीं होती?"
+        },
+        "options": [
+         {
+          "en": "12",
+          "hi": "संख्या 12"
+         },
+         {
+          "en": "21",
+          "hi": "संख्या 21"
+         },
+         {
+          "en": "3",
+          "hi": "संख्या 3"
+         },
+         {
+          "en": "5",
+          "hi": "संख्या 5"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The 12 was compared.",
+          "hi": "12 तुला।"
+         },
+         {
+          "en": "The 21 is the match.",
+          "hi": "21 मेल है।"
+         },
+         {
+          "en": "The search stopped before it.",
+          "hi": "खोज उससे पहले रुक गई।"
+         },
+         {
+          "en": "The 5 was compared first.",
+          "hi": "5 पहले तुला।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school keeps its 900 admission forms in the order they arrived and looks up each new enquiry by hand.",
+       "hi": "एक स्कूल अपने 900 दाख़िला फ़ॉर्म आने के क्रम में रखता है और हर नई पूछताछ हाथ से देखता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which search is the school using?",
+         "hi": "स्कूल कौन सी खोज इस्तेमाल कर रहा है?"
+        },
+        "options": [
+         {
+          "en": "Binary search",
+          "hi": "बाइनरी खोज"
+         },
+         {
+          "en": "Hashing",
+          "hi": "Hashing नाम"
+         },
+         {
+          "en": "Sorting",
+          "hi": "छँटाई"
+         },
+         {
+          "en": "Linear search",
+          "hi": "लीनियर खोज"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Binary search needs a sorted pile.",
+          "hi": "बाइनरी खोज के लिए क्रम में लगा ढेर चाहिए।"
+         },
+         {
+          "en": "No hash table is used.",
+          "hi": "कोई hash table नहीं है।"
+         },
+         {
+          "en": "Sorting is a different job.",
+          "hi": "छँटाई अलग काम है।"
+         },
+         {
+          "en": "Forms are checked one after another.",
+          "hi": "फ़ॉर्म एक-एक देखे जाते हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What would make the look-up much faster?",
+         "hi": "खोज को बहुत तेज़ क्या बनाएगा?"
+        },
+        "options": [
+         {
+          "en": "Sorting the forms and halving",
+          "hi": "फ़ॉर्म क्रम में लगाकर आधा करना"
+         },
+         {
+          "en": "Buying a bigger shelf",
+          "hi": "बड़ी अलमारी ख़रीदना"
+         },
+         {
+          "en": "Using thicker paper",
+          "hi": "मोटा काग़ज़ इस्तेमाल करना"
+         },
+         {
+          "en": "Hiring more clerks",
+          "hi": "ज़्यादा क्लर्क रखना"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Order allows binary search.",
+          "hi": "क्रम बाइनरी खोज देता है।"
+         },
+         {
+          "en": "Space does not shorten a search.",
+          "hi": "जगह खोज छोटी नहीं करती।"
+         },
+         {
+          "en": "Paper does not matter.",
+          "hi": "काग़ज़ मायने नहीं रखता।"
+         },
+         {
+          "en": "More clerks cost more, not less work.",
+          "hi": "ज़्यादा क्लर्क खर्च बढ़ाते हैं, काम नहीं घटाते।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many comparisons does a miss need on a list of n items?",
+       "hi": "n चीज़ों की list में न मिलने पर कितनी तुलनाएँ लगती हैं?"
+      },
+      "options": [
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "n",
+        "hi": "n शब्द"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Half of n",
+        "hi": "n का आधा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It compares all of them.",
+        "hi": "वह सबकी तुलना करती है।"
+       },
+       {
+        "en": "Every item is compared.",
+        "hi": "हर चीज़ तुलती है।"
+       },
+       {
+        "en": "A miss cannot stop early.",
+        "hi": "न मिलना जल्दी नहीं रुक सकता।"
+       },
+       {
+        "en": "Only a hit stops early.",
+        "hi": "सिर्फ़ मिलना जल्दी रुकता है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Binary search and its applications",
+    "hi": "बाइनरी खोज और उसके इस्तेमाल"
+   },
+   "short": {
+    "en": "Halve the list each time",
+    "hi": "हर बार list आधी करो"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Trace a binary search over a sorted list.",
+     "hi": "क्रम में लगी list पर बाइनरी खोज चलाना।"
+    },
+    {
+     "en": "Say how many steps a list of n items needs.",
+     "hi": "बताना कि n चीज़ों की list को कितने कदम लगते हैं।"
+    }
+   ],
+   "ncert": [
+    "6.3"
+   ],
+   "terms": [
+    {
+     "en": "binary search",
+     "hi": "बाइनरी खोज",
+     "gloss": {
+      "en": "A search that looks at the middle item and throws away the half that cannot hold the target.",
+      "hi": "ऐसी खोज जो बीच की चीज़ देखकर वह आधा हटा देती है जिसमें लक्ष्य हो ही नहीं सकता।"
+     }
+    },
+    {
+     "en": "sorted list",
+     "hi": "क्रम में लगी list",
+     "gloss": {
+      "en": "A list in a fixed order, which binary search needs.",
+      "hi": "तय क्रम में लगी list, जो बाइनरी खोज को चाहिए।"
+     }
+    },
+    {
+     "en": "middle item",
+     "hi": "बीच की चीज़",
+     "gloss": {
+      "en": "The item at the centre of the part being searched.",
+      "hi": "जिस हिस्से में खोज हो रही है उसके बीच की चीज़।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 6.2: linear search checks each item",
+      "hi": "इस चैप्टर का टॉपिक 6.2: लीनियर खोज हर चीज़ देखती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the worst case for linear search?",
+       "hi": "लीनियर खोज की सबसे बुरी हालत क्या है?"
+      },
+      "options": [
+       {
+        "en": "Two items",
+        "hi": "दो चीज़ें"
+       },
+       {
+        "en": "An empty list",
+        "hi": "खाली list"
+       },
+       {
+        "en": "A miss",
+        "hi": "न मिलना"
+       },
+       {
+        "en": "The first item matches",
+        "hi": "पहली चीज़ मिल जाए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two items are quick.",
+        "hi": "दो चीज़ें जल्दी हैं।"
+       },
+       {
+        "en": "Nothing is compared there.",
+        "hi": "वहाँ कुछ नहीं तुलता।"
+       },
+       {
+        "en": "Every item is compared.",
+        "hi": "हर चीज़ तुलती है।"
+       },
+       {
+        "en": "That is the best case.",
+        "hi": "वह सबसे अच्छी हालत है।"
+       }
+      ],
+      "id": "t03-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A student opens a dictionary in the middle, sees the word is later, and drops the whole first half. Three more openings find the word in a book of a thousand pages.",
+      "hi": "छात्र शब्दकोश बीच से खोलता है, देखता है शब्द आगे है, और पहला आधा छोड़ देता है। तीन और बार खोलकर हज़ार पन्नों की किताब में शब्द मिल जाता है।"
+     },
+     "question": {
+      "en": "How can four openings find a word in a thousand pages?",
+      "hi": "चार बार खोलने से हज़ार पन्नों में शब्द कैसे मिल जाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Look at the middle, keep one half",
+      "hi": "बीच देखो, एक आधा रखो"
+     },
+     "plain": {
+      "en": "Binary search needs a sorted list. It looks at the middle item, and if that is not the target it keeps the half where the target must lie.",
+      "hi": "बाइनरी खोज को क्रम में लगी list चाहिए। वह बीच की चीज़ देखती है, और अगर वह लक्ष्य न हो तो वह आधा रखती है जिसमें लक्ष्य होना ही है।"
+     },
+     "body": [
+      {
+       "en": "Each step halves the part still under search, so the count of steps grows very slowly.",
+       "hi": "हर कदम बचे हुए हिस्से को आधा करता है, इसलिए कदमों की गिनती बहुत धीरे बढ़ती है।"
+      },
+      {
+       "en": "A list of a thousand items needs about ten steps, because a thousand halves to one in ten.",
+       "hi": "हज़ार चीज़ों की list को लगभग दस कदम लगते हैं, क्योंकि हज़ार दस बार आधा होकर एक बनता है।"
+      },
+      {
+       "en": "If the middle item is bigger than the target, the target must be in the left half; if smaller, in the right half.",
+       "hi": "बीच की चीज़ लक्ष्य से बड़ी हो तो लक्ष्य बाएँ आधे में है; छोटी हो तो दाएँ आधे में।"
+      },
+      {
+       "en": "On an unsorted list the halves mean nothing, so binary search cannot be used at all.",
+       "hi": "बिना क्रम वाली list में आधों का कोई मतलब नहीं, इसलिए बाइनरी खोज चल ही नहीं सकती।"
+      }
+     ],
+     "board": {
+      "en": "Binary search looks at the middle item of a sorted list and keeps the half that can hold the target, so each step halves the work.",
+      "hi": "बाइनरी खोज क्रम में लगी list की बीच वाली चीज़ देखकर वह आधा रखती है जिसमें लक्ष्य हो सकता है, इसलिए हर कदम काम आधा कर देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Binary search halves the list",
+      "hi": "बाइनरी खोज list आधी करती है"
+     },
+     "caption": {
+      "en": "Binary search opens the middle item of a sorted list, the middle item decides which half to keep, and half the items go at every step.",
+      "hi": "बाइनरी खोज क्रम में लगी list की बीच वाली चीज़ खोलती है, वही चीज़ तय करती है कौन सा आधा रखना है, और हर कदम पर आधी चीज़ें हट जाती हैं।"
+     },
+     "alt": {
+      "en": "Four rows: opening the middle, the sorted list naming the half to keep, half the items leaving, and the middle item deciding the way.",
+      "hi": "चार पंक्तियाँ: बीच खोलना, क्रम में लगी list का आधा बताना, आधी चीज़ों का हटना, और बीच की चीज़ का रास्ता तय करना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Binary search halves the list",
+       "hi": "बाइनरी खोज list आधी करती है"
+      },
+      "a0": {
+       "en": "binary search opens the middle",
+       "hi": "बाइनरी खोज बीच से खोलती है"
+      },
+      "b0": {
+       "en": "a sorted list says which half to keep",
+       "hi": "क्रम में लगी list बताती है कौन सा आधा रखें"
+      },
+      "c0": {
+       "en": "half the items go at every step",
+       "hi": "हर कदम पर आधी चीज़ें हट जाती हैं"
+      },
+      "d0": {
+       "en": "the middle item decides the way",
+       "hi": "बीच की चीज़ रास्ता तय करती है"
+      },
+      "n": {
+       "en": "Sorted first, then halve.",
+       "hi": "पहले क्रम, फिर आधा।"
+      }
+     },
+     "notice": [
+      {
+       "en": "The list must be sorted first.",
+       "hi": "list पहले क्रम में होनी चाहिए।"
+      },
+      {
+       "en": "Ten steps cover a thousand items.",
+       "hi": "दस कदम हज़ार चीज़ों के लिए काफ़ी हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Search the sorted list 3, 8, 12, 17, 23, 31, 40, 52 for 31 and show each step.",
+      "hi": "क्रम में लगी list 3, 8, 12, 17, 23, 31, 40, 52 में 31 ढूँढ़ो और हर कदम दिखाओ।"
+     },
+     "steps": [
+      {
+       "en": "Eight items, so the middle is the fourth, 17. 17 is smaller than 31, so the left half goes.",
+       "hi": "आठ चीज़ें हैं, इसलिए बीच चौथी है, 17। 17, 31 से छोटी है, इसलिए बायाँ आधा हटता है।"
+      },
+      {
+       "en": "The part left is 23, 31, 40, 52. Its middle is between 31 and 40, so the search takes 31.",
+       "hi": "बचा हिस्सा 23, 31, 40, 52 है। उसका बीच 31 और 40 के बीच है, इसलिए खोज 31 लेती है।"
+      },
+      {
+       "en": "31 is a match, so the search stops after three looks.",
+       "hi": "31 मेल है, इसलिए खोज तीन नज़रों के बाद रुक जाती है।"
+      },
+      {
+       "en": "Linear search would have needed six looks for the same item.",
+       "hi": "लीनियर खोज को उसी चीज़ के लिए छह नज़रें लगतीं।"
+      }
+     ],
+     "answer": {
+      "en": "Three looks instead of six, and the gap grows with the list.",
+      "hi": "छह की जगह तीन नज़रें, और list बढ़ने पर फ़र्क़ बढ़ता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the search looks for 8 in the same list.",
+       "hi": "अब वही list में 8 ढूँढ़ा जाता है।"
+      },
+      "shown": [
+       {
+        "en": "The first look is still the fourth item, 17.",
+        "hi": "पहली नज़र अब भी चौथी चीज़, 17 है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Which half is kept after the first look?",
+        "hi": "पहली नज़र के बाद कौन सा आधा रखा जाता है?"
+       },
+       "options": [
+        {
+         "en": "The right half",
+         "hi": "दायाँ आधा"
+        },
+        {
+         "en": "Both halves",
+         "hi": "दोनों आधे"
+        },
+        {
+         "en": "Neither",
+         "hi": "कोई नहीं"
+        },
+        {
+         "en": "The left half",
+         "hi": "बायाँ आधा"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The right half holds bigger items.",
+         "hi": "दायाँ आधा बड़ी चीज़ें रखता है।"
+        },
+        {
+         "en": "One half is dropped.",
+         "hi": "एक आधा हट जाता है।"
+        },
+        {
+         "en": "The item is in the list.",
+         "hi": "चीज़ list में है।"
+        },
+        {
+         "en": "8 is smaller than 17.",
+         "hi": "8, 17 से छोटा है।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch06-binary",
+     "before": {
+      "en": "Predict how many looks the search will need for 31.",
+      "hi": "अंदाज़ा लगाओ 31 के लिए कितनी नज़रें लगेंगी।"
+     },
+     "after": {
+      "en": "Each look halved the part left, so three looks were enough where linear search needed six.",
+      "hi": "हर नज़र बचा हिस्सा आधा करती गई, इसलिए जहाँ लीनियर खोज को छह नज़रें चाहिए थीं वहाँ तीन काफ़ी थीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare the middle item with the target before choosing a half.",
+      "hi": "आधा चुनने से पहले बीच की चीज़ की लक्ष्य से तुलना करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The middle item is 40 and the target is 31. Which half holds the target?",
+       "hi": "बीच की चीज़ 40 है और लक्ष्य 31। कौन सा आधा लक्ष्य रखता है?"
+      },
+      "options": [
+       {
+        "en": "The left half",
+        "hi": "बायाँ आधा"
+       },
+       {
+        "en": "The right half",
+        "hi": "दायाँ आधा"
+       },
+       {
+        "en": "Both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Smaller items sit on the left.",
+        "hi": "छोटी चीज़ें बाएँ रहती हैं।"
+       },
+       {
+        "en": "The right half is bigger than 40.",
+        "hi": "दायाँ आधा 40 से बड़ा है।"
+       },
+       {
+        "en": "One half is dropped.",
+        "hi": "एक आधा हटता है।"
+       },
+       {
+        "en": "31 is smaller than 40, so it is on the left.",
+        "hi": "31, 40 से छोटा है, इसलिए बाएँ है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Binary search works on any list.",
+      "hi": "बाइनरी खोज किसी भी list पर चलती है।"
+     },
+     "right": {
+      "en": "Binary search needs a sorted list, because only then does a half tell you where the target cannot be.",
+      "hi": "बाइनरी खोज को क्रम में लगी list चाहिए, क्योंकि तभी आधा बताता है लक्ष्य कहाँ नहीं हो सकता।"
+     },
+     "why": {
+      "en": "On an unsorted list the left half is not smaller, so dropping it could drop the target.",
+      "hi": "बिना क्रम वाली list में बायाँ आधा छोटा नहीं होता, इसलिए उसे हटाने से लक्ष्य भी हट सकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Binary search opens the middle item of a sorted list.",
+       "hi": "बाइनरी खोज क्रम में लगी list की बीच वाली चीज़ खोलती है।"
+      },
+      {
+       "en": "The middle item decides which half is kept.",
+       "hi": "बीच की चीज़ तय करती है कौन सा आधा रखें।"
+      },
+      {
+       "en": "Every step halves the part left.",
+       "hi": "हर कदम बचा हिस्सा आधा करता है।"
+      },
+      {
+       "en": "A thousand items need about ten steps.",
+       "hi": "हज़ार चीज़ों को लगभग दस कदम चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Each opening throws away half of what is left, so a thousand pages become five hundred, two hundred and fifty, and so on down to one in about ten openings. Four openings reach a small part of the book, and the order of the dictionary is what makes the halves meaningful.",
+      "hi": "हर बार खोलने पर बचा हिस्सा आधा हट जाता है, इसलिए हज़ार पन्ने पाँच सौ, ढाई सौ, और इस तरह लगभग दस बार में एक तक आ जाते हैं। चार बार खोलने से किताब का छोटा हिस्सा बचता है, और शब्दकोश का क्रम ही आधों को अर्थ देता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does binary search need first?",
+       "hi": "बाइनरी खोज को पहले क्या चाहिए?"
+      },
+      "options": [
+       {
+        "en": "A hash table",
+        "hi": "hash वाली table"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       },
+       {
+        "en": "A long list",
+        "hi": "लंबी list"
+       },
+       {
+        "en": "An empty list",
+        "hi": "खाली list"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Hashing is a different method.",
+        "hi": "hashing अलग तरीका है।"
+       },
+       {
+        "en": "Only order makes the halves useful.",
+        "hi": "सिर्फ़ क्रम आधों को काम का बनाता है।"
+       },
+       {
+        "en": "Length alone does not help.",
+        "hi": "अकेली लंबाई काम नहीं आती।"
+       },
+       {
+        "en": "An empty list has nothing to search.",
+        "hi": "खाली list में खोजने को कुछ नहीं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which item does binary search look at first?",
+       "hi": "बाइनरी खोज पहले कौन सी चीज़ देखती है?"
+      },
+      "options": [
+       {
+        "en": "The last item",
+        "hi": "आख़िरी चीज़"
+       },
+       {
+        "en": "A random item",
+        "hi": "कोई बेतरतीब चीज़"
+       },
+       {
+        "en": "The middle item",
+        "hi": "बीच की चीज़"
+       },
+       {
+        "en": "The first item",
+        "hi": "पहली चीज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The last item gives no split.",
+        "hi": "आख़िरी चीज़ बँटवारा नहीं देती।"
+       },
+       {
+        "en": "The choice is fixed.",
+        "hi": "चुनाव तय है।"
+       },
+       {
+        "en": "The middle splits the list.",
+        "hi": "बीच list को बाँटता है।"
+       },
+       {
+        "en": "The first item belongs to linear search.",
+        "hi": "पहली चीज़ लीनियर खोज की है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How much of the list is dropped at each step?",
+       "hi": "हर कदम पर list का कितना हिस्सा हटता है?"
+      },
+      "options": [
+       {
+        "en": "One item",
+        "hi": "एक चीज़"
+       },
+       {
+        "en": "A quarter",
+        "hi": "चौथाई"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "Half",
+        "hi": "आधा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One item is what linear search drops.",
+        "hi": "एक चीज़ लीनियर खोज हटाती है।"
+       },
+       {
+        "en": "Halving is stronger than a quarter.",
+        "hi": "आधा करना चौथाई से ज़्यादा है।"
+       },
+       {
+        "en": "It must drop something.",
+        "hi": "उसे कुछ हटाना पड़ता है।"
+       },
+       {
+        "en": "The search keeps one of two halves.",
+        "hi": "खोज दो आधों में से एक रखती है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Binary search is faster than linear search on a long sorted list.",
+       "hi": "लंबी क्रम में लगी list पर बाइनरी खोज लीनियर से तेज़ है।"
+      },
+      "reason": {
+       "en": "It halves the part under search each step, while linear search checks every item.",
+       "hi": "वह हर कदम खोज वाला हिस्सा आधा करती है, जबकि लीनियर खोज हर चीज़ देखती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Binary search can be used on a list in any order.",
+       "hi": "बाइनरी खोज किसी भी क्रम वाली list पर चल सकती है।"
+      },
+      "reason": {
+       "en": "Without order a half says nothing about where the target cannot be.",
+       "hi": "क्रम न हो तो आधा यह नहीं बताता कि लक्ष्य कहाँ नहीं हो सकता।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "The sorted list is 2, 5, 9, 14, 20, 27, 33 and the search looks for 20.",
+       "hi": "क्रम में लगी list 2, 5, 9, 14, 20, 27, 33 है और खोज 20 ढूँढ़ती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which item is looked at first?",
+         "hi": "पहले कौन सी चीज़ देखी जाती है?"
+        },
+        "options": [
+         {
+          "en": "14",
+          "hi": "संख्या 14"
+         },
+         {
+          "en": "20",
+          "hi": "संख्या 20"
+         },
+         {
+          "en": "9",
+          "hi": "संख्या 9"
+         },
+         {
+          "en": "27",
+          "hi": "संख्या 27"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "14 is the middle of seven items.",
+          "hi": "सात चीज़ों के बीच 14 है।"
+         },
+         {
+          "en": "20 is the target, not the middle.",
+          "hi": "20 लक्ष्य है, बीच नहीं।"
+         },
+         {
+          "en": "9 is left of the middle.",
+          "hi": "9 बीच के बाएँ है।"
+         },
+         {
+          "en": "27 is right of the middle.",
+          "hi": "27 बीच के दाएँ है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "How many looks in all?",
+         "hi": "कुल कितनी नज़रें?"
+        },
+        "options": [
+         {
+          "en": "Five",
+          "hi": "पाँच"
+         },
+         {
+          "en": "Two",
+          "hi": "दो"
+         },
+         {
+          "en": "Three",
+          "hi": "तीन"
+         },
+         {
+          "en": "Four",
+          "hi": "चार"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Linear search would take five.",
+          "hi": "लीनियर खोज पाँच लेती।"
+         },
+         {
+          "en": "14 then 20.",
+          "hi": "पहले 14, फिर 20।"
+         },
+         {
+          "en": "Two looks are enough.",
+          "hi": "दो नज़रें काफ़ी हैं।"
+         },
+         {
+          "en": "The target is found before that.",
+          "hi": "लक्ष्य उससे पहले मिल जाता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A telephone directory holds 1024 names in order and a search looks for one name.",
+       "hi": "एक टेलीफ़ोन डायरेक्टरी में 1024 नाम क्रम में हैं और खोज एक नाम ढूँढ़ती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "About how many looks does binary search need?",
+         "hi": "बाइनरी खोज को लगभग कितनी नज़रें लगेंगी?"
+        },
+        "options": [
+         {
+          "en": "Five hundred",
+          "hi": "पाँच सौ"
+         },
+         {
+          "en": "One",
+          "hi": "एक"
+         },
+         {
+          "en": "Ten",
+          "hi": "दस"
+         },
+         {
+          "en": "Fifty",
+          "hi": "पचास"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "That is about the linear average.",
+          "hi": "वह लगभग लीनियर औसत है।"
+         },
+         {
+          "en": "One look cannot find a name in 1024.",
+          "hi": "एक नज़र 1024 में नाम नहीं ढूँढ़ सकती।"
+         },
+         {
+          "en": "1024 halves to one in ten steps.",
+          "hi": "1024 दस कदमों में एक तक आधा होता है।"
+         },
+         {
+          "en": "Fifty would be far more than needed.",
+          "hi": "पचास ज़रूरत से कहीं ज़्यादा है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What must be true of the directory?",
+         "hi": "डायरेक्टरी में क्या सच होना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "The names are short",
+          "hi": "नाम छोटे हों"
+         },
+         {
+          "en": "The book is new",
+          "hi": "किताब नई हो"
+         },
+         {
+          "en": "The names are printed large",
+          "hi": "नाम बड़े अक्षरों में हों"
+         },
+         {
+          "en": "The names are in order",
+          "hi": "नाम क्रम में हों"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Length of a name does not matter.",
+          "hi": "नाम की लंबाई मायने नहीं रखती।"
+         },
+         {
+          "en": "Age of the book does not matter.",
+          "hi": "किताब की उम्र मायने नहीं रखती।"
+         },
+         {
+          "en": "Print size does not matter.",
+          "hi": "छपाई का आकार मायने नहीं रखता।"
+         },
+         {
+          "en": "Order is what binary search uses.",
+          "hi": "क्रम ही बाइनरी खोज का आधार है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When does binary search stop?",
+       "hi": "बाइनरी खोज कब रुकती है?"
+      },
+      "options": [
+       {
+        "en": "When the target is found or no part is left",
+        "hi": "जब लक्ष्य मिल जाए या कोई हिस्सा न बचे"
+       },
+       {
+        "en": "After two looks",
+        "hi": "दो नज़रों के बाद"
+       },
+       {
+        "en": "When the list is long",
+        "hi": "जब list लंबी हो"
+       },
+       {
+        "en": "When the middle is odd",
+        "hi": "जब बीच विषम हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Those are the two ends of the search.",
+        "hi": "ये खोज के दो अंत हैं।"
+       },
+       {
+        "en": "It may need more looks.",
+        "hi": "उसे और नज़रें लग सकती हैं।"
+       },
+       {
+        "en": "Length does not stop it.",
+        "hi": "लंबाई नहीं रोकती।"
+       },
+       {
+        "en": "Oddness of the middle does not matter.",
+        "hi": "बीच के विषम होने से कुछ नहीं होता।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Search by hashing and collisions",
+    "hi": "hashing से खोज और टकराव"
+   },
+   "short": {
+    "en": "Jump straight to the place",
+    "hi": "सीधे जगह पर पहुँचो"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Say how a hash function picks a place.",
+     "hi": "बताना कि hash फ़ंक्शन जगह कैसे चुनता है।"
+    },
+    {
+     "en": "Explain what a collision is and one way to handle it.",
+     "hi": "समझाना कि टकराव क्या है और उसे सँभालने का एक तरीका।"
+    }
+   ],
+   "ncert": [
+    "6.4"
+   ],
+   "terms": [
+    {
+     "en": "hash function",
+     "hi": "hash फ़ंक्शन",
+     "gloss": {
+      "en": "A rule that turns a key into a number used as a place in a table.",
+      "hi": "ऐसा नियम जो चाबी को संख्या बनाता है और वही table में जगह बनती है।"
+     }
+    },
+    {
+     "en": "hash table",
+     "hi": "hash वाली table",
+     "gloss": {
+      "en": "The table where each key is stored at the place its hash gives.",
+      "hi": "वह table जिसमें हर चाबी अपने hash की जगह पर रखी जाती है।"
+     }
+    },
+    {
+     "en": "collision",
+     "hi": "टकराव",
+     "gloss": {
+      "en": "Two keys that the hash function sends to the same place.",
+      "hi": "दो चाबियाँ जिन्हें hash फ़ंक्शन एक ही जगह भेजता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 6.3: binary search halves a sorted list",
+      "hi": "इस चैप्टर का टॉपिक 6.3: बाइनरी खोज क्रम में लगी list आधी करती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does binary search need first?",
+       "hi": "बाइनरी खोज को पहले क्या चाहिए?"
+      },
+      "options": [
+       {
+        "en": "A hash table",
+        "hi": "hash वाली table"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       },
+       {
+        "en": "A long list",
+        "hi": "लंबी list"
+       },
+       {
+        "en": "An empty list",
+        "hi": "खाली list"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Hashing is another method.",
+        "hi": "hashing दूसरा तरीका है।"
+       },
+       {
+        "en": "Only order makes halves useful.",
+        "hi": "सिर्फ़ क्रम आधों को काम का बनाता है।"
+       },
+       {
+        "en": "Length alone does not help.",
+        "hi": "अकेली लंबाई काम नहीं आती।"
+       },
+       {
+        "en": "An empty list has nothing to search.",
+        "hi": "खाली list में खोजने को कुछ नहीं।"
+       }
+      ],
+      "id": "t04-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A cloakroom takes a bag and puts it on the hook equal to the last digit of the token. Finding the bag later needs no walking along the hooks.",
+      "hi": "एक क्लॉकरूम बैग लेकर उसे टोकन के आख़िरी अंक वाले हुक पर रखता है। बाद में बैग ढूँढ़ने के लिए हुकों पर चलना नहीं पड़ता।"
+     },
+     "question": {
+      "en": "What goes wrong when two tokens end in the same digit?",
+      "hi": "जब दो टोकन का आख़िरी अंक एक ही हो तो क्या गड़बड़ होती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A rule turns a key into a place",
+      "hi": "नियम चाबी को जगह बना देता है"
+     },
+     "plain": {
+      "en": "A hash function turns a key into a number, and that number is used as the place in a hash table. A search computes the number and looks straight at that place.",
+      "hi": "hash फ़ंक्शन चाबी को संख्या बनाता है, और वही संख्या hash table में जगह बनती है। खोज संख्या निकालकर सीधे उसी जगह देखती है।"
+     },
+     "body": [
+      {
+       "en": "With the rule 34 mod 10 = 4, the key 34 goes into place 4, so the search needs no walk along the table.",
+       "hi": "नियम 34 mod 10 = 4 से चाबी 34 जगह 4 पर जाती है, इसलिए खोज को table पर चलना नहीं पड़ता।"
+      },
+      {
+       "en": "Two keys can give the same number, which is called a collision; 34 and 44 both want place 4.",
+       "hi": "दो चाबियाँ एक ही संख्या दे सकती हैं, इसे टकराव कहते हैं; 34 और 44 दोनों जगह 4 चाहते हैं।"
+      },
+      {
+       "en": "One way to handle a collision is to move the second key to the next free place, which is called open addressing.",
+       "hi": "टकराव सँभालने का एक तरीका है दूसरी चाबी को अगली खाली जगह पर रखना, इसे खुला पता लगाना कहते हैं।"
+      },
+      {
+       "en": "A search that meets a collision must follow the same rule, or it will miss the key that moved.",
+       "hi": "टकराव मिलने पर खोज को भी वही नियम चलाना पड़ता है, वरना हटी हुई चाबी छूट जाएगी।"
+      }
+     ],
+     "board": {
+      "en": "A hash function turns a key into a place in a hash table, and a collision happens when two keys want the same place.",
+      "hi": "hash फ़ंक्शन चाबी को hash table की जगह बना देता है, और टकराव तब होता है जब दो चाबियाँ एक ही जगह चाहें।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Hashing jumps to a place",
+      "hi": "hashing सीधे जगह पर पहुँचाता है"
+     },
+     "caption": {
+      "en": "A hash function turns the key into a number, that number is the place in the table, two keys can want one place in a collision, and the second key needs a rule.",
+      "hi": "hash फ़ंक्शन चाबी को संख्या बनाता है, वही संख्या table में जगह है, टकराव में दो चाबियाँ एक जगह चाह सकती हैं, और दूसरी चाबी के लिए नियम चाहिए।"
+     },
+     "alt": {
+      "en": "Four rows: the hash function making a number, the number being the place, two keys wanting one place, and the rule for the second key.",
+      "hi": "चार पंक्तियाँ: hash फ़ंक्शन का संख्या बनाना, संख्या का जगह होना, दो चाबियों का एक जगह चाहना, और दूसरी चाबी के लिए नियम।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Hashing jumps to a place",
+       "hi": "hashing सीधे जगह पर पहुँचाता है"
+      },
+      "a0": {
+       "en": "a hash function turns the key into a number",
+       "hi": "hash फ़ंक्शन चाबी को संख्या बनाता है"
+      },
+      "b0": {
+       "en": "that number is the place in the hash table",
+       "hi": "वही संख्या hash table में जगह है"
+      },
+      "c0": {
+       "en": "two keys can want one place: a collision",
+       "hi": "दो चाबियाँ एक जगह माँग सकती हैं: टकराव"
+      },
+      "d0": {
+       "en": "a collision needs a rule for the second key",
+       "hi": "टकराव पर दूसरी चाबी के लिए नियम चाहिए"
+      },
+      "n": {
+       "en": "One step instead of a walk.",
+       "hi": "चलने के बजाय एक कदम।"
+      }
+     },
+     "notice": [
+      {
+       "en": "One step, no walking.",
+       "hi": "एक कदम, चलना नहीं।"
+      },
+      {
+       "en": "Collisions need a rule.",
+       "hi": "टकराव के लिए नियम चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A table has size 10 and the hash is the key mod 10. Put 34, 16 and 44 into the table and say where each goes.",
+      "hi": "table का आकार 10 है और hash चाबी mod 10 है। 34, 16 और 44 को table में रखो और बताओ कहाँ जाते हैं।"
+     },
+     "steps": [
+      {
+       "en": "34 mod 10 is 4, so 34 goes into place 4.",
+       "hi": "34 mod 10 = 4, इसलिए 34 जगह 4 पर जाता है।"
+      },
+      {
+       "en": "16 mod 10 is 6, so 16 goes into place 6.",
+       "hi": "16 mod 10 = 6, इसलिए 16 जगह 6 पर जाता है।"
+      },
+      {
+       "en": "44 mod 10 is also 4, and place 4 holds 34, so this is a collision.",
+       "hi": "44 mod 10 भी 4 है, और जगह 4 पर 34 है, इसलिए यह टकराव है।"
+      },
+      {
+       "en": "With open addressing the 44 moves to the next free place, which is 5.",
+       "hi": "खुले पते से 44 अगली खाली जगह 5 पर चला जाता है।"
+      }
+     ],
+     "answer": {
+      "en": "34 in place 4, 16 in place 6, and 44 in place 5 after the collision.",
+      "hi": "34 जगह 4 पर, 16 जगह 6 पर, और टकराव के बाद 44 जगह 5 पर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the key 24 is added to the same table.",
+       "hi": "अब उसी table में चाबी 24 जोड़ी जाती है।"
+      },
+      "shown": [
+       {
+        "en": "24 mod 10 is 4.",
+        "hi": "24 mod 10 = 4।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Where does 24 go with open addressing?",
+        "hi": "खुले पते से 24 कहाँ जाता है?"
+       },
+       "options": [
+        {
+         "en": "Place 5",
+         "hi": "जगह 5"
+        },
+        {
+         "en": "It is refused",
+         "hi": "वह मना कर दी जाती है"
+        },
+        {
+         "en": "Place 7",
+         "hi": "जगह 7"
+        },
+        {
+         "en": "Place 4",
+         "hi": "जगह 4"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "44 took 5.",
+         "hi": "44 ने 5 लिया।"
+        },
+        {
+         "en": "A table can hold more keys.",
+         "hi": "table और चाबियाँ रख सकती है।"
+        },
+        {
+         "en": "4, 5 and 6 are taken, so it takes 7.",
+         "hi": "4, 5 और 6 भरी हैं, इसलिए वह 7 लेता है।"
+        },
+        {
+         "en": "34 is already there.",
+         "hi": "34 वहाँ पहले से है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch06-hash",
+     "before": {
+      "en": "Predict which places in the table will stay empty.",
+      "hi": "अंदाज़ा लगाओ table की कौन सी जगहें खाली रहेंगी।"
+     },
+     "after": {
+      "en": "The keys landed at the places their hashes gave, and the search for a key went straight to its place without a walk.",
+      "hi": "चाबियाँ अपने hash की जगहों पर पहुँचीं, और चाबी की खोज बिना चले सीधे उसकी जगह पर गई।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Work out the remainder before you decide the place.",
+      "hi": "जगह तय करने से पहले शेषफल निकालो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Table size 10, hash is key mod 10. Where does 77 go?",
+       "hi": "table का आकार 10, hash चाबी mod 10। 77 कहाँ जाता है?"
+      },
+      "options": [
+       {
+        "en": "Place 8",
+        "hi": "जगह 8"
+       },
+       {
+        "en": "Place 10",
+        "hi": "जगह 10"
+       },
+       {
+        "en": "Place 1",
+        "hi": "जगह 1"
+       },
+       {
+        "en": "Place 7",
+        "hi": "जगह 7"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The remainder is not 8.",
+        "hi": "शेषफल 8 नहीं है।"
+       },
+       {
+        "en": "Places run from 0 to 9.",
+        "hi": "जगहें 0 से 9 तक हैं।"
+       },
+       {
+        "en": "The last digit is the place.",
+        "hi": "आख़िरी अंक ही जगह है।"
+       },
+       {
+        "en": "77 mod 10 is 7.",
+        "hi": "77 mod 10 = 7।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A hash search never needs more than one look.",
+      "hi": "hash खोज को कभी एक से ज़्यादा नज़र नहीं लगती।"
+     },
+     "right": {
+      "en": "When a collision moved the key, the search follows the same rule and may need a second look.",
+      "hi": "जब टकराव ने चाबी हटाई हो तो खोज वही नियम चलाकर दूसरी नज़र भी ले सकती है।"
+     },
+     "why": {
+      "en": "The key is not at the place its hash gave, so the search must look further by the same rule.",
+      "hi": "चाबी अपने hash की जगह पर नहीं है, इसलिए खोज को उसी नियम से आगे देखना पड़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A hash function turns a key into a number.",
+       "hi": "hash फ़ंक्शन चाबी को संख्या बनाता है।"
+      },
+      {
+       "en": "That number is the place in the hash table.",
+       "hi": "वही संख्या hash table में जगह है।"
+      },
+      {
+       "en": "Two keys wanting one place is a collision.",
+       "hi": "दो चाबियों का एक जगह चाहना टकराव है।"
+      },
+      {
+       "en": "Open addressing moves the second key to the next free place.",
+       "hi": "खुला पता दूसरी चाबी को अगली खाली जगह पर भेजता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Two tokens ending in the same digit both point at one hook, and the second bag must go on another hook, which the cloakroom then has to remember. A search must follow the same rule or the second bag is lost.",
+      "hi": "एक ही अंक पर ख़त्म होने वाले दो टोकन एक ही हुक की ओर इशारा करते हैं, और दूसरा बैग दूसरे हुक पर जाता है, जिसे क्लॉकरूम को याद रखना पड़ता है। खोज को वही नियम चलाना पड़ता है वरना दूसरा बैग खो जाता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The cloakroom rule turns a token into a hook in one step, which is what hashing does to a key. That also answers the chapter question: hashing finds the bag with the fewest looks, but it needs a table and a rule for collisions, while binary search needs only a sorted list and linear search needs nothing.",
+      "hi": "क्लॉकरूम का नियम टोकन को एक कदम में हुक बना देता है, और hashing चाबी के साथ यही करता है। इससे चैप्टर का सवाल भी हल होता है: hashing सबसे कम नज़रों में बैग पाता है, पर उसे table और टकराव का नियम चाहिए, जबकि बाइनरी खोज को सिर्फ़ क्रम में लगी list और लीनियर खोज को कुछ नहीं चाहिए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a hash function give?",
+       "hi": "hash फ़ंक्शन क्या देता है?"
+      },
+      "options": [
+       {
+        "en": "A number used as a place",
+        "hi": "जगह बनने वाली संख्या"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       },
+       {
+        "en": "A new key",
+        "hi": "नई चाबी"
+       },
+       {
+        "en": "A comparison count",
+        "hi": "तुलनाओं की गिनती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The number picks the place.",
+        "hi": "संख्या जगह चुनती है।"
+       },
+       {
+        "en": "Sorting is a different job.",
+        "hi": "छँटाई अलग काम है।"
+       },
+       {
+        "en": "The key stays the same.",
+        "hi": "चाबी वही रहती है।"
+       },
+       {
+        "en": "It gives a place, not a count.",
+        "hi": "वह जगह देता है, गिनती नहीं।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a collision?",
+       "hi": "टकराव क्या है?"
+      },
+      "options": [
+       {
+        "en": "An empty place",
+        "hi": "खाली जगह"
+       },
+       {
+        "en": "Two keys sent to the same place",
+        "hi": "दो चाबियाँ एक ही जगह भेजी जाना"
+       },
+       {
+        "en": "Two tables joined",
+        "hi": "दो table जुड़ना"
+       },
+       {
+        "en": "A missing key",
+        "hi": "चाबी का ग़ायब होना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "An empty place is free.",
+        "hi": "खाली जगह खाली है।"
+       },
+       {
+        "en": "Their hashes are equal.",
+        "hi": "उनके hash बराबर हैं।"
+       },
+       {
+        "en": "Tables are not joined.",
+        "hi": "table नहीं जुड़तीं।"
+       },
+       {
+        "en": "A collision is not a miss.",
+        "hi": "टकराव न मिलना नहीं है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "With hash key mod 10, where does 58 go?",
+       "hi": "hash चाबी mod 10 से 58 कहाँ जाता है?"
+      },
+      "options": [
+       {
+        "en": "Place 10",
+        "hi": "जगह 10"
+       },
+       {
+        "en": "Place 2",
+        "hi": "जगह 2"
+       },
+       {
+        "en": "Place 8",
+        "hi": "जगह 8"
+       },
+       {
+        "en": "Place 5",
+        "hi": "जगह 5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Places run 0 to 9.",
+        "hi": "जगहें 0 से 9 हैं।"
+       },
+       {
+        "en": "The last digit decides.",
+        "hi": "आख़िरी अंक तय करता है।"
+       },
+       {
+        "en": "58 mod 10 is 8.",
+        "hi": "58 mod 10 = 8।"
+       },
+       {
+        "en": "The remainder is not 5.",
+        "hi": "शेषफल 5 नहीं है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A hash search can find a key in one look when there is no collision.",
+       "hi": "टकराव न हो तो hash खोज एक नज़र में चाबी पा सकती है।"
+      },
+      "reason": {
+       "en": "The hash gives the place directly, so the search goes straight there.",
+       "hi": "hash सीधे जगह देता है, इसलिए खोज वहीं जाती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Collisions can be avoided completely by choosing a good hash function.",
+       "hi": "अच्छा hash फ़ंक्शन चुनकर टकराव पूरी तरह टाले जा सकते हैं।"
+      },
+      "reason": {
+       "en": "Many keys can give the same number, so a rule is still needed for the second key.",
+       "hi": "कई चाबियाँ एक ही संख्या दे सकती हैं, इसलिए दूसरी चाबी के लिए नियम फिर भी चाहिए।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A table of size 10 takes the keys 23, 15, 33 with hash key mod 10 and open addressing.",
+       "hi": "आकार 10 की table चाबियाँ 23, 15, 33 लेती है, hash चाबी mod 10 और खुला पता।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which key collides?",
+         "hi": "कौन सी चाबी टकराती है?"
+        },
+        "options": [
+         {
+          "en": "23",
+          "hi": "संख्या 23"
+         },
+         {
+          "en": "15",
+          "hi": "संख्या 15"
+         },
+         {
+          "en": "None",
+          "hi": "कोई नहीं"
+         },
+         {
+          "en": "33",
+          "hi": "संख्या 33"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "It goes to place 3 first.",
+          "hi": "वह पहले जगह 3 पर जाती है।"
+         },
+         {
+          "en": "15 mod 10 is 5, which is free.",
+          "hi": "15 mod 10 = 5, जो खाली है।"
+         },
+         {
+          "en": "One key does collide.",
+          "hi": "एक चाबी टकराती है।"
+         },
+         {
+          "en": "33 mod 10 is 3, and 23 is already there.",
+          "hi": "33 mod 10 = 3, और 23 वहाँ है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Where does 33 end up?",
+         "hi": "33 आख़िर कहाँ पहुँचती है?"
+        },
+        "options": [
+         {
+          "en": "Place 4",
+          "hi": "जगह 4"
+         },
+         {
+          "en": "Place 3",
+          "hi": "जगह 3"
+         },
+         {
+          "en": "Place 5",
+          "hi": "जगह 5"
+         },
+         {
+          "en": "It is refused",
+          "hi": "वह मना कर दी जाती है"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Place 3 is taken, so it takes the next free place.",
+          "hi": "जगह 3 भरी है, इसलिए अगली खाली जगह लेती है।"
+         },
+         {
+          "en": "23 is already at place 3.",
+          "hi": "23 पहले से जगह 3 पर है।"
+         },
+         {
+          "en": "15 took place 5.",
+          "hi": "15 ने जगह 5 ली।"
+         },
+         {
+          "en": "The table has room.",
+          "hi": "table में जगह है।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school stores 900 admission numbers in a hash table of size 1000, using the number mod 1000.",
+       "hi": "एक स्कूल 900 दाख़िला संख्याएँ आकार 1000 की hash table में रखता है, संख्या mod 1000 से।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Why does this search beat linear search?",
+         "hi": "यह खोज लीनियर खोज से बेहतर क्यों है?"
+        },
+        "options": [
+         {
+          "en": "It halves the table",
+          "hi": "वह table आधी करती है"
+         },
+         {
+          "en": "It goes straight to the place",
+          "hi": "वह सीधे जगह पर जाती है"
+         },
+         {
+          "en": "It sorts the numbers",
+          "hi": "वह संख्याएँ छाँटती है"
+         },
+         {
+          "en": "It checks every number",
+          "hi": "वह हर संख्या देखती है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Halving belongs to binary search.",
+          "hi": "आधा करना बाइनरी खोज का है।"
+         },
+         {
+          "en": "The hash gives the place.",
+          "hi": "hash जगह देता है।"
+         },
+         {
+          "en": "Nothing is sorted.",
+          "hi": "कुछ छँटता नहीं।"
+         },
+         {
+          "en": "That is linear search.",
+          "hi": "वह लीनियर खोज है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What must the school expect with 900 keys in 1000 places?",
+         "hi": "1000 जगहों में 900 चाबियों पर स्कूल को क्या उम्मीद रखनी चाहिए?"
+        },
+        "options": [
+         {
+          "en": "A full table",
+          "hi": "भरी table"
+         },
+         {
+          "en": "Empty places only",
+          "hi": "सिर्फ़ खाली जगहें"
+         },
+         {
+          "en": "Some collisions",
+          "hi": "कुछ टकराव"
+         },
+         {
+          "en": "No collisions at all",
+          "hi": "बिल्कुल टकराव नहीं"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "100 places stay free.",
+          "hi": "100 जगहें खाली रहती हैं।"
+         },
+         {
+          "en": "Most places fill up.",
+          "hi": "ज़्यादातर जगहें भरती हैं।"
+         },
+         {
+          "en": "With 900 keys in 1000 places, some must share.",
+          "hi": "1000 जगहों में 900 चाबियाँ, कुछ को साझा करना पड़ेगा।"
+         },
+         {
+          "en": "That would need a much larger table.",
+          "hi": "उसके लिए कहीं बड़ी table चाहिए।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which method does open addressing use?",
+       "hi": "खुला पता कौन सा तरीका इस्तेमाल करता है?"
+      },
+      "options": [
+       {
+        "en": "A second table",
+        "hi": "दूसरी table"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       },
+       {
+        "en": "A binary search",
+        "hi": "बाइनरी खोज"
+       },
+       {
+        "en": "The next free place for the second key",
+        "hi": "दूसरी चाबी के लिए अगली खाली जगह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One table is enough.",
+        "hi": "एक table काफ़ी है।"
+       },
+       {
+        "en": "Nothing is sorted.",
+        "hi": "कुछ छँटता नहीं।"
+       },
+       {
+        "en": "No halving is involved.",
+        "hi": "आधा करना शामिल नहीं।"
+       },
+       {
+        "en": "The key moves along until a place is free.",
+        "hi": "चाबी तब तक चलती है जब जगह खाली मिले।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the best case for linear search?",
+     "hi": "लीनियर खोज की सबसे अच्छी हालत क्या है?"
+    },
+    "options": [
+     {
+      "en": "The target is the first item",
+      "hi": "लक्ष्य पहली चीज़ है"
+     },
+     {
+      "en": "The target is last",
+      "hi": "लक्ष्य आख़िरी है"
+     },
+     {
+      "en": "The target is missing",
+      "hi": "लक्ष्य नहीं है"
+     },
+     {
+      "en": "The list is empty",
+      "hi": "list खाली है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "One comparison ends it.",
+      "hi": "एक तुलना में वह रुक जाती है।"
+     },
+     {
+      "en": "That is the worst hit case.",
+      "hi": "वह सबसे बुरी मिलने वाली हालत है।"
+     },
+     {
+      "en": "A miss needs every item.",
+      "hi": "न मिलने पर हर चीज़ चाहिए।"
+     },
+     {
+      "en": "An empty list has nothing to find.",
+      "hi": "खाली list में कुछ मिलता नहीं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What does binary search need before it can run?",
+     "hi": "बाइनरी खोज चलने से पहले क्या चाहिए?"
+    },
+    "options": [
+     {
+      "en": "A stack",
+      "hi": "स्टैक"
+     },
+     {
+      "en": "A sorted list",
+      "hi": "क्रम में लगी list"
+     },
+     {
+      "en": "A long list",
+      "hi": "लंबी list"
+     },
+     {
+      "en": "A hash table",
+      "hi": "hash वाली table"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A stack is unrelated.",
+      "hi": "स्टैक से कोई लेना-देना नहीं।"
+     },
+     {
+      "en": "Order makes the halves useful.",
+      "hi": "क्रम आधों को काम का बनाता है।"
+     },
+     {
+      "en": "Length alone does not help.",
+      "hi": "अकेली लंबाई काम नहीं आती।"
+     },
+     {
+      "en": "Hashing is another method.",
+      "hi": "hashing दूसरा तरीका है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "How much of the list does binary search drop at each step?",
+     "hi": "बाइनरी खोज हर कदम पर list का कितना हिस्सा हटाती है?"
+    },
+    "options": [
+     {
+      "en": "A quarter",
+      "hi": "चौथाई"
+     },
+     {
+      "en": "Nothing",
+      "hi": "कुछ नहीं"
+     },
+     {
+      "en": "Half",
+      "hi": "आधा"
+     },
+     {
+      "en": "One item",
+      "hi": "एक चीज़"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Halving is stronger.",
+      "hi": "आधा करना ज़्यादा है।"
+     },
+     {
+      "en": "It must drop something.",
+      "hi": "उसे कुछ हटाना पड़ता है।"
+     },
+     {
+      "en": "It keeps one of two halves.",
+      "hi": "वह दो आधों में से एक रखती है।"
+     },
+     {
+      "en": "One item is linear search's step.",
+      "hi": "एक चीज़ लीनियर खोज का कदम है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is a collision in hashing?",
+     "hi": "hashing में टकराव क्या है?"
+    },
+    "options": [
+     {
+      "en": "A key that is missing",
+      "hi": "ग़ायब चाबी"
+     },
+     {
+      "en": "A sorted table",
+      "hi": "क्रम में लगी table"
+     },
+     {
+      "en": "An empty table",
+      "hi": "खाली table"
+     },
+     {
+      "en": "Two keys sent to the same place",
+      "hi": "दो चाबियाँ एक ही जगह भेजी जाना"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "A collision is not a miss.",
+      "hi": "टकराव न मिलना नहीं है।"
+     },
+     {
+      "en": "Hashing does not sort.",
+      "hi": "hashing छाँटती नहीं।"
+     },
+     {
+      "en": "An empty table has no collision.",
+      "hi": "खाली table में टकराव नहीं।"
+     },
+     {
+      "en": "Their hashes are equal.",
+      "hi": "उनके hash बराबर हैं।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "With hash key mod 10, where does 47 go?",
+     "hi": "hash चाबी mod 10 से 47 कहाँ जाता है?"
+    },
+    "options": [
+     {
+      "en": "Place 7",
+      "hi": "जगह 7"
+     },
+     {
+      "en": "Place 4",
+      "hi": "जगह 4"
+     },
+     {
+      "en": "Place 10",
+      "hi": "जगह 10"
+     },
+     {
+      "en": "Place 3",
+      "hi": "जगह 3"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "47 mod 10 is 7.",
+      "hi": "47 mod 10 = 7।"
+     },
+     {
+      "en": "The remainder is not 4.",
+      "hi": "शेषफल 4 नहीं है।"
+     },
+     {
+      "en": "Places run 0 to 9.",
+      "hi": "जगहें 0 से 9 हैं।"
+     },
+     {
+      "en": "The last digit decides.",
+      "hi": "आख़िरी अंक तय करता है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which search works on an unsorted list?",
+     "hi": "कौन सी खोज बिना क्रम वाली list पर चलती है?"
+    },
+    "options": [
+     {
+      "en": "Neither of them",
+      "hi": "कोई नहीं"
+     },
+     {
+      "en": "Linear search",
+      "hi": "लीनियर खोज"
+     },
+     {
+      "en": "Binary search",
+      "hi": "बाइनरी खोज"
+     },
+     {
+      "en": "Both of them",
+      "hi": "दोनों"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "One does work.",
+      "hi": "एक चलती है।"
+     },
+     {
+      "en": "It never uses the order.",
+      "hi": "वह क्रम का इस्तेमाल नहीं करती।"
+     },
+     {
+      "en": "Binary search needs order.",
+      "hi": "बाइनरी खोज को क्रम चाहिए।"
+     },
+     {
+      "en": "Only one of them works there.",
+      "hi": "वहाँ सिर्फ़ एक चलती है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A sorted list of 1000 names is searched for a name that is not there. A program counts the looks: about ten. What does that count show?",
+     "hi": "1000 नामों की क्रम में लगी list में ऐसा नाम ढूँढ़ा जाता है जो नहीं है। प्रोग्राम नज़रें गिनता है: लगभग दस। यह गिनती क्या दिखाती है?"
+    },
+    "options": [
+     {
+      "en": "The search failed",
+      "hi": "खोज असफल रही"
+     },
+     {
+      "en": "The list was unsorted",
+      "hi": "list बिना क्रम की थी"
+     },
+     {
+      "en": "Halving reaches a single item in about ten steps",
+      "hi": "आधा करना लगभग दस कदमों में एक चीज़ तक पहुँचता है"
+     },
+     {
+      "en": "Every name was compared",
+      "hi": "हर नाम तुला गया"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Saying the name is absent is an answer.",
+      "hi": "नाम न होना भी उत्तर है।"
+     },
+     {
+      "en": "Halving needs order, so it was sorted.",
+      "hi": "आधा करने के लिए क्रम चाहिए, इसलिए list क्रम में थी।"
+     },
+     {
+      "en": "Ten halvings cover a thousand items.",
+      "hi": "दस बार आधा करना हज़ार चीज़ों को ढक लेता है।"
+     },
+     {
+      "en": "That would be a thousand looks.",
+      "hi": "वह हज़ार नज़रें होतीं।"
+     }
+    ],
+    "id": "test-q7",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Linear search is the only search that works on unsorted data.",
+     "hi": "बिना क्रम वाले डेटा पर सिर्फ़ लीनियर खोज चलती है।"
+    },
+    "reason": {
+     "en": "Binary search and hashing both rely on something the order or the hash gives, so an unsorted list leaves only the item-by-item walk.",
+     "hi": "बाइनरी खोज और hashing दोनों क्रम या hash पर टिके हैं, इसलिए बिना क्रम वाली list में सिर्फ़ एक-एक चीज़ देखना बचता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Binary search takes longer than linear search on a very short list.",
+     "hi": "बहुत छोटी list पर बाइनरी खोज लीनियर से ज़्यादा समय लेती है।"
+    },
+    "reason": {
+     "en": "On two or three items the extra work of finding the middle costs more than checking each item.",
+     "hi": "दो-तीन चीज़ों पर बीच ढूँढ़ने का अतिरिक्त काम हर चीज़ देखने से ज़्यादा पड़ता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A hash table never needs a rule for collisions.",
+     "hi": "hash table को टकराव के लिए कभी नियम नहीं चाहिए।"
+    },
+    "reason": {
+     "en": "Two different keys can give the same number, so the table must say where the second one goes.",
+     "hi": "दो अलग चाबियाँ एक ही संख्या दे सकती हैं, इसलिए table को बताना पड़ता है दूसरी कहाँ जाए।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Sorting a list can make later searches cheaper.",
+     "hi": "list छाँटने से आगे की खोजें सस्ती हो सकती हैं।"
+    },
+    "reason": {
+     "en": "A sorted list allows binary search, which needs far fewer comparisons than a walk through every item.",
+     "hi": "क्रम में लगी list बाइनरी खोज देती है, जिसमें हर चीज़ देखने से कहीं कम तुलनाएँ लगती हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A list is 9, 4, 15, 6, 22 and a linear search looks for 6.",
+     "hi": "list है 9, 4, 15, 6, 22 और लीनियर खोज 6 ढूँढ़ती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many comparisons before the match?",
+       "hi": "मेल से पहले कितनी तुलनाएँ?"
+      },
+      "options": [
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "Five",
+        "hi": "पाँच"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "Four",
+        "hi": "चार"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 6 is fourth.",
+        "hi": "6 चौथा है।"
+       },
+       {
+        "en": "It stops at the match.",
+        "hi": "वह मेल पर रुकती है।"
+       },
+       {
+        "en": "The 6 is not second.",
+        "hi": "6 दूसरा नहीं है।"
+       },
+       {
+        "en": "9, 4, 15 and then 6.",
+        "hi": "9, 4, 15 और फिर 6।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which items are never compared?",
+       "hi": "किन चीज़ों की तुलना नहीं होती?"
+      },
+      "options": [
+       {
+        "en": "Only the 22",
+        "hi": "सिर्फ़ 22"
+       },
+       {
+        "en": "The 9 and the 4",
+        "hi": "9 और 4"
+       },
+       {
+        "en": "The 15",
+        "hi": "15 वाला"
+       },
+       {
+        "en": "All of them",
+        "hi": "सबकी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The search stopped before the last item.",
+        "hi": "खोज आख़िरी चीज़ से पहले रुकी।"
+       },
+       {
+        "en": "They were compared first.",
+        "hi": "वे पहले तुलीं।"
+       },
+       {
+        "en": "The 15 was compared.",
+        "hi": "15 तुला।"
+       },
+       {
+        "en": "Four items were compared.",
+        "hi": "चार चीज़ें तुलीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What would the count be for a miss on this list?",
+       "hi": "इस list पर न मिलने की हालत में गिनती क्या होगी?"
+      },
+      "options": [
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Five",
+        "hi": "पाँच"
+       },
+       {
+        "en": "Four",
+        "hi": "चार"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It must look.",
+        "hi": "उसे देखना पड़ता है।"
+       },
+       {
+        "en": "Every item is ruled out.",
+        "hi": "हर चीज़ छोड़नी पड़ती है।"
+       },
+       {
+        "en": "The 22 would be unchecked.",
+        "hi": "22 नहीं देखा जाता।"
+       },
+       {
+        "en": "One look cannot rule out five.",
+        "hi": "एक नज़र पाँच नहीं छोड़ सकती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why can binary search not help on this list?",
+       "hi": "इस list पर बाइनरी खोज क्यों नहीं चल सकती?"
+      },
+      "options": [
+       {
+        "en": "The target is missing",
+        "hi": "लक्ष्य नहीं है"
+       },
+       {
+        "en": "The list has numbers",
+        "hi": "list में संख्याएँ हैं"
+       },
+       {
+        "en": "The list is not sorted",
+        "hi": "list क्रम में नहीं है"
+       },
+       {
+        "en": "The list is too short",
+        "hi": "list बहुत छोटी है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The target is there.",
+        "hi": "लक्ष्य है।"
+       },
+       {
+        "en": "Numbers are fine.",
+        "hi": "संख्याएँ ठीक हैं।"
+       },
+       {
+        "en": "Halves mean nothing without order.",
+        "hi": "क्रम न हो तो आधों का कोई मतलब नहीं।"
+       },
+       {
+        "en": "Short lists are fine for binary search.",
+        "hi": "छोटी list बाइनरी खोज के लिए ठीक हैं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "The sorted list is 4, 11, 19, 26, 33, 41, 58 and a binary search looks for 41.",
+     "hi": "क्रम में लगी list 4, 11, 19, 26, 33, 41, 58 है और बाइनरी खोज 41 ढूँढ़ती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which item is looked at first?",
+       "hi": "पहले कौन सी चीज़ देखी जाती है?"
+      },
+      "options": [
+       {
+        "en": "41",
+        "hi": "संख्या 41"
+       },
+       {
+        "en": "19",
+        "hi": "संख्या 19"
+       },
+       {
+        "en": "33",
+        "hi": "संख्या 33"
+       },
+       {
+        "en": "26",
+        "hi": "संख्या 26"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "41 is the target.",
+        "hi": "41 लक्ष्य है।"
+       },
+       {
+        "en": "19 is left of the middle.",
+        "hi": "19 बीच के बाएँ है।"
+       },
+       {
+        "en": "33 is right of the middle.",
+        "hi": "33 बीच के दाएँ है।"
+       },
+       {
+        "en": "26 is the middle of seven.",
+        "hi": "सात के बीच 26 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which half is kept after the first look?",
+       "hi": "पहली नज़र के बाद कौन सा आधा रखा जाता है?"
+      },
+      "options": [
+       {
+        "en": "The right half",
+        "hi": "दायाँ आधा"
+       },
+       {
+        "en": "The left half",
+        "hi": "बायाँ आधा"
+       },
+       {
+        "en": "Both halves",
+        "hi": "दोनों आधे"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "41 is bigger than 26.",
+        "hi": "41, 26 से बड़ा है।"
+       },
+       {
+        "en": "The left half holds smaller items.",
+        "hi": "बायाँ आधा छोटी चीज़ें रखता है।"
+       },
+       {
+        "en": "One half is dropped.",
+        "hi": "एक आधा हटता है।"
+       },
+       {
+        "en": "The target is in the list.",
+        "hi": "लक्ष्य list में है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which item is looked at second?",
+       "hi": "दूसरी बार कौन सी चीज़ देखी जाती है?"
+      },
+      "options": [
+       {
+        "en": "19",
+        "hi": "संख्या 19"
+       },
+       {
+        "en": "41",
+        "hi": "संख्या 41"
+       },
+       {
+        "en": "33",
+        "hi": "संख्या 33"
+       },
+       {
+        "en": "58",
+        "hi": "संख्या 58"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "19 was dropped.",
+        "hi": "19 हट गया।"
+       },
+       {
+        "en": "The part left is 33, 41, 58 and 41 is its middle.",
+        "hi": "बचा हिस्सा 33, 41, 58 है और उसका बीच 41 है।"
+       },
+       {
+        "en": "33 is checked if the middle were 33.",
+        "hi": "अगर बीच 33 होता तो 33 देखा जाता।"
+       },
+       {
+        "en": "58 is the last item.",
+        "hi": "58 आख़िरी चीज़ है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many looks in all?",
+       "hi": "कुल कितनी नज़रें?"
+      },
+      "options": [
+       {
+        "en": "Four",
+        "hi": "चार"
+       },
+       {
+        "en": "Six",
+        "hi": "छह"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The search stopped earlier.",
+        "hi": "खोज पहले रुकी।"
+       },
+       {
+        "en": "Linear search would need six.",
+        "hi": "लीनियर खोज छह लेती।"
+       },
+       {
+        "en": "26 then 41.",
+        "hi": "पहले 26, फिर 41।"
+       },
+       {
+        "en": "The match came at the second look.",
+        "hi": "मेल दूसरी नज़र पर मिला।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A table of size 10 takes 12, 22, 32 with hash key mod 10 and open addressing.",
+     "hi": "आकार 10 की table 12, 22, 32 लेती है, hash चाबी mod 10 और खुला पता।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which key is placed without any trouble?",
+       "hi": "कौन सी चाबी बिना परेशानी रखी जाती है?"
+      },
+      "options": [
+       {
+        "en": "22",
+        "hi": "संख्या 22"
+       },
+       {
+        "en": "32",
+        "hi": "संख्या 32"
+       },
+       {
+        "en": "All three",
+        "hi": "तीनों"
+       },
+       {
+        "en": "12",
+        "hi": "संख्या 12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Place 2 was taken by 12.",
+        "hi": "जगह 2, 12 ने ले ली।"
+       },
+       {
+        "en": "Place 2 and 3 were taken.",
+        "hi": "जगह 2 और 3 भर गईं।"
+       },
+       {
+        "en": "Two keys collided.",
+        "hi": "दो चाबियाँ टकराईं।"
+       },
+       {
+        "en": "12 mod 10 is 2 and place 2 is free.",
+        "hi": "12 mod 10 = 2 और जगह 2 खाली है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Where does 22 go?",
+       "hi": "22 कहाँ जाती है?"
+      },
+      "options": [
+       {
+        "en": "Place 3",
+        "hi": "जगह 3"
+       },
+       {
+        "en": "Place 2",
+        "hi": "जगह 2"
+       },
+       {
+        "en": "Place 4",
+        "hi": "जगह 4"
+       },
+       {
+        "en": "Place 12",
+        "hi": "जगह 12"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Place 2 is taken, so it takes the next free place.",
+        "hi": "जगह 2 भरी है, इसलिए अगली खाली जगह लेती है।"
+       },
+       {
+        "en": "12 is at place 2.",
+        "hi": "12 जगह 2 पर है।"
+       },
+       {
+        "en": "Place 4 is still free.",
+        "hi": "जगह 4 अभी खाली है।"
+       },
+       {
+        "en": "Places run 0 to 9.",
+        "hi": "जगहें 0 से 9 हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Where does 32 go?",
+       "hi": "32 कहाँ जाती है?"
+      },
+      "options": [
+       {
+        "en": "It is refused",
+        "hi": "वह मना कर दी जाती है"
+       },
+       {
+        "en": "Place 4",
+        "hi": "जगह 4"
+       },
+       {
+        "en": "Place 2",
+        "hi": "जगह 2"
+       },
+       {
+        "en": "Place 3",
+        "hi": "जगह 3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The table has room.",
+        "hi": "table में जगह है।"
+       },
+       {
+        "en": "2 and 3 are taken, so it takes 4.",
+        "hi": "2 और 3 भरी हैं, इसलिए 4 लेती है।"
+       },
+       {
+        "en": "12 is at place 2.",
+        "hi": "12 जगह 2 पर है।"
+       },
+       {
+        "en": "22 took place 3.",
+        "hi": "22 ने जगह 3 ली।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many collisions did the table meet?",
+       "hi": "table को कितने टकराव मिले?"
+      },
+      "options": [
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only two keys moved.",
+        "hi": "सिर्फ़ दो चाबियाँ हिलीं।"
+       },
+       {
+        "en": "Two did collide.",
+        "hi": "दो टकराईं।"
+       },
+       {
+        "en": "22 and 32 both wanted place 2.",
+        "hi": "22 और 32 दोनों जगह 2 चाहते थे।"
+       },
+       {
+        "en": "Two keys collided.",
+        "hi": "दो चाबियाँ टकराईं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A student must look up one of 5000 roll numbers many times a day, and the numbers are kept sorted.",
+     "hi": "एक छात्र को दिन में कई बार 5000 में से एक roll number देखना पड़ता है, और संख्याएँ क्रम में रखी हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which search suits this best?",
+       "hi": "इसके लिए कौन सी खोज सबसे ठीक है?"
+      },
+      "options": [
+       {
+        "en": "Linear search",
+        "hi": "लीनियर खोज"
+       },
+       {
+        "en": "No search",
+        "hi": "कोई खोज नहीं"
+       },
+       {
+        "en": "Sorting again each time",
+        "hi": "हर बार फिर छाँटना"
+       },
+       {
+        "en": "Binary search",
+        "hi": "बाइनरी खोज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would walk the whole list.",
+        "hi": "वह पूरी list चलती।"
+       },
+       {
+        "en": "The number must be found.",
+        "hi": "संख्या ढूँढ़नी है।"
+       },
+       {
+        "en": "Sorting again wastes work.",
+        "hi": "फिर छाँटना मेहनत बर्बाद करना है।"
+       },
+       {
+        "en": "Sorted and long is binary search's case.",
+        "hi": "क्रम में और लंबी, यानी बाइनरी खोज की हालत।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "About how many looks does it need?",
+       "hi": "उसे लगभग कितनी नज़रें लगेंगी?"
+      },
+      "options": [
+       {
+        "en": "About 13",
+        "hi": "लगभग 13"
+       },
+       {
+        "en": "About 2500",
+        "hi": "लगभग 2500"
+       },
+       {
+        "en": "About 5000",
+        "hi": "लगभग 5000"
+       },
+       {
+        "en": "About 2",
+        "hi": "लगभग 2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5000 halves to one in about thirteen steps.",
+        "hi": "5000 लगभग तेरह कदमों में एक तक आधा होता है।"
+       },
+       {
+        "en": "That is the linear average.",
+        "hi": "वह लीनियर औसत है।"
+       },
+       {
+        "en": "That is the whole list.",
+        "hi": "वह पूरी list है।"
+       },
+       {
+        "en": "Two looks reach only four items.",
+        "hi": "दो नज़रें सिर्फ़ चार चीज़ों तक पहुँचती हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What if the numbers were stored unsorted?",
+       "hi": "अगर संख्याएँ बिना क्रम के रखी होतीं?"
+      },
+      "options": [
+       {
+        "en": "No search would work",
+        "hi": "कोई खोज न चलती"
+       },
+       {
+        "en": "Only linear search would work",
+        "hi": "सिर्फ़ लीनियर खोज चलती"
+       },
+       {
+        "en": "Binary search would still work",
+        "hi": "बाइनरी खोज फिर भी चलती"
+       },
+       {
+        "en": "Hashing would be needed",
+        "hi": "hashing चाहिए होती"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Linear search still works.",
+        "hi": "लीनियर खोज फिर भी चलती है।"
+       },
+       {
+        "en": "Halving needs order.",
+        "hi": "आधा करने के लिए क्रम चाहिए।"
+       },
+       {
+        "en": "Without order the halves mislead.",
+        "hi": "क्रम न हो तो आधे भटकाते हैं।"
+       },
+       {
+        "en": "A hash table is a storage choice, not a fix here.",
+        "hi": "hash table रखने का चुनाव है, यहाँ हल नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the trade-off of keeping the list sorted?",
+       "hi": "list को क्रम में रखने का सौदा क्या है?"
+      },
+      "options": [
+       {
+        "en": "Searches get slower",
+        "hi": "खोजें धीमी हो जाती हैं"
+       },
+       {
+        "en": "The list gets shorter",
+        "hi": "list छोटी हो जाती है"
+       },
+       {
+        "en": "Sorting costs time once and every search gets cheaper",
+        "hi": "छँटाई एक बार समय लेती है और हर खोज सस्ती हो जाती है"
+       },
+       {
+        "en": "Nothing at all",
+        "hi": "कुछ भी नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Searches get faster.",
+        "hi": "खोजें तेज़ होती हैं।"
+       },
+       {
+        "en": "The count stays the same.",
+        "hi": "गिनती वही रहती है।"
+       },
+       {
+        "en": "One cost buys many savings.",
+        "hi": "एक खर्च कई बचतें देता है।"
+       },
+       {
+        "en": "Sorting is not free.",
+        "hi": "छँटाई मुफ़्त नहीं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two sentences why binary search needs a sorted list.",
+     "hi": "दो वाक्यों में बताओ कि बाइनरी खोज को क्रम में लगी list क्यों चाहिए।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Binary search decides which half to keep by comparing the middle item with the target. That decision only works when the items stand in order, because only then are the smaller ones on one side.",
+     "hi": "बाइनरी खोज बीच की चीज़ की लक्ष्य से तुलना करके तय करती है कौन सा आधा रखना है। वह फ़ैसला तभी सही होता है जब चीज़ें क्रम में हों, क्योंकि तभी छोटी चीज़ें एक ही ओर होती हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Says the middle item decides the half.",
+      "hi": "कहता है बीच की चीज़ आधा तय करती है।"
+     },
+     {
+      "en": "Says order puts smaller items on one side.",
+      "hi": "कहता है क्रम छोटी चीज़ें एक ओर रखता है।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "What is a collision, and what can a table do about it? Answer in two sentences.",
+     "hi": "टकराव क्या है, और table उसके बारे में क्या कर सकती है? दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A collision happens when two keys give the same hash and so want the same place. The table can move the second key to the next free place and follow the same rule when searching.",
+     "hi": "टकराव तब होता है जब दो चाबियाँ एक ही hash दें और इसलिए एक ही जगह चाहें। table दूसरी चाबी को अगली खाली जगह पर रख सकती है और खोजते समय वही नियम चला सकती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says two keys want one place.",
+      "hi": "कहता है दो चाबियाँ एक जगह चाहती हैं।"
+     },
+     {
+      "en": "Gives a rule such as the next free place.",
+      "hi": "अगली खाली जगह जैसा नियम बताता है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "When is linear search a good choice? Answer in one or two sentences.",
+     "hi": "लीनियर खोज कब ठीक चुनाव है? एक-दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Linear search is a good choice for a short list or for data that is not sorted, because it needs no order and finds a match quickly when there are only a few items.",
+     "hi": "लीनियर खोज छोटी list या बिना क्रम वाले डेटा के लिए ठीक है, क्योंकि उसे क्रम की ज़रूरत नहीं और कुछ ही चीज़ों में मेल जल्दी मिल जाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Mentions a short list or unsorted data.",
+      "hi": "छोटी list या बिना क्रम वाला डेटा बताता है।"
+     },
+     {
+      "en": "Says it needs no order.",
+      "hi": "कहता है उसे क्रम नहीं चाहिए।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "How many steps does binary search need for 64 items? Answer in one sentence.",
+     "hi": "64 चीज़ों के लिए बाइनरी खोज को कितने कदम चाहिए? एक वाक्य में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "About six, because 64 halves to 1 in six steps.",
+     "hi": "लगभग छह, क्योंकि 64 छह कदमों में 1 तक आधा होता है।"
+    },
+    "rubric": [
+     {
+      "en": "Gives six or about six.",
+      "hi": "छह या लगभग छह बताता है।"
+     },
+     {
+      "en": "Connects it to halving.",
+      "hi": "उसे आधा करने से जोड़ता है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A sorted list of 16 names is searched for one name. Explain how binary search finds it, how many looks it needs at most, and how a hash table would change the answer.",
+     "hi": "16 नामों की क्रम में लगी list में एक नाम ढूँढ़ा जाता है। समझाओ कि बाइनरी खोज उसे कैसे ढूँढ़ती है, उसे ज़्यादा से ज़्यादा कितनी नज़रें लगती हैं, और hash table उत्तर को कैसे बदल देती है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Binary search looks at the middle name of the 16. If that name is not the target, the sorted order says which half can still hold it, and the other half is dropped. Each look halves what is left: 16, 8, 4, 2, 1, so at most four looks find the name or prove it absent. A hash table would compute the place from the name itself and go straight there, needing one look when no other name hashes to the same place; if two do collide, the table follows its rule and may need a second look. The hash table is faster but needs extra memory for the table, while binary search works on the sorted list as it stands.",
+     "hi": "बाइनरी खोज 16 में से बीच का नाम देखती है। अगर वह नाम लक्ष्य न हो तो क्रम बताता है कौन सा आधा उसे रख सकता है, और दूसरा आधा हट जाता है। हर नज़र बचा हिस्सा आधा करती है: 16, 8, 4, 2, 1, इसलिए ज़्यादा से ज़्यादा चार नज़रों में नाम मिल जाता है या पता चल जाता है कि वह नहीं है। hash table नाम से ही जगह निकालकर सीधे वहाँ जाती है, और जब किसी दूसरे नाम का hash उसी जगह न हो तो एक ही नज़र लगती है; टकराव हो तो table अपना नियम चलाकर दूसरी नज़र ले सकती है। hash table तेज़ है पर table के लिए अतिरिक्त जगह चाहिए, जबकि बाइनरी खोज क्रम में लगी list पर वैसे ही चल जाती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says binary search opens the middle name.",
+      "hi": "कहता है बाइनरी खोज बीच का नाम खोलती है।"
+     },
+     {
+      "en": "Says the order shows which half to keep.",
+      "hi": "कहता है क्रम बताता है कौन सा आधा रखें।"
+     },
+     {
+      "en": "Gives at most four looks for 16 names.",
+      "hi": "16 नामों के लिए ज़्यादा से ज़्यादा चार नज़रें बताता है।"
+     },
+     {
+      "en": "Says a hash table goes straight to the place.",
+      "hi": "कहता है hash table सीधे जगह पर जाती है।"
+     },
+     {
+      "en": "Mentions collisions or the extra memory the table needs.",
+      "hi": "टकराव या table की अतिरिक्त जगह का ज़िक्र करता है।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lecs106"
+ }
+}

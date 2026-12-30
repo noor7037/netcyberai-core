@@ -1,0 +1,6299 @@
+{
+ "chapter_key": "u.c12.physics.leph2.ch12",
+ "class": 12,
+ "subject_id": "physics",
+ "book": "leph2",
+ "number": 12,
+ "title": {
+  "en": "Atoms",
+  "hi": "परमाणु"
+ },
+ "big_idea": {
+  "en": "Rutherford's foil showed the atom is mostly empty with a tiny heavy nucleus. Bohr's allowed orbits explained why it does not collapse and gave hydrogen's exact lines, and de Broglie's waves explained why those orbits and no others.",
+  "hi": "रदरफ़ोर्ड की पन्नी ने दिखाया कि परमाणु अधिकतर खाली है और उसका केंद्र नन्हा और भारी है। बोर की अनुमत कक्षाओं ने समझाया कि वह क्यों नहीं ढहता और हाइड्रोजन की ठीक रेखाएँ दीं, और डी ब्रॉगली की तरंगों ने समझाया कि वही कक्षाएँ क्यों और बाक़ी क्यों नहीं।"
+ },
+ "outcomes": [
+  {
+   "en": "Read a scattering experiment and find the closest approach.",
+   "hi": "प्रकीर्णन प्रयोग पढ़ना और निकटतम पहुँच निकालना।"
+  },
+  {
+   "en": "Tell line and continuous spectra apart and say what lines imply.",
+   "hi": "रेखीय और सतत स्पेक्ट्रम अलग पहचानना और रेखाओं का अर्थ बताना।"
+  },
+  {
+   "en": "Use Bohr's postulates to get r and E for any level.",
+   "hi": "बोर के अभिगृहीतों से किसी भी स्तर की r और E निकालना।"
+  },
+  {
+   "en": "Name the hydrogen series and compute a line's wavelength.",
+   "hi": "हाइड्रोजन की श्रेणियाँ बताना और रेखा की तरंगदैर्घ्य निकालना।"
+  },
+  {
+   "en": "Derive mvr = nh/2π from a standing wave round the orbit.",
+   "hi": "कक्षा के चारों ओर स्थायी तरंग से mvr = nh/2π निकालना।"
+  }
+ ],
+ "minutes": 160,
+ "hook": {
+  "scene": {
+   "en": "Noor fires alpha particles at a thin gold foil and finds that about one in 8000 comes almost straight back, though almost all the rest pass through as if the foil were not there.",
+   "hi": "नूर पतली सोने की पन्नी पर ऐल्फ़ा कण दागता है और पाता है कि लगभग 8000 में एक लगभग सीधा लौट आता है, जबकि बाक़ी लगभग सभी ऐसे निकल जाते हैं जैसे पन्नी ही न हो।"
+  },
+  "question": {
+   "en": "What is inside the atom that could throw a fast, heavy particle straight back?",
+   "hi": "परमाणु के अंदर क्या है जो तेज़, भारी कण को सीधा वापस फेंक सके?"
+  },
+  "answered_in": "t02"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction",
+    "hi": "परिचय"
+   },
+   "short": {
+    "en": "What the atom turned out to be",
+    "hi": "परमाणु आख़िर क्या निकला"
+   },
+   "minutes": 8,
+   "outcomes": [
+    {
+     "en": "Say what the atom looked like before Rutherford.",
+     "hi": "रदरफ़ोर्ड से पहले परमाणु कैसा दिखता था, बताना।"
+    },
+    {
+     "en": "Say what the alpha-particle experiment changed.",
+     "hi": "ऐल्फ़ा कण प्रयोग ने क्या बदला, बताना।"
+    }
+   ],
+   "ncert": [
+    "12.1"
+   ],
+   "terms": [
+    {
+     "en": "Atom",
+     "hi": "परमाणु",
+     "gloss": {
+      "en": "The smallest piece of an element that keeps its chemistry.",
+      "hi": "किसी तत्व का सबसे छोटा टुकड़ा जो उसकी रसायन बनाए रखे।"
+     }
+    },
+    {
+     "en": "Alpha particle",
+     "hi": "ऐल्फ़ा कण",
+     "gloss": {
+      "en": "A helium nucleus: two protons and two neutrons.",
+      "hi": "हीलियम का नाभिक: दो प्रोटॉन और दो न्यूट्रॉन।"
+     }
+    },
+    {
+     "en": "Nucleus",
+     "hi": "नाभिक",
+     "gloss": {
+      "en": "The tiny centre holding all the positive charge.",
+      "hi": "सारा धनावेश रखने वाला नन्हा केंद्र।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 11.8: an electron has a wavelength h/p",
+      "hi": "टॉपिक 11.8: इलेक्ट्रॉन की तरंगदैर्घ्य h/p है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The de Broglie wavelength of an electron is",
+       "hi": "इलेक्ट्रॉन की डी ब्रॉगली तरंगदैर्घ्य है"
+      },
+      "options": [
+       {
+        "en": "h/p",
+        "hi": "सूत्र h/p"
+       },
+       {
+        "en": "hp",
+        "hi": "सूत्र hp"
+       },
+       {
+        "en": "p/h",
+        "hi": "सूत्र p/h"
+       },
+       {
+        "en": "h/p²",
+        "hi": "सूत्र h/p²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "λ = h/p.",
+        "hi": "λ = h/p।"
+       },
+       {
+        "en": "Not a product.",
+        "hi": "गुणनफल नहीं।"
+       },
+       {
+        "en": "It is inverted.",
+        "hi": "वह उलटा है।"
+       },
+       {
+        "en": "Not squared.",
+        "hi": "वर्ग नहीं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Noor reads that out of every 8000 alpha particles fired at a gold foil, one comes almost straight back at the source. Most of the rest sail through as if the foil were not there.",
+      "hi": "नूर पढ़ता है कि सोने की पन्नी पर दागे गए हर 8000 ऐल्फ़ा कणों में से एक लगभग सीधा स्रोत की ओर लौट आता है। बाक़ी लगभग सभी ऐसे निकल जाते हैं जैसे पन्नी ही न हो।"
+     },
+     "question": {
+      "en": "What kind of atom could let almost everything through and yet throw one particle back?",
+      "hi": "कैसा परमाणु हो जो लगभग सबको निकलने दे और फिर भी एक कण को वापस फेंक दे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A whole new shape for the atom",
+      "hi": "परमाणु का बिल्कुल नया आकार"
+     },
+     "plain": {
+      "en": "Before 1911 the atom was imagined as a ball of positive charge with electrons dotted inside it, the way Thomson drew it. On that picture an alpha particle, which is heavy and fast, should push through with only a slight bend, because the positive charge is spread thin over the whole atom.",
+      "hi": "1911 से पहले परमाणु को धनावेश की गेंद माना जाता था जिसमें इलेक्ट्रॉन बिंदुओं की तरह बिखरे हैं, जैसे थॉमसन ने खींचा। उस चित्र पर ऐल्फ़ा कण, जो भारी और तेज़ है, ज़रा-सा मुड़कर निकल जाना चाहिए, क्योंकि धनावेश पूरे परमाणु पर पतला फैला है।"
+     },
+     "body": [
+      {
+       "en": "Rutherford had Geiger and Marsden fire the particles at a thin gold foil and count where they came out. Most went nearly straight, which fitted Thomson. But about one in 8000 came back at more than 90 degrees, and a few almost straight back. Rutherford said it was as surprising as firing a shell at tissue paper and having it bounce back.",
+       "hi": "रदरफ़ोर्ड ने गाइगर और मार्सडन से पतली सोने की पन्नी पर कण दगवाए और गिना कि वे कहाँ से निकलते हैं। अधिकांश लगभग सीधे निकले, जो थॉमसन से मिलता था। पर लगभग 8000 में से एक 90 डिग्री से ज़्यादा पर लौटा, और कुछ लगभग सीधे वापस। रदरफ़ोर्ड ने कहा यह वैसा ही है जैसे रेशमी काग़ज़ पर गोला दागो और वह लौट आए।"
+      },
+      {
+       "en": "A particle can only be turned back by something much heavier than itself that repels it strongly. So all the positive charge, and nearly all the mass, must sit in a region far smaller than the atom: the nucleus, about 10⁻¹⁵ m across, while the atom is about 10⁻¹⁰ m. The atom is mostly empty, and the electrons move somewhere in that empty space.",
+       "hi": "कण किसी अपने से कहीं भारी और ज़ोर से प्रतिकर्षण करने वाली चीज़ से ही वापस मुड़ सकता है। इसलिए सारा धनावेश और लगभग सारा द्रव्यमान परमाणु से कहीं छोटे भाग में होना चाहिए: नाभिक, लगभग 10⁻¹⁵ मीटर, जबकि परमाणु लगभग 10⁻¹⁰ मीटर। परमाणु अधिकतर खाली है, और इलेक्ट्रॉन उस खाली स्थान में कहीं चलते हैं।"
+      },
+      {
+       "en": "This chapter then asks what the electrons are doing out there. Bohr's answer, that they sit only in certain allowed orbits with certain energies, explains the sharp lines hydrogen gives off, and de Broglie's waves explain why only those orbits are allowed.",
+       "hi": "यह अध्याय फिर पूछता है कि इलेक्ट्रॉन वहाँ बाहर क्या कर रहे हैं। बोर का उत्तर, कि वे कुछ ही तय कक्षाओं में तय ऊर्जाओं के साथ रहते हैं, हाइड्रोजन की तेज़ रेखाएँ समझाता है, और डी ब्रॉगली की तरंगें बताती हैं कि वही कक्षाएँ क्यों अनुमत हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The atom is mostly empty space",
+      "hi": "परमाणु का अधिकतर भाग खाली है"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "caption": {
+      "en": "A chain: Thomson spread the charge through the atom, alpha particles should then pass nearly straight, most did but a few came straight back, so the charge sits in a tiny nucleus.",
+      "hi": "एक श्रृंखला: थॉमसन ने आवेश पूरे परमाणु में फैलाया, तब ऐल्फ़ा कण लगभग सीधे निकलने चाहिए थे, अधिकांश निकले पर कुछ सीधे लौटे, इसलिए आवेश एक नन्हे नाभिक में है।"
+     },
+     "alt": {
+      "en": "Four boxes in a chain from Thomson's spread-out atom to a tiny nucleus.",
+      "hi": "नीचे की ओर चार खाने, थॉमसन के फैले परमाणु से नन्हे नाभिक तक।"
+     },
+     "texts": {
+      "ttl": {
+       "en": "The atom is mostly empty space",
+       "hi": "परमाणु का अधिकतर भाग खाली है"
+      },
+      "s1": {
+       "en": "Thomson spread the charge through the atom",
+       "hi": "थॉमसन ने आवेश पूरे परमाणु में फैला दिया"
+      },
+      "s2": {
+       "en": "alpha particles should pass nearly straight",
+       "hi": "तब ऐल्फ़ा कण लगभग सीधे निकलते"
+      },
+      "s3": {
+       "en": "most did, but a few came straight back",
+       "hi": "अधिकांश निकले, पर कुछ सीधे लौट आए"
+      },
+      "s4": {
+       "en": "so the charge sits in a tiny nucleus",
+       "hi": "इसलिए आवेश एक नन्हे नाभिक में है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "title": {
+      "en": "How empty is the atom?",
+      "hi": "परमाणु कितना खाली है?"
+     },
+     "problem": {
+      "en": "An atom is about 10⁻¹⁰ m across and its nucleus about 10⁻¹⁵ m. Compare their volumes and say what fraction of the atom is nucleus.",
+      "hi": "परमाणु लगभग 10⁻¹⁰ मीटर और उसका नाभिक लगभग 10⁻¹⁵ मीटर है। उनके आयतन की तुलना करो और बताओ कि परमाणु का कितना भाग नाभिक है।"
+     },
+     "steps": [
+      {
+       "en": "Treat both as spheres, so volume goes as the cube of the radius.",
+       "hi": "दोनों को गोला मानो, इसलिए आयतन त्रिज्या के घन के अनुपात में है।"
+      },
+      {
+       "en": "Radius ratio is 10⁻¹⁵ / 10⁻¹⁰ = 10⁻⁵.",
+       "hi": "त्रिज्या का अनुपात 10⁻¹⁵ / 10⁻¹⁰ = 10⁻⁵ है।"
+      },
+      {
+       "en": "Volume ratio is (10⁻⁵)³ = 10⁻¹⁵.",
+       "hi": "(10⁻⁵)³ = 10⁻¹⁵ आयतन का अनुपात है।"
+      }
+     ],
+     "answer": {
+      "en": "The nucleus fills about one part in 10¹⁵ of the atom's volume, so the atom is almost entirely empty.",
+      "hi": "नाभिक परमाणु के आयतन का लगभग 10¹⁵ में एक भाग भरता है, इसलिए परमाणु लगभग पूरा खाली है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The nucleus of a bigger atom is about 10⁻¹⁴ m across. What fraction of a 10⁻¹⁰ m atom is that, in volume?",
+       "hi": "बड़े परमाणु का नाभिक लगभग 10⁻¹⁴ मीटर है। 10⁻¹० मीटर के परमाणु का आयतन से कितना भाग है?"
+      },
+      "shown": [
+       {
+        "en": "Radius ratio is 10⁻⁴, and volume goes as the cube.",
+        "hi": "त्रिज्या अनुपात 10⁻⁴ है, और आयतन घन के अनुसार।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The fraction is about",
+        "hi": "भाग लगभग है"
+       },
+       "options": [
+        {
+         "en": "10⁻¹⁶",
+         "hi": "सूत्र 10⁻¹⁶"
+        },
+        {
+         "en": "10⁻¹²",
+         "hi": "सूत्र 10⁻¹²"
+        },
+        {
+         "en": "10⁻⁴",
+         "hi": "सूत्र 10⁻⁴"
+        },
+        {
+         "en": "10⁻⁸",
+         "hi": "सूत्र 10⁻⁸"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Too small.",
+         "hi": "बहुत कम।"
+        },
+        {
+         "en": "Cube of 10⁻⁴.",
+         "hi": "10⁻⁴ का घन।"
+        },
+        {
+         "en": "That is the radius ratio.",
+         "hi": "वह त्रिज्या अनुपात है।"
+        },
+        {
+         "en": "That is the square.",
+         "hi": "वह वर्ग है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The alpha particles that came straight back had hit",
+       "hi": "सीधे लौटे ऐल्फ़ा कणों ने टकराया था"
+      },
+      "options": [
+       {
+        "en": "another alpha particle",
+        "hi": "दूसरे ऐल्फ़ा कण से"
+       },
+       {
+        "en": "a gold atom's outer edge",
+        "hi": "सोने के परमाणु के बाहरी किनारे से"
+       },
+       {
+        "en": "the nucleus",
+        "hi": "नाभिक से"
+       },
+       {
+        "en": "an electron",
+        "hi": "इलेक्ट्रॉन से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They are far apart.",
+        "hi": "वे बहुत दूर हैं।"
+       },
+       {
+        "en": "The edge is nearly empty.",
+        "hi": "किनारा लगभग खाली है।"
+       },
+       {
+        "en": "Only the nucleus is heavy and positive.",
+        "hi": "नाभिक भारी और धनात्मक है।"
+       },
+       {
+        "en": "Too light to turn it.",
+        "hi": "इतना हल्का नहीं मोड़ सकता।"
+       }
+      ],
+      "id": "t01-g1"
+     },
+     "hint": {
+      "en": "Ask what is heavy enough and charged enough to send a fast alpha particle back.",
+      "hi": "सोचो क्या इतना भारी और आवेशित है कि तेज़ ऐल्फ़ा कण वापस भेज दे।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Most alpha particles were deflected, which is how Rutherford found the nucleus.",
+      "hi": "अधिकांश ऐल्फ़ा कण विचलित हुए, इसी से रदरफ़ोर्ड ने नाभिक खोजा।"
+     },
+     "right": {
+      "en": "Almost all went straight through; it was the rare large deflection that gave the nucleus away.",
+      "hi": "लगभग सभी सीधे निकले; कभी-कभार का बड़ा विचलन ही नाभिक का राज़ खोला।"
+     },
+     "why": {
+      "en": "A spread-out charge would bend every particle a little; a tiny heavy centre bends a very few a lot.",
+      "hi": "फैला आवेश हर कण को थोड़ा मोड़ेगा; नन्हा भारी केंद्र बहुत थोड़े को बहुत मोड़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Thomson's atom had the positive charge spread through it.",
+       "hi": "थॉमसन के परमाणु में धनावेश पूरे में फैला था।"
+      },
+      {
+       "en": "Alpha particles mostly passed through the foil, so the atom is mostly empty.",
+       "hi": "ऐल्फ़ा कण अधिकतर पन्नी पार कर गए, इसलिए परमाणु अधिकतर खाली है।"
+      },
+      {
+       "en": "About one in 8000 bounced back, so the charge sits in a tiny heavy nucleus.",
+       "hi": "लगभग 8000 में एक लौटा, इसलिए आवेश नन्हे भारी नाभिक में है।"
+      },
+      {
+       "en": "The nucleus is about 10⁻¹⁵ m across against the atom's 10⁻¹0 m.",
+       "hi": "नाभिक लगभग 10⁻¹⁵ मीटर है जबकि परमाणु 10⁻¹⁰ मीटर।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Only an atom with its positive charge squeezed into a tiny heavy centre can let almost everything through and yet throw one particle in 8000 straight back. The rest of the chapter is about what the electrons do around that centre.",
+      "hi": "वही परमाणु जिसका धनावेश नन्हे भारी केंद्र में ठुँसा हो, लगभग सबको निकलने दे सकता है और फिर भी 8000 में एक कण सीधा वापस फेंक सकता है। बाक़ी अध्याय इस बारे में है कि इलेक्ट्रॉन उस केंद्र के आसपास क्या करते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Rutherford's alpha-particle experiment showed that the atom is",
+       "hi": "रदरफ़ोर्ड के ऐल्फ़ा कण प्रयोग ने दिखाया कि परमाणु है"
+      },
+      "options": [
+       {
+        "en": "a solid ball",
+        "hi": "ठोस गेंद"
+       },
+       {
+        "en": "all positive charge",
+        "hi": "पूरा धनावेश"
+       },
+       {
+        "en": "the same size as the nucleus",
+        "hi": "नाभिक के बराबर"
+       },
+       {
+        "en": "mostly empty space",
+        "hi": "अधिकतर खाली स्थान"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They passed through it.",
+        "hi": "वे उसके आर-पार निकले।"
+       },
+       {
+        "en": "Electrons are there too.",
+        "hi": "इलेक्ट्रॉन भी हैं।"
+       },
+       {
+        "en": "It is far bigger.",
+        "hi": "वह कहीं बड़ा है।"
+       },
+       {
+        "en": "Most particles passed straight through.",
+        "hi": "अधिकांश कण सीधे निकले।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The alpha particles that bounced almost straight back had",
+       "hi": "लगभग सीधे लौटे ऐल्फ़ा कणों का"
+      },
+      "options": [
+       {
+        "en": "hit the nucleus",
+        "hi": "नाभिक से टकराव हुआ था"
+       },
+       {
+        "en": "hit an electron",
+        "hi": "इलेक्ट्रॉन से टकराव हुआ था"
+       },
+       {
+        "en": "lost their charge",
+        "hi": "आवेश खो गया था"
+       },
+       {
+        "en": "gained mass",
+        "hi": "द्रव्यमान बढ़ गया था"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Heavy and positive.",
+        "hi": "भारी और धनात्मक।"
+       },
+       {
+        "en": "Too light.",
+        "hi": "बहुत हल्का।"
+       },
+       {
+        "en": "Charge is conserved.",
+        "hi": "आवेश संरक्षित है।"
+       },
+       {
+        "en": "Mass does not appear.",
+        "hi": "द्रव्यमान नहीं आता।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The nucleus is about how many times smaller than the atom in radius?",
+       "hi": "नाभिक की त्रिज्या परमाणु से लगभग कितनी गुना छोटी है?"
+      },
+      "options": [
+       {
+        "en": "10⁻⁵",
+        "hi": "सूत्र 10⁻⁵"
+       },
+       {
+        "en": "10⁵",
+        "hi": "सूत्र 10⁵"
+       },
+       {
+        "en": "10²",
+        "hi": "सूत्र 10²"
+       },
+       {
+        "en": "10¹⁰",
+        "hi": "सूत्र 10¹⁰"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is smaller, not bigger.",
+        "hi": "वह छोटी है, बड़ी नहीं।"
+       },
+       {
+        "en": "10⁻¹⁵ against 10⁻¹⁰.",
+        "hi": "10⁻¹⁵ बनाम 10⁻¹⁰।"
+       },
+       {
+        "en": "Far smaller than that.",
+        "hi": "उससे कहीं छोटी।"
+       },
+       {
+        "en": "That is the volume ratio.",
+        "hi": "वह आयतन अनुपात है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Thomson's model of the atom had the positive charge",
+       "hi": "थॉमसन के परमाणु में धनावेश था"
+      },
+      "options": [
+       {
+        "en": "on the surface only",
+        "hi": "सिर्फ़ सतह पर"
+       },
+       {
+        "en": "nonexistent",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "spread evenly through the atom",
+        "hi": "पूरे परमाणु में बराबर फैला"
+       },
+       {
+        "en": "concentrated in the centre",
+        "hi": "केंद्र में ठुँसा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It was throughout.",
+        "hi": "वह सर्वत्र था।"
+       },
+       {
+        "en": "The atom is neutral overall, but the charge exists.",
+        "hi": "परमाणु कुल मिलाकर उदासीन है, पर आवेश है।"
+       },
+       {
+        "en": "That was the plum-pudding picture.",
+        "hi": "वही किशमिशी गेंद का चित्र था।"
+       },
+       {
+        "en": "That was Rutherford's change.",
+        "hi": "वह रदरफ़ोर्ड का बदलाव था।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An alpha particle is",
+       "hi": "ऐल्फ़ा कण है"
+      },
+      "options": [
+       {
+        "en": "an electron",
+        "hi": "इलेक्ट्रॉन"
+       },
+       {
+        "en": "a proton",
+        "hi": "प्रोटॉन"
+       },
+       {
+        "en": "a photon",
+        "hi": "फ़ोटॉन"
+       },
+       {
+        "en": "a helium nucleus",
+        "hi": "हीलियम का नाभिक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Much heavier than that.",
+        "hi": "उससे कहीं भारी।"
+       },
+       {
+        "en": "It has two protons.",
+        "hi": "उसमें दो प्रोटॉन हैं।"
+       },
+       {
+        "en": "It has mass and charge.",
+        "hi": "उसमें द्रव्यमान और आवेश है।"
+       },
+       {
+        "en": "Two protons, two neutrons.",
+        "hi": "दो प्रोटॉन, दो न्यूट्रॉन।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The few alpha particles deflected by large angles tell us the nucleus is",
+       "hi": "बड़े कोणों पर विचलित थोड़े ऐल्फ़ा कण बताते हैं कि नाभिक है"
+      },
+      "options": [
+       {
+        "en": "small and heavy",
+        "hi": "छोटा और भारी"
+       },
+       {
+        "en": "large and light",
+        "hi": "बड़ा और हल्का"
+       },
+       {
+        "en": "negatively charged",
+        "hi": "ऋणात्मक आवेशित"
+       },
+       {
+        "en": "spread through the atom",
+        "hi": "पूरे परमाणु में फैला"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only a small heavy centre turns them.",
+        "hi": "छोटा भारी केंद्र ही उन्हें मोड़ता है।"
+       },
+       {
+        "en": "Then all would bend.",
+        "hi": "तब सब मुड़ते।"
+       },
+       {
+        "en": "Alpha particles are repelled.",
+        "hi": "ऐल्फ़ा कण प्रतिकर्षित होते हैं।"
+       },
+       {
+        "en": "Then all would bend a little.",
+        "hi": "तब सब थोड़ा मुड़ते।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In Rutherford's experiment the foil was made of gold because gold",
+       "hi": "रदरफ़ोर्ड के प्रयोग में पन्नी सोने की थी क्योंकि सोना"
+      },
+      "options": [
+       {
+        "en": "absorbs alpha particles",
+        "hi": "ऐल्फ़ा कण सोख लेता है"
+       },
+       {
+        "en": "can be rolled very thin",
+        "hi": "बहुत पतला बेल सकते हैं"
+       },
+       {
+        "en": "is radioactive",
+        "hi": "रेडियोधर्मी है"
+       },
+       {
+        "en": "is the heaviest metal",
+        "hi": "सबसे भारी धातु है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then nothing would get through.",
+        "hi": "तब कुछ निकलता ही नहीं।"
+       },
+       {
+        "en": "A thin foil means few atoms in the way.",
+        "hi": "पतली पन्नी मतलब रास्ते में कम परमाणु।"
+       },
+       {
+        "en": "It is not.",
+        "hi": "वह नहीं है।"
+       },
+       {
+        "en": "It is not.",
+        "hi": "वह नहीं है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If the positive charge of an atom were spread through its whole volume, alpha particles would",
+       "hi": "यदि परमाणु का धनावेश पूरे आयतन में फैला होता, तो ऐल्फ़ा कण"
+      },
+      "options": [
+       {
+        "en": "all stop inside",
+        "hi": "सब अंदर रुक जाते"
+       },
+       {
+        "en": "bend only near the surface",
+        "hi": "सतह के पास ही मुड़ते"
+       },
+       {
+        "en": "all pass with tiny deflections",
+        "hi": "सब थोड़े विचलन के साथ निकलते"
+       },
+       {
+        "en": "all bounce back",
+        "hi": "सब वापस लौटते"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They are too fast for that.",
+        "hi": "वे उसके लिए बहुत तेज़ हैं।"
+       },
+       {
+        "en": "The force is throughout.",
+        "hi": "बल सर्वत्र है।"
+       },
+       {
+        "en": "A weak spread-out force bends little.",
+        "hi": "कमज़ोर फैला बल थोड़ा मोड़ता है।"
+       },
+       {
+        "en": "That needs a heavy centre.",
+        "hi": "उसके लिए भारी केंद्र चाहिए।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic only opens the chapter with the atom's history; the scattering lab in topic 2 is where the nucleus is actually found.",
+    "hi": "यह टॉपिक अध्याय को परमाणु के इतिहास से खोलता है; टॉपिक 2 की प्रकीर्णन प्रयोग में नाभिक सचमुच मिलता है।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Alpha-particle scattering",
+    "hi": "ऐल्फ़ा कण प्रकीर्णन"
+   },
+   "short": {
+    "en": "How close a particle gets",
+    "hi": "कण कितना पास पहुँचता है"
+   },
+   "minutes": 16,
+   "outcomes": [
+    {
+     "en": "Read a scattering experiment and say what it proves.",
+     "hi": "प्रकीर्णन प्रयोग पढ़कर बताना कि वह क्या सिद्ध करता है।"
+    },
+    {
+     "en": "Relate the closest approach to the particle's energy.",
+     "hi": "निकटतम पहुँच को कण की ऊर्जा से जोड़ना।"
+    }
+   ],
+   "ncert": [
+    "12.2"
+   ],
+   "terms": [
+    {
+     "en": "Scattering angle",
+     "hi": "प्रकीर्णन कोण",
+     "gloss": {
+      "en": "How far a particle is turned from its path.",
+      "hi": "कण अपने रास्ते से कितना मुड़ा।"
+     }
+    },
+    {
+     "en": "Impact parameter",
+     "hi": "आघात प्राचल",
+     "gloss": {
+      "en": "The sideways miss distance from the nucleus.",
+      "hi": "नाभिक से बग़ल की दूरी जितना चूका।"
+     }
+    },
+    {
+     "en": "Distance of closest approach",
+     "hi": "निकटतम पहुँच की दूरी",
+     "gloss": {
+      "en": "How near a head-on particle gets before it stops.",
+      "hi": "सीधा आता कण रुकने से पहले कितना पास पहुँचता है।"
+     }
+    },
+    {
+     "en": "Rutherford model",
+     "hi": "रदरफ़ोर्ड नमूना",
+     "gloss": {
+      "en": "A tiny nucleus with electrons far outside.",
+      "hi": "नन्हा नाभिक और इलेक्ट्रॉन कहीं बाहर।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 11.6: an electron's kinetic energy in eV equals the voltage it fell through",
+      "hi": "टॉपिक 11.6: इलेक्ट्रॉन की गतिज ऊर्जा इलेक्ट्रॉनवोल्ट में उतनी ही होती है जितनी वोल्टता से गिरा"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An electron accelerated through 200 V gains",
+       "hi": "200 वोल्ट से त्वरित इलेक्ट्रॉन पाता है"
+      },
+      "options": [
+       {
+        "en": "100 eV",
+        "hi": "100 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "400 eV",
+        "hi": "400 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "200 J",
+        "hi": "200 जूल"
+       },
+       {
+        "en": "200 eV",
+        "hi": "200 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No halving.",
+        "hi": "आधा नहीं।"
+       },
+       {
+        "en": "No doubling.",
+        "hi": "दोगुना नहीं।"
+       },
+       {
+        "en": "Joules need e.",
+        "hi": "जूल के लिए e चाहिए।"
+       },
+       {
+        "en": "Energy in eV equals volts.",
+        "hi": "इलेक्ट्रॉनवोल्ट में ऊर्जा वोल्ट के बराबर।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "In the lab Noor raises the alpha energy from 4 MeV to 8 MeV and watches the counting screen. The particles that come back almost straight become far fewer, though the gold foil has not changed at all.",
+      "hi": "प्रयोग में नूर ऐल्फ़ा ऊर्जा 4 से 8 मेगाइलेक्ट्रॉनवोल्ट करता है और गिनती की स्क्रीन देखता है। लगभग सीधे लौटने वाले कण बहुत कम हो जाते हैं, जबकि सोने की पन्नी ज़रा नहीं बदली।"
+     },
+     "question": {
+      "en": "The foil is the same, so why does a faster particle turn back less often?",
+      "hi": "पन्नी वही है, तो तेज़ कण कम क्यों लौटता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The miss distance decides the bend",
+      "hi": "चूक की दूरी तय करती है मोड़"
+     },
+     "plain": {
+      "en": "Think of each alpha particle as aimed at the nucleus with some sideways miss distance, called the impact parameter. A particle that misses by a lot feels almost nothing and goes nearly straight. One aimed almost head-on is stopped and sent back. Everything in between bends by an angle in between, so the experiment measures one thing: how close the particle got.",
+      "hi": "हर ऐल्फ़ा कण को नाभिक की ओर कुछ बग़ली दूरी से दागा गया मानो, जिसे आघात प्राचल कहते हैं। जो काफ़ी चूकता है वह लगभग कुछ महसूस नहीं करता और सीधा निकल जाता है। जो लगभग सीधा आता है वह रुककर लौट जाता है। बीच के सब बीच के कोण से मुड़ते हैं, इसलिए प्रयोग एक ही चीज़ नापता है: कण कितना पास पहुँचा।"
+     },
+     "body": [
+      {
+       "en": "A head-on particle comes to rest for an instant at the distance of closest approach, where all its kinetic energy has turned into electrical potential energy. Setting the two equal gives r₀ = (1/4πε₀)(2Ze²/K), with Z the nucleus's charge number and K the particle's kinetic energy. For 5 MeV alphas on gold this is about 4.5 × 10⁻¹⁴ m, a few times the nuclear radius.",
+       "hi": "सीधा आता कण एक पल के लिए निकटतम पहुँच की दूरी पर रुकता है, जहाँ उसकी सारी गतिज ऊर्जा विद्युत स्थितिज ऊर्जा बन जाती है। दोनों को बराबर रखने से r₀ = (1/4πε₀)(2Ze²/K) मिलता है, जहाँ Z नाभिक का आवेशांक और K कण की गतिज ऊर्जा है। सोने पर 5 मेगाइलेक्ट्रॉनवोल्ट के ऐल्फ़ा के लिए यह लगभग 4.5 × 10⁻¹⁴ मीटर है, नाभिक की त्रिज्या से कुछ गुना।"
+      },
+      {
+       "en": "So a faster particle gets closer before it stops, and that is exactly what makes it bend less: the same repulsion acts for a shorter time. That is why raising the energy from 4 to 8 MeV thins out the back-scattered particles.",
+       "hi": "इसलिए तेज़ कण रुकने से पहले और पास पहुँचता है, और इसी से वह कम मुड़ता है: वही प्रतिकर्षण कम समय काम करता है। इसीलिए ऊर्जा 4 से 8 मेगाइलेक्ट्रॉनवोल्ट करने पर वापस लौटने वाले कण कम हो जाते हैं।"
+      },
+      {
+       "en": "One thing the model cannot do is say where the electrons are or why they do not fall into the nucleus. Rutherford's atom is unstable on paper: a circling electron should radiate and spiral in. That gap is what Bohr fills in topic 4.",
+       "hi": "एक चीज़ यह नमूना नहीं बता सकता कि इलेक्ट्रॉन कहाँ हैं या वे नाभिक में क्यों नहीं गिरते। काग़ज़ पर रदरफ़ोर्ड का परमाणु अस्थिर है: घूमता इलेक्ट्रॉन विकिरण देकर सिकुड़ता चला जाना चाहिए। यही खाली जगह बोर टॉपिक 4 में भरता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What the foil did to the particles",
+      "hi": "पन्नी ने कणों के साथ क्या किया"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"330\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"o1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"o2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"o3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"o4\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><rect x=\"10\" y=\"182\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"202\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/></svg>",
+     "caption": {
+      "en": "Two panels: on the left what the foil did to the particles, on the right what that forces about the atom's shape.",
+      "hi": "दो खाने: बाईं ओर पन्नी ने कणों के साथ क्या किया, दाईं ओर इससे परमाणु के आकार के बारे में क्या निकलता है।"
+     },
+     "alt": {
+      "en": "Two panels, observations on the left and what they force on the right.",
+      "hi": "दो खाने, बाईं ओर देखी गई बातें और दाईं ओर उनसे निकलने वाला नतीजा।"
+     },
+     "texts": {
+      "ttl": {
+       "en": "What the foil did to the particles",
+       "hi": "पन्नी ने कणों के साथ क्या किया"
+      },
+      "lh": {
+       "en": "The observation",
+       "hi": "जो देखा गया"
+      },
+      "o1": {
+       "en": "most passed nearly straight",
+       "hi": "अधिकांश लगभग सीधे निकले"
+      },
+      "o2": {
+       "en": "a few bent by large angles",
+       "hi": "कुछ बड़े कोणों पर मुड़े"
+      },
+      "o3": {
+       "en": "one in 8000 came back",
+       "hi": "8000 में एक लौट आया"
+      },
+      "o4": {
+       "en": "the pattern held for every foil",
+       "hi": "हर पन्नी पर यही हुआ"
+      },
+      "rh": {
+       "en": "What it forces",
+       "hi": "इससे क्या निकलता है"
+      },
+      "r1": {
+       "en": "the atom is mostly empty",
+       "hi": "परमाणु अधिकतर खाली है"
+      },
+      "r2": {
+       "en": "a small heavy centre repels them",
+       "hi": "छोटा भारी केंद्र उन्हें दूर धकेलता है"
+      },
+      "r3": {
+       "en": "that centre carries the charge",
+       "hi": "वही केंद्र आवेश रखता है"
+      },
+      "r4": {
+       "en": "closer passes bend more sharply",
+       "hi": "पास से गुज़रना ज़्यादा तेज़ मोड़ता है"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-rutherford",
+     "before": {
+      "en": "Predict what the particles will do if the positive charge is spread through the whole atom.",
+      "hi": "अंदाज़ा लगाओ कि यदि धनावेश पूरे परमाणु में फैला हो तो कण क्या करेंगे।"
+     },
+     "after": {
+      "en": "Almost all go straight and a very few come back, which no spread-out charge can produce.",
+      "hi": "लगभग सब सीधे जाते हैं और बहुत थोड़े लौटते हैं, जो कोई फैला आवेश नहीं कर सकता।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-models",
+     "before": {
+      "en": "Predict which model can reproduce the measured scattering pattern.",
+      "hi": "अंदाज़ा लगाओ कौन नमूना नापे गए प्रकीर्णन से मिल सकता है।"
+     },
+     "after": {
+      "en": "Only the nuclear model fits: a tiny heavy centre reproduces both the straight-through majority and the rare backward bounce.",
+      "hi": "नाभिकीय नमूना ही मिलता है: नन्हा भारी केंद्र सीधे निकलने वाले बहुमत और कभी-कभार के वापसी उछाल, दोनों को बनाता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "title": {
+      "en": "Distance of closest approach",
+      "hi": "निकटतम पहुँच की दूरी"
+     },
+     "problem": {
+      "en": "A 5 MeV alpha particle is aimed straight at a gold nucleus (Z = 79). Find how close it gets.",
+      "hi": "5 मेगाइलेक्ट्रॉनवोल्ट का ऐल्फ़ा कण सोने के नाभिक (Z = 79) की ओर सीधा दागा जाता है। पता करो वह कितना पास पहुँचता है।"
+     },
+     "steps": [
+      {
+       "en": "K = 5 MeV = 5 × 1.6 × 10⁻¹³ J = 8 × 10⁻¹³ J.",
+       "hi": "K = 5 मेगाइलेक्ट्रॉनवोल्ट = 5 × 1.6 × 10⁻¹³ जूल = 8 × 10⁻¹³ जूल।"
+      },
+      {
+       "en": "Set K equal to (1/4πε₀)(2Ze²/r₀).",
+       "hi": "K को (1/4πε₀)(2Ze²/r₀) के बराबर रखो।"
+      },
+      {
+       "en": "r₀ = 9 × 10⁹ × 2 × 79 × (1.6 × 10⁻¹⁹)² / (8 × 10⁻¹³).",
+       "hi": "r₀ = 9 × 10⁹ × 2 × 79 × (1.6 × 10⁻¹⁹)² / (8 × 10⁻¹³)।"
+      },
+      {
+       "en": "r₀ = 4.5 × 10⁻¹⁴ m.",
+       "hi": "r₀ = 4.5 × 10⁻¹⁴ मीटर।"
+      }
+     ],
+     "answer": {
+      "en": "About 4.5 × 10⁻¹⁴ m, a few times the radius of the nucleus.",
+      "hi": "लगभग 4.5 × 10⁻¹⁴ मीटर, नाभिक की त्रिज्या से कुछ गुना।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same alpha particle is aimed at a carbon nucleus (Z = 6).",
+       "hi": "वही ऐल्फ़ा कण कार्बन के नाभिक (Z = 6) की ओर दागा जाता है।"
+      },
+      "shown": [
+       {
+        "en": "r₀ is proportional to Z for the same K.",
+        "hi": "उसी K के लिए r₀, Z के समानुपाती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "It gets about",
+        "hi": "वह लगभग पहुँचता है"
+       },
+       "options": [
+        {
+         "en": "3.4 × 10⁻¹⁵ m",
+         "hi": "3.4 × 10⁻¹⁵ मीटर"
+        },
+        {
+         "en": "4.5 × 10⁻¹⁴ m",
+         "hi": "4.5 × 10⁻¹⁴ मीटर"
+        },
+        {
+         "en": "6 × 10⁻¹³ m",
+         "hi": "6 × 10⁻¹³ मीटर"
+        },
+        {
+         "en": "4.5 × 10⁻¹⁵ m",
+         "hi": "4.5 × 10⁻¹⁵ मीटर"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Scale 4.5e-14 by 6/79.",
+         "hi": "4.5e-14 को 6/79 से बदलो।"
+        },
+        {
+         "en": "That is the gold value.",
+         "hi": "वह सोने का मान है।"
+        },
+        {
+         "en": "Too far.",
+         "hi": "बहुत दूर।"
+        },
+        {
+         "en": "A factor of ten out.",
+         "hi": "दस गुना बाहर।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The alpha particles deflected most are the ones that",
+       "hi": "सबसे ज़्यादा विचलित ऐल्फ़ा कण वे हैं जो"
+      },
+      "options": [
+       {
+        "en": "hit an electron",
+        "hi": "इलेक्ट्रॉन से टकराते हैं"
+       },
+       {
+        "en": "pass closest to the nucleus",
+        "hi": "नाभिक के सबसे पास से गुज़रते हैं"
+       },
+       {
+        "en": "pass farthest from it",
+        "hi": "उससे सबसे दूर गुज़रते हैं"
+       },
+       {
+        "en": "move slowest far away",
+        "hi": "दूर से सबसे धीमे चलते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Electrons barely turn them.",
+        "hi": "इलेक्ट्रॉन उन्हें मुश्किल से मोड़ते हैं।"
+       },
+       {
+        "en": "Close means a strong push.",
+        "hi": "पास मतलब ज़ोर का धक्का।"
+       },
+       {
+        "en": "Far means little force.",
+        "hi": "दूर मतलब कम बल।"
+       },
+       {
+        "en": "Their speed is set at the source.",
+        "hi": "गति स्रोत पर तय होती है।"
+       }
+      ],
+      "id": "t02-g1"
+     },
+     "hint": {
+      "en": "The force grows sharply as the particle gets nearer the charge.",
+      "hi": "जैसे-जैसे कण आवेश के पास आता है, बल तेज़ी से बढ़ता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The nucleus was found because most particles were deflected.",
+      "hi": "नाभिक इसलिए मिला कि अधिकांश कण विचलित हुए।"
+     },
+     "right": {
+      "en": "It was found because a very few were deflected a lot, while almost all went straight.",
+      "hi": "वह इसलिए मिला कि बहुत थोड़े बहुत मुड़े, जबकि लगभग सब सीधे निकले।"
+     },
+     "why": {
+      "en": "A spread-out charge bends every particle slightly; only a tiny heavy centre turns one sharply.",
+      "hi": "फैला आवेश हर कण को थोड़ा मोड़ता है; नन्हा भारी केंद्र ही किसी एक को तेज़ मोड़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Most alpha particles pass straight, so the atom is mostly empty.",
+       "hi": "अधिकांश ऐल्फ़ा कण सीधे निकलते हैं, इसलिए परमाणु अधिकतर खाली है।"
+      },
+      {
+       "en": "The rare large deflections need a small, heavy, positive centre.",
+       "hi": "कभी-कभार का बड़ा विचलन छोटा, भारी, धनात्मक केंद्र माँगता है।"
+      },
+      {
+       "en": "The closest approach comes from setting K equal to the electrical potential energy.",
+       "hi": "निकटतम पहुँच K को विद्युत स्थितिज ऊर्जा के बराबर रखने से मिलती है।"
+      },
+      {
+       "en": "A faster particle gets closer and bends less.",
+       "hi": "तेज़ कण और पास पहुँचता है और कम मुड़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"330\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t02kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t02kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t02kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"t02kt3\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><rect x=\"10\" y=\"182\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"202\" text-anchor=\"start\"/><text data-t=\"t02kg0\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"t02kg1\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/><text data-t=\"t02kg2\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"t02kg3\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t02kt0": {
+       "en": "Scattering angle",
+       "hi": "प्रकीर्णन कोण"
+      },
+      "t02kt1": {
+       "en": "Impact parameter",
+       "hi": "आघात प्राचल"
+      },
+      "t02kt2": {
+       "en": "Distance of closest approach",
+       "hi": "निकटतम पहुँच की दूरी"
+      },
+      "t02kt3": {
+       "en": "Rutherford model",
+       "hi": "रदरफ़ोर्ड नमूना"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t02kg0": {
+       "en": "how far a particle is turned",
+       "hi": "कण कितना मुड़ा"
+      },
+      "t02kg1": {
+       "en": "the sideways miss distance",
+       "hi": "बग़ल की चूक दूरी"
+      },
+      "t02kg2": {
+       "en": "how near a head-on particle gets",
+       "hi": "सीधा कण कितना पास पहुँचता है"
+      },
+      "t02kg3": {
+       "en": "a tiny nucleus, electrons far out",
+       "hi": "नन्हा नाभिक, इलेक्ट्रॉन दूर बाहर"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "A faster particle spends less time inside the repulsion, so it is turned less and comes closer before stopping. Doubling the energy roughly halves the number that come back, and the foil itself never changed. The one that does come back has hit the tiny, heavy, positive nucleus sitting inside an atom that is otherwise empty.",
+      "hi": "तेज़ कण प्रतिकर्षण के अंदर कम समय रहता है, इसलिए कम मुड़ता है और रुकने से पहले और पास पहुँचता है। ऊर्जा दोगुनी करने पर लौटने वालों की संख्या लगभग आधी रह जाती है, और पन्नी ख़ुद कभी नहीं बदली। सीधा लौटने वाला कण उसी नन्हे, भारी, धनावेशित नाभिक से टकराया था जो परमाणु के अधिकतर खाली होने के बीच बैठा है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The foil never changed, only the speed. A faster particle gets closer before the repulsion can stop it and is turned less, so fewer of them come back.",
+      "hi": "पन्नी कभी नहीं बदली, बस चाल बदली। तेज़ कण प्रतिकर्षण के रोक पाने से पहले और पास पहुँचता है और कम मुड़ता है, इसलिए लौटने वाले कम हो जाते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The distance of closest approach of an alpha particle to a nucleus is proportional to",
+       "hi": "ऐल्फ़ा कण की नाभिक तक निकटतम पहुँच समानुपाती है"
+      },
+      "options": [
+       {
+        "en": "ZK",
+        "hi": "सूत्र ZK"
+       },
+       {
+        "en": "Z/K²",
+        "hi": "सूत्र Z/K²"
+       },
+       {
+        "en": "Z/K",
+        "hi": "सूत्र Z/K"
+       },
+       {
+        "en": "K/Z",
+        "hi": "सूत्र K/Z"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Not a product.",
+        "hi": "गुणनफल नहीं।"
+       },
+       {
+        "en": "Linear in K's inverse.",
+        "hi": "K के व्युत्क्रम में रैखिक।"
+       },
+       {
+        "en": "r₀ = 2Ze²/(4πε₀K).",
+        "hi": "r₀ = 2Ze²/(4πε₀K)।"
+       },
+       {
+        "en": "It is inverted.",
+        "hi": "वह उलटा है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A larger impact parameter means the particle",
+       "hi": "बड़ा आघात प्राचल मतलब कण"
+      },
+      "options": [
+       {
+        "en": "is deflected more",
+        "hi": "ज़्यादा विचलित होता है"
+       },
+       {
+        "en": "stops sooner",
+        "hi": "जल्दी रुकता है"
+       },
+       {
+        "en": "gains energy",
+        "hi": "ऊर्जा पाता है"
+       },
+       {
+        "en": "is deflected less",
+        "hi": "कम विचलित होता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The opposite.",
+        "hi": "उलटा।"
+       },
+       {
+        "en": "It never stops.",
+        "hi": "वह कभी नहीं रुकता।"
+       },
+       {
+        "en": "Energy is conserved.",
+        "hi": "ऊर्जा संरक्षित है।"
+       },
+       {
+        "en": "It passes farther from the charge.",
+        "hi": "वह आवेश से दूर से गुज़रता है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Doubling the kinetic energy of the alpha particles makes the closest approach",
+       "hi": "ऐल्फ़ा कणों की गतिज ऊर्जा दोगुनी करने से निकटतम पहुँच"
+      },
+      "options": [
+       {
+        "en": "half as large",
+        "hi": "आधी रह जाती है"
+       },
+       {
+        "en": "twice as large",
+        "hi": "दोगुनी हो जाती है"
+       },
+       {
+        "en": "unchanged",
+        "hi": "वही रहती है"
+       },
+       {
+        "en": "four times as large",
+        "hi": "चार गुनी हो जाती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "r₀ goes as 1/K.",
+        "hi": "r₀, 1/K के अनुसार है।"
+       },
+       {
+        "en": "It is the inverse.",
+        "hi": "वह व्युत्क्रम है।"
+       },
+       {
+        "en": "It depends on K.",
+        "hi": "वह K पर है।"
+       },
+       {
+        "en": "It is not that strong.",
+        "hi": "इतना तेज़ नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The scattering experiment showed the nucleus is",
+       "hi": "प्रकीर्णन प्रयोग ने दिखाया कि नाभिक है"
+      },
+      "options": [
+       {
+        "en": "neutral and tiny",
+        "hi": "उदासीन और नन्हा"
+       },
+       {
+        "en": "positive and tiny",
+        "hi": "धनात्मक और नन्हा"
+       },
+       {
+        "en": "negative and tiny",
+        "hi": "ऋणात्मक और नन्हा"
+       },
+       {
+        "en": "positive and large",
+        "hi": "धनात्मक और बड़ा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then no repulsion.",
+        "hi": "तब प्रतिकर्षण न होता।"
+       },
+       {
+        "en": "It repels alpha particles.",
+        "hi": "वह ऐल्फ़ा कणों को दूर धकेलता है।"
+       },
+       {
+        "en": "Then they would attract.",
+        "hi": "तब वे खिंचते।"
+       },
+       {
+        "en": "Then all would bend.",
+        "hi": "तब सब मुड़ते।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Rutherford's model could not explain",
+       "hi": "रदरफ़ोर्ड का नमूना नहीं समझा सका"
+      },
+      "options": [
+       {
+        "en": "why the nucleus is heavy",
+        "hi": "नाभिक भारी क्यों है"
+       },
+       {
+        "en": "why the atom is neutral",
+        "hi": "परमाणु उदासीन क्यों है"
+       },
+       {
+        "en": "why the atom's electrons do not spiral in",
+        "hi": "परमाणु के इलेक्ट्रॉन सिकुड़ते क्यों नहीं"
+       },
+       {
+        "en": "why alpha particles scatter",
+        "hi": "ऐल्फ़ा कण क्यों प्रकीर्णित होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Mass was not the puzzle.",
+        "hi": "द्रव्यमान पहेली नहीं थी।"
+       },
+       {
+        "en": "Electrons balance it.",
+        "hi": "इलेक्ट्रॉन उसे संतुलित करते हैं।"
+       },
+       {
+        "en": "A circling charge should radiate.",
+        "hi": "घूमता आवेश विकिरण देना चाहिए।"
+       },
+       {
+        "en": "That was its success.",
+        "hi": "वह उसकी सफलता थी।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For the same alpha energy, a nucleus of larger Z gives",
+       "hi": "उसी ऐल्फ़ा ऊर्जा पर बड़े Z का नाभिक देता है"
+      },
+      "options": [
+       {
+        "en": "a smaller closest approach",
+        "hi": "छोटी निकटतम पहुँच"
+       },
+       {
+        "en": "no change",
+        "hi": "कोई बदलाव नहीं"
+       },
+       {
+        "en": "a smaller charge",
+        "hi": "छोटा आवेश"
+       },
+       {
+        "en": "a larger closest approach",
+        "hi": "बड़ी निकटतम पहुँच"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The opposite.",
+        "hi": "उलटा।"
+       },
+       {
+        "en": "Z enters the formula.",
+        "hi": "Z सूत्र में है।"
+       },
+       {
+        "en": "Z is the charge number.",
+        "hi": "Z आवेशांक है।"
+       },
+       {
+        "en": "More charge pushes it back sooner.",
+        "hi": "ज़्यादा आवेश उसे जल्दी लौटाता है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In Rutherford's experiment the alpha particles were",
+       "hi": "रदरफ़ोर्ड के प्रयोग में ऐल्फ़ा कण थे"
+      },
+      "options": [
+       {
+        "en": "positively charged",
+        "hi": "धनात्मक आवेशित"
+       },
+       {
+        "en": "negatively charged",
+        "hi": "ऋणात्मक आवेशित"
+       },
+       {
+        "en": "neutral",
+        "hi": "उदासीन"
+       },
+       {
+        "en": "photons",
+        "hi": "फ़ोटॉन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Helium nuclei are positive.",
+        "hi": "हीलियम नाभिक धनात्मक हैं।"
+       },
+       {
+        "en": "They are not electrons.",
+        "hi": "वे इलेक्ट्रॉन नहीं हैं।"
+       },
+       {
+        "en": "They are charged.",
+        "hi": "वे आवेशित हैं।"
+       },
+       {
+        "en": "They have mass.",
+        "hi": "उनमें द्रव्यमान है।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "An alpha particle of 10 MeV aimed at gold has a closest approach of about",
+       "hi": "सोने पर 10 मेगाइलेक्ट्रॉनवोल्ट के ऐल्फ़ा की निकटतम पहुँच लगभग है"
+      },
+      "options": [
+       {
+        "en": "4.5 × 10⁻¹⁵ m",
+        "hi": "4.5 × 10⁻¹⁵ मीटर"
+       },
+       {
+        "en": "2.2 × 10⁻¹⁴ m",
+        "hi": "2.2 × 10⁻¹⁴ मीटर"
+       },
+       {
+        "en": "4.5 × 10⁻¹⁴ m",
+        "hi": "4.5 × 10⁻¹⁴ मीटर"
+       },
+       {
+        "en": "9 × 10⁻¹⁴ m",
+        "hi": "9 × 10⁻¹⁴ मीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Ten times too small.",
+        "hi": "दस गुना कम।"
+       },
+       {
+        "en": "Half of the 5 MeV value.",
+        "hi": "5 मेगाइलेक्ट्रॉनवोल्ट के मान का आधा।"
+       },
+       {
+        "en": "That is the 5 MeV value.",
+        "hi": "वह 5 का मान है।"
+       },
+       {
+        "en": "It is smaller, not larger.",
+        "hi": "वह छोटी है, बड़ी नहीं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Atomic spectra",
+    "hi": "परमाणुक स्पेक्ट्रम"
+   },
+   "short": {
+    "en": "Reading the lines of a gas",
+    "hi": "गैस की रेखाएँ पढ़ना"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Tell a line spectrum from a continuous one.",
+     "hi": "रेखीय स्पेक्ट्रम को सतत से अलग बताना।"
+    },
+    {
+     "en": "Say what sharp lines imply about the atom's energies.",
+     "hi": "तेज़ रेखाएँ परमाणु की ऊर्जाओं के बारे में क्या कहती हैं, बताना।"
+    }
+   ],
+   "ncert": [
+    "12.3"
+   ],
+   "terms": [
+    {
+     "en": "Line spectrum",
+     "hi": "रेखीय स्पेक्ट्रम",
+     "gloss": {
+      "en": "A few sharp wavelengths from a hot gas.",
+      "hi": "गरम गैस से कुछ तेज़ तरंगदैर्घ्य।"
+     }
+    },
+    {
+     "en": "Continuous spectrum",
+     "hi": "सतत स्पेक्ट्रम",
+     "gloss": {
+      "en": "Every wavelength, as from a hot solid.",
+      "hi": "हर तरंगदैर्घ्य, जैसे गरम ठोस से।"
+     }
+    },
+    {
+     "en": "Emission lines",
+     "hi": "उत्सर्जन रेखाएँ",
+     "gloss": {
+      "en": "Bright lines where the gas sends light out.",
+      "hi": "चमकीली रेखाएँ जहाँ गैस प्रकाश भेजती है।"
+     }
+    },
+    {
+     "en": "Absorption lines",
+     "hi": "अवशोषण रेखाएँ",
+     "gloss": {
+      "en": "Dark lines where a cold gas takes light in.",
+      "hi": "काली रेखाएँ जहाँ ठंडी गैस प्रकाश सोखती है।"
+     }
+    },
+    {
+     "en": "Spectral series",
+     "hi": "स्पेक्ट्रमी श्रेणी",
+     "gloss": {
+      "en": "A family of lines that share a lower level.",
+      "hi": "एक ही निचले स्तर से बनी रेखाओं का परिवार।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 11.4: frequency and wavelength are tied by νλ = c",
+      "hi": "टॉपिक 11.4: आवृत्ति और तरंगदैर्घ्य νλ = c से जुड़े हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Light of wavelength 600 nm has a frequency of about",
+       "hi": "600 नैनोमीटर प्रकाश की आवृत्ति लगभग है"
+      },
+      "options": [
+       {
+        "en": "5 × 10¹⁵ Hz",
+        "hi": "5 × 10¹⁵ हर्ट्ज़"
+       },
+       {
+        "en": "5 × 10⁶ Hz",
+        "hi": "5 × 10⁶ हर्ट्ज़"
+       },
+       {
+        "en": "5 × 10¹⁴ Hz",
+        "hi": "5 × 10¹⁴ हर्ट्ज़"
+       },
+       {
+        "en": "2 × 10¹⁴ Hz",
+        "hi": "2 × 10¹⁴ हर्ट्ज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A factor of ten out.",
+        "hi": "दस गुना बाहर।"
+       },
+       {
+        "en": "That is not a light frequency.",
+        "hi": "वह प्रकाश की आवृत्ति नहीं।"
+       },
+       {
+        "en": "c/λ = 3e8/6e-7.",
+        "hi": "c/λ = 3e8/6e-7।"
+       },
+       {
+        "en": "Too low.",
+        "hi": "बहुत कम।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Noor puts a discharge tube of hydrogen in front of a grating. Instead of a rainbow he sees four bright lines, one red, one blue-green and two faint violet, and nothing in between.",
+      "hi": "नूर हाइड्रोजन की डिस्चार्ज नली झंझरी के सामने रखता है। इंद्रधनुष की जगह उसे चार चमकीली रेखाएँ दिखती हैं, एक लाल, एक नीली-हरी और दो धुँधली बैंगनी, और बीच में कुछ नहीं।"
+     },
+     "question": {
+      "en": "Why does hydrogen give four sharp lines instead of every colour?",
+      "hi": "हाइड्रोजन हर रंग की जगह चार तेज़ रेखाएँ क्यों देती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Only certain energies are allowed",
+      "hi": "कुछ ही ऊर्जाएँ अनुमत हैं"
+     },
+     "plain": {
+      "en": "A hot solid glows with every wavelength because its atoms jostle and share energy in every amount, so the spectrum is a continuous band. A gas at low pressure is different: its atoms are far apart and each one can hold only certain energies. When it drops from one allowed energy to a lower one it sends out one photon whose energy is exactly the difference, so the light comes out at a few exact wavelengths.",
+      "hi": "गरम ठोस हर तरंगदैर्घ्य पर चमकता है क्योंकि उसके परमाणु हिलते हैं और ऊर्जा किसी भी मात्रा में बाँटते हैं, इसलिए स्पेक्ट्रम सतत पट्टी होता है। कम दाब की गैस अलग है: उसके परमाणु दूर-दूर हैं और हर एक कुछ ही तय ऊर्जाएँ रख सकता है। जब वह एक अनुमत ऊर्जा से नीचे की ओर जाता है तो एक फ़ोटॉन भेजता है जिसकी ऊर्जा ठीक अंतर के बराबर है, इसलिए प्रकाश कुछ ही तय तरंगदैर्घ्यों पर निकलता है।"
+     },
+     "body": [
+      {
+       "en": "The set of lines is different for every element and is a fingerprint: sodium's yellow pair, hydrogen's red and blue-green, helium's many lines. That is how the composition of a distant star is read, by matching its lines to a table.",
+       "hi": "हर तत्व की रेखाओं का सेट अलग है और वह उँगली का निशान है: सोडियम की पीली जोड़ी, हाइड्रोजन की लाल और नीली-हरी, हीलियम की कई रेखाएँ। दूर के तारे की बनावट इसी तरह पढ़ी जाती है, उसकी रेखाएँ तालिका से मिलाकर।"
+      },
+      {
+       "en": "Pass white light through the same cold gas and the same wavelengths come out missing, as dark lines in the bright band. The gas absorbs exactly the photons it would have emitted, because the gaps between its levels are the same either way.",
+       "hi": "वही सफ़ेद प्रकाश उसी ठंडी गैस से गुज़रो तो वही तरंगदैर्घ्य गायब मिलती हैं, चमकीली पट्टी में काली रेखाओं की तरह। गैस ठीक वही फ़ोटॉन सोखती है जो वह छोड़ती, क्योंकि उसके स्तरों के बीच की दूरी दोनों तरफ़ एक ही है।"
+      },
+      {
+       "en": "The lines alone do not tell you what the levels are, only their differences. It takes Bohr's model, and the Rydberg formula fitted to hydrogen's lines, to turn the differences into a set of energies.",
+       "hi": "अकेली रेखाएँ यह नहीं बतातीं कि स्तर क्या हैं, उनके अंतर ही बताती हैं। हाइड्रोजन की रेखाओं पर बैठाए रिडबर्ग सूत्र और बोर का नमूना मिलकर ही अंतरों को ऊर्जाओं का सेट बनाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Sharp lines, not a rainbow",
+      "hi": "इंद्रधनुष नहीं, तेज़ रेखाएँ"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"330\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"o1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"o2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"o3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"o4\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><rect x=\"10\" y=\"182\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"202\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/></svg>",
+     "caption": {
+      "en": "Two panels: on the left what each kind of source gives out, on the right why sharp lines force fixed energy levels.",
+      "hi": "दो खाने: बाईं ओर हर तरह का स्रोत क्या देता है, दाईं ओर तेज़ रेखाएँ तय ऊर्जा स्तर क्यों माँगती हैं।"
+     },
+     "alt": {
+      "en": "Two panels, what comes out of each source on the left and why it matters on the right.",
+      "hi": "दो खाने, बाईं ओर हर स्रोत से क्या निकलता है और दाईं ओर उसका महत्व।"
+     },
+     "texts": {
+      "ttl": {
+       "en": "Sharp lines, not a rainbow",
+       "hi": "इंद्रधनुष नहीं, तेज़ रेखाएँ"
+      },
+      "lh": {
+       "en": "What comes out",
+       "hi": "क्या निकलता है"
+      },
+      "o1": {
+       "en": "a hot solid gives every colour",
+       "hi": "गरम ठोस हर रंग देता है"
+      },
+      "o2": {
+       "en": "a hot gas gives a few sharp lines",
+       "hi": "गरम गैस कुछ तेज़ रेखाएँ देती है"
+      },
+      "o3": {
+       "en": "each element has its own set",
+       "hi": "हर तत्व का अपना सेट है"
+      },
+      "o4": {
+       "en": "cold gas eats the same lines",
+       "hi": "ठंडी गैस वही रेखाएँ खा जाती है"
+      },
+      "rh": {
+       "en": "Why it matters",
+       "hi": "यह क्यों मायने रखता है"
+      },
+      "r1": {
+       "en": "the lines are a fingerprint",
+       "hi": "रेखाएँ उँगली के निशान हैं"
+      },
+      "r2": {
+       "en": "only fixed energies make sharp lines",
+       "hi": "तेज़ रेखाएँ तय ऊर्जाओं से ही"
+      },
+      "r3": {
+       "en": "a wave picture would smear them",
+       "hi": "तरंग का चित्र उन्हें फैला देता"
+      },
+      "r4": {
+       "en": "so the atom has fixed levels",
+       "hi": "इसलिए परमाणु के तय स्तर हैं"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-series",
+     "before": {
+      "en": "Predict whether changing the tube's current will shift the wavelengths of the lines.",
+      "hi": "अंदाज़ा लगाओ कि नली की धारा बदलने से रेखाओं की तरंगदैर्घ्य खिसकेगी या नहीं।"
+     },
+     "after": {
+      "en": "Only the brightness changes; the wavelengths stay put, because they are set by the atom's levels and not by how hard it is driven.",
+      "hi": "चमक बदलती है; तरंगदैर्घ्य वहीं रहती हैं, क्योंकि वे परमाणु के स्तर तय करते हैं, यह नहीं कि उसे कितना ज़ोर से चलाया गया।"
+     }
+    },
+    {
+     "type": "worked",
+     "title": {
+      "en": "Turning a line into an energy gap",
+      "hi": "रेखा को ऊर्जा अंतर में बदलना"
+     },
+     "problem": {
+      "en": "Hydrogen's red line has wavelength 656 nm. Find the energy of the photon and the gap between the two levels that made it.",
+      "hi": "हाइड्रोजन की लाल रेखा की तरंगदैर्घ्य 656 नैनोमीटर है। फ़ोटॉन की ऊर्जा और उन दो स्तरों के बीच का अंतर निकालो जिन्होंने उसे बनाया।"
+     },
+     "steps": [
+      {
+       "en": "E = hc/λ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (656 × 10⁻⁹).",
+       "hi": "E = hc/λ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (656 × 10⁻⁹)।"
+      },
+      {
+       "en": "E = 3.03 × 10⁻¹⁹ J.",
+       "hi": "E = 3.03 × 10⁻¹⁹ जूल।"
+      },
+      {
+       "en": "In electronvolts: 3.03 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ = 1.89 eV.",
+       "hi": "इलेक्ट्रॉनवोल्ट में: 3.03 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ = 1.89 इलेक्ट्रॉनवोल्ट।"
+      }
+     ],
+     "answer": {
+      "en": "About 3 × 10⁻¹⁹ J, that is 1.9 eV, so the two levels differ by 1.9 eV.",
+      "hi": "लगभग 3 × 10⁻¹⁹ जूल, यानी 1.9 इलेक्ट्रॉनवोल्ट, इसलिए दोनों स्तरों में 1.9 इलेक्ट्रॉनवोल्ट का अंतर है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A violet hydrogen line has wavelength 410 nm.",
+       "hi": "हाइड्रोजन की एक बैंगनी रेखा की तरंगदैर्घ्य 410 नैनोमीटर है।"
+      },
+      "shown": [
+       {
+        "en": "A shorter wavelength means a bigger photon energy, and E = 1240/λ nm in eV.",
+        "hi": "छोटी तरंगदैर्घ्य मतलब बड़ी फ़ोटॉन ऊर्जा, और इलेक्ट्रॉनवोल्ट में E = 1240/λ नैनोमीटर।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The photon energy is about",
+        "hi": "फ़ोटॉन ऊर्जा लगभग है"
+       },
+       "options": [
+        {
+         "en": "1.9 eV",
+         "hi": "1.9 इलेक्ट्रॉनवोल्ट"
+        },
+        {
+         "en": "4.1 eV",
+         "hi": "4.1 इलेक्ट्रॉनवोल्ट"
+        },
+        {
+         "en": "2.4 eV",
+         "hi": "2.4 इलेक्ट्रॉनवोल्ट"
+        },
+        {
+         "en": "3.0 eV",
+         "hi": "3.0 इलेक्ट्रॉनवोल्ट"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is the red line.",
+         "hi": "वह लाल रेखा है।"
+        },
+        {
+         "en": "Too high.",
+         "hi": "बहुत ज़्यादा।"
+        },
+        {
+         "en": "Too high as well.",
+         "hi": "वह भी ज़्यादा।"
+        },
+        {
+         "en": "1240/410.",
+         "hi": "1240/410।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A line spectrum shows that an atom's energies are",
+       "hi": "रेखीय स्पेक्ट्रम दिखाता है कि परमाणु की ऊर्जाएँ हैं"
+      },
+      "options": [
+       {
+        "en": "restricted to certain values",
+        "hi": "कुछ तय मानों तक सीमित"
+       },
+       {
+        "en": "spread over every value",
+        "hi": "हर मान पर फैली"
+       },
+       {
+        "en": "always zero",
+        "hi": "हमेशा शून्य"
+       },
+       {
+        "en": "the same for all elements",
+        "hi": "सब तत्वों के लिए एक जैसी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only fixed gaps give sharp lines.",
+        "hi": "तय अंतर ही तेज़ रेखाएँ देते हैं।"
+       },
+       {
+        "en": "Then the spectrum would be continuous.",
+        "hi": "तब स्पेक्ट्रम सतत होता।"
+       },
+       {
+        "en": "The atom holds energy.",
+        "hi": "परमाणु ऊर्जा रखता है।"
+       },
+       {
+        "en": "Each element differs.",
+        "hi": "हर तत्व अलग है।"
+       }
+      ],
+      "id": "t03-g1"
+     },
+     "hint": {
+      "en": "Ask what kind of spectrum a spread of all energies would give.",
+      "hi": "सोचो कि सारी ऊर्जाओं का फैलाव कैसा स्पेक्ट्रम देगा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A gas glows with all colours, only some of them are brighter.",
+      "hi": "गैस सारे रंगों से चमकती है, कुछ ज़्यादा चमकीले होते हैं।"
+     },
+     "right": {
+      "en": "A low-pressure gas gives only a few wavelengths, with darkness between them.",
+      "hi": "कम दाब की गैस कुछ ही तरंगदैर्घ्य देती है, बीच में अंधेरा।"
+     },
+     "why": {
+      "en": "Each atom emits one photon per jump, and only certain jumps exist, so nothing comes out between the lines.",
+      "hi": "हर परमाणु एक छलांग पर एक फ़ोटॉन छोड़ता है, और कुछ ही छलांगें हैं, इसलिए रेखाओं के बीच कुछ नहीं निकलता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A hot solid gives a continuous spectrum; a hot gas gives a few sharp lines.",
+       "hi": "गरम ठोस सतत स्पेक्ट्रम देता है; गरम गैस कुछ तेज़ रेखाएँ।"
+      },
+      {
+       "en": "The line set is a fingerprint of the element.",
+       "hi": "रेखाओं का सेट तत्व का उँगली का निशान है।"
+      },
+      {
+       "en": "A cold gas absorbs exactly the lines it would emit.",
+       "hi": "ठंडी गैस ठीक वही रेखाएँ सोखती है जो वह छोड़ती।"
+      },
+      {
+       "en": "Sharp lines mean the atom's energies take only certain values.",
+       "hi": "तेज़ रेखाएँ मतलब परमाणु की ऊर्जाएँ कुछ ही मान लेती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 382\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"382\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"168\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t03kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t03kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t03kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"t03kt3\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><text data-t=\"t03kt4\" class=\"t\" x=\"20\" y=\"178\" text-anchor=\"start\"/><rect x=\"10\" y=\"208\" width=\"340\" height=\"168\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"228\" text-anchor=\"start\"/><text data-t=\"t03kg0\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/><text data-t=\"t03kg1\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"t03kg2\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/><text data-t=\"t03kg3\" class=\"t\" x=\"20\" y=\"330\" text-anchor=\"start\"/><text data-t=\"t03kg4\" class=\"t\" x=\"20\" y=\"356\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t03kt0": {
+       "en": "Line spectrum",
+       "hi": "रेखीय स्पेक्ट्रम"
+      },
+      "t03kt1": {
+       "en": "Continuous spectrum",
+       "hi": "सतत स्पेक्ट्रम"
+      },
+      "t03kt2": {
+       "en": "Emission lines",
+       "hi": "उत्सर्जन रेखाएँ"
+      },
+      "t03kt3": {
+       "en": "Absorption lines",
+       "hi": "अवशोषण रेखाएँ"
+      },
+      "t03kt4": {
+       "en": "Spectral series",
+       "hi": "स्पेक्ट्रमी श्रेणी"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t03kg0": {
+       "en": "a few sharp wavelengths",
+       "hi": "कुछ तेज़ तरंगदैर्घ्य"
+      },
+      "t03kg1": {
+       "en": "every wavelength at once",
+       "hi": "हर तरंगदैर्घ्य एक साथ"
+      },
+      "t03kg2": {
+       "en": "bright lines the gas sends out",
+       "hi": "गैस की चमकीली रेखाएँ"
+      },
+      "t03kg3": {
+       "en": "dark lines a cold gas takes in",
+       "hi": "ठंडी गैस की काली रेखाएँ"
+      },
+      "t03kg4": {
+       "en": "lines sharing one lower level",
+       "hi": "एक निचले स्तर वाली रेखाएँ"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Hydrogen gives four visible lines because it can only jump between a few fixed energies, and each jump sends out one wavelength. Between those energies there is nothing to emit, so the spectrum is dark there.",
+      "hi": "हाइड्रोजन चार दिखने वाली रेखाएँ देती है क्योंकि वह कुछ ही तय ऊर्जाओं के बीच छलांग लगा सकती है, और हर छलांग एक तरंगदैर्घ्य छोड़ती है। उन ऊर्जाओं के बीच छोड़ने को कुछ नहीं, इसलिए वहाँ स्पेक्ट्रम अंधेरा है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A line spectrum is given out by",
+       "hi": "रेखीय स्पेक्ट्रम देता है"
+      },
+      "options": [
+       {
+        "en": "a white screen",
+        "hi": "सफ़ेद पर्दा"
+       },
+       {
+        "en": "a hot gas at low pressure",
+        "hi": "कम दाब की गरम गैस"
+       },
+       {
+        "en": "a hot solid",
+        "hi": "गरम ठोस"
+       },
+       {
+        "en": "a cold solid",
+        "hi": "ठंडा ठोस"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A screen only reflects.",
+        "hi": "पर्दा परावर्तित करता है।"
+       },
+       {
+        "en": "Isolated atoms give sharp lines.",
+        "hi": "अलग-अलग परमाणु तेज़ रेखाएँ देते हैं।"
+       },
+       {
+        "en": "That gives a continuous band.",
+        "hi": "वह सतत पट्टी देता है।"
+       },
+       {
+        "en": "It gives nothing.",
+        "hi": "वह कुछ नहीं देता।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Sharp spectral lines show that atomic energies are",
+       "hi": "तेज़ स्पेक्ट्रमी रेखाएँ दिखाती हैं कि परमाणु ऊर्जाएँ हैं"
+      },
+      "options": [
+       {
+        "en": "always zero",
+        "hi": "हमेशा शून्य"
+       },
+       {
+        "en": "the same for all atoms",
+        "hi": "सब परमाणुओं के लिए एक"
+       },
+       {
+        "en": "quantised",
+        "hi": "क्वांटित"
+       },
+       {
+        "en": "continuous",
+        "hi": "सतत"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Energy is held.",
+        "hi": "ऊर्जा रखी जाती है।"
+       },
+       {
+        "en": "Each element differs.",
+        "hi": "हर तत्व अलग है।"
+       },
+       {
+        "en": "Only fixed values fit.",
+        "hi": "तय मान ही बैठते हैं।"
+       },
+       {
+        "en": "Then the spectrum would be continuous.",
+        "hi": "तब स्पेक्ट्रम सतत होता।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A cold gas in front of a continuous source produces",
+       "hi": "सतत स्रोत के सामने ठंडी गैस बनाती है"
+      },
+      "options": [
+       {
+        "en": "a brighter continuous band",
+        "hi": "ज़्यादा चमकीली सतत पट्टी"
+       },
+       {
+        "en": "no change at all",
+        "hi": "कुछ भी बदलाव नहीं"
+       },
+       {
+        "en": "only ultraviolet light",
+        "hi": "सिर्फ़ पराबैंगनी प्रकाश"
+       },
+       {
+        "en": "dark lines at the wavelengths it would emit",
+        "hi": "उन्हीं तरंगदैर्घ्यों पर काली रेखाएँ जो वह छोड़ती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It removes light.",
+        "hi": "वह प्रकाश हटाती है।"
+       },
+       {
+        "en": "It absorbs.",
+        "hi": "वह सोखती है।"
+       },
+       {
+        "en": "Not only that.",
+        "hi": "वह अकेला नहीं।"
+       },
+       {
+        "en": "It absorbs what it could emit.",
+        "hi": "वह वही सोखती है जो छोड़ सकती है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The energy of a photon emitted in a jump is",
+       "hi": "छलांग में छोड़े फ़ोटॉन की ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "the difference of the two levels",
+        "hi": "दोनों स्तरों का अंतर"
+       },
+       {
+        "en": "the sum of the two levels",
+        "hi": "दोनों स्तरों का योग"
+       },
+       {
+        "en": "the lower level",
+        "hi": "निचला स्तर"
+       },
+       {
+        "en": "always 13.6 eV",
+        "hi": "हमेशा 13.6 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "hν = E2 − E1.",
+        "hi": "hν = E2 − E1।"
+       },
+       {
+        "en": "It is a difference.",
+        "hi": "वह अंतर है।"
+       },
+       {
+        "en": "Not the level itself.",
+        "hi": "स्तर ख़ुद नहीं।"
+       },
+       {
+        "en": "Only for ionisation.",
+        "hi": "आयनन के लिए ही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The 656 nm line of hydrogen corresponds to a photon energy of about",
+       "hi": "हाइड्रोजन की 656 नैनोमीटर रेखा फ़ोटॉन ऊर्जा लगभग देती है"
+      },
+      "options": [
+       {
+        "en": "0.5 eV",
+        "hi": "0.5 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "1.9 eV",
+        "hi": "1.9 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "3.0 eV",
+        "hi": "3.0 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "13.6 eV",
+        "hi": "13.6 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Too low.",
+        "hi": "बहुत कम।"
+       },
+       {
+        "en": "1240/656.",
+        "hi": "1240/656।"
+       },
+       {
+        "en": "Too high.",
+        "hi": "बहुत ज़्यादा।"
+       },
+       {
+        "en": "That is the ground state.",
+        "hi": "वह मूल अवस्था है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Increasing the current through a discharge tube changes",
+       "hi": "डिस्चार्ज नली में धारा बढ़ाने से बदलती है"
+      },
+      "options": [
+       {
+        "en": "the number of lines",
+        "hi": "रेखाओं की संख्या"
+       },
+       {
+        "en": "the element's identity",
+        "hi": "तत्व की पहचान"
+       },
+       {
+        "en": "the brightness of the lines only",
+        "hi": "सिर्फ़ रेखाओं की चमक"
+       },
+       {
+        "en": "the wavelengths of the lines",
+        "hi": "रेखाओं की तरंगदैर्घ्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The set of jumps is fixed.",
+        "hi": "छलांगों का सेट तय है।"
+       },
+       {
+        "en": "The gas is the same.",
+        "hi": "गैस वही है।"
+       },
+       {
+        "en": "More atoms emit, same jumps.",
+        "hi": "ज़्यादा परमाणु छोड़ते हैं, छलांगें वही।"
+       },
+       {
+        "en": "Levels are fixed.",
+        "hi": "स्तर तय हैं।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Spectral lines are useful to astronomers because",
+       "hi": "स्पेक्ट्रमी रेखाएँ खगोलविदों के लिए उपयोगी हैं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "they are always the same brightness",
+        "hi": "उनकी चमक हमेशा एक जैसी है"
+       },
+       {
+        "en": "they never shift",
+        "hi": "वे कभी खिसकती नहीं"
+       },
+       {
+        "en": "they show only hydrogen",
+        "hi": "वे हाइड्रोजन ही दिखाती हैं"
+       },
+       {
+        "en": "each element has its own set",
+        "hi": "हर तत्व का अपना सेट है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Brightness varies.",
+        "hi": "चमक बदलती है।"
+       },
+       {
+        "en": "They do shift with motion.",
+        "hi": "वे गति से खिसकती हैं।"
+       },
+       {
+        "en": "Every element has lines.",
+        "hi": "हर तत्व की रेखाएँ हैं।"
+       },
+       {
+        "en": "The set identifies the element.",
+        "hi": "सेट तत्व पहचानता है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two lines differ by a factor of two in wavelength. Their photon energies differ by",
+       "hi": "दो रेखाओं की तरंगदैर्घ्य में दो का अनुपात है। उनकी फ़ोटॉन ऊर्जाओं में अंतर है"
+      },
+      "options": [
+       {
+        "en": "a factor of two, the longer one smaller",
+        "hi": "दो का अनुपात, बड़ी वाली कम"
+       },
+       {
+        "en": "a factor of four",
+        "hi": "चार का अनुपात"
+       },
+       {
+        "en": "a factor of two, the longer one larger",
+        "hi": "दो का अनुपात, बड़ी वाली ज़्यादा"
+       },
+       {
+        "en": "no simple ratio",
+        "hi": "कोई सीधा अनुपात नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "E goes as 1/λ.",
+        "hi": "E, 1/λ के अनुसार है।"
+       },
+       {
+        "en": "That would be 1/λ².",
+        "hi": "वह 1/λ² होता।"
+       },
+       {
+        "en": "It is the inverse.",
+        "hi": "वह व्युत्क्रम है।"
+       },
+       {
+        "en": "It is exactly inverse.",
+        "hi": "वह ठीक व्युत्क्रम है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Bohr model",
+    "hi": "बोर नमूना"
+   },
+   "short": {
+    "en": "Why the atom does not collapse",
+    "hi": "परमाणु क्यों नहीं ढहता"
+   },
+   "minutes": 20,
+   "outcomes": [
+    {
+     "en": "State Bohr's two postulates.",
+     "hi": "बोर के दो अभिगृहीत बताना।"
+    },
+    {
+     "en": "Find the radius and energy of a level from n.",
+     "hi": "n से स्तर की त्रिज्या और ऊर्जा निकालना।"
+    },
+    {
+     "en": "Use hν = E2 − E1 for a transition.",
+     "hi": "संक्रमण के लिए hν = E2 − E1 लगाना।"
+    }
+   ],
+   "ncert": [
+    "12.4"
+   ],
+   "terms": [
+    {
+     "en": "Stationary orbit",
+     "hi": "स्थायी कक्षा",
+     "gloss": {
+      "en": "An allowed orbit that does not radiate.",
+      "hi": "अनुमत कक्षा जो विकिरण नहीं देती।"
+     }
+    },
+    {
+     "en": "Quantisation condition",
+     "hi": "क्वांटन शर्त",
+     "gloss": {
+      "en": "mvr = nh/2π for the allowed orbits.",
+      "hi": "अनुमत कक्षाओं के लिए mvr = nh/2π।"
+     }
+    },
+    {
+     "en": "Bohr radius",
+     "hi": "बोर त्रिज्या",
+     "gloss": {
+      "en": "The n = 1 orbit, 0.53 Å.",
+      "hi": "n = 1 कक्षा, 0.53 ऐंग्स्ट्रॉम।"
+     }
+    },
+    {
+     "en": "Ground state",
+     "hi": "मूल अवस्था",
+     "gloss": {
+      "en": "The lowest level, n = 1.",
+      "hi": "सबसे नीचा स्तर, n = 1।"
+     }
+    },
+    {
+     "en": "Excitation energy",
+     "hi": "उत्तेजन ऊर्जा",
+     "gloss": {
+      "en": "The least energy that lifts the atom a level up.",
+      "hi": "परमाणु को एक स्तर ऊपर उठाने वाली सबसे कम ऊर्जा।"
+     }
+    },
+    {
+     "en": "Ionisation energy",
+     "hi": "आयनन ऊर्जा",
+     "gloss": {
+      "en": "The energy that frees the electron completely.",
+      "hi": "इलेक्ट्रॉन को पूरी तरह मुक्त करने वाली ऊर्जा।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 12.2: a circling electron should radiate and spiral in",
+      "hi": "टॉपिक 12.2: घूमता इलेक्ट्रॉन विकिरण देकर सिकुड़ना चाहिए"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Rutherford's model failed because a circling electron should",
+       "hi": "रदरफ़ोर्ड का नमूना इसलिए चूका कि घूमता इलेक्ट्रॉन को"
+      },
+      "options": [
+       {
+        "en": "gain mass",
+        "hi": "द्रव्यमान बढ़ाना चाहिए"
+       },
+       {
+        "en": "radiate energy and spiral in",
+        "hi": "ऊर्जा छोड़कर सिकुड़ना चाहिए"
+       },
+       {
+        "en": "fly off at once",
+        "hi": "तुरंत उड़ जाना चाहिए"
+       },
+       {
+        "en": "stop dead",
+        "hi": "रुक जाना चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Mass does not change.",
+        "hi": "द्रव्यमान नहीं बदलता।"
+       },
+       {
+        "en": "An accelerating charge radiates.",
+        "hi": "त्वरित आवेश विकिरण देता है।"
+       },
+       {
+        "en": "It is held by attraction.",
+        "hi": "वह खिंचाव से बँधा है।"
+       },
+       {
+        "en": "It keeps moving.",
+        "hi": "वह चलता रहता है।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The hydrogen atom is about 10⁻¹⁰ m across and should fall apart in a hundred-millionth of a second. Noor's textbook says it has been sitting there, unchanged, for thirteen billion years.",
+      "hi": "हाइड्रोजन का परमाणु लगभग 10⁻¹⁰ मीटर है और उसे एक करोड़वें सेकंड के सौवें भाग में बिखर जाना चाहिए। नूर की किताब कहती है वह तेरह अरब साल से वैसा ही बैठा है, बिना बदले।"
+     },
+     "question": {
+      "en": "What stops the electron from falling into the nucleus?",
+      "hi": "इलेक्ट्रॉन को नाभिक में गिरने से कौन रोकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Orbits are rented, not owned",
+      "hi": "कक्षाएँ किराए की हैं, अपनी नहीं"
+     },
+     "plain": {
+      "en": "Bohr kept Rutherford's nucleus and added two rules. First, an electron can circle only in certain orbits, and while it is in one of them it does not radiate at all, which is why the atom does not collapse. Second, the allowed orbits are the ones whose angular momentum is a whole multiple of h/2π, so mvr = nh/2π with n = 1, 2, 3 and so on.",
+      "hi": "बोर ने रदरफ़ोर्ड का नाभिक रखा और दो नियम जोड़े। पहला, इलेक्ट्रॉन कुछ ही तय कक्षाओं में घूम सकता है, और जब तक वह उनमें से एक में है वह ज़रा भी विकिरण नहीं देता, इसीलिए परमाणु नहीं ढहता। दूसरा, अनुमत कक्षाएँ वे हैं जिनका कोणीय संवेग h/2π का पूरा गुणज है, इसलिए mvr = nh/2π, जहाँ n = 1, 2, 3 और आगे।"
+     },
+     "body": [
+      {
+       "en": "Those two rules are enough to pin everything down. Balancing the electrical attraction against the circular motion, and putting in the quantisation condition, gives r = 0.53 n² Å for the radius and E = −13.6/n² eV for the energy. The minus sign means the electron is bound; the zero is set with the electron free and at rest.",
+       "hi": "ये दो नियम सब कुछ तय करने के लिए काफ़ी हैं। विद्युत खिंचाव को वृत्तीय गति से संतुलित करके और क्वांटन शर्त डालकर त्रिज्या के लिए r = 0.53 n² ऐंग्स्ट्रॉम और ऊर्जा के लिए E = −13.6/n² इलेक्ट्रॉनवोल्ट मिलता है। ऋण चिह्न का मतलब है इलेक्ट्रॉन बँधा है; शून्य वहाँ है जहाँ इलेक्ट्रॉन मुक्त और स्थिर है।"
+      },
+      {
+       "en": "The energies crowd together as n grows and pile up at zero. The gap from n = 1 to n = 2 is 10.2 eV, from 2 to 3 only 1.9 eV, and from n = 1 to freedom exactly 13.6 eV, which is why hydrogen's ionisation energy is 13.6 eV and its first excitation energy is 10.2 eV.",
+       "hi": "n बढ़ने पर ऊर्जाएँ पास-पास आती जाती हैं और शून्य पर ढेर हो जाती हैं। n = 1 से 2 का अंतर 10.2 इलेक्ट्रॉनवोल्ट है, 2 से 3 का बस 1.9, और n = 1 से मुक्ति तक ठीक 13.6, इसीलिए हाइड्रोजन की आयनन ऊर्जा 13.6 इलेक्ट्रॉनवोल्ट और पहली उत्तेजन ऊर्जा 10.2 इलेक्ट्रॉनवोल्ट है।"
+      },
+      {
+       "en": "Third, when the electron changes orbit it either absorbs or gives out one photon of energy exactly equal to the difference. That single rule turns the level diagram into the line spectrum of topic 5, and it is the part of Bohr's model that survived every later change.",
+       "hi": "तीसरा, जब इलेक्ट्रॉन कक्षा बदलता है तो वह एक फ़ोटॉन सोखता या छोड़ता है जिसकी ऊर्जा ठीक अंतर के बराबर होती है। यही एक नियम स्तर के चित्र को टॉपिक 5 का रेखीय स्पेक्ट्रम बना देता है, और बोर के नमूने का यही भाग हर बाद के बदलाव के बाद भी बचा रहा।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two rules fix the whole atom",
+      "hi": "दो नियम पूरा परमाणु तय करते हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "caption": {
+      "en": "A chain: an electron may circle only in set orbits, the allowed orbits carry mvr = nh/2π, each orbit has one fixed energy, and a jump between orbits sends one photon.",
+      "hi": "एक श्रृंखला: इलेक्ट्रॉन तय कक्षाओं में ही घूम सकता है, अनुमत कक्षाएँ mvr = nh/2π रखती हैं, हर कक्षा की एक तय ऊर्जा है, और कक्षाओं के बीच छलांग एक फ़ोटॉन भेजती है।"
+     },
+     "alt": {
+      "en": "Four boxes in a chain from the allowed orbits to the emitted photon.",
+      "hi": "नीचे की ओर चार खाने, अनुमत कक्षाओं से छोड़े फ़ोटॉन तक।"
+     },
+     "texts": {
+      "ttl": {
+       "en": "Two rules fix the whole atom",
+       "hi": "दो नियम पूरा परमाणु तय करते हैं"
+      },
+      "s1": {
+       "en": "an electron may circle only in set orbits",
+       "hi": "इलेक्ट्रॉन तय कक्षाओं में ही घूम सकता है"
+      },
+      "s2": {
+       "en": "the allowed orbits carry mvr = nh/2π",
+       "hi": "अनुमत कक्षाएँ mvr = nh/2π रखती हैं"
+      },
+      "s3": {
+       "en": "each orbit has one fixed energy",
+       "hi": "हर कक्षा की एक तय ऊर्जा है"
+      },
+      "s4": {
+       "en": "a jump between orbits sends one photon",
+       "hi": "कक्षाओं के बीच छलांग एक फ़ोटॉन भेजती है"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-bohr-levels",
+     "before": {
+      "en": "Predict how the radius of the orbit changes as n goes from 1 to 2 to 3.",
+      "hi": "अंदाज़ा लगाओ कि n के 1 से 2 और 3 जाने पर कक्षा की त्रिज्या कैसे बदलेगी।"
+     },
+     "after": {
+      "en": "It grows as n², so the second orbit is four times the first and the third nine times.",
+      "hi": "वह n² की तरह बढ़ती है, इसलिए दूसरी कक्षा पहली की चार गुनी और तीसरी नौ गुनी है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-energy-levels",
+     "before": {
+      "en": "Predict how the gaps between neighbouring levels change as n grows.",
+      "hi": "अंदाज़ा लगाओ कि n बढ़ने पर पड़ोसी स्तरों के अंतर कैसे बदलेंगे।"
+     },
+     "after": {
+      "en": "The gaps shrink quickly and the levels crowd towards zero, which is why the lines in a series bunch up at the short-wavelength end.",
+      "hi": "अंतर तेज़ी से घटते हैं और स्तर शून्य की ओर सटते हैं, इसीलिए किसी श्रेणी की रेखाएँ छोटी तरंगदैर्घ्य के सिरे पर ढेर हो जाती हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-models",
+     "before": {
+      "en": "Predict which model reproduces the measured hydrogen lines.",
+      "hi": "अंदाज़ा लगाओ कौन नमूना नापी गई हाइड्रोजन रेखाओं से मिलता है।"
+     },
+     "after": {
+      "en": "The Bohr model does: its levels give exactly the measured wavelengths, which the nuclear model alone cannot produce.",
+      "hi": "बोर का नमूना मिलता है: उसके स्तर ठीक नापी गई तरंगदैर्घ्य देते हैं, जो अकेला नाभिकीय नमूना नहीं दे सकता।"
+     }
+    },
+    {
+     "type": "worked",
+     "title": {
+      "en": "Radius and energy of the second level",
+      "hi": "दूसरे स्तर की त्रिज्या और ऊर्जा"
+     },
+     "problem": {
+      "en": "Find the radius and the energy of the n = 2 level of hydrogen, and the energy needed to lift the atom from n = 1 to n = 2.",
+      "hi": "हाइड्रोजन के n = 2 स्तर की त्रिज्या और ऊर्जा, और परमाणु को n = 1 से n = 2 तक उठाने की ऊर्जा निकालो।"
+     },
+     "steps": [
+      {
+       "en": "r = 0.53 n² Å = 0.53 × 4 = 2.12 Å.",
+       "hi": "r = 0.53 n² ऐंग्स्ट्रॉम = 0.53 × 4 = 2.12 ऐंग्स्ट्रॉम।"
+      },
+      {
+       "en": "E = −13.6/n² = −13.6/4 = −3.4 eV.",
+       "hi": "E = −13.6/n² = −13.6/4 = −3.4 इलेक्ट्रॉनवोल्ट।"
+      },
+      {
+       "en": "Excitation energy = E2 − E1 = −3.4 − (−13.6) = 10.2 eV.",
+       "hi": "उत्तेजन ऊर्जा = E2 − E1 = −3.4 − (−13.6) = 10.2 इलेक्ट्रॉनवोल्ट।"
+      }
+     ],
+     "answer": {
+      "en": "Radius 2.12 Å, energy −3.4 eV, and 10.2 eV to excite it from the ground state.",
+      "hi": "त्रिज्या 2.12 ऐंग्स्ट्रॉम, ऊर्जा −3.4 इलेक्ट्रॉनवोल्ट, और मूल अवस्था से उत्तेजित करने के लिए 10.2 इलेक्ट्रॉनवोल्ट।"
+     },
+     "faded": {
+      "problem": {
+       "en": "What energy frees the electron from the n = 2 level?",
+       "hi": "n = 2 स्तर से इलेक्ट्रॉन को मुक्त करने की ऊर्जा क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Free means E = 0, so the energy needed is 0 − E2.",
+        "hi": "मुक्त मतलब E = 0, इसलिए चाहिए 0 − E2।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The energy needed is",
+        "hi": "चाहिए ऊर्जा"
+       },
+       "options": [
+        {
+         "en": "10.2 eV",
+         "hi": "10.2 इलेक्ट्रॉनवोल्ट"
+        },
+        {
+         "en": "6.8 eV",
+         "hi": "6.8 इलेक्ट्रॉनवोल्ट"
+        },
+        {
+         "en": "3.4 eV",
+         "hi": "3.4 इलेक्ट्रॉनवोल्ट"
+        },
+        {
+         "en": "13.6 eV",
+         "hi": "13.6 इलेक्ट्रॉनवोल्ट"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is the 1 to 2 gap.",
+         "hi": "वह 1 से 2 का अंतर है।"
+        },
+        {
+         "en": "That is twice 3.4.",
+         "hi": "वह 3.4 का दोगुना है।"
+        },
+        {
+         "en": "0 − (−3.4).",
+         "hi": "0 − (−3.4)।"
+        },
+        {
+         "en": "That is from the ground state.",
+         "hi": "वह मूल अवस्था से है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The radius of the nth Bohr orbit goes as",
+       "hi": "nवीं बोर कक्षा की त्रिज्या किसके अनुसार है"
+      },
+      "options": [
+       {
+        "en": "n",
+        "hi": "सूत्र n"
+       },
+       {
+        "en": "1/n",
+        "hi": "सूत्र 1/n"
+       },
+       {
+        "en": "1/n²",
+        "hi": "सूत्र 1/n²"
+       },
+       {
+        "en": "n²",
+        "hi": "सूत्र n²"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It is squared.",
+        "hi": "वह वर्ग है।"
+       },
+       {
+        "en": "It grows.",
+        "hi": "वह बढ़ती है।"
+       },
+       {
+        "en": "It grows.",
+        "hi": "वह बढ़ती है।"
+       },
+       {
+        "en": "r = 0.53 n² Å.",
+        "hi": "r = 0.53 n² ऐंग्स्ट्रॉम।"
+       }
+      ],
+      "id": "t04-g1"
+     },
+     "hint": {
+      "en": "Put n = 1 and n = 2 into r = 0.53 n² Å and compare.",
+      "hi": "r = 0.53 n² ऐंग्स्ट्रॉम में n = 1 और 2 रखकर तुलना करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The electron can be at any distance from the nucleus, just more often near some.",
+      "hi": "इलेक्ट्रॉन नाभिक से किसी भी दूरी पर हो सकता है, बस कुछ दूरियों पर ज़्यादा बार।"
+     },
+     "right": {
+      "en": "In Bohr's model only the radii 0.53 n² Å are allowed at all; nothing in between exists.",
+      "hi": "बोर के नमूने में 0.53 n² ऐंग्स्ट्रॉम की त्रिज्याएँ ही अनुमत हैं; बीच में कुछ नहीं।"
+     },
+     "why": {
+      "en": "The quantisation condition picks out those orbits and rejects every other radius.",
+      "hi": "क्वांटन शर्त उन्हीं कक्षाओं को चुनती है और बाक़ी हर त्रिज्या हटा देती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Electrons circle only in allowed orbits and do not radiate while in one.",
+       "hi": "इलेक्ट्रॉन अनुमत कक्षाओं में ही घूमते हैं और उनमें रहते हुए विकिरण नहीं देते।"
+      },
+      {
+       "en": "Allowed orbits carry angular momentum nh/2π.",
+       "hi": "अनुमत कक्षाएँ कोणीय संवेग nh/2π रखती हैं।"
+      },
+      {
+       "en": "r = 0.53 n² Å and E = −13.6/n² eV.",
+       "hi": "r = 0.53 n² ऐंग्स्ट्रॉम और E = −13.6/n² इलेक्ट्रॉनवोल्ट।"
+      },
+      {
+       "en": "A jump between levels emits or absorbs one photon of energy hν = E2 − E1.",
+       "hi": "स्तरों के बीच छलांग hν = E2 − E1 ऊर्जा का एक फ़ोटॉन छोड़ती या सोखती है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 434\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"434\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t04kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t04kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t04kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"t04kt3\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><text data-t=\"t04kt4\" class=\"t\" x=\"20\" y=\"178\" text-anchor=\"start\"/><text data-t=\"t04kt5\" class=\"t\" x=\"20\" y=\"204\" text-anchor=\"start\"/><rect x=\"10\" y=\"234\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"254\" text-anchor=\"start\"/><text data-t=\"t04kg0\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"t04kg1\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/><text data-t=\"t04kg2\" class=\"t\" x=\"20\" y=\"330\" text-anchor=\"start\"/><text data-t=\"t04kg3\" class=\"t\" x=\"20\" y=\"356\" text-anchor=\"start\"/><text data-t=\"t04kg4\" class=\"t\" x=\"20\" y=\"382\" text-anchor=\"start\"/><text data-t=\"t04kg5\" class=\"t\" x=\"20\" y=\"408\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t04kt0": {
+       "en": "Stationary orbit",
+       "hi": "स्थायी कक्षा"
+      },
+      "t04kt1": {
+       "en": "Quantisation condition",
+       "hi": "क्वांटन शर्त"
+      },
+      "t04kt2": {
+       "en": "Bohr radius",
+       "hi": "बोर त्रिज्या"
+      },
+      "t04kt3": {
+       "en": "Ground state",
+       "hi": "मूल अवस्था"
+      },
+      "t04kt4": {
+       "en": "Excitation energy",
+       "hi": "उत्तेजन ऊर्जा"
+      },
+      "t04kt5": {
+       "en": "Ionisation energy",
+       "hi": "आयनन ऊर्जा"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t04kg0": {
+       "en": "an allowed orbit that does not radiate",
+       "hi": "वह अनुमत कक्षा जो विकिरण नहीं देती"
+      },
+      "t04kg1": {
+       "en": "mvr = nh/2π",
+       "hi": "सूत्र mvr = nh/2π"
+      },
+      "t04kg2": {
+       "en": "0.53 Å, the n = 1 orbit",
+       "hi": "0.53 ऐंग्स्ट्रॉम, n = 1 कक्षा"
+      },
+      "t04kg3": {
+       "en": "the lowest level, n = 1",
+       "hi": "सबसे नीचा स्तर, n = 1"
+      },
+      "t04kg4": {
+       "en": "the least lift to the next level",
+       "hi": "अगले स्तर तक सबसे कम उठान"
+      },
+      "t04kg5": {
+       "en": "the energy that frees the electron",
+       "hi": "इलेक्ट्रॉन मुक्त करने की ऊर्जा"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The electron does not fall in because only certain orbits are allowed, and inside one of them it simply does not radiate. The price of that rule is a fixed ladder of energies, and every line hydrogen gives off is one rung to another.",
+      "hi": "इलेक्ट्रॉन इसलिए नहीं गिरता कि कुछ ही कक्षाएँ अनुमत हैं, और उनमें से एक के अंदर वह विकिरण नहीं देता। उस नियम की क़ीमत ऊर्जाओं की तय सीढ़ी है, और हाइड्रोजन की हर रेखा एक पायदान से दूसरे तक है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Bohr's quantisation condition is",
+       "hi": "बोर की क्वांटन शर्त है"
+      },
+      "options": [
+       {
+        "en": "mvr = nh/2π",
+        "hi": "सूत्र mvr = nh/2π"
+       },
+       {
+        "en": "mvr = nh",
+        "hi": "सूत्र mvr = nh"
+       },
+       {
+        "en": "mvr = h/2πn",
+        "hi": "सूत्र mvr = h/2πn"
+       },
+       {
+        "en": "mvr = n²h",
+        "hi": "सूत्र mvr = n²h"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Angular momentum is nh/2π.",
+        "hi": "कोणीय संवेग nh/2π है।"
+       },
+       {
+        "en": "Missing the 2π.",
+        "hi": "2π छूट गया।"
+       },
+       {
+        "en": "It grows with n.",
+        "hi": "वह n से बढ़ता है।"
+       },
+       {
+        "en": "It is linear in n.",
+        "hi": "वह n में रैखिक है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The radius of the first Bohr orbit of hydrogen is about",
+       "hi": "हाइड्रोजन की पहली बोर कक्षा की त्रिज्या लगभग है"
+      },
+      "options": [
+       {
+        "en": "13.6 Å",
+        "hi": "13.6 ऐंग्स्ट्रॉम"
+       },
+       {
+        "en": "0.53 Å",
+        "hi": "0.53 ऐंग्स्ट्रॉम"
+       },
+       {
+        "en": "5.3 Å",
+        "hi": "5.3 ऐंग्स्ट्रॉम"
+       },
+       {
+        "en": "0.53 nm",
+        "hi": "0.53 नैनोमीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the ionisation energy in eV.",
+        "hi": "वह इलेक्ट्रॉनवोल्ट में आयनन ऊर्जा है।"
+       },
+       {
+        "en": "That is 5.3 × 10⁻¹¹ m.",
+        "hi": "वह 5.3 × 10⁻¹¹ मीटर है।"
+       },
+       {
+        "en": "Ten times too big.",
+        "hi": "दस गुना बड़ी।"
+       },
+       {
+        "en": "That is 5.3 Å.",
+        "hi": "वह 5.3 ऐंग्स्ट्रॉम है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The energy of the n = 2 level of hydrogen is",
+       "hi": "हाइड्रोजन के n = 2 स्तर की ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "−6.8 eV",
+        "hi": "−6.8 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "+3.4 eV",
+        "hi": "+3.4 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−3.4 eV",
+        "hi": "−3.4 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−13.6 eV",
+        "hi": "−13.6 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Halving is wrong.",
+        "hi": "आधा करना ग़लत है।"
+       },
+       {
+        "en": "Bound states are negative.",
+        "hi": "बँधी अवस्थाएँ ऋणात्मक हैं।"
+       },
+       {
+        "en": "−13.6/4.",
+        "hi": "−13.6/4।"
+       },
+       {
+        "en": "That is n = 1.",
+        "hi": "वह n = 1 है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The ionisation energy of hydrogen from the ground state is",
+       "hi": "मूल अवस्था से हाइड्रोजन की आयनन ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "10.2 eV",
+        "hi": "10.2 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "3.4 eV",
+        "hi": "3.4 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "1.9 eV",
+        "hi": "1.9 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "13.6 eV",
+        "hi": "13.6 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the first excitation.",
+        "hi": "वह पहला उत्तेजन है।"
+       },
+       {
+        "en": "That is from n = 2.",
+        "hi": "वह n = 2 से है।"
+       },
+       {
+        "en": "That is the 2 to 3 gap.",
+        "hi": "वह 2 से 3 का अंतर है।"
+       },
+       {
+        "en": "0 − (−13.6).",
+        "hi": "0 − (−13.6)।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In Bohr's model an electron in an allowed orbit",
+       "hi": "बोर के नमूने में अनुमत कक्षा में इलेक्ट्रॉन"
+      },
+      "options": [
+       {
+        "en": "does not radiate",
+        "hi": "विकिरण नहीं देता"
+       },
+       {
+        "en": "radiates continuously",
+        "hi": "लगातार विकिरण देता"
+       },
+       {
+        "en": "spirals in",
+        "hi": "सिकुड़ता जाता"
+       },
+       {
+        "en": "escapes",
+        "hi": "निकल जाता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is why the atom is stable.",
+        "hi": "इसीलिए परमाणु स्थिर है।"
+       },
+       {
+        "en": "Then it would collapse.",
+        "hi": "तब वह ढहता।"
+       },
+       {
+        "en": "That was Rutherford's problem.",
+        "hi": "वह रदरफ़ोर्ड की समस्या थी।"
+       },
+       {
+        "en": "It is bound.",
+        "hi": "वह बँधा है।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The gap between n = 2 and n = 3 in hydrogen is about",
+       "hi": "हाइड्रोजन में n = 2 और 3 का अंतर लगभग है"
+      },
+      "options": [
+       {
+        "en": "13.6 eV",
+        "hi": "13.6 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "1.9 eV",
+        "hi": "1.9 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "10.2 eV",
+        "hi": "10.2 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "3.4 eV",
+        "hi": "3.4 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is ionisation.",
+        "hi": "वह आयनन है।"
+       },
+       {
+        "en": "−1.51 + 3.4.",
+        "hi": "−1.51 + 3.4।"
+       },
+       {
+        "en": "That is 1 to 2.",
+        "hi": "वह 1 से 2 है।"
+       },
+       {
+        "en": "That is the n = 2 energy.",
+        "hi": "वह n = 2 की ऊर्जा है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "As n grows, the energy levels of hydrogen",
+       "hi": "n बढ़ने पर हाइड्रोजन के ऊर्जा स्तर"
+      },
+      "options": [
+       {
+        "en": "stay equally spaced",
+        "hi": "बराबर दूरी पर रहते हैं"
+       },
+       {
+        "en": "become positive",
+        "hi": "धनात्मक हो जाते हैं"
+       },
+       {
+        "en": "crowd together towards zero",
+        "hi": "शून्य की ओर सटते हैं"
+       },
+       {
+        "en": "spread apart",
+        "hi": "दूर-दूर होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Spacing shrinks.",
+        "hi": "दूरी घटती है।"
+       },
+       {
+        "en": "Bound levels stay negative.",
+        "hi": "बँधे स्तर ऋणात्मक रहते हैं।"
+       },
+       {
+        "en": "−13.6/n² flattens out.",
+        "hi": "−13.6/n² चपटा होता जाता है।"
+       },
+       {
+        "en": "They bunch up.",
+        "hi": "वे सटते हैं।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A hydrogen atom in the n = 2 state absorbs a photon of 2.0 eV. The electron",
+       "hi": "n = 2 अवस्था में हाइड्रोजन परमाणु 2.0 इलेक्ट्रॉनवोल्ट का फ़ोटॉन सोखता है। इलेक्ट्रॉन"
+      },
+      "options": [
+       {
+        "en": "moves up to n = 3",
+        "hi": "n = 3 पर चला जाता है"
+       },
+       {
+        "en": "is freed",
+        "hi": "मुक्त हो जाता है"
+       },
+       {
+        "en": "drops to n = 1",
+        "hi": "n = 1 पर गिर जाता है"
+       },
+       {
+        "en": "is not excited, since no level is 2.0 eV above n = 2",
+        "hi": "उत्तेजित नहीं होता, क्योंकि n = 2 से 2.0 इलेक्ट्रॉनवोल्ट ऊपर कोई स्तर नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That gap is 1.9 eV.",
+        "hi": "वह अंतर 1.9 इलेक्ट्रॉनवोल्ट है।"
+       },
+       {
+        "en": "That needs 3.4 eV.",
+        "hi": "उसके लिए 3.4 चाहिए।"
+       },
+       {
+        "en": "It cannot drop and absorb.",
+        "hi": "वह गिरकर सोख नहीं सकता।"
+       },
+       {
+        "en": "Only exact gaps are absorbed.",
+        "hi": "ठीक अंतर ही सोखे जाते हैं।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Line spectra of hydrogen",
+    "hi": "हाइड्रोजन का रेखीय स्पेक्ट्रम"
+   },
+   "short": {
+    "en": "Where each series lands",
+    "hi": "हर श्रेणी कहाँ उतरती है"
+   },
+   "minutes": 16,
+   "outcomes": [
+    {
+     "en": "Name the series by the level the electron lands on.",
+     "hi": "इलेक्ट्रॉन जिस स्तर पर उतरता है, उससे श्रेणी का नाम बताना।"
+    },
+    {
+     "en": "Use the Rydberg formula for a line's wavelength.",
+     "hi": "रेखा की तरंगदैर्घ्य के लिए रिडबर्ग सूत्र लगाना।"
+    }
+   ],
+   "ncert": [
+    "12.5"
+   ],
+   "terms": [
+    {
+     "en": "Spectral line",
+     "hi": "स्पेक्ट्रमी रेखा",
+     "gloss": {
+      "en": "One wavelength sent out by one jump.",
+      "hi": "एक छलांग से छोड़ी एक तरंगदैर्घ्य।"
+     }
+    },
+    {
+     "en": "Lyman series",
+     "hi": "लाइमन श्रेणी",
+     "gloss": {
+      "en": "Jumps landing on n = 1, in the ultraviolet.",
+      "hi": "n = 1 पर उतरने वाली छलांगें, पराबैंगनी में।"
+     }
+    },
+    {
+     "en": "Balmer series",
+     "hi": "बामर श्रेणी",
+     "gloss": {
+      "en": "Jumps landing on n = 2, the visible ones.",
+      "hi": "n = 2 पर उतरने वाली छलांगें, दिखने वाली।"
+     }
+    },
+    {
+     "en": "Paschen series",
+     "hi": "पाशेन श्रेणी",
+     "gloss": {
+      "en": "Jumps landing on n = 3, in the infrared.",
+      "hi": "n = 3 पर उतरने वाली छलांगें, अवरक्त में।"
+     }
+    },
+    {
+     "en": "Rydberg constant",
+     "hi": "रिडबर्ग नियतांक",
+     "gloss": {
+      "en": "R = 1.097 × 10⁷ m⁻¹ in the formula.",
+      "hi": "सूत्र में R = 1.097 × 10⁷ प्रति मीटर।"
+     }
+    },
+    {
+     "en": "Series limit",
+     "hi": "श्रेणी सीमा",
+     "gloss": {
+      "en": "The shortest wavelength of a series.",
+      "hi": "किसी श्रेणी की सबसे छोटी तरंगदैर्घ्य।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 12.4: E = −13.6/n² eV for hydrogen",
+      "hi": "टॉपिक 12.4: हाइड्रोजन के लिए E = −13.6/n² इलेक्ट्रॉनवोल्ट"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The energy of the n = 3 level of hydrogen is",
+       "hi": "हाइड्रोजन के n = 3 स्तर की ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "−1.51 eV",
+        "hi": "−1.51 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−3.4 eV",
+        "hi": "−3.4 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−4.53 eV",
+        "hi": "−4.53 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−13.6 eV",
+        "hi": "−13.6 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "−13.6/9.",
+        "hi": "−13.6/9।"
+       },
+       {
+        "en": "That is n = 2.",
+        "hi": "वह n = 2 है।"
+       },
+       {
+        "en": "Divide, do not subtract.",
+        "hi": "भाग दो, घटाओ नहीं।"
+       },
+       {
+        "en": "That is n = 1.",
+        "hi": "वह n = 1 है।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Noor counts the lines in hydrogen's visible spectrum and finds them getting closer and closer together towards the violet end, until they blur into a limit he cannot separate.",
+      "hi": "नूर हाइड्रोजन के दिखने वाले स्पेक्ट्रम की रेखाएँ गिनता है और पाता है कि वे बैंगनी सिरे की ओर आते-आते और पास होती जाती हैं, यहाँ तक कि एक सीमा पर मिलकर धुँधली हो जाती हैं।"
+     },
+     "question": {
+      "en": "Why do the lines bunch up at one end instead of spreading evenly?",
+      "hi": "रेखाएँ बराबर फैलने की जगह एक सिरे पर क्यों सट जाती हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Every line is a landing",
+      "hi": "हर रेखा एक उतरना है"
+     },
+     "plain": {
+      "en": "Hydrogen's lines fall into families by the level the electron lands on. Landings on n = 1 give the Lyman series, all in the ultraviolet. Landings on n = 2 give the Balmer series, the only one you can see, with its familiar red, blue-green and violet lines. Landings on n = 3 give the Paschen series in the infrared, and on n = 4 the Brackett series further out.",
+      "hi": "हाइड्रोजन की रेखाएँ उस स्तर से परिवारों में बँटती हैं जिस पर इलेक्ट्रॉन उतरता है। n = 1 पर उतरना लाइमन श्रेणी देता है, पूरी पराबैंगनी में। n = 2 पर उतरना बामर श्रेणी देता है, जो अकेली दिखती है, अपनी जानी-पहचानी लाल, नीली-हरी और बैंगनी रेखाओं के साथ। n = 3 पर उतरना अवरक्त में पाशेन श्रेणी देता है, और n = 4 पर ब्रैकेट श्रेणी उससे भी आगे।"
+     },
+     "body": [
+      {
+       "en": "The wavelengths follow one formula, 1/λ = R(1/n₁² − 1/n₂²), with n₁ the level landed on, n₂ the level started from, and R = 1.097 × 10⁷ m⁻¹. It was found by fitting the measured lines long before Bohr explained it; Bohr's levels give exactly the same numbers, which is why the model was believed.",
+       "hi": "तरंगदैर्घ्य एक ही सूत्र मानती हैं, 1/λ = R(1/n₁² − 1/n₂²), जहाँ n₁ वह स्तर है जिस पर उतरा, n₂ वह जहाँ से शुरू किया, और R = 1.097 × 10⁷ प्रति मीटर। यह नापी गई रेखाओं पर बैठाकर बोर के समझाने से बहुत पहले मिला था; बोर के स्तर ठीक वही संख्याएँ देते हैं, इसीलिए नमूना माना गया।"
+      },
+      {
+       "en": "The bunching comes from the levels themselves. As n₂ grows, the levels crowd towards zero energy, so the jumps from high n₂ all end at almost the same place and the lines pile up at the series limit, the wavelength for a jump from infinity. Beyond that limit that series has nothing more to give.",
+       "hi": "सटाव स्तरों से ही आता है। जैसे n₂ बढ़ता है, स्तर शून्य ऊर्जा की ओर सटते हैं, इसलिए ऊँचे n₂ से छलांगें लगभग एक ही जगह ख़त्म होती हैं और रेखाएँ श्रेणी सीमा पर ढेर हो जाती हैं, यानी अनंत से छलांग की तरंगदैर्घ्य पर। उस सीमा के आगे उस श्रेणी के पास और कुछ नहीं।"
+      },
+      {
+       "en": "The same lines seen against a bright background appear dark, in absorption. The first Balmer line, at 656 nm, is the strongest dark line in the Sun's visible spectrum, which is how helium was found in the Sun before it was found on Earth.",
+       "hi": "वही रेखाएँ चमकीली पृष्ठभूमि के सामने काली दिखती हैं, अवशोषण में। पहली बामर रेखा, 656 नैनोमीटर पर, सूर्य के दिखने वाले स्पेक्ट्रम की सबसे तेज़ काली रेखा है, इसी तरह हीलियम पहले सूर्य में मिला, धरती पर बाद में।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Families of lines, one per landing",
+      "hi": "रेखाओं के परिवार, हर उतरने पर एक"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"330\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"o1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"o2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"o3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"o4\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><rect x=\"10\" y=\"182\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"202\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/></svg>",
+     "caption": {
+      "en": "Two panels: the series and the region each one lies in, and how a single line is made by one landing.",
+      "hi": "दो खाने: श्रेणियाँ और हर एक किस क्षेत्र में है, और एक रेखा एक उतरने से कैसे बनती है।"
+     },
+     "alt": {
+      "en": "Two panels, the four series on the left and how one line is produced on the right.",
+      "hi": "दो खाने, बाईं ओर चारों श्रेणियाँ और दाईं ओर एक रेखा कैसे बनती है।"
+     },
+     "texts": {
+      "ttl": {
+       "en": "Families of lines, one per landing",
+       "hi": "रेखाओं के परिवार, हर उतरने पर एक"
+      },
+      "lh": {
+       "en": "The series",
+       "hi": "श्रेणियाँ"
+      },
+      "o1": {
+       "en": "Lyman: lands on n = 1, ultraviolet",
+       "hi": "लाइमन: n = 1 पर, पराबैंगनी"
+      },
+      "o2": {
+       "en": "Balmer: lands on n = 2, visible",
+       "hi": "बामर: n = 2 पर, दृश्य"
+      },
+      "o3": {
+       "en": "Paschen: lands on n = 3, infrared",
+       "hi": "पाशेन: n = 3 पर, अवरक्त"
+      },
+      "o4": {
+       "en": "each series crowds at its limit",
+       "hi": "हर श्रेणी अपनी सीमा पर सटती है"
+      },
+      "rh": {
+       "en": "How one line is made",
+       "hi": "एक रेखा कैसे बनती है"
+      },
+      "r1": {
+       "en": "the electron drops to a lower level",
+       "hi": "इलेक्ट्रॉन नीचे के स्तर पर गिरता है"
+      },
+      "r2": {
+       "en": "one photon carries off the gap",
+       "hi": "एक फ़ोटॉन अंतर ले जाता है"
+      },
+      "r3": {
+       "en": "bigger drops give shorter waves",
+       "hi": "बड़ी गिरावट छोटी तरंग देती है"
+      },
+      "r4": {
+       "en": "the gaps shrink, so lines bunch",
+       "hi": "अंतर घटते हैं, रेखाएँ सटती हैं"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-series",
+     "before": {
+      "en": "Predict which series will show in the visible range and which will not.",
+      "hi": "अंदाज़ा लगाओ कौन श्रेणी दिखने वाली सीमा में आएगी और कौन नहीं।"
+     },
+     "after": {
+      "en": "Only the Balmer series falls in the visible; the Lyman lines sit below 400 nm and the Paschen lines above 700 nm.",
+      "hi": "बामर श्रेणी ही दिखने वाली सीमा में पड़ती है; लाइमन रेखाएँ 400 नैनोमीटर से नीचे और पाशेन 700 से ऊपर रहती हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-bohr-levels",
+     "before": {
+      "en": "Predict how the spacing of the lines in one series changes as you go towards its limit.",
+      "hi": "अंदाज़ा लगाओ कि एक श्रेणी में सीमा की ओर जाते हुए रेखाओं की दूरी कैसे बदलेगी।"
+     },
+     "after": {
+      "en": "The lines get closer and closer, because the upper levels they start from crowd together near zero energy.",
+      "hi": "रेखाएँ और पास होती जाती हैं, क्योंकि जिन ऊपरी स्तरों से वे शुरू होती हैं वे शून्य ऊर्जा के पास सट जाते हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "title": {
+      "en": "Wavelength of the first Balmer line",
+      "hi": "पहली बामर रेखा की तरंगदैर्घ्य"
+     },
+     "problem": {
+      "en": "Find the wavelength of the line from n = 3 to n = 2 in hydrogen.",
+      "hi": "हाइड्रोजन में n = 3 से n = 2 तक की रेखा की तरंगदैर्घ्य निकालो।"
+     },
+     "steps": [
+      {
+       "en": "1/λ = R(1/2² − 1/3²) = R(1/4 − 1/9).",
+       "hi": "1/λ = R(1/2² − 1/3²) = R(1/4 − 1/9)।"
+      },
+      {
+       "en": "1/4 − 1/9 = 5/36 = 0.1389.",
+       "hi": "1/4 − 1/9 = 5/36 = 0.1389।"
+      },
+      {
+       "en": "1/λ = 1.097 × 10⁷ × 0.1389 = 1.524 × 10⁶ m⁻¹.",
+       "hi": "1/λ = 1.097 × 10⁷ × 0.1389 = 1.524 × 10⁶ प्रति मीटर।"
+      },
+      {
+       "en": "λ = 6.56 × 10⁻⁷ m.",
+       "hi": "λ = 6.56 × 10⁻⁷ मीटर।"
+      }
+     ],
+     "answer": {
+      "en": "656 nm, the red line of hydrogen.",
+      "hi": "656 नैनोमीटर, हाइड्रोजन की लाल रेखा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the series limit of the Balmer series, the jump from infinity to n = 2.",
+       "hi": "बामर श्रेणी की सीमा निकालो, अनंत से n = 2 तक की छलांग।"
+      },
+      "shown": [
+       {
+        "en": "For the limit, 1/n₂² → 0, so 1/λ = R/4.",
+        "hi": "सीमा के लिए 1/n₂² → 0, इसलिए 1/λ = R/4।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The limit is at about",
+        "hi": "सीमा लगभग है"
+       },
+       "options": [
+        {
+         "en": "122 nm",
+         "hi": "122 नैनोमीटर"
+        },
+        {
+         "en": "365 nm",
+         "hi": "365 नैनोमीटर"
+        },
+        {
+         "en": "656 nm",
+         "hi": "656 नैनोमीटर"
+        },
+        {
+         "en": "820 nm",
+         "hi": "820 नैनोमीटर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is Lyman's limit.",
+         "hi": "वह लाइमन की सीमा है।"
+        },
+        {
+         "en": "4/R = 3.65e-7 m.",
+         "hi": "4/R = 3.65e-7 मीटर।"
+        },
+        {
+         "en": "That is the first line.",
+         "hi": "वह पहली रेखा है।"
+        },
+        {
+         "en": "That is Paschen's first.",
+         "hi": "वह पाशेन की पहली है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The Balmer series is the set of jumps landing on",
+       "hi": "बामर श्रेणी उन छलांगों का सेट है जो उतरती हैं"
+      },
+      "options": [
+       {
+        "en": "n = 3",
+        "hi": "n = 3 पर"
+       },
+       {
+        "en": "n = 4",
+        "hi": "n = 4 पर"
+       },
+       {
+        "en": "n = 2",
+        "hi": "n = 2 पर"
+       },
+       {
+        "en": "n = 1",
+        "hi": "n = 1 पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is Paschen.",
+        "hi": "वह पाशेन है।"
+       },
+       {
+        "en": "That is Brackett.",
+        "hi": "वह ब्रैकेट है।"
+       },
+       {
+        "en": "That is why it is visible.",
+        "hi": "इसीलिए वह दिखती है।"
+       },
+       {
+        "en": "That is Lyman.",
+        "hi": "वह लाइमन है।"
+       }
+      ],
+      "id": "t05-g1"
+     },
+     "hint": {
+      "en": "The series is named by the lower level, not the upper one.",
+      "hi": "श्रेणी का नाम निचले स्तर से है, ऊपरी से नहीं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The lines bunch together because the electron slows down as it falls.",
+      "hi": "रेखाएँ इसलिए सटती हैं कि इलेक्ट्रॉन गिरते हुए धीमा होता है।"
+     },
+     "right": {
+      "en": "They bunch because the upper levels themselves crowd together near zero energy.",
+      "hi": "वे इसलिए सटती हैं कि ऊपरी स्तर ख़ुद शून्य ऊर्जा के पास सटे हैं।"
+     },
+     "why": {
+      "en": "The energy gaps from high n are nearly equal, so the wavelengths they produce are nearly equal too.",
+      "hi": "ऊँचे n से ऊर्जा अंतर लगभग बराबर हैं, इसलिए उनसे बनी तरंगदैर्घ्य भी लगभग बराबर।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A series is named by the level the electron lands on.",
+       "hi": "श्रेणी का नाम उस स्तर से है जिस पर इलेक्ट्रॉन उतरता है।"
+      },
+      {
+       "en": "Lyman is ultraviolet, Balmer visible, Paschen and beyond infrared.",
+       "hi": "लाइमन पराबैंगनी, बामर दृश्य, पाशेन और आगे अवरक्त।"
+      },
+      {
+       "en": "1/λ = R(1/n₁² − 1/n₂²) with R = 1.097 × 10⁷ m⁻¹.",
+       "hi": "1/λ = R(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ प्रति मीटर।"
+      },
+      {
+       "en": "The lines crowd towards a series limit, the jump from infinity.",
+       "hi": "रेखाएँ श्रेणी सीमा की ओर सटती हैं, अनंत से छलांग पर।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 434\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"434\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t05kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t05kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t05kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"t05kt3\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><text data-t=\"t05kt4\" class=\"t\" x=\"20\" y=\"178\" text-anchor=\"start\"/><text data-t=\"t05kt5\" class=\"t\" x=\"20\" y=\"204\" text-anchor=\"start\"/><rect x=\"10\" y=\"234\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"254\" text-anchor=\"start\"/><text data-t=\"t05kg0\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"t05kg1\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/><text data-t=\"t05kg2\" class=\"t\" x=\"20\" y=\"330\" text-anchor=\"start\"/><text data-t=\"t05kg3\" class=\"t\" x=\"20\" y=\"356\" text-anchor=\"start\"/><text data-t=\"t05kg4\" class=\"t\" x=\"20\" y=\"382\" text-anchor=\"start\"/><text data-t=\"t05kg5\" class=\"t\" x=\"20\" y=\"408\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t05kt0": {
+       "en": "Spectral line",
+       "hi": "स्पेक्ट्रमी रेखा"
+      },
+      "t05kt1": {
+       "en": "Lyman series",
+       "hi": "लाइमन श्रेणी"
+      },
+      "t05kt2": {
+       "en": "Balmer series",
+       "hi": "बामर श्रेणी"
+      },
+      "t05kt3": {
+       "en": "Paschen series",
+       "hi": "पाशेन श्रेणी"
+      },
+      "t05kt4": {
+       "en": "Rydberg constant",
+       "hi": "रिडबर्ग नियतांक"
+      },
+      "t05kt5": {
+       "en": "Series limit",
+       "hi": "श्रेणी सीमा"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t05kg0": {
+       "en": "one wavelength from one jump",
+       "hi": "एक छलांग से एक तरंगदैर्घ्य"
+      },
+      "t05kg1": {
+       "en": "lands on n = 1, ultraviolet",
+       "hi": "n = 1 पर उतरती, पराबैंगनी"
+      },
+      "t05kg2": {
+       "en": "lands on n = 2, visible",
+       "hi": "n = 2 पर उतरती, दृश्य"
+      },
+      "t05kg3": {
+       "en": "lands on n = 3, infrared",
+       "hi": "n = 3 पर उतरती, अवरक्त"
+      },
+      "t05kg4": {
+       "en": "R = 1.097 × 10⁷ m⁻¹",
+       "hi": "R = 1.097 × 10⁷ प्रति मीटर"
+      },
+      "t05kg5": {
+       "en": "the shortest wavelength of a series",
+       "hi": "किसी श्रेणी की सबसे छोटी तरंगदैर्घ्य"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The lines crowd because the levels they start from crowd. A jump from n = 5, 6, 7 all the way up ends almost at the same energy, so those lines land almost at the same wavelength and pile up at 365 nm for Balmer.",
+      "hi": "रेखाएँ इसलिए सटती हैं कि जिन स्तरों से वे शुरू होती हैं वे सटे हैं। n = 5, 6, 7 से लेकर ऊपर तक की छलांगें लगभग एक ही ऊर्जा पर ख़त्म होती हैं, इसलिए वे रेखाएँ लगभग एक ही तरंगदैर्घ्य पर पड़ती हैं और बामर के लिए 365 नैनोमीटर पर ढेर हो जाती हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The Balmer series lies in the",
+       "hi": "बामर श्रेणी है"
+      },
+      "options": [
+       {
+        "en": "ultraviolet",
+        "hi": "पराबैंगनी में"
+       },
+       {
+        "en": "infrared",
+        "hi": "अवरक्त में"
+       },
+       {
+        "en": "X-ray region",
+        "hi": "एक्स-किरण क्षेत्र में"
+       },
+       {
+        "en": "visible region",
+        "hi": "दिखने वाले क्षेत्र में"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is Lyman.",
+        "hi": "वह लाइमन है।"
+       },
+       {
+        "en": "That is Paschen.",
+        "hi": "वह पाशेन है।"
+       },
+       {
+        "en": "Too energetic.",
+        "hi": "बहुत ऊर्जावान।"
+       },
+       {
+        "en": "Its lines are 656, 486, 434 nm.",
+        "hi": "उसकी रेखाएँ 656, 486, 434 नैनोमीटर हैं।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The Lyman series comes from jumps landing on",
+       "hi": "लाइमन श्रेणी उन छलांगों से है जो उतरती हैं"
+      },
+      "options": [
+       {
+        "en": "n = 1",
+        "hi": "n = 1 पर"
+       },
+       {
+        "en": "n = 2",
+        "hi": "n = 2 पर"
+       },
+       {
+        "en": "n = 3",
+        "hi": "n = 3 पर"
+       },
+       {
+        "en": "n = infinity",
+        "hi": "n = अनंत पर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The lowest level.",
+        "hi": "सबसे नीचा स्तर।"
+       },
+       {
+        "en": "That is Balmer.",
+        "hi": "वह बामर है।"
+       },
+       {
+        "en": "That is Paschen.",
+        "hi": "वह पाशेन है।"
+       },
+       {
+        "en": "That is the limit.",
+        "hi": "वह सीमा है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The Rydberg formula for hydrogen is",
+       "hi": "हाइड्रोजन के लिए रिडबर्ग सूत्र है"
+      },
+      "options": [
+       {
+        "en": "1/λ = R(1/n₂² − 1/n₁²)",
+        "hi": "सूत्र 1/λ = R(1/n₂² − 1/n₁²)"
+       },
+       {
+        "en": "1/λ = R(1/n₁² − 1/n₂²)",
+        "hi": "सूत्र 1/λ = R(1/n₁² − 1/n₂²)"
+       },
+       {
+        "en": "λ = R(n₁² − n₂²)",
+        "hi": "सूत्र λ = R(n₁² − n₂²)"
+       },
+       {
+        "en": "1/λ = R(n₁² − n₂²)",
+        "hi": "सूत्र 1/λ = R(n₁² − n₂²)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives a negative.",
+        "hi": "उससे ऋणात्मक आता है।"
+       },
+       {
+        "en": "Lower level first, and wavelengths are positive.",
+        "hi": "निचला स्तर पहले, और तरंगदैर्घ्य धनात्मक।"
+       },
+       {
+        "en": "It is an inverse.",
+        "hi": "वह व्युत्क्रम है।"
+       },
+       {
+        "en": "The squares are inverted.",
+        "hi": "वर्ग उलटे हैं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The series limit of a series corresponds to a jump from",
+       "hi": "श्रेणी की सीमा उस छलांग से है जो"
+      },
+      "options": [
+       {
+        "en": "the lower level to infinity",
+        "hi": "निचले स्तर से अनंत तक"
+       },
+       {
+        "en": "n = 1 to n = 2",
+        "hi": "n = 1 से n = 2 तक"
+       },
+       {
+        "en": "infinity to the lower level",
+        "hi": "अनंत से निचले स्तर तक"
+       },
+       {
+        "en": "the next level up",
+        "hi": "अगले ऊपरी स्तर से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is absorption.",
+        "hi": "वह अवशोषण है।"
+       },
+       {
+        "en": "That is Lyman's first line.",
+        "hi": "वह लाइमन की पहली रेखा है।"
+       },
+       {
+        "en": "The biggest drop gives the shortest wave.",
+        "hi": "सबसे बड़ी गिरावट सबसे छोटी तरंग देती है।"
+       },
+       {
+        "en": "That is the first line.",
+        "hi": "वह पहली रेखा है।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The first Balmer line of hydrogen is at about",
+       "hi": "हाइड्रोजन की पहली बामर रेखा लगभग है"
+      },
+      "options": [
+       {
+        "en": "122 nm",
+        "hi": "122 नैनोमीटर"
+       },
+       {
+        "en": "365 nm",
+        "hi": "365 नैनोमीटर"
+       },
+       {
+        "en": "1875 nm",
+        "hi": "1875 नैनोमीटर"
+       },
+       {
+        "en": "656 nm",
+        "hi": "656 नैनोमीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is Lyman's first.",
+        "hi": "वह लाइमन की पहली है।"
+       },
+       {
+        "en": "That is the Balmer limit.",
+        "hi": "वह बामर की सीमा है।"
+       },
+       {
+        "en": "That is Paschen's first.",
+        "hi": "वह पाशेन की पहली है।"
+       },
+       {
+        "en": "R(1/4 − 1/9).",
+        "hi": "R(1/4 − 1/9)।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The lines of a series crowd together near the limit because",
+       "hi": "किसी श्रेणी की रेखाएँ सीमा के पास इसलिए सटती हैं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the upper levels crowd near zero energy",
+        "hi": "ऊपरी स्तर शून्य ऊर्जा के पास सटे हैं"
+       },
+       {
+        "en": "the electron slows down",
+        "hi": "इलेक्ट्रॉन धीमा होता है"
+       },
+       {
+        "en": "the nucleus shrinks",
+        "hi": "नाभिक सिकुड़ता है"
+       },
+       {
+        "en": "the gas cools",
+        "hi": "गैस ठंडी होती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Small energy steps give close wavelengths.",
+        "hi": "छोटे ऊर्जा क़दम पास की तरंगदैर्घ्य देते हैं।"
+       },
+       {
+        "en": "Speed does not set the line.",
+        "hi": "गति रेखा तय नहीं करती।"
+       },
+       {
+        "en": "The nucleus is unchanged.",
+        "hi": "नाभिक नहीं बदलता।"
+       },
+       {
+        "en": "Temperature changes brightness.",
+        "hi": "तापमान चमक बदलता है।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A jump from n = 4 to n = 3 belongs to the",
+       "hi": "n = 4 से n = 3 तक की छलांग किस श्रेणी की है"
+      },
+      "options": [
+       {
+        "en": "Brackett series",
+        "hi": "ब्रैकेट श्रेणी"
+       },
+       {
+        "en": "Paschen series",
+        "hi": "पाशेन श्रेणी"
+       },
+       {
+        "en": "Balmer series",
+        "hi": "बामर श्रेणी"
+       },
+       {
+        "en": "Lyman series",
+        "hi": "लाइमन श्रेणी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That lands on 4.",
+        "hi": "वह 4 पर उतरती है।"
+       },
+       {
+        "en": "It lands on 3.",
+        "hi": "वह 3 पर उतरती है।"
+       },
+       {
+        "en": "That lands on 2.",
+        "hi": "वह 2 पर उतरती है।"
+       },
+       {
+        "en": "That lands on 1.",
+        "hi": "वह 1 पर उतरती है।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Compared with the Lyman limit, the Balmer limit is at",
+       "hi": "लाइमन सीमा की तुलना में बामर सीमा है"
+      },
+      "options": [
+       {
+        "en": "the same wavelength",
+        "hi": "उसी तरंगदैर्घ्य पर"
+       },
+       {
+        "en": "zero wavelength",
+        "hi": "शून्य तरंगदैर्घ्य पर"
+       },
+       {
+        "en": "a longer wavelength",
+        "hi": "बड़ी तरंगदैर्घ्य पर"
+       },
+       {
+        "en": "a shorter wavelength",
+        "hi": "छोटी तरंगदैर्घ्य पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Different lower levels.",
+        "hi": "निचले स्तर अलग हैं।"
+       },
+       {
+        "en": "It is finite.",
+        "hi": "वह सीमित है।"
+       },
+       {
+        "en": "Landing on 2 is a smaller drop than landing on 1.",
+        "hi": "2 पर उतरना 1 पर उतरने से छोटी गिरावट है।"
+       },
+       {
+        "en": "The opposite.",
+        "hi": "उलटा।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "de Broglie and the second postulate",
+    "hi": "डी ब्रॉगली और दूसरा अभिगृहीत"
+   },
+   "short": {
+    "en": "Why only some orbits are allowed",
+    "hi": "कुछ ही कक्षाएँ क्यों अनुमत हैं"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Explain why a standing wave allows only certain orbits.",
+     "hi": "स्थायी तरंग क्यों कुछ ही कक्षाएँ देती है, समझाना।"
+    },
+    {
+     "en": "Derive mvr = nh/2π from the wave condition.",
+     "hi": "तरंग की शर्त से mvr = nh/2π निकालना।"
+    }
+   ],
+   "ncert": [
+    "12.6"
+   ],
+   "terms": [
+    {
+     "en": "Standing wave",
+     "hi": "स्थायी तरंग",
+     "gloss": {
+      "en": "A wave that joins back on itself without a kink.",
+      "hi": "वह तरंग जो बिना गड़बड़ अपने आप से जुड़ जाए।"
+     }
+    },
+    {
+     "en": "Orbit circumference",
+     "hi": "कक्षा की परिधि",
+     "gloss": {
+      "en": "2πr, the length the wave must fit into.",
+      "hi": "2πr, जितनी लंबाई में तरंग को बैठना है।"
+     }
+    },
+    {
+     "en": "Wave condition",
+     "hi": "तरंग की शर्त",
+     "gloss": {
+      "en": "2πr = nλ for the allowed orbits.",
+      "hi": "अनुमत कक्षाओं के लिए 2πr = nλ।"
+     }
+    },
+    {
+     "en": "de Broglie relation",
+     "hi": "डी ब्रॉगली संबंध",
+     "gloss": {
+      "en": "λ = h/mv for the electron.",
+      "hi": "इलेक्ट्रॉन के लिए λ = h/mv।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 12.4: Bohr's orbits carry mvr = nh/2π",
+      "hi": "टॉपिक 12.4: बोर की कक्षाएँ mvr = nh/2π रखती हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Bohr's quantisation condition says the angular momentum is",
+       "hi": "बोर की क्वांटन शर्त कहती है कि कोणीय संवेग है"
+      },
+      "options": [
+       {
+        "en": "any value at all",
+        "hi": "कोई भी मान"
+       },
+       {
+        "en": "always zero",
+        "hi": "हमेशा शून्य"
+       },
+       {
+        "en": "proportional to n²",
+        "hi": "n² के समानुपाती"
+       },
+       {
+        "en": "a whole multiple of h/2π",
+        "hi": "h/2π का पूरा गुणज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only set values.",
+        "hi": "सिर्फ़ तय मान।"
+       },
+       {
+        "en": "It is not zero.",
+        "hi": "वह शून्य नहीं है।"
+       },
+       {
+        "en": "Linear in n.",
+        "hi": "n में रैखिक।"
+       },
+       {
+        "en": "mvr = nh/2π.",
+        "hi": "mvr = nh/2π।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Bohr's rule mvr = nh/2π works, and nobody in 1913 could say why an electron should obey it. Noor reads that de Broglie gave the reason eleven years later, using a wave he had just invented.",
+      "hi": "बोर का नियम mvr = nh/2π चलता है, और 1913 में कोई नहीं बता सका कि इलेक्ट्रॉन इसे क्यों माने। नूर पढ़ता है कि डी ब्रॉगली ने ग्यारह साल बाद कारण दिया, उसी तरंग से जो उसने अभी-अभी सोची थी।"
+     },
+     "question": {
+      "en": "How can a wave decide which orbits an electron is allowed?",
+      "hi": "एक तरंग कैसे तय कर सकती है कि इलेक्ट्रॉन को कौन-सी कक्षा मिले?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A wave has to close on itself",
+      "hi": "तरंग को अपने आप से जुड़ना है"
+     },
+     "plain": {
+      "en": "Treat the electron as a wave of wavelength λ = h/mv travelling round the orbit. Go once round the circle of length 2πr and the wave must come back in step with itself, otherwise the crests would cancel the troughs and the wave would die out. So the circumference must hold a whole number of wavelengths: 2πr = nλ.",
+      "hi": "इलेक्ट्रॉन को λ = h/mv तरंगदैर्घ्य की तरंग मानो जो कक्षा के चारों ओर चलती है। 2πr लंबाई के वृत्त का एक चक्कर लगाओ और तरंग को अपने आप से क़दम से क़दम मिलकर लौटना है, वरना शिखर गर्त को काट देंगे और तरंग मर जाएगी। इसलिए परिधि में पूरी तरंगें ही समा सकती हैं: 2πr = nλ।"
+     },
+     "body": [
+      {
+       "en": "Now put λ = h/mv into that condition. You get 2πr = nh/mv, which rearranges to mvr = nh/2π, exactly Bohr's second postulate. The rule that looked arbitrary is just the condition for a standing wave on a circle.",
+       "hi": "अब उस शर्त में λ = h/mv रखो। 2πr = nh/mv मिलता है, जो बदलकर mvr = nh/2π बन जाता है, ठीक बोर का दूसरा अभिगृहीत। जो नियम मनमाना लगता था वह वृत्त पर स्थायी तरंग की शर्त ही है।"
+      },
+      {
+       "en": "The first orbit shows it in numbers: r = 0.53 Å gives a circumference of 3.3 Å, and an electron at 2.2 × 10⁶ m/s has λ = 3.3 Å, so exactly one wave fits. The second orbit is twice as long and holds two waves, and so on.",
+       "hi": "पहली कक्षा संख्याओं में यह दिखाती है: r = 0.53 ऐंग्स्ट्रॉम की परिधि 3.3 ऐंग्स्ट्रॉम है, और 2.2 × 10⁶ मीटर प्रति सेकंड पर इलेक्ट्रॉन की λ = 3.3 ऐंग्स्ट्रॉम है, इसलिए ठीक एक तरंग बैठती है। दूसरी कक्षा दोगुनी लंबी है और दो तरंगें रखती है, और इसी तरह आगे।"
+      },
+      {
+       "en": "Two things follow. The picture is not a wave travelling round like a hoop of string, but a standing wave whose size sets the allowed energies. And the idea applied to any particle, which is how electron diffraction was predicted and then seen, and how the electron microscope was made possible.",
+       "hi": "दो बातें निकलती हैं। यह चित्र धागे के छल्ले जैसी घूमती तरंग नहीं, बल्कि स्थायी तरंग है जिसका आकार अनुमत ऊर्जाएँ तय करता है। और यह विचार किसी भी कण पर लगता है, इसी तरह इलेक्ट्रॉन विवर्तन का अनुमान लगा और फिर वह दिखा, और इसी से इलेक्ट्रॉन सूक्ष्मदर्शी बन सका।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A wave that fits its own orbit",
+      "hi": "अपनी कक्षा में बैठती तरंग"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "caption": {
+      "en": "A chain: treat the electron as a wave round the orbit, the wave must join back on itself, so the circle holds a whole number of waves, and that gives mvr = nh/2π for free.",
+      "hi": "एक श्रृंखला: इलेक्ट्रॉन को कक्षा के चारों ओर तरंग मानो, तरंग को अपने आप से जुड़ना है, इसलिए वृत्त में पूरी तरंगें समाती हैं, और इससे mvr = nh/2π अपने आप मिलता है।"
+     },
+     "alt": {
+      "en": "Four boxes in a chain from the electron as a wave to Bohr's quantisation rule.",
+      "hi": "नीचे की ओर चार खाने, तरंग रूप में इलेक्ट्रॉन से बोर के क्वांटन नियम तक।"
+     },
+     "texts": {
+      "ttl": {
+       "en": "A wave that fits its own orbit",
+       "hi": "अपनी कक्षा में बैठती तरंग"
+      },
+      "s1": {
+       "en": "treat the electron as a wave round the orbit",
+       "hi": "इलेक्ट्रॉन को कक्षा के चारों ओर तरंग मानो"
+      },
+      "s2": {
+       "en": "the wave must join back on itself",
+       "hi": "तरंग को अपने आप से जुड़ना है"
+      },
+      "s3": {
+       "en": "so the circle holds a whole number of waves",
+       "hi": "इसलिए वृत्त में पूरी तरंगें ही समाती हैं"
+      },
+      "s4": {
+       "en": "that gives mvr = nh/2π for free",
+       "hi": "इससे mvr = nh/2π अपने आप मिल जाता है"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph2-ch12-orbit-waves",
+     "before": {
+      "en": "Predict which orbits can hold a whole number of de Broglie waves and which cannot.",
+      "hi": "अंदाज़ा लगाओ कौन-सी कक्षाएँ पूरी डी ब्रॉगली तरंगें रख सकती हैं और कौन नहीं।"
+     },
+     "after": {
+      "en": "Only the orbits with 2πr = nλ survive; the ones in between cancel themselves out, which is why only those radii appear.",
+      "hi": "2πr = nλ वाली कक्षाएँ ही बचती हैं; बीच वाली ख़ुद को काट देती हैं, इसीलिए वही त्रिज्याएँ दिखती हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "title": {
+      "en": "One wave round the first orbit",
+      "hi": "पहली कक्षा के चारों ओर एक तरंग"
+     },
+     "problem": {
+      "en": "Show that exactly one de Broglie wavelength fits round the n = 1 orbit of hydrogen.",
+      "hi": "दिखाओ कि हाइड्रोजन की n = 1 कक्षा के चारों ओर ठीक एक डी ब्रॉगली तरंगदैर्घ्य बैठती है।"
+     },
+     "steps": [
+      {
+       "en": "Circumference = 2πr = 2π × 0.53 × 10⁻¹⁰ m = 3.33 × 10⁻¹⁰ m.",
+       "hi": "परिधि = 2πr = 2π × 0.53 × 10⁻¹⁰ मीटर = 3.33 × 10⁻¹⁰ मीटर।"
+      },
+      {
+       "en": "The electron's speed in this orbit is 2.19 × 10⁶ m/s.",
+       "hi": "इस कक्षा में इलेक्ट्रॉन की चाल 2.19 × 10⁶ मीटर प्रति सेकंड है।"
+      },
+      {
+       "en": "λ = h/mv = 6.63 × 10⁻³⁴ / (9.11 × 10⁻³¹ × 2.19 × 10⁶) = 3.32 × 10⁻¹⁰ m.",
+       "hi": "λ = h/mv = 6.63 × 10⁻³⁴ / (9.11 × 10⁻³¹ × 2.19 × 10⁶) = 3.32 × 10⁻¹⁰ मीटर।"
+      }
+     ],
+     "answer": {
+      "en": "The circumference and one wavelength agree to about 0.3 per cent, so one whole wave fits.",
+      "hi": "परिधि और एक तरंगदैर्घ्य लगभग 0.3 प्रतिशत में मिलते हैं, इसलिए एक पूरी तरंग बैठती है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "How many de Broglie wavelengths fit round the n = 3 orbit?",
+       "hi": "n = 3 कक्षा के चारों ओर कितनी डी ब्रॉगली तरंगें बैठती हैं?"
+      },
+      "shown": [
+       {
+        "en": "r grows as n² and v falls as 1/n, so λ grows as n.",
+        "hi": "r, n² की तरह बढ़ती है और v, 1/n की तरह घटती है, इसलिए λ, n की तरह बढ़ती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The number of waves is",
+        "hi": "तरंगों की संख्या है"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "सूत्र 3"
+        },
+        {
+         "en": "1",
+         "hi": "सूत्र 1"
+        },
+        {
+         "en": "9",
+         "hi": "सूत्र 9"
+        },
+        {
+         "en": "1/3",
+         "hi": "सूत्र 1/3"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "2πr = nλ gives n.",
+         "hi": "2πr = nλ से n मिलता है।"
+        },
+        {
+         "en": "That is the first orbit.",
+         "hi": "वह पहली कक्षा है।"
+        },
+        {
+         "en": "That is the radius ratio.",
+         "hi": "वह त्रिज्या अनुपात है।"
+        },
+        {
+         "en": "It is a whole number.",
+         "hi": "वह पूरी संख्या है।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The allowed orbits are the ones where the circumference holds",
+       "hi": "अनुमत कक्षाएँ वे हैं जिनकी परिधि में"
+      },
+      "options": [
+       {
+        "en": "no wavelength at all",
+        "hi": "कोई तरंग नहीं"
+       },
+       {
+        "en": "a whole number of wavelengths",
+        "hi": "पूरी तरंगें समाती हैं"
+       },
+       {
+        "en": "half a wavelength",
+        "hi": "आधी तरंग"
+       },
+       {
+        "en": "any number of wavelengths",
+        "hi": "कोई भी संख्या तरंगों की"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then there is no wave.",
+        "hi": "तब तरंग ही नहीं।"
+       },
+       {
+        "en": "Otherwise the wave cancels itself.",
+        "hi": "वरना तरंग ख़ुद को काट देती है।"
+       },
+       {
+        "en": "Then it reverses and cancels.",
+        "hi": "तब वह उलटकर कट जाती है।"
+       },
+       {
+        "en": "Then it does not close.",
+        "hi": "तब वह जुड़ती नहीं।"
+       }
+      ],
+      "id": "t06-g1"
+     },
+     "hint": {
+      "en": "Picture the crests meeting the crests after one full turn.",
+      "hi": "एक पूरा चक्कर लगाने पर शिखर का शिखर से मिलना सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The electron really travels round the orbit as a wave of matter, like a ripple on a ring.",
+      "hi": "इलेक्ट्रॉन सचमुच कक्षा के चारों ओर पदार्थ की तरंग बनकर चलता है, जैसे छल्ले पर लहर।"
+     },
+     "right": {
+      "en": "It is a standing wave whose shape has to close on itself; the picture gives the allowed energies, not a path.",
+      "hi": "वह स्थायी तरंग है जिसका आकार अपने आप से जुड़ना चाहिए; यह चित्र अनुमत ऊर्जाएँ देता है, रास्ता नहीं।"
+     },
+     "why": {
+      "en": "A definite path would fix both position and speed, which a wave cannot do at the same time.",
+      "hi": "तय रास्ता स्थिति और चाल दोनों तय कर देता, जो तरंग एक साथ नहीं कर सकती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "An electron has wavelength λ = h/mv.",
+       "hi": "इलेक्ट्रॉन की तरंगदैर्घ्य λ = h/mv है।"
+      },
+      {
+       "en": "The wave must close on itself, so 2πr = nλ.",
+       "hi": "तरंग को अपने आप से जुड़ना है, इसलिए 2πr = nλ।"
+      },
+      {
+       "en": "Putting λ = h/mv in gives mvr = nh/2π, Bohr's rule.",
+       "hi": "λ = h/mv रखने से mvr = nh/2π मिलता है, बोर का नियम।"
+      },
+      {
+       "en": "One wave fits the first orbit, two the second, and so on.",
+       "hi": "पहली कक्षा में एक तरंग, दूसरी में दो, और इसी तरह।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"330\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t06kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t06kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t06kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><text data-t=\"t06kt3\" class=\"t\" x=\"20\" y=\"152\" text-anchor=\"start\"/><rect x=\"10\" y=\"182\" width=\"340\" height=\"142\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"202\" text-anchor=\"start\"/><text data-t=\"t06kg0\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"t06kg1\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/><text data-t=\"t06kg2\" class=\"t\" x=\"20\" y=\"278\" text-anchor=\"start\"/><text data-t=\"t06kg3\" class=\"t\" x=\"20\" y=\"304\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t06kt0": {
+       "en": "Standing wave",
+       "hi": "स्थायी तरंग"
+      },
+      "t06kt1": {
+       "en": "Orbit circumference",
+       "hi": "कक्षा की परिधि"
+      },
+      "t06kt2": {
+       "en": "Wave condition",
+       "hi": "तरंग की शर्त"
+      },
+      "t06kt3": {
+       "en": "de Broglie relation",
+       "hi": "डी ब्रॉगली संबंध"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t06kg0": {
+       "en": "a wave that joins back on itself",
+       "hi": "अपने आप से जुड़ती तरंग"
+      },
+      "t06kg1": {
+       "en": "2πr, the length to fill",
+       "hi": "2πr, भरने की लंबाई"
+      },
+      "t06kg2": {
+       "en": "2πr = nλ",
+       "hi": "सूत्र 2πr = nλ"
+      },
+      "t06kg3": {
+       "en": "λ = h/mv",
+       "hi": "सूत्र λ = h/mv"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Only orbits that hold a whole number of electron waves can exist, because any other circumference makes the wave cancel itself. Bohr's arbitrary rule was the condition for a wave to fit its own circle.",
+      "hi": "वे ही कक्षाएँ बन सकती हैं जिनमें पूरी इलेक्ट्रॉन तरंगें बैठें, क्योंकि किसी भी और परिधि पर तरंग ख़ुद को काट देती है। बोर का मनमाना नियम अपने ही वृत्त में तरंग बैठने की शर्त था।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "de Broglie's explanation of Bohr's rule starts from",
+       "hi": "बोर के नियम की डी ब्रॉगली की व्याख्या शुरू होती है"
+      },
+      "options": [
+       {
+        "en": "the photon having mass",
+        "hi": "फ़ोटॉन के द्रव्यमान से"
+       },
+       {
+        "en": "the atom being neutral",
+        "hi": "परमाणु के उदासीन होने से"
+       },
+       {
+        "en": "the electron as a standing wave round the orbit",
+        "hi": "कक्षा के चारों ओर स्थायी तरंग के रूप में इलेक्ट्रॉन से"
+       },
+       {
+        "en": "the nucleus spinning",
+        "hi": "घूमते नाभिक से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A photon has no rest mass.",
+        "hi": "फ़ोटॉन का विराम द्रव्यमान नहीं।"
+       },
+       {
+        "en": "That is about charge.",
+        "hi": "वह आवेश के बारे में है।"
+       },
+       {
+        "en": "The wave must close on itself.",
+        "hi": "तरंग को अपने आप से जुड़ना है।"
+       },
+       {
+        "en": "That is not the argument.",
+        "hi": "वह तर्क नहीं है।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The condition for an allowed orbit is",
+       "hi": "अनुमत कक्षा की शर्त है"
+      },
+      "options": [
+       {
+        "en": "r = nλ",
+        "hi": "सूत्र r = nλ"
+       },
+       {
+        "en": "2πr = λ/n",
+        "hi": "सूत्र 2πr = λ/n"
+       },
+       {
+        "en": "πr = nλ",
+        "hi": "सूत्र πr = nλ"
+       },
+       {
+        "en": "2πr = nλ",
+        "hi": "सूत्र 2πr = nλ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The circumference is 2πr.",
+        "hi": "परिधि 2πr है।"
+       },
+       {
+        "en": "It is the other way round.",
+        "hi": "वह उलटा है।"
+       },
+       {
+        "en": "The circumference is 2πr.",
+        "hi": "परिधि 2πr है।"
+       },
+       {
+        "en": "The whole circumference holds whole waves.",
+        "hi": "पूरी परिधि में पूरी तरंगें।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Putting λ = h/mv into 2πr = nλ gives",
+       "hi": "2πr = nλ में λ = h/mv रखने से मिलता है"
+      },
+      "options": [
+       {
+        "en": "mvr = nh/2π",
+        "hi": "सूत्र mvr = nh/2π"
+       },
+       {
+        "en": "mvr = nh",
+        "hi": "सूत्र mvr = nh"
+       },
+       {
+        "en": "mvr = 2πnh",
+        "hi": "सूत्र mvr = 2πnh"
+       },
+       {
+        "en": "mvr = h/2πn",
+        "hi": "सूत्र mvr = h/2πn"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Divide by 2π.",
+        "hi": "2π से भाग दो।"
+       },
+       {
+        "en": "The 2π stays.",
+        "hi": "2π रहता है।"
+       },
+       {
+        "en": "It moves to the other side.",
+        "hi": "वह दूसरी तरफ़ जाता है।"
+       },
+       {
+        "en": "It is n on top.",
+        "hi": "n ऊपर है।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The number of de Broglie waves round the nth orbit is",
+       "hi": "nवीं कक्षा के चारों ओर डी ब्रॉगली तरंगों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "2n",
+        "hi": "सूत्र 2n"
+       },
+       {
+        "en": "n",
+        "hi": "सूत्र n"
+       },
+       {
+        "en": "n²",
+        "hi": "सूत्र n²"
+       },
+       {
+        "en": "1/n",
+        "hi": "सूत्र 1/n"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not doubled.",
+        "hi": "दोगुनी नहीं।"
+       },
+       {
+        "en": "2πr = nλ.",
+        "hi": "2πr = nλ।"
+       },
+       {
+        "en": "Not squared.",
+        "hi": "वर्ग नहीं।"
+       },
+       {
+        "en": "It grows with n.",
+        "hi": "वह n से बढ़ती है।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "An electron's de Broglie wavelength in the first Bohr orbit is about",
+       "hi": "पहली बोर कक्षा में इलेक्ट्रॉन की डी ब्रॉगली तरंगदैर्घ्य लगभग है"
+      },
+      "options": [
+       {
+        "en": "33 Å",
+        "hi": "33 ऐंग्स्ट्रॉम"
+       },
+       {
+        "en": "0.33 Å",
+        "hi": "0.33 ऐंग्स्ट्रॉम"
+       },
+       {
+        "en": "3.3 Å",
+        "hi": "3.3 ऐंग्स्ट्रॉम"
+       },
+       {
+        "en": "0.53 Å",
+        "hi": "0.53 ऐंग्स्ट्रॉम"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Ten times too big.",
+        "hi": "दस गुना बड़ी।"
+       },
+       {
+        "en": "Ten times too small.",
+        "hi": "दस गुना छोटी।"
+       },
+       {
+        "en": "It equals the circumference.",
+        "hi": "वह परिधि के बराबर है।"
+       },
+       {
+        "en": "That is the radius.",
+        "hi": "वह त्रिज्या है।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A larger orbit holds more waves because its circumference grows as",
+       "hi": "बड़ी कक्षा में ज़्यादा तरंगें बैठती हैं क्योंकि उसकी परिधि बढ़ती है"
+      },
+      "options": [
+       {
+        "en": "n while the wavelength is fixed",
+        "hi": "n की तरह जबकि तरंगदैर्घ्य तय"
+       },
+       {
+        "en": "1/n while the wavelength grows",
+        "hi": "1/n की तरह जबकि तरंगदैर्घ्य बढ़ती है"
+       },
+       {
+        "en": "n while the wavelength falls",
+        "hi": "n की तरह जबकि तरंगदैर्घ्य घटती है"
+       },
+       {
+        "en": "n² while the wavelength grows as n",
+        "hi": "n² की तरह जबकि तरंगदैर्घ्य n की तरह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The wavelength grows too.",
+        "hi": "तरंगदैर्घ्य भी बढ़ती है।"
+       },
+       {
+        "en": "The circumference grows.",
+        "hi": "परिधि बढ़ती है।"
+       },
+       {
+        "en": "The wavelength grows.",
+        "hi": "तरंगदैर्घ्य बढ़ती है।"
+       },
+       {
+        "en": "Ratio gives n.",
+        "hi": "अनुपात से n मिलता है।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The standing-wave picture of the atom is useful because it",
+       "hi": "परमाणु का स्थायी तरंग चित्र उपयोगी है क्योंकि वह"
+      },
+      "options": [
+       {
+        "en": "explains why only certain orbits exist",
+        "hi": "समझाता है कि कुछ ही कक्षाएँ क्यों हैं"
+       },
+       {
+        "en": "gives the electron a definite path",
+        "hi": "इलेक्ट्रॉन को तय रास्ता देता है"
+       },
+       {
+        "en": "removes the nucleus",
+        "hi": "नाभिक हटा देता है"
+       },
+       {
+        "en": "makes the atom neutral",
+        "hi": "परमाणु को उदासीन बनाता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The wave must close on itself.",
+        "hi": "तरंग को अपने आप से जुड़ना है।"
+       },
+       {
+        "en": "It rules paths out.",
+        "hi": "वह रास्ते हटाता है।"
+       },
+       {
+        "en": "The nucleus stays.",
+        "hi": "नाभिक रहता है।"
+       },
+       {
+        "en": "Charge does that.",
+        "hi": "आवेश वह करता है।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If the electron's speed in an orbit doubled while its radius stayed the same, the number of waves fitting the orbit would",
+       "hi": "यदि कक्षा में इलेक्ट्रॉन की चाल दोगुनी हो जाए और त्रिज्या वही रहे, तो कक्षा में बैठने वाली तरंगों की संख्या"
+      },
+      "options": [
+       {
+        "en": "become four times",
+        "hi": "चार गुनी हो जाती"
+       },
+       {
+        "en": "double",
+        "hi": "दोगुनी हो जाती"
+       },
+       {
+        "en": "halve",
+        "hi": "आधी हो जाती"
+       },
+       {
+        "en": "stay the same",
+        "hi": "वही रहती"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is a factor of two.",
+        "hi": "दो का अनुपात है।"
+       },
+       {
+        "en": "λ halves, so twice as many fit.",
+        "hi": "λ आधी, इसलिए दोगुनी बैठती हैं।"
+       },
+       {
+        "en": "The opposite.",
+        "hi": "उलटा।"
+       },
+       {
+        "en": "λ changed.",
+        "hi": "λ बदली है।"
+       }
+      ],
+      "id": "t06-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Rutherford's alpha-particle experiment showed that",
+     "hi": "रदरफ़ोर्ड के ऐल्फ़ा कण प्रयोग ने दिखाया कि"
+    },
+    "options": [
+     {
+      "en": "electrons carry positive charge",
+      "hi": "इलेक्ट्रॉन धनावेश रखते हैं"
+     },
+     {
+      "en": "the nucleus is as big as the atom",
+      "hi": "नाभिक परमाणु जितना बड़ा है"
+     },
+     {
+      "en": "most of the atom is empty space",
+      "hi": "परमाणु का अधिकतर भाग खाली है"
+     },
+     {
+      "en": "the atom is a solid sphere",
+      "hi": "परमाणु ठोस गोला है"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "They are negative.",
+      "hi": "वे ऋणात्मक हैं।"
+     },
+     {
+      "en": "It is far smaller.",
+      "hi": "वह कहीं छोटा है।"
+     },
+     {
+      "en": "Almost all particles passed straight.",
+      "hi": "लगभग सब कण सीधे निकले।"
+     },
+     {
+      "en": "They passed through it.",
+      "hi": "वे उसके आर-पार निकले।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The distance of closest approach of an alpha particle is proportional to",
+     "hi": "ऐल्फ़ा कण की निकटतम पहुँच समानुपाती है"
+    },
+    "options": [
+     {
+      "en": "K/Z",
+      "hi": "सूत्र K/Z"
+     },
+     {
+      "en": "ZK",
+      "hi": "सूत्र ZK"
+     },
+     {
+      "en": "1/(ZK)",
+      "hi": "सूत्र 1/(ZK)"
+     },
+     {
+      "en": "Z/K",
+      "hi": "सूत्र Z/K"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Inverted.",
+      "hi": "उलटा।"
+     },
+     {
+      "en": "Not a product.",
+      "hi": "गुणनफल नहीं।"
+     },
+     {
+      "en": "Z is on top.",
+      "hi": "Z ऊपर है।"
+     },
+     {
+      "en": "r₀ = 2Ze²/(4πε₀K).",
+      "hi": "r₀ = 2Ze²/(4πε₀K)।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Bohr's quantisation condition for the allowed orbits is",
+     "hi": "अनुमत कक्षाओं के लिए बोर की क्वांटन शर्त है"
+    },
+    "options": [
+     {
+      "en": "mvr = nh/2π",
+      "hi": "सूत्र mvr = nh/2π"
+     },
+     {
+      "en": "mvr = nh",
+      "hi": "सूत्र mvr = nh"
+     },
+     {
+      "en": "mvr = h/2πn",
+      "hi": "सूत्र mvr = h/2πn"
+     },
+     {
+      "en": "mvr = n²h/2π",
+      "hi": "सूत्र mvr = n²h/2π"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Angular momentum is nh/2π.",
+      "hi": "कोणीय संवेग nh/2π है।"
+     },
+     {
+      "en": "2π missing.",
+      "hi": "2π छूटा।"
+     },
+     {
+      "en": "It grows with n.",
+      "hi": "वह n से बढ़ता है।"
+     },
+     {
+      "en": "It is linear in n.",
+      "hi": "वह n में रैखिक है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The radius of the nth Bohr orbit of hydrogen is",
+     "hi": "हाइड्रोजन की nवीं बोर कक्षा की त्रिज्या है"
+    },
+    "options": [
+     {
+      "en": "13.6 n² Å",
+      "hi": "13.6 n² ऐंग्स्ट्रॉम"
+     },
+     {
+      "en": "0.53 n² Å",
+      "hi": "0.53 n² ऐंग्स्ट्रॉम"
+     },
+     {
+      "en": "0.53 n Å",
+      "hi": "0.53 n ऐंग्स्ट्रॉम"
+     },
+     {
+      "en": "0.53/n Å",
+      "hi": "0.53/n ऐंग्स्ट्रॉम"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "13.6 is an energy.",
+      "hi": "13.6 ऊर्जा है।"
+     },
+     {
+      "en": "r = 0.53 n² Å.",
+      "hi": "r = 0.53 n² ऐंग्स्ट्रॉम।"
+     },
+     {
+      "en": "It is squared.",
+      "hi": "वह वर्ग है।"
+     },
+     {
+      "en": "It grows.",
+      "hi": "वह बढ़ती है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The energy of the n = 2 level of hydrogen is",
+     "hi": "हाइड्रोजन के n = 2 स्तर की ऊर्जा है"
+    },
+    "options": [
+     {
+      "en": "−1.51 eV",
+      "hi": "−1.51 इलेक्ट्रॉनवोल्ट"
+     },
+     {
+      "en": "+3.4 eV",
+      "hi": "+3.4 इलेक्ट्रॉनवोल्ट"
+     },
+     {
+      "en": "−3.4 eV",
+      "hi": "−3.4 इलेक्ट्रॉनवोल्ट"
+     },
+     {
+      "en": "−13.6 eV",
+      "hi": "−13.6 इलेक्ट्रॉनवोल्ट"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is n = 3.",
+      "hi": "वह n = 3 है।"
+     },
+     {
+      "en": "Bound levels are negative.",
+      "hi": "बँधे स्तर ऋणात्मक हैं।"
+     },
+     {
+      "en": "−13.6/4.",
+      "hi": "−13.6/4।"
+     },
+     {
+      "en": "That is n = 1.",
+      "hi": "वह n = 1 है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The Balmer series of hydrogen lies in the",
+     "hi": "हाइड्रोजन की बामर श्रेणी है"
+    },
+    "options": [
+     {
+      "en": "ultraviolet",
+      "hi": "पराबैंगनी में"
+     },
+     {
+      "en": "infrared",
+      "hi": "अवरक्त में"
+     },
+     {
+      "en": "microwave region",
+      "hi": "सूक्ष्मतरंग क्षेत्र में"
+     },
+     {
+      "en": "visible region",
+      "hi": "दिखने वाले क्षेत्र में"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is Lyman.",
+      "hi": "वह लाइमन है।"
+     },
+     {
+      "en": "That is Paschen.",
+      "hi": "वह पाशेन है।"
+     },
+     {
+      "en": "Far too long.",
+      "hi": "बहुत लंबी।"
+     },
+     {
+      "en": "656, 486, 434 nm are its lines.",
+      "hi": "656, 486, 434 नैनोमीटर उसकी रेखाएँ हैं।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The Lyman series comes from jumps landing on",
+     "hi": "लाइमन श्रेणी उन छलांगों से है जो उतरती हैं"
+    },
+    "options": [
+     {
+      "en": "n = 1",
+      "hi": "n = 1 पर"
+     },
+     {
+      "en": "n = 2",
+      "hi": "n = 2 पर"
+     },
+     {
+      "en": "n = 3",
+      "hi": "n = 3 पर"
+     },
+     {
+      "en": "n = 4",
+      "hi": "n = 4 पर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The ground state.",
+      "hi": "मूल अवस्था।"
+     },
+     {
+      "en": "That is Balmer.",
+      "hi": "वह बामर है।"
+     },
+     {
+      "en": "That is Paschen.",
+      "hi": "वह पाशेन है।"
+     },
+     {
+      "en": "That is Brackett.",
+      "hi": "वह ब्रैकेट है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A hydrogen atom is in the n = 2 state. The least energy that can free its electron is",
+     "hi": "हाइड्रोजन परमाणु n = 2 अवस्था में है। उसका इलेक्ट्रॉन मुक्त करने की सबसे कम ऊर्जा है"
+    },
+    "options": [
+     {
+      "en": "1.9 eV",
+      "hi": "1.9 इलेक्ट्रॉनवोल्ट"
+     },
+     {
+      "en": "3.4 eV",
+      "hi": "3.4 इलेक्ट्रॉनवोल्ट"
+     },
+     {
+      "en": "13.6 eV",
+      "hi": "13.6 इलेक्ट्रॉनवोल्ट"
+     },
+     {
+      "en": "10.2 eV",
+      "hi": "10.2 इलेक्ट्रॉनवोल्ट"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is 2 to 3.",
+      "hi": "वह 2 से 3 है।"
+     },
+     {
+      "en": "0 − (−3.4).",
+      "hi": "0 − (−3.4)।"
+     },
+     {
+      "en": "That is from the ground state.",
+      "hi": "वह मूल अवस्था से है।"
+     },
+     {
+      "en": "That is the 1 to 2 gap.",
+      "hi": "वह 1 से 2 का अंतर है।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: the lines of a series crowd together towards a limit.",
+     "hi": "अभिकथन: किसी श्रेणी की रेखाएँ एक सीमा की ओर सटती जाती हैं।"
+    },
+    "reason": {
+     "en": "Reason: the upper levels they start from crowd together near zero energy.",
+     "hi": "कारण: जिन ऊपरी स्तरों से वे शुरू होती हैं वे शून्य ऊर्जा के पास सट जाते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains the assertion.",
+      "hi": "दोनों सही और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: Bohr had to assume that an electron in an allowed orbit does not radiate.",
+     "hi": "अभिकथन: बोर को मानना पड़ा कि अनुमत कक्षा में इलेक्ट्रॉन विकिरण नहीं देता।"
+    },
+    "reason": {
+     "en": "Reason: a circling charge should radiate, so the atom would otherwise collapse.",
+     "hi": "कारण: घूमता आवेश विकिरण देना चाहिए, इसलिए वरना परमाणु ढह जाता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains the assertion.",
+      "hi": "दोनों सही और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: de Broglie's waves explain why only certain orbits are allowed.",
+     "hi": "अभिकथन: डी ब्रॉगली की तरंगें समझाती हैं कि कुछ ही कक्षाएँ क्यों अनुमत हैं।"
+    },
+    "reason": {
+     "en": "Reason: only orbits that hold a whole number of electron waves let the wave close on itself.",
+     "hi": "कारण: वे ही कक्षाएँ जिनमें पूरी इलेक्ट्रॉन तरंगें बैठें, तरंग को अपने आप से जुड़ने देती हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains the assertion.",
+      "hi": "दोनों सही और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: a gas at low pressure gives a line spectrum while a hot solid gives a continuous one.",
+     "hi": "अभिकथन: कम दाब की गैस रेखीय स्पेक्ट्रम देती है जबकि गरम ठोस सतत।"
+    },
+    "reason": {
+     "en": "Reason: in a gas the atoms are far apart and each one can hold only certain energies.",
+     "hi": "कारण: गैस में परमाणु दूर-दूर हैं और हर एक कुछ ही तय ऊर्जाएँ रख सकता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains the assertion.",
+      "hi": "दोनों सही और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A hydrogen atom makes a jump from n = 3 to n = 2.",
+     "hi": "हाइड्रोजन परमाणु n = 3 से n = 2 पर छलांग लगाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The energy of the n = 3 level is",
+       "hi": "n = 3 स्तर की ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "−4.53 eV",
+        "hi": "−4.53 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−13.6 eV",
+        "hi": "−13.6 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−1.51 eV",
+        "hi": "−1.51 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "−3.4 eV",
+        "hi": "−3.4 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Divide, do not subtract.",
+        "hi": "भाग दो, घटाओ नहीं।"
+       },
+       {
+        "en": "That is n = 1.",
+        "hi": "वह n = 1 है।"
+       },
+       {
+        "en": "−13.6/9.",
+        "hi": "−13.6/9।"
+       },
+       {
+        "en": "That is n = 2.",
+        "hi": "वह n = 2 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The photon released has energy",
+       "hi": "छोड़े फ़ोटॉन की ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "3.4 eV",
+        "hi": "3.4 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "5.1 eV",
+        "hi": "5.1 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "0.66 eV",
+        "hi": "0.66 इलेक्ट्रॉनवोल्ट"
+       },
+       {
+        "en": "1.89 eV",
+        "hi": "1.89 इलेक्ट्रॉनवोल्ट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a level.",
+        "hi": "वह एक स्तर है।"
+       },
+       {
+        "en": "They subtract.",
+        "hi": "वे घटते हैं।"
+       },
+       {
+        "en": "That is 4 to 3.",
+        "hi": "वह 4 से 3 है।"
+       },
+       {
+        "en": "−1.51 + 3.4.",
+        "hi": "−1.51 + 3.4।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Its wavelength is about",
+       "hi": "उसकी तरंगदैर्घ्य लगभग है"
+      },
+      "options": [
+       {
+        "en": "656 nm",
+        "hi": "656 नैनोमीटर"
+       },
+       {
+        "en": "122 nm",
+        "hi": "122 नैनोमीटर"
+       },
+       {
+        "en": "486 nm",
+        "hi": "486 नैनोमीटर"
+       },
+       {
+        "en": "1875 nm",
+        "hi": "1875 नैनोमीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1240/1.89.",
+        "hi": "1240/1.89।"
+       },
+       {
+        "en": "That is Lyman alpha.",
+        "hi": "वह लाइमन अल्फ़ा है।"
+       },
+       {
+        "en": "That is 4 to 2.",
+        "hi": "वह 4 से 2 है।"
+       },
+       {
+        "en": "That is Paschen alpha.",
+        "hi": "वह पाशेन अल्फ़ा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "This line belongs to the",
+       "hi": "यह रेखा किस श्रेणी की है"
+      },
+      "options": [
+       {
+        "en": "Brackett series",
+        "hi": "ब्रैकेट श्रेणी"
+       },
+       {
+        "en": "Balmer series, and is visible",
+        "hi": "बामर श्रेणी, और दिखती है"
+       },
+       {
+        "en": "Lyman series, in the ultraviolet",
+        "hi": "लाइमन श्रेणी, पराबैंगनी में"
+       },
+       {
+        "en": "Paschen series, in the infrared",
+        "hi": "पाशेन श्रेणी, अवरक्त में"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Lands on 4.",
+        "hi": "4 पर उतरती है।"
+       },
+       {
+        "en": "It lands on 2 and 656 nm is visible.",
+        "hi": "वह 2 पर उतरती है और 656 नैनोमीटर दिखती है।"
+       },
+       {
+        "en": "Lands on 1.",
+        "hi": "1 पर उतरती है।"
+       },
+       {
+        "en": "Lands on 3.",
+        "hi": "3 पर उतरती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Alpha particles are fired at a thin gold foil.",
+     "hi": "पतली सोने की पन्नी पर ऐल्फ़ा कण दागे जाते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Most particles pass straight because",
+       "hi": "अधिकांश कण सीधे निकलते हैं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the nucleus is negative",
+        "hi": "नाभिक ऋणात्मक है"
+       },
+       {
+        "en": "electrons stop them",
+        "hi": "इलेक्ट्रॉन उन्हें रोकते हैं"
+       },
+       {
+        "en": "the atom is mostly empty",
+        "hi": "परमाणु अधिकतर खाली है"
+       },
+       {
+        "en": "the nucleus is large",
+        "hi": "नाभिक बड़ा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It repels them.",
+        "hi": "वह उन्हें दूर धकेलता है।"
+       },
+       {
+        "en": "Too light for that.",
+        "hi": "उसके लिए बहुत हल्के।"
+       },
+       {
+        "en": "Little is in the way.",
+        "hi": "रास्ते में कुछ नहीं है।"
+       },
+       {
+        "en": "It is tiny.",
+        "hi": "वह नन्हा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The few that bounce back have hit",
+       "hi": "जो लौटते हैं उन्होंने टकराया है"
+      },
+      "options": [
+       {
+        "en": "an electron",
+        "hi": "इलेक्ट्रॉन से"
+       },
+       {
+        "en": "the foil's edge",
+        "hi": "पन्नी के किनारे से"
+       },
+       {
+        "en": "another alpha particle",
+        "hi": "दूसरे ऐल्फ़ा कण से"
+       },
+       {
+        "en": "the nucleus",
+        "hi": "नाभिक से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Too light.",
+        "hi": "बहुत हल्का।"
+       },
+       {
+        "en": "The foil is wide.",
+        "hi": "पन्नी चौड़ी है।"
+       },
+       {
+        "en": "They are far apart.",
+        "hi": "वे दूर हैं।"
+       },
+       {
+        "en": "Heavy and positive.",
+        "hi": "भारी और धनात्मक।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "For 5 MeV alphas on gold the closest approach is about",
+       "hi": "सोने पर 5 मेगाइलेक्ट्रॉनवोल्ट के ऐल्फ़ा की निकटतम पहुँच लगभग है"
+      },
+      "options": [
+       {
+        "en": "4.5 × 10⁻¹⁴ m",
+        "hi": "4.5 × 10⁻¹⁴ मीटर"
+       },
+       {
+        "en": "4.5 × 10⁻¹⁰ m",
+        "hi": "4.5 × 10⁻¹⁰ मीटर"
+       },
+       {
+        "en": "4.5 × 10⁻¹⁶ m",
+        "hi": "4.5 × 10⁻¹⁶ मीटर"
+       },
+       {
+        "en": "4.5 × 10⁻¹² m",
+        "hi": "4.5 × 10⁻¹² मीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2Ze²/(4πε₀K).",
+        "hi": "2Ze²/(4πε₀K)।"
+       },
+       {
+        "en": "That is the atomic size.",
+        "hi": "वह परमाणु का आकार है।"
+       },
+       {
+        "en": "Smaller than the nucleus.",
+        "hi": "नाभिक से भी छोटी।"
+       },
+       {
+        "en": "A hundred times too big.",
+        "hi": "सौ गुना बड़ी।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Doubling the alpha energy would make the closest approach",
+       "hi": "ऐल्फ़ा ऊर्जा दोगुनी करने से निकटतम पहुँच"
+      },
+      "options": [
+       {
+        "en": "four times as large",
+        "hi": "चार गुनी हो जाती"
+       },
+       {
+        "en": "half as large",
+        "hi": "आधी रह जाती"
+       },
+       {
+        "en": "twice as large",
+        "hi": "दोगुनी हो जाती"
+       },
+       {
+        "en": "unchanged",
+        "hi": "वही रहती"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not that strong.",
+        "hi": "इतना तेज़ नहीं।"
+       },
+       {
+        "en": "r₀ goes as 1/K.",
+        "hi": "r₀, 1/K के अनुसार है।"
+       },
+       {
+        "en": "The inverse.",
+        "hi": "व्युत्क्रम।"
+       },
+       {
+        "en": "K enters.",
+        "hi": "K सूत्र में है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Hydrogen's spectrum is photographed in a discharge tube.",
+     "hi": "डिस्चार्ज नली में हाइड्रोजन का स्पेक्ट्रम खींचा जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The Balmer series is seen because its lines",
+       "hi": "बामर श्रेणी दिखती है क्योंकि उसकी रेखाएँ"
+      },
+      "options": [
+       {
+        "en": "come from n = 1",
+        "hi": "n = 1 से आती हैं"
+       },
+       {
+        "en": "are the only ones hydrogen has",
+        "hi": "हाइड्रोजन की एकमात्र हैं"
+       },
+       {
+        "en": "fall in the visible range",
+        "hi": "दिखने वाली सीमा में पड़ती हैं"
+       },
+       {
+        "en": "are the brightest of all",
+        "hi": "सबसे चमकीली हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Those are Lyman.",
+        "hi": "वे लाइमन हैं।"
+       },
+       {
+        "en": "Many series exist.",
+        "hi": "कई श्रेणियाँ हैं।"
+       },
+       {
+        "en": "They land on n = 2.",
+        "hi": "वे n = 2 पर उतरती हैं।"
+       },
+       {
+        "en": "Brightness is not the reason.",
+        "hi": "चमक कारण नहीं है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The series limit of Balmer is at about",
+       "hi": "बामर की सीमा लगभग है"
+      },
+      "options": [
+       {
+        "en": "656 nm",
+        "hi": "656 नैनोमीटर"
+       },
+       {
+        "en": "122 nm",
+        "hi": "122 नैनोमीटर"
+       },
+       {
+        "en": "820 nm",
+        "hi": "820 नैनोमीटर"
+       },
+       {
+        "en": "365 nm",
+        "hi": "365 नैनोमीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the first line.",
+        "hi": "वह पहली रेखा है।"
+       },
+       {
+        "en": "That is Lyman's limit.",
+        "hi": "वह लाइमन की सीमा है।"
+       },
+       {
+        "en": "That is Paschen alpha.",
+        "hi": "वह पाशेन अल्फ़ा है।"
+       },
+       {
+        "en": "4/R.",
+        "hi": "4/R।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The Lyman series is not seen in the tube's visible light because its lines lie",
+       "hi": "लाइमन श्रेणी नली के दिखने वाले प्रकाश में नहीं दिखती क्योंकि उसकी रेखाएँ हैं"
+      },
+      "options": [
+       {
+        "en": "below 400 nm",
+        "hi": "400 नैनोमीटर से नीचे"
+       },
+       {
+        "en": "above 700 nm",
+        "hi": "700 नैनोमीटर से ऊपर"
+       },
+       {
+        "en": "at exactly 656 nm",
+        "hi": "ठीक 656 नैनोमीटर पर"
+       },
+       {
+        "en": "in the radio range",
+        "hi": "रेडियो सीमा में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Ultraviolet.",
+        "hi": "पराबैंगनी।"
+       },
+       {
+        "en": "That is infrared.",
+        "hi": "वह अवरक्त है।"
+       },
+       {
+        "en": "That is Balmer's first.",
+        "hi": "वह बामर की पहली है।"
+       },
+       {
+        "en": "Far longer than that.",
+        "hi": "उससे कहीं लंबी।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the gas were hydrogen-like with levels twice as deep, the lines would",
+       "hi": "यदि गैस की स्तर गहराई दोगुनी हो, तो रेखाएँ"
+      },
+      "options": [
+       {
+        "en": "disappear",
+        "hi": "गायब हो जातीं"
+       },
+       {
+        "en": "shift to shorter wavelengths",
+        "hi": "छोटी तरंगदैर्घ्य पर खिसकतीं"
+       },
+       {
+        "en": "shift to longer wavelengths",
+        "hi": "बड़ी तरंगदैर्घ्य पर खिसकतीं"
+       },
+       {
+        "en": "stay exactly where they are",
+        "hi": "वहीं रहतीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They would still be emitted.",
+        "hi": "वे फिर भी निकलतीं।"
+       },
+       {
+        "en": "Bigger gaps, bigger photons.",
+        "hi": "बड़े अंतर, बड़े फ़ोटॉन।"
+       },
+       {
+        "en": "The opposite.",
+        "hi": "उलटा।"
+       },
+       {
+        "en": "The gaps changed.",
+        "hi": "अंतर बदल गए।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "State Bohr's two postulates for the hydrogen atom.",
+     "hi": "हाइड्रोजन परमाणु के लिए बोर के दो अभिगृहीत लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "An electron can circle only in certain orbits and does not radiate while in one of them. The allowed orbits are those with mvr = nh/2π.",
+     "hi": "इलेक्ट्रॉन कुछ ही तय कक्षाओं में घूम सकता है और उनमें रहते हुए विकिरण नहीं देता। अनुमत कक्षाएँ वे हैं जिनमें mvr = nh/2π होता है।"
+    },
+    "rubric": [
+     {
+      "en": "Allowed orbits and no radiation from them.",
+      "hi": "अनुमत कक्षाएँ और उनसे विकिरण नहीं।"
+     },
+     {
+      "en": "Quantisation condition mvr = nh/2π.",
+      "hi": "क्वांटन शर्त mvr = nh/2π।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does a gas at low pressure give a line spectrum rather than a continuous one?",
+     "hi": "कम दाब की गैस सतत की जगह रेखीय स्पेक्ट्रम क्यों देती है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Its atoms are far apart, so each one can hold only certain energies. Each jump sends one photon whose energy is the difference, so only those exact wavelengths come out.",
+     "hi": "उसके परमाणु दूर-दूर हैं, इसलिए हर एक कुछ ही तय ऊर्जाएँ रख सकता है। हर छलांग एक फ़ोटॉन भेजती है जिसकी ऊर्जा अंतर है, इसलिए वही तय तरंगदैर्घ्य निकलती हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Only certain energies are allowed.",
+      "hi": "सिर्फ़ कुछ तय ऊर्जाएँ अनुमत हैं।"
+     },
+     {
+      "en": "Each jump gives one photon of the difference.",
+      "hi": "हर छलांग अंतर के बराबर एक फ़ोटॉन देती है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain how de Broglie's waves give Bohr's quantisation condition.",
+     "hi": "डी ब्रॉगली की तरंगें बोर की क्वांटन शर्त कैसे देती हैं, समझाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The electron wave must close on itself round the orbit, so 2πr = nλ. Putting λ = h/mv gives mvr = nh/2π.",
+     "hi": "इलेक्ट्रॉन तरंग को कक्षा के चारों ओर अपने आप से जुड़ना है, इसलिए 2πr = nλ। λ = h/mv रखने से mvr = nh/2π मिलता है।"
+    },
+    "rubric": [
+     {
+      "en": "The wave must close on itself: 2πr = nλ.",
+      "hi": "तरंग को अपने आप से जुड़ना है: 2πr = nλ।"
+     },
+     {
+      "en": "Substituting λ = h/mv gives mvr = nh/2π.",
+      "hi": "λ = h/mv रखने से mvr = nh/2π मिलता है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "The closest approach of a 5 MeV alpha particle to a gold nucleus is 4.5 × 10⁻¹⁴ m. What does this tell us about the size of the nucleus?",
+     "hi": "5 मेगाइलेक्ट्रॉनवोल्ट के ऐल्फ़ा कण की सोने के नाभिक तक निकटतम पहुँच 4.5 × 10⁻¹⁴ मीटर है। इससे नाभिक के आकार के बारे में क्या पता चलता है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The particle is turned back before it reaches the nucleus, so the nucleus must be smaller than 4.5 × 10⁻¹⁴ m, which is a few times 10⁻¹⁵ m.",
+     "hi": "कण नाभिक तक पहुँचने से पहले लौट जाता है, इसलिए नाभिक 4.5 × 10⁻¹⁴ मीटर से छोटा होना चाहिए, यानी लगभग कुछ गुना 10⁻¹⁵ मीटर।"
+    },
+    "rubric": [
+     {
+      "en": "The particle stops outside the nucleus.",
+      "hi": "कण नाभिक के बाहर रुकता है।"
+     },
+     {
+      "en": "So the nuclear radius is under that value, of order 10⁻¹⁵ m.",
+      "hi": "इसलिए नाभिक की त्रिज्या उससे कम, लगभग 10⁻¹⁵ मीटर कोटि की।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Derive the radius and energy of the nth Bohr orbit of hydrogen, and use them to explain why the ionisation energy is 13.6 eV.",
+     "hi": "हाइड्रोजन की nवीं बोर कक्षा की त्रिज्या और ऊर्जा निकालो, और उनसे समझाओ कि आयनन ऊर्जा 13.6 इलेक्ट्रॉनवोल्ट क्यों है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Balance mv²/r = (1/4πε₀)e²/r² with mvr = nh/2π. Eliminating v gives r = 4πε₀n²h²/(4π²me²) = 0.53 n² Å. The energy is E = −(1/4πε₀)e²/(2r) = −13.6/n² eV. The ground state is −13.6 eV and a free electron has zero, so 13.6 eV frees it.",
+     "hi": "mv²/r = (1/4πε₀)e²/r² को mvr = nh/2π के साथ संतुलित करो। v हटाने पर r = 4πε₀n²h²/(4π²me²) = 0.53 n² ऐंग्स्ट्रॉम। ऊर्जा E = −(1/4πε₀)e²/(2r) = −13.6/n² इलेक्ट्रॉनवोल्ट। मूल अवस्था −13.6 इलेक्ट्रॉनवोल्ट है और मुक्त इलेक्ट्रॉन शून्य, इसलिए 13.6 इलेक्ट्रॉनवोल्ट उसे मुक्त करते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Balance the electrical force with the circular motion.",
+      "hi": "विद्युत बल को वृत्तीय गति से संतुलित करो।"
+     },
+     {
+      "en": "Use mvr = nh/2π to remove v.",
+      "hi": "v हटाने के लिए mvr = nh/2π लगाओ।"
+     },
+     {
+      "en": "Get r = 0.53 n² Å.",
+      "hi": "r = 0.53 n² ऐंग्स्ट्रॉम मिलता है।"
+     },
+     {
+      "en": "Get E = −13.6/n² eV from the potential and kinetic energy.",
+      "hi": "स्थितिज और गतिज ऊर्जा से E = −13.6/n² इलेक्ट्रॉनवोल्ट मिलता है।"
+     },
+     {
+      "en": "Set n = 1 and take the electron to zero energy to get 13.6 eV.",
+      "hi": "n = 1 रखो और इलेक्ट्रॉन को शून्य ऊर्जा तक ले जाओ, 13.6 इलेक्ट्रॉनवोल्ट मिलता है।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "leph212"
+ }
+}

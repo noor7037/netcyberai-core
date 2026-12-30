@@ -1,0 +1,4362 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh1.ch06",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh1",
+ "number": 6,
+ "title": {
+  "en": "Application of Derivatives",
+  "hi": "अवकलज के अनुप्रयोग"
+ },
+ "big_idea": {
+  "en": "One idea, the derivative as a rate, answers four questions: how fast something changes, where a function rises or falls, where it is largest or smallest, and how a small change travels.",
+  "hi": "एक विचार, दर के रूप में अवकलज, चार प्रश्न हल करता है: कोई राशि कितनी तेज़ बदलती है, फलन कहाँ बढ़ता या घटता है, वह कहाँ सबसे बड़ा या छोटा है, और छोटा परिवर्तन कैसे फैलता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Write a rate of change as a derivative and link two rates.",
+   "hi": "परिवर्तन की दर को अवकलज लिखना और दो दरें जोड़ना।"
+  },
+  {
+   "en": "Decide from the sign of f′ where a function rises or falls.",
+   "hi": "f′ के चिह्न से तय करना फलन कहाँ बढ़ता या घटता।"
+  },
+  {
+   "en": "Classify critical points with the first derivative test.",
+   "hi": "प्रथम अवकलज परीक्षण से क्रांतिक बिंदु वर्गीकृत करना।"
+  },
+  {
+   "en": "Find absolute extremes on a closed interval and solve a box problem.",
+   "hi": "बंद अंतराल पर निरपेक्ष चरम निकालना और बक्से की समस्या हल करना।"
+  }
+ ],
+ "minutes": 100,
+ "hook": {
+  "scene": {
+   "en": "A stone dropped in a pond, a tin sheet waiting to be folded, and a hiker's map all ask the same kind of question about a slope.",
+   "hi": "तालाब में पत्थर, मोड़ने को तैयार टिन की चादर, और राहगीर का नक़्शा, सब ढाल के बारे में एक ही तरह का प्रश्न पूछते हैं।"
+  },
+  "question": {
+   "en": "What can one derivative tell you about how a quantity changes, bends and peaks?",
+   "hi": "एक अवकलज किसी राशि के बदलने, मुड़ने और शिखर के बारे में क्या बता सकता है?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: uses of the derivative",
+    "hi": "भूमिका: अवकलज के उपयोग"
+   },
+   "short": {
+    "en": "Uses of the derivative",
+    "hi": "अवकलज के उपयोग"
+   },
+   "minutes": 10,
+   "ncert": [
+    "6.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Read a derivative as a rate of change.",
+     "hi": "अवकलज को परिवर्तन की दर के रूप में पढ़ना।"
+    },
+    {
+     "en": "Name the four questions this chapter answers.",
+     "hi": "इस चैप्टर के चार प्रश्न बताना।"
+    },
+    {
+     "en": "Tell a rate, a sign and a maximum apart.",
+     "hi": "दर, चिह्न और अधिकतम में फ़र्क बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Rate of change",
+     "hi": "परिवर्तन की दर",
+     "gloss": {
+      "en": "How fast one quantity changes when another changes.",
+      "hi": "एक राशि बदलने पर दूसरी कितनी तेज़ बदलती है।"
+     }
+    },
+    {
+     "en": "Tangent line",
+     "hi": "स्पर्श रेखा",
+     "gloss": {
+      "en": "The line that just touches a curve at a point.",
+      "hi": "वक्र को बिंदु पर छूती रेखा।"
+     }
+    },
+    {
+     "en": "Optimisation",
+     "hi": "अनुकूलन",
+     "gloss": {
+      "en": "Finding the largest or smallest value a quantity can take.",
+      "hi": "राशि का सबसे बड़ा या छोटा मान निकालना।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5: d²y/dx² of y = x³ is",
+      "hi": "इस चैप्टर का टॉपिक 5: y = x³ का d²y/dx² है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "6x",
+       "hi": "6x"
+      },
+      "options": [
+       {
+        "en": "3x²",
+        "hi": "3x²"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "x³",
+        "hi": "x³"
+       },
+       {
+        "en": "3x",
+        "hi": "3x"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Differentiating twice gives 6x.",
+        "hi": "दो बार अवकलन से 6x।"
+       },
+       {
+        "en": "That is the first derivative.",
+        "hi": "वह प्रथम अवकलज।"
+       },
+       {
+        "en": "6 is its value at x = 1.",
+        "hi": "6, x = 1 पर मान।"
+       },
+       {
+        "en": "That is y.",
+        "hi": "वह y है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A stone dropped in a pond sends a circle outward. The radius grows at a steady 2 cm a second, but the area grows faster and faster, because the area depends on the square of the radius.",
+      "hi": "तालाब में पत्थर से वृत्त फैलता है। त्रिज्या 2 सेमी प्रति सेकंड बढ़ती है, पर क्षेत्रफल तेज़ी से बढ़ता है, क्योंकि क्षेत्रफल त्रिज्या के वर्ग पर निर्भर है।"
+     },
+     "question": {
+      "en": "If the radius grows steadily, why does the area not grow steadily?",
+      "hi": "त्रिज्या एक समान बढ़े तो क्षेत्रफल एक समान क्यों नहीं बढ़ता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One derivative, four questions",
+      "hi": "एक अवकलज, चार प्रश्न"
+     },
+     "plain": {
+      "en": "The derivative measures a rate of change, and this chapter uses that one idea to answer four kinds of question: how fast something changes, where a function rises or falls, where it is largest or smallest, and how a small error travels.",
+      "hi": "अवकलज परिवर्तन की दर नापता है, और यह चैप्टर उसी विचार से चार तरह के प्रश्न हल करता है: कोई राशि कितनी तेज़ बदलती है, फलन कहाँ बढ़ता या घटता है, वह कहाँ सबसे बड़ा या छोटा है, और छोटी त्रुटि कैसे फैलती है।"
+     },
+     "body": [
+      {
+       "en": "A rate answers how fast; the tangent's slope is that rate at one instant.",
+       "hi": "दर बताती है कितनी तेज़; स्पर्श रेखा की ढाल वही दर एक क्षण पर है।"
+      },
+      {
+       "en": "The sign of the derivative answers whether a function rises or falls.",
+       "hi": "अवकलज का चिह्न बताता है फलन बढ़ता या घटता है।"
+      },
+      {
+       "en": "A zero derivative with a changing sign marks a largest or smallest value.",
+       "hi": "शून्य अवकलज जिसका चिह्न बदले, सबसे बड़ा या छोटा मान दर्शाता।"
+      }
+     ],
+     "board": {
+      "en": "dy/dx is the rate of change of y with respect to x.",
+      "hi": "dy/dx, x के सापेक्ष y के परिवर्तन की दर है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four questions from one derivative",
+      "hi": "एक अवकलज से चार प्रश्न"
+     },
+     "caption": {
+      "en": "A curve with its tangent drawn, and beside it the four questions the chapter answers.",
+      "hi": "वक्र पर स्पर्श रेखा, और साथ में चैप्टर के चार प्रश्न।"
+     },
+     "alt": {
+      "en": "A table of the four applications and the derivative fact each one uses.",
+      "hi": "चार उपयोगों और हर एक के अवकलज तथ्य की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Uses of the derivative",
+       "hi": "अवकलज के उपयोग"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it uses",
+       "hi": "क्या लगता"
+      },
+      "r1": {
+       "en": "question",
+       "hi": "प्रश्न"
+      },
+      "r1b": {
+       "en": "how fast does it change",
+       "hi": "कितनी तेज़ बदलता"
+      },
+      "r2": {
+       "en": "rate of change",
+       "hi": "परिवर्तन की दर"
+      },
+      "r2b": {
+       "en": "the derivative itself",
+       "hi": "अवकलज ख़ुद"
+      },
+      "r3": {
+       "en": "tangent line",
+       "hi": "स्पर्श रेखा"
+      },
+      "r3b": {
+       "en": "slope at one point",
+       "hi": "एक बिंदु पर ढाल"
+      },
+      "r4": {
+       "en": "rising or falling",
+       "hi": "बढ़ना या घटना"
+      },
+      "r4b": {
+       "en": "the sign of the derivative",
+       "hi": "अवकलज का चिह्न"
+      },
+      "r5": {
+       "en": "optimisation",
+       "hi": "अनुकूलन"
+      },
+      "r5b": {
+       "en": "largest or smallest value",
+       "hi": "सबसे बड़ा या छोटा मान"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A circle's radius grows at 2 cm a second. How fast does the area grow when r = 5 cm?",
+      "hi": "वृत्त की त्रिज्या 2 सेमी प्रति सेकंड बढ़ती है। r = 5 सेमी पर क्षेत्रफल कितनी तेज़ बढ़ता है?"
+     },
+     "steps": [
+      {
+       "en": "Area A = πr², so dA/dr = 2πr.",
+       "hi": "क्षेत्रफल A = πr², इसलिए dA/dr = 2πr।"
+      },
+      {
+       "en": "By the chain rule, dA/dt = (dA/dr)(dr/dt).",
+       "hi": "शृंखला नियम से dA/dt = (dA/dr)(dr/dt)।"
+      },
+      {
+       "en": "dr/dt = 2 and dA/dr at r = 5 is 10π.",
+       "hi": "dr/dt = 2 और r = 5 पर dA/dr = 10π।"
+      },
+      {
+       "en": "So dA/dt = 20π, about 63 square cm a second.",
+       "hi": "इसलिए dA/dt = 20π, लगभग 63 वर्ग सेमी प्रति सेकंड।"
+      }
+     ],
+     "answer": {
+      "en": "dA/dt = 20π square cm a second.",
+      "hi": "dA/dt = 20π वर्ग सेमी प्रति सेकंड।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the same rate when r = 10 cm.",
+       "hi": "अब r = 10 सेमी पर वही दर निकालो।"
+      },
+      "shown": [
+       {
+        "en": "dA/dr = 20π, so dA/dt = 40π, twice as fast.",
+        "hi": "dA/dr = 20π, इसलिए dA/dt = 40π, दुगनी तेज़।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "When r = 10 cm, dA/dt is",
+        "hi": "r = 10 सेमी पर dA/dt है"
+       },
+       "options": [
+        {
+         "en": "100π",
+         "hi": "100π"
+        },
+        {
+         "en": "40π",
+         "hi": "40π"
+        },
+        {
+         "en": "20π",
+         "hi": "20π"
+        },
+        {
+         "en": "10π",
+         "hi": "10π"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The square is not used.",
+         "hi": "वर्ग नहीं लगता।"
+        },
+        {
+         "en": "2πr times 2 gives 40π.",
+         "hi": "2πr गुणा 2 से 40π।"
+        },
+        {
+         "en": "That is at r = 5.",
+         "hi": "वह r = 5 पर।"
+        },
+        {
+         "en": "That forgets dr/dt.",
+         "hi": "वह dr/dt भूलता।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Take the derivative with respect to time.",
+      "hi": "समय के सापेक्ष अवकलन करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = πr², dA/dr is",
+       "hi": "A = πr² के लिए dA/dr है"
+      },
+      "options": [
+       {
+        "en": "πr",
+        "hi": "πr"
+       },
+       {
+        "en": "2π",
+        "hi": "2π"
+       },
+       {
+        "en": "2πr",
+        "hi": "2πr"
+       },
+       {
+        "en": "πr²",
+        "hi": "πr²"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 2 is missing.",
+        "hi": "2 छूटा।"
+       },
+       {
+        "en": "r is missing.",
+        "hi": "r छूटा।"
+       },
+       {
+        "en": "The power comes down.",
+        "hi": "घात नीचे आती।"
+       },
+       {
+        "en": "That is A.",
+        "hi": "वह A है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A rate of change is the same as a derivative only for straight lines.",
+      "hi": "परिवर्तन की दर अवकलज सिर्फ़ सरल रेखाओं में होती है।"
+     },
+     "right": {
+      "en": "For a curve the rate changes from point to point, and the derivative gives the rate at each point.",
+      "hi": "वक्र में दर हर बिंदु पर बदलती है, और अवकलज हर बिंदु की दर देता है।"
+     },
+     "why": {
+      "en": "The chain rule is what turns a rate in one variable into a rate in another.",
+      "hi": "शृंखला नियम ही एक चर की दर को दूसरे चर की दर बनाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "dy/dx is the rate of change of y with respect to x.",
+       "hi": "dy/dx, x के सापेक्ष y के परिवर्तन की दर।"
+      },
+      {
+       "en": "The sign of the derivative says whether the function rises or falls.",
+       "hi": "अवकलज का चिह्न बताता है फलन बढ़ता या घटता।"
+      },
+      {
+       "en": "Most applied questions are a rate, a sign, or a largest value.",
+       "hi": "अधिकांश लागू प्रश्न दर, चिह्न या सबसे बड़ा मान हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The area grows at 20π square cm a second when the radius is 5 cm, and twice as fast when it is 10, because the rate is 2πr times the radius's own rate.",
+      "hi": "त्रिज्या 5 सेमी पर क्षेत्रफल 20π वर्ग सेमी प्रति सेकंड बढ़ता है, और 10 पर दुगनी तेज़, क्योंकि दर 2πr गुणा त्रिज्या की दर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "dy/dx at a point measures",
+       "hi": "किसी बिंदु पर dy/dx नापता है"
+      },
+      "options": [
+       {
+        "en": "the area under the curve",
+        "hi": "वक्र के नीचे क्षेत्रफल"
+       },
+       {
+        "en": "the height of the curve",
+        "hi": "वक्र की ऊँचाई"
+       },
+       {
+        "en": "the length of the curve",
+        "hi": "वक्र की लंबाई"
+       },
+       {
+        "en": "the rate of change there",
+        "hi": "वहाँ परिवर्तन की दर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Area needs an integral.",
+        "hi": "क्षेत्रफल के लिए समाकलन।"
+       },
+       {
+        "en": "Height is y itself.",
+        "hi": "ऊँचाई y ख़ुद।"
+       },
+       {
+        "en": "Length is not a derivative.",
+        "hi": "लंबाई अवकलज नहीं।"
+       },
+       {
+        "en": "It is a rate.",
+        "hi": "वह दर है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = πr², dA/dr at r = 5 is",
+       "hi": "A = πr² के लिए r = 5 पर dA/dr है"
+      },
+      "options": [
+       {
+        "en": "10π",
+        "hi": "10π"
+       },
+       {
+        "en": "25π",
+        "hi": "25π"
+       },
+       {
+        "en": "5π",
+        "hi": "5π"
+       },
+       {
+        "en": "2π",
+        "hi": "2π"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2πr at 5.",
+        "hi": "2πr, 5 पर।"
+       },
+       {
+        "en": "That is A itself.",
+        "hi": "वह A ख़ुद।"
+       },
+       {
+        "en": "The 2 is missing.",
+        "hi": "2 छूटा।"
+       },
+       {
+        "en": "r is missing.",
+        "hi": "r छूटा।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If dA/dt = (dA/dr)(dr/dt) and dr/dt = 2, then dA/dt at r = 5 is",
+       "hi": "यदि dA/dt = (dA/dr)(dr/dt) और dr/dt = 2, तो r = 5 पर dA/dt है"
+      },
+      "options": [
+       {
+        "en": "50π",
+        "hi": "50π"
+       },
+       {
+        "en": "20π",
+        "hi": "20π"
+       },
+       {
+        "en": "10π",
+        "hi": "10π"
+       },
+       {
+        "en": "25π",
+        "hi": "25π"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The factor is 2, not 5.",
+        "hi": "गुणक 2 है, 5 नहीं।"
+       },
+       {
+        "en": "10π times 2.",
+        "hi": "10π गुणा 2।"
+       },
+       {
+        "en": "dr/dt was not used.",
+        "hi": "dr/dt नहीं लगा।"
+       },
+       {
+        "en": "That is the area.",
+        "hi": "वह क्षेत्रफल है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A negative derivative at a point means the function",
+       "hi": "किसी बिंदु पर ऋणात्मक अवकलज का अर्थ फलन"
+      },
+      "options": [
+       {
+        "en": "has a maximum there",
+        "hi": "वहाँ अधिकतम"
+       },
+       {
+        "en": "is zero there",
+        "hi": "वहाँ शून्य"
+       },
+       {
+        "en": "is falling there",
+        "hi": "वहाँ घट रहा"
+       },
+       {
+        "en": "is rising there",
+        "hi": "वहाँ बढ़ रहा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A maximum needs a zero slope.",
+        "hi": "अधिकतम के लिए शून्य ढाल।"
+       },
+       {
+        "en": "The value need not be zero.",
+        "hi": "मान शून्य ज़रूरी नहीं।"
+       },
+       {
+        "en": "A negative slope falls.",
+        "hi": "ऋणात्मक ढाल गिरती।"
+       },
+       {
+        "en": "Rising needs a positive slope.",
+        "hi": "बढ़ने के लिए धनात्मक।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Optimisation means finding",
+       "hi": "अनुकूलन का अर्थ है निकालना"
+      },
+      "options": [
+       {
+        "en": "a tangent line",
+        "hi": "स्पर्श रेखा"
+       },
+       {
+        "en": "a rate of change",
+        "hi": "परिवर्तन की दर"
+       },
+       {
+        "en": "an area",
+        "hi": "क्षेत्रफल"
+       },
+       {
+        "en": "a largest or smallest value",
+        "hi": "सबसे बड़ा या छोटा मान"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A tangent is a tool, not the goal.",
+        "hi": "स्पर्श रेखा साधन है।"
+       },
+       {
+        "en": "A rate is the derivative itself.",
+        "hi": "दर अवकलज ख़ुद।"
+       },
+       {
+        "en": "Area is a different question.",
+        "hi": "क्षेत्रफल अलग प्रश्न।"
+       },
+       {
+        "en": "It is about best values.",
+        "hi": "यह सर्वोत्तम मान की बात है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The slope of the tangent line at a point equals",
+       "hi": "किसी बिंदु पर स्पर्श रेखा की ढाल बराबर"
+      },
+      "options": [
+       {
+        "en": "the derivative there",
+        "hi": "वहाँ का अवकलज"
+       },
+       {
+        "en": "the value of y there",
+        "hi": "वहाँ y का मान"
+       },
+       {
+        "en": "the area there",
+        "hi": "वहाँ क्षेत्रफल"
+       },
+       {
+        "en": "zero always",
+        "hi": "सदा शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The tangent's slope is the derivative.",
+        "hi": "स्पर्श रेखा की ढाल अवकलज।"
+       },
+       {
+        "en": "y is the height, not the slope.",
+        "hi": "y ऊँचाई है।"
+       },
+       {
+        "en": "Area is not a slope.",
+        "hi": "क्षेत्रफल ढाल नहीं।"
+       },
+       {
+        "en": "Only at flat points.",
+        "hi": "सिर्फ़ सपाट बिंदुओं पर।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A circle's radius grows steadily, so its area grows",
+       "hi": "वृत्त की त्रिज्या एक समान बढ़े तो क्षेत्रफल बढ़ता"
+      },
+      "options": [
+       {
+        "en": "not at all",
+        "hi": "बिलकुल नहीं"
+       },
+       {
+        "en": "faster and faster",
+        "hi": "तेज़ से तेज़"
+       },
+       {
+        "en": "at the same steady rate",
+        "hi": "उसी एक समान दर से"
+       },
+       {
+        "en": "slower and slower",
+        "hi": "धीमे से धीमे"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It does grow.",
+        "hi": "वह बढ़ता है।"
+       },
+       {
+        "en": "dA/dr grows with r.",
+        "hi": "dA/dr, r के साथ बढ़ता।"
+       },
+       {
+        "en": "Only a line grows steadily.",
+        "hi": "सिर्फ़ रेखा एक समान बढ़ती।"
+       },
+       {
+        "en": "It speeds up, not slows.",
+        "hi": "वह तेज़ होता, धीमा नहीं।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The chapter's four questions all come from",
+       "hi": "चैप्टर के चार प्रश्न सब आते हैं"
+      },
+      "options": [
+       {
+        "en": "the quadratic formula",
+        "hi": "द्विघात सूत्र से"
+       },
+       {
+        "en": "the unit circle",
+        "hi": "इकाई वृत्त से"
+       },
+       {
+        "en": "the derivative as a rate",
+        "hi": "दर के रूप में अवकलज से"
+       },
+       {
+        "en": "the area formula",
+        "hi": "क्षेत्रफल सूत्र से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Roots are elsewhere.",
+        "hi": "मूल कहीं और।"
+       },
+       {
+        "en": "The circle is an example.",
+        "hi": "वृत्त उदाहरण है।"
+       },
+       {
+        "en": "One idea, four uses.",
+        "hi": "एक विचार, चार उपयोग।"
+       },
+       {
+        "en": "Area is one question only.",
+        "hi": "क्षेत्रफल एक ही प्रश्न।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "An opening note only; the rate lab of 6.2 starts the applications.",
+    "hi": "सिर्फ़ भूमिका; 6.2 की दर वाली लैब से अनुप्रयोग शुरू होते हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Rate of change of quantities",
+    "hi": "राशियों के परिवर्तन की दर"
+   },
+   "short": {
+    "en": "Rate of change",
+    "hi": "परिवर्तन की दर"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a rate of change as a derivative.",
+     "hi": "परिवर्तन की दर को अवकलज के रूप में लिखना।"
+    },
+    {
+     "en": "Connect two rates with the chain rule.",
+     "hi": "शृंखला नियम से दो दरें जोड़ना।"
+    },
+    {
+     "en": "Read a rate's units and sign.",
+     "hi": "दर की इकाइयाँ और चिह्न पढ़ना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Related rates",
+     "hi": "संबंधित दरें",
+     "gloss": {
+      "en": "Two rates tied by a relation between the quantities.",
+      "hi": "दो दरें, राशियों के संबंध से जुड़ी।"
+     }
+    },
+    {
+     "en": "Instantaneous rate",
+     "hi": "तात्कालिक दर",
+     "gloss": {
+      "en": "The rate at one instant, which is the derivative there.",
+      "hi": "एक क्षण की दर, वहीं का अवकलज।"
+     }
+    },
+    {
+     "en": "Average rate",
+     "hi": "औसत दर",
+     "gloss": {
+      "en": "Change over an interval, divided by its length.",
+      "hi": "अंतराल में परिवर्तन बटा उसकी लंबाई।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: dA/dt at r = 5 with dr/dt = 2 is",
+      "hi": "इस चैप्टर का टॉपिक 1: r = 5, dr/dt = 2 पर dA/dt है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "20π",
+       "hi": "20π"
+      },
+      "options": [
+       {
+        "en": "2π",
+        "hi": "2π"
+       },
+       {
+        "en": "25π",
+        "hi": "25π"
+       },
+       {
+        "en": "5π",
+        "hi": "5π"
+       },
+       {
+        "en": "10π",
+        "hi": "10π"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "dr/dt not used.",
+        "hi": "dr/dt नहीं लगा।"
+       },
+       {
+        "en": "That is not a rate.",
+        "hi": "वह दर नहीं।"
+       },
+       {
+        "en": "The 2 is missing.",
+        "hi": "2 छूटा।"
+       },
+       {
+        "en": "2πr times 2.",
+        "hi": "2πr गुणा 2।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A balloon is filled at 100 cubic cm a second. The radius grows quickly at first and slowly later, though the air goes in at the same rate.",
+      "hi": "गुब्बारा 100 घन सेमी प्रति सेकंड भरता है। त्रिज्या पहले तेज़, बाद में धीमे बढ़ती है, जबकि हवा उसी दर से जाती है।"
+     },
+     "question": {
+      "en": "How can two quantities change at the same time but not at the same rate?",
+      "hi": "दो राशियाँ एक साथ कैसे बदलें पर एक ही दर से नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Link the rates with a relation",
+      "hi": "दरें संबंध से जोड़ो"
+     },
+     "plain": {
+      "en": "When two quantities are tied by an equation, differentiating that equation in time ties their rates. This is how a known rate becomes an unknown one.",
+      "hi": "जब दो राशियाँ किसी समीकरण से जुड़ी हों, उस समीकरण का समय में अवकलन उनकी दरें जोड़ देता है। इसी से ज्ञात दर अज्ञात दर बनती है।"
+     },
+     "body": [
+      {
+       "en": "Differentiate the relation in time, then substitute the known rate.",
+       "hi": "संबंध का समय में अवकलन करो, फिर ज्ञात दर रखो।"
+      },
+      {
+       "en": "A derivative's units are the units of y divided by the units of x.",
+       "hi": "अवकलज की इकाई y की इकाई बटा x की इकाई।"
+      },
+      {
+       "en": "A negative rate means the quantity is falling.",
+       "hi": "ऋणात्मक दर का अर्थ राशि घट रही।"
+      }
+     ],
+     "board": {
+      "en": "If V = (4/3)πr³ then dV/dt = 4πr² (dr/dt).",
+      "hi": "यदि V = (4/3)πr³ तो dV/dt = 4πr² (dr/dt)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a known rate to an unknown one",
+      "hi": "ज्ञात दर से अज्ञात दर तक"
+     },
+     "caption": {
+      "en": "A balloon with its volume and radius labelled, and the two rates beside it.",
+      "hi": "गुब्बारा, आयतन और त्रिज्या अंकित, और साथ में दोनों दरें।"
+     },
+     "alt": {
+      "en": "A table of the steps from the relation to the unknown rate, with units.",
+      "hi": "संबंध से अज्ञात दर तक के क़दमों की तालिका, इकाइयों सहित।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\" style=\"font-size:12.2px\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Related rates",
+       "hi": "संबंधित दरें"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "relation",
+       "hi": "संबंध"
+      },
+      "r1b": {
+       "en": "write the relation",
+       "hi": "संबंध लिखो"
+      },
+      "r2": {
+       "en": "related rates",
+       "hi": "संबंधित दरें"
+      },
+      "r2b": {
+       "en": "differentiate in time",
+       "hi": "समय में अवकलन"
+      },
+      "r3": {
+       "en": "instantaneous rate",
+       "hi": "तात्कालिक दर"
+      },
+      "r3b": {
+       "en": "put in the known rate",
+       "hi": "ज्ञात दर रखो"
+      },
+      "r4": {
+       "en": "average rate",
+       "hi": "औसत दर"
+      },
+      "r4b": {
+       "en": "over an interval, not a point",
+       "hi": "अंतराल पर, बिंदु पर नहीं"
+      },
+      "r5": {
+       "en": "check",
+       "hi": "जाँच"
+      },
+      "r5b": {
+       "en": "check the units",
+       "hi": "इकाइयाँ जाँचो"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A balloon's volume grows at 100 cubic cm a second. Find dr/dt when r = 5 cm.",
+      "hi": "गुब्बारे का आयतन 100 घन सेमी प्रति सेकंड बढ़ता है। r = 5 सेमी पर dr/dt निकालो।"
+     },
+     "steps": [
+      {
+       "en": "V = (4/3)πr³, so dV/dr = 4πr².",
+       "hi": "V = (4/3)πr³, इसलिए dV/dr = 4πr²।"
+      },
+      {
+       "en": "Chain rule: dV/dt = 4πr² (dr/dt).",
+       "hi": "शृंखला नियम: dV/dt = 4πr² (dr/dt)।"
+      },
+      {
+       "en": "At r = 5, 4πr² = 100π.",
+       "hi": "r = 5 पर 4πr² = 100π।"
+      },
+      {
+       "en": "So dr/dt = 100/(100π) = 1/π cm a second.",
+       "hi": "इसलिए dr/dt = 100/(100π) = 1/π सेमी प्रति सेकंड।"
+      }
+     ],
+     "answer": {
+      "en": "dr/dt = 1/π cm a second.",
+      "hi": "dr/dt = 1/π सेमी प्रति सेकंड।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find dr/dt at r = 10 cm with the same volume rate.",
+       "hi": "अब उसी आयतन दर पर r = 10 सेमी पर dr/dt निकालो।"
+      },
+      "shown": [
+       {
+        "en": "4πr² = 400π, so dr/dt = 100/(400π) = 1/(4π) cm a second.",
+        "hi": "4πr² = 400π, इसलिए dr/dt = 100/(400π) = 1/(4π) सेमी प्रति सेकंड।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "At r = 10 cm the radius grows",
+        "hi": "r = 10 सेमी पर त्रिज्या बढ़ती है"
+       },
+       "options": [
+        {
+         "en": "four times slower than at r = 5",
+         "hi": "r = 5 से चार गुना धीमे"
+        },
+        {
+         "en": "at the same rate",
+         "hi": "उसी दर से"
+        },
+        {
+         "en": "twice as fast",
+         "hi": "दुगनी तेज़"
+        },
+        {
+         "en": "four times faster",
+         "hi": "चार गुना तेज़"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "r² is four times larger.",
+         "hi": "r² चार गुना बड़ा।"
+        },
+        {
+         "en": "The rate changes with r.",
+         "hi": "दर r के साथ बदलती।"
+        },
+        {
+         "en": "It slows, not speeds.",
+         "hi": "वह धीमी होती, तेज़ नहीं।"
+        },
+        {
+         "en": "The square is in the denominator.",
+         "hi": "वर्ग हर में है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch06-rate",
+     "before": {
+      "en": "The lab plots the ripple's area and shows its tangent slope growing as the radius grows.",
+      "hi": "लैब लहर का क्षेत्रफल खींचती है और त्रिज्या बढ़ने पर स्पर्श रेखा की ढाल बढ़ती दिखाती है।"
+     },
+     "after": {
+      "en": "A steady radius rate gives a growing area rate, because the slope is 2πr.",
+      "hi": "त्रिज्या की स्थिर दर से क्षेत्रफल की दर बढ़ती है, क्योंकि ढाल 2πr है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Differentiate the relation in time.",
+      "hi": "संबंध का समय में अवकलन करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For V = (4/3)πr³, dV/dr is",
+       "hi": "V = (4/3)πr³ के लिए dV/dr है"
+      },
+      "options": [
+       {
+        "en": "3πr²",
+        "hi": "3πr²"
+       },
+       {
+        "en": "4πr²",
+        "hi": "4πr²"
+       },
+       {
+        "en": "(4/3)πr²",
+        "hi": "(4/3)πr²"
+       },
+       {
+        "en": "4πr³",
+        "hi": "4πr³"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 4 is missing.",
+        "hi": "4 छूटा।"
+       },
+       {
+        "en": "The 3 cancels and the 4 stays.",
+        "hi": "3 कटता और 4 रहता।"
+       },
+       {
+        "en": "The 3 was not cancelled.",
+        "hi": "3 नहीं कटा।"
+       },
+       {
+        "en": "The power is 2.",
+        "hi": "घात 2 है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Units of a rate do not matter.",
+      "hi": "दर की इकाइयों से फ़र्क नहीं पड़ता।"
+     },
+     "right": {
+      "en": "The units tell you what the number means, and a rate with the wrong units is a wrong answer.",
+      "hi": "इकाइयाँ बताती हैं संख्या का अर्थ, और ग़लत इकाई वाली दर ग़लत उत्तर है।"
+     },
+     "why": {
+      "en": "A time derivative always carries 'per unit time' in its units.",
+      "hi": "समय के सापेक्ष अवकलज की इकाई में सदा 'प्रति इकाई समय' होता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Differentiate the relation in time to tie two rates.",
+       "hi": "दो दरें जोड़ने के लिए संबंध का समय में अवकलन।"
+      },
+      {
+       "en": "Substitute the known rate to find the unknown one.",
+       "hi": "अज्ञात दर के लिए ज्ञात दर रखो।"
+      },
+      {
+       "en": "A derivative's units are y's units per x's unit.",
+       "hi": "अवकलज की इकाई y प्रति x।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The air goes in at 100 cubic cm a second, but the radius grows at 1/π cm a second at r = 5 and four times slower at r = 10, because the surface 4πr² is doing the dividing.",
+      "hi": "हवा 100 घन सेमी प्रति सेकंड जाती है, पर r = 5 पर त्रिज्या 1/π सेमी प्रति सेकंड बढ़ती है और r = 10 पर चार गुना धीमे, क्योंकि 4πr² भाग दे रहा है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A derivative's units are",
+       "hi": "अवकलज की इकाइयाँ हैं"
+      },
+      "options": [
+       {
+        "en": "square units",
+        "hi": "वर्ग इकाई"
+       },
+       {
+        "en": "no units",
+        "hi": "कोई इकाई नहीं"
+       },
+       {
+        "en": "units of y per unit of x",
+        "hi": "y की इकाई प्रति x"
+       },
+       {
+        "en": "units of x per unit of y",
+        "hi": "x की इकाई प्रति y"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Square units belong to area.",
+        "hi": "वर्ग इकाई क्षेत्रफल की।"
+       },
+       {
+        "en": "It carries units.",
+        "hi": "इसकी इकाइयाँ हैं।"
+       },
+       {
+        "en": "It is a change in y per change in x.",
+        "hi": "y में परिवर्तन प्रति x।"
+       },
+       {
+        "en": "That is the reciprocal.",
+        "hi": "वह उल्टा है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For V = (4/3)πr³, dV/dt equals",
+       "hi": "V = (4/3)πr³ के लिए dV/dt बराबर"
+      },
+      "options": [
+       {
+        "en": "4πr²",
+        "hi": "4πr²"
+       },
+       {
+        "en": "(4/3)πr² (dr/dt)",
+        "hi": "(4/3)πr² (dr/dt)"
+       },
+       {
+        "en": "4πr³ (dr/dt)",
+        "hi": "4πr³ (dr/dt)"
+       },
+       {
+        "en": "4πr² (dr/dt)",
+        "hi": "4πr² (dr/dt)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "dr/dt is missing.",
+        "hi": "dr/dt छूटा।"
+       },
+       {
+        "en": "The 3 is not cancelled.",
+        "hi": "3 नहीं कटा।"
+       },
+       {
+        "en": "The power is 2.",
+        "hi": "घात 2 है।"
+       },
+       {
+        "en": "Chain rule with dV/dr.",
+        "hi": "dV/dr के साथ शृंखला नियम।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A quantity's rate is negative, so the quantity is",
+       "hi": "राशि की दर ऋणात्मक, इसलिए राशि"
+      },
+      "options": [
+       {
+        "en": "falling",
+        "hi": "घट रही"
+       },
+       {
+        "en": "rising",
+        "hi": "बढ़ रही"
+       },
+       {
+        "en": "constant",
+        "hi": "स्थिर"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A negative rate falls.",
+        "hi": "ऋणात्मक दर गिरती।"
+       },
+       {
+        "en": "Rising needs a positive rate.",
+        "hi": "बढ़ने के लिए धनात्मक।"
+       },
+       {
+        "en": "Constant needs zero.",
+        "hi": "स्थिर के लिए शून्य।"
+       },
+       {
+        "en": "The value is not zero.",
+        "hi": "मान शून्य नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If dV/dt = 100 and dV/dr = 100π at some r, then dr/dt is",
+       "hi": "यदि dV/dt = 100 और किसी r पर dV/dr = 100π, तो dr/dt है"
+      },
+      "options": [
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "1/π",
+        "hi": "1/π"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "100π",
+        "hi": "100π"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is dV/dt.",
+        "hi": "वह dV/dt है।"
+       },
+       {
+        "en": "Divide 100 by 100π.",
+        "hi": "100 को 100π से भाग।"
+       },
+       {
+        "en": "That is the reciprocal.",
+        "hi": "वह उल्टा है।"
+       },
+       {
+        "en": "That is dV/dr.",
+        "hi": "वह dV/dr है।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The average rate over an interval is",
+       "hi": "अंतराल पर औसत दर है"
+      },
+      "options": [
+       {
+        "en": "the derivative at the start",
+        "hi": "शुरू पर अवकलज"
+       },
+       {
+        "en": "zero always",
+        "hi": "सदा शून्य"
+       },
+       {
+        "en": "change in y over change in x",
+        "hi": "y में परिवर्तन बटा x में परिवर्तन"
+       },
+       {
+        "en": "the derivative at the end",
+        "hi": "अंत पर अवकलज"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is also instantaneous.",
+        "hi": "वह भी तात्कालिक।"
+       },
+       {
+        "en": "Only for constants.",
+        "hi": "सिर्फ़ अचरों के लिए।"
+       },
+       {
+        "en": "It is a chord's slope.",
+        "hi": "वह जीवा की ढाल है।"
+       },
+       {
+        "en": "That is instantaneous.",
+        "hi": "वह तात्कालिक है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A balloon filled at a steady volume rate has a radius that grows",
+       "hi": "स्थिर आयतन दर से भरते गुब्बारे की त्रिज्या बढ़ती"
+      },
+      "options": [
+       {
+        "en": "faster as it gets bigger",
+        "hi": "बड़ा होने पर तेज़"
+       },
+       {
+        "en": "at a constant rate",
+        "hi": "अचर दर से"
+       },
+       {
+        "en": "not at all",
+        "hi": "बिलकुल नहीं"
+       },
+       {
+        "en": "slower as it gets bigger",
+        "hi": "बड़ा होने पर धीमे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The surface divides.",
+        "hi": "सतह भाग देती।"
+       },
+       {
+        "en": "Only a cylinder would.",
+        "hi": "सिर्फ़ बेलन में।"
+       },
+       {
+        "en": "It does grow.",
+        "hi": "वह बढ़ती है।"
+       },
+       {
+        "en": "4πr² grows, so dr/dt falls.",
+        "hi": "4πr² बढ़ता, इसलिए dr/dt घटती।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Related rates are found by",
+       "hi": "संबंधित दरें मिलती हैं"
+      },
+      "options": [
+       {
+        "en": "differentiating the relation in time",
+        "hi": "संबंध का समय में अवकलन कर"
+       },
+       {
+        "en": "integrating the relation",
+        "hi": "संबंध का समाकलन कर"
+       },
+       {
+        "en": "squaring the relation",
+        "hi": "संबंध का वर्ग कर"
+       },
+       {
+        "en": "plotting the relation",
+        "hi": "संबंध खींच कर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One derivative ties the rates.",
+        "hi": "एक अवकलज दरें जोड़ता।"
+       },
+       {
+        "en": "Integration goes the other way.",
+        "hi": "समाकलन उल्टा है।"
+       },
+       {
+        "en": "Squaring changes the relation.",
+        "hi": "वर्ग संबंध बदलता।"
+       },
+       {
+        "en": "A plot shows, it does not give a rate.",
+        "hi": "ग्राफ़ दिखाता, दर नहीं देता।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A ripple's area rate at r = 5 with dr/dt = 2 is",
+       "hi": "r = 5, dr/dt = 2 पर लहर के क्षेत्रफल की दर है"
+      },
+      "options": [
+       {
+        "en": "100π",
+        "hi": "100π"
+       },
+       {
+        "en": "20π",
+        "hi": "20π"
+       },
+       {
+        "en": "10π",
+        "hi": "10π"
+       },
+       {
+        "en": "4π",
+        "hi": "4π"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 2πr².",
+        "hi": "वह 2πr² है।"
+       },
+       {
+        "en": "2πr times 2.",
+        "hi": "2πr गुणा 2।"
+       },
+       {
+        "en": "dr/dt not used.",
+        "hi": "dr/dt नहीं लगा।"
+       },
+       {
+        "en": "That is the radius rate squared.",
+        "hi": "वह त्रिज्या दर का वर्ग।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Increasing and decreasing functions",
+    "hi": "वर्धमान और ह्रासमान फलन"
+   },
+   "short": {
+    "en": "Increasing and decreasing",
+    "hi": "वर्धमान और ह्रासमान"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Test a function's direction from the sign of its derivative.",
+     "hi": "अवकलज के चिह्न से फलन की दिशा जाँचना।"
+    },
+    {
+     "en": "Find the intervals where a function rises or falls.",
+     "hi": "वे अंतराल निकालना जहाँ फलन बढ़ता या घटता।"
+    },
+    {
+     "en": "Separate a strict rise from a flat stretch.",
+     "hi": "कठोर वृद्धि को सपाट हिस्से से अलग करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Increasing function",
+     "hi": "वर्धमान फलन",
+     "gloss": {
+      "en": "A function whose values rise as x rises.",
+      "hi": "फलन जिसके मान x बढ़ने पर बढ़ते।"
+     }
+    },
+    {
+     "en": "Critical point",
+     "hi": "क्रांतिक बिंदु",
+     "gloss": {
+      "en": "A point where the derivative is zero or does not exist.",
+      "hi": "जहाँ अवकलज शून्य या अनुपस्थित।"
+     }
+    },
+    {
+     "en": "Interval of increase",
+     "hi": "वृद्धि का अंतराल",
+     "gloss": {
+      "en": "The stretch of x where the function rises.",
+      "hi": "x का वह भाग जहाँ फलन बढ़ता।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: for V = (4/3)πr³, dV/dr is",
+      "hi": "इस चैप्टर का टॉपिक 2: V = (4/3)πr³ के लिए dV/dr है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "4πr²",
+       "hi": "4πr²"
+      },
+      "options": [
+       {
+        "en": "3πr²",
+        "hi": "3πr²"
+       },
+       {
+        "en": "2πr",
+        "hi": "2πr"
+       },
+       {
+        "en": "(4/3)πr²",
+        "hi": "(4/3)πr²"
+       },
+       {
+        "en": "4πr³",
+        "hi": "4πr³"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 4 is missing.",
+        "hi": "4 छूटा।"
+       },
+       {
+        "en": "That is a circle's rate.",
+        "hi": "वह वृत्त की दर।"
+       },
+       {
+        "en": "The 3 cancels, the 4 stays.",
+        "hi": "3 कटता, 4 रहता।"
+       },
+       {
+        "en": "The 3 was not cancelled.",
+        "hi": "3 नहीं कटा।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A hiker's path climbs, levels off at a ridge, then drops. On a map the climbing stretches are exactly where the slope is positive.",
+      "hi": "राहगीर का रास्ता चढ़ता, ढाल पर सपाट होता, फिर उतरता है। नक़्शे पर चढ़ने के हिस्से वही हैं जहाँ ढाल धनात्मक।"
+     },
+     "question": {
+      "en": "How can the slope alone tell you where a path climbs and where it drops?",
+      "hi": "अकेली ढाल कैसे बताए कहाँ रास्ता चढ़ता और कहाँ उतरता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Read the sign of the derivative",
+      "hi": "अवकलज का चिह्न पढ़ो"
+     },
+     "plain": {
+      "en": "On an interval, a positive derivative means the function is increasing and a negative one means it is decreasing. The places where the derivative is zero split the intervals.",
+      "hi": "किसी अंतराल पर धनात्मक अवकलज का अर्थ फलन वर्धमान और ऋणात्मक का अर्थ ह्रासमान। जहाँ अवकलज शून्य, वही अंतराल बाँटते हैं।"
+     },
+     "body": [
+      {
+       "en": "Find f′, then the points where f′ = 0.",
+       "hi": "f′ निकालो, फिर जहाँ f′ = 0 वे बिंदु।"
+      },
+      {
+       "en": "Test the sign of f′ inside each interval between those points.",
+       "hi": "उन बिंदुओं के बीच हर अंतराल में f′ का चिह्न जाँचो।"
+      },
+      {
+       "en": "A positive sign means increasing, a negative sign decreasing.",
+       "hi": "धनात्मक चिह्न वृद्धि, ऋणात्मक ह्रास।"
+      }
+     ],
+     "board": {
+      "en": "f is increasing where f′ > 0 and decreasing where f′ < 0.",
+      "hi": "f वहाँ वर्धमान जहाँ f′ > 0 और ह्रासमान जहाँ f′ < 0।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The sign of the derivative decides",
+      "hi": "अवकलज का चिह्न तय करता"
+     },
+     "caption": {
+      "en": "A curve rising, flattening and falling, with the sign of its slope written under each stretch.",
+      "hi": "वक्र चढ़ता, सपाट होता, गिरता, और हर हिस्से के नीचे ढाल का चिह्न।"
+     },
+     "alt": {
+      "en": "A table of the three stretches and the derivative's sign in each.",
+      "hi": "तीन हिस्सों और हर एक में अवकलज के चिह्न की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\" style=\"font-size:11.8px\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:11.2px\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\" style=\"font-size:12.2px\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Sign of the derivative",
+       "hi": "अवकलज का चिह्न"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "increasing function",
+       "hi": "वर्धमान फलन"
+      },
+      "r1b": {
+       "en": "f′ is positive",
+       "hi": "f′ धनात्मक"
+      },
+      "r2": {
+       "en": "critical point",
+       "hi": "क्रांतिक बिंदु"
+      },
+      "r2b": {
+       "en": "f′ is zero",
+       "hi": "f′ शून्य"
+      },
+      "r3": {
+       "en": "interval of increase",
+       "hi": "वृद्धि का अंतराल"
+      },
+      "r3b": {
+       "en": "rise across the stretch",
+       "hi": "भाग में वृद्धि"
+      },
+      "r4": {
+       "en": "decreasing",
+       "hi": "ह्रासमान"
+      },
+      "r4b": {
+       "en": "f′ is negative",
+       "hi": "f′ ऋणात्मक"
+      },
+      "r5": {
+       "en": "test",
+       "hi": "जाँच"
+      },
+      "r5b": {
+       "en": "pick a point in each interval",
+       "hi": "हर अंतराल में बिंदु लो"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find where f(x) = x² − 4x is increasing.",
+      "hi": "f(x) = x² − 4x कहाँ वर्धमान है, निकालो।"
+     },
+     "steps": [
+      {
+       "en": "f′(x) = 2x − 4.",
+       "hi": "f′(x) = 2x − 4।"
+      },
+      {
+       "en": "Set f′ = 0: x = 2.",
+       "hi": "f′ = 0 रखो: x = 2।"
+      },
+      {
+       "en": "For x < 2, f′ is negative; for x > 2, f′ is positive.",
+       "hi": "x < 2 पर f′ ऋणात्मक; x > 2 पर f′ धनात्मक।"
+      },
+      {
+       "en": "So f increases on (2, ∞) and decreases on (−∞, 2).",
+       "hi": "इसलिए f, (2, ∞) पर बढ़ता और (−∞, 2) पर घटता।"
+      }
+     ],
+     "answer": {
+      "en": "Increasing on (2, ∞), decreasing on (−∞, 2).",
+      "hi": "(2, ∞) पर वर्धमान, (−∞, 2) पर ह्रासमान।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now do the same for f(x) = x³ − 3x.",
+       "hi": "अब f(x) = x³ − 3x के लिए वही करो।"
+      },
+      "shown": [
+       {
+        "en": "f′ = 3x² − 3 = 3(x − 1)(x + 1), zero at ±1, so f increases outside [−1, 1] and decreases inside it.",
+        "hi": "f′ = 3x² − 3 = 3(x − 1)(x + 1), ±1 पर शून्य, इसलिए f, [−1, 1] के बाहर बढ़ता और अंदर घटता।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For f(x) = x³ − 3x, f is increasing on",
+        "hi": "f(x) = x³ − 3x के लिए f वर्धमान है"
+       },
+       "options": [
+        {
+         "en": "(−1, 1)",
+         "hi": "(−1, 1)"
+        },
+        {
+         "en": "(0, ∞) only",
+         "hi": "सिर्फ़ (0, ∞)"
+        },
+        {
+         "en": "everywhere",
+         "hi": "हर जगह"
+        },
+        {
+         "en": "(−∞, −1) and (1, ∞)",
+         "hi": "(−∞, −1) और (1, ∞)"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is where f decreases.",
+         "hi": "वहाँ f घटता।"
+        },
+        {
+         "en": "The left branch is left out.",
+         "hi": "बायाँ भाग छूटा।"
+        },
+        {
+         "en": "f′ is negative in the middle.",
+         "hi": "बीच में f′ ऋणात्मक।"
+        },
+        {
+         "en": "f′ is positive outside the roots.",
+         "hi": "मूलों के बाहर f′ धनात्मक।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch06-increasing",
+     "before": {
+      "en": "The lab moves a point along a curve and shows the sign of the slope as the curve rises and falls.",
+      "hi": "लैब वक्र पर बिंदु चलाती है और वक्र के चढ़ने-उतरने पर ढाल का चिह्न दिखाती है।"
+     },
+     "after": {
+      "en": "The slope changes sign exactly at the flat point.",
+      "hi": "ढाल का चिह्न ठीक सपाट बिंदु पर बदलता।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Factor the derivative to find where it is zero.",
+      "hi": "शून्य जानने के लिए अवकलज के गुणनखंड करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For f(x) = x² − 4x, f′(x) is",
+       "hi": "f(x) = x² − 4x के लिए f′(x) है"
+      },
+      "options": [
+       {
+        "en": "2x − 4",
+        "hi": "2x − 4"
+       },
+       {
+        "en": "x − 4",
+        "hi": "x − 4"
+       },
+       {
+        "en": "2x",
+        "hi": "2x"
+       },
+       {
+        "en": "x² − 4",
+        "hi": "x² − 4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each term differentiates.",
+        "hi": "हर पद अवकलित।"
+       },
+       {
+        "en": "The 2 is missing.",
+        "hi": "2 छूटा।"
+       },
+       {
+        "en": "−4 does not vanish.",
+        "hi": "−4 नहीं मिटता।"
+       },
+       {
+        "en": "The square stays.",
+        "hi": "वर्ग रह गया।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A zero derivative always means a maximum.",
+      "hi": "शून्य अवकलज सदा अधिकतम दर्शाता।"
+     },
+     "right": {
+      "en": "A zero derivative only means the curve is flat there; it could be a top, a bottom, or a flat shelf.",
+      "hi": "शून्य अवकलज का अर्थ सिर्फ़ यह कि वक्र वहाँ सपाट; वह शिखर, तल या सपाट पट्टी हो सकता।"
+     },
+     "why": {
+      "en": "The sign on either side of the zero is what decides.",
+      "hi": "निर्णय शून्य के दोनों ओर का चिह्न करता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "f is increasing where f′ > 0 and decreasing where f′ < 0.",
+       "hi": "f वहाँ वर्धमान जहाँ f′ > 0, ह्रासमान जहाँ f′ < 0।"
+      },
+      {
+       "en": "The zeros of f′ split the intervals to test.",
+       "hi": "f′ के शून्य जाँचने के अंतराल बाँटते।"
+      },
+      {
+       "en": "A zero derivative alone does not prove a maximum.",
+       "hi": "अकेला शून्य अवकलज अधिकतम सिद्ध नहीं करता।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The ridge is where the slope is zero; the climbing is where it is positive and the dropping is where it is negative, so the sign of f′ maps the whole path.",
+      "hi": "ढाल शून्य वहीं जहाँ कटक है; चढ़ना वहाँ जहाँ धनात्मक और उतरना वहाँ जहाँ ऋणात्मक, इसलिए f′ का चिह्न पूरा रास्ता बता देता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "f is decreasing on an interval when",
+       "hi": "f किसी अंतराल पर ह्रासमान जब"
+      },
+      "options": [
+       {
+        "en": "f = 0 there",
+        "hi": "वहाँ f = 0"
+       },
+       {
+        "en": "f′ < 0 there",
+        "hi": "वहाँ f′ < 0"
+       },
+       {
+        "en": "f′ > 0 there",
+        "hi": "वहाँ f′ > 0"
+       },
+       {
+        "en": "f′ = 0 there",
+        "hi": "वहाँ f′ = 0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The value need not be zero.",
+        "hi": "मान शून्य ज़रूरी नहीं।"
+       },
+       {
+        "en": "A negative slope falls.",
+        "hi": "ऋणात्मक ढाल गिरती।"
+       },
+       {
+        "en": "That is increasing.",
+        "hi": "वह वृद्धि है।"
+       },
+       {
+        "en": "That is flat.",
+        "hi": "वह सपाट।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For f(x) = x² − 4x, the critical point is x =",
+       "hi": "f(x) = x² − 4x का क्रांतिक बिंदु x ="
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "f′(0) = −4.",
+        "hi": "f′(0) = −4।"
+       },
+       {
+        "en": "−2 is not a root.",
+        "hi": "−2 मूल नहीं।"
+       },
+       {
+        "en": "2x − 4 = 0 gives 2.",
+        "hi": "2x − 4 = 0 से 2।"
+       },
+       {
+        "en": "4 is the constant.",
+        "hi": "4 अचर है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = x² − 4x is increasing on",
+       "hi": "f(x) = x² − 4x वर्धमान है"
+      },
+      "options": [
+       {
+        "en": "(−∞, 2)",
+        "hi": "(−∞, 2)"
+       },
+       {
+        "en": "(−∞, ∞)",
+        "hi": "(−∞, ∞)"
+       },
+       {
+        "en": "(0, 4)",
+        "hi": "(0, 4)"
+       },
+       {
+        "en": "(2, ∞)",
+        "hi": "(2, ∞)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "There f′ < 0.",
+        "hi": "वहाँ f′ < 0।"
+       },
+       {
+        "en": "It falls below 2.",
+        "hi": "2 के नीचे घटता।"
+       },
+       {
+        "en": "f′ is negative in part of it.",
+        "hi": "उसके भाग में f′ ऋणात्मक।"
+       },
+       {
+        "en": "f′ > 0 above 2.",
+        "hi": "2 के ऊपर f′ > 0।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A zero derivative at a point means",
+       "hi": "किसी बिंदु पर शून्य अवकलज का अर्थ"
+      },
+      "options": [
+       {
+        "en": "the tangent is horizontal",
+        "hi": "स्पर्श रेखा क्षैतिज"
+       },
+       {
+        "en": "there is a maximum",
+        "hi": "वहाँ अधिकतम"
+       },
+       {
+        "en": "there is a minimum",
+        "hi": "वहाँ न्यूनतम"
+       },
+       {
+        "en": "the function is zero",
+        "hi": "फलन शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A zero slope is flat.",
+        "hi": "शून्य ढाल सपाट।"
+       },
+       {
+        "en": "It could be a minimum.",
+        "hi": "वह न्यूनतम हो सकता।"
+       },
+       {
+        "en": "It could be a maximum.",
+        "hi": "वह अधिकतम हो सकता।"
+       },
+       {
+        "en": "The value is separate.",
+        "hi": "मान अलग बात।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For f(x) = x³ − 3x, the critical points are",
+       "hi": "f(x) = x³ − 3x के क्रांतिक बिंदु हैं"
+      },
+      "options": [
+       {
+        "en": "1 only",
+        "hi": "सिर्फ़ 1"
+       },
+       {
+        "en": "±1",
+        "hi": "±1"
+       },
+       {
+        "en": "0 and 3",
+        "hi": "0 और 3"
+       },
+       {
+        "en": "±3",
+        "hi": "±3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both roots count.",
+        "hi": "दोनों मूल गिनते।"
+       },
+       {
+        "en": "3(x² − 1) = 0.",
+        "hi": "3(x² − 1) = 0।"
+       },
+       {
+        "en": "That is not factored.",
+        "hi": "वह गुणनखंड नहीं।"
+       },
+       {
+        "en": "The root of 3 is not involved.",
+        "hi": "3 का मूल नहीं।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If f′ changes from positive to negative at c, then at c f has",
+       "hi": "यदि c पर f′ धनात्मक से ऋणात्मक हो, तो c पर f का"
+      },
+      "options": [
+       {
+        "en": "no extremum",
+        "hi": "कोई चरम नहीं"
+       },
+       {
+        "en": "a vertical tangent",
+        "hi": "ऊर्ध्वाधर स्पर्श रेखा"
+       },
+       {
+        "en": "a local maximum",
+        "hi": "स्थानीय अधिकतम"
+       },
+       {
+        "en": "a local minimum",
+        "hi": "स्थानीय न्यूनतम"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The sign does change.",
+        "hi": "चिह्न बदलता है।"
+       },
+       {
+        "en": "Vertical needs an infinite slope.",
+        "hi": "ऊर्ध्वाधर के लिए अनंत ढाल।"
+       },
+       {
+        "en": "Rising then falling is a top.",
+        "hi": "चढ़कर गिरना शिखर।"
+       },
+       {
+        "en": "That needs the other order.",
+        "hi": "उसके लिए उल्टा क्रम।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The zeros of f′ are used to",
+       "hi": "f′ के शून्य काम आते हैं"
+      },
+      "options": [
+       {
+        "en": "find f(0)",
+        "hi": "f(0) निकालने"
+       },
+       {
+        "en": "compute the area",
+        "hi": "क्षेत्रफल निकालने"
+       },
+       {
+        "en": "draw the axes",
+        "hi": "अक्ष खींचने"
+       },
+       {
+        "en": "split the intervals to test",
+        "hi": "जाँचने के अंतराल बाँटने"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That needs x = 0.",
+        "hi": "उसके लिए x = 0।"
+       },
+       {
+        "en": "Area is not the question.",
+        "hi": "क्षेत्रफल प्रश्न नहीं।"
+       },
+       {
+        "en": "Axes need no zeros.",
+        "hi": "अक्षों को शून्य नहीं चाहिए।"
+       },
+       {
+        "en": "The sign is constant between them.",
+        "hi": "उनके बीच चिह्न स्थिर।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "On the hiker's map, the dropping stretch has",
+       "hi": "राहगीर के नक़्शे पर उतरते हिस्से में"
+      },
+      "options": [
+       {
+        "en": "a negative slope",
+        "hi": "ऋणात्मक ढाल"
+       },
+       {
+        "en": "a positive slope",
+        "hi": "धनात्मक ढाल"
+       },
+       {
+        "en": "zero slope",
+        "hi": "शून्य ढाल"
+       },
+       {
+        "en": "no slope",
+        "hi": "कोई ढाल नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Dropping means falling.",
+        "hi": "उतरना मतलब गिरना।"
+       },
+       {
+        "en": "That is the climb.",
+        "hi": "वह चढ़ाई है।"
+       },
+       {
+        "en": "Zero is the ridge.",
+        "hi": "शून्य कटक है।"
+       },
+       {
+        "en": "The slope exists there.",
+        "hi": "वहाँ ढाल है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Maxima and minima: first derivative test and the closed interval method",
+    "hi": "उच्चतम और निम्नतम: प्रथम अवकलज परीक्षण और बंद अंतराल विधि"
+   },
+   "short": {
+    "en": "Maxima and minima",
+    "hi": "उच्चतम और निम्नतम"
+   },
+   "minutes": 16,
+   "ncert": [
+    "6.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Use the first derivative test to classify a critical point.",
+     "hi": "क्रांतिक बिंदु वर्गीकृत करने के लिए प्रथम अवकलज परीक्षण लगाना।"
+    },
+    {
+     "en": "Find the absolute largest and smallest values on a closed interval.",
+     "hi": "बंद अंतराल पर निरपेक्ष उच्चतम और निम्नतम मान निकालना।"
+    },
+    {
+     "en": "Solve a box problem by writing one quantity in one variable.",
+     "hi": "एक राशि को एक चर में लिखकर बक्से की समस्या हल करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Local maximum",
+     "hi": "स्थानीय उच्चतम",
+     "gloss": {
+      "en": "A value larger than nearby values of the function.",
+      "hi": "आसपास के मानों से बड़ा मान।"
+     }
+    },
+    {
+     "en": "Absolute maximum",
+     "hi": "निरपेक्ष उच्चतम",
+     "gloss": {
+      "en": "The largest value on the whole interval.",
+      "hi": "पूरे अंतराल पर सबसे बड़ा मान।"
+     }
+    },
+    {
+     "en": "Closed interval method",
+     "hi": "बंद अंतराल विधि",
+     "gloss": {
+      "en": "Compare the critical values with the values at the ends.",
+      "hi": "क्रांतिक मानों की सिरों के मानों से तुलना।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: f(x) = x³ − 3x increases on",
+      "hi": "इस चैप्टर का टॉपिक 3: f(x) = x³ − 3x वर्धमान है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "(−∞, −1) and (1, ∞)",
+       "hi": "(−∞, −1) और (1, ∞)"
+      },
+      "options": [
+       {
+        "en": "(−∞, 0)",
+        "hi": "(−∞, 0)"
+       },
+       {
+        "en": "(−1, 1)",
+        "hi": "(−1, 1)"
+       },
+       {
+        "en": "(0, ∞)",
+        "hi": "(0, ∞)"
+       },
+       {
+        "en": "everywhere",
+        "hi": "हर जगह"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "f′ is negative in the middle.",
+        "hi": "बीच में ऋणात्मक।"
+       },
+       {
+        "en": "f′ is positive outside the roots.",
+        "hi": "मूलों के बाहर f′ धनात्मक।"
+       },
+       {
+        "en": "There it decreases.",
+        "hi": "वहाँ घटता।"
+       },
+       {
+        "en": "The left branch is left out.",
+        "hi": "बायाँ भाग छूटा।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Test the sign change, then the ends",
+      "hi": "पहले चिह्न-परिवर्तन, फिर सिरे"
+     },
+     "plain": {
+      "en": "A critical point is a local maximum if f′ turns from positive to negative there and a local minimum if it turns from negative to positive. On a closed interval the absolute extremes are among the critical values and the two end values.",
+      "hi": "क्रांतिक बिंदु स्थानीय उच्चतम है यदि f′ वहाँ धनात्मक से ऋणात्मक हो, और स्थानीय निम्नतम यदि ऋणात्मक से धनात्मक। बंद अंतराल पर निरपेक्ष चरम क्रांतिक मानों और दोनों सिरों के मानों में से होते हैं।"
+     },
+     "body": [
+      {
+       "en": "First derivative test: check the sign of f′ on each side of the critical point.",
+       "hi": "प्रथम अवकलज परीक्षण: क्रांतिक बिंदु के दोनों ओर f′ का चिह्न देखो।"
+      },
+      {
+       "en": "Closed interval method: list the critical values and both end values, then compare.",
+       "hi": "बंद अंतराल विधि: क्रांतिक मान और दोनों सिरों के मान लिखो, फिर तुलना।"
+      },
+      {
+       "en": "For a word problem, write the quantity in one variable before differentiating.",
+       "hi": "शब्द-समस्या में पहले राशि को एक चर में लिखो, फिर अवकलन।"
+      }
+     ],
+     "board": {
+      "en": "On [a, b], compare f at the critical points and at a and b.",
+      "hi": "[a, b] पर क्रांतिक बिंदुओं और a, b पर f की तुलना करो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two tests, one best value",
+      "hi": "दो परीक्षण, एक सर्वोत्तम मान"
+     },
+     "caption": {
+      "en": "A curve with a peak and a trough marked, and the four values to compare on a closed interval.",
+      "hi": "वक्र पर शिखर और गर्त अंकित, और बंद अंतराल पर तुलना के चार मान।"
+     },
+     "alt": {
+      "en": "A table of the first derivative test and the closed interval method side by side.",
+      "hi": "प्रथम अवकलज परीक्षण और बंद अंतराल विधि की साथ-साथ तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Maxima and minima",
+       "hi": "उच्चतम और निम्नतम"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "test",
+       "hi": "परीक्षण"
+      },
+      "r1": {
+       "en": "local maximum",
+       "hi": "स्थानीय उच्चतम"
+      },
+      "r1b": {
+       "en": "f′ goes + to −",
+       "hi": "f′ + से −"
+      },
+      "r2": {
+       "en": "local minimum",
+       "hi": "स्थानीय निम्नतम"
+      },
+      "r2b": {
+       "en": "f′ goes − to +",
+       "hi": "f′ − से +"
+      },
+      "r3": {
+       "en": "absolute maximum",
+       "hi": "निरपेक्ष उच्चतम"
+      },
+      "r3b": {
+       "en": "largest on the interval",
+       "hi": "अंतराल पर सबसे बड़ा"
+      },
+      "r4": {
+       "en": "compare",
+       "hi": "तुलना"
+      },
+      "r4b": {
+       "en": "closed interval method",
+       "hi": "बंद अंतराल विधि"
+      },
+      "r5": {
+       "en": "step",
+       "hi": "क़दम"
+      },
+      "r5b": {
+       "en": "one variable first",
+       "hi": "पहले एक चर"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A 24 cm square sheet has squares of side x cut from each corner. Find the x that gives the largest box.",
+      "hi": "24 सेमी वर्ग चादर के हर कोने से x भुजा के वर्ग काटे जाते हैं। सबसे बड़ा बक्सा देने वाला x निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The box has base (24 − 2x) by (24 − 2x) and height x.",
+       "hi": "बक्से का आधार (24 − 2x) गुणा (24 − 2x) और ऊँचाई x।"
+      },
+      {
+       "en": "Volume V = x(24 − 2x)², with 0 < x < 12.",
+       "hi": "आयतन V = x(24 − 2x)², 0 < x < 12।"
+      },
+      {
+       "en": "V′ = (24 − 2x)² − 4x(24 − 2x) = (24 − 2x)(24 − 6x), zero at x = 12 and x = 4.",
+       "hi": "V′ = (24 − 2x)² − 4x(24 − 2x) = (24 − 2x)(24 − 6x), x = 12 और x = 4 पर शून्य।"
+      },
+      {
+       "en": "x = 4 gives the largest volume, 1024 cubic cm.",
+       "hi": "x = 4 सबसे बड़ा आयतन देता, 1024 घन सेमी।"
+      }
+     ],
+     "answer": {
+      "en": "x = 4 cm, volume 1024 cubic cm.",
+      "hi": "x = 4 सेमी, आयतन 1024 घन सेमी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the largest volume if the sheet is 18 cm square.",
+       "hi": "अब 18 सेमी वर्ग चादर पर सबसे बड़ा आयतन निकालो।"
+      },
+      "shown": [
+       {
+        "en": "V = x(18 − 2x)² gives V′ zero at x = 3, so the largest volume is 3 × 12² = 432 cubic cm.",
+        "hi": "V = x(18 − 2x)² से V′ शून्य x = 3 पर, इसलिए सबसे बड़ा आयतन 3 × 12² = 432 घन सेमी।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For the 18 cm sheet, the best x is",
+        "hi": "18 सेमी चादर के लिए सबसे अच्छा x है"
+       },
+       "options": [
+        {
+         "en": "6 cm",
+         "hi": "6 सेमी"
+        },
+        {
+         "en": "9 cm",
+         "hi": "9 सेमी"
+        },
+        {
+         "en": "3 cm",
+         "hi": "3 सेमी"
+        },
+        {
+         "en": "4 cm",
+         "hi": "4 सेमी"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is a third of the side.",
+         "hi": "वह भुजा का तिहाई।"
+        },
+        {
+         "en": "That is half the side.",
+         "hi": "वह भुजा का आधा।"
+        },
+        {
+         "en": "A sixth of the side.",
+         "hi": "भुजा का छठा भाग।"
+        },
+        {
+         "en": "That is the 24 cm answer.",
+         "hi": "वह 24 सेमी का उत्तर।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch06-box",
+     "before": {
+      "en": "The lab folds a box from a square sheet and shows the volume peak as the cut size changes.",
+      "hi": "लैब वर्ग चादर से बक्सा मोड़ती है और कटाई बदलने पर आयतन का शिखर दिखाती है।"
+     },
+     "after": {
+      "en": "The volume rises, peaks at a sixth of the side, then falls, so the peak is a maximum by the sign change.",
+      "hi": "आयतन बढ़ता, भुजा के छठे भाग पर शिखर, फिर गिरता, इसलिए चिह्न-परिवर्तन से वह उच्चतम।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the quantity in one variable first.",
+      "hi": "पहले राशि को एक चर में लिखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The box volume for a sheet of side s is",
+       "hi": "भुजा s की चादर के बक्से का आयतन है"
+      },
+      "options": [
+       {
+        "en": "x(s − x)²",
+        "hi": "x(s − x)²"
+       },
+       {
+        "en": "s x²",
+        "hi": "s x²"
+       },
+       {
+        "en": "x²(s − 2x)",
+        "hi": "x²(s − 2x)"
+       },
+       {
+        "en": "x(s − 2x)²",
+        "hi": "x(s − 2x)²"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only one x is lost per side.",
+        "hi": "हर ओर एक ही x जाता।"
+       },
+       {
+        "en": "The base is not s.",
+        "hi": "आधार s नहीं।"
+       },
+       {
+        "en": "The height is x once.",
+        "hi": "ऊँचाई x एक बार।"
+       },
+       {
+        "en": "Both sides lose 2x.",
+        "hi": "दोनों ओर से 2x जाता।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The largest value on a closed interval is always at a critical point.",
+      "hi": "बंद अंतराल पर सबसे बड़ा मान सदा क्रांतिक बिंदु पर होता।"
+     },
+     "right": {
+      "en": "It can sit at an end point, where the derivative need not be zero, which is why the ends must be checked.",
+      "hi": "वह सिरे पर हो सकता, जहाँ अवकलज शून्य ज़रूरी नहीं, इसीलिए सिरे जाँचने पड़ते।"
+     },
+     "why": {
+      "en": "A critical point gives only a candidate; the comparison decides.",
+      "hi": "क्रांतिक बिंदु सिर्फ़ उम्मीदवार; निर्णय तुलना करती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "First derivative test: a + to − change gives a local maximum.",
+       "hi": "प्रथम अवकलज परीक्षण: + से − परिवर्तन स्थानीय उच्चतम।"
+      },
+      {
+       "en": "On a closed interval compare critical values with both end values.",
+       "hi": "बंद अंतराल पर क्रांतिक मान सिरों के मानों से तुलो।"
+      },
+      {
+       "en": "In a word problem, reduce to one variable before differentiating.",
+       "hi": "शब्द-समस्या में अवकलन से पहले एक चर में लाओ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The tin maker cuts 4 cm squares from a 24 cm sheet and gets 1024 cubic cm, because the volume's derivative vanishes there and the ends give nothing; on a closed interval the ends are always checked beside the critical points.",
+      "hi": "टिन बनाने वाला 24 सेमी चादर से 4 सेमी वर्ग काटकर 1024 घन सेमी पाता है, क्योंकि आयतन का अवकलज वहाँ शून्य और सिरे कुछ नहीं देते; बंद अंतराल पर सिरे सदा क्रांतिक बिंदुओं के साथ जाँचे जाते।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A local maximum has f′ changing from",
+       "hi": "स्थानीय उच्चतम में f′ बदलता है"
+      },
+      "options": [
+       {
+        "en": "positive to negative",
+        "hi": "धनात्मक से ऋणात्मक"
+       },
+       {
+        "en": "negative to positive",
+        "hi": "ऋणात्मक से धनात्मक"
+       },
+       {
+        "en": "zero to zero",
+        "hi": "शून्य से शून्य"
+       },
+       {
+        "en": "positive to positive",
+        "hi": "धनात्मक से धनात्मक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Rise then fall is a top.",
+        "hi": "चढ़कर गिरना शिखर।"
+       },
+       {
+        "en": "That is a minimum.",
+        "hi": "वह न्यूनतम।"
+       },
+       {
+        "en": "No change means no extreme.",
+        "hi": "बदलाव नहीं मतलब चरम नहीं।"
+       },
+       {
+        "en": "Then it keeps rising.",
+        "hi": "तब वह बढ़ता रहता।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The closed interval method compares",
+       "hi": "बंद अंतराल विधि तुलना करती है"
+      },
+      "options": [
+       {
+        "en": "the derivative with zero",
+        "hi": "अवकलज को शून्य से"
+       },
+       {
+        "en": "critical values with end values",
+        "hi": "क्रांतिक मान सिरों के मानों से"
+       },
+       {
+        "en": "only critical values",
+        "hi": "सिर्फ़ क्रांतिक मान"
+       },
+       {
+        "en": "only end values",
+        "hi": "सिर्फ़ सिरों के मान"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That finds candidates only.",
+        "hi": "वह सिर्फ़ उम्मीदवार देता।"
+       },
+       {
+        "en": "Both can hold the extreme.",
+        "hi": "दोनों में चरम हो सकता।"
+       },
+       {
+        "en": "An end may win.",
+        "hi": "सिरा जीत सकता।"
+       },
+       {
+        "en": "A critical point may win.",
+        "hi": "क्रांतिक बिंदु जीत सकता।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For V = x(24 − 2x)², V′ is zero at x =",
+       "hi": "V = x(24 − 2x)² के लिए V′ शून्य है x ="
+      },
+      "options": [
+       {
+        "en": "6 and 12",
+        "hi": "6 और 12"
+       },
+       {
+        "en": "12 only",
+        "hi": "सिर्फ़ 12"
+       },
+       {
+        "en": "4 and 12",
+        "hi": "4 और 12"
+       },
+       {
+        "en": "4 only",
+        "hi": "सिर्फ़ 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is not a root.",
+        "hi": "6 मूल नहीं।"
+       },
+       {
+        "en": "4 is a root too.",
+        "hi": "4 भी मूल।"
+       },
+       {
+        "en": "(24 − 2x)(24 − 6x) has both roots.",
+        "hi": "(24 − 2x)(24 − 6x) के दोनों मूल।"
+       },
+       {
+        "en": "12 is a root too.",
+        "hi": "12 भी मूल।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The largest box from a 24 cm sheet has volume",
+       "hi": "24 सेमी चादर से सबसे बड़े बक्से का आयतन"
+      },
+      "options": [
+       {
+        "en": "576 cubic cm",
+        "hi": "576 घन सेमी"
+       },
+       {
+        "en": "512 cubic cm",
+        "hi": "512 घन सेमी"
+       },
+       {
+        "en": "2048 cubic cm",
+        "hi": "2048 घन सेमी"
+       },
+       {
+        "en": "1024 cubic cm",
+        "hi": "1024 घन सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 4 × 12².",
+        "hi": "वह 4 × 12² है।"
+       },
+       {
+        "en": "That is 2 × 16².",
+        "hi": "वह 2 × 16² है।"
+       },
+       {
+        "en": "That doubles it.",
+        "hi": "वह दुगना करता।"
+       },
+       {
+        "en": "4 × 16² = 1024.",
+        "hi": "4 × 16² = 1024।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An absolute maximum on [a, b] can occur",
+       "hi": "आयतन [a, b] पर निरपेक्ष उच्चतम हो सकता"
+      },
+      "options": [
+       {
+        "en": "at a critical point or at a or b",
+        "hi": "क्रांतिक बिंदु पर या a या b पर"
+       },
+       {
+        "en": "only at a critical point",
+        "hi": "सिर्फ़ क्रांतिक बिंदु पर"
+       },
+       {
+        "en": "only at the middle",
+        "hi": "सिर्फ़ बीच में"
+       },
+       {
+        "en": "only where f = 0",
+        "hi": "सिर्फ़ जहाँ f = 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The ends are candidates.",
+        "hi": "सिरे उम्मीदवार हैं।"
+       },
+       {
+        "en": "An end may win.",
+        "hi": "सिरा जीत सकता।"
+       },
+       {
+        "en": "The middle has no special claim.",
+        "hi": "बीच का कोई दावा नहीं।"
+       },
+       {
+        "en": "Zeros of f are not extrema.",
+        "hi": "f के शून्य चरम नहीं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For f(x) = x² on [−1, 2], the absolute maximum is",
+       "hi": "f(x) = x², [−1, 2] पर निरपेक्ष उच्चतम है"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 is the input.",
+        "hi": "2 इनपुट है।"
+       },
+       {
+        "en": "f(2) = 4 is the largest.",
+        "hi": "f(2) = 4 सबसे बड़ा।"
+       },
+       {
+        "en": "f(−1) = 1 is smaller.",
+        "hi": "f(−1) = 1 छोटा।"
+       },
+       {
+        "en": "0 is the minimum.",
+        "hi": "0 न्यूनतम है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Before differentiating a word problem you should",
+       "hi": "शब्द-समस्या के अवकलन से पहले चाहिए"
+      },
+      "options": [
+       {
+        "en": "draw a circle",
+        "hi": "वृत्त खींचो"
+       },
+       {
+        "en": "take a second derivative",
+        "hi": "द्वितीय अवकलज लो"
+       },
+       {
+        "en": "write the quantity in one variable",
+        "hi": "राशि एक चर में लिखो"
+       },
+       {
+        "en": "find the area",
+        "hi": "क्षेत्रफल निकालो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A circle is irrelevant.",
+        "hi": "वृत्त असंगत।"
+       },
+       {
+        "en": "That comes later.",
+        "hi": "वह बाद में।"
+       },
+       {
+        "en": "One variable allows one derivative.",
+        "hi": "एक चर से एक अवकलज।"
+       },
+       {
+        "en": "Area is not always involved.",
+        "hi": "क्षेत्रफल सदा नहीं।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The tin maker's best cut is a sixth of the sheet's side because",
+       "hi": "टिन बनाने वाले की सबसे अच्छी कटाई भुजा का छठा भाग है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the box is a cube",
+        "hi": "बक्सा घन है"
+       },
+       {
+        "en": "the base is largest",
+        "hi": "आधार सबसे बड़ा"
+       },
+       {
+        "en": "the height is largest",
+        "hi": "ऊँचाई सबसे बड़ी"
+       },
+       {
+        "en": "the volume's derivative vanishes there",
+        "hi": "वहाँ आयतन का अवकलज शून्य"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It is not a cube.",
+        "hi": "वह घन नहीं।"
+       },
+       {
+        "en": "The base shrinks as x grows.",
+        "hi": "x बढ़ने पर आधार घटता।"
+       },
+       {
+        "en": "Height alone is not volume.",
+        "hi": "अकेली ऊँचाई आयतन नहीं।"
+       },
+       {
+        "en": "The peak is where V′ = 0.",
+        "hi": "शिखर वहीं जहाँ V′ = 0।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "An opening note only; the rate lab of 6.2 starts the applications.",
+    "hi": "सिर्फ़ भूमिका; 6.2 की दर वाली लैब से अनुप्रयोग शुरू होते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "dy/dx at a point gives",
+     "hi": "किसी बिंदु पर dy/dx देता है"
+    },
+    "options": [
+     {
+      "en": "the rate of change there",
+      "hi": "वहाँ परिवर्तन की दर"
+     },
+     {
+      "en": "the area",
+      "hi": "क्षेत्रफल"
+     },
+     {
+      "en": "the height",
+      "hi": "ऊँचाई"
+     },
+     {
+      "en": "the length",
+      "hi": "लंबाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "It is a rate.",
+      "hi": "वह दर है।"
+     },
+     {
+      "en": "Area needs an integral.",
+      "hi": "क्षेत्रफल के लिए समाकलन।"
+     },
+     {
+      "en": "Height is y.",
+      "hi": "ऊँचाई y है।"
+     },
+     {
+      "en": "Length is not a derivative.",
+      "hi": "लंबाई अवकलज नहीं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For A = πr² with dr/dt = 3, dA/dt at r = 4 is",
+     "hi": "A = πr², dr/dt = 3 पर r = 4 पर dA/dt है"
+    },
+    "options": [
+     {
+      "en": "48π",
+      "hi": "48π"
+     },
+     {
+      "en": "24π",
+      "hi": "24π"
+     },
+     {
+      "en": "8π",
+      "hi": "8π"
+     },
+     {
+      "en": "12π",
+      "hi": "12π"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The factor is 3, not 6.",
+      "hi": "गुणक 3, 6 नहीं।"
+     },
+     {
+      "en": "2πr = 8π, times 3.",
+      "hi": "2πr = 8π, गुणा 3।"
+     },
+     {
+      "en": "dr/dt not used.",
+      "hi": "dr/dt नहीं लगा।"
+     },
+     {
+      "en": "r was not doubled.",
+      "hi": "r दुगना नहीं हुआ।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "f(x) = x² − 6x is decreasing on",
+     "hi": "f(x) = x² − 6x ह्रासमान है"
+    },
+    "options": [
+     {
+      "en": "(−∞, ∞)",
+      "hi": "(−∞, ∞)"
+     },
+     {
+      "en": "(0, 6)",
+      "hi": "(0, 6)"
+     },
+     {
+      "en": "(−∞, 3)",
+      "hi": "(−∞, 3)"
+     },
+     {
+      "en": "(3, ∞)",
+      "hi": "(3, ∞)"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It falls below 3.",
+      "hi": "3 से नीचे घटता।"
+     },
+     {
+      "en": "f′ is negative only in part.",
+      "hi": "f′ सिर्फ़ भाग में ऋणात्मक।"
+     },
+     {
+      "en": "f′ = 2x − 6 < 0 below 3.",
+      "hi": "f′ = 2x − 6, 3 से नीचे < 0।"
+     },
+     {
+      "en": "There it increases.",
+      "hi": "वहाँ बढ़ता।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A critical point where f′ changes from − to + is",
+     "hi": "जहाँ f′ − से + हो वह क्रांतिक बिंदु है"
+    },
+    "options": [
+     {
+      "en": "a local maximum",
+      "hi": "स्थानीय उच्चतम"
+     },
+     {
+      "en": "an end point",
+      "hi": "सिरा"
+     },
+     {
+      "en": "a point of inflection only",
+      "hi": "सिर्फ़ नति परिवर्तन बिंदु"
+     },
+     {
+      "en": "a local minimum",
+      "hi": "स्थानीय निम्नतम"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That needs the other order.",
+      "hi": "उसके लिए उल्टा क्रम।"
+     },
+     {
+      "en": "End points are separate.",
+      "hi": "सिरे अलग।"
+     },
+     {
+      "en": "The sign does change.",
+      "hi": "चिह्न बदलता है।"
+     },
+     {
+      "en": "Fall then rise is a trough.",
+      "hi": "गिरकर उठना गर्त।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The largest box from a 24 cm sheet uses a cut of",
+     "hi": "24 सेमी चादर से सबसे बड़े बक्से की कटाई"
+    },
+    "options": [
+     {
+      "en": "4 cm",
+      "hi": "4 सेमी"
+     },
+     {
+      "en": "6 cm",
+      "hi": "6 सेमी"
+     },
+     {
+      "en": "3 cm",
+      "hi": "3 सेमी"
+     },
+     {
+      "en": "12 cm",
+      "hi": "12 सेमी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "A sixth of 24.",
+      "hi": "24 का छठा भाग।"
+     },
+     {
+      "en": "That is a quarter.",
+      "hi": "वह चौथाई है।"
+     },
+     {
+      "en": "That is the 18 cm answer.",
+      "hi": "वह 18 सेमी का उत्तर।"
+     },
+     {
+      "en": "That flattens the box.",
+      "hi": "वह बक्सा चपटा करता।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For f(x) = x³ on [−1, 2], the absolute minimum is",
+     "hi": "f(x) = x³, [−1, 2] पर निरपेक्ष निम्नतम है"
+    },
+    "options": [
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "−1",
+      "hi": "−1"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the maximum.",
+      "hi": "वह उच्चतम है।"
+     },
+     {
+      "en": "f(−1) = −1 is smallest.",
+      "hi": "f(−1) = −1 सबसे छोटा।"
+     },
+     {
+      "en": "f(0) = 0 is larger.",
+      "hi": "f(0) = 0 बड़ा।"
+     },
+     {
+      "en": "f(1) = 1 is larger.",
+      "hi": "f(1) = 1 बड़ा।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A derivative's units are",
+     "hi": "अवकलज की इकाइयाँ हैं"
+    },
+    "options": [
+     {
+      "en": "square units",
+      "hi": "वर्ग इकाई"
+     },
+     {
+      "en": "no units",
+      "hi": "कोई इकाई नहीं"
+     },
+     {
+      "en": "y's units per x's unit",
+      "hi": "y की इकाई प्रति x"
+     },
+     {
+      "en": "x's units per y's unit",
+      "hi": "x की इकाई प्रति y"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Square units are area.",
+      "hi": "वर्ग इकाई क्षेत्रफल।"
+     },
+     {
+      "en": "It has units.",
+      "hi": "इसकी इकाइयाँ हैं।"
+     },
+     {
+      "en": "A change in y per change in x.",
+      "hi": "y में परिवर्तन प्रति x।"
+     },
+     {
+      "en": "That is reversed.",
+      "hi": "वह उल्टा।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A firm's cost is C(x) = x² − 8x + 30 rupees. Read and answer.",
+     "hi": "फ़र्म की लागत C(x) = x² − 8x + 30 रुपये। पढ़कर उत्तर दो।"
+    },
+    "options": [
+     {
+      "en": "Cost is least at x = 8",
+      "hi": "लागत x = 8 पर न्यूनतम"
+     },
+     {
+      "en": "Cost never falls",
+      "hi": "लागत कभी नहीं घटती"
+     },
+     {
+      "en": "Cost is least at x = 0",
+      "hi": "लागत x = 0 पर न्यूनतम"
+     },
+     {
+      "en": "Cost is least at x = 4",
+      "hi": "लागत x = 4 पर न्यूनतम"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "C′(8) = 8, so it is rising.",
+      "hi": "C′(8) = 8, बढ़ रही।"
+     },
+     {
+      "en": "C′ is negative below 4.",
+      "hi": "4 से नीचे C′ ऋणात्मक।"
+     },
+     {
+      "en": "C′(0) = −8, so it is falling.",
+      "hi": "C′(0) = −8, घट रही।"
+     },
+     {
+      "en": "C′ = 2x − 8 = 0 at 4.",
+      "hi": "C′ = 2x − 8 = 0, 4 पर।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: A positive derivative on an interval means the function increases there.",
+     "hi": "A: अंतराल पर धनात्मक अवकलज का अर्थ फलन वहाँ बढ़ता।"
+    },
+    "reason": {
+     "en": "R: The derivative gives the slope, and a positive slope rises.",
+     "hi": "R: अवकलज ढाल देता, और धनात्मक ढाल चढ़ती।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a1"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: A zero derivative at c proves a maximum at c.",
+     "hi": "A: c पर शून्य अवकलज c पर उच्चतम सिद्ध करता।"
+    },
+    "reason": {
+     "en": "R: The derivative may be zero at a minimum or at a flat shelf.",
+     "hi": "R: अवकलज न्यूनतम या सपाट पट्टी पर भी शून्य हो सकता।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a2"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: On a closed interval the absolute maximum may be at an end point.",
+     "hi": "A: बंद अंतराल पर निरपेक्ष उच्चतम सिरे पर हो सकता।"
+    },
+    "reason": {
+     "en": "R: The derivative need not vanish at an end point.",
+     "hi": "R: सिरे पर अवकलज शून्य होना ज़रूरी नहीं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a3"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: Related rates are found by differentiating a relation in time.",
+     "hi": "A: संबंधित दरें संबंध के समय-अवकलन से मिलतीं।"
+    },
+    "reason": {
+     "en": "R: The chain rule turns a rate in one quantity into a rate in another.",
+     "hi": "R: शृंखला नियम एक राशि की दर को दूसरी की दर बनाता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a4"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A balloon is filled at 100 cubic cm a second, so V = (4/3)πr³ grows steadily.",
+     "hi": "गुब्बारा 100 घन सेमी प्रति सेकंड भरता है, इसलिए V = (4/3)πr³ एक समान बढ़ता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "dV/dr is",
+       "hi": "dV/dr है"
+      },
+      "options": [
+       {
+        "en": "4πr²",
+        "hi": "4πr²"
+       },
+       {
+        "en": "(4/3)πr²",
+        "hi": "(4/3)πr²"
+       },
+       {
+        "en": "4πr³",
+        "hi": "4πr³"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The 3 cancels.",
+        "hi": "3 कटता।"
+       },
+       {
+        "en": "The 3 was not cancelled.",
+        "hi": "3 नहीं कटा।"
+       },
+       {
+        "en": "The power is 2.",
+        "hi": "घात 2।"
+       },
+       {
+        "en": "That is dV/dt.",
+        "hi": "वह dV/dt है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "dr/dt at r = 5 is",
+       "hi": "r = 5 पर dr/dt है"
+      },
+      "options": [
+       {
+        "en": "100π",
+        "hi": "100π"
+       },
+       {
+        "en": "1/π",
+        "hi": "1/π"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "20π",
+        "hi": "20π"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is dV/dr.",
+        "hi": "वह dV/dr।"
+       },
+       {
+        "en": "100/(100π).",
+        "hi": "100/(100π)।"
+       },
+       {
+        "en": "That is the reciprocal.",
+        "hi": "वह उल्टा।"
+       },
+       {
+        "en": "That is a rate of area.",
+        "hi": "वह क्षेत्रफल की दर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The radius grows fastest when",
+       "hi": "त्रिज्या सबसे तेज़ बढ़ती जब"
+      },
+      "options": [
+       {
+        "en": "r = 5 exactly",
+        "hi": "ठीक r = 5"
+       },
+       {
+        "en": "never",
+        "hi": "कभी नहीं"
+       },
+       {
+        "en": "r is small",
+        "hi": "r छोटा"
+       },
+       {
+        "en": "r is large",
+        "hi": "r बड़ा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nothing special about 5.",
+        "hi": "5 में कुछ ख़ास नहीं।"
+       },
+       {
+        "en": "It always grows.",
+        "hi": "वह सदा बढ़ती।"
+       },
+       {
+        "en": "4πr² is smallest there.",
+        "hi": "वहाँ 4πr² सबसे छोटा।"
+       },
+       {
+        "en": "A big surface divides more.",
+        "hi": "बड़ी सतह ज़्यादा भाग देती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The units of dr/dt are",
+       "hi": "dr/dt की इकाइयाँ हैं"
+      },
+      "options": [
+       {
+        "en": "cubic cm per second",
+        "hi": "घन सेमी प्रति सेकंड"
+       },
+       {
+        "en": "square cm per second",
+        "hi": "वर्ग सेमी प्रति सेकंड"
+       },
+       {
+        "en": "cm",
+        "hi": "सेमी"
+       },
+       {
+        "en": "cm per second",
+        "hi": "सेमी प्रति सेकंड"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is dV/dt.",
+        "hi": "वह dV/dt।"
+       },
+       {
+        "en": "That would be an area rate.",
+        "hi": "वह क्षेत्रफल की दर होती।"
+       },
+       {
+        "en": "A rate needs time.",
+        "hi": "दर में समय चाहिए।"
+       },
+       {
+        "en": "It is a length rate.",
+        "hi": "वह लंबाई की दर।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c1"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A function is f(x) = x³ − 6x² + 9x on the interval [0, 4].",
+     "hi": "फलन f(x) = x³ − 6x² + 9x, अंतराल [0, 4] पर।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "f′(x) is",
+       "hi": "f′(x) है"
+      },
+      "options": [
+       {
+        "en": "3x² − 12x + 9",
+        "hi": "3x² − 12x + 9"
+       },
+       {
+        "en": "3x² − 6x + 9",
+        "hi": "3x² − 6x + 9"
+       },
+       {
+        "en": "x² − 12x + 9",
+        "hi": "x² − 12x + 9"
+       },
+       {
+        "en": "3x² − 12x",
+        "hi": "3x² − 12x"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each term differentiates.",
+        "hi": "हर पद अवकलित।"
+       },
+       {
+        "en": "6x doubles to 12x.",
+        "hi": "6x दुगना 12x।"
+       },
+       {
+        "en": "The 3 is missing.",
+        "hi": "3 छूटा।"
+       },
+       {
+        "en": "9 does not vanish.",
+        "hi": "9 नहीं मिटता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The critical points in (0, 4) are",
+       "hi": "(0, 4) में क्रांतिक बिंदु हैं"
+      },
+      "options": [
+       {
+        "en": "1 only",
+        "hi": "सिर्फ़ 1"
+       },
+       {
+        "en": "1 and 3",
+        "hi": "1 और 3"
+       },
+       {
+        "en": "3 only",
+        "hi": "सिर्फ़ 3"
+       },
+       {
+        "en": "0 and 3",
+        "hi": "0 और 3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "3 is a root too.",
+        "hi": "3 भी मूल।"
+       },
+       {
+        "en": "3(x − 1)(x − 3).",
+        "hi": "3(x − 1)(x − 3)।"
+       },
+       {
+        "en": "1 is a root too.",
+        "hi": "1 भी मूल।"
+       },
+       {
+        "en": "0 is an end point.",
+        "hi": "0 सिरा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "f is increasing on",
+       "hi": "f वर्धमान है"
+      },
+      "options": [
+       {
+        "en": "[0, 4] everywhere",
+        "hi": "[0, 4] हर जगह"
+       },
+       {
+        "en": "(3, 4] only",
+        "hi": "सिर्फ़ (3, 4]"
+       },
+       {
+        "en": "[0, 1) and (3, 4]",
+        "hi": "[0, 1) और (3, 4]"
+       },
+       {
+        "en": "(1, 3)",
+        "hi": "(1, 3)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It falls in the middle.",
+        "hi": "बीच में घटता।"
+       },
+       {
+        "en": "[0, 1) is also rising.",
+        "hi": "[0, 1) भी बढ़ता।"
+       },
+       {
+        "en": "f′ is positive outside 1 and 3.",
+        "hi": "1 और 3 के बाहर f′ धनात्मक।"
+       },
+       {
+        "en": "There it decreases.",
+        "hi": "वहाँ घटता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The absolute maximum on [0, 4] is",
+       "hi": "[0, 4] पर निरपेक्ष उच्चतम है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "f(3) = 0.",
+        "hi": "f(3) = 0।"
+       },
+       {
+        "en": "f(0) = 0.",
+        "hi": "f(0) = 0।"
+       },
+       {
+        "en": "f(1) = 4 too, but an end ties it and the end is checked.",
+        "hi": "f(1) = 4 भी, पर सिरा भी जाँचा जाता।"
+       },
+       {
+        "en": "f(4) = 4 beats the others.",
+        "hi": "f(4) = 4 बाक़ी से बड़ा।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c2"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A rectangle has perimeter 40 cm and sides x and 20 − x.",
+     "hi": "आयत का परिमाप 40 सेमी और भुजाएँ x और 20 − x।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Its area is",
+       "hi": "इसका क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "x(20 − x)",
+        "hi": "x(20 − x)"
+       },
+       {
+        "en": "x(40 − x)",
+        "hi": "x(40 − x)"
+       },
+       {
+        "en": "20x",
+        "hi": "20x"
+       },
+       {
+        "en": "x²",
+        "hi": "x²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The other side is 20 − x.",
+        "hi": "दूसरी भुजा 20 − x।"
+       },
+       {
+        "en": "40 is the perimeter.",
+        "hi": "40 परिमाप है।"
+       },
+       {
+        "en": "The other side is lost.",
+        "hi": "दूसरी भुजा छूटी।"
+       },
+       {
+        "en": "That is a square only.",
+        "hi": "वह सिर्फ़ वर्ग।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The area is largest when x is",
+       "hi": "क्षेत्रफल सबसे बड़ा जब x है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives no area.",
+        "hi": "वहाँ क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "20 − 2x = 0 gives 10.",
+        "hi": "20 − 2x = 0 से 10।"
+       },
+       {
+        "en": "That gives no area.",
+        "hi": "वहाँ क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "That is a quarter of it.",
+        "hi": "वह उसका चौथाई।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The largest area is",
+       "hi": "सबसे बड़ा क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "50 square cm",
+        "hi": "50 वर्ग सेमी"
+       },
+       {
+        "en": "200 square cm",
+        "hi": "200 वर्ग सेमी"
+       },
+       {
+        "en": "100 square cm",
+        "hi": "100 वर्ग सेमी"
+       },
+       {
+        "en": "400 square cm",
+        "hi": "400 वर्ग सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That halves it wrongly.",
+        "hi": "वह ग़लत आधा करता।"
+       },
+       {
+        "en": "That doubles it.",
+        "hi": "वह दुगना करता।"
+       },
+       {
+        "en": "10 × 10.",
+        "hi": "10 × 10।"
+       },
+       {
+        "en": "That uses the perimeter.",
+        "hi": "वह परिमाप लेता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The shape is",
+       "hi": "आकार है"
+      },
+      "options": [
+       {
+        "en": "a long rectangle",
+        "hi": "लंबा आयत"
+       },
+       {
+        "en": "a triangle",
+        "hi": "त्रिभुज"
+       },
+       {
+        "en": "a circle",
+        "hi": "वृत्त"
+       },
+       {
+        "en": "a square",
+        "hi": "वर्ग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is smaller.",
+        "hi": "वह छोटा।"
+       },
+       {
+        "en": "Four sides here.",
+        "hi": "यहाँ चार भुजाएँ।"
+       },
+       {
+        "en": "No circle is involved.",
+        "hi": "वृत्त नहीं।"
+       },
+       {
+        "en": "Equal sides.",
+        "hi": "बराबर भुजाएँ।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A circle's radius grows at 2 cm a second. Find dA/dt when r = 6 cm.",
+     "hi": "वृत्त की त्रिज्या 2 सेमी प्रति सेकंड बढ़ती है। r = 6 सेमी पर dA/dt निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A = πr², dA/dr = 2πr = 12π at r = 6, so dA/dt = 24π square cm a second.",
+     "hi": "A = πr², r = 6 पर dA/dr = 2πr = 12π, इसलिए dA/dt = 24π वर्ग सेमी प्रति सेकंड।"
+    },
+    "rubric": [
+     {
+      "en": "Writes dA/dt = (dA/dr)(dr/dt)",
+      "hi": "dA/dt = (dA/dr)(dr/dt) लिखता"
+     },
+     {
+      "en": "Substitutes 12π × 2 = 24π with units",
+      "hi": "12π × 2 = 24π इकाइयों सहित रखता"
+     }
+    ],
+    "id": "test-s1"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the intervals where f(x) = x² − 8x is increasing.",
+     "hi": "f(x) = x² − 8x कहाँ वर्धमान है, निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "f′(x) = 2x − 8 is zero at x = 4 and positive for x > 4, so f increases on (4, ∞).",
+     "hi": "f′(x) = 2x − 8, x = 4 पर शून्य और x > 4 पर धनात्मक, इसलिए f, (4, ∞) पर बढ़ता।"
+    },
+    "rubric": [
+     {
+      "en": "Finds f′ and its zero x = 4",
+      "hi": "f′ और उसका शून्य x = 4 निकालता"
+     },
+     {
+      "en": "Tests the sign and names (4, ∞)",
+      "hi": "चिह्न जाँचकर (4, ∞) लिखता"
+     }
+    ],
+    "id": "test-s2"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Classify the critical point of f(x) = x² + 4x by the first derivative test.",
+     "hi": "प्रथम अवकलज परीक्षण से f(x) = x² + 4x का क्रांतिक बिंदु वर्गीकृत करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "f′ = 2x + 4 is zero at x = −2, negative before and positive after, so x = −2 is a local minimum.",
+     "hi": "f′ = 2x + 4, x = −2 पर शून्य, पहले ऋणात्मक और बाद में धनात्मक, इसलिए x = −2 स्थानीय निम्नतम।"
+    },
+    "rubric": [
+     {
+      "en": "Finds x = −2 and the sign change",
+      "hi": "x = −2 और चिह्न-परिवर्तन निकालता"
+     },
+     {
+      "en": "Concludes a local minimum",
+      "hi": "स्थानीय निम्नतम निष्कर्ष"
+     }
+    ],
+    "id": "test-s3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the absolute extremes of f(x) = x² − 2x on [0, 3].",
+     "hi": "f(x) = x² − 2x के [0, 3] पर निरपेक्ष चरम निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "f′ = 2x − 2 is zero at x = 1; f(1) = −1, f(0) = 0, f(3) = 3, so the minimum is −1 and the maximum 3.",
+     "hi": "f′ = 2x − 2, x = 1 पर शून्य; f(1) = −1, f(0) = 0, f(3) = 3, इसलिए निम्नतम −1 और उच्चतम 3।"
+    },
+    "rubric": [
+     {
+      "en": "Lists f(1), f(0), f(3)",
+      "hi": "f(1), f(0), f(3) लिखता"
+     },
+     {
+      "en": "Compares and names both extremes",
+      "hi": "तुलना कर दोनों चरम बताता"
+     }
+    ],
+    "id": "test-s4"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A 24 cm square sheet has squares of side x cut from each corner and the sides folded up. Show that the volume is V = x(24 − 2x)², find the x that makes the box largest, and find that largest volume.",
+     "hi": "24 सेमी वर्ग चादर के हर कोने से x भुजा के वर्ग काटकर किनारे मोड़े जाते हैं। दिखाओ कि आयतन V = x(24 − 2x)², सबसे बड़ा बक्सा देने वाला x और वह आयतन निकालो।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The base is (24 − 2x) by (24 − 2x) and the height is x, so V = x(24 − 2x)² with 0 < x < 12. Then V′ = (24 − 2x)(24 − 6x), zero at x = 4 and x = 12. Only x = 4 is inside, and V′ is positive before 4 and negative after, so it is a maximum. V = 4 × 16² = 1024 cubic cm.",
+     "hi": "आधार (24 − 2x) गुणा (24 − 2x) और ऊँचाई x, इसलिए V = x(24 − 2x)², 0 < x < 12। फिर V′ = (24 − 2x)(24 − 6x), x = 4 और 12 पर शून्य। सिर्फ़ x = 4 अंदर है, और V′, 4 से पहले धनात्मक और बाद में ऋणात्मक, इसलिए वह उच्चतम। V = 4 × 16² = 1024 घन सेमी।"
+    },
+    "rubric": [
+     {
+      "en": "Writes the base and height",
+      "hi": "आधार और ऊँचाई लिखता"
+     },
+     {
+      "en": "Forms V = x(24 − 2x)²",
+      "hi": "V = x(24 − 2x)² बनाता"
+     },
+     {
+      "en": "Differentiates and factors V′",
+      "hi": "V′ का अवकलन और गुणनखंड"
+     },
+     {
+      "en": "Rejects x = 12 and shows the sign change",
+      "hi": "x = 12 छोड़ता और चिह्न-परिवर्तन दिखाता"
+     },
+     {
+      "en": "States the largest volume with units",
+      "hi": "इकाइयों सहित सबसे बड़ा आयतन बताता"
+     }
+    ],
+    "id": "test-l1"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh106"
+ }
+}

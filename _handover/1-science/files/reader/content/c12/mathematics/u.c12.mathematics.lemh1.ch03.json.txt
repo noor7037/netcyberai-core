@@ -1,0 +1,6740 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh1.ch03",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh1",
+ "number": 3,
+ "title": {
+  "en": "Matrices",
+  "hi": "आव्यूह"
+ },
+ "big_idea": {
+  "en": "A matrix stores numbers in a fixed grid, and a few rules for adding, multiplying and transposing let you work on the whole grid at once.",
+  "hi": "आव्यूह संख्याओं को तय जाली में रखता है, और जोड़, गुणा और परिवर्त के कुछ नियम पूरी जाली पर एक साथ काम करने देते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Read a table as a matrix and name its order and its elements.",
+   "hi": "तालिका को आव्यूह की तरह पढ़ना और उसकी कोटि और अवयव बताना।"
+  },
+  {
+   "en": "Name the special types of matrix and test two matrices for equality.",
+   "hi": "आव्यूहों के ख़ास प्रकार बताना और दो आव्यूहों की समता जाँचना।"
+  },
+  {
+   "en": "Add, scale and multiply matrices, and say when a product exists.",
+   "hi": "आव्यूह जोड़ना, संख्या से गुणा करना और आव्यूह गुणा करना, और बताना गुणनफल कब बनता है।"
+  },
+  {
+   "en": "Transpose a matrix, test it for symmetry, and check a claimed inverse.",
+   "hi": "आव्यूह का परिवर्त लेना, सममिति जाँचना, और दावा किए प्रतिलोम की जाँच करना।"
+  }
+ ],
+ "minutes": 100,
+ "hook": {
+  "scene": {
+   "en": "A shopkeeper keeps two weeks of sales in two tables and wants the month's total, the week-on-week difference, and a sideways version that fits a narrow sheet.",
+   "hi": "दुकानदार दो हफ़्तों की बिक्री दो तालिकाओं में रखता है और महीने का जोड़, हफ़्ते-दर-हफ़्ते फ़र्क, और पतली शीट पर फ़िट होने वाला बग़ल का रूप चाहता है।"
+  },
+  "question": {
+   "en": "What can be done with these tables without rewriting every number by hand?",
+   "hi": "हर संख्या हाथ से लिखे बिना इन तालिकाओं के साथ क्या किया जा सकता है?"
+  },
+  "answered_in": "t07"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: matrices as a compact way to store data",
+    "hi": "भूमिका: डेटा रखने का छोटा तरीक़ा, आव्यूह"
+   },
+   "short": {
+    "en": "What a matrix is",
+    "hi": "आव्यूह क्या है"
+   },
+   "minutes": 11,
+   "ncert": [
+    "3.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Read a table of numbers as a matrix.",
+     "hi": "संख्याओं की तालिका को आव्यूह की तरह पढ़ना।"
+    },
+    {
+     "en": "Name the rows and columns of a small matrix.",
+     "hi": "छोटे आव्यूह की पंक्तियाँ और स्तंभ बताना।"
+    },
+    {
+     "en": "Say why a matrix is better than a long list of numbers.",
+     "hi": "आव्यूह लंबी संख्या-सूची से बेहतर क्यों है, यह बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Matrix",
+     "hi": "आव्यूह",
+     "gloss": {
+      "en": "A rectangular arrangement of numbers in rows and columns.",
+      "hi": "पंक्तियों और स्तंभों में लगी संख्याओं की आयताकार व्यवस्था।"
+     }
+    },
+    {
+     "en": "Row",
+     "hi": "पंक्ति",
+     "gloss": {
+      "en": "One horizontal line of a matrix.",
+      "hi": "आव्यूह की एक क्षैतिज कतार।"
+     }
+    },
+    {
+     "en": "Column",
+     "hi": "स्तंभ",
+     "gloss": {
+      "en": "One vertical line of a matrix.",
+      "hi": "आव्यूह की एक खड़ी कतार।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: the number of elements in a set of n elements taken r at a time is written with",
+      "hi": "कक्षा 11: n तत्वों में से r लेने पर बनने वाली संख्याओं को लिखते हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "a combination",
+       "hi": "संचय"
+      },
+      "options": [
+       {
+        "en": "A × B",
+        "hi": "A × B"
+       },
+       {
+        "en": "A ∪ B",
+        "hi": "A ∪ B"
+       },
+       {
+        "en": "A ∩ B",
+        "hi": "A ∩ B"
+       },
+       {
+        "en": "B − A",
+        "hi": "B − A"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Every pair, first from A, second from B.",
+        "hi": "हर युग्म, पहला A से, दूसरा B से।"
+       },
+       {
+        "en": "A union holds single elements.",
+        "hi": "संघ में अकेले तत्व।"
+       },
+       {
+        "en": "The intersection is smaller than either.",
+        "hi": "सर्वनिष्ठ दोनों से छोटा।"
+       },
+       {
+        "en": "A difference gives elements, not pairs.",
+        "hi": "अंतर तत्व देता है, युग्म नहीं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper writes Monday's sales as a list: 12 shirts, 8 trousers, 5 caps. Tuesday's list is 9, 11, 7. Reading two lists side by side gets confusing.",
+      "hi": "दुकानदार सोमवार की बिक्री सूची में लिखता है: 12 शर्ट, 8 पतलून, 5 टोपी। मंगलवार की सूची 9, 11, 7 है। दो सूचियाँ साथ पढ़ना उलझा देता है।"
+     },
+     "question": {
+      "en": "How would you write both days so the day and the item are both clear at a glance?",
+      "hi": "दोनों दिन ऐसे कैसे लिखें कि दिन और वस्तु दोनों एक नज़र में साफ़ हों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Numbers with a place for each",
+      "hi": "हर संख्या की अपनी जगह"
+     },
+     "plain": {
+      "en": "A matrix keeps numbers in a fixed grid, so a number's place tells you what it measures.",
+      "hi": "आव्यूह संख्याओं को तय जाली में रखता है, इसलिए संख्या की जगह बताती है वह क्या नापती है।"
+     },
+     "body": [
+      {
+       "en": "Rows run across, columns run down. A matrix with 2 rows and 3 columns has order 2 × 3.",
+       "hi": "पंक्तियाँ आड़ी चलती हैं, स्तंभ खड़े। 2 पंक्तियों और 3 स्तंभों वाले आव्यूह का कोटि 2 × 3 है।"
+      },
+      {
+       "en": "Each number is an element, and its position is its address: a₂₃ is the element in row 2, column 3.",
+       "hi": "हर संख्या एक अवयव है, और उसकी जगह उसका पता है: a₂₃ पंक्ति 2, स्तंभ 3 का अवयव है।"
+      },
+      {
+       "en": "Two days of sales then become one table of 2 rows and 3 columns, and nothing is mixed up.",
+       "hi": "फिर दो दिनों की बिक्री 2 पंक्तियों और 3 स्तंभों की एक तालिका बन जाती है, और कुछ नहीं उलझता।"
+      }
+     ],
+     "board": {
+      "en": "A = [aᵢⱼ] with i for the row and j for the column is a matrix of order m × n.",
+      "hi": "A = [aᵢⱼ], जहाँ i पंक्ति और j स्तंभ है, कोटि m × n का आव्यूह है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One table, two days",
+      "hi": "एक तालिका, दो दिन"
+     },
+     "caption": {
+      "en": "A two-row table of sales with a column for each item, and the row and column names beside it.",
+      "hi": "बिक्री की दो पंक्तियों वाली तालिका, हर वस्तु के लिए एक स्तंभ, और साथ में पंक्ति और स्तंभ के नाम।"
+     },
+     "alt": {
+      "en": "A sales table with rows for Monday and Tuesday, columns for shirts, trousers and caps, and the labels matrix, row and column marked.",
+      "hi": "सोमवार और मंगलवार की पंक्तियों वाली बिक्री तालिका, शर्ट, पतलून और टोपी के स्तंभ, और आव्यूह, पंक्ति और स्तंभ के लेबल।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Sales as a matrix",
+       "hi": "बिक्री, आव्यूह के रूप में"
+      },
+      "h1": {
+       "en": "day",
+       "hi": "दिन"
+      },
+      "h2": {
+       "en": "shirt, trouser, cap",
+       "hi": "शर्ट, पतलून, टोपी"
+      },
+      "r1": {
+       "en": "Monday",
+       "hi": "सोमवार"
+      },
+      "r1b": {
+       "en": "12, 8, 5",
+       "hi": "12, 8, 5"
+      },
+      "r2": {
+       "en": "Tuesday",
+       "hi": "मंगलवार"
+      },
+      "r2b": {
+       "en": "9, 11, 7",
+       "hi": "9, 11, 7"
+      },
+      "r3": {
+       "en": "row",
+       "hi": "पंक्ति"
+      },
+      "r3b": {
+       "en": "one day",
+       "hi": "एक दिन"
+      },
+      "r4": {
+       "en": "column",
+       "hi": "स्तंभ"
+      },
+      "r4b": {
+       "en": "one item",
+       "hi": "एक वस्तु"
+      },
+      "r5": {
+       "en": "matrix",
+       "hi": "आव्यूह"
+      },
+      "r5b": {
+       "en": "order 2 × 3",
+       "hi": "कोटि 2 × 3"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A = [[12, 8, 5], [9, 11, 7]]. Write its order and read out the element in row 2, column 3.",
+      "hi": "A = [[12, 8, 5], [9, 11, 7]]। इसका कोटि लिखो और पंक्ति 2, स्तंभ 3 का अवयव बताओ।"
+     },
+     "steps": [
+      {
+       "en": "Count rows: there are 2. Count columns: there are 3. The order is 2 × 3.",
+       "hi": "पंक्तियाँ गिनो: 2 हैं। स्तंभ गिनो: 3 हैं। कोटि 2 × 3 है।"
+      },
+      {
+       "en": "Go down to row 2, then across to column 3.",
+       "hi": "पंक्ति 2 तक नीचे जाओ, फिर स्तंभ 3 तक आगे।"
+      },
+      {
+       "en": "Row 2 is 9, 11, 7, and its third entry is 7.",
+       "hi": "पंक्ति 2 है 9, 11, 7, और उसकी तीसरी प्रविष्टि 7 है।"
+      },
+      {
+       "en": "So a₂₃ = 7.",
+       "hi": "इसलिए a₂₃ = 7।"
+      }
+     ],
+     "answer": {
+      "en": "Order 2 × 3 and a₂₃ = 7.",
+      "hi": "कोटि 2 × 3 और a₂₃ = 7।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now read a₁₃ from the same matrix.",
+       "hi": "अब उसी आव्यूह से a₁₃ पढ़ो।"
+      },
+      "shown": [
+       {
+        "en": "Row 1 is 12, 8, 5, so a₁₃ = 5.",
+        "hi": "पंक्ति 1 है 12, 8, 5, इसलिए a₁₃ = 5।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In A = [[12, 8, 5], [9, 11, 7]], a₁₃ is",
+        "hi": "A = [[12, 8, 5], [9, 11, 7]] में a₁₃ है"
+       },
+       "options": [
+        {
+         "en": "8",
+         "hi": "8"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        },
+        {
+         "en": "12",
+         "hi": "12"
+        },
+        {
+         "en": "7",
+         "hi": "7"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "8 is a₁₂.",
+         "hi": "8, a₁₂ है।"
+        },
+        {
+         "en": "Row 1, column 3 is 5.",
+         "hi": "पंक्ति 1, स्तंभ 3 है 5।"
+        },
+        {
+         "en": "12 is a₁₁.",
+         "hi": "12, a₁₁ है।"
+        },
+        {
+         "en": "7 is a₂₃.",
+         "hi": "7, a₂₃ है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "The first index is the row, the second is the column.",
+      "hi": "पहला अंक पंक्ति है, दूसरा स्तंभ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The order of [[1, 2], [3, 4], [5, 6]] is",
+       "hi": "[[1, 2], [3, 4], [5, 6]] की कोटि है"
+      },
+      "options": [
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "6 × 1",
+        "hi": "6 × 1"
+       },
+       {
+        "en": "3 × 2",
+        "hi": "3 × 2"
+       },
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The columns are only two.",
+        "hi": "स्तंभ सिर्फ़ दो हैं।"
+       },
+       {
+        "en": "It is not a single column.",
+        "hi": "यह एक स्तंभ नहीं है।"
+       },
+       {
+        "en": "Three rows and two columns.",
+        "hi": "तीन पंक्तियाँ और दो स्तंभ।"
+       },
+       {
+        "en": "The order is rows first.",
+        "hi": "कोटि में पहले पंक्तियाँ आती हैं।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A matrix is only a table.",
+      "hi": "आव्यूह सिर्फ़ एक तालिका है।"
+     },
+     "right": {
+      "en": "A matrix is a table with rules for adding and multiplying that keep the meaning of the rows and columns.",
+      "hi": "आव्यूह वह तालिका है जिसमें जोड़ और गुणा के नियम पंक्तियों और स्तंभों का अर्थ बनाए रखते हैं।"
+     },
+     "why": {
+      "en": "Those rules are the subject of the next topics; the table alone is just the starting point.",
+      "hi": "वही नियम अगले टॉपिक का विषय हैं; अकेली तालिका सिर्फ़ शुरुआत है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A matrix keeps numbers in rows and columns, and its order is rows × columns.",
+       "hi": "आव्यूह संख्याएँ पंक्तियों और स्तंभों में रखता है, और उसकी कोटि पंक्तियाँ × स्तंभ है।"
+      },
+      {
+       "en": "An element's two indices give its row and its column.",
+       "hi": "अवयव के दो अंक उसकी पंक्ति और स्तंभ बताते हैं।"
+      },
+      {
+       "en": "One table can hold many lists without mixing them.",
+       "hi": "एक तालिका कई सूचियाँ बिना उलझाए रख सकती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The two days of sales become a 2 × 3 matrix, one row for each day and one column for each item, so every number has a fixed address.",
+      "hi": "दोनों दिनों की बिक्री 2 × 3 आव्यूह बन जाती है, हर दिन की एक पंक्ति और हर वस्तु का एक स्तंभ, इसलिए हर संख्या का पता तय है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A matrix with 4 rows and 1 column has order",
+       "hi": "4 पंक्तियों और 1 स्तंभ वाले आव्यूह की कोटि है"
+      },
+      "options": [
+       {
+        "en": "1 × 4",
+        "hi": "1 × 4"
+       },
+       {
+        "en": "4 × 4",
+        "hi": "4 × 4"
+       },
+       {
+        "en": "1 × 1",
+        "hi": "1 × 1"
+       },
+       {
+        "en": "4 × 1",
+        "hi": "4 × 1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The order is reversed.",
+        "hi": "क्रम उलटा है।"
+       },
+       {
+        "en": "There is only one column.",
+        "hi": "स्तंभ सिर्फ़ एक है।"
+       },
+       {
+        "en": "It has four rows.",
+        "hi": "इसमें चार पंक्तियाँ हैं।"
+       },
+       {
+        "en": "Rows come first.",
+        "hi": "पहले पंक्तियाँ आती हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a 3 × 2 matrix, the number of elements is",
+       "hi": "3 × 2 आव्यूह में अवयवों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 2 = 6 places.",
+        "hi": "3 × 2 = 6 जगह।"
+       },
+       {
+        "en": "Rows and columns are multiplied, not added.",
+        "hi": "पंक्तियाँ और स्तंभ गुणा होते हैं, जुड़ते नहीं।"
+       },
+       {
+        "en": "9 would be a 3 × 3 matrix.",
+        "hi": "9, 3 × 3 आव्यूह होता।"
+       },
+       {
+        "en": "2 is the number of columns.",
+        "hi": "2 स्तंभों की संख्या है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "a₂₁ means the element in",
+       "hi": "a₂₁ का मतलब है वह अवयव जो"
+      },
+      "options": [
+       {
+        "en": "row 1, column 1",
+        "hi": "पंक्ति 1, स्तंभ 1"
+       },
+       {
+        "en": "row 2, column 1",
+        "hi": "पंक्ति 2, स्तंभ 1"
+       },
+       {
+        "en": "row 1, column 2",
+        "hi": "पंक्ति 1, स्तंभ 2"
+       },
+       {
+        "en": "row 2, column 2",
+        "hi": "पंक्ति 2, स्तंभ 2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a₁₁.",
+        "hi": "वह a₁₁ है।"
+       },
+       {
+        "en": "The first index is the row.",
+        "hi": "पहला अंक पंक्ति है।"
+       },
+       {
+        "en": "The indices are swapped.",
+        "hi": "अंक बदल गए हैं।"
+       },
+       {
+        "en": "Both indices are given.",
+        "hi": "दोनों अंक दिए हैं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A row matrix has",
+       "hi": "पंक्ति आव्यूह में होती है"
+      },
+      "options": [
+       {
+        "en": "equal rows and columns",
+        "hi": "बराबर पंक्तियाँ और स्तंभ"
+       },
+       {
+        "en": "no elements",
+        "hi": "कोई अवयव नहीं"
+       },
+       {
+        "en": "one row",
+        "hi": "एक पंक्ति"
+       },
+       {
+        "en": "one column",
+        "hi": "एक स्तंभ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a square matrix.",
+        "hi": "वह वर्ग आव्यूह है।"
+       },
+       {
+        "en": "A matrix always has elements.",
+        "hi": "आव्यूह में अवयव होते हैं।"
+       },
+       {
+        "en": "That is the definition of a row matrix.",
+        "hi": "यही पंक्ति आव्यूह की परिभाषा है।"
+       },
+       {
+        "en": "One column gives a column matrix.",
+        "hi": "एक स्तंभ से स्तंभ आव्यूह बनता है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two matrices are equal when",
+       "hi": "दो आव्यूह बराबर होते हैं जब"
+      },
+      "options": [
+       {
+        "en": "they have the same number of elements",
+        "hi": "अवयवों की संख्या एक हो"
+       },
+       {
+        "en": "their first rows match",
+        "hi": "पहली पंक्तियाँ मिलें"
+       },
+       {
+        "en": "their orders are different",
+        "hi": "कोटियाँ अलग हों"
+       },
+       {
+        "en": "they have the same order and the same element in every place",
+        "hi": "कोटि एक हो और हर जगह अवयव एक हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Same count with a different shape is not equal.",
+        "hi": "संख्या एक पर आकार अलग हो तो बराबरी नहीं।"
+       },
+       {
+        "en": "Every place must match, not just one row.",
+        "hi": "हर जगह मिलनी चाहिए, सिर्फ़ एक पंक्ति नहीं।"
+       },
+       {
+        "en": "Different orders cannot be equal.",
+        "hi": "अलग कोटि बराबर नहीं हो सकती।"
+       },
+       {
+        "en": "Both the shape and every entry must match.",
+        "hi": "आकार और हर प्रविष्टि दोनों मिलनी चाहिए।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The element a₃₂ of [[1, 2], [3, 4], [5, 6]] is",
+       "hi": "[[1, 2], [3, 4], [5, 6]] का अवयव a₃₂ है"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Row 3, column 2 is 6.",
+        "hi": "पंक्ति 3, स्तंभ 2 है 6।"
+       },
+       {
+        "en": "5 is a₃₁.",
+        "hi": "5, a₃₁ है।"
+       },
+       {
+        "en": "4 is a₂₂.",
+        "hi": "4, a₂₂ है।"
+       },
+       {
+        "en": "2 is a₁₂.",
+        "hi": "2, a₁₂ है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A matrix with the same number of rows and columns is called",
+       "hi": "जिस आव्यूह में पंक्तियाँ और स्तंभ बराबर हों वह कहलाता है"
+      },
+      "options": [
+       {
+        "en": "a zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "a square matrix",
+        "hi": "वर्ग आव्यूह"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "a diagonal matrix",
+        "hi": "विकर्ण आव्यूह"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A zero matrix can be any shape.",
+        "hi": "शून्य आव्यूह किसी भी आकार का हो सकता है।"
+       },
+       {
+        "en": "Equal rows and columns make a square.",
+        "hi": "बराबर पंक्तियाँ और स्तंभ वर्ग बनाते हैं।"
+       },
+       {
+        "en": "A row matrix has one row.",
+        "hi": "पंक्ति आव्यूह में एक पंक्ति होती है।"
+       },
+       {
+        "en": "A diagonal matrix is a special square matrix.",
+        "hi": "विकर्ण आव्यूह ख़ास वर्ग आव्यूह है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A teacher records marks of 30 students in 5 subjects. A natural matrix for this has order",
+       "hi": "शिक्षक 30 छात्रों के 5 विषयों के अंक लिखता है। इसका स्वाभाविक आव्यूह किस कोटि का है"
+      },
+      "options": [
+       {
+        "en": "30 × 30",
+        "hi": "30 × 30"
+       },
+       {
+        "en": "5 × 5",
+        "hi": "5 × 5"
+       },
+       {
+        "en": "30 × 5",
+        "hi": "30 × 5"
+       },
+       {
+        "en": "5 × 30",
+        "hi": "5 × 30"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That would repeat the students.",
+        "hi": "उसमें छात्र दोहराएँगे।"
+       },
+       {
+        "en": "That ignores the students.",
+        "hi": "उसमें छात्र छूट जाते हैं।"
+       },
+       {
+        "en": "One row per student, one column per subject.",
+        "hi": "हर छात्र की एक पंक्ति, हर विषय का एक स्तंभ।"
+       },
+       {
+        "en": "That puts subjects as rows, which also works, but students as rows is natural.",
+        "hi": "उसमें विषय पंक्तियाँ बनते हैं, जो चलता है, पर छात्र पंक्तियाँ होना स्वाभाविक है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic only sets up the table and its addresses; the labs of the next topics add, multiply and transpose real matrices.",
+    "hi": "यह टॉपिक सिर्फ़ तालिका और उसके पते तय करता है; अगले टॉपिक की लैब असली आव्यूह जोड़ती, गुणा करती और पलटती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Matrix and the order of a matrix",
+    "hi": "आव्यूह और आव्यूह की कोटि"
+   },
+   "short": {
+    "en": "Order of a matrix",
+    "hi": "आव्यूह की कोटि"
+   },
+   "minutes": 12,
+   "ncert": [
+    "3.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Write the order of any matrix from its shape.",
+     "hi": "किसी आव्यूह की कोटि उसके आकार से लिखना।"
+    },
+    {
+     "en": "Count the elements from the order.",
+     "hi": "कोटि से अवयवों की संख्या गिनना।"
+    },
+    {
+     "en": "Use the aᵢⱼ notation to name one element.",
+     "hi": "एक अवयव का नाम aᵢⱼ अंकन से लेना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Order",
+     "hi": "कोटि",
+     "gloss": {
+      "en": "The number of rows and columns, written rows × columns.",
+      "hi": "पंक्तियों और स्तंभों की संख्या, पंक्तियाँ × स्तंभ लिखी जाती है।"
+     }
+    },
+    {
+     "en": "Element",
+     "hi": "अवयव",
+     "gloss": {
+      "en": "One number inside a matrix.",
+      "hi": "आव्यूह के अंदर की एक संख्या।"
+     }
+    },
+    {
+     "en": "Notation",
+     "hi": "अंकन",
+     "gloss": {
+      "en": "The way a matrix and its elements are written down.",
+      "hi": "आव्यूह और उसके अवयव लिखने का तरीक़ा।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: a matrix with 3 rows and 2 columns has order",
+      "hi": "इस चैप्टर का टॉपिक 1: 3 पंक्तियों और 2 स्तंभों वाले आव्यूह की कोटि है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "3 × 2",
+       "hi": "3 × 2"
+      },
+      "options": [
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3 + 2",
+        "hi": "3 + 2"
+       },
+       {
+        "en": "3 × 2",
+        "hi": "3 × 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That reverses the order.",
+        "hi": "वह क्रम उलटता।"
+       },
+       {
+        "en": "6 is the element count.",
+        "hi": "6 अवयवों की गिनती।"
+       },
+       {
+        "en": "The order is not a sum.",
+        "hi": "कोटि जोड़ नहीं।"
+       },
+       {
+        "en": "Rows first, then columns.",
+        "hi": "पहले पंक्तियाँ, फिर स्तंभ।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A seating chart has 6 rows of 8 chairs. The caretaker writes the seat numbers as a grid.",
+      "hi": "बैठक का नक्शा 6 पंक्तियों और 8 कुर्सियों का है। चौकीदार सीट नंबर जाली में लिखता है।"
+     },
+     "question": {
+      "en": "What order will that grid have, and how many seats does it hold?",
+      "hi": "उस जाली की कोटि क्या होगी, और उसमें कितनी सीटें हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Shape tells you the order",
+      "hi": "आकार से कोटि"
+     },
+     "plain": {
+      "en": "The order is just the shape of the matrix: rows first, then columns.",
+      "hi": "कोटि आव्यूह का आकार है: पहले पंक्तियाँ, फिर स्तंभ।"
+     },
+     "body": [
+      {
+       "en": "A matrix with m rows and n columns has order m × n and holds m × n elements.",
+       "hi": "m पंक्तियों और n स्तंभों वाले आव्यूह की कोटि m × n है और उसमें m × n अवयव हैं।"
+      },
+      {
+       "en": "The same count of elements can belong to different orders: 12 elements fit 2 × 6, 3 × 4, 4 × 3 and more.",
+       "hi": "अवयवों की वही संख्या अलग कोटियों की हो सकती है: 12 अवयव 2 × 6, 3 × 4, 4 × 3 और और भी में आते हैं।"
+      },
+      {
+       "en": "So the order is part of what a matrix is, not something you can guess from the count.",
+       "hi": "इसलिए कोटि आव्यूह का हिस्सा है, सिर्फ़ गिनती से अनुमान नहीं।"
+      }
+     ],
+     "board": {
+      "en": "Two matrices can be added only when their orders are the same.",
+      "hi": "दो आव्यूह तभी जुड़ सकते हैं जब उनकी कोटि एक हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Same numbers, different orders",
+      "hi": "वही संख्याएँ, अलग कोटि"
+     },
+     "caption": {
+      "en": "Two arrangements of the numbers 1 to 6: a 2 × 3 matrix and a 3 × 2 matrix, with the order written beside each.",
+      "hi": "1 से 6 तक की संख्याओं की दो व्यवस्थाएँ: 2 × 3 आव्यूह और 3 × 2 आव्यूह, हर एक के साथ कोटि लिखी।"
+     },
+     "alt": {
+      "en": "Two grids holding the same six numbers, one two rows by three columns and one three rows by two columns, with their orders labelled.",
+      "hi": "वही छह संख्याएँ रखने वाली दो जालियाँ, एक दो पंक्ति बटा तीन स्तंभ और एक तीन पंक्ति बटा दो स्तंभ, कोटि के लेबल के साथ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Order is the shape",
+       "hi": "कोटि ही आकार है"
+      },
+      "h1": {
+       "en": "shape",
+       "hi": "आकार"
+      },
+      "h2": {
+       "en": "the grid",
+       "hi": "जाली"
+      },
+      "r1": {
+       "en": "2 × 3",
+       "hi": "2 × 3"
+      },
+      "r1b": {
+       "en": "1 2 3 / 4 5 6",
+       "hi": "1 2 3 / 4 5 6"
+      },
+      "r2": {
+       "en": "3 × 2",
+       "hi": "3 × 2"
+      },
+      "r2b": {
+       "en": "1 2 / 3 4 / 5 6",
+       "hi": "1 2 / 3 4 / 5 6"
+      },
+      "r3": {
+       "en": "order",
+       "hi": "कोटि"
+      },
+      "r3b": {
+       "en": "rows × columns",
+       "hi": "पंक्तियाँ × स्तंभ"
+      },
+      "r4": {
+       "en": "element",
+       "hi": "अवयव"
+      },
+      "r4b": {
+       "en": "six in each",
+       "hi": "हर एक में छह"
+      },
+      "r5": {
+       "en": "notation",
+       "hi": "अंकन"
+      },
+      "r5b": {
+       "en": "aᵢⱼ names one",
+       "hi": "aᵢⱼ एक का नाम"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write the order of [[1, 2, 3], [4, 5, 6]] and the value of a₂₂.",
+      "hi": "[[1, 2, 3], [4, 5, 6]] की कोटि और a₂₂ का मान लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Two rows and three columns, so the order is 2 × 3.",
+       "hi": "दो पंक्तियाँ और तीन स्तंभ, इसलिए कोटि 2 × 3 है।"
+      },
+      {
+       "en": "a₂₂ is in row 2, column 2.",
+       "hi": "a₂₂ पंक्ति 2, स्तंभ 2 में है।"
+      },
+      {
+       "en": "Row 2 is 4, 5, 6, so its second entry is 5.",
+       "hi": "पंक्ति 2 है 4, 5, 6, इसलिए उसकी दूसरी प्रविष्टि 5 है।"
+      },
+      {
+       "en": "Order 2 × 3 and a₂₂ = 5.",
+       "hi": "कोटि 2 × 3 और a₂₂ = 5।"
+      }
+     ],
+     "answer": {
+      "en": "2 × 3 and a₂₂ = 5.",
+      "hi": "2 × 3 और a₂₂ = 5।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a₁₃ of the same matrix.",
+       "hi": "अब उसी आव्यूह का a₁₃।"
+      },
+      "shown": [
+       {
+        "en": "Row 1, column 3 is 3.",
+        "hi": "पंक्ति 1, स्तंभ 3 है 3।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For [[1, 2, 3], [4, 5, 6]], a₁₃ is",
+        "hi": "[[1, 2, 3], [4, 5, 6]] के लिए a₁₃ है"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "1",
+         "hi": "1"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Row 1, column 3.",
+         "hi": "पंक्ति 1, स्तंभ 3।"
+        },
+        {
+         "en": "6 is a₂₃.",
+         "hi": "6, a₂₃ है।"
+        },
+        {
+         "en": "1 is a₁₁.",
+         "hi": "1, a₁₁ है।"
+        },
+        {
+         "en": "5 is a₂₂.",
+         "hi": "5, a₂₂ है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count the rows first, then the columns.",
+      "hi": "पहले पंक्तियाँ गिनो, फिर स्तंभ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A matrix has 8 elements. Which order is impossible?",
+       "hi": "आव्यूह में 8 अवयव हैं। कौन कोटि असंभव है?"
+      },
+      "options": [
+       {
+        "en": "4 × 2",
+        "hi": "4 × 2"
+       },
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "2 × 4",
+        "hi": "2 × 4"
+       },
+       {
+        "en": "1 × 8",
+        "hi": "1 × 8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 × 2 holds 8.",
+        "hi": "4 × 2 में 8 आते हैं।"
+       },
+       {
+        "en": "3 × 3 holds 9 elements.",
+        "hi": "3 × 3 में 9 अवयव आते हैं।"
+       },
+       {
+        "en": "2 × 4 holds 8.",
+        "hi": "2 × 4 में 8 आते हैं।"
+       },
+       {
+        "en": "1 × 8 holds 8.",
+        "hi": "1 × 8 में 8 आते हैं।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The order is only about counting elements.",
+      "hi": "कोटि सिर्फ़ अवयव गिनने की बात है।"
+     },
+     "right": {
+      "en": "The order fixes the shape, and the shape decides which operations are allowed.",
+      "hi": "कोटि आकार तय करती है, और आकार तय करता है कौन-सी क्रियाएँ चलेंगी।"
+     },
+     "why": {
+      "en": "Two matrices with 6 elements but orders 2 × 3 and 3 × 2 cannot be added.",
+      "hi": "6 अवयवों वाले पर 2 × 3 और 3 × 2 कोटि के आव्यूह जोड़े नहीं जा सकते।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Order is rows × columns.",
+       "hi": "कोटि पंक्तियाँ × स्तंभ है।"
+      },
+      {
+       "en": "A matrix of order m × n has m × n elements.",
+       "hi": "m × n कोटि के आव्यूह में m × n अवयव हैं।"
+      },
+      {
+       "en": "aᵢⱼ names the element in row i, column j.",
+       "hi": "aᵢⱼ पंक्ति i, स्तंभ j के अवयव का नाम है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The grid has order 6 × 8 and holds 48 seats, because the order is just the shape of the seating chart.",
+      "hi": "जाली की कोटि 6 × 8 है और उसमें 48 सीटें हैं, क्योंकि कोटि बैठक के नक्शे का आकार भर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A matrix of order 5 × 3 has",
+       "hi": "5 × 3 कोटि के आव्यूह में हैं"
+      },
+      "options": [
+       {
+        "en": "5 elements",
+        "hi": "5 अवयव"
+       },
+       {
+        "en": "3 elements",
+        "hi": "3 अवयव"
+       },
+       {
+        "en": "15 elements",
+        "hi": "15 अवयव"
+       },
+       {
+        "en": "8 elements",
+        "hi": "8 अवयव"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5 is the row count.",
+        "hi": "5 पंक्तियाँ हैं।"
+       },
+       {
+        "en": "3 is the column count.",
+        "hi": "3 स्तंभ हैं।"
+       },
+       {
+        "en": "5 × 3 = 15.",
+        "hi": "5 × 3 = 15।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो नहीं।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A 1 × 5 matrix is",
+       "hi": "1 × 5 आव्यूह है"
+      },
+      "options": [
+       {
+        "en": "a column matrix",
+        "hi": "स्तंभ आव्यूह"
+       },
+       {
+        "en": "a square matrix",
+        "hi": "वर्ग आव्यूह"
+       },
+       {
+        "en": "a zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A column matrix has one column.",
+        "hi": "स्तंभ आव्यूह में एक स्तंभ।"
+       },
+       {
+        "en": "Not square.",
+        "hi": "वर्ग नहीं।"
+       },
+       {
+        "en": "Zero is not stated.",
+        "hi": "शून्य नहीं कहा।"
+       },
+       {
+        "en": "One row, five columns.",
+        "hi": "एक पंक्ति, पाँच स्तंभ।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If m = n in the order m × n, the matrix is",
+       "hi": "कोटि m × n में m = n हो तो आव्यूह है"
+      },
+      "options": [
+       {
+        "en": "square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "rectangular",
+        "hi": "आयताकार"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "empty",
+        "hi": "रिक्त"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Equal sides make a square.",
+        "hi": "बराबर भुजाएँ वर्ग बनाती हैं।"
+       },
+       {
+        "en": "Rectangular sides differ.",
+        "hi": "आयताकार की भुजाएँ अलग।"
+       },
+       {
+        "en": "A row matrix has one row.",
+        "hi": "पंक्ति आव्यूह में एक पंक्ति।"
+       },
+       {
+        "en": "It has elements.",
+        "hi": "इसमें अवयव हैं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two matrices can be added when",
+       "hi": "दो आव्यूह तब जुड़ते हैं जब"
+      },
+      "options": [
+       {
+        "en": "one is a row matrix",
+        "hi": "एक पंक्ति आव्यूह हो"
+       },
+       {
+        "en": "their orders are equal",
+        "hi": "कोटि बराबर हो"
+       },
+       {
+        "en": "their element counts are equal",
+        "hi": "अवयव बराबर हों"
+       },
+       {
+        "en": "both are square",
+        "hi": "दोनों वर्ग हों"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is one special case.",
+        "hi": "वह एक ख़ास हालत।"
+       },
+       {
+        "en": "Each place needs a partner.",
+        "hi": "हर जगह को साथी चाहिए।"
+       },
+       {
+        "en": "2 × 3 and 3 × 2 hold 6 but cannot add.",
+        "hi": "2 × 3 और 3 × 2 में 6 हैं पर जुड़ते नहीं।"
+       },
+       {
+        "en": "Square is not needed.",
+        "hi": "वर्ग होना ज़रूरी नहीं।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a 4 × 2 matrix, a₄₂ is in",
+       "hi": "4 × 2 आव्यूह में a₄₂ है"
+      },
+      "options": [
+       {
+        "en": "the second row",
+        "hi": "दूसरी पंक्ति"
+       },
+       {
+        "en": "outside the matrix",
+        "hi": "आव्यूह के बाहर"
+       },
+       {
+        "en": "the last row and last column",
+        "hi": "आख़िरी पंक्ति और आख़िरी स्तंभ"
+       },
+       {
+        "en": "the first row",
+        "hi": "पहली पंक्ति"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is the fourth row.",
+        "hi": "वह चौथी पंक्ति है।"
+       },
+       {
+        "en": "Both indices exist.",
+        "hi": "दोनों अंक मौजूद।"
+       },
+       {
+        "en": "Row 4 and column 2 are the last of each.",
+        "hi": "पंक्ति 4 और स्तंभ 2, दोनों आख़िरी।"
+       },
+       {
+        "en": "Row 4 is not first.",
+        "hi": "पंक्ति 4 पहली नहीं।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A matrix has 7 elements. Its order could be",
+       "hi": "आव्यूह में 7 अवयव हैं। कोटि हो सकती है"
+      },
+      "options": [
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       },
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "2 × 4",
+        "hi": "2 × 4"
+       },
+       {
+        "en": "1 × 7",
+        "hi": "1 × 7"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2 × 3 = 6.",
+        "hi": "2 × 3 = 6।"
+       },
+       {
+        "en": "3 × 3 = 9.",
+        "hi": "3 × 3 = 9।"
+       },
+       {
+        "en": "2 × 4 = 8.",
+        "hi": "2 × 4 = 8।"
+       },
+       {
+        "en": "1 × 7 = 7.",
+        "hi": "1 × 7 = 7।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A matrix of order m × n holds",
+       "hi": "m × n कोटि का आव्यूह रखता है"
+      },
+      "options": [
+       {
+        "en": "mn elements",
+        "hi": "mn अवयव"
+       },
+       {
+        "en": "m + n elements",
+        "hi": "m + n अवयव"
+       },
+       {
+        "en": "m − n elements",
+        "hi": "m − n अवयव"
+       },
+       {
+        "en": "mⁿ elements",
+        "hi": "mⁿ अवयव"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each row holds n.",
+        "hi": "हर पंक्ति में n हैं।"
+       },
+       {
+        "en": "Not a sum.",
+        "hi": "जोड़ नहीं।"
+       },
+       {
+        "en": "A difference can be negative.",
+        "hi": "अंतर ऋणात्मक हो सकता है।"
+       },
+       {
+        "en": "A power counts something else.",
+        "hi": "घात कुछ और गिनती है।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "2 × 3 and 3 × 2 matrices have",
+       "hi": "2 × 3 और 3 × 2 आव्यूहों में"
+      },
+      "options": [
+       {
+        "en": "no elements",
+        "hi": "कोई अवयव नहीं"
+       },
+       {
+        "en": "equal element counts but different orders",
+        "hi": "अवयव बराबर पर कोटि अलग"
+       },
+       {
+        "en": "the same order",
+        "hi": "कोटि एक"
+       },
+       {
+        "en": "different element counts",
+        "hi": "अवयव अलग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both are full.",
+        "hi": "दोनों भरे।"
+       },
+       {
+        "en": "Both hold 6, shapes differ.",
+        "hi": "दोनों में 6, आकार अलग।"
+       },
+       {
+        "en": "Orders differ.",
+        "hi": "कोटियाँ अलग।"
+       },
+       {
+        "en": "Both hold 6.",
+        "hi": "दोनों में 6।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "Order and notation are read off a grid in one glance; the types lab of the next topic needs a matrix whose shape it can name.",
+    "hi": "कोटि और अंकन जाली से एक नज़र में पढ़े जाते हैं; अगले टॉपिक की टाइप-लैब को ऐसा आव्यूह चाहिए जिसका आकार वह बता सके।"
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Types of matrices and equality of matrices",
+    "hi": "आव्यूहों के प्रकार और आव्यूहों की समता"
+   },
+   "short": {
+    "en": "Types and equality",
+    "hi": "प्रकार और समता"
+   },
+   "minutes": 13,
+   "ncert": [
+    "3.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Name a matrix as row, column, square, diagonal, scalar or identity.",
+     "hi": "आव्यूह को पंक्ति, स्तंभ, वर्ग, विकर्ण, अदिश या तत्समक नाम से पहचानना।"
+    },
+    {
+     "en": "Decide when two matrices are equal.",
+     "hi": "दो आव्यूह कब बराबर हैं, यह तय करना।"
+    },
+    {
+     "en": "Use equality to find an unknown entry.",
+     "hi": "समता से अनजान प्रविष्टि निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Square matrix",
+     "hi": "वर्ग आव्यूह",
+     "gloss": {
+      "en": "A matrix with the same number of rows and columns.",
+      "hi": "जिसमें पंक्तियाँ और स्तंभ बराबर हों।"
+     }
+    },
+    {
+     "en": "Diagonal matrix",
+     "hi": "विकर्ण आव्यूह",
+     "gloss": {
+      "en": "A square matrix whose entries off the diagonal are all zero.",
+      "hi": "वर्ग आव्यूह जिसके विकर्ण के बाहर सब शून्य हों।"
+     }
+    },
+    {
+     "en": "Equality",
+     "hi": "समता",
+     "gloss": {
+      "en": "Two matrices are equal when they have the same order and equal entries.",
+      "hi": "दो आव्यूह बराबर जब कोटि एक हो और हर प्रविष्टि बराबर हो।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: a matrix of order 2 × 3 holds",
+      "hi": "इस चैप्टर का टॉपिक 2: 2 × 3 कोटि का आव्यूह रखता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "6 elements",
+       "hi": "6 अवयव"
+      },
+      "options": [
+       {
+        "en": "8 elements",
+        "hi": "8 अवयव"
+       },
+       {
+        "en": "2 elements",
+        "hi": "2 अवयव"
+       },
+       {
+        "en": "6 elements",
+        "hi": "6 अवयव"
+       },
+       {
+        "en": "5 elements",
+        "hi": "5 अवयव"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 would be 2 × 4.",
+        "hi": "8 तो 2 × 4 होता।"
+       },
+       {
+        "en": "2 is the row count.",
+        "hi": "2 पंक्तियाँ हैं।"
+       },
+       {
+        "en": "2 × 3 = 6.",
+        "hi": "2 × 3 = 6।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो नहीं।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school prints two kinds of fee slip. One has one row of five amounts; another has five rows of one amount. Both are matrices, but of different shapes.",
+      "hi": "स्कूल दो तरह की फ़ीस पर्ची छापता है। एक में पाँच रकमों की एक पंक्ति है; दूसरी में एक रकम की पाँच पंक्तियाँ। दोनों आव्यूह हैं, पर आकार अलग।"
+     },
+     "question": {
+      "en": "How do we name these two shapes so nobody mixes them up?",
+      "hi": "इन दोनों आकारों के नाम कैसे रखें कि कोई उलझे नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Names for shapes",
+      "hi": "आकारों के नाम"
+     },
+     "plain": {
+      "en": "Matrices are named by their shape and by where the zeros sit.",
+      "hi": "आव्यूहों के नाम उनके आकार से और शून्य कहाँ हैं इससे बनते हैं।"
+     },
+     "body": [
+      {
+       "en": "One row is a row matrix; one column is a column matrix; equal rows and columns make a square matrix.",
+       "hi": "एक पंक्ति पंक्ति आव्यूह है; एक स्तंभ स्तंभ आव्यूह; बराबर पंक्तियाँ-स्तंभ वर्ग आव्यूह बनाते हैं।"
+      },
+      {
+       "en": "A square matrix with zeros everywhere except the main diagonal is a diagonal matrix, and if all diagonal entries are equal it is a scalar matrix.",
+       "hi": "वर्ग आव्यूह जिसमें मुख्य विकर्ण के अलावा सब शून्य हो, विकर्ण आव्यूह है, और अगर सब विकर्ण प्रविष्टियाँ बराबर हों तो वह अदिश आव्यूह है।"
+      },
+      {
+       "en": "A diagonal matrix with 1 on the diagonal is the identity matrix, and two matrices are equal only when both the order and every entry match.",
+       "hi": "विकर्ण पर 1 वाला विकर्ण आव्यूह तत्समक आव्यूह है, और दो आव्यूह तभी बराबर हैं जब कोटि और हर प्रविष्टि दोनों मिलें।"
+      }
+     ],
+     "board": {
+      "en": "Equality: A = B means aᵢⱼ = bᵢⱼ for every i and j, and the orders are the same.",
+      "hi": "समता: A = B का मतलब हर i, j के लिए aᵢⱼ = bᵢⱼ, और कोटि एक।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Six shapes at a glance",
+      "hi": "छह आकार एक नज़र में"
+     },
+     "caption": {
+      "en": "A table naming six kinds of matrix with the shape each one has.",
+      "hi": "छह तरह के आव्यूहों की तालिका, हर एक का आकार बताती।"
+     },
+     "alt": {
+      "en": "A table of row, column, square, diagonal, scalar and identity matrices with a short description of each shape.",
+      "hi": "पंक्ति, स्तंभ, वर्ग, विकर्ण, अदिश और तत्समक आव्यूहों की तालिका, हर आकार का छोटा वर्णन।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 316\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"316\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"254\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"140\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"140\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"140\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"140\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"140\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"140\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r6\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r6b\" class=\"t\" x=\"140\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r7\" class=\"t\" x=\"16\" y=\"268\" text-anchor=\"start\"/><text data-t=\"r7b\" class=\"t\" x=\"140\" y=\"268\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Which shape is it?",
+       "hi": "कौन-सा आकार है?"
+      },
+      "h1": {
+       "en": "name",
+       "hi": "नाम"
+      },
+      "h2": {
+       "en": "the shape",
+       "hi": "आकार"
+      },
+      "r1": {
+       "en": "row",
+       "hi": "पंक्ति"
+      },
+      "r1b": {
+       "en": "one row only",
+       "hi": "सिर्फ़ एक पंक्ति"
+      },
+      "r2": {
+       "en": "column",
+       "hi": "स्तंभ"
+      },
+      "r2b": {
+       "en": "one column only",
+       "hi": "सिर्फ़ एक स्तंभ"
+      },
+      "r3": {
+       "en": "square matrix",
+       "hi": "वर्ग आव्यूह"
+      },
+      "r3b": {
+       "en": "rows = columns",
+       "hi": "पंक्तियाँ = स्तंभ"
+      },
+      "r4": {
+       "en": "diagonal matrix",
+       "hi": "विकर्ण आव्यूह"
+      },
+      "r4b": {
+       "en": "zeros off the diagonal",
+       "hi": "विकर्ण के बाहर शून्य"
+      },
+      "r5": {
+       "en": "scalar",
+       "hi": "अदिश"
+      },
+      "r5b": {
+       "en": "equal diagonal entries",
+       "hi": "विकर्ण प्रविष्टियाँ बराबर"
+      },
+      "r6": {
+       "en": "identity",
+       "hi": "तत्समक"
+      },
+      "r6b": {
+       "en": "1 on the diagonal",
+       "hi": "विकर्ण पर 1"
+      },
+      "r7": {
+       "en": "equality",
+       "hi": "समता"
+      },
+      "r7b": {
+       "en": "same order, same entries",
+       "hi": "कोटि और प्रविष्टियाँ एक"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A = [[2, 0], [0, 3]] and B = [[2, 0], [0, 3]]. Are they equal? And is A diagonal?",
+      "hi": "A = [[2, 0], [0, 3]] और B = [[2, 0], [0, 3]]। क्या वे बराबर हैं? और क्या A विकर्ण है?"
+     },
+     "steps": [
+      {
+       "en": "Both are 2 × 2 and every entry matches, so A = B.",
+       "hi": "दोनों 2 × 2 हैं और हर प्रविष्टि मिलती है, इसलिए A = B।"
+      },
+      {
+       "en": "The entries off the main diagonal are 0, so A is a diagonal matrix.",
+       "hi": "मुख्य विकर्ण के बाहर की प्रविष्टियाँ 0 हैं, इसलिए A विकर्ण आव्यूह है।"
+      },
+      {
+       "en": "Its diagonal entries 2 and 3 are not equal, so A is not a scalar matrix.",
+       "hi": "विकर्ण प्रविष्टियाँ 2 और 3 बराबर नहीं, इसलिए A अदिश आव्यूह नहीं।"
+      },
+      {
+       "en": "So A = B, A is diagonal, and A is not scalar.",
+       "hi": "इसलिए A = B, A विकर्ण है, और A अदिश नहीं।"
+      }
+     ],
+     "answer": {
+      "en": "A = B; A is diagonal but not scalar.",
+      "hi": "A = B; A विकर्ण है पर अदिश नहीं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now C = [[4, 0], [0, 4]]. Which special name does C earn?",
+       "hi": "अब C = [[4, 0], [0, 4]]। C को कौन-सा ख़ास नाम मिलता है?"
+      },
+      "shown": [
+       {
+        "en": "Scalar, because its diagonal entries are equal.",
+        "hi": "अदिश, क्योंकि विकर्ण प्रविष्टियाँ बराबर हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "C = [[4, 0], [0, 4]] is",
+        "hi": "C = [[4, 0], [0, 4]] है"
+       },
+       "options": [
+        {
+         "en": "an identity matrix",
+         "hi": "तत्समक आव्यूह"
+        },
+        {
+         "en": "not diagonal",
+         "hi": "विकर्ण नहीं"
+        },
+        {
+         "en": "a row matrix",
+         "hi": "पंक्ति आव्यूह"
+        },
+        {
+         "en": "a scalar matrix",
+         "hi": "अदिश आव्यूह"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Identity needs 1 on the diagonal.",
+         "hi": "तत्समक में विकर्ण पर 1 चाहिए।"
+        },
+        {
+         "en": "It is diagonal.",
+         "hi": "यह विकर्ण है।"
+        },
+        {
+         "en": "It has two rows.",
+         "hi": "इसमें दो पंक्तियाँ हैं।"
+        },
+        {
+         "en": "Equal diagonal entries, zeros elsewhere.",
+         "hi": "विकर्ण प्रविष्टियाँ बराबर, बाक़ी शून्य।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch03-types",
+     "before": {
+      "en": "The lab shows a matrix and asks you to name its kind. Predict before you tap.",
+      "hi": "लैब आव्यूह दिखाती है और उसका प्रकार पूछती है। टैप से पहले अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Each name came from the shape and the position of the zeros, not from the numbers themselves.",
+      "hi": "हर नाम आकार और शून्यों की जगह से आया, संख्याओं से नहीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look at the zeros first, then at the diagonal.",
+      "hi": "पहले शून्य देखो, फिर विकर्ण।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "[[1, 0], [0, 1]] is",
+       "hi": "[[1, 0], [0, 1]] है"
+      },
+      "options": [
+       {
+        "en": "the identity matrix",
+        "hi": "तत्समक आव्यूह"
+       },
+       {
+        "en": "a zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "not square",
+        "hi": "वर्ग नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1 on the diagonal, zeros elsewhere.",
+        "hi": "विकर्ण पर 1, बाक़ी शून्य।"
+       },
+       {
+        "en": "A zero matrix has no 1.",
+        "hi": "शून्य आव्यूह में 1 नहीं।"
+       },
+       {
+        "en": "It has two rows.",
+        "hi": "इसमें दो पंक्तियाँ हैं।"
+       },
+       {
+        "en": "It is square.",
+        "hi": "यह वर्ग है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "All square matrices are the same.",
+      "hi": "सब वर्ग आव्यूह एक जैसे हैं।"
+     },
+     "right": {
+      "en": "Square only fixes the shape; diagonal, scalar and identity describe where the zeros and ones are.",
+      "hi": "वर्ग सिर्फ़ आकार तय करता है; विकर्ण, अदिश और तत्समक बताते हैं शून्य और एक कहाँ हैं।"
+     },
+     "why": {
+      "en": "[[1, 2], [3, 4]] and [[1, 0], [0, 4]] are both square but different kinds.",
+      "hi": "[[1, 2], [3, 4]] और [[1, 0], [0, 4]] दोनों वर्ग हैं पर अलग किस्म के।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Shape names: row, column, square.",
+       "hi": "आकार के नाम: पंक्ति, स्तंभ, वर्ग।"
+      },
+      {
+       "en": "Zero patterns: diagonal, scalar, identity.",
+       "hi": "शून्य के नमूने: विकर्ण, अदिश, तत्समक।"
+      },
+      {
+       "en": "Equality needs the same order and the same entry in every place.",
+       "hi": "समता के लिए कोटि एक और हर जगह प्रविष्टि एक चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The one-row slip is a row matrix and the five-row slip is a column matrix, so the shape name keeps them apart.",
+      "hi": "एक पंक्ति की पर्ची पंक्ति आव्यूह है और पाँच पंक्तियों की पर्ची स्तंभ आव्यूह, इसलिए आकार का नाम उन्हें अलग रखता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A matrix with one column is",
+       "hi": "एक स्तंभ वाला आव्यूह है"
+      },
+      "options": [
+       {
+        "en": "identity",
+        "hi": "तत्समक"
+       },
+       {
+        "en": "a column matrix",
+        "hi": "स्तंभ आव्यूह"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "square",
+        "hi": "वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Identity is square.",
+        "hi": "तत्समक वर्ग है।"
+       },
+       {
+        "en": "One column, any rows.",
+        "hi": "एक स्तंभ, पंक्तियाँ कोई भी।"
+       },
+       {
+        "en": "A row matrix has one row.",
+        "hi": "पंक्ति आव्यूह में एक पंक्ति।"
+       },
+       {
+        "en": "Square needs equal sides.",
+        "hi": "वर्ग में बराबर भुजाएँ।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "[[3, 0], [0, 3]] is",
+       "hi": "[[3, 0], [0, 3]] है"
+      },
+      "options": [
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "not square",
+        "hi": "वर्ग नहीं"
+       },
+       {
+        "en": "a scalar matrix",
+        "hi": "अदिश आव्यूह"
+       },
+       {
+        "en": "an identity matrix",
+        "hi": "तत्समक आव्यूह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two rows.",
+        "hi": "दो पंक्तियाँ।"
+       },
+       {
+        "en": "It is square.",
+        "hi": "यह वर्ग है।"
+       },
+       {
+        "en": "Equal diagonal, zeros elsewhere.",
+        "hi": "विकर्ण बराबर, बाक़ी शून्य।"
+       },
+       {
+        "en": "Identity has 1s.",
+        "hi": "तत्समक में 1 होते हैं।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A and B are equal only when",
+       "hi": "A और B तभी बराबर जब"
+      },
+      "options": [
+       {
+        "en": "they hold the same number of entries",
+        "hi": "दोनों में प्रविष्टियाँ बराबर हों"
+       },
+       {
+        "en": "both are square",
+        "hi": "दोनों वर्ग हों"
+       },
+       {
+        "en": "both have a zero",
+        "hi": "दोनों में शून्य हो"
+       },
+       {
+        "en": "every entry of A equals the matching entry of B",
+        "hi": "A की हर प्रविष्टि B की मिलती प्रविष्टि के बराबर हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Same count, different shape, not equal.",
+        "hi": "संख्या एक, आकार अलग, बराबर नहीं।"
+       },
+       {
+        "en": "Square is not needed.",
+        "hi": "वर्ग ज़रूरी नहीं।"
+       },
+       {
+        "en": "A zero proves nothing.",
+        "hi": "शून्य कुछ साबित नहीं करता।"
+       },
+       {
+        "en": "Same place, same number.",
+        "hi": "एक जगह, एक संख्या।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If [[x, 2], [3, 4]] = [[1, 2], [3, 4]], then x is",
+       "hi": "यदि [[x, 2], [3, 4]] = [[1, 2], [3, 4]], तो x है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Matching entries must be equal.",
+        "hi": "मिलती प्रविष्टियाँ बराबर होनी चाहिए।"
+       },
+       {
+        "en": "2 is in the next place.",
+        "hi": "2 अगली जगह है।"
+       },
+       {
+        "en": "3 is in the second row.",
+        "hi": "3 दूसरी पंक्ति में।"
+       },
+       {
+        "en": "4 is in the corner.",
+        "hi": "4 कोने में है।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The identity matrix of order 2 is",
+       "hi": "कोटि 2 का तत्समक आव्यूह है"
+      },
+      "options": [
+       {
+        "en": "[[0, 0], [0, 0]]",
+        "hi": "[[0, 0], [0, 0]]"
+       },
+       {
+        "en": "[[1, 0], [0, 1]]",
+        "hi": "[[1, 0], [0, 1]]"
+       },
+       {
+        "en": "[[0, 1], [1, 0]]",
+        "hi": "[[0, 1], [1, 0]]"
+       },
+       {
+        "en": "[[1, 1], [1, 1]]",
+        "hi": "[[1, 1], [1, 1]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the zero matrix.",
+        "hi": "वह शून्य आव्यूह है।"
+       },
+       {
+        "en": "1 on the diagonal, 0 elsewhere.",
+        "hi": "विकर्ण पर 1, बाक़ी 0।"
+       },
+       {
+        "en": "The 1s are off the diagonal.",
+        "hi": "1 विकर्ण के बाहर हैं।"
+       },
+       {
+        "en": "Off-diagonal must be 0.",
+        "hi": "विकर्ण के बाहर 0 चाहिए।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A diagonal matrix must be",
+       "hi": "विकर्ण आव्यूह होना चाहिए"
+      },
+      "options": [
+       {
+        "en": "rectangular",
+        "hi": "आयताकार"
+       },
+       {
+        "en": "of order 1 × 1",
+        "hi": "कोटि 1 × 1"
+       },
+       {
+        "en": "square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Rectangular has no main diagonal.",
+        "hi": "आयताकार में मुख्य विकर्ण नहीं।"
+       },
+       {
+        "en": "It can be larger.",
+        "hi": "वह बड़ा हो सकता है।"
+       },
+       {
+        "en": "A diagonal only exists in a square.",
+        "hi": "विकर्ण सिर्फ़ वर्ग में होता है।"
+       },
+       {
+        "en": "A row matrix has no diagonal.",
+        "hi": "पंक्ति आव्यूह में विकर्ण नहीं।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The zero matrix of order 2 × 2 is",
+       "hi": "कोटि 2 × 2 का शून्य आव्यूह है"
+      },
+      "options": [
+       {
+        "en": "[[1, 0], [0, 1]]",
+        "hi": "[[1, 0], [0, 1]]"
+       },
+       {
+        "en": "[[0, 0]]",
+        "hi": "[[0, 0]]"
+       },
+       {
+        "en": "[[0], [0]]",
+        "hi": "[[0], [0]]"
+       },
+       {
+        "en": "[[0, 0], [0, 0]]",
+        "hi": "[[0, 0], [0, 0]]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the identity.",
+        "hi": "वह तत्समक है।"
+       },
+       {
+        "en": "That is 1 × 2.",
+        "hi": "वह 1 × 2 है।"
+       },
+       {
+        "en": "That is 2 × 1.",
+        "hi": "वह 2 × 1 है।"
+       },
+       {
+        "en": "Every entry zero.",
+        "hi": "हर प्रविष्टि शून्य।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A fee slip with five rows of one amount is a",
+       "hi": "एक रकम की पाँच पंक्तियों वाली फ़ीस पर्ची है"
+      },
+      "options": [
+       {
+        "en": "column matrix",
+        "hi": "स्तंभ आव्यूह"
+       },
+       {
+        "en": "row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "square matrix",
+        "hi": "वर्ग आव्यूह"
+       },
+       {
+        "en": "diagonal matrix",
+        "hi": "विकर्ण आव्यूह"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Five rows, one column.",
+        "hi": "पाँच पंक्तियाँ, एक स्तंभ।"
+       },
+       {
+        "en": "A row matrix has one row.",
+        "hi": "पंक्ति आव्यूह में एक पंक्ति।"
+       },
+       {
+        "en": "Sides differ.",
+        "hi": "भुजाएँ अलग हैं।"
+       },
+       {
+        "en": "A diagonal needs a square.",
+        "hi": "विकर्ण के लिए वर्ग चाहिए।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Operations on matrices: addition, scalar multiplication and multiplication",
+    "hi": "आव्यूहों पर क्रियाएँ: जोड़, अदिश गुणा और गुणा"
+   },
+   "short": {
+    "en": "Adding and multiplying",
+    "hi": "जोड़ना और गुणा करना"
+   },
+   "minutes": 15,
+   "ncert": [
+    "3.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Add two matrices of the same order entry by entry.",
+     "hi": "एक ही कोटि के दो आव्यूह प्रविष्टि-दर-प्रविष्टि जोड़ना।"
+    },
+    {
+     "en": "Multiply a matrix by a number.",
+     "hi": "आव्यूह को संख्या से गुणा करना।"
+    },
+    {
+     "en": "Multiply two matrices and say when the product exists.",
+     "hi": "दो आव्यूहों का गुणा करना और बताना गुणनफल कब बनता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Addition",
+     "hi": "जोड़",
+     "gloss": {
+      "en": "Matching entries of two matrices of the same order are added.",
+      "hi": "एक ही कोटि के दो आव्यूहों की मिलती प्रविष्टियाँ जुड़ती हैं।"
+     }
+    },
+    {
+     "en": "Scalar multiplication",
+     "hi": "अदिश गुणा",
+     "gloss": {
+      "en": "Every entry is multiplied by the same number.",
+      "hi": "हर प्रविष्टि एक ही संख्या से गुणा होती है।"
+     }
+    },
+    {
+     "en": "Matrix multiplication",
+     "hi": "आव्यूह गुणा",
+     "gloss": {
+      "en": "Row times column: each entry of AB is a sum of products.",
+      "hi": "पंक्ति गुणा स्तंभ: AB की हर प्रविष्टि गुणनफलों का जोड़ है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: two matrices are equal when",
+      "hi": "इस चैप्टर का टॉपिक 3: दो आव्यूह बराबर हैं जब"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "order and every entry match",
+       "hi": "कोटि और हर प्रविष्टि मिले"
+      },
+      "options": [
+       {
+        "en": "both have a zero",
+        "hi": "दोनों में शून्य हो"
+       },
+       {
+        "en": "order and every entry match",
+        "hi": "कोटि और हर प्रविष्टि मिले"
+       },
+       {
+        "en": "entry counts match",
+        "hi": "प्रविष्टियों की संख्या मिले"
+       },
+       {
+        "en": "both are square",
+        "hi": "दोनों वर्ग हों"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A zero proves nothing.",
+        "hi": "शून्य कुछ साबित नहीं करता।"
+       },
+       {
+        "en": "Same place, same number.",
+        "hi": "एक जगह, एक संख्या।"
+       },
+       {
+        "en": "Count alone is not enough.",
+        "hi": "सिर्फ़ गिनती काफ़ी नहीं।"
+       },
+       {
+        "en": "Square is not needed.",
+        "hi": "वर्ग ज़रूरी नहीं।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shop has two branches. Each week's sales for both branches sit in one table. To get the month's total, the owner adds the two tables cell by cell.",
+      "hi": "दुकान की दो शाखाएँ हैं। हर हफ़्ते की बिक्री एक तालिका में है। महीने का जोड़ निकालने के लिए मालिक दोनों तालिकाएँ खाना-दर-खाना जोड़ता है।"
+     },
+     "question": {
+      "en": "What rule must the two tables follow before they can be added?",
+      "hi": "जुड़ने से पहले दोनों तालिकाओं में क्या नियम होना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three rules, one warning",
+      "hi": "तीन नियम, एक चेतावनी"
+     },
+     "plain": {
+      "en": "Addition and scalar multiplication work entry by entry. Multiplication is different: it takes a row of the first matrix and a column of the second.",
+      "hi": "जोड़ और अदिश गुणा प्रविष्टि-दर-प्रविष्टि चलते हैं। गुणा अलग है: वह पहले आव्यूह की पंक्ति और दूसरे का स्तंभ लेता है।"
+     },
+     "body": [
+      {
+       "en": "Addition needs the same order: a₂₁ + b₂₁, and so on for every place.",
+       "hi": "जोड़ के लिए कोटि एक चाहिए: a₂₁ + b₂₁, और हर जगह ऐसे ही।"
+      },
+      {
+       "en": "Scalar multiplication multiplies every entry by the number: kA has entries kaᵢⱼ.",
+       "hi": "अदिश गुणा हर प्रविष्टि को संख्या से गुणा करता है: kA की प्रविष्टियाँ kaᵢⱼ हैं।"
+      },
+      {
+       "en": "AB exists only when the columns of A equal the rows of B; then the entry in row i, column j of AB is the dot product of row i of A with column j of B.",
+       "hi": "AB तभी बनता है जब A के स्तंभ B की पंक्तियों के बराबर हों; तब AB की पंक्ति i, स्तंभ j की प्रविष्टि A की पंक्ति i और B के स्तंभ j का गुणनफल-जोड़ है।"
+      }
+     ],
+     "board": {
+      "en": "AB is m × n when A is m × p and B is p × n, and in general AB ≠ BA.",
+      "hi": "जब A, m × p और B, p × n हो तो AB, m × n है, और सामान्यतः AB ≠ BA।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Row times column",
+      "hi": "पंक्ति गुणा स्तंभ"
+     },
+     "caption": {
+      "en": "A row of the first matrix meeting a column of the second, with the three products added to give one entry of the answer.",
+      "hi": "पहले आव्यूह की पंक्ति दूसरे के स्तंभ से मिलती, और तीन गुणनफल जोड़कर उत्तर की एक प्रविष्टि बनती।"
+     },
+     "alt": {
+      "en": "A diagram of a row and a column meeting, with the products added and the rule for when a product exists.",
+      "hi": "पंक्ति और स्तंभ के मिलने का चित्र, गुणनफल जोड़ते हुए, और गुणनफल कब बनता है इसका नियम।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "How one entry is built",
+       "hi": "एक प्रविष्टि कैसे बनती है"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "addition",
+       "hi": "जोड़"
+      },
+      "r1b": {
+       "en": "pairs of cells add",
+       "hi": "जोड़े खाने जुड़ते"
+      },
+      "r2": {
+       "en": "scalar multiplication",
+       "hi": "अदिश गुणा"
+      },
+      "r2b": {
+       "en": "k on every entry",
+       "hi": "हर प्रविष्टि पर k"
+      },
+      "r3": {
+       "en": "matrix multiplication",
+       "hi": "आव्यूह गुणा"
+      },
+      "r3b": {
+       "en": "row times column",
+       "hi": "पंक्ति गुणा स्तंभ"
+      },
+      "r4": {
+       "en": "inner sizes",
+       "hi": "भीतरी माप"
+      },
+      "r4b": {
+       "en": "columns of A = rows of B",
+       "hi": "A के स्तंभ = B की पंक्तियाँ"
+      },
+      "r5": {
+       "en": "order",
+       "hi": "क्रम"
+      },
+      "r5b": {
+       "en": "AB is usually not BA",
+       "hi": "AB आम तौर पर BA नहीं"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. Find AB.",
+      "hi": "A = [[1, 2], [3, 4]] और B = [[5, 6], [7, 8]]। AB निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Row 1 of A times column 1 of B: 1×5 + 2×7 = 19.",
+       "hi": "A की पंक्ति 1 गुणा B का स्तंभ 1: 1×5 + 2×7 = 19।"
+      },
+      {
+       "en": "Row 1 times column 2: 1×6 + 2×8 = 22.",
+       "hi": "पंक्ति 1 गुणा स्तंभ 2: 1×6 + 2×8 = 22।"
+      },
+      {
+       "en": "Row 2 times column 1: 3×5 + 4×7 = 43, and row 2 times column 2: 3×6 + 4×8 = 50.",
+       "hi": "पंक्ति 2 गुणा स्तंभ 1: 3×5 + 4×7 = 43, और पंक्ति 2 गुणा स्तंभ 2: 3×6 + 4×8 = 50।"
+      },
+      {
+       "en": "So AB = [[19, 22], [43, 50]].",
+       "hi": "इसलिए AB = [[19, 22], [43, 50]]।"
+      }
+     ],
+     "answer": {
+      "en": "AB = [[19, 22], [43, 50]].",
+      "hi": "AB = [[19, 22], [43, 50]]।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find BA and compare.",
+       "hi": "अब BA निकालो और तुलना करो।"
+      },
+      "shown": [
+       {
+        "en": "BA = [[23, 34], [31, 46]], which is different from AB.",
+        "hi": "BA = [[23, 34], [31, 46]], जो AB से अलग है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]], BA is",
+        "hi": "A = [[1, 2], [3, 4]] और B = [[5, 6], [7, 8]] के लिए BA है"
+       },
+       "options": [
+        {
+         "en": "[[5, 12], [21, 32]]",
+         "hi": "[[5, 12], [21, 32]]"
+        },
+        {
+         "en": "[[6, 8], [10, 12]]",
+         "hi": "[[6, 8], [10, 12]]"
+        },
+        {
+         "en": "[[23, 34], [31, 46]]",
+         "hi": "[[23, 34], [31, 46]]"
+        },
+        {
+         "en": "[[19, 22], [43, 50]]",
+         "hi": "[[19, 22], [43, 50]]"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That multiplies matching entries only.",
+         "hi": "वह सिर्फ़ मिलती प्रविष्टियाँ गुणा करता है।"
+        },
+        {
+         "en": "That is a sum, not a product.",
+         "hi": "वह जोड़ है, गुणनफल नहीं।"
+        },
+        {
+         "en": "Rows of B times columns of A.",
+         "hi": "B की पंक्तियाँ गुणा A के स्तंभ।"
+        },
+        {
+         "en": "That is AB.",
+         "hi": "वह AB है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch03-add",
+     "before": {
+      "en": "The lab adds two weeks of sales and shows each cell meeting its partner.",
+      "hi": "लैब दो हफ़्तों की बिक्री जोड़ती है और हर खाने को उसके साथी से मिलाती है।"
+     },
+     "after": {
+      "en": "Only matching cells were added; a different order would have stopped the addition.",
+      "hi": "सिर्फ़ मिलते खाने जुड़े; अलग कोटि होती तो जोड़ रुक जाता।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the orders first: the inner numbers must match.",
+      "hi": "पहले कोटियाँ लिखो: अंदर के अंक मिलने चाहिए।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A is 2 × 3 and B is 3 × 4. The order of AB is",
+       "hi": "A, 2 × 3 है और B, 3 × 4। AB की कोटि है"
+      },
+      "options": [
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "4 × 2",
+        "hi": "4 × 2"
+       },
+       {
+        "en": "AB does not exist",
+        "hi": "AB नहीं बनता"
+       },
+       {
+        "en": "2 × 4",
+        "hi": "2 × 4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 × 3 mixes the wrong numbers.",
+        "hi": "3 × 3 ग़लत अंक मिलाता है।"
+       },
+       {
+        "en": "That reverses the answer.",
+        "hi": "वह उत्तर उलट देता है।"
+       },
+       {
+        "en": "The inner 3s match, so it exists.",
+        "hi": "अंदर के 3 मिलते हैं, इसलिए बनता है।"
+       },
+       {
+        "en": "The outer numbers give the answer's order.",
+        "hi": "बाहर के अंक उत्तर की कोटि देते हैं।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "AB and BA are the same product.",
+      "hi": "AB और BA एक ही गुणनफल हैं।"
+     },
+     "right": {
+      "en": "Matrix multiplication is not commutative; the row-column pairing changes when the order changes.",
+      "hi": "आव्यूह गुणा क्रमविनिमेय नहीं है; क्रम बदलने पर पंक्ति-स्तंभ की जोड़ी बदल जाती है।"
+     },
+     "why": {
+      "en": "In the worked example AB and BA gave different matrices, so the order matters.",
+      "hi": "उदाहरण में AB और BA अलग आव्यूह दिए, इसलिए क्रम मायने रखता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Add only matrices of the same order, entry by entry.",
+       "hi": "सिर्फ़ एक ही कोटि के आव्यूह जोड़ो, प्रविष्टि-दर-प्रविष्टि।"
+      },
+      {
+       "en": "kA multiplies every entry by k.",
+       "hi": "kA हर प्रविष्टि को k से गुणा करता है।"
+      },
+      {
+       "en": "AB needs columns of A = rows of B, and AB is usually not BA.",
+       "hi": "AB के लिए A के स्तंभ = B की पंक्तियाँ, और AB आम तौर पर BA नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The two sales tables must have the same order before they can be added, because addition matches each cell with the cell in the same place.",
+      "hi": "दोनों बिक्री तालिकाओं की कोटि एक होनी चाहिए तभी वे जुड़ सकती हैं, क्योंकि जोड़ हर खाने को उसी जगह के खाने से मिलाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A + B exists when",
+       "hi": "A + B तब बनता है जब"
+      },
+      "options": [
+       {
+        "en": "A and B have the same order",
+        "hi": "A और B की कोटि एक हो"
+       },
+       {
+        "en": "both are square",
+        "hi": "दोनों वर्ग हों"
+       },
+       {
+        "en": "A is a row matrix",
+        "hi": "A पंक्ति आव्यूह हो"
+       },
+       {
+        "en": "both have a zero",
+        "hi": "दोनों में शून्य हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each cell needs its partner.",
+        "hi": "हर खाने को साथी चाहिए।"
+       },
+       {
+        "en": "Square is not required.",
+        "hi": "वर्ग ज़रूरी नहीं।"
+       },
+       {
+        "en": "That is a special case.",
+        "hi": "वह ख़ास हालत है।"
+       },
+       {
+        "en": "Zeros prove nothing.",
+        "hi": "शून्य कुछ साबित नहीं।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A = [[1, 2], [3, 4]], then 2A is",
+       "hi": "यदि A = [[1, 2], [3, 4]], तो 2A है"
+      },
+      "options": [
+       {
+        "en": "[[1, 4], [9, 16]]",
+        "hi": "[[1, 4], [9, 16]]"
+       },
+       {
+        "en": "[[2, 4], [6, 8]]",
+        "hi": "[[2, 4], [6, 8]]"
+       },
+       {
+        "en": "[[2, 2], [3, 8]]",
+        "hi": "[[2, 2], [3, 8]]"
+       },
+       {
+        "en": "[[3, 4], [5, 6]]",
+        "hi": "[[3, 4], [5, 6]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That squares the entries.",
+        "hi": "वह प्रविष्टियाँ वर्ग करता है।"
+       },
+       {
+        "en": "Every entry doubles.",
+        "hi": "हर प्रविष्टि दुगनी।"
+       },
+       {
+        "en": "Only one entry doubled.",
+        "hi": "सिर्फ़ एक प्रविष्टि दुगनी।"
+       },
+       {
+        "en": "That adds 2 to the diagonal.",
+        "hi": "वह विकर्ण में 2 जोड़ता है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "AB exists when",
+       "hi": "AB तब बनता है जब"
+      },
+      "options": [
+       {
+        "en": "both are square",
+        "hi": "दोनों वर्ग हों"
+       },
+       {
+        "en": "orders are equal",
+        "hi": "कोटियाँ बराबर हों"
+       },
+       {
+        "en": "columns of A = rows of B",
+        "hi": "A के स्तंभ = B की पंक्तियाँ"
+       },
+       {
+        "en": "rows of A = rows of B",
+        "hi": "A की पंक्तियाँ = B की पंक्तियाँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Square is not needed.",
+        "hi": "वर्ग ज़रूरी नहीं।"
+       },
+       {
+        "en": "Equal orders are not needed for a product.",
+        "hi": "गुणनफल के लिए बराबर कोटि ज़रूरी नहीं।"
+       },
+       {
+        "en": "The inner numbers must match.",
+        "hi": "अंदर के अंक मिलने चाहिए।"
+       },
+       {
+        "en": "That is not the condition.",
+        "hi": "वह शर्त नहीं है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A is 2 × 3 and B is 3 × 2, the order of AB is",
+       "hi": "A, 2 × 3 और B, 3 × 2 हो तो AB की कोटि है"
+      },
+      "options": [
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       },
+       {
+        "en": "3 × 2",
+        "hi": "3 × 2"
+       },
+       {
+        "en": "2 × 2",
+        "hi": "2 × 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Inner numbers do not form the order.",
+        "hi": "अंदर के अंक कोटि नहीं बनाते।"
+       },
+       {
+        "en": "That is A's order.",
+        "hi": "वह A की कोटि है।"
+       },
+       {
+        "en": "That is B's order.",
+        "hi": "वह B की कोटि है।"
+       },
+       {
+        "en": "Outer numbers 2 and 2.",
+        "hi": "बाहर के अंक 2 और 2।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Matrix multiplication is",
+       "hi": "आव्यूह गुणा है"
+      },
+      "options": [
+       {
+        "en": "not commutative in general",
+        "hi": "सामान्यतः क्रमविनिमेय नहीं"
+       },
+       {
+        "en": "always commutative",
+        "hi": "हमेशा क्रमविनिमेय"
+       },
+       {
+        "en": "the same as addition",
+        "hi": "जोड़ जैसा"
+       },
+       {
+        "en": "undefined for squares",
+        "hi": "वर्गों के लिए अपरिभाषित"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "AB and BA usually differ.",
+        "hi": "AB और BA आम तौर पर अलग।"
+       },
+       {
+        "en": "The worked example shows they differ.",
+        "hi": "उदाहरण में वे अलग दिखे।"
+       },
+       {
+        "en": "Addition is entry by entry.",
+        "hi": "जोड़ प्रविष्टि-दर-प्रविष्टि है।"
+       },
+       {
+        "en": "Squares multiply fine.",
+        "hi": "वर्ग ठीक गुणा होते हैं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "[[1, 0], [0, 1]] times [[5, 6], [7, 8]] is",
+       "hi": "[[1, 0], [0, 1]] गुणा [[5, 6], [7, 8]] है"
+      },
+      "options": [
+       {
+        "en": "[[5, 0], [0, 8]]",
+        "hi": "[[5, 0], [0, 8]]"
+       },
+       {
+        "en": "[[5, 6], [7, 8]]",
+        "hi": "[[5, 6], [7, 8]]"
+       },
+       {
+        "en": "[[6, 6], [8, 8]]",
+        "hi": "[[6, 6], [8, 8]]"
+       },
+       {
+        "en": "[[0, 0], [0, 0]]",
+        "hi": "[[0, 0], [0, 0]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Off-diagonal entries are kept.",
+        "hi": "बाहर की प्रविष्टियाँ बनी रहती हैं।"
+       },
+       {
+        "en": "The identity leaves a matrix unchanged.",
+        "hi": "तत्समक आव्यूह को वैसा ही छोड़ता है।"
+       },
+       {
+        "en": "Nothing is added.",
+        "hi": "कुछ जुड़ता नहीं।"
+       },
+       {
+        "en": "The identity is not zero.",
+        "hi": "तत्समक शून्य नहीं।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A = [[1, 2], [3, 4]] and B = [[1, 0], [0, 1]], then AB is",
+       "hi": "यदि A = [[1, 2], [3, 4]] और B = [[1, 0], [0, 1]], तो AB है"
+      },
+      "options": [
+       {
+        "en": "2A",
+        "hi": "2A"
+       },
+       {
+        "en": "the zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "A itself",
+        "hi": "A ही"
+       },
+       {
+        "en": "B itself",
+        "hi": "B ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No doubling happens.",
+        "hi": "कोई दुगना नहीं।"
+       },
+       {
+        "en": "A is not zero.",
+        "hi": "A शून्य नहीं।"
+       },
+       {
+        "en": "B is the identity.",
+        "hi": "B तत्समक है।"
+       },
+       {
+        "en": "B is not the answer.",
+        "hi": "B उत्तर नहीं।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two branches' sales tables are 3 × 4 each. Their sum is",
+       "hi": "दो शाखाओं की बिक्री तालिकाएँ 3 × 4 हैं। उनका जोड़ है"
+      },
+      "options": [
+       {
+        "en": "a 6 × 4 table",
+        "hi": "6 × 4 तालिका"
+       },
+       {
+        "en": "a 3 × 8 table",
+        "hi": "3 × 8 तालिका"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "a 3 × 4 table of totals",
+        "hi": "जोड़ की 3 × 4 तालिका"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Rows do not stack.",
+        "hi": "पंक्तियाँ ऊपर नहीं चढ़तीं।"
+       },
+       {
+        "en": "Columns do not widen.",
+        "hi": "स्तंभ चौड़े नहीं होते।"
+       },
+       {
+        "en": "The orders match, so it exists.",
+        "hi": "कोटि मिलती है, इसलिए बनता है।"
+       },
+       {
+        "en": "Same order, so cells add.",
+        "hi": "कोटि एक, इसलिए खाने जुड़ते हैं।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Transpose of a matrix and its properties",
+    "hi": "आव्यूह का परिवर्त और उसके गुण"
+   },
+   "short": {
+    "en": "Transpose",
+    "hi": "परिवर्त"
+   },
+   "minutes": 12,
+   "ncert": [
+    "3.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Write the transpose of a matrix.",
+     "hi": "आव्यूह का परिवर्त लिखना।"
+    },
+    {
+     "en": "Say how the order changes under transpose.",
+     "hi": "परिवर्त से कोटि कैसे बदलती है, यह बताना।"
+    },
+    {
+     "en": "Use the two properties (A′)′ = A and (A + B)′ = A′ + B′.",
+     "hi": "दो गुण (A′)′ = A और (A + B)′ = A′ + B′ का इस्तेमाल करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Transpose",
+     "hi": "परिवर्त",
+     "gloss": {
+      "en": "The matrix got by turning rows into columns.",
+      "hi": "पंक्तियों को स्तंभ बनाकर मिला आव्यूह।"
+     }
+    },
+    {
+     "en": "Order under transpose",
+     "hi": "परिवर्त की कोटि",
+     "gloss": {
+      "en": "An m × n matrix transposes to n × m.",
+      "hi": "m × n आव्यूह का परिवर्त n × m होता है।"
+     }
+    },
+    {
+     "en": "Property",
+     "hi": "गुण",
+     "gloss": {
+      "en": "A rule a matrix operation always follows.",
+      "hi": "ऐसा नियम जो आव्यूह की क्रिया हमेशा निभाती है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: AB exists when",
+      "hi": "इस चैप्टर का टॉपिक 4: AB तब बनता है जब"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "columns of A equal rows of B",
+       "hi": "A के स्तंभ B की पंक्तियों के बराबर हों"
+      },
+      "options": [
+       {
+        "en": "columns of A equal rows of B",
+        "hi": "A के स्तंभ B की पंक्तियों के बराबर हों"
+       },
+       {
+        "en": "both are square",
+        "hi": "दोनों वर्ग हों"
+       },
+       {
+        "en": "orders are equal",
+        "hi": "कोटियाँ बराबर हों"
+       },
+       {
+        "en": "both are diagonal",
+        "hi": "दोनों विकर्ण हों"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The inner numbers must match.",
+        "hi": "अंदर के अंक मिलने चाहिए।"
+       },
+       {
+        "en": "Square is not required.",
+        "hi": "वर्ग ज़रूरी नहीं।"
+       },
+       {
+        "en": "Equal orders are not the rule.",
+        "hi": "बराबर कोटि नियम नहीं।"
+       },
+       {
+        "en": "Diagonal is a special case.",
+        "hi": "विकर्ण ख़ास हालत।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A seating chart lists rows as rows. To print the same chart sideways, every row becomes a column.",
+      "hi": "बैठक का नक्शा पंक्तियों को पंक्ति की तरह लिखता है। वही नक्शा बग़ल में छापने के लिए हर पंक्ति स्तंभ बन जाती है।"
+     },
+     "question": {
+      "en": "What happens to the chart's shape when it is turned?",
+      "hi": "नक्शा पलटने पर उसका आकार क्या होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Rows become columns",
+      "hi": "पंक्तियाँ स्तंभ बनती हैं"
+     },
+     "plain": {
+      "en": "The transpose writes the first row of A as the first column of A′, the second row as the second column, and so on.",
+      "hi": "परिवर्त A की पहली पंक्ति को A′ का पहला स्तंभ लिखता है, दूसरी पंक्ति को दूसरा स्तंभ, और ऐसे ही।"
+     },
+     "body": [
+      {
+       "en": "An element that sat at row i, column j moves to row j, column i.",
+       "hi": "जो अवयव पंक्ति i, स्तंभ j पर था वह पंक्ति j, स्तंभ i पर चला जाता है।"
+      },
+      {
+       "en": "So an m × n matrix becomes n × m, and a square matrix keeps its order.",
+       "hi": "इसलिए m × n आव्यूह n × m बनता है, और वर्ग आव्यूह की कोटि वही रहती है।"
+      },
+      {
+       "en": "Two properties follow at once: transposing twice returns the original, and transposing a sum transposes each part.",
+       "hi": "दो गुण तुरंत मिलते हैं: दो बार परिवर्त करने पर मूल आव्यूह लौटता है, और जोड़ का परिवर्त हर हिस्से का परिवर्त है।"
+      }
+     ],
+     "board": {
+      "en": "(A′)′ = A and (A + B)′ = A′ + B′; also (kA)′ = kA′.",
+      "hi": "(A′)′ = A और (A + B)′ = A′ + B′; साथ ही (kA)′ = kA′।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A row turning into a column",
+      "hi": "पंक्ति स्तंभ में बदलती"
+     },
+     "caption": {
+      "en": "A 2 × 3 matrix and its 3 × 2 transpose, with the first row shown becoming the first column.",
+      "hi": "2 × 3 आव्यूह और उसका 3 × 2 परिवर्त, पहली पंक्ति पहला स्तंभ बनती दिखाई।"
+     },
+     "alt": {
+      "en": "A two by three matrix beside its three by two transpose, with an arrow from the first row to the first column.",
+      "hi": "दो बटा तीन आव्यूह और उसका तीन बटा दो परिवर्त, पहली पंक्ति से पहले स्तंभ तक तीर।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"168\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"168\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"168\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:12.2px\"/><text data-t=\"r3b\" class=\"t\" x=\"168\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"168\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"168\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A and its transpose",
+       "hi": "A और उसका परिवर्त"
+      },
+      "h1": {
+       "en": "matrix",
+       "hi": "आव्यूह"
+      },
+      "h2": {
+       "en": "the grid",
+       "hi": "जाली"
+      },
+      "r1": {
+       "en": "A is 2 × 3",
+       "hi": "A, 2 × 3 है"
+      },
+      "r1b": {
+       "en": "1 2 3 / 4 5 6",
+       "hi": "1 2 3 / 4 5 6"
+      },
+      "r2": {
+       "en": "A′ is 3 × 2",
+       "hi": "A′, 3 × 2 है"
+      },
+      "r2b": {
+       "en": "1 4 / 2 5 / 3 6",
+       "hi": "1 4 / 2 5 / 3 6"
+      },
+      "r3": {
+       "en": "order under transpose",
+       "hi": "परिवर्त की कोटि"
+      },
+      "r3b": {
+       "en": "rows become columns",
+       "hi": "पंक्तियाँ स्तंभ बनतीं"
+      },
+      "r4": {
+       "en": "element",
+       "hi": "अवयव"
+      },
+      "r4b": {
+       "en": "aᵢⱼ moves to j, i",
+       "hi": "aᵢⱼ जगह j, i पर"
+      },
+      "r5": {
+       "en": "property: (A′)′ = A",
+       "hi": "गुण: (A′)′ = A"
+      },
+      "r5b": {
+       "en": "twice returns A",
+       "hi": "दो बार से A लौटता"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A = [[1, 2, 3], [4, 5, 6]]. Write A′ and its order.",
+      "hi": "A = [[1, 2, 3], [4, 5, 6]]। A′ और उसकी कोटि लिखो।"
+     },
+     "steps": [
+      {
+       "en": "A is 2 × 3, so A′ is 3 × 2.",
+       "hi": "A, 2 × 3 है, इसलिए A′ 3 × 2 है।"
+      },
+      {
+       "en": "The first row 1, 2, 3 becomes the first column.",
+       "hi": "पहली पंक्ति 1, 2, 3 पहला स्तंभ बनती है।"
+      },
+      {
+       "en": "The second row 4, 5, 6 becomes the second column.",
+       "hi": "दूसरी पंक्ति 4, 5, 6 दूसरा स्तंभ बनती है।"
+      },
+      {
+       "en": "So A′ = [[1, 4], [2, 5], [3, 6]], of order 3 × 2.",
+       "hi": "इसलिए A′ = [[1, 4], [2, 5], [3, 6]], कोटि 3 × 2।"
+      }
+     ],
+     "answer": {
+      "en": "A′ = [[1, 4], [2, 5], [3, 6]], order 3 × 2.",
+      "hi": "A′ = [[1, 4], [2, 5], [3, 6]], कोटि 3 × 2।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now write (A′)′.",
+       "hi": "अब (A′)′ लिखो।"
+      },
+      "shown": [
+       {
+        "en": "Transposing twice returns A.",
+        "hi": "दो बार परिवर्त करने पर A लौटता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For A = [[1, 2, 3], [4, 5, 6]], (A′)′ is",
+        "hi": "A = [[1, 2, 3], [4, 5, 6]] के लिए (A′)′ है"
+       },
+       "options": [
+        {
+         "en": "a 3 × 3 matrix",
+         "hi": "3 × 3 आव्यूह"
+        },
+        {
+         "en": "A",
+         "hi": "A"
+        },
+        {
+         "en": "A′",
+         "hi": "A′"
+        },
+        {
+         "en": "the zero matrix",
+         "hi": "शून्य आव्यूह"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The shape returns to 2 × 3.",
+         "hi": "आकार 2 × 3 पर लौटता है।"
+        },
+        {
+         "en": "Two transposes undo each other.",
+         "hi": "दो परिवर्त एक-दूसरे को उलटते हैं।"
+        },
+        {
+         "en": "That is one transpose.",
+         "hi": "वह एक परिवर्त है।"
+        },
+        {
+         "en": "Nothing becomes zero.",
+         "hi": "कुछ शून्य नहीं होता।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch03-transpose",
+     "before": {
+      "en": "The lab turns a matrix on its side and shows each element's new place.",
+      "hi": "लैब आव्यूह को बग़ल में पलटती है और हर अवयव की नई जगह दिखाती है।"
+     },
+     "after": {
+      "en": "Every element moved to the swapped position, which is why transposing twice returns the original.",
+      "hi": "हर अवयव बदली जगह गया, इसीलिए दो बार परिवर्त करने पर मूल लौटता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Move one element at a time: its row number and column number swap.",
+      "hi": "एक-एक अवयव ले जाओ: उसकी पंक्ति और स्तंभ की संख्या बदल जाती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A is 4 × 3, the order of A′ is",
+       "hi": "यदि A, 4 × 3 है, तो A′ की कोटि है"
+      },
+      "options": [
+       {
+        "en": "4 × 4",
+        "hi": "4 × 4"
+       },
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "3 × 4",
+        "hi": "3 × 4"
+       },
+       {
+        "en": "4 × 3",
+        "hi": "4 × 3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Sides are not equal here.",
+        "hi": "भुजाएँ बराबर नहीं।"
+       },
+       {
+        "en": "Only one side changed.",
+        "hi": "सिर्फ़ एक भुजा बदली।"
+       },
+       {
+        "en": "The sides swap.",
+        "hi": "भुजाएँ बदल जाती हैं।"
+       },
+       {
+        "en": "That is A's order.",
+        "hi": "वह A की कोटि है।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Transpose changes the numbers.",
+      "hi": "परिवर्त संख्याएँ बदल देता है।"
+     },
+     "right": {
+      "en": "Transpose only moves numbers to new places; every value stays the same.",
+      "hi": "परिवर्त सिर्फ़ संख्याओं को नई जगह भेजता है; हर मान वही रहता है।"
+     },
+     "why": {
+      "en": "A and A′ hold the same entries in swapped positions.",
+      "hi": "A और A′ में वही प्रविष्टियाँ बदली जगहों पर हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A′ is got by writing rows of A as columns.",
+       "hi": "A′ में A की पंक्तियाँ स्तंभ बनती हैं।"
+      },
+      {
+       "en": "An m × n matrix transposes to n × m.",
+       "hi": "m × n आव्यूह का परिवर्त n × m होता है।"
+      },
+      {
+       "en": "(A′)′ = A and (A + B)′ = A′ + B′.",
+       "hi": "(A′)′ = A और (A + B)′ = A′ + B′।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Turning the chart sideways swaps its rows and columns, so a 2 × 3 chart becomes 3 × 2 and no number changes.",
+      "hi": "नक्शा बग़ल में पलटने पर उसकी पंक्तियाँ और स्तंभ बदल जाते हैं, इसलिए 2 × 3 नक्शा 3 × 2 बन जाता है और कोई संख्या नहीं बदलती।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A is 3 × 5, then A′ is",
+       "hi": "यदि A, 3 × 5 है, तो A′ है"
+      },
+      "options": [
+       {
+        "en": "3 × 5",
+        "hi": "3 × 5"
+       },
+       {
+        "en": "5 × 5",
+        "hi": "5 × 5"
+       },
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "5 × 3",
+        "hi": "5 × 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is A.",
+        "hi": "वह A है।"
+       },
+       {
+        "en": "Sides are unequal.",
+        "hi": "भुजाएँ असमान।"
+       },
+       {
+        "en": "Only one side changed.",
+        "hi": "सिर्फ़ एक भुजा बदली।"
+       },
+       {
+        "en": "Sides swap.",
+        "hi": "भुजाएँ बदलतीं।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The transpose of [[1, 2], [3, 4]] is",
+       "hi": "[[1, 2], [3, 4]] का परिवर्त है"
+      },
+      "options": [
+       {
+        "en": "[[1, 3], [2, 4]]",
+        "hi": "[[1, 3], [2, 4]]"
+       },
+       {
+        "en": "[[4, 3], [2, 1]]",
+        "hi": "[[4, 3], [2, 1]]"
+       },
+       {
+        "en": "[[2, 1], [4, 3]]",
+        "hi": "[[2, 1], [4, 3]]"
+       },
+       {
+        "en": "[[1, 2], [3, 4]]",
+        "hi": "[[1, 2], [3, 4]]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Rows become columns.",
+        "hi": "पंक्तियाँ स्तंभ बनतीं।"
+       },
+       {
+        "en": "Nothing reverses.",
+        "hi": "कुछ उलटता नहीं।"
+       },
+       {
+        "en": "Entries swap rows, not values.",
+        "hi": "अवयव पंक्ति बदलते हैं, मान नहीं।"
+       },
+       {
+        "en": "It does change.",
+        "hi": "यह बदलता है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "(A′)′ equals",
+       "hi": "(A′)′ बराबर है"
+      },
+      "options": [
+       {
+        "en": "the zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "A",
+        "hi": "A"
+       },
+       {
+        "en": "A′",
+        "hi": "A′"
+       },
+       {
+        "en": "2A",
+        "hi": "2A"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nothing vanishes.",
+        "hi": "कुछ शून्य नहीं।"
+       },
+       {
+        "en": "Two transposes undo each other.",
+        "hi": "दो परिवर्त उलटते हैं।"
+       },
+       {
+        "en": "That is one transpose.",
+        "hi": "वह एक परिवर्त।"
+       },
+       {
+        "en": "No doubling.",
+        "hi": "कोई दुगना नहीं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "(A + B)′ equals",
+       "hi": "(A + B)′ बराबर है"
+      },
+      "options": [
+       {
+        "en": "AB",
+        "hi": "AB"
+       },
+       {
+        "en": "A′B′",
+        "hi": "A′B′"
+       },
+       {
+        "en": "A′ + B′",
+        "hi": "A′ + B′"
+       },
+       {
+        "en": "A′ − B′",
+        "hi": "A′ − B′"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a product.",
+        "hi": "वह गुणनफल है।"
+       },
+       {
+        "en": "Products transpose by reversing order.",
+        "hi": "गुणनफल उलटे क्रम में परिवर्त होता है।"
+       },
+       {
+        "en": "Transpose of a sum is the sum of transposes.",
+        "hi": "जोड़ का परिवर्त परिवर्तों का जोड़ है।"
+       },
+       {
+        "en": "The sign does not change.",
+        "hi": "चिह्न नहीं बदलता।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A square matrix with A′ = A is",
+       "hi": "वर्ग आव्यूह जिसका A′ = A हो, वह है"
+      },
+      "options": [
+       {
+        "en": "skew symmetric",
+        "hi": "विषम सममित"
+       },
+       {
+        "en": "diagonal",
+        "hi": "विकर्ण"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Skew symmetric has A′ = −A.",
+        "hi": "विषम सममित में A′ = −A।"
+       },
+       {
+        "en": "A diagonal matrix is one example only.",
+        "hi": "विकर्ण आव्यूह एक उदाहरण भर है।"
+       },
+       {
+        "en": "Zero is one example only.",
+        "hi": "शून्य एक उदाहरण भर है।"
+       },
+       {
+        "en": "That is the definition of symmetric.",
+        "hi": "यही सममित की परिभाषा है।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The transpose of a row matrix is",
+       "hi": "पंक्ति आव्यूह का परिवर्त है"
+      },
+      "options": [
+       {
+        "en": "a column matrix",
+        "hi": "स्तंभ आव्यूह"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "a square matrix",
+        "hi": "वर्ग आव्यूह"
+       },
+       {
+        "en": "the same matrix",
+        "hi": "वही आव्यूह"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One row becomes one column.",
+        "hi": "एक पंक्ति एक स्तंभ बनती है।"
+       },
+       {
+        "en": "A row matrix has a row, not a column.",
+        "hi": "पंक्ति आव्यूह में पंक्ति है, स्तंभ नहीं।"
+       },
+       {
+        "en": "1 × n becomes n × 1, not square.",
+        "hi": "1 × n, n × 1 बनता है, वर्ग नहीं।"
+       },
+       {
+        "en": "Only a 1 × 1 stays the same.",
+        "hi": "सिर्फ़ 1 × 1 वही रहता है।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A = [[1, 2, 3]], then A′ is",
+       "hi": "यदि A = [[1, 2, 3]], तो A′ है"
+      },
+      "options": [
+       {
+        "en": "[[1, 4, 9]]",
+        "hi": "[[1, 4, 9]]"
+       },
+       {
+        "en": "[[1], [2], [3]]",
+        "hi": "[[1], [2], [3]]"
+       },
+       {
+        "en": "[[3, 2, 1]]",
+        "hi": "[[3, 2, 1]]"
+       },
+       {
+        "en": "[[1, 2, 3]]",
+        "hi": "[[1, 2, 3]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Values are not squared.",
+        "hi": "मान वर्ग नहीं होते।"
+       },
+       {
+        "en": "Each entry becomes its own row.",
+        "hi": "हर प्रविष्टि अपनी पंक्ति बनती है।"
+       },
+       {
+        "en": "Order is not reversed.",
+        "hi": "क्रम उलटता नहीं।"
+       },
+       {
+        "en": "A row does not stay a row.",
+        "hi": "पंक्ति पंक्ति नहीं रहती।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 3 × 3 matrix has 9 entries. Its transpose has",
+       "hi": "3 × 3 आव्यूह में 9 प्रविष्टियाँ हैं। उसके परिवर्त में"
+      },
+      "options": [
+       {
+        "en": "3 entries",
+        "hi": "3 प्रविष्टियाँ"
+       },
+       {
+        "en": "no entries",
+        "hi": "कोई प्रविष्टि नहीं"
+       },
+       {
+        "en": "9 entries in new places",
+        "hi": "नई जगहों पर 9 प्रविष्टियाँ"
+       },
+       {
+        "en": "6 entries",
+        "hi": "6 प्रविष्टियाँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "All nine remain.",
+        "hi": "सब नौ रहती हैं।"
+       },
+       {
+        "en": "The matrix is not empty.",
+        "hi": "आव्यूह ख़ाली नहीं।"
+       },
+       {
+        "en": "The shape stays 3 × 3.",
+        "hi": "आकार 3 × 3 रहता है।"
+       },
+       {
+        "en": "No entry is lost.",
+        "hi": "कोई प्रविष्टि नहीं जाती।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Symmetric and skew symmetric matrices",
+    "hi": "सममित और विषम सममित आव्यूह"
+   },
+   "short": {
+    "en": "Symmetric and skew",
+    "hi": "सममित और विषम"
+   },
+   "minutes": 13,
+   "ncert": [
+    "3.6"
+   ],
+   "outcomes": [
+    {
+     "en": "Test a square matrix for symmetry using its transpose.",
+     "hi": "वर्ग आव्यूह को उसके परिवर्त से सममिति की जाँच करना।"
+    },
+    {
+     "en": "Say what a skew symmetric matrix needs on its diagonal.",
+     "hi": "विषम सममित आव्यूह के विकर्ण पर क्या चाहिए, यह बताना।"
+    },
+    {
+     "en": "Break any square matrix into a symmetric and a skew symmetric part.",
+     "hi": "किसी वर्ग आव्यूह को सममित और विषम सममित हिस्सों में बाँटना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Symmetric matrix",
+     "hi": "सममित आव्यूह",
+     "gloss": {
+      "en": "A square matrix equal to its own transpose.",
+      "hi": "वर्ग आव्यूह जो अपने परिवर्त के बराबर हो।"
+     }
+    },
+    {
+     "en": "Skew symmetric matrix",
+     "hi": "विषम सममित आव्यूह",
+     "gloss": {
+      "en": "A square matrix equal to the negative of its transpose.",
+      "hi": "वर्ग आव्यूह जो अपने परिवर्त के ऋण के बराबर हो।"
+     }
+    },
+    {
+     "en": "Diagonal entry",
+     "hi": "विकर्ण प्रविष्टि",
+     "gloss": {
+      "en": "An entry aᵢᵢ, where row and column numbers match.",
+      "hi": "वह अवयव aᵢᵢ जहाँ पंक्ति और स्तंभ की संख्या एक हो।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5: (A′)′ equals",
+      "hi": "इस चैप्टर का टॉपिक 5: (A′)′ बराबर है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A",
+       "hi": "A"
+      },
+      "options": [
+       {
+        "en": "A′",
+        "hi": "A′"
+       },
+       {
+        "en": "2A",
+        "hi": "2A"
+       },
+       {
+        "en": "the zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "A",
+        "hi": "A"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is one transpose.",
+        "hi": "वह एक परिवर्त।"
+       },
+       {
+        "en": "No doubling.",
+        "hi": "कोई दुगना नहीं।"
+       },
+       {
+        "en": "Nothing vanishes.",
+        "hi": "कुछ शून्य नहीं।"
+       },
+       {
+        "en": "Two transposes undo each other.",
+        "hi": "दो परिवर्त उलटते हैं।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A tiled floor looks the same if you flip it along its diagonal. A striped floor does not; flipping it gives the negative pattern.",
+      "hi": "टाइल वाला फ़र्श विकर्ण के साथ पलटने पर वैसा ही दिखता है। धारीदार फ़र्श नहीं; पलटने पर उलटा नमूना मिलता है।"
+     },
+     "question": {
+      "en": "How would you write that difference with matrices?",
+      "hi": "यह फ़र्क आव्यूहों से कैसे लिखेंगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Flip along the diagonal",
+      "hi": "विकर्ण के साथ पलटो"
+     },
+     "plain": {
+      "en": "Comparing a square matrix with its transpose tells you whether it is symmetric or skew symmetric.",
+      "hi": "वर्ग आव्यूह की उसके परिवर्त से तुलना बताती है वह सममित है या विषम सममित।"
+     },
+     "body": [
+      {
+       "en": "Symmetric means aᵢⱼ = aⱼᵢ for every pair, so A′ = A.",
+       "hi": "सममित का मतलब हर जोड़ी के लिए aᵢⱼ = aⱼᵢ, यानी A′ = A।"
+      },
+      {
+       "en": "Skew symmetric means aᵢⱼ = −aⱼᵢ, so A′ = −A, and every diagonal entry must be zero because aᵢᵢ = −aᵢᵢ.",
+       "hi": "विषम सममित का मतलब aᵢⱼ = −aⱼᵢ, यानी A′ = −A, और हर विकर्ण प्रविष्टि शून्य होनी चाहिए क्योंकि aᵢᵢ = −aᵢᵢ।"
+      },
+      {
+       "en": "Every square matrix splits into a symmetric part (A + A′)/2 and a skew symmetric part (A − A′)/2.",
+       "hi": "हर वर्ग आव्यूह सममित हिस्से (A + A′)/2 और विषम सममित हिस्से (A − A′)/2 में बँट जाता है।"
+      }
+     ],
+     "board": {
+      "en": "A is symmetric when A′ = A and skew symmetric when A′ = −A.",
+      "hi": "A सममित है जब A′ = A और विषम सममित जब A′ = −A।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Same, opposite, or neither",
+      "hi": "वही, उलटा, या कुछ नहीं"
+     },
+     "caption": {
+      "en": "Three square matrices with their transposes beside them: one equal, one the negative, one neither.",
+      "hi": "तीन वर्ग आव्यूह और उनके परिवर्त: एक बराबर, एक ऋण, एक कुछ नहीं।"
+     },
+     "alt": {
+      "en": "A table naming symmetric, skew symmetric and neither, with the test and an example for each.",
+      "hi": "सममित, विषम सममित और कुछ नहीं की तालिका, हर एक की जाँच और उदाहरण।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"286\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"224\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r6\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r6b\" class=\"t\" x=\"150\" y=\"238\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Which one is it?",
+       "hi": "कौन-सा है?"
+      },
+      "h1": {
+       "en": "kind",
+       "hi": "किस्म"
+      },
+      "h2": {
+       "en": "the test",
+       "hi": "जाँच"
+      },
+      "r1": {
+       "en": "symmetric matrix",
+       "hi": "सममित आव्यूह"
+      },
+      "r1b": {
+       "en": "A′ = A",
+       "hi": "A′ = A"
+      },
+      "r2": {
+       "en": "skew symmetric matrix",
+       "hi": "विषम सममित आव्यूह"
+      },
+      "r2b": {
+       "en": "A′ = −A",
+       "hi": "A′ = −A"
+      },
+      "r3": {
+       "en": "diagonal entry",
+       "hi": "विकर्ण प्रविष्टि"
+      },
+      "r3b": {
+       "en": "zero in skew",
+       "hi": "विषम में शून्य"
+      },
+      "r4": {
+       "en": "example",
+       "hi": "उदाहरण"
+      },
+      "r4b": {
+       "en": "[[1, 2], [2, 3]]",
+       "hi": "[[1, 2], [2, 3]]"
+      },
+      "r5": {
+       "en": "example",
+       "hi": "उदाहरण"
+      },
+      "r5b": {
+       "en": "[[0, 2], [−2, 0]]",
+       "hi": "[[0, 2], [−2, 0]]"
+      },
+      "r6": {
+       "en": "split",
+       "hi": "बँटवारा"
+      },
+      "r6b": {
+       "en": "(A + A′)/2 and (A − A′)/2",
+       "hi": "(A + A′)/2 और (A − A′)/2"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Test A = [[1, 2], [2, 3]] and B = [[0, 5], [−5, 0]].",
+      "hi": "A = [[1, 2], [2, 3]] और B = [[0, 5], [−5, 0]] की जाँच करो।"
+     },
+     "steps": [
+      {
+       "en": "A′ = [[1, 2], [2, 3]] = A, so A is symmetric.",
+       "hi": "A′ = [[1, 2], [2, 3]] = A, इसलिए A सममित है।"
+      },
+      {
+       "en": "B′ = [[0, −5], [5, 0]] = −B, so B is skew symmetric.",
+       "hi": "B′ = [[0, −5], [5, 0]] = −B, इसलिए B विषम सममित है।"
+      },
+      {
+       "en": "B's diagonal entries are 0, as every skew symmetric matrix must have.",
+       "hi": "B की विकर्ण प्रविष्टियाँ 0 हैं, जैसा हर विषम सममित आव्यूह में होना चाहिए।"
+      },
+      {
+       "en": "So A is symmetric and B is skew symmetric.",
+       "hi": "इसलिए A सममित है और B विषम सममित।"
+      }
+     ],
+     "answer": {
+      "en": "A is symmetric; B is skew symmetric.",
+      "hi": "A सममित; B विषम सममित।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now test C = [[1, 2], [3, 4]].",
+       "hi": "अब C = [[1, 2], [3, 4]] की जाँच करो।"
+      },
+      "shown": [
+       {
+        "en": "C′ = [[1, 3], [2, 4]], which is neither C nor −C.",
+        "hi": "C′ = [[1, 3], [2, 4]], जो न C है न −C।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "C = [[1, 2], [3, 4]] is",
+        "hi": "C = [[1, 2], [3, 4]] है"
+       },
+       "options": [
+        {
+         "en": "neither symmetric nor skew symmetric",
+         "hi": "न सममित न विषम सममित"
+        },
+        {
+         "en": "symmetric",
+         "hi": "सममित"
+        },
+        {
+         "en": "skew symmetric",
+         "hi": "विषम सममित"
+        },
+        {
+         "en": "diagonal",
+         "hi": "विकर्ण"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Its transpose matches neither C nor −C.",
+         "hi": "उसका परिवर्त न C से मिलता है न −C से।"
+        },
+        {
+         "en": "2 and 3 differ.",
+         "hi": "2 और 3 अलग हैं।"
+        },
+        {
+         "en": "The diagonal is not zero.",
+         "hi": "विकर्ण शून्य नहीं।"
+        },
+        {
+         "en": "Off-diagonal entries are not zero.",
+         "hi": "बाहर की प्रविष्टियाँ शून्य नहीं।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch03-symmetric",
+     "before": {
+      "en": "The lab shows a square matrix and asks whether it is symmetric, skew symmetric or neither.",
+      "hi": "लैब वर्ग आव्यूह दिखाती है और पूछती है सममित, विषम सममित या कुछ नहीं।"
+     },
+     "after": {
+      "en": "Comparing each entry with its mirror entry settled every case.",
+      "hi": "हर प्रविष्टि की उसके दर्पण अवयव से तुलना ने हर हालत तय कर दी।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the transpose and compare entry by entry.",
+      "hi": "परिवर्त लिखो और प्रविष्टि-दर-प्रविष्टि तुलना करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Every skew symmetric matrix has diagonal entries",
+       "hi": "हर विषम सममित आव्यूह की विकर्ण प्रविष्टियाँ होती हैं"
+      },
+      "options": [
+       {
+        "en": "all negative",
+        "hi": "सब ऋणात्मक"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "one",
+        "hi": "एक"
+       },
+       {
+        "en": "all equal",
+        "hi": "सब बराबर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They are zero, not negative.",
+        "hi": "वे शून्य हैं, ऋणात्मक नहीं।"
+       },
+       {
+        "en": "aᵢᵢ = −aᵢᵢ forces zero.",
+        "hi": "aᵢᵢ = −aᵢᵢ से शून्य आता है।"
+       },
+       {
+        "en": "One is not forced.",
+        "hi": "एक ज़रूरी नहीं।"
+       },
+       {
+        "en": "Equality is not the rule.",
+        "hi": "बराबरी नियम नहीं।"
+       }
+      ],
+      "id": "t06-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Symmetric and skew symmetric are the same thing.",
+      "hi": "सममित और विषम सममित एक ही हैं।"
+     },
+     "right": {
+      "en": "They are opposite tests: A′ = A for symmetric, A′ = −A for skew symmetric.",
+      "hi": "वे उलटी जाँच हैं: सममित में A′ = A, विषम सममित में A′ = −A।"
+     },
+     "why": {
+      "en": "A matrix cannot be both unless it is the zero matrix.",
+      "hi": "आव्यूह दोनों तभी हो सकता है जब वह शून्य आव्यूह हो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Symmetric: A′ = A, so aᵢⱼ = aⱼᵢ.",
+       "hi": "सममित: A′ = A, इसलिए aᵢⱼ = aⱼᵢ।"
+      },
+      {
+       "en": "Skew symmetric: A′ = −A, so every diagonal entry is zero.",
+       "hi": "विषम सममित: A′ = −A, इसलिए हर विकर्ण प्रविष्टि शून्य।"
+      },
+      {
+       "en": "Every square matrix splits into those two parts.",
+       "hi": "हर वर्ग आव्यूह इन दो हिस्सों में बँटता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The tiled floor is symmetric because flipping it along the diagonal leaves it unchanged, and the striped floor is skew symmetric because the flip gives the negative pattern.",
+      "hi": "टाइल वाला फ़र्श सममित है क्योंकि विकर्ण के साथ पलटने पर वह वैसा ही रहता है, और धारीदार फ़र्श विषम सममित है क्योंकि पलटने पर उलटा नमूना मिलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A = [[2, 7], [7, 5]] is",
+       "hi": "A = [[2, 7], [7, 5]] है"
+      },
+      "options": [
+       {
+        "en": "neither",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "diagonal",
+        "hi": "विकर्ण"
+       },
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       },
+       {
+        "en": "skew symmetric",
+        "hi": "विषम सममित"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It passes the test.",
+        "hi": "यह जाँच पास करता है।"
+       },
+       {
+        "en": "Off-diagonal is not zero.",
+        "hi": "बाहर की प्रविष्टि शून्य नहीं।"
+       },
+       {
+        "en": "a₁₂ = a₂₁ = 7.",
+        "hi": "a₁₂ = a₂₁ = 7।"
+       },
+       {
+        "en": "Signs are not opposite.",
+        "hi": "चिह्न उलटे नहीं।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A = [[0, 4], [−4, 0]] is",
+       "hi": "A = [[0, 4], [−4, 0]] है"
+      },
+      "options": [
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       },
+       {
+        "en": "neither",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "identity",
+        "hi": "तत्समक"
+       },
+       {
+        "en": "skew symmetric",
+        "hi": "विषम सममित"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 and −4 are not equal.",
+        "hi": "4 और −4 बराबर नहीं।"
+       },
+       {
+        "en": "It passes the skew test.",
+        "hi": "यह विषम जाँच पास करता है।"
+       },
+       {
+        "en": "Diagonal is zero.",
+        "hi": "विकर्ण शून्य है।"
+       },
+       {
+        "en": "A′ = −A.",
+        "hi": "A′ = −A।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Every diagonal entry of a skew symmetric matrix is",
+       "hi": "विषम सममित आव्यूह की हर विकर्ण प्रविष्टि है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "positive",
+        "hi": "धनात्मक"
+       },
+       {
+        "en": "any number",
+        "hi": "कोई भी संख्या"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "aᵢᵢ = −aᵢᵢ.",
+        "hi": "aᵢᵢ = −aᵢᵢ।"
+       },
+       {
+        "en": "1 is not forced.",
+        "hi": "1 ज़रूरी नहीं।"
+       },
+       {
+        "en": "Zero is not positive.",
+        "hi": "शून्य धनात्मक नहीं।"
+       },
+       {
+        "en": "The value is fixed.",
+        "hi": "मान तय है।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A symmetric matrix must be",
+       "hi": "सममित आव्यूह होना चाहिए"
+      },
+      "options": [
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "rectangular",
+        "hi": "आयताकार"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A zero matrix is one example.",
+        "hi": "शून्य आव्यूह एक उदाहरण।"
+       },
+       {
+        "en": "Only a square has a matching transpose.",
+        "hi": "सिर्फ़ वर्ग का परिवर्त मिलता है।"
+       },
+       {
+        "en": "A row matrix is not square.",
+        "hi": "पंक्ति आव्यूह वर्ग नहीं।"
+       },
+       {
+        "en": "A rectangle has no mirror diagonal.",
+        "hi": "आयत में दर्पण विकर्ण नहीं।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "For A = [[1, 2], [3, 4]], the symmetric part (A + A′)/2 is",
+       "hi": "A = [[1, 2], [3, 4]] के लिए सममित हिस्सा (A + A′)/2 है"
+      },
+      "options": [
+       {
+        "en": "[[1, 0], [0, 4]]",
+        "hi": "[[1, 0], [0, 4]]"
+       },
+       {
+        "en": "[[2, 4], [6, 8]]",
+        "hi": "[[2, 4], [6, 8]]"
+       },
+       {
+        "en": "[[1, 2.5], [2.5, 4]]",
+        "hi": "[[1, 2.5], [2.5, 4]]"
+       },
+       {
+        "en": "[[0, −0.5], [0.5, 0]]",
+        "hi": "[[0, −0.5], [0.5, 0]]"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The off-diagonal does not vanish.",
+        "hi": "बाहर की प्रविष्टि शून्य नहीं होती।"
+       },
+       {
+        "en": "That is A + A′, not halved.",
+        "hi": "वह A + A′ है, आधा नहीं किया।"
+       },
+       {
+        "en": "Add, then halve each entry.",
+        "hi": "जोड़ो, फिर हर प्रविष्टि आधी करो।"
+       },
+       {
+        "en": "That is the skew part.",
+        "hi": "वह विषम हिस्सा है।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which matrix is symmetric?",
+       "hi": "कौन आव्यूह सममित है?"
+      },
+      "options": [
+       {
+        "en": "[[3, 1], [−1, 3]]",
+        "hi": "[[3, 1], [−1, 3]]"
+       },
+       {
+        "en": "[[0, 1], [1, 1]]",
+        "hi": "[[0, 1], [1, 1]]"
+       },
+       {
+        "en": "[[1, 2], [3, 1]]",
+        "hi": "[[1, 2], [3, 1]]"
+       },
+       {
+        "en": "[[3, 1], [1, 3]]",
+        "hi": "[[3, 1], [1, 3]]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1 and −1 differ.",
+        "hi": "1 और −1 अलग।"
+       },
+       {
+        "en": "Diagonal need not be zero, but this is symmetric too.",
+        "hi": "विकर्ण शून्य ज़रूरी नहीं, पर यह भी सममित है।"
+       },
+       {
+        "en": "2 and 3 differ.",
+        "hi": "2 और 3 अलग।"
+       },
+       {
+        "en": "Mirror entries match.",
+        "hi": "दर्पण प्रविष्टियाँ मिलतीं।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "If A is symmetric, then A′ equals",
+       "hi": "यदि A सममित है, तो A′ बराबर है"
+      },
+      "options": [
+       {
+        "en": "A",
+        "hi": "A"
+       },
+       {
+        "en": "−A",
+        "hi": "−A"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2A",
+        "hi": "2A"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is the definition.",
+        "hi": "यही परिभाषा है।"
+       },
+       {
+        "en": "That would be skew symmetric.",
+        "hi": "वह विषम सममित होता।"
+       },
+       {
+        "en": "Not zero in general.",
+        "hi": "सामान्यतः शून्य नहीं।"
+       },
+       {
+        "en": "No doubling.",
+        "hi": "कोई दुगना नहीं।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A matrix that is both symmetric and skew symmetric must be",
+       "hi": "जो आव्यूह सममित और विषम सममित दोनों हो, वह होना चाहिए"
+      },
+      "options": [
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       },
+       {
+        "en": "the zero matrix",
+        "hi": "शून्य आव्यूह"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक"
+       },
+       {
+        "en": "diagonal",
+        "hi": "विकर्ण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A row matrix is not square.",
+        "hi": "पंक्ति आव्यूह वर्ग नहीं।"
+       },
+       {
+        "en": "A = A′ and A = −A force every entry to zero.",
+        "hi": "A = A′ और A = −A से हर प्रविष्टि शून्य होती है।"
+       },
+       {
+        "en": "The identity has 1s.",
+        "hi": "तत्समक में 1 हैं।"
+       },
+       {
+        "en": "A diagonal matrix need not be zero.",
+        "hi": "विकर्ण आव्यूह शून्य ज़रूरी नहीं।"
+       }
+      ],
+      "id": "t06-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t07",
+   "title": {
+    "en": "Invertible matrices",
+    "hi": "प्रतिलोमनीय आव्यूह"
+   },
+   "short": {
+    "en": "Invertible matrices",
+    "hi": "प्रतिलोमनीय आव्यूह"
+   },
+   "minutes": 13,
+   "ncert": [
+    "3.7"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what it means for a square matrix to be invertible.",
+     "hi": "वर्ग आव्यूह के प्रतिलोमनीय होने का अर्थ बताना।"
+    },
+    {
+     "en": "Check a claimed inverse by multiplying both ways.",
+     "hi": "दावा किए प्रतिलोम को दोनों क्रम में गुणा करके जाँचना।"
+    },
+    {
+     "en": "Use the inverse to undo a matrix multiplication.",
+     "hi": "आव्यूह गुणा को प्रतिलोम से उलटना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Identity matrix",
+     "hi": "तत्समक आव्यूह",
+     "gloss": {
+      "en": "The square matrix with 1 on the diagonal and 0 elsewhere.",
+      "hi": "वर्ग आव्यूह जिसमें विकर्ण पर 1 और बाक़ी 0 हो।"
+     }
+    },
+    {
+     "en": "Invertible matrix",
+     "hi": "प्रतिलोमनीय आव्यूह",
+     "gloss": {
+      "en": "A square matrix that has an inverse.",
+      "hi": "वह वर्ग आव्यूह जिसका प्रतिलोम हो।"
+     }
+    },
+    {
+     "en": "Inverse",
+     "hi": "प्रतिलोम",
+     "gloss": {
+      "en": "The matrix B with AB = BA = I.",
+      "hi": "वह आव्यूह B जिसके लिए AB = BA = I।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 6: a skew symmetric matrix has diagonal entries",
+      "hi": "इस चैप्टर का टॉपिक 6: विषम सममित आव्यूह की विकर्ण प्रविष्टियाँ होती हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "all zero",
+       "hi": "सब शून्य"
+      },
+      "options": [
+       {
+        "en": "all equal",
+        "hi": "सब बराबर"
+       },
+       {
+        "en": "all negative",
+        "hi": "सब ऋणात्मक"
+       },
+       {
+        "en": "all zero",
+        "hi": "सब शून्य"
+       },
+       {
+        "en": "all one",
+        "hi": "सब एक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Equality is not the rule.",
+        "hi": "बराबरी नियम नहीं।"
+       },
+       {
+        "en": "Zero, not negative.",
+        "hi": "शून्य, ऋणात्मक नहीं।"
+       },
+       {
+        "en": "aᵢᵢ = −aᵢᵢ forces zero.",
+        "hi": "aᵢᵢ = −aᵢᵢ से शून्य आता।"
+       },
+       {
+        "en": "One is not forced.",
+        "hi": "एक ज़रूरी नहीं।"
+       }
+      ],
+      "id": "t07-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "An inverse undoes a multiplication",
+      "hi": "प्रतिलोम गुणा उलटता है"
+     },
+     "plain": {
+      "en": "For numbers, dividing by 3 undoes multiplying by 3. For matrices, the inverse plays the part of division.",
+      "hi": "संख्याओं में 3 से भाग देना 3 से गुणा उलटता है। आव्यूहों में प्रतिलोम भाग का काम करता है।"
+     },
+     "body": [
+      {
+       "en": "A square matrix A is invertible when some matrix B gives AB = BA = I.",
+       "hi": "वर्ग आव्यूह A प्रतिलोमनीय है जब कोई आव्यूह B ऐसा हो कि AB = BA = I।"
+      },
+      {
+       "en": "Only square matrices can have inverses, and many square matrices have none: if two rows carry the same information, nothing can separate them again.",
+       "hi": "सिर्फ़ वर्ग आव्यूह के प्रतिलोम हो सकते हैं, और कई वर्ग आव्यूहों के नहीं होते: अगर दो पंक्तियाँ एक ही जानकारी दें, तो उन्हें फिर अलग नहीं किया जा सकता।"
+      },
+      {
+       "en": "When the inverse exists it is unique, and (AB)⁻¹ = B⁻¹A⁻¹, with the order reversed.",
+       "hi": "जब प्रतिलोम होता है तो वह अकेला होता है, और (AB)⁻¹ = B⁻¹A⁻¹, क्रम उलटा।"
+      }
+     ],
+     "board": {
+      "en": "A⁻¹ exists when AB = BA = I for some B; then A⁻¹ = B.",
+      "hi": "A⁻¹ तब होता है जब किसी B के लिए AB = BA = I; तब A⁻¹ = B।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Undoing a multiplication",
+      "hi": "गुणा उलटना"
+     },
+     "caption": {
+      "en": "A matrix A and its inverse side by side, with both products giving the identity.",
+      "hi": "आव्यूह A और उसका प्रतिलोम साथ-साथ, दोनों गुणनफल तत्समक देते हुए।"
+     },
+     "alt": {
+      "en": "A table showing A, its inverse and the two products both equal to the identity matrix, with the rule for when an inverse exists.",
+      "hi": "A, उसका प्रतिलोम और दोनों गुणनफल तत्समक के बराबर दिखाने वाली तालिका, प्रतिलोम कब होता है इस नियम के साथ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"286\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"224\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"160\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"160\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"160\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"160\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\" style=\"font-size:12.8px\"/><text data-t=\"r4b\" class=\"t\" x=\"160\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"160\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r6\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r6b\" class=\"t\" x=\"160\" y=\"238\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A and A⁻¹",
+       "hi": "A और A⁻¹"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "both ways",
+       "hi": "दोनों क्रम"
+      },
+      "r1b": {
+       "en": "A times A⁻¹ = I",
+       "hi": "A गुणा A⁻¹ = I"
+      },
+      "r2": {
+       "en": "reverse order",
+       "hi": "उलटा क्रम"
+      },
+      "r2b": {
+       "en": "A⁻¹ times A = I",
+       "hi": "A⁻¹ गुणा A = I"
+      },
+      "r3": {
+       "en": "identity matrix",
+       "hi": "तत्समक आव्यूह"
+      },
+      "r3b": {
+       "en": "1 on the diagonal",
+       "hi": "विकर्ण पर 1"
+      },
+      "r4": {
+       "en": "invertible matrix",
+       "hi": "प्रतिलोमनीय आव्यूह"
+      },
+      "r4b": {
+       "en": "a square with an inverse",
+       "hi": "प्रतिलोम वाला वर्ग"
+      },
+      "r5": {
+       "en": "the inverse",
+       "hi": "प्रतिलोम"
+      },
+      "r5b": {
+       "en": "one only, never two",
+       "hi": "एक ही, दो नहीं"
+      },
+      "r6": {
+       "en": "product rule",
+       "hi": "गुणनफल नियम"
+      },
+      "r6b": {
+       "en": "(AB)⁻¹ = B⁻¹A⁻¹",
+       "hi": "(AB)⁻¹ = B⁻¹A⁻¹"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Show that B = [[2, −1], [−1, 1]] is the inverse of A = [[1, 1], [1, 2]].",
+      "hi": "दिखाओ कि B = [[2, −1], [−1, 1]], A = [[1, 1], [1, 2]] का प्रतिलोम है।"
+     },
+     "steps": [
+      {
+       "en": "AB: row 1 times column 1 gives 1×2 + 1×(−1) = 1, and the rest gives 0, 0 and 1.",
+       "hi": "AB: पंक्ति 1 गुणा स्तंभ 1 से 1×2 + 1×(−1) = 1, और बाक़ी से 0, 0 और 1।"
+      },
+      {
+       "en": "So AB = [[1, 0], [0, 1]] = I.",
+       "hi": "इसलिए AB = [[1, 0], [0, 1]] = I।"
+      },
+      {
+       "en": "BA also gives I, because the two matrices are each other's inverse.",
+       "hi": "BA भी I देता है, क्योंकि दोनों एक-दूसरे के प्रतिलोम हैं।"
+      },
+      {
+       "en": "So B = A⁻¹.",
+       "hi": "इसलिए B = A⁻¹।"
+      }
+     ],
+     "answer": {
+      "en": "AB = BA = I, so B is the inverse of A.",
+      "hi": "AB = BA = I, इसलिए B, A का प्रतिलोम है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now check C = [[1, 1], [1, 1]]. What happens when you multiply it by itself?",
+       "hi": "अब C = [[1, 1], [1, 1]] जाँचो। उसे ख़ुद से गुणा करने पर क्या होता है?"
+      },
+      "shown": [
+       {
+        "en": "C² = [[2, 2], [2, 2]], never the identity, so C has no inverse.",
+        "hi": "C² = [[2, 2], [2, 2]], तत्समक कभी नहीं, इसलिए C का प्रतिलोम नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The matrix [[1, 1], [1, 1]] is",
+        "hi": "आव्यूह [[1, 1], [1, 1]] है"
+       },
+       "options": [
+        {
+         "en": "invertible with inverse itself",
+         "hi": "प्रतिलोमनीय, प्रतिलोम वह ख़ुद"
+        },
+        {
+         "en": "the identity",
+         "hi": "तत्समक"
+        },
+        {
+         "en": "skew symmetric",
+         "hi": "विषम सममित"
+        },
+        {
+         "en": "not invertible",
+         "hi": "प्रतिलोमनीय नहीं"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Multiplying by itself doubles every entry.",
+         "hi": "ख़ुद से गुणा हर प्रविष्टि दुगनी करता है।"
+        },
+        {
+         "en": "The identity has zeros off the diagonal.",
+         "hi": "तत्समक में विकर्ण के बाहर शून्य।"
+        },
+        {
+         "en": "It is symmetric, not skew.",
+         "hi": "यह सममित है, विषम नहीं।"
+        },
+        {
+         "en": "Its square is not the identity.",
+         "hi": "उसका वर्ग तत्समक नहीं।"
+        }
+       ],
+       "id": "t07-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch03-inverse-check",
+     "before": {
+      "en": "The lab gives two matrices and asks whether the second is the inverse of the first.",
+      "hi": "लैब दो आव्यूह देती है और पूछती है क्या दूसरा पहले का प्रतिलोम है।"
+     },
+     "after": {
+      "en": "Only the pair whose two products were both the identity passed.",
+      "hi": "सिर्फ़ वही जोड़ी पास हुई जिसके दोनों गुणनफल तत्समक थे।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Multiply both ways and look for the identity.",
+      "hi": "दोनों क्रम में गुणा करो और तत्समक ढूँढो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A⁻¹ = [[3, 1], [2, 1]], then A is",
+       "hi": "यदि A⁻¹ = [[3, 1], [2, 1]], तो A है"
+      },
+      "options": [
+       {
+        "en": "[[1, −1], [−2, 3]]",
+        "hi": "[[1, −1], [−2, 3]]"
+       },
+       {
+        "en": "[[3, 1], [2, 1]]",
+        "hi": "[[3, 1], [2, 1]]"
+       },
+       {
+        "en": "[[1, 1], [2, 3]]",
+        "hi": "[[1, 1], [2, 3]]"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Swap the diagonal, negate the off-diagonal, divide by the determinant.",
+        "hi": "विकर्ण बदलो, बाहर के अवयव ऋण करो, सारणिक से भाग दो।"
+       },
+       {
+        "en": "That is the inverse itself.",
+        "hi": "वह प्रतिलोम ख़ुद है।"
+       },
+       {
+        "en": "The signs are wrong.",
+        "hi": "चिह्न ग़लत हैं।"
+       },
+       {
+        "en": "It is not the identity.",
+        "hi": "वह तत्समक नहीं।"
+       }
+      ],
+      "id": "t07-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Every square matrix has an inverse.",
+      "hi": "हर वर्ग आव्यूह का प्रतिलोम होता है।"
+     },
+     "right": {
+      "en": "Only square matrices can have inverses, and even then many do not.",
+      "hi": "सिर्फ़ वर्ग आव्यूह के प्रतिलोम हो सकते हैं, और तब भी कई के नहीं होते।"
+     },
+     "why": {
+      "en": "If two rows of a matrix are the same, the matrix loses information and no inverse can bring it back.",
+      "hi": "अगर आव्यूह की दो पंक्तियाँ एक हों, तो वह जानकारी खो देता है और कोई प्रतिलोम उसे लौटा नहीं सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A⁻¹ exists when AB = BA = I for some B.",
+       "hi": "A⁻¹ तब होता है जब किसी B के लिए AB = BA = I।"
+      },
+      {
+       "en": "Only square matrices can be invertible, and the inverse is unique.",
+       "hi": "सिर्फ़ वर्ग आव्यूह प्रतिलोमनीय हो सकते हैं, और प्रतिलोम अकेला होता है।"
+      },
+      {
+       "en": "(AB)⁻¹ = B⁻¹A⁻¹, with the order reversed.",
+       "hi": "(AB)⁻¹ = B⁻¹A⁻¹, क्रम उलटा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The relay's second step must apply the inverse code: multiplying by it restores the original address, just as A⁻¹ restores what A changed.",
+      "hi": "रिले के दूसरे क़दम को उलटा कोड लगाना चाहिए: उससे गुणा करने पर मूल पता लौट आता है, जैसे A⁻¹ वह लौटाता है जो A ने बदला।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A matrix B is the inverse of A when",
+       "hi": "आव्यूह B, A का प्रतिलोम तब है जब"
+      },
+      "options": [
+       {
+        "en": "AB = 0",
+        "hi": "AB = 0"
+       },
+       {
+        "en": "AB = BA = I",
+        "hi": "AB = BA = I"
+       },
+       {
+        "en": "A + B = 0",
+        "hi": "A + B = 0"
+       },
+       {
+        "en": "A = B",
+        "hi": "A = B"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a zero product.",
+        "hi": "वह शून्य गुणनफल है।"
+       },
+       {
+        "en": "Both products must give the identity.",
+        "hi": "दोनों गुणनफल तत्समक दें।"
+       },
+       {
+        "en": "That is a negative, not an inverse.",
+        "hi": "वह ऋण है, प्रतिलोम नहीं।"
+       },
+       {
+        "en": "Equality is not an inverse.",
+        "hi": "बराबरी प्रतिलोम नहीं।"
+       }
+      ],
+      "id": "t07-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Only this kind of matrix can have an inverse",
+       "hi": "सिर्फ़ इस किस्म के आव्यूह का प्रतिलोम हो सकता है"
+      },
+      "options": [
+       {
+        "en": "column",
+        "hi": "स्तंभ"
+       },
+       {
+        "en": "rectangular",
+        "hi": "आयताकार"
+       },
+       {
+        "en": "square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "row",
+        "hi": "पंक्ति"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A column matrix cannot either.",
+        "hi": "स्तंभ आव्यूह भी नहीं।"
+       },
+       {
+        "en": "Rectangular products differ in order.",
+        "hi": "आयताकार गुणनफलों की कोटि अलग होती है।"
+       },
+       {
+        "en": "Both products must have the same order.",
+        "hi": "दोनों गुणनफल की कोटि एक होनी चाहिए।"
+       },
+       {
+        "en": "A row matrix cannot give I both ways.",
+        "hi": "पंक्ति आव्यूह दोनों तरफ़ I नहीं दे सकता।"
+       }
+      ],
+      "id": "t07-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The inverse of [[2, 0], [0, 2]] is",
+       "hi": "[[2, 0], [0, 2]] का प्रतिलोम है"
+      },
+      "options": [
+       {
+        "en": "[[2, 0], [0, 2]]",
+        "hi": "[[2, 0], [0, 2]]"
+       },
+       {
+        "en": "[[0, 0], [0, 0]]",
+        "hi": "[[0, 0], [0, 0]]"
+       },
+       {
+        "en": "[[−2, 0], [0, −2]]",
+        "hi": "[[−2, 0], [0, −2]]"
+       },
+       {
+        "en": "[[1/2, 0], [0, 1/2]]",
+        "hi": "[[1/2, 0], [0, 1/2]]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is A itself.",
+        "hi": "वह A ख़ुद है।"
+       },
+       {
+        "en": "Zero has no inverse.",
+        "hi": "शून्य का प्रतिलोम नहीं।"
+       },
+       {
+        "en": "Negatives are not reciprocals.",
+        "hi": "ऋण व्युत्क्रम नहीं।"
+       },
+       {
+        "en": "Halving undoes doubling.",
+        "hi": "आधा करना दुगना करना उलटता है।"
+       }
+      ],
+      "id": "t07-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "(AB)⁻¹ equals",
+       "hi": "(AB)⁻¹ बराबर है"
+      },
+      "options": [
+       {
+        "en": "B⁻¹A⁻¹",
+        "hi": "B⁻¹A⁻¹"
+       },
+       {
+        "en": "A⁻¹B⁻¹",
+        "hi": "A⁻¹B⁻¹"
+       },
+       {
+        "en": "AB",
+        "hi": "AB"
+       },
+       {
+        "en": "A⁻¹ + B⁻¹",
+        "hi": "A⁻¹ + B⁻¹"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The order reverses.",
+        "hi": "क्रम उलटता है।"
+       },
+       {
+        "en": "That order is wrong.",
+        "hi": "वह क्रम ग़लत है।"
+       },
+       {
+        "en": "That is the product, not its inverse.",
+        "hi": "वह गुणनफल है, उसका प्रतिलोम नहीं।"
+       },
+       {
+        "en": "Inverses do not add.",
+        "hi": "प्रतिलोम जुड़ते नहीं।"
+       }
+      ],
+      "id": "t07-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The identity matrix multiplied by any matrix of the same order gives",
+       "hi": "तत्समक आव्यूह उसी कोटि के किसी भी आव्यूह से गुणा करने पर देता है"
+      },
+      "options": [
+       {
+        "en": "its inverse",
+        "hi": "उसका प्रतिलोम"
+       },
+       {
+        "en": "that matrix",
+        "hi": "वही आव्यूह"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक"
+       },
+       {
+        "en": "the zero matrix",
+        "hi": "शून्य आव्यूह"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The inverse is a different matrix.",
+        "hi": "प्रतिलोम अलग आव्यूह है।"
+       },
+       {
+        "en": "The identity changes nothing.",
+        "hi": "तत्समक कुछ नहीं बदलता।"
+       },
+       {
+        "en": "It gives the other matrix.",
+        "hi": "वह दूसरा आव्यूह देता है।"
+       },
+       {
+        "en": "Nothing becomes zero.",
+        "hi": "कुछ शून्य नहीं।"
+       }
+      ],
+      "id": "t07-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A matrix whose two rows are identical",
+       "hi": "जिस आव्यूह की दो पंक्तियाँ एक जैसी हों, वह"
+      },
+      "options": [
+       {
+        "en": "is invertible",
+        "hi": "प्रतिलोमनीय है"
+       },
+       {
+        "en": "is a row matrix",
+        "hi": "पंक्ति आव्यूह है"
+       },
+       {
+        "en": "has no inverse",
+        "hi": "उसका प्रतिलोम नहीं"
+       },
+       {
+        "en": "is the identity",
+        "hi": "तत्समक है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Such a matrix cannot be undone.",
+        "hi": "ऐसा आव्यूह उलटा नहीं जा सकता।"
+       },
+       {
+        "en": "It may have two rows.",
+        "hi": "उसमें दो पंक्तियाँ हो सकती हैं।"
+       },
+       {
+        "en": "Information is lost and cannot be restored.",
+        "hi": "जानकारी खो जाती है, लौटाई नहीं जा सकती।"
+       },
+       {
+        "en": "The identity has 1 and 0.",
+        "hi": "तत्समक में 1 और 0 हैं।"
+       }
+      ],
+      "id": "t07-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A⁻¹ = I, then A is",
+       "hi": "यदि A⁻¹ = I, तो A है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2I",
+        "hi": "2I"
+       },
+       {
+        "en": "not invertible",
+        "hi": "प्रतिलोमनीय नहीं"
+       },
+       {
+        "en": "I",
+        "hi": "I"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Zero has no inverse.",
+        "hi": "शून्य का प्रतिलोम नहीं।"
+       },
+       {
+        "en": "2I has inverse I/2.",
+        "hi": "2I का प्रतिलोम I/2 है।"
+       },
+       {
+        "en": "It has an inverse.",
+        "hi": "उसका प्रतिलोम है।"
+       },
+       {
+        "en": "The identity undoes itself.",
+        "hi": "तत्समक ख़ुद को उलटता है।"
+       }
+      ],
+      "id": "t07-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If AB = I for square matrices of the same order, then",
+       "hi": "एक ही कोटि के वर्ग आव्यूहों के लिए यदि AB = I, तो"
+      },
+      "options": [
+       {
+        "en": "B = A⁻¹",
+        "hi": "B = A⁻¹"
+       },
+       {
+        "en": "A = B",
+        "hi": "A = B"
+       },
+       {
+        "en": "BA is not I",
+        "hi": "BA, I नहीं है"
+       },
+       {
+        "en": "neither is invertible",
+        "hi": "कोई भी प्रतिलोमनीय नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One product being I is enough for square matrices.",
+        "hi": "वर्ग आव्यूहों के लिए एक गुणनफल I होना काफ़ी है।"
+       },
+       {
+        "en": "A and B play different roles.",
+        "hi": "A और B की भूमिकाएँ अलग हैं।"
+       },
+       {
+        "en": "BA is also I.",
+        "hi": "BA भी I है।"
+       },
+       {
+        "en": "Both are invertible.",
+        "hi": "दोनों प्रतिलोमनीय हैं।"
+       }
+      ],
+      "id": "t07-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A = [[1, 2], [3, 4]] and B = [[0, 1], [1, 0]]. AB is",
+     "hi": "A = [[1, 2], [3, 4]] और B = [[0, 1], [1, 0]]। AB है"
+    },
+    "options": [
+     {
+      "en": "[[1, 1], [3, 3]]",
+      "hi": "[[1, 1], [3, 3]]"
+     },
+     {
+      "en": "[[2, 1], [4, 3]]",
+      "hi": "[[2, 1], [4, 3]]"
+     },
+     {
+      "en": "[[1, 2], [3, 4]]",
+      "hi": "[[1, 2], [3, 4]]"
+     },
+     {
+      "en": "[[0, 2], [3, 0]]",
+      "hi": "[[0, 2], [3, 0]]"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Both entries of a row are equal here.",
+      "hi": "यहाँ पंक्ति की दोनों प्रविष्टियाँ बराबर।"
+     },
+     {
+      "en": "Columns of B swap each row.",
+      "hi": "B के स्तंभ हर पंक्ति बदलते हैं।"
+     },
+     {
+      "en": "The product is not A.",
+      "hi": "गुणनफल A नहीं।"
+     },
+     {
+      "en": "Only one entry per row was taken.",
+      "hi": "हर पंक्ति से एक प्रविष्टि भर।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "If A is 3 × 4 and B is 4 × 2, the order of AB is",
+     "hi": "A, 3 × 4 और B, 4 × 2 हो तो AB की कोटि है"
+    },
+    "options": [
+     {
+      "en": "2 × 3",
+      "hi": "2 × 3"
+     },
+     {
+      "en": "AB does not exist",
+      "hi": "AB नहीं बनता"
+     },
+     {
+      "en": "3 × 2",
+      "hi": "3 × 2"
+     },
+     {
+      "en": "4 × 4",
+      "hi": "4 × 4"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The order is reversed.",
+      "hi": "कोटि उलटी।"
+     },
+     {
+      "en": "The inner 4s match.",
+      "hi": "अंदर के 4 मिलते हैं।"
+     },
+     {
+      "en": "Outer numbers 3 and 2.",
+      "hi": "बाहर के अंक 3 और 2।"
+     },
+     {
+      "en": "Inner numbers do not form the order.",
+      "hi": "अंदर के अंक कोटि नहीं।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "[[2, 3], [1, 4]] + [[1, 0], [2, 1]] is",
+     "hi": "[[2, 3], [1, 4]] + [[1, 0], [2, 1]] है"
+    },
+    "options": [
+     {
+      "en": "[[3, 3], [3, 3]]",
+      "hi": "[[3, 3], [3, 3]]"
+     },
+     {
+      "en": "[[2, 0], [2, 4]]",
+      "hi": "[[2, 0], [2, 4]]"
+     },
+     {
+      "en": "[[3, 4], [3, 5]]",
+      "hi": "[[3, 4], [3, 5]]"
+     },
+     {
+      "en": "[[3, 3], [3, 5]]",
+      "hi": "[[3, 3], [3, 5]]"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "4 + 1 = 5.",
+      "hi": "4 + 1 = 5।"
+     },
+     {
+      "en": "Only some cells were added.",
+      "hi": "सिर्फ़ कुछ खाने जुड़े।"
+     },
+     {
+      "en": "3 + 0 = 3.",
+      "hi": "3 + 0 = 3।"
+     },
+     {
+      "en": "Each cell adds to its partner.",
+      "hi": "हर खाना साथी से जुड़ता।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "If A = [[0, 2], [−2, 0]], then A′ is",
+     "hi": "यदि A = [[0, 2], [−2, 0]], तो A′ है"
+    },
+    "options": [
+     {
+      "en": "[[0, −2], [2, 0]]",
+      "hi": "[[0, −2], [2, 0]]"
+     },
+     {
+      "en": "[[0, 2], [−2, 0]]",
+      "hi": "[[0, 2], [−2, 0]]"
+     },
+     {
+      "en": "[[2, 0], [0, −2]]",
+      "hi": "[[2, 0], [0, −2]]"
+     },
+     {
+      "en": "[[−2, 0], [0, 2]]",
+      "hi": "[[−2, 0], [0, 2]]"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Rows become columns.",
+      "hi": "पंक्तियाँ स्तंभ बनतीं।"
+     },
+     {
+      "en": "A is skew, not symmetric.",
+      "hi": "A विषम है, सममित नहीं।"
+     },
+     {
+      "en": "Signs stay in place there.",
+      "hi": "वहाँ चिह्न जगह पर रहते।"
+     },
+     {
+      "en": "Signs move wrongly there.",
+      "hi": "वहाँ चिह्न ग़लत जगह।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The matrix [[4, 0, 0], [0, 4, 0], [0, 0, 4]] is",
+     "hi": "आव्यूह [[4, 0, 0], [0, 4, 0], [0, 0, 4]] है"
+    },
+    "options": [
+     {
+      "en": "a row matrix",
+      "hi": "पंक्ति आव्यूह"
+     },
+     {
+      "en": "scalar",
+      "hi": "अदिश"
+     },
+     {
+      "en": "identity",
+      "hi": "तत्समक"
+     },
+     {
+      "en": "not diagonal",
+      "hi": "विकर्ण नहीं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "It has three rows.",
+      "hi": "इसमें तीन पंक्तियाँ।"
+     },
+     {
+      "en": "Equal diagonal, zeros elsewhere.",
+      "hi": "विकर्ण बराबर, बाक़ी शून्य।"
+     },
+     {
+      "en": "Identity has 1s.",
+      "hi": "तत्समक में 1।"
+     },
+     {
+      "en": "It is diagonal.",
+      "hi": "यह विकर्ण है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "For A = [[1, 2], [3, 4]], the skew symmetric part (A − A′)/2 is",
+     "hi": "A = [[1, 2], [3, 4]] का विषम हिस्सा (A − A′)/2 है"
+    },
+    "options": [
+     {
+      "en": "[[0, 1], [−1, 0]]",
+      "hi": "[[0, 1], [−1, 0]]"
+     },
+     {
+      "en": "[[0, 0], [0, 0]]",
+      "hi": "[[0, 0], [0, 0]]"
+     },
+     {
+      "en": "[[0, −0.5], [0.5, 0]]",
+      "hi": "[[0, −0.5], [0.5, 0]]"
+     },
+     {
+      "en": "[[1, 2.5], [2.5, 4]]",
+      "hi": "[[1, 2.5], [2.5, 4]]"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is not halved.",
+      "hi": "वह आधा नहीं।"
+     },
+     {
+      "en": "Only zero gives zero.",
+      "hi": "सिर्फ़ शून्य शून्य देता।"
+     },
+     {
+      "en": "Subtract, then halve.",
+      "hi": "घटाओ, फिर आधा।"
+     },
+     {
+      "en": "That is the symmetric part.",
+      "hi": "वह सममित हिस्सा।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "If A = [[2, 1], [1, 1]], then A⁻¹ is",
+     "hi": "यदि A = [[2, 1], [1, 1]], तो A⁻¹ है"
+    },
+    "options": [
+     {
+      "en": "[[1, 1], [1, 2]]",
+      "hi": "[[1, 1], [1, 2]]"
+     },
+     {
+      "en": "[[2, −1], [−1, 1]]",
+      "hi": "[[2, −1], [−1, 1]]"
+     },
+     {
+      "en": "[[−1, 1], [1, −2]]",
+      "hi": "[[−1, 1], [1, −2]]"
+     },
+     {
+      "en": "[[1, −1], [−1, 2]]",
+      "hi": "[[1, −1], [−1, 2]]"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is A.",
+      "hi": "वह A है।"
+     },
+     {
+      "en": "The diagonal is not swapped.",
+      "hi": "विकर्ण नहीं बदला।"
+     },
+     {
+      "en": "All signs are wrong.",
+      "hi": "सब चिह्न ग़लत।"
+     },
+     {
+      "en": "Determinant 1, so swap and negate.",
+      "hi": "सारणिक 1, इसलिए बदलो और ऋण करो।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A matrix has order 2 × 4. The order of A′ is",
+     "hi": "आव्यूह की कोटि 2 × 4 है। A′ की कोटि है"
+    },
+    "options": [
+     {
+      "en": "4 × 2",
+      "hi": "4 × 2"
+     },
+     {
+      "en": "2 × 4",
+      "hi": "2 × 4"
+     },
+     {
+      "en": "4 × 4",
+      "hi": "4 × 4"
+     },
+     {
+      "en": "2 × 2",
+      "hi": "2 × 2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Sides swap.",
+      "hi": "भुजाएँ बदलतीं।"
+     },
+     {
+      "en": "That is A.",
+      "hi": "वह A है।"
+     },
+     {
+      "en": "Sides are unequal.",
+      "hi": "भुजाएँ असमान।"
+     },
+     {
+      "en": "Only one side changed.",
+      "hi": "सिर्फ़ एक भुजा बदली।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "If A and B are square matrices of the same order, then (A + B)′ = A′ + B′.",
+     "hi": "यदि A और B एक ही कोटि के वर्ग आव्यूह हैं, तो (A + B)′ = A′ + B′।"
+    },
+    "reason": {
+     "en": "Transposing moves entries the same way addition pairs them.",
+     "hi": "परिवर्त प्रविष्टियाँ उसी तरह भेजता है जैसे जोड़ उन्हें जोड़ता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता।"
+     },
+     {
+      "en": "The reason does explain.",
+      "hi": "कारण समझाता।"
+     },
+     {
+      "en": "The assertion holds.",
+      "hi": "कथन सही।"
+     },
+     {
+      "en": "The reason holds too.",
+      "hi": "कारण भी सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "For any two matrices A and B, AB = BA.",
+     "hi": "किन्हीं दो आव्यूहों A और B के लिए AB = BA।"
+    },
+    "reason": {
+     "en": "Matrix multiplication is defined entry by entry.",
+     "hi": "आव्यूह गुणा प्रविष्टि-दर-प्रविष्टि परिभाषित है।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "Assertion false, reason false.",
+      "hi": "कथन गलत, कारण गलत।"
+     },
+     {
+      "en": "Multiplication pairs rows with columns.",
+      "hi": "गुणा पंक्ति को स्तंभ से मिलाता।"
+     },
+     {
+      "en": "AB and BA usually differ.",
+      "hi": "AB और BA आम तौर पर अलग।"
+     },
+     {
+      "en": "Multiplication is not entry by entry.",
+      "hi": "गुणा प्रविष्टि-दर-प्रविष्टि नहीं।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Every skew symmetric matrix is singular.",
+     "hi": "हर विषम सममित आव्यूह अव्युत्क्रमणीय है।"
+    },
+    "reason": {
+     "en": "Its diagonal entries are all zero.",
+     "hi": "उसकी सब विकर्ण प्रविष्टियाँ शून्य हैं।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "कथन गलत, कारण सही।"
+     },
+     {
+      "en": "[[0, 1], [−1, 0]] is skew and invertible.",
+      "hi": "[[0, 1], [−1, 0]] विषम और प्रतिलोमनीय।"
+     },
+     {
+      "en": "A zero diagonal does not force singularity.",
+      "hi": "शून्य विकर्ण अव्युत्क्रमणीयता नहीं थोपता।"
+     },
+     {
+      "en": "The diagonal entries are zero.",
+      "hi": "विकर्ण प्रविष्टियाँ शून्य हैं।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "If A has an inverse, then A must be square.",
+     "hi": "यदि A का प्रतिलोम है, तो A वर्ग होना चाहिए।"
+    },
+    "reason": {
+     "en": "Both products must equal the same identity matrix.",
+     "hi": "दोनों गुणनफल को एक ही तत्समक के बराबर होना चाहिए।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता।"
+     },
+     {
+      "en": "The reason does explain.",
+      "hi": "कारण समझाता।"
+     },
+     {
+      "en": "The assertion is true.",
+      "hi": "कथन सही।"
+     },
+     {
+      "en": "The reason is true too.",
+      "hi": "कारण भी सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop records sales of shirts, trousers and caps for Monday and Tuesday as A = [[12, 8, 5], [9, 11, 7]]. Last week's table is B = [[10, 9, 4], [8, 12, 6]].",
+     "hi": "दुकान सोमवार और मंगलवार की शर्ट, पतलून और टोपी की बिक्री A = [[12, 8, 5], [9, 11, 7]] में लिखती है। पिछले हफ़्ते की तालिका B = [[10, 9, 4], [8, 12, 6]] है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "A + B is",
+       "hi": "A + B है"
+      },
+      "options": [
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "[[22, 17, 9], [17, 23, 13]]",
+        "hi": "[[22, 17, 9], [17, 23, 13]]"
+       },
+       {
+        "en": "[[2, 1, 1], [1, 1, 1]]",
+        "hi": "[[2, 1, 1], [1, 1, 1]]"
+       },
+       {
+        "en": "[[12, 8, 5], [9, 11, 7]]",
+        "hi": "[[12, 8, 5], [9, 11, 7]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The orders match.",
+        "hi": "कोटि मिलती।"
+       },
+       {
+        "en": "Each cell adds to its partner.",
+        "hi": "हर खाना साथी से जुड़ता।"
+       },
+       {
+        "en": "That subtracts.",
+        "hi": "वह घटाता।"
+       },
+       {
+        "en": "That is A alone.",
+        "hi": "वह अकेला A।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "2A is",
+       "hi": "2A है"
+      },
+      "options": [
+       {
+        "en": "[[12, 8, 5], [9, 11, 7]]",
+        "hi": "[[12, 8, 5], [9, 11, 7]]"
+       },
+       {
+        "en": "[[24, 8, 5], [9, 22, 7]]",
+        "hi": "[[24, 8, 5], [9, 22, 7]]"
+       },
+       {
+        "en": "[[24, 16, 10], [18, 22, 14]]",
+        "hi": "[[24, 16, 10], [18, 22, 14]]"
+       },
+       {
+        "en": "[[14, 10, 7], [11, 13, 9]]",
+        "hi": "[[14, 10, 7], [11, 13, 9]]"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nothing changed.",
+        "hi": "कुछ नहीं बदला।"
+       },
+       {
+        "en": "Only the diagonal doubled.",
+        "hi": "सिर्फ़ विकर्ण दुगना।"
+       },
+       {
+        "en": "Every entry doubles.",
+        "hi": "हर प्रविष्टि दुगनी।"
+       },
+       {
+        "en": "That adds 2.",
+        "hi": "वह 2 जोड़ता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A′ has order",
+       "hi": "A′ की कोटि है"
+      },
+      "options": [
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       },
+       {
+        "en": "2 × 2",
+        "hi": "2 × 2"
+       },
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "3 × 2",
+        "hi": "3 × 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is A.",
+        "hi": "वह A है।"
+       },
+       {
+        "en": "Sides are unequal.",
+        "hi": "भुजाएँ असमान।"
+       },
+       {
+        "en": "No side stayed 3.",
+        "hi": "कोई भुजा 3 नहीं रही।"
+       },
+       {
+        "en": "A is 2 × 3.",
+        "hi": "A, 2 × 3 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Monday's total items sold is the sum of",
+       "hi": "सोमवार को बिकी वस्तुओं का जोड़ है"
+      },
+      "options": [
+       {
+        "en": "the first row of A",
+        "hi": "A की पहली पंक्ति"
+       },
+       {
+        "en": "the first column of A",
+        "hi": "A का पहला स्तंभ"
+       },
+       {
+        "en": "the diagonal of A",
+        "hi": "A का विकर्ण"
+       },
+       {
+        "en": "all of A",
+        "hi": "पूरा A"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One row is one day.",
+        "hi": "एक पंक्ति एक दिन।"
+       },
+       {
+        "en": "A column is one item.",
+        "hi": "स्तंभ एक वस्तु।"
+       },
+       {
+        "en": "The diagonal mixes days.",
+        "hi": "विकर्ण दिन मिलाता।"
+       },
+       {
+        "en": "That sums both days.",
+        "hi": "वह दोनों दिन जोड़ता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A factory makes two products. Three days' output is a 3 × 2 matrix P, and the profit per unit is the row matrix R = [[40, 25]].",
+     "hi": "कारखाना दो उत्पाद बनाता है। तीन दिन का उत्पादन 3 × 2 आव्यूह P है, और प्रति इकाई लाभ पंक्ति आव्यूह R = [[40, 25]] है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "To get each day's profit you multiply",
+       "hi": "हर दिन का लाभ निकालने के लिए गुणा करें"
+      },
+      "options": [
+       {
+        "en": "R by R",
+        "hi": "R को R से"
+       },
+       {
+        "en": "P by the profit column",
+        "hi": "P को लाभ के स्तंभ से"
+       },
+       {
+        "en": "R by P",
+        "hi": "R को P से"
+       },
+       {
+        "en": "P by R",
+        "hi": "P को R से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "R squared is not defined.",
+        "hi": "R का वर्ग परिभाषित नहीं।"
+       },
+       {
+        "en": "3 × 2 times 2 × 1 gives a 3 × 1 profit column.",
+        "hi": "3 × 2 गुणा 2 × 1 से 3 × 1 लाभ स्तंभ मिलता।"
+       },
+       {
+        "en": "R is 1 × 2 and P is 3 × 2, so RP does not exist.",
+        "hi": "R, 1 × 2 और P, 3 × 2, इसलिए RP नहीं बनता।"
+       },
+       {
+        "en": "PR does not exist either.",
+        "hi": "PR भी नहीं बनता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If P is 3 × 2 and the profit matrix is 2 × 1, the product's order is",
+       "hi": "यदि P, 3 × 2 और लाभ आव्यूह 2 × 1, तो गुणनफल की कोटि है"
+      },
+      "options": [
+       {
+        "en": "2 × 2",
+        "hi": "2 × 2"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "3 × 1",
+        "hi": "3 × 1"
+       },
+       {
+        "en": "1 × 3",
+        "hi": "1 × 3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Inner numbers do not survive.",
+        "hi": "अंदर के अंक नहीं बचते।"
+       },
+       {
+        "en": "The inner 2s match.",
+        "hi": "अंदर के 2 मिलते।"
+       },
+       {
+        "en": "Outer numbers 3 and 1.",
+        "hi": "बाहर के अंक 3 और 1।"
+       },
+       {
+        "en": "The order is reversed.",
+        "hi": "कोटि उलटी।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The identity matrix helps because",
+       "hi": "तत्समक आव्यूह इसलिए काम आता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it is symmetric",
+        "hi": "वह सममित है"
+       },
+       {
+        "en": "it is zero",
+        "hi": "वह शून्य है"
+       },
+       {
+        "en": "it has no inverse",
+        "hi": "उसका प्रतिलोम नहीं"
+       },
+       {
+        "en": "multiplying by it changes nothing",
+        "hi": "उससे गुणा कुछ नहीं बदलता"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Symmetry is a side fact.",
+        "hi": "सममिति बग़ल की बात।"
+       },
+       {
+        "en": "It is not zero.",
+        "hi": "वह शून्य नहीं।"
+       },
+       {
+        "en": "Its inverse is itself.",
+        "hi": "उसका प्रतिलोम वह ख़ुद।"
+       },
+       {
+        "en": "It leaves every matrix unchanged.",
+        "hi": "वह हर आव्यूह वैसा छोड़ता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Doubling every output is the same as",
+       "hi": "हर उत्पादन दुगना करना वही है जैसे"
+      },
+      "options": [
+       {
+        "en": "multiplying P by the scalar 2",
+        "hi": "P को अदिश 2 से गुणा करना"
+       },
+       {
+        "en": "adding P to itself twice",
+        "hi": "P को दो बार जोड़ना"
+       },
+       {
+        "en": "multiplying P by I",
+        "hi": "P को I से गुणा करना"
+       },
+       {
+        "en": "transposing P",
+        "hi": "P का परिवर्त लेना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Scalar multiplication doubles each entry.",
+        "hi": "अदिश गुणा हर प्रविष्टि दुगनी करता।"
+       },
+       {
+        "en": "That triples, not doubles.",
+        "hi": "वह तीन गुना करता, दुगना नहीं।"
+       },
+       {
+        "en": "I changes nothing.",
+        "hi": "I कुछ नहीं बदलता।"
+       },
+       {
+        "en": "Transpose keeps the values.",
+        "hi": "परिवर्त मान रखता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "If A = [[1, 2], [3, 4]] and B = [[2, 0], [1, 2]], find AB.",
+     "hi": "यदि A = [[1, 2], [3, 4]] और B = [[2, 0], [1, 2]], तो AB निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Row 1 of A with column 1 of B: 1×2 + 2×1 = 4; with column 2: 1×0 + 2×2 = 4. Row 2: 3×2 + 4×1 = 10 and 3×0 + 4×2 = 8. So AB = [[4, 4], [10, 8]].",
+     "hi": "A की पंक्ति 1 और B का स्तंभ 1: 1×2 + 2×1 = 4; स्तंभ 2 के साथ: 1×0 + 2×2 = 4। पंक्ति 2: 3×2 + 4×1 = 10 और 3×0 + 4×2 = 8। इसलिए AB = [[4, 4], [10, 8]]।"
+    },
+    "rubric": [
+     {
+      "en": "Row-column products correct.",
+      "hi": "पंक्ति-स्तंभ गुणनफल सही।"
+     },
+     {
+      "en": "All four entries correct.",
+      "hi": "चारों प्रविष्टियाँ सही।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Show that A = [[2, 3], [1, 2]] satisfies A² − 4A + I = 0.",
+     "hi": "दिखाओ कि A = [[2, 3], [1, 2]] के लिए A² − 4A + I = 0।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A² = [[7, 12], [4, 7]], 4A = [[8, 12], [4, 8]], and I = [[1, 0], [0, 1]]. Then A² − 4A + I = [[7 − 8 + 1, 12 − 12 + 0], [4 − 4 + 0, 7 − 8 + 1]] = [[0, 0], [0, 0]].",
+     "hi": "A² = [[7, 12], [4, 7]], 4A = [[8, 12], [4, 8]], और I = [[1, 0], [0, 1]]। तब A² − 4A + I = [[7 − 8 + 1, 12 − 12 + 0], [4 − 4 + 0, 7 − 8 + 1]] = [[0, 0], [0, 0]]।"
+    },
+    "rubric": [
+     {
+      "en": "A² computed correctly.",
+      "hi": "A² सही निकाला।"
+     },
+     {
+      "en": "Sum gives the zero matrix.",
+      "hi": "जोड़ शून्य आव्यूह देता।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write A = [[1, 2], [3, 4]] as the sum of a symmetric and a skew symmetric matrix.",
+     "hi": "A = [[1, 2], [3, 4]] को सममित और विषम सममित के जोड़ के रूप में लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The symmetric part is (A + A′)/2 = [[1, 2.5], [2.5, 4]] and the skew part is (A − A′)/2 = [[0, −0.5], [0.5, 0]]. Their sum is A.",
+     "hi": "सममित हिस्सा (A + A′)/2 = [[1, 2.5], [2.5, 4]] और विषम हिस्सा (A − A′)/2 = [[0, −0.5], [0.5, 0]]। इनका जोड़ A है।"
+    },
+    "rubric": [
+     {
+      "en": "Both parts computed.",
+      "hi": "दोनों हिस्से निकाले।"
+     },
+     {
+      "en": "Sum checked back to A.",
+      "hi": "जोड़ A तक जाँचा।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the inverse of A = [[3, 1], [2, 1]] and check it.",
+     "hi": "A = [[3, 1], [2, 1]] का प्रतिलोम निकालो और जाँचो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The determinant is 3×1 − 1×2 = 1, so A⁻¹ = [[1, −1], [−2, 3]]. Checking: [[3, 1], [2, 1]] × [[1, −1], [−2, 3]] = [[1, 0], [0, 1]].",
+     "hi": "सारणिक 3×1 − 1×2 = 1 है, इसलिए A⁻¹ = [[1, −1], [−2, 3]]। जाँच: [[3, 1], [2, 1]] × [[1, −1], [−2, 3]] = [[1, 0], [0, 1]]।"
+    },
+    "rubric": [
+     {
+      "en": "Inverse correct.",
+      "hi": "प्रतिलोम सही।"
+     },
+     {
+      "en": "Product checked as the identity.",
+      "hi": "गुणनफल तत्समक जाँचा।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "(a) State when a square matrix has an inverse. (b) Show that [[1, 2], [2, 4]] has none. (c) Explain why the inverse of a product reverses the order.",
+     "hi": "(a) बताओ वर्ग आव्यूह का प्रतिलोम कब होता है। (b) दिखाओ कि [[1, 2], [2, 4]] का प्रतिलोम नहीं है। (c) बताओ गुणनफल का प्रतिलोम क्रम क्यों उलटता है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) A has an inverse when some B gives AB = BA = I, and then B is unique. (b) In [[1, 2], [2, 4]] the second row is twice the first, so the same information is stored twice and cannot be undone; any product with B keeps the rows in the ratio 2:1 and never gives the identity. (c) To undo AB you must first undo B, which acted last, and then undo A, so (AB)⁻¹ = B⁻¹A⁻¹.",
+     "hi": "(a) A का प्रतिलोम तब होता है जब कोई B ऐसा हो कि AB = BA = I, और तब B अकेला होता है। (b) [[1, 2], [2, 4]] में दूसरी पंक्ति पहली की दुगनी है, इसलिए एक ही जानकारी दो बार है और उसे उलटा नहीं जा सकता; किसी भी B से गुणा पंक्तियों का अनुपात 2:1 रखता है और तत्समक कभी नहीं देता। (c) AB उलटने के लिए पहले B उलटो, जिसने आख़िर में काम किया, फिर A, इसलिए (AB)⁻¹ = B⁻¹A⁻¹।"
+    },
+    "rubric": [
+     {
+      "en": "Condition for an inverse stated.",
+      "hi": "प्रतिलोम की शर्त लिखी।"
+     },
+     {
+      "en": "Dependent rows identified.",
+      "hi": "निर्भर पंक्तियाँ पहचानीं।"
+     },
+     {
+      "en": "Shown no B can give I.",
+      "hi": "दिखाया कोई B तत्समक नहीं दे सकता।"
+     },
+     {
+      "en": "Order reversal explained.",
+      "hi": "क्रम उलटना समझाया।"
+     },
+     {
+      "en": "Formula stated.",
+      "hi": "सूत्र लिखा।"
+     }
+    ],
+    "id": "test-q20"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A classroom seating chart is 4 rows by 6 columns. The teacher wants it printed sideways for a narrow board, and also wants a second chart for a room with the rows and columns exchanged.",
+     "hi": "कक्षा का बैठक नक्शा 4 पंक्तियों और 6 स्तंभों का है। शिक्षक उसे पतले बोर्ड के लिए बग़ल में छापना चाहता है, और दूसरी जगह पंक्तियाँ-स्तंभ बदलकर नक्शा चाहता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The sideways chart is the",
+       "hi": "बग़ल का नक्शा है"
+      },
+      "options": [
+       {
+        "en": "negative, of order 4 × 6",
+        "hi": "ऋण, कोटि 4 × 6"
+       },
+       {
+        "en": "transpose, of order 6 × 4",
+        "hi": "परिवर्त, कोटि 6 × 4"
+       },
+       {
+        "en": "transpose, of order 4 × 6",
+        "hi": "परिवर्त, कोटि 4 × 6"
+       },
+       {
+        "en": "inverse, of order 6 × 4",
+        "hi": "प्रतिलोम, कोटि 6 × 4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Negatives keep the order.",
+        "hi": "ऋण कोटि नहीं बदलता।"
+       },
+       {
+        "en": "Rows become columns and the sides swap.",
+        "hi": "पंक्तियाँ स्तंभ बनतीं और भुजाएँ बदलतीं।"
+       },
+       {
+        "en": "The order must swap too.",
+        "hi": "कोटि भी बदलनी चाहिए।"
+       },
+       {
+        "en": "An inverse needs a square matrix.",
+        "hi": "प्रतिलोम के लिए वर्ग चाहिए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The entry at row 3, column 5 moves to",
+       "hi": "पंक्ति 3, स्तंभ 5 की प्रविष्टि जाती है"
+      },
+      "options": [
+       {
+        "en": "row 5, column 5",
+        "hi": "पंक्ति 5, स्तंभ 5"
+       },
+       {
+        "en": "row 3, column 3",
+        "hi": "पंक्ति 3, स्तंभ 3"
+       },
+       {
+        "en": "row 5, column 3",
+        "hi": "पंक्ति 5, स्तंभ 3"
+       },
+       {
+        "en": "row 3, column 5",
+        "hi": "पंक्ति 3, स्तंभ 5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only one index changed.",
+        "hi": "सिर्फ़ एक अंक बदला।"
+       },
+       {
+        "en": "The other index did not move.",
+        "hi": "दूसरा अंक नहीं हिला।"
+       },
+       {
+        "en": "Indices swap.",
+        "hi": "अंक बदलते हैं।"
+       },
+       {
+        "en": "Nothing moved.",
+        "hi": "कुछ नहीं हिला।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The sideways chart holds",
+       "hi": "बग़ल के नक्शे में हैं"
+      },
+      "options": [
+       {
+        "en": "10 seats",
+        "hi": "10 सीटें"
+       },
+       {
+        "en": "46 seats",
+        "hi": "46 सीटें"
+       },
+       {
+        "en": "12 seats",
+        "hi": "12 सीटें"
+       },
+       {
+        "en": "24 seats",
+        "hi": "24 सीटें"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sides multiply, not add.",
+        "hi": "भुजाएँ गुणा होतीं।"
+       },
+       {
+        "en": "46 is the digits side by side.",
+        "hi": "46 अंक साथ लिखे।"
+       },
+       {
+        "en": "12 would be 2 × 6.",
+        "hi": "12 तो 2 × 6 होता।"
+       },
+       {
+        "en": "4 × 6 = 24.",
+        "hi": "4 × 6 = 24।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Transposing twice gives",
+       "hi": "दो बार परिवर्त देता है"
+      },
+      "options": [
+       {
+        "en": "the original chart",
+        "hi": "मूल नक्शा"
+       },
+       {
+        "en": "the negative chart",
+        "hi": "ऋण नक्शा"
+       },
+       {
+        "en": "a 6 × 6 chart",
+        "hi": "6 × 6 नक्शा"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two transposes undo each other.",
+        "hi": "दो परिवर्त उलटते हैं।"
+       },
+       {
+        "en": "No signs change.",
+        "hi": "चिह्न नहीं बदलते।"
+       },
+       {
+        "en": "The shape returns to 4 × 6.",
+        "hi": "आकार 4 × 6 लौटता।"
+       },
+       {
+        "en": "The identity is another matrix.",
+        "hi": "तत्समक अलग आव्यूह।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh103"
+ }
+}

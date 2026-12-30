@@ -1,0 +1,4349 @@
+{
+ "chapter_key": "u.c12.physics.leph1.ch08",
+ "class": 12,
+ "subject_id": "physics",
+ "book": "leph1",
+ "number": 8,
+ "title": {
+  "en": "Electromagnetic Waves",
+  "hi": "विद्युतचुंबकीय तरंगें"
+ },
+ "big_idea": {
+  "en": "A changing electric field and a changing magnetic field can keep each other alive, so a shaking charge sends a wave that crosses empty space at the speed of light; the seven bands of that one wave cover radio to gamma.",
+  "hi": "बदलता विद्युत क्षेत्र और बदलता चुंबकीय क्षेत्र एक-दूसरे को ज़िंदा रख सकते हैं, इसलिए हिलता आवेश ऐसी तरंग भेजता है जो खाली जगह प्रकाश की चाल से पार करती है; उसी एक तरंग की सात पट्टियाँ रेडियो से गामा तक फैली हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Explain how a changing field can carry energy across vacuum without a medium.",
+   "hi": "बदलता क्षेत्र बिना माध्यम के खाली जगह से ऊर्जा कैसे ले जाता है, यह समझाना।"
+  },
+  {
+   "en": "Write and use the displacement current term in the Ampere–Maxwell law.",
+   "hi": "ऐम्पियर–मैक्सवेल नियम में विस्थापन धारा का पद लिखना और लगाना।"
+  },
+  {
+   "en": "Use c = f λ to move between speed, frequency and wavelength.",
+   "hi": "c = f λ से चाल, आवृत्ति और तरंगदैर्घ्य के बीच आना-जाना करना।"
+  },
+  {
+   "en": "Place every band of the spectrum in order and give one use of each.",
+   "hi": "स्पेक्ट्रम की हर पट्टी को क्रम में रखना और हर एक का एक इस्तेमाल बताना।"
+  },
+  {
+   "en": "Explain why short waves damage cells and long waves do not.",
+   "hi": "छोटी तरंगें कोशिकाओं को नुकसान क्यों पहुँचाती हैं और लंबी नहीं, यह समझाना।"
+  }
+ ],
+ "minutes": 95,
+ "hook": {
+  "scene": {
+   "en": "A shopkeeper's radio crackles with static whenever a motorbike passes. The aerial is a thin rod on the roof, and it works even though the station is across the city and there is no wire between them.",
+   "hi": "जब भी कोई मोटरसाइकिल गुज़रती है, दुकानदार का रेडियो खड़खड़ाता है। एंटेना छत पर एक पतली छड़ है, और वह काम करता है, जबकि स्टेशन शहर के दूसरे छोर पर है और बीच में कोई तार नहीं।"
+  },
+  "question": {
+   "en": "How does a signal cross the city with no wire, and why does a motorbike's spark disturb it?",
+   "hi": "सिग्नल बिना तार के शहर कैसे पार करता है, और मोटरसाइकिल की चिंगारी उसे क्यों बिगाड़ती है?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: waves that need no medium",
+    "hi": "भूमिका: वे तरंगें जिन्हें माध्यम नहीं चाहिए"
+   },
+   "short": {
+    "en": "Waves that need no medium",
+    "hi": "बिना माध्यम वाली तरंगें"
+   },
+   "minutes": 11,
+   "outcomes": [
+    {
+     "en": "Say why sound cannot reach us from the Sun but sunlight does.",
+     "hi": "सूरज से आवाज़ क्यों नहीं पहुँचती पर रोशनी पहुँचती है, यह बताना।"
+    },
+    {
+     "en": "Name the two fields that travel together in an electromagnetic wave.",
+     "hi": "विद्युतचुंबकीय तरंग में साथ चलने वाले दो क्षेत्रों के नाम बताना।"
+    },
+    {
+     "en": "State the speed of electromagnetic waves in vacuum and one everyday use of them.",
+     "hi": "निर्वात में विद्युतचुंबकीय तरंगों की चाल और उनका एक रोज़ का इस्तेमाल बताना।"
+    }
+   ],
+   "ncert": [
+    "8.1"
+   ],
+   "terms": [
+    {
+     "en": "Electromagnetic wave",
+     "hi": "विद्युतचुंबकीय तरंग",
+     "gloss": {
+      "en": "A wave of electric and magnetic fields travelling together through space.",
+      "hi": "अंतरिक्ष से साथ-साथ चलने वाले विद्युत और चुंबकीय क्षेत्रों की तरंग।"
+     }
+    },
+    {
+     "en": "Oscillating charge",
+     "hi": "दोलन करता आवेश",
+     "gloss": {
+      "en": "A charge that keeps moving quickly back and forth about one point.",
+      "hi": "वह आवेश जो एक बिंदु के आसपास तेज़ी से आगे-पीछे चलता रहता है।"
+     }
+    },
+    {
+     "en": "Speed of light",
+     "hi": "प्रकाश की चाल",
+     "gloss": {
+      "en": "About 3 × 10⁸ metres per second in vacuum, the same for every electromagnetic wave.",
+      "hi": "निर्वात में लगभग 3 × 10⁸ मीटर प्रति सेकंड, हर विद्युतचुंबकीय तरंग के लिए एक जैसी।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: waves, and the electric and magnetic fields of Class 12",
+      "hi": "कक्षा 11: तरंगें, और कक्षा 12 के विद्युत और चुंबकीय क्षेत्र"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From Class 11: a sound wave travels",
+       "hi": "कक्षा 11 से: ध्वनि तरंग चलती है"
+      },
+      "options": [
+       {
+        "en": "only through a material medium",
+        "hi": "सिर्फ़ किसी पदार्थ वाले माध्यम से"
+       },
+       {
+        "en": "through vacuum as well",
+        "hi": "निर्वात से भी"
+       },
+       {
+        "en": "only through metals",
+        "hi": "सिर्फ़ धातुओं से"
+       },
+       {
+        "en": "only in a straight line",
+        "hi": "सिर्फ़ सीधी रेखा में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Sound is a mechanical wave: its particles must push against something.",
+        "hi": "ध्वनि यांत्रिक तरंग है: उसके कणों को किसी चीज़ को धकेलना पड़ता है।"
+       },
+       {
+        "en": "That is why the Moon has no sound; there is nothing to carry it.",
+        "hi": "इसीलिए चाँद पर आवाज़ नहीं है; वहाँ उसे ले जाने वाला कुछ नहीं।"
+       },
+       {
+        "en": "Metals carry sound faster but are not needed.",
+        "hi": "धातुएँ ध्वनि तेज़ ले जाती हैं, पर ज़रूरी नहीं हैं।"
+       },
+       {
+        "en": "A wave can bend and spread; that is not the issue.",
+        "hi": "तरंग मुड़ और फैल सकती है; बात वह नहीं है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A radio plays in a room with the window shut. The set is not connected to any wire except its power lead, yet music arrives from a station many kilometres away.",
+      "hi": "बंद खिड़की वाले कमरे में रेडियो बज रहा है। उसकी बिजली की तार के अलावा कोई तार नहीं, फिर भी कई किलोमीटर दूर के स्टेशन से संगीत पहुँच रहा है।"
+     },
+     "question": {
+      "en": "What carries the music through the closed room, and why does it not need air?",
+      "hi": "बंद कमरे में संगीत क्या लेकर आता है, और उसे हवा की ज़रूरत क्यों नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two fields, one journey",
+      "hi": "दो क्षेत्र, एक सफ़र"
+     },
+     "plain": {
+      "en": "An electric field and a magnetic field can hold each other up. A changing electric field makes a magnetic field, and a changing magnetic field makes an electric field.",
+      "hi": "विद्युत क्षेत्र और चुंबकीय क्षेत्र एक-दूसरे को सँभाल सकते हैं। बदलता विद्युत क्षेत्र चुंबकीय क्षेत्र बनाता है, और बदलता चुंबकीय क्षेत्र विद्युत क्षेत्र बनाता है।"
+     },
+     "body": [
+      {
+       "en": "Start with a charge moving back and forth quickly. Its electric field shakes, and that shake travels outwards.",
+       "hi": "पहले एक आवेश को तेज़ी से आगे-पीछे चलाओ। उसका विद्युत क्षेत्र हिलता है, और वह हिलना बाहर की तरफ़ चलता जाता है।"
+      },
+      {
+       "en": "The shaking electric field produces a shaking magnetic field. The magnetic field produces an electric field in turn, so the pair keeps going without anything to push against.",
+       "hi": "हिलता विद्युत क्षेत्र हिलता चुंबकीय क्षेत्र बनाता है। चुंबकीय क्षेत्र फिर विद्युत क्षेत्र बनाता है, इसलिए जोड़ी बिना किसी सहारे के चलती रहती है।"
+      },
+      {
+       "en": "Nothing material is needed between the two places. That is why a signal crosses vacuum from a satellite to your phone.",
+       "hi": "दो जगहों के बीच कोई पदार्थ नहीं चाहिए। इसीलिए सिग्नल निर्वात से होकर उपग्रह से आपके फ़ोन तक पहुँचता है।"
+      },
+      {
+       "en": "In vacuum every such wave runs at the same speed, about 3 × 10⁸ m/s, whatever its colour or frequency.",
+       "hi": "निर्वात में ऐसी हर तरंग एक ही चाल से चलती है, लगभग 3 × 10⁸ मीटर प्रति सेकंड, चाहे उसका रंग या आवृत्ति कोई भी हो।"
+      }
+     ],
+     "board": {
+      "en": "An electromagnetic wave is a self-sustaining pair of oscillating electric and magnetic fields, travelling in vacuum at c = 3 × 10⁸ m/s.",
+      "hi": "विद्युतचुंबकीय तरंग दोलन करते विद्युत और चुंबकीय क्षेत्रों की ऐसी जोड़ी है जो ख़ुद चलती रहती है, और निर्वात में c = 3 × 10⁸ मीटर प्रति सेकंड से चलती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a shaking charge to a travelling wave",
+      "hi": "हिलते आवेश से चलती तरंग तक"
+     },
+     "caption": {
+      "en": "One shaking charge is enough to start a wave that crosses empty space. Each field keeps the other alive, so the wave never needs a medium.",
+      "hi": "एक हिलता आवेश ऐसी तरंग शुरू कर देता है जो खाली जगह पार कर जाती है। हर क्षेत्र दूसरे को ज़िंदा रखता है, इसलिए तरंग को किसी माध्यम की ज़रूरत नहीं।"
+     },
+     "alt": {
+      "en": "Five boxes in a line: an oscillating charge, the electric field around it, the magnetic field it makes, the pair travelling as an electromagnetic wave, and the wave moving at the speed of light with no medium.",
+      "hi": "एक कतार में पाँच खाने: दोलन करता आवेश, उसके चारों ओर विद्युत क्षेत्र, उससे बनता चुंबकीय क्षेत्र, जोड़ी का विद्युतचुंबकीय तरंग बनकर चलना, और तरंग का बिना माध्यम प्रकाश की चाल से चलना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"280\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"a\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"d\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/><line x1=\"180\" y1=\"218\" x2=\"180\" y2=\"232\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"234\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"e\" class=\"t\" x=\"26\" y=\"256\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "How an electromagnetic wave is born",
+       "hi": "विद्युतचुंबकीय तरंग कैसे बनती है"
+      },
+      "a": {
+       "en": "an oscillating charge starts it",
+       "hi": "दोलन करता आवेश इसे शुरू करता है"
+      },
+      "b": {
+       "en": "a changing electric field grows around it",
+       "hi": "उसके चारों ओर बदलता विद्युत क्षेत्र बनता है"
+      },
+      "c": {
+       "en": "that changing field makes a magnetic field",
+       "hi": "वह बदलता क्षेत्र चुंबकीय क्षेत्र बनाता है"
+      },
+      "d": {
+       "en": "the two travel out as an electromagnetic wave",
+       "hi": "दोनों मिलकर तरंग बनकर बाहर चलते हैं"
+      },
+      "e": {
+       "en": "at the speed of light, with no medium at all",
+       "hi": "प्रकाश की चाल से, बिना किसी माध्यम के"
+      }
+     },
+     "notice": [
+      {
+       "en": "Every step follows from the one above it.",
+       "hi": "हर कदम ऊपर वाले कदम से निकलता है।"
+      },
+      {
+       "en": "The wave is not made of matter; it is made of fields.",
+       "hi": "तरंग पदार्थ की नहीं, क्षेत्रों की बनी है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A radio station sends at 100 MHz. Find the wavelength of its wave in vacuum.",
+      "hi": "एक रेडियो स्टेशन 100 मेगाहर्ट्ज़ पर प्रसारण करता है। निर्वात में उसकी तरंगदैर्घ्य निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Write the wave relation: speed = frequency × wavelength, so wavelength = speed ÷ frequency.",
+       "hi": "तरंग का संबंध लिखो: चाल = आवृत्ति × तरंगदैर्घ्य, इसलिए तरंगदैर्घ्य = चाल ÷ आवृत्ति।"
+      },
+      {
+       "en": "Frequency f = 100 MHz = 1 × 10⁸ Hz and c = 3 × 10⁸ m/s.",
+       "hi": "आवृत्ति f = 100 मेगाहर्ट्ज़ = 1 × 10⁸ हर्ट्ज़ और c = 3 × 10⁸ मीटर प्रति सेकंड।"
+      },
+      {
+       "en": "Wavelength = 3 × 10⁸ ÷ 1 × 10⁸ = 3 m.",
+       "hi": "तरंगदैर्घ्य = 3 × 10⁸ ÷ 1 × 10⁸ = 3 मीटर।"
+      },
+      {
+       "en": "A 3 m wave fits a room; that is why FM radio reaches inside houses.",
+       "hi": "3 मीटर की तरंग कमरे में बैठ जाती है; इसीलिए एफ़एम रेडियो घर के अंदर पहुँचता है।"
+      }
+     ],
+     "answer": {
+      "en": "About 3 m.",
+      "hi": "लगभग 3 मीटर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A mobile phone works at 1500 MHz. Find its wavelength in vacuum.",
+       "hi": "एक मोबाइल फ़ोन 1500 मेगाहर्ट्ज़ पर चलता है। निर्वात में उसकी तरंगदैर्घ्य निकालो।"
+      },
+      "shown": [
+       {
+        "en": "1500 MHz = 1.5 × 10⁹ Hz.",
+        "hi": "1500 मेगाहर्ट्ज़ = 1.5 × 10⁹ हर्ट्ज़।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the wavelength?",
+        "hi": "तरंगदैर्घ्य क्या है?"
+       },
+       "options": [
+        {
+         "en": "45 m",
+         "hi": "45 मीटर"
+        },
+        {
+         "en": "0.2 m",
+         "hi": "0.2 मीटर"
+        },
+        {
+         "en": "2 m",
+         "hi": "2 मीटर"
+        },
+        {
+         "en": "0.5 m",
+         "hi": "0.5 मीटर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Dividing by the wrong power of ten gives this.",
+         "hi": "ग़लत घात से भाग देने पर यह आता है।"
+        },
+        {
+         "en": "3 × 10⁸ ÷ 1.5 × 10⁹ = 0.2 m.",
+         "hi": "3 × 10⁸ ÷ 1.5 × 10⁹ = 0.2 मीटर।"
+        },
+        {
+         "en": "That would be 150 MHz.",
+         "hi": "वह 150 मेगाहर्ट्ज़ होता।"
+        },
+        {
+         "en": "That would be 600 MHz.",
+         "hi": "वह 600 मेगाहर्ट्ज़ होता।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Use wavelength = c ÷ f and keep the powers of ten apart.",
+      "hi": "तरंगदैर्घ्य = c ÷ f लगाओ और दस की घातें अलग रखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A wave has wavelength 1.5 m. Its frequency in vacuum is",
+       "hi": "एक तरंग की तरंगदैर्घ्य 1.5 मीटर है। निर्वात में उसकी आवृत्ति है"
+      },
+      "options": [
+       {
+        "en": "2 × 10⁶ Hz",
+        "hi": "2 × 10⁶ हर्ट्ज़"
+       },
+       {
+        "en": "1.5 × 10⁸ Hz",
+        "hi": "1.5 × 10⁸ हर्ट्ज़"
+       },
+       {
+        "en": "2 × 10⁸ Hz",
+        "hi": "2 × 10⁸ हर्ट्ज़"
+       },
+       {
+        "en": "4.5 × 10⁸ Hz",
+        "hi": "4.5 × 10⁸ हर्ट्ज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The power of ten is two steps too small.",
+        "hi": "दस की घात दो कदम छोटी है।"
+       },
+       {
+        "en": "That is c ÷ 2, not c ÷ 1.5.",
+        "hi": "यह c ÷ 2 है, c ÷ 1.5 नहीं।"
+       },
+       {
+        "en": "f = c ÷ λ = 3 × 10⁸ ÷ 1.5 = 2 × 10⁸ Hz.",
+        "hi": "f = c ÷ λ = 3 × 10⁸ ÷ 1.5 = 2 × 10⁸ हर्ट्ज़।"
+       },
+       {
+        "en": "That is c × λ, the wrong operation.",
+        "hi": "यह c × λ है, ग़लत क्रिया।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Radio waves travel through air the way sound does, so without air there would be no signal.",
+      "hi": "रेडियो तरंगें हवा से वैसे ही चलती हैं जैसे आवाज़ चलती है, इसलिए हवा न हो तो सिग्नल नहीं मिलेगा।"
+     },
+     "right": {
+      "en": "Radio waves are electromagnetic; they need no air and cross vacuum easily.",
+      "hi": "रेडियो तरंगें विद्युतचुंबकीय हैं; उन्हें हवा नहीं चाहिए और वे निर्वात आसानी से पार करती हैं।"
+     },
+     "why": {
+      "en": "Air is needed only by mechanical waves such as sound, where particles must push on particles.",
+      "hi": "हवा सिर्फ़ यांत्रिक तरंगों को चाहिए, जैसे ध्वनि, जहाँ कणों को कणों को धकेलना पड़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A shaking charge sends out electric and magnetic fields that keep each other going.",
+       "hi": "हिलता आवेश विद्युत और चुंबकीय क्षेत्र भेजता है जो एक-दूसरे को चलाते रहते हैं।"
+      },
+      {
+       "en": "An electromagnetic wave needs no medium.",
+       "hi": "विद्युतचुंबकीय तरंग को किसी माध्यम की ज़रूरत नहीं।"
+      },
+      {
+       "en": "In vacuum all of them move at c = 3 × 10⁸ m/s.",
+       "hi": "निर्वात में ये सब c = 3 × 10⁸ मीटर प्रति सेकंड से चलती हैं।"
+      },
+      {
+       "en": "c = f × λ links speed, frequency and wavelength.",
+       "hi": "c = f × λ चाल, आवृत्ति और तरंगदैर्घ्य को जोड़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The music reaches the radio as an electromagnetic wave from the station's aerial. The wave crosses the wall and the closed room because it is not carried by air; the set turns the shaking fields back into sound.",
+      "hi": "संगीत रेडियो तक स्टेशन के एंटेना से विद्युतचुंबकीय तरंग बनकर पहुँचता है। तरंग दीवार और बंद कमरा पार कर जाती है क्योंकि उसे हवा नहीं ढोती; सेट उन हिलते क्षेत्रों को फिर आवाज़ में बदल देता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What actually travels in an electromagnetic wave?",
+       "hi": "विद्युतचुंबकीय तरंग में असल में क्या चलता है?"
+      },
+      "options": [
+       {
+        "en": "small bits of the source",
+        "hi": "स्रोत के छोटे टुकड़े"
+       },
+       {
+        "en": "only heat",
+        "hi": "सिर्फ़ गरमी"
+       },
+       {
+        "en": "air pushed forward",
+        "hi": "आगे धकेली गई हवा"
+       },
+       {
+        "en": "electric and magnetic fields",
+        "hi": "विद्युत और चुंबकीय क्षेत्र"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The source stays where it is; only its fields move out.",
+        "hi": "स्रोत अपनी जगह रहता है; सिर्फ़ उसके क्षेत्र बाहर चलते हैं।"
+       },
+       {
+        "en": "A wave carries field energy, not warmth alone.",
+        "hi": "तरंग क्षेत्र की ऊर्जा ले जाती है, सिर्फ़ गरमी नहीं।"
+       },
+       {
+        "en": "No air is involved; the wave crosses vacuum.",
+        "hi": "हवा शामिल नहीं है; तरंग निर्वात पार करती है।"
+       },
+       {
+        "en": "The wave is the two fields themselves, moving together.",
+        "hi": "तरंग वही दो क्षेत्र हैं, साथ चलते हुए।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which charge sends out an electromagnetic wave?",
+       "hi": "कौन-सा आवेश विद्युतचुंबकीय तरंग भेजता है?"
+      },
+      "options": [
+       {
+        "en": "a charge oscillating back and forth",
+        "hi": "आगे-पीछे दोलन करता आवेश"
+       },
+       {
+        "en": "a neutral atom at rest",
+        "hi": "रुका हुआ उदासीन परमाणु"
+       },
+       {
+        "en": "a charge sitting still",
+        "hi": "एक जगह रुका आवेश"
+       },
+       {
+        "en": "a charge moving at steady speed in a straight line",
+        "hi": "सीधी रेखा में एक ही चाल से चलता आवेश"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The back-and-forth motion keeps changing the field, and a changing field travels out.",
+        "hi": "आगे-पीछे की गति क्षेत्र को बदलती रहती है, और बदलता क्षेत्र बाहर चलता है।"
+       },
+       {
+        "en": "A neutral atom has no net field to shake.",
+        "hi": "उदासीन परमाणु का कोई कुल क्षेत्र नहीं जो हिले।"
+       },
+       {
+        "en": "A still charge has a steady field, and a steady field sends nothing out.",
+        "hi": "रुके आवेश का क्षेत्र स्थिर है, और स्थिर क्षेत्र कुछ नहीं भेजता।"
+       },
+       {
+        "en": "Steady motion gives a steady field too; only a change radiates.",
+        "hi": "एक ही चाल की गति भी स्थिर क्षेत्र देती है; सिर्फ़ बदलाव तरंग भेजता है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two astronauts on the Moon talk by radio. They cannot hear each other shout because",
+       "hi": "चाँद पर दो अंतरिक्ष यात्री रेडियो से बात करते हैं। वे चिल्लाकर एक-दूसरे को नहीं सुन सकते क्योंकि"
+      },
+      "options": [
+       {
+        "en": "radio is faster than sound",
+        "hi": "रेडियो आवाज़ से तेज़ है"
+       },
+       {
+        "en": "there is no air to carry sound",
+        "hi": "आवाज़ ढोने के लिए हवा नहीं है"
+       },
+       {
+        "en": "sound cannot leave a helmet",
+        "hi": "आवाज़ हैलमेट से बाहर नहीं जा सकती"
+       },
+       {
+        "en": "the Moon is too cold for sound",
+        "hi": "चाँद आवाज़ के लिए बहुत ठंडा है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Speed is not the reason; sound is not there at all.",
+        "hi": "कारण चाल नहीं है; आवाज़ वहाँ है ही नहीं।"
+       },
+       {
+        "en": "Sound is mechanical and needs particles to push; the Moon has almost none.",
+        "hi": "आवाज़ यांत्रिक है और उसे धकेलने के लिए कण चाहिए; चाँद पर लगभग कोई नहीं।"
+       },
+       {
+        "en": "Helmets do not stop sound leaving; the empty space outside does.",
+        "hi": "हैलमेट आवाज़ को बाहर जाने से नहीं रोकता; बाहर की खाली जगह रोकती है।"
+       },
+       {
+        "en": "Temperature does not decide whether sound exists.",
+        "hi": "तापमान यह तय नहीं करता कि आवाज़ होगी या नहीं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In vacuum, a red light wave and a radio wave have",
+       "hi": "निर्वात में लाल रोशनी की तरंग और रेडियो तरंग की"
+      },
+      "options": [
+       {
+        "en": "different speeds, radio faster",
+        "hi": "चाल अलग, रेडियो तेज़"
+       },
+       {
+        "en": "no speed at all",
+        "hi": "कोई चाल नहीं होती"
+       },
+       {
+        "en": "the same speed",
+        "hi": "चाल एक जैसी होती है"
+       },
+       {
+        "en": "different speeds, red faster",
+        "hi": "चाल अलग, लाल तेज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Radio is not faster; in a medium only the speed differs.",
+        "hi": "रेडियो तेज़ नहीं है; माध्यम में ही चाल बदलती है।"
+       },
+       {
+        "en": "Both travel at about 3 × 10⁸ m/s.",
+        "hi": "दोनों लगभग 3 × 10⁸ मीटर प्रति सेकंड चलती हैं।"
+       },
+       {
+        "en": "All electromagnetic waves move at c in vacuum, whatever their frequency.",
+        "hi": "निर्वात में सब विद्युतचुंबकीय तरंगें c से चलती हैं, आवृत्ति कोई भी हो।"
+       },
+       {
+        "en": "Colour does not change the speed in vacuum.",
+        "hi": "रंग निर्वात में चाल नहीं बदलता।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A station broadcasts at 300 MHz. Its wavelength in vacuum is",
+       "hi": "एक स्टेशन 300 मेगाहर्ट्ज़ पर प्रसारण करता है। निर्वात में उसकी तरंगदैर्घ्य है"
+      },
+      "options": [
+       {
+        "en": "3 m",
+        "hi": "3 मीटर"
+       },
+       {
+        "en": "0.1 m",
+        "hi": "0.1 मीटर"
+       },
+       {
+        "en": "9 m",
+        "hi": "9 मीटर"
+       },
+       {
+        "en": "1 m",
+        "hi": "1 मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the answer for 100 MHz.",
+        "hi": "वह 100 मेगाहर्ट्ज़ का उत्तर है।"
+       },
+       {
+        "en": "That would be 3000 MHz.",
+        "hi": "वह 3000 मेगाहर्ट्ज़ होता।"
+       },
+       {
+        "en": "That comes from dividing 3 by 0.33.",
+        "hi": "वह 3 को 0.33 से भाग देने पर आता है।"
+       },
+       {
+        "en": "3 × 10⁸ ÷ 3 × 10⁸ = 1 m.",
+        "hi": "3 × 10⁸ ÷ 3 × 10⁸ = 1 मीटर।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A microwave oven uses a wave of wavelength about 0.12 m. Its frequency is nearest",
+       "hi": "माइक्रोवेव ओवन लगभग 0.12 मीटर तरंगदैर्घ्य की तरंग इस्तेमाल करता है। उसकी आवृत्ति सबसे नज़दीक है"
+      },
+      "options": [
+       {
+        "en": "2.5 × 10⁹ Hz",
+        "hi": "2.5 × 10⁹ हर्ट्ज़"
+       },
+       {
+        "en": "2.5 × 10⁶ Hz",
+        "hi": "2.5 × 10⁶ हर्ट्ज़"
+       },
+       {
+        "en": "3.6 × 10⁷ Hz",
+        "hi": "3.6 × 10⁷ हर्ट्ज़"
+       },
+       {
+        "en": "2.5 × 10¹² Hz",
+        "hi": "2.5 × 10¹² हर्ट्ज़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 10⁸ ÷ 0.12 is about 2.5 × 10⁹ Hz.",
+        "hi": "3 × 10⁸ ÷ 0.12 लगभग 2.5 × 10⁹ हर्ट्ज़ है।"
+       },
+       {
+        "en": "The power of ten is a thousand times too small.",
+        "hi": "दस की घात हज़ार गुना छोटी है।"
+       },
+       {
+        "en": "That is 3 × 10⁸ × 0.12, a multiplication.",
+        "hi": "वह 3 × 10⁸ × 0.12 है, गुणा।"
+       },
+       {
+        "en": "That is far above the microwave band.",
+        "hi": "वह माइक्रोवेव पट्टी से बहुत ऊपर है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Sunlight reaches Earth but the Sun's sound does not, because",
+       "hi": "सूरज की रोशनी धरती तक पहुँचती है पर उसकी आवाज़ नहीं, क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the Sun makes no sound and no light",
+        "hi": "सूरज न आवाज़ करता है न रोशनी"
+       },
+       {
+        "en": "light is electromagnetic and needs no medium, sound is mechanical and needs one",
+        "hi": "रोशनी विद्युतचुंबकीय है और उसे माध्यम नहीं चाहिए, आवाज़ यांत्रिक है और उसे चाहिए"
+       },
+       {
+        "en": "sound is too slow to cross space",
+        "hi": "आवाज़ अंतरिक्ष पार करने के लिए बहुत धीमी है"
+       },
+       {
+        "en": "space is too hot for sound",
+        "hi": "अंतरिक्ष आवाज़ के लिए बहुत गरम है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The Sun gives out both; only one can cross space.",
+        "hi": "सूरज दोनों देता है; सिर्फ़ एक अंतरिक्ष पार कर सकती है।"
+       },
+       {
+        "en": "Space has almost no particles, so a mechanical wave cannot start there.",
+        "hi": "अंतरिक्ष में लगभग कोई कण नहीं, इसलिए यांत्रिक तरंग वहाँ शुरू नहीं हो सकती।"
+       },
+       {
+        "en": "Even a slow wave would arrive eventually; there is nothing to carry it.",
+        "hi": "धीमी तरंग भी आख़िर पहुँचती; उसे ढोने वाला ही नहीं है।"
+       },
+       {
+        "en": "Temperature is not what stops sound; the missing medium is.",
+        "hi": "आवाज़ को तापमान नहीं रोकता; माध्यम की कमी रोकती है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is NOT an electromagnetic wave?",
+       "hi": "इनमें से कौन विद्युतचुंबकीय तरंग नहीं है?"
+      },
+      "options": [
+       {
+        "en": "X-rays from a hospital",
+        "hi": "अस्पताल की एक्स-किरणें"
+       },
+       {
+        "en": "the signal of a Wi-Fi router",
+        "hi": "वाई-फ़ाई राउटर का सिग्नल"
+       },
+       {
+        "en": "the sound of a whistle",
+        "hi": "सीटी की आवाज़"
+       },
+       {
+        "en": "the warmth felt from a heater",
+        "hi": "हीटर से महसूस होती गरमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "X-rays are electromagnetic, with very short wavelength.",
+        "hi": "एक्स-किरणें विद्युतचुंबकीय हैं, बहुत छोटी तरंगदैर्घ्य के साथ।"
+       },
+       {
+        "en": "Wi-Fi uses radio waves, which are electromagnetic.",
+        "hi": "वाई-फ़ाई रेडियो तरंगें इस्तेमाल करता है, जो विद्युतचुंबकीय हैं।"
+       },
+       {
+        "en": "A whistle makes a mechanical wave in air, not an electromagnetic one.",
+        "hi": "सीटी हवा में यांत्रिक तरंग बनाती है, विद्युतचुंबकीय नहीं।"
+       },
+       {
+        "en": "Warmth from a heater is infrared, which is electromagnetic.",
+        "hi": "हीटर की गरमी अवरक्त है, जो विद्युतचुंबकीय है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This opening topic only sets the idea and the words; the labs in the next topics measure wavelength and walk the spectrum.",
+    "hi": "यह शुरुआती टॉपिक सिर्फ़ विचार और शब्द तय करता है; अगले टॉपिक की लैब तरंगदैर्घ्य नापती हैं और स्पेक्ट्रम में घुमाती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Displacement current",
+    "hi": "विस्थापन धारा"
+   },
+   "short": {
+    "en": "Displacement current",
+    "hi": "विस्थापन धारा"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Explain why a conduction current alone cannot account for the magnetic field between charging capacitor plates.",
+     "hi": "चार्ज होते कैपेसिटर की प्लेटों के बीच के चुंबकीय क्षेत्र का हिसाब सिर्फ़ चालन धारा से क्यों नहीं बनता, यह समझाना।"
+    },
+    {
+     "en": "Write the displacement current as ε₀ times the rate of change of electric flux.",
+     "hi": "विस्थापन धारा को ε₀ गुणा विद्युत फ़्लक्स के बदलने की दर के रूप में लिखना।"
+    },
+    {
+     "en": "State the Ampere–Maxwell law and say what the added term does.",
+     "hi": "ऐम्पियर–मैक्सवेल नियम बताना और जुड़ा पद क्या करता है, यह कहना।"
+    }
+   ],
+   "ncert": [
+    "8.2"
+   ],
+   "terms": [
+    {
+     "en": "Displacement current",
+     "hi": "विस्थापन धारा",
+     "gloss": {
+      "en": "The current ε₀ dΦ/dt that Maxwell added between capacitor plates, where no charge flows.",
+      "hi": "वह धारा ε₀ dΦ/dt जो मैक्सवेल ने प्लेटों के बीच जोड़ी, जहाँ कोई आवेश नहीं बहता।"
+     }
+    },
+    {
+     "en": "Conduction current",
+     "hi": "चालन धारा",
+     "gloss": {
+      "en": "The usual current of moving charge carriers in a wire.",
+      "hi": "तार में चलते आवेश वाहकों की आम धारा।"
+     }
+    },
+    {
+     "en": "Electric flux",
+     "hi": "विद्युत फ़्लक्स",
+     "gloss": {
+      "en": "The electric field multiplied by the area it crosses, counted across a surface.",
+      "hi": "किसी सतह को पार करने वाला विद्युत क्षेत्र गुणा क्षेत्रफल।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.1 and Class 12 Chapter 4: Ampere's circuital law",
+      "hi": "टॉपिक 8.1 और कक्षा 12 अध्याय 4: ऐम्पियर का परिपथीय नियम"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Ampere's circuital law in its simple form says that the line integral of B around a loop equals",
+       "hi": "ऐम्पियर का परिपथीय नियम सीधे शब्दों में कहता है कि किसी लूप पर B का रेखा-समाकल बराबर है"
+      },
+      "options": [
+       {
+        "en": "the electric flux through the loop",
+        "hi": "लूप से गुजरता विद्युत फ़्लक्स"
+       },
+       {
+        "en": "zero always",
+        "hi": "हमेशा शून्य"
+       },
+       {
+        "en": "the charge inside the loop",
+        "hi": "लूप के अंदर का आवेश"
+       },
+       {
+        "en": "μ₀ times the current through the loop",
+        "hi": "लूप से गुजरती धारा का μ₀ गुना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Flux belongs to Gauss's law, not this one.",
+        "hi": "फ़्लक्स गाउस के नियम का हिस्सा है, इसका नहीं।"
+       },
+       {
+        "en": "It is zero only when no current passes through the loop.",
+        "hi": "यह सिर्फ़ तब शून्य है जब लूप से कोई धारा न गुजरे।"
+       },
+       {
+        "en": "Charge and current are linked, but the law names the current.",
+        "hi": "आवेश और धारा जुड़े हैं, पर नियम धारा कहता है।"
+       },
+       {
+        "en": "That is the law: ∮B·dl = μ₀I.",
+        "hi": "यही नियम है: ∮B·dl = μ₀I।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A capacitor is being charged through a wire. Between its two plates there is only plastic and air, so no charge can jump across. Yet a compass held between the plates twitches.",
+      "hi": "एक कैपेसिटर तार से चार्ज हो रहा है। उसकी दोनों प्लेटों के बीच सिर्फ़ प्लास्टिक और हवा है, इसलिए कोई आवेश कूद नहीं सकता। फिर भी प्लेटों के बीच रखी कम्पास की सुई हिलती है।"
+     },
+     "question": {
+      "en": "No current crosses the gap, so what is making the magnetic field there?",
+      "hi": "खाली जगह से कोई धारा नहीं जाती, तो वहाँ चुंबकीय क्षेत्र कौन बना रहा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A changing field counts as a current",
+      "hi": "बदलता क्षेत्र भी धारा गिना जाता है"
+     },
+     "plain": {
+      "en": "While a capacitor charges, the electric field between its plates grows. Maxwell said this growing field must be treated as a current, so the loop is never broken.",
+      "hi": "कैपेसिटर चार्ज होते समय उसकी प्लेटों के बीच विद्युत क्षेत्र बढ़ता है। मैक्सवेल ने कहा कि इस बढ़ते क्षेत्र को धारा मानना होगा, ताकि लूप कभी टूटे नहीं।"
+     },
+     "body": [
+      {
+       "en": "Take a loop around the wire and another loop between the plates. Both must give the same magnetic field, because the field is one continuous thing.",
+       "hi": "तार के चारों ओर एक लूप लो और प्लेटों के बीच दूसरा। दोनों से एक ही चुंबकीय क्षेत्र मिलना चाहिए, क्योंकि क्षेत्र एक ही चीज़ है।"
+      },
+      {
+       "en": "Through the wire loop, the current I passes. Through the gap loop, no charge passes at all.",
+       "hi": "तार वाले लूप से धारा I गुजरती है। बीच वाले लूप से कोई आवेश नहीं गुजरता।"
+      },
+      {
+       "en": "So Maxwell added a term: the displacement current, ε₀ times the rate at which the electric flux between the plates grows.",
+       "hi": "इसलिए मैक्सवेल ने एक पद जोड़ा: विस्थापन धारा, यानी ε₀ गुणा प्लेटों के बीच विद्युत फ़्लक्स के बढ़ने की दर।"
+      },
+      {
+       "en": "For a charging capacitor this term is exactly equal to the conduction current in the wire, so the two loops agree.",
+       "hi": "चार्ज होते कैपेसिटर के लिए यह पद तार की चालन धारा के ठीक बराबर होता है, इसलिए दोनों लूप एक ही उत्तर देते हैं।"
+      }
+     ],
+     "board": {
+      "en": "Ampere–Maxwell law: ∮B·dl = μ₀(I + ε₀ dΦ_E/dt), where the second term is the displacement current.",
+      "hi": "ऐम्पियर–मैक्सवेल नियम: ∮B·dl = μ₀(I + ε₀ dΦ_E/dt), जहाँ दूसरा पद विस्थापन धारा है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Why the gap loop needs the extra term",
+      "hi": "खाली जगह वाले लूप को अतिरिक्त पद क्यों चाहिए"
+     },
+     "caption": {
+      "en": "The upper panel is the loop through the wire, which carries a conduction current. The lower panel is the loop through the gap, which carries none, so Maxwell's displacement current stands in for it and the field comes out the same.",
+      "hi": "ऊपर वाला खाना तार का लूप है, जिससे चालन धारा जाती है। नीचे वाला खाना खाली जगह का लूप है, जिससे कोई नहीं जाती, इसलिए मैक्सवेल की विस्थापन धारा उसकी जगह लेती है और क्षेत्र एक ही मिलता है।"
+     },
+     "alt": {
+      "en": "Two panels, one above the other. The upper lists the conduction current in the wire, no charge crossing the gap, and Ampere's law seeming to fail. The lower lists the growing field between the plates, a changing field acting like a current, and the displacement current closing the loop.",
+      "hi": "ऊपर-नीचे दो खाने। ऊपर वाले में तार की चालन धारा, प्लेटों के बीच आवेश न जाना, और ऐम्पियर के नियम का फ़ेल लगना। नीचे वाले में प्लेटों के बीच बढ़ता क्षेत्र, बदलते क्षेत्र का धारा जैसा काम, और विस्थापन धारा से लूप का पूरा होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"puz\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"a1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"a2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"a3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"ans\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"b1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"b2\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"b3\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "The gap that needed a new current",
+       "hi": "वह खाली जगह जिसे नई धारा चाहिए थी"
+      },
+      "puz": {
+       "en": "Charging a capacitor: the puzzle",
+       "hi": "कैपेसिटर चार्ज करना: पहेली"
+      },
+      "a1": {
+       "en": "conduction current flows in the wires",
+       "hi": "तारों में चालन धारा बहती है"
+      },
+      "a2": {
+       "en": "no charge crosses the gap at all",
+       "hi": "प्लेटों के बीच कोई आवेश नहीं जाता"
+      },
+      "a3": {
+       "en": "so Ampere's law seems to fail",
+       "hi": "इसलिए ऐम्पियर का नियम फ़ेल लगता है"
+      },
+      "ans": {
+       "en": "Maxwell's answer",
+       "hi": "मैक्सवेल का जवाब"
+      },
+      "b1": {
+       "en": "the electric flux between the plates grows",
+       "hi": "प्लेटों के बीच विद्युत फ़्लक्स बढ़ता है"
+      },
+      "b2": {
+       "en": "a changing field acts like a current",
+       "hi": "बदलता क्षेत्र धारा जैसा काम करता है"
+      },
+      "b3": {
+       "en": "the displacement current closes the loop",
+       "hi": "विस्थापन धारा लूप पूरा कर देती है"
+      }
+     },
+     "notice": [
+      {
+       "en": "The two loops must give the same field.",
+       "hi": "दोनों लूपों से एक ही क्षेत्र मिलना चाहिए।"
+      },
+      {
+       "en": "Nothing physical crosses the gap; only the field changes.",
+       "hi": "खाली जगह से कुछ नहीं जाता; सिर्फ़ क्षेत्र बदलता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A parallel plate capacitor has plates of area 0.02 m² and is charged so that the field between them rises at 5 × 10¹¹ V/(m·s). Find the displacement current.",
+      "hi": "एक समांतर प्लेट कैपेसिटर की प्लेटों का क्षेत्रफल 0.02 वर्ग मीटर है और उसके बीच क्षेत्र 5 × 10¹¹ वोल्ट प्रति मीटर प्रति सेकंड की दर से बढ़ रहा है। विस्थापन धारा निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Flux Φ = E × A, so dΦ/dt = (dE/dt) × A.",
+       "hi": "फ़्लक्स Φ = E × A, इसलिए dΦ/dt = (dE/dt) × A।"
+      },
+      {
+       "en": "dΦ/dt = 5 × 10¹¹ × 0.02 = 1 × 10¹⁰ V·m/s.",
+       "hi": "dΦ/dt = 5 × 10¹¹ × 0.02 = 1 × 10¹⁰ वोल्ट मीटर प्रति सेकंड।"
+      },
+      {
+       "en": "Displacement current = ε₀ dΦ/dt, with ε₀ = 8.85 × 10⁻¹².",
+       "hi": "विस्थापन धारा = ε₀ dΦ/dt, जहाँ ε₀ = 8.85 × 10⁻¹²।"
+      },
+      {
+       "en": "That gives 8.85 × 10⁻¹² × 1 × 10¹⁰ = 0.0885 A, about 89 mA.",
+       "hi": "इससे 8.85 × 10⁻¹² × 1 × 10¹⁰ = 0.0885 ऐम्पियर, लगभग 89 मिलीऐम्पियर मिलता है।"
+      }
+     ],
+     "answer": {
+      "en": "About 0.089 A, the same as the charging current in the wire.",
+      "hi": "लगभग 0.089 ऐम्पियर, उतनी ही जितनी तार की चार्जिंग धारा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "In the same capacitor the field stops growing and stays constant. What is the displacement current now?",
+       "hi": "उसी कैपेसिटर में क्षेत्र बढ़ना रुक जाता है और एक-सा रहता है। अब विस्थापन धारा कितनी है?"
+      },
+      "shown": [
+       {
+        "en": "Displacement current depends on the rate of change of flux, not on the flux itself.",
+        "hi": "विस्थापन धारा फ़्लक्स के बदलने की दर पर टिकी है, फ़्लक्स पर नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The displacement current is now",
+        "hi": "अब विस्थापन धारा है"
+       },
+       "options": [
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "the same as before",
+         "hi": "पहले जितनी ही"
+        },
+        {
+         "en": "double",
+         "hi": "दोगुनी"
+        },
+        {
+         "en": "infinite",
+         "hi": "अनंत"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "A steady field has dΦ/dt = 0, so the term vanishes.",
+         "hi": "स्थिर क्षेत्र में dΦ/dt = 0, इसलिए पद शून्य हो जाता है।"
+        },
+        {
+         "en": "It falls with the rate of change, not the field.",
+         "hi": "यह बदलने की दर के साथ गिरती है, क्षेत्र के साथ नहीं।"
+        },
+        {
+         "en": "Doubling would need a faster rise, not a stop.",
+         "hi": "दोगुनी के लिए तेज़ बढ़त चाहिए, रुकना नहीं।"
+        },
+        {
+         "en": "Nothing here grows without limit.",
+         "hi": "यहाँ कुछ भी सीमा से बाहर नहीं बढ़ता।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare the rate of change of flux with zero.",
+      "hi": "फ़्लक्स के बदलने की दर की तुलना शून्य से करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A capacitor is fully charged and left connected to a steady battery. Between the plates",
+       "hi": "एक कैपेसिटर पूरा चार्ज है और एक स्थिर बैटरी से जुड़ा है। प्लेटों के बीच"
+      },
+      "options": [
+       {
+        "en": "the field keeps growing",
+        "hi": "क्षेत्र बढ़ता रहता है"
+       },
+       {
+        "en": "the field is steady and there is no displacement current",
+        "hi": "क्षेत्र स्थिर है और विस्थापन धारा नहीं है"
+       },
+       {
+        "en": "the displacement current equals the battery current",
+        "hi": "विस्थापन धारा बैटरी की धारा के बराबर है"
+       },
+       {
+        "en": "the field reverses",
+        "hi": "क्षेत्र उलट जाता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A fully charged capacitor holds a fixed charge and a fixed field.",
+        "hi": "पूरा चार्ज कैपेसिटर तय आवेश और तय क्षेत्र रखता है।"
+       },
+       {
+        "en": "With a steady field dΦ/dt is zero, so the added term is zero.",
+        "hi": "स्थिर क्षेत्र में dΦ/dt शून्य है, इसलिए जुड़ा पद शून्य है।"
+       },
+       {
+        "en": "That is true only while the charge is changing.",
+        "hi": "वह सिर्फ़ तब सच है जब आवेश बदल रहा हो।"
+       },
+       {
+        "en": "A steady battery does not reverse anything.",
+        "hi": "स्थिर बैटरी कुछ उलटती नहीं।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Displacement current is charge jumping across the gap between the plates.",
+      "hi": "विस्थापन धारा प्लेटों के बीच की खाली जगह से आवेश का कूदना है।"
+     },
+     "right": {
+      "en": "It is not moving charge at all; it is the changing electric flux, which has the same magnetic effect as a current.",
+      "hi": "यह चलता आवेश है ही नहीं; यह बदलता विद्युत फ़्लक्स है, जिसका चुंबकीय असर धारा जैसा ही होता है।"
+     },
+     "why": {
+      "en": "The name is historical. The gap stays empty of charge; only the field there changes with time.",
+      "hi": "नाम पुराना है। खाली जगह में आवेश नहीं आता; वहाँ सिर्फ़ क्षेत्र समय के साथ बदलता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Between charging plates there is no conduction current, yet a magnetic field exists.",
+       "hi": "चार्ज होती प्लेटों के बीच चालन धारा नहीं, फिर भी चुंबकीय क्षेत्र है।"
+      },
+      {
+       "en": "Maxwell added the displacement current ε₀ dΦ_E/dt to Ampere's law.",
+       "hi": "मैक्सवेल ने ऐम्पियर के नियम में विस्थापन धारा ε₀ dΦ_E/dt जोड़ी।"
+      },
+      {
+       "en": "For a charging capacitor it equals the wire current, so the two loops agree.",
+       "hi": "चार्ज होते कैपेसिटर के लिए वह तार की धारा के बराबर है, इसलिए दोनों लूप सहमत हैं।"
+      },
+      {
+       "en": "The added term is what lets a changing field create a magnetic field, and so a wave.",
+       "hi": "यही जुड़ा पद बदलते क्षेत्र को चुंबकीय क्षेत्र बनाने देता है, और इसीलिए तरंग बनती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The growing electric field between the plates acts as a displacement current. It makes the same magnetic field as the wire current, so the compass twitches even though no charge crosses the gap.",
+      "hi": "प्लेटों के बीच बढ़ता विद्युत क्षेत्र विस्थापन धारा का काम करता है। वह उतना ही चुंबकीय क्षेत्र बनाता है जितना तार की धारा, इसलिए आवेश न जाने पर भी कम्पास की सुई हिलती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The displacement current between capacitor plates equals",
+       "hi": "प्लेटों के बीच विस्थापन धारा बराबर है"
+      },
+      "options": [
+       {
+        "en": "μ₀ I",
+        "hi": "μ₀ I"
+       },
+       {
+        "en": "C V",
+        "hi": "C V"
+       },
+       {
+        "en": "ε₀ dΦ_E/dt",
+        "hi": "ε₀ dΦ_E/dt"
+       },
+       {
+        "en": "ε₀ Φ_E",
+        "hi": "ε₀ Φ_E"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "μ₀ belongs with the magnetic side.",
+        "hi": "μ₀ चुंबकीय तरफ़ का है।"
+       },
+       {
+        "en": "C V is the charge, not a current.",
+        "hi": "C V आवेश है, धारा नहीं।"
+       },
+       {
+        "en": "It is the rate of change of flux times ε₀.",
+        "hi": "यह फ़्लक्स के बदलने की दर गुणा ε₀ है।"
+       },
+       {
+        "en": "Flux alone has no time rate in it.",
+        "hi": "सिर्फ़ फ़्लक्स में समय की दर नहीं।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A capacitor is charged by a steady 2 mA current. Between the plates the displacement current is",
+       "hi": "एक कैपेसिटर 2 मिलीऐम्पियर की स्थिर धारा से चार्ज हो रहा है। प्लेटों के बीच विस्थापन धारा है"
+      },
+      "options": [
+       {
+        "en": "4 mA",
+        "hi": "4 मिलीऐम्पियर"
+       },
+       {
+        "en": "1 mA",
+        "hi": "1 मिलीऐम्पियर"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "2 mA",
+        "hi": "2 मिलीऐम्पियर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing doubles it.",
+        "hi": "कोई इसे दोगुना नहीं करता।"
+       },
+       {
+        "en": "Halving has no reason here.",
+        "hi": "आधा करने का कोई कारण नहीं।"
+       },
+       {
+        "en": "The gap loop must give the same field as the wire loop.",
+        "hi": "खाली जगह वाले लूप से वही क्षेत्र मिलना चाहिए जो तार वाले से।"
+       },
+       {
+        "en": "It equals the conduction current while charging.",
+        "hi": "चार्ज होते समय वह चालन धारा के बराबर होती है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Who introduced the displacement current?",
+       "hi": "विस्थापन धारा किसने दी?"
+      },
+      "options": [
+       {
+        "en": "Maxwell",
+        "hi": "मैक्सवेल"
+       },
+       {
+        "en": "Faraday",
+        "hi": "फ़ैराडे"
+       },
+       {
+        "en": "Ohm",
+        "hi": "ओम"
+       },
+       {
+        "en": "Ampere alone",
+        "hi": "सिर्फ़ ऐम्पियर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Maxwell added the term to make the law consistent.",
+        "hi": "मैक्सवेल ने नियम को सही बनाने के लिए पद जोड़ा।"
+       },
+       {
+        "en": "Faraday worked on induction.",
+        "hi": "फ़ैराडे ने प्रेरण पर काम किया।"
+       },
+       {
+        "en": "Ohm gave the relation between V and I.",
+        "hi": "ओम ने V और I का संबंध दिया।"
+       },
+       {
+        "en": "Ampere's law came first and needed the correction.",
+        "hi": "ऐम्पियर का नियम पहले आया और उसे सुधार चाहिए था।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The field between the plates of a charging capacitor is 4 × 10⁵ V/m and grows at 2 × 10¹¹ V/(m·s). With plates of area 0.01 m², the displacement current is about",
+       "hi": "चार्ज होते कैपेसिटर की प्लेटों के बीच क्षेत्र 4 × 10⁵ वोल्ट प्रति मीटर है और 2 × 10¹¹ वोल्ट प्रति मीटर प्रति सेकंड से बढ़ता है। 0.01 वर्ग मीटर क्षेत्रफल की प्लेटों के साथ विस्थापन धारा लगभग है"
+      },
+      "options": [
+       {
+        "en": "0.0018 A",
+        "hi": "0.0018 ऐम्पियर"
+       },
+       {
+        "en": "0.018 A",
+        "hi": "0.018 ऐम्पियर"
+       },
+       {
+        "en": "1.8 A",
+        "hi": "1.8 ऐम्पियर"
+       },
+       {
+        "en": "0.18 A",
+        "hi": "0.18 ऐम्पियर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One power of ten too small.",
+        "hi": "एक घात कम है।"
+       },
+       {
+        "en": "ε₀ × 2 × 10¹¹ × 0.01 = 8.85 × 10⁻¹² × 2 × 10⁹ ≈ 0.018 A.",
+        "hi": "ε₀ × 2 × 10¹¹ × 0.01 = 8.85 × 10⁻¹² × 2 × 10⁹ ≈ 0.018 ऐम्पियर।"
+       },
+       {
+        "en": "Two powers of ten too large.",
+        "hi": "दो घात ज़्यादा हैं।"
+       },
+       {
+        "en": "One power of ten too large.",
+        "hi": "एक घात ज़्यादा है।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the displacement current matter for electromagnetic waves?",
+       "hi": "विद्युतचुंबकीय तरंगों के लिए विस्थापन धारा क्यों मायने रखती है?"
+      },
+      "options": [
+       {
+        "en": "it blocks the wave in air",
+        "hi": "यह हवा में तरंग रोक देती है"
+       },
+       {
+        "en": "it makes charge cross empty space",
+        "hi": "यह खाली जगह से आवेश जाने देती है"
+       },
+       {
+        "en": "it lets a changing electric field create a magnetic field",
+        "hi": "यह बदलते विद्युत क्षेत्र को चुंबकीय क्षेत्र बनाने देती है"
+       },
+       {
+        "en": "it slows the wave down",
+        "hi": "यह तरंग को धीमा कर देती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nothing here blocks the wave.",
+        "hi": "यहाँ कुछ तरंग नहीं रोकता।"
+       },
+       {
+        "en": "No charge crosses the gap, even with the term.",
+        "hi": "पद के साथ भी खाली जगह से आवेश नहीं जाता।"
+       },
+       {
+        "en": "Without the term a changing field could not make a magnetic field, and no wave could travel.",
+        "hi": "पद के बिना बदलता क्षेत्र चुंबकीय क्षेत्र नहीं बना सकता, और कोई तरंग नहीं चल सकती।"
+       },
+       {
+        "en": "In vacuum the wave moves at c.",
+        "hi": "निर्वात में तरंग c से चलती है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A capacitor is discharging, so its field is falling. The displacement current now",
+       "hi": "कैपेसिटर डिस्चार्ज हो रहा है, इसलिए उसका क्षेत्र घट रहा है। अब विस्थापन धारा"
+      },
+      "options": [
+       {
+        "en": "is the same as before",
+        "hi": "पहले जितनी ही है"
+       },
+       {
+        "en": "does not exist",
+        "hi": "होती ही नहीं"
+       },
+       {
+        "en": "is zero",
+        "hi": "शून्य है"
+       },
+       {
+        "en": "flows the other way",
+        "hi": "उलटी तरफ़ बहती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The rate of change is not the same; its sign flipped.",
+        "hi": "बदलने की दर वही नहीं; उसका चिह्न पलट गया।"
+       },
+       {
+        "en": "A changing flux always gives some displacement current.",
+        "hi": "बदलता फ़्लक्स हमेशा कुछ विस्थापन धारा देता है।"
+       },
+       {
+        "en": "The flux is changing, so the term is not zero.",
+        "hi": "फ़्लक्स बदल रहा है, इसलिए पद शून्य नहीं।"
+       },
+       {
+        "en": "dΦ/dt has changed sign, so the displacement current reverses.",
+        "hi": "dΦ/dt का चिह्न बदल गया, इसलिए विस्थापन धारा उलट जाती है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which pair of loops must give the same magnetic field?",
+       "hi": "कौन से दो लूप एक ही चुंबकीय क्षेत्र देंगे?"
+      },
+      "options": [
+       {
+        "en": "a loop round the wire and a loop between the plates",
+        "hi": "तार के चारों ओर का लूप और प्लेटों के बीच का लूप"
+       },
+       {
+        "en": "two loops both between the plates",
+        "hi": "प्लेटों के बीच के दो लूप"
+       },
+       {
+        "en": "a loop far from the capacitor and one at the wire",
+        "hi": "कैपेसिटर से दूर का लूप और तार पर का एक"
+       },
+       {
+        "en": "no two loops ever agree",
+        "hi": "कोई दो लूप कभी नहीं मिलते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both surround the same charging current path, one through wire and one through the gap.",
+        "hi": "दोनों एक ही चार्जिंग धारा के रास्ते को घेरते हैं, एक तार से और एक खाली जगह से।"
+       },
+       {
+        "en": "Loops at different places between the plates see different enclosed flux.",
+        "hi": "प्लेटों के बीच अलग जगहों के लूप अलग घिरा फ़्लक्स देखते हैं।"
+       },
+       {
+        "en": "A loop far away sees a different enclosed current.",
+        "hi": "दूर का लूप अलग घिरी धारा देखता है।"
+       },
+       {
+        "en": "The law is built so that they agree.",
+        "hi": "नियम इसी तरह बना है कि वे सहमत हों।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A capacitor with air between the plates is replaced by one with a dielectric, keeping the same charging current. The displacement current",
+       "hi": "हवा वाले कैपेसिटर की जगह डाइलेक्ट्रिक वाला कैपेसिटर लगाया जाता है, चार्जिंग धारा वही रहती है। विस्थापन धारा"
+      },
+      "options": [
+       {
+        "en": "depends on the plate colour",
+        "hi": "प्लेट के रंग पर टिकती है"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहती है"
+       },
+       {
+        "en": "becomes zero",
+        "hi": "शून्य हो जाती है"
+       },
+       {
+        "en": "doubles",
+        "hi": "दोगुनी हो जाती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Colour has no role in this.",
+        "hi": "रंग का यहाँ कोई काम नहीं।"
+       },
+       {
+        "en": "The wire current is the same, so the gap must carry the same displacement current.",
+        "hi": "तार की धारा वही है, इसलिए खाली जगह को वही विस्थापन धारा ढोनी पड़ेगी।"
+       },
+       {
+        "en": "The flux still changes while charging.",
+        "hi": "चार्ज होते समय फ़्लक्स बदलता रहता है।"
+       },
+       {
+        "en": "Nothing doubles the current here.",
+        "hi": "यहाँ कोई धारा दोगुनी नहीं करता।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "No lab: this topic is Maxwell's correction to a law, an argument on paper. The field it introduces is what the wavelength lab in the next topic measures.",
+    "hi": "लैब नहीं: यह टॉपिक एक नियम में मैक्सवेल का सुधार है, काग़ज़ पर तर्क। इससे आया क्षेत्र अगले टॉपिक की लैब में नापा जाता है।"
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Electromagnetic waves and their sources",
+    "hi": "विद्युतचुंबकीय तरंगें और उनके स्रोत"
+   },
+   "short": {
+    "en": "EM waves and their sources",
+    "hi": "तरंगें और उनके स्रोत"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Name the kind of motion that radiates an electromagnetic wave.",
+     "hi": "किस तरह की गति विद्युतचुंबकीय तरंग भेजती है, यह बताना।"
+    },
+    {
+     "en": "Explain why frequency falls and wavelength rises together, with c fixed.",
+     "hi": "c तय रहने पर आवृत्ति घटे तो तरंगदैर्घ्य क्यों बढ़ता है, यह समझाना।"
+    },
+    {
+     "en": "Relate the energy carried by a wave to its frequency.",
+     "hi": "तरंग की ऊर्जा और उसकी आवृत्ति का संबंध बताना।"
+    }
+   ],
+   "ncert": [
+    "8.3"
+   ],
+   "terms": [
+    {
+     "en": "Accelerated charge",
+     "hi": "त्वरित आवेश",
+     "gloss": {
+      "en": "A charge whose velocity changes; it is the source of every electromagnetic wave.",
+      "hi": "वह आवेश जिसकी चाल बदलती है; हर विद्युतचुंबकीय तरंग का स्रोत यही है।"
+     }
+    },
+    {
+     "en": "Frequency",
+     "hi": "आवृत्ति",
+     "gloss": {
+      "en": "The number of complete oscillations in one second, in hertz.",
+      "hi": "एक सेकंड में पूरे दोलनों की संख्या, हर्ट्ज़ में।"
+     }
+    },
+    {
+     "en": "Wavelength",
+     "hi": "तरंगदैर्घ्य",
+     "gloss": {
+      "en": "The distance between two neighbouring crests of the wave, in metres.",
+      "hi": "तरंग के दो पास-पास शिखरों के बीच की दूरी, मीटर में।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.2: a changing field acts as a current",
+      "hi": "टॉपिक 8.2: बदलता क्षेत्र धारा जैसा काम करता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From the last topic: a steady electric field between capacitor plates gives",
+       "hi": "पिछले टॉपिक से: प्लेटों के बीच स्थिर विद्युत क्षेत्र देता है"
+      },
+      "options": [
+       {
+        "en": "an electric current in the gap",
+        "hi": "खाली जगह में विद्युत धारा"
+       },
+       {
+        "en": "a steady magnetic field",
+        "hi": "स्थिर चुंबकीय क्षेत्र"
+       },
+       {
+        "en": "no magnetic field from the displacement term",
+        "hi": "विस्थापन पद से कोई चुंबकीय क्षेत्र नहीं"
+       },
+       {
+        "en": "a growing magnetic field",
+        "hi": "बढ़ता चुंबकीय क्षेत्र"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No charge moves across the gap.",
+        "hi": "खाली जगह से कोई आवेश नहीं जाता।"
+       },
+       {
+        "en": "A steady field has no rate of change, so it adds nothing.",
+        "hi": "स्थिर क्षेत्र में बदलाव की दर नहीं, इसलिए वह कुछ नहीं जोड़ता।"
+       },
+       {
+        "en": "The displacement term is ε₀ dΦ/dt, which is zero here.",
+        "hi": "विस्थापन पद ε₀ dΦ/dt है, जो यहाँ शून्य है।"
+       },
+       {
+        "en": "Growth would need the field itself to change.",
+        "hi": "बढ़ने के लिए क्षेत्र को ख़ुद बदलना पड़ेगा।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "An FM tower on a hill sends music to the whole city. At night, the same kind of tower is used to send a signal to a ship far out at sea, and that one must use a much longer wavelength.",
+      "hi": "पहाड़ी पर खड़ा एफ़एम टावर पूरे शहर को संगीत भेजता है। रात में उसी तरह का टावर दूर समुद्र में जहाज़ तक सिग्नल भेजता है, और उसे बहुत लंबी तरंगदैर्घ्य चाहिए।"
+     },
+     "question": {
+      "en": "Why do short waves serve the city and long waves the open sea, when both travel at the same speed?",
+      "hi": "जब दोनों एक ही चाल से चलती हैं, तो छोटी तरंगें शहर के लिए और लंबी समुद्र के लिए क्यों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Shaking charge, steady speed",
+      "hi": "हिलता आवेश, एक-सी चाल"
+     },
+     "plain": {
+      "en": "Only an accelerated charge radiates. The aerial current in a transmitter is made to oscillate, so its charges accelerate all the time and keep sending out waves.",
+      "hi": "सिर्फ़ त्वरित आवेश तरंग भेजता है। ट्रांसमीटर के एंटेना की धारा दोलती रहती है, इसलिए उसके आवेश हर समय त्वरित होते हैं और तरंगें भेजते रहते हैं।"
+     },
+     "body": [
+      {
+       "en": "Frequency is how many oscillations happen in a second; wavelength is the distance the wave covers in one oscillation.",
+       "hi": "आवृत्ति यह है कि एक सेकंड में कितने दोलन होते हैं; तरंगदैर्घ्य यह है कि एक दोलन में तरंग कितनी दूर जाती है।"
+      },
+      {
+       "en": "Their product is always c in vacuum, so a higher frequency means a shorter wavelength and the other way round.",
+       "hi": "निर्वात में दोनों का गुणनफल हमेशा c है, इसलिए ज़्यादा आवृत्ति का मतलब छोटी तरंगदैर्घ्य, और उलटा भी।"
+      },
+      {
+       "en": "A wave of higher frequency carries more energy in each photon, which is why X-rays harm cells and radio waves do not.",
+       "hi": "ज़्यादा आवृत्ति की तरंग के हर फ़ोटॉन में ज़्यादा ऊर्जा होती है, इसीलिए एक्स-किरणें कोशिकाओं को नुकसान पहुँचाती हैं और रेडियो तरंगें नहीं।"
+      }
+     ],
+     "board": {
+      "en": "An accelerated charge radiates; c = f λ; the energy of one quantum is E = h f.",
+      "hi": "त्वरित आवेश तरंग भेजता है; c = f λ; एक क्वांटम की ऊर्जा E = h f है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One speed, many wavelengths",
+      "hi": "एक चाल, कई तरंगदैर्घ्य"
+     },
+     "caption": {
+      "en": "Every electromagnetic wave runs at c in vacuum. Push the frequency up and the wavelength must come down, so the curve falls; their product stays the same.",
+      "hi": "निर्वात में हर विद्युतचुंबकीय तरंग c से चलती है। आवृत्ति बढ़ाओ तो तरंगदैर्घ्य घटना ही होगा, इसलिए वक्र नीचे आता है; गुणनफल वही रहता है।"
+     },
+     "alt": {
+      "en": "A falling curve with frequency along the bottom and wavelength up the side, showing that the product c = f × λ stays fixed.",
+      "hi": "नीचे आवृत्ति और ऊपर तरंगदैर्घ्य वाला गिरता वक्र, जो दिखाता है कि गुणनफल c = f × λ एक-सा रहता है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 302\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"302\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><line x1=\"28\" y1=\"200\" x2=\"338\" y2=\"200\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"44\" y1=\"226\" x2=\"44\" y2=\"30\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M60.0,200 L60.0,200.0 L90.0,180.0 L120.0,155.0 L150.0,125.0 L180.0,95.0 L210.0,70.0 L240.0,52.0 L270.0,42.0 L300.0,36.0 L300.0,200 Z\" fill=\"#E3EEF9\" stroke=\"none\"/><path d=\"M60.0,200.0 L90.0,180.0 L120.0,155.0 L150.0,125.0 L180.0,95.0 L210.0,70.0 L240.0,52.0 L270.0,42.0 L300.0,36.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"lo\" class=\"t\" x=\"60\" y=\"218\" text-anchor=\"middle\"/><text data-t=\"hi\" class=\"t\" x=\"300\" y=\"218\" text-anchor=\"middle\"/><text data-t=\"lam\" class=\"t\" x=\"56\" y=\"44\" text-anchor=\"start\"/><text data-t=\"freq\" class=\"t\" x=\"56\" y=\"236\" text-anchor=\"start\"/><text data-t=\"prod\" class=\"t\" x=\"56\" y=\"262\" text-anchor=\"start\"/><text data-t=\"acc\" class=\"t\" x=\"56\" y=\"288\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Wavelength falls as frequency rises",
+       "hi": "आवृत्ति बढ़े तो तरंगदैर्घ्य घटे"
+      },
+      "lam": {
+       "en": "wavelength (metres)",
+       "hi": "तरंगदैर्घ्य (मीटर)"
+      },
+      "freq": {
+       "en": "frequency rises this way",
+       "hi": "आवृत्ति इस तरफ़ बढ़ती है"
+      },
+      "prod": {
+       "en": "c = f × λ stays fixed",
+       "hi": "c = f × λ एक-सा रहता है"
+      },
+      "acc": {
+       "en": "accelerated charge in the aerial",
+       "hi": "एंटेना में त्वरित आवेश"
+      },
+      "lo": {
+       "en": "low",
+       "hi": "कम"
+      },
+      "hi": {
+       "en": "high",
+       "hi": "ज़्यादा"
+      }
+     },
+     "notice": [
+      {
+       "en": "Long waves belong to low frequencies.",
+       "hi": "लंबी तरंगें कम आवृत्ति की होती हैं।"
+      },
+      {
+       "en": "Short waves carry more energy per quantum.",
+       "hi": "छोटी तरंगों में हर क्वांटम की ऊर्जा ज़्यादा होती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "An FM station transmits at 98.3 MHz. Find the wavelength and say which aerial size suits it.",
+      "hi": "एक एफ़एम स्टेशन 98.3 मेगाहर्ट्ज़ पर प्रसारण करता है। तरंगदैर्घ्य निकालो और बताओ कौन-सा एंटेना ठीक बैठेगा।"
+     },
+     "steps": [
+      {
+       "en": "λ = c ÷ f = 3 × 10⁸ ÷ 9.83 × 10⁷.",
+       "hi": "λ = c ÷ f = 3 × 10⁸ ÷ 9.83 × 10⁷।"
+      },
+      {
+       "en": "That is about 3.05 m.",
+       "hi": "यह लगभग 3.05 मीटर है।"
+      },
+      {
+       "en": "An aerial about a quarter of a wavelength, near 0.76 m, resonates well.",
+       "hi": "तरंगदैर्घ्य का लगभग चौथाई, यानी 0.76 मीटर का एंटेना अच्छा काम करता है।"
+      }
+     ],
+     "answer": {
+      "en": "About 3 m, with a quarter-wave aerial near 0.76 m.",
+      "hi": "लगभग 3 मीटर, और लगभग 0.76 मीटर का चौथाई-तरंग एंटेना।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A ship radio uses 300 kHz. Find its wavelength.",
+       "hi": "एक जहाज़ी रेडियो 300 किलोहर्ट्ज़ इस्तेमाल करता है। तरंगदैर्घ्य निकालो।"
+      },
+      "shown": [
+       {
+        "en": "300 kHz = 3 × 10⁵ Hz.",
+        "hi": "300 किलोहर्ट्ज़ = 3 × 10⁵ हर्ट्ज़।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The wavelength is",
+        "hi": "तरंगदैर्घ्य है"
+       },
+       "options": [
+        {
+         "en": "100 m",
+         "hi": "100 मीटर"
+        },
+        {
+         "en": "10 m",
+         "hi": "10 मीटर"
+        },
+        {
+         "en": "9 × 10¹³ m",
+         "hi": "9 × 10¹³ मीटर"
+        },
+        {
+         "en": "1000 m",
+         "hi": "1000 मीटर"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The power of ten is one step out.",
+         "hi": "दस की घात एक कदम बाहर है।"
+        },
+        {
+         "en": "That would be 30 MHz.",
+         "hi": "वह 30 मेगाहर्ट्ज़ होता।"
+        },
+        {
+         "en": "That is c × f, a multiplication.",
+         "hi": "वह c × f है, गुणा।"
+        },
+        {
+         "en": "3 × 10⁸ ÷ 3 × 10⁵ = 1000 m.",
+         "hi": "3 × 10⁸ ÷ 3 × 10⁵ = 1000 मीटर।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch08-wavelength",
+     "before": {
+      "en": "Predict what the wavelength does when you push the frequency slider up while the speed stays at c.",
+      "hi": "अंदाज़ा लगाओ कि जब चाल c पर रहे और तुम आवृत्ति का स्लाइडर ऊपर करो तो तरंगदैर्घ्य क्या करेगी।"
+     },
+     "after": {
+      "en": "The curve falls as frequency rises, and the product on screen stays at 3 × 10⁸.",
+      "hi": "आवृत्ति बढ़ने पर वक्र नीचे आता है, और स्क्रीन पर गुणनफल 3 × 10⁸ पर टिका रहता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Use c = f λ and keep the powers of ten in a column.",
+      "hi": "c = f λ लगाओ और दस की घातें एक कॉलम में रखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A wave of wavelength 0.03 m has frequency",
+       "hi": "0.03 मीटर तरंगदैर्घ्य की तरंग की आवृत्ति है"
+      },
+      "options": [
+       {
+        "en": "1 × 10¹⁰ Hz",
+        "hi": "1 × 10¹⁰ हर्ट्ज़"
+       },
+       {
+        "en": "9 × 10⁶ Hz",
+        "hi": "9 × 10⁶ हर्ट्ज़"
+       },
+       {
+        "en": "1 × 10⁸ Hz",
+        "hi": "1 × 10⁸ हर्ट्ज़"
+       },
+       {
+        "en": "3 × 10¹⁰ Hz",
+        "hi": "3 × 10¹⁰ हर्ट्ज़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 10⁸ ÷ 0.03 = 1 × 10¹⁰ Hz.",
+        "hi": "3 × 10⁸ ÷ 0.03 = 1 × 10¹⁰ हर्ट्ज़।"
+       },
+       {
+        "en": "That is 3 × 10⁸ × 0.03.",
+        "hi": "वह 3 × 10⁸ × 0.03 है।"
+       },
+       {
+        "en": "That would be a wavelength of 3 m.",
+        "hi": "वह 3 मीटर तरंगदैर्घ्य होता।"
+       },
+       {
+        "en": "That would be a wavelength of 0.01 m.",
+        "hi": "वह 0.01 मीटर तरंगदैर्घ्य होता।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A higher frequency means the wave travels faster.",
+      "hi": "ज़्यादा आवृत्ति का मतलब तरंग तेज़ चलती है।"
+     },
+     "right": {
+      "en": "In vacuum the speed is c for every frequency; only the wavelength changes.",
+      "hi": "निर्वात में हर आवृत्ति की चाल c है; सिर्फ़ तरंगदैर्घ्य बदलती है।"
+     },
+     "why": {
+      "en": "Frequency and wavelength adjust to keep their product at c, so speed cannot rise with frequency.",
+      "hi": "आवृत्ति और तरंगदैर्घ्य मिलकर गुणनफल c पर रखते हैं, इसलिए चाल आवृत्ति के साथ नहीं बढ़ सकती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Only an accelerated charge radiates.",
+       "hi": "सिर्फ़ त्वरित आवेश तरंग भेजता है।"
+      },
+      {
+       "en": "c = f λ holds in vacuum for every electromagnetic wave.",
+       "hi": "निर्वात में हर विद्युतचुंबकीय तरंग के लिए c = f λ चलता है।"
+      },
+      {
+       "en": "Higher frequency means shorter wavelength and more energy per quantum.",
+       "hi": "ज़्यादा आवृत्ति का मतलब छोटी तरंगदैर्घ्य और हर क्वांटम में ज़्यादा ऊर्जा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Both towers send at the same speed. The city station uses a high frequency, so its wave is short and its aerial small; the ship's set uses a low frequency, so the wave is hundreds of metres long and reaches far over the sea.",
+      "hi": "दोनों टावर एक ही चाल से भेजते हैं। शहर का स्टेशन ज़्यादा आवृत्ति लेता है, इसलिए उसकी तरंग छोटी और एंटेना छोटा; जहाज़ का सेट कम आवृत्ति लेता है, इसलिए तरंग सैकड़ों मीटर लंबी और समुद्र पर दूर तक पहुँचती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which charge radiates an electromagnetic wave?",
+       "hi": "कौन-सा आवेश विद्युतचुंबकीय तरंग भेजता है?"
+      },
+      "options": [
+       {
+        "en": "one moving at steady velocity",
+        "hi": "एक-सी चाल से चलता"
+       },
+       {
+        "en": "one being accelerated",
+        "hi": "त्वरित होता"
+       },
+       {
+        "en": "a neutral one",
+        "hi": "उदासीन"
+       },
+       {
+        "en": "one at rest",
+        "hi": "रुका हुआ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Steady velocity gives a steady field.",
+        "hi": "एक-सी चाल स्थिर क्षेत्र देती है।"
+       },
+       {
+        "en": "Changing velocity changes the field, and that change travels out.",
+        "hi": "बदलती चाल क्षेत्र बदलती है, और वह बदलाव बाहर चलता है।"
+       },
+       {
+        "en": "Neutral means no net field to change.",
+        "hi": "उदासीन का मतलब बदलने लायक कुल क्षेत्र नहीं।"
+       },
+       {
+        "en": "A resting charge has a static field only.",
+        "hi": "रुके आवेश का सिर्फ़ स्थिर क्षेत्र होता है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two waves have frequencies in the ratio 1 : 4. In vacuum their wavelengths are in the ratio",
+       "hi": "दो तरंगों की आवृत्तियाँ 1 : 4 में हैं। निर्वात में उनकी तरंगदैर्घ्य का अनुपात है"
+      },
+      "options": [
+       {
+        "en": "16 : 1",
+        "hi": "16 : 1"
+       },
+       {
+        "en": "1 : 4",
+        "hi": "1 : 4"
+       },
+       {
+        "en": "4 : 1",
+        "hi": "4 : 1"
+       },
+       {
+        "en": "1 : 2",
+        "hi": "1 : 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That squares the ratio for no reason.",
+        "hi": "यह अनुपात का वर्ग बिना कारण कर देता है।"
+       },
+       {
+        "en": "That is the frequency ratio itself.",
+        "hi": "यह आवृत्ति का अनुपात ही है।"
+       },
+       {
+        "en": "λ = c/f, so four times the frequency means a quarter of the wavelength.",
+        "hi": "λ = c/f, इसलिए चार गुना आवृत्ति का मतलब चौथाई तरंगदैर्घ्य।"
+       },
+       {
+        "en": "The ratio is not a square root.",
+        "hi": "अनुपात वर्गमूल नहीं है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A wave of frequency 5 × 10¹⁴ Hz has wavelength in vacuum",
+       "hi": "5 × 10¹⁴ हर्ट्ज़ आवृत्ति की तरंग की निर्वात में तरंगदैर्घ्य है"
+      },
+      "options": [
+       {
+        "en": "1.5 × 10⁻⁶ m",
+        "hi": "1.5 × 10⁻⁶ मीटर"
+       },
+       {
+        "en": "6 × 10⁷ m",
+        "hi": "6 × 10⁷ मीटर"
+       },
+       {
+        "en": "1.7 × 10⁻⁷ m",
+        "hi": "1.7 × 10⁻⁷ मीटर"
+       },
+       {
+        "en": "6 × 10⁻⁷ m",
+        "hi": "6 × 10⁻⁷ मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The power of ten is out by one step.",
+        "hi": "दस की घात एक कदम बाहर है।"
+       },
+       {
+        "en": "The sign of the exponent is wrong.",
+        "hi": "घात का चिह्न ग़लत है।"
+       },
+       {
+        "en": "That divides 3 by 1.8 instead of 5.",
+        "hi": "वह 3 को 5 की जगह 1.8 से भाग देता है।"
+       },
+       {
+        "en": "3 × 10⁸ ÷ 5 × 10¹⁴ = 6 × 10⁻⁷ m, which is 600 nm.",
+        "hi": "3 × 10⁸ ÷ 5 × 10¹⁴ = 6 × 10⁻⁷ मीटर, यानी 600 नैनोमीटर।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The energy carried by one quantum of a wave is proportional to",
+       "hi": "तरंग के एक क्वांटम की ऊर्जा समानुपाती है"
+      },
+      "options": [
+       {
+        "en": "its frequency",
+        "hi": "उसकी आवृत्ति"
+       },
+       {
+        "en": "its speed in vacuum",
+        "hi": "निर्वात में उसकी चाल"
+       },
+       {
+        "en": "its amplitude squared only",
+        "hi": "सिर्फ़ आयाम का वर्ग"
+       },
+       {
+        "en": "its wavelength",
+        "hi": "उसकी तरंगदैर्घ्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "E = h f, so the energy rises with frequency.",
+        "hi": "E = h f, इसलिए ऊर्जा आवृत्ति के साथ बढ़ती है।"
+       },
+       {
+        "en": "In vacuum the speed is the same for all of them.",
+        "hi": "निर्वात में सबकी चाल एक जैसी है।"
+       },
+       {
+        "en": "Amplitude sets brightness, not the energy of one quantum.",
+        "hi": "आयाम चमक तय करता है, एक क्वांटम की ऊर्जा नहीं।"
+       },
+       {
+        "en": "Energy goes the other way: longer wavelength means less energy.",
+        "hi": "ऊर्जा उलटी तरफ़ जाती है: लंबी तरंगदैर्घ्य का मतलब कम ऊर्जा।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is a quarter-wave aerial used with a transmitter?",
+       "hi": "ट्रांसमीटर के साथ चौथाई-तरंग एंटेना क्यों इस्तेमाल होता है?"
+      },
+      "options": [
+       {
+        "en": "it is the cheapest length",
+        "hi": "वह सबसे सस्ती लंबाई है"
+       },
+       {
+        "en": "it resonates with the wave it must send",
+        "hi": "वह उस तरंग के साथ कंपन करता है जो उसे भेजनी है"
+       },
+       {
+        "en": "it blocks other stations",
+        "hi": "वह दूसरे स्टेशन रोकता है"
+       },
+       {
+        "en": "it makes the wave faster",
+        "hi": "वह तरंग को तेज़ करता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Cost is not the physics of it.",
+        "hi": "लागत इसका भौतिक कारण नहीं है।"
+       },
+       {
+        "en": "A rod near a quarter wavelength resonates, so it couples best to the wave.",
+        "hi": "तरंगदैर्घ्य के चौथाई के आसपास की छड़ कंपन करती है, इसलिए तरंग से सबसे अच्छी तरह जुड़ती है।"
+       },
+       {
+        "en": "Filtering is a separate job.",
+        "hi": "रोकना अलग काम है।"
+       },
+       {
+        "en": "The speed in vacuum is fixed by nature.",
+        "hi": "निर्वात में चाल प्रकृति तय करती है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A radar pulse has wavelength 3 cm. Its frequency is nearest",
+       "hi": "रडार की एक स्पंद की तरंगदैर्घ्य 3 सेंटीमीटर है। आवृत्ति सबसे नज़दीक है"
+      },
+      "options": [
+       {
+        "en": "1 × 10⁸ Hz",
+        "hi": "1 × 10⁸ हर्ट्ज़"
+       },
+       {
+        "en": "3 × 10¹⁰ Hz",
+        "hi": "3 × 10¹⁰ हर्ट्ज़"
+       },
+       {
+        "en": "1 × 10¹⁰ Hz",
+        "hi": "1 × 10¹⁰ हर्ट्ज़"
+       },
+       {
+        "en": "9 × 10⁸ Hz",
+        "hi": "9 × 10⁸ हर्ट्ज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That would be a wavelength of 3 m.",
+        "hi": "वह 3 मीटर तरंगदैर्घ्य होता।"
+       },
+       {
+        "en": "That comes from multiplying instead of dividing.",
+        "hi": "वह भाग की जगह गुणा करने से आता है।"
+       },
+       {
+        "en": "3 × 10⁸ ÷ 0.03 = 1 × 10¹⁰ Hz.",
+        "hi": "3 × 10⁸ ÷ 0.03 = 1 × 10¹⁰ हर्ट्ज़।"
+       },
+       {
+        "en": "That would be a wavelength of 0.33 m.",
+        "hi": "वह 0.33 मीटर तरंगदैर्घ्य होता।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Sunlight and radio waves from the same transmitter both cross vacuum. Which statement is true?",
+       "hi": "सूरज की रोशनी और एक ही ट्रांसमीटर की रेडियो तरंगें दोनों निर्वात पार करती हैं। कौन सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "light travels faster because it is visible",
+        "hi": "रोशनी तेज़ चलती है क्योंकि वह दिखती है"
+       },
+       {
+        "en": "neither crosses vacuum",
+        "hi": "दोनों निर्वात पार नहीं करतीं"
+       },
+       {
+        "en": "the radio wave arrives sooner because it is longer",
+        "hi": "रेडियो तरंग पहले पहुँचती है क्योंकि वह लंबी है"
+       },
+       {
+        "en": "both travel at c, so the time depends only on distance",
+        "hi": "दोनों c से चलती हैं, इसलिए समय सिर्फ़ दूरी पर टिका है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Being visible has nothing to do with speed.",
+        "hi": "दिखना चाल से जुड़ा नहीं है।"
+       },
+       {
+        "en": "Crossing vacuum is exactly what they do best.",
+        "hi": "निर्वात पार करना उनका सबसे आसान काम है।"
+       },
+       {
+        "en": "Wavelength does not change the speed in vacuum.",
+        "hi": "तरंगदैर्घ्य निर्वात में चाल नहीं बदलती।"
+       },
+       {
+        "en": "Speed is c for all of them, so only distance matters.",
+        "hi": "सबकी चाल c है, इसलिए सिर्फ़ दूरी मायने रखती है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A transmitter's aerial current is doubled in frequency. The wavelength of the wave it sends",
+       "hi": "ट्रांसमीटर के एंटेना की धारा की आवृत्ति दोगुनी कर दी जाती है। उसकी भेजी तरंग की तरंगदैर्घ्य"
+      },
+      "options": [
+       {
+        "en": "halves",
+        "hi": "आधी हो जाती है"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहती है"
+       },
+       {
+        "en": "becomes four times",
+        "hi": "चार गुनी हो जाती है"
+       },
+       {
+        "en": "doubles",
+        "hi": "दोगुनी हो जाती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "λ = c/f, so twice the frequency gives half the wavelength.",
+        "hi": "λ = c/f, इसलिए दोगुनी आवृत्ति आधी तरंगदैर्घ्य देती है।"
+       },
+       {
+        "en": "The speed stays c, so the wavelength must change.",
+        "hi": "चाल c रहती है, इसलिए तरंगदैर्घ्य बदलनी ही होगी।"
+       },
+       {
+        "en": "Four times would need a quarter of the frequency.",
+        "hi": "चार गुनी के लिए आवृत्ति चौथाई चाहिए।"
+       },
+       {
+        "en": "Doubling frequency shortens the wave, it does not lengthen it.",
+        "hi": "आवृत्ति दोगुनी तरंग को छोटा करती है, लंबा नहीं।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "The electromagnetic spectrum",
+    "hi": "विद्युतचुंबकीय स्पेक्ट्रम"
+   },
+   "short": {
+    "en": "The EM spectrum",
+    "hi": "विद्युतचुंबकीय स्पेक्ट्रम"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Order the bands of the spectrum by wavelength or frequency.",
+     "hi": "स्पेक्ट्रम की पट्टियों को तरंगदैर्घ्य या आवृत्ति के क्रम में लगाना।"
+    },
+    {
+     "en": "Give one everyday use of each band and say why that band suits it.",
+     "hi": "हर पट्टी का एक रोज़ का इस्तेमाल बताना और क्यों वही पट्टी ठीक बैठती है।"
+    },
+    {
+     "en": "Explain why the shortest waves are the most damaging to living cells.",
+     "hi": "सबसे छोटी तरंगें जीवित कोशिकाओं को सबसे ज़्यादा नुकसान क्यों पहुँचाती हैं, यह समझाना।"
+    }
+   ],
+   "ncert": [
+    "8.4"
+   ],
+   "terms": [
+    {
+     "en": "Electromagnetic spectrum",
+     "hi": "विद्युतचुंबकीय स्पेक्ट्रम",
+     "gloss": {
+      "en": "All the bands of electromagnetic waves placed in order of wavelength or frequency.",
+      "hi": "विद्युतचुंबकीय तरंगों की सारी पट्टियाँ, तरंगदैर्घ्य या आवृत्ति के क्रम में।"
+     }
+    },
+    {
+     "en": "Radio wave",
+     "hi": "रेडियो तरंग",
+     "gloss": {
+      "en": "The longest waves of the spectrum, used for broadcasting and mobile signals.",
+      "hi": "स्पेक्ट्रम की सबसे लंबी तरंगें, प्रसारण और मोबाइल सिग्नल के लिए।"
+     }
+    },
+    {
+     "en": "Gamma ray",
+     "hi": "गामा किरण",
+     "gloss": {
+      "en": "The shortest, most energetic waves, given out by nuclei.",
+      "hi": "सबसे छोटी और सबसे ऊर्जावान तरंगें, जो नाभिक भेजते हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.3: c = f λ and energy per quantum",
+      "hi": "टॉपिक 8.3: c = f λ और हर क्वांटम की ऊर्जा"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From the last topic: when the frequency of a wave rises, its energy per quantum",
+       "hi": "पिछले टॉपिक से: तरंग की आवृत्ति बढ़ने पर हर क्वांटम की ऊर्जा"
+      },
+      "options": [
+       {
+        "en": "becomes zero",
+        "hi": "शून्य हो जाती है"
+       },
+       {
+        "en": "rises",
+        "hi": "बढ़ती है"
+       },
+       {
+        "en": "falls",
+        "hi": "घटती है"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Zero energy would mean no wave at all.",
+        "hi": "शून्य ऊर्जा का मतलब तरंग ही नहीं।"
+       },
+       {
+        "en": "E = h f, so energy and frequency rise together.",
+        "hi": "E = h f, इसलिए ऊर्जा और आवृत्ति साथ बढ़ती हैं।"
+       },
+       {
+        "en": "That is what wavelength does, not energy.",
+        "hi": "वह तरंगदैर्घ्य करती है, ऊर्जा नहीं।"
+       },
+       {
+        "en": "h is fixed but f is not.",
+        "hi": "h तय है पर f नहीं।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A hospital's X-ray room has a heavy door and a warning light. The waiting room next door has a Wi-Fi router and a television remote, and nobody is warned about those.",
+      "hi": "अस्पताल के एक्स-किरण कक्ष में भारी दरवाज़ा और चेतावनी की बत्ती है। बगल के प्रतीक्षा कक्ष में वाई-फ़ाई राउटर और टीवी रिमोट हैं, और उनके लिए कोई चेतावनी नहीं।"
+     },
+     "question": {
+      "en": "All of these are electromagnetic waves. Why is only one of them treated as dangerous?",
+      "hi": "ये सब विद्युतचुंबकीय तरंगें हैं। फिर सिर्फ़ एक को ख़तरनाक क्यों माना जाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One family, many bands",
+      "hi": "एक परिवार, कई पट्टियाँ"
+     },
+     "plain": {
+      "en": "Radio, microwave, infrared, visible, ultraviolet, X-rays and gamma rays are the same kind of wave. They differ only in wavelength, and so in the energy each quantum carries.",
+      "hi": "रेडियो, माइक्रोवेव, अवरक्त, दृश्य, पराबैंगनी, एक्स-किरणें और गामा किरणें एक ही तरह की तरंगें हैं। फ़र्क़ सिर्फ़ तरंगदैर्घ्य का है, और इसीलिए हर क्वांटम की ऊर्जा का।"
+     },
+     "body": [
+      {
+       "en": "Moving from radio towards gamma, the wavelength falls from kilometres to smaller than an atom and the frequency rises enormously.",
+       "hi": "रेडियो से गामा की तरफ़ बढ़ने पर तरंगदैर्घ्य किलोमीटर से घटकर परमाणु से भी छोटी हो जाती है और आवृत्ति बहुत बढ़ जाती है।"
+      },
+      {
+       "en": "A long wave bends around buildings and hills; a short one travels almost straight and carries much more energy in each quantum.",
+       "hi": "लंबी तरंग इमारतों और पहाड़ों के आसपास मुड़ जाती है; छोटी लगभग सीधी चलती है और हर क्वांटम में कहीं ज़्यादा ऊर्जा लाती है।"
+      },
+      {
+       "en": "That is why ultraviolet, X-rays and gamma rays can break chemical bonds in cells, while radio waves pass through without harm at ordinary strength.",
+       "hi": "इसीलिए पराबैंगनी, एक्स-किरणें और गामा किरणें कोशिकाओं के रासायनिक बंध तोड़ सकती हैं, जबकि रेडियो तरंगें आम ताक़त पर बिना नुकसान निकल जाती हैं।"
+      }
+     ],
+     "board": {
+      "en": "The bands, in order of rising frequency: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+      "hi": "बढ़ती आवृत्ति के क्रम में पट्टियाँ: रेडियो, माइक्रोवेव, अवरक्त, दृश्य, पराबैंगनी, एक्स-किरण, गामा।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two ends of one family",
+      "hi": "एक परिवार के दो सिरे"
+     },
+     "caption": {
+      "en": "The upper panel holds the long, low-frequency waves; the lower panel holds the short, high-frequency ones. Every band in between is the same kind of wave at a different wavelength.",
+      "hi": "ऊपर वाले खाने में लंबी, कम आवृत्ति की तरंगें हैं; नीचे वाले में छोटी, ज़्यादा आवृत्ति की। बीच की हर पट्टी उसी तरह की तरंग है, बस तरंगदैर्घ्य अलग।"
+     },
+     "alt": {
+      "en": "Two panels of the electromagnetic spectrum: long waves such as radio wave, microwave and infrared in the upper panel, and short waves such as visible, ultraviolet, X-rays and gamma ray in the lower one.",
+      "hi": "विद्युतचुंबकीय स्पेक्ट्रम के दो खाने: ऊपर वाले में रेडियो तरंग, माइक्रोवेव और अवरक्त जैसी लंबी तरंगें, नीचे वाले में दृश्य, पराबैंगनी, एक्स-किरणें और गामा किरण जैसी छोटी तरंगें।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lng\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"a1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"a2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"a3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"sht\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"b1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"b2\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"b3\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "The electromagnetic spectrum",
+       "hi": "विद्युतचुंबकीय स्पेक्ट्रम"
+      },
+      "lng": {
+       "en": "Long waves, low frequency",
+       "hi": "लंबी तरंगें, कम आवृत्ति"
+      },
+      "a1": {
+       "en": "radio wave: metres to kilometres",
+       "hi": "रेडियो तरंग: मीटर से किलोमीटर तक"
+      },
+      "a2": {
+       "en": "microwave: centimetres",
+       "hi": "माइक्रोवेव: सेंटीमीटर"
+      },
+      "a3": {
+       "en": "infrared: felt as warmth",
+       "hi": "अवरक्त: गरमी जैसा महसूस"
+      },
+      "sht": {
+       "en": "Short waves, high frequency",
+       "hi": "छोटी तरंगें, ज़्यादा आवृत्ति"
+      },
+      "b1": {
+       "en": "visible: the colours we see",
+       "hi": "दृश्य: जो रंग हम देखते हैं"
+      },
+      "b2": {
+       "en": "ultraviolet, X-rays: pierce soft tissue",
+       "hi": "पराबैंगनी, एक्स-किरणें: मुलायम ऊतक पार"
+      },
+      "b3": {
+       "en": "gamma ray: from nuclei, very piercing",
+       "hi": "गामा किरण: नाभिक से, बहुत भेदक"
+      }
+     },
+     "notice": [
+      {
+       "en": "The order is the same whether you follow wavelength or frequency, read the other way.",
+       "hi": "क्रम वही रहता है, चाहे तरंगदैर्घ्य देखो या आवृत्ति, बस उलटी तरफ़।"
+      },
+      {
+       "en": "Every band moves at c in vacuum.",
+       "hi": "निर्वात में हर पट्टी c से चलती है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch08-spectrum",
+     "before": {
+      "en": "Predict which end of the spectrum slider holds the waves that carry the most energy per quantum.",
+      "hi": "अंदाज़ा लगाओ कि स्पेक्ट्रम के स्लाइडर का कौन सा सिरा वे तरंगें रखता है जिनके हर क्वांटम में सबसे ज़्यादा ऊर्जा है।"
+     },
+     "after": {
+      "en": "The slider runs from radio to gamma, and the energy per quantum grows towards the gamma end while the wavelength shrinks.",
+      "hi": "स्लाइडर रेडियो से गामा तक जाता है, और गामा की तरफ़ हर क्वांटम की ऊर्जा बढ़ती है जबकि तरंगदैर्घ्य घटती है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A remote control sends at 940 nm. A microwave oven uses 12.2 cm. Show which has the higher frequency and by roughly how much.",
+      "hi": "एक रिमोट 940 नैनोमीटर पर भेजता है। माइक्रोवेव ओवन 12.2 सेंटीमीटर इस्तेमाल करता है। दिखाओ किसकी आवृत्ति ज़्यादा है और लगभग कितनी।"
+     },
+     "steps": [
+      {
+       "en": "For the remote: f = 3 × 10⁸ ÷ 9.4 × 10⁻⁷, about 3.2 × 10¹⁴ Hz.",
+       "hi": "रिमोट के लिए: f = 3 × 10⁸ ÷ 9.4 × 10⁻⁷, लगभग 3.2 × 10¹⁴ हर्ट्ज़।"
+      },
+      {
+       "en": "For the oven: f = 3 × 10⁸ ÷ 0.122, about 2.5 × 10⁹ Hz.",
+       "hi": "ओवन के लिए: f = 3 × 10⁸ ÷ 0.122, लगभग 2.5 × 10⁹ हर्ट्ज़।"
+      },
+      {
+       "en": "The remote's frequency is about 10⁵ times higher, so its quanta carry far more energy.",
+       "hi": "रिमोट की आवृत्ति लगभग 10⁵ गुना ज़्यादा है, इसलिए उसके क्वांटम कहीं ज़्यादा ऊर्जा लाते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "The infrared remote, by a factor of about 10⁵.",
+      "hi": "अवरक्त रिमोट, लगभग 10⁵ गुना।"
+     },
+     "faded": {
+      "problem": {
+       "en": "An X-ray has wavelength 0.1 nm and a visible wave 500 nm. Which quantum is more energetic?",
+       "hi": "एक एक्स-किरण की तरंगदैर्घ्य 0.1 नैनोमीटर और दृश्य तरंग की 500 नैनोमीटर है। किसका क्वांटम ज़्यादा ऊर्जावान है?"
+      },
+      "shown": [
+       {
+        "en": "Energy goes as 1/λ, so the shorter wave wins.",
+        "hi": "ऊर्जा 1/λ जैसी है, इसलिए छोटी तरंग जीतती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The X-ray quantum carries",
+        "hi": "एक्स-किरण का क्वांटम लाता है"
+       },
+       "options": [
+        {
+         "en": "the same energy",
+         "hi": "उतनी ही ऊर्जा"
+        },
+        {
+         "en": "500 times the energy",
+         "hi": "500 गुना ऊर्जा"
+        },
+        {
+         "en": "5000 times the energy",
+         "hi": "5000 गुना ऊर्जा"
+        },
+        {
+         "en": "1/5000 of the energy",
+         "hi": "ऊर्जा का 1/5000"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Different wavelengths mean different energies.",
+         "hi": "अलग तरंगदैर्घ्य का मतलब अलग ऊर्जा।"
+        },
+        {
+         "en": "The ratio is 5000, not 500.",
+         "hi": "अनुपात 5000 है, 500 नहीं।"
+        },
+        {
+         "en": "500 nm ÷ 0.1 nm = 5000.",
+         "hi": "500 नैनोमीटर ÷ 0.1 नैनोमीटर = 5000।"
+        },
+        {
+         "en": "That inverts the ratio.",
+         "hi": "यह अनुपात उलट देता है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch08-uses",
+     "before": {
+      "en": "Predict which band is used to cook food and which to see inside a suitcase.",
+      "hi": "अंदाज़ा लगाओ कौन सी पट्टी खाना पकाने में और कौन सी सूटकेस के अंदर देखने में लगती है।"
+     },
+     "after": {
+      "en": "Matching each band to its use shows that the choice follows the wavelength: microwaves heat water, X-rays pass through soft material but not bone or metal.",
+      "hi": "हर पट्टी को उसके इस्तेमाल से मिलाने पर दिखता है कि चुनाव तरंगदैर्घ्य से चलता है: माइक्रोवेव पानी गरम करते हैं, एक्स-किरणें मुलायम पदार्थ से निकल जाती हैं पर हड्डी या धातु से नहीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which wave is long enough to bend around a hill.",
+      "hi": "सोचो कौन सी तरंग पहाड़ी के आसपास मुड़ सकती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A village behind a hill receives a signal from a distant tower. The wave used is most likely",
+       "hi": "पहाड़ी के पीछे का गाँव दूर के टावर से सिग्नल पाता है। इस्तेमाल हुई तरंग सबसे संभवतः"
+      },
+      "options": [
+       {
+        "en": "ultraviolet",
+        "hi": "पराबैंगनी"
+       },
+       {
+        "en": "X-ray",
+        "hi": "एक्स-किरण"
+       },
+       {
+        "en": "gamma ray",
+        "hi": "गामा किरण"
+       },
+       {
+        "en": "radio wave",
+        "hi": "रेडियो तरंग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Ultraviolet is stopped by air and glass over such a distance.",
+        "hi": "इतनी दूरी पर पराबैंगनी हवा और काँच में रुक जाती है।"
+       },
+       {
+        "en": "X-rays are absorbed in the air over kilometres.",
+        "hi": "एक्स-किरणें किलोमीटर की हवा में सोख ली जाती हैं।"
+       },
+       {
+        "en": "Gamma rays are absorbed long before they reach a village.",
+        "hi": "गामा किरणें गाँव तक पहुँचने से बहुत पहले सोख ली जाती हैं।"
+       },
+       {
+        "en": "Long radio waves bend around hills, which is why they serve distant places.",
+        "hi": "लंबी रेडियो तरंगें पहाड़ियों के आसपास मुड़ जाती हैं, इसीलिए वे दूर की जगहों तक पहुँचती हैं।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "X-rays are dangerous because they travel much faster than radio waves.",
+      "hi": "एक्स-किरणें ख़तरनाक हैं क्योंकि वे रेडियो तरंगों से बहुत तेज़ चलती हैं।"
+     },
+     "right": {
+      "en": "They all travel at c; X-rays are dangerous because each quantum carries enough energy to break bonds in a cell.",
+      "hi": "वे सब c से चलती हैं; एक्स-किरणें इसलिए ख़तरनाक हैं कि उनके हर क्वांटम में कोशिका का बंध तोड़ने लायक ऊर्जा है।"
+     },
+     "why": {
+      "en": "Speed is the same in vacuum. The damage comes from the energy of one quantum, which rises with frequency.",
+      "hi": "निर्वात में चाल एक जैसी है। नुकसान एक क्वांटम की ऊर्जा से आता है, जो आवृत्ति के साथ बढ़ती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "All seven bands are the same kind of wave at different wavelengths.",
+       "hi": "सातों पट्टियाँ एक ही तरह की तरंगें हैं, तरंगदैर्घ्य अलग-अलग।"
+      },
+      {
+       "en": "Order by rising frequency: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+       "hi": "बढ़ती आवृत्ति का क्रम: रेडियो, माइक्रोवेव, अवरक्त, दृश्य, पराबैंगनी, एक्स-किरण, गामा।"
+      },
+      {
+       "en": "Each use follows from the wavelength: long waves bend and spread, short waves penetrate and carry more energy.",
+       "hi": "हर इस्तेमाल तरंगदैर्घ्य से निकलता है: लंबी तरंगें मुड़कर फैलती हैं, छोटी भेदती हैं और ज़्यादा ऊर्जा लाती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The X-ray room is shielded because its short waves carry enough energy in each quantum to damage cells. The router and the remote work with much longer waves whose quanta cannot do that, so no warning is needed.",
+      "hi": "एक्स-किरण कक्ष को ढाला जाता है क्योंकि उसकी छोटी तरंगों के हर क्वांटम में कोशिकाओं को नुकसान पहुँचाने लायक ऊर्जा है। राउटर और रिमोट कहीं लंबी तरंगों से चलते हैं जिनके क्वांटम ऐसा नहीं कर सकते, इसलिए चेतावनी नहीं चाहिए।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The X-ray is dangerous not because it is faster but because its quanta are energetic enough to damage cells, so the room is shielded. Wi-Fi and the remote use much longer waves whose quanta are far too weak to do that, which is why nobody warns you about them.",
+      "hi": "एक्स-किरण इसलिए ख़तरनाक नहीं कि वह तेज़ है, बल्कि इसलिए कि उसके क्वांटम कोशिकाओं को नुकसान पहुँचाने लायक ऊर्जावान हैं, इसीलिए कक्ष को ढाला जाता है। वाई-फ़ाई और रिमोट कहीं लंबी तरंगें लेते हैं जिनके क्वांटम इतने कमज़ोर हैं कि ऐसा नहीं कर सकते, इसीलिए उनके लिए कोई चेतावनी नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Arrange from longest to shortest wavelength: X-ray, radio, visible.",
+       "hi": "सबसे लंबी से सबसे छोटी तरंगदैर्घ्य में लगाओ: एक्स-किरण, रेडियो, दृश्य।"
+      },
+      "options": [
+       {
+        "en": "radio, visible, X-ray",
+        "hi": "रेडियो, दृश्य, एक्स-किरण"
+       },
+       {
+        "en": "X-ray, visible, radio",
+        "hi": "एक्स-किरण, दृश्य, रेडियो"
+       },
+       {
+        "en": "visible, radio, X-ray",
+        "hi": "दृश्य, रेडियो, एक्स-किरण"
+       },
+       {
+        "en": "radio, X-ray, visible",
+        "hi": "रेडियो, एक्स-किरण, दृश्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Radio runs to kilometres, visible to hundreds of nanometres, X-rays to a fraction of one.",
+        "hi": "रेडियो किलोमीटर तक, दृश्य सैकड़ों नैनोमीटर, एक्स-किरण एक नैनोमीटर का भाग।"
+       },
+       {
+        "en": "That is the reverse order.",
+        "hi": "यह उलटा क्रम है।"
+       },
+       {
+        "en": "Visible is far shorter than radio.",
+        "hi": "दृश्य रेडियो से कहीं छोटी है।"
+       },
+       {
+        "en": "X-rays are shorter than visible.",
+        "hi": "एक्स-किरण दृश्य से छोटी है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A wave of 3 cm wavelength belongs to",
+       "hi": "3 सेंटीमीटर तरंगदैर्घ्य की तरंग किसकी है"
+      },
+      "options": [
+       {
+        "en": "radio band",
+        "hi": "रेडियो पट्टी"
+       },
+       {
+        "en": "microwave band",
+        "hi": "माइक्रोवेव पट्टी"
+       },
+       {
+        "en": "infrared",
+        "hi": "अवरक्त"
+       },
+       {
+        "en": "ultraviolet",
+        "hi": "पराबैंगनी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Radio wavelengths are metres and longer.",
+        "hi": "रेडियो तरंगदैर्घ्य मीटर और उससे लंबी होती है।"
+       },
+       {
+        "en": "Centimetre waves are microwaves, used in radar and ovens.",
+        "hi": "सेंटीमीटर वाली तरंगें माइक्रोवेव हैं, रडार और ओवन में।"
+       },
+       {
+        "en": "Infrared is measured in micrometres.",
+        "hi": "अवरक्त माइक्रोमीटर में नापी जाती है।"
+       },
+       {
+        "en": "Ultraviolet is a few hundred nanometres.",
+        "hi": "पराबैंगनी कुछ सौ नैनोमीटर की होती है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which band is used by a TV remote?",
+       "hi": "टीवी रिमोट कौन सी पट्टी इस्तेमाल करता है?"
+      },
+      "options": [
+       {
+        "en": "X-ray",
+        "hi": "एक्स-किरण"
+       },
+       {
+        "en": "ultraviolet",
+        "hi": "पराबैंगनी"
+       },
+       {
+        "en": "infrared",
+        "hi": "अवरक्त"
+       },
+       {
+        "en": "gamma",
+        "hi": "गामा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "X-rays need a tube and high voltage.",
+        "hi": "एक्स-किरणों के लिए ट्यूब और ऊँचा वोल्टेज चाहिए।"
+       },
+       {
+        "en": "Ultraviolet would be a hazard in a living room.",
+        "hi": "पराबैंगनी बैठक में ख़तरा होती।"
+       },
+       {
+        "en": "Infrared is safe, cheap and carries a code a few metres.",
+        "hi": "अवरक्त सुरक्षित, सस्ती है और कुछ मीटर तक कोड ले जाती है।"
+       },
+       {
+        "en": "Gamma would need heavy shielding.",
+        "hi": "गामा के लिए भारी ढाल चाहिए।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do gamma rays damage living tissue more than radio waves do?",
+       "hi": "गामा किरणें रेडियो तरंगों से जीवित ऊतक को ज़्यादा नुकसान क्यों पहुँचाती हैं?"
+      },
+      "options": [
+       {
+        "en": "they are heavier",
+        "hi": "वे भारी हैं"
+       },
+       {
+        "en": "they carry more charge",
+        "hi": "उन पर ज़्यादा आवेश है"
+       },
+       {
+        "en": "they are faster",
+        "hi": "वे तेज़ हैं"
+       },
+       {
+        "en": "their quanta carry far more energy",
+        "hi": "उनके क्वांटम कहीं ज़्यादा ऊर्जा लाते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "These waves have no rest mass.",
+        "hi": "इन तरंगों का विराम द्रव्यमान नहीं है।"
+       },
+       {
+        "en": "They are neutral, with no charge at all.",
+        "hi": "वे उदासीन हैं, कोई आवेश नहीं।"
+       },
+       {
+        "en": "All bands move at c in vacuum.",
+        "hi": "निर्वात में सब पट्टियाँ c से चलती हैं।"
+       },
+       {
+        "en": "High frequency means high energy per quantum, enough to break bonds.",
+        "hi": "ज़्यादा आवृत्ति का मतलब हर क्वांटम में ज़्यादा ऊर्जा, बंध तोड़ने लायक।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A microwave oven heats food because microwaves",
+       "hi": "माइक्रोवेव ओवन खाना गरम करता है क्योंकि माइक्रोवेव"
+      },
+      "options": [
+       {
+        "en": "make water molecules rotate and so warm the food",
+        "hi": "पानी के अणुओं को घुमाकर खाना गरम करते हैं"
+       },
+       {
+        "en": "burn the surface",
+        "hi": "सतह जला देते हैं"
+       },
+       {
+        "en": "change into infrared at once",
+        "hi": "तुरंत अवरक्त बन जाते हैं"
+       },
+       {
+        "en": "carry water molecules away",
+        "hi": "पानी के अणु बहा ले जाते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The oscillating field turns polar water molecules, and their motion warms the food.",
+        "hi": "दोलता क्षेत्र ध्रुवीय पानी के अणुओं को घुमाता है, और उनकी गति खाना गरम करती है।"
+       },
+       {
+        "en": "Burning is what a hot pan does, not a microwave field.",
+        "hi": "जलाना गरम तवे का काम है, माइक्रोवेव क्षेत्र का नहीं।"
+       },
+       {
+        "en": "The field stays a microwave while it is inside.",
+        "hi": "अंदर रहते हुए क्षेत्र माइक्रोवेव ही रहता है।"
+       },
+       {
+        "en": "Nothing is carried away; the food stays in the oven.",
+        "hi": "कुछ बहता नहीं; खाना ओवन में रहता है।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Roughly how many times higher is the frequency of 600 nm visible light than 6 cm microwaves?",
+       "hi": "600 नैनोमीटर दृश्य रोशनी की आवृत्ति 6 सेंटीमीटर माइक्रोवेव से लगभग कितनी गुना है?"
+      },
+      "options": [
+       {
+        "en": "10⁴",
+        "hi": "10⁴"
+       },
+       {
+        "en": "10⁵",
+        "hi": "10⁵"
+       },
+       {
+        "en": "10⁶",
+        "hi": "10⁶"
+       },
+       {
+        "en": "10²",
+        "hi": "10²"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "6 cm ÷ 600 nm is 10⁵, not 10⁴.",
+        "hi": "6 सेंटीमीटर ÷ 600 नैनोमीटर = 10⁵, 10⁴ नहीं।"
+       },
+       {
+        "en": "0.06 ÷ 6 × 10⁻⁷ = 1 × 10⁵, so the frequency is 10⁵ times higher.",
+        "hi": "0.06 ÷ 6 × 10⁻⁷ = 1 × 10⁵, इसलिए आवृत्ति 10⁵ गुना है।"
+       },
+       {
+        "en": "That is one power too many.",
+        "hi": "वह एक घात ज़्यादा है।"
+       },
+       {
+        "en": "That is far too few.",
+        "hi": "वह बहुत कम है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which statement about the spectrum is true?",
+       "hi": "स्पेक्ट्रम के बारे में कौन सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "longer waves always carry more energy",
+        "hi": "लंबी तरंगें हमेशा ज़्यादा ऊर्जा लाती हैं"
+       },
+       {
+        "en": "each band needs its own kind of particle to travel",
+        "hi": "हर पट्टी को चलने के लिए अपने तरह का कण चाहिए"
+       },
+       {
+        "en": "all bands are the same wave at different wavelengths",
+        "hi": "सब पट्टियाँ एक ही तरंग हैं, तरंगदैर्घ्य अलग"
+       },
+       {
+        "en": "only visible light is electromagnetic",
+        "hi": "सिर्फ़ दृश्य रोशनी विद्युतचुंबकीय है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Energy per quantum rises as the wave gets shorter.",
+        "hi": "तरंग छोटी होने पर हर क्वांटम की ऊर्जा बढ़ती है।"
+       },
+       {
+        "en": "No particle carries these waves; they are fields.",
+        "hi": "इन तरंगों को कोई कण नहीं ढोता; ये क्षेत्र हैं।"
+       },
+       {
+        "en": "The bands differ only in wavelength and frequency.",
+        "hi": "पट्टियों में सिर्फ़ तरंगदैर्घ्य और आवृत्ति का फ़र्क़ है।"
+       },
+       {
+        "en": "Every band is electromagnetic, from radio to gamma.",
+        "hi": "रेडियो से गामा तक हर पट्टी विद्युतचुंबकीय है।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A satellite link over a city uses 12 GHz. Its wavelength is about",
+       "hi": "शहर पर एक सैटेलाइट लिंक 12 गीगाहर्ट्ज़ इस्तेमाल करता है। तरंगदैर्घ्य लगभग है"
+      },
+      "options": [
+       {
+        "en": "25 cm",
+        "hi": "25 सेंटीमीटर"
+       },
+       {
+        "en": "2.5 m",
+        "hi": "2.5 मीटर"
+       },
+       {
+        "en": "0.25 mm",
+        "hi": "0.25 मिलीमीटर"
+       },
+       {
+        "en": "2.5 cm",
+        "hi": "2.5 सेंटीमीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One power of ten too large.",
+        "hi": "एक घात ज़्यादा है।"
+       },
+       {
+        "en": "Two powers of ten too large.",
+        "hi": "दो घात ज़्यादा हैं।"
+       },
+       {
+        "en": "That would be 1.2 THz.",
+        "hi": "वह 1.2 टेराहर्ट्ज़ होता।"
+       },
+       {
+        "en": "3 × 10⁸ ÷ 1.2 × 10¹⁰ = 0.025 m, about 2.5 cm.",
+        "hi": "3 × 10⁸ ÷ 1.2 × 10¹⁰ = 0.025 मीटर, लगभग 2.5 सेंटीमीटर।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The speed of all electromagnetic waves in vacuum is",
+     "hi": "निर्वात में सब विद्युतचुंबकीय तरंगों की चाल है"
+    },
+    "options": [
+     {
+      "en": "3 × 10⁸ m/s",
+      "hi": "3 × 10⁸ मीटर प्रति सेकंड"
+     },
+     {
+      "en": "3 × 10⁶ m/s",
+      "hi": "3 × 10⁶ मीटर प्रति सेकंड"
+     },
+     {
+      "en": "different for each band",
+      "hi": "हर पट्टी के लिए अलग"
+     },
+     {
+      "en": "330 m/s",
+      "hi": "330 मीटर प्रति सेकंड"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "c = 3 × 10⁸ m/s for every band.",
+      "hi": "हर पट्टी के लिए c = 3 × 10⁸ मीटर प्रति सेकंड।"
+     },
+     {
+      "en": "That is a thousand times too small.",
+      "hi": "वह हज़ार गुना छोटा है।"
+     },
+     {
+      "en": "Bands differ in wavelength, not in speed in vacuum.",
+      "hi": "पट्टियाँ तरंगदैर्घ्य में अलग हैं, निर्वात में चाल में नहीं।"
+     },
+     {
+      "en": "That is the speed of sound in air.",
+      "hi": "वह हवा में आवाज़ की चाल है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The displacement current between capacitor plates is ε₀ times",
+     "hi": "प्लेटों के बीच विस्थापन धारा ε₀ गुणा है"
+    },
+    "options": [
+     {
+      "en": "the charge on the plates",
+      "hi": "प्लेटों का आवेश"
+     },
+     {
+      "en": "the rate of change of electric flux",
+      "hi": "विद्युत फ़्लक्स के बदलने की दर"
+     },
+     {
+      "en": "the potential difference",
+      "hi": "विभवांतर"
+     },
+     {
+      "en": "the area of the plates",
+      "hi": "प्लेटों का क्षेत्रफल"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Charge gives flux, not its rate.",
+      "hi": "आवेश फ़्लक्स देता है, उसकी दर नहीं।"
+     },
+     {
+      "en": "I_d = ε₀ dΦ_E/dt.",
+      "hi": "I_d = ε₀ dΦ_E/dt।"
+     },
+     {
+      "en": "Potential sets the field, not the current directly.",
+      "hi": "विभव क्षेत्र तय करता है, धारा सीधे नहीं।"
+     },
+     {
+      "en": "Area scales the flux but is not the rate.",
+      "hi": "क्षेत्रफल फ़्लक्स बढ़ाता है, दर नहीं।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A wave has frequency 2 × 10¹⁰ Hz. Its wavelength in vacuum is",
+     "hi": "एक तरंग की आवृत्ति 2 × 10¹⁰ हर्ट्ज़ है। निर्वात में तरंगदैर्घ्य है"
+    },
+    "options": [
+     {
+      "en": "1.5 m",
+      "hi": "1.5 मीटर"
+     },
+     {
+      "en": "6 × 10¹⁸ m",
+      "hi": "6 × 10¹⁸ मीटर"
+     },
+     {
+      "en": "1.5 cm",
+      "hi": "1.5 सेंटीमीटर"
+     },
+     {
+      "en": "15 cm",
+      "hi": "15 सेंटीमीटर"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Two powers of ten too large.",
+      "hi": "दो घात ज़्यादा हैं।"
+     },
+     {
+      "en": "That multiplies instead of dividing.",
+      "hi": "वह भाग की जगह गुणा करता है।"
+     },
+     {
+      "en": "3 × 10⁸ ÷ 2 × 10¹⁰ = 0.015 m.",
+      "hi": "3 × 10⁸ ÷ 2 × 10¹⁰ = 0.015 मीटर।"
+     },
+     {
+      "en": "One power of ten too large.",
+      "hi": "एक घात ज़्यादा है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which wave carries the most energy per quantum?",
+     "hi": "किस तरंग के हर क्वांटम में सबसे ज़्यादा ऊर्जा है?"
+    },
+    "options": [
+     {
+      "en": "microwave",
+      "hi": "माइक्रोवेव"
+     },
+     {
+      "en": "infrared",
+      "hi": "अवरक्त"
+     },
+     {
+      "en": "visible",
+      "hi": "दृश्य"
+     },
+     {
+      "en": "ultraviolet",
+      "hi": "पराबैंगनी"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Microwaves are the weakest of these.",
+      "hi": "इनमें माइक्रोवेव सबसे कमज़ोर हैं।"
+     },
+     {
+      "en": "Infrared quanta are weaker than visible.",
+      "hi": "अवरक्त क्वांटम दृश्य से कमज़ोर हैं।"
+     },
+     {
+      "en": "Visible sits below ultraviolet in frequency.",
+      "hi": "दृश्य आवृत्ति में पराबैंगनी से नीचे है।"
+     },
+     {
+      "en": "Ultraviolet has the highest frequency of these four.",
+      "hi": "इन चारों में पराबैंगनी की आवृत्ति सबसे ज़्यादा है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "An accelerated charge radiates because",
+     "hi": "त्वरित आवेश तरंग भेजता है क्योंकि"
+    },
+    "options": [
+     {
+      "en": "its field keeps changing with time",
+      "hi": "उसका क्षेत्र समय के साथ बदलता रहता है"
+     },
+     {
+      "en": "it loses mass",
+      "hi": "वह द्रव्यमान खोता है"
+     },
+     {
+      "en": "it gains charge",
+      "hi": "वह आवेश पाता है"
+     },
+     {
+      "en": "it moves faster than c",
+      "hi": "वह c से तेज़ चलता है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "A changing field sends out a wave; steady motion does not.",
+      "hi": "बदलता क्षेत्र तरंग भेजता है; एक-सी गति नहीं।"
+     },
+     {
+      "en": "Radiating does not change the rest mass.",
+      "hi": "तरंग भेजने से विराम द्रव्यमान नहीं बदलता।"
+     },
+     {
+      "en": "Charge is conserved in radiation.",
+      "hi": "तरंग भेजने में आवेश सुरक्षित रहता है।"
+     },
+     {
+      "en": "No charge moves faster than c.",
+      "hi": "कोई आवेश c से तेज़ नहीं चलता।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A radar pulse returns after 40 µs from a target. The target is about",
+     "hi": "रडार स्पंद लक्ष्य से 40 माइक्रोसेकंड में लौटती है। लक्ष्य लगभग है"
+    },
+    "options": [
+     {
+      "en": "1.2 km away",
+      "hi": "1.2 किलोमीटर दूर"
+     },
+     {
+      "en": "6 km away",
+      "hi": "6 किलोमीटर दूर"
+     },
+     {
+      "en": "12 km away",
+      "hi": "12 किलोमीटर दूर"
+     },
+     {
+      "en": "3 km away",
+      "hi": "3 किलोमीटर दूर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The arithmetic is out by five times.",
+      "hi": "हिसाब पाँच गुना बाहर है।"
+     },
+     {
+      "en": "Distance = c × t/2 = 3 × 10⁸ × 20 × 10⁻⁶ = 6 km.",
+      "hi": "दूरी = c × t/2 = 3 × 10⁸ × 20 × 10⁻⁶ = 6 किलोमीटर।"
+     },
+     {
+      "en": "That forgets to halve the time for the return trip.",
+      "hi": "वह लौटने का समय आधा करना भूल जाता है।"
+     },
+     {
+      "en": "That halves twice.",
+      "hi": "वह दो बार आधा करता है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The correct order of rising frequency is",
+     "hi": "बढ़ती आवृत्ति का सही क्रम है"
+    },
+    "options": [
+     {
+      "en": "infrared, visible, radio, microwave",
+      "hi": "अवरक्त, दृश्य, रेडियो, माइक्रोवेव"
+     },
+     {
+      "en": "visible, infrared, microwave, radio",
+      "hi": "दृश्य, अवरक्त, माइक्रोवेव, रेडियो"
+     },
+     {
+      "en": "radio, microwave, infrared, visible",
+      "hi": "रेडियो, माइक्रोवेव, अवरक्त, दृश्य"
+     },
+     {
+      "en": "microwave, radio, visible, infrared",
+      "hi": "माइक्रोवेव, रेडियो, दृश्य, अवरक्त"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Radio comes before infrared, not after it.",
+      "hi": "रेडियो अवरक्त से पहले है, बाद में नहीं।"
+     },
+     {
+      "en": "That runs the wrong way.",
+      "hi": "वह उलटी तरफ़ चलता है।"
+     },
+     {
+      "en": "Radio is longest, then microwave, infrared, and visible.",
+      "hi": "रेडियो सबसे लंबी, फिर माइक्रोवेव, अवरक्त, और दृश्य।"
+     },
+     {
+      "en": "Radio sits below microwave.",
+      "hi": "रेडियो माइक्रोवेव से नीचे है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A capacitor of 2 µF is charged so its voltage rises at 500 V/s. The displacement current is",
+     "hi": "2 माइक्रोफ़ैरड का कैपेसिटर चार्ज हो रहा है और उसका वोल्टेज 500 वोल्ट प्रति सेकंड से बढ़ता है। विस्थापन धारा है"
+    },
+    "options": [
+     {
+      "en": "0.25 mA",
+      "hi": "0.25 मिलीऐम्पियर"
+     },
+     {
+      "en": "250 mA",
+      "hi": "250 मिलीऐम्पियर"
+     },
+     {
+      "en": "4 mA",
+      "hi": "4 मिलीऐम्पियर"
+     },
+     {
+      "en": "1 mA",
+      "hi": "1 मिलीऐम्पियर"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That divides instead of multiplying.",
+      "hi": "वह गुणा की जगह भाग देता है।"
+     },
+     {
+      "en": "The micro prefix is dropped.",
+      "hi": "माइक्रो उपसर्ग छूट गया।"
+     },
+     {
+      "en": "That multiplies by 2000, not 500.",
+      "hi": "वह 500 की जगह 2000 से गुणा करता है।"
+     },
+     {
+      "en": "I = C dV/dt = 2 × 10⁻⁶ × 500 = 1 × 10⁻³ A.",
+      "hi": "I = C dV/dt = 2 × 10⁻⁶ × 500 = 1 × 10⁻³ ऐम्पियर।"
+     }
+    ],
+    "id": "test-q9",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: A changing electric field can produce a magnetic field.",
+     "hi": "अभिकथन: बदलता विद्युत क्षेत्र चुंबकीय क्षेत्र बना सकता है।"
+    },
+    "reason": {
+     "en": "Reason: Maxwell added the displacement current to Ampere's law.",
+     "hi": "कारण: मैक्सवेल ने ऐम्पियर के नियम में विस्थापन धारा जोड़ी।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains the assertion.",
+      "hi": "दोनों सही हैं और कारण अभिकथन को समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason is not why.",
+      "hi": "दोनों सही हैं पर कारण वह नहीं है।"
+     },
+     {
+      "en": "The assertion is true, the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false, the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: Radio waves bend around hills more than light does.",
+     "hi": "अभिकथन: रेडियो तरंगें रोशनी से ज़्यादा पहाड़ियों के आसपास मुड़ती हैं।"
+    },
+    "reason": {
+     "en": "Reason: Radio waves travel faster than light in air.",
+     "hi": "कारण: रेडियो तरंगें हवा में रोशनी से तेज़ चलती हैं।"
+    },
+    "answer": 1,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false: both travel at nearly c.",
+      "hi": "अभिकथन सही है, पर कारण ग़लत: दोनों लगभग c से चलती हैं।"
+     },
+     {
+      "en": "The assertion is true, the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false, the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: Gamma rays are used to sterilise medical instruments.",
+     "hi": "अभिकथन: गामा किरणें चिकित्सा उपकरण बाँझ करने में लगती हैं।"
+    },
+    "reason": {
+     "en": "Reason: Their quanta carry enough energy to kill micro-organisms.",
+     "hi": "कारण: उनके क्वांटम में सूक्ष्मजीवों को मारने लायक ऊर्जा है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason is the reason.",
+      "hi": "दोनों सही हैं और कारण ही कारण है।"
+     },
+     {
+      "en": "Both are true but the reason is unrelated.",
+      "hi": "दोनों सही पर कारण असंबंधित।"
+     },
+     {
+      "en": "The assertion is true, the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false, the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: In vacuum a gamma ray and a radio wave have the same speed.",
+     "hi": "अभिकथन: निर्वात में गामा किरण और रेडियो तरंग की चाल एक जैसी है।"
+    },
+    "reason": {
+     "en": "Reason: Their wavelengths are equal.",
+     "hi": "कारण: उनकी तरंगदैर्घ्य बराबर है।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason is not why.",
+      "hi": "दोनों सही पर कारण वह नहीं।"
+     },
+     {
+      "en": "The assertion is true, the reason is false: their wavelengths differ enormously.",
+      "hi": "अभिकथन सही, कारण ग़लत: उनकी तरंगदैर्घ्य में बहुत फ़र्क़ है।"
+     },
+     {
+      "en": "The assertion is false, the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A community radio station in Bihar broadcasts at 90.4 MHz with a 30 m mast.",
+     "hi": "बिहार में एक सामुदायिक रेडियो स्टेशन 90.4 मेगाहर्ट्ज़ पर 30 मीटर ऊँचे मस्तूल से प्रसारण करता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Its wavelength in vacuum is about",
+       "hi": "निर्वात में इसकी तरंगदैर्घ्य लगभग है"
+      },
+      "options": [
+       {
+        "en": "3.3 m",
+        "hi": "3.3 मीटर"
+       },
+       {
+        "en": "33 m",
+        "hi": "33 मीटर"
+       },
+       {
+        "en": "0.33 m",
+        "hi": "0.33 मीटर"
+       },
+       {
+        "en": "9 m",
+        "hi": "9 मीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 10⁸ ÷ 9.04 × 10⁷ is about 3.3 m.",
+        "hi": "3 × 10⁸ ÷ 9.04 × 10⁷ लगभग 3.3 मीटर है।"
+       },
+       {
+        "en": "One power of ten too large.",
+        "hi": "एक घात ज़्यादा है।"
+       },
+       {
+        "en": "One power of ten too small.",
+        "hi": "एक घात कम है।"
+       },
+       {
+        "en": "That is the answer for 33 MHz.",
+        "hi": "वह 33 मेगाहर्ट्ज़ का उत्तर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A quarter-wave aerial for it would be about",
+       "hi": "इसके लिए चौथाई-तरंग एंटेना लगभग होगा"
+      },
+      "options": [
+       {
+        "en": "0.08 m",
+        "hi": "0.08 मीटर"
+       },
+       {
+        "en": "0.8 m",
+        "hi": "0.8 मीटर"
+       },
+       {
+        "en": "3.3 m",
+        "hi": "3.3 मीटर"
+       },
+       {
+        "en": "13 m",
+        "hi": "13 मीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One power of ten too small.",
+        "hi": "एक घात कम है।"
+       },
+       {
+        "en": "A quarter of 3.3 m is about 0.8 m.",
+        "hi": "3.3 मीटर का चौथाई लगभग 0.8 मीटर है।"
+       },
+       {
+        "en": "That is the full wavelength.",
+        "hi": "वह पूरी तरंगदैर्घ्य है।"
+       },
+       {
+        "en": "That is four times the wavelength.",
+        "hi": "वह तरंगदैर्घ्य का चार गुना है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A listener 30 km away receives the signal after about",
+       "hi": "30 किलोमीटर दूर श्रोता को सिग्नल लगभग कितने समय में मिलता है"
+      },
+      "options": [
+       {
+        "en": "10 ms",
+        "hi": "10 मिलीसेकंड"
+       },
+       {
+        "en": "3 s",
+        "hi": "3 सेकंड"
+       },
+       {
+        "en": "0.1 ms",
+        "hi": "0.1 मिलीसेकंड"
+       },
+       {
+        "en": "1 s",
+        "hi": "1 सेकंड"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a hundred times too long.",
+        "hi": "वह सौ गुना ज़्यादा है।"
+       },
+       {
+        "en": "Sound would take that long, not radio.",
+        "hi": "इतना समय आवाज़ लेती, रेडियो नहीं।"
+       },
+       {
+        "en": "t = 3 × 10⁴ ÷ 3 × 10⁸ = 1 × 10⁻⁴ s.",
+        "hi": "t = 3 × 10⁴ ÷ 3 × 10⁸ = 1 × 10⁻⁴ सेकंड।"
+       },
+       {
+        "en": "Radio arrives almost at once, not after a second.",
+        "hi": "रेडियो लगभग तुरंत पहुँचता है, एक सेकंड बाद नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the station doubled its frequency, the mast would need",
+       "hi": "अगर स्टेशन आवृत्ति दोगुनी कर दे, तो मस्तूल को चाहिए"
+      },
+      "options": [
+       {
+        "en": "double the height",
+        "hi": "दोगुनी ऊँचाई"
+       },
+       {
+        "en": "the same height",
+        "hi": "वही ऊँचाई"
+       },
+       {
+        "en": "four times the height",
+        "hi": "चार गुनी ऊँचाई"
+       },
+       {
+        "en": "half the height for best resonance",
+        "hi": "सबसे अच्छे कंपन के लिए आधी ऊँचाई"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would suit half the frequency.",
+        "hi": "वह आधी आवृत्ति के लिए ठीक होता।"
+       },
+       {
+        "en": "Resonance length follows the wavelength.",
+        "hi": "कंपन की लंबाई तरंगदैर्घ्य के साथ चलती है।"
+       },
+       {
+        "en": "Four times would need a quarter of the frequency.",
+        "hi": "चार गुनी के लिए आवृत्ति चौथाई चाहिए।"
+       },
+       {
+        "en": "Twice the frequency means half the wavelength, so half the aerial.",
+        "hi": "दोगुनी आवृत्ति का मतलब आधी तरंगदैर्घ्य, इसलिए आधा एंटेना।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A kitchen microwave oven works at 2.45 GHz and a phone connects over Wi-Fi at 2.4 GHz.",
+     "hi": "रसोई का माइक्रोवेव ओवन 2.45 गीगाहर्ट्ज़ पर और फ़ोन वाई-फ़ाई से 2.4 गीगाहर्ट्ज़ पर चलता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The oven's wavelength is about",
+       "hi": "ओवन की तरंगदैर्घ्य लगभग है"
+      },
+      "options": [
+       {
+        "en": "12 cm",
+        "hi": "12 सेंटीमीटर"
+       },
+       {
+        "en": "1.2 cm",
+        "hi": "1.2 सेंटीमीटर"
+       },
+       {
+        "en": "1.2 m",
+        "hi": "1.2 मीटर"
+       },
+       {
+        "en": "120 cm",
+        "hi": "120 सेंटीमीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 10⁸ ÷ 2.45 × 10⁹ = 0.122 m.",
+        "hi": "3 × 10⁸ ÷ 2.45 × 10⁹ = 0.122 मीटर।"
+       },
+       {
+        "en": "One power of ten too small.",
+        "hi": "एक घात कम है।"
+       },
+       {
+        "en": "One power of ten too large.",
+        "hi": "एक घात ज़्यादा है।"
+       },
+       {
+        "en": "That is ten times the answer.",
+        "hi": "वह उत्तर का दस गुना है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why does the oven heat food and the router not?",
+       "hi": "ओवन खाना क्यों गरम करता है और राउटर नहीं?"
+      },
+      "options": [
+       {
+        "en": "the router's wave cannot enter a kitchen",
+        "hi": "राउटर की तरंग रसोई में नहीं जा सकती"
+       },
+       {
+        "en": "the oven has far more power",
+        "hi": "ओवन की ताक़त कहीं ज़्यादा है"
+       },
+       {
+        "en": "the oven uses a different kind of wave",
+        "hi": "ओवन अलग तरह की तरंग लेता है"
+       },
+       {
+        "en": "food attracts radio waves",
+        "hi": "खाना रेडियो तरंगें खींचता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The wave passes walls easily.",
+        "hi": "तरंग दीवारें आसानी से पार करती है।"
+       },
+       {
+        "en": "Both use microwaves; the oven puts in hundreds of watts.",
+        "hi": "दोनों माइक्रोवेव लेते हैं; ओवन सैकड़ों वाट डालता है।"
+       },
+       {
+        "en": "They sit in the same band.",
+        "hi": "दोनों एक ही पट्टी में हैं।"
+       },
+       {
+        "en": "Water molecules respond to the field, not to the food as a whole.",
+        "hi": "पानी के अणु क्षेत्र पर प्रतिक्रिया देते हैं, पूरे खाने पर नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why is the oven's door fitted with a metal mesh?",
+       "hi": "ओवन के दरवाज़े पर धातु की जाली क्यों लगी है?"
+      },
+      "options": [
+       {
+        "en": "to cool the food",
+        "hi": "खाना ठंडा करने के लिए"
+       },
+       {
+        "en": "to let the waves out slowly",
+        "hi": "तरंगें धीरे-धीरे बाहर जाएँ"
+       },
+       {
+        "en": "to reflect the waves back inside",
+        "hi": "तरंगें लौटाकर अंदर रखे"
+       },
+       {
+        "en": "to make the oven heavier",
+        "hi": "ओवन भारी बनाने के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Cooling is not its job.",
+        "hi": "ठंडा करना उसका काम नहीं।"
+       },
+       {
+        "en": "Waves must stay in, not leak out.",
+        "hi": "तरंगें बाहर नहीं, अंदर रहनी चाहिए।"
+       },
+       {
+        "en": "The holes are far smaller than 12 cm, so the metal reflects the wave back.",
+        "hi": "छेद 12 सेंटीमीटर से बहुत छोटे हैं, इसलिए धातु तरंग लौटा देती है।"
+       },
+       {
+        "en": "Weight is not the reason.",
+        "hi": "वज़न कारण नहीं है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the oven were run at 24.5 GHz instead, its wavelength would",
+       "hi": "अगर ओवन 24.5 गीगाहर्ट्ज़ पर चले, तो उसकी तरंगदैर्घ्य"
+      },
+      "options": [
+       {
+        "en": "rise to about 1.2 m",
+        "hi": "लगभग 1.2 मीटर हो जाती"
+       },
+       {
+        "en": "stay at 12 cm",
+        "hi": "12 सेंटीमीटर रहती"
+       },
+       {
+        "en": "become zero",
+        "hi": "शून्य हो जाती"
+       },
+       {
+        "en": "fall to about 1.2 cm",
+        "hi": "लगभग 1.2 सेंटीमीटर रह जाती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Higher frequency shortens the wave.",
+        "hi": "ज़्यादा आवृत्ति तरंग छोटी करती है।"
+       },
+       {
+        "en": "The wavelength must change when frequency changes.",
+        "hi": "आवृत्ति बदले तो तरंगदैर्घ्य बदलनी ही होगी।"
+       },
+       {
+        "en": "A wave of zero wavelength is not possible.",
+        "hi": "शून्य तरंगदैर्घ्य की तरंग संभव नहीं।"
+       },
+       {
+        "en": "Ten times the frequency gives a tenth of the wavelength.",
+        "hi": "दस गुना आवृत्ति दसवाँ हिस्सा तरंगदैर्घ्य देती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A hospital uses X-rays at 0.05 nm and ultraviolet lamps at 250 nm for sterilising.",
+     "hi": "एक अस्पताल बाँझ करने के लिए 0.05 नैनोमीटर की एक्स-किरणें और 250 नैनोमीटर के पराबैंगनी लैंप इस्तेमाल करता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The X-ray frequency is nearest",
+       "hi": "एक्स-किरण की आवृत्ति सबसे नज़दीक है"
+      },
+      "options": [
+       {
+        "en": "6 × 10¹⁸ Hz",
+        "hi": "6 × 10¹⁸ हर्ट्ज़"
+       },
+       {
+        "en": "6 × 10¹⁵ Hz",
+        "hi": "6 × 10¹⁵ हर्ट्ज़"
+       },
+       {
+        "en": "6 × 10²¹ Hz",
+        "hi": "6 × 10²¹ हर्ट्ज़"
+       },
+       {
+        "en": "1.5 × 10¹⁷ Hz",
+        "hi": "1.5 × 10¹⁷ हर्ट्ज़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 10⁸ ÷ 5 × 10⁻¹¹ = 6 × 10¹⁸ Hz.",
+        "hi": "3 × 10⁸ ÷ 5 × 10⁻¹¹ = 6 × 10¹⁸ हर्ट्ज़।"
+       },
+       {
+        "en": "That is the answer for a much longer wave.",
+        "hi": "वह कहीं लंबी तरंग का उत्तर है।"
+       },
+       {
+        "en": "One power of ten too many.",
+        "hi": "एक घात ज़्यादा है।"
+       },
+       {
+        "en": "That would be 2 nm.",
+        "hi": "वह 2 नैनोमीटर होता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The X-ray quantum carries how many times the energy of the ultraviolet quantum?",
+       "hi": "एक्स-किरण का क्वांटम पराबैंगनी क्वांटम से कितनी गुना ऊर्जा लाता है?"
+      },
+      "options": [
+       {
+        "en": "50000",
+        "hi": "50000"
+       },
+       {
+        "en": "5000",
+        "hi": "5000"
+       },
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One zero too many.",
+        "hi": "एक शून्य ज़्यादा है।"
+       },
+       {
+        "en": "250 ÷ 0.05 = 5000.",
+        "hi": "250 ÷ 0.05 = 5000।"
+       },
+       {
+        "en": "That divides by the wrong figure.",
+        "hi": "वह ग़लत आँकड़े से भाग देता है।"
+       },
+       {
+        "en": "One zero short.",
+        "hi": "एक शून्य कम है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which is the safer reason for the heavy door on the X-ray room?",
+       "hi": "एक्स-किरण कक्ष के भारी दरवाज़े का सबसे सही कारण कौन है?"
+      },
+      "options": [
+       {
+        "en": "X-rays are heavier than air",
+        "hi": "एक्स-किरणें हवा से भारी हैं"
+       },
+       {
+        "en": "X-rays travel faster than ultraviolet",
+        "hi": "एक्स-किरणें पराबैंगनी से तेज़ चलती हैं"
+       },
+       {
+        "en": "X-ray quanta can damage cells deep inside the body",
+        "hi": "एक्स-किरणों के क्वांटम शरीर के अंदर तक कोशिकाओं को नुकसान पहुँचा सकते हैं"
+       },
+       {
+        "en": "X-rays are magnetic",
+        "hi": "एक्स-किरणें चुंबकीय हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They have no mass at all.",
+        "hi": "उनका द्रव्यमान ही नहीं है।"
+       },
+       {
+        "en": "Both travel at c.",
+        "hi": "दोनों c से चलती हैं।"
+       },
+       {
+        "en": "Their energy per quantum is high enough to break bonds in tissue, so they must be blocked.",
+        "hi": "उनके क्वांटम की ऊर्जा ऊतक के बंध तोड़ने लायक है, इसलिए उन्हें रोकना पड़ता है।"
+       },
+       {
+        "en": "They are electromagnetic, not magnetic material.",
+        "hi": "वे विद्युतचुंबकीय हैं, चुंबकीय पदार्थ नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Both lamps sterilise because their quanta",
+       "hi": "दोनों लैंप बाँझ करते हैं क्योंकि उनके क्वांटम"
+      },
+      "options": [
+       {
+        "en": "carry electric charge",
+        "hi": "विद्युत आवेश लाते हैं"
+       },
+       {
+        "en": "are absorbed by glass only",
+        "hi": "सिर्फ़ काँच में सोखे जाते हैं"
+       },
+       {
+        "en": "warm the instruments gently",
+        "hi": "उपकरणों को धीरे गरम करते हैं"
+       },
+       {
+        "en": "carry enough energy to damage the genetic material of microbes",
+        "hi": "सूक्ष्मजीवों की आनुवंशिक सामग्री को नुकसान पहुँचाने लायक ऊर्जा लाते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "These waves carry no charge.",
+        "hi": "इन तरंगों पर आवेश नहीं।"
+       },
+       {
+        "en": "They are absorbed by many materials, not glass alone.",
+        "hi": "वे कई पदार्थों में सोखी जाती हैं, सिर्फ़ काँच में नहीं।"
+       },
+       {
+        "en": "Sterilising is not about gentle warming.",
+        "hi": "बाँझ करना धीरे गरम करने का काम नहीं।"
+       },
+       {
+        "en": "Enough energy per quantum breaks the microbe's genetic material.",
+        "hi": "हर क्वांटम की काफ़ी ऊर्जा सूक्ष्मजीव की आनुवंशिक सामग्री तोड़ देती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "State the Ampere–Maxwell law and explain what the displacement current term adds to Ampere's original law.",
+     "hi": "ऐम्पियर–मैक्सवेल नियम लिखो और बताओ कि विस्थापन धारा का पद ऐम्पियर के मूल नियम में क्या जोड़ता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "∮B·dl = μ₀(I + ε₀ dΦ_E/dt). The added term ε₀ dΦ_E/dt is the displacement current: it counts a changing electric flux as if it were a current, so the law also works across a gap where no charge flows, such as between charging capacitor plates.",
+     "hi": "∮B·dl = μ₀(I + ε₀ dΦ_E/dt)। जुड़ा पद ε₀ dΦ_E/dt विस्थापन धारा है: यह बदलते विद्युत फ़्लक्स को धारा की तरह गिनता है, इसलिए नियम उस खाली जगह पर भी चलता है जहाँ कोई आवेश नहीं बहता, जैसे चार्ज होती कैपेसिटर प्लेटों के बीच।"
+    },
+    "rubric": [
+     {
+      "en": "Writes the law with both terms.",
+      "hi": "नियम दोनों पदों के साथ लिखा।"
+     },
+     {
+      "en": "Explains the gap case.",
+      "hi": "खाली जगह वाला मामला समझाया।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A wave has wavelength 2 m. Find its frequency and name the band it belongs to.",
+     "hi": "एक तरंग की तरंगदैर्घ्य 2 मीटर है। उसकी आवृत्ति निकालो और पट्टी का नाम बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "f = c ÷ λ = 3 × 10⁸ ÷ 2 = 1.5 × 10⁸ Hz, which is 150 MHz. That is in the radio band, used for FM broadcasting.",
+     "hi": "f = c ÷ λ = 3 × 10⁸ ÷ 2 = 1.5 × 10⁸ हर्ट्ज़, यानी 150 मेगाहर्ट्ज़। यह रेडियो पट्टी में है, जो एफ़एम प्रसारण में लगती है।"
+    },
+    "rubric": [
+     {
+      "en": "Uses f = c/λ correctly.",
+      "hi": "f = c/λ ठीक लगाया।"
+     },
+     {
+      "en": "Names the radio band.",
+      "hi": "रेडियो पट्टी का नाम बताया।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does an electromagnetic wave need no medium? Answer in two steps.",
+     "hi": "विद्युतचुंबकीय तरंग को माध्यम की ज़रूरत क्यों नहीं? दो कदमों में बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "First, the wave is not matter moving: it is a pair of changing fields. Second, a changing electric field produces a magnetic field and a changing magnetic field produces an electric field, so each field renews the other and the pair travels on with nothing to push against.",
+     "hi": "पहले, तरंग चलता पदार्थ नहीं है: वह बदलते क्षेत्रों की जोड़ी है। दूसरे, बदलता विद्युत क्षेत्र चुंबकीय क्षेत्र बनाता है और बदलता चुंबकीय क्षेत्र विद्युत क्षेत्र, इसलिए हर क्षेत्र दूसरे को फिर बना देता है और जोड़ी बिना किसी सहारे चलती रहती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the wave is fields, not matter.",
+      "hi": "कहा कि तरंग क्षेत्र हैं, पदार्थ नहीं।"
+     },
+     {
+      "en": "Says the two fields renew each other.",
+      "hi": "कहा कि दोनों क्षेत्र एक-दूसरे को बनाते हैं।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A student claims that a brighter lamp sends out faster light, and that X-rays are dangerous because they overtake radio waves. (a) State what is wrong with each claim. (b) Explain what a brighter source really changes. (c) Explain what makes X-rays dangerous. (d) Name one everyday device that uses each of three different bands and say why that band suits it.",
+     "hi": "एक छात्र कहता है कि तेज़ लैंप तेज़ रोशनी भेजता है, और एक्स-किरणें इसलिए ख़तरनाक हैं कि वे रेडियो तरंगों से आगे निकल जाती हैं। (a) दोनों कथनों में क्या ग़लत है, बताओ। (b) तेज़ स्रोत असल में क्या बदलता है, समझाओ। (c) एक्स-किरणें क्यों ख़तरनाक हैं, बताओ। (d) तीन अलग पट्टियों का इस्तेमाल करने वाला एक-एक रोज़ का यंत्र बताओ और क्यों वही पट्टी ठीक बैठती है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) In vacuum every electromagnetic wave travels at the same speed c, so a brighter lamp cannot send faster light and X-rays cannot overtake radio waves. (b) A brighter source sends more quanta each second, or larger amplitude, not faster waves; brightness changes intensity, not speed. (c) X-rays are dangerous because each quantum carries a large energy, h f, with f very high, enough to break chemical bonds in living cells and damage genetic material. (d) Examples: a TV remote uses infrared because it is safe, cheap and carries a code a few metres; a Wi-Fi router uses microwaves because they pass through walls and carry data over tens of metres; an X-ray machine at a clinic uses X-rays because their short wavelength passes through soft tissue but is stopped by bone; a radio set uses long radio waves because they bend around hills and travel far.",
+     "hi": "(a) निर्वात में हर विद्युतचुंबकीय तरंग एक ही चाल c से चलती है, इसलिए तेज़ लैंप तेज़ रोशनी नहीं भेज सकता और एक्स-किरणें रेडियो तरंगों से आगे नहीं निकल सकतीं। (b) तेज़ स्रोत हर सेकंड ज़्यादा क्वांटम या बड़ा आयाम भेजता है, तेज़ तरंग नहीं; चमक तीव्रता बदलती है, चाल नहीं। (c) एक्स-किरणें इसलिए ख़तरनाक हैं कि उनके हर क्वांटम में बड़ी ऊर्जा h f होती है, f बहुत ज़्यादा है, जो जीवित कोशिकाओं के रासायनिक बंध तोड़कर आनुवंशिक सामग्री को नुकसान पहुँचा सकती है। (d) उदाहरण: टीवी रिमोट अवरक्त लेता है क्योंकि वह सुरक्षित, सस्ता है और कुछ मीटर तक कोड ले जाता है; वाई-फ़ाई राउटर माइक्रोवेव लेता है क्योंकि वे दीवारों से निकलकर दसियों मीटर तक डेटा ले जाते हैं; क्लिनिक की एक्स-किरण मशीन एक्स-किरणें लेती है क्योंकि उनकी छोटी तरंगदैर्घ्य मुलायम ऊतक से निकल जाती है पर हड्डी में रुक जाती है; रेडियो सेट लंबी रेडियो तरंगें लेता है क्योंकि वे पहाड़ियों के आसपास मुड़कर दूर तक जाती हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Corrects both claims with the same speed in vacuum.",
+      "hi": "दोनों कथन निर्वात की एक ही चाल से सुधारे।"
+     },
+     {
+      "en": "Says brightness changes quanta per second, not speed.",
+      "hi": "कहा कि चमक हर सेकंड क्वांटम बदलती है, चाल नहीं।"
+     },
+     {
+      "en": "Links X-ray damage to energy per quantum.",
+      "hi": "एक्स-किरण के नुकसान को हर क्वांटम की ऊर्जा से जोड़ा।"
+     },
+     {
+      "en": "Names three devices with three bands.",
+      "hi": "तीन यंत्र और तीन पट्टियाँ बताईं।"
+     },
+     {
+      "en": "Gives a reason that fits each band's wavelength.",
+      "hi": "हर पट्टी की तरंगदैर्घ्य से मेल खाता कारण दिया।"
+     }
+    ],
+    "id": "test-q20"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "A metal mesh stops a Wi-Fi signal while a plaster wall does not. Explain why, using what you know about the wave and about metals.",
+     "hi": "धातु की जाली वाई-फ़ाई सिग्नल रोक देती है पर प्लास्टर की दीवार नहीं। तरंग और धातु के बारे में जो जानते हो, उससे समझाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A metal has free electrons. The wave's electric field pushes them, they move and set up a field that cancels the wave inside the metal, so very little passes and most is reflected. Plaster has almost no free electrons, so the wave goes through with little loss.",
+     "hi": "धातु में मुक्त इलेक्ट्रॉन होते हैं। तरंग का विद्युत क्षेत्र उन्हें धकेलता है, वे चलते हैं और ऐसा क्षेत्र बनाते हैं जो धातु के अंदर तरंग को काट देता है, इसलिए बहुत थोड़ा निकलता है और ज़्यादातर लौट जाता है। प्लास्टर में मुक्त इलेक्ट्रॉन लगभग नहीं हैं, इसलिए तरंग थोड़े नुकसान के साथ निकल जाती है।"
+    },
+    "rubric": [
+     {
+      "en": "Names free electrons in the metal.",
+      "hi": "धातु के मुक्त इलेक्ट्रॉन बताए।"
+     },
+     {
+      "en": "Says the induced field cancels the wave, and plaster has few free electrons.",
+      "hi": "कहा कि बना क्षेत्र तरंग काट देता है, और प्लास्टर में मुक्त इलेक्ट्रॉन कम हैं।"
+     }
+    ],
+    "id": "test-q8"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "leph108"
+ }
+}

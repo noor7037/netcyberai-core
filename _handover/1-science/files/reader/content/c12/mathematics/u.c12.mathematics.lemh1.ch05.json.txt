@@ -1,0 +1,6716 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh1.ch05",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh1",
+ "number": 5,
+ "title": {
+  "en": "Continuity and Differentiability",
+  "hi": "सततता और अवकलनीयता"
+ },
+ "big_idea": {
+  "en": "Continuity asks whether a curve has no break; differentiability asks whether it has no corner. A corner can be continuous and still have no slope.",
+  "hi": "सततता पूछती है वक्र में टूटन नहीं; अवकलनीयता पूछती है कोर नहीं। कोर सतत हो सकता है और ढाल फिर भी नहीं।"
+ },
+ "outcomes": [
+  {
+   "en": "Test a function for continuity at a point.",
+   "hi": "किसी बिंदु पर फलन की सततता जाँचना।"
+  },
+  {
+   "en": "Apply the chain rule to composites, exponentials and logarithms.",
+   "hi": "संयुक्त, चरघातांकी और लघुगणकीय फलनों पर शृंखला नियम लगाना।"
+  },
+  {
+   "en": "Differentiate products of powers and functions like x^x.",
+   "hi": "घातों के गुणनफल और x^x जैसे फलनों का अवकलन करना।"
+  },
+  {
+   "en": "Find first and second derivatives of parametric curves.",
+   "hi": "प्राचलिक वक्रों के प्रथम और द्वितीय अवकलज निकालना।"
+  }
+ ],
+ "minutes": 105,
+ "hook": {
+  "scene": {
+   "en": "A lift's height is recorded every minute, and the graph has a sharp dip where the brake caught. The engineer needs to know whether the motion broke or merely bent.",
+   "hi": "लिफ़्ट की ऊँचाई हर मिनट दर्ज है, और ग्राफ़ में ब्रेक लगने पर तेज़ गड्ढा है। इंजीनियर को जानना है गति टूटी या सिर्फ़ मुड़ी।"
+  },
+  "question": {
+   "en": "When is a curve broken, and when is it only bent?",
+   "hi": "वक्र कब टूटा है और कब सिर्फ़ मुड़ा?"
+  },
+  "answered_in": "t02"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: from limits and derivatives to continuity",
+    "hi": "भूमिका: सीमा और अवकलज से संततता तक"
+   },
+   "short": {
+    "en": "From limits to continuity",
+    "hi": "सीमा से संततता तक"
+   },
+   "minutes": 11,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what a limit of a function at a point means.",
+     "hi": "किसी बिंदु पर फलन की सीमा का अर्थ बताना।"
+    },
+    {
+     "en": "Say what continuity adds to a limit.",
+     "hi": "संततता सीमा में क्या जोड़ती है, यह बताना।"
+    },
+    {
+     "en": "Name the three conditions a function must meet at a point to be continuous there.",
+     "hi": "किसी बिंदु पर संतत होने की तीन शर्तें बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Limit",
+     "hi": "सीमा",
+     "gloss": {
+      "en": "The value a function approaches as its input gets close to a point.",
+      "hi": "जैसे इनपुट बिंदु के पास जाता है, फलन जिस मान के पास पहुँचता है।"
+     }
+    },
+    {
+     "en": "Continuity",
+     "hi": "संततता",
+     "gloss": {
+      "en": "The graph can be drawn through the point without lifting the pen.",
+      "hi": "ग्राफ़ कलम उठाए बिना उस बिंदु से खींचा जा सके।"
+     }
+    },
+    {
+     "en": "Left and right limits",
+     "hi": "बाएँ और दाएँ की सीमाएँ",
+     "gloss": {
+      "en": "The values approached from either side of the point.",
+      "hi": "बिंदु के दोनों तरफ़ से पहुँचे जाने वाले मान।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: the derivative of x² is",
+      "hi": "कक्षा 11: x² का अवकलज है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "2x",
+       "hi": "2x"
+      },
+      "options": [
+       {
+        "en": "x",
+        "hi": "x"
+       },
+       {
+        "en": "x²",
+        "hi": "x²"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The power rule gives 2x.",
+        "hi": "घात नियम से 2x।"
+       },
+       {
+        "en": "The power stays.",
+        "hi": "घात बनी रहती।"
+       },
+       {
+        "en": "1 would be the derivative of x.",
+        "hi": "1, x का अवकलज होता।"
+       },
+       {
+        "en": "2 is the coefficient.",
+        "hi": "2 गुणांक है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A bus route has a gap where a bridge is out. The timetable can be read right up to the gap from both sides, but the bus cannot pass through it.",
+      "hi": "बस मार्ग में एक जगह पुल टूटा है। समय-सारणी दोनों तरफ़ से उस जगह तक पढ़ी जा सकती है, पर बस उस पार नहीं जा सकती।"
+     },
+     "question": {
+      "en": "What has to be true at a point for the graph to pass through it without a break?",
+      "hi": "किसी बिंदु पर क्या सच हो कि ग्राफ़ बिना टूटे उससे गुज़र जाए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three conditions at a point",
+      "hi": "किसी बिंदु पर तीन शर्तें"
+     },
+     "plain": {
+      "en": "A function is continuous at a point when the limit from the left, the limit from the right and the value at the point all agree.",
+      "hi": "फलन किसी बिंदु पर संतत है जब बाएँ की सीमा, दाएँ की सीमा और बिंदु पर मान, तीनों एक हों।"
+     },
+     "body": [
+      {
+       "en": "So continuity needs the function to be defined there, both one-sided limits to exist, and all three to be equal.",
+       "hi": "इसलिए संततता के लिए वहाँ फलन परिभाषित हो, दोनों एकतरफ़ा सीमाएँ हों, और तीनों बराबर हों।"
+      },
+      {
+       "en": "A limit alone says where the graph is heading; continuity says the graph actually arrives there.",
+       "hi": "अकेली सीमा बताती है ग्राफ़ कहाँ जा रहा है; संततता बताती है वह वहाँ पहुँचता भी है।"
+      },
+      {
+       "en": "Polynomials are continuous everywhere, and sums, products and quotients of continuous functions stay continuous wherever the quotient is defined.",
+       "hi": "बहुपद हर जगह संतत हैं, और संतत फलनों का जोड़, गुणनफल और भागफल वहाँ संतत रहते हैं जहाँ भागफल परिभाषित हो।"
+      }
+     ],
+     "board": {
+      "en": "f is continuous at a when lim(x→a⁻) f(x) = lim(x→a⁺) f(x) = f(a).",
+      "hi": "f, a पर संतत है जब lim(x→a⁻) f(x) = lim(x→a⁺) f(x) = f(a)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three values must meet",
+      "hi": "तीन मान मिलने चाहिए"
+     },
+     "caption": {
+      "en": "A graph with a jump at one point: the left limit, the right limit and the value at the point shown as three marks that fail to meet, then a second graph where they meet.",
+      "hi": "एक बिंदु पर उछलता ग्राफ़: बाएँ की सीमा, दाएँ की सीमा और बिंदु का मान तीन निशान जो नहीं मिलते, फिर दूसरा ग्राफ़ जहाँ वे मिलते हैं।"
+     },
+     "alt": {
+      "en": "Two graphs side by side: one with a break where the limits and value differ, one continuous where all three agree, with the three quantities labelled.",
+      "hi": "दो ग्राफ़: एक में टूट जहाँ सीमाएँ और मान अलग, दूसरा संतत जहाँ तीनों एक, और तीनों राशियाँ अंकित।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "When is a graph unbroken?",
+       "hi": "ग्राफ़ कब अटूट है?"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it needs",
+       "hi": "क्या चाहिए"
+      },
+      "r1": {
+       "en": "limit",
+       "hi": "सीमा"
+      },
+      "r1b": {
+       "en": "where the graph heads",
+       "hi": "ग्राफ़ कहाँ जाता"
+      },
+      "r2": {
+       "en": "left and right limits",
+       "hi": "बाएँ और दाएँ सीमाएँ"
+      },
+      "r2b": {
+       "en": "both must agree",
+       "hi": "दोनों मिलें"
+      },
+      "r3": {
+       "en": "continuity",
+       "hi": "संततता"
+      },
+      "r3b": {
+       "en": "no break at the point",
+       "hi": "बिंदु पर टूट नहीं"
+      },
+      "r4": {
+       "en": "three conditions",
+       "hi": "तीन शर्तें"
+      },
+      "r4b": {
+       "en": "defined, limits, equal",
+       "hi": "परिभाषित, सीमाएँ, बराबर"
+      },
+      "r5": {
+       "en": "polynomials",
+       "hi": "बहुपद"
+      },
+      "r5b": {
+       "en": "continuous everywhere",
+       "hi": "हर जगह संतत"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Test f(x) = x² at x = 2 for continuity.",
+      "hi": "f(x) = x² को x = 2 पर संततता के लिए जाँचो।"
+     },
+     "steps": [
+      {
+       "en": "f(2) = 4, so the function is defined there.",
+       "hi": "f(2) = 4, इसलिए फलन वहाँ परिभाषित है।"
+      },
+      {
+       "en": "As x approaches 2 from either side, x² approaches 4, so both limits are 4.",
+       "hi": "x किसी भी तरफ़ से 2 के पास जाए, x² 4 के पास जाता है, इसलिए दोनों सीमाएँ 4 हैं।"
+      },
+      {
+       "en": "The limits and the value all equal 4.",
+       "hi": "सीमाएँ और मान, सब 4 हैं।"
+      },
+      {
+       "en": "So f is continuous at x = 2.",
+       "hi": "इसलिए f, x = 2 पर संतत है।"
+      }
+     ],
+     "answer": {
+      "en": "Continuous at 2, because 4 = 4 = 4.",
+      "hi": "2 पर संतत, क्योंकि 4 = 4 = 4।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now test the same function at a point where it is defined but the limit fails to exist.",
+       "hi": "अब उसी फलन को ऐसे बिंदु पर जाँचो जहाँ वह परिभाषित है पर सीमा नहीं बनती।"
+      },
+      "shown": [
+       {
+        "en": "x² has no such point; a polynomial is continuous everywhere.",
+        "hi": "x² का ऐसा बिंदु नहीं; बहुपद हर जगह संतत है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A polynomial is continuous",
+        "hi": "बहुपद संतत है"
+       },
+       "options": [
+        {
+         "en": "nowhere",
+         "hi": "कहीं नहीं"
+        },
+        {
+         "en": "at every real number",
+         "hi": "हर वास्तविक संख्या पर"
+        },
+        {
+         "en": "only at 0",
+         "hi": "सिर्फ़ 0 पर"
+        },
+        {
+         "en": "only at integers",
+         "hi": "सिर्फ़ पूर्णांकों पर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "They are continuous.",
+         "hi": "वे संतत हैं।"
+        },
+        {
+         "en": "Polynomials have no breaks.",
+         "hi": "बहुपद में टूट नहीं।"
+        },
+        {
+         "en": "They work at every point.",
+         "hi": "वे हर बिंदु पर चलते।"
+        },
+        {
+         "en": "Integers are not special here.",
+         "hi": "पूर्णांक ख़ास नहीं।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Check the value at the point first, then the two limits.",
+      "hi": "पहले बिंदु पर मान, फिर दोनों सीमाएँ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A function is continuous at a point when",
+       "hi": "फलन किसी बिंदु पर संतत है जब"
+      },
+      "options": [
+       {
+        "en": "a limit exists",
+        "hi": "सीमा मौजूद हो"
+       },
+       {
+        "en": "the graph is rising",
+        "hi": "ग्राफ़ चढ़ रहा हो"
+       },
+       {
+        "en": "the value and both one-sided limits are equal",
+        "hi": "मान और दोनों एकतरफ़ा सीमाएँ बराबर हों"
+       },
+       {
+        "en": "the value exists",
+        "hi": "मान मौजूद हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A limit alone is not enough.",
+        "hi": "अकेली सीमा काफ़ी नहीं।"
+       },
+       {
+        "en": "Rising has nothing to do with it.",
+        "hi": "चढ़ने से मतलब नहीं।"
+       },
+       {
+        "en": "All three must agree.",
+        "hi": "तीनों मिलने चाहिए।"
+       },
+       {
+        "en": "A value alone is not enough.",
+        "hi": "अकेला मान काफ़ी नहीं।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A function is continuous wherever it has a limit.",
+      "hi": "फलन जहाँ सीमा हो वहाँ संतत है।"
+     },
+     "right": {
+      "en": "A limit can exist at a hole where the function is undefined or takes another value.",
+      "hi": "सीमा ऐसी जगह भी हो सकती है जहाँ फलन परिभाषित न हो या दूसरा मान ले।"
+     },
+     "why": {
+      "en": "Continuity also needs the value at the point to equal that limit.",
+      "hi": "संततता के लिए बिंदु का मान भी उस सीमा के बराबर चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Continuity at a point needs the value and both one-sided limits to be equal.",
+       "hi": "बिंदु पर संततता के लिए मान और दोनों एकतरफ़ा सीमाएँ बराबर चाहिए।"
+      },
+      {
+       "en": "A limit alone does not give continuity.",
+       "hi": "अकेली सीमा संततता नहीं देती।"
+      },
+      {
+       "en": "Polynomials are continuous everywhere.",
+       "hi": "बहुपद हर जगह संतत।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The graph passes through the point only when the bus can arrive from both sides and actually be there, which is exactly the three conditions agreeing.",
+      "hi": "ग्राफ़ उस बिंदु से तभी गुज़रता है जब बस दोनों तरफ़ से पहुँच सके और वहाँ हो भी, यानी तीनों शर्तें मिलें।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = x² is continuous at x = 3 because",
+       "hi": "f(x) = x², x = 3 पर संतत है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "f(3) exists",
+        "hi": "f(3) मौजूद है"
+       },
+       {
+        "en": "the limit exists",
+        "hi": "सीमा मौजूद है"
+       },
+       {
+        "en": "it is a parabola",
+        "hi": "वह परवलय है"
+       },
+       {
+        "en": "f(3) and both limits equal 9",
+        "hi": "f(3) और दोनों सीमाएँ 9 हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The value alone is not enough.",
+        "hi": "अकेला मान काफ़ी नहीं।"
+       },
+       {
+        "en": "The limit alone is not enough.",
+        "hi": "अकेली सीमा काफ़ी नहीं।"
+       },
+       {
+        "en": "Shape does not decide it.",
+        "hi": "आकार इसे तय नहीं करता।"
+       },
+       {
+        "en": "All three agree at 9.",
+        "hi": "तीनों 9 पर मिलते।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A function with a hole at a point is",
+       "hi": "जिस फलन में किसी बिंदु पर छेद हो वह"
+      },
+      "options": [
+       {
+        "en": "not continuous there",
+        "hi": "वहाँ संतत नहीं"
+       },
+       {
+        "en": "always continuous",
+        "hi": "हमेशा संतत"
+       },
+       {
+        "en": "a polynomial",
+        "hi": "बहुपद"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A hole breaks the graph.",
+        "hi": "छेद ग्राफ़ तोड़ता।"
+       },
+       {
+        "en": "Continuity needs the value.",
+        "hi": "संततता को मान चाहिए।"
+       },
+       {
+        "en": "Polynomials have no holes.",
+        "hi": "बहुपद में छेद नहीं।"
+       },
+       {
+        "en": "Nothing says it is constant.",
+        "hi": "कोई नहीं कहता वह अचर।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For continuity at a point, the left limit must equal",
+       "hi": "बिंदु पर संततता के लिए बायाँ सीमा बराबर होनी चाहिए"
+      },
+      "options": [
+       {
+        "en": "the domain",
+        "hi": "प्रांत के"
+       },
+       {
+        "en": "the right limit and the value",
+        "hi": "दाएँ सीमा और मान के"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य के"
+       },
+       {
+        "en": "the derivative",
+        "hi": "अवकलज के"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A domain is a set.",
+        "hi": "प्रांत समुच्चय है।"
+       },
+       {
+        "en": "All three must agree.",
+        "hi": "तीनों मिलने चाहिए।"
+       },
+       {
+        "en": "Zero is not required.",
+        "hi": "शून्य ज़रूरी नहीं।"
+       },
+       {
+        "en": "The derivative is separate.",
+        "hi": "अवकलज अलग बात।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which function is continuous everywhere?",
+       "hi": "कौन फलन हर जगह संतत है?"
+      },
+      "options": [
+       {
+        "en": "1/(x − 1)",
+        "hi": "1/(x − 1)"
+       },
+       {
+        "en": "√x",
+        "hi": "√x"
+       },
+       {
+        "en": "x³ + 2x − 1",
+        "hi": "x³ + 2x − 1"
+       },
+       {
+        "en": "1/x",
+        "hi": "1/x"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It fails at 1.",
+        "hi": "वह 1 पर फेल।"
+       },
+       {
+        "en": "√x is not real for negative x.",
+        "hi": "ऋणात्मक x पर √x वास्तविक नहीं।"
+       },
+       {
+        "en": "A polynomial has no breaks.",
+        "hi": "बहुपद में टूट नहीं।"
+       },
+       {
+        "en": "1/x fails at 0.",
+        "hi": "1/x, 0 पर फेल।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A limit of f at a point describes",
+       "hi": "बिंदु पर f की सीमा बताती है"
+      },
+      "options": [
+       {
+        "en": "the value at the point",
+        "hi": "बिंदु पर मान"
+       },
+       {
+        "en": "the slope there",
+        "hi": "वहाँ ढाल"
+       },
+       {
+        "en": "the area below",
+        "hi": "नीचे का क्षेत्रफल"
+       },
+       {
+        "en": "where the graph is heading",
+        "hi": "ग्राफ़ कहाँ जा रहा है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is f(a).",
+        "hi": "वह f(a) है।"
+       },
+       {
+        "en": "Slope is the derivative.",
+        "hi": "ढाल अवकलज है।"
+       },
+       {
+        "en": "Area is an integral.",
+        "hi": "क्षेत्रफल समाकल है।"
+       },
+       {
+        "en": "A limit is about approach.",
+        "hi": "सीमा पहुँचने की बात है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If both one-sided limits exist but differ, the function",
+       "hi": "अगर दोनों एकतरफ़ा सीमाएँ हों पर अलग हों, तो फलन"
+      },
+      "options": [
+       {
+        "en": "is not continuous there",
+        "hi": "वहाँ संतत नहीं"
+       },
+       {
+        "en": "is continuous",
+        "hi": "संतत है"
+       },
+       {
+        "en": "has a derivative",
+        "hi": "अवकलज रखता है"
+       },
+       {
+        "en": "is constant",
+        "hi": "अचर है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The limits must agree.",
+        "hi": "सीमाएँ मिलनी चाहिए।"
+       },
+       {
+        "en": "They differ, so no.",
+        "hi": "वे अलग हैं, इसलिए नहीं।"
+       },
+       {
+        "en": "Differentiability needs continuity first.",
+        "hi": "अवकलनीयता को पहले संततता चाहिए।"
+       },
+       {
+        "en": "Nothing says constant.",
+        "hi": "कोई नहीं कहता अचर।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The sum of two continuous functions is",
+       "hi": "दो संतत फलनों का जोड़ है"
+      },
+      "options": [
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "continuous",
+        "hi": "संतत"
+       },
+       {
+        "en": "always discontinuous",
+        "hi": "हमेशा असंतत"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is defined.",
+        "hi": "वह परिभाषित है।"
+       },
+       {
+        "en": "Sums keep continuity.",
+        "hi": "जोड़ संततता रखता।"
+       },
+       {
+        "en": "There is no break.",
+        "hi": "कोई टूट नहीं।"
+       },
+       {
+        "en": "It need not be constant.",
+        "hi": "अचर होना ज़रूरी नहीं।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A bus timetable has a gap but reads the same on both sides. In function language, that is",
+       "hi": "बस समय-सारणी में अंतराल है पर दोनों तरफ़ एक जैसी पढ़ी जाती है। फलन की भाषा में यह"
+      },
+      "options": [
+       {
+        "en": "no limit",
+        "hi": "कोई सीमा नहीं"
+       },
+       {
+        "en": "a constant function",
+        "hi": "अचर फलन"
+       },
+       {
+        "en": "equal limits but no continuity",
+        "hi": "बराबर सीमाएँ पर संततता नहीं"
+       },
+       {
+        "en": "a continuous graph",
+        "hi": "संतत ग्राफ़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The limits do exist.",
+        "hi": "सीमाएँ मौजूद हैं।"
+       },
+       {
+        "en": "It is not constant.",
+        "hi": "वह अचर नहीं।"
+       },
+       {
+        "en": "The route does not pass through.",
+        "hi": "मार्ग उस पार नहीं जाता।"
+       },
+       {
+        "en": "Continuity needs the value.",
+        "hi": "संततता को मान चाहिए।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic only sets out the idea and the three conditions; the continuity sort of the next topic puts real graphs to the test.",
+    "hi": "यह टॉपिक सिर्फ़ विचार और तीन शर्तें रखता है; अगले टॉपिक की संततता-लैब असली ग्राफ़ों की जाँच करती है।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Continuity and the algebra of continuous functions",
+    "hi": "संततता और संतत फलनों का बीजगणित"
+   },
+   "short": {
+    "en": "Testing for continuity",
+    "hi": "संततता की जाँच"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Test a piecewise function for continuity at the join.",
+     "hi": "टुकड़ों वाले फलन को जोड़ पर संततता के लिए जाँचना।"
+    },
+    {
+     "en": "Find where a quotient of continuous functions fails.",
+     "hi": "संतत फलनों के भागफल की टूट कहाँ है, यह ढूँढना।"
+    },
+    {
+     "en": "Use the algebra of continuous functions to shorten a check.",
+     "hi": "संतत फलनों के बीजगणित से जाँच छोटी करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Piecewise function",
+     "hi": "टुकड़ों वाला फलन",
+     "gloss": {
+      "en": "A function with a different rule on each part of its domain.",
+      "hi": "जिसके प्रांत के हर हिस्से पर अलग नियम हो।"
+     }
+    },
+    {
+     "en": "Join",
+     "hi": "जोड़",
+     "gloss": {
+      "en": "The point where two pieces of a piecewise function meet.",
+      "hi": "जहाँ टुकड़ों वाले फलन के दो टुकड़े मिलते हैं।"
+     }
+    },
+    {
+     "en": "Algebra of continuity",
+     "hi": "संततता का बीजगणित",
+     "gloss": {
+      "en": "Sums, products and quotients of continuous functions stay continuous.",
+      "hi": "संतत फलनों का जोड़, गुणनफल और भागफल संतत रहते हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: continuity at a point needs",
+      "hi": "इस चैप्टर का टॉपिक 1: बिंदु पर संततता को चाहिए"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "the value and both one-sided limits equal",
+       "hi": "मान और दोनों एकतरफ़ा सीमाएँ बराबर"
+      },
+      "options": [
+       {
+        "en": "only a limit",
+        "hi": "सिर्फ़ सीमा"
+       },
+       {
+        "en": "a derivative",
+        "hi": "अवकलज"
+       },
+       {
+        "en": "only the graph",
+        "hi": "सिर्फ़ ग्राफ़"
+       },
+       {
+        "en": "only the value",
+        "hi": "सिर्फ़ मान"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A value alone fails at a hole.",
+        "hi": "अकेला मान छेद पर फेल।"
+       },
+       {
+        "en": "A limit alone fails at a jump.",
+        "hi": "अकेली सीमा उछाल पर फेल।"
+       },
+       {
+        "en": "A graph is only a picture.",
+        "hi": "ग्राफ़ सिर्फ़ चित्र।"
+       },
+       {
+        "en": "All three must agree.",
+        "hi": "तीनों मिलें।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Check the join",
+      "hi": "जोड़ की जाँच"
+     },
+     "plain": {
+      "en": "At a join, the left piece and the right piece must give the same value, and the function must be defined there.",
+      "hi": "जोड़ पर बाएँ टुकड़े और दाएँ टुकड़े का मान एक होना चाहिए, और फलन वहाँ परिभाषित होना चाहिए।"
+     },
+     "body": [
+      {
+       "en": "So you compute the limit from each side at the join and compare both with the value.",
+       "hi": "इसलिए जोड़ पर दोनों तरफ़ की सीमा निकालो और दोनों की तुलना मान से करो।"
+      },
+      {
+       "en": "Elsewhere each piece is a polynomial or a simple function, so it is continuous on its own stretch.",
+       "hi": "बाक़ी जगह हर टुकड़ा बहुपद या आसान फलन है, इसलिए अपने हिस्से पर वह संतत है।"
+      },
+      {
+       "en": "A quotient is continuous wherever it is defined, so only the points where the denominator vanishes need checking.",
+       "hi": "भागफल जहाँ परिभाषित हो वहाँ संतत है, इसलिए सिर्फ़ वे बिंदु जाँचो जहाँ हर शून्य हो।"
+      }
+     ],
+     "board": {
+      "en": "f is continuous at the join a when lim(x→a⁻) f = lim(x→a⁺) f = f(a).",
+      "hi": "जोड़ a पर f संतत है जब lim(x→a⁻) f = lim(x→a⁺) f = f(a)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two rules meeting at a point",
+      "hi": "दो नियम एक बिंदु पर मिलते"
+     },
+     "caption": {
+      "en": "A fare graph that is flat up to 2 km and then rises, with the join marked and the two limits written beside it.",
+      "hi": "किराए का ग्राफ़ जो 2 किमी तक सपाट है फिर चढ़ता है, जोड़ अंकित और दोनों सीमाएँ साथ लिखी।"
+     },
+     "alt": {
+      "en": "A table of the join test: left limit, right limit, value, and the verdict when all three agree.",
+      "hi": "जोड़ की जाँच की तालिका: बायाँ सीमा, दायाँ सीमा, मान, और तीनों मिलने पर नतीजा।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "The join test",
+       "hi": "जोड़ की जाँच"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what to look at",
+       "hi": "क्या देखें"
+      },
+      "r1": {
+       "en": "piecewise function",
+       "hi": "टुकड़ों वाला फलन"
+      },
+      "r1b": {
+       "en": "a rule for each part",
+       "hi": "हर हिस्से का नियम"
+      },
+      "r2": {
+       "en": "join",
+       "hi": "जोड़"
+      },
+      "r2b": {
+       "en": "where the rules meet",
+       "hi": "जहाँ नियम मिलते"
+      },
+      "r3": {
+       "en": "left limit",
+       "hi": "बायाँ सीमा"
+      },
+      "r3b": {
+       "en": "from the left piece",
+       "hi": "बाएँ टुकड़े से"
+      },
+      "r4": {
+       "en": "right limit",
+       "hi": "दायाँ सीमा"
+      },
+      "r4b": {
+       "en": "from the right piece",
+       "hi": "दाएँ टुकड़े से"
+      },
+      "r5": {
+       "en": "algebra of continuity",
+       "hi": "संततता का बीजगणित"
+      },
+      "r5b": {
+       "en": "sums and products stay",
+       "hi": "जोड़-गुणा बने रहते"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Test f(x) = x for x < 1 and f(x) = 2x − 1 for x ≥ 1 at x = 1.",
+      "hi": "f(x) = x (x < 1 के लिए) और f(x) = 2x − 1 (x ≥ 1) को x = 1 पर जाँचो।"
+     },
+     "steps": [
+      {
+       "en": "From the left, x approaches 1, so the left limit is 1.",
+       "hi": "बाएँ से x, 1 के पास जाता है, इसलिए बायाँ सीमा 1 है।"
+      },
+      {
+       "en": "From the right, 2x − 1 approaches 1 as well.",
+       "hi": "दाएँ से 2x − 1 भी 1 के पास जाता है।"
+      },
+      {
+       "en": "The value is f(1) = 2(1) − 1 = 1.",
+       "hi": "मान f(1) = 2(1) − 1 = 1 है।"
+      },
+      {
+       "en": "All three are 1, so f is continuous at x = 1.",
+       "hi": "तीनों 1 हैं, इसलिए f, x = 1 पर संतत है।"
+      }
+     ],
+     "answer": {
+      "en": "Continuous at 1, since 1 = 1 = 1.",
+      "hi": "1 पर संतत, क्योंकि 1 = 1 = 1।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now change the right piece to 2x and test again.",
+       "hi": "अब दायाँ टुकड़ा 2x करके फिर जाँचो।"
+      },
+      "shown": [
+       {
+        "en": "The right limit becomes 2 while the left stays 1, so the function jumps.",
+        "hi": "दायाँ सीमा 2 हो जाती है और बायाँ 1 रहता है, इसलिए फलन उछलता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With the right piece 2x, f at x = 1 is",
+        "hi": "दायाँ टुकड़ा 2x होने पर x = 1 पर f है"
+       },
+       "options": [
+        {
+         "en": "not continuous",
+         "hi": "संतत नहीं"
+        },
+        {
+         "en": "continuous",
+         "hi": "संतत"
+        },
+        {
+         "en": "constant",
+         "hi": "अचर"
+        },
+        {
+         "en": "undefined",
+         "hi": "अपरिभाषित"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "The two limits differ: 1 and 2.",
+         "hi": "दोनों सीमाएँ अलग: 1 और 2।"
+        },
+        {
+         "en": "They must agree.",
+         "hi": "उन्हें मिलना चाहिए।"
+        },
+        {
+         "en": "It takes two values.",
+         "hi": "वह दो मान लेता है।"
+        },
+        {
+         "en": "It is defined at 1.",
+         "hi": "वह 1 पर परिभाषित है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch05-continuity",
+     "before": {
+      "en": "The lab shows graphs with a hole, a jump and a smooth curve and asks whether each is continuous at the marked point.",
+      "hi": "लैब छेद, उछाल और चिकने वक्र वाले ग्राफ़ दिखाती है और पूछती है कौन बिंदु पर संतत है।"
+     },
+     "after": {
+      "en": "Only the smooth curve had all three values agreeing; the hole and the jump each failed one condition.",
+      "hi": "सिर्फ़ चिकने वक्र में तीनों मान मिले; छेद और उछाल एक-एक शर्त में फेल हुए।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare the two one-sided limits at the join before anything else.",
+      "hi": "जोड़ पर पहले दोनों एकतरफ़ा सीमाएँ तुलना करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "1/(x − 2) is discontinuous at",
+       "hi": "1/(x − 2) कहाँ असंतत है"
+      },
+      "options": [
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "x = 2",
+        "hi": "x = 2"
+       },
+       {
+        "en": "x = 0",
+        "hi": "x = 0"
+       },
+       {
+        "en": "x = 1",
+        "hi": "x = 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It has a break.",
+        "hi": "उसमें टूट है।"
+       },
+       {
+        "en": "The denominator vanishes there.",
+        "hi": "वहाँ हर शून्य होता।"
+       },
+       {
+        "en": "It is fine at 0.",
+        "hi": "0 पर ठीक है।"
+       },
+       {
+        "en": "It is fine at 1.",
+        "hi": "1 पर ठीक है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A piecewise function is continuous when each piece is.",
+      "hi": "टुकड़ों वाला फलन संतत है जब हर टुकड़ा संतत हो।"
+     },
+     "right": {
+      "en": "Each piece being continuous says nothing about the join; the two pieces can still meet at different heights.",
+      "hi": "हर टुकड़े का संतत होना जोड़ के बारे में कुछ नहीं कहता; दोनों टुकड़े अलग ऊँचाई पर मिल सकते हैं।"
+     },
+     "why": {
+      "en": "The join is exactly where the extra check is needed.",
+      "hi": "जोड़ वही जगह है जहाँ अलग जाँच चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "At a join, compare the two one-sided limits with the value.",
+       "hi": "जोड़ पर दोनों एकतरफ़ा सीमाएँ मान से तुलना करो।"
+      },
+      {
+       "en": "Each piece is continuous on its own stretch.",
+       "hi": "हर टुकड़ा अपने हिस्से पर संतत है।"
+      },
+      {
+       "en": "A quotient fails only where its denominator vanishes.",
+       "hi": "भागफल वहीं फेल होता है जहाँ हर शून्य हो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "At 2 km the first rule gives ₹30 and the second must also give ₹30; if it gave ₹40 the meter would jump and the fare would not be continuous.",
+      "hi": "2 किमी पर पहला नियम ₹30 देता है और दूसरे को भी ₹30 देना चाहिए; ₹40 देता तो मीटर उछलता और किराया संतत न होता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = 1/x is discontinuous at",
+       "hi": "f(x) = 1/x कहाँ असंतत है"
+      },
+      "options": [
+       {
+        "en": "everywhere",
+        "hi": "हर जगह"
+       },
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "x = 0",
+        "hi": "x = 0"
+       },
+       {
+        "en": "x = 1",
+        "hi": "x = 1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is fine away from 0.",
+        "hi": "0 से दूर ठीक।"
+       },
+       {
+        "en": "It has a break.",
+        "hi": "उसमें टूट है।"
+       },
+       {
+        "en": "The denominator is zero there.",
+        "hi": "वहाँ हर शून्य।"
+       },
+       {
+        "en": "1/1 = 1.",
+        "hi": "1/1 = 1।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A quotient of continuous functions is continuous",
+       "hi": "संतत फलनों का भागफल संतत है"
+      },
+      "options": [
+       {
+        "en": "everywhere",
+        "hi": "हर जगह"
+       },
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "only at 0",
+        "hi": "सिर्फ़ 0 पर"
+       },
+       {
+        "en": "wherever the denominator is not zero",
+        "hi": "जहाँ हर शून्य न हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Not where it vanishes.",
+        "hi": "जहाँ हर शून्य हो वहाँ नहीं।"
+       },
+       {
+        "en": "It is continuous in places.",
+        "hi": "कई जगह संतत है।"
+       },
+       {
+        "en": "0 is the bad point.",
+        "hi": "0 बुरा बिंदु है।"
+       },
+       {
+        "en": "Division needs a non-zero divisor.",
+        "hi": "भाग के लिए शून्य न हर।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If the left limit is 3 and the right limit is 5 at a join, the function",
+       "hi": "जोड़ पर बायाँ सीमा 3 और दायाँ 5 हो तो फलन"
+      },
+      "options": [
+       {
+        "en": "has a jump",
+        "hi": "उछाल रखता है"
+       },
+       {
+        "en": "is continuous",
+        "hi": "संतत है"
+       },
+       {
+        "en": "is constant",
+        "hi": "अचर है"
+       },
+       {
+        "en": "has a hole only",
+        "hi": "सिर्फ़ छेद रखता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The limits differ, so it jumps.",
+        "hi": "सीमाएँ अलग, इसलिए उछलता।"
+       },
+       {
+        "en": "Continuity needs them equal.",
+        "hi": "संततता को बराबरी चाहिए।"
+       },
+       {
+        "en": "Two values, not one.",
+        "hi": "दो मान, एक नहीं।"
+       },
+       {
+        "en": "A hole means equal limits.",
+        "hi": "छेद में सीमाएँ बराबर होतीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The function f(x) = |x| is continuous",
+       "hi": "फलन f(x) = |x| संतत है"
+      },
+      "options": [
+       {
+        "en": "only away from 0",
+        "hi": "सिर्फ़ 0 से दूर"
+       },
+       {
+        "en": "everywhere",
+        "hi": "हर जगह"
+       },
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "only at 0",
+        "hi": "सिर्फ़ 0 पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0 is its corner, not a break.",
+        "hi": "0 उसका कोना है, टूट नहीं।"
+       },
+       {
+        "en": "The graph has no break.",
+        "hi": "ग्राफ़ में टूट नहीं।"
+       },
+       {
+        "en": "It is continuous.",
+        "hi": "वह संतत है।"
+       },
+       {
+        "en": "It is continuous at 0 too.",
+        "hi": "0 पर भी संतत।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "At a join where the value is not defined, the function",
+       "hi": "जिस जोड़ पर मान परिभाषित न हो, वहाँ फलन"
+      },
+      "options": [
+       {
+        "en": "has a derivative",
+        "hi": "अवकलज रखता"
+       },
+       {
+        "en": "is constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "is not continuous",
+        "hi": "संतत नहीं"
+       },
+       {
+        "en": "is continuous",
+        "hi": "संतत"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A derivative needs more.",
+        "hi": "अवकलज और माँगता।"
+       },
+       {
+        "en": "It is not constant.",
+        "hi": "वह अचर नहीं।"
+       },
+       {
+        "en": "Continuity needs f(a).",
+        "hi": "संततता को f(a) चाहिए।"
+       },
+       {
+        "en": "No value, no continuity.",
+        "hi": "मान नहीं, संततता नहीं।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The product of two continuous functions is",
+       "hi": "दो संतत फलनों का गुणनफल है"
+      },
+      "options": [
+       {
+        "en": "discontinuous",
+        "hi": "असंतत"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "continuous",
+        "hi": "संतत"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No break appears.",
+        "hi": "कोई टूट नहीं आती।"
+       },
+       {
+        "en": "It is defined.",
+        "hi": "वह परिभाषित है।"
+       },
+       {
+        "en": "It need not be constant.",
+        "hi": "अचर होना ज़रूरी नहीं।"
+       },
+       {
+        "en": "Products keep continuity.",
+        "hi": "गुणनफल संततता रखता।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For the fare rule, the fare at exactly 2 km must equal",
+       "hi": "किराए के नियम में ठीक 2 किमी पर किराया बराबर होना चाहिए"
+      },
+      "options": [
+       {
+        "en": "the value the second rule gives at 2 km",
+        "hi": "2 किमी पर दूसरे नियम के मान के"
+       },
+       {
+        "en": "₹0",
+        "hi": "₹0 के"
+       },
+       {
+        "en": "the first rule's limit at 1 km",
+        "hi": "1 किमी पर पहले नियम की सीमा के"
+       },
+       {
+        "en": "twice the first rule",
+        "hi": "पहले नियम के दुगने के"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both rules must agree at the join.",
+        "hi": "दोनों नियम जोड़ पर मिलें।"
+       },
+       {
+        "en": "The fare is not zero.",
+        "hi": "किराया शून्य नहीं।"
+       },
+       {
+        "en": "1 km is the wrong point.",
+        "hi": "1 किमी ग़लत बिंदु।"
+       },
+       {
+        "en": "Nothing doubles.",
+        "hi": "कुछ दुगना नहीं।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A function is continuous on an interval when it is continuous",
+       "hi": "फलन अंतराल पर संतत है जब वह संतत हो"
+      },
+      "options": [
+       {
+        "en": "nowhere in it",
+        "hi": "उसमें कहीं नहीं"
+       },
+       {
+        "en": "at every point of the interval",
+        "hi": "अंतराल के हर बिंदु पर"
+       },
+       {
+        "en": "at one point of it",
+        "hi": "उसके एक बिंदु पर"
+       },
+       {
+        "en": "at its ends only",
+        "hi": "सिर्फ़ सिरों पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That would be nowhere continuous.",
+        "hi": "वह कहीं संतत न होता।"
+       },
+       {
+        "en": "Every point must pass the test.",
+        "hi": "हर बिंदु जाँच पास करे।"
+       },
+       {
+        "en": "One point is not enough.",
+        "hi": "एक बिंदु काफ़ी नहीं।"
+       },
+       {
+        "en": "The middle counts too.",
+        "hi": "बीच भी गिनता है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Differentiability and the derivatives of composite functions",
+    "hi": "अवकलनीयता और संयुक्त फलनों के अवकलज"
+   },
+   "short": {
+    "en": "Differentiability and the chain rule",
+    "hi": "अवकलनीयता और शृंखला नियम"
+   },
+   "minutes": 15,
+   "ncert": [
+    "5.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what differentiability needs beyond continuity.",
+     "hi": "अवकलनीयता संततता से आगे क्या माँगती है, यह बताना।"
+    },
+    {
+     "en": "Apply the chain rule to a composite function.",
+     "hi": "संयुक्त फलन पर शृंखला नियम लगाना।"
+    },
+    {
+     "en": "Differentiate an implicit relation term by term.",
+     "hi": "अस्पष्ट संबंध का पद-दर-पद अवकलन करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Differentiability",
+     "hi": "अवकलनीयता",
+     "gloss": {
+      "en": "A derivative exists at the point, so the graph has one slope there.",
+      "hi": "बिंदु पर अवकलज हो, यानी एक ढाल हो।"
+     }
+    },
+    {
+     "en": "Chain rule",
+     "hi": "शृंखला नियम",
+     "gloss": {
+      "en": "Differentiate the outside, then multiply by the inside's derivative.",
+      "hi": "बाहर का अवकलज, फिर अंदर के अवकलज से गुणा।"
+     }
+    },
+    {
+     "en": "Implicit relation",
+     "hi": "अस्पष्ट संबंध",
+     "gloss": {
+      "en": "An equation linking x and y that is not solved for y.",
+      "hi": "x और y जोड़ने वाला बिना हल किया समीकरण।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: a quotient of continuous functions is continuous wherever",
+      "hi": "इस चैप्टर का टॉपिक 2: संतत फलनों का भागफल संतत है जहाँ"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "the denominator is not zero",
+       "hi": "हर शून्य न हो"
+      },
+      "options": [
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "only at one point",
+        "hi": "सिर्फ़ एक बिंदु पर"
+       },
+       {
+        "en": "the numerator is zero",
+        "hi": "अंश शून्य हो"
+       },
+       {
+        "en": "both are zero",
+        "hi": "दोनों शून्य हों"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the bad case.",
+        "hi": "वही बुरी हालत।"
+       },
+       {
+        "en": "One point is not the whole domain.",
+        "hi": "एक बिंदु पूरा प्रांत नहीं।"
+       },
+       {
+        "en": "Division needs a non-zero divisor.",
+        "hi": "भाग के लिए शून्य न हर।"
+       },
+       {
+        "en": "A zero numerator is fine.",
+        "hi": "शून्य अंश ठीक।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A hill road has a sharp corner at a viewpoint. You can walk to the corner from both sides, but there is no single slope there.",
+      "hi": "पहाड़ी सड़क पर एक जगह तीखा कोना है। दोनों तरफ़ से वहाँ तक चला जा सकता है, पर कोने पर एक ढाल नहीं।"
+     },
+     "question": {
+      "en": "What does the corner have that a smooth curve lacks?",
+      "hi": "कोने में क्या है जो चिकने वक्र में नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One slope, or none",
+      "hi": "एक ढाल, या कोई नहीं"
+     },
+     "plain": {
+      "en": "Differentiability is stronger than continuity: the graph must be unbroken and also have one definite slope at the point.",
+      "hi": "अवकलनीयता संततता से मज़बूत है: ग्राफ़ अटूट हो और बिंदु पर एक तय ढाल भी हो।"
+     },
+     "body": [
+      {
+       "en": "At a corner the left and right slopes differ, so no derivative exists there, though the function is still continuous.",
+       "hi": "कोने पर बाएँ-दाएँ ढाल अलग होती है, इसलिए अवकलज नहीं होता, जबकि फलन संतत रहता है।"
+      },
+      {
+       "en": "So differentiability implies continuity, but continuity does not imply differentiability.",
+       "hi": "इसलिए अवकलनीयता से संततता निकलती है, उलटा नहीं।"
+      },
+      {
+       "en": "For y = f(u) with u = g(x), the chain rule says dy/dx = f′(u) × g′(x).",
+       "hi": "y = f(u), जहाँ u = g(x), के लिए शृंखला नियम: dy/dx = f′(u) × g′(x)।"
+      }
+     ],
+     "board": {
+      "en": "Differentiable at a implies continuous at a; the converse fails at a corner.",
+      "hi": "a पर अवकलनीय से a पर संतत निकलती है; उलटा कोने पर फेल।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A corner and a smooth curve",
+      "hi": "कोना और चिकना वक्र"
+     },
+     "caption": {
+      "en": "Two graphs: a V shape with two different slopes at the corner, and a smooth curve with one tangent at the marked point.",
+      "hi": "दो ग्राफ़: V आकार जिसके कोने पर दो अलग ढालें, और चिकना वक्र जिसके बिंदु पर एक स्पर्श रेखा।"
+     },
+     "alt": {
+      "en": "A table of differentiability against continuity with the corner and the smooth curve as the two cases.",
+      "hi": "अवकलनीयता और संततता की तुलना, कोना और चिकना वक्र दो हालतों के रूप में।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\" style=\"font-size:12.6px\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Slope at a point",
+       "hi": "बिंदु पर ढाल"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it means",
+       "hi": "इसका अर्थ"
+      },
+      "r1": {
+       "en": "differentiability",
+       "hi": "अवकलनीयता"
+      },
+      "r1b": {
+       "en": "one slope at the point",
+       "hi": "बिंदु पर एक ढाल"
+      },
+      "r2": {
+       "en": "corner",
+       "hi": "कोना"
+      },
+      "r2b": {
+       "en": "continuous, no slope",
+       "hi": "संतत, ढाल नहीं"
+      },
+      "r3": {
+       "en": "chain rule",
+       "hi": "शृंखला नियम"
+      },
+      "r3b": {
+       "en": "outside × inside",
+       "hi": "बाहर × अंदर"
+      },
+      "r4": {
+       "en": "composite",
+       "hi": "संयुक्त"
+      },
+      "r4b": {
+       "en": "a function inside a function",
+       "hi": "फलन के अंदर फलन"
+      },
+      "r5": {
+       "en": "implicit relation",
+       "hi": "अस्पष्ट संबंध"
+      },
+      "r5b": {
+       "en": "differentiate both sides",
+       "hi": "दोनों तरफ़ अवकलन"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Differentiate y = (3x + 1)⁵ with the chain rule.",
+      "hi": "शृंखला नियम से y = (3x + 1)⁵ का अवकलन करो।"
+     },
+     "steps": [
+      {
+       "en": "The outside is u⁵ and the inside is u = 3x + 1.",
+       "hi": "बाहर u⁵ है और अंदर u = 3x + 1।"
+      },
+      {
+       "en": "The outside's derivative is 5u⁴ and the inside's is 3.",
+       "hi": "बाहर का अवकलज 5u⁴ और अंदर का 3।"
+      },
+      {
+       "en": "Multiply them: 5(3x + 1)⁴ × 3.",
+       "hi": "गुणा करो: 5(3x + 1)⁴ × 3।"
+      },
+      {
+       "en": "So dy/dx = 15(3x + 1)⁴.",
+       "hi": "इसलिए dy/dx = 15(3x + 1)⁴।"
+      }
+     ],
+     "answer": {
+      "en": "dy/dx = 15(3x + 1)⁴.",
+      "hi": "dy/dx = 15(3x + 1)⁴।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now differentiate y = sin(2x).",
+       "hi": "अब y = sin(2x) का अवकलन करो।"
+      },
+      "shown": [
+       {
+        "en": "The outside's derivative is cos u and the inside's is 2, so dy/dx = 2cos(2x).",
+        "hi": "बाहर का cos u और अंदर का 2, इसलिए dy/dx = 2cos(2x)।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For y = sin(2x), dy/dx is",
+        "hi": "y = sin(2x) के लिए dy/dx है"
+       },
+       "options": [
+        {
+         "en": "cos(2x)",
+         "hi": "cos(2x) ही"
+        },
+        {
+         "en": "−2cos(2x)",
+         "hi": "−2cos(2x) ही"
+        },
+        {
+         "en": "2sin(2x)",
+         "hi": "2sin(2x) ही"
+        },
+        {
+         "en": "2cos(2x)",
+         "hi": "2cos(2x) ही"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The inside was not differentiated.",
+         "hi": "अंदर का अवकलन नहीं।"
+        },
+        {
+         "en": "The sign is plus here.",
+         "hi": "यहाँ चिह्न प्लस।"
+        },
+        {
+         "en": "Sine's derivative is cosine.",
+         "hi": "साइन का अवकलज कोसाइन।"
+        },
+        {
+         "en": "The inside 2 multiplies.",
+         "hi": "अंदर का 2 गुणा करता।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch05-corner",
+     "before": {
+      "en": "The lab slides a point along a corner and shows the two slopes staying different.",
+      "hi": "लैब कोने पर बिंदु खिसकाती है और दोनों ढालें अलग दिखाती है।"
+     },
+     "after": {
+      "en": "At the corner the slopes never became one, which is why the derivative failed there.",
+      "hi": "कोने पर ढालें एक नहीं हुईं, इसीलिए वहाँ अवकलज फेल हुआ।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Name the outside function first, then the inside one.",
+      "hi": "पहले बाहर का फलन पहचानो, फिर अंदर का।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of (x² + 1)³ is",
+       "hi": "(x² + 1)³ का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "6x(x² + 1)²",
+        "hi": "6x(x² + 1)²"
+       },
+       {
+        "en": "3(x² + 1)²",
+        "hi": "3(x² + 1)²"
+       },
+       {
+        "en": "6x(x² + 1)³",
+        "hi": "6x(x² + 1)³"
+       },
+       {
+        "en": "3x²(x² + 1)²",
+        "hi": "3x²(x² + 1)²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Outside 3u² times inside 2x.",
+        "hi": "बाहर 3u² गुणा अंदर 2x।"
+       },
+       {
+        "en": "The inside was not differentiated.",
+        "hi": "अंदर का अवकलन नहीं।"
+       },
+       {
+        "en": "The power drops to 2.",
+        "hi": "घात 2 होती।"
+       },
+       {
+        "en": "The inside derivative is 2x.",
+        "hi": "अंदर का अवकलज 2x।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A continuous graph always has a slope.",
+      "hi": "संतत ग्राफ़ की ढाल हमेशा होती है।"
+     },
+     "right": {
+      "en": "A corner is continuous but has no single slope, so no derivative there.",
+      "hi": "कोना संतत है पर एक ढाल नहीं, इसलिए अवकलज नहीं।"
+     },
+     "why": {
+      "en": "|x| at 0 is the standard example: unbroken, two slopes.",
+      "hi": "0 पर |x| मानक उदाहरण: अटूट, दो ढालें।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Differentiability implies continuity; continuity does not imply differentiability.",
+       "hi": "अवकलनीयता संततता देती; उलटा नहीं।"
+      },
+      {
+       "en": "Chain rule: dy/dx = f′(u) × g′(x).",
+       "hi": "शृंखला नियम: dy/dx = f′(u) × g′(x)।"
+      },
+      {
+       "en": "In an implicit relation, differentiate both sides and solve for dy/dx.",
+       "hi": "अस्पष्ट संबंध में दोनों तरफ़ अवकलन करो और dy/dx निकालो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The corner is continuous because you can walk to it, but it has no single slope, so it is not differentiable there.",
+      "hi": "कोना संतत है क्योंकि वहाँ तक चला जा सकता है, पर एक ढाल नहीं, इसलिए वहाँ अवकलनीयता नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "If f is differentiable at a, then f is",
+       "hi": "यदि f, a पर अवकलनीय है, तो f"
+      },
+      "options": [
+       {
+        "en": "a polynomial",
+        "hi": "बहुपद"
+       },
+       {
+        "en": "continuous at a",
+        "hi": "a पर संतत"
+       },
+       {
+        "en": "discontinuous at a",
+        "hi": "a पर असंतत"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not necessarily a polynomial.",
+        "hi": "बहुपद ज़रूरी नहीं।"
+       },
+       {
+        "en": "Differentiability implies continuity.",
+        "hi": "अवकलनीयता संततता देती।"
+       },
+       {
+        "en": "The reverse fails.",
+        "hi": "उलटा फेल।"
+       },
+       {
+        "en": "Not constant.",
+        "hi": "अचर नहीं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "|x| is not differentiable at",
+       "hi": "|x| कहाँ अवकलनीय नहीं"
+      },
+      "options": [
+       {
+        "en": "x = −1",
+        "hi": "x = −1"
+       },
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "x = 0",
+        "hi": "x = 0"
+       },
+       {
+        "en": "x = 1",
+        "hi": "x = 1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Slope is −1.",
+        "hi": "ढाल −1।"
+       },
+       {
+        "en": "Fine elsewhere.",
+        "hi": "बाक़ी जगह ठीक।"
+       },
+       {
+        "en": "A corner at 0.",
+        "hi": "0 पर कोना।"
+       },
+       {
+        "en": "Slope is 1.",
+        "hi": "ढाल 1।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The chain rule for y = f(g(x)) gives",
+       "hi": "y = f(g(x)) के लिए शृंखला नियम देता है"
+      },
+      "options": [
+       {
+        "en": "f′(x) × g′(x)",
+        "hi": "f′(x) × g′(x)"
+       },
+       {
+        "en": "f(g′(x))",
+        "hi": "f(g′(x))"
+       },
+       {
+        "en": "f′(g(x)) + g′(x)",
+        "hi": "f′(g(x)) + g′(x)"
+       },
+       {
+        "en": "f′(g(x)) × g′(x)",
+        "hi": "f′(g(x)) × g′(x)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Outside is at g(x).",
+        "hi": "बाहर g(x) पर।"
+       },
+       {
+        "en": "Not a sum.",
+        "hi": "जोड़ नहीं।"
+       },
+       {
+        "en": "Not a quotient.",
+        "hi": "भाग नहीं।"
+       },
+       {
+        "en": "Outside then inside.",
+        "hi": "पहले बाहर फिर अंदर।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of cos(3x) is",
+       "hi": "cos(3x) का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "−3sin(3x)",
+        "hi": "−3sin(3x) ही"
+       },
+       {
+        "en": "−sin(3x)",
+        "hi": "−sin(3x) ही"
+       },
+       {
+        "en": "3sin(3x)",
+        "hi": "3sin(3x) ही"
+       },
+       {
+        "en": "−cos(3x)",
+        "hi": "−cos(3x) ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Sine's sign and the 3.",
+        "hi": "साइन का चिह्न और 3।"
+       },
+       {
+        "en": "Inside not differentiated.",
+        "hi": "अंदर का अवकलन नहीं।"
+       },
+       {
+        "en": "The sign is minus.",
+        "hi": "चिह्न माइनस।"
+       },
+       {
+        "en": "Cosine's derivative is minus sine.",
+        "hi": "कोसाइन का अवकलज माइनस साइन।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "For y = x² + y², differentiating both sides gives",
+       "hi": "y = x² + y² में दोनों तरफ़ अवकलन से मिलता है"
+      },
+      "options": [
+       {
+        "en": "dy/dx = 2y",
+        "hi": "dy/dx = 2y"
+       },
+       {
+        "en": "dy/dx = 2x + 2y dy/dx",
+        "hi": "dy/dx = 2x + 2y dy/dx"
+       },
+       {
+        "en": "dy/dx = 2x",
+        "hi": "dy/dx = 2x"
+       },
+       {
+        "en": "1 = 2x",
+        "hi": "1 = 2x"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The x² term is missed.",
+        "hi": "x² छूटा।"
+       },
+       {
+        "en": "y's derivative brings dy/dx.",
+        "hi": "y से dy/dx आता।"
+       },
+       {
+        "en": "The y² term is missed.",
+        "hi": "y² छूटा।"
+       },
+       {
+        "en": "The left side is not constant.",
+        "hi": "बायाँ अचर नहीं।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A function with a corner is",
+       "hi": "कोने वाला फलन है"
+      },
+      "options": [
+       {
+        "en": "neither",
+        "hi": "न ही न"
+       },
+       {
+        "en": "both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "continuous but not differentiable",
+        "hi": "संतत पर अवकलनीय नहीं"
+       },
+       {
+        "en": "differentiable but not continuous",
+        "hi": "अवकलनीय पर संतत नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is continuous.",
+        "hi": "वह संतत है।"
+       },
+       {
+        "en": "One slope is missing.",
+        "hi": "एक ढाल नहीं।"
+       },
+       {
+        "en": "Unbroken but two slopes.",
+        "hi": "अटूट पर दो ढालें।"
+       },
+       {
+        "en": "That cannot happen.",
+        "hi": "वह नहीं हो सकता।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of e^(2x) is",
+       "hi": "e^(2x) का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "e^(2x)",
+        "hi": "e^(2x)"
+       },
+       {
+        "en": "e^(2x)/2",
+        "hi": "e^(2x)/2"
+       },
+       {
+        "en": "2x e^(2x)",
+        "hi": "2x e^(2x)"
+       },
+       {
+        "en": "2e^(2x)",
+        "hi": "2e^(2x)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Inside not differentiated.",
+        "hi": "अंदर का अवकलन नहीं।"
+       },
+       {
+        "en": "It multiplies, not divides.",
+        "hi": "गुणा, भाग नहीं।"
+       },
+       {
+        "en": "No extra x.",
+        "hi": "कोई अतिरिक्त x नहीं।"
+       },
+       {
+        "en": "The inside 2 multiplies.",
+        "hi": "अंदर का 2 गुणा।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of ln(5x) is",
+       "hi": "ln(5x) का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "1/x",
+        "hi": "1/x"
+       },
+       {
+        "en": "5/x",
+        "hi": "5/x"
+       },
+       {
+        "en": "1/(5x)",
+        "hi": "1/(5x)"
+       },
+       {
+        "en": "ln 5",
+        "hi": "ln 5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5/(5x) simplifies to 1/x.",
+        "hi": "5/(5x) आसान होकर 1/x।"
+       },
+       {
+        "en": "Does not simplify.",
+        "hi": "आसान नहीं होता।"
+       },
+       {
+        "en": "The inside's 5 is missing.",
+        "hi": "अंदर का 5 छूटा।"
+       },
+       {
+        "en": "A constant is not the derivative.",
+        "hi": "अचर अवकलज नहीं।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Exponential and logarithmic functions",
+    "hi": "चरघातांकी और लघुगणकीय फलन"
+   },
+   "short": {
+    "en": "Exponential and logarithm",
+    "hi": "चरघातांकी और लघुगणक"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Differentiate e^x and a^x.",
+     "hi": "e^x और a^x का अवकलन करना।"
+    },
+    {
+     "en": "Differentiate ln x and log x.",
+     "hi": "ln x और log x का अवकलन करना।"
+    },
+    {
+     "en": "Use the chain rule with an exponential or a logarithm.",
+     "hi": "चरघातांकी या लघुगणक के साथ शृंखला नियम लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Exponential function",
+     "hi": "चरघातांकी फलन",
+     "gloss": {
+      "en": "A function a^x whose rate of growth is proportional to its value.",
+      "hi": "a^x रूप का फलन, वृद्धि दर मान के समानुपाती।"
+     }
+    },
+    {
+     "en": "Natural logarithm",
+     "hi": "प्राकृतिक लघुगणक",
+     "gloss": {
+      "en": "The logarithm to base e, written ln x.",
+      "hi": "आधार e का लघुगणक, ln x।"
+     }
+    },
+    {
+     "en": "Base e",
+     "hi": "आधार e",
+     "gloss": {
+      "en": "The number about 2.718 whose exponential has itself as derivative.",
+      "hi": "लगभग 2.718, जिसके चरघातांकी का अवकलज वह ख़ुद।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: the chain rule for y = f(g(x)) gives",
+      "hi": "इस चैप्टर का टॉपिक 3: y = f(g(x)) के लिए शृंखला नियम देता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "f′(g(x)) × g′(x)",
+       "hi": "f′(g(x)) × g′(x)"
+      },
+      "options": [
+       {
+        "en": "f′ ÷ g′",
+        "hi": "f′ ÷ g′"
+       },
+       {
+        "en": "f′(x) × g′(x)",
+        "hi": "f′(x) × g′(x)"
+       },
+       {
+        "en": "f(g′(x))",
+        "hi": "f(g′(x))"
+       },
+       {
+        "en": "f′ + g′",
+        "hi": "f′ + g′"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not a quotient.",
+        "hi": "भाग नहीं।"
+       },
+       {
+        "en": "Outside then inside.",
+        "hi": "पहले बाहर फिर अंदर।"
+       },
+       {
+        "en": "Outside is at g(x).",
+        "hi": "बाहर g(x) पर।"
+       },
+       {
+        "en": "Not a sum.",
+        "hi": "जोड़ नहीं।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A bank pays interest that grows with the balance, so the balance grows at a rate proportional to itself. Its graph is an exponential, and its slope at any point is its own height.",
+      "hi": "बैंक ऐसा ब्याज देता है जो रकम के साथ बढ़ता है, इसलिए रकम अपने अनुपात में बढ़ती है। उसका ग्राफ़ चरघातांकी है, और किसी भी बिंदु पर ढाल उसकी ऊँचाई है।"
+     },
+     "question": {
+      "en": "Which function is its own derivative?",
+      "hi": "कौन फलन अपना ही अवकलज है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The curve that is its own slope",
+      "hi": "वह वक्र जो अपनी ढाल है"
+     },
+     "plain": {
+      "en": "e^x is the one function whose derivative is itself, and every other exponential and logarithm is built from it.",
+      "hi": "e^x अकेला फलन है जिसका अवकलज वह ख़ुद है, और बाक़ी सब उसी से बनते हैं।"
+     },
+     "body": [
+      {
+       "en": "So d(e^x)/dx = e^x, and d(a^x)/dx = a^x ln a.",
+       "hi": "इसलिए d(e^x)/dx = e^x, और d(a^x)/dx = a^x ln a।"
+      },
+      {
+       "en": "For logarithms, d(ln x)/dx = 1/x and d(log a x)/dx = 1/(x ln a).",
+       "hi": "लघुगणक के लिए, d(ln x)/dx = 1/x और d(log a x)/dx = 1/(x ln a)।"
+      },
+      {
+       "en": "With the chain rule these cover every composite: d(e^(3x))/dx = 3e^(3x) and d(ln(2x))/dx = 1/x.",
+       "hi": "शृंखला नियम से हर संयुक्त फलन आ जाता है।"
+      }
+     ],
+     "board": {
+      "en": "d(e^x)/dx = e^x and d(ln x)/dx = 1/x for x > 0.",
+      "hi": "d(e^x)/dx = e^x और x > 0 के लिए d(ln x)/dx = 1/x।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four standard derivatives",
+      "hi": "चार मानक अवकलज"
+     },
+     "caption": {
+      "en": "A table of the derivatives of e^x, a^x, ln x and log a x, with the base e case marked as the natural one.",
+      "hi": "e^x, a^x, ln x और log a x के अवकलजों की तालिका, आधार e वाली हालत स्वाभाविक बताई।"
+     },
+     "alt": {
+      "en": "A table of four derivatives: exponential function, base e, natural logarithm and the general base.",
+      "hi": "चार अवकलजों की तालिका: चरघातांकी फलन, आधार e, प्राकृतिक लघुगणक और सामान्य आधार।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\" style=\"font-size:11.2px\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Four standard derivatives",
+       "hi": "चार मानक अवकलज"
+      },
+      "h1": {
+       "en": "what",
+       "hi": "क्या"
+      },
+      "h2": {
+       "en": "the derivative",
+       "hi": "अवकलज"
+      },
+      "r1": {
+       "en": "exponential function",
+       "hi": "चरघातांकी फलन"
+      },
+      "r1b": {
+       "en": "e^x keeps itself",
+       "hi": "e^x ख़ुद रहता"
+      },
+      "r2": {
+       "en": "base e",
+       "hi": "आधार e"
+      },
+      "r2b": {
+       "en": "ln e = 1",
+       "hi": "ln e = 1"
+      },
+      "r3": {
+       "en": "natural logarithm",
+       "hi": "प्राकृतिक लघुगणक"
+      },
+      "r3b": {
+       "en": "ln x gives 1/x",
+       "hi": "ln x से 1/x"
+      },
+      "r4": {
+       "en": "d(a^x)/dx",
+       "hi": "d(a^x)/dx"
+      },
+      "r4b": {
+       "en": "a^x ln a",
+       "hi": "a^x ln a"
+      },
+      "r5": {
+       "en": "d(log a x)/dx",
+       "hi": "d(log a x)/dx"
+      },
+      "r5b": {
+       "en": "1/(x ln a)",
+       "hi": "1/(x ln a)"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Differentiate y = e^(3x) and y = ln(5x).",
+      "hi": "y = e^(3x) और y = ln(5x) का अवकलन करो।"
+     },
+     "steps": [
+      {
+       "en": "For e^(3x) the outside is e^u and the inside's derivative is 3.",
+       "hi": "e^(3x) में बाहर e^u और अंदर का अवकलज 3।"
+      },
+      {
+       "en": "So dy/dx = 3e^(3x).",
+       "hi": "इसलिए dy/dx = 3e^(3x)।"
+      },
+      {
+       "en": "For ln(5x) the outside is ln u with derivative 1/u, and the inside's is 5.",
+       "hi": "ln(5x) में बाहर ln u का अवकलज 1/u, अंदर का 5।"
+      },
+      {
+       "en": "So dy/dx = 5/(5x) = 1/x.",
+       "hi": "इसलिए dy/dx = 5/(5x) = 1/x।"
+      }
+     ],
+     "answer": {
+      "en": "3e^(3x) and 1/x.",
+      "hi": "3e^(3x) और 1/x।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now differentiate y = x e^x with the product rule.",
+       "hi": "अब गुणनफल नियम से y = x e^x का अवकलन करो।"
+      },
+      "shown": [
+       {
+        "en": "dy/dx = e^x + x e^x = e^x(1 + x).",
+        "hi": "dy/dx = e^x + x e^x = e^x(1 + x)।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For y = x e^x, dy/dx is",
+        "hi": "y = x e^x के लिए dy/dx है"
+       },
+       "options": [
+        {
+         "en": "x e^x",
+         "hi": "x e^x"
+        },
+        {
+         "en": "e^x(1 − x)",
+         "hi": "e^x(1 − x)"
+        },
+        {
+         "en": "e^x(1 + x)",
+         "hi": "e^x(1 + x)"
+        },
+        {
+         "en": "e^x",
+         "hi": "e^x"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The first term is missing.",
+         "hi": "पहला पद छूटा।"
+        },
+        {
+         "en": "The sign is plus.",
+         "hi": "चिह्न प्लस।"
+        },
+        {
+         "en": "Both terms appear.",
+         "hi": "दोनों पद आते।"
+        },
+        {
+         "en": "The x term is missing.",
+         "hi": "x पद छूटा।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch05-exp-log",
+     "before": {
+      "en": "The lab changes the base of an exponential and shows its slope at 0.",
+      "hi": "लैब चरघातांकी का आधार बदलती है और 0 पर ढाल दिखाती है।"
+     },
+     "after": {
+      "en": "Only base e gave a slope of 1 at 0, which is what makes e natural.",
+      "hi": "सिर्फ़ आधार e ने 0 पर ढाल 1 दी, इसीलिए e स्वाभाविक है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "For a logarithm the inside's derivative cancels its own coefficient.",
+      "hi": "लघुगणक में अंदर का अवकलज गुणांक काट देता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of e^(−x) is",
+       "hi": "e^(−x) का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "e^(−x)",
+        "hi": "e^(−x)"
+       },
+       {
+        "en": "−x e^(−x)",
+        "hi": "−x e^(−x)"
+       },
+       {
+        "en": "e^x",
+        "hi": "e^x"
+       },
+       {
+        "en": "−e^(−x)",
+        "hi": "−e^(−x)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Inside not differentiated.",
+        "hi": "अंदर का अवकलन नहीं।"
+       },
+       {
+        "en": "No extra x.",
+        "hi": "कोई अतिरिक्त x नहीं।"
+       },
+       {
+        "en": "The base stays e^(−x).",
+        "hi": "आधार e^(−x) रहता।"
+       },
+       {
+        "en": "The inside's derivative is −1.",
+        "hi": "अंदर का अवकलज −1।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The derivative of ln x is ln x.",
+      "hi": "ln x का अवकलज ln x है।"
+     },
+     "right": {
+      "en": "It is 1/x, not ln x; a logarithm's derivative is a power of x.",
+      "hi": "वह 1/x है, ln x नहीं; लघुगणक का अवकलज x की घात है।"
+     },
+     "why": {
+      "en": "So d(ln x)/dx = 1/x for every x > 0.",
+      "hi": "इसलिए हर x > 0 के लिए d(ln x)/dx = 1/x।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "d(e^x)/dx = e^x and d(a^x)/dx = a^x ln a.",
+       "hi": "d(e^x)/dx = e^x और d(a^x)/dx = a^x ln a।"
+      },
+      {
+       "en": "d(ln x)/dx = 1/x and d(log a x)/dx = 1/(x ln a).",
+       "hi": "d(ln x)/dx = 1/x और d(log a x)/dx = 1/(x ln a)।"
+      },
+      {
+       "en": "The chain rule carries the inside's derivative along.",
+       "hi": "शृंखला नियम अंदर का अवकलज साथ लाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The curve whose slope equals its height is e^x, which is why a balance can grow in proportion to itself.",
+      "hi": "जिस वक्र की ढाल उसकी ऊँचाई हो वह e^x है, इसीलिए रकम अपने अनुपात में बढ़ सकती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "d(e^x)/dx is",
+       "hi": "d(e^x)/dx है"
+      },
+      "options": [
+       {
+        "en": "e^x",
+        "hi": "e^x"
+       },
+       {
+        "en": "x e^x",
+        "hi": "x e^x"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "e^(x−1)",
+        "hi": "e^(x−1)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "It is its own derivative.",
+        "hi": "वह अपना अवकलज है।"
+       },
+       {
+        "en": "No extra x.",
+        "hi": "कोई अतिरिक्त x नहीं।"
+       },
+       {
+        "en": "Not 1.",
+        "hi": "1 नहीं।"
+       },
+       {
+        "en": "The exponent does not change.",
+        "hi": "घात नहीं बदलती।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "d(ln x)/dx is",
+       "hi": "d(ln x)/dx है"
+      },
+      "options": [
+       {
+        "en": "e^x",
+        "hi": "e^x"
+       },
+       {
+        "en": "1/x",
+        "hi": "1/x"
+       },
+       {
+        "en": "ln x",
+        "hi": "ln x"
+       },
+       {
+        "en": "x",
+        "hi": "x"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not a power of x.",
+        "hi": "x की घात नहीं।"
+       },
+       {
+        "en": "The logarithm's derivative is 1/x.",
+        "hi": "लघुगणक का अवकलज 1/x।"
+       },
+       {
+        "en": "Not itself.",
+        "hi": "ख़ुद नहीं।"
+       },
+       {
+        "en": "Not x.",
+        "hi": "x नहीं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "d(a^x)/dx is",
+       "hi": "d(a^x)/dx है"
+      },
+      "options": [
+       {
+        "en": "x a^(x−1)",
+        "hi": "x a^(x−1)"
+       },
+       {
+        "en": "a^x / ln a",
+        "hi": "a^x / ln a"
+       },
+       {
+        "en": "a^x ln a",
+        "hi": "a^x ln a"
+       },
+       {
+        "en": "a^x",
+        "hi": "a^x"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the power rule.",
+        "hi": "वह घात नियम।"
+       },
+       {
+        "en": "It multiplies.",
+        "hi": "गुणा करता।"
+       },
+       {
+        "en": "The extra factor is ln a.",
+        "hi": "अतिरिक्त गुणक ln a।"
+       },
+       {
+        "en": "That is base e only.",
+        "hi": "वह सिर्फ़ आधार e।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of e^(4x) is",
+       "hi": "e^(4x) का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "e^(4x)",
+        "hi": "e^(4x)"
+       },
+       {
+        "en": "4x e^(4x)",
+        "hi": "4x e^(4x)"
+       },
+       {
+        "en": "e^(4x)/4",
+        "hi": "e^(4x)/4"
+       },
+       {
+        "en": "4e^(4x)",
+        "hi": "4e^(4x)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Inside not differentiated.",
+        "hi": "अंदर का अवकलन नहीं।"
+       },
+       {
+        "en": "No extra x.",
+        "hi": "कोई अतिरिक्त x नहीं।"
+       },
+       {
+        "en": "It multiplies.",
+        "hi": "गुणा करता।"
+       },
+       {
+        "en": "The inside 4 multiplies.",
+        "hi": "अंदर का 4 गुणा।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of log x to base 10 is",
+       "hi": "आधार 10 पर log x का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "1/(x ln 10)",
+        "hi": "1/(x ln 10)"
+       },
+       {
+        "en": "1/x",
+        "hi": "1/x"
+       },
+       {
+        "en": "ln 10 / x",
+        "hi": "ln 10 / x"
+       },
+       {
+        "en": "10/x",
+        "hi": "10/x"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The base brings ln 10.",
+        "hi": "आधार ln 10 लाता।"
+       },
+       {
+        "en": "That is base e only.",
+        "hi": "वह सिर्फ़ आधार e।"
+       },
+       {
+        "en": "It divides.",
+        "hi": "भाग करता।"
+       },
+       {
+        "en": "10 is not a factor.",
+        "hi": "10 गुणक नहीं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of x² e^x is",
+       "hi": "x² e^x का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "e^x(x² − 2x)",
+        "hi": "e^x(x² − 2x)"
+       },
+       {
+        "en": "e^x(x² + 2x)",
+        "hi": "e^x(x² + 2x)"
+       },
+       {
+        "en": "2x e^x",
+        "hi": "2x e^x"
+       },
+       {
+        "en": "x² e^x",
+        "hi": "x² e^x"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sign is plus.",
+        "hi": "चिह्न प्लस।"
+       },
+       {
+        "en": "Both terms appear.",
+        "hi": "दोनों पद आते।"
+       },
+       {
+        "en": "The x² term is missing.",
+        "hi": "x² छूटा।"
+       },
+       {
+        "en": "The 2x term is missing.",
+        "hi": "2x छूटा।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "ln(e^3) equals",
+       "hi": "ln(e^3) बराबर है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3e",
+        "hi": "3e"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "e",
+        "hi": "e"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Not 1.",
+        "hi": "1 नहीं।"
+       },
+       {
+        "en": "No extra e.",
+        "hi": "कोई अतिरिक्त e नहीं।"
+       },
+       {
+        "en": "The logarithm undoes the exponential.",
+        "hi": "लघुगणक चरघातांकी उलटता।"
+       },
+       {
+        "en": "e is the base.",
+        "hi": "e आधार।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "For B = 1000e^(0.05t), the rate of growth at t = 0 is",
+       "hi": "B = 1000e^(0.05t) में t = 0 पर वृद्धि दर है"
+      },
+      "options": [
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "0.05",
+        "hi": "0.05"
+       },
+       {
+        "en": "1050",
+        "hi": "1050"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the balance.",
+        "hi": "वह रकम है।"
+       },
+       {
+        "en": "That is the rate constant.",
+        "hi": "वह दर अचर।"
+       },
+       {
+        "en": "That is the balance after a step.",
+        "hi": "वह एक क़दम बाद की रकम।"
+       },
+       {
+        "en": "dB/dt = 50e^(0.05t), so 50 at 0.",
+        "hi": "dB/dt = 50e^(0.05t), 0 पर 50।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Logarithmic differentiation",
+    "hi": "लघुगणकीय अवकलन"
+   },
+   "short": {
+    "en": "Logarithmic differentiation",
+    "hi": "लघुगणकीय अवकलन"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Say when taking a logarithm makes a derivative easier.",
+     "hi": "लघुगणक लेने से अवकलज कब आसान होता है, यह बताना।"
+    },
+    {
+     "en": "Differentiate a product of powers with logarithms.",
+     "hi": "घातों के गुणनफल का अवकलन लघुगणक से करना।"
+    },
+    {
+     "en": "Differentiate a function of the form x^x.",
+     "hi": "x^x जैसे फलन का अवकलन करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Logarithmic differentiation",
+     "hi": "लघुगणकीय अवकलन",
+     "gloss": {
+      "en": "Taking logarithms of both sides before differentiating.",
+      "hi": "अवकलन से पहले दोनों तरफ़ का लघुगणक लेना।"
+     }
+    },
+    {
+     "en": "Product of powers",
+     "hi": "घातों का गुणनफल",
+     "gloss": {
+      "en": "A product or quotient of terms raised to powers.",
+      "hi": "घात वाले पदों का गुणनफल या भागफल।"
+     }
+    },
+    {
+     "en": "Implicit differentiation",
+     "hi": "अस्पष्ट अवकलन",
+     "gloss": {
+      "en": "Differentiating an equation that is not solved for y.",
+      "hi": "बिना हल किए समीकरण का अवकलन।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: d(ln x)/dx is",
+      "hi": "इस चैप्टर का टॉपिक 4: d(ln x)/dx है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "1/x",
+       "hi": "1/x"
+      },
+      "options": [
+       {
+        "en": "ln x",
+        "hi": "ln x"
+       },
+       {
+        "en": "x",
+        "hi": "x"
+       },
+       {
+        "en": "e^x",
+        "hi": "e^x"
+       },
+       {
+        "en": "x²",
+        "hi": "x²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The logarithm's derivative is 1/x.",
+        "hi": "लघुगणक का अवकलज 1/x।"
+       },
+       {
+        "en": "Not itself.",
+        "hi": "ख़ुद नहीं।"
+       },
+       {
+        "en": "Not x.",
+        "hi": "x नहीं।"
+       },
+       {
+        "en": "Not a power of x.",
+        "hi": "x की घात नहीं।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A chemist needs the rate of change of a formula with five multiplied powers. Multiplying it out first would take pages; taking a logarithm turns the products into sums.",
+      "hi": "रसायनशास्त्री को पाँच गुणा किए घातों वाले सूत्र की बदलने की दर चाहिए। पहले गुणा करने में पन्ने लगेंगे; लघुगणक लेने से गुणनफल जोड़ बन जाते हैं।"
+     },
+     "question": {
+      "en": "How does a logarithm make a product easier to differentiate?",
+      "hi": "लघुगणक गुणनफल का अवकलन आसान कैसे कर देता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Products become sums",
+      "hi": "गुणनफल जोड़ बनते हैं"
+     },
+     "plain": {
+      "en": "Taking logarithms of both sides turns products into sums and powers into multipliers, and then differentiating is one step.",
+      "hi": "दोनों तरफ़ लघुगणक लेने से गुणनफल जोड़ बनते हैं और घातें गुणक, फिर अवकलन एक क़दम है।"
+     },
+     "body": [
+      {
+       "en": "For y = u × v, ln y = ln u + ln v, so (1/y)dy/dx = u′/u + v′/v.",
+       "hi": "y = u × v के लिए ln y = ln u + ln v, इसलिए (1/y)dy/dx = u′/u + v′/v।"
+      },
+      {
+       "en": "For a power, ln(u^n) = n ln u, so the exponent comes down as a multiplier.",
+       "hi": "घात के लिए ln(u^n) = n ln u, इसलिए घात गुणक बनकर नीचे आती है।"
+      },
+      {
+       "en": "A function like x^x has a variable in both places; a logarithm brings the exponent down so the ordinary rules apply.",
+       "hi": "x^x जैसे फलन में चर दोनों जगह है; लघुगणक घात नीचे लाता है और साधारण नियम चलते हैं।"
+      }
+     ],
+     "board": {
+      "en": "For y = f(x), ln y = ln f(x) and dy/dx = y × d(ln f)/dx.",
+      "hi": "y = f(x) के लिए ln y = ln f(x) और dy/dx = y × d(ln f)/dx।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Logs turn products into sums",
+      "hi": "लघुगणक गुणनफल को जोड़ बनाते"
+     },
+     "caption": {
+      "en": "A product of three powers on the left and the same expression as a sum of logarithms on the right, with the derivative step below.",
+      "hi": "बाएँ तीन घातों का गुणनफल और दाएँ वही व्यंजक लघुगणकों के जोड़ के रूप में, नीचे अवकलन का क़दम।"
+     },
+     "alt": {
+      "en": "A table of logarithmic differentiation: take logs, differentiate both sides, multiply back by y.",
+      "hi": "तीन क़दमों की तालिका: लघुगणक लो, दोनों तरफ़ अवकलन करो, y से गुणा करो।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Logs first, then differentiate",
+       "hi": "पहले लघुगणक, फिर अवकलन"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "log rule",
+       "hi": "लघुगणक नियम"
+      },
+      "r1b": {
+       "en": "logarithmic differentiation",
+       "hi": "लघुगणकीय अवकलन"
+      },
+      "r2": {
+       "en": "product of powers",
+       "hi": "घातों का गुणनफल"
+      },
+      "r2b": {
+       "en": "becomes a sum",
+       "hi": "जोड़ बन जाता"
+      },
+      "r3": {
+       "en": "then",
+       "hi": "फिर"
+      },
+      "r3b": {
+       "en": "differentiate both sides",
+       "hi": "दोनों तरफ़ अवकलन"
+      },
+      "r4": {
+       "en": "last",
+       "hi": "अंत में"
+      },
+      "r4b": {
+       "en": "multiply back by y",
+       "hi": "y से गुणा करो"
+      },
+      "r5": {
+       "en": "implicit",
+       "hi": "अस्पष्ट"
+      },
+      "r5b": {
+       "en": "implicit differentiation",
+       "hi": "अस्पष्ट अवकलन"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Differentiate y = x^x.",
+      "hi": "y = x^x का अवकलन करो।"
+     },
+     "steps": [
+      {
+       "en": "Take logarithms: ln y = x ln x.",
+       "hi": "लघुगणक लो: ln y = x ln x।"
+      },
+      {
+       "en": "Differentiate both sides: (1/y)dy/dx = ln x + x × (1/x) = ln x + 1.",
+       "hi": "दोनों तरफ़ अवकलन: (1/y)dy/dx = ln x + x × (1/x) = ln x + 1।"
+      },
+      {
+       "en": "Multiply by y: dy/dx = x^x (ln x + 1).",
+       "hi": "y से गुणा करो: dy/dx = x^x (ln x + 1)।"
+      },
+      {
+       "en": "So the derivative of x^x is x^x(1 + ln x).",
+       "hi": "इसलिए x^x का अवकलज x^x(1 + ln x) है।"
+      }
+     ],
+     "answer": {
+      "en": "dy/dx = x^x(1 + ln x).",
+      "hi": "dy/dx = x^x(1 + ln x)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now differentiate y = x² e^x the same way.",
+       "hi": "अब उसी तरीक़े से y = x² e^x का अवकलन करो।"
+      },
+      "shown": [
+       {
+        "en": "ln y = 2 ln x + x, so (1/y)dy/dx = 2/x + 1 and dy/dx = x² e^x (2/x + 1).",
+        "hi": "ln y = 2 ln x + x, इसलिए (1/y)dy/dx = 2/x + 1 और dy/dx = x² e^x (2/x + 1)।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For y = x^x, dy/dx is",
+        "hi": "y = x^x के लिए dy/dx है"
+       },
+       "options": [
+        {
+         "en": "x^x ln x",
+         "hi": "x^x ln x"
+        },
+        {
+         "en": "x^x(1 + ln x)",
+         "hi": "x^x(1 + ln x)"
+        },
+        {
+         "en": "x^x",
+         "hi": "x^x"
+        },
+        {
+         "en": "x x^(x−1)",
+         "hi": "x x^(x−1)"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The 1 is missing.",
+         "hi": "1 छूटा।"
+        },
+        {
+         "en": "The logarithm step gives 1 + ln x.",
+         "hi": "लघुगणक से 1 + ln x आता।"
+        },
+        {
+         "en": "That forgets the log term.",
+         "hi": "वह लघुगणक पद भूलता।"
+        },
+        {
+         "en": "The power rule needs a constant power.",
+         "hi": "घात नियम के लिए अचर घात चाहिए।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch05-which-method",
+     "before": {
+      "en": "The lab shows functions one by one and asks which differentiation method fits each.",
+      "hi": "लैब फलन दिखाती है और पूछती है किस पर कौन तरीक़ा चलता है।"
+     },
+     "after": {
+      "en": "The products of powers and the x^x case needed the logarithm; plain sums did not.",
+      "hi": "घातों के गुणनफल और x^x को लघुगणक चाहिए था; साधारण जोड़ को नहीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Take the logarithm of both sides first.",
+      "hi": "पहले दोनों तरफ़ का लघुगणक लो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "ln(x³) equals",
+       "hi": "ln(x³) बराबर है"
+      },
+      "options": [
+       {
+        "en": "ln 3 + ln x",
+        "hi": "ln 3 + ln x"
+       },
+       {
+        "en": "3 + ln x",
+        "hi": "3 + ln x"
+       },
+       {
+        "en": "3 ln x",
+        "hi": "3 ln x"
+       },
+       {
+        "en": "(ln x)³",
+        "hi": "(ln x)³"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 is not a factor inside.",
+        "hi": "3 अंदर गुणक नहीं।"
+       },
+       {
+        "en": "The 3 multiplies the log.",
+        "hi": "3 लघुगणक से गुणा करता।"
+       },
+       {
+        "en": "The power comes down.",
+        "hi": "घात नीचे आती।"
+       },
+       {
+        "en": "The power is not applied to the log.",
+        "hi": "घात लघुगणक पर नहीं।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Logarithmic differentiation is only for products.",
+      "hi": "लघुगणकीय अवकलन सिर्फ़ गुणनफल के लिए है।"
+     },
+     "right": {
+      "en": "It also handles quotients, powers and functions with the variable in the exponent, like x^x.",
+      "hi": "वह भागफल, घातें और वे फलन भी सँभालता है जिनमें चर घात में हो, जैसे x^x।"
+     },
+     "why": {
+      "en": "It is a convenience, not a separate rule: the chain rule still does the work.",
+      "hi": "वह सुविधा है, अलग नियम नहीं: काम शृंखला नियम ही करता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Take logarithms to turn products into sums and powers into multipliers.",
+       "hi": "लघुगणक से गुणनफल जोड़ और घातें गुणक बनतीं।"
+      },
+      {
+       "en": "Then differentiate implicitly and multiply back by y.",
+       "hi": "फिर अस्पष्ट अवकलन करो और y से गुणा।"
+      },
+      {
+       "en": "x^x differentiates to x^x(1 + ln x).",
+       "hi": "x^x का अवकलज x^x(1 + ln x)।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A logarithm turns the chemist's five multiplied powers into five added terms, and the derivative of a sum is one term at a time.",
+      "hi": "लघुगणक रसायनशास्त्री के पाँच गुणा किए घातों को पाँच जुड़े पदों में बदल देता है, और जोड़ का अवकलज एक-एक पद है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Logarithmic differentiation is most useful for",
+       "hi": "लघुगणकीय अवकलन सबसे उपयोगी है"
+      },
+      "options": [
+       {
+        "en": "sums of constants",
+        "hi": "अचरों के जोड़"
+       },
+       {
+        "en": "linear functions",
+        "hi": "रैखिक फलन"
+       },
+       {
+        "en": "constants",
+        "hi": "अचर"
+       },
+       {
+        "en": "products of powers",
+        "hi": "घातों के गुणनफल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sums are already easy.",
+        "hi": "जोड़ पहले से आसान।"
+       },
+       {
+        "en": "A line needs no logs.",
+        "hi": "रेखा को लघुगणक नहीं चाहिए।"
+       },
+       {
+        "en": "A constant has derivative 0.",
+        "hi": "अचर का अवकलज 0।"
+       },
+       {
+        "en": "Logs turn products into sums.",
+        "hi": "लघुगणक गुणनफल को जोड़ बनाते।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "ln(uv) equals",
+       "hi": "ln(uv) बराबर है"
+      },
+      "options": [
+       {
+        "en": "ln u + ln v",
+        "hi": "ln u + ln v"
+       },
+       {
+        "en": "ln u × ln v",
+        "hi": "ln u × ln v"
+       },
+       {
+        "en": "ln u − ln v",
+        "hi": "ln u − ln v"
+       },
+       {
+        "en": "ln(u + v)",
+        "hi": "ln(u + v)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Products become sums.",
+        "hi": "गुणनफल जोड़ बनते।"
+       },
+       {
+        "en": "That is not the rule.",
+        "hi": "वह नियम नहीं।"
+       },
+       {
+        "en": "Minus is for a quotient.",
+        "hi": "माइनस भागफल के लिए।"
+       },
+       {
+        "en": "The log of a sum is different.",
+        "hi": "जोड़ का लघुगणक अलग।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = x^x, ln y equals",
+       "hi": "y = x^x के लिए ln y बराबर है"
+      },
+      "options": [
+       {
+        "en": "x^x",
+        "hi": "x^x"
+       },
+       {
+        "en": "x ln x",
+        "hi": "x ln x"
+       },
+       {
+        "en": "x + ln x",
+        "hi": "x + ln x"
+       },
+       {
+        "en": "ln x / x",
+        "hi": "ln x / x"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is y itself.",
+        "hi": "वह y ख़ुद।"
+       },
+       {
+        "en": "The power comes down.",
+        "hi": "घात नीचे आती।"
+       },
+       {
+        "en": "It is a product, not a sum.",
+        "hi": "वह गुणनफल है, जोड़ नहीं।"
+       },
+       {
+        "en": "No division.",
+        "hi": "कोई भाग नहीं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "ln(x^5) equals",
+       "hi": "ln(x^5) बराबर है"
+      },
+      "options": [
+       {
+        "en": "ln 5 + ln x",
+        "hi": "ln 5 + ln x"
+       },
+       {
+        "en": "5 + ln x",
+        "hi": "5 + ln x"
+       },
+       {
+        "en": "5 ln x",
+        "hi": "5 ln x"
+       },
+       {
+        "en": "(ln x)^5",
+        "hi": "(ln x)^5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5 is not a factor.",
+        "hi": "5 गुणक नहीं।"
+       },
+       {
+        "en": "The 5 multiplies.",
+        "hi": "5 गुणा करता।"
+       },
+       {
+        "en": "The power comes down.",
+        "hi": "घात नीचे आती।"
+       },
+       {
+        "en": "The power is not on the log.",
+        "hi": "घात लघुगणक पर नहीं।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "For y = u v, (1/y)dy/dx equals",
+       "hi": "y = u v के लिए (1/y)dy/dx बराबर है"
+      },
+      "options": [
+       {
+        "en": "u′v′",
+        "hi": "u′v′"
+       },
+       {
+        "en": "u′ + v′",
+        "hi": "u′ + v′"
+       },
+       {
+        "en": "u v",
+        "hi": "u v"
+       },
+       {
+        "en": "u′/u + v′/v",
+        "hi": "u′/u + v′/v"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is not the rule.",
+        "hi": "वह नियम नहीं।"
+       },
+       {
+        "en": "Each factor divides by itself.",
+        "hi": "हर गुणक अपने से भाग।"
+       },
+       {
+        "en": "That is the function.",
+        "hi": "वह फलन है।"
+       },
+       {
+        "en": "Logs give one term per factor.",
+        "hi": "लघुगणक हर गुणक का एक पद देते।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The derivative of x^x at x = 1 is",
+       "hi": "x = 1 पर x^x का अवकलज है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "e",
+        "hi": "e"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "x^x(1 + ln x) at 1 is 1(1 + 0).",
+        "hi": "x^x(1 + ln x), 1 पर 1(1 + 0)।"
+       },
+       {
+        "en": "The log term is not zero overall.",
+        "hi": "लघुगणक पद कुल शून्य नहीं।"
+       },
+       {
+        "en": "e is the value at a different point.",
+        "hi": "e किसी और बिंदु का मान।"
+       },
+       {
+        "en": "2 would need ln x = 1.",
+        "hi": "2 के लिए ln x = 1 चाहिए।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A logarithm turns a quotient into",
+       "hi": "लघुगणक भागफल को बनाता है"
+      },
+      "options": [
+       {
+        "en": "a power",
+        "hi": "घात"
+       },
+       {
+        "en": "a difference",
+        "hi": "अंतर"
+       },
+       {
+        "en": "a sum",
+        "hi": "जोड़"
+       },
+       {
+        "en": "a product",
+        "hi": "गुणनफल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Powers come from multipliers.",
+        "hi": "घात गुणक से आती।"
+       },
+       {
+        "en": "Division becomes subtraction.",
+        "hi": "भाग घटाव बनता।"
+       },
+       {
+        "en": "Sums come from products.",
+        "hi": "जोड़ गुणनफल से आते।"
+       },
+       {
+        "en": "Products come from sums.",
+        "hi": "गुणनफल जोड़ से आते।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The chemist's five multiplied powers become, after taking logs,",
+       "hi": "रसायनशास्त्री के पाँच गुणा घातें, लघुगणक के बाद बनती हैं"
+      },
+      "options": [
+       {
+        "en": "one power",
+        "hi": "एक घात"
+       },
+       {
+        "en": "a constant",
+        "hi": "एक अचर"
+       },
+       {
+        "en": "five added terms",
+        "hi": "पाँच जुड़े पद"
+       },
+       {
+        "en": "five multiplied terms",
+        "hi": "पाँच गुणा पद"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Each factor keeps its own term.",
+        "hi": "हर गुणक का अपना पद।"
+       },
+       {
+        "en": "They are not constant.",
+        "hi": "वे अचर नहीं।"
+       },
+       {
+        "en": "Products become sums.",
+        "hi": "गुणनफल जोड़ बनते।"
+       },
+       {
+        "en": "They were already multiplied.",
+        "hi": "वे पहले से गुणा थे।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Derivatives of parametric forms",
+    "hi": "प्राचलिक रूपों के अवकलज"
+   },
+   "short": {
+    "en": "Parametric forms",
+    "hi": "प्राचलिक रूप"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5.6"
+   ],
+   "outcomes": [
+    {
+     "en": "Read x and y as functions of a parameter t.",
+     "hi": "x और y को प्राचल t के फलन के रूप में पढ़ना।"
+    },
+    {
+     "en": "Write dy/dx as a ratio of two derivatives in t.",
+     "hi": "dy/dx को t में दो अवकलजों के अनुपात के रूप में लिखना।"
+    },
+    {
+     "en": "Find a tangent from a parametric curve.",
+     "hi": "प्राचलिक वक्र से स्पर्श रेखा निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Parametric form",
+     "hi": "प्राचलिक रूप",
+     "gloss": {
+      "en": "Writing a curve as x and y in terms of a third variable.",
+      "hi": "वक्र को तीसरे चर के रूप में x और y से लिखना।"
+     }
+    },
+    {
+     "en": "Parameter",
+     "hi": "प्राचल",
+     "gloss": {
+      "en": "The third variable t that drives both x and y.",
+      "hi": "तीसरा चर t जो x और y दोनों चलाता है।"
+     }
+    },
+    {
+     "en": "Ratio of derivatives",
+     "hi": "अवकलजों का अनुपात",
+     "gloss": {
+      "en": "dy/dx written as (dy/dt) divided by (dx/dt).",
+      "hi": "dy/dx को (dy/dt) भाग (dx/dt) के रूप में।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5: dy/dx = x^x(1 + ln x) came from",
+      "hi": "इस चैप्टर का टॉपिक 5: dy/dx = x^x(1 + ln x) आया"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "logarithmic differentiation",
+       "hi": "लघुगणकीय अवकलन"
+      },
+      "options": [
+       {
+        "en": "the product rule alone",
+        "hi": "सिर्फ़ गुणनफल नियम"
+       },
+       {
+        "en": "a table of limits",
+        "hi": "सीमाओं की तालिका"
+       },
+       {
+        "en": "the area formula",
+        "hi": "क्षेत्रफल सूत्र"
+       },
+       {
+        "en": "the quotient rule alone",
+        "hi": "सिर्फ़ भागफल नियम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "x is in the exponent.",
+        "hi": "x घात में है।"
+       },
+       {
+        "en": "A product rule cannot move the exponent.",
+        "hi": "गुणनफल नियम घात नहीं हटाता।"
+       },
+       {
+        "en": "Area plays no part.",
+        "hi": "क्षेत्रफल का कोई भाग नहीं।"
+       },
+       {
+        "en": "Logs brought the power down.",
+        "hi": "लघुगणक ने घात नीचे लाई।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A satellite's path is recorded as x = a cos t, y = b sin t. The tracker wants the slope of the path, not the speed in time.",
+      "hi": "उपग्रह का पथ x = a cos t, y = b sin t के रूप में दर्ज है। ट्रैकर को पथ की ढाल चाहिए, समय में गति नहीं।"
+     },
+     "question": {
+      "en": "How do you get dy/dx when x and y are each given in terms of t?",
+      "hi": "जब x और y दोनों t में दिए हों तो dy/dx कैसे निकले?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Divide the two derivatives",
+      "hi": "दोनों अवकलजों को भाग दो"
+     },
+     "plain": {
+      "en": "If x and y are both functions of a parameter t, then dy/dx is the y-derivative in t divided by the x-derivative in t, and the parameter cancels from the slope.",
+      "hi": "यदि x और y दोनों प्राचल t के फलन हैं, तो dy/dx = (dy/dt) ÷ (dx/dt), और ढाल से प्राचल कट जाता है।"
+     },
+     "body": [
+      {
+       "en": "dy/dx = (dy/dt) / (dx/dt), provided dx/dt is not zero.",
+       "hi": "dy/dx = (dy/dt) / (dx/dt), बशर्ते dx/dt शून्य न हो।"
+      },
+      {
+       "en": "The parameter t stays in the answer, so the slope is known at each t.",
+       "hi": "प्राचल t उत्तर में रहता है, इसलिए हर t पर ढाल मिलती है।"
+      },
+      {
+       "en": "A vertical tangent appears where dx/dt = 0 and dy/dt is not zero.",
+       "hi": "जहाँ dx/dt = 0 और dy/dt शून्य नहीं, वहाँ ऊर्ध्वाधर स्पर्श रेखा।"
+      }
+     ],
+     "board": {
+      "en": "dy/dx = (dy/dt) / (dx/dt).",
+      "hi": "dy/dx = (dy/dt) / (dx/dt)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The parameter cancels from the slope",
+      "hi": "ढाल से प्राचल कट जाता है"
+     },
+     "caption": {
+      "en": "On the left a curve with x and y both driven by t; on the right the two derivatives and their ratio.",
+      "hi": "बाएँ वक्र जिसमें x और y दोनों t से चलते हैं; दाएँ दोनों अवकलज और उनका अनुपात।"
+     },
+     "alt": {
+      "en": "A table of the parametric form, the two separate derivatives, and the ratio that gives the slope.",
+      "hi": "प्राचलिक रूप, दो अलग अवकलज, और ढाल देने वाले अनुपात की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"14\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"14\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"14\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"14\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"14\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"14\" y=\"208\" text-anchor=\"start\" style=\"font-size:11.4px\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Parametric slope",
+       "hi": "प्राचलिक ढाल"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it gives",
+       "hi": "क्या देता"
+      },
+      "r1": {
+       "en": "parametric form",
+       "hi": "प्राचलिक रूप"
+      },
+      "r1b": {
+       "en": "x = f(t), y = g(t)",
+       "hi": "x = f(t), y = g(t)"
+      },
+      "r2": {
+       "en": "parameter",
+       "hi": "प्राचल"
+      },
+      "r2b": {
+       "en": "t drives both",
+       "hi": "t दोनों चलाता"
+      },
+      "r3": {
+       "en": "dy/dt",
+       "hi": "dy/dt"
+      },
+      "r3b": {
+       "en": "slope in time for y",
+       "hi": "y की समय में ढाल"
+      },
+      "r4": {
+       "en": "dx/dt",
+       "hi": "dx/dt"
+      },
+      "r4b": {
+       "en": "slope in time for x",
+       "hi": "x की समय में ढाल"
+      },
+      "r5": {
+       "en": "ratio of derivatives",
+       "hi": "अवकलजों का अनुपात"
+      },
+      "r5b": {
+       "en": "dy/dx = (dy/dt)/(dx/dt)",
+       "hi": "dy/dx = (dy/dt)/(dx/dt)"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find dy/dx for x = a cos t, y = b sin t.",
+      "hi": "x = a cos t, y = b sin t के लिए dy/dx निकालो।"
+     },
+     "steps": [
+      {
+       "en": "dx/dt = −a sin t.",
+       "hi": "dx/dt = −a sin t।"
+      },
+      {
+       "en": "dy/dt = b cos t.",
+       "hi": "dy/dt = b cos t।"
+      },
+      {
+       "en": "Divide: dy/dx = (b cos t) / (−a sin t).",
+       "hi": "भाग दो: dy/dx = (b cos t) / (−a sin t)।"
+      },
+      {
+       "en": "So dy/dx = −(b/a) cot t.",
+       "hi": "इसलिए dy/dx = −(b/a) cot t।"
+      }
+     ],
+     "answer": {
+      "en": "dy/dx = −(b/a) cot t.",
+      "hi": "dy/dx = −(b/a) cot t।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find dy/dx for x = t², y = t³.",
+       "hi": "अब x = t², y = t³ के लिए dy/dx निकालो।"
+      },
+      "shown": [
+       {
+        "en": "dx/dt = 2t and dy/dt = 3t², so dy/dx = 3t²/2t = 3t/2.",
+        "hi": "dx/dt = 2t और dy/dt = 3t², इसलिए dy/dx = 3t²/2t = 3t/2।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For x = a cos t, y = b sin t, dy/dx is",
+        "hi": "x = a cos t, y = b sin t के लिए dy/dx है"
+       },
+       "options": [
+        {
+         "en": "−(b/a) cot t",
+         "hi": "−(b/a) cot t"
+        },
+        {
+         "en": "(b/a) tan t",
+         "hi": "(b/a) tan t"
+        },
+        {
+         "en": "−(a/b) tan t",
+         "hi": "−(a/b) tan t"
+        },
+        {
+         "en": "(a/b) cot t",
+         "hi": "(a/b) cot t"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Both signs and the ratio come from dividing.",
+         "hi": "चिह्न और अनुपात दोनों भाग से आते।"
+        },
+        {
+         "en": "cos over −sin is −cot.",
+         "hi": "cos बटा −sin = −cot।"
+        },
+        {
+         "en": "The ratio is b over a.",
+         "hi": "अनुपात b बटा a है।"
+        },
+        {
+         "en": "The minus is dropped.",
+         "hi": "माइनस छूटा।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch05-which-method",
+     "before": {
+      "en": "The lab shows curves given parametrically and asks for the slope at a chosen t.",
+      "hi": "लैब प्राचलिक रूप में दिए वक्र दिखाती है और चुने t पर ढाल पूछती है।"
+     },
+     "after": {
+      "en": "Dividing the two derivatives gives the slope without eliminating t.",
+      "hi": "दोनों अवकलजों को भाग देने से t हटाए बिना ढाल मिलती है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Take the derivative of y first, then of x.",
+      "hi": "पहले y का अवकलज, फिर x का।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For x = t², dx/dt is",
+       "hi": "x = t² के लिए dx/dt है"
+      },
+      "options": [
+       {
+        "en": "t²",
+        "hi": "t²"
+       },
+       {
+        "en": "2t",
+        "hi": "2t"
+       },
+       {
+        "en": "t",
+        "hi": "t"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is x itself.",
+        "hi": "वह x ख़ुद।"
+       },
+       {
+        "en": "The power rule gives 2t.",
+        "hi": "घात नियम 2t देता।"
+       },
+       {
+        "en": "The power is 2.",
+        "hi": "घात 2 है।"
+       },
+       {
+        "en": "2 alone is not the derivative.",
+        "hi": "सिर्फ़ 2 अवकलज नहीं।"
+       }
+      ],
+      "id": "t06-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A parametric curve has no slope until t is known.",
+      "hi": "प्राचलिक वक्र की ढाल तब तक नहीं जब t ज्ञात हो।"
+     },
+     "right": {
+      "en": "The slope is a formula in t, so each value of t gives one point and one slope.",
+      "hi": "ढाल t में सूत्र है, इसलिए हर t एक बिंदु और एक ढाल देता है।"
+     },
+     "why": {
+      "en": "Eliminating t is optional; the ratio works without it.",
+      "hi": "t हटाना ज़रूरी नहीं; अनुपात उसके बिना भी चलता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Write dy/dx as (dy/dt) divided by (dx/dt).",
+       "hi": "dy/dx को (dy/dt) भाग (dx/dt) लिखो।"
+      },
+      {
+       "en": "The answer is still in t, so it gives the slope at each point.",
+       "hi": "उत्तर t में रहता है, हर बिंदु पर ढाल देता।"
+      },
+      {
+       "en": "dx/dt = 0 marks a vertical tangent.",
+       "hi": "dx/dt = 0 ऊर्ध्वाधर स्पर्श रेखा दर्शाता।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The tracker's slope is −(b/a) cot t: the two derivatives in time, divided, and the parameter t still names the point.",
+      "hi": "ट्रैकर की ढाल −(b/a) cot t है: समय में दो अवकलज, भाग दिए, और प्राचल t अब भी बिंदु बताता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For parametric x = f(t), y = g(t), dy/dx equals",
+       "hi": "प्राचलिक x = f(t), y = g(t) के लिए dy/dx बराबर है"
+      },
+      "options": [
+       {
+        "en": "dy/dt + dx/dt",
+        "hi": "dy/dt + dx/dt"
+       },
+       {
+        "en": "dy/dt × dx/dt",
+        "hi": "dy/dt × dx/dt"
+       },
+       {
+        "en": "(dy/dt)/(dx/dt)",
+        "hi": "(dy/dt)/(dx/dt)"
+       },
+       {
+        "en": "(dx/dt)/(dy/dt)",
+        "hi": "(dx/dt)/(dy/dt)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The rule divides.",
+        "hi": "नियम भाग देता।"
+       },
+       {
+        "en": "Not a product.",
+        "hi": "गुणनफल नहीं।"
+       },
+       {
+        "en": "y over x.",
+        "hi": "y बटा x।"
+       },
+       {
+        "en": "That is the reciprocal.",
+        "hi": "वह उल्टा है।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For x = t², y = t³, dy/dx is",
+       "hi": "x = t², y = t³ के लिए dy/dx है"
+      },
+      "options": [
+       {
+        "en": "2t/3",
+        "hi": "2t/3"
+       },
+       {
+        "en": "3t²/2",
+        "hi": "3t²/2"
+       },
+       {
+        "en": "t/2",
+        "hi": "t/2"
+       },
+       {
+        "en": "3t/2",
+        "hi": "3t/2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The order is reversed.",
+        "hi": "क्रम उल्टा है।"
+       },
+       {
+        "en": "A t was not cancelled.",
+        "hi": "एक t नहीं कटा।"
+       },
+       {
+        "en": "The 3 was lost.",
+        "hi": "3 छूटा।"
+       },
+       {
+        "en": "3t² over 2t is 3t/2.",
+        "hi": "3t² बटा 2t = 3t/2।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A vertical tangent occurs where",
+       "hi": "ऊर्ध्वाधर स्पर्श रेखा वहाँ जहाँ"
+      },
+      "options": [
+       {
+        "en": "dx/dt = 0",
+        "hi": "dx/dt = 0"
+       },
+       {
+        "en": "dy/dt = 0",
+        "hi": "dy/dt = 0"
+       },
+       {
+        "en": "dy/dx = 0",
+        "hi": "dy/dx = 0"
+       },
+       {
+        "en": "t = 0",
+        "hi": "t = 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A zero x-rate makes the ratio infinite.",
+        "hi": "x-दर शून्य से अनुपात अनंत।"
+       },
+       {
+        "en": "That gives a horizontal tangent.",
+        "hi": "वह क्षैतिज देता।"
+       },
+       {
+        "en": "That is horizontal.",
+        "hi": "वह क्षैतिज है।"
+       },
+       {
+        "en": "t = 0 need not be special.",
+        "hi": "t = 0 ज़रूरी नहीं ख़ास।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For x = cos t, dx/dt is",
+       "hi": "x = cos t के लिए dx/dt है"
+      },
+      "options": [
+       {
+        "en": "tan t",
+        "hi": "tan t"
+       },
+       {
+        "en": "−sin t",
+        "hi": "−sin t"
+       },
+       {
+        "en": "sin t",
+        "hi": "sin t"
+       },
+       {
+        "en": "−cos t",
+        "hi": "−cos t"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "tan is a ratio.",
+        "hi": "tan अनुपात है।"
+       },
+       {
+        "en": "The derivative of cos is −sin.",
+        "hi": "cos का अवकलज −sin।"
+       },
+       {
+        "en": "The sign is missing.",
+        "hi": "चिह्न छूटा।"
+       },
+       {
+        "en": "That is not the derivative.",
+        "hi": "वह अवकलज नहीं।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For x = a cos t, y = b sin t at t = π/2, dy/dx is",
+       "hi": "x = a cos t, y = b sin t, t = π/2 पर dy/dx है"
+      },
+      "options": [
+       {
+        "en": "−(b/a)",
+        "hi": "−(b/a)"
+       },
+       {
+        "en": "(b/a)",
+        "hi": "(b/a)"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "cot is not 1 there.",
+        "hi": "वहाँ cot 1 नहीं।"
+       },
+       {
+        "en": "That needs cot = −1.",
+        "hi": "उसके लिए cot = −1 चाहिए।"
+       },
+       {
+        "en": "cot(π/2) = 0.",
+        "hi": "cot(π/2) = 0।"
+       },
+       {
+        "en": "dx/dt = −a is not zero.",
+        "hi": "dx/dt = −a शून्य नहीं।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The parametric answer keeps t because",
+       "hi": "प्राचलिक उत्तर t रखता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "t is always 1",
+        "hi": "t सदैव 1"
+       },
+       {
+        "en": "t is a constant",
+        "hi": "t अचर है"
+       },
+       {
+        "en": "slopes do not depend on points",
+        "hi": "ढाल बिंदुओं पर निर्भर नहीं"
+       },
+       {
+        "en": "each t names a point and its slope",
+        "hi": "हर t एक बिंदु और उसकी ढाल बताता"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "t varies.",
+        "hi": "t बदलता है।"
+       },
+       {
+        "en": "t is the variable.",
+        "hi": "t चर है।"
+       },
+       {
+        "en": "Each point has its own slope.",
+        "hi": "हर बिंदु की अपनी ढाल।"
+       },
+       {
+        "en": "The curve is traced as t changes.",
+        "hi": "t बदलने से वक्र बनता।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Eliminating t before differentiating is",
+       "hi": "अवकलन से पहले t हटाना"
+      },
+      "options": [
+       {
+        "en": "optional",
+        "hi": "वैकल्पिक"
+       },
+       {
+        "en": "required",
+        "hi": "ज़रूरी"
+       },
+       {
+        "en": "impossible",
+        "hi": "असंभव"
+       },
+       {
+        "en": "the only method",
+        "hi": "एकमात्र तरीक़ा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The ratio works directly.",
+        "hi": "अनुपात सीधे चलता।"
+       },
+       {
+        "en": "It is not needed.",
+        "hi": "वह ज़रूरी नहीं।"
+       },
+       {
+        "en": "It can often be done.",
+        "hi": "वह अक्सर हो सकता।"
+       },
+       {
+        "en": "The ratio is simpler.",
+        "hi": "अनुपात आसान।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The satellite's slope formula is in t, so the tracker must also know",
+       "hi": "उपग्रह की ढाल t में है, इसलिए ट्रैकर को यह भी जानना है"
+      },
+      "options": [
+       {
+        "en": "the area",
+        "hi": "क्षेत्रफल"
+       },
+       {
+        "en": "the value of t at that point",
+        "hi": "उस बिंदु पर t का मान"
+       },
+       {
+        "en": "the value of a",
+        "hi": "a का मान"
+       },
+       {
+        "en": "the speed in time",
+        "hi": "समय में गति"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Area is not the slope.",
+        "hi": "क्षेत्रफल ढाल नहीं।"
+       },
+       {
+        "en": "t fixes the point.",
+        "hi": "t बिंदु तय करता।"
+       },
+       {
+        "en": "a sets the shape, not the point.",
+        "hi": "a आकार तय करता, बिंदु नहीं।"
+       },
+       {
+        "en": "Speed is dx/dt and dy/dt, not dy/dx.",
+        "hi": "गति dx/dt और dy/dt है।"
+       }
+      ],
+      "id": "t06-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t07",
+   "title": {
+    "en": "Second order derivative",
+    "hi": "द्वितीय कोटि का अवकलज"
+   },
+   "short": {
+    "en": "Second order derivative",
+    "hi": "द्वितीय कोटि का अवकलज"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5.7"
+   ],
+   "outcomes": [
+    {
+     "en": "Differentiate a derivative a second time.",
+     "hi": "अवकलज का अवकलन दूसरी बार करना।"
+    },
+    {
+     "en": "Read the sign of the second derivative.",
+     "hi": "द्वितीय अवकलज का चिह्न पढ़ना।"
+    },
+    {
+     "en": "Find a second derivative for a parametric curve.",
+     "hi": "प्राचलिक वक्र का द्वितीय अवकलज निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Second order derivative",
+     "hi": "द्वितीय कोटि का अवकलज",
+     "gloss": {
+      "en": "The derivative of the first derivative.",
+      "hi": "प्रथम अवकलज का अवकलज।"
+     }
+    },
+    {
+     "en": "Concave up",
+     "hi": "ऊपर की ओर अवतल",
+     "gloss": {
+      "en": "A curve whose slope is increasing, so the second derivative is positive.",
+      "hi": "वक्र जिसकी ढाल बढ़ती है, द्वितीय अवकलज धनात्मक।"
+     }
+    },
+    {
+     "en": "Acceleration",
+     "hi": "त्वरण",
+     "gloss": {
+      "en": "The second derivative of position in time.",
+      "hi": "समय में स्थिति का द्वितीय अवकलज।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 6: for x = a cos t, y = b sin t, dy/dx is",
+      "hi": "इस चैप्टर का टॉपिक 6: x = a cos t, y = b sin t के लिए dy/dx है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "−(b/a) cot t",
+       "hi": "−(b/a) cot t"
+      },
+      "options": [
+       {
+        "en": "(a/b) tan t",
+        "hi": "(a/b) tan t"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "(b/a) tan t",
+        "hi": "(b/a) tan t"
+       },
+       {
+        "en": "−(a/b) cot t",
+        "hi": "−(a/b) cot t"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The ratio is not flipped.",
+        "hi": "अनुपात उल्टा नहीं।"
+       },
+       {
+        "en": "cot, not tan.",
+        "hi": "cot, tan नहीं।"
+       },
+       {
+        "en": "y over x with the minus from −sin.",
+        "hi": "y बटा x, माइनस −sin से।"
+       },
+       {
+        "en": "The ratio is b over a.",
+        "hi": "अनुपात b बटा a।"
+       }
+      ],
+      "id": "t07-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A car's odometer gives position and its speedometer gives the first derivative. The driver feels the second one whenever the pedal moves.",
+      "hi": "कार का ओडोमीटर स्थिति देता और स्पीडोमीटर प्रथम अवकलज। पैडल हिलने पर चालक दूसरा महसूस करता।"
+     },
+     "question": {
+      "en": "What does differentiating the derivative tell you?",
+      "hi": "अवकलज का अवकलन क्या बताता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The slope of the slope",
+      "hi": "ढाल की ढाल"
+     },
+     "plain": {
+      "en": "The second order derivative is the derivative of dy/dx, written d²y/dx². It says how fast the slope itself is changing, which is why its sign tells you the curve bends up or down.",
+      "hi": "द्वितीय कोटि का अवकलज dy/dx का अवकलज है, d²y/dx² लिखा जाता है। यह बताता है ढाल ख़ुद कितनी तेज़ी से बदल रही, इसीलिए इसका चिह्न वक्र का झुकाव बताता है।"
+     },
+     "body": [
+      {
+       "en": "Differentiate once to get dy/dx, then differentiate that again.",
+       "hi": "एक बार अवकलन से dy/dx, फिर उसका फिर अवकलन।"
+      },
+      {
+       "en": "Positive second derivative means the slope is increasing, so the curve is concave up.",
+       "hi": "धनात्मक द्वितीय अवकलज का अर्थ ढाल बढ़ रही, वक्र ऊपर की ओर अवतल।"
+      },
+      {
+       "en": "For parametric curves, differentiate dy/dx in t and divide by dx/dt again.",
+       "hi": "प्राचलिक वक्रों में dy/dx का t में अवकलन कर फिर dx/dt से भाग दो।"
+      }
+     ],
+     "board": {
+      "en": "d²y/dx² = d/dx (dy/dx).",
+      "hi": "d²y/dx² = d/dx (dy/dx)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The slope of the slope",
+      "hi": "ढाल की ढाल"
+     },
+     "caption": {
+      "en": "A curve with its tangent drawn at two nearby points, showing the slope increasing, and the sign rule below.",
+      "hi": "वक्र पर दो निकट बिंदुओं पर स्पर्श रेखाएँ, ढाल बढ़ती हुई, और नीचे चिह्न का नियम।"
+     },
+     "alt": {
+      "en": "A table of the second order derivative: the two steps and what its sign means for the curve.",
+      "hi": "द्वितीय कोटि के अवकलज तक दो क़दम और उसके चिह्न का अर्थ बताने वाली तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"14\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"14\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"14\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"14\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"14\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"14\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\" style=\"font-size:12.2px\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Second order derivative",
+       "hi": "द्वितीय कोटि का अवकलज"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it gives",
+       "hi": "क्या देता"
+      },
+      "r1": {
+       "en": "slope",
+       "hi": "ढाल"
+      },
+      "r1b": {
+       "en": "dy/dx, the slope",
+       "hi": "dy/dx, ढाल"
+      },
+      "r2": {
+       "en": "again",
+       "hi": "दोबारा"
+      },
+      "r2b": {
+       "en": "differentiate again",
+       "hi": "फिर अवकलन"
+      },
+      "r3": {
+       "en": "result",
+       "hi": "परिणाम"
+      },
+      "r3b": {
+       "en": "second order derivative",
+       "hi": "द्वितीय कोटि का अवकलज"
+      },
+      "r4": {
+       "en": "concave up",
+       "hi": "ऊपर की ओर अवतल"
+      },
+      "r4b": {
+       "en": "sign is positive",
+       "hi": "चिह्न धनात्मक"
+      },
+      "r5": {
+       "en": "acceleration",
+       "hi": "त्वरण"
+      },
+      "r5b": {
+       "en": "second derivative of position",
+       "hi": "स्थिति का द्वितीय अवकलज"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find d²y/dx² for y = x³.",
+      "hi": "y = x³ के लिए d²y/dx² निकालो।"
+     },
+     "steps": [
+      {
+       "en": "dy/dx = 3x².",
+       "hi": "dy/dx = 3x²।"
+      },
+      {
+       "en": "Differentiate again: d/dx (3x²) = 6x.",
+       "hi": "फिर अवकलन: d/dx (3x²) = 6x।"
+      },
+      {
+       "en": "So d²y/dx² = 6x.",
+       "hi": "इसलिए d²y/dx² = 6x।"
+      },
+      {
+       "en": "At x = 1 the slope is increasing at 6 per unit.",
+       "hi": "x = 1 पर ढाल 6 प्रति इकाई बढ़ रही।"
+      }
+     ],
+     "answer": {
+      "en": "d²y/dx² = 6x.",
+      "hi": "d²y/dx² = 6x।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find d²y/dx² for y = sin x.",
+       "hi": "अब y = sin x के लिए d²y/dx² निकालो।"
+      },
+      "shown": [
+       {
+        "en": "dy/dx = cos x, so d²y/dx² = −sin x.",
+        "hi": "dy/dx = cos x, इसलिए d²y/dx² = −sin x।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For y = x³, d²y/dx² is",
+        "hi": "y = x³ के लिए d²y/dx² है"
+       },
+       "options": [
+        {
+         "en": "3x²",
+         "hi": "3x²"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "3x",
+         "hi": "3x"
+        },
+        {
+         "en": "6x",
+         "hi": "6x"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is the first derivative.",
+         "hi": "वह प्रथम अवकलज है।"
+        },
+        {
+         "en": "6 is the value at x = 1.",
+         "hi": "6, x = 1 पर मान।"
+        },
+        {
+         "en": "The power is wrong.",
+         "hi": "घात ग़लत।"
+        },
+        {
+         "en": "3x² differentiates to 6x.",
+         "hi": "3x² का अवकलज 6x।"
+        }
+       ],
+       "id": "t07-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch05-which-method",
+     "before": {
+      "en": "The lab gives a table of functions and asks for the second derivative of each.",
+      "hi": "लैब फलनों की तालिका देती है और हर एक का द्वितीय अवकलज पूछती है।"
+     },
+     "after": {
+      "en": "The first derivative is only the halfway answer; the question asks for one more step.",
+      "hi": "प्रथम अवकलज आधा उत्तर है; प्रश्न एक और क़दम माँगता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Differentiate the first derivative again.",
+      "hi": "प्रथम अवकलज का फिर अवकलन करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = x², dy/dx is",
+       "hi": "y = x² के लिए dy/dx है"
+      },
+      "options": [
+       {
+        "en": "2x",
+        "hi": "2x"
+       },
+       {
+        "en": "x",
+        "hi": "x"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "x²",
+        "hi": "x²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The power rule gives 2x.",
+        "hi": "घात नियम 2x देता।"
+       },
+       {
+        "en": "The power is 2.",
+        "hi": "घात 2 है।"
+       },
+       {
+        "en": "2 is the second derivative.",
+        "hi": "2 द्वितीय अवकलज है।"
+       },
+       {
+        "en": "That is y.",
+        "hi": "वह y है।"
+       }
+      ],
+      "id": "t07-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The second derivative is only for polynomials.",
+      "hi": "द्वितीय अवकलज सिर्फ़ बहुपदों के लिए है।"
+     },
+     "right": {
+      "en": "Any differentiable function can be differentiated twice, and the second derivative carries the physics of acceleration and the shape of the curve.",
+      "hi": "कोई भी अवकलनीय फलन दो बार अवकलित हो सकता, और द्वितीय अवकलज त्वरण का भौतिक अर्थ और वक्र का आकार बताता।"
+     },
+     "why": {
+      "en": "The notation d²y/dx² is not a square; it marks two applications of d/dx.",
+      "hi": "संकेतन d²y/dx² वर्ग नहीं; वह d/dx के दो प्रयोग दर्शाता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Differentiate dy/dx again to get d²y/dx².",
+       "hi": "d²y/dx² के लिए dy/dx का फिर अवकलन।"
+      },
+      {
+       "en": "A positive second derivative means the slope is increasing.",
+       "hi": "धनात्मक द्वितीय अवकलज का अर्थ ढाल बढ़ रही।"
+      },
+      {
+       "en": "Acceleration is the second derivative of position.",
+       "hi": "त्वरण स्थिति का द्वितीय अवकलज।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The driver feels the second derivative, and the sign of d²y/dx² is what makes the curve bend one way or the other.",
+      "hi": "चालक दूसरा अवकलज महसूस करता है, और d²y/dx² का चिह्न ही वक्र को एक ओर झुकाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "d²y/dx² means",
+       "hi": "d²y/dx² का अर्थ है"
+      },
+      "options": [
+       {
+        "en": "the inverse of dy/dx",
+        "hi": "dy/dx का व्युत्क्रम"
+       },
+       {
+        "en": "the derivative of dy/dx",
+        "hi": "dy/dx का अवकलज"
+       },
+       {
+        "en": "the square of dy/dx",
+        "hi": "dy/dx का वर्ग"
+       },
+       {
+        "en": "2 dy/dx",
+        "hi": "2 dy/dx"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is not an inverse.",
+        "hi": "वह व्युत्क्रम नहीं।"
+       },
+       {
+        "en": "Two applications of d/dx.",
+        "hi": "d/dx के दो प्रयोग।"
+       },
+       {
+        "en": "It is not a square.",
+        "hi": "वह वर्ग नहीं।"
+       },
+       {
+        "en": "It is not a multiplier.",
+        "hi": "वह गुणक नहीं।"
+       }
+      ],
+      "id": "t07-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = x⁴, d²y/dx² is",
+       "hi": "y = x⁴ के लिए d²y/dx² है"
+      },
+      "options": [
+       {
+        "en": "12x",
+        "hi": "12x"
+       },
+       {
+        "en": "24x",
+        "hi": "24x"
+       },
+       {
+        "en": "12x²",
+        "hi": "12x²"
+       },
+       {
+        "en": "4x³",
+        "hi": "4x³"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The power is not reduced.",
+        "hi": "घात घटी नहीं।"
+       },
+       {
+        "en": "One step too far.",
+        "hi": "एक क़दम ज़्यादा।"
+       },
+       {
+        "en": "4x³ then 12x².",
+        "hi": "4x³ फिर 12x²।"
+       },
+       {
+        "en": "That is the first derivative.",
+        "hi": "वह प्रथम अवकलज।"
+       }
+      ],
+      "id": "t07-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A positive second derivative means the curve is",
+       "hi": "धनात्मक द्वितीय अवकलज का अर्थ वक्र है"
+      },
+      "options": [
+       {
+        "en": "concave down",
+        "hi": "नीचे की ओर अवतल"
+       },
+       {
+        "en": "a straight line",
+        "hi": "सरल रेखा"
+       },
+       {
+        "en": "vertical",
+        "hi": "ऊर्ध्वाधर"
+       },
+       {
+        "en": "concave up",
+        "hi": "ऊपर की ओर अवतल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That needs a negative sign.",
+        "hi": "उसके लिए ऋणात्मक चिह्न।"
+       },
+       {
+        "en": "A line has zero second derivative.",
+        "hi": "रेखा का द्वितीय अवकलज शून्य।"
+       },
+       {
+        "en": "Vertical is about dx/dt.",
+        "hi": "ऊर्ध्वाधर dx/dt का मामला।"
+       },
+       {
+        "en": "The slope is increasing.",
+        "hi": "ढाल बढ़ रही।"
+       }
+      ],
+      "id": "t07-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For y = sin x, d²y/dx² is",
+       "hi": "y = sin x के लिए d²y/dx² है"
+      },
+      "options": [
+       {
+        "en": "−sin x",
+        "hi": "−sin x"
+       },
+       {
+        "en": "sin x",
+        "hi": "sin x"
+       },
+       {
+        "en": "cos x",
+        "hi": "cos x"
+       },
+       {
+        "en": "−cos x",
+        "hi": "−cos x"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "cos differentiates to −sin.",
+        "hi": "cos का अवकलज −sin।"
+       },
+       {
+        "en": "The sign is missing.",
+        "hi": "चिह्न छूटा।"
+       },
+       {
+        "en": "That is the first derivative.",
+        "hi": "वह प्रथम अवकलज।"
+       },
+       {
+        "en": "The derivative of cos is −sin.",
+        "hi": "cos का अवकलज −sin।"
+       }
+      ],
+      "id": "t07-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If s(t) is position, the acceleration is",
+       "hi": "यदि s(t) स्थिति है, त्वरण है"
+      },
+      "options": [
+       {
+        "en": "1/s",
+        "hi": "1/s"
+       },
+       {
+        "en": "d²s/dt²",
+        "hi": "d²s/dt²"
+       },
+       {
+        "en": "ds/dt",
+        "hi": "ds/dt"
+       },
+       {
+        "en": "s(t)",
+        "hi": "s(t)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a reciprocal.",
+        "hi": "वह व्युत्क्रम है।"
+       },
+       {
+        "en": "Acceleration is the second derivative.",
+        "hi": "त्वरण द्वितीय अवकलज है।"
+       },
+       {
+        "en": "That is velocity.",
+        "hi": "वह वेग है।"
+       },
+       {
+        "en": "That is position.",
+        "hi": "वह स्थिति है।"
+       }
+      ],
+      "id": "t07-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = x³ at x = 2, d²y/dx² is",
+       "hi": "y = x³, x = 2 पर d²y/dx² है"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is y itself.",
+        "hi": "वह y ख़ुद।"
+       },
+       {
+        "en": "6x at 4 would be 24.",
+        "hi": "6x, 4 पर 24 होता।"
+       },
+       {
+        "en": "6x at 2 is 12.",
+        "hi": "6x, 2 पर 12।"
+       },
+       {
+        "en": "That is the coefficient.",
+        "hi": "वह गुणांक है।"
+       }
+      ],
+      "id": "t07-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A straight line has second derivative",
+       "hi": "सरल रेखा का द्वितीय अवकलज"
+      },
+      "options": [
+       {
+        "en": "one",
+        "hi": "एक"
+       },
+       {
+        "en": "positive",
+        "hi": "धनात्मक"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Not one.",
+        "hi": "एक नहीं।"
+       },
+       {
+        "en": "The slope does not grow.",
+        "hi": "ढाल नहीं बढ़ती।"
+       },
+       {
+        "en": "It is defined.",
+        "hi": "वह परिभाषित है।"
+       },
+       {
+        "en": "Its slope is constant.",
+        "hi": "उसकी ढाल अचर।"
+       }
+      ],
+      "id": "t07-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The driver feels the second derivative because it is",
+       "hi": "चालक दूसरा अवकलज महसूस करता क्योंकि वह"
+      },
+      "options": [
+       {
+        "en": "the change in speed",
+        "hi": "गति में परिवर्तन"
+       },
+       {
+        "en": "the speed itself",
+        "hi": "गति ख़ुद"
+       },
+       {
+        "en": "the distance",
+        "hi": "दूरी"
+       },
+       {
+        "en": "the time",
+        "hi": "समय"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Acceleration changes the speed.",
+        "hi": "त्वरण गति बदलता।"
+       },
+       {
+        "en": "Speed is the first derivative.",
+        "hi": "गति प्रथम अवकलज।"
+       },
+       {
+        "en": "Distance is position.",
+        "hi": "दूरी स्थिति है।"
+       },
+       {
+        "en": "Time is the variable.",
+        "hi": "समय चर है।"
+       }
+      ],
+      "id": "t07-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "f is continuous at x = a when",
+     "hi": "f, x = a पर सतत है जब"
+    },
+    "options": [
+     {
+      "en": "f is a polynomial",
+      "hi": "f बहुपद है"
+     },
+     {
+      "en": "lim f(x) = f(a)",
+      "hi": "lim f(x) = f(a)"
+     },
+     {
+      "en": "f(a) exists",
+      "hi": "f(a) का अस्तित्व"
+     },
+     {
+      "en": "lim f(x) exists",
+      "hi": "lim f(x) का अस्तित्व"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Polynomials are one case only.",
+      "hi": "बहुपद एक हालत।"
+     },
+     {
+      "en": "The limit must equal the value.",
+      "hi": "सीमा मान के बराबर हो।"
+     },
+     {
+      "en": "The value alone is not enough.",
+      "hi": "सिर्फ़ मान काफ़ी नहीं।"
+     },
+     {
+      "en": "The limit alone is not enough.",
+      "hi": "सिर्फ़ सीमा काफ़ी नहीं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The derivative of sin x² is",
+     "hi": "sin x² का अवकलज है"
+    },
+    "options": [
+     {
+      "en": "2x sin x²",
+      "hi": "2x sin x²"
+     },
+     {
+      "en": "cos 2x",
+      "hi": "cos 2x"
+     },
+     {
+      "en": "2x cos x²",
+      "hi": "2x cos x²"
+     },
+     {
+      "en": "cos x²",
+      "hi": "cos x²"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "cos, not sin.",
+      "hi": "cos, sin नहीं।"
+     },
+     {
+      "en": "The angle is x², not 2x.",
+      "hi": "कोण x² है, 2x नहीं।"
+     },
+     {
+      "en": "Chain rule: inside derivative times outside.",
+      "hi": "शृंखला नियम: अंदर का अवकलज गुणा बाहर।"
+     },
+     {
+      "en": "The inside is not differentiated.",
+      "hi": "अंदर का अवकलन नहीं हुआ।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "f(x) = |x| at x = 0 is",
+     "hi": "f(x) = |x|, x = 0 पर है"
+    },
+    "options": [
+     {
+      "en": "differentiable but not continuous",
+      "hi": "अवकलनीय पर सतत नहीं"
+     },
+     {
+      "en": "both",
+      "hi": "दोनों"
+     },
+     {
+      "en": "neither",
+      "hi": "कोई नहीं"
+     },
+     {
+      "en": "continuous but not differentiable",
+      "hi": "सतत पर अवकलनीय नहीं"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Differentiable needs continuous.",
+      "hi": "अवकलनीय के लिए सतत चाहिए।"
+     },
+     {
+      "en": "The corner has two slopes.",
+      "hi": "कोर की दो ढालें।"
+     },
+     {
+      "en": "It is continuous.",
+      "hi": "वह सतत है।"
+     },
+     {
+      "en": "The corner breaks the slope.",
+      "hi": "कोर ढाल तोड़ता।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "d/dx of e³ˣ is",
+     "hi": "e³ˣ का d/dx है"
+    },
+    "options": [
+     {
+      "en": "3e³ˣ",
+      "hi": "3e³ˣ"
+     },
+     {
+      "en": "e³ˣ",
+      "hi": "e³ˣ"
+     },
+     {
+      "en": "3x e³ˣ",
+      "hi": "3x e³ˣ"
+     },
+     {
+      "en": "e³",
+      "hi": "e³"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The inner 3 comes out.",
+      "hi": "अंदर का 3 बाहर आता।"
+     },
+     {
+      "en": "The inner derivative is missing.",
+      "hi": "अंदर का अवकलज छूटा।"
+     },
+     {
+      "en": "No x multiplier appears.",
+      "hi": "x का गुणक नहीं आता।"
+     },
+     {
+      "en": "e³ is a constant.",
+      "hi": "e³ अचर है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For x = t², y = t³, dy/dx is",
+     "hi": "x = t², y = t³ के लिए dy/dx है"
+    },
+    "options": [
+     {
+      "en": "t",
+      "hi": "t"
+     },
+     {
+      "en": "3t/2",
+      "hi": "3t/2"
+     },
+     {
+      "en": "2t/3",
+      "hi": "2t/3"
+     },
+     {
+      "en": "3t²/2t²",
+      "hi": "3t²/2t²"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The 3 is lost.",
+      "hi": "3 छूटा।"
+     },
+     {
+      "en": "3t² over 2t.",
+      "hi": "3t² बटा 2t।"
+     },
+     {
+      "en": "The ratio is reversed.",
+      "hi": "अनुपात उल्टा।"
+     },
+     {
+      "en": "One t does not cancel.",
+      "hi": "एक t नहीं कटा।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "d²y/dx² of y = x³ at x = 1 is",
+     "hi": "y = x³ का d²y/dx², x = 1 पर है"
+    },
+    "options": [
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is y.",
+      "hi": "वह y है।"
+     },
+     {
+      "en": "That is at x = 2.",
+      "hi": "वह x = 2 पर।"
+     },
+     {
+      "en": "6x at 1 is 6.",
+      "hi": "6x, 1 पर 6।"
+     },
+     {
+      "en": "That is the first derivative.",
+      "hi": "वह प्रथम अवकलज।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "d/dx (x^x) is",
+     "hi": "d/dx (x^x) है"
+    },
+    "options": [
+     {
+      "en": "x × xˣ⁻¹",
+      "hi": "x × xˣ⁻¹"
+     },
+     {
+      "en": "x^x ln x",
+      "hi": "x^x ln x"
+     },
+     {
+      "en": "x^x",
+      "hi": "x^x"
+     },
+     {
+      "en": "x^x(1 + ln x)",
+      "hi": "x^x(1 + ln x)"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The power rule needs a constant power.",
+      "hi": "घात नियम के लिए अचर घात।"
+     },
+     {
+      "en": "The 1 is missing.",
+      "hi": "1 छूटा।"
+     },
+     {
+      "en": "That forgets the log term.",
+      "hi": "वह लघुगणक पद भूलता।"
+     },
+     {
+      "en": "Logarithmic differentiation gives 1 + ln x.",
+      "hi": "लघुगणकीय अवकलन 1 + ln x देता।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A lift's height is h(t) = t³ − 3t² for t in hours. Read the passage and answer.",
+     "hi": "लिफ़्ट की ऊँचाई h(t) = t³ − 3t² घंटों में। अनुच्छेद पढ़कर उत्तर दो।"
+    },
+    "options": [
+     {
+      "en": "The lift stops rising at t = 2.",
+      "hi": "लिफ़्ट t = 2 पर बढ़ना रुकती है"
+     },
+     {
+      "en": "The lift never rises",
+      "hi": "लिफ़्ट कभी नहीं बढ़ती"
+     },
+     {
+      "en": "The lift's speed is constant",
+      "hi": "लिफ़्ट की गति अचर है"
+     },
+     {
+      "en": "The lift is at ground at t = 2",
+      "hi": "t = 2 पर लिफ़्ट ज़मीन पर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "h′(t) = 3t(t − 2) is zero at 2.",
+      "hi": "h′(t) = 3t(t − 2), 2 पर शून्य।"
+     },
+     {
+      "en": "h′ is positive after 2.",
+      "hi": "2 के बाद h′ धनात्मक।"
+     },
+     {
+      "en": "h′ changes with t.",
+      "hi": "h′ t के साथ बदलता।"
+     },
+     {
+      "en": "h(2) = −4, not 0.",
+      "hi": "h(2) = −4, 0 नहीं।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: Every differentiable function is continuous.",
+     "hi": "A: हर अवकलनीय फलन सतत है।"
+    },
+    "reason": {
+     "en": "R: Differentiability at a point forces the limit there to equal the value.",
+     "hi": "R: किसी बिंदु पर अवकलनीयता वहाँ सीमा को मान के बराबर कर देती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R उसे समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a1"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: |x| is not differentiable at 0.",
+     "hi": "A: |x|, 0 पर अवकलनीय नहीं।"
+    },
+    "reason": {
+     "en": "R: The left and right derivatives at 0 are −1 and 1.",
+     "hi": "R: 0 पर बाएँ और दाएँ अवकलज −1 और 1 हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a2"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: The derivative of a constant is zero.",
+     "hi": "A: अचर का अवकलज शून्य।"
+    },
+    "reason": {
+     "en": "R: A constant function's graph is a horizontal line.",
+     "hi": "R: अचर फलन का ग्राफ़ क्षैतिज रेखा है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a3"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: dy/dx for a parametric curve needs t.",
+     "hi": "A: प्राचलिक वक्र के dy/dx को t चाहिए।"
+    },
+    "reason": {
+     "en": "R: The slope is found as (dy/dt) divided by (dx/dt).",
+     "hi": "R: ढाल (dy/dt) भाग (dx/dt) से मिलती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a4"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A workshop's cost per day is C(x) = x² − 6x + 20 rupees for x units, and C is continuous everywhere.",
+     "hi": "कारख़ाने की दैनिक लागत C(x) = x² − 6x + 20 रुपये, x इकाई, C सर्वत्र सतत।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The marginal cost C′(x) is",
+       "hi": "सीमांत लागत C′(x) है"
+      },
+      "options": [
+       {
+        "en": "x² − 6",
+        "hi": "x² − 6"
+       },
+       {
+        "en": "2x − 6",
+        "hi": "2x − 6"
+       },
+       {
+        "en": "x − 6",
+        "hi": "x − 6"
+       },
+       {
+        "en": "2x + 20",
+        "hi": "2x + 20"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The square stays.",
+        "hi": "वर्ग रह गया।"
+       },
+       {
+        "en": "Each power comes down.",
+        "hi": "हर घात नीचे आती।"
+       },
+       {
+        "en": "The 2 is lost.",
+        "hi": "2 छूटा।"
+       },
+       {
+        "en": "20 is constant.",
+        "hi": "20 अचर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The cost stops falling at x =",
+       "hi": "लागत गिरना रुकती है x ="
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 is not the root.",
+        "hi": "2 मूल नहीं।"
+       },
+       {
+        "en": "C′(0) = −6.",
+        "hi": "C′(0) = −6।"
+       },
+       {
+        "en": "2x − 6 = 0 gives 3.",
+        "hi": "2x − 6 = 0 से 3।"
+       },
+       {
+        "en": "That is the x coefficient.",
+        "hi": "वह x का गुणांक।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "C″(x) equals",
+       "hi": "C″(x) बराबर"
+      },
+      "options": [
+       {
+        "en": "2x",
+        "hi": "2x"
+       },
+       {
+        "en": "−6",
+        "hi": "−6"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One step short.",
+        "hi": "एक क़दम कम।"
+       },
+       {
+        "en": "−6 is the constant term's fate, not this.",
+        "hi": "−6 यहाँ नहीं।"
+       },
+       {
+        "en": "Not zero.",
+        "hi": "शून्य नहीं।"
+       },
+       {
+        "en": "2x differentiates to 2.",
+        "hi": "2x का अवकलज 2।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Since C″ is positive, the cost curve is",
+       "hi": "C″ धनात्मक है, इसलिए लागत वक्र"
+      },
+      "options": [
+       {
+        "en": "concave up",
+        "hi": "ऊपर की ओर अवतल"
+       },
+       {
+        "en": "concave down",
+        "hi": "नीचे की ओर अवतल"
+       },
+       {
+        "en": "a straight line",
+        "hi": "सरल रेखा"
+       },
+       {
+        "en": "vertical",
+        "hi": "ऊर्ध्वाधर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Positive second derivative.",
+        "hi": "धनात्मक द्वितीय अवकलज।"
+       },
+       {
+        "en": "That needs a minus.",
+        "hi": "उसके लिए माइनस।"
+       },
+       {
+        "en": "A line has zero second derivative.",
+        "hi": "रेखा का शून्य।"
+       },
+       {
+        "en": "Vertical is about dx/dt.",
+        "hi": "ऊर्ध्वाधर dx/dt का।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c1"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A ball's height is s(t) = 20t − 5t² metres at time t seconds.",
+     "hi": "गेंद की ऊँचाई s(t) = 20t − 5t² मीटर, समय t सेकंड।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The velocity v(t) is",
+       "hi": "वेग v(t) है"
+      },
+      "options": [
+       {
+        "en": "−10t",
+        "hi": "−10t"
+       },
+       {
+        "en": "20 − 10t",
+        "hi": "20 − 10t"
+       },
+       {
+        "en": "20t − 10",
+        "hi": "20t − 10"
+       },
+       {
+        "en": "20 − 5t",
+        "hi": "20 − 5t"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "20 is lost.",
+        "hi": "20 छूटा।"
+       },
+       {
+        "en": "Each term differentiates.",
+        "hi": "हर पद अवकलित।"
+       },
+       {
+        "en": "t moves wrongly.",
+        "hi": "t ग़लत जगह।"
+       },
+       {
+        "en": "The 5 doubles.",
+        "hi": "5 दुगना होता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The velocity is zero at t =",
+       "hi": "वेग शून्य है t ="
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 is the start velocity.",
+        "hi": "20 शुरुआती वेग।"
+       },
+       {
+        "en": "10 is the coefficient.",
+        "hi": "10 गुणांक।"
+       },
+       {
+        "en": "20 − 10t = 0 gives 2.",
+        "hi": "20 − 10t = 0 से 2।"
+       },
+       {
+        "en": "4 is the landing time.",
+        "hi": "4 गिरने का समय।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The acceleration is",
+       "hi": "त्वरण है"
+      },
+      "options": [
+       {
+        "en": "−10t",
+        "hi": "−10t"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−10",
+        "hi": "−10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One step short.",
+        "hi": "एक क़दम कम।"
+       },
+       {
+        "en": "20 is velocity at 0.",
+        "hi": "20, t = 0 का वेग।"
+       },
+       {
+        "en": "Gravity is not zero.",
+        "hi": "गुरुत्व शून्य नहीं।"
+       },
+       {
+        "en": "The second derivative is constant.",
+        "hi": "द्वितीय अवकलज अचर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The height is a maximum when",
+       "hi": "ऊँचाई अधिकतम जब"
+      },
+      "options": [
+       {
+        "en": "v(t) = 0",
+        "hi": "v(t) = 0"
+       },
+       {
+        "en": "a = 0",
+        "hi": "a = 0"
+       },
+       {
+        "en": "t = 0",
+        "hi": "t = 0"
+       },
+       {
+        "en": "s = 0",
+        "hi": "s = 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The slope is flat at the top.",
+        "hi": "शिखर पर ढाल सपाट।"
+       },
+       {
+        "en": "Acceleration is never zero here.",
+        "hi": "त्वरण यहाँ शून्य नहीं।"
+       },
+       {
+        "en": "At t = 0 it is at the ground.",
+        "hi": "t = 0 पर वह ज़मीन पर।"
+       },
+       {
+        "en": "s = 0 is the ground.",
+        "hi": "s = 0 ज़मीन।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c2"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A curve is given by x = t², y = 2t.",
+     "hi": "वक्र x = t², y = 2t से दिया है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "dy/dx equals",
+       "hi": "dy/dx बराबर"
+      },
+      "options": [
+       {
+        "en": "2/t²",
+        "hi": "2/t²"
+       },
+       {
+        "en": "1/t",
+        "hi": "1/t"
+       },
+       {
+        "en": "t",
+        "hi": "t"
+       },
+       {
+        "en": "2t",
+        "hi": "2t"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both parts are wrong.",
+        "hi": "दोनों ग़लत।"
+       },
+       {
+        "en": "2 over 2t.",
+        "hi": "2 बटा 2t।"
+       },
+       {
+        "en": "The ratio is reversed.",
+        "hi": "अनुपात उल्टा।"
+       },
+       {
+        "en": "2 is cancelled.",
+        "hi": "2 कटता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "At t = 2 the slope is",
+       "hi": "t = 2 पर ढाल है"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is dx/dt.",
+        "hi": "वह dx/dt।"
+       },
+       {
+        "en": "That is t = 1.",
+        "hi": "वह t = 1।"
+       },
+       {
+        "en": "1/t at 2.",
+        "hi": "1/t, 2 पर।"
+       },
+       {
+        "en": "That is t itself.",
+        "hi": "वह t ख़ुद।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "At t = 0 the curve has",
+       "hi": "t = 0 पर वक्र पर"
+      },
+      "options": [
+       {
+        "en": "a horizontal tangent",
+        "hi": "क्षैतिज स्पर्श रेखा"
+       },
+       {
+        "en": "slope 0",
+        "hi": "ढाल 0"
+       },
+       {
+        "en": "no point",
+        "hi": "कोई बिंदु नहीं"
+       },
+       {
+        "en": "a vertical tangent",
+        "hi": "ऊर्ध्वाधर स्पर्श रेखा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "dy/dt is not zero.",
+        "hi": "dy/dt शून्य नहीं।"
+       },
+       {
+        "en": "The ratio blows up.",
+        "hi": "अनुपात अनंत।"
+       },
+       {
+        "en": "The point is (0, 0).",
+        "hi": "बिंदु (0, 0)।"
+       },
+       {
+        "en": "dx/dt = 0 there.",
+        "hi": "वहाँ dx/dt = 0।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Eliminating t gives",
+       "hi": "t हटाने पर मिलता"
+      },
+      "options": [
+       {
+        "en": "x = y²/4",
+        "hi": "x = y²/4"
+       },
+       {
+        "en": "x = 4y²",
+        "hi": "x = 4y²"
+       },
+       {
+        "en": "y = x²",
+        "hi": "y = x²"
+       },
+       {
+        "en": "xy = 2",
+        "hi": "xy = 2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "t = y/2, so x = y²/4.",
+        "hi": "t = y/2, इसलिए x = y²/4।"
+       },
+       {
+        "en": "The 4 is misplaced.",
+        "hi": "4 ग़लत जगह।"
+       },
+       {
+        "en": "That swaps the roles.",
+        "hi": "वह भूमिकाएँ बदलता।"
+       },
+       {
+        "en": "That is not the relation.",
+        "hi": "वह संबंध नहीं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Test f(x) = x² for continuity at x = 2.",
+     "hi": "f(x) = x² की x = 2 पर सततता जाँचो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "lim x² = 4, f(2) = 4, so the limit equals the value and f is continuous at 2.",
+     "hi": "lim x² = 4, f(2) = 4, सीमा मान के बराबर, इसलिए f, 2 पर सतत।"
+    },
+    "rubric": [
+     {
+      "en": "Finds the limit 4 and f(2) = 4",
+      "hi": "सीमा 4 और f(2) = 4 निकालता"
+     },
+     {
+      "en": "Compares and concludes continuous",
+      "hi": "तुलना कर सतत निष्कर्ष"
+     }
+    ],
+    "id": "test-s1"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Differentiate y = sin(3x + 1).",
+     "hi": "y = sin(3x + 1) का अवकलन करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "dy/dx = 3 cos(3x + 1).",
+     "hi": "dy/dx = 3 cos(3x + 1)।"
+    },
+    "rubric": [
+     {
+      "en": "Applies the chain rule with inside derivative 3",
+      "hi": "शृंखला नियम, अंदर का अवकलज 3"
+     },
+     {
+      "en": "Keeps the inside 3x + 1 unchanged",
+      "hi": "अंदर 3x + 1 अपरिवर्तित"
+     }
+    ],
+    "id": "test-s2"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find dy/dx for x = t², y = t³ + t.",
+     "hi": "x = t², y = t³ + t के लिए dy/dx निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "dx/dt = 2t and dy/dt = 3t² + 1, so dy/dx = (3t² + 1)/(2t).",
+     "hi": "dx/dt = 2t और dy/dt = 3t² + 1, इसलिए dy/dx = (3t² + 1)/(2t)।"
+    },
+    "rubric": [
+     {
+      "en": "Finds dx/dt = 2t and dy/dt = 3t² + 1",
+      "hi": "dx/dt = 2t और dy/dt = 3t² + 1"
+     },
+     {
+      "en": "Divides in the right order, answer in t",
+      "hi": "सही क्रम में भाग, उत्तर t में"
+     }
+    ],
+    "id": "test-s3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find d²y/dx² for y = x⁴ − 2x.",
+     "hi": "y = x⁴ − 2x के लिए d²y/dx² निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "dy/dx = 4x³ − 2 and d²y/dx² = 12x².",
+     "hi": "dy/dx = 4x³ − 2 और d²y/dx² = 12x²।"
+    },
+    "rubric": [
+     {
+      "en": "Finds dy/dx = 4x³ − 2",
+      "hi": "dy/dx = 4x³ − 2 निकालता"
+     },
+     {
+      "en": "Differentiates again to 12x²",
+      "hi": "फिर अवकलन से 12x²"
+     }
+    ],
+    "id": "test-s4"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Show that f(x) = |x − 1| is continuous but not differentiable at x = 1.",
+     "hi": "दिखाओ कि f(x) = |x − 1|, x = 1 पर सतत है पर अवकलनीय नहीं।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "At x = 1 both one-sided limits equal 0 and f(1) = 0, so f is continuous. The left derivative is −1 and the right derivative is 1; they differ, so the derivative does not exist.",
+     "hi": "x = 1 पर दोनों एकपक्षीय सीमाएँ 0 और f(1) = 0, इसलिए f सतत। बायाँ अवकलज −1 और दायाँ 1; वे भिन्न हैं, इसलिए अवकलज नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "States the one-sided limits",
+      "hi": "एकपक्षीय सीमाएँ लिखता"
+     },
+     {
+      "en": "Shows the limit equals f(1)",
+      "hi": "सीमा = f(1) दिखाता"
+     },
+     {
+      "en": "Computes the left derivative −1",
+      "hi": "बायाँ अवकलज −1"
+     },
+     {
+      "en": "Computes the right derivative 1",
+      "hi": "दायाँ अवकलज 1"
+     },
+     {
+      "en": "Concludes from the mismatch",
+      "hi": "असमानता से निष्कर्ष"
+     }
+    ],
+    "id": "test-l1"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh105"
+ }
+}

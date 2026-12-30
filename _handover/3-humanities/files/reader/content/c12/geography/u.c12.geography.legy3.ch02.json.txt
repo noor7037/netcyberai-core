@@ -1,0 +1,3580 @@
+{
+ "chapter_key": "u.c12.geography.legy3.ch02",
+ "class": 12,
+ "subject_id": "geography",
+ "book": "legy3",
+ "number": 2,
+ "title": {
+  "en": "Data Processing",
+  "hi": "आँकड़ों का संसाधन"
+ },
+ "big_idea": {
+  "en": "A table is only as honest as the steps that made it: the forms are edited before anything is counted, a code keeps every distinction the questions will need, and the figure published for a place must be the one that tells the truth about it, with the spread and the base beside it.",
+  "hi": "तालिका उतनी ही ईमानदार है जितने वे कदम जिन्होंने उसे बनाया: गिनने से पहले फ़ॉर्म संपादित होते हैं, कोड वह हर अंतर रखता है जो सवालों को चाहिए, और किसी जगह के लिए छपने वाला अंक वही होना चाहिए जो उसका सच बताए, उसके साथ फैलाव और आधार लिए हुए।"
+ },
+ "outcomes": [
+  {
+   "en": "Name the four steps of processing and say what each one does.",
+   "hi": "संसाधन के चार कदम और हर एक का काम बताओ।"
+  },
+  {
+   "en": "Code a set of answers so that the questions asked later can still be answered.",
+   "hi": "उत्तरों का ऐसा कोड बनाओ कि आगे पूछे जाने वाले सवाल हल हो सकें।"
+  },
+  {
+   "en": "Find the mean, the median and the mode of a series and of a grouped table.",
+   "hi": "श्रेणी और समूहित तालिका का माध्य, माध्यिका और बहुलक निकालो।"
+  },
+  {
+   "en": "Choose the measure that fits a set of data and say what the gap between the measures shows.",
+   "hi": "आँकड़ों के लिए उपयुक्त माप चुनो और बताओ मापों के फ़र्क़ से क्या पता चलता है।"
+  }
+ ],
+ "minutes": 51,
+ "hook": {
+  "scene": {
+   "en": "Two clerks tabulate the same four hundred forms. One enters the twelve blanks as zero and prints a mean income of 2,900 rupees; the other marks them missing and prints a median of 1,000 beside a mean of 3,160. The second table has more numbers in it, and the first one is the one that lies.",
+   "hi": "दो क्लर्क वही चार सौ फ़ॉर्म तालिका में डालते हैं। एक बारह खाली को शून्य लिखकर 2,900 रुपये की औसत आय छापता है; दूसरा उन्हें ग़ायब चिह्नित करके 3,160 के माध्य के साथ 1,000 की माध्यिका छापता है। दूसरी तालिका में ज़्यादा अंक हैं, और झूठ पहली बोलती है।"
+  },
+  "question": {
+   "en": "Same forms, two tables, two different villages. Which step decides whether the table can be believed?",
+   "hi": "वही फ़ॉर्म, दो तालिकाएँ, दो अलग गाँव। कौन सा कदम तय करता है कि तालिका पर भरोसा हो सकता है?"
+  },
+  "answered_in": "t03"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Tabulating and processing data",
+    "hi": "आँकड़ों का संसाधन और सारणीयन"
+   },
+   "short": {
+    "en": "Edit, code, classify, tabulate",
+    "hi": "संपादन, कोडिंग, वर्गीकरण, सारणीयन"
+   },
+   "minutes": 17,
+   "outcomes": [
+    {
+     "en": "Name the four steps of processing and say what each does.",
+     "hi": "संसाधन के चार कदम और हर एक का काम बताओ।"
+    },
+    {
+     "en": "Code a set of answers so a question can still be answered from the coded table.",
+     "hi": "उत्तरों का ऐसा कोड बनाओ कि कोडित तालिका से सवाल हल हो सके।"
+    },
+    {
+     "en": "Say why a percentage needs its base and a total needs like items.",
+     "hi": "बताओ प्रतिशत को आधार और कुल को एक जैसी मदें क्यों चाहिए।"
+    }
+   ],
+   "ncert": [
+    "2.1"
+   ],
+   "terms": [
+    {
+     "en": "Processing",
+     "hi": "संसाधन",
+     "gloss": {
+      "en": "The steps that turn filled forms into a table that can be analysed: editing, coding, classification and tabulation.",
+      "hi": "वे कदम जो भरे फ़ॉर्मों को विश्लेषण योग्य तालिका में बदलते हैं: संपादन, कोडिंग, वर्गीकरण और सारणीयन।"
+     }
+    },
+    {
+     "en": "Coding",
+     "hi": "कोडिंग",
+     "gloss": {
+      "en": "Giving each answer a short number or symbol, keeping every distinction the later questions will need.",
+      "hi": "हर उत्तर को छोटा अंक या संकेत देना, हर वह अंतर रखते हुए जो आगे के सवालों को चाहिए।"
+     }
+    },
+    {
+     "en": "Base",
+     "hi": "आधार",
+     "gloss": {
+      "en": "The total a percentage is taken of, which must be written beside it because the same percentage of two totals is two different counts.",
+      "hi": "वह कुल जिसका प्रतिशत निकाला जाता है, और उसे प्रतिशत के पास लिखना चाहिए क्योंकि दो कुलों का वही प्रतिशत दो अलग गिनतियाँ हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter: classes must be exhaustive and exclusive",
+      "hi": "इस अध्याय से: वर्ग निःशेष और अपवर्जी हों"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Classes in a frequency table must be",
+       "hi": "बारंबारता तालिका के वर्ग होने चाहिए"
+      },
+      "options": [
+       {
+        "en": "exhaustive and mutually exclusive",
+        "hi": "निःशेष और परस्पर अपवर्जी"
+       },
+       {
+        "en": "equal in frequency",
+        "hi": "बारंबारता में बराबर"
+       },
+       {
+        "en": "written in words only",
+        "hi": "सिर्फ़ शब्दों में लिखे"
+       },
+       {
+        "en": "as many as the items",
+        "hi": "मदों जितने"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Every item in one class, and only one.",
+        "hi": "हर मद एक वर्ग में, और एक ही में।"
+       },
+       {
+        "en": "Equal frequencies are not needed.",
+        "hi": "बराबर बारंबारता ज़रूरी नहीं।"
+       },
+       {
+        "en": "Numbers are normal in a table.",
+        "hi": "तालिका में अंक सामान्य हैं।"
+       },
+       {
+        "en": "One class per item is not grouping.",
+        "hi": "हर मद के लिए एक वर्ग समूह बनाना नहीं।"
+       }
+      ],
+      "id": "auto-1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A survey of 400 households comes back in 400 forms. One form has the land holding left blank, one says the family has 12 members and 2 earners aged 4 and 6, and the crop is written as gehu on some forms and wheat on others. A clerk puts all four hundred into one table and the totals come out strange.",
+      "hi": "400 घरों का सर्वे 400 फ़ॉर्मों में लौटता है। एक फ़ॉर्म में ज़मीन खाली है, एक कहता है परिवार में 12 सदस्य हैं और 2 कमाने वाले 4 और 6 साल के हैं, और फ़सल कहीं गेहूँ तो कहीं wheat लिखी है। क्लर्क चारों सौ को एक तालिका में डालता है और कुल अजीब आते हैं।"
+     },
+     "question": {
+      "en": "What has to happen to the forms before any total is taken?",
+      "hi": "कोई कुल निकालने से पहले फ़ॉर्मों के साथ क्या होना चाहिए?"
+     },
+     "image": null
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four steps between the form and the table",
+      "hi": "फ़ॉर्म और तालिका के बीच चार कदम"
+     },
+     "plain": {
+      "en": "Processing turns filled forms into a table that can be counted. It has four steps, and each one is a decision, not a chore.",
+      "hi": "संसाधन भरे फ़ॉर्मों को ऐसी तालिका में बदलता है जिसे गिना जा सके। इसके चार कदम हैं, और हर कदम एक फ़ैसला है, कोई मामूली काम नहीं।"
+     },
+     "body": [
+      {
+       "en": "Editing checks the forms before anything is counted: every question answered, no answer contradicting another, no impossible value. The blank land holding is a gap to be filled by a visit or marked as missing; the family with two earners aged 4 and 6 is a contradiction that must be corrected at the source, not quietly changed in the office.",
+       "hi": "संपादन गिनने से पहले फ़ॉर्म जाँचता है: हर सवाल का उत्तर, कोई उत्तर दूसरे से न टकराए, कोई असंभव मान न हो। खाली ज़मीन एक छूट है जिसे दौरे से भरना है या ग़ायब के रूप में चिह्नित करना है; 4 और 6 साल के दो कमाने वालों वाला परिवार एक विरोध है जिसे स्रोत पर सुधारना चाहिए, दफ़्तर में चुपचाप नहीं बदलना।"
+      },
+      {
+       "en": "Coding gives each answer a short number or symbol. Gehu and wheat become one code, because they are one crop; if the questions will ask which variety of wheat, the code must separate the varieties, since a code that merges them closes that question for ever. Classification then puts the coded answers into classes on one criterion, such as holdings under one hectare, one to two, and above two. Tabulation finally writes the classes down the side, the villages or the seasons across the top, and the counts in the body, with a title, units and a source note.",
+       "hi": "कोडिंग हर उत्तर को छोटा अंक या संकेत देती है। गेहूँ और wheat एक कोड बन जाते हैं, क्योंकि वे एक ही फ़सल हैं; अगर आगे किस्म पूछनी है, तो कोड को किस्में अलग रखनी चाहिए, क्योंकि मिला देने वाला कोड वह सवाल हमेशा के लिए बंद कर देता है। फिर वर्गीकरण कोडित उत्तरों को एक आधार पर वर्गों में रखता है, जैसे एक हेक्टेयर से कम जोत, एक से दो, और दो से ऊपर। अंत में सारणीयन वर्गों को बग़ल में, गाँवों या मौसमों को ऊपर, और गिनतियों को मुख्य भाग में लिखता है, शीर्षक, इकाइयों और स्रोत-टिप्पणी के साथ।"
+      },
+      {
+       "en": "Two habits keep the table honest. A total is taken only over like items of one year and one area, because adding hectares of irrigated land to hectares of forest gives a number that means nothing. A percentage is written with its base, because forty per cent of ten households is four and forty per cent of a thousand is four hundred, and a reader who is given only the percentage cannot tell the two apart.",
+       "hi": "दो आदतें तालिका को ईमानदार रखती हैं। कुल सिर्फ़ एक साल और एक इलाक़े की एक जैसी मदों पर निकाला जाता है, क्योंकि सिंचित ज़मीन के हेक्टेयर में जंगल के हेक्टेयर जोड़ने से ऐसा अंक आता है जिसका कोई मतलब नहीं। प्रतिशत अपने आधार के साथ लिखा जाता है, क्योंकि दस घरों का चालीस प्रतिशत चार है और हज़ार का चार सौ, और सिर्फ़ प्रतिशत पाने वाला पाठक दोनों में फ़र्क़ नहीं कर सकता।"
+      }
+     ],
+     "board": {
+      "en": "Edit: gaps and contradictions. Code: one code per answer, keeping every distinction the questions need. Classify: one criterion, exhaustive and exclusive. Tabulate: classes down, units across, counts in the body. Totals over like items, percentages with their base.",
+      "hi": "संपादन: छूट और विरोध। कोडिंग: हर उत्तर का एक कोड, आगे के सवालों के हर अंतर के साथ। वर्गीकरण: एक आधार, निःशेष और अपवर्जी। सारणीयन: वर्ग बग़ल में, इकाइयाँ ऊपर, गिनतियाँ मुख्य भाग में। कुल एक जैसी मदों पर, प्रतिशत आधार के साथ।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four steps, two habits",
+      "hi": "चार कदम, दो आदतें"
+     },
+     "caption": {
+      "en": "The first group is the four steps in order, the second what coding must keep, the third the two habits, and the last what a careless step costs.",
+      "hi": "पहला समूह क्रम से चार कदम हैं, दूसरा बताता है कोडिंग क्या रखे, तीसरा दो आदतें, और आख़िरी बताता है लापरवाह कदम की क़ीमत।"
+     },
+     "alt": {
+      "en": "A title, then four labelled groups one below the other: the four steps, what coding keeps, the two habits, and the cost of a careless step.",
+      "hi": "एक शीर्षक, फिर चार नाम वाले समूह एक के नीचे एक: चार कदम, कोडिंग क्या रखे, दो आदतें, और लापरवाही की क़ीमत।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 830\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"830\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;fill:#1C1B1A}</style><text data-t=\"ttl\" x=\"16\" y=\"30\" font-size=\"26\" font-weight=\"600\"/><rect x=\"16\" y=\"76\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g1\" x=\"28\" y=\"104\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"a1\" x=\"30\" y=\"148\" font-size=\"26\"/><text data-t=\"a2\" x=\"30\" y=\"182\" font-size=\"26\"/><text data-t=\"a3\" x=\"30\" y=\"216\" font-size=\"26\"/><rect x=\"16\" y=\"262\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g2\" x=\"28\" y=\"290\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"b1\" x=\"30\" y=\"334\" font-size=\"26\"/><text data-t=\"b2\" x=\"30\" y=\"368\" font-size=\"26\"/><text data-t=\"b3\" x=\"30\" y=\"402\" font-size=\"26\"/><rect x=\"16\" y=\"448\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g3\" x=\"28\" y=\"476\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"c1\" x=\"30\" y=\"520\" font-size=\"26\"/><text data-t=\"c2\" x=\"30\" y=\"554\" font-size=\"26\"/><text data-t=\"c3\" x=\"30\" y=\"588\" font-size=\"26\"/><rect x=\"16\" y=\"634\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g4\" x=\"28\" y=\"662\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"d1\" x=\"30\" y=\"706\" font-size=\"26\"/><text data-t=\"d2\" x=\"30\" y=\"740\" font-size=\"26\"/><text data-t=\"d3\" x=\"30\" y=\"774\" font-size=\"26\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Four steps, two habits",
+       "hi": "चार कदम, दो आदतें"
+      },
+      "g1": {
+       "en": "Processing: four steps",
+       "hi": "संसाधन: चार कदम"
+      },
+      "a1": {
+       "en": "edit: gaps and contradictions",
+       "hi": "संपादन: छूट और विरोध"
+      },
+      "a2": {
+       "en": "code: one code for one answer",
+       "hi": "कोडिंग: एक उत्तर का एक कोड"
+      },
+      "a3": {
+       "en": "classify, then tabulate",
+       "hi": "वर्गीकरण, फिर सारणीयन"
+      },
+      "g2": {
+       "en": "What coding keeps",
+       "hi": "कोडिंग क्या रखे"
+      },
+      "b1": {
+       "en": "gehu and wheat: one code",
+       "hi": "गेहूँ और wheat: एक कोड"
+      },
+      "b2": {
+       "en": "varieties: separate codes",
+       "hi": "किस्में: अलग कोड"
+      },
+      "b3": {
+       "en": "a merged code closes a question",
+       "hi": "मिला कोड सवाल बंद कर देता है"
+      },
+      "g3": {
+       "en": "The two habits",
+       "hi": "दो आदतें"
+      },
+      "c1": {
+       "en": "a total over like items of one year",
+       "hi": "एक साल की एक जैसी मदों पर कुल"
+      },
+      "c2": {
+       "en": "a percentage with its base",
+       "hi": "प्रतिशत अपने आधार के साथ"
+      },
+      "c3": {
+       "en": "forty per cent of ten is four",
+       "hi": "दस का चालीस प्रतिशत चार है"
+      },
+      "g4": {
+       "en": "The cost of a careless step",
+       "hi": "लापरवाही की क़ीमत"
+      },
+      "d1": {
+       "en": "a gap counted as a zero",
+       "hi": "छूट को शून्य गिनना"
+      },
+      "d2": {
+       "en": "a changed answer no one can trace",
+       "hi": "बदला उत्तर जिसका कोई हिसाब नहीं"
+      },
+      "d3": {
+       "en": "totals that mean nothing",
+       "hi": "कुल जिनका कोई मतलब नहीं"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Four hundred forms come back. Twelve have the holding blank, six write the crop as gehu and four as wheat, and one reports two earners aged 4 and 6. Show what happens at each of the four steps and what the table finally holds.",
+      "hi": "चार सौ फ़ॉर्म लौटते हैं। बारह में ज़ोत खाली है, छह फ़सल gehu लिखते हैं और चार wheat, और एक 4 और 6 साल के दो कमाने वाले बताता है। चारों कदमों पर क्या होता है और तालिका में अंत में क्या रहता है, दिखाओ।"
+     },
+     "steps": [
+      {
+       "en": "Editing: the twelve blanks are marked as missing, not as zero, and the family with two young earners is sent back for correction; the six gehu and four wheat forms are found to be one crop.",
+       "hi": "संपादन: बारह खाली ग़ायब के रूप में चिह्नित होते हैं, शून्य के रूप में नहीं, और दो कम उम्र कमाने वालों वाला परिवार सुधार के लिए लौटाया जाता है; छह gehu और चार wheat फ़ॉर्म एक ही फ़सल निकलते हैं।"
+      },
+      {
+       "en": "Coding: wheat gets code 1, rice 2, and the holdings are coded into three classes, under one hectare, one to two, above two.",
+       "hi": "कोडिंग: गेहूँ को कोड 1, चावल को 2, और जोतें तीन वर्गों में कोडित होती हैं, एक हेक्टेयर से कम, एक से दो, दो से ऊपर।"
+      },
+      {
+       "en": "Classification and tabulation: the rows are the three holding classes, the columns are the crops, and the body holds counts of households; the twelve missing forms are shown in a separate row so the reader can see them.",
+       "hi": "वर्गीकरण और सारणीयन: पंक्तियाँ तीन ज़ोत वर्ग हैं, स्तंभ फ़सलें हैं, और मुख्य भाग में घरों की गिनती है; बारह ग़ायब फ़ॉर्म अलग पंक्ति में दिखाए जाते हैं ताकि पाठक उन्हें देख सके।"
+      },
+      {
+       "en": "Reading: the row totals add to 388, not 400, and the source note says twelve forms were missing, so no percentage is taken over 400 without saying so.",
+       "hi": "पढ़ना: पंक्ति कुल 388 बनते हैं, 400 नहीं, और स्रोत-टिप्पणी कहती है कि बारह फ़ॉर्म ग़ायब थे, इसलिए 400 पर कोई प्रतिशत यह बताए बिना नहीं निकाला जाता।"
+      }
+     ],
+     "answer": {
+      "en": "Blanks marked missing, the contradiction sent back, gehu and wheat merged into one code, three holding classes tabulated against crops, and the totals stated over 388 with the twelve missing named.",
+      "hi": "खाली ग़ायब चिह्नित, विरोध लौटाया गया, gehu और wheat एक कोड में, तीन ज़ोत वर्ग फ़सलों के सामने तालिका में, और कुल 388 पर बताए गए, बारह ग़ायब का नाम लेकर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A table of crop area in hectares is added to a table of forest area in square kilometres.",
+       "hi": "फ़सल क्षेत्र की हेक्टेयर में तालिका जंगल क्षेत्र की वर्ग किलोमीटर में तालिका से जोड़ी जाती है।"
+      },
+      "shown": [
+       {
+        "en": "A hectare is 0.01 square kilometres.",
+        "hi": "एक हेक्टेयर 0.01 वर्ग किलोमीटर है।"
+       },
+       {
+        "en": "A total may add only like items in like units.",
+        "hi": "कुल सिर्फ़ एक जैसी मदें एक जैसी इकाइयों में जोड़ सकता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What must be done before the two are added?",
+        "hi": "दोनों को जोड़ने से पहले क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "write the total in both units",
+         "hi": "कुल दोनों इकाइयों में लिखो"
+        },
+        {
+         "en": "convert both to the same unit",
+         "hi": "दोनों को एक ही इकाई में बदलो"
+        },
+        {
+         "en": "add them as they are",
+         "hi": "जैसे हैं वैसे जोड़ दो"
+        },
+        {
+         "en": "drop the forest table",
+         "hi": "जंगल की तालिका हटा दो"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "One total cannot be in two units at once.",
+         "hi": "एक कुल एक साथ दो इकाइयों में नहीं हो सकता।"
+        },
+        {
+         "en": "Like units are needed for a total.",
+         "hi": "कुल के लिए एक जैसी इकाइयाँ चाहिए।"
+        },
+        {
+         "en": "Adding unlike units gives a meaningless number.",
+         "hi": "अलग इकाइयाँ जोड़ने से अर्थहीन अंक आता है।"
+        },
+        {
+         "en": "Dropping loses data.",
+         "hi": "हटाना आँकड़े खोना है।"
+        }
+       ],
+       "id": "auto-2"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what question the table will have to answer, and whether the code keeps that distinction.",
+      "hi": "पूछो तालिका को कौन सा सवाल हल करना है, और कोड वह अंतर रखता है या नहीं।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A survey asks which crop is grown and, later, which variety of wheat. How should the crop be coded?",
+       "hi": "सर्वे पूछता है कौन सी फ़सल उगाई जाती है, और आगे कौन सी किस्म। फ़सल का कोड कैसा हो?"
+      },
+      "options": [
+       {
+        "en": "one code for all crops",
+        "hi": "सारी फ़सलों के लिए एक कोड"
+       },
+       {
+        "en": "no code, just the written name",
+        "hi": "कोई कोड नहीं, सिर्फ़ लिखा नाम"
+       },
+       {
+        "en": "wheat varieties as separate codes, so both questions can be answered",
+        "hi": "गेहूँ की किस्में अलग कोड, ताकि दोनों सवाल हल हों"
+       },
+       {
+        "en": "all wheat as one code, since it is one crop",
+        "hi": "सारा गेहूँ एक कोड, क्योंकि वह एक फ़सल है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One code for all crops answers nothing.",
+        "hi": "सबके लिए एक कोड कुछ नहीं बताता।"
+       },
+       {
+        "en": "A written name cannot be counted easily.",
+        "hi": "लिखा नाम आसानी से नहीं गिना जाता।"
+       },
+       {
+        "en": "The finer code answers both questions.",
+        "hi": "बारीक कोड दोनों सवाल हल करता है।"
+       },
+       {
+        "en": "One wheat code closes the variety question.",
+        "hi": "एक गेहूँ कोड किस्म का सवाल बंद कर देता है।"
+       }
+      ],
+      "id": "auto-3"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A blank answer can be entered as zero, since it adds nothing.",
+      "hi": "खाली उत्तर को शून्य लिखा जा सकता है, क्योंकि वह कुछ नहीं जोड़ता।"
+     },
+     "right": {
+      "en": "A blank means the answer is unknown and a zero means the answer is none; entering zero turns twelve unknown holdings into twelve landless households and pulls every average down. The blank is marked missing and counted separately, and the total states how many were missing.",
+      "hi": "खाली का मतलब उत्तर अज्ञात है और शून्य का मतलब उत्तर कोई नहीं; शून्य लिखने से बारह अज्ञात जोत बारह भूमिहीन घर बन जाते हैं और हर औसत नीचे खिंच जाता है। खाली को ग़ायब चिह्नित करके अलग गिना जाता है, और कुल बताता है कि कितने ग़ायब थे।"
+     },
+     "why": {
+      "en": "The row totals in the worked example add to 388, and saying so is what lets a reader trust the table.",
+      "hi": "कार्य-उदाहरण में पंक्ति कुल 388 बनते हैं, और यह बताना ही पाठक को तालिका पर भरोसा करने देता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Four steps: edit, code, classify, tabulate.",
+       "hi": "चार कदम: संपादन, कोडिंग, वर्गीकरण, सारणीयन।"
+      },
+      {
+       "en": "A code keeps every distinction the later questions need.",
+       "hi": "कोड हर वह अंतर रखे जो आगे के सवालों को चाहिए।"
+      },
+      {
+       "en": "A blank is missing, not zero.",
+       "hi": "खाली ग़ायब है, शून्य नहीं।"
+      },
+      {
+       "en": "Totals over like items, percentages with their base.",
+       "hi": "कुल एक जैसी मदों पर, प्रतिशत आधार के साथ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Before any total the forms must be edited, so the blank holding is marked missing rather than zero, and the family with two earners aged 4 and 6 is sent back for correction. The crop is coded once, with gehu and wheat given the same code because they are one crop. Then the holdings are classified on one criterion and tabulated against the crops, and the twelve missing forms are shown in a row of their own, so the totals read 388 and the table says so.",
+      "hi": "किसी भी कुल से पहले फ़ॉर्म संपादित होने चाहिए, ताकि खाली ज़ोत शून्य के बजाय ग़ायब चिह्नित हो, और 4 और 6 साल के दो कमाने वालों वाला परिवार सुधार के लिए लौटे। फ़सल एक बार कोडित होती है, gehu और wheat को एक ही कोड, क्योंकि वे एक फ़सल हैं। फिर जोतें एक आधार पर वर्गीकृत और फ़सलों के सामने तालिका में आती हैं, और बारह ग़ायब फ़ॉर्म अपनी अलग पंक्ति में दिखते हैं, इसलिए कुल 388 पढ़ते हैं और तालिका यह बताती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Processing of data begins with",
+       "hi": "आँकड़ों का संसाधन किससे शुरू होता है"
+      },
+      "options": [
+       {
+        "en": "drawing the final diagram",
+        "hi": "आख़िरी चित्र बनाने से"
+       },
+       {
+        "en": "writing the report",
+        "hi": "रिपोर्ट लिखने से"
+       },
+       {
+        "en": "printing the tables",
+        "hi": "तालिकाएँ छापने से"
+       },
+       {
+        "en": "checking the forms for gaps and mistakes",
+        "hi": "फ़ॉर्मों में छूट और ग़लती जाँचने से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A diagram comes at the end.",
+        "hi": "चित्र आख़िर में आता है।"
+       },
+       {
+        "en": "The report comes after the analysis.",
+        "hi": "रिपोर्ट विश्लेषण के बाद आती है।"
+       },
+       {
+        "en": "Printing is the last step.",
+        "hi": "छपाई आख़िरी कदम है।"
+       },
+       {
+        "en": "Editing comes before anything is counted.",
+        "hi": "गिनने से पहले संपादन आता है।"
+       }
+      ],
+      "id": "auto-4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Coding in data processing means",
+       "hi": "आँकड़ों के संसाधन में कोडिंग का मतलब है"
+      },
+      "options": [
+       {
+        "en": "giving each answer a short number or symbol so it can be counted",
+        "hi": "हर उत्तर को छोटा अंक या संकेत देना ताकि उसे गिना जा सके"
+       },
+       {
+        "en": "hiding the answer from the reader",
+        "hi": "उत्तर को पाठक से छिपाना"
+       },
+       {
+        "en": "writing the answer in full",
+        "hi": "उत्तर पूरा लिखना"
+       },
+       {
+        "en": "copying the form",
+        "hi": "फ़ॉर्म की नक़ल करना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A code makes counting and tabulating possible.",
+        "hi": "कोड गिनना और तालिका बनाना संभव करता है।"
+       },
+       {
+        "en": "Coding does not hide anything.",
+        "hi": "कोडिंग कुछ छिपाती नहीं।"
+       },
+       {
+        "en": "Writing in full is the raw answer, not the code.",
+        "hi": "पूरा लिखना कच्चा उत्तर है, कोड नहीं।"
+       },
+       {
+        "en": "Copying adds no code.",
+        "hi": "नक़ल से कोई कोड नहीं बनता।"
+       }
+      ],
+      "id": "auto-5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A percentage must be written with its base because",
+       "hi": "प्रतिशत को उसका आधार लिखना चाहिए क्योंकि"
+      },
+      "options": [
+       {
+        "en": "a percentage has no base",
+        "hi": "प्रतिशत का कोई आधार नहीं होता"
+       },
+       {
+        "en": "forty per cent of ten and of a thousand are very different numbers",
+        "hi": "दस का चालीस प्रतिशत और हज़ार का चालीस प्रतिशत बहुत अलग संख्याएँ हैं"
+       },
+       {
+        "en": "percentages are always wrong",
+        "hi": "प्रतिशत हमेशा ग़लत होते हैं"
+       },
+       {
+        "en": "the base is the same everywhere",
+        "hi": "आधार हर जगह एक जैसा होता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Every percentage rests on a base.",
+        "hi": "हर प्रतिशत किसी आधार पर टिका है।"
+       },
+       {
+        "en": "The same share of a small and a large total differs.",
+        "hi": "छोटे और बड़े कुल का वही हिस्सा अलग होता है।"
+       },
+       {
+        "en": "A percentage is not wrong in itself.",
+        "hi": "प्रतिशत अपने आप में ग़लत नहीं।"
+       },
+       {
+        "en": "Bases differ from place to place.",
+        "hi": "आधार जगह-जगह अलग होते हैं।"
+       }
+      ],
+      "id": "auto-6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Editing a filled form means",
+       "hi": "भरा फ़ॉर्म संपादित करने का मतलब है"
+      },
+      "options": [
+       {
+        "en": "copying the form into a fair notebook",
+        "hi": "फ़ॉर्म को साफ़ कॉपी में उतारना"
+       },
+       {
+        "en": "throwing away forms that are hard to read",
+        "hi": "मुश्किल से पढ़े जाने वाले फ़ॉर्म फेंकना"
+       },
+       {
+        "en": "checking that every question is answered and no answer contradicts another",
+        "hi": "जाँचना कि हर सवाल का उत्तर है और कोई उत्तर दूसरे से नहीं टकराता"
+       },
+       {
+        "en": "changing answers to what the office expected",
+        "hi": "उत्तर दफ़्तर की अपेक्षा के अनुसार बदलना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Fair copying is not editing.",
+        "hi": "साफ़ नक़ल संपादन नहीं।"
+       },
+       {
+        "en": "Throwing forms away loses data.",
+        "hi": "फ़ॉर्म फेंकना आँकड़े खोना है।"
+       },
+       {
+        "en": "Completeness and consistency are the checks.",
+        "hi": "पूर्णता और सुसंगति ही जाँचें हैं।"
+       },
+       {
+        "en": "Changing answers invents data.",
+        "hi": "उत्तर बदलना आँकड़े गढ़ना है।"
+       }
+      ],
+      "id": "auto-7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A total of a column is useful only when",
+       "hi": "स्तंभ का कुल तभी काम का है जब"
+      },
+      "options": [
+       {
+        "en": "the column is the longest one",
+        "hi": "वह स्तंभ सबसे लंबा हो"
+       },
+       {
+        "en": "the figures are large",
+        "hi": "आँकड़े बड़े हों"
+       },
+       {
+        "en": "the table is printed",
+        "hi": "तालिका छपी हो"
+       },
+       {
+        "en": "every row belongs to the same class of thing and the same year",
+        "hi": "हर पंक्ति एक ही तरह की चीज़ और एक ही साल की हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Length is not a condition.",
+        "hi": "लंबाई शर्त नहीं।"
+       },
+       {
+        "en": "Size is not a condition.",
+        "hi": "आकार शर्त नहीं।"
+       },
+       {
+        "en": "Printing changes nothing.",
+        "hi": "छपाई कुछ नहीं बदलती।"
+       },
+       {
+        "en": "Adding unlike things gives a meaningless total.",
+        "hi": "असमान चीज़ें जोड़ने से अर्थहीन कुल मिलता है।"
+       }
+      ],
+      "id": "auto-8"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Coding loses information, so it must be done carefully.",
+       "hi": "कोडिंग में सूचना खोती है, इसलिए वह ध्यान से करनी चाहिए।"
+      },
+      "reason": {
+       "en": "A code keeps one distinction and drops the rest, so if all wheat varieties are given the code 1, a question about varieties can never be answered from the coded table; the code must keep every distinction the questions will need.",
+       "hi": "कोड एक अंतर रखता है और बाक़ी छोड़ देता है, इसलिए अगर गेहूँ की सारी किस्मों को कोड 1 दिया जाए, तो किस्मों का सवाल कभी उस कोडित तालिका से हल नहीं होगा; कोड में हर वह अंतर रहना चाहिए जो सवालों को चाहिए।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The second says what a code drops.",
+        "hi": "दूसरा बताता है कोड क्या छोड़ता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       },
+       {
+        "en": "The first is false.",
+        "hi": "पहला ग़लत है।"
+       }
+      ],
+      "id": "auto-9"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A percentage without its base can be compared with another percentage safely.",
+       "hi": "बिना आधार का प्रतिशत दूसरे प्रतिशत से सुरक्षित रूप से मिलाया जा सकता है।"
+      },
+      "reason": {
+       "en": "Forty per cent of ten households is four, and forty per cent of a thousand is four hundred; the two percentages are equal and the situations are not, so a comparison needs the base or the counts beside the percentage.",
+       "hi": "दस घरों का चालीस प्रतिशत चार है, और हज़ार का चालीस प्रतिशत चार सौ; दोनों प्रतिशत बराबर हैं और स्थितियाँ नहीं, इसलिए तुलना के लिए प्रतिशत के साथ आधार या गिनती चाहिए।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is false, because the base is needed for a comparison.",
+        "hi": "पहला ग़लत है, क्योंकि तुलना के लिए आधार चाहिए।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       }
+      ],
+      "id": "auto-10"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Processing is a mechanical step that needs no judgement.",
+       "hi": "संसाधन एक यांत्रिक कदम है जिसमें कोई विवेक नहीं चाहिए।"
+      },
+      "reason": {
+       "en": "Every step of it is a decision: which answers to treat as missing, how fine a code should be, which classes to make, and what a total may include; a careless decision here travels into every table and every average built on it.",
+       "hi": "इसका हर कदम एक फ़ैसला है: किन उत्तरों को ग़ायब मानना है, कोड कितना बारीक हो, कौन से वर्ग बनें, और कुल में क्या शामिल हो सकता है; यहाँ की लापरवाही हर तालिका और उस पर बने हर औसत में जाती है।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is false, because each step is a judgement.",
+        "hi": "पहला ग़लत है, क्योंकि हर कदम एक विवेक है।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       }
+      ],
+      "id": "auto-11"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "Processing is a pencil-and-form skill: editing four hundred forms, coding a crop list and ruling a table are done on paper in the practical notebook, and a screen of buttons cannot teach the hand that finds a contradiction in a form.",
+    "hi": "संसाधन काग़ज़ और फ़ॉर्म का हुनर है: चार सौ फ़ॉर्म संपादित करना, फ़सल-सूची कोडित करना और तालिका खींचना प्रैक्टिकल कॉपी में काग़ज़ पर होता है, और बटनों की स्क्रीन उस हाथ को नहीं सिखा सकती जो फ़ॉर्म में विरोध ढूँढता है।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Measures of central tendency: mean, median and mode",
+    "hi": "केंद्रीय प्रवृत्ति के माप: माध्य, माध्यिका और बहुलक"
+   },
+   "short": {
+    "en": "Three ways to stand in the middle",
+    "hi": "बीच में खड़े होने के तीन तरीक़े"
+   },
+   "minutes": 17,
+   "outcomes": [
+    {
+     "en": "Find the mean, the median and the mode of a short series.",
+     "hi": "छोटी श्रेणी का माध्य, माध्यिका और बहुलक निकालो।"
+    },
+    {
+     "en": "Find the mean of a grouped table from the class marks.",
+     "hi": "वर्ग चिह्नों से समूहित तालिका का माध्य निकालो।"
+    },
+    {
+     "en": "Say what each measure does with a very large value.",
+     "hi": "बहुत बड़े मान के साथ हर माप क्या करता है, बताओ।"
+    }
+   ],
+   "ncert": [
+    "2.2"
+   ],
+   "terms": [
+    {
+     "en": "Mean",
+     "hi": "माध्य",
+     "gloss": {
+      "en": "The sum of all the values divided by their number; the balance point of the series.",
+      "hi": "सारे मानों का जोड़ उनकी संख्या से बाँटकर; श्रेणी का संतुलन बिंदु।"
+     }
+    },
+    {
+     "en": "Median",
+     "hi": "माध्यिका",
+     "gloss": {
+      "en": "The middle value of the series when the values are put in order; with an even number, the mean of the two middle values.",
+      "hi": "क्रम में लगे मानों का बीच का मान; सम संख्या में दो बीच के मानों का माध्य।"
+     }
+    },
+    {
+     "en": "Mode",
+     "hi": "बहुलक",
+     "gloss": {
+      "en": "The value that appears most often in the series, which may be absent or more than one.",
+      "hi": "वह मान जो श्रेणी में सबसे ज़्यादा बार आता है, जो न हो भी सकता है और एक से ज़्यादा भी।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter: a percentage needs its base",
+      "hi": "इस अध्याय से: प्रतिशत को आधार चाहिए"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Forty per cent of ten households is",
+       "hi": "दस घरों का चालीस प्रतिशत है"
+      },
+      "options": [
+       {
+        "en": "four households",
+        "hi": "चार घर"
+       },
+       {
+        "en": "forty households",
+        "hi": "चालीस घर"
+       },
+       {
+        "en": "ten households",
+        "hi": "दस घर"
+       },
+       {
+        "en": "four hundred households",
+        "hi": "चार सौ घर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Forty per cent of ten is four.",
+        "hi": "दस का चालीस प्रतिशत चार है।"
+       },
+       {
+        "en": "That would be four hundred per cent.",
+        "hi": "वह चार सौ प्रतिशत होता।"
+       },
+       {
+        "en": "A percentage cannot exceed the base here.",
+        "hi": "यहाँ प्रतिशत आधार से ज़्यादा नहीं हो सकता।"
+       },
+       {
+        "en": "That is forty per cent of a thousand.",
+        "hi": "वह हज़ार का चालीस प्रतिशत है।"
+       }
+      ],
+      "id": "auto-12"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two wards report the same mean age of workers, 34 years. In one ward every worker is between 30 and 38; in the other there are boys of 14 and men of 60. A clerk says the two wards are alike because the mean is the same.",
+      "hi": "दो वार्ड श्रमिकों की वही औसत उम्र 34 साल बताते हैं। एक वार्ड में हर श्रमिक 30 से 38 के बीच है; दूसरे में 14 साल के लड़के और 60 साल के आदमी हैं। एक क्लर्क कहता है कि दोनों वार्ड एक जैसे हैं क्योंकि माध्य वही है।"
+     },
+     "question": {
+      "en": "Is the clerk right, and which other measures would show the difference?",
+      "hi": "क्या क्लर्क सही है, और कौन से दूसरे माप फ़र्क़ दिखा देंगे?"
+     },
+     "image": null
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three middles, three questions",
+      "hi": "तीन बीच, तीन सवाल"
+     },
+     "plain": {
+      "en": "A single number that stands for a whole series is called a measure of central tendency. The mean, the median and the mode are three such numbers, and each answers a slightly different question.",
+      "hi": "पूरी श्रेणी के लिए खड़ा एक अंक केंद्रीय प्रवृत्ति का माप कहलाता है। माध्य, माध्यिका और बहुलक ऐसे तीन अंक हैं, और हर एक थोड़ा अलग सवाल हल करता है।"
+     },
+     "body": [
+      {
+       "en": "The mean adds every value and divides by the count. For 4, 5, 6, 7 and 40 the sum is 62 over five values, so the mean is 12.4. It uses every value, which is its strength, and it is pulled by a single large value, which is its weakness. For a grouped table the values are not known one by one, so each class stands for its class mark and the mean is the sum of mark times frequency, divided by the total frequency.",
+       "hi": "माध्य हर मान जोड़कर संख्या से बाँटता है। 4, 5, 6, 7 और 40 का जोड़ 62 है, पाँच मानों पर, इसलिए माध्य 12.4 है। वह हर मान का उपयोग करता है, यही उसकी ताक़त है, और एक बड़ा मान उसे खींच लेता है, यही उसकी कमज़ोरी। समूहित तालिका में मान एक-एक करके ज्ञात नहीं होते, इसलिए हर वर्ग अपने वर्ग चिह्न से बोलता है और माध्य चिह्न गुणा बारंबारता का जोड़, कुल बारंबारता से बाँटकर आता है।"
+      },
+      {
+       "en": "The median puts the values in order and takes the middle one. For 4, 5, 6, 7 and 40 the third value is 6. With an even number of values there is no single middle, so the mean of the two middle values is taken. The median counts positions, so the 40 moves it by one place at most, which is why a village with one very rich household still gets a fair middle income from the median.",
+       "hi": "माध्यिका मानों को क्रम में रखकर बीच का लेती है। 4, 5, 6, 7 और 40 में तीसरा मान 6 है। सम संख्या में एक बीच का मान नहीं होता, इसलिए दो बीच के मानों का माध्य लिया जाता है। माध्यिका जगहें गिनती है, इसलिए 40 उसे ज़्यादा से ज़्यादा एक जगह हिलाता है, इसीलिए एक बहुत अमीर घर वाले गाँव को माध्यिका से न्यायपूर्ण बीच की आय मिलती है।"
+      },
+      {
+       "en": "The mode is the value that appears most often. In 4, 5, 6, 7, 40 nothing repeats, so there is no mode; in 3, 5, 5, 7, 9 the mode is 5; in 2, 2, 6, 6, 8 there are two modes. The mode is the only one of the three that works for a kind rather than a number, such as the crop most farmers grow, and it is what a shop needs when it asks which size to stock.",
+       "hi": "बहुलक वह मान है जो सबसे ज़्यादा बार आता है। 4, 5, 6, 7, 40 में कुछ नहीं दोहराता, इसलिए बहुलक नहीं; 3, 5, 5, 7, 9 में बहुलक 5 है; 2, 2, 6, 6, 8 में दो बहुलक हैं। बहुलक तीनों में अकेला है जो संख्या के बजाय प्रकार पर चलता है, जैसे सबसे ज़्यादा किसानों की फ़सल, और दुकान को यही चाहिए जब वह पूछे कौन सा नाप रखना है।"
+      }
+     ],
+     "board": {
+      "en": "Mean: sum over count, uses every value, pulled by extremes. Median: middle of the ordered series, moved by one place at most. Mode: the commonest value, may be absent or more than one. Grouped mean: mark times frequency, over total frequency.",
+      "hi": "माध्य: जोड़ बटे संख्या, हर मान का उपयोग, चरम से खिंचता है। माध्यिका: क्रम में लगी श्रेणी का बीच, ज़्यादा से ज़्यादा एक जगह हिलती है। बहुलक: सबसे आम मान, न हो भी सकता है और एक से ज़्यादा भी। समूहित माध्य: चिह्न गुणा बारंबारता, कुल बारंबारता पर।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "How each middle is found, and what it does",
+      "hi": "हर बीच कैसे निकलता है, और क्या करता है"
+     },
+     "caption": {
+      "en": "The first group is the mean, the second the median, the third the mode, and the last what each one does with a very large value.",
+      "hi": "पहला समूह माध्य है, दूसरा माध्यिका, तीसरा बहुलक, और आख़िरी बताता है बहुत बड़े मान के साथ हर एक क्या करता है।"
+     },
+     "alt": {
+      "en": "A title, then four labelled groups one below the other: the mean, the median, the mode, and what a large value does to each.",
+      "hi": "एक शीर्षक, फिर चार नाम वाले समूह एक के नीचे एक: माध्य, माध्यिका, बहुलक, और बड़ा मान हर एक के साथ क्या करता है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 860\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"860\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;fill:#1C1B1A}</style><text data-t=\"ttl\" x=\"16\" y=\"30\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"ttl_2\" x=\"16\" y=\"60\" font-size=\"26\" font-weight=\"600\"/><rect x=\"16\" y=\"106\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g1\" x=\"28\" y=\"134\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"a1\" x=\"30\" y=\"178\" font-size=\"26\"/><text data-t=\"a2\" x=\"30\" y=\"212\" font-size=\"26\"/><text data-t=\"a3\" x=\"30\" y=\"246\" font-size=\"26\"/><rect x=\"16\" y=\"292\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g2\" x=\"28\" y=\"320\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"b1\" x=\"30\" y=\"364\" font-size=\"26\"/><text data-t=\"b2\" x=\"30\" y=\"398\" font-size=\"26\"/><text data-t=\"b3\" x=\"30\" y=\"432\" font-size=\"26\"/><rect x=\"16\" y=\"478\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g3\" x=\"28\" y=\"506\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"c1\" x=\"30\" y=\"550\" font-size=\"26\"/><text data-t=\"c2\" x=\"30\" y=\"584\" font-size=\"26\"/><text data-t=\"c3\" x=\"30\" y=\"618\" font-size=\"26\"/><rect x=\"16\" y=\"664\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g4\" x=\"28\" y=\"692\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"d1\" x=\"30\" y=\"736\" font-size=\"26\"/><text data-t=\"d2\" x=\"30\" y=\"770\" font-size=\"26\"/><text data-t=\"d3\" x=\"30\" y=\"804\" font-size=\"26\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "How each middle is",
+       "hi": "हर बीच कैसे निकलता"
+      },
+      "ttl_2": {
+       "en": "found, and what it does",
+       "hi": "है, और क्या करता है"
+      },
+      "g1": {
+       "en": "The mean",
+       "hi": "माध्य"
+      },
+      "a1": {
+       "en": "sum divided by the count",
+       "hi": "जोड़ बटे संख्या"
+      },
+      "a2": {
+       "en": "uses every value",
+       "hi": "हर मान का उपयोग"
+      },
+      "a3": {
+       "en": "grouped: mark times frequency",
+       "hi": "समूहित: चिह्न गुणा बारंबारता"
+      },
+      "g2": {
+       "en": "The median",
+       "hi": "माध्यिका"
+      },
+      "b1": {
+       "en": "order the values, take the middle",
+       "hi": "मान क्रम में लो, बीच का लो"
+      },
+      "b2": {
+       "en": "even count: mean of the two middles",
+       "hi": "सम संख्या: दो बीच के माध्य"
+      },
+      "b3": {
+       "en": "counts positions, not sizes",
+       "hi": "जगहें गिनती है, आकार नहीं"
+      },
+      "g3": {
+       "en": "The mode",
+       "hi": "बहुलक"
+      },
+      "c1": {
+       "en": "the value that repeats most",
+       "hi": "सबसे ज़्यादा दोहराने वाला मान"
+      },
+      "c2": {
+       "en": "may be absent, or more than one",
+       "hi": "न हो भी सकता है, या एक से ज़्यादा"
+      },
+      "c3": {
+       "en": "works for kinds, such as a crop",
+       "hi": "प्रकारों पर चलता है, जैसे फ़सल"
+      },
+      "g4": {
+       "en": "With one value of 40",
+       "hi": "एक 40 वाले मान के साथ"
+      },
+      "d1": {
+       "en": "the mean is pulled up",
+       "hi": "माध्य ऊपर खिंच जाता है"
+      },
+      "d2": {
+       "en": "the median moves one place",
+       "hi": "माध्यिका एक जगह हिलती है"
+      },
+      "d3": {
+       "en": "the mode may disappear",
+       "hi": "बहुलक ग़ायब हो सकता है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the mean, median and mode of 4, 5, 6, 7, 40, then find the mean of the grouped table: classes 10 to 20, 20 to 30, 30 to 40 with frequencies 4, 9, 12.",
+      "hi": "4, 5, 6, 7, 40 का माध्य, माध्यिका और बहुलक निकालो, फिर समूहित तालिका का माध्य: वर्ग 10 से 20, 20 से 30, 30 से 40, बारंबारताएँ 4, 9, 12।"
+     },
+     "steps": [
+      {
+       "en": "Mean: the sum is 62 and there are five values, so the mean is 12.4.",
+       "hi": "माध्य: जोड़ 62 है और मान पाँच, इसलिए माध्य 12.4।"
+      },
+      {
+       "en": "Median: in order the values are 4, 5, 6, 7, 40, and the middle one is the third, 6.",
+       "hi": "माध्यिका: क्रम में मान 4, 5, 6, 7, 40 हैं, और बीच वाला तीसरा है, 6।"
+      },
+      {
+       "en": "Mode: no value repeats, so the series has no mode.",
+       "hi": "बहुलक: कोई मान नहीं दोहराता, इसलिए श्रेणी में बहुलक नहीं।"
+      },
+      {
+       "en": "Grouped mean: the marks are 15, 25 and 35, so mark times frequency gives 60, 225 and 420, which add to 705, and the frequencies add to 25, so the mean is 705 divided by 25, which is 28.2.",
+       "hi": "समूहित माध्य: चिह्न 15, 25 और 35 हैं, इसलिए चिह्न गुणा बारंबारता 60, 225 और 420 देता है, जो मिलकर 705 बनते हैं, और बारंबारताएँ 25, इसलिए माध्य 705 बटे 25, यानी 28.2।"
+      }
+     ],
+     "answer": {
+      "en": "Mean 12.4, median 6, no mode; and the grouped mean is 28.2.",
+      "hi": "माध्य 12.4, माध्यिका 6, बहुलक नहीं; और समूहित माध्य 28.2।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A series is 2, 2, 6, 6, 8.",
+       "hi": "एक श्रेणी 2, 2, 6, 6, 8 है।"
+      },
+      "shown": [
+       {
+        "en": "The mode is the value that appears most often.",
+        "hi": "बहुलक वह मान है जो सबसे ज़्यादा बार आता है।"
+       },
+       {
+        "en": "Two values appear twice each.",
+        "hi": "दो मान दो-दो बार आते हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the mode of this series?",
+        "hi": "इस श्रेणी का बहुलक क्या है?"
+       },
+       "options": [
+        {
+         "en": "there is no mode",
+         "hi": "कोई बहुलक नहीं"
+        },
+        {
+         "en": "there are two modes, 2 and 6",
+         "hi": "दो बहुलक हैं, 2 और 6"
+        },
+        {
+         "en": "the mode is 6",
+         "hi": "बहुलक 6 है"
+        },
+        {
+         "en": "the mode is 2",
+         "hi": "बहुलक 2 है"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "A mode exists, in fact two.",
+         "hi": "बहुलक है, दरअसल दो।"
+        },
+        {
+         "en": "Two values repeat equally often.",
+         "hi": "दो मान बराबर बार दोहराते हैं।"
+        },
+        {
+         "en": "6 repeats twice, but so does 2.",
+         "hi": "6 दो बार आता है, पर 2 भी।"
+        },
+        {
+         "en": "2 repeats twice, but so does 6.",
+         "hi": "2 दो बार आता है, पर 6 भी।"
+        }
+       ],
+       "id": "auto-13"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-geography-legy3-ch02-centre",
+     "before": {
+      "en": "Before the lab, write the three definitions in your own words and say which one needs the values in order.",
+      "hi": "प्रयोग से पहले तीनों परिभाषाएँ अपने शब्दों में लिखो और बताओ किसे मान क्रम में चाहिए।"
+     },
+     "after": {
+      "en": "The lab matches each measure to the way it is found, so the arithmetic of each one is practised before it is used to compare two places.",
+      "hi": "प्रयोग हर माप को उसके निकालने के तरीक़े से मिलाता है, इसलिए हर एक का गणित दो जगहों की तुलना से पहले अभ्यास हो जाता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether the measure needs a sum, an order, or a count of repeats.",
+      "hi": "पूछो माप को जोड़ चाहिए, क्रम चाहिए, या दोहराव की गिनती।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The series 3, 8, 8, 9, 12, 40 is given. Which statement is right?",
+       "hi": "श्रेणी 3, 8, 8, 9, 12, 40 दी है। कौन सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "there is no mode and the median is 9",
+        "hi": "कोई बहुलक नहीं और माध्यिका 9"
+       },
+       {
+        "en": "all three are 8",
+        "hi": "तीनों 8 हैं"
+       },
+       {
+        "en": "the mode is 8, the median is 8.5, and the mean is 13.3",
+        "hi": "बहुलक 8, माध्यिका 8.5, और माध्य 13.3"
+       },
+       {
+        "en": "the mode is 8, the median is 9, and the mean is 8",
+        "hi": "बहुलक 8, माध्यिका 9, और माध्य 8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 repeats twice, so a mode exists.",
+        "hi": "8 दो बार आता है, इसलिए बहुलक है।"
+       },
+       {
+        "en": "The three rarely coincide.",
+        "hi": "तीनों शायद ही कभी एक होते हैं।"
+       },
+       {
+        "en": "8 repeats, the middles are 8 and 9, and 80 over six is 13.3.",
+        "hi": "8 दोहराता है, बीच के मान 8 और 9 हैं, और 80 बटे छह, 13.3।"
+       },
+       {
+        "en": "The middles are 8 and 9, so the median is 8.5.",
+        "hi": "बीच के मान 8 और 9 हैं, इसलिए माध्यिका 8.5 है।"
+       }
+      ],
+      "id": "auto-14"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The mean is always the best middle, because it uses all the values.",
+      "hi": "माध्य हमेशा सबसे अच्छा बीच है, क्योंकि वह सारे मानों का उपयोग करता है।"
+     },
+     "right": {
+      "en": "Using every value is also why one extreme value can pull the mean away from almost all the data: in 4, 5, 6, 7, 40 the mean is 12.4 while four of the five values are below 8, so the median 6 describes the series better.",
+      "hi": "हर मान का उपयोग ही वह कारण भी है कि एक चरम मान माध्य को लगभग सारे आँकड़ों से दूर खींच सकता है: 4, 5, 6, 7, 40 में माध्य 12.4 है जबकि पाँच में से चार मान 8 से नीचे हैं, इसलिए माध्यिका 6 श्रेणी को बेहतर बताती है।"
+     },
+     "why": {
+      "en": "The clerk's two wards with the same mean are the same trap: a mean hides whether the values are all near it or spread far from it.",
+      "hi": "वही क्लर्क के दो वार्ड, जिनका माध्य एक है, यही जाल हैं: माध्य यह नहीं बताता कि मान उसके पास हैं या दूर बिखरे हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Mean: sum over count; uses every value and is pulled by extremes.",
+       "hi": "माध्य: जोड़ बटे संख्या; हर मान का उपयोग, चरम से खिंचता है।"
+      },
+      {
+       "en": "Median: the middle of the ordered series; moved by one place at most.",
+       "hi": "माध्यिका: क्रम में लगी श्रेणी का बीच; ज़्यादा से ज़्यादा एक जगह हिलती है।"
+      },
+      {
+       "en": "Mode: the commonest value; may be absent or more than one, and works for kinds.",
+       "hi": "बहुलक: सबसे आम मान; न हो भी सकता है, एक से ज़्यादा भी, और प्रकारों पर चलता है।"
+      },
+      {
+       "en": "A grouped mean uses class marks as the values.",
+       "hi": "समूहित माध्य वर्ग चिह्नों को मान मानकर निकलता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The clerk is right only about one number. A ward where every worker is between 30 and 38 has its values bunched at the mean, while the other ward's 14 year olds and 60 year olds are far on both sides of the same mean, so the mean cannot tell the two apart. The median and the mode can: the first ward's median will sit near 34 with most values close to it, and the second ward's series will show repeated ages at the two ends, which the mode picks out. That is why a middle is reported with the spread around it, not alone.",
+      "hi": "क्लर्क सिर्फ़ एक अंक के बारे में सही है। जिस वार्ड में हर श्रमिक 30 से 38 के बीच है उसके मान माध्य पर ठुले हैं, जबकि दूसरे वार्ड के 14 साल के और 60 साल के लोग उसी माध्य के दोनों ओर दूर हैं, इसलिए माध्य दोनों में फ़र्क़ नहीं कर सकता। माध्यिका और बहुलक कर सकते हैं: पहले वार्ड की माध्यिका 34 के पास बैठेगी और ज़्यादातर मान उसके पास होंगे, और दूसरे वार्ड की श्रेणी दोनों सिरों पर दोहराती उम्रें दिखाएगी, जिन्हें बहुलक पकड़ता है। इसीलिए बीच को उसके आसपास के फैलाव के साथ बताया जाता है, अकेले नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The mean of a series is found by",
+       "hi": "श्रेणी का माध्य कैसे निकलता है"
+      },
+      "options": [
+       {
+        "en": "taking the middle value of the ordered series",
+        "hi": "क्रम में लगी श्रेणी का बीच का मान लेकर"
+       },
+       {
+        "en": "counting the value that repeats most",
+        "hi": "सबसे ज़्यादा दोहराने वाले मान को गिनकर"
+       },
+       {
+        "en": "subtracting the smallest from the largest",
+        "hi": "सबसे बड़े में से सबसे छोटा घटाकर"
+       },
+       {
+        "en": "adding all the values and dividing by their number",
+        "hi": "सारे मान जोड़कर उनकी संख्या से बाँटकर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The middle value is the median.",
+        "hi": "बीच का मान माध्यिका है।"
+       },
+       {
+        "en": "The most frequent value is the mode.",
+        "hi": "सबसे ज़्यादा आने वाला मान बहुलक है।"
+       },
+       {
+        "en": "That difference is the range.",
+        "hi": "वह अंतर फैलाव है।"
+       },
+       {
+        "en": "Sum divided by count is the mean.",
+        "hi": "जोड़ बटे संख्या माध्य है।"
+       }
+      ],
+      "id": "auto-15"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The median of the series 4, 5, 6, 7, 40 is",
+       "hi": "श्रेणी 4, 5, 6, 7, 40 की माध्यिका है"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12.4",
+        "hi": "12.4"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The middle of five ordered values is the third, 6.",
+        "hi": "पाँच क्रम में लगे मानों का बीच तीसरा है, 6।"
+       },
+       {
+        "en": "12.4 is the mean.",
+        "hi": "12.4 माध्य है।"
+       },
+       {
+        "en": "7 is the fourth value, not the middle.",
+        "hi": "7 चौथा मान है, बीच नहीं।"
+       },
+       {
+        "en": "40 is the largest value.",
+        "hi": "40 सबसे बड़ा मान है।"
+       }
+      ],
+      "id": "auto-16"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The series 4, 5, 6, 7, 40 has",
+       "hi": "श्रेणी 4, 5, 6, 7, 40 में"
+      },
+      "options": [
+       {
+        "en": "two modes",
+        "hi": "दो बहुलक"
+       },
+       {
+        "en": "no mode, because no value repeats",
+        "hi": "कोई बहुलक नहीं, क्योंकि कोई मान दोहराता नहीं"
+       },
+       {
+        "en": "a mode of 40",
+        "hi": "बहुलक 40"
+       },
+       {
+        "en": "a mode of 6",
+        "hi": "बहुलक 6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two modes need two values repeating.",
+        "hi": "दो बहुलक के लिए दो मान दोहराने चाहिए।"
+       },
+       {
+        "en": "A mode needs a value that repeats.",
+        "hi": "बहुलक को दोहराने वाला मान चाहिए।"
+       },
+       {
+        "en": "40 appears once.",
+        "hi": "40 एक बार आता है।"
+       },
+       {
+        "en": "6 appears once.",
+        "hi": "6 एक बार आता है।"
+       }
+      ],
+      "id": "auto-17"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "For grouped data, the mean is found using",
+       "hi": "समूहित आँकड़ों का माध्य निकालने में उपयोग होता है"
+      },
+      "options": [
+       {
+        "en": "the largest frequency",
+        "hi": "सबसे बड़ी बारंबारता"
+       },
+       {
+        "en": "the number of classes",
+        "hi": "वर्गों की संख्या"
+       },
+       {
+        "en": "the class marks and the frequencies",
+        "hi": "वर्ग चिह्न और बारंबारताएँ"
+       },
+       {
+        "en": "the class limits only",
+        "hi": "सिर्फ़ वर्ग सीमाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The largest frequency gives the modal class.",
+        "hi": "सबसे बड़ी बारंबारता बहुलक वर्ग देती है।"
+       },
+       {
+        "en": "The number of classes is not a weight.",
+        "hi": "वर्गों की संख्या भार नहीं।"
+       },
+       {
+        "en": "Each class is represented by its mark.",
+        "hi": "हर वर्ग अपने चिह्न से बोलता है।"
+       },
+       {
+        "en": "Limits alone give no centre.",
+        "hi": "सीमाएँ अकेली केंद्र नहीं देतीं।"
+       }
+      ],
+      "id": "auto-18"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a series with one very large value, the median is a fairer summary than the mean because",
+       "hi": "एक बहुत बड़े मान वाली श्रेणी में माध्यिका माध्य से ज़्यादा न्यायपूर्ण सार है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the median uses every value",
+        "hi": "माध्यिका हर मान का उपयोग करती है"
+       },
+       {
+        "en": "the median is easier to add",
+        "hi": "माध्यिका जोड़ना आसान है"
+       },
+       {
+        "en": "the median is always larger",
+        "hi": "माध्यिका हमेशा बड़ी होती है"
+       },
+       {
+        "en": "the median counts positions, so one large value moves it by one place only",
+        "hi": "माध्यिका जगहें गिनती है, इसलिए एक बड़ा मान उसे एक जगह ही हिलाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Using every value is the mean's property.",
+        "hi": "हर मान का उपयोग माध्य का गुण है।"
+       },
+       {
+        "en": "Ease of adding is not the reason.",
+        "hi": "जोड़ने की आसानी कारण नहीं।"
+       },
+       {
+        "en": "The median is usually smaller here.",
+        "hi": "यहाँ माध्यिका आम तौर पर छोटी होती है।"
+       },
+       {
+        "en": "Position is not pulled by size.",
+        "hi": "जगह आकार से नहीं खिंचती।"
+       }
+      ],
+      "id": "auto-19"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The mean of a series can be a value that no item has.",
+       "hi": "श्रेणी का माध्य ऐसा मान हो सकता है जो किसी मद में नहीं है।"
+      },
+      "reason": {
+       "en": "The mean is a computed balance point, so the family with 3, 4 and 5 members has a mean of 4, but a village whose households have 2 and 5 members has a mean of 3.5, and no household has 3.5 members.",
+       "hi": "माध्य गणना से निकला संतुलन बिंदु है, इसलिए 3, 4 और 5 सदस्यों वाले परिवारों का माध्य 4 है, पर जिस गाँव के घरों में 2 और 5 सदस्य हैं उसका माध्य 3.5 है, और किसी घर में 3.5 सदस्य नहीं हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The second gives a case where no item equals the mean.",
+        "hi": "दूसरा ऐसा उदाहरण देता है जहाँ कोई मद माध्य के बराबर नहीं।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       },
+       {
+        "en": "The first is false.",
+        "hi": "पहला ग़लत है।"
+       }
+      ],
+      "id": "auto-20"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The mode is the best average whenever the data are numbers.",
+       "hi": "जब आँकड़े संख्याएँ हों तो बहुलक सबसे अच्छा औसत है।"
+      },
+      "reason": {
+       "en": "For measured data the mode can be absent, as in 4, 5, 6, 7, 40 where nothing repeats, or many, where several values repeat equally; it is most useful for kinds, such as a crop or a shoe size, where the commonest answer is the point.",
+       "hi": "नापे गए आँकड़ों में बहुलक नहीं भी हो सकता, जैसे 4, 5, 6, 7, 40 में कुछ नहीं दोहराता, या कई हो सकते हैं, जहाँ कई मान बराबर दोहराते हैं; वह प्रकारों के लिए सबसे काम का है, जैसे फ़सल या जूते का नाप, जहाँ सबसे आम उत्तर ही मुद्दा है।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is false, because a mode may be absent or many.",
+        "hi": "पहला ग़लत है, क्योंकि बहुलक नहीं भी हो सकता और कई भी।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       }
+      ],
+      "id": "auto-21"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Adding a new value equal to the mean leaves the mean unchanged.",
+       "hi": "माध्य के बराबर नया मान जोड़ने से माध्य नहीं बदलता।"
+      },
+      "reason": {
+       "en": "The new value adds the mean to the total and one to the count, so the balance point stays where it was, which is why a series can be extended with its own mean without shifting it.",
+       "hi": "नया मान कुल में माध्य जोड़ता है और संख्या में एक, इसलिए संतुलन बिंदु वहीं रहता है, इसीलिए श्रेणी को उसके ही माध्य से बढ़ाया जा सकता है बिना उसे हिलाए।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The second gives the arithmetic reason.",
+        "hi": "दूसरा गणित का कारण देता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       },
+       {
+        "en": "The first is false.",
+        "hi": "पहला ग़लत है।"
+       }
+      ],
+      "id": "auto-22"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Comparing the mean, median and mode",
+    "hi": "माध्य, माध्यिका और बहुलक की तुलना"
+   },
+   "short": {
+    "en": "Which middle tells the truth here",
+    "hi": "यहाँ कौन सा बीच सच कहता है"
+   },
+   "minutes": 17,
+   "outcomes": [
+    {
+     "en": "Choose the measure that fits a given set of data, and say why.",
+     "hi": "किसी आँकड़ों के समूह के लिए उपयुक्त माप चुनो, और कारण बताओ।"
+    },
+    {
+     "en": "Say what each measure does when one value is far from the rest.",
+     "hi": "बताओ जब एक मान बाक़ी से बहुत दूर हो तो हर माप क्या करता है।"
+    },
+    {
+     "en": "Say why a comparison needs the same measure on both sides.",
+     "hi": "तुलना में दोनों ओर एक ही माप क्यों चाहिए, बताओ।"
+    }
+   ],
+   "ncert": [
+    "2.3"
+   ],
+   "terms": [
+    {
+     "en": "Comparison",
+     "hi": "तुलना",
+     "gloss": {
+      "en": "Reading two places or two years side by side with the same measure and stated bases, so the difference means something.",
+      "hi": "दो जगहों या दो सालों को एक ही माप और लिखे आधारों के साथ साथ पढ़ना, ताकि फ़र्क़ का कोई मतलब बने।"
+     }
+    },
+    {
+     "en": "Outlier",
+     "hi": "चरम मान",
+     "gloss": {
+      "en": "A value far from the rest of the series, which pulls the mean but moves the median by one place at most.",
+      "hi": "श्रेणी के बाक़ी मानों से बहुत दूर का मान, जो माध्य को खींचता है पर माध्यिका को ज़्यादा से ज़्यादा एक जगह हिलाता है।"
+     }
+    },
+    {
+     "en": "Skewed series",
+     "hi": "झुकी श्रेणी",
+     "gloss": {
+      "en": "A series with more values on one side of its middle than the other, in which the mean, the median and the mode fall at different places.",
+      "hi": "वह श्रेणी जिसके बीच के एक ओर ज़्यादा मान हों, और जिसमें माध्य, माध्यिका और बहुलक अलग-अलग जगह बैठते हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter: the mode is the value that repeats most",
+      "hi": "इस अध्याय से: बहुलक सबसे ज़्यादा दोहराने वाला मान है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The mode of 3, 5, 5, 7, 9 is",
+       "hi": "3, 5, 5, 7, 9 का बहुलक है"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "no mode",
+        "hi": "कोई बहुलक नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 repeats twice.",
+        "hi": "5 दो बार आता है।"
+       },
+       {
+        "en": "3 appears once.",
+        "hi": "3 एक बार आता है।"
+       },
+       {
+        "en": "9 appears once.",
+        "hi": "9 एक बार आता है।"
+       },
+       {
+        "en": "One value does repeat.",
+        "hi": "एक मान दोहराता तो है।"
+       }
+      ],
+      "id": "auto-23"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Five households in a hamlet earn 800, 900, 1,000, 1,100 and 12,000 rupees a month. The mean income is 3,160 rupees. A report prints the mean, and a reader concludes that the hamlet is comfortably off, while four of the five households earn about a thousand.",
+      "hi": "एक बस्ती के पाँच घर महीने में 800, 900, 1,000, 1,100 और 12,000 रुपये कमाते हैं। औसत आय 3,160 रुपये है। एक रिपोर्ट औसत छापती है, और पाठक नतीजा निकालता है कि बस्ती सुखी है, जबकि पाँच में से चार घर लगभग हज़ार कमाते हैं।"
+     },
+     "question": {
+      "en": "Which single figure would have told the reader the truth, and what does the difference between the figures say?",
+      "hi": "कौन सा अकेला अंक पाठक को सच बताता, और अंकों के बीच का फ़र्क़ क्या कहता है?"
+     },
+     "image": null
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three figures, and what their gap means",
+      "hi": "तीन अंक, और उनके फ़र्क़ का मतलब"
+     },
+     "plain": {
+      "en": "The three measures agree on a balanced series and separate on a lopsided one. The size of the gap is itself information about the data.",
+      "hi": "तीनों माप संतुलित श्रेणी पर एक होते हैं और झुकी श्रेणी पर अलग हो जाते हैं। फ़र्क़ का आकार खुद आँकड़ों के बारे में सूचना है।"
+     },
+     "body": [
+      {
+       "en": "Choose by the question and by the data. For measured values that are fairly even, the mean is the best summary because it uses every value. When one value sits far from the rest, as the 12,000 rupee household does, the mean is pulled up to 3,160 while four of five households earn near a thousand, so the median of 1,000 describes the hamlet and the mean describes the arithmetic. When the data are kinds rather than numbers, such as the crop most farmers grow or the size of shoe a shop sells, only the mode can answer.",
+       "hi": "सवाल और आँकड़ों से चुनो। जो नापे मान काफ़ी समान हों, उनके लिए माध्य सबसे अच्छा सार है क्योंकि वह हर मान का उपयोग करता है। जब एक मान बाक़ी से दूर हो, जैसे 12,000 रुपये वाला घर, तो माध्य 3,160 तक खिंच जाता है जबकि पाँच में से चार घर लगभग हज़ार कमाते हैं, इसलिए 1,000 की माध्यिका बस्ती बताती है और माध्य गणित बताता है। जब आँकड़े संख्याओं के बजाय प्रकार हों, जैसे सबसे ज़्यादा किसानों की फ़सल या दुकान का बिकता नाप, तो सिर्फ़ बहुलक जवाब दे सकता है।"
+      },
+      {
+       "en": "The gap between the three is a reading in itself. If the mean, the median and the mode sit close together, the series is balanced and any of them will do. If the mean is far above the median, a few large values are pulling it, and the median is the safer summary. If the mode sits apart from both, one value or one class is repeated far more than the rest. Reporting the mean alone hides all of this, which is why a mean is published with the spread beside it and, in a lopsided case, with the median too.",
+       "hi": "तीनों के बीच का फ़र्क़ खुद एक पठन है। अगर माध्य, माध्यिका और बहुलक पास-पास बैठें, श्रेणी संतुलित है और कोई भी चलेगा। अगर माध्य माध्यिका से बहुत ऊपर है, कुछ बड़े मान उसे खींच रहे हैं, और माध्यिका सुरक्षित सार है। अगर बहुलक दोनों से अलग बैठे, कोई एक मान या वर्ग बाक़ी से बहुत ज़्यादा दोहरा रहा है। सिर्फ़ माध्य बताना यह सब छिपा देता है, इसीलिए माध्य के साथ फैलाव छापा जाता है और झुकी स्थिति में माध्यिका भी।"
+      },
+      {
+       "en": "Two rules keep a comparison fair. The same measure must be used on both sides, because a mean for one village and a median for another cannot be set side by side. And the base must be stated, because a mean income of five households and a mean income of five hundred households are not equally solid, and a percentage of a small base can swing wildly.",
+       "hi": "दो नियम तुलना को न्यायपूर्ण रखते हैं। दोनों ओर एक ही माप लेना चाहिए, क्योंकि एक गाँव का माध्य और दूसरे की माध्यिका साथ नहीं रखे जा सकते। और आधार लिखना चाहिए, क्योंकि पाँच घरों की औसत आय और पाँच सौ घरों की औसत आय एक जितनी ठोस नहीं, और छोटे आधार का प्रतिशत ज़ोर से हिल सकता है।"
+      }
+     ],
+     "board": {
+      "en": "Even data: the mean. One far value: the median. Kinds: the mode. Close together: the series is balanced. Mean far above median: a few large values are pulling it. Same measure both sides, and the base stated.",
+      "hi": "समान आँकड़े: माध्य। एक दूर मान: माध्यिका। प्रकार: बहुलक। पास-पास: श्रेणी संतुलित। माध्य माध्यिका से बहुत ऊपर: कुछ बड़े मान खींच रहे हैं। दोनों ओर एक ही माप, और आधार लिखा।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Which average for which data",
+      "hi": "किस आँकड़े के लिए कौन सा औसत"
+     },
+     "caption": {
+      "en": "The first group is the situations that call for the mean, the second the median, the third the mode, and the last what the gap between the three tells you.",
+      "hi": "पहला समूह वे स्थितियाँ हैं जहाँ माध्य चाहिए, दूसरा माध्यिका, तीसरा बहुलक, और आख़िरी बताता है तीनों के फ़र्क़ से क्या पता चलता है।"
+     },
+     "alt": {
+      "en": "A title, then four labelled groups one below the other: when to use the mean, the median, the mode, and what the gap between them shows.",
+      "hi": "एक शीर्षक, फिर चार नाम वाले समूह एक के नीचे एक: माध्य कब, माध्यिका कब, बहुलक कब, और उनके फ़र्क़ से क्या दिखता है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 830\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"830\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;fill:#1C1B1A}</style><text data-t=\"ttl\" x=\"16\" y=\"30\" font-size=\"26\" font-weight=\"600\"/><rect x=\"16\" y=\"76\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g1\" x=\"28\" y=\"104\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"a1\" x=\"30\" y=\"148\" font-size=\"26\"/><text data-t=\"a2\" x=\"30\" y=\"182\" font-size=\"26\"/><text data-t=\"a3\" x=\"30\" y=\"216\" font-size=\"26\"/><rect x=\"16\" y=\"262\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g2\" x=\"28\" y=\"290\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"b1\" x=\"30\" y=\"334\" font-size=\"26\"/><text data-t=\"b2\" x=\"30\" y=\"368\" font-size=\"26\"/><text data-t=\"b3\" x=\"30\" y=\"402\" font-size=\"26\"/><rect x=\"16\" y=\"448\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g3\" x=\"28\" y=\"476\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"c1\" x=\"30\" y=\"520\" font-size=\"26\"/><text data-t=\"c2\" x=\"30\" y=\"554\" font-size=\"26\"/><text data-t=\"c3\" x=\"30\" y=\"588\" font-size=\"26\"/><rect x=\"16\" y=\"634\" width=\"688\" height=\"40\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"g4\" x=\"28\" y=\"662\" font-size=\"26\" font-weight=\"600\"/><text data-t=\"d1\" x=\"30\" y=\"706\" font-size=\"26\"/><text data-t=\"d2\" x=\"30\" y=\"740\" font-size=\"26\"/><text data-t=\"d3\" x=\"30\" y=\"774\" font-size=\"26\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Which average for which data",
+       "hi": "किस आँकड़े के लिए कौन सा औसत"
+      },
+      "g1": {
+       "en": "Use the mean when",
+       "hi": "माध्य तब लो जब"
+      },
+      "a1": {
+       "en": "the values are fairly even",
+       "hi": "मान काफ़ी समान हों"
+      },
+      "a2": {
+       "en": "every value should count",
+       "hi": "हर मान गिना जाए"
+      },
+      "a3": {
+       "en": "rainfall, marks, yields",
+       "hi": "बारिश, अंक, पैदावार"
+      },
+      "g2": {
+       "en": "Use the median when",
+       "hi": "माध्यिका तब लो जब"
+      },
+      "b1": {
+       "en": "Outlier: one value far from the rest",
+       "hi": "चरम मान: बाक़ी से दूर एक मान"
+      },
+      "b2": {
+       "en": "incomes, house sizes, land holdings",
+       "hi": "आय, घर का आकार, ज़मीन"
+      },
+      "b3": {
+       "en": "classes are open-ended",
+       "hi": "वर्ग खुले सिरे के हों"
+      },
+      "g3": {
+       "en": "Use the mode when",
+       "hi": "बहुलक तब लो जब"
+      },
+      "c1": {
+       "en": "the data are kinds, not amounts",
+       "hi": "आँकड़े प्रकार हों, मात्राएँ नहीं"
+      },
+      "c2": {
+       "en": "the commonest answer is the point",
+       "hi": "सबसे आम उत्तर ही मुद्दा हो"
+      },
+      "c3": {
+       "en": "a crop, a shoe size, a vote",
+       "hi": "फ़सल, जूते का नाप, मत"
+      },
+      "g4": {
+       "en": "Comparison: the gap",
+       "hi": "तुलना: फ़र्क़"
+      },
+      "d1": {
+       "en": "close together: a balanced series",
+       "hi": "पास-पास: संतुलित श्रेणी"
+      },
+      "d2": {
+       "en": "Skewed series: the mean sits above",
+       "hi": "झुकी श्रेणी: माध्य ऊपर बैठता है"
+      },
+      "d3": {
+       "en": "mode apart: one value repeats",
+       "hi": "बहुलक अलग: एक मान दोहराता है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The five incomes are 800, 900, 1,000, 1,100 and 12,000 rupees. Find the mean and the median, say which to report, and say what the gap between them shows.",
+      "hi": "पाँच आय 800, 900, 1,000, 1,100 और 12,000 रुपये हैं। माध्य और माध्यिका निकालो, बताओ कौन सी बतानी चाहिए, और उनके फ़र्क़ से क्या पता चलता है।"
+     },
+     "steps": [
+      {
+       "en": "Mean: the sum is 15,800 and there are five households, so the mean is 3,160 rupees.",
+       "hi": "माध्य: जोड़ 15,800 है और घर पाँच, इसलिए माध्य 3,160 रुपये।"
+      },
+      {
+       "en": "Median: in order the incomes are 800, 900, 1,000, 1,100 and 12,000, so the middle one is 1,000 rupees.",
+       "hi": "माध्यिका: क्रम में आय 800, 900, 1,000, 1,100 और 12,000 हैं, इसलिए बीच वाला 1,000 रुपये है।"
+      },
+      {
+       "en": "Mode: no income repeats, so there is no mode.",
+       "hi": "बहुलक: कोई आय नहीं दोहराती, इसलिए बहुलक नहीं।"
+      },
+      {
+       "en": "Report the median as the hamlet's income, with the mean beside it: 1,000 describes what four households live on, and the gap up to 3,160 measures how far the one large household stands from the rest.",
+       "hi": "बस्ती की आय के रूप में माध्यिका बताओ, माध्य उसके साथ: 1,000 बताता है कि चार घर किस पर जीते हैं, और 3,160 तक का फ़र्क़ नापता है कि वह एक बड़ा घर बाक़ी से कितना दूर है।"
+      }
+     ],
+     "answer": {
+      "en": "Mean 3,160 and median 1,000; report the median for the hamlet and keep the mean beside it, because the gap between them is the measure of how unequal the incomes are.",
+      "hi": "माध्य 3,160 और माध्यिका 1,000; बस्ती के लिए माध्यिका बताओ और माध्य उसके साथ रखो, क्योंकि उनके बीच का फ़र्क़ ही आय की असमानता का माप है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A shop's sales for a month are mostly size 7 shoes, with a few of every other size.",
+       "hi": "एक दुकान की महीने की बिक्री में ज़्यादातर 7 नाप के जूते हैं, और बाक़ी हर नाप के कुछ।"
+      },
+      "shown": [
+       {
+        "en": "The shop must decide which size to stock most.",
+        "hi": "दुकान को तय करना है कौन सा नाप सबसे ज़्यादा रखना है।"
+       },
+       {
+        "en": "The question is which size is bought most often.",
+        "hi": "सवाल यह है कौन सा नाप सबसे ज़्यादा बिकता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Which measure answers the shop's question?",
+        "hi": "दुकान का सवाल कौन सा माप हल करता है?"
+       },
+       "options": [
+        {
+         "en": "the range",
+         "hi": "फैलाव"
+        },
+        {
+         "en": "the mode",
+         "hi": "बहुलक"
+        },
+        {
+         "en": "the mean",
+         "hi": "माध्य"
+        },
+        {
+         "en": "the median",
+         "hi": "माध्यिका"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The range shows only the spread.",
+         "hi": "फैलाव सिर्फ़ फैलाव दिखाता है।"
+        },
+        {
+         "en": "The commonest size is the mode.",
+         "hi": "सबसे आम नाप बहुलक है।"
+        },
+        {
+         "en": "A mean size may match no foot.",
+         "hi": "औसत नाप किसी पैर पर न बैठे।"
+        },
+        {
+         "en": "The median size is a middle position, not the commonest.",
+         "hi": "माध्यिका बीच की जगह है, सबसे आम नहीं।"
+        }
+       ],
+       "id": "auto-24"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-geography-legy3-ch02-which-average",
+     "before": {
+      "en": "Before the lab, take one situation where the mean would lie and say what it would hide.",
+      "hi": "प्रयोग से पहले एक ऐसी स्थिति लो जहाँ माध्य झूठ बोलेगा और बताओ वह क्या छिपाएगा।"
+     },
+     "after": {
+      "en": "The lab sorts six real situations under the mean, the median or the mode and gives the reason each time, so the choice is made from the data rather than from habit.",
+      "hi": "प्रयोग छह असली स्थितियों को माध्य, माध्यिका या बहुलक के नीचे छाँटता है और हर बार कारण देता है, इसलिए चुनाव आदत से नहीं, आँकड़ों से होता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether one value is far from the rest, or whether the data are kinds rather than amounts.",
+      "hi": "पूछो कोई मान बाक़ी से दूर है, या आँकड़े मात्राओं के बजाय प्रकार हैं।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A ward's monthly sickness days are 2, 2, 3, 3, 4, 25 and 30. Which figure describes an ordinary month?",
+       "hi": "एक वार्ड के महीने के बीमारी के दिन 2, 2, 3, 3, 4, 25 और 30 हैं। आम महीना कौन सा अंक बताता है?"
+      },
+      "options": [
+       {
+        "en": "the mode, which is both 2 and 3",
+        "hi": "बहुलक, जो 2 और 3 दोनों है"
+       },
+       {
+        "en": "the range, 28",
+        "hi": "फैलाव, 28"
+       },
+       {
+        "en": "the median, 3, because the two outbreaks pull the mean up to 9.9",
+        "hi": "माध्यिका, 3, क्योंकि दो प्रकोप माध्य को 9.9 तक खींचते हैं"
+       },
+       {
+        "en": "the mean, 9.9, because it uses every day count",
+        "hi": "माध्य, 9.9, क्योंकि वह हर गिनती का उपयोग करता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two modes show repeats, not an ordinary level.",
+        "hi": "दो बहुलक दोहराव दिखाते हैं, आम स्तर नहीं।"
+       },
+       {
+        "en": "The range shows only the spread.",
+        "hi": "फैलाव सिर्फ़ फैलाव दिखाता है।"
+       },
+       {
+        "en": "The middle value describes the ordinary month.",
+        "hi": "बीच का मान आम महीने को बताता है।"
+       },
+       {
+        "en": "The mean is pulled by the two outbreaks.",
+        "hi": "माध्य दो प्रकोपों से खिंच जाता है।"
+       }
+      ],
+      "id": "auto-25"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If the mean and the median differ, one of them is a mistake.",
+      "hi": "अगर माध्य और माध्यिका अलग हों, तो उनमें से एक ग़लत है।"
+     },
+     "right": {
+      "en": "They differ because they measure different things: the mean is the balance point of all the values and the median is the middle position. In the hamlet the mean of 3,160 and the median of 1,000 are both right, and their gap is the clearest statement of the inequality.",
+      "hi": "वे इसलिए अलग हैं कि वे अलग चीज़ें नापते हैं: माध्य सारे मानों का संतुलन बिंदु है और माध्यिका बीच की जगह। बस्ती में 3,160 का माध्य और 1,000 की माध्यिका दोनों सही हैं, और उनका फ़र्क़ असमानता का सबसे साफ़ कथन है।"
+     },
+     "why": {
+      "en": "A report that prints only the mean of 3,160 makes a hamlet of four poor households look comfortable, and nothing in the figure warns the reader.",
+      "hi": "सिर्फ़ 3,160 का माध्य छापने वाली रिपोर्ट चार ग़रीब घरों की बस्ती को सुखी दिखा देती है, और अंक में कोई चेतावनी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Even values: the mean; one far value: the median; kinds: the mode.",
+       "hi": "समान मान: माध्य; एक दूर मान: माध्यिका; प्रकार: बहुलक।"
+      },
+      {
+       "en": "The gap between the three is information, not an error.",
+       "hi": "तीनों का फ़र्क़ सूचना है, ग़लती नहीं।"
+      },
+      {
+       "en": "A mean is published with the spread, and with the median when the series is lopsided.",
+       "hi": "माध्य फैलाव के साथ छपता है, और झुकी श्रेणी में माध्यिका के साथ।"
+      },
+      {
+       "en": "A comparison uses the same measure on both sides, with the base stated.",
+       "hi": "तुलना में दोनों ओर एक ही माप, आधार लिखा हुआ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The median of 1,000 rupees would have told the reader the truth about the hamlet, because four of the five households live on about that. The mean of 3,160 is not wrong; it is the balance point of all five incomes, pulled up by the one household that earns twelve times the rest. The gap between the two figures is the finding: it says the hamlet is unequal, and a report that prints the mean alone makes four poor households look comfortable. That is why the mean is published with the spread beside it, and with the median when the series is lopsided.",
+      "hi": "1,000 रुपये की माध्यिका पाठक को बस्ती का सच बता देती, क्योंकि पाँच में से चार घर लगभग उतने ही पर जीते हैं। 3,160 का माध्य ग़लत नहीं है; वह पाँचों आय का संतुलन बिंदु है, जिसे उस एक घर ने ऊपर खींचा है जो बाक़ी से बारह गुना कमाता है। दोनों अंकों का फ़र्क़ ही नतीजा है: वह कहता है बस्ती असमान है, और सिर्फ़ माध्य छापने वाली रिपोर्ट चार ग़रीब घरों को सुखी दिखा देती है। इसीलिए माध्य फैलाव के साथ छपता है, और झुकी श्रेणी में माध्यिका के साथ।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The chapter takes a pile of filled forms to a number that can be trusted. Processing edits the forms, codes the answers, classifies them on one criterion and tabulates them, with a total only over like items and a percentage always with its base. The three measures of central tendency then summarise the table: the mean uses every value, the median counts positions and resists one far value, and the mode finds what repeats. Comparing them is the last step, because the gap between them says whether the series is balanced or lopsided, and a single figure without its spread can make an unequal place look comfortable.",
+      "hi": "अध्याय भरे फ़ॉर्मों के ढेर को उस एक अंक तक लाता है जिस पर भरोसा किया जा सके। संसाधन फ़ॉर्म संपादित करता है, उत्तरों को कोडित करता है, एक आधार पर वर्गीकृत करता है और तालिका में रखता है, कुल सिर्फ़ एक जैसी मदों पर और प्रतिशत हमेशा आधार के साथ। फिर केंद्रीय प्रवृत्ति के तीन माप तालिका का सार देते हैं: माध्य हर मान का उपयोग करता है, माध्यिका जगहें गिनती है और एक दूर मान का विरोध करती है, और बहुलक वह ढूँढता है जो दोहराता है। उनकी तुलना अंतिम कदम है, क्योंकि उनका फ़र्क़ बताता है श्रेणी संतुलित है या झुकी, और बिना फैलाव का अकेला अंक असमान जगह को सुखी दिखा सकता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When a series has one very large value, the best single figure for most of the items is",
+       "hi": "जब श्रेणी में एक बहुत बड़ा मान हो, तो ज़्यादातर मदों के लिए सबसे अच्छा अकेला अंक है"
+      },
+      "options": [
+       {
+        "en": "the mean",
+        "hi": "माध्य"
+       },
+       {
+        "en": "the range",
+        "hi": "फैलाव"
+       },
+       {
+        "en": "the total",
+        "hi": "कुल"
+       },
+       {
+        "en": "the median",
+        "hi": "माध्यिका"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The mean is pulled up by the large value.",
+        "hi": "माध्य बड़े मान से ऊपर खिंच जाता है।"
+       },
+       {
+        "en": "The range only measures the spread.",
+        "hi": "फैलाव सिर्फ़ फैलाव नापता है।"
+       },
+       {
+        "en": "A total grows with the number of items.",
+        "hi": "कुल मदों की संख्या के साथ बढ़ता है।"
+       },
+       {
+        "en": "The median is not pulled by one extreme value.",
+        "hi": "माध्यिका एक चरम मान से नहीं खिंचती।"
+       }
+      ],
+      "id": "auto-26"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The mode is the only usable average when the data are",
+       "hi": "बहुलक अकेला काम का औसत है जब आँकड़े हों"
+      },
+      "options": [
+       {
+        "en": "kinds, such as a crop or a shoe size",
+        "hi": "प्रकार, जैसे फ़सल या जूते का नाप"
+       },
+       {
+        "en": "measured in metres",
+        "hi": "मीटर में नापे गए"
+       },
+       {
+        "en": "recorded every year",
+        "hi": "हर साल दर्ज किए गए"
+       },
+       {
+        "en": "all equal",
+        "hi": "सब बराबर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A kind has no arithmetic middle.",
+        "hi": "प्रकार का कोई गणितीय बीच नहीं होता।"
+       },
+       {
+        "en": "Measured values can be averaged by the mean.",
+        "hi": "नापे मानों का माध्य निकल सकता है।"
+       },
+       {
+        "en": "A time series can be averaged.",
+        "hi": "समय श्रेणी का औसत निकल सकता है।"
+       },
+       {
+        "en": "If all values are equal, all three measures agree.",
+        "hi": "सब बराबर हों तो तीनों माप एक होते हैं।"
+       }
+      ],
+      "id": "auto-27"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The median is preferred when the classes are open-ended, such as 'above 60', because",
+       "hi": "माध्यिका तब बेहतर है जब वर्ग खुले सिरे के हों, जैसे '60 से ऊपर', क्योंकि"
+      },
+      "options": [
+       {
+        "en": "open classes have no items",
+        "hi": "खुले वर्गों में मदें नहीं होतीं"
+       },
+       {
+        "en": "the median needs positions, not the values themselves",
+        "hi": "माध्यिका को जगहें चाहिए, मान नहीं"
+       },
+       {
+        "en": "the mean cannot be added",
+        "hi": "माध्य जोड़ा नहीं जा सकता"
+       },
+       {
+        "en": "the mode needs numbers",
+        "hi": "बहुलक को संख्याएँ चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "An open class holds the items above its limit.",
+        "hi": "खुला वर्ग अपनी सीमा से ऊपर की मदें रखता है।"
+       },
+       {
+        "en": "Positions are known even in an open class.",
+        "hi": "खुले वर्ग में भी जगहें ज्ञात रहती हैं।"
+       },
+       {
+        "en": "A mean can always be added, if the values are known.",
+        "hi": "मान ज्ञात हों तो माध्य जोड़ा जा सकता है।"
+       },
+       {
+        "en": "The mode needs repeats, not numbers.",
+        "hi": "बहुलक को दोहराव चाहिए, संख्याएँ नहीं।"
+       }
+      ],
+      "id": "auto-28"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two places are compared fairly only when",
+       "hi": "दो जगहों की तुलना तभी न्यायपूर्ण है जब"
+      },
+      "options": [
+       {
+        "en": "each place chooses its own best measure",
+        "hi": "हर जगह अपना बेहतर माप चुने"
+       },
+       {
+        "en": "both are shown on a pie diagram",
+        "hi": "दोनों वृत्त आरेख में दिखें"
+       },
+       {
+        "en": "the same measure is used for both and the bases are stated",
+        "hi": "दोनों के लिए एक ही माप लिया जाए और आधार लिखे जाएँ"
+       },
+       {
+        "en": "the larger place uses the mean",
+        "hi": "बड़ी जगह माध्य ले"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Different measures cannot be compared.",
+        "hi": "अलग मापों की तुलना नहीं हो सकती।"
+       },
+       {
+        "en": "A pie shows shares of one total.",
+        "hi": "वृत्त एक कुल के हिस्से दिखाता है।"
+       },
+       {
+        "en": "One measure and stated bases make a comparison.",
+        "hi": "एक माप और लिखे आधार तुलना बनाते हैं।"
+       },
+       {
+        "en": "The measure must match on both sides.",
+        "hi": "माप दोनों ओर एक होना चाहिए।"
+       }
+      ],
+      "id": "auto-29"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a perfectly symmetric series, the mean, the median and the mode",
+       "hi": "पूरी तरह सममित श्रेणी में माध्य, माध्यिका और बहुलक"
+      },
+      "options": [
+       {
+        "en": "are always different",
+        "hi": "हमेशा अलग होते हैं"
+       },
+       {
+        "en": "cannot be found",
+        "hi": "निकाले नहीं जा सकते"
+       },
+       {
+        "en": "are all zero",
+        "hi": "सब शून्य होते हैं"
+       },
+       {
+        "en": "fall at the same value",
+        "hi": "एक ही मान पर आते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They differ when the series is skewed.",
+        "hi": "श्रेणी झुकी हो तो वे अलग होते हैं।"
+       },
+       {
+        "en": "All three can be found.",
+        "hi": "तीनों निकाले जा सकते हैं।"
+       },
+       {
+        "en": "Nothing forces zero.",
+        "hi": "कोई चीज़ शून्य नहीं करती।"
+       },
+       {
+        "en": "Symmetry puts all three at the centre.",
+        "hi": "सममिति तीनों को केंद्र पर लाती है।"
+       }
+      ],
+      "id": "auto-30"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A mean without the spread around it can mislead a reader.",
+       "hi": "बिना आसपास के फैलाव वाला माध्य पाठक को भटका सकता है।"
+      },
+      "reason": {
+       "en": "Two wards with the same mean age look alike on one number, yet in one every worker is within a few years of it and in the other the workers are boys and old men, so the mean must be read with the range or the spread beside it.",
+       "hi": "वही औसत उम्र वाले दो वार्ड एक अंक पर एक जैसे दिखते हैं, पर एक में हर श्रमिक उससे कुछ साल के भीतर है और दूसरे में श्रमिक लड़के और बूढ़े हैं, इसलिए माध्य को उसके साथ फैलाव या परिसर के साथ पढ़ना चाहिए।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The second gives the case and the fix.",
+        "hi": "दूसरा उदाहरण और सुधार देता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       },
+       {
+        "en": "The first is false.",
+        "hi": "पहला ग़लत है।"
+       }
+      ],
+      "id": "auto-31"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The median is always the measure to report, since it ignores extremes.",
+       "hi": "माध्यिका हमेशा बताने वाला माप है, क्योंकि वह चरम को छोड़ देती है।"
+      },
+      "reason": {
+       "en": "Ignoring extremes is a loss when the extremes are the point: a rainfall series where two years brought floods must be reported with a mean that carries them, or a plan will be built for an average year that never happens.",
+       "hi": "जब चरम ही मुद्दा हों तो उन्हें छोड़ना नुक़सान है: जिस बारिश की श्रेणी में दो साल बाढ़ लाए, उसे ऐसे माध्य के साथ बताना चाहिए जो उन्हें ढोए, वरना योजना ऐसे औसत साल के लिए बनेगी जो कभी नहीं आता।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is false, because the extremes can be the point.",
+        "hi": "पहला ग़लत है, क्योंकि चरम ही मुद्दा हो सकते हैं।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       }
+      ],
+      "id": "auto-32"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "If the mean, median and mode of a series are all different, the data are wrong.",
+       "hi": "अगर किसी श्रेणी के माध्य, माध्यिका और बहुलक सब अलग हों, तो आँकड़े ग़लत हैं।"
+      },
+      "reason": {
+       "en": "The three differ whenever the series is lopsided: with incomes of 800, 900, 1,000, 1,100 and 12,000 the mean is 3,160, the median 1,000 and there is no mode, and that difference is itself the finding about how unequal the village is.",
+       "hi": "तीनों तब अलग होते हैं जब श्रेणी एक ओर झुकी हो: 800, 900, 1,000, 1,100 और 12,000 की आय में माध्य 3,160 है, माध्यिका 1,000 और बहुलक नहीं, और यही फ़र्क़ गाँव की असमानता का नतीजा है।"
+      },
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but unrelated.",
+        "hi": "दोनों सही हैं पर बेमेल।"
+       },
+       {
+        "en": "The first is false, because a lopsided series separates the three.",
+        "hi": "पहला ग़लत है, क्योंकि झुकी श्रेणी तीनों को अलग कर देती है।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही है और दूसरा ग़लत।"
+       }
+      ],
+      "id": "auto-33"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A blank answer in a form is treated as missing, not zero, because",
+     "hi": "फ़ॉर्म का खाली उत्तर ग़ायब माना जाता है, शून्य नहीं, क्योंकि"
+    },
+    "options": [
+     {
+      "en": "a zero says the answer is none, and a blank says it is unknown",
+      "hi": "शून्य कहता है उत्तर कोई नहीं, और खाली कहता है उत्तर अज्ञात है"
+     },
+     {
+      "en": "zero is a difficult number to add",
+      "hi": "शून्य जोड़ना मुश्किल है"
+     },
+     {
+      "en": "blanks are always mistakes",
+      "hi": "खाली हमेशा ग़लती होते हैं"
+     },
+     {
+      "en": "a blank takes more space in the table",
+      "hi": "खाली तालिका में ज़्यादा जगह लेता है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Unknown and none are different facts.",
+      "hi": "अज्ञात और कोई नहीं, दो अलग तथ्य हैं।"
+     },
+     {
+      "en": "Adding zero is simple.",
+      "hi": "शून्य जोड़ना आसान है।"
+     },
+     {
+      "en": "A blank may be a real gap in knowledge.",
+      "hi": "खाली ज्ञान का असली छेद हो सकता है।"
+     },
+     {
+      "en": "Space is not the issue.",
+      "hi": "जगह मुद्दा नहीं।"
+     }
+    ],
+    "id": "auto-34"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The mean of 2, 4, 6, 8 and 10 is",
+     "hi": "2, 4, 6, 8 और 10 का माध्य है"
+    },
+    "options": [
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "30 is the sum, not the mean.",
+      "hi": "30 जोड़ है, माध्य नहीं।"
+     },
+     {
+      "en": "The sum is 30 over five values, so the mean is 6.",
+      "hi": "जोड़ 30 है, पाँच मानों पर, इसलिए माध्य 6।"
+     },
+     {
+      "en": "5 is the middle of the limits, not of the series.",
+      "hi": "5 सीमाओं का बीच है, श्रेणी का नहीं।"
+     },
+     {
+      "en": "8 is the fourth value.",
+      "hi": "8 चौथा मान है।"
+     }
+    ],
+    "id": "auto-35"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The median of 3, 8, 8, 9, 12, 40 is",
+     "hi": "3, 8, 8, 9, 12, 40 की माध्यिका है"
+    },
+    "options": [
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "13.3",
+      "hi": "13.3"
+     },
+     {
+      "en": "8.5",
+      "hi": "8.5"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "9 is the other middle value.",
+      "hi": "9 दूसरा बीच का मान है।"
+     },
+     {
+      "en": "13.3 is the mean of the series.",
+      "hi": "13.3 श्रेणी का माध्य है।"
+     },
+     {
+      "en": "With six values the two middles are 8 and 9, so the median is 8.5.",
+      "hi": "छह मानों में दो बीच के मान 8 और 9 हैं, इसलिए माध्यिका 8.5।"
+     },
+     {
+      "en": "8 is one of the two middles, not their mean.",
+      "hi": "8 दो बीच के मानों में एक है, उनका माध्य नहीं।"
+     }
+    ],
+    "id": "auto-36"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "For the grouped classes 10 to 20, 20 to 30, 30 to 40 with frequencies 4, 9, 12, the mean uses",
+     "hi": "समूहित वर्ग 10 से 20, 20 से 30, 30 से 40, बारंबारताएँ 4, 9, 12 के लिए माध्य उपयोग करता है"
+    },
+    "options": [
+     {
+      "en": "the limits 10, 20, 30 only",
+      "hi": "सिर्फ़ सीमाएँ 10, 20, 30"
+     },
+     {
+      "en": "the largest frequency, 12",
+      "hi": "सबसे बड़ी बारंबारता, 12"
+     },
+     {
+      "en": "the number of classes, 3",
+      "hi": "वर्गों की संख्या, 3"
+     },
+     {
+      "en": "the marks 15, 25, 35 weighted by the frequencies",
+      "hi": "चिह्न 15, 25, 35, बारंबारताओं से भारित"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Limits alone give no centre.",
+      "hi": "सीमाएँ अकेली केंद्र नहीं देतीं।"
+     },
+     {
+      "en": "The largest frequency gives the modal class.",
+      "hi": "सबसे बड़ी बारंबारता बहुलक वर्ग देती है।"
+     },
+     {
+      "en": "Class count is not a weight.",
+      "hi": "वर्गों की संख्या भार नहीं।"
+     },
+     {
+      "en": "Marks stand for their classes.",
+      "hi": "चिह्न अपने वर्गों के लिए खड़े होते हैं।"
+     }
+    ],
+    "id": "auto-37"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A series with no repeating value has",
+     "hi": "बिना दोहराव वाली श्रेणी में"
+    },
+    "options": [
+     {
+      "en": "no mode",
+      "hi": "कोई बहुलक नहीं"
+     },
+     {
+      "en": "a mode of zero",
+      "hi": "बहुलक शून्य"
+     },
+     {
+      "en": "a mode equal to the median",
+      "hi": "माध्यिका के बराबर बहुलक"
+     },
+     {
+      "en": "two modes",
+      "hi": "दो बहुलक"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "A mode needs a value that repeats.",
+      "hi": "बहुलक को दोहराने वाला मान चाहिए।"
+     },
+     {
+      "en": "Zero is a value, not the absence of a mode.",
+      "hi": "शून्य एक मान है, बहुलक का अभाव नहीं।"
+     },
+     {
+      "en": "That would need a repeat at the median.",
+      "hi": "उसके लिए माध्यिका पर दोहराव चाहिए।"
+     },
+     {
+      "en": "Two modes need two repeats.",
+      "hi": "दो बहुलक के लिए दो दोहराव चाहिए।"
+     }
+    ],
+    "id": "auto-38"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A percentage must be published with its base because",
+     "hi": "प्रतिशत उसके आधार के साथ छापना चाहिए क्योंकि"
+    },
+    "options": [
+     {
+      "en": "a base is the same everywhere",
+      "hi": "आधार हर जगह एक जैसा होता है"
+     },
+     {
+      "en": "the same percentage of two totals is two different counts",
+      "hi": "दो कुलों का वही प्रतिशत दो अलग गिनतियाँ हैं"
+     },
+     {
+      "en": "the base makes the figure longer",
+      "hi": "आधार अंक को लंबा करता है"
+     },
+     {
+      "en": "percentages have no base",
+      "hi": "प्रतिशत का आधार नहीं होता"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Bases differ between places.",
+      "hi": "आधार जगह-जगह अलग होते हैं।"
+     },
+     {
+      "en": "Forty per cent of ten is four, of a thousand four hundred.",
+      "hi": "दस का चालीस प्रतिशत चार, हज़ार का चार सौ।"
+     },
+     {
+      "en": "Length is not the reason.",
+      "hi": "लंबाई कारण नहीं।"
+     },
+     {
+      "en": "Every percentage rests on a base.",
+      "hi": "हर प्रतिशत किसी आधार पर टिका है।"
+     }
+    ],
+    "id": "auto-39"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Two villages are compared. The fair comparison uses",
+     "hi": "दो गाँवों की तुलना होती है। न्यायपूर्ण तुलना में लिया जाता है"
+    },
+    "options": [
+     {
+      "en": "the median for the smaller village",
+      "hi": "छोटे गाँव के लिए माध्यिका"
+     },
+     {
+      "en": "whichever figure looks better",
+      "hi": "जो अंक बेहतर दिखे"
+     },
+     {
+      "en": "the same measure for both, with the bases stated",
+      "hi": "दोनों के लिए एक ही माप, आधार लिखे हुए"
+     },
+     {
+      "en": "the mean for the larger village",
+      "hi": "बड़े गाँव के लिए माध्य"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Mixing measures makes the comparison meaningless.",
+      "hi": "माप मिलाना तुलना अर्थहीन बनाता है।"
+     },
+     {
+      "en": "Choosing the flattering figure hides the truth.",
+      "hi": "अच्छा दिखने वाला अंक सच छिपा देता है।"
+     },
+     {
+      "en": "One measure on both sides makes the difference readable.",
+      "hi": "दोनों ओर एक माप फ़र्क़ पढ़ने योग्य बनाता है।"
+     },
+     {
+      "en": "Mixing measures makes the comparison meaningless.",
+      "hi": "माप मिलाना तुलना अर्थहीन बनाता है।"
+     }
+    ],
+    "id": "auto-40"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The five incomes 800, 900, 1,000, 1,100 and 12,000 have a mean of 3,160 and a median of 1,000. The gap shows",
+     "hi": "पाँच आय 800, 900, 1,000, 1,100 और 12,000 का माध्य 3,160 और माध्यिका 1,000 है। फ़र्क़ दिखाता है"
+    },
+    "options": [
+     {
+      "en": "that the mean is wrong",
+      "hi": "कि माध्य ग़लत है"
+     },
+     {
+      "en": "that the median is wrong",
+      "hi": "कि माध्यिका ग़लत है"
+     },
+     {
+      "en": "that the incomes are equal",
+      "hi": "कि आय बराबर है"
+     },
+     {
+      "en": "that one household stands far above the rest",
+      "hi": "कि एक घर बाक़ी से बहुत ऊपर है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Both figures are arithmetically right.",
+      "hi": "दोनों अंक गणित से सही हैं।"
+     },
+     {
+      "en": "Both figures are arithmetically right.",
+      "hi": "दोनों अंक गणित से सही हैं।"
+     },
+     {
+      "en": "Equal incomes would put both figures together.",
+      "hi": "बराबर आय में दोनों अंक पास होते।"
+     },
+     {
+      "en": "One far value pulls the mean above the middle.",
+      "hi": "एक दूर मान माध्य को बीच से ऊपर खींचता है।"
+     }
+    ],
+    "comp": true,
+    "id": "auto-41"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A coded table can answer every question the raw answers could.",
+     "hi": "कोडित तालिका वे सारे सवाल हल कर सकती है जो कच्चे उत्तर हल कर सकते थे।"
+    },
+    "reason": {
+     "en": "A code keeps one distinction and drops the rest, so if all wheat varieties share one code, no question about varieties can ever be answered from that table.",
+     "hi": "कोड एक अंतर रखता है और बाक़ी छोड़ देता है, इसलिए अगर गेहूँ की सारी किस्मों का एक कोड हो, किस्मों का कोई सवाल उस तालिका से कभी हल नहीं होगा।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but unrelated.",
+      "hi": "दोनों सही हैं पर बेमेल।"
+     },
+     {
+      "en": "The first is false, because a code drops distinctions.",
+      "hi": "पहला ग़लत है, क्योंकि कोड अंतर छोड़ देता है।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही है और दूसरा ग़लत।"
+     }
+    ],
+    "id": "auto-42"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The median is the better summary when one value is far from the rest.",
+     "hi": "जब एक मान बाक़ी से दूर हो तो माध्यिका बेहतर सार है।"
+    },
+    "reason": {
+     "en": "The median counts positions, so a single extreme value moves it by one place at most, while the mean adds that value in full and is pulled away from almost all the data.",
+     "hi": "माध्यिका जगहें गिनती है, इसलिए एक चरम मान उसे ज़्यादा से ज़्यादा एक जगह हिलाता है, जबकि माध्य उस मान को पूरा जोड़कर लगभग सारे आँकड़ों से दूर खिंच जाता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "The second gives the arithmetic reason.",
+      "hi": "दूसरा गणित का कारण देता है।"
+     },
+     {
+      "en": "Both are true but unrelated.",
+      "hi": "दोनों सही हैं पर बेमेल।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही है और दूसरा ग़लत।"
+     },
+     {
+      "en": "The first is false.",
+      "hi": "पहला ग़लत है।"
+     }
+    ],
+    "id": "auto-43"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A total may be taken over any rows that appear in one column.",
+     "hi": "किसी स्तंभ की किन्हीं भी पंक्तियों का कुल निकाला जा सकता है।"
+    },
+    "reason": {
+     "en": "A total adds like items only: hectares of irrigated land added to hectares of forest give a number with no meaning, and rows of different years mix two different situations.",
+     "hi": "कुल सिर्फ़ एक जैसी मदें जोड़ता है: सिंचित ज़मीन के हेक्टेयर में जंगल के हेक्टेयर जोड़ने से अर्थहीन अंक आता है, और अलग सालों की पंक्तियाँ दो अलग स्थितियाँ मिला देती हैं।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but unrelated.",
+      "hi": "दोनों सही हैं पर बेमेल।"
+     },
+     {
+      "en": "The first is false, because a total needs like items.",
+      "hi": "पहला ग़लत है, क्योंकि कुल को एक जैसी मदें चाहिए।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही है और दूसरा ग़लत।"
+     }
+    ],
+    "id": "auto-44"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The mode works for measured data as well as for kinds.",
+     "hi": "बहुलक मात्राओं के लिए भी उतना ही काम करता है जितना प्रकारों के लिए।"
+    },
+    "reason": {
+     "en": "For measured data the mode can be absent, as in 4, 5, 6, 7, 40, or several at once; it is the only one of the three that also works when the answers are kinds, such as a crop or a shoe size.",
+     "hi": "नापे आँकड़ों में बहुलक नहीं भी हो सकता, जैसे 4, 5, 6, 7, 40 में, या एक साथ कई; तीनों में अकेला वही है जो तब भी चलता है जब उत्तर प्रकार हों, जैसे फ़सल या जूते का नाप।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but unrelated.",
+      "hi": "दोनों सही हैं पर बेमेल।"
+     },
+     {
+      "en": "The first is false, because a mode may be absent or several.",
+      "hi": "पहला ग़लत है, क्योंकि बहुलक न हो भी सकता है और कई भी।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही है और दूसरा ग़लत।"
+     }
+    ],
+    "id": "auto-45"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A survey of 400 households comes back. Twelve forms have the holding blank, six write gehu and four write wheat, and one reports two earners aged 4 and 6.",
+     "hi": "400 घरों का सर्वे लौटता है। बारह फ़ॉर्म में ज़ोत खाली है, छह gehu लिखते हैं और चार wheat, और एक 4 और 6 साल के दो कमाने वाले बताता है।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the first step?",
+       "hi": "पहला कदम क्या है?"
+      },
+      "options": [
+       {
+        "en": "edit the forms for gaps and contradictions",
+        "hi": "छूट और विरोध के लिए फ़ॉर्म संपादित करो"
+       },
+       {
+        "en": "add the column at once",
+        "hi": "तुरंत स्तंभ जोड़ो"
+       },
+       {
+        "en": "draw a pie diagram",
+        "hi": "वृत्त आरेख बनाओ"
+       },
+       {
+        "en": "code the crop names",
+        "hi": "फ़सल के नाम कोडित करो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Nothing is counted before editing.",
+        "hi": "संपादन से पहले कुछ नहीं गिना जाता।"
+       },
+       {
+        "en": "A total before editing carries the faults.",
+        "hi": "संपादन से पहले का कुल ग़लतियाँ ढोता है।"
+       },
+       {
+        "en": "A diagram comes at the end.",
+        "hi": "चित्र आख़िर में आता है।"
+       },
+       {
+        "en": "Coding comes after the forms are checked.",
+        "hi": "कोडिंग फ़ॉर्म जाँचने के बाद आती है।"
+       }
+      ],
+      "id": "auto-47"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How are the twelve blanks entered?",
+       "hi": "बारह खाली कैसे दर्ज हों?"
+      },
+      "options": [
+       {
+        "en": "left out silently",
+        "hi": "चुपचाप छोड़ दिए जाएँ"
+       },
+       {
+        "en": "as missing, shown in a row of their own",
+        "hi": "ग़ायब, अपनी अलग पंक्ति में दिखाए"
+       },
+       {
+        "en": "as zero holdings",
+        "hi": "शून्य ज़ोत"
+       },
+       {
+        "en": "as the average holding",
+        "hi": "औसत ज़ोत"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Silence hides the gap from the reader.",
+        "hi": "चुप्पी छेद पाठक से छिपा देती है।"
+       },
+       {
+        "en": "Unknown is not none.",
+        "hi": "अज्ञात, कोई नहीं नहीं है।"
+       },
+       {
+        "en": "Zero turns unknown into landless.",
+        "hi": "शून्य अज्ञात को भूमिहीन बना देता है।"
+       },
+       {
+        "en": "An invented average is not data.",
+        "hi": "गढ़ा औसत आँकड़ा नहीं।"
+       }
+      ],
+      "id": "auto-48"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How should the crop be coded?",
+       "hi": "फ़सल का कोड कैसा हो?"
+      },
+      "options": [
+       {
+        "en": "all crops as one code",
+        "hi": "सारी फ़सलें एक कोड"
+       },
+       {
+        "en": "no codes at all",
+        "hi": "कोई कोड नहीं"
+       },
+       {
+        "en": "gehu and wheat as one code, since they are one crop",
+        "hi": "gehu और wheat एक कोड, क्योंकि वे एक फ़सल हैं"
+       },
+       {
+        "en": "gehu and wheat as two codes",
+        "hi": "gehu और wheat दो कोड"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One code for all crops answers nothing.",
+        "hi": "सबके लिए एक कोड कुछ नहीं बताता।"
+       },
+       {
+        "en": "Names cannot be counted easily.",
+        "hi": "नाम आसानी से नहीं गिने जाते।"
+       },
+       {
+        "en": "One crop needs one code.",
+        "hi": "एक फ़सल को एक कोड चाहिए।"
+       },
+       {
+        "en": "Two codes for one crop splits the count.",
+        "hi": "एक फ़सल के दो कोड गिनती बाँट देते हैं।"
+       }
+      ],
+      "id": "auto-49"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The row totals add to 388. What must the table say?",
+       "hi": "पंक्ति कुल 388 बनते हैं। तालिका को क्या बताना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "that the survey covered 400",
+        "hi": "कि सर्वे 400 पर था"
+       },
+       {
+        "en": "nothing about the gap",
+        "hi": "छेद के बारे में कुछ नहीं"
+       },
+       {
+        "en": "that the total is wrong",
+        "hi": "कि कुल ग़लत है"
+       },
+       {
+        "en": "that twelve forms were missing",
+        "hi": "कि बारह फ़ॉर्म ग़ायब थे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Claiming 400 hides the gap.",
+        "hi": "400 कहना छेद छिपाता है।"
+       },
+       {
+        "en": "Silence lets a wrong base be assumed.",
+        "hi": "चुप्पी ग़लत आधार मान लेने देती है।"
+       },
+       {
+        "en": "388 is right for the forms that came back.",
+        "hi": "लौटे फ़ॉर्मों के लिए 388 सही है।"
+       },
+       {
+        "en": "The reader must know the base.",
+        "hi": "पाठक को आधार पता होना चाहिए।"
+       }
+      ],
+      "id": "auto-50"
+     }
+    ],
+    "id": "auto-46"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Two wards report the same mean age of workers, 34 years. In one ward every worker is between 30 and 38; in the other there are boys of 14 and men of 60.",
+     "hi": "दो वार्ड श्रमिकों की वही औसत उम्र 34 साल बताते हैं। एक वार्ड में हर श्रमिक 30 से 38 के बीच है; दूसरे में 14 साल के लड़के और 60 साल के आदमी हैं।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Are the two wards alike?",
+       "hi": "क्या दोनों वार्ड एक जैसे हैं?"
+      },
+      "options": [
+       {
+        "en": "no, because the spread around the mean is very different",
+        "hi": "नहीं, क्योंकि माध्य के आसपास फैलाव बहुत अलग है"
+       },
+       {
+        "en": "yes, because the mean is the same",
+        "hi": "हाँ, क्योंकि माध्य वही है"
+       },
+       {
+        "en": "yes, because both are wards",
+        "hi": "हाँ, क्योंकि दोनों वार्ड हैं"
+       },
+       {
+        "en": "no, because one has more workers",
+        "hi": "नहीं, क्योंकि एक में ज़्यादा श्रमिक हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One number cannot describe the spread.",
+        "hi": "एक अंक फैलाव नहीं बता सकता।"
+       },
+       {
+        "en": "The same mean can hide different spreads.",
+        "hi": "वही माध्य अलग फैलाव छिपा सकता है।"
+       },
+       {
+        "en": "Being a ward says nothing about ages.",
+        "hi": "वार्ड होना उम्र के बारे में कुछ नहीं कहता।"
+       },
+       {
+        "en": "The worker counts are not given.",
+        "hi": "श्रमिकों की संख्या नहीं दी गई।"
+       }
+      ],
+      "id": "auto-52"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which measure would separate the two wards?",
+       "hi": "कौन सा माप दोनों वार्डों को अलग करेगा?"
+      },
+      "options": [
+       {
+        "en": "the number of classes",
+        "hi": "वर्गों की संख्या"
+       },
+       {
+        "en": "the range or the median, read beside the mean",
+        "hi": "परिसर या माध्यिका, माध्य के साथ पढ़े गए"
+       },
+       {
+        "en": "the mean, read alone",
+        "hi": "अकेला माध्य"
+       },
+       {
+        "en": "the total of the ages",
+        "hi": "उम्रों का कुल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Class count is a drawing decision.",
+        "hi": "वर्गों की संख्या चित्र का फ़ैसला है।"
+       },
+       {
+        "en": "The spread and the middle show the difference.",
+        "hi": "फैलाव और बीच फ़र्क़ दिखाते हैं।"
+       },
+       {
+        "en": "The mean is the figure that made them look alike.",
+        "hi": "माध्य ही वह अंक है जिसने दोनों को एक जैसा दिखाया।"
+       },
+       {
+        "en": "A total grows with the count.",
+        "hi": "कुल संख्या के साथ बढ़ता है।"
+       }
+      ],
+      "id": "auto-53"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should the report print?",
+       "hi": "रिपोर्ट में क्या छपना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "only the highest age",
+        "hi": "सिर्फ़ सबसे बड़ी उम्र"
+       },
+       {
+        "en": "only the number of workers",
+        "hi": "सिर्फ़ श्रमिकों की संख्या"
+       },
+       {
+        "en": "the mean with the range or spread beside it",
+        "hi": "माध्य, उसके साथ परिसर या फैलाव"
+       },
+       {
+        "en": "the mean alone",
+        "hi": "सिर्फ़ माध्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One age says nothing about the ward.",
+        "hi": "एक उम्र वार्ड के बारे में कुछ नहीं कहती।"
+       },
+       {
+        "en": "The count is not a level.",
+        "hi": "संख्या स्तर नहीं है।"
+       },
+       {
+        "en": "A middle is read with its spread.",
+        "hi": "बीच अपने फैलाव के साथ पढ़ा जाता है।"
+       },
+       {
+        "en": "The mean alone hid the difference.",
+        "hi": "अकेले माध्य ने फ़र्क़ छिपाया।"
+       }
+      ],
+      "id": "auto-54"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A third ward has a mean of 34 and a median of 22. What does that suggest?",
+       "hi": "तीसरे वार्ड का माध्य 34 और माध्यिका 22 है। यह क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "the median is wrong",
+        "hi": "माध्यिका ग़लत है"
+       },
+       {
+        "en": "every worker is 28",
+        "hi": "हर श्रमिक 28 का है"
+       },
+       {
+        "en": "the ward has no workers",
+        "hi": "वार्ड में श्रमिक नहीं हैं"
+       },
+       {
+        "en": "a few older workers are pulling the mean up",
+        "hi": "कुछ बड़ी उम्र के श्रमिक माध्य को ऊपर खींच रहे हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both figures can be right in a lopsided series.",
+        "hi": "झुकी श्रेणी में दोनों अंक सही हो सकते हैं।"
+       },
+       {
+        "en": "That would put both figures at 28.",
+        "hi": "तब दोनों अंक 28 होते।"
+       },
+       {
+        "en": "Ages exist, so workers exist.",
+        "hi": "उम्रें हैं, तो श्रमिक हैं।"
+       },
+       {
+        "en": "A mean above the median means large values pull it.",
+        "hi": "माध्यिका से ऊपर माध्य मतलब बड़े मान खींच रहे हैं।"
+       }
+      ],
+      "id": "auto-55"
+     }
+    ],
+    "id": "auto-51"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A student tabulates crop area by holding size for her block. The rows are three holding classes and the columns are two crops, with 388 households in the body and twelve forms missing.",
+     "hi": "एक विद्यार्थी अपने ब्लॉक के लिए जोत के आकार से फ़सल क्षेत्र की तालिका बनाता है। पंक्तियाँ तीन जोत वर्ग हैं और स्तंभ दो फ़सलें, मुख्य भाग में 388 घर और बारह फ़ॉर्म ग़ायब।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which cell of the table holds households growing wheat on holdings under one hectare?",
+       "hi": "तालिका की कौन सी कोठरी एक हेक्टेयर से छोटी जोत पर गेहूँ उगाने वाले घर रखती है?"
+      },
+      "options": [
+       {
+        "en": "the cell where the wheat column meets the under-one-hectare row",
+        "hi": "वह कोठरी जहाँ गेहूँ स्तंभ एक हेक्टेयर से छोटी पंक्ति से मिलता है"
+       },
+       {
+        "en": "the row total of the smallest class",
+        "hi": "सबसे छोटे वर्ग का पंक्ति कुल"
+       },
+       {
+        "en": "the column total of wheat",
+        "hi": "गेहूँ का स्तंभ कुल"
+       },
+       {
+        "en": "the grand total",
+        "hi": "कुल जोड़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A cell is one row with one column.",
+        "hi": "कोठरी एक पंक्ति और एक स्तंभ है।"
+       },
+       {
+        "en": "A row total adds all crops.",
+        "hi": "पंक्ति कुल सारी फ़सलें जोड़ता है।"
+       },
+       {
+        "en": "A column total adds all classes.",
+        "hi": "स्तंभ कुल सारे वर्ग जोड़ता है।"
+       },
+       {
+        "en": "The grand total adds everything.",
+        "hi": "कुल जोड़ सब जोड़ता है।"
+       }
+      ],
+      "id": "auto-57"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the total number of households the table can speak for?",
+       "hi": "तालिका कितने घरों के लिए बोल सकती है?"
+      },
+      "options": [
+       {
+        "en": "389, one more than counted",
+        "hi": "389, गिनती से एक ज़्यादा"
+       },
+       {
+        "en": "388, the households in the body",
+        "hi": "388, मुख्य भाग के घर"
+       },
+       {
+        "en": "400, the forms sent out",
+        "hi": "400, भेजे गए फ़ॉर्म"
+       },
+       {
+        "en": "12, the missing forms",
+        "hi": "12, ग़ायब फ़ॉर्म"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The body adds to 388.",
+        "hi": "मुख्य भाग 388 बनता है।"
+       },
+       {
+        "en": "Only counted households can be spoken for.",
+        "hi": "सिर्फ़ गिने घरों के लिए बोला जा सकता है।"
+       },
+       {
+        "en": "Claiming 400 hides twelve gaps.",
+        "hi": "400 कहना बारह छेद छिपाता है।"
+       },
+       {
+        "en": "The missing forms hold no counts.",
+        "hi": "ग़ायब फ़ॉर्म में कोई गिनती नहीं।"
+       }
+      ],
+      "id": "auto-58"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A percentage is taken over 388 rather than 400. Why?",
+       "hi": "प्रतिशत 400 के बजाय 388 पर निकाला जाता है। क्यों?"
+      },
+      "options": [
+       {
+        "en": "400 is not a round number",
+        "hi": "400 गोल संख्या नहीं है"
+       },
+       {
+        "en": "the twelve forms were empty",
+        "hi": "बारह फ़ॉर्म खाली थे"
+       },
+       {
+        "en": "the base is the households actually counted",
+        "hi": "आधार वे घर हैं जो सचमुच गिने गए"
+       },
+       {
+        "en": "388 is the larger number",
+        "hi": "388 बड़ी संख्या है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "400 is round.",
+        "hi": "400 गोल है।"
+       },
+       {
+        "en": "The twelve forms were missing, not empty.",
+        "hi": "बारह फ़ॉर्म ग़ायब थे, खाली नहीं।"
+       },
+       {
+        "en": "A percentage divides by what was counted.",
+        "hi": "प्रतिशत उससे बाँटता है जो गिना गया।"
+       },
+       {
+        "en": "388 is smaller.",
+        "hi": "388 छोटी है।"
+       }
+      ],
+      "id": "auto-59"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A reader asks which holding class is largest. Which figures answer that?",
+       "hi": "पाठक पूछता है कौन सा जोत वर्ग सबसे बड़ा है। कौन से अंक वह बताते हैं?"
+      },
+      "options": [
+       {
+        "en": "the two column totals",
+        "hi": "दो स्तंभ कुल"
+       },
+       {
+        "en": "the grand total",
+        "hi": "कुल जोड़"
+       },
+       {
+        "en": "the number of missing forms",
+        "hi": "ग़ायब फ़ॉर्मों की संख्या"
+       },
+       {
+        "en": "the three row totals",
+        "hi": "तीन पंक्ति कुल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Column totals count crops.",
+        "hi": "स्तंभ कुल फ़सलें गिनते हैं।"
+       },
+       {
+        "en": "The grand total counts all households.",
+        "hi": "कुल जोड़ सारे घर गिनता है।"
+       },
+       {
+        "en": "Missing forms are a gap, not a class.",
+        "hi": "ग़ायब फ़ॉर्म छेद हैं, वर्ग नहीं।"
+       },
+       {
+        "en": "Each row total counts one holding class.",
+        "hi": "हर पंक्ति कुल एक जोत वर्ग गिनता है।"
+       }
+      ],
+      "id": "auto-60"
+     }
+    ],
+    "id": "auto-56"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Name the four steps of processing data and say what each one does.",
+     "hi": "आँकड़ों के संसाधन के चार कदम नाम दो और हर एक का काम बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Editing checks the forms for gaps and contradictions, coding gives each answer a short code, classification puts the answers into classes on one criterion, and tabulation writes the classes into rows and columns with a title, units and a source note.",
+     "hi": "संपादन फ़ॉर्मों में छूट और विरोध जाँचता है, कोडिंग हर उत्तर को छोटा कोड देती है, वर्गीकरण उत्तरों को एक आधार पर वर्गों में रखता है, और सारणीयन वर्गों को पंक्तियों और स्तंभों में शीर्षक, इकाइयों और स्रोत-टिप्पणी के साथ लिखता है।"
+    },
+    "rubric": [
+     {
+      "en": "All four steps named.",
+      "hi": "चारों कदम नाम किए हों।"
+     },
+     {
+      "en": "One line on what each does.",
+      "hi": "हर एक का काम एक पंक्ति में हो।"
+     }
+    ],
+    "id": "auto-61"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "How is the median found when the number of values is even?",
+     "hi": "जब मानों की संख्या सम हो तो माध्यिका कैसे निकलती है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The values are put in order, and since there is no single middle, the mean of the two middle values is taken; for 3, 8, 8, 9, 12, 40 the middles are 8 and 9, so the median is 8.5.",
+     "hi": "मान क्रम में रखे जाते हैं, और एक बीच का मान न होने पर दो बीच के मानों का माध्य लिया जाता है; 3, 8, 8, 9, 12, 40 में बीच के मान 8 और 9 हैं, इसलिए माध्यिका 8.5 है।"
+    },
+    "rubric": [
+     {
+      "en": "Ordering stated.",
+      "hi": "क्रम में रखना बताया हो।"
+     },
+     {
+      "en": "The mean of the two middles given.",
+      "hi": "दो बीच के मानों का माध्य बताया हो।"
+     }
+    ],
+    "id": "auto-62"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is the mean of a grouped table computed from class marks?",
+     "hi": "समूहित तालिका का माध्य वर्ग चिह्नों से क्यों निकाला जाता है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "In a grouped table the individual values are no longer known, so each class is represented by its middle, the class mark, and the mean is the sum of mark times frequency divided by the total frequency.",
+     "hi": "समूहित तालिका में अलग-अलग मान अब ज्ञात नहीं रहते, इसलिए हर वर्ग उसके बीच, यानी वर्ग चिह्न से बोलता है, और माध्य चिह्न गुणा बारंबारता का जोड़, कुल बारंबारता से बाँटकर आता है।"
+    },
+    "rubric": [
+     {
+      "en": "The individual values are not known.",
+      "hi": "अलग-अलग मान ज्ञात नहीं रहते, यह बताया हो।"
+     },
+     {
+      "en": "Mark times frequency over total frequency.",
+      "hi": "चिह्न गुणा बारंबारता बटे कुल बारंबारता।"
+     }
+    ],
+    "id": "auto-63"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give one situation where the mode is the only useful average, and say why.",
+     "hi": "एक ऐसी स्थिति दो जहाँ बहुलक ही काम का औसत है, और कारण बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A shop deciding which shoe size to stock most, or a block office deciding which crop most farmers grow: the question asks for the commonest answer, and a mean size or a mean crop has no meaning.",
+     "hi": "जो दुकान तय करे कौन सा जूते का नाप सबसे ज़्यादा रखना है, या जो ब्लॉक दफ़्तर तय करे सबसे ज़्यादा किसान कौन सी फ़सल उगाते हैं: सवाल सबसे आम उत्तर माँगता है, और औसत नाप या औसत फ़सल का कोई मतलब नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "A situation with kinds named.",
+      "hi": "प्रकार वाली स्थिति बताई हो।"
+     },
+     {
+      "en": "The reason: the commonest answer is the question.",
+      "hi": "कारण: सबसे आम उत्तर ही सवाल है।"
+     }
+    ],
+    "id": "auto-64"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A block office has 400 filled forms about household income. Twelve incomes are blank, one household earns twelve times what the others earn, and the office must publish one figure for the block and one comparison with a neighbouring block whose forms are complete. Say what is done to the forms, which measure is published and why, and what the neighbouring comparison needs to be fair.",
+     "hi": "ब्लॉक दफ़्तर के पास घरों की आय के 400 भरे फ़ॉर्म हैं। बारह आय खाली हैं, एक घर बाक़ी सबसे बारह गुना कमाता है, और दफ़्तर को ब्लॉक के लिए एक अंक छापना है और पड़ोसी ब्लॉक से एक तुलना, जिसके फ़ॉर्म पूरे हैं। बताओ फ़ॉर्मों के साथ क्या किया जाता है, कौन सा माप छपता है और क्यों, और पड़ोसी से तुलना न्यायपूर्ण होने के लिए क्या चाहिए।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The forms are edited first: the twelve blanks are marked missing and not entered as zero, because a zero would turn twelve unknown incomes into twelve households with no income, and the row totals and the base would be stated as 388, not 400. The incomes are then coded and classified into classes, and a frequency table is built with the classes as rows. The measure published for the block is the median, with the mean beside it: one household earning twelve times the rest pulls the mean far above what almost every household lives on, while the median sits among the ordinary incomes, and the gap between the two figures is the clearest statement of how unequal the block is. The mean is still printed because it uses every income and a reader may want it, but it is never printed alone. For the comparison with the neighbouring block, both blocks must use the same measure on the same definition of income and for the same year, the bases must be stated, and the missing twelve must be named on this side, because a median from 388 forms and a median from a complete set are not equally solid, and a comparison that hides the difference claims more than the data support.",
+     "hi": "पहले फ़ॉर्म संपादित होते हैं: बारह खाली ग़ायब चिह्नित होते हैं और शून्य में दर्ज नहीं, क्योंकि शून्य बारह अज्ञात आय को बारह बिना आय वाले घर बना देगा, और पंक्ति कुल और आधार 388 बताए जाएँगे, 400 नहीं। फिर आय कोडित और वर्गों में वर्गीकृत होती है, और वर्गों को पंक्तियाँ बनाकर बारंबारता तालिका बनती है। ब्लॉक के लिए छपने वाला माप माध्यिका है, माध्य उसके साथ: बाक़ी से बारह गुना कमाने वाला एक घर माध्य को लगभग हर घर की जीवन-आय से बहुत ऊपर खींच देता है, जबकि माध्यिका आम आयों के बीच बैठती है, और दोनों अंकों का फ़र्क़ ब्लॉक की असमानता का सबसे साफ़ कथन है। माध्य फिर भी छपता है क्योंकि वह हर आय का उपयोग करता है और पाठक उसे चाह सकता है, पर वह अकेला कभी नहीं छपता। पड़ोसी ब्लॉक से तुलना के लिए दोनों ब्लॉकों को एक ही माप, आय की एक ही परिभाषा और एक ही साल लेना चाहिए, आधार लिखे जाने चाहिए, और इस ओर के बारह ग़ायब बताए जाने चाहिए, क्योंकि 388 फ़ॉर्मों की माध्यिका और पूरे सेट की माध्यिका एक जितनी ठोस नहीं, और जो तुलना यह फ़र्क़ छिपाए वह आँकड़ों से ज़्यादा का दावा करती है।"
+    },
+    "rubric": [
+     {
+      "en": "Blanks marked missing, base stated as 388.",
+      "hi": "खाली ग़ायब चिह्नित, आधार 388 बताया हो।"
+     },
+     {
+      "en": "The median published with the mean beside it, and the reason.",
+      "hi": "माध्यिका माध्य के साथ छपे, और कारण बताया हो।"
+     },
+     {
+      "en": "The gap between the two figures read as inequality.",
+      "hi": "दोनों अंकों का फ़र्क़ असमानता के रूप में पढ़ा हो।"
+     },
+     {
+      "en": "Same measure, same definition, same year for the comparison.",
+      "hi": "तुलना के लिए एक ही माप, एक ही परिभाषा, एक ही साल।"
+     },
+     {
+      "en": "The missing twelve named on this side.",
+      "hi": "इस ओर के बारह ग़ायब बताए हों।"
+     }
+    ],
+    "id": "auto-65"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "legy302"
+ }
+}

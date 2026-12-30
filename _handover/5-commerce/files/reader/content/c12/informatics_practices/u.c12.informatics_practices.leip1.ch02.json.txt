@@ -1,0 +1,4385 @@
+{
+ "chapter_key": "u.c12.informatics_practices.leip1.ch02",
+ "class": 12,
+ "subject_id": "informatics_practices",
+ "book": "leip1",
+ "number": 2,
+ "title": {
+  "en": "Data Handling using Pandas - I",
+  "hi": "Pandas से डेटा संभालना - I"
+ },
+ "big_idea": {
+  "en": "Pandas gives Python two shapes for data: a Series, which is one column with labels, and a DataFrame, which is a whole table. Once the data sits in those shapes, sorting, filtering and arithmetic work on all of it at once.",
+  "hi": "Pandas पायथन को डेटा के दो आकार देता है: Series, जो नाम-लगे मानों का एक स्तंभ है, और DataFrame, जो पूरी तालिका है। डेटा इन आकारों में आ जाए तो छँटाई, फ़िल्टर और गणित सब एक साथ पूरे डेटा पर चलते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Say what NumPy, Pandas and Matplotlib each do, and import them with their usual short names.",
+   "hi": "बताना कि NumPy, Pandas और Matplotlib क्या-क्या करते हैं, और उन्हें उनके आम छोटे नामों से import करना।"
+  },
+  {
+   "en": "Create a Series, read its index and values, and do arithmetic on the whole Series.",
+   "hi": "Series बनाना, उसका index और values पढ़ना, और पूरी Series पर गणित करना।"
+  },
+  {
+   "en": "Create a DataFrame, select a column, a row and a set of rows, and add a new column.",
+   "hi": "DataFrame बनाना, स्तंभ, पंक्ति और पंक्तियों का समूह चुनना, और नया स्तंभ जोड़ना।"
+  },
+  {
+   "en": "Read a CSV file into a DataFrame and write a DataFrame back to a CSV file.",
+   "hi": "CSV फ़ाइल को DataFrame में पढ़ना और DataFrame को वापस CSV फ़ाइल में लिखना।"
+  }
+ ],
+ "minutes": 54,
+ "hook": {
+  "scene": {
+   "en": "A teacher keeps the marks of forty students in a spreadsheet. She wants the class average, the top five in Maths, and a column of totals. In a spreadsheet she does it by hand, cell by cell, and one wrong cell spoils the total.",
+   "hi": "एक शिक्षक चालीस छात्रों के अंक स्प्रेडशीट में रखते हैं। उन्हें क्लास का औसत, Maths में टॉप पाँच, और टोटल का एक स्तंभ चाहिए। स्प्रेडशीट में यह हाथ से, सेल-दर-सेल करना पड़ता है, और एक ग़लत सेल पूरा टोटल बिगाड़ देती है।"
+  },
+  "question": {
+   "en": "Can the same work be done by writing three lines of Python instead of touching forty rows?",
+   "hi": "क्या वही काम चालीस पंक्तियाँ छूने की जगह पायथन की तीन पंक्तियों से हो सकता है?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction to Python libraries: NumPy, Pandas, Matplotlib",
+    "hi": "पायथन लाइब्रेरी की शुरूआत: NumPy, Pandas, Matplotlib"
+   },
+   "short": {
+    "en": "Python libraries",
+    "hi": "पायथन लाइब्रेरी"
+   },
+   "minutes": 11,
+   "outcomes": [
+    {
+     "en": "Name the job of each of the three libraries.",
+     "hi": "तीनों लाइब्रेरी में से हर एक का काम बताना।"
+    },
+    {
+     "en": "Import a library with its usual short name and use that name in code.",
+     "hi": "किसी लाइब्रेरी को उसके आम छोटे नाम से import करना और कोड में वही नाम इस्तेमाल करना।"
+    },
+    {
+     "en": "Explain why data work is built on libraries instead of plain Python lists.",
+     "hi": "डेटा का काम साधारण पायथन सूचियों की जगह लाइब्रेरी पर क्यों टिका होता है, यह समझाना।"
+    }
+   ],
+   "ncert": [
+    "2.1"
+   ],
+   "terms": [
+    {
+     "en": "NumPy",
+     "hi": "NumPy (लाइब्रेरी)",
+     "gloss": {
+      "en": "The library that holds large arrays of numbers and does fast arithmetic on them.",
+      "hi": "वह लाइब्रेरी जो संख्याओं के बड़े array रखती है और उन पर तेज़ गणित करती है।"
+     }
+    },
+    {
+     "en": "Pandas",
+     "hi": "Pandas (लाइब्रेरी)",
+     "gloss": {
+      "en": "The library that gives data the shape of a labelled column or a table.",
+      "hi": "वह लाइब्रेरी जो डेटा को नाम-लगे स्तंभ या तालिका का आकार देती है।"
+     }
+    },
+    {
+     "en": "Matplotlib",
+     "hi": "Matplotlib (लाइब्रेरी)",
+     "gloss": {
+      "en": "The library that draws charts from data.",
+      "hi": "वह लाइब्रेरी जो डेटा से चार्ट बनाती है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: lists, loops and functions in Python",
+      "hi": "कक्षा 11: पायथन में सूचियाँ, लूप और फ़ंक्शन"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From Class 11: a Python list holds",
+       "hi": "कक्षा 11 से: पायथन की सूची रखती है"
+      },
+      "options": [
+       {
+        "en": "many values under one name",
+        "hi": "एक नाम के नीचे कई मान"
+       },
+       {
+        "en": "one value only",
+        "hi": "सिर्फ़ एक मान"
+       },
+       {
+        "en": "a whole table with named columns",
+        "hi": "नाम-लगे स्तंभों वाली पूरी तालिका"
+       },
+       {
+        "en": "a chart",
+        "hi": "एक चार्ट"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A list is a row of values reached by position.",
+        "hi": "सूची मानों की कतार है जिस तक स्थान से पहुँचते हैं।"
+       },
+       {
+        "en": "One value is a plain variable.",
+        "hi": "एक मान साधारण चर है।"
+       },
+       {
+        "en": "A named-column table is what a DataFrame adds.",
+        "hi": "नाम-लगे स्तंभों वाली तालिका DataFrame जोड़ता है।"
+       },
+       {
+        "en": "Charts come from a plotting library.",
+        "hi": "चार्ट किसी plotting लाइब्रेरी से बनते हैं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A student writes a loop to add 5 marks to each of 40 scores. It works, but the loop takes six lines and she needs the same work again for 4,000 scores from the whole school.",
+      "hi": "एक छात्रा 40 अंकों में से हर एक में 5 जोड़ने के लिए लूप लिखती है। काम हो जाता है, पर लूप छह पंक्तियों का है और पूरे स्कूल के 4,000 अंकों के लिए वही काम फिर चाहिए।"
+     },
+     "question": {
+      "en": "Is there a way to say add five to all of them in one line?",
+      "hi": "क्या सबमें पाँच जोड़ने की बात एक पंक्ति में कही जा सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three libraries, three jobs",
+      "hi": "तीन लाइब्रेरी, तीन काम"
+     },
+     "plain": {
+      "en": "A library is code someone else wrote and tested, which you import and use. These three cover numbers, tables and charts.",
+      "hi": "लाइब्रेरी वह कोड है जो किसी और ने लिखा और जाँचा है, जिसे तुम import करके इस्तेमाल करते हो। ये तीन संख्या, तालिका और चार्ट संभालती हैं।"
+     },
+     "body": [
+      {
+       "en": "NumPy holds a long row of numbers in one object and adds, multiplies or squares all of them at once.",
+       "hi": "NumPy संख्याओं की लंबी कतार एक ही object में रखता है और सबमें एक साथ जोड़, गुणा या वर्ग करता है।"
+      },
+      {
+       "en": "Pandas puts labels on the data, so a column has a name and a row has an index.",
+       "hi": "Pandas डेटा पर नाम लगाता है, इसलिए स्तंभ का नाम होता है और पंक्ति का index।"
+      },
+      {
+       "en": "Matplotlib turns those numbers into a line, a bar or a pie.",
+       "hi": "Matplotlib उन संख्याओं को रेखा, दंड या पाई में बदलता है।"
+      },
+      {
+       "en": "Pandas itself is built on NumPy, so the two are imported together in most programs.",
+       "hi": "Pandas ख़ुद NumPy पर बना है, इसलिए ज़्यादातर प्रोग्राम में दोनों साथ import होते हैं।"
+      },
+      {
+       "en": "The usual short names are np, pd and plt, and the code uses the short name after import.",
+       "hi": "आम छोटे नाम np, pd और plt हैं, और import के बाद कोड में छोटा नाम ही लिखा जाता है।"
+      }
+     ],
+     "board": {
+      "en": "import numpy as np; import pandas as pd; import matplotlib.pyplot as plt",
+      "hi": "import numpy as np; import pandas as pd; import matplotlib.pyplot as plt लिखने के बाद np, pd, plt से काम चलता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three libraries, three jobs",
+      "hi": "तीन लाइब्रेरी, तीन काम"
+     },
+     "caption": {
+      "en": "Each library owns one kind of work. The data starts as numbers, becomes a labelled table, and ends as a picture.",
+      "hi": "हर लाइब्रेरी एक तरह का काम संभालती है। डेटा पहले संख्याएँ होता है, फिर नाम-लगी तालिका बनता है, और अंत में तस्वीर।"
+     },
+     "alt": {
+      "en": "Three stacked rows naming NumPy for number arrays, Pandas for labelled rows and columns, and Matplotlib for charts.",
+      "hi": "तीन पंक्तियाँ एक के नीचे एक: NumPy संख्या के array के लिए, Pandas नाम-लगी पंक्तियों और स्तंभों के लिए, और Matplotlib चार्ट के लिए।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 194\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"194\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"14\" y=\"30\" width=\"332\" height=\"42\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"a\" class=\"t\" x=\"24\" y=\"56.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"84\" width=\"332\" height=\"42\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b\" class=\"t\" x=\"24\" y=\"110.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"138\" width=\"332\" height=\"42\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c\" class=\"t\" x=\"24\" y=\"164.0\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Three libraries, three jobs",
+       "hi": "तीन लाइब्रेरी, तीन काम"
+      },
+      "a": {
+       "en": "NumPy: fast arrays of numbers",
+       "hi": "NumPy: संख्याओं के तेज़ array"
+      },
+      "b": {
+       "en": "Pandas: labelled rows and columns",
+       "hi": "Pandas: नाम-लगी पंक्तियाँ और स्तंभ"
+      },
+      "c": {
+       "en": "Matplotlib: charts of that data",
+       "hi": "Matplotlib: उसी डेटा के चार्ट"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-libraries",
+     "before": {
+      "en": "Three cards name NumPy, Pandas and Matplotlib. Which one would you pick to draw a bar chart?",
+      "hi": "तीन कार्डों पर NumPy, Pandas और Matplotlib लिखा है। दंड चार्ट बनाने के लिए कौन-सा चुनोगे?"
+     },
+     "after": {
+      "en": "The cards only fit when Matplotlib goes with the chart, Pandas with the table and NumPy with the array of numbers.",
+      "hi": "कार्ड तभी बैठते हैं जब Matplotlib चार्ट के साथ, Pandas तालिका के साथ और NumPy संख्याओं के array के साथ जाए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A shop has daily sales for a week: 120, 90, 150, 80, 200, 170 and 110. Add 10 to each day's sale and find the total.",
+      "hi": "एक दुकान की एक हफ़्ते की रोज़ की बिक्री है: 120, 90, 150, 80, 200, 170 और 110। हर दिन की बिक्री में 10 जोड़ो और कुल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Put the seven numbers in one NumPy array, not in seven variables.",
+       "hi": "सातों संख्याएँ एक NumPy array में रखो, सात अलग चर में नहीं।"
+      },
+      {
+       "en": "Adding 10 to the array adds 10 to every element in one step.",
+       "hi": "array में 10 जोड़ने से हर मान में एक ही कदम में 10 जुड़ जाता है।"
+      },
+      {
+       "en": "The sum method adds the seven values of the new array.",
+       "hi": "sum विधि नए array के सातों मान जोड़ देती है।"
+      },
+      {
+       "en": "The total comes out as 1,020 after the increase.",
+       "hi": "बढ़ोतरी के बाद कुल 1,020 आता है।"
+      }
+     ],
+     "answer": {
+      "en": "arr = np.array([120, 90, 150, 80, 200, 170, 110]); (arr + 10).sum() gives 1,020.",
+      "hi": "arr = np.array([120, 90, 150, 80, 200, 170, 110]); (arr + 10).sum() 1,020 देता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now do the same without NumPy: a loop over the seven values, adding 10 to each.",
+       "hi": "अब NumPy के बिना वही करो: सातों मानों पर लूप, हर एक में 10 जोड़ते हुए।"
+      },
+      "shown": [
+       {
+        "en": "A loop needs a list to collect the results.",
+        "hi": "लूप को नतीजे जमा करने के लिए एक सूची चाहिए।"
+       },
+       {
+        "en": "The loop line count grows with the work; the array line does not.",
+        "hi": "लूप की पंक्तियाँ काम के साथ बढ़ती हैं; array की नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "How many lines does the loop version need beyond the data itself?",
+        "hi": "डेटा के अलावा लूप वाले रूप में कितनी पंक्तियाँ चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Seven, one per value",
+         "hi": "सात, हर मान के लिए एक"
+        },
+        {
+         "en": "Two or three: a result list, the loop and the append",
+         "hi": "दो या तीन: नतीजे की सूची, लूप और append"
+        },
+        {
+         "en": "None at all",
+         "hi": "कोई नहीं"
+        },
+        {
+         "en": "Exactly one, the print",
+         "hi": "सिर्फ़ एक, print"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "A loop handles all seven values in one pass.",
+         "hi": "लूप सातों मान एक ही बार में संभाल लेता है।"
+        },
+        {
+         "en": "The list, the loop and the append are separate lines.",
+         "hi": "सूची, लूप और append अलग पंक्तियाँ हैं।"
+        },
+        {
+         "en": "Something has to be written to hold the results.",
+         "hi": "नतीजे रखने के लिए कुछ लिखना पड़ता है।"
+        },
+        {
+         "en": "The print is not the work itself.",
+         "hi": "print काम नहीं है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look for the library whose name appears in the word plot.",
+      "hi": "उस लाइब्रेरी को देखो जिसका नाम plot शब्द में आता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which library would you import to draw a chart?",
+       "hi": "चार्ट बनाने के लिए कौन-सी लाइब्रेरी import करोगे?"
+      },
+      "options": [
+       {
+        "en": "pandas",
+        "hi": "pandas लाइब्रेरी"
+       },
+       {
+        "en": "math",
+        "hi": "math लाइब्रेरी"
+       },
+       {
+        "en": "matplotlib.pyplot",
+        "hi": "matplotlib.pyplot लाइब्रेरी"
+       },
+       {
+        "en": "numpy",
+        "hi": "numpy लाइब्रेरी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Pandas arranges data; the drawing is done by Matplotlib.",
+        "hi": "Pandas डेटा सजाता है; चित्र Matplotlib बनाता है।"
+       },
+       {
+        "en": "The math module has no chart functions.",
+        "hi": "math मॉड्यूल में चार्ट के फ़ंक्शन नहीं हैं।"
+       },
+       {
+        "en": "pyplot is the chart-drawing part of Matplotlib.",
+        "hi": "pyplot, Matplotlib का चार्ट बनाने वाला हिस्सा है।"
+       },
+       {
+        "en": "NumPy handles numbers, not pictures.",
+        "hi": "NumPy संख्याएँ संभालता है, तस्वीरें नहीं।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A library is part of Python itself, so nothing has to be imported.",
+      "hi": "लाइब्रेरी पायथन का ही हिस्सा है, इसलिए कुछ import नहीं करना पड़ता।"
+     },
+     "right": {
+      "en": "Pandas and Matplotlib are separate packages, so a program imports them before using them.",
+      "hi": "Pandas और Matplotlib अलग पैकेज हैं, इसलिए प्रोग्राम उन्हें इस्तेमाल से पहले import करता है।"
+     },
+     "why": {
+      "en": "Without the import line the name pd or plt is unknown to Python and the program stops with a NameError.",
+      "hi": "import की पंक्ति के बिना pd या plt नाम पायथन नहीं जानता और प्रोग्राम NameError पर रुक जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "NumPy holds arrays of numbers and works on all of them at once.",
+       "hi": "NumPy संख्याओं के array रखता है और सब पर एक साथ काम करता है।"
+      },
+      {
+       "en": "Pandas gives the data labels: an index on the rows and a name on each column.",
+       "hi": "Pandas डेटा पर नाम लगाता है: पंक्तियों पर index और हर स्तंभ पर नाम।"
+      },
+      {
+       "en": "Matplotlib draws the charts.",
+       "hi": "Matplotlib चार्ट बनाता है।"
+      },
+      {
+       "en": "The usual imports are np, pd and plt.",
+       "hi": "आम import नाम np, pd और plt हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The teacher writes the marks in a Pandas Series and adds five with one line. What took forty cells now takes one instruction, and the same line works for the whole school.",
+      "hi": "शिक्षक अंक Pandas की Series में लिखते हैं और एक पंक्ति से पाँच जोड़ देते हैं। चालीस सेल का काम अब एक निर्देश में हो जाता है, और वही पंक्ति पूरे स्कूल के लिए भी चलती है।"
+     }
+    }
+   ],
+   "why_no_lab": null,
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which library is imported as pd by convention?",
+       "hi": "किस लाइब्रेरी को आम तौर पर pd के रूप में import करते हैं?"
+      },
+      "options": [
+       {
+        "en": "NumPy",
+        "hi": "NumPy तर्क"
+       },
+       {
+        "en": "Matplotlib",
+        "hi": "Matplotlib लाइब्रेरी"
+       },
+       {
+        "en": "math",
+        "hi": "math लाइब्रेरी"
+       },
+       {
+        "en": "Pandas",
+        "hi": "Pandas लाइब्रेरी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "NumPy takes np.",
+        "hi": "NumPy का नाम np है।"
+       },
+       {
+        "en": "Matplotlib's pyplot takes plt.",
+        "hi": "Matplotlib का pyplot नाम plt लेता है।"
+       },
+       {
+        "en": "The math module is used under its own name.",
+        "hi": "math मॉड्यूल अपने नाम से चलता है।"
+       },
+       {
+        "en": "Pandas takes the short name pd.",
+        "hi": "Pandas का छोटा नाम pd है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "NumPy is the right choice when the work is",
+       "hi": "NumPy सही चुनाव है जब काम हो"
+      },
+      "options": [
+       {
+        "en": "arithmetic on a long array of numbers",
+        "hi": "संख्याओं के लंबे array पर गणित"
+       },
+       {
+        "en": "drawing a pie chart",
+        "hi": "पाई चार्ट बनाना"
+       },
+       {
+        "en": "labelling a table's columns",
+        "hi": "तालिका के स्तंभों पर नाम लगाना"
+       },
+       {
+        "en": "reading a CSV file",
+        "hi": "CSV फ़ाइल पढ़ना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Arrays and fast arithmetic are NumPy's job.",
+        "hi": "array और तेज़ गणित NumPy का काम है।"
+       },
+       {
+        "en": "Charts belong to Matplotlib.",
+        "hi": "चार्ट Matplotlib के हैं।"
+       },
+       {
+        "en": "Column names are Pandas' job.",
+        "hi": "स्तंभों के नाम Pandas का काम हैं।"
+       },
+       {
+        "en": "Reading CSV files is done with Pandas.",
+        "hi": "CSV फ़ाइलें Pandas से पढ़ी जाती हैं।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the line import pandas as pd do?",
+       "hi": "import pandas as pd पंक्ति क्या करती है?"
+      },
+      "options": [
+       {
+        "en": "It copies Pandas into the file",
+        "hi": "यह Pandas को फ़ाइल में कॉपी करती है"
+       },
+       {
+        "en": "It loads Pandas and lets the code call it pd",
+        "hi": "यह Pandas लोड करती है और कोड में उसे pd कहने देती है"
+       },
+       {
+        "en": "It renames the Pandas package on disk",
+        "hi": "यह डिस्क पर Pandas पैकेज का नाम बदल देती है"
+       },
+       {
+        "en": "It installs Pandas",
+        "hi": "यह Pandas इंस्टॉल करती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No code is copied into the file.",
+        "hi": "फ़ाइल में कोई कोड कॉपी नहीं होता।"
+       },
+       {
+        "en": "The alias is a short name for this program only.",
+        "hi": "यह उपनाम सिर्फ़ इसी प्रोग्राम के लिए छोटा नाम है।"
+       },
+       {
+        "en": "Nothing on disk changes.",
+        "hi": "डिस्क पर कुछ नहीं बदलता।"
+       },
+       {
+        "en": "Installing is done outside the program.",
+        "hi": "इंस्टॉल प्रोग्राम के बाहर होता है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A program uses plt but never imports matplotlib.pyplot. What happens?",
+       "hi": "एक प्रोग्राम plt लिखता है पर matplotlib.pyplot import नहीं करता। क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "The chart is drawn without labels",
+        "hi": "चार्ट बिना नाम के बन जाता है"
+       },
+       {
+        "en": "Nothing, plt is built in",
+        "hi": "कुछ नहीं, plt पहले से बना है"
+       },
+       {
+        "en": "Python reports that the name plt is not defined",
+        "hi": "पायथन बताता है कि नाम plt परिभाषित नहीं है"
+       },
+       {
+        "en": "Python imports it automatically",
+        "hi": "पायथन उसे अपने आप import कर लेता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The program stops before drawing.",
+        "hi": "प्रोग्राम चित्र बनाने से पहले रुक जाता है।"
+       },
+       {
+        "en": "plt is not a built-in name.",
+        "hi": "plt पहले से बना नाम नहीं है।"
+       },
+       {
+        "en": "A name exists only after its import.",
+        "hi": "कोई नाम import के बाद ही मिलता है।"
+       },
+       {
+        "en": "Python imports nothing on its own.",
+        "hi": "पायथन अपने आप कुछ import नहीं करता।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair is matched correctly?",
+       "hi": "कौन-सी जोड़ी सही मिलती है?"
+      },
+      "options": [
+       {
+        "en": "Pandas and a line chart",
+        "hi": "Pandas और रेखा चार्ट"
+       },
+       {
+        "en": "NumPy and a chart title",
+        "hi": "NumPy और चार्ट का शीर्षक"
+       },
+       {
+        "en": "Matplotlib and an array of numbers",
+        "hi": "Matplotlib और संख्याओं का array"
+       },
+       {
+        "en": "Pandas and a labelled table",
+        "hi": "Pandas और नाम-लगी तालिका"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Line charts come from Matplotlib.",
+        "hi": "रेखा चार्ट Matplotlib देता है।"
+       },
+       {
+        "en": "Titles belong to a chart, not to NumPy.",
+        "hi": "शीर्षक चार्ट का हिस्सा है, NumPy का नहीं।"
+       },
+       {
+        "en": "Arrays of numbers are NumPy's work.",
+        "hi": "संख्याओं के array NumPy का काम हैं।"
+       },
+       {
+        "en": "Tables with labels are what Pandas builds.",
+        "hi": "नाम-लगी तालिकाएँ Pandas बनाता है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do most Pandas programs also import NumPy?",
+       "hi": "ज़्यादातर Pandas प्रोग्राम NumPy भी क्यों import करते हैं?"
+      },
+      "options": [
+       {
+        "en": "Because Pandas stores its data on NumPy arrays",
+        "hi": "क्योंकि Pandas अपना डेटा NumPy के array पर रखता है"
+       },
+       {
+        "en": "Because Pandas cannot read files otherwise",
+        "hi": "क्योंकि वरना Pandas फ़ाइलें नहीं पढ़ सकता"
+       },
+       {
+        "en": "Because NumPy draws the charts",
+        "hi": "क्योंकि NumPy चार्ट बनाता है"
+       },
+       {
+        "en": "Because the two share one name",
+        "hi": "क्योंकि दोनों का एक ही नाम है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The values inside a Series or DataFrame live in NumPy arrays.",
+        "hi": "Series या DataFrame के अंदर के मान NumPy array में रहते हैं।"
+       },
+       {
+        "en": "File reading is Pandas' own job.",
+        "hi": "फ़ाइल पढ़ना Pandas का अपना काम है।"
+       },
+       {
+        "en": "Charts are Matplotlib's job.",
+        "hi": "चार्ट Matplotlib का काम है।"
+       },
+       {
+        "en": "They are separate packages with separate names.",
+        "hi": "वे अलग पैकेज हैं, अलग नामों के साथ।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A loop adds 5 to each of 1,000 marks and an array line does the same. Which statement is true?",
+       "hi": "एक लूप 1,000 अंकों में से हर एक में 5 जोड़ता है और array की एक पंक्ति वही करती है। कौन-सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "The loop is the only correct way",
+        "hi": "लूप ही एकमात्र सही तरीक़ा है"
+       },
+       {
+        "en": "Both give the same values, and the array line is shorter to write",
+        "hi": "दोनों वही मान देते हैं, और array वाली पंक्ति लिखने में छोटी है"
+       },
+       {
+        "en": "The loop gives more accurate values",
+        "hi": "लूप ज़्यादा सही मान देता है"
+       },
+       {
+        "en": "The array line changes the order of the marks",
+        "hi": "array वाली पंक्ति अंकों का क्रम बदल देती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both are correct; one is shorter.",
+        "hi": "दोनों सही हैं; एक छोटा है।"
+       },
+       {
+        "en": "Addition on an array applies to every element, so the answers match.",
+        "hi": "array पर जोड़ हर मान पर लगता है, इसलिए उत्तर वही हैं।"
+       },
+       {
+        "en": "Accuracy does not depend on the loop.",
+        "hi": "सही होना लूप पर नहीं टिकता।"
+       },
+       {
+        "en": "Element-wise addition keeps the order.",
+        "hi": "हर मान पर जोड़ क्रम नहीं बदलता।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A library helps because",
+       "hi": "लाइब्रेरी इसलिए मदद करती है कि"
+      },
+      "options": [
+       {
+        "en": "it removes the need for data",
+        "hi": "यह डेटा की ज़रूरत हटा देती है"
+       },
+       {
+        "en": "it writes the program for you",
+        "hi": "यह तुम्हारे लिए प्रोग्राम लिख देती है"
+       },
+       {
+        "en": "tested code does the common work so your program stays short",
+        "hi": "जाँचा हुआ कोड आम काम कर देता है, इसलिए तुम्हारा प्रोग्राम छोटा रहता है"
+       },
+       {
+        "en": "it makes Python run without a computer",
+        "hi": "यह पायथन को कंप्यूटर के बिना चलाती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Data is still needed.",
+        "hi": "डेटा फिर भी चाहिए।"
+       },
+       {
+        "en": "You still write the program's own steps.",
+        "hi": "प्रोग्राम के अपने कदम तुम ही लिखते हो।"
+       },
+       {
+        "en": "Someone already wrote and tested the common part.",
+        "hi": "आम हिस्सा किसी ने पहले लिखकर जाँच लिया है।"
+       },
+       {
+        "en": "Python still needs a computer.",
+        "hi": "पायथन को कंप्यूटर चाहिए ही।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Series: creation, accessing elements, attributes, methods and arithmetic",
+    "hi": "Series: बनाना, मान निकालना, attributes, methods और गणित"
+   },
+   "short": {
+    "en": "Series",
+    "hi": "Series स्तंभ"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Create a Series from a list, with or without an index.",
+     "hi": "सूची से Series बनाना, index के साथ या बिना।"
+    },
+    {
+     "en": "Read one value by label, and read a slice of values.",
+     "hi": "एक मान नाम से पढ़ना, और मानों का हिस्सा पढ़ना।"
+    },
+    {
+     "en": "Name three attributes of a Series and say what each one reports.",
+     "hi": "Series के तीन attributes के नाम और हर एक क्या बताता है।"
+    },
+    {
+     "en": "Do arithmetic on a whole Series and say what happens when a label is missing.",
+     "hi": "पूरी Series पर गणित करना और बताना कि नाम छूटने पर क्या होता है।"
+    }
+   ],
+   "ncert": [
+    "2.2"
+   ],
+   "terms": [
+    {
+     "en": "Series",
+     "hi": "Series (स्तंभ)",
+     "gloss": {
+      "en": "One column of values, each with a label.",
+      "hi": "मानों का एक स्तंभ, हर मान के साथ एक नाम।"
+     }
+    },
+    {
+     "en": "index",
+     "hi": "index (लेबल)",
+     "gloss": {
+      "en": "The labels down the left side of a Series or DataFrame.",
+      "hi": "Series या DataFrame के बाईं तरफ़ के नाम।"
+     }
+    },
+    {
+     "en": "Attribute",
+     "hi": "एट्रिब्यूट",
+     "gloss": {
+      "en": "A property of a Series that reports something about it, such as its values or its type.",
+      "hi": "Series का वह गुण जो उसके बारे में कुछ बताता है, जैसे उसके मान या उसका प्रकार।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "2.1: NumPy arrays and the pandas import",
+      "hi": "2.1: NumPy array और pandas का import"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which line makes the short name pd available?",
+       "hi": "कौन-सी पंक्ति छोटा नाम pd उपलब्ध कराती है?"
+      },
+      "options": [
+       {
+        "en": "import pd as pandas",
+        "hi": "कोड: import pd as pandas"
+       },
+       {
+        "en": "import numpy as pd",
+        "hi": "कोड: import numpy as pd"
+       },
+       {
+        "en": "pandas = pd",
+        "hi": "कोड: pandas = pd"
+       },
+       {
+        "en": "import pandas as pd",
+        "hi": "कोड: import pandas as pd"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The module is pandas, not pd.",
+        "hi": "मॉड्यूल pandas है, pd नहीं।"
+       },
+       {
+        "en": "That would give the NumPy module the name pd.",
+        "hi": "उससे NumPy मॉड्यूल का नाम pd हो जाता।"
+       },
+       {
+        "en": "That is an assignment of an unknown name.",
+        "hi": "वह किसी अनजान नाम का assignment है।"
+       },
+       {
+        "en": "The alias comes after as.",
+        "hi": "उपनाम as के बाद आता है।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A class teacher writes the marks of five students as a plain list. She then wants the marks of the third student, the marks above 70, and the same marks after a grace of 5.",
+      "hi": "कक्षा की शिक्षक पाँच छात्रों के अंक साधारण सूची में लिखती हैं। फिर उन्हें तीसरे छात्र के अंक, 70 से ऊपर के अंक, और 5 अंक ग्रेस के बाद वही अंक चाहिए।"
+     },
+     "question": {
+      "en": "In a plain list, which student is the third?",
+      "hi": "साधारण सूची में तीसरा छात्र कौन है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Values with labels",
+      "hi": "नाम-लगे मान"
+     },
+     "plain": {
+      "en": "A Series is a row of values plus a row of labels. The labels are the index, and they can be names instead of position numbers.",
+      "hi": "Series मानों की एक कतार और उनके नामों की दूसरी कतार है। नाम ही index हैं, और वे स्थान की संख्याओं की जगह असली नाम भी हो सकते हैं।"
+     },
+     "body": [
+      {
+       "en": "pd.Series([45, 67, 89]) makes a Series with the index 0, 1 and 2.",
+       "hi": "pd.Series([45, 67, 89]) 0, 1 और 2 के index वाली Series बनाता है।"
+      },
+      {
+       "en": "Adding index=['Asha', 'Riya', 'Manav'] puts a name on each row.",
+       "hi": "index=['Asha', 'Riya', 'Manav'] जोड़ने पर हर पंक्ति पर एक नाम आ जाता है।"
+      },
+      {
+       "en": "s['Riya'] reads one value by its label, and s[0:2] reads the first two values.",
+       "hi": "s['Riya'] नाम से एक मान पढ़ता है, और s[0:2] पहले दो मान पढ़ता है।"
+      },
+      {
+       "en": "An attribute has no brackets: s.index gives the labels, s.values the values, s.dtype the type and s.size the count.",
+       "hi": "attribute में कोष्ठक नहीं होते: s.index नाम देता है, s.values मान, s.dtype प्रकार और s.size गिनती।"
+      },
+      {
+       "en": "A method has brackets: s.head() shows the first rows, s.mean() gives the average.",
+       "hi": "method में कोष्ठक होते हैं: s.head() पहली पंक्तियाँ दिखाता है, s.mean() औसत देता है।"
+      },
+      {
+       "en": "Arithmetic on the whole Series works on every value, and two Series line up on their labels.",
+       "hi": "पूरी Series पर गणित हर मान पर चलता है, और दो Series अपने नामों पर मिलती हैं।"
+      }
+     ],
+     "board": {
+      "en": "s = pd.Series([45, 67, 89], index=['Asha', 'Riya', 'Manav']); s + 5",
+      "hi": "s = pd.Series([45, 67, 89], index=['Asha', 'Riya', 'Manav']); s + 5 लिखने पर हर मान में पाँच जुड़ जाता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Values on the right, labels on the left",
+      "hi": "दाईं तरफ़ मान, बाईं तरफ़ नाम"
+     },
+     "caption": {
+      "en": "The index is not a decoration. It is how a value is found, and how two Series are lined up for arithmetic.",
+      "hi": "index सजावट नहीं है। उसी से मान मिलता है, और उसी से गणित के लिए दो Series मिलाई जाती हैं।"
+     },
+     "alt": {
+      "en": "Four stacked rows: a Series as values with labels, the index as those labels, the attributes values and dtype, and adding five to every value.",
+      "hi": "चार पंक्तियाँ एक के नीचे एक: Series नाम-लगे मानों के रूप में, index वे नाम, attributes values और dtype, और हर मान में पाँच जोड़ना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 234\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"234\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"14\" y=\"30\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"a1\" class=\"t\" x=\"24\" y=\"55.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"80\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b1\" class=\"t\" x=\"24\" y=\"105.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"130\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b2\" class=\"t\" x=\"24\" y=\"155.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"180\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b3\" class=\"t\" x=\"24\" y=\"205.0\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A Series is one column with labels",
+       "hi": "Series नाम-लगे मानों का एक स्तंभ है"
+      },
+      "a1": {
+       "en": "Series: a value for every label",
+       "hi": "Series: हर नाम के लिए एक मान"
+      },
+      "b1": {
+       "en": "index: the labels on the left",
+       "hi": "index: बाईं तरफ़ के नाम"
+      },
+      "b2": {
+       "en": "s.values and s.dtype are attributes",
+       "hi": "s.values और s.dtype attributes हैं"
+      },
+      "b3": {
+       "en": "s + 5 works on every value",
+       "hi": "s + 5 हर मान पर चलता है"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-series-lookup",
+     "before": {
+      "en": "A Series holds marks with names as labels. Will s['Riya'] give the same value as s[1]?",
+      "hi": "Series में नामों के index के साथ अंक हैं। क्या s['Riya'] वही मान देगा जो s[1] देता है?"
+     },
+     "after": {
+      "en": "The lab shows both giving Riya's mark, because the label of that row is her name and its position is 1.",
+      "hi": "लैब दिखाती है कि दोनों Riya के अंक देते हैं, क्योंकि उस पंक्ति का नाम उसका नाम है और स्थान 1 है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-series-attrs",
+     "before": {
+      "en": "Sort the cards into attributes and methods before you check. Which ones need brackets?",
+      "hi": "जाँच से पहले कार्डों को attributes और methods में बाँटो। किनमें कोष्ठक लगते हैं?"
+     },
+     "after": {
+      "en": "The methods carry brackets, like head() and mean(); the attributes do not, like index and dtype.",
+      "hi": "methods में कोष्ठक लगते हैं, जैसे head() और mean(); attributes में नहीं, जैसे index और dtype।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-series-math",
+     "before": {
+      "en": "Five marks are 45, 60, 75, 90 and 55. What will s + 5 give for the third student?",
+      "hi": "पाँच अंक 45, 60, 75, 90 और 55 हैं। तीसरे छात्र के लिए s + 5 क्या देगा?"
+     },
+     "after": {
+      "en": "The lab adds five to every value, so the third mark becomes 80 and no label changes.",
+      "hi": "लैब हर मान में पाँच जोड़ती है, इसलिए तीसरा अंक 80 हो जाता है और कोई नाम नहीं बदलता।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Marks are 45, 67 and 89 for Asha, Riya and Manav. Build the Series, then add 5 grace marks to everyone.",
+      "hi": "Asha, Riya और Manav के अंक 45, 67 और 89 हैं। Series बनाओ, फिर सबको 5 ग्रेस अंक जोड़ो।"
+     },
+     "steps": [
+      {
+       "en": "pd.Series takes the three values in one list.",
+       "hi": "pd.Series एक सूची में तीनों मान लेता है।"
+      },
+      {
+       "en": "The index list gives the three names, in the same order as the values.",
+       "hi": "index की सूची तीनों नाम देती है, मानों के उसी क्रम में।"
+      },
+      {
+       "en": "s + 5 adds five to each value and keeps the index.",
+       "hi": "s + 5 हर मान में पाँच जोड़ता है और index वही रहता है।"
+      },
+      {
+       "en": "The answer is a Series of 50, 72 and 94 with the same three names.",
+       "hi": "उत्तर 50, 72 और 94 की Series है, उन्हीं तीन नामों के साथ।"
+      }
+     ],
+     "answer": {
+      "en": "s = pd.Series([45, 67, 89], index=['Asha', 'Riya', 'Manav']); s + 5 gives Asha 50, Riya 72, Manav 94.",
+      "hi": "s = pd.Series([45, 67, 89], index=['Asha', 'Riya', 'Manav']); s + 5 Asha 50, Riya 72, Manav 94 देता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now add a second Series of five marks each to the first one.",
+       "hi": "अब पहली Series में पाँच-पाँच अंकों की दूसरी Series जोड़ो।"
+      },
+      "shown": [
+       {
+        "en": "Two Series are lined up by their labels, not by their positions.",
+        "hi": "दो Series स्थान से नहीं, अपने नामों से मिलाई जाती हैं।"
+       },
+       {
+        "en": "A label present in one and absent in the other gives NaN.",
+        "hi": "जो नाम एक में है और दूसरे में नहीं, वहाँ NaN मिलता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Two Series share the labels Asha and Riya, but the second also has Kabir. What does the sum show for Kabir?",
+        "hi": "दो Series में Asha और Riya नाम साझा हैं, पर दूसरी में Kabir भी है। जोड़ Kabir के लिए क्या दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "NaN",
+         "hi": "NaN तर्क"
+        },
+        {
+         "en": "0",
+         "hi": "०"
+        },
+        {
+         "en": "Asha's mark",
+         "hi": "Asha का अंक"
+        },
+        {
+         "en": "An error",
+         "hi": "एक त्रुटि"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "There is no value to add on the other side, so the result is missing.",
+         "hi": "दूसरी तरफ़ जोड़ने को मान नहीं है, इसलिए नतीजा ग़ायब है।"
+        },
+        {
+         "en": "Zero would claim a mark that does not exist.",
+         "hi": "शून्य ऐसा अंक दावा करेगा जो है ही नहीं।"
+        },
+        {
+         "en": "Labels are matched, never borrowed.",
+         "hi": "नाम मिलाए जाते हैं, उधार नहीं लिए जाते।"
+        },
+        {
+         "en": "A missing label gives NaN, not an error.",
+         "hi": "छूटा नाम NaN देता है, त्रुटि नहीं।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count the brackets: attributes have none.",
+      "hi": "कोष्ठक गिनो: attributes में कोई कोष्ठक नहीं होता।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is an attribute, not a method?",
+       "hi": "इनमें से कौन attribute है, method नहीं?"
+      },
+      "options": [
+       {
+        "en": "s.describe()",
+        "hi": "कोड: s.describe()"
+       },
+       {
+        "en": "s.index",
+        "hi": "कोड: s.index"
+       },
+       {
+        "en": "s.head()",
+        "hi": "कोड: s.head()"
+       },
+       {
+        "en": "s.mean()",
+        "hi": "कोड: s.mean()"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "describe() has brackets.",
+        "hi": "describe() में कोष्ठक हैं।"
+       },
+       {
+        "en": "index is read without brackets.",
+        "hi": "index बिना कोष्ठक के पढ़ा जाता है।"
+       },
+       {
+        "en": "head() has brackets, so it is a method.",
+        "hi": "head() में कोष्ठक हैं, इसलिए वह method है।"
+       },
+       {
+        "en": "mean() has brackets.",
+        "hi": "mean() में कोष्ठक हैं।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The index of a Series is always 0, 1, 2 and so on.",
+      "hi": "Series का index हमेशा 0, 1, 2 होता है।"
+     },
+     "right": {
+      "en": "Numbers are only the default. The index can be names, dates or any labels you give.",
+      "hi": "संख्याएँ सिर्फ़ डिफ़ॉल्ट हैं। index नाम, तारीख़ें या तुम्हारे दिए कोई भी नाम हो सकते हैं।"
+     },
+     "why": {
+      "en": "When no index is given Pandas numbers the rows from zero, but a given index is kept as it is.",
+      "hi": "index न दो तो Pandas पंक्तियों को शून्य से गिनता है, पर दिया हुआ index जैसा है वैसा रहता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A Series is one column of values with a label on each value.",
+       "hi": "Series मानों का एक स्तंभ है, हर मान पर एक नाम।"
+      },
+      {
+       "en": "s['name'] finds a value by label; s[0:2] takes the first two by position.",
+       "hi": "s['name'] नाम से मान ढूँढता है; s[0:2] स्थान से पहले दो लेता है।"
+      },
+      {
+       "en": "Attributes have no brackets: index, values, dtype, size.",
+       "hi": "attributes में कोष्ठक नहीं: index, values, dtype, size।"
+      },
+      {
+       "en": "Arithmetic works on every value, and two Series line up on their labels.",
+       "hi": "गणित हर मान पर चलता है, और दो Series अपने नामों पर मिलती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "With the names as the index, the teacher asks for Riya's mark by name instead of counting rows. Grace marks are one addition, and no mark slips to the wrong student.",
+      "hi": "नामों को index बनाने पर शिक्षक पंक्तियाँ गिनने की जगह नाम से Riya के अंक माँगते हैं। ग्रेस अंक एक जोड़ हैं, और कोई अंक ग़लत छात्र के पास नहीं जाता।"
+     }
+    }
+   ],
+   "why_no_lab": null,
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "pd.Series([10, 20, 30]) gets which index by default?",
+       "hi": "pd.Series([10, 20, 30]) को डिफ़ॉल्ट कौन-सा index मिलता है?"
+      },
+      "options": [
+       {
+        "en": "a, b, c",
+        "hi": "a, b, c तर्क"
+       },
+       {
+        "en": "no index at all",
+        "hi": "कोई index नहीं"
+       },
+       {
+        "en": "0, 1, 2",
+        "hi": "0, 1, 2 तर्क"
+       },
+       {
+        "en": "1, 2, 3",
+        "hi": "1, 2, 3 तर्क"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Letters are used only if you give them.",
+        "hi": "अक्षर तभी आते हैं जब तुम दो।"
+       },
+       {
+        "en": "Every Series has an index.",
+        "hi": "हर Series का index होता है।"
+       },
+       {
+        "en": "Pandas numbers from zero.",
+        "hi": "Pandas शून्य से गिनता है।"
+       },
+       {
+        "en": "One-based numbering would start at one.",
+        "hi": "एक से गिनती एक पर शुरू होती।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "s.index gives",
+       "hi": "s.index देता है"
+      },
+      "options": [
+       {
+        "en": "the values of the Series",
+        "hi": "Series के मान"
+       },
+       {
+        "en": "the number of values",
+        "hi": "मानों की संख्या"
+       },
+       {
+        "en": "the type of the values",
+        "hi": "मानों का प्रकार"
+       },
+       {
+        "en": "the labels of the Series",
+        "hi": "Series के नाम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Values come from s.values.",
+        "hi": "मान s.values से आते हैं।"
+       },
+       {
+        "en": "The count comes from s.size.",
+        "hi": "गिनती s.size से आती है।"
+       },
+       {
+        "en": "The type comes from s.dtype.",
+        "hi": "प्रकार s.dtype से आता है।"
+       },
+       {
+        "en": "index holds the labels.",
+        "hi": "index नाम रखता है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A Series has index ['Asha', 'Riya', 'Manav'] and values 45, 67, 89. What does s['Manav'] give?",
+       "hi": "Series का index ['Asha', 'Riya', 'Manav'] और मान 45, 67, 89 हैं। s['Manav'] क्या देता है?"
+      },
+      "options": [
+       {
+        "en": "89",
+        "hi": "८९"
+       },
+       {
+        "en": "67",
+        "hi": "६७"
+       },
+       {
+        "en": "45",
+        "hi": "४५"
+       },
+       {
+        "en": "NaN",
+        "hi": "NaN तर्क"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Manav is the third label, so its value is 89.",
+        "hi": "Manav तीसरा नाम है, इसलिए उसका मान 89 है।"
+       },
+       {
+        "en": "67 belongs to Riya.",
+        "hi": "67 Riya का है।"
+       },
+       {
+        "en": "45 belongs to Asha.",
+        "hi": "45 Asha का है।"
+       },
+       {
+        "en": "The label exists, so a value comes back.",
+        "hi": "नाम मौजूद है, इसलिए मान मिलता है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Adding 5 to a Series of marks changes",
+       "hi": "अंकों की Series में 5 जोड़ने से बदलता है"
+      },
+      "options": [
+       {
+        "en": "nothing at all",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "every value and no label",
+        "hi": "हर मान, कोई नाम नहीं"
+       },
+       {
+        "en": "every label and no value",
+        "hi": "हर नाम, कोई मान नहीं"
+       },
+       {
+        "en": "only the first value",
+        "hi": "सिर्फ़ पहला मान"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A new Series comes back with the new values.",
+        "hi": "नए मानों वाली नई Series लौटती है।"
+       },
+       {
+        "en": "The addition applies to each value.",
+        "hi": "जोड़ हर मान पर लगता है।"
+       },
+       {
+        "en": "Labels are untouched by arithmetic.",
+        "hi": "गणित से नाम नहीं बदलते।"
+       },
+       {
+        "en": "All values are treated the same way.",
+        "hi": "सारे मान एक जैसे संभाले जाते हैं।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which call needs brackets because it is a method?",
+       "hi": "कौन-सी चीज़ कोष्ठक माँगती है क्योंकि वह method है?"
+      },
+      "options": [
+       {
+        "en": "s.index",
+        "hi": "कोड: s.index"
+       },
+       {
+        "en": "s.values",
+        "hi": "कोड: s.values"
+       },
+       {
+        "en": "s.head()",
+        "hi": "कोड: s.head()"
+       },
+       {
+        "en": "s.dtype",
+        "hi": "कोड: s.dtype"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "index is an attribute.",
+        "hi": "index एक attribute है।"
+       },
+       {
+        "en": "values is an attribute.",
+        "hi": "values एक attribute है।"
+       },
+       {
+        "en": "head() acts on the Series, so it is called with brackets.",
+        "hi": "head() Series पर काम करता है, इसलिए कोष्ठक के साथ बुलाया जाता है।"
+       },
+       {
+        "en": "dtype is read as an attribute.",
+        "hi": "dtype attribute की तरह पढ़ा जाता है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two Series are added. One has labels Asha and Riya, the other has Riya and Kabir. What does the result hold for Asha?",
+       "hi": "दो Series जोड़ी जाती हैं। एक में Asha और Riya हैं, दूसरे में Riya और Kabir। नतीजे में Asha के लिए क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "Her own value unchanged",
+        "hi": "उसका अपना मान वैसा ही"
+       },
+       {
+        "en": "Zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "Riya's value",
+        "hi": "Riya का मान"
+       },
+       {
+        "en": "NaN",
+        "hi": "NaN तर्क"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Addition needs a value on both sides.",
+        "hi": "जोड़ को दोनों तरफ़ मान चाहिए।"
+       },
+       {
+        "en": "Zero would invent a value.",
+        "hi": "शून्य एक मान गढ़ देगा।"
+       },
+       {
+        "en": "Labels are matched, never swapped.",
+        "hi": "नाम मिलाए जाते हैं, बदले नहीं।"
+       },
+       {
+        "en": "The other Series has no Asha to add.",
+        "hi": "दूसरी Series में जोड़ने के लिए Asha नहीं है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "s[0:2] on a three-value Series gives",
+       "hi": "तीन मानों वाली Series पर s[0:2] देता है"
+      },
+      "options": [
+       {
+        "en": "the first two values",
+        "hi": "पहले दो मान"
+       },
+       {
+        "en": "the first three values",
+        "hi": "पहले तीन मान"
+       },
+       {
+        "en": "the last two values",
+        "hi": "आख़िरी दो मान"
+       },
+       {
+        "en": "one value",
+        "hi": "एक मान"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A slice stops before its end position.",
+        "hi": "हिस्सा अपने अंत से पहले रुकता है।"
+       },
+       {
+        "en": "Three values would need 0:3.",
+        "hi": "तीन मानों के लिए 0:3 चाहिए।"
+       },
+       {
+        "en": "The slice starts at zero, so it takes from the front.",
+        "hi": "हिस्सा शून्य से शुरू होता है, इसलिए आगे से लेता है।"
+       },
+       {
+        "en": "Two positions are covered, so two values come back.",
+        "hi": "दो स्थान आते हैं, इसलिए दो मान लौटते हैं।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does a Series need an index at all?",
+       "hi": "Series को index की ज़रूरत क्यों है?"
+      },
+      "options": [
+       {
+        "en": "So the Series can be printed",
+        "hi": "ताकि Series छप सके"
+       },
+       {
+        "en": "So a value can be found and matched by its label instead of its position",
+        "hi": "ताकि मान स्थान की जगह नाम से मिले और मिलाया जाए"
+       },
+       {
+        "en": "So the values can be sorted",
+        "hi": "ताकि मान छाँटे जा सकें"
+       },
+       {
+        "en": "So the values take less memory",
+        "hi": "ताकि मान कम जगह लें"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Printing does not need a label.",
+        "hi": "छपाई के लिए नाम ज़रूरी नहीं।"
+       },
+       {
+        "en": "The label is the handle for a value and for matching two Series.",
+        "hi": "नाम मान को पकड़ने और दो Series मिलाने का साधन है।"
+       },
+       {
+        "en": "Sorting works with or without a meaningful index.",
+        "hi": "छँटाई काम के index के बिना भी चलती है।"
+       },
+       {
+        "en": "Memory is not the reason.",
+        "hi": "जगह कारण नहीं है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "DataFrame: creation, rows and columns, slicing, attributes",
+    "hi": "DataFrame: बनाना, पंक्तियाँ और स्तंभ, हिस्से, attributes"
+   },
+   "short": {
+    "en": "DataFrame",
+    "hi": "DataFrame तालिका"
+   },
+   "minutes": 15,
+   "outcomes": [
+    {
+     "en": "Create a DataFrame from a dictionary of lists.",
+     "hi": "सूचियों के dictionary से DataFrame बनाना।"
+    },
+    {
+     "en": "Select one column, two columns, one row and a set of rows.",
+     "hi": "एक स्तंभ, दो स्तंभ, एक पंक्ति और कुछ पंक्तियाँ चुनना।"
+    },
+    {
+     "en": "Add a new column and delete one.",
+     "hi": "नया स्तंभ जोड़ना और एक हटाना।"
+    },
+    {
+     "en": "Read shape, columns and index as attributes.",
+     "hi": "shape, columns और index को attributes की तरह पढ़ना।"
+    }
+   ],
+   "ncert": [
+    "2.3"
+   ],
+   "terms": [
+    {
+     "en": "DataFrame",
+     "hi": "DataFrame (तालिका)",
+     "gloss": {
+      "en": "A table of values with a name on every column and a label on every row.",
+      "hi": "मानों की तालिका, हर स्तंभ पर नाम और हर पंक्ति पर एक लेबल।"
+     }
+    },
+    {
+     "en": "Column",
+     "hi": "स्तंभ",
+     "gloss": {
+      "en": "One vertical set of values in a DataFrame, which is itself a Series.",
+      "hi": "DataFrame में एक खड़ा मानों का समूह, जो ख़ुद एक Series है।"
+     }
+    },
+    {
+     "en": "Row",
+     "hi": "पंक्ति",
+     "gloss": {
+      "en": "One horizontal record of a DataFrame, read with loc or iloc.",
+      "hi": "DataFrame का एक आड़ा रिकॉर्ड, जिसे loc या iloc से पढ़ते हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "2.2: a Series is one column with labels",
+      "hi": "2.2: Series नाम-लगे मानों का एक स्तंभ है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A Series holds 45, 67 and 89 with the index Asha, Riya and Manav. s['Riya'] gives",
+       "hi": "Series में Asha, Riya और Manav के index के साथ 45, 67 और 89 हैं। s['Riya'] देता है"
+      },
+      "options": [
+       {
+        "en": "89",
+        "hi": "८९"
+       },
+       {
+        "en": "NaN",
+        "hi": "NaN तर्क"
+       },
+       {
+        "en": "67",
+        "hi": "६७"
+       },
+       {
+        "en": "45",
+        "hi": "४५"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "89 is Manav's mark.",
+        "hi": "89 Manav का अंक है।"
+       },
+       {
+        "en": "The label exists.",
+        "hi": "नाम मौजूद है।"
+       },
+       {
+        "en": "Riya's value is 67.",
+        "hi": "Riya का मान 67 है।"
+       },
+       {
+        "en": "45 is Asha's mark.",
+        "hi": "45 Asha का अंक है।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The same teacher now keeps four subjects for the same five students. A single column cannot hold that.",
+      "hi": "अब वही शिक्षक उन्हीं पाँच छात्रों के चार विषय रखते हैं। एक स्तंभ इतना नहीं रख सकता।"
+     },
+     "question": {
+      "en": "What shape holds four columns of marks for the same five students, with names on the students?",
+      "hi": "कौन-सा आकार उन्हीं पाँच छात्रों के चार विषयों के अंक रख सकता है, छात्रों के नाम के साथ?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One column becomes a table",
+      "hi": "एक स्तंभ तालिका बन जाता है"
+     },
+     "plain": {
+      "en": "A DataFrame is a set of Series that share one index. Each Series is a column, and the index runs down the left.",
+      "hi": "DataFrame उन Series का समूह है जिनका index एक ही है। हर Series एक स्तंभ है, और index बाईं तरफ़ चलता है।"
+     },
+     "body": [
+      {
+       "en": "A dictionary of lists makes a DataFrame: each key becomes a column name.",
+       "hi": "सूचियों का dictionary DataFrame बनाता है: हर key स्तंभ का नाम बनती है।"
+      },
+      {
+       "en": "df['Maths'] gives one column as a Series, and df[['Maths', 'Science']] gives two columns as a DataFrame.",
+       "hi": "df['Maths'] एक स्तंभ Series के रूप में देता है, और df[['Maths', 'Science']] दो स्तंभ DataFrame के रूप में।"
+      },
+      {
+       "en": "df.loc[0] picks a row by its label, and df.iloc[0] picks the first row by position.",
+       "hi": "df.loc[0] नाम से पंक्ति चुनता है, और df.iloc[0] स्थान से पहली पंक्ति।"
+      },
+      {
+       "en": "df.shape reports rows and columns, df.columns the column names, df.index the row labels.",
+       "hi": "df.shape पंक्तियाँ और स्तंभ बताता है, df.columns स्तंभों के नाम, df.index पंक्तियों के नाम।"
+      },
+      {
+       "en": "df['Total'] = ... adds a column, and del df['Total'] removes one.",
+       "hi": "df['Total'] = ... स्तंभ जोड़ता है, और del df['Total'] एक हटाता है।"
+      }
+     ],
+     "board": {
+      "en": "df = pd.DataFrame({'Maths': [45, 67, 89], 'Science': [55, 70, 80]}, index=['Asha', 'Riya', 'Manav'])",
+      "hi": "df = pd.DataFrame({'Maths': [45, 67, 89], 'Science': [55, 70, 80]}, index=['Asha', 'Riya', 'Manav']) लिखने पर दो स्तंभों वाली तालिका बनती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Columns down, rows across",
+      "hi": "स्तंभ खड़े, पंक्तियाँ आड़ी"
+     },
+     "caption": {
+      "en": "Every column is a Series with the same index, and one row is one student's record.",
+      "hi": "हर स्तंभ एक ही index वाली Series है, और एक पंक्ति एक छात्र का रिकॉर्ड है।"
+     },
+     "alt": {
+      "en": "Four stacked rows: a DataFrame as named columns and numbered rows, each column being one Series, one column picked by name, and one row picked by label.",
+      "hi": "चार पंक्तियाँ एक के नीचे एक: DataFrame नाम-लगे स्तंभों और गिनी पंक्तियों के साथ, हर स्तंभ एक Series, नाम से एक स्तंभ, और नाम से एक पंक्ति।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 234\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"234\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"14\" y=\"30\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"a1\" class=\"t\" x=\"24\" y=\"55.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"80\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b1\" class=\"t\" x=\"24\" y=\"105.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"130\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b2\" class=\"t\" x=\"24\" y=\"155.0\" text-anchor=\"start\"/><rect x=\"14\" y=\"180\" width=\"332\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b3\" class=\"t\" x=\"24\" y=\"205.0\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A DataFrame is a table of Series",
+       "hi": "DataFrame, Series की बनी तालिका है"
+      },
+      "a1": {
+       "en": "DataFrame: named columns, numbered rows",
+       "hi": "DataFrame: नाम-लगे स्तंभ, गिनी पंक्तियाँ"
+      },
+      "b1": {
+       "en": "each column is one Series",
+       "hi": "हर स्तंभ एक Series है"
+      },
+      "b2": {
+       "en": "df['Maths'] picks one column",
+       "hi": "df['Maths'] एक स्तंभ चुनता है"
+      },
+      "b3": {
+       "en": "df.loc[0] picks one row by label",
+       "hi": "df.loc[0] नाम से एक पंक्ति चुनता है"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-df-table",
+     "before": {
+      "en": "The table has Maths, Science and English for five students. Which column will sort to the top when you sort by Maths?",
+      "hi": "तालिका में पाँच छात्रों के Maths, Science और English हैं। Maths से छाँटने पर कौन-सा स्तंभ ऊपर आएगा?"
+     },
+     "after": {
+      "en": "The lab sorts by Maths and the highest mark moves to the first row; the other columns move with it, so a row stays one student.",
+      "hi": "लैब Maths से छाँटती है और सबसे ऊँचा अंक पहली पंक्ति में आता है; बाकी स्तंभ उसके साथ चलते हैं, इसलिए पंक्ति एक छात्र ही रहती है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-df-select",
+     "before": {
+      "en": "Sort the cards by what each selection returns: one column, two columns, or one row.",
+      "hi": "कार्डों को इस हिसाब से छाँटो कि हर चयन क्या देता है: एक स्तंभ, दो स्तंभ, या एक पंक्ति।"
+     },
+     "after": {
+      "en": "df['Maths'] gives a Series, df[['Maths', 'Science']] gives a DataFrame of two columns, and df.loc[0] gives one row.",
+      "hi": "df['Maths'] Series देता है, df[['Maths', 'Science']] दो स्तंभों का DataFrame देता है, और df.loc[0] एक पंक्ति देता है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-df-newcol",
+     "before": {
+      "en": "A new column Total must hold Maths plus Science for each student. Which column will the code add?",
+      "hi": "नया स्तंभ Total में हर छात्र के Maths और Science का जोड़ होना चाहिए। कोड कौन-सा स्तंभ जोड़ेगा?"
+     },
+     "after": {
+      "en": "The lab adds a column whose values are the sum of the two columns row by row, because adding two Series works row by row.",
+      "hi": "लैब ऐसा स्तंभ जोड़ती है जिसके मान दोनों स्तंभों का पंक्ति-दर-पंक्ति जोड़ हैं, क्योंकि दो Series जोड़ना पंक्ति-दर-पंक्ति चलता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Marks are Maths 45, 67, 89 and Science 55, 70, 80 for Asha, Riya and Manav. Build the DataFrame and add a Total column.",
+      "hi": "Asha, Riya और Manav के Maths अंक 45, 67, 89 और Science अंक 55, 70, 80 हैं। DataFrame बनाओ और Total स्तंभ जोड़ो।"
+     },
+     "steps": [
+      {
+       "en": "Two keys in the dictionary make two columns, and the index list names the rows.",
+       "hi": "dictionary में दो keys दो स्तंभ बनाती हैं, और index की सूची पंक्तियों के नाम देती है।"
+      },
+      {
+       "en": "df['Maths'] and df['Science'] each give a Series of three values.",
+       "hi": "df['Maths'] और df['Science'] हर एक तीन मानों की Series देते हैं।"
+      },
+      {
+       "en": "Adding the two Series adds them row by row, because their index is the same.",
+       "hi": "दोनों Series जोड़ने पर पंक्ति-दर-पंक्ति जोड़ होता है, क्योंकि उनका index एक ही है।"
+      },
+      {
+       "en": "Assigning the result to df['Total'] puts it in the table as a third column.",
+       "hi": "नतीजे को df['Total'] में रखने से वह तीसरे स्तंभ के रूप में तालिका में आ जाता है।"
+      }
+     ],
+     "answer": {
+      "en": "df['Total'] = df['Maths'] + df['Science'] gives 100, 137 and 169.",
+      "hi": "df['Total'] = df['Maths'] + df['Science'] 100, 137 और 169 देता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the shape of the table after the new column is added.",
+       "hi": "अब नया स्तंभ जोड़ने के बाद तालिका का shape निकालो।"
+      },
+      "shown": [
+       {
+        "en": "shape reports rows first and columns second.",
+        "hi": "shape पहले पंक्तियाँ और फिर स्तंभ बताता है।"
+       },
+       {
+        "en": "The rows did not change; one column was added.",
+        "hi": "पंक्तियाँ नहीं बदलीं; एक स्तंभ जुड़ा।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is df.shape after adding Total?",
+        "hi": "Total जोड़ने के बाद df.shape क्या है?"
+       },
+       "options": [
+        {
+         "en": "(2, 3)",
+         "hi": "(2, 3) कॉल"
+        },
+        {
+         "en": "(3, 2)",
+         "hi": "(3, 2) कॉल"
+        },
+        {
+         "en": "(6, 1)",
+         "hi": "(6, 1) कॉल"
+        },
+        {
+         "en": "(3, 3)",
+         "hi": "(3, 3) कॉल"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Two columns was the shape before the addition.",
+         "hi": "दो स्तंभ जोड़ने से पहले का shape था।"
+        },
+        {
+         "en": "The order is rows then columns.",
+         "hi": "क्रम पहले पंक्तियाँ फिर स्तंभ है।"
+        },
+        {
+         "en": "Six is the number of marks in the two columns added together.",
+         "hi": "छह दोनों स्तंभों के मिलाकर अंकों की संख्या है।"
+        },
+        {
+         "en": "Three students and three columns.",
+         "hi": "तीन छात्र और तीन स्तंभ।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "A list inside the square brackets asks for more than one column.",
+      "hi": "चौकोर कोष्ठक के अंदर सूची एक से ज़्यादा स्तंभ माँगती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which call returns two columns as a DataFrame?",
+       "hi": "कौन-सी कॉल दो स्तंभ DataFrame के रूप में देती है?"
+      },
+      "options": [
+       {
+        "en": "df[['Maths', 'Science']]",
+        "hi": "कोड: df[['Maths', 'Science']]"
+       },
+       {
+        "en": "df['Maths', 'Science']",
+        "hi": "कोड: df['Maths', 'Science']"
+       },
+       {
+        "en": "df.loc['Maths']",
+        "hi": "कोड: df.loc['Maths']"
+       },
+       {
+        "en": "df.iloc[0]",
+        "hi": "कोड: df.iloc[0]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A list of names inside the brackets gives those columns.",
+        "hi": "कोष्ठक के अंदर नामों की सूची वे स्तंभ देती है।"
+       },
+       {
+        "en": "Two bare names in one set of brackets is not valid.",
+        "hi": "एक ही कोष्ठक में दो सीधे नाम मान्य नहीं हैं।"
+       },
+       {
+        "en": "loc with one label looks for a row.",
+        "hi": "एक लेबल वाला loc पंक्ति ढूँढता है।"
+       },
+       {
+        "en": "iloc[0] gives the first row.",
+        "hi": "iloc[0] पहली पंक्ति देता है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "df['Maths'] and df[['Maths']] give the same thing.",
+      "hi": "df['Maths'] और df[['Maths']] एक ही चीज़ देते हैं।"
+     },
+     "right": {
+      "en": "One name gives a Series; a list of one name gives a DataFrame with one column.",
+      "hi": "एक नाम Series देता है; एक नाम की सूची एक स्तंभ वाला DataFrame देती है।"
+     },
+     "why": {
+      "en": "The outer brackets of the list are what make the answer a table instead of a column.",
+      "hi": "सूची के बाहरी कोष्ठक ही उत्तर को स्तंभ की जगह तालिका बनाते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A DataFrame is a table of Series that share one index.",
+       "hi": "DataFrame उन Series की तालिका है जिनका index एक है।"
+      },
+      {
+       "en": "df['col'] gives a Series; df[['a', 'b']] gives a DataFrame.",
+       "hi": "df['col'] Series देता है; df[['a', 'b']] DataFrame।"
+      },
+      {
+       "en": "df.loc[label] picks a row by label and df.iloc[0] by position.",
+       "hi": "df.loc[label] नाम से पंक्ति चुनता है और df.iloc[0] स्थान से।"
+      },
+      {
+       "en": "Assigning to df['new'] adds a column, and del removes one.",
+       "hi": "df['new'] में मान रखने से स्तंभ जुड़ता है, और del एक हटाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Four subjects for the same students fit in one DataFrame, with the names on the index. A new column is one assignment, and a wrong column is deleted with one word.",
+      "hi": "उन्हीं छात्रों के चार विषय एक DataFrame में आ जाते हैं, नाम index पर। नया स्तंभ एक assignment है, और ग़लत स्तंभ एक शब्द से हट जाता है।"
+     }
+    }
+   ],
+   "why_no_lab": null,
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A DataFrame is built from",
+       "hi": "DataFrame किससे बनता है"
+      },
+      "options": [
+       {
+        "en": "a CSV name only",
+        "hi": "सिर्फ़ CSV नाम से"
+       },
+       {
+        "en": "a dictionary of lists",
+        "hi": "सूचियों के dictionary से"
+       },
+       {
+        "en": "a single number",
+        "hi": "एक संख्या से"
+       },
+       {
+        "en": "a chart",
+        "hi": "एक चार्ट से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A file name alone gives no data.",
+        "hi": "सिर्फ़ फ़ाइल का नाम डेटा नहीं देता।"
+       },
+       {
+        "en": "Each key becomes a column of values.",
+        "hi": "हर key मानों का स्तंभ बनती है।"
+       },
+       {
+        "en": "One number is not a table.",
+        "hi": "एक संख्या तालिका नहीं है।"
+       },
+       {
+        "en": "A chart is drawn from data, not built into a table.",
+        "hi": "चार्ट डेटा से बनता है, तालिका में नहीं बनता।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "df['Science'] returns",
+       "hi": "df['Science'] लौटाता है"
+      },
+      "options": [
+       {
+        "en": "the whole table",
+        "hi": "पूरी तालिका"
+       },
+       {
+        "en": "the column names",
+        "hi": "स्तंभों के नाम"
+       },
+       {
+        "en": "one column as a Series",
+        "hi": "एक स्तंभ Series के रूप में"
+       },
+       {
+        "en": "one row",
+        "hi": "एक पंक्ति"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The whole table is df itself.",
+        "hi": "पूरी तालिका df है।"
+       },
+       {
+        "en": "Column names come from df.columns.",
+        "hi": "स्तंभों के नाम df.columns से आते हैं।"
+       },
+       {
+        "en": "A single name selects one column.",
+        "hi": "एक नाम एक स्तंभ चुनता है।"
+       },
+       {
+        "en": "Rows are picked with loc or iloc.",
+        "hi": "पंक्तियाँ loc या iloc से चुनी जाती हैं।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A table has 5 students and 3 subjects. df.shape reports",
+       "hi": "तालिका में 5 छात्र और 3 विषय हैं। df.shape बताता है"
+      },
+      "options": [
+       {
+        "en": "(3, 5)",
+        "hi": "(3, 5) कॉल"
+       },
+       {
+        "en": "(8,)",
+        "hi": "(8,) कॉल"
+       },
+       {
+        "en": "(15,)",
+        "hi": "(15,) कॉल"
+       },
+       {
+        "en": "(5, 3)",
+        "hi": "(5, 3) कॉल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Reversing the order swaps rows and columns.",
+        "hi": "क्रम उलटने से पंक्तियाँ और स्तंभ बदल जाते हैं।"
+       },
+       {
+        "en": "Eight would be adding the two counts.",
+        "hi": "आठ दोनों गिनतियों का जोड़ होता।"
+       },
+       {
+        "en": "Fifteen is the number of marks, not the shape.",
+        "hi": "पंद्रह अंकों की संख्या है, shape नहीं।"
+       },
+       {
+        "en": "Shape is rows first, then columns.",
+        "hi": "shape में पहले पंक्तियाँ, फिर स्तंभ।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "df.loc[2] differs from df.iloc[2] because",
+       "hi": "df.loc[2] और df.iloc[2] में फ़र्क़ है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "loc uses the row label and iloc uses the position",
+        "hi": "loc पंक्ति का नाम लेता है और iloc स्थान"
+       },
+       {
+        "en": "loc needs a column name",
+        "hi": "loc को स्तंभ का नाम चाहिए"
+       },
+       {
+        "en": "iloc works only on columns",
+        "hi": "iloc सिर्फ़ स्तंभों पर चलता है"
+       },
+       {
+        "en": "they give the same row always",
+        "hi": "वे हमेशा एक ही पंक्ति देते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The label and the position can differ once the index is not 0, 1, 2.",
+        "hi": "index 0, 1, 2 न हो तो नाम और स्थान अलग हो सकते हैं।"
+       },
+       {
+        "en": "A row selection needs only the row label.",
+        "hi": "पंक्ति चुनने के लिए सिर्फ़ पंक्ति का नाम चाहिए।"
+       },
+       {
+        "en": "iloc selects by position on both axes.",
+        "hi": "iloc दोनों तरफ़ स्थान से चुनता है।"
+       },
+       {
+        "en": "They agree only while the index is the default.",
+        "hi": "वे तभी एक जैसे हैं जब index डिफ़ॉल्ट हो।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which line adds a column named Total?",
+       "hi": "कौन-सी पंक्ति Total नाम का स्तंभ जोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "del df['Total']",
+        "hi": "कोड: del df['Total']"
+       },
+       {
+        "en": "df['Total'] = df['Maths'] + df['Science']",
+        "hi": "कोड: df['Total'] = df['Maths'] + df['Science']"
+       },
+       {
+        "en": "df['Total'] == df['Maths'] + df['Science']",
+        "hi": "कोड: df['Total'] == df['Maths'] + df['Science']"
+       },
+       {
+        "en": "df.Total == df['Maths']",
+        "hi": "कोड: df.Total == df['Maths']"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "del removes a column.",
+        "hi": "del स्तंभ हटाता है।"
+       },
+       {
+        "en": "One equals sign stores the new column.",
+        "hi": "एक बराबर का चिह्न नया स्तंभ रखता है।"
+       },
+       {
+        "en": "Two equals signs compare, they do not store.",
+        "hi": "दो बराबर के चिह्न तुलना करते हैं, रखते नहीं।"
+       },
+       {
+        "en": "That compares values too.",
+        "hi": "वह भी मानों की तुलना करता है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "df.columns gives",
+       "hi": "df.columns देता है"
+      },
+      "options": [
+       {
+        "en": "the number of rows",
+        "hi": "पंक्तियों की संख्या"
+       },
+       {
+        "en": "the first row",
+        "hi": "पहली पंक्ति"
+       },
+       {
+        "en": "the names of the columns",
+        "hi": "स्तंभों के नाम"
+       },
+       {
+        "en": "the values of the table",
+        "hi": "तालिका के मान"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Row count comes from shape or index.",
+        "hi": "पंक्तियों की गिनती shape या index से आती है।"
+       },
+       {
+        "en": "The first row comes from df.iloc[0].",
+        "hi": "पहली पंक्ति df.iloc[0] से आती है।"
+       },
+       {
+        "en": "columns is the list of column names.",
+        "hi": "columns स्तंभों के नाम की सूची है।"
+       },
+       {
+        "en": "Values come from df.values.",
+        "hi": "मान df.values से आते हैं।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Adding two columns of a DataFrame works row by row because",
+       "hi": "DataFrame के दो स्तंभ जोड़ना पंक्ति-दर-पंक्ति चलता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "both columns have the same name",
+        "hi": "दोनों स्तंभों का नाम एक है"
+       },
+       {
+        "en": "the table is sorted",
+        "hi": "तालिका छँटी है"
+       },
+       {
+        "en": "the rows are numbered from zero",
+        "hi": "पंक्तियाँ शून्य से गिनी हैं"
+       },
+       {
+        "en": "both columns are Series with the same index",
+        "hi": "दोनों स्तंभ एक ही index वाली Series हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The names are different, and that is fine.",
+        "hi": "नाम अलग हैं, और यह ठीक है।"
+       },
+       {
+        "en": "Sorting is not needed for addition.",
+        "hi": "जोड़ के लिए छँटाई ज़रूरी नहीं।"
+       },
+       {
+        "en": "Numbering is a default, not the reason.",
+        "hi": "गिनती डिफ़ॉल्ट है, कारण नहीं।"
+       },
+       {
+        "en": "Matching labels line the two Series up before adding.",
+        "hi": "मिलते नाम दोनों Series को जोड़ने से पहले साथ लाते हैं।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A DataFrame with 4 students and 2 columns gets a third column. Its shape becomes",
+       "hi": "4 छात्रों और 2 स्तंभों वाले DataFrame में तीसरा स्तंभ जुड़ता है। उसका shape बनता है"
+      },
+      "options": [
+       {
+        "en": "(4, 3)",
+        "hi": "(4, 3) कॉल"
+       },
+       {
+        "en": "(3, 4)",
+        "hi": "(3, 4) कॉल"
+       },
+       {
+        "en": "(4, 2)",
+        "hi": "(4, 2) कॉल"
+       },
+       {
+        "en": "(12, 1)",
+        "hi": "(12, 1) कॉल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Rows stay and the columns grow by one.",
+        "hi": "पंक्तियाँ वही रहती हैं और स्तंभ एक बढ़ता है।"
+       },
+       {
+        "en": "The row count did not change.",
+        "hi": "पंक्तियों की संख्या नहीं बदली।"
+       },
+       {
+        "en": "That was the shape before.",
+        "hi": "वह पहले का shape था।"
+       },
+       {
+        "en": "Twelve is the number of cells.",
+        "hi": "बारह सेलों की संख्या है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Importing and exporting data between CSV files and DataFrames",
+    "hi": "CSV फ़ाइलों और DataFrame के बीच डेटा लाना और ले जाना"
+   },
+   "short": {
+    "en": "CSV and DataFrames",
+    "hi": "CSV और DataFrame"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Read a CSV file into a DataFrame with read_csv.",
+     "hi": "read_csv से CSV फ़ाइल DataFrame में पढ़ना।"
+    },
+    {
+     "en": "Set the separator, the header row and the index column while reading.",
+     "hi": "पढ़ते समय separator, header पंक्ति और index स्तंभ तय करना।"
+    },
+    {
+     "en": "Write a DataFrame to a CSV file without the row numbers.",
+     "hi": "पंक्ति संख्याओं के बिना DataFrame को CSV फ़ाइल में लिखना।"
+    },
+    {
+     "en": "Say what a CSV file is and why its first row matters.",
+     "hi": "CSV फ़ाइल क्या है और उसकी पहली पंक्ति क्यों मायने रखती है, यह बताना।"
+    }
+   ],
+   "ncert": [
+    "2.4"
+   ],
+   "terms": [
+    {
+     "en": "CSV",
+     "hi": "CSV (फ़ाइल)",
+     "gloss": {
+      "en": "A text file of rows, with the values in each row separated by commas.",
+      "hi": "पंक्तियों की एक पाठ फ़ाइल, जिसमें हर पंक्ति के मान कॉमा से अलग होते हैं।"
+     }
+    },
+    {
+     "en": "read_csv",
+     "hi": "read_csv (पढ़ने वाला)",
+     "gloss": {
+      "en": "The Pandas function that turns a CSV file into a DataFrame.",
+      "hi": "वह Pandas फ़ंक्शन जो CSV फ़ाइल को DataFrame बनाता है।"
+     }
+    },
+    {
+     "en": "to_csv",
+     "hi": "to_csv (लिखने वाला)",
+     "gloss": {
+      "en": "The Pandas method that writes a DataFrame out as a CSV file.",
+      "hi": "वह Pandas method जो DataFrame को CSV फ़ाइल के रूप में लिखता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "2.3: a DataFrame is a table of named columns",
+      "hi": "2.3: DataFrame नाम-लगे स्तंभों की तालिका है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "df['Maths'] returns",
+       "hi": "df['Maths'] लौटाता है"
+      },
+      "options": [
+       {
+        "en": "the column names",
+        "hi": "स्तंभों के नाम"
+       },
+       {
+        "en": "one column as a Series",
+        "hi": "एक स्तंभ Series के रूप में"
+       },
+       {
+        "en": "one row",
+        "hi": "एक पंक्ति"
+       },
+       {
+        "en": "the shape",
+        "hi": "shape की जानकारी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Names come from df.columns.",
+        "hi": "नाम df.columns से आते हैं।"
+       },
+       {
+        "en": "A single column name gives a Series.",
+        "hi": "एक स्तंभ का नाम Series देता है।"
+       },
+       {
+        "en": "A row needs loc or iloc.",
+        "hi": "पंक्ति के लिए loc या iloc चाहिए।"
+       },
+       {
+        "en": "Shape comes from df.shape.",
+        "hi": "shape df.shape से आता है।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The school office sends forty students' marks as a CSV file by email. The teacher wants them in Python, and after her corrections she must send the file back in the same shape.",
+      "hi": "स्कूल का दफ़्तर चालीस छात्रों के अंक CSV फ़ाइल में ईमेल से भेजता है। शिक्षक को वे पायथन में चाहिए, और सुधार के बाद फ़ाइल उसी आकार में वापस भेजनी है।"
+     },
+     "question": {
+      "en": "How does a text file become a table, and how does the table go back to a text file?",
+      "hi": "एक पाठ फ़ाइल तालिका कैसे बनती है, और तालिका वापस पाठ फ़ाइल कैसे बनती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two lines of code, one for each direction",
+      "hi": "दो पंक्तियाँ, हर दिशा के लिए एक"
+     },
+     "plain": {
+      "en": "read_csv brings the file in, to_csv sends the table out. Everything you learned about columns works on the loaded table.",
+      "hi": "read_csv फ़ाइल अंदर लाता है, to_csv तालिका बाहर भेजता है। स्तंभों के बारे में जो सीखा, वह लाई गई तालिका पर चलता है।"
+     },
+     "body": [
+      {
+       "en": "A CSV file is plain text: one line per row, values separated by commas.",
+       "hi": "CSV फ़ाइल सादा पाठ है: हर पंक्ति एक लाइन, मान कॉमा से अलग।"
+      },
+      {
+       "en": "The first line is the header, and Pandas uses it as the column names.",
+       "hi": "पहली लाइन header है, और Pandas उसे स्तंभों के नाम बना देता है।"
+      },
+      {
+       "en": "sep tells Pandas which character separates the values, for a file that does not use commas.",
+       "hi": "sep बताता है कौन-सा अक्षर मान अलग करता है, उस फ़ाइल के लिए जिसमें कॉमा नहीं है।"
+      },
+      {
+       "en": "index_col makes one column the row label instead of adding 0, 1, 2.",
+       "hi": "index_col एक स्तंभ को पंक्ति का नाम बना देता है, 0, 1, 2 जोड़ने की जगह।"
+      },
+      {
+       "en": "to_csv writes the table out, and index=False stops it from writing the row numbers as an extra column.",
+       "hi": "to_csv तालिका बाहर लिखता है, और index=False उसे पंक्ति संख्याएँ अलग स्तंभ की तरह लिखने से रोकता है।"
+      }
+     ],
+     "board": {
+      "en": "df = pd.read_csv('marks.csv'); df.to_csv('marks_fixed.csv', index=False)",
+      "hi": "df = pd.read_csv('marks.csv'); df.to_csv('marks_fixed.csv', index=False) लिखने से फ़ाइल अंदर आती है और सुधरी फ़ाइल बाहर जाती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From the file to the table and back",
+      "hi": "फ़ाइल से तालिका और वापस"
+     },
+     "caption": {
+      "en": "The file is read once, the work happens in the DataFrame, and the result is written once.",
+      "hi": "फ़ाइल एक बार पढ़ी जाती है, काम DataFrame में होता है, और नतीजा एक बार लिखा जाता है।"
+     },
+     "alt": {
+      "en": "A top to bottom flow: a CSV file on the disk, read_csv making a DataFrame, sorting and filtering inside it, and to_csv writing the file back.",
+      "hi": "ऊपर से नीचे बहाव: डिस्क पर CSV फ़ाइल, read_csv से DataFrame, उसके अंदर छँटाई और फ़िल्टर, और to_csv से फ़ाइल वापस लिखना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "CSV to DataFrame and back",
+       "hi": "CSV से DataFrame और वापस"
+      },
+      "s1": {
+       "en": "a CSV file on the disk",
+       "hi": "डिस्क पर एक CSV फ़ाइल"
+      },
+      "s2": {
+       "en": "read_csv() makes a DataFrame",
+       "hi": "read_csv() DataFrame बनाता है"
+      },
+      "s3": {
+       "en": "sort, filter and add columns",
+       "hi": "छाँटो, फ़िल्टर करो, स्तंभ जोड़ो"
+      },
+      "s4": {
+       "en": "to_csv() writes the file back",
+       "hi": "to_csv() फ़ाइल वापस लिखता है"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-informatics_practices-leip1-ch02-csv-flow",
+     "before": {
+      "en": "Four steps are on cards: the file, read_csv, the work on the table, to_csv. Which step comes last?",
+      "hi": "चार कार्ड हैं: फ़ाइल, read_csv, तालिका पर काम, to_csv। कौन-सा कदम आख़िर में आता है?"
+     },
+     "after": {
+      "en": "to_csv comes last, because the table has to be corrected before it is written out again.",
+      "hi": "to_csv आख़िर में आता है, क्योंकि तालिका सुधरने के बाद ही दोबारा लिखी जाती है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Read a file called marks.csv that has a Name column, then make Name the index and save the file again without row numbers.",
+      "hi": "marks.csv नाम की फ़ाइल पढ़ो जिसमें Name स्तंभ है, फिर Name को index बनाओ और फ़ाइल पंक्ति संख्याओं के बिना दोबारा सहेजो।"
+     },
+     "steps": [
+      {
+       "en": "read_csv with index_col='Name' reads the file and uses Name as the row label.",
+       "hi": "index_col='Name' के साथ read_csv फ़ाइल पढ़ता है और Name को पंक्ति का नाम बनाता है।"
+      },
+      {
+       "en": "Without index_col, Pandas would add its own 0, 1, 2 labels.",
+       "hi": "index_col के बिना Pandas अपने 0, 1, 2 नाम जोड़ देता है।"
+      },
+      {
+       "en": "The work on the table happens between the two calls.",
+       "hi": "तालिका पर काम दोनों कॉल के बीच होता है।"
+      },
+      {
+       "en": "to_csv with index=False writes the rows without the label column.",
+       "hi": "index=False के साथ to_csv पंक्तियाँ बिना नाम वाले स्तंभ के लिखता है।"
+      }
+     ],
+     "answer": {
+      "en": "df = pd.read_csv('marks.csv', index_col='Name'); df.to_csv('marks_fixed.csv', index=False)",
+      "hi": "df = pd.read_csv('marks.csv', index_col='Name'); df.to_csv('marks_fixed.csv', index=False) से दोनों काम हो जाते हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now read the same file without index_col and look at the first column of the table.",
+       "hi": "अब वही फ़ाइल बिना index_col के पढ़ो और तालिका का पहला स्तंभ देखो।"
+      },
+      "shown": [
+       {
+        "en": "Pandas adds its own numbers from zero.",
+        "hi": "Pandas अपनी संख्याएँ शून्य से जोड़ता है।"
+       },
+       {
+        "en": "Name stays as an ordinary column in the table.",
+        "hi": "Name तालिका में साधारण स्तंभ बना रहता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Without index_col, what is df.index?",
+        "hi": "index_col के बिना df.index क्या है?"
+       },
+       "options": [
+        {
+         "en": "the column names",
+         "hi": "स्तंभों के नाम"
+        },
+        {
+         "en": "empty",
+         "hi": "ख़ाली"
+        },
+        {
+         "en": "0, 1, 2 and so on",
+         "hi": "0, 1, 2 इत्यादि"
+        },
+        {
+         "en": "the Name column",
+         "hi": "Name स्तंभ"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Column names are in df.columns.",
+         "hi": "स्तंभों के नाम df.columns में हैं।"
+        },
+        {
+         "en": "Every DataFrame has an index.",
+         "hi": "हर DataFrame का index होता है।"
+        },
+        {
+         "en": "Pandas numbers the rows when no column is named as the index.",
+         "hi": "जब कोई स्तंभ index नहीं बनाया जाता, Pandas पंक्तियाँ गिन देता है।"
+        },
+        {
+         "en": "Name would be the index only if index_col named it.",
+         "hi": "Name तभी index बनता जब index_col उसे बताता।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "The word sep is short for separator, the character between values.",
+      "hi": "sep शब्द separator का छोटा रूप है, यानी मानों के बीच का अक्षर।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A file separates its values with semicolons instead of commas. Which argument tells read_csv?",
+       "hi": "एक फ़ाइल मानों को कॉमा की जगह अर्धविराम से अलग करती है। कौन-सा argument read_csv को बताता है?"
+      },
+      "options": [
+       {
+        "en": "header=';'",
+        "hi": "कोड: header=';'"
+       },
+       {
+        "en": "index_col=';'",
+        "hi": "कोड: index_col=';'"
+       },
+       {
+        "en": "usecols=';'",
+        "hi": "कोड: usecols=';'"
+       },
+       {
+        "en": "sep=';'",
+        "hi": "कोड: sep=';'"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "header names the row of column titles.",
+        "hi": "header स्तंभ नामों की पंक्ति बताता है।"
+       },
+       {
+        "en": "index_col names the column used as the row label.",
+        "hi": "index_col उस स्तंभ का नाम बताता है जो पंक्ति का नाम बने।"
+       },
+       {
+        "en": "usecols chooses which columns to read.",
+        "hi": "usecols चुनता है कौन-से स्तंभ पढ़े जाएँ।"
+       },
+       {
+        "en": "sep names the character that separates values.",
+        "hi": "sep उस अक्षर का नाम बताता है जो मान अलग करता है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A CSV file already holds a table, so Python can use it as one.",
+      "hi": "CSV फ़ाइल में तालिका पहले से है, इसलिए पायथन उसे तालिका की तरह इस्तेमाल कर सकता है।"
+     },
+     "right": {
+      "en": "A CSV file is plain text. read_csv is what turns it into a DataFrame.",
+      "hi": "CSV फ़ाइल सादा पाठ है। read_csv ही उसे DataFrame बनाता है।"
+     },
+     "why": {
+      "en": "The commas and line breaks are characters in a file, not rows and columns in memory.",
+      "hi": "कॉमा और लाइन-ब्रेक फ़ाइल के अक्षर हैं, मेमोरी की पंक्तियाँ और स्तंभ नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A CSV file is text with one row per line and commas between values.",
+       "hi": "CSV फ़ाइल पाठ है, हर पंक्ति एक लाइन, और मानों के बीच कॉमा।"
+      },
+      {
+       "en": "read_csv turns the file into a DataFrame and uses the first line as column names.",
+       "hi": "read_csv फ़ाइल को DataFrame बनाता है और पहली लाइन को स्तंभ नाम बनाता है।"
+      },
+      {
+       "en": "index_col chooses the row label, otherwise Pandas numbers the rows.",
+       "hi": "index_col पंक्ति का नाम चुनता है, वरना Pandas पंक्तियाँ गिन देता है।"
+      },
+      {
+       "en": "to_csv writes the table out, and index=False keeps the row numbers out of the file.",
+       "hi": "to_csv तालिका लिखता है, और index=False पंक्ति संख्याएँ फ़ाइल से बाहर रखता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The teacher reads the office file with one line, corrects the marks in the table, and writes the file back with index=False. The office gets a CSV in the same shape, and forty rows are never typed by hand.",
+      "hi": "शिक्षक दफ़्तर की फ़ाइल एक पंक्ति से पढ़ते हैं, तालिका में अंक सुधारते हैं, और index=False के साथ फ़ाइल वापस लिखते हैं। दफ़्तर को उसी आकार की CSV मिलती है, और चालीस पंक्तियाँ हाथ से नहीं लिखनी पड़तीं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "This is the whole chapter in four lines: import pandas, read the file, work on the table, write the file. The average, the top five and the totals the teacher wanted are all work on the DataFrame.",
+      "hi": "पूरा अध्याय चार पंक्तियों में है: pandas import करो, फ़ाइल पढ़ो, तालिका पर काम करो, फ़ाइल लिखो। शिक्षक को जो औसत, टॉप पाँच और टोटल चाहिए थे, वे सब DataFrame पर काम हैं।"
+     }
+    }
+   ],
+   "why_no_lab": null,
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which function reads a CSV file into a DataFrame?",
+       "hi": "कौन-सा फ़ंक्शन CSV फ़ाइल को DataFrame में पढ़ता है?"
+      },
+      "options": [
+       {
+        "en": "pd.read_csv()",
+        "hi": "कोड: pd.read_csv()"
+       },
+       {
+        "en": "pd.to_csv()",
+        "hi": "कोड: pd.to_csv()"
+       },
+       {
+        "en": "pd.DataFrame()",
+        "hi": "कोड: pd.DataFrame()"
+       },
+       {
+        "en": "pd.Series()",
+        "hi": "कोड: pd.Series()"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "read_csv is the reader.",
+        "hi": "read_csv पढ़ने वाला है।"
+       },
+       {
+        "en": "to_csv writes a file.",
+        "hi": "to_csv फ़ाइल लिखता है।"
+       },
+       {
+        "en": "DataFrame builds a table from Python data, not from a file.",
+        "hi": "DataFrame पायथन डेटा से तालिका बनाता है, फ़ाइल से नहीं।"
+       },
+       {
+        "en": "Series builds one column.",
+        "hi": "Series एक स्तंभ बनाता है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a CSV file, the first line usually holds",
+       "hi": "CSV फ़ाइल में पहली लाइन आम तौर पर रखती है"
+      },
+      "options": [
+       {
+        "en": "the file name",
+        "hi": "फ़ाइल का नाम"
+       },
+       {
+        "en": "the column names",
+        "hi": "स्तंभों के नाम"
+       },
+       {
+        "en": "the total of each column",
+        "hi": "हर स्तंभ का जोड़"
+       },
+       {
+        "en": "the row numbers",
+        "hi": "पंक्ति संख्याएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The file name is not inside the file.",
+        "hi": "फ़ाइल का नाम फ़ाइल के अंदर नहीं होता।"
+       },
+       {
+        "en": "The header line names the columns.",
+        "hi": "header लाइन स्तंभों के नाम देती है।"
+       },
+       {
+        "en": "A total would be data, not a header.",
+        "hi": "जोड़ डेटा होगा, header नहीं।"
+       },
+       {
+        "en": "Row numbers are added by Pandas if no column is the index.",
+        "hi": "पंक्ति संख्याएँ Pandas जोड़ता है अगर कोई स्तंभ index न हो।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "df.to_csv('out.csv', index=False) is used so that",
+       "hi": "df.to_csv('out.csv', index=False) इसलिए लिखा जाता है कि"
+      },
+      "options": [
+       {
+        "en": "the header is removed",
+        "hi": "header हट जाए"
+       },
+       {
+        "en": "the file becomes a DataFrame",
+        "hi": "फ़ाइल DataFrame बन जाए"
+       },
+       {
+        "en": "the row numbers are not written as a column",
+        "hi": "पंक्ति संख्याएँ स्तंभ के रूप में न लिखी जाएँ"
+       },
+       {
+        "en": "the file is sorted",
+        "hi": "फ़ाइल छँटी जाए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The header is written unless header=False is given.",
+        "hi": "header तब तक लिखा जाता है जब तक header=False न दो।"
+       },
+       {
+        "en": "Writing goes the other way, from table to file.",
+        "hi": "लिखना दूसरी दिशा है, तालिका से फ़ाइल।"
+       },
+       {
+        "en": "index=False leaves the row labels out of the file.",
+        "hi": "index=False पंक्ति के नाम फ़ाइल से बाहर रखता है।"
+       },
+       {
+        "en": "Sorting needs sort_values.",
+        "hi": "छँटाई के लिए sort_values चाहिए।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A file uses semicolons between values. Which call reads it correctly?",
+       "hi": "फ़ाइल मानों के बीच अर्धविराम लगाती है। कौन-सी कॉल उसे सही पढ़ती है?"
+      },
+      "options": [
+       {
+        "en": "pd.read_csv('f.csv', header=';')",
+        "hi": "कोड: pd.read_csv('f.csv', header=';')"
+       },
+       {
+        "en": "pd.read_csv('f.csv', index_col=';')",
+        "hi": "कोड: pd.read_csv('f.csv', index_col=';')"
+       },
+       {
+        "en": "pd.read_csv('f.csv', nrows=';')",
+        "hi": "कोड: pd.read_csv('f.csv', nrows=';')"
+       },
+       {
+        "en": "pd.read_csv('f.csv', sep=';')",
+        "hi": "कोड: pd.read_csv('f.csv', sep=';')"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "header expects a row number.",
+        "hi": "header पंक्ति की संख्या लेता है।"
+       },
+       {
+        "en": "index_col expects a column name.",
+        "hi": "index_col स्तंभ का नाम लेता है।"
+       },
+       {
+        "en": "nrows expects a count of rows.",
+        "hi": "nrows पंक्तियों की गिनती लेता है।"
+       },
+       {
+        "en": "sep names the separating character.",
+        "hi": "sep अलग करने वाला अक्षर बताता है।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Without index_col, a loaded DataFrame gets",
+       "hi": "index_col के बिना लाई गई DataFrame को मिलता है"
+      },
+      "options": [
+       {
+        "en": "numbers 0, 1, 2 as row labels",
+        "hi": "पंक्ति नाम के रूप में 0, 1, 2 संख्याएँ"
+       },
+       {
+        "en": "the first column as row labels",
+        "hi": "पहला स्तंभ पंक्ति नाम के रूप में"
+       },
+       {
+        "en": "no index",
+        "hi": "कोई index नहीं"
+       },
+       {
+        "en": "column names as row labels",
+        "hi": "स्तंभ नाम पंक्ति नाम के रूप में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Pandas numbers the rows by default.",
+        "hi": "Pandas डिफ़ॉल्ट से पंक्तियाँ गिन देता है।"
+       },
+       {
+        "en": "The first column becomes the index only when index_col names it.",
+        "hi": "पहला स्तंभ तभी index बनता है जब index_col उसे बताए।"
+       },
+       {
+        "en": "Every DataFrame has an index.",
+        "hi": "हर DataFrame का index होता है।"
+       },
+       {
+        "en": "Column names sit on the columns.",
+        "hi": "स्तंभ नाम स्तंभों पर रहते हैं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which order of work is correct for correcting a marks file?",
+       "hi": "अंकों की फ़ाइल सुधारने का सही क्रम कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "change the table, read_csv, to_csv",
+        "hi": "तालिका बदलो, read_csv, to_csv"
+       },
+       {
+        "en": "read_csv, change the table, to_csv",
+        "hi": "read_csv, तालिका बदलो, to_csv"
+       },
+       {
+        "en": "to_csv, change the table, read_csv",
+        "hi": "to_csv, तालिका बदलो, read_csv"
+       },
+       {
+        "en": "read_csv, to_csv, change the table",
+        "hi": "read_csv, to_csv, तालिका बदलो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "There is no table to change before reading.",
+        "hi": "पढ़ने से पहले बदलने के लिए तालिका है ही नहीं।"
+       },
+       {
+        "en": "The file must be read before the table exists.",
+        "hi": "तालिका बनने से पहले फ़ाइल पढ़नी पड़ती है।"
+       },
+       {
+        "en": "Writing first would write an unchanged table.",
+        "hi": "पहले लिखने से बिना बदली तालिका लिखी जाएगी।"
+       },
+       {
+        "en": "Writing before the change saves the old values.",
+        "hi": "बदलाव से पहले लिखने से पुराने मान सहेजे जाएँगे।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A CSV file has 50 data lines and one header line. How many rows does the DataFrame hold?",
+       "hi": "CSV फ़ाइल में 50 डेटा लाइनें और एक header लाइन है। DataFrame में कितनी पंक्तियाँ होंगी?"
+      },
+      "options": [
+       {
+        "en": "49",
+        "hi": "४९"
+       },
+       {
+        "en": "1",
+        "hi": "१"
+       },
+       {
+        "en": "50",
+        "hi": "५०"
+       },
+       {
+        "en": "51",
+        "hi": "५१"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Forty-nine would drop a real row.",
+        "hi": "उनचास में एक असली पंक्ति छूट जाएगी।"
+       },
+       {
+        "en": "One row is far too few.",
+        "hi": "एक पंक्ति बहुत कम है।"
+       },
+       {
+        "en": "The header names the columns and is not a data row.",
+        "hi": "header स्तंभों के नाम देता है और डेटा पंक्ति नहीं है।"
+       },
+       {
+        "en": "Fifty-one counts the header as data.",
+        "hi": "इक्यावन में header डेटा गिना जाता है।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is index=False needed when sending a corrected file back to the office?",
+       "hi": "सुधरी फ़ाइल दफ़्तर वापस भेजते समय index=False क्यों ज़रूरी है?"
+      },
+      "options": [
+       {
+        "en": "Otherwise the file cannot be opened",
+        "hi": "वरना फ़ाइल खुलेगी नहीं"
+       },
+       {
+        "en": "Otherwise the marks are sorted",
+        "hi": "वरना अंक छँट जाएँगे"
+       },
+       {
+        "en": "Otherwise the header disappears",
+        "hi": "वरना header ग़ायब हो जाएगा"
+       },
+       {
+        "en": "Otherwise the file carries an extra column of row numbers the office did not send",
+        "hi": "वरना फ़ाइल में पंक्ति संख्याओं का एक अतिरिक्त स्तंभ चला जाएगा जो दफ़्तर ने नहीं भेजा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The file opens either way.",
+        "hi": "फ़ाइल दोनों तरह खुलती है।"
+       },
+       {
+        "en": "Sorting is separate.",
+        "hi": "छँटाई अलग बात है।"
+       },
+       {
+        "en": "The header is written unless it is switched off.",
+        "hi": "header तब तक लिखा जाता है जब तक बंद न किया जाए।"
+       },
+       {
+        "en": "The row labels become a column in the written file.",
+        "hi": "पंक्ति के नाम लिखी फ़ाइल में स्तंभ बन जाते हैं।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Pandas is imported with the short name",
+     "hi": "Pandas को छोटे नाम से import करते हैं"
+    },
+    "options": [
+     {
+      "en": "pd",
+      "hi": "pd तर्क"
+     },
+     {
+      "en": "np",
+      "hi": "np तर्क"
+     },
+     {
+      "en": "plt",
+      "hi": "plt लाइब्रेरी"
+     },
+     {
+      "en": "py",
+      "hi": "py तर्क"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "pd is the usual alias for Pandas.",
+      "hi": "pd, Pandas का आम उपनाम है।"
+     },
+     {
+      "en": "np belongs to NumPy.",
+      "hi": "np, NumPy का है।"
+     },
+     {
+      "en": "plt belongs to matplotlib.pyplot.",
+      "hi": "plt, matplotlib.pyplot का है।"
+     },
+     {
+      "en": "py is not an alias here.",
+      "hi": "py यहाँ उपनाम नहीं है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "pd.Series([10, 20], index=['a', 'b']).index gives",
+     "hi": "pd.Series([10, 20], index=['a', 'b']).index देता है"
+    },
+    "options": [
+     {
+      "en": "the type int",
+      "hi": "प्रकार int"
+     },
+     {
+      "en": "the labels a and b",
+      "hi": "a और b नाम"
+     },
+     {
+      "en": "the values 10 and 20",
+      "hi": "10 और 20 मान"
+     },
+     {
+      "en": "the count 2",
+      "hi": "गिनती 2"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The type comes from .dtype.",
+      "hi": "प्रकार .dtype से आता है।"
+     },
+     {
+      "en": "index holds the labels.",
+      "hi": "index नाम रखता है।"
+     },
+     {
+      "en": "Values come from .values.",
+      "hi": "मान .values से आते हैं।"
+     },
+     {
+      "en": "The count comes from .size.",
+      "hi": "गिनती .size से आती है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A Series has labels Asha, Riya and Manav with values 45, 67 and 89. s['Asha'] gives",
+     "hi": "Series के नाम Asha, Riya और Manav और मान 45, 67, 89 हैं। s['Asha'] देता है"
+    },
+    "options": [
+     {
+      "en": "89",
+      "hi": "८९"
+     },
+     {
+      "en": "NaN",
+      "hi": "NaN तर्क"
+     },
+     {
+      "en": "45",
+      "hi": "४५"
+     },
+     {
+      "en": "67",
+      "hi": "६७"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "89 is Manav's value.",
+      "hi": "89 Manav का मान है।"
+     },
+     {
+      "en": "The label exists.",
+      "hi": "नाम मौजूद है।"
+     },
+     {
+      "en": "Asha is the first label.",
+      "hi": "Asha पहला नाम है।"
+     },
+     {
+      "en": "67 is Riya's value.",
+      "hi": "67 Riya का मान है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "df.shape on a table of 6 rows and 4 columns gives",
+     "hi": "6 पंक्तियों और 4 स्तंभों की तालिका पर df.shape देता है"
+    },
+    "options": [
+     {
+      "en": "(4, 6)",
+      "hi": "(4, 6) कॉल"
+     },
+     {
+      "en": "(24,)",
+      "hi": "(24,) कॉल"
+     },
+     {
+      "en": "(10,)",
+      "hi": "(10,) कॉल"
+     },
+     {
+      "en": "(6, 4)",
+      "hi": "(6, 4) कॉल"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The order is rows then columns.",
+      "hi": "क्रम पंक्तियाँ फिर स्तंभ है।"
+     },
+     {
+      "en": "Twenty-four is the number of cells.",
+      "hi": "चौबीस सेलों की संख्या है।"
+     },
+     {
+      "en": "Ten would be adding the two counts.",
+      "hi": "दस दोनों गिनतियों का जोड़ होता।"
+     },
+     {
+      "en": "Rows come first.",
+      "hi": "पहले पंक्तियाँ आती हैं।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which call gives two columns of a DataFrame?",
+     "hi": "कौन-सी कॉल DataFrame के दो स्तंभ देती है?"
+    },
+    "options": [
+     {
+      "en": "df[['Maths', 'Science']]",
+      "hi": "कोड: df[['Maths', 'Science']]"
+     },
+     {
+      "en": "df['Maths']",
+      "hi": "कोड: df['Maths']"
+     },
+     {
+      "en": "df.loc[0]",
+      "hi": "कोड: df.loc[0]"
+     },
+     {
+      "en": "df.iloc[0]",
+      "hi": "कोड: df.iloc[0]"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "A list of names gives those columns.",
+      "hi": "नामों की सूची वे स्तंभ देती है।"
+     },
+     {
+      "en": "One name gives one column.",
+      "hi": "एक नाम एक स्तंभ देता है।"
+     },
+     {
+      "en": "loc[0] gives a row.",
+      "hi": "loc[0] पंक्ति देता है।"
+     },
+     {
+      "en": "iloc[0] gives the first row.",
+      "hi": "iloc[0] पहली पंक्ति देता है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which attribute holds the column names?",
+     "hi": "कौन-सा attribute स्तंभों के नाम रखता है?"
+    },
+    "options": [
+     {
+      "en": "df.dtypes",
+      "hi": "कोड: df.dtypes"
+     },
+     {
+      "en": "df.columns",
+      "hi": "कोड: df.columns"
+     },
+     {
+      "en": "df.index",
+      "hi": "कोड: df.index"
+     },
+     {
+      "en": "df.values",
+      "hi": "कोड: df.values"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "dtypes holds the type of each column.",
+      "hi": "dtypes हर स्तंभ का प्रकार रखता है।"
+     },
+     {
+      "en": "columns is the list of names.",
+      "hi": "columns नामों की सूची है।"
+     },
+     {
+      "en": "index holds the row labels.",
+      "hi": "index पंक्ति के नाम रखता है।"
+     },
+     {
+      "en": "values holds the data.",
+      "hi": "values डेटा रखता है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "pd.read_csv('m.csv', index_col='Name') makes Name",
+     "hi": "pd.read_csv('m.csv', index_col='Name') Name को बनाता है"
+    },
+    "options": [
+     {
+      "en": "the file name",
+      "hi": "फ़ाइल का नाम"
+     },
+     {
+      "en": "the column header row",
+      "hi": "स्तंभ नामों की पंक्ति"
+     },
+     {
+      "en": "the row label",
+      "hi": "पंक्ति का नाम"
+     },
+     {
+      "en": "a data column only",
+      "hi": "सिर्फ़ डेटा स्तंभ"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The file name is separate.",
+      "hi": "फ़ाइल का नाम अलग है।"
+     },
+     {
+      "en": "The header comes from the first line.",
+      "hi": "header पहली लाइन से आता है।"
+     },
+     {
+      "en": "index_col names the column used as the index.",
+      "hi": "index_col उस स्तंभ का नाम देता है जो index बने।"
+     },
+     {
+      "en": "It becomes the index instead of an ordinary column.",
+      "hi": "वह साधारण स्तंभ की जगह index बन जाता है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The canteen keeps items and their prices in a DataFrame. Which line adds a column Price with GST?",
+     "hi": "कैंटीन आइटम और दाम DataFrame में रखती है। कौन-सी पंक्ति GST सहित Price स्तंभ जोड़ती है?"
+    },
+    "options": [
+     {
+      "en": "df['WithGST'] == df['Price'] * 1.05",
+      "hi": "कोड: df['WithGST'] == df['Price'] * 1.05"
+     },
+     {
+      "en": "df.WithGST = 'Price' * 1.05",
+      "hi": "कोड: df.WithGST = 'Price' * 1.05"
+     },
+     {
+      "en": "df['Price'] = df['WithGST']",
+      "hi": "कोड: df['Price'] = df['WithGST']"
+     },
+     {
+      "en": "df['WithGST'] = df['Price'] * 1.05",
+      "hi": "कोड: df['WithGST'] = df['Price'] * 1.05"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Two equals signs compare.",
+      "hi": "दो बराबर चिह्न तुलना करते हैं।"
+     },
+     {
+      "en": "A text value cannot be multiplied.",
+      "hi": "पाठ मान को गुणा नहीं किया जा सकता।"
+     },
+     {
+      "en": "That writes the new column over the old price.",
+      "hi": "वह नए स्तंभ को पुराने दाम पर लिख देती है।"
+     },
+     {
+      "en": "A single equals stores the new column, and multiplying a Series works on every value.",
+      "hi": "एक बराबर चिह्न नया स्तंभ रखता है, और Series को गुणा करने से हर मान पर काम होता है।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A Series and a DataFrame both have an index.",
+     "hi": "Series और DataFrame दोनों का index होता है।"
+    },
+    "reason": {
+     "en": "Both are built on labelled values.",
+     "hi": "दोनों नाम-लगे मानों पर बने हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second is the reason.",
+      "hi": "दोनों सही हैं और दूसरा कारण है।"
+     },
+     {
+      "en": "Both are true but unrelated.",
+      "hi": "दोनों सही हैं पर बिना संबंध।"
+     },
+     {
+      "en": "The first is true and the second is false, because a DataFrame has no index.",
+      "hi": "पहला सही और दूसरा ग़लत, क्योंकि DataFrame का index नहीं होता।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला ग़लत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "df['Maths'] and df[['Maths']] return different types.",
+     "hi": "df['Maths'] और df[['Maths']] अलग प्रकार लौटाते हैं।"
+    },
+    "reason": {
+     "en": "A list of one name asks for a table of that column.",
+     "hi": "एक नाम की सूची उस स्तंभ की तालिका माँगती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true and the second is false, because a list changes nothing.",
+      "hi": "पहला सही और दूसरा ग़लत, क्योंकि सूची कुछ नहीं बदलती।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला ग़लत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Adding two Series with different labels gives NaN for the labels that appear in only one.",
+     "hi": "अलग नामों वाली दो Series जोड़ने पर उन नामों के लिए NaN मिलता है जो सिर्फ़ एक में हैं।"
+    },
+    "reason": {
+     "en": "Arithmetic lines the two Series up on their labels.",
+     "hi": "गणित दोनों Series को उनके नामों पर मिलाता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second is the reason for the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले का कारण है।"
+     },
+     {
+      "en": "Both are true but the second is unrelated.",
+      "hi": "दोनों सही हैं पर दूसरा बिना संबंध।"
+     },
+     {
+      "en": "The first is true and the second is false, because addition uses positions.",
+      "hi": "पहला सही और दूसरा ग़लत, क्योंकि जोड़ स्थान से होता है।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला ग़लत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "to_csv with index=False writes one column fewer than with index=True.",
+     "hi": "index=False के साथ to_csv, index=True से एक स्तंभ कम लिखता है।"
+    },
+    "reason": {
+     "en": "With index=True the row labels are written as a column.",
+     "hi": "index=True पर पंक्ति के नाम स्तंभ के रूप में लिखे जाते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true and the second is false, because the index is never written.",
+      "hi": "पहला सही और दूसरा ग़लत, क्योंकि index कभी नहीं लिखा जाता।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला ग़लत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A class has five students. A DataFrame called marks holds their Maths, Science and English marks, with the students' names as the index.",
+     "hi": "एक कक्षा में पाँच छात्र हैं। marks नाम का DataFrame उनके Maths, Science और English अंक रखता है, छात्रों के नाम index पर।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which call gives Asha's full record as one row?",
+       "hi": "Asha का पूरा रिकॉर्ड एक पंक्ति के रूप में कौन-सी कॉल देती है?"
+      },
+      "options": [
+       {
+        "en": "marks.loc['Asha']",
+        "hi": "कोड: marks.loc['Asha']"
+       },
+       {
+        "en": "marks['Asha']",
+        "hi": "कोड: marks['Asha']"
+       },
+       {
+        "en": "marks.iloc['Asha']",
+        "hi": "कोड: marks.iloc['Asha']"
+       },
+       {
+        "en": "marks.Asha()",
+        "hi": "कोड: marks.Asha()"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "loc takes a row label and returns that row.",
+        "hi": "loc पंक्ति का नाम लेता है और वह पंक्ति देता है।"
+       },
+       {
+        "en": "That looks for a column called Asha.",
+        "hi": "वह Asha नाम का स्तंभ ढूँढता है।"
+       },
+       {
+        "en": "iloc takes positions, not labels.",
+        "hi": "iloc स्थान लेता है, नाम नहीं।"
+       },
+       {
+        "en": "That would call a method named Asha.",
+        "hi": "वह Asha नाम का method बुलाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The teacher wants the average of each subject. Which call gives it in one step?",
+       "hi": "शिक्षक हर विषय का औसत चाहते हैं। कौन-सी कॉल एक कदम में देती है?"
+      },
+      "options": [
+       {
+        "en": "marks.head()",
+        "hi": "कोड: marks.head()"
+       },
+       {
+        "en": "marks.mean()",
+        "hi": "कोड: marks.mean()"
+       },
+       {
+        "en": "marks.sum()",
+        "hi": "कोड: marks.sum()"
+       },
+       {
+        "en": "marks.shape",
+        "hi": "कोड: marks.shape"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "head shows the first rows.",
+        "hi": "head पहली पंक्तियाँ दिखाता है।"
+       },
+       {
+        "en": "mean averages each column.",
+        "hi": "mean हर स्तंभ का औसत देता है।"
+       },
+       {
+        "en": "sum adds each column instead of averaging.",
+        "hi": "sum औसत की जगह जोड़ देता है।"
+       },
+       {
+        "en": "shape gives the size, not the marks.",
+        "hi": "shape आकार देता है, अंक नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A Total column is needed for each student. Which line does it?",
+       "hi": "हर छात्र के लिए Total स्तंभ चाहिए। कौन-सी पंक्ति यह करती है?"
+      },
+      "options": [
+       {
+        "en": "marks['Total'] == marks.sum()",
+        "hi": "कोड: marks['Total'] == marks.sum()"
+       },
+       {
+        "en": "total = marks.shape",
+        "hi": "कोड: total = marks.shape"
+       },
+       {
+        "en": "marks['Total'] = marks['Maths'] + marks['Science'] + marks['English']",
+        "hi": "कोड: marks['Total'] = marks['Maths'] + marks['Science'] + marks['English']"
+       },
+       {
+        "en": "marks['Total'] = 'Maths' + 'Science'",
+        "hi": "कोड: marks['Total'] = 'Maths' + 'Science'"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two equals signs compare and store nothing.",
+        "hi": "दो बराबर चिह्न तुलना करते हैं, कुछ रखते नहीं।"
+       },
+       {
+        "en": "shape is a pair of numbers, not marks.",
+        "hi": "shape संख्याओं का जोड़ा है, अंक नहीं।"
+       },
+       {
+        "en": "Adding the three Series adds them row by row.",
+        "hi": "तीनों Series जोड़ने से पंक्ति-दर-पंक्ति जोड़ होता है।"
+       },
+       {
+        "en": "Those are text names, not columns.",
+        "hi": "वे पाठ नाम हैं, स्तंभ नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "After the Total column is added, the shape of marks becomes",
+       "hi": "Total स्तंभ जोड़ने के बाद marks का shape बनता है"
+      },
+      "options": [
+       {
+        "en": "(4, 5)",
+        "hi": "(4, 5) कॉल"
+       },
+       {
+        "en": "(5, 3)",
+        "hi": "(5, 3) कॉल"
+       },
+       {
+        "en": "(20, 1)",
+        "hi": "(20, 1) कॉल"
+       },
+       {
+        "en": "(5, 4)",
+        "hi": "(5, 4) कॉल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Rows come first in a shape.",
+        "hi": "shape में पहले पंक्तियाँ आती हैं।"
+       },
+       {
+        "en": "Three columns was the shape before.",
+        "hi": "तीन स्तंभ पहले का shape था।"
+       },
+       {
+        "en": "Twenty is the number of marks.",
+        "hi": "बीस अंकों की संख्या है।"
+       },
+       {
+        "en": "Five students and four columns.",
+        "hi": "पाँच छात्र और चार स्तंभ।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop writes its daily sales to a CSV file every evening: a header line, then one line per day with the date and the sale.",
+     "hi": "एक दुकान रोज़ शाम अपनी बिक्री CSV फ़ाइल में लिखती है: एक header लाइन, फिर हर दिन की एक लाइन जिसमें तारीख़ और बिक्री है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which call loads the file sales.csv into a DataFrame?",
+       "hi": "sales.csv फ़ाइल को DataFrame में कौन-सी कॉल लाती है?"
+      },
+      "options": [
+       {
+        "en": "pd.read_csv('sales.csv')",
+        "hi": "कोड: pd.read_csv('sales.csv')"
+       },
+       {
+        "en": "pd.to_csv('sales.csv')",
+        "hi": "कोड: pd.to_csv('sales.csv')"
+       },
+       {
+        "en": "pd.DataFrame('sales.csv')",
+        "hi": "कोड: pd.DataFrame('sales.csv')"
+       },
+       {
+        "en": "pd.Series('sales.csv')",
+        "hi": "कोड: pd.Series('sales.csv')"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "read_csv reads a file into a table.",
+        "hi": "read_csv फ़ाइल को तालिका में पढ़ता है।"
+       },
+       {
+        "en": "to_csv writes a table out.",
+        "hi": "to_csv तालिका बाहर लिखता है।"
+       },
+       {
+        "en": "DataFrame does not read a file path by itself.",
+        "hi": "DataFrame अपने आप फ़ाइल का रास्ता नहीं पढ़ता।"
+       },
+       {
+        "en": "Series makes one column.",
+        "hi": "Series एक स्तंभ बनाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The file has 30 data lines and one header line. The DataFrame has",
+       "hi": "फ़ाइल में 30 डेटा लाइनें और एक header लाइन है। DataFrame में हैं"
+      },
+      "options": [
+       {
+        "en": "1 row",
+        "hi": "1 पंक्ति"
+       },
+       {
+        "en": "30 rows",
+        "hi": "30 पंक्तियाँ"
+       },
+       {
+        "en": "31 rows",
+        "hi": "31 पंक्तियाँ"
+       },
+       {
+        "en": "29 rows",
+        "hi": "29 पंक्तियाँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Thirty days of sales cannot be one row.",
+        "hi": "तीस दिन की बिक्री एक पंक्ति नहीं हो सकती।"
+       },
+       {
+        "en": "The header is not a data row.",
+        "hi": "header डेटा पंक्ति नहीं है।"
+       },
+       {
+        "en": "Thirty-one counts the header as data.",
+        "hi": "इकतीस में header डेटा गिना जाता है।"
+       },
+       {
+        "en": "Twenty-nine would drop a real row.",
+        "hi": "उनतीस में एक असली पंक्ति छूट जाएगी।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The shop wants the date column as the row label. Which call does that?",
+       "hi": "दुकान तारीख़ वाले स्तंभ को पंक्ति का नाम बनाना चाहती है। कौन-सी कॉल यह करती है?"
+      },
+      "options": [
+       {
+        "en": "pd.read_csv('sales.csv', header='Date')",
+        "hi": "कोड: pd.read_csv('sales.csv', header='Date')"
+       },
+       {
+        "en": "pd.read_csv('sales.csv', usecols='Date')",
+        "hi": "कोड: pd.read_csv('sales.csv', usecols='Date')"
+       },
+       {
+        "en": "pd.read_csv('sales.csv', index_col='Date')",
+        "hi": "कोड: pd.read_csv('sales.csv', index_col='Date')"
+       },
+       {
+        "en": "pd.read_csv('sales.csv', sep='Date')",
+        "hi": "कोड: pd.read_csv('sales.csv', sep='Date')"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "header expects a row number.",
+        "hi": "header पंक्ति की संख्या लेता है।"
+       },
+       {
+        "en": "usecols keeps the column but not as the index.",
+        "hi": "usecols स्तंभ रखता है पर index के रूप में नहीं।"
+       },
+       {
+        "en": "index_col names the column that becomes the index.",
+        "hi": "index_col उस स्तंभ का नाम देता है जो index बने।"
+       },
+       {
+        "en": "sep expects a separating character.",
+        "hi": "sep अलग करने वाला अक्षर लेता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "After correcting a wrong sale, which line writes the file back without an extra number column?",
+       "hi": "ग़लत बिक्री सुधारने के बाद कौन-सी पंक्ति बिना अतिरिक्त संख्या स्तंभ के फ़ाइल वापस लिखती है?"
+      },
+      "options": [
+       {
+        "en": "df.to_csv('sales.csv')",
+        "hi": "कोड: df.to_csv('sales.csv')"
+       },
+       {
+        "en": "pd.read_csv('sales.csv')",
+        "hi": "कोड: pd.read_csv('sales.csv')"
+       },
+       {
+        "en": "df.to_csv('sales.csv', sep=False)",
+        "hi": "कोड: df.to_csv('sales.csv', sep=False)"
+       },
+       {
+        "en": "df.to_csv('sales.csv', index=False)",
+        "hi": "कोड: df.to_csv('sales.csv', index=False)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Without index=False the labels are written as a column.",
+        "hi": "index=False के बिना नाम स्तंभ के रूप में लिखे जाते हैं।"
+       },
+       {
+        "en": "read_csv reads, it does not write.",
+        "hi": "read_csv पढ़ता है, लिखता नहीं।"
+       },
+       {
+        "en": "sep takes a character, not False.",
+        "hi": "sep अक्षर लेता है, False नहीं।"
+       },
+       {
+        "en": "index=False keeps the row labels out of the file.",
+        "hi": "index=False पंक्ति के नाम फ़ाइल से बाहर रखता है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A teacher has marks for 40 students in a DataFrame. She wants the class average, the students above 80 in Maths, and a sorted list.",
+     "hi": "एक शिक्षक के पास DataFrame में 40 छात्रों के अंक हैं। उन्हें क्लास का औसत, Maths में 80 से ऊपर वाले छात्र, और छँटी सूची चाहिए।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which call gives the average of every subject in one line?",
+       "hi": "कौन-सी कॉल एक पंक्ति में हर विषय का औसत देती है?"
+      },
+      "options": [
+       {
+        "en": "marks.mean()",
+        "hi": "कोड: marks.mean()"
+       },
+       {
+        "en": "marks.max()",
+        "hi": "कोड: marks.max()"
+       },
+       {
+        "en": "marks.count()",
+        "hi": "कोड: marks.count()"
+       },
+       {
+        "en": "marks.head()",
+        "hi": "कोड: marks.head()"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "mean averages each column.",
+        "hi": "mean हर स्तंभ का औसत देता है।"
+       },
+       {
+        "en": "max gives the highest mark.",
+        "hi": "max सबसे ऊँचा अंक देता है।"
+       },
+       {
+        "en": "count gives the number of values.",
+        "hi": "count मानों की संख्या देता है।"
+       },
+       {
+        "en": "head shows the first rows.",
+        "hi": "head पहली पंक्तियाँ दिखाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which condition keeps only the students above 80 in Maths?",
+       "hi": "कौन-सी शर्त सिर्फ़ Maths में 80 से ऊपर वाले छात्र रखती है?"
+      },
+      "options": [
+       {
+        "en": "marks['Maths'] == True",
+        "hi": "कोड: marks['Maths'] == True"
+       },
+       {
+        "en": "marks['Maths'] > 80",
+        "hi": "कोड: marks['Maths'] > 80"
+       },
+       {
+        "en": "marks['Maths'] = 80",
+        "hi": "कोड: marks['Maths'] = 80"
+       },
+       {
+        "en": "marks > 'Maths 80'",
+        "hi": "कोड: marks > 'Maths 80'"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The marks are numbers, not True or False.",
+        "hi": "अंक संख्याएँ हैं, True या False नहीं।"
+       },
+       {
+        "en": "A comparison on the column gives True for each student above 80.",
+        "hi": "स्तंभ पर तुलना हर 80 से ऊपर वाले छात्र के लिए True देती है।"
+       },
+       {
+        "en": "One equals sign assigns instead of comparing.",
+        "hi": "एक बराबर चिह्न तुलना की जगह मान रख देता है।"
+       },
+       {
+        "en": "A table cannot be compared with a text like that.",
+        "hi": "तालिका की ऐसे पाठ से तुलना नहीं हो सकती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The teacher asks for the marks sorted by Maths, highest first. Which call does it?",
+       "hi": "शिक्षक Maths से अंक छाँटना चाहते हैं, सबसे ऊँचा पहले। कौन-सी कॉल यह करती है?"
+      },
+      "options": [
+       {
+        "en": "marks.sort('Maths', True)",
+        "hi": "कोड: marks.sort('Maths', True)"
+       },
+       {
+        "en": "marks['Maths'].max()",
+        "hi": "कोड: marks['Maths'].max()"
+       },
+       {
+        "en": "marks.sort_values('Maths', ascending=False)",
+        "hi": "कोड: marks.sort_values('Maths', ascending=False)"
+       },
+       {
+        "en": "marks.sort_values('Maths')",
+        "hi": "कोड: marks.sort_values('Maths')"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "sort takes different arguments.",
+        "hi": "sort दूसरे argument लेता है।"
+       },
+       {
+        "en": "max gives one value, not a sorted table.",
+        "hi": "max एक मान देता है, छँटी तालिका नहीं।"
+       },
+       {
+        "en": "ascending=False puts the highest first.",
+        "hi": "ascending=False सबसे ऊँचा पहले रखता है।"
+       },
+       {
+        "en": "Without ascending=False the smallest comes first.",
+        "hi": "ascending=False के बिना सबसे छोटा पहले आता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The teacher adds a Grace column of 5 for everyone. What happens to the class average of Maths?",
+       "hi": "शिक्षक सबके लिए 5 का Grace स्तंभ जोड़ते हैं। Maths के क्लास औसत का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It stays the same",
+        "hi": "वह वही रहता है"
+       },
+       {
+        "en": "It doubles",
+        "hi": "वह दोगुना हो जाता है"
+       },
+       {
+        "en": "It falls by 5",
+        "hi": "वह 5 घट जाता है"
+       },
+       {
+        "en": "It rises by exactly 5",
+        "hi": "यह ठीक 5 बढ़ जाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Every mark changed, so the average changes too.",
+        "hi": "हर अंक बदला, इसलिए औसत भी बदलेगा।"
+       },
+       {
+        "en": "Doubling would need a multiplication.",
+        "hi": "दोगुना होने के लिए गुणा चाहिए।"
+       },
+       {
+        "en": "Adding marks cannot lower the average.",
+        "hi": "अंक जोड़ने से औसत घट नहीं सकता।"
+       },
+       {
+        "en": "Five added to every mark raises the mean by five.",
+        "hi": "हर अंक में पाँच जोड़ने से औसत पाँच बढ़ता है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write the two lines that read marks.csv with Name as the index and save the result as fixed.csv without row numbers.",
+     "hi": "वे दो पंक्तियाँ लिखो जो marks.csv को Name के index के साथ पढ़ें और नतीजा fixed.csv में बिना पंक्ति संख्याओं के सहेजें।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "df = pd.read_csv('marks.csv', index_col='Name'); df.to_csv('fixed.csv', index=False)",
+     "hi": "df = pd.read_csv('marks.csv', index_col='Name'); df.to_csv('fixed.csv', index=False) लिखो।"
+    },
+    "rubric": [
+     {
+      "en": "read_csv with index_col='Name' reads the file and sets the index.",
+      "hi": "index_col='Name' के साथ read_csv फ़ाइल पढ़ता और index बनाता है।"
+     },
+     {
+      "en": "to_csv with index=False saves it without the row labels.",
+      "hi": "index=False के साथ to_csv उसे बिना पंक्ति नाम के सहेजता है।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Explain in one sentence why df['Maths'] and df[['Maths']] are not the same.",
+     "hi": "एक वाक्य में बताओ कि df['Maths'] और df[['Maths']] एक क्यों नहीं हैं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "One name returns a Series of that column, while a list of one name returns a DataFrame with that single column.",
+     "hi": "एक नाम उस स्तंभ की Series लौटाता है, जबकि एक नाम की सूची उसी एक स्तंभ वाला DataFrame लौटाती है।"
+    },
+    "rubric": [
+     {
+      "en": "The Series is named as the result of one name.",
+      "hi": "एक नाम के नतीजे को Series कहा गया है।"
+     },
+     {
+      "en": "The DataFrame is named as the result of the list.",
+      "hi": "सूची के नतीजे को DataFrame कहा गया है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A Series of marks has labels for three students. A second Series has labels for two of them. What appears in the sum for the third student, and why?",
+     "hi": "अंकों की एक Series में तीन छात्रों के नाम हैं। दूसरी Series में उनमें से दो के नाम हैं। जोड़ में तीसरे छात्र के लिए क्या आता है, और क्यों?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "NaN appears, because there is no value to add for that label in the second Series.",
+     "hi": "NaN आता है, क्योंकि दूसरी Series में उस नाम के लिए जोड़ने को कोई मान नहीं है।"
+    },
+    "rubric": [
+     {
+      "en": "The missing label is named as the reason.",
+      "hi": "छूटा नाम कारण बताया गया है।"
+     },
+     {
+      "en": "NaN is named as the result.",
+      "hi": "नतीजा NaN बताया गया है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Give one reason a DataFrame is better than a plain list of lists for the same table.",
+     "hi": "एक कारण बताओ कि उसी तालिका के लिए DataFrame सूचियों की सूची से बेहतर क्यों है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A DataFrame carries a name on every column and a label on every row, so a column is reached by name and a whole column can be used in one operation.",
+     "hi": "DataFrame में हर स्तंभ पर नाम और हर पंक्ति पर एक लेबल होता है, इसलिए स्तंभ नाम से मिलता है और पूरा स्तंभ एक ही काम में आ जाता है।"
+    },
+    "rubric": [
+     {
+      "en": "The name on a column is given as an advantage.",
+      "hi": "स्तंभ पर नाम होना फ़ायदा बताया गया है।"
+     },
+     {
+      "en": "Working on a whole column at once is given as an advantage.",
+      "hi": "पूरे स्तंभ पर एक साथ काम होना फ़ायदा बताया गया है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A school keeps the marks of 40 students in marks.csv with the columns Name, Maths, Science and English. (a) Write the lines that load the file with Name as the index and add a Total column. (b) Write the line that finds the average of each subject. (c) Write the line that saves the corrected table back to a file without row numbers. (d) Explain why Name is made the index instead of leaving the default numbers.",
+     "hi": "एक स्कूल 40 छात्रों के अंक marks.csv में रखता है, जिसमें Name, Maths, Science और English स्तंभ हैं। (a) वे पंक्तियाँ लिखो जो फ़ाइल को Name के index के साथ लाएँ और Total स्तंभ जोड़ें। (b) वह पंक्ति लिखो जो हर विषय का औसत निकाले। (c) वह पंक्ति लिखो जो सुधरी तालिका बिना पंक्ति संख्याओं के फ़ाइल में सहेजे। (d) बताओ कि Name को index क्यों बनाया जाता है, डिफ़ॉल्ट संख्याएँ छोड़ने की जगह।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) df = pd.read_csv('marks.csv', index_col='Name') loads the table with the names as labels, and df['Total'] = df['Maths'] + df['Science'] + df['English'] adds the three columns row by row. (b) df.mean() gives one average for each subject. (c) df.to_csv('marks_fixed.csv', index=False) writes the table without a column of row labels. (d) With the names as the index a student is found by name, the rows stay attached to the right student after a sort, and two tables of the same class line up on the same labels.",
+     "hi": "(a) df = pd.read_csv('marks.csv', index_col='Name') तालिका को नामों के लेबल के साथ लाता है, और df['Total'] = df['Maths'] + df['Science'] + df['English'] तीनों स्तंभ पंक्ति-दर-पंक्ति जोड़ता है। (b) df.mean() हर विषय का एक औसत देता है। (c) df.to_csv('marks_fixed.csv', index=False) तालिका को पंक्ति नामों के स्तंभ के बिना लिखता है। (d) नामों के index से छात्र नाम से मिलता है, छँटाई के बाद भी पंक्तियाँ सही छात्र के साथ रहती हैं, और एक ही कक्षा की दो तालिकाएँ एक ही नामों पर मिलती हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Part (a) reads the file with index_col and names it df.",
+      "hi": "भाग (a) फ़ाइल को index_col के साथ पढ़ता है और उसे df कहता है।"
+     },
+     {
+      "en": "Part (a) adds Total by adding the three Series.",
+      "hi": "भाग (a) तीनों Series जोड़कर Total बनाता है।"
+     },
+     {
+      "en": "Part (b) uses mean() for the subject averages.",
+      "hi": "भाग (b) विषयों के औसत के लिए mean() लगाता है।"
+     },
+     {
+      "en": "Part (c) writes with to_csv and index=False.",
+      "hi": "भाग (c) to_csv और index=False से लिखता है।"
+     },
+     {
+      "en": "Part (d) gives the reason of finding a student by name.",
+      "hi": "भाग (d) नाम से छात्र मिलने का कारण देता है।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "leip102"
+ }
+}

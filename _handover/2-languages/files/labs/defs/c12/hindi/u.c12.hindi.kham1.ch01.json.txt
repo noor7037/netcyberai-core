@@ -1,0 +1,181 @@
+{
+ "chapter_key": "u.c12.hindi.kham1.ch01",
+ "class": 12,
+ "subject_id": "hindi",
+ "title": "विभिन्न माध्यमों के लिए लेखन",
+ "source": "https://ncert.nic.in/textbook/pdf/kham1ps.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "विभिन्न माध्यमों के लिए लेखन",
+   "labs": [
+    "c12-hindi-kham1-ch01-print-piece"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-hindi-kham1-ch01-print-piece",
+   "topic": "1",
+   "template": "lekhan",
+   "title": {
+    "en": "Build a news piece for print",
+    "hi": "अख़बार की खबर का ढाँचा बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "form": {
+     "en": "a piece written for print",
+     "hi": "मुद्रण माध्यम के लिए लेखन"
+    },
+    "mode": "order",
+    "parts": [
+     {
+      "id": "head",
+      "label": {
+       "en": "headline",
+       "hi": "शीर्षक"
+      },
+      "line": {
+       "en": "School wins state hockey final",
+       "hi": "स्कूल ने राज्य हॉकी फ़ाइनल जीता"
+      }
+     },
+     {
+      "id": "date",
+      "label": {
+       "en": "place and date",
+       "hi": "स्थान-तिथि"
+      },
+      "line": {
+       "en": "Jaipur, 12 August",
+       "hi": "जयपुर, 12 अगस्त"
+      }
+     },
+     {
+      "id": "lead",
+      "label": {
+       "en": "the opening paragraph",
+       "hi": "मुख्य परिच्छेद"
+      },
+      "line": {
+       "en": "The school team won 3-2 in the last minute.",
+       "hi": "स्कूल की टीम ने अंतिम मिनट में 3-2 से जीत लिया।"
+      }
+     },
+     {
+      "id": "body",
+      "label": {
+       "en": "the details",
+       "hi": "विवरण"
+      },
+      "line": {
+       "en": "The captain scored twice in the second half.",
+       "hi": "कप्तान ने दूसरे हाफ़ में दो गोल किए।"
+      }
+     },
+     {
+      "id": "close",
+      "label": {
+       "en": "the closing line",
+       "hi": "समापन पंक्ति"
+      },
+      "line": {
+       "en": "The team returns on Monday.",
+       "hi": "टीम सोमवार को लौटेगी।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When you write a news piece for a newspaper, what is settled first?",
+      "hi": "अख़बार के लिए खबर लिखते समय सबसे पहले क्या तय होता है?"
+     },
+     "options": [
+      {
+       "id": "head",
+       "en": "The headline",
+       "hi": "शीर्षक"
+      },
+      {
+       "id": "body",
+       "en": "The details",
+       "hi": "विवरण"
+      }
+     ],
+     "answer": "head"
+    },
+    {
+     "kind": "do",
+     "target": "slot:head",
+     "expect": "placed:right",
+     "say": {
+      "en": "Fill the first slot: put the news headline there.",
+      "hi": "पहला खाना भरो: खबर का शीर्षक वहाँ रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every medium has its own need. In a newspaper the headline, the place and date, the opening paragraph and the details come in one order. On radio the same news is read aloud, so the sentences must be short and clear to hear.",
+      "hi": "हर माध्यम की अपनी ज़रूरत होती है। अख़बार में शीर्षक, स्थान-तिथि, मुख्य परिच्छेद और विवरण एक क्रम में आते हैं। रेडियो पर यही खबर बोलकर सुनाई जाती है, इसलिए वाक्य छोटे और सुनने में साफ़ होने चाहिए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does the place and date come in a newspaper report?",
+        "hi": "अख़बार की खबर में स्थान-तिथि कहाँ आती है?"
+       },
+       "options": [
+        {
+         "en": "After the headline, before the details",
+         "hi": "शीर्षक के बाद, विवरण से पहले"
+        },
+        {
+         "en": "At the very end",
+         "hi": "सबसे अंत में"
+        },
+        {
+         "en": "Before the headline",
+         "hi": "शीर्षक से पहले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The place and date come right after the headline, then the opening paragraph.",
+        "hi": "स्थान-तिथि शीर्षक के ठीक बाद आती है, फिर मुख्य परिच्छेद।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The closing line comes at the end.",
+         "hi": "अंत में समापन पंक्ति आती है।"
+        },
+        {
+         "en": "The headline comes first of all.",
+         "hi": "शीर्षक सबसे पहले आता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the other slots and turn the same news into two sentences for radio.",
+      "hi": "बाकी खाने भरो और उसी खबर को रेडियो के लिए दो वाक्यों में बदलो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
