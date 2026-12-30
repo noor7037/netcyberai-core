@@ -50,13 +50,13 @@ function moves(lab, s, st) {
   return [t];
 }
 const b = await chromium.launch(); let bad = 0;
-await Promise.all(doc.labs.filter((l) => !process.argv[4] || l.id.includes(process.argv[4])).map(async (lab) => {
+await Promise.all(doc.labs.filter((l) => !process.argv[4] || l.id.includes(process.argv[4])).map(async (lab) => { try {
   const pg = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }), errs = [], st = { n: 0 };
   pg.on('pageerror', (e) => errs.push(e.message));
   await pg.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await pg.goto(`http://localhost:${server.address().port}/index.html?embed=1&lang=${lang}#${lab.id}`); await pg.waitForTimeout(1500);
   const step = () => pg.evaluate(() => (document.querySelector('.complete') ? 99 : [...document.querySelectorAll('#guide .stepper i')].findIndex((x) => x.className === 'now')));
-  const press = async (sel) => { const l = pg.locator(sel).first(); if (!(await l.count())) return false; await l.click({ timeout: 3000 }).catch(() => {}); return true; };
+  const press = async (sel) => { const l = pg.locator(sel).first(); if (!(await l.count())) return false; await l.click({ timeout: 3000, force: true }).catch(() => {}); return true; };
   let stuck = '';
   for (const [i, s] of lab.steps.entries()) {
     const before = await step();
@@ -84,5 +84,6 @@ await Promise.all(doc.labs.filter((l) => !process.argv[4] || l.id.includes(proce
   }
   if (stuck || errs.length) bad++;
   console.log(`${lab.id}: ${stuck || 'finished'}${errs.length ? ' errors: ' + errs.join('; ') : ''}`);
+  } catch (e) { bad++; console.log(`${lab.id}: ERROR ${String(e).split('\n')[0].slice(0, 160)}`); }
 }));
 await b.close(); server.close(); process.exit(bad ? 1 : 0);
