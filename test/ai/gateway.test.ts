@@ -298,6 +298,16 @@ describe('the circuit breaker', () => {
     ]);
     expect(gates).toEqual(['trial', 'open']);
   });
+
+  it('a healthy provider is not locked by the question, so two requests at once never wait for each other (C677)', async () => {
+    await q(`insert into control.ai_provider_health (provider_id, model) values ('anthropic', 'test-model-a')`);
+    // A row lock shows as xmax, inside the transaction that holds it.
+    const locks = await asRole('nca_super', async (tx) => {
+      const gate = (await tx.query(`select control.ai_circuit_admit('anthropic', 'test-model-a', 60) as g`)).rows[0].g;
+      return [gate, (await tx.query(`select xmax::text as x from control.ai_provider_health where provider_id = 'anthropic' and model = 'test-model-a'`)).rows[0].x];
+    });
+    expect(locks).toEqual(['closed', '0']);
+  });
 });
 
 describe('route revisions and rollback', () => {
