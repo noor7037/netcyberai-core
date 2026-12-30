@@ -74,14 +74,13 @@ beforeEach(async () => {
 });
 
 describe('the stars', () => {
-  const s = (points: PointMark[], more: { about?: boolean; fix?: string | null } = {}) => starsOf({ about: true, fix: null, points, ...more });
-  it('are counted from the points: one for a try, five only when every point is there and nothing was wrong', () => {
+  const s = (points: PointMark[], more: { about?: boolean } = {}) => starsOf({ about: true, points, ...more });
+  it('are counted from the points: one for a try, five when every point is there', () => {
     expect(s(['no', 'no'])).toBe(1);
     expect(s(['yes', 'no'])).toBe(3);
     expect(s(['yes', 'partly'])).toBe(4);
     expect(s(['yes', 'yes', 'yes', 'yes', 'partly'])).toBe(4);
     expect(s(['yes', 'yes'])).toBe(5);
-    expect(s(['yes', 'yes'], { fix: 'Heat is given out, not taken in.' })).toBe(4);
     expect(s(['yes', 'yes'], { about: false })).toBe(0);
   });
   it('the reading is strict: one mark for each point, or nothing', () => {
@@ -105,7 +104,12 @@ describe('a correction', () => {
   it('stays when the words were said, in either script and with a tidied spelling', () => {
     expect(read({ wrong: 'Copper oxide is oxidised', fix: 'Hydrogen is.' }, 'coper oxide is oxidised', ['yes', 'no']).fix).toBe('Hydrogen is.');
     expect(read({ wrong: 'चॉकलेट अच्छी है', fix: 'चॉकलेट नुक़सान करती है।' }, 'हाँ, चॉकलेट अच्छी है।', ['no', 'no']).fix).toBe('चॉकलेट नुक़सान करती है।');
-    expect(starsOf(read({ wrong: 'a span is a metre', fix: 'It is not.' }, 'span and cubit, a span is a metre'))).toBe(4);
+  });
+  it('takes no star when every point is right, and is still shown (C677)', () => {
+    const extra = read({ wrong: 'a span is a metre', fix: 'It is not.' }, 'span and cubit, a span is a metre');
+    expect(extra.fix).toBe('It is not.');
+    expect(starsOf(extra)).toBe(5);
+    expect(starsOf(read({ wrong: 'a span is a metre', fix: 'It is not.' }, 'span and cubit, a span is a metre', ['yes', 'partly']))).toBe(4);
   });
   it('the question said back earns nothing, but a short choice from the question may be the answer', () => {
     expect(starsOf(read({}, 'why do shops not use a hand span', ['no', 'no']))).toBe(0);
@@ -135,7 +139,8 @@ describe('the question', () => {
   });
   it('the prompt asks for points only, never a score, and treats the answer as data', () => {
     const p = answerCheckPrompt('v9');
-    expect(p.version).toBe('v2');
+    expect(p.version).toBe('v3');
+    expect(p.system()).toContain('one correct form is full credit');
     expect(p.system()).toContain('"wrong":null');
     expect(answerCheckPrompt('v1').system()).not.toContain('"wrong"');
     expect(p.system()).toContain('Never mention marks, scores or stars');

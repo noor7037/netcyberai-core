@@ -93,6 +93,28 @@ rows.push(
   [R, 'written-q06', 'hi', 'full, Hinglish', '2 dost ko 6 6 milega, 4 dost ko 3 3 milega. 2 dost wale mein zyada kyunki kam log hain', 'y y y', 0],
   [R, 'written-q04', 'en', 'repeats the question', 'Which is bigger half of a chikki or a quarter of the same chikki', 'n n', null, 1],
 );
+// Eighteen more for Class 10 (81 to 98), written on 30 December before prompt v3 had read anything, and never used to tune it.
+const A = 'u.c10.science.jesc1.ch02', L = 'u.c10.science.jesc1.ch09';
+rows.push(
+  [A, 'test-q4', 'en', 'full, simple words', 'HCl gives H+ ions only when water is there. dry gas has no ions so it is not acting like acid', 'y y', 0],
+  [A, 'test-q4', 'en', 'half', 'because there is no water in dry HCl', 'n yp', 0],
+  [A, 'test-q8', 'hi', 'full, Hinglish', 'baking soda doodh ke acid ko khatam karta hai to doodh jaldi kharab nahi hota. dahi der se jamta hai kyunki pehle acid ko soda ko khatam karna padta hai', 'y y', 0],
+  [A, 'test-q8', 'en', 'wrong', 'baking soda makes the milk sweet and thick so people like it', 'n n', 1],
+  [A, 'test-q13', 'en', 'full', 'acid and base react to make salt and water. NaOH + HCl -> NaCl + H2O and KOH + HCl -> KCl + H2O', 'y y', 0],
+  [A, 'test-q13', 'en', 'no equations', 'When acid and base cancel each other and make salt and water', 'y n', 0],
+  [A, 'test-q13', 'hi', 'one example, Hindi', 'अम्ल और क्षार मिलकर लवण और पानी बनाते हैं। NaOH + HCl → NaCl + H2O', 'y p', 0],
+  [A, 'test-q20', 'en', 'full, own words', 'Tube A because hydrochloric acid is strong and has more H+. Acetic acid is weak so less H+ and slow bubbles', 'y y', 0],
+  [A, 'test-q20', 'en', 'swapped', 'In tube B because acetic acid is stronger', 'n n', 1],
+  [L, 'test-q4', 'en', 'full', 'the point where rays parallel to the axis meet after reflecting. f = 20/2 = 10 cm', 'y y', 0],
+  [L, 'test-q4', 'en', 'number only', '10 cm', 'n y', 0],
+  [L, 'test-q4', 'en', 'half: doubled', 'Parallel rays meet at focus after reflection. focal length is 40 cm', 'y n', 1],
+  [L, 'test-q14', 'en', 'full, short', 'angle i = angle r. incident ray reflected ray and normal are all in one plane', 'y y', 0],
+  [L, 'test-q14', 'hi', 'half, Hindi', 'जितने कोण पर रोशनी आती है उतने ही कोण पर वापस जाती है', 'y n', 0],
+  [L, 'test-q18', 'en', 'full, other words', 'It means light travels 2.42 times faster in vacuum than in diamond. v = 3 x 10^8 / 2.42 = 1.24 x 10^8 m/s', 'y y', 0],
+  [L, 'test-q18', 'en', 'wrong meaning, right number', 'It means diamond is 2.42 times heavier than air. speed is 1.24 x 10^8 m/s', 'n y', 1],
+  [L, 'test-q9', 'en', 'half: position only', 'u = -30, f = +10, 1/v = 1/10 + 1/30 = 4/30 so v = 7.5 cm', 'y n', 0],
+  [L, 'test-q9', 'en', 'off topic', 'mirror is made of glass and we see our face every day in it', 'n n', null, 1],
+);
 const cases = rows.map(([chapterKey, at, lang, kind, answer, want, wrong, off], i) => ({ n: i + 1, chapterKey, ...(/^t\d\d$/.test(at) ? { topicId: at } : { itemId: at }), lang, kind, answer, want: want.split(' '), wrong, off: Boolean(off) }));
 writeFileSync(new URL('./answers.json', import.meta.url), `${JSON.stringify(cases, null, 1)}\n`);
-console.log(cases.length, Object.fromEntries([S, M, E, G, F, R].map((k) => [k, cases.filter((c) => c.chapterKey === k).length])), 'hi', cases.filter((c) => c.lang === 'hi').length);
+console.log(cases.length, Object.fromEntries([S, M, E, G, F, R, A, L].map((k) => [k, cases.filter((c) => c.chapterKey === k).length])), 'hi', cases.filter((c) => c.lang === 'hi').length);

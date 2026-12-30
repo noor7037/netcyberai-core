@@ -81,7 +81,7 @@ const repeats = (answer: string, question: string): boolean => {
 // Read strictly: one mark for every point, in order, and two short plain lines. Anything else is null (the route says
 // it could not check, and the child compares with the model answer as before).
 // From prompt v2 a correction must name the child's own wrong words (C676); one that does not is dropped, so a right
-// answer is not told to fix something and keeps its fifth star.
+// answer is not told to fix something.
 export function parseJudged(raw: string, points: number, asked: { question: string; answer: string }): Judged | null {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
@@ -104,12 +104,13 @@ export function parseJudged(raw: string, points: number, asked: { question: stri
   return { about, points: o.points, well: line(o.well), fix };
 }
 
-// One to five stars from the points: a real try always earns one, five only when every point is there and nothing said
-// was wrong. An answer that is not about the question earns none and the child is asked to try again.
-export function starsOf(j: Pick<Judged, 'about' | 'points' | 'fix'>): number {
+// One to five stars from the points: a real try always earns one, five when every point is there (C677: a
+// correction beside them is shown but takes no star, since most were of right answers said in other words). An answer
+// that is not about the question earns none and the child is asked to try again.
+export function starsOf(j: Pick<Judged, 'about' | 'points'>): number {
   if (!j.about || j.points.length === 0) return 0;
   const credit = j.points.reduce((a, p) => a + (p === 'yes' ? 1 : p === 'partly' ? 0.5 : 0), 0);
-  if (credit === j.points.length && j.fix === null) return 5;
+  if (credit === j.points.length) return 5;
   return Math.min(4, 1 + Math.round((4 * credit) / j.points.length));
 }
 
