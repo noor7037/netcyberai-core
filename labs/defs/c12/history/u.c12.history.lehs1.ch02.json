@@ -8,7 +8,7 @@
     { "n": "1", "title": "Prinsep and Piyadassi: how the inscriptions were read", "labs": [], "why_no_lab": "The story of decipherment is best read as a story of discovery; a lab would only repeat letter names." },
     { "n": "2", "title": "The earliest states: the sixteen mahajanapadas", "labs": ["c12-history-lehs1-ch02-mahajanapadas"], "why_no_lab": null },
     { "n": "3", "title": "An early empire: the Mauryas and Ashoka", "labs": ["c12-history-lehs1-ch02-mauryas"], "why_no_lab": null },
-    { "n": "4", "title": "New notions of kingship", "labs": [], "why_no_lab": "Divine kingship is an argument about evidence, best taught by reading the chapter's sources side by side." },
+    { "n": "4", "title": "New notions of kingship", "labs": ["c12-history-lehs1-ch02-kingship"], "why_no_lab": null },
     { "n": "5", "title": "A changing countryside: production and rural elites", "labs": ["c12-history-lehs1-ch02-production"], "why_no_lab": null },
     { "n": "6", "title": "Towns and trade: new cities, coins and kings", "labs": ["c12-history-lehs1-ch02-trade"], "why_no_lab": null },
     { "n": "7", "title": "Back to basics: deciphering Brahmi and Kharosthi", "labs": [], "why_no_lab": "Letter shapes are learned best on the page; a lab would only repeat the alphabet." },
@@ -247,6 +247,174 @@
           ]
         },
         { "kind": "explore", "say": { "en": "Put the gold coins card in the 'Sent out' bin and read why it is wrong. What does a coin tell a historian?", "hi": "सोने के सिक्के वाला कार्ड 'भेजा गया' वाले खाने में रखकर पढ़ो कि वह गलत क्यों है। सिक्का इतिहासकार को क्या बताता है?" } }
+      ]
+    },
+    {
+      "id": "c12-history-lehs1-ch02-kingship",
+      "topic": "4",
+      "template": "match",
+      "title": { "en": "Titles a king took", "hi": "राजाओं ने कौन-सी उपाधियाँ लीं" },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "devanampiya",
+            "left": {
+              "en": "Devanampiya",
+              "hi": "देवानांप्रिय"
+            },
+            "right": {
+              "en": "Beloved of the gods",
+              "hi": "देवताओं का प्रिय"
+            },
+            "why": {
+              "en": "Ashoka's inscriptions call him devanampiya, a title that claims a closeness to the gods.",
+              "hi": "अशोक के अभिलेखों में उन्हें देवानांप्रिय कहा गया है, जो देवताओं से निकटता का दावा है।"
+            }
+          },
+          {
+            "id": "piyadassi",
+            "left": {
+              "en": "Piyadassi",
+              "hi": "प्रियदर्शी"
+            },
+            "right": {
+              "en": "Pleasant to look at",
+              "hi": "देखने में भला"
+            },
+            "why": {
+              "en": "Piyadassi is the second title in the same inscriptions, and Prinsep first took the two titles for one name.",
+              "hi": "प्रियदर्शी उन्हीं अभिलेखों की दूसरी उपाधि है, और प्रिंसेप ने पहले दोनों उपाधियों को एक ही नाम समझा।"
+            }
+          },
+          {
+            "id": "devaputra",
+            "left": {
+              "en": "Devaputra",
+              "hi": "देवपुत्र"
+            },
+            "right": {
+              "en": "Son of a god",
+              "hi": "किसी देवता का बेटा"
+            },
+            "why": {
+              "en": "Kushana kings took the title devaputra, which places the king nearer the gods than other people.",
+              "hi": "कुषाण राजाओं ने देवपुत्र की उपाधि ली, जो राजा को आम लोगों से ज़्यादा देवताओं के पास रखती है।"
+            }
+          },
+          {
+            "id": "chakravartin",
+            "left": {
+              "en": "Chakravartin",
+              "hi": "चक्रवर्ती"
+            },
+            "right": {
+              "en": "A ruler of the whole world",
+              "hi": "पूरी दुनिया का शासक"
+            },
+            "why": {
+              "en": "The title claims rule to the edges of the world, a claim kings made to look larger than their neighbours.",
+              "hi": "यह उपाधि दुनिया के किनारों तक राज का दावा है, जो राजा पड़ोसियों से बड़ा दिखने के लिए लगाते थे।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Did early kings present themselves as ordinary men?",
+            "hi": "क्या शुरुआती राजा ख़ुद को आम आदमी बताते थे?"
+          },
+          "options": [
+            {
+              "id": "yes",
+              "en": "Yes, as ordinary men",
+              "hi": "हाँ, आम आदमी की तरह"
+            },
+            {
+              "id": "no",
+              "en": "No, as closer to the gods",
+              "hi": "नहीं, देवताओं के करीब"
+            }
+          ],
+          "answer": "no"
+        },
+        {
+          "kind": "do",
+          "target": "left:devanampiya",
+          "expect": "matched:devanampiya",
+          "say": {
+            "en": "Tap 'Devanampiya', then the meaning that fits it.",
+            "hi": "'देवानांप्रिय' पर टैप करो, फिर वह अर्थ चुनो जो उससे मिलता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "left:devaputra",
+          "expect": "matched:devaputra",
+          "say": {
+            "en": "Now match 'Devaputra' with its meaning.",
+            "hi": "अब 'देवपुत्र' को उसके अर्थ से मिलाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Kings took titles that placed them near the gods: devanampiya and piyadassi for Ashoka, devaputra for the Kushanas, chakravartin for a claim over the whole world. A title is a claim, not proof of what people believed, so historians read titles beside coins, inscriptions and images.",
+            "hi": "राजाओं ने ऐसी उपाधियाँ लीं जो उन्हें देवताओं के पास रखें: अशोक के लिए देवानांप्रिय और प्रियदर्शी, कुषाणों के लिए देवपुत्र, और पूरी दुनिया के दावे के लिए चक्रवर्ती। उपाधि एक दावा है, यह सबूत नहीं कि लोग मानते थे, इसलिए इतिहासकार उपाधियों को सिक्कों, अभिलेखों और मूर्तियों के साथ पढ़ते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "A king calls himself devaputra on his coins. What can a historian conclude?",
+                "hi": "एक राजा अपने सिक्कों पर ख़ुद को देवपुत्र कहता है। इतिहासकार क्या निष्कर्ष निकाल सकता है?"
+              },
+              "options": [
+                {
+                  "en": "That the people worshipped him as a god",
+                  "hi": "कि लोग उसकी पूजा देवता की तरह करते थे"
+                },
+                {
+                  "en": "That he claimed a special closeness to the gods",
+                  "hi": "कि उसने देवताओं से ख़ास निकटता का दावा किया"
+                },
+                {
+                  "en": "That he was born in a temple",
+                  "hi": "कि उसका जन्म मंदिर में हुआ"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "The coin shows the claim the king made, which is all the title itself proves.",
+                "hi": "सिक्का राजा का दावा दिखाता है, और उपाधि ख़ुद इससे ज़्यादा कुछ साबित नहीं करती।"
+              },
+              "wrong": [
+                {
+                  "en": "What people believed is not written on the coin; that needs other evidence.",
+                  "hi": "लोग क्या मानते थे, यह सिक्के पर नहीं लिखा; उसके लिए और सबूत चाहिए।"
+                },
+                "",
+                {
+                  "en": "A title is a claim about power, not a record of a birthplace.",
+                  "hi": "उपाधि सत्ता का दावा है, जन्मस्थान का रिकॉर्ड नहीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Try to match 'Chakravartin' with the wrong meaning and read the hint.",
+            "hi": "'चक्रवर्ती' को गलत अर्थ से मिलाकर देखो और संकेत पढ़ो।"
+          }
+        }
       ]
     }
   ],

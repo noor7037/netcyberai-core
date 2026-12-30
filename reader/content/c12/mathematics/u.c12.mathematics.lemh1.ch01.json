@@ -1,0 +1,4325 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh1.ch01",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh1",
+ "number": 1,
+ "title": {
+  "en": "Relations and Functions",
+  "hi": "संबंध और फलन"
+ },
+ "big_idea": {
+  "en": "A relation links inputs to outputs; a function links each input to exactly one, and only a bijective function can be undone.",
+  "hi": "संबंध इनपुट को आउटपुट से जोड़ता है; फलन हर इनपुट को ठीक एक से जोड़ता है, और सिर्फ़ एकैकी आच्छादक फलन उलटा जा सकता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Test a relation for the reflexive, symmetric and transitive properties.",
+   "hi": "संबंध को स्वतुल्य, सममित और संक्रामक होने की जाँच करना।"
+  },
+  {
+   "en": "Decide whether a function is one-one, onto or bijective, from its rule or its graph.",
+   "hi": "फलन एकैकी, आच्छादक या एकैकी आच्छादक है या नहीं, नियम या ग्राफ़ से तय करना।"
+  },
+  {
+   "en": "Build and evaluate a composition of two functions in the right order.",
+   "hi": "दो फलनों का संयोजन सही क्रम में बनाना और उसका मान निकालना।"
+  },
+  {
+   "en": "Find the inverse of a bijective function and say why the inverse needs bijection.",
+   "hi": "एकैकी आच्छादक फलन का प्रतिलोम निकालना और बताना कि प्रतिलोम के लिए एकैकी आच्छादक क्यों ज़रूरी है।"
+  }
+ ],
+ "minutes": 90,
+ "hook": {
+  "scene": {
+   "en": "A school clerk keeps one register. On one page every student's roll number stands beside a name; on another page every student stands beside one bus. She says both pages are the same kind of list, and one of them can be read backwards.",
+   "hi": "स्कूल का क्लर्क एक रजिस्टर रखता है। एक पन्ने पर हर छात्र के रोल नंबर के सामने नाम है; दूसरे पन्ने पर हर छात्र के सामने एक बस। वह कहता है दोनों पन्ने एक ही तरह की सूची हैं, और एक को उलटा भी पढ़ा जा सकता है।"
+  },
+  "question": {
+   "en": "Why can one list be read backwards and the other not?",
+   "hi": "एक सूची उलटी क्यों पढ़ी जा सकती है और दूसरी नहीं?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: relations and functions from Class 11",
+    "hi": "भूमिका: कक्षा 11 के संबंध और फलन"
+   },
+   "short": {
+    "en": "Relations and functions",
+    "hi": "संबंध और फलन"
+   },
+   "minutes": 12,
+   "ncert": [
+    "1.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what an ordered pair, a relation and a function are.",
+     "hi": "बताना कि क्रमित युग्म, संबंध और फलन क्या हैं।"
+    },
+    {
+     "en": "Read the domain and the range off a set of ordered pairs.",
+     "hi": "युग्मों के समूह से प्रांत और परिसर पढ़ना।"
+    },
+    {
+     "en": "Decide whether a given relation is a function.",
+     "hi": "दिया गया संबंध फलन है या नहीं, यह तय करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Ordered pair",
+     "hi": "क्रमित युग्म",
+     "gloss": {
+      "en": "Two numbers written in a fixed order, first the input then the output.",
+      "hi": "दो संख्याएँ एक तय क्रम में, पहले इनपुट फिर आउटपुट।"
+     }
+    },
+    {
+     "en": "Relation",
+     "hi": "संबंध",
+     "gloss": {
+      "en": "A set of ordered pairs that links elements of one set to another.",
+      "hi": "क्रमित युग्मों का समूह जो एक समुच्चय के तत्वों को दूसरे से जोड़ता है।"
+     }
+    },
+    {
+     "en": "Function",
+     "hi": "फलन",
+     "gloss": {
+      "en": "A relation in which no input is used twice with different outputs.",
+      "hi": "ऐसा संबंध जिसमें कोई इनपुट दो अलग आउटपुट के साथ नहीं आता।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: the Cartesian product A × B of two sets is",
+      "hi": "कक्षा 11: दो समुच्चयों A और B का कार्तीय गुणनफल A × B है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "the set of all ordered pairs (a, b) with a in A and b in B",
+       "hi": "सभी क्रमित युग्मों (a, b) का समूह जहाँ a, A में और b, B में"
+      },
+      "options": [
+       {
+        "en": "the common elements of A and B",
+        "hi": "A और B के साझा तत्व"
+       },
+       {
+        "en": "the subsets of A",
+        "hi": "A के उपसमुच्चय"
+       },
+       {
+        "en": "the sums a + b",
+        "hi": "a + b के जोड़"
+       },
+       {
+        "en": "the products ab",
+        "hi": "गुणनफल ab"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Every pair with the first from A and the second from B belongs to it.",
+        "hi": "A से पहला और B से दूसरा लेकर बना हर युग्म इसमें आता है।"
+       },
+       {
+        "en": "That is the intersection, not the product.",
+        "hi": "वह सर्वनिष्ठ है, गुणनफल नहीं।"
+       },
+       {
+        "en": "Subsets come from the power set.",
+        "hi": "उपसमुच्चय घात समुच्चय से आते हैं।"
+       },
+       {
+        "en": "A sum is one number, not a pair.",
+        "hi": "जोड़ एक संख्या है, युग्म नहीं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school list pairs each roll number with the student's name. The clerk says the list is a relation, and also a function.",
+      "hi": "स्कूल की एक सूची हर रोल नंबर के सामने छात्र का नाम लिखती है। क्लर्क कहता है यह सूची संबंध भी है और फलन भी।"
+     },
+     "question": {
+      "en": "Why is the same list both a relation and a function?",
+      "hi": "एक ही सूची संबंध भी और फलन भी क्यों है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two words, one idea growing",
+      "hi": "दो शब्द, एक विचार जो आगे बढ़ता है"
+     },
+     "plain": {
+      "en": "A relation is any pairing. A function is a pairing with one rule: no input gets two different partners.",
+      "hi": "संबंध कोई भी जोड़ी है। फलन वह जोड़ी है जिसमें एक नियम है: किसी इनपुट के दो अलग साथी नहीं।"
+     },
+     "body": [
+      {
+       "en": "Write the pairs of a relation as (input, output). The first entries form the domain, the second entries the range.",
+       "hi": "संबंध के युग्म (इनपुट, आउटपुट) की तरह लिखो। पहली संख्याएँ प्रांत बनाती हैं, दूसरी परिसर।"
+      },
+      {
+       "en": "A function adds one condition: the same input cannot appear with two different outputs.",
+       "hi": "फलन एक शर्त जोड़ता है: एक ही इनपुट दो अलग आउटपुट के साथ नहीं आ सकता।"
+      },
+      {
+       "en": "So every function is a relation, but a relation with a repeated input and two outputs is not a function.",
+       "hi": "इसलिए हर फलन संबंध है, पर जिस संबंध में एक इनपुट दो आउटपुट के साथ आए वह फलन नहीं।"
+      }
+     ],
+     "board": {
+      "en": "A relation from A to B is a subset of A × B. It is a function when each element of A appears in exactly one pair.",
+      "hi": "A से B तक संबंध, A × B का उपसमुच्चय है। जब A का हर तत्व ठीक एक युग्म में आए तो वह फलन है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What a relation and a function are",
+      "hi": "संबंध और फलन क्या हैं"
+     },
+     "caption": {
+      "en": "A table of four ideas: ordered pair, relation, function and domain, each with a short meaning and an example.",
+      "hi": "चार विचारों की तालिका: क्रमित युग्म, संबंध, फलन और प्रांत, हर एक के अर्थ और उदाहरण के साथ।"
+     },
+     "alt": {
+      "en": "A four-row table naming ordered pair, relation, function and domain, each with its meaning and one example.",
+      "hi": "चार पंक्तियों की तालिका जिसमें क्रमित युग्म, संबंध, फलन और प्रांत, हर एक का अर्थ और एक उदाहरण।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"140\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1a\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"140\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2a\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"140\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3a\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"140\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4a\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"140\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5a\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"140\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From pairs to a function",
+       "hi": "युग्मों से फलन तक"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it means",
+       "hi": "इसका अर्थ"
+      },
+      "r1a": {
+       "en": "ordered pair",
+       "hi": "क्रमित युग्म"
+      },
+      "r1b": {
+       "en": "(1, 2): order matters",
+       "hi": "(1, 2): क्रम मायने रखता है"
+      },
+      "r2a": {
+       "en": "relation",
+       "hi": "संबंध"
+      },
+      "r2b": {
+       "en": "any set of such pairs",
+       "hi": "ऐसे युग्मों का कोई भी समूह"
+      },
+      "r3a": {
+       "en": "function",
+       "hi": "फलन"
+      },
+      "r3b": {
+       "en": "one output for each input",
+       "hi": "हर इनपुट पर एक ही आउटपुट"
+      },
+      "r4a": {
+       "en": "domain",
+       "hi": "प्रांत"
+      },
+      "r4b": {
+       "en": "all the first entries",
+       "hi": "सारी पहली संख्याएँ"
+      },
+      "r5a": {
+       "en": "range",
+       "hi": "परिसर"
+      },
+      "r5b": {
+       "en": "all the second entries",
+       "hi": "सारी दूसरी संख्याएँ"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A = {1, 2, 3} and B = {2, 4, 5, 6}. The relation R = {(1, 2), (2, 4), (3, 6)} is given. Write its domain and range, and say whether it is a function.",
+      "hi": "A = {1, 2, 3} और B = {2, 4, 5, 6}। संबंध R = {(1, 2), (2, 4), (3, 6)} दिया है। इसका प्रांत और परिसर लिखो, और बताओ कि यह फलन है या नहीं।"
+     },
+     "steps": [
+      {
+       "en": "Collect the first entries: 1, 2, 3, so the domain is {1, 2, 3}.",
+       "hi": "पहली संख्याएँ लो: 1, 2, 3, इसलिए प्रांत {1, 2, 3} है।"
+      },
+      {
+       "en": "Collect the second entries: 2, 4, 6, so the range is {2, 4, 6}.",
+       "hi": "दूसरी संख्याएँ लो: 2, 4, 6, इसलिए परिसर {2, 4, 6} है।"
+      },
+      {
+       "en": "Each input 1, 2, 3 appears in exactly one pair, so no input has two outputs.",
+       "hi": "हर इनपुट 1, 2, 3 ठीक एक युग्म में है, इसलिए किसी इनपुट के दो आउटपुट नहीं।"
+      },
+      {
+       "en": "Therefore R is a function from A to B.",
+       "hi": "इसलिए R, A से B तक एक फलन है।"
+      }
+     ],
+     "answer": {
+      "en": "Domain {1, 2, 3}, range {2, 4, 6}; R is a function.",
+      "hi": "प्रांत {1, 2, 3}, परिसर {2, 4, 6}; R एक फलन है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now R = {(1, 2), (1, 3), (2, 4)} on the same sets. Which entry breaks the rule for a function?",
+       "hi": "अब उसी समुच्चय पर R = {(1, 2), (1, 3), (2, 4)}। कौन-सी प्रविष्टि फलन का नियम तोड़ती है?"
+      },
+      "shown": [
+       {
+        "en": "The input 1 appears twice, with outputs 2 and 3.",
+        "hi": "इनपुट 1 दो बार आया है, आउटपुट 2 और 3 के साथ।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Why is R = {(1, 2), (1, 3), (2, 4)} not a function?",
+        "hi": "R = {(1, 2), (1, 3), (2, 4)} फलन क्यों नहीं है?"
+       },
+       "options": [
+        {
+         "en": "Because the pairs are written in brackets",
+         "hi": "क्योंकि युग्म कोष्ठक में लिखे हैं"
+        },
+        {
+         "en": "Because 1 has two different outputs",
+         "hi": "क्योंकि 1 के दो अलग आउटपुट हैं"
+        },
+        {
+         "en": "Because 2 is used once",
+         "hi": "क्योंकि 2 एक बार आया है"
+        },
+        {
+         "en": "Because the range has three numbers",
+         "hi": "क्योंकि परिसर में तीन संख्याएँ हैं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Brackets are only how we write a pair.",
+         "hi": "कोष्ठक सिर्फ़ युग्म लिखने का तरीक़ा है।"
+        },
+        {
+         "en": "One input, two outputs: the rule for a function breaks.",
+         "hi": "एक इनपुट, दो आउटपुट: फलन का नियम टूटता है।"
+        },
+        {
+         "en": "Using 2 once is perfectly allowed.",
+         "hi": "2 का एक बार आना बिलकुल ठीक है।"
+        },
+        {
+         "en": "The size of the range does not matter.",
+         "hi": "परिसर का आकार मायने नहीं रखता।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Check the inputs one by one: which input appears in two pairs?",
+      "hi": "इनपुट एक-एक करके देखो: कौन-सा इनपुट दो युग्मों में आया है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these relations on {1, 2, 3} is a function?",
+       "hi": "इनमें से कौन {1, 2, 3} पर फलन है?"
+      },
+      "options": [
+       {
+        "en": "{(2, 1), (2, 2), (3, 3)}",
+        "hi": "{(2, 1), (2, 2), (3, 3)}"
+       },
+       {
+        "en": "{(1, 1), (3, 2), (3, 3)}",
+        "hi": "{(1, 1), (3, 2), (3, 3)}"
+       },
+       {
+        "en": "{(1, 2), (2, 3), (3, 1)}",
+        "hi": "{(1, 2), (2, 3), (3, 1)}"
+       },
+       {
+        "en": "{(1, 2), (1, 3), (2, 1)}",
+        "hi": "{(1, 2), (1, 3), (2, 1)}"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Input 2 has outputs 1 and 2.",
+        "hi": "इनपुट 2 के आउटपुट 1 और 2 हैं।"
+       },
+       {
+        "en": "Input 3 has outputs 2 and 3.",
+        "hi": "इनपुट 3 के आउटपुट 2 और 3 हैं।"
+       },
+       {
+        "en": "Every input appears once, so it is a function.",
+        "hi": "हर इनपुट एक बार आया है, इसलिए यह फलन है।"
+       },
+       {
+        "en": "Input 1 has outputs 2 and 3.",
+        "hi": "इनपुट 1 के आउटपुट 2 और 3 हैं।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A relation needs a rule for every input.",
+      "hi": "संबंध के लिए हर इनपुट पर नियम चाहिए।"
+     },
+     "right": {
+      "en": "A relation may pair one input with two outputs; a function may not.",
+      "hi": "संबंध एक इनपुट को दो आउटपुट से जोड़ सकता है; फलन नहीं।"
+     },
+     "why": {
+      "en": "The function rule is about inputs, not about how many outputs the range holds.",
+      "hi": "फलन का नियम इनपुट पर है, इस पर नहीं कि परिसर में कितने आउटपुट हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A relation is any set of ordered pairs; its first entries form the domain and its second entries the range.",
+       "hi": "संबंध क्रमित युग्मों का कोई भी समूह है; पहली प्रविष्टियाँ प्रांत और दूसरी परिसर बनाती हैं।"
+      },
+      {
+       "en": "A function is a relation where each input has exactly one output.",
+       "hi": "फलन वह संबंध है जिसमें हर इनपुट का ठीक एक आउटपुट होता है।"
+      },
+      {
+       "en": "Every function is a relation, but not every relation is a function.",
+       "hi": "हर फलन संबंध है, पर हर संबंध फलन नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The roll-number list is a relation because it is a set of pairs, and a function because no roll number is written against two different students. One property, added to a relation, makes it a function.",
+      "hi": "रोल नंबर की सूची संबंध है क्योंकि वह युग्मों का समूह है, और फलन है क्योंकि किसी रोल नंबर के सामने दो अलग छात्र नहीं लिखे। संबंध में एक गुण जोड़ने से वह फलन बन जाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A relation from A to B is a subset of",
+       "hi": "A से B तक संबंध किसका उपसमुच्चय है"
+      },
+      "options": [
+       {
+        "en": "A ∪ B",
+        "hi": "A ∪ B"
+       },
+       {
+        "en": "A ∩ B",
+        "hi": "A ∩ B"
+       },
+       {
+        "en": "B − A",
+        "hi": "B − A"
+       },
+       {
+        "en": "A × B",
+        "hi": "A × B"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A union holds single elements, not pairs.",
+        "hi": "संघ में अकेले तत्व हैं, युग्म नहीं।"
+       },
+       {
+        "en": "The intersection is smaller than either set.",
+        "hi": "सर्वनिष्ठ दोनों से छोटा होता है।"
+       },
+       {
+        "en": "A difference of sets gives elements, not pairs.",
+        "hi": "समुच्चयों का अंतर तत्व देता है, युग्म नहीं।"
+       },
+       {
+        "en": "It is a set of pairs, one from each set.",
+        "hi": "यह युग्मों का समूह है, हर समुच्चय से एक।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For R = {(1, 2), (2, 3), (4, 5)}, the domain is",
+       "hi": "R = {(1, 2), (2, 3), (4, 5)} के लिए प्रांत है"
+      },
+      "options": [
+       {
+        "en": "{1, 2, 4}",
+        "hi": "{1, 2, 4}"
+       },
+       {
+        "en": "{2, 3, 5}",
+        "hi": "{2, 3, 5}"
+       },
+       {
+        "en": "{1, 5}",
+        "hi": "{1, 5}"
+       },
+       {
+        "en": "{1, 2, 3, 4, 5}",
+        "hi": "{1, 2, 3, 4, 5}"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Domain is the first entries.",
+        "hi": "प्रांत पहली प्रविष्टियाँ हैं।"
+       },
+       {
+        "en": "Those are the second entries, the range.",
+        "hi": "वे दूसरी प्रविष्टियाँ हैं, परिसर।"
+       },
+       {
+        "en": "That is the pair of extreme values.",
+        "hi": "वह सिरों के दो मान हैं।"
+       },
+       {
+        "en": "That mixes both sets.",
+        "hi": "वह दोनों समुच्चय मिला देता है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A relation pairs one input with two different outputs. It is",
+       "hi": "एक संबंध एक इनपुट को दो अलग आउटपुट से जोड़ता है। वह है"
+      },
+      "options": [
+       {
+        "en": "a universal relation",
+        "hi": "सार्वत्रिक संबंध"
+       },
+       {
+        "en": "not a function",
+        "hi": "फलन नहीं"
+       },
+       {
+        "en": "a function",
+        "hi": "फलन"
+       },
+       {
+        "en": "an empty relation",
+        "hi": "रिक्त संबंध"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Universal means every pair is present.",
+        "hi": "सार्वत्रिक का मतलब हर युग्म मौजूद।"
+       },
+       {
+        "en": "One input, two outputs breaks the function rule.",
+        "hi": "एक इनपुट, दो आउटपुट फलन का नियम तोड़ता है।"
+       },
+       {
+        "en": "A function allows only one output per input.",
+        "hi": "फलन में हर इनपुट पर सिर्फ़ एक आउटपुट।"
+       },
+       {
+        "en": "Empty means no pairs at all.",
+        "hi": "रिक्त का मतलब कोई युग्म नहीं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The range of R = {(1, 2), (2, 4), (3, 6)} is",
+       "hi": "R = {(1, 2), (2, 4), (3, 6)} का परिसर है"
+      },
+      "options": [
+       {
+        "en": "{1, 6}",
+        "hi": "{1, 6}"
+       },
+       {
+        "en": "{4}",
+        "hi": "{4}"
+       },
+       {
+        "en": "{2, 4, 6}",
+        "hi": "{2, 4, 6}"
+       },
+       {
+        "en": "{1, 2, 3}",
+        "hi": "{1, 2, 3}"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is only the ends of the domain.",
+        "hi": "वह सिर्फ़ प्रांत के सिरे हैं।"
+       },
+       {
+        "en": "That is one middle value.",
+        "hi": "वह बीच का एक मान है।"
+       },
+       {
+        "en": "Range is the second entries.",
+        "hi": "परिसर दूसरी प्रविष्टियाँ हैं।"
+       },
+       {
+        "en": "That is the domain.",
+        "hi": "वह प्रांत है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Every function is also",
+       "hi": "हर फलन यह भी है"
+      },
+      "options": [
+       {
+        "en": "a Cartesian product",
+        "hi": "एक कार्तीय गुणनफल"
+       },
+       {
+        "en": "an empty set",
+        "hi": "एक रिक्त समुच्चय"
+       },
+       {
+        "en": "a range",
+        "hi": "एक परिसर"
+       },
+       {
+        "en": "a relation",
+        "hi": "एक संबंध"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A product is a bigger set of all pairs.",
+        "hi": "गुणनफल सारे युग्मों का बड़ा समुच्चय है।"
+       },
+       {
+        "en": "A function with pairs is not empty.",
+        "hi": "युग्मों वाला फलन रिक्त नहीं।"
+       },
+       {
+        "en": "A range is the set of outputs, not the pairing.",
+        "hi": "परिसर आउटपुट का समुच्चय है, जोड़ी नहीं।"
+       },
+       {
+        "en": "A function is a special set of pairs, so it is a relation.",
+        "hi": "फलन युग्मों का ख़ास समूह है, इसलिए वह संबंध है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which set of pairs is NOT a function?",
+       "hi": "युग्मों का कौन समूह फलन नहीं है?"
+      },
+      "options": [
+       {
+        "en": "{(1, 1), (1, 2), (1, 3)}",
+        "hi": "{(1, 1), (1, 2), (1, 3)}"
+       },
+       {
+        "en": "{(1, 2), (2, 2), (3, 2)}",
+        "hi": "{(1, 2), (2, 2), (3, 2)}"
+       },
+       {
+        "en": "{(1, 3), (2, 3), (3, 3)}",
+        "hi": "{(1, 3), (2, 3), (3, 3)}"
+       },
+       {
+        "en": "{(1, 1), (2, 1), (3, 1)}",
+        "hi": "{(1, 1), (2, 1), (3, 1)}"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Input 1 has three outputs, so it fails.",
+        "hi": "इनपुट 1 के तीन आउटपुट हैं, इसलिए यह फेल।"
+       },
+       {
+        "en": "Each input appears once.",
+        "hi": "हर इनपुट एक बार आया है।"
+       },
+       {
+        "en": "Each input appears once here too.",
+        "hi": "यहाँ भी हर इनपुट एक बार आया है।"
+       },
+       {
+        "en": "Many inputs with one output is allowed.",
+        "hi": "कई इनपुट, एक आउटपुट ठीक है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A function from A to B uses every element of A. Then its domain is",
+       "hi": "A से B तक का फलन A के हर तत्व का इस्तेमाल करता है। तब उसका प्रांत है"
+      },
+      "options": [
+       {
+        "en": "the empty set",
+        "hi": "रिक्त समुच्चय"
+       },
+       {
+        "en": "the whole set A",
+        "hi": "पूरा समुच्चय A"
+       },
+       {
+        "en": "the whole set B",
+        "hi": "पूरा समुच्चय B"
+       },
+       {
+        "en": "the range",
+        "hi": "परिसर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A used set cannot be empty.",
+        "hi": "इस्तेमाल हुआ समुच्चय रिक्त नहीं होता।"
+       },
+       {
+        "en": "Every input of A is used, so the domain is A.",
+        "hi": "A का हर इनपुट इस्तेमाल हुआ, इसलिए प्रांत A है।"
+       },
+       {
+        "en": "B holds the outputs, not the inputs.",
+        "hi": "B में आउटपुट हैं, इनपुट नहीं।"
+       },
+       {
+        "en": "The range sits inside B.",
+        "hi": "परिसर B के अंदर है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A shop's price list pairs each item with its price. It is a function because",
+       "hi": "दुकान की सूची हर वस्तु के सामने उसका दाम लिखती है। वह फलन है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the list is long",
+        "hi": "सूची लंबी है"
+       },
+       {
+        "en": "prices change",
+        "hi": "दाम बदलते हैं"
+       },
+       {
+        "en": "each item has one price",
+        "hi": "हर वस्तु का एक ही दाम है"
+       },
+       {
+        "en": "each price is a number",
+        "hi": "हर दाम एक संख्या है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Length has nothing to do with the rule.",
+        "hi": "लंबाई का नियम से कोई लेना-देना नहीं।"
+       },
+       {
+        "en": "Changing prices would break it, not make it.",
+        "hi": "दाम बदलना इसे तोड़ेगा, बनाएगा नहीं।"
+       },
+       {
+        "en": "One item, one price: that is the function rule.",
+        "hi": "एक वस्तु, एक दाम: यही फलन का नियम है।"
+       },
+       {
+        "en": "Being a number does not make a pairing a function.",
+        "hi": "संख्या होना जोड़ी को फलन नहीं बनाता।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic only fixes the vocabulary of pairs, relations and functions; the labs on relation types and function types in the next two topics do the work.",
+    "hi": "यह टॉपिक सिर्फ़ युग्म, संबंध और फलन की शब्दावली तय करता है; अगले दो टॉपिक की संबंध-प्रकार और फलन-प्रकार वाली लैब असली काम करती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Types of relations",
+    "hi": "संबंधों के प्रकार"
+   },
+   "short": {
+    "en": "Types of relations",
+    "hi": "संबंधों के प्रकार"
+   },
+   "minutes": 13,
+   "ncert": [
+    "1.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Test a relation for the reflexive, symmetric and transitive properties.",
+     "hi": "किसी संबंध को स्वतुल्य, सममित और संक्रामक होने की जाँच करना।"
+    },
+    {
+     "en": "Say why a relation that passes all three is called an equivalence relation.",
+     "hi": "जो संबंध तीनों जाँच पास करे उसे तुल्यता संबंध क्यों कहते हैं, यह बताना।"
+    },
+    {
+     "en": "Find the equivalence classes of a small relation.",
+     "hi": "छोटे संबंध के तुल्यता वर्ग निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Reflexive",
+     "hi": "स्वतुल्य",
+     "gloss": {
+      "en": "Every element is related to itself.",
+      "hi": "हर तत्व अपने से जुड़ा है।"
+     }
+    },
+    {
+     "en": "Symmetric",
+     "hi": "सममित",
+     "gloss": {
+      "en": "A pair can be read in either order.",
+      "hi": "युग्म दोनों क्रम में पढ़ा जा सकता है।"
+     }
+    },
+    {
+     "en": "Transitive",
+     "hi": "संक्रामक",
+     "gloss": {
+      "en": "Two steps can be replaced by one.",
+      "hi": "दो क़दमों की जगह एक क़दम।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: a relation on a set A is",
+      "hi": "इस चैप्टर का टॉपिक 1: समुच्चय A पर संबंध है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "a set of ordered pairs of elements of A",
+       "hi": "A के तत्वों के क्रमित युग्मों का समूह"
+      },
+      "options": [
+       {
+        "en": "a subset of the range only",
+        "hi": "सिर्फ़ परिसर का उपसमुच्चय"
+       },
+       {
+        "en": "a number attached to A",
+        "hi": "A से जुड़ी एक संख्या"
+       },
+       {
+        "en": "a pair of subsets of A",
+        "hi": "A के दो उपसमुच्चय"
+       },
+       {
+        "en": "a single element of A",
+        "hi": "A का एक तत्व"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A subset of A is not a set of pairs.",
+        "hi": "A का उपसमुच्चय युग्मों का समूह नहीं।"
+       },
+       {
+        "en": "A number is not a pairing.",
+        "hi": "संख्या जोड़ी नहीं है।"
+       },
+       {
+        "en": "Subsets are not ordered pairs.",
+        "hi": "उपसमुच्चय क्रमित युग्म नहीं हैं।"
+       },
+       {
+        "en": "Both entries come from A.",
+        "hi": "दोनों प्रविष्टियाँ A से आती हैं।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A hostel warden writes who shares a room with whom. Two students share a room exactly when they are in the same room number.",
+      "hi": "हॉस्टल का वार्डन लिखता है कौन किसके साथ कमरा साझा करता है। दो छात्र ठीक तब साझा करते हैं जब उनका कमरा नंबर एक हो।"
+     },
+     "question": {
+      "en": "Which three properties does this sharing relation have, and why does that matter?",
+      "hi": "इस साझा संबंध में कौन-से तीन गुण हैं, और यह क्यों मायने रखता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three tests you can always run",
+      "hi": "तीन जाँच जो हमेशा चल सकती हैं"
+     },
+     "plain": {
+      "en": "A relation is reflexive if every element is paired with itself, symmetric if every pair can be reversed, and transitive if two steps can be shortened to one.",
+      "hi": "संबंध स्वतुल्य है अगर हर तत्व अपने से जुड़ा हो, सममित अगर हर युग्म उलटा जा सके, और संक्रामक अगर दो क़दम एक में बदल सकें।"
+     },
+     "body": [
+      {
+       "en": "Write the diagonal pairs (a, a) first. If all of them are present, the relation is reflexive.",
+       "hi": "पहले (a, a) वाले युग्म लिखो। सब मौजूद हों तो संबंध स्वतुल्य है।"
+      },
+      {
+       "en": "For each (a, b), look for (b, a). One missing reverse breaks symmetry.",
+       "hi": "हर (a, b) के लिए (b, a) ढूँढो। एक उलटा युग्म छूटा तो सममित टूट गया।"
+      },
+      {
+       "en": "For each chain (a, b) then (b, c), look for the shortcut (a, c). A relation with all three is an equivalence relation.",
+       "hi": "हर ज़ंजीर (a, b) फिर (b, c) के लिए छोटा रास्ता (a, c) ढूँढो। तीनों गुण वाला संबंध तुल्यता संबंध है।"
+      }
+     ],
+     "board": {
+      "en": "R is an equivalence relation when it is reflexive, symmetric and transitive.",
+      "hi": "R तुल्यता संबंध है जब वह स्वतुल्य, सममित और संक्रामक हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The three properties of a relation",
+      "hi": "संबंध के तीन गुण"
+     },
+     "caption": {
+      "en": "A table of reflexive, symmetric and transitive, each with the test and one example on the set {1, 2, 3}.",
+      "hi": "स्वतुल्य, सममित और संक्रामक की तालिका, हर एक की जाँच और {1, 2, 3} पर एक उदाहरण।"
+     },
+     "alt": {
+      "en": "A three-row table naming reflexive, symmetric and transitive relations with the test for each and an example.",
+      "hi": "तीन पंक्तियों की तालिका जिसमें स्वतुल्य, सममित और संक्रामक संबंध, हर एक की जाँच और उदाहरण।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"226\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"164\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1a\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2a\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3a\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4a\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Three tests, one relation",
+       "hi": "तीन जाँच, एक संबंध"
+      },
+      "h1": {
+       "en": "property",
+       "hi": "गुण"
+      },
+      "h2": {
+       "en": "the test",
+       "hi": "जाँच"
+      },
+      "r1a": {
+       "en": "reflexive",
+       "hi": "स्वतुल्य"
+      },
+      "r1b": {
+       "en": "every (a, a) is in R",
+       "hi": "हर (a, a), R में है"
+      },
+      "r2a": {
+       "en": "symmetric",
+       "hi": "सममित"
+      },
+      "r2b": {
+       "en": "(a, b) brings (b, a)",
+       "hi": "(a, b) तो (b, a) भी"
+      },
+      "r3a": {
+       "en": "transitive",
+       "hi": "संक्रामक"
+      },
+      "r3b": {
+       "en": "(a, b), (b, c) give (a, c)",
+       "hi": "(a, b), (b, c) से (a, c)"
+      },
+      "r4a": {
+       "en": "equivalence",
+       "hi": "तुल्यता"
+      },
+      "r4b": {
+       "en": "all three together",
+       "hi": "तीनों एक साथ"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "On A = {1, 2, 3} take R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)}. Test all three properties.",
+      "hi": "A = {1, 2, 3} पर R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)} लो। तीनों गुण जाँचो।"
+     },
+     "steps": [
+      {
+       "en": "Reflexive: (1, 1), (2, 2) and (3, 3) are all present.",
+       "hi": "स्वतुल्य: (1, 1), (2, 2) और (3, 3) सब मौजूद हैं।"
+      },
+      {
+       "en": "Symmetric: (1, 2) has (2, 1) beside it, and the diagonal pairs reverse to themselves.",
+       "hi": "सममित: (1, 2) के साथ (2, 1) है, और विकर्ण युग्म ख़ुद उलटते हैं।"
+      },
+      {
+       "en": "Transitive: the only chains are (1, 2) then (2, 1), which needs (1, 1), and that is present.",
+       "hi": "संक्रामक: ज़ंजीरें सिर्फ़ (1, 2) फिर (2, 1) हैं, जिसके लिए (1, 1) चाहिए, और वह मौजूद है।"
+      },
+      {
+       "en": "All three hold, so R is an equivalence relation. Its classes are {1, 2} and {3}.",
+       "hi": "तीनों लागू हैं, इसलिए R तुल्यता संबंध है। इसके वर्ग {1, 2} और {3} हैं।"
+      }
+     ],
+     "answer": {
+      "en": "R is reflexive, symmetric and transitive, so it is an equivalence relation with classes {1, 2} and {3}.",
+      "hi": "R स्वतुल्य, सममित और संक्रामक है, इसलिए वह तुल्यता संबंध है जिसके वर्ग {1, 2} और {3} हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now drop (2, 1) from R. Which property is the first to fail?",
+       "hi": "अब R से (2, 1) हटा दो। सबसे पहले कौन-सा गुण टूटता है?"
+      },
+      "shown": [
+       {
+        "en": "Symmetry: (1, 2) is there but (2, 1) is gone.",
+        "hi": "सममिति: (1, 2) है पर (2, 1) चला गया।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With (2, 1) removed, R fails",
+        "hi": "(2, 1) हटाने पर R किसमें फेल है"
+       },
+       "options": [
+        {
+         "en": "symmetry",
+         "hi": "सममिति"
+        },
+        {
+         "en": "reflexivity",
+         "hi": "स्वतुल्यता"
+        },
+        {
+         "en": "transitivity",
+         "hi": "संक्रामकता"
+        },
+        {
+         "en": "nothing",
+         "hi": "कुछ नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "(1, 2) has lost its partner (2, 1).",
+         "hi": "(1, 2) का साथी (2, 1) छूट गया।"
+        },
+        {
+         "en": "The diagonal pairs are untouched.",
+         "hi": "विकर्ण युग्म छुए नहीं गए।"
+        },
+        {
+         "en": "The remaining chains still close.",
+         "hi": "बची ज़ंजीरें अब भी पूरी हैं।"
+        },
+        {
+         "en": "One property did break.",
+         "hi": "एक गुण ज़रूर टूटा है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch01-relation-types",
+     "before": {
+      "en": "The lab shows a relation on a small set and asks which property fails. Predict before you tap.",
+      "hi": "लैब छोटे समुच्चय पर संबंध दिखाती है और पूछती है कौन-सा गुण टूटता है। टैप से पहले अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "One missing pair was enough to break the property, exactly as the test predicts.",
+      "hi": "एक छूटा युग्म गुण तोड़ने के लिए काफ़ी था, ठीक जैसे जाँच बताती है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Check the diagonal first, then look for a missing reverse pair.",
+      "hi": "पहले विकर्ण देखो, फिर छूटा उलटा युग्म ढूँढो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "On {1, 2, 3}, which relation is symmetric?",
+       "hi": "{1, 2, 3} पर कौन संबंध सममित है?"
+      },
+      "options": [
+       {
+        "en": "{(1, 2), (3, 1)}",
+        "hi": "{(1, 2), (3, 1)}"
+       },
+       {
+        "en": "{(1, 2), (2, 1), (3, 3)}",
+        "hi": "{(1, 2), (2, 1), (3, 3)}"
+       },
+       {
+        "en": "{(1, 2), (2, 3), (1, 3)}",
+        "hi": "{(1, 2), (2, 3), (1, 3)}"
+       },
+       {
+        "en": "{(1, 1), (1, 2), (2, 3)}",
+        "hi": "{(1, 1), (1, 2), (2, 3)}"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "(1, 2) has no (2, 1) and (3, 1) has no (1, 3).",
+        "hi": "(1, 2) के साथ (2, 1) नहीं और (3, 1) के साथ (1, 3) नहीं।"
+       },
+       {
+        "en": "Every pair has its reverse.",
+        "hi": "हर युग्म का उलटा मौजूद है।"
+       },
+       {
+        "en": "(1, 2) has no (2, 1).",
+        "hi": "(1, 2) के साथ (2, 1) नहीं।"
+       },
+       {
+        "en": "(1, 2) has no (2, 1) here either.",
+        "hi": "यहाँ भी (1, 2) के साथ (2, 1) नहीं।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Reflexive and symmetric sound alike.",
+      "hi": "स्वतुल्य और सममित एक जैसे लगते हैं।"
+     },
+     "right": {
+      "en": "Reflexive is about an element and itself; symmetric is about a pair and its reverse.",
+      "hi": "स्वतुल्य तत्व और उसके ख़ुद के बारे में है; सममित युग्म और उसके उलटे के बारे में।"
+     },
+     "why": {
+      "en": "A relation can be symmetric and not reflexive, so the two tests are independent.",
+      "hi": "संबंध सममित हो सकता है और स्वतुल्य नहीं, इसलिए दोनों जाँच अलग हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Reflexive: every (a, a) is present.",
+       "hi": "स्वतुल्य: हर (a, a) मौजूद।"
+      },
+      {
+       "en": "Symmetric: every (a, b) brings (b, a).",
+       "hi": "सममित: हर (a, b) के साथ (b, a)।"
+      },
+      {
+       "en": "Transitive: (a, b) and (b, c) bring (a, c); all three together make an equivalence relation.",
+       "hi": "संक्रामक: (a, b) और (b, c) से (a, c); तीनों मिलकर तुल्यता संबंध।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Sharing a room is reflexive, because everyone is in their own room; symmetric, because sharing works both ways; and transitive, because if two students share a room and one of them shares with a third, all three are in that room. So it is an equivalence relation, and its classes are the rooms.",
+      "hi": "कमरा साझा करना स्वतुल्य है, क्योंकि हर कोई अपने कमरे में है; सममित है, क्योंकि साझा करना दोनों तरफ़ चलता है; और संक्रामक है, क्योंकि अगर दो छात्र एक कमरा साझा करें और उनमें से एक तीसरे के साथ, तो तीनों उसी कमरे में हैं। इसलिए यह तुल्यता संबंध है, और इसके वर्ग कमरे हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "R = {(1, 1), (2, 2)} on {1, 2, 3} is",
+       "hi": "{1, 2, 3} पर R = {(1, 1), (2, 2)} है"
+      },
+      "options": [
+       {
+        "en": "transitive",
+        "hi": "संक्रामक"
+       },
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       },
+       {
+        "en": "not reflexive",
+        "hi": "स्वतुल्य नहीं"
+       },
+       {
+        "en": "reflexive",
+        "hi": "स्वतुल्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Transitivity is not the issue here.",
+        "hi": "यहाँ मामला संक्रामकता का नहीं।"
+       },
+       {
+        "en": "It is symmetric, but the question asks about reflexivity.",
+        "hi": "यह सममित है, पर सवाल स्वतुल्यता का है।"
+       },
+       {
+        "en": "(3, 3) is missing.",
+        "hi": "(3, 3) नहीं है।"
+       },
+       {
+        "en": "Every element needs its own pair.",
+        "hi": "हर तत्व को अपना युग्म चाहिए।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A relation that is reflexive, symmetric and transitive is called",
+       "hi": "स्वतुल्य, सममित और संक्रामक संबंध कहलाता है"
+      },
+      "options": [
+       {
+        "en": "a function",
+        "hi": "फलन"
+       },
+       {
+        "en": "an empty relation",
+        "hi": "रिक्त संबंध"
+       },
+       {
+        "en": "a universal relation",
+        "hi": "सार्वत्रिक संबंध"
+       },
+       {
+        "en": "an equivalence relation",
+        "hi": "तुल्यता संबंध"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A function is a different idea.",
+        "hi": "फलन अलग विचार है।"
+       },
+       {
+        "en": "Empty means no pairs.",
+        "hi": "रिक्त का मतलब कोई युग्म नहीं।"
+       },
+       {
+        "en": "Universal is only one extreme case.",
+        "hi": "सार्वत्रिक सिर्फ़ एक सिरा है।"
+       },
+       {
+        "en": "Those three together define equivalence.",
+        "hi": "ये तीनों मिलकर तुल्यता तय करते हैं।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "{(1, 2), (2, 1)} on {1, 2} is",
+       "hi": "{1, 2} पर {(1, 2), (2, 1)} है"
+      },
+      "options": [
+       {
+        "en": "symmetric but not reflexive",
+        "hi": "सममित पर स्वतुल्य नहीं"
+       },
+       {
+        "en": "reflexive",
+        "hi": "स्वतुल्य"
+       },
+       {
+        "en": "transitive and reflexive",
+        "hi": "संक्रामक और स्वतुल्य"
+       },
+       {
+        "en": "an equivalence relation",
+        "hi": "तुल्यता संबंध"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The reverse pairs are there; (1, 1) and (2, 2) are not.",
+        "hi": "उलटे युग्म हैं; (1, 1) और (2, 2) नहीं।"
+       },
+       {
+        "en": "The diagonal is empty.",
+        "hi": "विकर्ण ख़ाली है।"
+       },
+       {
+        "en": "(1, 2) and (2, 1) need (1, 1).",
+        "hi": "(1, 2) और (2, 1) के लिए (1, 1) चाहिए।"
+       },
+       {
+        "en": "It fails reflexivity, so not equivalence.",
+        "hi": "स्वतुल्यता में फेल, इसलिए तुल्यता नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The number of equivalence classes of 'same remainder on division by 3' on the integers is",
+       "hi": "पूर्णांकों पर '3 से भाग देने पर वही शेष' के तुल्यता वर्गों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "infinitely many",
+        "hi": "अनंत"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Each integer falls in one of three classes.",
+        "hi": "हर पूर्णांक तीन में से एक वर्ग में है।"
+       },
+       {
+        "en": "The remainders are 0, 1 and 2.",
+        "hi": "शेष 0, 1 और 2 हैं।"
+       },
+       {
+        "en": "There are three remainders, not two.",
+        "hi": "शेष तीन हैं, दो नहीं।"
+       },
+       {
+        "en": "Nine would be the squares of remainders.",
+        "hi": "नौ शेषों के वर्ग होते।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If (a, b) and (b, c) in R force (a, c) in R, then R is",
+       "hi": "यदि (a, b) और (b, c) के R में होने से (a, c) का R में होना ज़रूरी हो, तो R है"
+      },
+      "options": [
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       },
+       {
+        "en": "empty",
+        "hi": "रिक्त"
+       },
+       {
+        "en": "transitive",
+        "hi": "संक्रामक"
+       },
+       {
+        "en": "reflexive",
+        "hi": "स्वतुल्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Symmetry is about reversing a pair.",
+        "hi": "सममिति युग्म उलटने की बात है।"
+       },
+       {
+        "en": "An empty relation has no such chains.",
+        "hi": "रिक्त संबंध में ऐसी ज़ंजीरें नहीं।"
+       },
+       {
+        "en": "Two steps shorten to one.",
+        "hi": "दो क़दम एक में बदलते हैं।"
+       },
+       {
+        "en": "Reflexivity is about (a, a).",
+        "hi": "स्वतुल्यता (a, a) की बात है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "On {1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2)} is",
+       "hi": "{1, 2, 3} पर {(1, 1), (2, 2), (3, 3), (1, 2)} है"
+      },
+      "options": [
+       {
+        "en": "an equivalence relation",
+        "hi": "तुल्यता संबंध"
+       },
+       {
+        "en": "symmetric but not reflexive",
+        "hi": "सममित पर स्वतुल्य नहीं"
+       },
+       {
+        "en": "only symmetric",
+        "hi": "सिर्फ़ सममित"
+       },
+       {
+        "en": "reflexive and transitive but not symmetric",
+        "hi": "स्वतुल्य और संक्रामक पर सममित नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Equivalence needs symmetry too.",
+        "hi": "तुल्यता के लिए सममिति भी चाहिए।"
+       },
+       {
+        "en": "The diagonal is complete.",
+        "hi": "विकर्ण पूरा है।"
+       },
+       {
+        "en": "It is not symmetric at all.",
+        "hi": "यह सममित है ही नहीं।"
+       },
+       {
+        "en": "All diagonals are present, (1, 2) needs no further step, and (2, 1) is missing.",
+        "hi": "सब विकर्ण मौजूद, (1, 2) से आगे कुछ नहीं चाहिए, और (2, 1) नहीं है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A relation that pairs every element with every element of A is",
+       "hi": "जो संबंध A के हर तत्व को हर तत्व से जोड़े वह है"
+      },
+      "options": [
+       {
+        "en": "the universal relation",
+        "hi": "सार्वत्रिक संबंध"
+       },
+       {
+        "en": "the empty relation",
+        "hi": "रिक्त संबंध"
+       },
+       {
+        "en": "a function",
+        "hi": "फलन"
+       },
+       {
+        "en": "a partial order",
+        "hi": "आंशिक क्रम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "All of A × A is present.",
+        "hi": "पूरा A × A मौजूद है।"
+       },
+       {
+        "en": "Empty is the opposite extreme.",
+        "hi": "रिक्त उलटा सिरा है।"
+       },
+       {
+        "en": "A function needs one output per input.",
+        "hi": "फलन में हर इनपुट पर एक आउटपुट।"
+       },
+       {
+        "en": "A partial order is antisymmetric.",
+        "hi": "आंशिक क्रम प्रतिसममित होता है।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "'Same class' among students has equivalence classes equal to",
+       "hi": "छात्रों में 'एक ही कक्षा' के तुल्यता वर्ग हैं"
+      },
+      "options": [
+       {
+        "en": "the teachers",
+        "hi": "शिक्षक"
+       },
+       {
+        "en": "the classes themselves",
+        "hi": "कक्षाएँ ख़ुद"
+       },
+       {
+        "en": "the students",
+        "hi": "छात्र"
+       },
+       {
+        "en": "the school",
+        "hi": "स्कूल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Teachers are outside the relation.",
+        "hi": "शिक्षक इस संबंध से बाहर हैं।"
+       },
+       {
+        "en": "Everyone in a class is grouped with that class.",
+        "hi": "एक कक्षा का हर छात्र उस कक्षा में समूहित है।"
+       },
+       {
+        "en": "Students are the elements, not the groups.",
+        "hi": "छात्र तत्व हैं, समूह नहीं।"
+       },
+       {
+        "en": "The school is the whole set.",
+        "hi": "स्कूल पूरा समुच्चय है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Types of functions: one-one, onto, bijective",
+    "hi": "फलनों के प्रकार: एकैकी, आच्छादक, एकैकी आच्छादक"
+   },
+   "short": {
+    "en": "One-one and onto",
+    "hi": "एकैकी और आच्छादक"
+   },
+   "minutes": 13,
+   "ncert": [
+    "1.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Test a function for one-one and for onto.",
+     "hi": "किसी फलन को एकैकी और आच्छादक होने की जाँच करना।"
+    },
+    {
+     "en": "Use the horizontal line test on a graph.",
+     "hi": "ग्राफ़ पर क्षैतिज रेखा परीक्षण लगाना।"
+    },
+    {
+     "en": "Say when a function is bijective.",
+     "hi": "फलन कब एकैकी आच्छादक होता है, यह बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "One-one",
+     "hi": "एकैकी",
+     "gloss": {
+      "en": "No two inputs share an output.",
+      "hi": "किसी दो इनपुट का आउटपुट एक नहीं।"
+     }
+    },
+    {
+     "en": "Onto",
+     "hi": "आच्छादक",
+     "gloss": {
+      "en": "Every element of the codomain is reached.",
+      "hi": "सहप्रांत का हर तत्व मिलता है।"
+     }
+    },
+    {
+     "en": "Bijective",
+     "hi": "एकैकी आच्छादक",
+     "gloss": {
+      "en": "One-one and onto at the same time.",
+      "hi": "एकैकी और आच्छादक, दोनों एक साथ।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: an equivalence relation has which three properties?",
+      "hi": "इस चैप्टर का टॉपिक 2: तुल्यता संबंध में कौन-से तीन गुण हैं?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "reflexive, symmetric, transitive",
+       "hi": "स्वतुल्य, सममित, संक्रामक"
+      },
+      "options": [
+       {
+        "en": "one-one and onto",
+        "hi": "एकैकी और आच्छादक"
+       },
+       {
+        "en": "reflexive and transitive only",
+        "hi": "सिर्फ़ स्वतुल्य और संक्रामक"
+       },
+       {
+        "en": "reflexive and symmetric only",
+        "hi": "सिर्फ़ स्वतुल्य और सममित"
+       },
+       {
+        "en": "symmetric and transitive only",
+        "hi": "सिर्फ़ सममित और संक्रामक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Reflexivity is missing there.",
+        "hi": "वहाँ स्वतुल्यता छूट जाती है।"
+       },
+       {
+        "en": "Symmetry is missing there.",
+        "hi": "वहाँ सममिति छूट जाती है।"
+       },
+       {
+        "en": "All three are needed.",
+        "hi": "तीनों चाहिए।"
+       },
+       {
+        "en": "Reflexivity is part of it too.",
+        "hi": "स्वतुल्यता भी इसमें है।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school gives every student a locker. Two students cannot share a locker, and every locker is given out.",
+      "hi": "स्कूल हर छात्र को एक लॉकर देता है। दो छात्र एक लॉकर साझा नहीं कर सकते, और हर लॉकर बाँट दिया जाता है।"
+     },
+     "question": {
+      "en": "What does that say about the pairing of students and lockers?",
+      "hi": "छात्रों और लॉकरों की जोड़ी के बारे में यह क्या बताता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two questions, two answers",
+      "hi": "दो सवाल, दो जवाब"
+     },
+     "plain": {
+      "en": "A function can be checked twice: does any output repeat, and is any element of the codomain left out?",
+      "hi": "फलन की दो जाँच होती हैं: कोई आउटपुट दोहराता है क्या, और सहप्रांत का कोई तत्व छूटा है क्या?"
+     },
+     "body": [
+      {
+       "en": "One-one asks about repeats among the outputs. If two inputs give the same output, the function is not one-one.",
+       "hi": "एकैकी आउटपुट में दोहराव देखता है। दो इनपुट एक ही आउटपुट दें तो फलन एकैकी नहीं।"
+      },
+      {
+       "en": "Onto asks about gaps. If some element of B is never reached, the function is not onto.",
+       "hi": "आच्छादक ख़ाली जगह देखता है। B का कोई तत्व कभी न मिले तो फलन आच्छादक नहीं।"
+      },
+      {
+       "en": "A function that passes both tests is bijective, and only such a function can be undone.",
+       "hi": "दोनों जाँच पास करने वाला फलन एकैकी आच्छादक है, और सिर्फ़ ऐसा फलन उलटा जा सकता है।"
+      }
+     ],
+     "board": {
+      "en": "f: A → B is one-one if f(x₁) = f(x₂) forces x₁ = x₂, and onto if every b in B equals f(a) for some a in A.",
+      "hi": "f: A → B एकैकी है अगर f(x₁) = f(x₂) से x₁ = x₂ निकले, और आच्छादक अगर B का हर b किसी a के लिए f(a) हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One-one, onto, bijective",
+      "hi": "एकैकी, आच्छादक, एकैकी आच्छादक"
+     },
+     "caption": {
+      "en": "A table of the three kinds of function, the test for each, and one example on small sets.",
+      "hi": "तीन प्रकार के फलनों की तालिका, हर एक की जाँच, और छोटे समुच्चय पर एक उदाहरण।"
+     },
+     "alt": {
+      "en": "A three-row table naming one-one, onto and bijective functions with the test for each and an example.",
+      "hi": "तीन पंक्तियों की तालिका जिसमें एकैकी, आच्छादक और एकैकी आच्छादक फलन, हर एक की जाँच और उदाहरण।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"226\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"164\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"140\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"140\" y=\"88\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"140\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"140\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"140\" y=\"178\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Which kind of function?",
+       "hi": "कौन-सा फलन?"
+      },
+      "h1": {
+       "en": "kind",
+       "hi": "प्रकार"
+      },
+      "h2": {
+       "en": "what it means",
+       "hi": "क्या अर्थ"
+      },
+      "r1": {
+       "en": "one-one",
+       "hi": "एकैकी"
+      },
+      "r1b": {
+       "en": "different inputs, different outputs",
+       "hi": "अलग इनपुट, अलग आउटपुट"
+      },
+      "r2": {
+       "en": "onto",
+       "hi": "आच्छादक"
+      },
+      "r2b": {
+       "en": "every element of B is used",
+       "hi": "B का हर तत्व इस्तेमाल"
+      },
+      "r3": {
+       "en": "bijective",
+       "hi": "एकैकी आच्छादक"
+      },
+      "r3b": {
+       "en": "one-one and onto together",
+       "hi": "दोनों एक साथ"
+      },
+      "r4": {
+       "en": "test",
+       "hi": "जाँच"
+      },
+      "r4b": {
+       "en": "a horizontal line meets once",
+       "hi": "क्षैतिज रेखा एक बार मिले"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "f: R → R, f(x) = 2x + 1. Is f one-one? Is it onto?",
+      "hi": "f: R → R, f(x) = 2x + 1। क्या f एकैकी है? क्या आच्छादक है?"
+     },
+     "steps": [
+      {
+       "en": "Suppose f(x₁) = f(x₂). Then 2x₁ + 1 = 2x₂ + 1.",
+       "hi": "मानो f(x₁) = f(x₂)। तब 2x₁ + 1 = 2x₂ + 1।"
+      },
+      {
+       "en": "Subtract 1 and divide by 2: x₁ = x₂, so f is one-one.",
+       "hi": "1 घटाकर 2 से भाग दो: x₁ = x₂, इसलिए f एकैकी है।"
+      },
+      {
+       "en": "Take any b in R and set x = (b − 1)/2. Then f(x) = b, so every b is reached.",
+       "hi": "R का कोई भी b लो और x = (b − 1)/2 रखो। तब f(x) = b, इसलिए हर b मिलता है।"
+      },
+      {
+       "en": "So f is both one-one and onto: it is bijective.",
+       "hi": "इसलिए f एकैकी और आच्छादक दोनों है: वह एकैकी आच्छादक है।"
+      }
+     ],
+     "answer": {
+      "en": "Yes to both, so f is bijective.",
+      "hi": "दोनों हाँ, इसलिए f एकैकी आच्छादक है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now take g: R → R, g(x) = x². Which test does it fail?",
+       "hi": "अब g: R → R, g(x) = x² लो। वह कौन-सी जाँच में फेल है?"
+      },
+      "shown": [
+       {
+        "en": "g(2) = g(−2) = 4, so two inputs share an output.",
+        "hi": "g(2) = g(−2) = 4, इसलिए दो इनपुट का आउटपुट एक है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For g(x) = x² on R, the function is",
+        "hi": "R पर g(x) = x² के लिए फलन है"
+       },
+       "options": [
+        {
+         "en": "one-one but not onto",
+         "hi": "एकैकी पर आच्छादक नहीं"
+        },
+        {
+         "en": "onto but not one-one",
+         "hi": "आच्छादक पर एकैकी नहीं"
+        },
+        {
+         "en": "bijective",
+         "hi": "एकैकी आच्छादक"
+        },
+        {
+         "en": "neither one-one nor onto",
+         "hi": "न एकैकी न आच्छादक"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "It repeats outputs, so it is not one-one.",
+         "hi": "यह आउटपुट दोहराता है, इसलिए एकैकी नहीं।"
+        },
+        {
+         "en": "Negative numbers are never reached.",
+         "hi": "ऋणात्मक संख्याएँ कभी नहीं मिलतीं।"
+        },
+        {
+         "en": "It fails both tests.",
+         "hi": "यह दोनों जाँच में फेल है।"
+        },
+        {
+         "en": "2 and −2 share 4, and no negative output is reached.",
+         "hi": "2 और −2 का आउटपुट 4 एक है, और कोई ऋणात्मक आउटपुट नहीं मिलता।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch01-function-types",
+     "before": {
+      "en": "The lab shows a pairing and asks whether it is one-one, onto, both or neither. Decide before you tap.",
+      "hi": "लैब एक जोड़ी दिखाती है और पूछती है एकैकी, आच्छादक, दोनों या कोई नहीं। टैप से पहले तय करो।"
+     },
+     "after": {
+      "en": "The repeated output and the unused element showed up exactly where the two tests look.",
+      "hi": "दोहराया आउटपुट और बिना इस्तेमाल तत्व ठीक वहीं दिखे जहाँ दोनों जाँच देखती हैं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look for a repeated output first, then for a missing one.",
+      "hi": "पहले दोहराया आउटपुट देखो, फिर छूटा हुआ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f: {1, 2, 3} → {a, b, c} with f(1) = a, f(2) = b, f(3) = c is",
+       "hi": "f: {1, 2, 3} → {a, b, c} जहाँ f(1) = a, f(2) = b, f(3) = c है"
+      },
+      "options": [
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "one-one only",
+        "hi": "सिर्फ़ एकैकी"
+       },
+       {
+        "en": "onto only",
+        "hi": "सिर्फ़ आच्छादक"
+       },
+       {
+        "en": "neither",
+        "hi": "न ही न"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "All three outputs differ and all three are used.",
+        "hi": "तीनों आउटपुट अलग हैं और तीनों इस्तेमाल हुए।"
+       },
+       {
+        "en": "It is onto as well.",
+        "hi": "यह आच्छादक भी है।"
+       },
+       {
+        "en": "It is one-one as well.",
+        "hi": "यह एकैकी भी है।"
+       },
+       {
+        "en": "Both tests pass.",
+        "hi": "दोनों जाँच पास हैं।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "One-one is about outputs, not about the shape of the formula.",
+      "hi": "एकैकी आउटपुट की बात है, सूत्र के रूप की नहीं।"
+     },
+     "right": {
+      "en": "A function is one-one when no two inputs give the same output, whatever the formula looks like.",
+      "hi": "फलन एकैकी है जब किसी दो इनपुट का आउटपुट एक न हो, सूत्र कैसा भी दिखे।"
+     },
+     "why": {
+      "en": "Testing two inputs is enough to disprove it: one repeated output settles the question.",
+      "hi": "दो इनपुट जाँचना इसे ग़लत साबित करने के लिए काफ़ी है: एक दोहराया आउटपुट सवाल तय कर देता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One-one: no two inputs share an output.",
+       "hi": "एकैकी: किसी दो इनपुट का आउटपुट एक नहीं।"
+      },
+      {
+       "en": "Onto: every element of the codomain is reached.",
+       "hi": "आच्छादक: सहप्रांत का हर तत्व मिलता है।"
+      },
+      {
+       "en": "Bijective: both tests pass, and only then the function can be undone.",
+       "hi": "एकैकी आच्छादक: दोनों जाँच पास, और तभी फलन उलटा जा सकता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The pairing is one-one, because no locker is shared, and onto, because every locker is used. That makes it bijective, and it can be reversed: from a locker you can name its student.",
+      "hi": "जोड़ी एकैकी है, क्योंकि कोई लॉकर साझा नहीं; और आच्छादक है, क्योंकि हर लॉकर इस्तेमाल हुआ। इसलिए वह एकैकी आच्छादक है और उलटी जा सकती है: लॉकर से छात्र का नाम पता चलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = 3x on R is",
+       "hi": "R पर f(x) = 3x है"
+      },
+      "options": [
+       {
+        "en": "neither",
+        "hi": "न ही न"
+       },
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "one-one only",
+        "hi": "सिर्फ़ एकैकी"
+       },
+       {
+        "en": "onto only",
+        "hi": "सिर्फ़ आच्छादक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both hold.",
+        "hi": "दोनों लागू हैं।"
+       },
+       {
+        "en": "Distinct inputs give distinct outputs and every real is reached.",
+        "hi": "अलग इनपुट अलग आउटपुट देते हैं और हर वास्तविक संख्या मिलती है।"
+       },
+       {
+        "en": "It is onto too.",
+        "hi": "यह आच्छादक भी है।"
+       },
+       {
+        "en": "It is one-one too.",
+        "hi": "यह एकैकी भी है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A one-one function never has",
+       "hi": "एकैकी फलन में कभी नहीं होते"
+      },
+      "options": [
+       {
+        "en": "a domain",
+        "hi": "कोई प्रांत"
+       },
+       {
+        "en": "a graph",
+        "hi": "कोई ग्राफ़"
+       },
+       {
+        "en": "two inputs with the same output",
+        "hi": "एक ही आउटपुट वाले दो इनपुट"
+       },
+       {
+        "en": "a formula",
+        "hi": "कोई सूत्र"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A domain is always there.",
+        "hi": "प्रांत हमेशा होता है।"
+       },
+       {
+        "en": "A graph may or may not be drawn.",
+        "hi": "ग्राफ़ बने या न बने।"
+       },
+       {
+        "en": "That is exactly what one-one forbids.",
+        "hi": "यही तो एकैकी मना करता है।"
+       },
+       {
+        "en": "Every function has a formula or a rule.",
+        "hi": "हर फलन का सूत्र या नियम होता है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The horizontal line test checks",
+       "hi": "क्षैतिज रेखा परीक्षण जाँचता है"
+      },
+      "options": [
+       {
+        "en": "onto",
+        "hi": "आच्छादक"
+       },
+       {
+        "en": "continuity",
+        "hi": "संततता"
+       },
+       {
+        "en": "the domain",
+        "hi": "प्रांत"
+       },
+       {
+        "en": "one-one",
+        "hi": "एकैकी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Onto is about the codomain being covered.",
+        "hi": "आच्छादक सहप्रांत के ढके होने की बात है।"
+       },
+       {
+        "en": "Continuity is a different property.",
+        "hi": "संततता अलग गुण है।"
+       },
+       {
+        "en": "The domain is read from the x-axis.",
+        "hi": "प्रांत x-अक्ष से पढ़ा जाता है।"
+       },
+       {
+        "en": "A line meeting the graph twice means a repeated output.",
+        "hi": "रेखा ग्राफ़ को दो बार मिले तो आउटपुट दोहराया।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f: R → R, f(x) = x³ is",
+       "hi": "f: R → R, f(x) = x³ है"
+      },
+      "options": [
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "not one-one",
+        "hi": "एकैकी नहीं"
+       },
+       {
+        "en": "not onto",
+        "hi": "आच्छादक नहीं"
+       },
+       {
+        "en": "not a function",
+        "hi": "फलन नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The cube is strictly increasing and covers every real.",
+        "hi": "घन हमेशा बढ़ता है और हर वास्तविक संख्या देता है।"
+       },
+       {
+        "en": "Distinct inputs give distinct cubes.",
+        "hi": "अलग इनपुट अलग घन देते हैं।"
+       },
+       {
+        "en": "Every real has a real cube root.",
+        "hi": "हर वास्तविक संख्या का वास्तविक घनमूल है।"
+       },
+       {
+        "en": "It is a function.",
+        "hi": "यह फलन है।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If f is bijective, then",
+       "hi": "अगर f एकैकी आच्छादक है, तो"
+      },
+      "options": [
+       {
+        "en": "its range is empty",
+        "hi": "उसका परिसर ख़ाली"
+       },
+       {
+        "en": "it can be reversed",
+        "hi": "उसे उलटा जा सकता है"
+       },
+       {
+        "en": "it has no domain",
+        "hi": "उसका प्रांत नहीं"
+       },
+       {
+        "en": "its outputs repeat",
+        "hi": "उसके आउटपुट दोहराते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "An empty range would reach nothing.",
+        "hi": "ख़ाली परिसर कुछ नहीं देता।"
+       },
+       {
+        "en": "Both tests together let every output name one input.",
+        "hi": "दोनों जाँच मिलकर हर आउटपुट को एक इनपुट देते हैं।"
+       },
+       {
+        "en": "A function always has a domain.",
+        "hi": "फलन का प्रांत हमेशा होता है।"
+       },
+       {
+        "en": "Repeats would break one-one.",
+        "hi": "दोहराव एकैकी तोड़ेगा।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The number of one-one functions from a 3-element set to itself is",
+       "hi": "3 तत्वों के समुच्चय से उसी में एकैकी फलनों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nine counts pairs of choices, not a full pairing.",
+        "hi": "नौ जोड़ी चुनाव गिनता है, पूरी जोड़ी नहीं।"
+       },
+       {
+        "en": "Twenty-seven allows repeats.",
+        "hi": "सत्ताईस में दोहराव है।"
+       },
+       {
+        "en": "All orderings of three outputs: 3 × 2 × 1 = 6.",
+        "hi": "तीन आउटपुट के सारे क्रम: 3 × 2 × 1 = 6।"
+       },
+       {
+        "en": "Three would repeat outputs.",
+        "hi": "तीन में आउटपुट दोहराएँगे।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Every element of B is the image of some element of A. Then f is",
+       "hi": "B का हर तत्व A के किसी तत्व का प्रतिबिंब है। तब f है"
+      },
+      "options": [
+       {
+        "en": "one-one",
+        "hi": "एकैकी"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "empty",
+        "hi": "रिक्त"
+       },
+       {
+        "en": "onto",
+        "hi": "आच्छादक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One-one is about repeats.",
+        "hi": "एकैकी दोहराव की बात है।"
+       },
+       {
+        "en": "A constant function repeats one value.",
+        "hi": "अचर फलन एक ही मान देता है।"
+       },
+       {
+        "en": "An empty function has no pairs.",
+        "hi": "रिक्त फलन में युग्म नहीं।"
+       },
+       {
+        "en": "That is the definition of onto.",
+        "hi": "यही आच्छादक की परिभाषा है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A shopkeeper pairs each item with its price. That pairing is a function, but not onto, because",
+       "hi": "दुकानदार हर वस्तु को दाम से जोड़ता है। वह जोड़ी फलन है, पर आच्छादक नहीं, क्योंकि"
+      },
+      "options": [
+       {
+        "en": "two items can share a price",
+        "hi": "दो वस्तुओं का दाम एक हो सकता है"
+       },
+       {
+        "en": "some prices are never used",
+        "hi": "कुछ दाम कभी इस्तेमाल नहीं होते"
+       },
+       {
+        "en": "prices are numbers",
+        "hi": "दाम संख्याएँ हैं"
+       },
+       {
+        "en": "items have names",
+        "hi": "वस्तुओं के नाम हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Sharing a price is about one-one, not onto.",
+        "hi": "दाम साझा होना एकैकी की बात है, आच्छादक की नहीं।"
+       },
+       {
+        "en": "Onto fails when an element of the codomain is left out.",
+        "hi": "आच्छादक तब फेल होता है जब सहप्रांत का तत्व छूटे।"
+       },
+       {
+        "en": "Being numbers says nothing about covering.",
+        "hi": "संख्या होना ढकने के बारे में कुछ नहीं कहता।"
+       },
+       {
+        "en": "Names are labels, not outputs.",
+        "hi": "नाम लेबल हैं, आउटपुट नहीं।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Composition of functions and invertible functions",
+    "hi": "फलनों का संयोजन और प्रतिलोमनीय फलन"
+   },
+   "short": {
+    "en": "Composition and inverse",
+    "hi": "संयोजन और प्रतिलोम"
+   },
+   "minutes": 14,
+   "ncert": [
+    "1.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Build the composition of two functions and evaluate it.",
+     "hi": "दो फलनों का संयोजन बनाना और उसका मान निकालना।"
+    },
+    {
+     "en": "Show that fog and gof need not be equal.",
+     "hi": "दिखाना कि fog और gof ज़रूरी नहीं बराबर हों।"
+    },
+    {
+     "en": "Find the inverse of a bijective function.",
+     "hi": "एकैकी आच्छादक फलन का प्रतिलोम निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Composition",
+     "hi": "संयोजन",
+     "gloss": {
+      "en": "One function applied after another.",
+      "hi": "एक फलन दूसरे के बाद लगाना।"
+     }
+    },
+    {
+     "en": "Invertible",
+     "hi": "प्रतिलोमनीय",
+     "gloss": {
+      "en": "A function that can be undone by another function.",
+      "hi": "ऐसा फलन जिसे दूसरा फलन उलट सके।"
+     }
+    },
+    {
+     "en": "Inverse",
+     "hi": "प्रतिलोम",
+     "gloss": {
+      "en": "The function that sends every output back to its input.",
+      "hi": "वह फलन जो हर आउटपुट को उसके इनपुट पर लौटाए।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: a function that is both one-one and onto is called",
+      "hi": "इस चैप्टर का टॉपिक 3: जो फलन एकैकी और आच्छादक दोनों हो वह कहलाता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "bijective",
+       "hi": "एकैकी आच्छादक"
+      },
+      "options": [
+       {
+        "en": "reflexive",
+        "hi": "स्वतुल्य"
+       },
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Reflexive is a property of relations too.",
+        "hi": "स्वतुल्य भी संबंध का गुण है।"
+       },
+       {
+        "en": "Both properties together are called bijective.",
+        "hi": "दोनों गुण मिलकर एकैकी आच्छादक कहलाते हैं।"
+       },
+       {
+        "en": "A constant function repeats one value.",
+        "hi": "अचर फलन एक ही मान देता है।"
+       },
+       {
+        "en": "Symmetric is a property of relations.",
+        "hi": "सममित संबंध का गुण है।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A function inside a function",
+      "hi": "फलन के अंदर फलन"
+     },
+     "plain": {
+      "en": "A composition is two functions in a row. The output of the first becomes the input of the second.",
+      "hi": "संयोजन दो फलन एक पंक्ति में हैं। पहले का आउटपुट दूसरे का इनपुट बनता है।"
+     },
+     "body": [
+      {
+       "en": "Read fog from the inside out: first g(x), then f of that value.",
+       "hi": "fog को अंदर से बाहर पढ़ो: पहले g(x), फिर उस मान पर f।"
+      },
+      {
+       "en": "Order matters. fog and gof usually give different answers, so never swap them.",
+       "hi": "क्रम मायने रखता है। fog और gof अक्सर अलग उत्तर देते हैं, इसलिए उन्हें बदलो मत।"
+      },
+      {
+       "en": "An invertible function is one that can be undone. Only a bijective function has an inverse.",
+       "hi": "प्रतिलोमनीय फलन वह है जिसे उलटा जा सके। सिर्फ़ एकैकी आच्छादक फलन का प्रतिलोम होता है।"
+      }
+     ],
+     "board": {
+      "en": "(gof)(x) = g(f(x)). If f is bijective, f⁻¹ satisfies f⁻¹(f(x)) = x and f(f⁻¹(y)) = y.",
+      "hi": "(gof)(x) = g(f(x))। अगर f एकैकी आच्छादक है, तो f⁻¹ के लिए f⁻¹(f(x)) = x और f(f⁻¹(y)) = y।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A chain of two functions and the way back",
+      "hi": "दो फलनों की ज़ंजीर और वापसी का रास्ता"
+     },
+     "caption": {
+      "en": "Two boxes in a row: x goes into f, its output goes into g, and the inverse arrow returns to x.",
+      "hi": "दो डिब्बे एक पंक्ति में: x पहले f में जाता है, उसका आउटपुट g में, और उलटा तीर x तक लौटाता है।"
+     },
+     "alt": {
+      "en": "A chain of two function boxes from x to g of f of x, with a return arrow for the inverse.",
+      "hi": "x से g of f of x तक दो फलन डिब्बों की ज़ंजीर, और प्रतिलोम के लिए लौटता तीर।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"280\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/><line x1=\"180\" y1=\"218\" x2=\"180\" y2=\"232\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"234\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s5\" class=\"t\" x=\"26\" y=\"256\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Two steps forward, one back",
+       "hi": "दो कदम आगे, एक पीछे"
+      },
+      "s1": {
+       "en": "x goes into f",
+       "hi": "x पहले f में जाता है"
+      },
+      "s2": {
+       "en": "f(x) goes into g",
+       "hi": "f(x) फिर g में जाता है"
+      },
+      "s3": {
+       "en": "g(f(x)) is the composition",
+       "hi": "g(f(x)) संयोजन है"
+      },
+      "s4": {
+       "en": "only a bijective f is invertible",
+       "hi": "सिर्फ़ एकैकी आच्छादक f प्रतिलोमनीय है"
+      },
+      "s5": {
+       "en": "the inverse returns to x",
+       "hi": "प्रतिलोम x तक लौटाता है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "f(x) = 2x + 1 and g(x) = x². Find gof(3) and fog(3).",
+      "hi": "f(x) = 2x + 1 और g(x) = x²। gof(3) और fog(3) निकालो।"
+     },
+     "steps": [
+      {
+       "en": "gof means g first, then f? No: gof(x) = g(f(x)), so f acts first.",
+       "hi": "gof में gof(x) = g(f(x)) है, इसलिए पहले f लगता है।"
+      },
+      {
+       "en": "f(3) = 7, then g(7) = 49. So gof(3) = 49.",
+       "hi": "f(3) = 7, फिर g(7) = 49। इसलिए gof(3) = 49।"
+      },
+      {
+       "en": "fog(3): g(3) = 9, then f(9) = 19. So fog(3) = 19.",
+       "hi": "fog(3): g(3) = 9, फिर f(9) = 19। इसलिए fog(3) = 19।"
+      },
+      {
+       "en": "The two answers differ, so the order of composition matters.",
+       "hi": "दोनों उत्तर अलग हैं, इसलिए संयोजन का क्रम मायने रखता है।"
+      }
+     ],
+     "answer": {
+      "en": "gof(3) = 49 and fog(3) = 19.",
+      "hi": "gof(3) = 49 और fog(3) = 19।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the rule for gof(x), not just its value at 3.",
+       "hi": "अब gof(x) का सूत्र निकालो, सिर्फ़ 3 पर मान नहीं।"
+      },
+      "shown": [
+       {
+        "en": "g(f(x)) = g(2x + 1) = (2x + 1)².",
+        "hi": "g(f(x)) = g(2x + 1) = (2x + 1)²।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For f(x) = 2x + 1 and g(x) = x², gof(x) is",
+        "hi": "f(x) = 2x + 1 और g(x) = x² के लिए gof(x) है"
+       },
+       "options": [
+        {
+         "en": "4x² + 1",
+         "hi": "4x² + 1"
+        },
+        {
+         "en": "(x² + 1)²",
+         "hi": "(x² + 1)²"
+        },
+        {
+         "en": "(2x + 1)²",
+         "hi": "(2x + 1)²"
+        },
+        {
+         "en": "2x² + 1",
+         "hi": "2x² + 1"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The square of 2x is 4x², but the cross term is missing.",
+         "hi": "2x का वर्ग 4x² है, पर बीच का पद छूटा।"
+        },
+        {
+         "en": "x² + 1 is not f(x).",
+         "hi": "x² + 1, f(x) नहीं है।"
+        },
+        {
+         "en": "Substitute f(x) into g.",
+         "hi": "g में f(x) रखो।"
+        },
+        {
+         "en": "That is fog, not gof.",
+         "hi": "वह fog है, gof नहीं।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch01-compose",
+     "before": {
+      "en": "The lab runs two function machines in a row. Predict the output before you press run.",
+      "hi": "लैब दो फलन मशीनें एक पंक्ति में चलाती है। चलाने से पहले आउटपुट का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Swapping the two machines changed the answer, which is exactly why the order in gof is fixed.",
+      "hi": "दोनों मशीनें बदलने पर उत्तर बदला, इसीलिए gof में क्रम तय है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the inside function first, then the outside one.",
+      "hi": "पहले अंदर वाला फलन लिखो, फिर बाहर वाला।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = x + 3 and g(x) = 2x. Then fog(x) is",
+       "hi": "f(x) = x + 3 और g(x) = 2x। तब fog(x) है"
+      },
+      "options": [
+       {
+        "en": "2x + 6",
+        "hi": "2x + 6"
+       },
+       {
+        "en": "2x + 9",
+        "hi": "2x + 9"
+       },
+       {
+        "en": "x + 6",
+        "hi": "x + 6"
+       },
+       {
+        "en": "2x + 3",
+        "hi": "2x + 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is gof(x).",
+        "hi": "वह gof(x) है।"
+       },
+       {
+        "en": "Adding 3 twice is a different composition.",
+        "hi": "3 दो बार जोड़ना अलग संयोजन है।"
+       },
+       {
+        "en": "x + 6 is not f of 2x.",
+        "hi": "x + 6, 2x पर f नहीं है।"
+       },
+       {
+        "en": "f(g(x)) = 2x + 3.",
+        "hi": "f(g(x)) = 2x + 3।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "fog and gof look like the same thing written backwards.",
+      "hi": "fog और gof उलटा लिखी एक ही चीज़ लगते हैं।"
+     },
+     "right": {
+      "en": "They are different functions in general, because the order of the two steps changes the answer.",
+      "hi": "वे सामान्यतः अलग फलन हैं, क्योंकि दो क़दमों का क्रम उत्तर बदल देता है।"
+     },
+     "why": {
+      "en": "Composition is not commutative; it is only associative: (fog)oh = fo(goh).",
+      "hi": "संयोजन क्रमविनिमेय नहीं है; वह साहचर्य है: (fog)oh = fo(goh)।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "gof(x) = g(f(x)): the function nearest x acts first.",
+       "hi": "gof(x) = g(f(x)): x के सबसे पास वाला फलन पहले लगता है।"
+      },
+      {
+       "en": "Order matters: fog and gof are usually different.",
+       "hi": "क्रम मायने रखता है: fog और gof अक्सर अलग होते हैं।"
+      },
+      {
+       "en": "Only a bijective function has an inverse, and f⁻¹ undoes f exactly.",
+       "hi": "सिर्फ़ एकैकी आच्छादक फलन का प्रतिलोम होता है, और f⁻¹, f को ठीक उलटता है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Marks come for writing the composition in the right order before substituting.",
+      "hi": "अंक रखने से पहले सही क्रम में संयोजन लिखने पर मिलते हैं।"
+     },
+     "marks": {
+      "en": "A two-mark question usually asks for gof(x) and one value.",
+      "hi": "दो अंक का सवाल अक्सर gof(x) और एक मान पूछता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The machine adds 2 cm and then folds in half, so the single rule is x → (x + 2)/2. The way back doubles the length and takes away 2 cm, and that is the inverse. Two steps forward can be written as one, and one step back undoes them both.",
+      "hi": "मशीन 2 सेमी जोड़ती है और फिर आधा मोड़ती है, इसलिए एक नियम है x → (x + 2)/2। वापसी का रास्ता लंबाई दुगनी करके 2 सेमी घटाता है, और वही प्रतिलोम है। दो कदम आगे एक में लिखे जा सकते हैं, और एक कदम पीछे दोनों उलट देता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "gof(x) means",
+       "hi": "gof(x) का मतलब है"
+      },
+      "options": [
+       {
+        "en": "g(f(x))",
+        "hi": "g(f(x))"
+       },
+       {
+        "en": "f(g(x))",
+        "hi": "f(g(x))"
+       },
+       {
+        "en": "g(x) f(x)",
+        "hi": "g(x) f(x)"
+       },
+       {
+        "en": "f(x) + g(x)",
+        "hi": "f(x) + g(x)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The function next to x acts first.",
+        "hi": "x के पास वाला फलन पहले लगता है।"
+       },
+       {
+        "en": "That is fog.",
+        "hi": "वह fog है।"
+       },
+       {
+        "en": "Composition is not multiplication.",
+        "hi": "संयोजन गुणा नहीं है।"
+       },
+       {
+        "en": "It is not addition either.",
+        "hi": "जोड़ भी नहीं है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = x² and g(x) = x + 1. gof(2) is",
+       "hi": "f(x) = x² और g(x) = x + 1। gof(2) है"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is only f(2).",
+        "hi": "वह सिर्फ़ f(2) है।"
+       },
+       {
+        "en": "f(2) = 4, then g(4) = 5.",
+        "hi": "f(2) = 4, फिर g(4) = 5।"
+       },
+       {
+        "en": "That is fog(2).",
+        "hi": "वह fog(2) है।"
+       },
+       {
+        "en": "The order was reversed.",
+        "hi": "क्रम उलट गया।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A function has an inverse only when it is",
+       "hi": "फलन का प्रतिलोम तभी होता है जब वह"
+      },
+      "options": [
+       {
+        "en": "linear",
+        "hi": "रैखिक"
+       },
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       },
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Some linear functions are not onto.",
+        "hi": "कुछ रैखिक फलन आच्छादक नहीं।"
+       },
+       {
+        "en": "Symmetric belongs to relations.",
+        "hi": "सममित संबंध का गुण है।"
+       },
+       {
+        "en": "One-one and onto together let it be undone.",
+        "hi": "एकैकी और आच्छादक मिलकर उसे उलटने देते हैं।"
+       },
+       {
+        "en": "A constant function loses information.",
+        "hi": "अचर फलन जानकारी खो देता है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = 3x − 2. Then f⁻¹(x) is",
+       "hi": "f(x) = 3x − 2। तब f⁻¹(x) है"
+      },
+      "options": [
+       {
+        "en": "(x − 2)/3",
+        "hi": "(x − 2)/3"
+       },
+       {
+        "en": "3x + 2",
+        "hi": "3x + 2"
+       },
+       {
+        "en": "1/(3x − 2)",
+        "hi": "1/(3x − 2)"
+       },
+       {
+        "en": "(x + 2)/3",
+        "hi": "(x + 2)/3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sign of 2 flips the wrong way.",
+        "hi": "2 का चिह्न उलटी तरफ़ जाता है।"
+       },
+       {
+        "en": "That is not an inverse.",
+        "hi": "वह प्रतिलोम नहीं है।"
+       },
+       {
+        "en": "A reciprocal is not an inverse function.",
+        "hi": "व्युत्क्रम प्रतिलोम फलन नहीं है।"
+       },
+       {
+        "en": "Solve y = 3x − 2 for x.",
+        "hi": "y = 3x − 2 को x के लिए हल करो।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Composition of functions is",
+       "hi": "फलनों का संयोजन है"
+      },
+      "options": [
+       {
+        "en": "associative but not commutative",
+        "hi": "साहचर्य पर क्रमविनिमेय नहीं"
+       },
+       {
+        "en": "commutative",
+        "hi": "क्रमविनिमेय"
+       },
+       {
+        "en": "neither",
+        "hi": "न ही न"
+       },
+       {
+        "en": "only defined for numbers",
+        "hi": "सिर्फ़ संख्याओं के लिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Grouping can change, order cannot.",
+        "hi": "समूहन बदल सकता है, क्रम नहीं।"
+       },
+       {
+        "en": "fog and gof differ in general.",
+        "hi": "fog और gof सामान्यतः अलग हैं।"
+       },
+       {
+        "en": "Associativity does hold.",
+        "hi": "साहचर्य लागू होता है।"
+       },
+       {
+        "en": "It works for any two functions that fit.",
+        "hi": "जो भी दो फलन फ़िट हों उन पर चलता है।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If f and g are both bijective, then gof is",
+       "hi": "अगर f और g दोनों एकैकी आच्छादक हैं, तो gof है"
+      },
+      "options": [
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "not one-one",
+        "hi": "एकैकी नहीं"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is defined wherever the ranges fit.",
+        "hi": "जहाँ परिसर फ़िट हों वहाँ परिभाषित है।"
+       },
+       {
+        "en": "Two bijections in a row stay bijective.",
+        "hi": "दो एकैकी आच्छादक फलन एक के बाद एक एकैकी आच्छादक रहते हैं।"
+       },
+       {
+        "en": "Each step keeps inputs apart.",
+        "hi": "हर क़दम इनपुट अलग रखता है।"
+       },
+       {
+        "en": "Nothing is constant here.",
+        "hi": "यहाँ कुछ अचर नहीं।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "f(x) = x + 4. Then f⁻¹(10) is",
+       "hi": "f(x) = x + 4। तब f⁻¹(10) है"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4 is the constant, not the answer.",
+        "hi": "4 अचर है, उत्तर नहीं।"
+       },
+       {
+        "en": "10 is the input to the inverse.",
+        "hi": "10 प्रतिलोम का इनपुट है।"
+       },
+       {
+        "en": "Undo by subtracting 4.",
+        "hi": "4 घटाकर उलटो।"
+       },
+       {
+        "en": "14 adds instead of subtracting.",
+        "hi": "14 घटाने की जगह जोड़ता है।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "f(x) = 2x and g(x) = x/2. Then gof(x) is",
+       "hi": "f(x) = 2x और g(x) = x/2। तब gof(x) है"
+      },
+      "options": [
+       {
+        "en": "4x",
+        "hi": "4x"
+       },
+       {
+        "en": "x/4",
+        "hi": "x/4"
+       },
+       {
+        "en": "2x",
+        "hi": "2x"
+       },
+       {
+        "en": "x",
+        "hi": "x"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Multiplying would not undo.",
+        "hi": "गुणा उलटता नहीं।"
+       },
+       {
+        "en": "Dividing twice is too much.",
+        "hi": "दो बार भाग ज़्यादा है।"
+       },
+       {
+        "en": "2x is only f.",
+        "hi": "2x सिर्फ़ f है।"
+       },
+       {
+        "en": "g undoes f, so the pair returns x.",
+        "hi": "g, f को उलटता है, इसलिए जोड़ी x लौटाती है।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "If A = {1, 2} and B = {a, b}, the number of relations from A to B is",
+     "hi": "यदि A = {1, 2} और B = {a, b}, तो A से B तक संबंधों की संख्या है"
+    },
+    "options": [
+     {
+      "en": "16",
+      "hi": "16"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "A × B has 4 pairs, and each may be in or out: 2⁴ = 16.",
+      "hi": "A × B में 4 युग्म हैं, हर एक अंदर या बाहर: 2⁴ = 16।"
+     },
+     {
+      "en": "4 is the number of pairs, not of relations.",
+      "hi": "4 युग्मों की संख्या है, संबंधों की नहीं।"
+     },
+     {
+      "en": "8 would be three pairs.",
+      "hi": "8 तीन युग्मों पर बनते।"
+     },
+     {
+      "en": "2 is the size of each set.",
+      "hi": "2 हर समुच्चय का आकार है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "The relation R = {(1, 1), (2, 2), (1, 2), (2, 1)} on {1, 2} is",
+     "hi": "{1, 2} पर R = {(1, 1), (2, 2), (1, 2), (2, 1)} है"
+    },
+    "options": [
+     {
+      "en": "not a relation",
+      "hi": "संबंध नहीं"
+     },
+     {
+      "en": "an equivalence relation",
+      "hi": "तुल्यता संबंध"
+     },
+     {
+      "en": "only symmetric",
+      "hi": "सिर्फ़ सममित"
+     },
+     {
+      "en": "only reflexive",
+      "hi": "सिर्फ़ स्वतुल्य"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "It is a set of pairs, so it is a relation.",
+      "hi": "यह युग्मों का समूह है, इसलिए संबंध है।"
+     },
+     {
+      "en": "All diagonals, all reverses, and the chain closes.",
+      "hi": "सब विकर्ण, सब उलटे, और ज़ंजीर पूरी।"
+     },
+     {
+      "en": "It has all three properties, not just one.",
+      "hi": "इसमें तीनों गुण हैं, सिर्फ़ एक नहीं।"
+     },
+     {
+      "en": "Reflexivity holds along with the rest.",
+      "hi": "स्वतुल्यता भी बाक़ी के साथ है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "f: R → R, f(x) = x² + 1. The function is",
+     "hi": "f: R → R, f(x) = x² + 1। फलन है"
+    },
+    "options": [
+     {
+      "en": "one-one but not onto",
+      "hi": "एकैकी पर आच्छादक नहीं"
+     },
+     {
+      "en": "onto but not one-one",
+      "hi": "आच्छादक पर एकैकी नहीं"
+     },
+     {
+      "en": "neither one-one nor onto",
+      "hi": "न एकैकी न आच्छादक"
+     },
+     {
+      "en": "bijective",
+      "hi": "एकैकी आच्छादक"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It repeats outputs.",
+      "hi": "यह आउटपुट दोहराता है।"
+     },
+     {
+      "en": "Values below 1 are missed.",
+      "hi": "1 से कम मान छूटते हैं।"
+     },
+     {
+      "en": "f(1) = f(−1) and no value below 1 is reached.",
+      "hi": "f(1) = f(−1) और 1 से कम कोई मान नहीं मिलता।"
+     },
+     {
+      "en": "Both tests fail.",
+      "hi": "दोनों जाँच फेल हैं।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The inverse of f(x) = (x − 5)/2 is",
+     "hi": "f(x) = (x − 5)/2 का प्रतिलोम है"
+    },
+    "options": [
+     {
+      "en": "(x + 5)/2",
+      "hi": "(x + 5)/2"
+     },
+     {
+      "en": "2x − 5",
+      "hi": "2x − 5"
+     },
+     {
+      "en": "x/2 + 5",
+      "hi": "x/2 + 5"
+     },
+     {
+      "en": "2x + 5",
+      "hi": "2x + 5"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The 5 must be added after doubling.",
+      "hi": "5 दुगना करने के बाद जुड़ता है।"
+     },
+     {
+      "en": "That subtracts instead of adding.",
+      "hi": "वह जोड़ने की जगह घटाता है।"
+     },
+     {
+      "en": "Only half of x is doubled.",
+      "hi": "x का सिर्फ़ आधा दुगना हुआ।"
+     },
+     {
+      "en": "Solve y = (x − 5)/2 for x: x = 2y + 5.",
+      "hi": "y = (x − 5)/2 को x के लिए हल करो: x = 2y + 5।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "For relations on a set, which property is NOT needed for equivalence?",
+     "hi": "समुच्चय पर संबंधों में तुल्यता के लिए कौन-सा गुण ज़रूरी नहीं?"
+    },
+    "options": [
+     {
+      "en": "antisymmetry",
+      "hi": "प्रतिसममिति"
+     },
+     {
+      "en": "reflexivity",
+      "hi": "स्वतुल्यता"
+     },
+     {
+      "en": "symmetry",
+      "hi": "सममिति"
+     },
+     {
+      "en": "transitivity",
+      "hi": "संक्रामकता"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Antisymmetry belongs to partial orders.",
+      "hi": "प्रतिसममिति आंशिक क्रम की होती है।"
+     },
+     {
+      "en": "Reflexivity is required.",
+      "hi": "स्वतुल्यता ज़रूरी है।"
+     },
+     {
+      "en": "Symmetry is required.",
+      "hi": "सममिति ज़रूरी है।"
+     },
+     {
+      "en": "Transitivity is required.",
+      "hi": "संक्रामकता ज़रूरी है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "f(x) = |x| on R is",
+     "hi": "R पर f(x) = |x| है"
+    },
+    "options": [
+     {
+      "en": "constant",
+      "hi": "अचर"
+     },
+     {
+      "en": "not one-one",
+      "hi": "एकैकी नहीं"
+     },
+     {
+      "en": "bijective",
+      "hi": "एकैकी आच्छादक"
+     },
+     {
+      "en": "one-one",
+      "hi": "एकैकी"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "It takes two values, not one.",
+      "hi": "यह दो मान लेता है, एक नहीं।"
+     },
+     {
+      "en": "f(2) = f(−2) = 2.",
+      "hi": "f(2) = f(−2) = 2।"
+     },
+     {
+      "en": "It repeats outputs, so not bijective.",
+      "hi": "यह आउटपुट दोहराता है, इसलिए एकैकी आच्छादक नहीं।"
+     },
+     {
+      "en": "The two signs give one value.",
+      "hi": "दोनों चिह्न एक ही मान देते हैं।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A function from a 3-element set to a 5-element set can be one-one but never onto, because",
+     "hi": "3 तत्वों के समुच्चय से 5 तत्वों के समुच्चय पर फलन एकैकी हो सकता है पर आच्छादक कभी नहीं, क्योंकि"
+    },
+    "options": [
+     {
+      "en": "it has no domain",
+      "hi": "उसका प्रांत नहीं"
+     },
+     {
+      "en": "it is not a function",
+      "hi": "वह फलन नहीं"
+     },
+     {
+      "en": "3 outputs cannot cover 5 elements",
+      "hi": "3 आउटपुट 5 तत्व नहीं ढक सकते"
+     },
+     {
+      "en": "it must repeat an output",
+      "hi": "उसे आउटपुट दोहराना पड़ेगा"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The domain is the 3-element set.",
+      "hi": "प्रांत 3 तत्वों वाला समुच्चय है।"
+     },
+     {
+      "en": "It is a function.",
+      "hi": "वह फलन है।"
+     },
+     {
+      "en": "Five elements need five distinct outputs.",
+      "hi": "पाँच तत्वों के लिए पाँच अलग आउटपुट चाहिए।"
+     },
+     {
+      "en": "Repeating is what it may avoid.",
+      "hi": "दोहराव वह टाल सकता है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Give an example of a relation on {1, 2, 3} that is reflexive and transitive but not symmetric, and say which pair is missing.",
+     "hi": "{1, 2, 3} पर ऐसा संबंध दो जिसमें स्वतुल्य और संक्रामक हों पर सममित न हो, और बताओ कौन-सा युग्म छूटा है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "R = {(1, 1), (2, 2), (3, 3), (1, 2)} works. All three diagonal pairs are there, the only non-diagonal pair (1, 2) needs no further step, and the reverse (2, 1) is absent, so R is not symmetric.",
+     "hi": "R = {(1, 1), (2, 2), (3, 3), (1, 2)} चलता है। तीनों विकर्ण युग्म मौजूद हैं, इकलौते बिना-विकर्ण युग्म (1, 2) से आगे कुछ नहीं चाहिए, और उलटा (2, 1) नहीं है, इसलिए R सममित नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Example given with all diagonals.",
+      "hi": "उदाहरण सब विकर्णों के साथ दिया।"
+     },
+     {
+      "en": "Missing reverse pair named.",
+      "hi": "छूटा उलटा युग्म बताया।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The number of one-one functions from a 4-element set onto a 3-element set is",
+     "hi": "4 तत्वों के समुच्चय से 3 तत्वों के समुच्चय पर एकैकी फलनों की संख्या है"
+    },
+    "options": [
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "81",
+      "hi": "81"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "12 would allow repeats.",
+      "hi": "12 में दोहराव होगा।"
+     },
+     {
+      "en": "24 is for a 4-element codomain.",
+      "hi": "24 चार तत्वों वाले सहप्रांत के लिए है।"
+     },
+     {
+      "en": "81 allows repeats.",
+      "hi": "81 में दोहराव है।"
+     },
+     {
+      "en": "Four inputs cannot all map to distinct outputs among three.",
+      "hi": "चार इनपुट तीन आउटपुट पर अलग-अलग नहीं जा सकते।"
+     }
+    ],
+    "id": "test-q9",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A is the set of all students; R pairs two students when they were born in the same month.",
+     "hi": "A सारे छात्रों का समुच्चय है; R दो छात्रों को जोड़ता है जब उनका जन्म एक ही महीने में हुआ हो।"
+    },
+    "reason": {
+     "en": "R is an equivalence relation.",
+     "hi": "R एक तुल्यता संबंध है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Same month is reflexive, symmetric and transitive, so R is equivalence.",
+      "hi": "एक ही महीना स्वतुल्य, सममित और संक्रामक है, इसलिए R तुल्यता है।"
+     },
+     {
+      "en": "It does explain: those three properties are what make it equivalence.",
+      "hi": "यह समझाता है: वही तीन गुण इसे तुल्यता बनाते हैं।"
+     },
+     {
+      "en": "The assertion is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "The reason is true as well.",
+      "hi": "कारण भी सही है।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A is the set of all people; R pairs two people when one is the father of the other.",
+     "hi": "A सारे लोगों का समुच्चय है; R दो लोगों को जोड़ता है जब एक दूसरे का पिता हो।"
+    },
+    "reason": {
+     "en": "R is symmetric.",
+     "hi": "R सममित है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The assertion is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही है।"
+     },
+     {
+      "en": "Fatherhood does not reverse.",
+      "hi": "पिता होना उलटता नहीं।"
+     },
+     {
+      "en": "The assertion is false, as the reason shows.",
+      "hi": "कथन गलत है, जैसा कारण दिखाता है।"
+     },
+     {
+      "en": "If x is the father of y, y is not the father of x, so R is not symmetric.",
+      "hi": "अगर x, y का पिता है तो y, x का पिता नहीं, इसलिए R सममित नहीं।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "f: R → R, f(x) = 5x − 7 is bijective.",
+     "hi": "f: R → R, f(x) = 5x − 7 एकैकी आच्छादक है।"
+    },
+    "reason": {
+     "en": "Every bijective function from R to R has an inverse.",
+     "hi": "R से R तक का हर एकैकी आच्छादक फलन का प्रतिलोम होता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "The line is one-one and onto, and bijections are exactly the invertible maps.",
+      "hi": "रेखा एकैकी और आच्छादक है, और एकैकी आच्छादक ही उलटने योग्य होते हैं।"
+     },
+     {
+      "en": "The reason is the definition at work, so it does explain.",
+      "hi": "कारण परिभाषा ही है, इसलिए समझाता है।"
+     },
+     {
+      "en": "Both statements are true.",
+      "hi": "दोनों कथन सही हैं।"
+     },
+     {
+      "en": "Neither is false.",
+      "hi": "कोई गलत नहीं।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A relation on A that is reflexive and symmetric must also be transitive.",
+     "hi": "A पर स्वतुल्य और सममित संबंध संक्रामक भी होना चाहिए।"
+    },
+    "reason": {
+     "en": "Reflexivity adds the diagonal pairs that transitivity needs.",
+     "hi": "स्वतुल्यता विकर्ण युग्म जोड़ती है जो संक्रामकता को चाहिए।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The assertion is false; the reason is a real fact about diagonals.",
+      "hi": "कथन गलत है; कारण विकर्ण के बारे में सच है।"
+     },
+     {
+      "en": "R = {(1, 1), (2, 2), (3, 3), (1, 2)} is reflexive and symmetric but not transitive.",
+      "hi": "R = {(1, 1), (2, 2), (3, 3), (1, 2)} स्वतुल्य और सममित है पर संक्रामक नहीं।"
+     },
+     {
+      "en": "The assertion fails on that example.",
+      "hi": "कथन उस उदाहरण पर फेल है।"
+     },
+     {
+      "en": "The reason is true in itself.",
+      "hi": "कारण अपने आप में सही है।"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A canteen prices two thalis. Plate A has 2 rotis and 1 sabzi; plate B has 1 roti and 2 sabzis. A roti costs ₹r and a sabzi ₹s. The canteen records each plate as an ordered pair of counts.",
+     "hi": "कैंटीन दो थाली बेचती है। थाली A में 2 रोटी और 1 सब्ज़ी; थाली B में 1 रोटी और 2 सब्ज़ी। एक रोटी ₹r और एक सब्ज़ी ₹s की है। कैंटीन हर थाली को गिनती के क्रमित युग्म की तरह लिखती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Plate A as an ordered pair of counts is",
+       "hi": "गिनती के क्रमित युग्म के रूप में थाली A है"
+      },
+      "options": [
+       {
+        "en": "(2, 1)",
+        "hi": "(2, 1)"
+       },
+       {
+        "en": "(1, 2)",
+        "hi": "(1, 2)"
+       },
+       {
+        "en": "(2, 2)",
+        "hi": "(2, 2)"
+       },
+       {
+        "en": "(3, 0)",
+        "hi": "(3, 0)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two rotis come first, then one sabzi.",
+        "hi": "पहले दो रोटी, फिर एक सब्ज़ी।"
+       },
+       {
+        "en": "That is plate B.",
+        "hi": "वह थाली B है।"
+       },
+       {
+        "en": "The counts differ.",
+        "hi": "गिनती अलग है।"
+       },
+       {
+        "en": "There is a sabzi in plate A.",
+        "hi": "थाली A में सब्ज़ी है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The cost of plate A in rupees is",
+       "hi": "रुपयों में थाली A की कीमत है"
+      },
+      "options": [
+       {
+        "en": "2rs",
+        "hi": "2rs"
+       },
+       {
+        "en": "2r + s",
+        "hi": "2r + s"
+       },
+       {
+        "en": "r + 2s",
+        "hi": "r + 2s"
+       },
+       {
+        "en": "3r",
+        "hi": "3r"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Costs add, they do not multiply.",
+        "hi": "कीमतें जुड़ती हैं, गुणा नहीं होतीं।"
+       },
+       {
+        "en": "Two rotis and one sabzi.",
+        "hi": "दो रोटी और एक सब्ज़ी।"
+       },
+       {
+        "en": "That is plate B.",
+        "hi": "वह थाली B है।"
+       },
+       {
+        "en": "A sabzi is missing.",
+        "hi": "एक सब्ज़ी छूट गई।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The pairing 'plate → cost' is a function because",
+       "hi": "जोड़ी 'थाली → कीमत' फलन है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "there are two plates",
+        "hi": "दो थाली हैं"
+       },
+       {
+        "en": "rotis are cheaper",
+        "hi": "रोटी सस्ती है"
+       },
+       {
+        "en": "each plate has one cost",
+        "hi": "हर थाली की एक कीमत है"
+       },
+       {
+        "en": "costs are numbers",
+        "hi": "कीमतें संख्याएँ हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The count of plates is irrelevant.",
+        "hi": "थाली की गिनती से मतलब नहीं।"
+       },
+       {
+        "en": "Price order does not decide it.",
+        "hi": "कीमत का क्रम इसे तय नहीं करता।"
+       },
+       {
+        "en": "One input, one output.",
+        "hi": "एक इनपुट, एक आउटपुट।"
+       },
+       {
+        "en": "Being a number does not make a function.",
+        "hi": "संख्या होना फलन नहीं बनाता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the canteen pairs each plate with its cost, that relation is",
+       "hi": "अगर कैंटीन हर थाली को कीमत से जोड़े, तो वह संबंध है"
+      },
+      "options": [
+       {
+        "en": "not a function",
+        "hi": "फलन नहीं"
+       },
+       {
+        "en": "an equivalence relation",
+        "hi": "तुल्यता संबंध"
+       },
+       {
+        "en": "empty",
+        "hi": "रिक्त"
+       },
+       {
+        "en": "a function",
+        "hi": "एक फलन"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing repeats an input.",
+        "hi": "कोई इनपुट दोहराता नहीं।"
+       },
+       {
+        "en": "Costs differ, so not equivalence.",
+        "hi": "कीमतें अलग, इसलिए तुल्यता नहीं।"
+       },
+       {
+        "en": "Two pairs exist.",
+        "hi": "दो युग्म मौजूद हैं।"
+       },
+       {
+        "en": "Each plate gives exactly one cost.",
+        "hi": "हर थाली एक ही कीमत देती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A school bus makes two trips. On trip 1 it carries 40 students, on trip 2 it carries 25. The transport in-charge writes the trips as pairs (trip, students) and also pairs each student with their bus.",
+     "hi": "स्कूल बस दो चक्कर लगाती है। पहले चक्कर में 40 छात्र, दूसरे में 25। ट्रांसपोर्ट इंचार्ज चक्करों को (चक्कर, छात्र) युग्मों में लिखता है और हर छात्र को उसकी बस से भी जोड़ता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The relation (trip, students) has domain",
+       "hi": "(चक्कर, छात्र) संबंध का प्रांत है"
+      },
+      "options": [
+       {
+        "en": "{1, 2}",
+        "hi": "{1, 2}"
+       },
+       {
+        "en": "{40, 25}",
+        "hi": "{40, 25}"
+       },
+       {
+        "en": "{1, 2, 40, 25}",
+        "hi": "{1, 2, 40, 25}"
+       },
+       {
+        "en": "{65}",
+        "hi": "{65}"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The trips are the first entries.",
+        "hi": "चक्कर पहली प्रविष्टियाँ हैं।"
+       },
+       {
+        "en": "Those are the range.",
+        "hi": "वे परिसर हैं।"
+       },
+       {
+        "en": "That mixes both sets.",
+        "hi": "वह दोनों समुच्चय मिलाता है।"
+       },
+       {
+        "en": "65 is the total of students.",
+        "hi": "65 छात्रों का जोड़ है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The relation 'student → bus' is a function because",
+       "hi": "संबंध 'छात्र → बस' फलन है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "buses are numbered",
+        "hi": "बसों के नंबर हैं"
+       },
+       {
+        "en": "each student rides one bus",
+        "hi": "हर छात्र एक बस से जाता है"
+       },
+       {
+        "en": "each bus carries many students",
+        "hi": "हर बस कई छात्र ले जाती है"
+       },
+       {
+        "en": "there are two trips",
+        "hi": "दो चक्कर हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Numbering is a label.",
+        "hi": "नंबर देना लेबल है।"
+       },
+       {
+        "en": "One student, one bus.",
+        "hi": "एक छात्र, एक बस।"
+       },
+       {
+        "en": "Many students to one bus is allowed.",
+        "hi": "कई छात्र एक बस पर ठीक है।"
+       },
+       {
+        "en": "Trip count does not decide it.",
+        "hi": "चक्कर की गिनती इसे तय नहीं करती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "That function is not one-one because",
+       "hi": "वह फलन एकैकी नहीं है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "buses are fewer than students",
+        "hi": "बसें छात्रों से कम हैं"
+       },
+       {
+        "en": "the trips are two",
+        "hi": "चक्कर दो हैं"
+       },
+       {
+        "en": "many students share a bus",
+        "hi": "कई छात्र एक बस साझा करते हैं"
+       },
+       {
+        "en": "some student takes no bus",
+        "hi": "कोई छात्र बस नहीं लेता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Fewer buses is a result, not the test.",
+        "hi": "कम बसें नतीजा है, जाँच नहीं।"
+       },
+       {
+        "en": "The number of trips is unrelated.",
+        "hi": "चक्करों की संख्या से मतलब नहीं।"
+       },
+       {
+        "en": "A shared output means repeated values.",
+        "hi": "साझा आउटपुट का मतलब दोहराए मान।"
+       },
+       {
+        "en": "Every student rides.",
+        "hi": "हर छात्र बस से जाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If every bus is used by at least one student, the function is",
+       "hi": "अगर हर बस कम से कम एक छात्र ले जाए, तो फलन है"
+      },
+      "options": [
+       {
+        "en": "one-one but not onto",
+        "hi": "एकैकी पर आच्छादक नहीं"
+       },
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "onto but not one-one",
+        "hi": "आच्छादक पर एकैकी नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It repeats outputs.",
+        "hi": "यह आउटपुट दोहराता है।"
+       },
+       {
+        "en": "Bijective needs both.",
+        "hi": "एकैकी आच्छादक के लिए दोनों चाहिए।"
+       },
+       {
+        "en": "Several buses are used.",
+        "hi": "कई बसें इस्तेमाल होती हैं।"
+       },
+       {
+        "en": "Every bus is reached, and students share buses.",
+        "hi": "हर बस मिलती है, और छात्र बसें साझा करते हैं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A phone shop's repair desk takes a phone's age in months and charges a fee by the rule fee = 200 + 50 × age. It also offers a refund rule that takes the fee and returns the age.",
+     "hi": "फ़ोन की मरम्मत की दुकान उम्र महीनों में लेकर नियम fee = 200 + 50 × age से शुल्क लेती है। वह एक वापसी नियम भी देती है जो शुल्क से उम्र निकालता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The fee rule is a function because",
+       "hi": "शुल्क का नियम फलन है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "each age gives one fee",
+        "hi": "हर उम्र एक शुल्क देती है"
+       },
+       {
+        "en": "fees rise with age",
+        "hi": "उम्र के साथ शुल्क बढ़ता है"
+       },
+       {
+        "en": "200 is fixed",
+        "hi": "200 तय है"
+       },
+       {
+        "en": "phones are old",
+        "hi": "फ़ोन पुराने हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One input, one output.",
+        "hi": "एक इनपुट, एक आउटपुट।"
+       },
+       {
+        "en": "Rising is a trend, not the rule.",
+        "hi": "बढ़ना रुझान है, नियम नहीं।"
+       },
+       {
+        "en": "A constant is only part of it.",
+        "hi": "अचर उसका हिस्सा भर है।"
+       },
+       {
+        "en": "That is not a reason.",
+        "hi": "वह कारण नहीं है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The fee for a 6-month-old phone is",
+       "hi": "6 महीने पुराने फ़ोन का शुल्क है"
+      },
+      "options": [
+       {
+        "en": "260",
+        "hi": "260"
+       },
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "300",
+        "hi": "300"
+       },
+       {
+        "en": "1200",
+        "hi": "1200"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 200 + 60.",
+        "hi": "वह 200 + 60 है।"
+       },
+       {
+        "en": "200 + 50 × 6 = 500.",
+        "hi": "200 + 50 × 6 = 500।"
+       },
+       {
+        "en": "That is 200 + 100.",
+        "hi": "वह 200 + 100 है।"
+       },
+       {
+        "en": "That multiplies 200 by 6.",
+        "hi": "वह 200 को 6 से गुणा करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The refund rule returns the age from the fee. It exists because the fee rule is",
+       "hi": "वापसी नियम शुल्क से उम्र निकालता है। यह इसलिए है क्योंकि शुल्क का नियम"
+      },
+      "options": [
+       {
+        "en": "not a function",
+        "hi": "फलन नहीं"
+       },
+       {
+        "en": "symmetric",
+        "hi": "सममित"
+       },
+       {
+        "en": "bijective",
+        "hi": "एकैकी आच्छादक"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is a function.",
+        "hi": "वह फलन है।"
+       },
+       {
+        "en": "Symmetry is about relations.",
+        "hi": "सममिति संबंध की बात है।"
+       },
+       {
+        "en": "One fee for each age and one age for each fee.",
+        "hi": "हर उम्र का एक शुल्क और हर शुल्क की एक उम्र।"
+       },
+       {
+        "en": "It changes with age.",
+        "hi": "यह उम्र के साथ बदलता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The age for a fee of 450 is",
+       "hi": "450 के शुल्क की उम्र है"
+      },
+      "options": [
+       {
+        "en": "4 months",
+        "hi": "4 महीने"
+       },
+       {
+        "en": "9 months",
+        "hi": "9 महीने"
+       },
+       {
+        "en": "2 months",
+        "hi": "2 महीने"
+       },
+       {
+        "en": "5 months",
+        "hi": "5 महीने"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 gives 400.",
+        "hi": "4 पर 400 मिलता है।"
+       },
+       {
+        "en": "9 gives 650.",
+        "hi": "9 पर 650 मिलता है।"
+       },
+       {
+        "en": "2 gives 300.",
+        "hi": "2 पर 300 मिलता है।"
+       },
+       {
+        "en": "(450 − 200)/50 = 5.",
+        "hi": "(450 − 200)/50 = 5।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Show that f(x) = 4x + 3 is one-one and find f⁻¹.",
+     "hi": "दिखाओ कि f(x) = 4x + 3 एकैकी है और f⁻¹ निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "If f(x₁) = f(x₂) then 4x₁ + 3 = 4x₂ + 3, so x₁ = x₂ and f is one-one. To find the inverse, write y = 4x + 3, so x = (y − 3)/4, giving f⁻¹(x) = (x − 3)/4.",
+     "hi": "अगर f(x₁) = f(x₂) तो 4x₁ + 3 = 4x₂ + 3, इसलिए x₁ = x₂ और f एकैकी है। प्रतिलोम के लिए y = 4x + 3 लिखो, तो x = (y − 3)/4, यानी f⁻¹(x) = (x − 3)/4।"
+    },
+    "rubric": [
+     {
+      "en": "Correct one-one proof.",
+      "hi": "सही एकैकी प्रमाण।"
+     },
+     {
+      "en": "Correct inverse.",
+      "hi": "सही प्रतिलोम।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write two relations on {1, 2, 3}: one that is symmetric but not reflexive, and one that is transitive but not symmetric.",
+     "hi": "{1, 2, 3} पर दो संबंध लिखो: एक जो सममित है पर स्वतुल्य नहीं, और एक जो संक्रामक है पर सममित नहीं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Symmetric but not reflexive: {(1, 2), (2, 1)} has both directions and misses (1, 1), (2, 2), (3, 3). Transitive but not symmetric: {(1, 2), (2, 3), (1, 3)} has the shortcut for its only chain, and (1, 2) has no (2, 1).",
+     "hi": "सममित पर स्वतुल्य नहीं: {(1, 2), (2, 1)} में दोनों दिशाएँ हैं और (1, 1), (2, 2), (3, 3) नहीं। संक्रामक पर सममित नहीं: {(1, 2), (2, 3), (1, 3)} में अपनी एकमात्र ज़ंजीर का छोटा रास्ता है, और (1, 2) के साथ (2, 1) नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "First relation symmetric and not reflexive.",
+      "hi": "पहला संबंध सममित और स्वतुल्य नहीं।"
+     },
+     {
+      "en": "Second relation transitive and not symmetric.",
+      "hi": "दूसरा संबंध संक्रामक और सममित नहीं।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "For f(x) = x² on [0, ∞) and g(x) = √x, find gof(x) and say why the domain of f matters.",
+     "hi": "[0, ∞) पर f(x) = x² और g(x) = √x के लिए gof(x) निकालो और बताओ कि f का प्रांत क्यों मायने रखता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "gof(x) = g(f(x)) = √(x²) = x for x ≥ 0. If the domain of f were all of R, then x = −3 would give f(−3) = 9 and g(9) = 3, not −3, so the pair would not undo each other. The restricted domain is what makes f one-one, and only then is g its inverse.",
+     "hi": "gof(x) = g(f(x)) = √(x²) = x, x ≥ 0 के लिए। अगर f का प्रांत पूरा R होता, तो x = −3 पर f(−3) = 9 और g(9) = 3, −3 नहीं, इसलिए जोड़ी एक-दूसरे को नहीं उलटती। सीमित प्रांत ही f को एकैकी बनाता है, और तभी g उसका प्रतिलोम है।"
+    },
+    "rubric": [
+     {
+      "en": "Composition simplified correctly.",
+      "hi": "संयोजन सही आसान किया।"
+     },
+     {
+      "en": "Explained the restricted domain.",
+      "hi": "सीमित प्रांत समझाया।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A courier charges by the rule charge = 40 + 15 × weight in kg, and offers a way to recover the weight from the charge. (a) Show the charge rule is a function and find its inverse. (b) Explain why the rule stops working if the charge is rounded to the nearest ₹10. (c) A parcel costs ₹190; find its weight.",
+     "hi": "एक कूरियर नियम charge = 40 + 15 × वज़न (किग्रा) से शुल्क लेता है, और शुल्क से वज़न निकालने का तरीक़ा भी देता है। (a) दिखाओ कि शुल्क का नियम फलन है और उसका प्रतिलोम निकालो। (b) बताओ कि अगर शुल्क निकटतम ₹10 में पूर्णांकित हो तो नियम क्यों टूट जाता है। (c) ₹190 का पार्सल कितने किग्रा का है?"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) Each weight gives exactly one charge, and distinct weights give distinct charges, so the rule is one-one and onto on its range; the inverse is weight = (charge − 40)/15. (b) Rounding sends several different charges to the same rounded value, so two weights can share a rounded charge: the rule is no longer one-one, and the inverse cannot tell them apart. (c) (190 − 40)/15 = 10, so the parcel weighs 10 kg.",
+     "hi": "(a) हर वज़न एक ही शुल्क देता है, और अलग वज़न अलग शुल्क देते हैं, इसलिए नियम अपने परिसर पर एकैकी और आच्छादक है; प्रतिलोम है वज़न = (शुल्क − 40)/15। (b) पूर्णांकन से कई अलग शुल्क एक ही मान पर चले जाते हैं, इसलिए दो वज़न का पूर्णांकित शुल्क एक हो सकता है: नियम एकैकी नहीं रहता और प्रतिलोम उन्हें अलग नहीं कर सकता। (c) (190 − 40)/15 = 10, इसलिए पार्सल 10 किग्रा का है।"
+    },
+    "rubric": [
+     {
+      "en": "Function property stated and inverse found.",
+      "hi": "फलन गुण बताया और प्रतिलोम निकाला।"
+     },
+     {
+      "en": "One-one used correctly.",
+      "hi": "एकैकी सही इस्तेमाल हुआ।"
+     },
+     {
+      "en": "Rounding shown to break one-one.",
+      "hi": "पूर्णांकन से एकैकी टूटना दिखाया।"
+     },
+     {
+      "en": "Weight computed as 10 kg.",
+      "hi": "वज़न 10 किग्रा निकाला।"
+     },
+     {
+      "en": "Answer stated with units.",
+      "hi": "उत्तर इकाई के साथ लिखा।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh101"
+ }
+}

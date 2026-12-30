@@ -1,0 +1,5914 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh2.ch09",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh2",
+ "number": 9,
+ "title": {
+  "en": "Differential Equations",
+  "hi": "अवकल समीकरण"
+ },
+ "big_idea": {
+  "en": "A differential equation ties a function to its own rate, and its solutions form a family whose one free constant an initial condition fixes.",
+  "hi": "अवकल समीकरण फलन को उसकी दर से जोड़ता, और हल ऐसा परिवार बनाते जिसका एक स्वतंत्र अचर प्रारंभिक शर्त तय करती।"
+ },
+ "outcomes": [
+  {
+   "en": "Read the order and degree of an equation.",
+   "hi": "समीकरण की कोटि और घात पढ़ना।"
+  },
+  {
+   "en": "Fix the constant with an initial condition.",
+   "hi": "प्रारंभिक शर्त से अचर तय करना।"
+  },
+  {
+   "en": "Solve separable, homogeneous and linear equations.",
+   "hi": "पृथक्करणीय, समघातीय और रैखिक समीकरण हल करना।"
+  },
+  {
+   "en": "Model growth and decay with a proportional rate.",
+   "hi": "समानुपाती दर से वृद्धि और क्षय का मॉडल।"
+  }
+ ],
+ "minutes": 110,
+ "hook": {
+  "scene": {
+   "en": "A biologist counts a colony, a thermometer records cooling tea, and a bank posts interest, and each record is a rate that must be turned back into a function.",
+   "hi": "जीवविज्ञानी आबादी गिनता, तापमापी ठंडी चाय दर्ज करता, और बैंक ब्याज लगाता, हर दर्ज दर है जिसे फलन में बदलना है।"
+  },
+  "question": {
+   "en": "How do you recover a function from the rate it obeys?",
+   "hi": "जिस दर का वह पालन करता है, उससे फलन कैसे पाएँ?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: from finding f′(x) to finding f(x)",
+    "hi": "भूमिका: f′(x) निकालने से f(x) निकालने तक"
+   },
+   "short": {
+    "en": "From derivative to function",
+    "hi": "अवकलज से फलन तक"
+   },
+   "minutes": 11,
+   "ncert": [
+    "9.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what a differential equation is.",
+     "hi": "अवकल समीकरण क्या है, यह बताना।"
+    },
+    {
+     "en": "Read a solution as a whole family of curves.",
+     "hi": "हल को वक्रों के पूरे परिवार के रूप में पढ़ना।"
+    },
+    {
+     "en": "Check a proposed solution by substituting it.",
+     "hi": "प्रस्तावित हल को रखकर जाँचना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Differential equation",
+     "hi": "अवकल समीकरण",
+     "gloss": {
+      "en": "An equation containing derivatives of an unknown function.",
+      "hi": "अज्ञात फलन के अवकलज वाला समीकरण।"
+     }
+    },
+    {
+     "en": "Solution",
+     "hi": "हल",
+     "gloss": {
+      "en": "A function that satisfies the equation.",
+      "hi": "वह फलन जो समीकरण संतुष्ट करे।"
+     }
+    },
+    {
+     "en": "Family of curves",
+     "hi": "वक्रों का परिवार",
+     "gloss": {
+      "en": "All solutions at once, differing by a constant.",
+      "hi": "सभी हल एक साथ, अचर से भिन्न।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: ∫ from 0 to 1 of 2x(x² + 1)³ dx is",
+      "hi": "इस चैप्टर का टॉपिक 4: 0 से 1 तक 2x(x² + 1)³ dx है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "15/4",
+       "hi": "15/4 ही"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4 ही"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "u⁴/4 from 1 to 2.",
+        "hi": "u⁴/4, 1 से 2 तक।"
+       },
+       {
+        "en": "The lower limit was not subtracted.",
+        "hi": "निचली सीमा नहीं घटी।"
+       },
+       {
+        "en": "That is not the value.",
+        "hi": "वह मान नहीं।"
+       },
+       {
+        "en": "That is not the value.",
+        "hi": "वह मान नहीं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A biologist counts a colony doubling every hour and wants a formula for the count at any time. The count's own rate gives an equation for the count, and solving it is what this chapter does.",
+      "hi": "जीवविज्ञानी हर घंटे दुगनी होती आबादी गिनता है और किसी भी समय का सूत्र चाहता है। आबादी की दर ही उसके लिए समीकरण देती है, और उसे हल करना यह चैप्टर करता है।"
+     },
+     "question": {
+      "en": "What changes when the unknown is a function rather than a number?",
+      "hi": "जब अज्ञात संख्या नहीं फलन हो तो क्या बदलता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "An equation for the function, not for x",
+      "hi": "x के लिए नहीं, फलन के लिए समीकरण"
+     },
+     "plain": {
+      "en": "A differential equation ties a function to its own derivatives. Solving it means finding every function that fits, and those solutions usually form a family, one curve for each value of the constant.",
+      "hi": "अवकल समीकरण फलन को उसके अवकलजों से जोड़ता है। हल का अर्थ है वे सब फलन निकालना जो उसे संतुष्ट करें, और वे अक्सर एक परिवार बनाते हैं।"
+     },
+     "body": [
+      {
+       "en": "The order is the highest derivative that appears; the degree is its power once cleared.",
+       "hi": "कोटि सबसे ऊँचा अवकलज; घात हटाने के बाद उसकी घात।"
+      },
+      {
+       "en": "A solution is checked by substituting it into the equation.",
+       "hi": "हल समीकरण में रखकर जाँचा जाता।"
+      },
+      {
+       "en": "A general solution carries constants; a particular solution has them fixed.",
+       "hi": "सामान्य हल में अचर, विशिष्ट में वे तय।"
+      }
+     ],
+     "board": {
+      "en": "dy/dx = 2x has the family y = x² + C.",
+      "hi": "dy/dx = 2x का परिवार y = x² + C।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a rate to a family",
+      "hi": "दर से परिवार तक"
+     },
+     "caption": {
+      "en": "A slope field with three parallel curves, each the same shape shifted up.",
+      "hi": "ढाल-क्षेत्र और तीन समानांतर वक्र, वही आकार ऊपर सरका हुआ।"
+     },
+     "alt": {
+      "en": "A table of the equation, the integration, and the family it gives.",
+      "hi": "समीकरण, समाकलन और उससे मिले परिवार की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Differential equations",
+       "hi": "अवकल समीकरण"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "first look",
+       "hi": "पहले देखो"
+      },
+      "r1b": {
+       "en": "read the equation",
+       "hi": "समीकरण पढ़ो"
+      },
+      "r2": {
+       "en": "differential equation",
+       "hi": "अवकल समीकरण"
+      },
+      "r2b": {
+       "en": "ties f to its derivative",
+       "hi": "f को अवकलज से जोड़ता"
+      },
+      "r3": {
+       "en": "integrate",
+       "hi": "समाकलन"
+      },
+      "r3b": {
+       "en": "integrate both sides",
+       "hi": "दोनों तरफ़ समाकलन"
+      },
+      "r4": {
+       "en": "solution",
+       "hi": "हल"
+      },
+      "r4b": {
+       "en": "one function that fits",
+       "hi": "एक फलन जो संतुष्ट करे"
+      },
+      "r5": {
+       "en": "family of curves",
+       "hi": "वक्रों का परिवार"
+      },
+      "r5b": {
+       "en": "one curve per constant",
+       "hi": "हर अचर पर एक वक्र"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve dy/dx = 2x and check the answer.",
+      "hi": "dy/dx = 2x हल करो और जाँचो।"
+     },
+     "steps": [
+      {
+       "en": "Integrate: y = x² + C.",
+       "hi": "समाकलन: y = x² + C।"
+      },
+      {
+       "en": "Check: differentiating gives dy/dx = 2x, which matches.",
+       "hi": "जाँच: अवकलन से dy/dx = 2x, जो मिलता।"
+      },
+      {
+       "en": "So every curve y = x² + C is a solution.",
+       "hi": "इसलिए हर वक्र y = x² + C हल है।"
+      }
+     ],
+     "answer": {
+      "en": "y = x² + C.",
+      "hi": "y = x² + C।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now solve dy/dx = 3x² and check it.",
+       "hi": "अब dy/dx = 3x² हल करके जाँचो।"
+      },
+      "shown": [
+       {
+        "en": "y = x³ + C, whose derivative is 3x².",
+        "hi": "y = x³ + C, जिसका अवकलज 3x²।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A solution of dy/dx = 3x² is",
+        "hi": "dy/dx = 3x² का हल है"
+       },
+       "options": [
+        {
+         "en": "y = x² + C",
+         "hi": "y = x² + C ही"
+        },
+        {
+         "en": "y = x³ + C",
+         "hi": "y = x³ + C ही"
+        },
+        {
+         "en": "y = 3x³ + C",
+         "hi": "y = 3x³ + C ही"
+        },
+        {
+         "en": "y = 6x + C",
+         "hi": "y = 6x + C ही"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The power is 3.",
+         "hi": "घात 3 है।"
+        },
+        {
+         "en": "Integrating 3x² gives x³.",
+         "hi": "3x² का समाकल x³।"
+        },
+        {
+         "en": "The 3 is cancelled.",
+         "hi": "3 कटता।"
+        },
+        {
+         "en": "That is the derivative.",
+         "hi": "वह अवकलज है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Integrate the derivative to recover the function.",
+      "hi": "फलन पाने के लिए अवकलज का समाकलन करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A solution of dy/dx = 4x³ is",
+       "hi": "dy/dx = 4x³ का हल है"
+      },
+      "options": [
+       {
+        "en": "y = 4x⁴ + C",
+        "hi": "y = 4x⁴ + C ही"
+       },
+       {
+        "en": "y = x³ + C",
+        "hi": "y = x³ + C ही"
+       },
+       {
+        "en": "y = x⁴ + C",
+        "hi": "y = x⁴ + C ही"
+       },
+       {
+        "en": "y = 12x² + C",
+        "hi": "y = 12x² + C ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 4 cancels.",
+        "hi": "4 कटता।"
+       },
+       {
+        "en": "The power is 4.",
+        "hi": "घात 4 है।"
+       },
+       {
+        "en": "Integrating 4x³ gives x⁴.",
+        "hi": "4x³ का समाकल x⁴।"
+       },
+       {
+        "en": "That is the derivative.",
+        "hi": "वह अवकलज।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any function with the right derivative is a solution.",
+      "hi": "जिसका अवकलज सही हो, वही फलन हल है।"
+     },
+     "right": {
+      "en": "Checking by substitution is the only reliable test, because a solution can look unfamiliar.",
+      "hi": "रखकर जाँचना ही भरोसेमंद परीक्षण है, क्योंकि हल अनजाना दिख सकता।"
+     },
+     "why": {
+      "en": "The constant is what makes a general solution a family.",
+      "hi": "अचर ही सामान्य हल को परिवार बनाता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A differential equation contains derivatives of the unknown function.",
+       "hi": "अवकल समीकरण में अज्ञात फलन के अवकलज होते।"
+      },
+      {
+       "en": "Its solutions form a family with a constant.",
+       "hi": "उसके हल अचर वाला परिवार बनाते।"
+      },
+      {
+       "en": "A solution is checked by substitution.",
+       "hi": "हल रखकर जाँचा जाता।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The colony's growth gives an equation for the count, and solving it means finding the whole family of counts that fit, one for each starting size.",
+      "hi": "आबादी की वृद्धि गिनती के लिए समीकरण देती है, और हल करने का अर्थ है वे सब गिनतियाँ जो उसे संतुष्ट करें, हर शुरुआती आकार के लिए एक।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A differential equation is an equation containing",
+       "hi": "अवकल समीकरण वह समीकरण है जिसमें होते हैं"
+      },
+      "options": [
+       {
+        "en": "only numbers",
+        "hi": "सिर्फ़ संख्याएँ"
+       },
+       {
+        "en": "only integrals",
+        "hi": "सिर्फ़ समाकल"
+       },
+       {
+        "en": "only constants",
+        "hi": "सिर्फ़ अचर"
+       },
+       {
+        "en": "derivatives of an unknown function",
+        "hi": "अज्ञात फलन के अवकलज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Numbers alone are not enough.",
+        "hi": "अकेले संख्याएँ काफ़ी नहीं।"
+       },
+       {
+        "en": "Integrals may appear later.",
+        "hi": "समाकल बाद में आ सकते।"
+       },
+       {
+        "en": "Constants are not the unknown.",
+        "hi": "अचर अज्ञात नहीं।"
+       },
+       {
+        "en": "Derivatives are the point.",
+        "hi": "अवकलज ही मुख्य हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A solution of dy/dx = 2x is",
+       "hi": "dy/dx = 2x का हल है"
+      },
+      "options": [
+       {
+        "en": "y = x² + C",
+        "hi": "y = x² + C ही"
+       },
+       {
+        "en": "y = 2x + C",
+        "hi": "y = 2x + C ही"
+       },
+       {
+        "en": "y = 2 + C",
+        "hi": "y = 2 + C ही"
+       },
+       {
+        "en": "y = x²/2 + C",
+        "hi": "y = x²/2 + C ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Integrating 2x gives x².",
+        "hi": "2x का समाकल x²।"
+       },
+       {
+        "en": "That is the derivative.",
+        "hi": "वह अवकलज।"
+       },
+       {
+        "en": "The x is missing.",
+        "hi": "x छूटा।"
+       },
+       {
+        "en": "The 2 is cancelled.",
+        "hi": "2 कटता।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A general solution carries",
+       "hi": "सामान्य हल में होता है"
+      },
+      "options": [
+       {
+        "en": "a graph",
+        "hi": "ग्राफ़"
+       },
+       {
+        "en": "an arbitrary constant",
+        "hi": "स्वेच्छ अचर"
+       },
+       {
+        "en": "no constant",
+        "hi": "कोई अचर नहीं"
+       },
+       {
+        "en": "two variables",
+        "hi": "दो चर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A graph is a picture.",
+        "hi": "ग्राफ़ चित्र है।"
+       },
+       {
+        "en": "The family needs it.",
+        "hi": "परिवार को वह चाहिए।"
+       },
+       {
+        "en": "That is a particular solution.",
+        "hi": "वह विशिष्ट हल।"
+       },
+       {
+        "en": "Only x and y appear.",
+        "hi": "सिर्फ़ x और y।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The best check of a proposed solution is",
+       "hi": "प्रस्तावित हल की सबसे अच्छी जाँच है"
+      },
+      "options": [
+       {
+        "en": "integrating it again",
+        "hi": "उसे फिर समाकलित करना"
+       },
+       {
+        "en": "guessing again",
+        "hi": "फिर अनुमान"
+       },
+       {
+        "en": "substituting it into the equation",
+        "hi": "उसे समीकरण में रखना"
+       },
+       {
+        "en": "plotting it",
+        "hi": "उसे खींचना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That goes further away.",
+        "hi": "वह और दूर जाता।"
+       },
+       {
+        "en": "A guess is not a check.",
+        "hi": "अनुमान जाँच नहीं।"
+       },
+       {
+        "en": "Substitution is the test.",
+        "hi": "रखना ही परीक्षण।"
+       },
+       {
+        "en": "A plot can mislead.",
+        "hi": "ग्राफ़ भ्रमित कर सकता।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The order of a differential equation is",
+       "hi": "अवकल समीकरण की कोटि है"
+      },
+      "options": [
+       {
+        "en": "the number of terms",
+        "hi": "पदों की संख्या"
+       },
+       {
+        "en": "the power of the highest derivative",
+        "hi": "सबसे ऊँचे अवकलज की घात"
+       },
+       {
+        "en": "the number of constants",
+        "hi": "अचरों की संख्या"
+       },
+       {
+        "en": "the highest derivative present",
+        "hi": "उपस्थित सबसे ऊँचा अवकलज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Terms do not decide order.",
+        "hi": "पद कोटि तय नहीं करते।"
+       },
+       {
+        "en": "That is the degree.",
+        "hi": "वह घात है।"
+       },
+       {
+        "en": "Constants follow from order.",
+        "hi": "अचर कोटि से आते।"
+       },
+       {
+        "en": "Order counts derivatives.",
+        "hi": "कोटि अवकलज गिनती।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A solution of dy/dx = 4x³ is",
+       "hi": "dy/dx = 4x³ का हल है"
+      },
+      "options": [
+       {
+        "en": "y = x⁴ + C",
+        "hi": "y = x⁴ + C ही"
+       },
+       {
+        "en": "y = 12x² + C",
+        "hi": "y = 12x² + C ही"
+       },
+       {
+        "en": "y = 4x⁴ + C",
+        "hi": "y = 4x⁴ + C ही"
+       },
+       {
+        "en": "y = x³ + C",
+        "hi": "y = x³ + C ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Integrating gives x⁴.",
+        "hi": "समाकल x⁴ देता।"
+       },
+       {
+        "en": "That is the derivative.",
+        "hi": "वह अवकलज।"
+       },
+       {
+        "en": "The 4 cancels.",
+        "hi": "4 कटता।"
+       },
+       {
+        "en": "The power is 4.",
+        "hi": "घात 4।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "y = x² + 3 and y = x² + 7 both solve dy/dx = 2x because",
+       "hi": "y = x² + 3 और y = x² + 7 दोनों dy/dx = 2x हल करते क्योंकि"
+      },
+      "options": [
+       {
+        "en": "both pass through 0",
+        "hi": "दोनों 0 से जाते"
+       },
+       {
+        "en": "the constant differentiates away",
+        "hi": "अचर अवकलन में मिटता"
+       },
+       {
+        "en": "they are equal",
+        "hi": "वे बराबर हैं"
+       },
+       {
+        "en": "both are positive",
+        "hi": "दोनों धनात्मक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They cross the axis at different points.",
+        "hi": "वे अलग बिंदुओं पर मिलते।"
+       },
+       {
+        "en": "A constant has zero derivative.",
+        "hi": "अचर का अवकलज शून्य।"
+       },
+       {
+        "en": "They differ by 4.",
+        "hi": "उनमें 4 का अंतर।"
+       },
+       {
+        "en": "Sign is irrelevant.",
+        "hi": "चिह्न अप्रासंगिक।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The biologist's equation is about",
+       "hi": "जीवविज्ञानी का समीकरण है"
+      },
+      "options": [
+       {
+        "en": "the weather",
+        "hi": "मौसम"
+       },
+       {
+        "en": "the area",
+        "hi": "क्षेत्रफल"
+       },
+       {
+        "en": "the count as a function of time",
+        "hi": "समय के फलन के रूप में गिनती"
+       },
+       {
+        "en": "one number only",
+        "hi": "सिर्फ़ एक संख्या"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Weather is not the subject.",
+        "hi": "मौसम विषय नहीं।"
+       },
+       {
+        "en": "Area is not asked.",
+        "hi": "क्षेत्रफल नहीं माँगा।"
+       },
+       {
+        "en": "The unknown is a function.",
+        "hi": "अज्ञात फलन है।"
+       },
+       {
+        "en": "A single number is not enough.",
+        "hi": "एक संख्या काफ़ी नहीं।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "An opening note; the solution family lab starts with 9.3.",
+    "hi": "सिर्फ़ भूमिका; हल परिवार की लैब 9.3 से शुरू।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Order and degree of a differential equation",
+    "hi": "अवकल समीकरण की कोटि और घात"
+   },
+   "short": {
+    "en": "Order and degree",
+    "hi": "कोटि और घात"
+   },
+   "minutes": 12,
+   "ncert": [
+    "9.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the order from the highest derivative.",
+     "hi": "सबसे ऊँचे अवकलज से कोटि निकालना।"
+    },
+    {
+     "en": "Find the degree as the power of that derivative.",
+     "hi": "उस अवकलज की घात से घात निकालना।"
+    },
+    {
+     "en": "Clear fractions and radicals before reading the degree.",
+     "hi": "घात पढ़ने से पहले भिन्न और करणी हटाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Order",
+     "hi": "कोटि",
+     "gloss": {
+      "en": "The highest derivative that appears in the equation.",
+      "hi": "समीकरण में आने वाला सबसे ऊँचा अवकलज।"
+     }
+    },
+    {
+     "en": "Degree",
+     "hi": "घात",
+     "gloss": {
+      "en": "The power of the highest derivative once the equation is polynomial in it.",
+      "hi": "उच्चतम अवकलज की घात, समीकरण बहुपद रूप में होने पर।"
+     }
+    },
+    {
+     "en": "Polynomial form",
+     "hi": "बहुपद रूप",
+     "gloss": {
+      "en": "The equation written with no radicals or fractions in the derivatives.",
+      "hi": "अवकलजों में करणी या भिन्न न रखते हुए लिखा समीकरण।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: a solution of dy/dx = 2x is",
+      "hi": "इस चैप्टर का टॉपिक 1: dy/dx = 2x का हल है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "y = x² + C",
+       "hi": "y = x² + C ही"
+      },
+      "options": [
+       {
+        "en": "y = 2 + C",
+        "hi": "y = 2 + C ही"
+       },
+       {
+        "en": "y = x²/2 + C",
+        "hi": "y = x²/2 + C ही"
+       },
+       {
+        "en": "y = C",
+        "hi": "y = C ही"
+       },
+       {
+        "en": "y = 2x + C",
+        "hi": "y = 2x + C ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the derivative.",
+        "hi": "वह अवकलज।"
+       },
+       {
+        "en": "The 2 is cancelled.",
+        "hi": "2 कटता।"
+       },
+       {
+        "en": "x is missing.",
+        "hi": "x छूटा।"
+       },
+       {
+        "en": "Integrating 2x gives x².",
+        "hi": "2x का समाकल x²।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "An engineer's model has a squared first derivative and a third derivative in the same line. Two numbers, order and degree, describe how hard it will be to solve.",
+      "hi": "इंजीनियर के मॉडल में एक साथ वर्गित प्रथम अवकलज और तृतीय अवकलज हैं। दो संख्याएँ, कोटि और घात, बताती हैं हल कितना मुश्किल होगा।"
+     },
+     "question": {
+      "en": "Which number counts the derivatives, and which counts powers?",
+      "hi": "कौन संख्या अवकलज गिनती है और कौन घात?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Order counts derivatives, degree counts powers",
+      "hi": "कोटि अवकलज गिनती, घात घातें"
+     },
+     "plain": {
+      "en": "The order is the highest derivative present. The degree is the power that highest derivative carries once the equation is written as a polynomial with no fractions or radicals in the derivatives.",
+      "hi": "कोटि सबसे ऊँचा उपस्थित अवकलज है। घात वह घात है जो उस उच्चतम अवकलज की है, जब समीकरण बहुपद रूप में, अवकलजों में भिन्न या करणी के बिना लिखा हो।"
+     },
+     "body": [
+      {
+       "en": "Order is a count, so it is a whole number.",
+       "hi": "कोटि गिनती है, इसलिए पूर्ण संख्या।"
+      },
+      {
+       "en": "Clear radicals and fractions first, or the degree is read wrongly.",
+       "hi": "पहले करणी और भिन्न हटाओ, वरना घात ग़लत पढ़ी जाएगी।"
+      },
+      {
+       "en": "A power of a derivative other than one changes the degree, not the order.",
+       "hi": "अवकलज की एक से अलग घात घात बदलती है, कोटि नहीं।"
+      }
+     ],
+     "board": {
+      "en": "For (y″)³ + y′ = x, the order is 2 and the degree is 3.",
+      "hi": "(y″)³ + y′ = x के लिए कोटि 2 और घात 3।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two numbers for one equation",
+      "hi": "एक समीकरण, दो संख्याएँ"
+     },
+     "caption": {
+      "en": "An equation with a cubed second derivative and the two numbers labelled beside it.",
+      "hi": "द्वितीय अवकलज का घन रखने वाला समीकरण और साथ में दोनों संख्याएँ अंकित।"
+     },
+     "alt": {
+      "en": "A table of the order and degree for three sample equations.",
+      "hi": "तीन उदाहरण समीकरणों की कोटि और घात की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Order and degree",
+       "hi": "कोटि और घात"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it gives",
+       "hi": "क्या देता"
+      },
+      "r1": {
+       "en": "highest",
+       "hi": "सबसे ऊँचा"
+      },
+      "r1b": {
+       "en": "find the highest derivative",
+       "hi": "सबसे ऊँचा अवकलज ढूँढो"
+      },
+      "r2": {
+       "en": "order",
+       "hi": "कोटि"
+      },
+      "r2b": {
+       "en": "counts derivatives",
+       "hi": "अवकलज गिनती"
+      },
+      "r3": {
+       "en": "polynomial form",
+       "hi": "बहुपद रूप"
+      },
+      "r3b": {
+       "en": "clear radicals first",
+       "hi": "पहले करणी हटाओ"
+      },
+      "r4": {
+       "en": "degree",
+       "hi": "घात"
+      },
+      "r4b": {
+       "en": "power of that derivative",
+       "hi": "उस अवकलज की घात"
+      },
+      "r5": {
+       "en": "two numbers",
+       "hi": "दो संख्याएँ"
+      },
+      "r5b": {
+       "en": "two separate numbers",
+       "hi": "दो अलग संख्याएँ"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the order and degree of (y'')³ + y' = x.",
+      "hi": "(y'')³ + y' = x की कोटि और घात निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The highest derivative is the second derivative.",
+       "hi": "सबसे ऊँचा अवकलज द्वितीय अवकलज।"
+      },
+      {
+       "en": "So the order is 2.",
+       "hi": "इसलिए कोटि 2।"
+      },
+      {
+       "en": "It appears cubed, so the degree is 3.",
+       "hi": "वह घन में है, इसलिए घात 3।"
+      }
+     ],
+     "answer": {
+      "en": "Order 2, degree 3.",
+      "hi": "कोटि 2, घात 3।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find them for y' + y = 0.",
+       "hi": "अब y' + y = 0 के लिए निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Only y' appears, first power, so 1 and 1.",
+        "hi": "सिर्फ़ y' पहली घात में, इसलिए 1 और 1।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For y' + y = 0 the order and degree are",
+        "hi": "y' + y = 0 की कोटि और घात हैं"
+       },
+       "options": [
+        {
+         "en": "1 and 1",
+         "hi": "1 और 1"
+        },
+        {
+         "en": "1 and 0",
+         "hi": "1 और 0"
+        },
+        {
+         "en": "0 and 1",
+         "hi": "0 और 1"
+        },
+        {
+         "en": "2 and 1",
+         "hi": "2 और 1"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "One derivative, first power.",
+         "hi": "एक अवकलज, पहली घात।"
+        },
+        {
+         "en": "A zero power would erase it.",
+         "hi": "शून्य घात उसे मिटा देती।"
+        },
+        {
+         "en": "A derivative is present.",
+         "hi": "अवकलज मौजूद है।"
+        },
+        {
+         "en": "Only one derivative.",
+         "hi": "सिर्फ़ एक अवकलज।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch09-order-sort",
+     "before": {
+      "en": "The lab sorts equations by order and asks which number each one's highest derivative gives.",
+      "hi": "लैब समीकरणों को कोटि से छाँटती है और पूछती है हर एक का सबसे ऊँचा अवकलज कौन संख्या देता।"
+     },
+     "after": {
+      "en": "Sorting by order only needs the highest derivative, nothing else.",
+      "hi": "कोटि से छाँटने में सिर्फ़ सबसे ऊँचा अवकलज चाहिए।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look for the highest derivative first.",
+      "hi": "पहले सबसे ऊँचा अवकलज देखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The order of d²y/dx² + y = 0 is",
+       "hi": "d²y/dx² + y = 0 की कोटि है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No third derivative.",
+        "hi": "तृतीय अवकलज नहीं।"
+       },
+       {
+        "en": "The second derivative is highest.",
+        "hi": "द्वितीय अवकलज सबसे ऊँचा।"
+       },
+       {
+        "en": "That is the first derivative.",
+        "hi": "वह प्रथम अवकलज।"
+       },
+       {
+        "en": "Order 0 needs no derivative.",
+        "hi": "कोटि 0 में अवकलज नहीं।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A degree can be read before clearing radicals.",
+      "hi": "करणी हटाने से पहले घात पढ़ी जा सकती है।"
+     },
+     "right": {
+      "en": "A radical over a derivative is not a polynomial power, so the equation must be cleared first.",
+      "hi": "अवकलज पर करणी बहुपद घात नहीं, इसलिए पहले समीकरण साफ़ करना पड़ता।"
+     },
+     "why": {
+      "en": "Clearing means squaring or cubing both sides until no radical is left.",
+      "hi": "साफ़ करने का अर्थ दोनों तरफ़ का वर्ग या घन करना जब तक करणी न बचे।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Order is the highest derivative, degree its power.",
+       "hi": "कोटि सबसे ऊँचा अवकलज, घात उसकी घात।"
+      },
+      {
+       "en": "Clear radicals and fractions before reading the degree.",
+       "hi": "घात पढ़ने से पहले करणी और भिन्न हटाओ।"
+      },
+      {
+       "en": "Order and degree are separate numbers.",
+       "hi": "कोटि और घात अलग संख्याएँ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The third derivative names the order and its cube names the degree, and the engineer now knows the equation is second order and third degree before solving anything.",
+      "hi": "तृतीय अवकलज कोटि बताता और उसका घन घात, और अब इंजीनियर जानता है समीकरण द्वितीय कोटि और तृतीय घात का है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The order of d³y/dx³ + y = 0 is",
+       "hi": "d³y/dx³ + y = 0 की कोटि है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A derivative is present.",
+        "hi": "अवकलज मौजूद।"
+       },
+       {
+        "en": "It is higher than 2.",
+        "hi": "वह 2 से ऊँचा।"
+       },
+       {
+        "en": "The third derivative is highest.",
+        "hi": "तृतीय अवकलज सबसे ऊँचा।"
+       },
+       {
+        "en": "That is the first.",
+        "hi": "वह प्रथम।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The degree of (y')³ + y = x is",
+       "hi": "(y')³ + y = x की घात है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The power is 3.",
+        "hi": "घात 3 है।"
+       },
+       {
+        "en": "Not squared.",
+        "hi": "वर्ग नहीं।"
+       },
+       {
+        "en": "Not zero.",
+        "hi": "शून्य नहीं।"
+       },
+       {
+        "en": "y' is cubed.",
+        "hi": "y' घन में है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The order of y' + y = 0 is",
+       "hi": "y' + y = 0 की कोटि है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One derivative appears.",
+        "hi": "एक अवकलज है।"
+       },
+       {
+        "en": "There is a derivative.",
+        "hi": "अवकलज मौजूद।"
+       },
+       {
+        "en": "No second derivative.",
+        "hi": "द्वितीय नहीं।"
+       },
+       {
+        "en": "No third derivative.",
+        "hi": "तृतीय नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Before reading a degree you must",
+       "hi": "घात पढ़ने से पहले चाहिए"
+      },
+      "options": [
+       {
+        "en": "add a constant",
+        "hi": "अचर जोड़ो"
+       },
+       {
+        "en": "clear radicals and fractions",
+        "hi": "करणी और भिन्न हटाओ"
+       },
+       {
+        "en": "find the solution",
+        "hi": "हल निकालो"
+       },
+       {
+        "en": "plot the curve",
+        "hi": "वक्र खींचो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A constant comes later.",
+        "hi": "अचर बाद में।"
+       },
+       {
+        "en": "Degree needs polynomial form.",
+        "hi": "घात को बहुपद रूप चाहिए।"
+       },
+       {
+        "en": "The solution is separate.",
+        "hi": "हल अलग बात।"
+       },
+       {
+        "en": "A plot does not decide it.",
+        "hi": "ग्राफ़ तय नहीं करता।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A degree is always",
+       "hi": "घात सदा है"
+      },
+      "options": [
+       {
+        "en": "a radical",
+        "hi": "करणी"
+       },
+       {
+        "en": "a constant C",
+        "hi": "अचर C"
+       },
+       {
+        "en": "a positive whole number",
+        "hi": "धनात्मक पूर्ण संख्या"
+       },
+       {
+        "en": "a fraction",
+        "hi": "भिन्न"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Radicals are cleared first.",
+        "hi": "करणी पहले हटती।"
+       },
+       {
+        "en": "C belongs to solutions.",
+        "hi": "C हल में आता।"
+       },
+       {
+        "en": "It is a power in polynomial form.",
+        "hi": "वह बहुपद रूप में घात है।"
+       },
+       {
+        "en": "Fractions are cleared first.",
+        "hi": "भिन्न पहले हटते।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For (y'')² + y' = x the order and degree are",
+       "hi": "(y'')² + y' = x की कोटि और घात हैं"
+      },
+      "options": [
+       {
+        "en": "1 and 2",
+        "hi": "1 और 2"
+       },
+       {
+        "en": "2 and 1",
+        "hi": "2 और 1"
+       },
+       {
+        "en": "1 and 1",
+        "hi": "1 और 1"
+       },
+       {
+        "en": "2 and 2",
+        "hi": "2 और 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The order is 2.",
+        "hi": "कोटि 2 है।"
+       },
+       {
+        "en": "The degree is 2.",
+        "hi": "घात 2 है।"
+       },
+       {
+        "en": "Both are 2.",
+        "hi": "दोनों 2 हैं।"
+       },
+       {
+        "en": "Second derivative, squared.",
+        "hi": "द्वितीय अवकलज, वर्ग में।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The highest derivative in d²y/dx² = 3x is",
+       "hi": "d²y/dx² = 3x में सबसे ऊँचा अवकलज है"
+      },
+      "options": [
+       {
+        "en": "the second derivative",
+        "hi": "द्वितीय अवकलज"
+       },
+       {
+        "en": "the first derivative",
+        "hi": "प्रथम अवकलज"
+       },
+       {
+        "en": "x",
+        "hi": "x ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "d²y/dx² is present.",
+        "hi": "d²y/dx² मौजूद।"
+       },
+       {
+        "en": "It is not the highest.",
+        "hi": "वह सबसे ऊँचा नहीं।"
+       },
+       {
+        "en": "x is the variable.",
+        "hi": "x चर है।"
+       },
+       {
+        "en": "3 is a constant.",
+        "hi": "3 अचर।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Order and degree are",
+       "hi": "कोटि और घात हैं"
+      },
+      "options": [
+       {
+        "en": "both zero for linear equations",
+        "hi": "रैखिक में दोनों शून्य"
+       },
+       {
+        "en": "two different numbers",
+        "hi": "दो अलग संख्याएँ"
+       },
+       {
+        "en": "always equal",
+        "hi": "सदा बराबर"
+       },
+       {
+        "en": "the same thing",
+        "hi": "एक ही बात"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both are 1 for a first order linear.",
+        "hi": "प्रथम कोटि रैखिक में दोनों 1।"
+       },
+       {
+        "en": "One counts derivatives, one powers.",
+        "hi": "एक अवकलज गिनती, एक घात।"
+       },
+       {
+        "en": "They often differ.",
+        "hi": "वे अक्सर भिन्न।"
+       },
+       {
+        "en": "Different ideas.",
+        "hi": "अलग विचार।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "General and particular solutions",
+    "hi": "सामान्य और विशिष्ट हल"
+   },
+   "short": {
+    "en": "General and particular",
+    "hi": "सामान्य और विशिष्ट"
+   },
+   "minutes": 13,
+   "ncert": [
+    "9.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Tell a general solution from a particular one.",
+     "hi": "सामान्य और विशिष्ट हल में फ़र्क बताना।"
+    },
+    {
+     "en": "Use an initial condition to fix the constant.",
+     "hi": "अचर तय करने के लिए प्रारंभिक शर्त लगाना।"
+    },
+    {
+     "en": "Count the constants a solution needs.",
+     "hi": "हल में ज़रूरी अचर गिनना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "General solution",
+     "hi": "सामान्य हल",
+     "gloss": {
+      "en": "The solution with its arbitrary constant still in it.",
+      "hi": "वह हल जिसमें स्वेच्छ अचर अभी है।"
+     }
+    },
+    {
+     "en": "Particular solution",
+     "hi": "विशिष्ट हल",
+     "gloss": {
+      "en": "The one solution whose constant a condition has fixed.",
+      "hi": "वह एक हल जिसका अचर शर्त ने तय किया।"
+     }
+    },
+    {
+     "en": "Initial condition",
+     "hi": "प्रारंभिक शर्त",
+     "gloss": {
+      "en": "A stated value of the function at one point.",
+      "hi": "एक बिंदु पर फलन का दिया मान।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: for (y'')³ + y' = x the order is",
+      "hi": "इस चैप्टर का टॉपिक 2: (y'')³ + y' = x की कोटि है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "2",
+       "hi": "2 ही"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "5",
+        "hi": "5 ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 is the degree.",
+        "hi": "3 घात है।"
+       },
+       {
+        "en": "A derivative is present.",
+        "hi": "अवकलज मौजूद।"
+       },
+       {
+        "en": "The second derivative is highest.",
+        "hi": "द्वितीय अवकलज सबसे ऊँचा।"
+       },
+       {
+        "en": "Not the first.",
+        "hi": "प्रथम नहीं।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A thermometer reading at noon pins down one curve out of a whole family of cooling curves. That reading is the initial condition.",
+      "hi": "दोपहर का तापमान ठंडा होते वक्रों के परिवार से एक वक्र तय कर देता है। वही पाठ्यांक प्रारंभिक शर्त है।"
+     },
+     "question": {
+      "en": "How does one measurement choose one curve?",
+      "hi": "एक माप एक वक्र कैसे चुनता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One condition fixes one constant",
+      "hi": "एक शर्त एक अचर तय करती"
+     },
+     "plain": {
+      "en": "The general solution of a first order equation carries one constant, so one condition is enough to fix it. Substituting the condition gives an equation for the constant, and the result is the particular solution.",
+      "hi": "प्रथम कोटि समीकरण के सामान्य हल में एक अचर होता, इसलिए एक शर्त उसे तय करने के लिए काफ़ी। शर्त रखने से अचर का समीकरण मिलता, और परिणाम विशिष्ट हल है।"
+     },
+     "body": [
+      {
+       "en": "A first order equation needs one condition; a second order needs two.",
+       "hi": "प्रथम कोटि को एक शर्त, द्वितीय को दो।"
+      },
+      {
+       "en": "Substitute the condition into the general solution, not into the equation.",
+       "hi": "शर्त सामान्य हल में रखो, समीकरण में नहीं।"
+      },
+      {
+       "en": "The constant is found before it is used to answer anything.",
+       "hi": "अचर पहले निकलता, फिर उत्तर में लगता।"
+      }
+     ],
+     "board": {
+      "en": "y = x² + C with y = 5 at x = 1 gives C = 4.",
+      "hi": "y = x² + C, x = 1 पर y = 5 से C = 4।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A family, then one member",
+      "hi": "परिवार, फिर एक सदस्य"
+     },
+     "caption": {
+      "en": "Three parallel curves and one of them highlighted through a marked point.",
+      "hi": "तीन समानांतर वक्र और उनमें एक अंकित बिंदु से गुज़रता हुआ।"
+     },
+     "alt": {
+      "en": "A table of the general solution, the condition and the particular solution.",
+      "hi": "सामान्य हल, शर्त और विशिष्ट हल की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\" style=\"font-size:11.8px\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "General to particular",
+       "hi": "सामान्य से विशिष्ट"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "general solution",
+       "hi": "सामान्य हल"
+      },
+      "r1b": {
+       "en": "one constant still free",
+       "hi": "एक अचर स्वतंत्र"
+      },
+      "r2": {
+       "en": "condition",
+       "hi": "शर्त"
+      },
+      "r2b": {
+       "en": "put in the condition",
+       "hi": "शर्त रखो"
+      },
+      "r3": {
+       "en": "initial condition",
+       "hi": "प्रारंभिक शर्त"
+      },
+      "r3b": {
+       "en": "one value at one point",
+       "hi": "एक बिंदु पर एक मान"
+      },
+      "r4": {
+       "en": "particular solution",
+       "hi": "विशिष्ट हल"
+      },
+      "r4b": {
+       "en": "the constant is fixed",
+       "hi": "अचर तय"
+      },
+      "r5": {
+       "en": "check",
+       "hi": "जाँच"
+      },
+      "r5b": {
+       "en": "check it again",
+       "hi": "फिर जाँचो"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve dy/dx = 2x with y = 5 when x = 1.",
+      "hi": "dy/dx = 2x हल करो, x = 1 पर y = 5।"
+     },
+     "steps": [
+      {
+       "en": "The general solution is y = x² + C.",
+       "hi": "सामान्य हल y = x² + C।"
+      },
+      {
+       "en": "Put x = 1 and y = 5: 5 = 1 + C.",
+       "hi": "x = 1, y = 5 रखो: 5 = 1 + C।"
+      },
+      {
+       "en": "So C = 4 and the particular solution is y = x² + 4.",
+       "hi": "इसलिए C = 4 और विशिष्ट हल y = x² + 4।"
+      }
+     ],
+     "answer": {
+      "en": "y = x² + 4.",
+      "hi": "y = x² + 4।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the particular solution with y = 0 when x = 0.",
+       "hi": "अब x = 0 पर y = 0 वाला विशिष्ट हल निकालो।"
+      },
+      "shown": [
+       {
+        "en": "0 = 0 + C gives C = 0, so y = x².",
+        "hi": "0 = 0 + C से C = 0, इसलिए y = x²।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With y = 0 at x = 0, the solution is",
+        "hi": "x = 0 पर y = 0 से हल है"
+       },
+       "options": [
+        {
+         "en": "y = x² + 4",
+         "hi": "y = x² + 4 ही"
+        },
+        {
+         "en": "y = x² − 4",
+         "hi": "y = x² − 4 ही"
+        },
+        {
+         "en": "y = 0",
+         "hi": "y = 0 ही"
+        },
+        {
+         "en": "y = x²",
+         "hi": "y = x² ही"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That fits the other condition.",
+         "hi": "वह दूसरी शर्त का।"
+        },
+        {
+         "en": "The sign is wrong.",
+         "hi": "चिह्न ग़लत।"
+        },
+        {
+         "en": "That is only the value at 0.",
+         "hi": "वह सिर्फ़ 0 पर मान।"
+        },
+        {
+         "en": "C works out to 0.",
+         "hi": "C = 0 निकलता।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch09-family",
+     "before": {
+      "en": "The lab draws the family of solution curves, then one member through a chosen point.",
+      "hi": "लैब हल वक्रों का परिवार खींचती है, फिर चुने बिंदु से एक सदस्य।"
+     },
+     "after": {
+      "en": "Every curve shares the slope field; the point picks one member.",
+      "hi": "हर वक्र का ढाल-क्षेत्र एक; बिंदु एक सदस्य चुनता।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Put the condition into the general solution.",
+      "hi": "शर्त सामान्य हल में रखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "y = x² + C passes through (0, 3) when C is",
+       "hi": "y = x² + C, (0, 3) से गुज़रता है जब C है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "9",
+        "hi": "9 ही"
+       },
+       {
+        "en": "−3",
+        "hi": "−3 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 = 0 + C.",
+        "hi": "3 = 0 + C।"
+       },
+       {
+        "en": "Then it passes through 0.",
+        "hi": "तब वह 0 से जाता।"
+       },
+       {
+        "en": "That needs x = 3.",
+        "hi": "उसके लिए x = 3।"
+       },
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A particular solution has no constant in it.",
+      "hi": "विशिष्ट हल में कोई अचर नहीं होता।"
+     },
+     "right": {
+      "en": "That is what makes it particular: the condition has used up the constant.",
+      "hi": "इसी से वह विशिष्ट है: शर्त ने अचर ख़र्च कर दिया।"
+     },
+     "why": {
+      "en": "A first order general solution has one constant, so one condition is enough.",
+      "hi": "प्रथम कोटि के सामान्य हल में एक अचर, इसलिए एक शर्त काफ़ी।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A general solution keeps its constant.",
+       "hi": "सामान्य हल अपना अचर रखता।"
+      },
+      {
+       "en": "A condition fixes the constant and gives the particular solution.",
+       "hi": "शर्त अचर तय कर विशिष्ट हल देती।"
+      },
+      {
+       "en": "A first order equation needs one condition.",
+       "hi": "प्रथम कोटि को एक शर्त चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The noon reading fixes the one constant, and the particular cooling curve is the only one passing through that temperature at that moment.",
+      "hi": "दोपहर का पाठ्यांक एक अचर तय करता, और विशिष्ट शीतलन वक्र वही जो उस क्षण उस तापमान से गुज़रता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A general solution contains",
+       "hi": "सामान्य हल में होता है"
+      },
+      "options": [
+       {
+        "en": "a graph",
+        "hi": "ग्राफ़"
+       },
+       {
+        "en": "an arbitrary constant",
+        "hi": "स्वेच्छ अचर"
+       },
+       {
+        "en": "no constant",
+        "hi": "कोई अचर नहीं"
+       },
+       {
+        "en": "two constants always",
+        "hi": "सदा दो अचर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A graph is a picture.",
+        "hi": "ग्राफ़ चित्र।"
+       },
+       {
+        "en": "The family needs it.",
+        "hi": "परिवार को वह चाहिए।"
+       },
+       {
+        "en": "That is particular.",
+        "hi": "वह विशिष्ट।"
+       },
+       {
+        "en": "Only a second order needs two.",
+        "hi": "दो सिर्फ़ द्वितीय कोटि को।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "y = x² + C through (0, 3) has C =",
+       "hi": "y = x² + C, (0, 3) से गुज़रे तो C ="
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9 ही"
+       },
+       {
+        "en": "−3",
+        "hi": "−3 ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That needs x = 3.",
+        "hi": "उसके लिए x = 3।"
+       },
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "3 = 0 + C.",
+        "hi": "3 = 0 + C।"
+       },
+       {
+        "en": "That passes through 0.",
+        "hi": "वह 0 से जाता।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A first order equation needs how many conditions?",
+       "hi": "प्रथम कोटि समीकरण को कितनी शर्तें चाहिए?"
+      },
+      "options": [
+       {
+        "en": "two",
+        "hi": "दो"
+       },
+       {
+        "en": "none",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "three",
+        "hi": "तीन"
+       },
+       {
+        "en": "one",
+        "hi": "एक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two are for second order.",
+        "hi": "दो द्वितीय कोटि के।"
+       },
+       {
+        "en": "Then it stays general.",
+        "hi": "तब वह सामान्य रहता।"
+       },
+       {
+        "en": "Three is too many.",
+        "hi": "तीन ज़्यादा।"
+       },
+       {
+        "en": "One constant to fix.",
+        "hi": "एक अचर तय करना।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A particular solution is found by",
+       "hi": "विशिष्ट हल मिलता है"
+      },
+      "options": [
+       {
+        "en": "substituting the condition into the general solution",
+        "hi": "शर्त सामान्य हल में रखकर"
+       },
+       {
+        "en": "guessing a constant",
+        "hi": "अचर का अनुमान"
+       },
+       {
+        "en": "differentiating again",
+        "hi": "फिर अवकलन करके"
+       },
+       {
+        "en": "plotting the family",
+        "hi": "परिवार खींचकर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The condition solves for C.",
+        "hi": "शर्त C के लिए हल देती।"
+       },
+       {
+        "en": "A guess is not a method.",
+        "hi": "अनुमान विधि नहीं।"
+       },
+       {
+        "en": "That goes the wrong way.",
+        "hi": "वह उल्टा जाता।"
+       },
+       {
+        "en": "A plot does not give C.",
+        "hi": "ग्राफ़ C नहीं देता।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "dy/dx = 4x with y = 0 at x = 0 gives",
+       "hi": "dy/dx = 4x, x = 0 पर y = 0 से मिलता है"
+      },
+      "options": [
+       {
+        "en": "y = 4x",
+        "hi": "y = 4x ही"
+       },
+       {
+        "en": "y = 2x²",
+        "hi": "y = 2x² ही"
+       },
+       {
+        "en": "y = 4x²",
+        "hi": "y = 4x² ही"
+       },
+       {
+        "en": "y = 2x² + 1",
+        "hi": "y = 2x² + 1 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The power is 2.",
+        "hi": "घात 2।"
+       },
+       {
+        "en": "Integrate and C = 0.",
+        "hi": "समाकल और C = 0।"
+       },
+       {
+        "en": "The 4 halves.",
+        "hi": "4 आधा होता।"
+       },
+       {
+        "en": "C is 0 here.",
+        "hi": "यहाँ C = 0।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The number of conditions a solution needs equals",
+       "hi": "हल को जितनी शर्तें चाहिए वह बराबर है"
+      },
+      "options": [
+       {
+        "en": "the number of terms",
+        "hi": "पदों की संख्या"
+       },
+       {
+        "en": "always one",
+        "hi": "सदा एक"
+       },
+       {
+        "en": "the order of the equation",
+        "hi": "समीकरण की कोटि"
+       },
+       {
+        "en": "the degree",
+        "hi": "घात"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Terms do not decide it.",
+        "hi": "पद तय नहीं करते।"
+       },
+       {
+        "en": "Second order needs two.",
+        "hi": "द्वितीय को दो चाहिए।"
+       },
+       {
+        "en": "One constant per order.",
+        "hi": "हर कोटि पर एक अचर।"
+       },
+       {
+        "en": "Degree is about powers.",
+        "hi": "घात घातों की बात।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The family y = x² + C has how many members?",
+       "hi": "परिवार y = x² + C में कितने सदस्य हैं?"
+      },
+      "options": [
+       {
+        "en": "one",
+        "hi": "एक"
+       },
+       {
+        "en": "two",
+        "hi": "दो"
+       },
+       {
+        "en": "none",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "infinitely many",
+        "hi": "अनंत"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One value gives one.",
+        "hi": "C का एक मान एक देता।"
+       },
+       {
+        "en": "Not just two.",
+        "hi": "सिर्फ़ दो नहीं।"
+       },
+       {
+        "en": "The family is not empty.",
+        "hi": "परिवार ख़ाली नहीं।"
+       },
+       {
+        "en": "C takes every value.",
+        "hi": "C हर मान लेता।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Checking a particular solution means",
+       "hi": "विशिष्ट हल जाँचने का अर्थ"
+      },
+      "options": [
+       {
+        "en": "substituting it into the equation",
+        "hi": "उसे समीकरण में रखना"
+       },
+       {
+        "en": "drawing it",
+        "hi": "उसे खींचना"
+       },
+       {
+        "en": "adding a constant",
+        "hi": "अचर जोड़ना"
+       },
+       {
+        "en": "removing the constant",
+        "hi": "अचर हटाना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Substitution is the test.",
+        "hi": "रखना ही परीक्षण।"
+       },
+       {
+        "en": "A drawing can mislead.",
+        "hi": "चित्र भ्रमित कर सकता।"
+       },
+       {
+        "en": "A constant makes it general.",
+        "hi": "अचर उसे सामान्य कर देगा।"
+       },
+       {
+        "en": "There is none to remove.",
+        "hi": "हटाने को कोई नहीं।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Differential equations with variables separable",
+    "hi": "पृथक्करणीय चरों वाले अवकल समीकरण"
+   },
+   "short": {
+    "en": "Variables separable",
+    "hi": "पृथक्करणीय चर"
+   },
+   "minutes": 15,
+   "ncert": [
+    "9.4.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Separate the variables to opposite sides.",
+     "hi": "चरों को दोनों तरफ़ अलग करना।"
+    },
+    {
+     "en": "Integrate both sides and add one constant.",
+     "hi": "दोनों तरफ़ समाकलन और एक अचर।"
+    },
+    {
+     "en": "Use the growth equation for a population or a balance.",
+     "hi": "आबादी या शेष के लिए वृद्धि समीकरण लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Separable equation",
+     "hi": "पृथक्करणीय समीकरण",
+     "gloss": {
+      "en": "An equation with one variable on each side.",
+      "hi": "वह समीकरण जिसके हर तरफ़ एक चर हो।"
+     }
+    },
+    {
+     "en": "Separation of variables",
+     "hi": "चरों का पृथक्करण",
+     "gloss": {
+      "en": "All y-terms on one side, all x-terms on the other.",
+      "hi": "सब y-पद एक तरफ़, सब x-पद दूसरी।"
+     }
+    },
+    {
+     "en": "Exponential growth",
+     "hi": "चरघातांकी वृद्धि",
+     "gloss": {
+      "en": "Growth at a rate proportional to the amount present.",
+      "hi": "वृद्धि जो उपस्थित मात्रा के समानुपाती।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: y = x² + C through (0, 3) has C =",
+      "hi": "इस चैप्टर का टॉपिक 3: y = x² + C, (0, 3) से गुज़रे तो C ="
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "3",
+       "hi": "3 ही"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "9",
+        "hi": "9 ही"
+       },
+       {
+        "en": "−3",
+        "hi": "−3 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "3 = 0 + C.",
+        "hi": "3 = 0 + C।"
+       },
+       {
+        "en": "Then it passes through 0.",
+        "hi": "तब वह 0 से जाता।"
+       },
+       {
+        "en": "That needs x = 3.",
+        "hi": "उसके लिए x = 3।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Tea cools at a rate proportional to how much hotter it is than the room. As an equation, temperature sits on one side and time on the other.",
+      "hi": "चाय कमरे से जितनी गर्म है उतनी दर से ठंडी होती है। समीकरण में तापमान एक तरफ़ और समय दूसरी तरफ़ आता।"
+     },
+     "question": {
+      "en": "How do the two variables get onto separate sides?",
+      "hi": "दोनों चर अलग-अलग तरफ़ कैसे आते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Move the y terms left and the x terms right",
+      "hi": "y पद बाईं ओर, x पद दाईं ओर"
+     },
+     "plain": {
+      "en": "If the equation can be arranged so that every y sits with dy and every x with dx, both sides integrate separately, and one constant covers both integrations.",
+      "hi": "यदि समीकरण ऐसे सजे कि हर y, dy के साथ और हर x, dx के साथ हो, तो दोनों तरफ़ अलग-अलग समाकलित होतीं, और एक अचर दोनों के लिए काफ़ी।"
+     },
+     "body": [
+      {
+       "en": "Write dy/dx as a product of a part in y and a part in x.",
+       "hi": "dy/dx को y-भाग और x-भाग के गुणनफल के रूप में लिखो।"
+      },
+      {
+       "en": "Integrate each side in its own variable, then add a single C.",
+       "hi": "हर तरफ़ अपने चर में समाकलन करो, फिर एक C जोड़ो।"
+      },
+      {
+       "en": "A rate proportional to the amount gives an exponential.",
+       "hi": "मात्रा के समानुपाती दर चरघातांकी देती।"
+      }
+     ],
+     "board": {
+      "en": "dy/dx = ky gives y = A e^(kx).",
+      "hi": "dy/dx = ky से y = A e^(kx)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Each variable on its own side",
+      "hi": "हर चर अपनी तरफ़"
+     },
+     "caption": {
+      "en": "An equation with the y terms on the left and the x terms on the right, each integrated.",
+      "hi": "समीकरण जिसमें बाएँ y पद और दाएँ x पद, दोनों समाकलित।"
+     },
+     "alt": {
+      "en": "A table of the separation steps and the exponential answer.",
+      "hi": "पृथक्करण के क़दमों और चरघातांकी उत्तर की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Separable equations",
+       "hi": "पृथक्करणीय समीकरण"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "split",
+       "hi": "बाँटो"
+      },
+      "r1b": {
+       "en": "split the derivative",
+       "hi": "अवकलज बाँटो"
+      },
+      "r2": {
+       "en": "separate",
+       "hi": "पृथक करो"
+      },
+      "r2b": {
+       "en": "separation of variables",
+       "hi": "चरों का पृथक्करण"
+      },
+      "r3": {
+       "en": "separable equation",
+       "hi": "पृथक्करणीय समीकरण"
+      },
+      "r3b": {
+       "en": "one constant only",
+       "hi": "एक ही अचर"
+      },
+      "r4": {
+       "en": "exponential growth",
+       "hi": "चरघातांकी वृद्धि"
+      },
+      "r4b": {
+       "en": "rate proportional to amount",
+       "hi": "दर मात्रा के समानुपाती"
+      },
+      "r5": {
+       "en": "condition",
+       "hi": "शर्त"
+      },
+      "r5b": {
+       "en": "use the condition",
+       "hi": "शर्त लगाओ"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve dy/dx = 2xy.",
+      "hi": "dy/dx = 2xy हल करो।"
+     },
+     "steps": [
+      {
+       "en": "Separate: dy/y = 2x dx.",
+       "hi": "पृथक करो: dy/y = 2x dx।"
+      },
+      {
+       "en": "Integrate: ln|y| = x² + C.",
+       "hi": "समाकलन: ln|y| = x² + C।"
+      },
+      {
+       "en": "Exponentiate: y = A e^(x²), where A is a constant.",
+       "hi": "घात दो: y = A e^(x²), जहाँ A अचर।"
+      }
+     ],
+     "answer": {
+      "en": "y = A e^(x²).",
+      "hi": "y = A e^(x²)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now solve dy/dx = 3y.",
+       "hi": "अब dy/dx = 3y हल करो।"
+      },
+      "shown": [
+       {
+        "en": "dy/y = 3 dx gives ln|y| = 3x + C, so y = A e^(3x).",
+        "hi": "dy/y = 3 dx से ln|y| = 3x + C, इसलिए y = A e^(3x)।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The solution of dy/dx = 3y is",
+        "hi": "dy/dx = 3y का हल है"
+       },
+       "options": [
+        {
+         "en": "y = A e^(x)",
+         "hi": "y = A e^(x) ही"
+        },
+        {
+         "en": "y = 3A e^(x)",
+         "hi": "y = 3A e^(x) ही"
+        },
+        {
+         "en": "y = A e^(3x)",
+         "hi": "y = A e^(3x) ही"
+        },
+        {
+         "en": "y = 3x + C",
+         "hi": "y = 3x + C ही"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The 3 is missing.",
+         "hi": "3 छूटा।"
+        },
+        {
+         "en": "The 3 belongs in the exponent.",
+         "hi": "3 घातांक में जाता।"
+        },
+        {
+         "en": "The rate constant is the exponent.",
+         "hi": "दर अचर घातांक बनता।"
+        },
+        {
+         "en": "That is linear, not exponential.",
+         "hi": "वह रैखिक, घातांकी नहीं।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch09-separable",
+     "before": {
+      "en": "The lab walks through the separation steps for a product equation and checks the solution.",
+      "hi": "लैब गुणनफल समीकरण के पृथक्करण क़दम दिखाती है और हल जाँचती है।"
+     },
+     "after": {
+      "en": "Once separated, each side is an ordinary integral.",
+      "hi": "पृथक होने पर हर तरफ़ साधारण समाकल है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Separate before integrating.",
+      "hi": "समाकलन से पहले पृथक करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For dy/dx = xy, separating gives",
+       "hi": "dy/dx = xy के लिए पृथक्करण देता है"
+      },
+      "options": [
+       {
+        "en": "dy = xy dx",
+        "hi": "dy = xy dx ही"
+       },
+       {
+        "en": "y dy = x dx",
+        "hi": "y dy = x dx ही"
+       },
+       {
+        "en": "dy/y = dx",
+        "hi": "dy/y = dx ही"
+       },
+       {
+        "en": "dy/y = x dx",
+        "hi": "dy/y = x dx ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "y is still mixed in.",
+        "hi": "y अभी मिला है।"
+       },
+       {
+        "en": "y belongs in the denominator.",
+        "hi": "y हर में जाता।"
+       },
+       {
+        "en": "x must stay on the right.",
+        "hi": "x दाईं ओर रहे।"
+       },
+       {
+        "en": "Divide both sides by y.",
+        "hi": "दोनों तरफ़ y से भाग।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "One constant covers both integrations.",
+      "hi": "एक अचर दोनों समाकलनों के लिए काफ़ी।"
+     },
+     "right": {
+      "en": "Each side is integrated once, and the two constants merge into one, which is then written in the most convenient form.",
+      "hi": "हर तरफ़ एक बार समाकलन होता, और दोनों अचर एक में मिल जाते, जिसे सुविधाजनक रूप में लिखते।"
+     },
+     "why": {
+      "en": "An exponential solution can absorb a constant into a multiplier A.",
+      "hi": "चरघातांकी हल अचर को गुणक A में समा सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Separate the variables, then integrate each side.",
+       "hi": "चर पृथक करो, फिर हर तरफ़ समाकलन।"
+      },
+      {
+       "en": "One constant covers both integrations.",
+       "hi": "एक अचर दोनों के लिए काफ़ी।"
+      },
+      {
+       "en": "A rate proportional to the amount gives an exponential.",
+       "hi": "मात्रा के समानुपाती दर चरघातांकी देती।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The cooling equation separates into a temperature part and a time part, and the exponential that comes out is the cooling curve the thermometer was tracing.",
+      "hi": "शीतलन समीकरण तापमान भाग और समय भाग में पृथक हो जाता, और निकला चरघातांकी वक्र वही शीतलन वक्र है जो तापमापी दिखा रहा था।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A separable equation can be written with",
+       "hi": "पृथक्करणीय समीकरण लिखा जा सकता है जिसमें"
+      },
+      "options": [
+       {
+        "en": "one variable on each side",
+        "hi": "हर तरफ़ एक चर"
+       },
+       {
+        "en": "only constants",
+        "hi": "सिर्फ़ अचर"
+       },
+       {
+        "en": "no derivatives",
+        "hi": "कोई अवकलज नहीं"
+       },
+       {
+        "en": "two constants",
+        "hi": "दो अचर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is what separable means.",
+        "hi": "यही पृथक्करणीय का अर्थ।"
+       },
+       {
+        "en": "Constants alone are not enough.",
+        "hi": "अकेले अचर काफ़ी नहीं।"
+       },
+       {
+        "en": "A derivative is needed.",
+        "hi": "अवकलज चाहिए।"
+       },
+       {
+        "en": "One constant is enough.",
+        "hi": "एक अचर काफ़ी।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The solution of dy/dx = 3y is",
+       "hi": "dy/dx = 3y का हल है"
+      },
+      "options": [
+       {
+        "en": "y = 3A e^(x)",
+        "hi": "y = 3A e^(x) ही"
+       },
+       {
+        "en": "y = A e^(3x)",
+        "hi": "y = A e^(3x) ही"
+       },
+       {
+        "en": "y = 3x + C",
+        "hi": "y = 3x + C ही"
+       },
+       {
+        "en": "y = A e^(x)",
+        "hi": "y = A e^(x) ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 3 goes in the exponent.",
+        "hi": "3 घातांक में।"
+       },
+       {
+        "en": "The rate constant is the exponent.",
+        "hi": "दर अचर घातांक।"
+       },
+       {
+        "en": "That is linear.",
+        "hi": "वह रैखिक।"
+       },
+       {
+        "en": "The 3 is missing.",
+        "hi": "3 छूटा।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For dy/dx = xy, separating gives",
+       "hi": "dy/dx = xy का पृथक्करण देता है"
+      },
+      "options": [
+       {
+        "en": "y dy = x dx",
+        "hi": "y dy = x dx ही"
+       },
+       {
+        "en": "dy/y = dx",
+        "hi": "dy/y = dx ही"
+       },
+       {
+        "en": "dy/y = x dx",
+        "hi": "dy/y = x dx ही"
+       },
+       {
+        "en": "dy = xy dx",
+        "hi": "dy = xy dx ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "y goes in the denominator.",
+        "hi": "y हर में।"
+       },
+       {
+        "en": "x must stay right.",
+        "hi": "x दाईं ओर।"
+       },
+       {
+        "en": "Divide by y.",
+        "hi": "y से भाग।"
+       },
+       {
+        "en": "y is still mixed.",
+        "hi": "y अभी मिला।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A rate proportional to the amount present gives",
+       "hi": "उपस्थित मात्रा के समानुपाती दर देती है"
+      },
+      "options": [
+       {
+        "en": "a straight line",
+        "hi": "सरल रेखा"
+       },
+       {
+        "en": "a constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "a parabola",
+        "hi": "परवलय"
+       },
+       {
+        "en": "an exponential",
+        "hi": "चरघातांकी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A line needs a constant rate.",
+        "hi": "रेखा के लिए अचर दर।"
+       },
+       {
+        "en": "It does not stay constant.",
+        "hi": "वह अचर नहीं रहती।"
+       },
+       {
+        "en": "A parabola is not the solution.",
+        "hi": "परवलय हल नहीं।"
+       },
+       {
+        "en": "The solution is exponential.",
+        "hi": "हल चरघातांकी है।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The solution of dy/dx = 2xy is",
+       "hi": "dy/dx = 2xy का हल है"
+      },
+      "options": [
+       {
+        "en": "y = A e^(x²)",
+        "hi": "y = A e^(x²) ही"
+       },
+       {
+        "en": "y = A e^(2x)",
+        "hi": "y = A e^(2x) ही"
+       },
+       {
+        "en": "y = x² + C",
+        "hi": "y = x² + C ही"
+       },
+       {
+        "en": "y = 2x + C",
+        "hi": "y = 2x + C ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Integrate 2x to x².",
+        "hi": "2x का समाकल x²।"
+       },
+       {
+        "en": "The x is squared.",
+        "hi": "x वर्ग में।"
+       },
+       {
+        "en": "The exponential is missing.",
+        "hi": "चरघातांकी छूटा।"
+       },
+       {
+        "en": "That is not exponential.",
+        "hi": "वह चरघातांकी नहीं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After separating, each side is integrated",
+       "hi": "पृथक करने के बाद हर तरफ़ समाकलन होता है"
+      },
+      "options": [
+       {
+        "en": "not at all",
+        "hi": "बिलकुल नहीं"
+       },
+       {
+        "en": "in its own variable",
+        "hi": "अपने चर में"
+       },
+       {
+        "en": "in x only",
+        "hi": "सिर्फ़ x में"
+       },
+       {
+        "en": "in y only",
+        "hi": "सिर्फ़ y में"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then nothing is solved.",
+        "hi": "तब कुछ हल नहीं।"
+       },
+       {
+        "en": "Each side has one variable.",
+        "hi": "हर तरफ़ एक चर।"
+       },
+       {
+        "en": "The left has y.",
+        "hi": "बाईं ओर y है।"
+       },
+       {
+        "en": "The right has x.",
+        "hi": "दाईं ओर x है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "dy/dx = y with y = 2 at x = 0 gives",
+       "hi": "dy/dx = y, x = 0 पर y = 2 से मिलता है"
+      },
+      "options": [
+       {
+        "en": "y = 2 + x",
+        "hi": "y = 2 + x ही"
+       },
+       {
+        "en": "y = 2e^(2x)",
+        "hi": "y = 2e^(2x) ही"
+       },
+       {
+        "en": "y = 2e^x",
+        "hi": "y = 2e^x ही"
+       },
+       {
+        "en": "y = e^x",
+        "hi": "y = e^x ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is linear.",
+        "hi": "वह रैखिक।"
+       },
+       {
+        "en": "The exponent is x, not 2x.",
+        "hi": "घातांक x, 2x नहीं।"
+       },
+       {
+        "en": "A is the value at 0.",
+        "hi": "A, 0 पर मान है।"
+       },
+       {
+        "en": "The 2 is lost.",
+        "hi": "2 छूटा।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The tea cools exponentially because",
+       "hi": "चाय चरघातांकी रूप से ठंडी होती क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the rate is constant",
+        "hi": "दर अचर"
+       },
+       {
+        "en": "time is squared",
+        "hi": "समय वर्ग में"
+       },
+       {
+        "en": "the room warms",
+        "hi": "कमरा गर्म होता"
+       },
+       {
+        "en": "the rate is proportional to the difference",
+        "hi": "दर अंतर के समानुपाती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A constant rate gives a line.",
+        "hi": "अचर दर रेखा देती।"
+       },
+       {
+        "en": "Nothing is squared.",
+        "hi": "कुछ वर्ग में नहीं।"
+       },
+       {
+        "en": "The room stays the same.",
+        "hi": "कमरा वही रहता।"
+       },
+       {
+        "en": "Proportional rates give exponentials.",
+        "hi": "समानुपाती दर चरघातांकी देती।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Homogeneous differential equations",
+    "hi": "समघातीय अवकल समीकरण"
+   },
+   "short": {
+    "en": "Homogeneous equations",
+    "hi": "समघातीय समीकरण"
+   },
+   "minutes": 14,
+   "ncert": [
+    "9.4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Recognise a homogeneous equation of degree zero.",
+     "hi": "शून्य घात वाला समघातीय समीकरण पहचानना।"
+    },
+    {
+     "en": "Substitute y = vx to make it separable.",
+     "hi": "पृथक्करणीय बनाने के लिए y = vx रखना।"
+    },
+    {
+     "en": "Solve for v and return to y.",
+     "hi": "v के लिए हल कर y पर लौटना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Homogeneous equation",
+     "hi": "समघातीय समीकरण",
+     "gloss": {
+      "en": "An equation unchanged when x and y become tx and ty.",
+      "hi": "x, y को tx, ty करने पर न बदलने वाला समीकरण।"
+     }
+    },
+    {
+     "en": "Substitution y = vx",
+     "hi": "प्रतिस्थापन y = vx",
+     "gloss": {
+      "en": "Writing y as v times x, so v carries the direction.",
+      "hi": "y को v गुणा x लिखना, v दिशा रखता।"
+     }
+    },
+    {
+     "en": "Degree zero",
+     "hi": "शून्य घात",
+     "gloss": {
+      "en": "The condition on the two powers that makes it homogeneous.",
+      "hi": "दोनों घातों की शर्त जो उसे समघातीय बनाती।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: the solution of dy/dx = 3y is",
+      "hi": "इस चैप्टर का टॉपिक 4: dy/dx = 3y का हल है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "y = A e^(3x)",
+       "hi": "y = A e^(3x) ही"
+      },
+      "options": [
+       {
+        "en": "y = 3x + C",
+        "hi": "y = 3x + C ही"
+       },
+       {
+        "en": "y = A e^(x)",
+        "hi": "y = A e^(x) ही"
+       },
+       {
+        "en": "y = 3A e^(x)",
+        "hi": "y = 3A e^(x) ही"
+       },
+       {
+        "en": "y = x³",
+        "hi": "y = x³ ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The rate constant is the exponent.",
+        "hi": "दर अचर घातांक।"
+       },
+       {
+        "en": "That is linear.",
+        "hi": "वह रैखिक।"
+       },
+       {
+        "en": "The 3 is missing.",
+        "hi": "3 छूटा।"
+       },
+       {
+        "en": "The 3 goes in the exponent.",
+        "hi": "3 घातांक में।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shadow thrown by a lamp is in proportion to the height it comes from, so the ratio alone describes the shadow. A homogeneous equation is written entirely in such ratios.",
+      "hi": "लैंप की छाया उसकी ऊँचाई के अनुपात में होती, इसलिए अकेला अनुपात छाया बता देता। समघातीय समीकरण पूरा ऐसे अनुपातों में लिखा होता।"
+     },
+     "question": {
+      "en": "What substitution turns a ratio into a single variable?",
+      "hi": "कौन प्रतिस्थापन अनुपात को एक चर बना देता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Write y as v times x",
+      "hi": "y को v गुणा x लिखो"
+     },
+     "plain": {
+      "en": "For a homogeneous equation the substitution y = vx turns the equation into one in v and x alone, and that one separates. Solve it for v, then put back v = y/x.",
+      "hi": "समघातीय समीकरण में y = vx रखने से समीकरण सिर्फ़ v और x का रह जाता, और वह पृथक हो जाता। v के लिए हल करो, फिर v = y/x वापस रखो।"
+     },
+     "body": [
+      {
+       "en": "A function is homogeneous of degree zero when scaling x and y leaves it unchanged.",
+       "hi": "फलन शून्य घात का समघातीय है जब x, y को स्केल करने से वह न बदले।"
+      },
+      {
+       "en": "With y = vx, dy/dx becomes v + x dv/dx.",
+       "hi": "y = vx से dy/dx = v + x dv/dx बनता।"
+      },
+      {
+       "en": "After solving, replace v by y/x to return to the original variables.",
+       "hi": "हल के बाद v की जगह y/x रखो।"
+      }
+     ],
+     "board": {
+      "en": "y = vx gives dy/dx = v + x dv/dx.",
+      "hi": "y = vx से dy/dx = v + x dv/dx।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A ratio becomes one variable",
+      "hi": "अनुपात एक चर बनता"
+     },
+     "caption": {
+      "en": "A line through the origin with its slope v marked, and the equation rewritten in v.",
+      "hi": "मूल से जाती रेखा जिसकी ढाल v अंकित, और समीकरण v में लिखा।"
+     },
+     "alt": {
+      "en": "A table of the substitution, the separated equation and the return to y.",
+      "hi": "प्रतिस्थापन, पृथक समीकरण और y पर लौटने की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:11.8px\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Homogeneous equations",
+       "hi": "समघातीय समीकरण"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "degree zero",
+       "hi": "शून्य घात"
+      },
+      "r1b": {
+       "en": "scaling changes nothing",
+       "hi": "स्केल से कुछ नहीं बदलता"
+      },
+      "r2": {
+       "en": "substitute",
+       "hi": "प्रतिस्थापित"
+      },
+      "r2b": {
+       "en": "put y = vx",
+       "hi": "y = vx रखो"
+      },
+      "r3": {
+       "en": "substitution y = vx",
+       "hi": "प्रतिस्थापन y = vx"
+      },
+      "r3b": {
+       "en": "v carries the slope",
+       "hi": "v ढाल रखता"
+      },
+      "r4": {
+       "en": "homogeneous",
+       "hi": "समघातीय"
+      },
+      "r4b": {
+       "en": "homogeneous equation",
+       "hi": "समघातीय समीकरण"
+      },
+      "r5": {
+       "en": "restore",
+       "hi": "वापस"
+      },
+      "r5b": {
+       "en": "put back v = y/x",
+       "hi": "v = y/x वापस रखो"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve dy/dx = (x + y)/x.",
+      "hi": "dy/dx = (x + y)/x हल करो।"
+     },
+     "steps": [
+      {
+       "en": "The right side is 1 + y/x, so the equation is homogeneous.",
+       "hi": "दायाँ पक्ष 1 + y/x, इसलिए समीकरण समघातीय।"
+      },
+      {
+       "en": "Put y = vx, so dy/dx = v + x dv/dx.",
+       "hi": "y = vx रखो, इसलिए dy/dx = v + x dv/dx।"
+      },
+      {
+       "en": "Then v + x dv/dx = 1 + v, so x dv/dx = 1.",
+       "hi": "फिर v + x dv/dx = 1 + v, इसलिए x dv/dx = 1।"
+      },
+      {
+       "en": "Integrate: v = ln|x| + C, so y = x(ln|x| + C).",
+       "hi": "समाकलन: v = ln|x| + C, इसलिए y = x(ln|x| + C)।"
+      }
+     ],
+     "answer": {
+      "en": "y = x(ln|x| + C).",
+      "hi": "y = x(ln|x| + C)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now solve dy/dx = y/x.",
+       "hi": "अब dy/dx = y/x हल करो।"
+      },
+      "shown": [
+       {
+        "en": "With v = y/x the equation becomes x dv/dx = 0, so v = C and y = Cx.",
+        "hi": "v = y/x से x dv/dx = 0, इसलिए v = C और y = Cx।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The solution of dy/dx = y/x is",
+        "hi": "dy/dx = y/x का हल है"
+       },
+       "options": [
+        {
+         "en": "y = Cx²",
+         "hi": "y = Cx² ही"
+        },
+        {
+         "en": "y = Cx",
+         "hi": "y = Cx ही"
+        },
+        {
+         "en": "y = C",
+         "hi": "y = C ही"
+        },
+        {
+         "en": "y = x + C",
+         "hi": "y = x + C ही"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "v would be Cx.",
+         "hi": "तब v = Cx होता।"
+        },
+        {
+         "en": "v is constant.",
+         "hi": "v अचर है।"
+        },
+        {
+         "en": "That ignores the x.",
+         "hi": "वह x भुलाता।"
+        },
+        {
+         "en": "v is constant, not 1 + something.",
+         "hi": "v अचर, 1 + कुछ नहीं।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch09-homogeneous",
+     "before": {
+      "en": "The lab sorts equations by whether scaling x and y leaves them unchanged.",
+      "hi": "लैब समीकरणों को इस आधार पर छाँटती है कि x, y का स्केल बदलने से वे बदलते या नहीं।"
+     },
+     "after": {
+      "en": "A homogeneous equation survives the scaling, which is why v = y/x works.",
+      "hi": "समघातीय समीकरण स्केल सहता, इसीलिए v = y/x चलता।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Put y = vx first.",
+      "hi": "पहले y = vx रखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With y = vx, dy/dx equals",
+       "hi": "y = vx से dy/dx बराबर"
+      },
+      "options": [
+       {
+        "en": "x dv/dx",
+        "hi": "x dv/dx ही"
+       },
+       {
+        "en": "dv/dx",
+        "hi": "dv/dx ही"
+       },
+       {
+        "en": "v + x dv/dx",
+        "hi": "v + x dv/dx ही"
+       },
+       {
+        "en": "v",
+        "hi": "v ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "v is missing.",
+        "hi": "v छूटा।"
+       },
+       {
+        "en": "The x is missing.",
+        "hi": "x छूटा।"
+       },
+       {
+        "en": "Product rule on vx.",
+        "hi": "vx पर गुणनफल नियम।"
+       },
+       {
+        "en": "v alone drops a term.",
+        "hi": "अकेला v एक पद छोड़ता।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The answer stays in v.",
+      "hi": "उत्तर v में रह जाता है।"
+     },
+     "right": {
+      "en": "The original variables are x and y, so v must be replaced by y/x before the answer is finished.",
+      "hi": "मूल चर x और y हैं, इसलिए उत्तर से पहले v की जगह y/x रखना पड़ता।"
+     },
+     "why": {
+      "en": "A homogeneous equation can also be solved by substituting x = vy, whichever is easier.",
+      "hi": "समघातीय समीकरण x = vy रखकर भी हल होता, जो आसान हो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Substitute y = vx in a homogeneous equation.",
+       "hi": "समघातीय समीकरण में y = vx रखो।"
+      },
+      {
+       "en": "The equation becomes separable in v and x.",
+       "hi": "समीकरण v और x में पृथक्करणीय बनता।"
+      },
+      {
+       "en": "Replace v by y/x at the end.",
+       "hi": "अंत में v की जगह y/x रखो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The ratio alone describes the shadow, so naming the ratio v turns the whole equation into one separable variable and the answer comes back in x and y.",
+      "hi": "अकेला अनुपात छाया बता देता, इसलिए अनुपात को v नाम देने से पूरा समीकरण एक पृथक्करणीय चर बन जाता और उत्तर x, y में लौट आता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A homogeneous equation is unchanged when",
+       "hi": "समघातीय समीकरण नहीं बदलता जब"
+      },
+      "options": [
+       {
+        "en": "x doubles only",
+        "hi": "सिर्फ़ x दुगना हो"
+       },
+       {
+        "en": "y doubles only",
+        "hi": "सिर्फ़ y दुगना हो"
+       },
+       {
+        "en": "t is zero",
+        "hi": "t शून्य हो"
+       },
+       {
+        "en": "x and y become tx and ty",
+        "hi": "x, y से tx, ty बनें"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One alone would change it.",
+        "hi": "अकेला बदल देगा।"
+       },
+       {
+        "en": "One alone would change it.",
+        "hi": "अकेला बदल देगा।"
+       },
+       {
+        "en": "Then nothing is left.",
+        "hi": "तब कुछ नहीं बचता।"
+       },
+       {
+        "en": "Both scale together.",
+        "hi": "दोनों साथ स्केल होते।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "With y = vx, dy/dx is",
+       "hi": "y = vx से dy/dx है"
+      },
+      "options": [
+       {
+        "en": "v + x dv/dx",
+        "hi": "v + x dv/dx ही"
+       },
+       {
+        "en": "v",
+        "hi": "v ही"
+       },
+       {
+        "en": "x dv/dx",
+        "hi": "x dv/dx ही"
+       },
+       {
+        "en": "dv/dx",
+        "hi": "dv/dx ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Product rule on vx.",
+        "hi": "vx पर गुणनफल नियम।"
+       },
+       {
+        "en": "A term is lost.",
+        "hi": "एक पद छूटता।"
+       },
+       {
+        "en": "v is missing.",
+        "hi": "v छूटा।"
+       },
+       {
+        "en": "x is missing.",
+        "hi": "x छूटा।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The solution of dy/dx = y/x is",
+       "hi": "dy/dx = y/x का हल है"
+      },
+      "options": [
+       {
+        "en": "y = Cx²",
+        "hi": "y = Cx² ही"
+       },
+       {
+        "en": "y = Cx",
+        "hi": "y = Cx ही"
+       },
+       {
+        "en": "y = C",
+        "hi": "y = C ही"
+       },
+       {
+        "en": "y = x + C",
+        "hi": "y = x + C ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then v = Cx.",
+        "hi": "तब v = Cx।"
+       },
+       {
+        "en": "v is constant.",
+        "hi": "v अचर।"
+       },
+       {
+        "en": "x is ignored.",
+        "hi": "x भुलाया।"
+       },
+       {
+        "en": "v is not 1 plus something.",
+        "hi": "v, 1 + कुछ नहीं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After solving for v you must",
+       "hi": "v के लिए हल करने के बाद चाहिए"
+      },
+      "options": [
+       {
+        "en": "differentiate again",
+        "hi": "फिर अवकलन"
+       },
+       {
+        "en": "set v = 0",
+        "hi": "v = 0 रखो"
+       },
+       {
+        "en": "put back v = y/x",
+        "hi": "v = y/x वापस रखो"
+       },
+       {
+        "en": "keep v",
+        "hi": "v रखो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is not needed.",
+        "hi": "वह ज़रूरी नहीं।"
+       },
+       {
+        "en": "That loses the solution.",
+        "hi": "वह हल खो देता।"
+       },
+       {
+        "en": "The answer must be in x and y.",
+        "hi": "उत्तर x, y में चाहिए।"
+       },
+       {
+        "en": "v is not an original variable.",
+        "hi": "v मूल चर नहीं।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For dy/dx = (x + y)/x, x dv/dx equals",
+       "hi": "dy/dx = (x + y)/x में x dv/dx बराबर"
+      },
+      "options": [
+       {
+        "en": "v",
+        "hi": "v ही"
+       },
+       {
+        "en": "1 + v",
+        "hi": "1 + v ही"
+       },
+       {
+        "en": "x",
+        "hi": "x ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The v is cancelled.",
+        "hi": "v कटता।"
+       },
+       {
+        "en": "That is before cancelling.",
+        "hi": "वह कटने से पहले।"
+       },
+       {
+        "en": "No x is left.",
+        "hi": "x नहीं बचता।"
+       },
+       {
+        "en": "The v terms cancel.",
+        "hi": "v पद कटते।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After y = vx a homogeneous equation becomes",
+       "hi": "y = vx के बाद समघातीय समीकरण बनता है"
+      },
+      "options": [
+       {
+        "en": "separable",
+        "hi": "पृथक्करणीय"
+       },
+       {
+        "en": "linear",
+        "hi": "रैखिक"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "unsolvable",
+        "hi": "अहल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is the point of the substitution.",
+        "hi": "यही प्रतिस्थापन का उद्देश्य।"
+       },
+       {
+        "en": "Not necessarily linear.",
+        "hi": "रैखिक ज़रूरी नहीं।"
+       },
+       {
+        "en": "It still has variables.",
+        "hi": "उसमें चर हैं।"
+       },
+       {
+        "en": "It can be solved.",
+        "hi": "वह हल हो सकता।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A function is homogeneous of degree zero when scaling x and y",
+       "hi": "फलन शून्य घात का समघातीय है जब x, y स्केल करने से"
+      },
+      "options": [
+       {
+        "en": "makes it zero",
+        "hi": "वह शून्य होता"
+       },
+       {
+        "en": "leaves it unchanged",
+        "hi": "वह नहीं बदलता"
+       },
+       {
+        "en": "doubles it",
+        "hi": "वह दुगना होता"
+       },
+       {
+        "en": "halves it",
+        "hi": "वह आधा होता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Degree above zero would scale.",
+        "hi": "ऊँची घात स्केल करती।"
+       },
+       {
+        "en": "Degree zero means no change.",
+        "hi": "शून्य घात मतलब कोई बदलाव नहीं।"
+       },
+       {
+        "en": "Degree one doubles it.",
+        "hi": "घात एक दुगना करती।"
+       },
+       {
+        "en": "Degree minus one halves it.",
+        "hi": "घात ऋण एक आधा करती।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The substitution y = vx is chosen because v is",
+       "hi": "y = vx इसलिए चुना जाता कि v है"
+      },
+      "options": [
+       {
+        "en": "the sum x + y",
+        "hi": "योग x + y"
+       },
+       {
+        "en": "a constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "the ratio y/x",
+        "hi": "अनुपात y/x"
+       },
+       {
+        "en": "the product xy",
+        "hi": "गुणनफल xy"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A sum does not help.",
+        "hi": "जोड़ सहायक नहीं।"
+       },
+       {
+        "en": "v varies with x.",
+        "hi": "v x के साथ बदलता।"
+       },
+       {
+        "en": "v is the slope through the origin.",
+        "hi": "v मूल से जाती ढाल।"
+       },
+       {
+        "en": "A product would not separate.",
+        "hi": "गुणनफल पृथक न होता।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Linear differential equations",
+    "hi": "रैखिक अवकल समीकरण"
+   },
+   "short": {
+    "en": "Linear equations",
+    "hi": "रैखिक समीकरण"
+   },
+   "minutes": 15,
+   "ncert": [
+    "9.4.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Put a first order equation in the standard linear form.",
+     "hi": "प्रथम कोटि समीकरण को मानक रैखिक रूप में लाना।"
+    },
+    {
+     "en": "Build the integrating factor from P.",
+     "hi": "P से समाकलन गुणक बनाना।"
+    },
+    {
+     "en": "Read the answer off as the product rule run backwards.",
+     "hi": "उत्तर को उल्टे गुणनफल नियम से पढ़ना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Linear equation",
+     "hi": "रैखिक समीकरण",
+     "gloss": {
+      "en": "An equation of the form dy/dx + Py = Q.",
+      "hi": "dy/dx + Py = Q रूप का समीकरण।"
+     }
+    },
+    {
+     "en": "Integrating factor",
+     "hi": "समाकलन गुणक",
+     "gloss": {
+      "en": "The multiplier e^∫P dx that makes the left side a product rule.",
+      "hi": "गुणक e^∫P dx जो बाईं ओर को गुणनफल नियम बनाता।"
+     }
+    },
+    {
+     "en": "Standard form",
+     "hi": "मानक रूप",
+     "gloss": {
+      "en": "The equation written with the derivative alone and P and Q in x only.",
+      "hi": "अवकलज अकेला और P, Q सिर्फ़ x में वाला रूप।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5: the solution of dy/dx = y/x is",
+      "hi": "इस चैप्टर का टॉपिक 5: dy/dx = y/x का हल है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "y = Cx",
+       "hi": "y = Cx ही"
+      },
+      "options": [
+       {
+        "en": "y = x + C",
+        "hi": "y = x + C ही"
+       },
+       {
+        "en": "y = Cx²",
+        "hi": "y = Cx² ही"
+       },
+       {
+        "en": "y = x²",
+        "hi": "y = x² ही"
+       },
+       {
+        "en": "y = C",
+        "hi": "y = C ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "x is ignored.",
+        "hi": "x भुलाया।"
+       },
+       {
+        "en": "Then v = Cx.",
+        "hi": "तब v = Cx।"
+       },
+       {
+        "en": "That is not the family.",
+        "hi": "वह परिवार नहीं।"
+       },
+       {
+        "en": "v is constant.",
+        "hi": "v अचर।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiply by one factor and the left side collapses",
+      "hi": "एक गुणक से गुणा करो, बायाँ पक्ष सिकुड़ता"
+     },
+     "plain": {
+      "en": "In the standard form dy/dx + Py = Q, multiplying by e^∫P dx turns the left side into the derivative of a single product, so both sides integrate at once.",
+      "hi": "मानक रूप dy/dx + Py = Q में e^∫P dx से गुणा करने पर बायाँ पक्ष एक ही गुणनफल का अवकलज बन जाता, फिर दोनों तरफ़ एक साथ समाकलित होतीं।"
+     },
+     "body": [
+      {
+       "en": "Write the equation as dy/dx + Py = Q before anything else.",
+       "hi": "सबसे पहले समीकरण dy/dx + Py = Q लिखो।"
+      },
+      {
+       "en": "The integrating factor is e^∫P dx, built from P alone.",
+       "hi": "समाकलन गुणक e^∫P dx, सिर्फ़ P से।"
+      },
+      {
+       "en": "The solution is y times the factor equals the integral of Q times the factor.",
+       "hi": "हल: y गुणा गुणक बराबर Q गुणा गुणक का समाकल।"
+      }
+     ],
+     "board": {
+      "en": "dy/dx + Py = Q has the factor e^∫P dx.",
+      "hi": "dy/dx + Py = Q का गुणक e^∫P dx।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One factor, then one integral",
+      "hi": "एक गुणक, फिर एक समाकल"
+     },
+     "caption": {
+      "en": "The standard form with the factor beside it, and the left side collapsing to one derivative.",
+      "hi": "मानक रूप, साथ में गुणक, और बायाँ पक्ष एक अवकलज में सिकुड़ता।"
+     },
+     "alt": {
+      "en": "A table of the standard form, the factor and the solution step.",
+      "hi": "मानक रूप, गुणक और हल के क़दम की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Linear equations",
+       "hi": "रैखिक समीकरण"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "reach",
+       "hi": "पहुँचो"
+      },
+      "r1b": {
+       "en": "reach the standard form",
+       "hi": "मानक रूप तक"
+      },
+      "r2": {
+       "en": "standard form",
+       "hi": "मानक रूप"
+      },
+      "r2b": {
+       "en": "derivative alone, P and Q",
+       "hi": "अवकलज अकेला, P और Q"
+      },
+      "r3": {
+       "en": "integrating factor",
+       "hi": "समाकलन गुणक"
+      },
+      "r3b": {
+       "en": "e to the integral of P",
+       "hi": "e की P के समाकल की घात"
+      },
+      "r4": {
+       "en": "linear equation",
+       "hi": "रैखिक समीकरण"
+      },
+      "r4b": {
+       "en": "left side is one derivative",
+       "hi": "बायाँ एक अवकलज"
+      },
+      "r5": {
+       "en": "integrate",
+       "hi": "समाकलन"
+      },
+      "r5b": {
+       "en": "integrate both sides",
+       "hi": "दोनों तरफ़ समाकलन"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve dy/dx + y = e^x.",
+      "hi": "dy/dx + y = e^x हल करो।"
+     },
+     "steps": [
+      {
+       "en": "Here P = 1 and Q = e^x, so the factor is e^x.",
+       "hi": "यहाँ P = 1 और Q = e^x, इसलिए गुणक e^x।"
+      },
+      {
+       "en": "Multiplying: e^x dy/dx + e^x y = e^(2x), and the left side is d(y e^x)/dx.",
+       "hi": "गुणा पर: e^x dy/dx + e^x y = e^(2x), बायाँ d(y e^x)/dx।"
+      },
+      {
+       "en": "Integrating: y e^x = e^(2x)/2 + C.",
+       "hi": "समाकलन: y e^x = e^(2x)/2 + C।"
+      },
+      {
+       "en": "So y = e^x/2 + C e^(−x).",
+       "hi": "इसलिए y = e^x/2 + C e^(−x)।"
+      }
+     ],
+     "answer": {
+      "en": "y = e^x/2 + C e^(−x).",
+      "hi": "y = e^x/2 + C e^(−x)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now solve dy/dx + y = 1.",
+       "hi": "अब dy/dx + y = 1 हल करो।"
+      },
+      "shown": [
+       {
+        "en": "The factor is e^x again, and y e^x = e^x + C gives y = 1 + C e^(−x).",
+        "hi": "गुणक फिर e^x, और y e^x = e^x + C से y = 1 + C e^(−x)।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The solution of dy/dx + y = 1 is",
+        "hi": "dy/dx + y = 1 का हल है"
+       },
+       "options": [
+        {
+         "en": "y = 1 + C e^(−x)",
+         "hi": "y = 1 + C e^(−x) ही"
+        },
+        {
+         "en": "y = 1",
+         "hi": "y = 1 ही"
+        },
+        {
+         "en": "y = x + C",
+         "hi": "y = x + C ही"
+        },
+        {
+         "en": "y = C e^(x)",
+         "hi": "y = C e^(x) ही"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "The constant decays.",
+         "hi": "अचर क्षय होता।"
+        },
+        {
+         "en": "That is one solution only.",
+         "hi": "वह एक ही हल।"
+        },
+        {
+         "en": "That is not exponential.",
+         "hi": "वह चरघातांकी नहीं।"
+        },
+        {
+         "en": "The exponent sign is wrong.",
+         "hi": "घात का चिह्न ग़लत।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch09-linear-if",
+     "before": {
+      "en": "The lab checks whether an equation is linear and shows the factor that follows from P.",
+      "hi": "लैब जाँचती है समीकरण रैखिक है और P से बना गुणक दिखाती है।"
+     },
+     "after": {
+      "en": "Linearity is a test on the shape, before solving.",
+      "hi": "रैखिकता आकार की जाँच है, हल से पहले।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Build the factor from P only.",
+      "hi": "गुणक सिर्फ़ P से बनाओ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For dy/dx + 2y = x, the factor is",
+       "hi": "dy/dx + 2y = x का गुणक है"
+      },
+      "options": [
+       {
+        "en": "x e^(2x)",
+        "hi": "x e^(2x) ही"
+       },
+       {
+        "en": "e^(2x)",
+        "hi": "e^(2x) ही"
+       },
+       {
+        "en": "e^(x)",
+        "hi": "e^(x) ही"
+       },
+       {
+        "en": "2e^x",
+        "hi": "2e^x ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No x multiplies it.",
+        "hi": "x से गुणा नहीं।"
+       },
+       {
+        "en": "P = 2, so the integral is 2x.",
+        "hi": "P = 2, समाकल 2x।"
+       },
+       {
+        "en": "P is 2, not 1.",
+        "hi": "P = 2, 1 नहीं।"
+       },
+       {
+        "en": "The factor is an exponential only.",
+        "hi": "गुणक सिर्फ़ चरघातांकी।"
+       }
+      ],
+      "id": "t06-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The factor is built from Q.",
+      "hi": "गुणक Q से बनता है।"
+     },
+     "right": {
+      "en": "Only P enters the factor; Q is what gets integrated afterwards.",
+      "hi": "गुणक में सिर्फ़ P आता; Q बाद में समाकलित होता।"
+     },
+     "why": {
+      "en": "A linear equation can also be solved by multiplying through by the factor once and reading the left side as one derivative.",
+      "hi": "रैखिक समीकरण को गुणक से एक बार गुणा कर बायाँ पक्ष एक अवकलज पढ़कर भी हल किया जा सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Reach the standard form dy/dx + Py = Q first.",
+       "hi": "पहले मानक रूप dy/dx + Py = Q।"
+      },
+      {
+       "en": "The factor is e^∫P dx, built from P alone.",
+       "hi": "गुणक e^∫P dx, सिर्फ़ P से।"
+      },
+      {
+       "en": "After multiplying, the left side is one derivative.",
+       "hi": "गुणा के बाद बायाँ एक अवकलज।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Interest and deposits enter the balance together, and one factor built from the interest rate turns the whole left side into a single derivative that integrates at once.",
+      "hi": "ब्याज और जमा शेष में साथ आते, और ब्याज दर से बना एक गुणक पूरे बाएँ पक्ष को एक अवकलज बना देता जो तुरंत समाकलित होता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A first order linear equation has the form",
+       "hi": "प्रथम कोटि रैखिक समीकरण का रूप है"
+      },
+      "options": [
+       {
+        "en": "y = x²",
+        "hi": "y = x² ही"
+       },
+       {
+        "en": "dy/dx + y² = Q",
+        "hi": "dy/dx + y² = Q ही"
+       },
+       {
+        "en": "dy/dx + Py = Q",
+        "hi": "dy/dx + Py = Q ही"
+       },
+       {
+        "en": "dy/dx = y²",
+        "hi": "dy/dx = y² ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is not an equation for a derivative.",
+        "hi": "वह अवकलज का समीकरण नहीं।"
+       },
+       {
+        "en": "y squared breaks linearity.",
+        "hi": "y वर्ग रैखिकता तोड़ता।"
+       },
+       {
+        "en": "y appears to the first power.",
+        "hi": "y पहली घात में।"
+       },
+       {
+        "en": "y squared is not linear.",
+        "hi": "y वर्ग रैखिक नहीं।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For dy/dx + 2y = x the factor is",
+       "hi": "dy/dx + 2y = x का गुणक है"
+      },
+      "options": [
+       {
+        "en": "e^(x)",
+        "hi": "e^(x) ही"
+       },
+       {
+        "en": "2e^x",
+        "hi": "2e^x ही"
+       },
+       {
+        "en": "x e^(2x)",
+        "hi": "x e^(2x) ही"
+       },
+       {
+        "en": "e^(2x)",
+        "hi": "e^(2x) ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "P is not 1.",
+        "hi": "P, 1 नहीं।"
+       },
+       {
+        "en": "It is an exponential only.",
+        "hi": "सिर्फ़ चरघातांकी।"
+       },
+       {
+        "en": "No x multiplies it.",
+        "hi": "x से गुणा नहीं।"
+       },
+       {
+        "en": "P = 2.",
+        "hi": "P = 2।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The factor is built from",
+       "hi": "गुणक बनता है"
+      },
+      "options": [
+       {
+        "en": "P only",
+        "hi": "सिर्फ़ P से"
+       },
+       {
+        "en": "Q only",
+        "hi": "सिर्फ़ Q से"
+       },
+       {
+        "en": "both equally",
+        "hi": "दोनों से"
+       },
+       {
+        "en": "neither",
+        "hi": "किसी से नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "P is what gets integrated.",
+        "hi": "P ही समाकलित होता।"
+       },
+       {
+        "en": "Q comes afterwards.",
+        "hi": "Q बाद में आता।"
+       },
+       {
+        "en": "Only P enters.",
+        "hi": "सिर्फ़ P आता।"
+       },
+       {
+        "en": "A factor is needed.",
+        "hi": "गुणक चाहिए।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The solution of dy/dx + y = 1 is",
+       "hi": "dy/dx + y = 1 का हल है"
+      },
+      "options": [
+       {
+        "en": "y = C e^(x)",
+        "hi": "y = C e^(x) ही"
+       },
+       {
+        "en": "y = 1 + C e^(−x)",
+        "hi": "y = 1 + C e^(−x) ही"
+       },
+       {
+        "en": "y = 1",
+        "hi": "y = 1 ही"
+       },
+       {
+        "en": "y = x + C",
+        "hi": "y = x + C ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "The constant decays.",
+        "hi": "अचर क्षय होता।"
+       },
+       {
+        "en": "Only one solution.",
+        "hi": "एक ही हल।"
+       },
+       {
+        "en": "Not exponential.",
+        "hi": "चरघातांकी नहीं।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For dy/dx + y = e^x the factor is",
+       "hi": "dy/dx + y = e^x का गुणक है"
+      },
+      "options": [
+       {
+        "en": "x",
+        "hi": "x ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "e^x",
+        "hi": "e^x ही"
+       },
+       {
+        "en": "e^(2x)",
+        "hi": "e^(2x) ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The factor is exponential.",
+        "hi": "गुणक चरघातांकी।"
+       },
+       {
+        "en": "A factor of 1 does nothing.",
+        "hi": "1 का गुणक कुछ नहीं करता।"
+       },
+       {
+        "en": "P = 1 gives e^x.",
+        "hi": "P = 1 से e^x।"
+       },
+       {
+        "en": "That needs P = 2.",
+        "hi": "उसके लिए P = 2।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After multiplying by the factor, the left side is",
+       "hi": "गुणक से गुणा के बाद बायाँ पक्ष है"
+      },
+      "options": [
+       {
+        "en": "a constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "a square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "one derivative of a product",
+        "hi": "एक गुणनफल का एक अवकलज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It still has y.",
+        "hi": "उसमें y है।"
+       },
+       {
+        "en": "No square appears.",
+        "hi": "वर्ग नहीं आता।"
+       },
+       {
+        "en": "Not zero in general.",
+        "hi": "सामान्यतः शून्य नहीं।"
+       },
+       {
+        "en": "That is why it integrates.",
+        "hi": "इसीलिए वह समाकलित होता।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An equation with y² in it is",
+       "hi": "y² वाला समीकरण है"
+      },
+      "options": [
+       {
+        "en": "not linear",
+        "hi": "रैखिक नहीं"
+       },
+       {
+        "en": "linear",
+        "hi": "रैखिक"
+       },
+       {
+        "en": "homogeneous",
+        "hi": "समघातीय"
+       },
+       {
+        "en": "separable always",
+        "hi": "सदा पृथक्करणीय"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "y must be to the first power.",
+        "hi": "y पहली घात में चाहिए।"
+       },
+       {
+        "en": "The square breaks it.",
+        "hi": "वर्ग तोड़ता।"
+       },
+       {
+        "en": "That is a different test.",
+        "hi": "वह दूसरी जाँच।"
+       },
+       {
+        "en": "Not always separable.",
+        "hi": "सदा पृथक्करणीय नहीं।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The bank balance equation is linear because",
+       "hi": "बैंक शेष समीकरण रैखिक है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "deposits are constant",
+        "hi": "जमा अचर"
+       },
+       {
+        "en": "the balance appears to the first power",
+        "hi": "शेष पहली घात में"
+       },
+       {
+        "en": "the interest is high",
+        "hi": "ब्याज ऊँचा"
+       },
+       {
+        "en": "time is squared",
+        "hi": "समय वर्ग में"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Deposits can vary.",
+        "hi": "जमा बदल सकती।"
+       },
+       {
+        "en": "Linearity is about powers.",
+        "hi": "रैखिकता घातों की बात।"
+       },
+       {
+        "en": "Rate does not decide it.",
+        "hi": "दर तय नहीं करती।"
+       },
+       {
+        "en": "Nothing is squared.",
+        "hi": "कुछ वर्ग में नहीं।"
+       }
+      ],
+      "id": "t06-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The order of d²y/dx² + y = 0 is",
+     "hi": "d²y/dx² + y = 0 की कोटि है"
+    },
+    "options": [
+     {
+      "en": "0",
+      "hi": "0 ही"
+     },
+     {
+      "en": "3",
+      "hi": "3 ही"
+     },
+     {
+      "en": "2",
+      "hi": "2 ही"
+     },
+     {
+      "en": "1",
+      "hi": "1 ही"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "A derivative is present.",
+      "hi": "अवकलज मौजूद।"
+     },
+     {
+      "en": "No third derivative.",
+      "hi": "तृतीय नहीं।"
+     },
+     {
+      "en": "The second derivative is highest.",
+      "hi": "द्वितीय अवकलज सबसे ऊँचा।"
+     },
+     {
+      "en": "Not the first.",
+      "hi": "प्रथम नहीं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The degree of (y')² + y = x is",
+     "hi": "(y')² + y = x की घात है"
+    },
+    "options": [
+     {
+      "en": "1",
+      "hi": "1 ही"
+     },
+     {
+      "en": "3",
+      "hi": "3 ही"
+     },
+     {
+      "en": "0",
+      "hi": "0 ही"
+     },
+     {
+      "en": "2",
+      "hi": "2 ही"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The power is 2.",
+      "hi": "घात 2।"
+     },
+     {
+      "en": "Not cubed.",
+      "hi": "घन नहीं।"
+     },
+     {
+      "en": "Not zero.",
+      "hi": "शून्य नहीं।"
+     },
+     {
+      "en": "y' is squared.",
+      "hi": "y' वर्ग में।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A solution of dy/dx = 2x is",
+     "hi": "dy/dx = 2x का हल है"
+    },
+    "options": [
+     {
+      "en": "y = x² + C",
+      "hi": "y = x² + C ही"
+     },
+     {
+      "en": "y = 2x + C",
+      "hi": "y = 2x + C ही"
+     },
+     {
+      "en": "y = 2 + C",
+      "hi": "y = 2 + C ही"
+     },
+     {
+      "en": "y = x²/2 + C",
+      "hi": "y = x²/2 + C ही"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Integrating 2x gives x².",
+      "hi": "2x का समाकल x²।"
+     },
+     {
+      "en": "That is the derivative.",
+      "hi": "वह अवकलज।"
+     },
+     {
+      "en": "x is missing.",
+      "hi": "x छूटा।"
+     },
+     {
+      "en": "The 2 is cancelled.",
+      "hi": "2 कटता।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The solution of dy/dx = 5y is",
+     "hi": "dy/dx = 5y का हल है"
+    },
+    "options": [
+     {
+      "en": "y = 5A e^(x)",
+      "hi": "y = 5A e^(x) ही"
+     },
+     {
+      "en": "y = A e^(5x)",
+      "hi": "y = A e^(5x) ही"
+     },
+     {
+      "en": "y = 5x + C",
+      "hi": "y = 5x + C ही"
+     },
+     {
+      "en": "y = A e^(x)",
+      "hi": "y = A e^(x) ही"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The 5 goes in the exponent.",
+      "hi": "5 घातांक में।"
+     },
+     {
+      "en": "The rate constant is the exponent.",
+      "hi": "दर अचर घातांक।"
+     },
+     {
+      "en": "That is linear.",
+      "hi": "वह रैखिक।"
+     },
+     {
+      "en": "The 5 is missing.",
+      "hi": "5 छूटा।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For dy/dx = xy, separating gives",
+     "hi": "dy/dx = xy का पृथक्करण देता है"
+    },
+    "options": [
+     {
+      "en": "y dy = x dx",
+      "hi": "y dy = x dx ही"
+     },
+     {
+      "en": "dy/y = dx",
+      "hi": "dy/y = dx ही"
+     },
+     {
+      "en": "dy/y = x dx",
+      "hi": "dy/y = x dx ही"
+     },
+     {
+      "en": "dy = xy dx",
+      "hi": "dy = xy dx ही"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "y belongs below.",
+      "hi": "y हर में।"
+     },
+     {
+      "en": "x must stay right.",
+      "hi": "x दाईं ओर।"
+     },
+     {
+      "en": "Divide by y.",
+      "hi": "y से भाग।"
+     },
+     {
+      "en": "y is still mixed.",
+      "hi": "y अभी मिला।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For dy/dx + 3y = x the integrating factor is",
+     "hi": "dy/dx + 3y = x का गुणक है"
+    },
+    "options": [
+     {
+      "en": "e^(x)",
+      "hi": "e^(x) ही"
+     },
+     {
+      "en": "3e^x",
+      "hi": "3e^x ही"
+     },
+     {
+      "en": "x e^(3x)",
+      "hi": "x e^(3x) ही"
+     },
+     {
+      "en": "e^(3x)",
+      "hi": "e^(3x) ही"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "P is not 1.",
+      "hi": "P, 1 नहीं।"
+     },
+     {
+      "en": "Only an exponential.",
+      "hi": "सिर्फ़ चरघातांकी।"
+     },
+     {
+      "en": "No x multiplies it.",
+      "hi": "x से गुणा नहीं।"
+     },
+     {
+      "en": "P = 3.",
+      "hi": "P = 3।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "With y = vx, dy/dx is",
+     "hi": "y = vx से dy/dx है"
+    },
+    "options": [
+     {
+      "en": "v + x dv/dx",
+      "hi": "v + x dv/dx ही"
+     },
+     {
+      "en": "v",
+      "hi": "v ही"
+     },
+     {
+      "en": "x dv/dx",
+      "hi": "x dv/dx ही"
+     },
+     {
+      "en": "dv/dx",
+      "hi": "dv/dx ही"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Product rule on vx.",
+      "hi": "vx पर गुणनफल नियम।"
+     },
+     {
+      "en": "A term is lost.",
+      "hi": "एक पद छूटा।"
+     },
+     {
+      "en": "v is missing.",
+      "hi": "v छूटा।"
+     },
+     {
+      "en": "x is missing.",
+      "hi": "x छूटा।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A colony doubles every hour, so its count N satisfies dN/dt = kN. Read and answer.",
+     "hi": "आबादी हर घंटे दुगनी होती, इसलिए गिनती N समीकरण dN/dt = kN संतुष्ट करती। पढ़कर उत्तर दो।"
+    },
+    "options": [
+     {
+      "en": "N = N0 t²",
+      "hi": "N = N0 t² ही"
+     },
+     {
+      "en": "N = N0 e^(kt) with k = ln 2",
+      "hi": "N = N0 e^(kt), k = ln 2 ही"
+     },
+     {
+      "en": "N = N0 + kt with k = 2",
+      "hi": "N = N0 + kt, k = 2 ही"
+     },
+     {
+      "en": "N is constant",
+      "hi": "N अचर है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Nothing is squared.",
+      "hi": "कुछ वर्ग में नहीं।"
+     },
+     {
+      "en": "Proportional growth is exponential.",
+      "hi": "समानुपाती वृद्धि चरघातांकी।"
+     },
+     {
+      "en": "A line grows by a fixed amount.",
+      "hi": "रेखा निश्चित मात्रा से बढ़ती।"
+     },
+     {
+      "en": "The count doubles.",
+      "hi": "गिनती दुगनी होती।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: A first order solution carries a constant.",
+     "hi": "A: प्रथम कोटि के हल में अचर होता।"
+    },
+    "reason": {
+     "en": "R: One integration is done and its constant stays free.",
+     "hi": "R: एक समाकलन होता और उसका अचर स्वतंत्र रहता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a1"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: A separable equation puts each variable on its own side.",
+     "hi": "A: पृथक्करणीय समीकरण हर चर को अपनी तरफ़ करता।"
+    },
+    "reason": {
+     "en": "R: Then each side is an ordinary integral in one variable.",
+     "hi": "R: फिर हर तरफ़ एक चर का साधारण समाकल।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a2"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: The order is the highest derivative in the equation.",
+     "hi": "A: कोटि समीकरण का सबसे ऊँचा अवकलज है।"
+    },
+    "reason": {
+     "en": "R: The degree is its power once radicals are cleared.",
+     "hi": "R: घात उसकी घात है, करणी हटाने पर।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a3"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: An initial condition picks one member of the family.",
+     "hi": "A: प्रारंभिक शर्त परिवार का एक सदस्य चुनती।"
+    },
+    "reason": {
+     "en": "R: The condition fixes the arbitrary constant.",
+     "hi": "R: शर्त स्वेच्छ अचर तय करती।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a4"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A culture has 100 cells at t = 0 and grows at a rate proportional to its size with constant k.",
+     "hi": "संवर्धन में t = 0 पर 100 कोशिकाएँ और वृद्धि दर आकार के समानुपाती, अचर k।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The equation for the count N is",
+       "hi": "गिनती N का समीकरण है"
+      },
+      "options": [
+       {
+        "en": "dN/dt = kt",
+        "hi": "dN/dt = kt ही"
+       },
+       {
+        "en": "dN/dt = k/N",
+        "hi": "dN/dt = k/N ही"
+       },
+       {
+        "en": "dN/dt = kN",
+        "hi": "dN/dt = kN ही"
+       },
+       {
+        "en": "dN/dt = k",
+        "hi": "dN/dt = k ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That grows with time only.",
+        "hi": "वह सिर्फ़ समय से बढ़ती।"
+       },
+       {
+        "en": "That is inversely proportional.",
+        "hi": "वह व्युत्क्रमानुपाती।"
+       },
+       {
+        "en": "Rate proportional to size.",
+        "hi": "दर आकार के समानुपाती।"
+       },
+       {
+        "en": "That is a constant rate.",
+        "hi": "वह अचर दर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The general solution is",
+       "hi": "सामान्य हल है"
+      },
+      "options": [
+       {
+        "en": "N = kt + C",
+        "hi": "N = kt + C ही"
+       },
+       {
+        "en": "N = A e^(t)",
+        "hi": "N = A e^(t) ही"
+       },
+       {
+        "en": "N = kt²/2",
+        "hi": "N = kt²/2 ही"
+       },
+       {
+        "en": "N = A e^(kt)",
+        "hi": "N = A e^(kt) ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is linear.",
+        "hi": "वह रैखिक।"
+       },
+       {
+        "en": "k is missing.",
+        "hi": "k छूटा।"
+       },
+       {
+        "en": "That is a power law.",
+        "hi": "वह घात नियम।"
+       },
+       {
+        "en": "The rate constant is the exponent.",
+        "hi": "दर अचर घातांक।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "With 100 cells at t = 0, A is",
+       "hi": "t = 0 पर 100 कोशिकाएँ, तो A है"
+      },
+      "options": [
+       {
+        "en": "100",
+        "hi": "100 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "k",
+        "hi": "k ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A is the starting count.",
+        "hi": "A शुरुआती गिनती।"
+       },
+       {
+        "en": "Then the count is zero.",
+        "hi": "तब गिनती शून्य।"
+       },
+       {
+        "en": "k is the rate constant.",
+        "hi": "k दर अचर।"
+       },
+       {
+        "en": "A is not 1 here.",
+        "hi": "A यहाँ 1 नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The count at time t is",
+       "hi": "समय t पर गिनती है"
+      },
+      "options": [
+       {
+        "en": "N = 100 kt",
+        "hi": "N = 100 kt ही"
+       },
+       {
+        "en": "N = 100 e^(kt)",
+        "hi": "N = 100 e^(kt) ही"
+       },
+       {
+        "en": "N = 100 + kt",
+        "hi": "N = 100 + kt ही"
+       },
+       {
+        "en": "N = e^(kt)",
+        "hi": "N = e^(kt) ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a product, not growth.",
+        "hi": "वह गुणनफल, वृद्धि नहीं।"
+       },
+       {
+        "en": "A and the exponent together.",
+        "hi": "A और घातांक साथ।"
+       },
+       {
+        "en": "That is linear.",
+        "hi": "वह रैखिक।"
+       },
+       {
+        "en": "The 100 is lost.",
+        "hi": "100 छूटा।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c1"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A tank holds 200 litres of brine with 10 kg of salt. Pure water enters and the mixture leaves at the same rate, so the salt S obeys dS/dt = −0.05 S.",
+     "hi": "टंकी में 200 लीटर खारा, 10 किग्रा नमक। शुद्ध पानी भरता और मिश्रण उसी दर से निकलता, इसलिए नमक S के लिए dS/dt = −0.05 S।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The equation is",
+       "hi": "समीकरण है"
+      },
+      "options": [
+       {
+        "en": "homogeneous of degree zero",
+        "hi": "शून्य घात समघातीय"
+       },
+       {
+        "en": "not solvable",
+        "hi": "अहल"
+       },
+       {
+        "en": "separable",
+        "hi": "पृथक्करणीय"
+       },
+       {
+        "en": "linear but not separable",
+        "hi": "रैखिक पर पृथक्करणीय नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No x and y scaling is involved.",
+        "hi": "यहाँ x, y का स्केल नहीं।"
+       },
+       {
+        "en": "It solves easily.",
+        "hi": "वह आसानी से हल होता।"
+       },
+       {
+        "en": "dS/S = −0.05 dt separates.",
+        "hi": "dS/S = −0.05 dt पृथक होता।"
+       },
+       {
+        "en": "It separates at once.",
+        "hi": "वह तुरंत पृथक होता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The general solution is",
+       "hi": "सामान्य हल है"
+      },
+      "options": [
+       {
+        "en": "S = A e^(0.05t)",
+        "hi": "S = A e^(0.05t) ही"
+       },
+       {
+        "en": "S = −0.05t + C",
+        "hi": "S = −0.05t + C ही"
+       },
+       {
+        "en": "S = A t",
+        "hi": "S = A t ही"
+       },
+       {
+        "en": "S = A e^(−0.05t)",
+        "hi": "S = A e^(−0.05t) ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "That is linear.",
+        "hi": "वह रैखिक।"
+       },
+       {
+        "en": "That is not exponential.",
+        "hi": "वह चरघातांकी नहीं।"
+       },
+       {
+        "en": "The rate is negative.",
+        "hi": "दर ऋणात्मक।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "With 10 kg at t = 0, A is",
+       "hi": "t = 0 पर 10 किग्रा, तो A है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10 ही"
+       },
+       {
+        "en": "200",
+        "hi": "200 ही"
+       },
+       {
+        "en": "0.05",
+        "hi": "0.05 ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A is the starting salt.",
+        "hi": "A शुरुआती नमक।"
+       },
+       {
+        "en": "200 is the volume.",
+        "hi": "200 आयतन है।"
+       },
+       {
+        "en": "0.05 is the rate.",
+        "hi": "0.05 दर है।"
+       },
+       {
+        "en": "A is not 1.",
+        "hi": "A, 1 नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The salt never reaches zero in finite time because",
+       "hi": "नमक सीमित समय में शून्य नहीं होता क्योंकि"
+      },
+      "options": [
+       {
+        "en": "water stops",
+        "hi": "पानी रुकता"
+       },
+       {
+        "en": "an exponential only approaches zero",
+        "hi": "चरघातांकी शून्य के पास पहुँचती"
+       },
+       {
+        "en": "the tank leaks",
+        "hi": "टंकी चूती"
+       },
+       {
+        "en": "the rate is constant",
+        "hi": "दर अचर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Water keeps entering.",
+        "hi": "पानी भरता रहता।"
+       },
+       {
+        "en": "Exponentials approach, not reach.",
+        "hi": "चरघातांकी पहुँचती, छूती नहीं।"
+       },
+       {
+        "en": "Nothing leaks.",
+        "hi": "कुछ चूता नहीं।"
+       },
+       {
+        "en": "The rate falls with S.",
+        "hi": "दर S के साथ घटती।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c2"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A curve passes through (1, 1) and its slope at every point is y/x.",
+     "hi": "वक्र (1, 1) से गुजरता और हर बिंदु पर ढाल y/x।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The equation is",
+       "hi": "समीकरण है"
+      },
+      "options": [
+       {
+        "en": "separable at once",
+        "hi": "तुरंत पृथक्करणीय"
+       },
+       {
+        "en": "second order",
+        "hi": "द्वितीय कोटि"
+       },
+       {
+        "en": "homogeneous",
+        "hi": "समघातीय"
+       },
+       {
+        "en": "linear in y only",
+        "hi": "सिर्फ़ y में रैखिक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "y is mixed with x.",
+        "hi": "y, x से मिला।"
+       },
+       {
+        "en": "Only a first derivative.",
+        "hi": "सिर्फ़ प्रथम अवकलज।"
+       },
+       {
+        "en": "y/x is a ratio, so degree zero.",
+        "hi": "y/x अनुपात, इसलिए शून्य घात।"
+       },
+       {
+        "en": "P would have to be a function of x.",
+        "hi": "P को x का फलन होना था।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "With v = y/x, x dv/dx equals",
+       "hi": "v = y/x से x dv/dx बराबर"
+      },
+      "options": [
+       {
+        "en": "v",
+        "hi": "v ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "x",
+        "hi": "x ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It cancels out.",
+        "hi": "वह कट जाता।"
+       },
+       {
+        "en": "Nothing is left over.",
+        "hi": "कुछ नहीं बचता।"
+       },
+       {
+        "en": "No x remains.",
+        "hi": "x नहीं बचता।"
+       },
+       {
+        "en": "The v terms cancel.",
+        "hi": "v पद कटते।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The solution is",
+       "hi": "हल है"
+      },
+      "options": [
+       {
+        "en": "y = Cx",
+        "hi": "y = Cx ही"
+       },
+       {
+        "en": "y = C",
+        "hi": "y = C ही"
+       },
+       {
+        "en": "y = x + C",
+        "hi": "y = x + C ही"
+       },
+       {
+        "en": "y = Cx²",
+        "hi": "y = Cx² ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "v is constant.",
+        "hi": "v अचर।"
+       },
+       {
+        "en": "x is ignored.",
+        "hi": "x भुलाया।"
+       },
+       {
+        "en": "v is not 1 plus something.",
+        "hi": "v, 1 + कुछ नहीं।"
+       },
+       {
+        "en": "Then v = Cx.",
+        "hi": "तब v = Cx।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Through (1, 1), C is",
+       "hi": "(1, 1) से गुजरने पर C है"
+      },
+      "options": [
+       {
+        "en": "not determined",
+        "hi": "तय नहीं"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The point fixes it.",
+        "hi": "बिंदु उसे तय करता।"
+       },
+       {
+        "en": "1 = C times 1.",
+        "hi": "1 = C गुणा 1।"
+       },
+       {
+        "en": "Then it would pass through 0.",
+        "hi": "तब वह 0 से जाता।"
+       },
+       {
+        "en": "That gives y = 2x.",
+        "hi": "उससे y = 2x।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find order and degree of (d²y/dx²)² + dy/dx = 0.",
+     "hi": "(d²y/dx²)² + dy/dx = 0 की कोटि और घात निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Order 2 and degree 2, since the highest derivative is the second and it is squared.",
+     "hi": "कोटि 2 और घात 2, क्योंकि सबसे ऊँचा अवकलज द्वितीय और वर्ग में।"
+    },
+    "rubric": [
+     {
+      "en": "Names the second derivative as highest",
+      "hi": "द्वितीय अवकलज सबसे ऊँचा बताता"
+     },
+     {
+      "en": "Reads its power as 2",
+      "hi": "उसकी घात 2 पढ़ता"
+     }
+    ],
+    "id": "test-s1"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve dy/dx = 2x with y = 3 at x = 0.",
+     "hi": "dy/dx = 2x हल करो, x = 0 पर y = 3।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "y = x² + C and 3 = 0 + C give y = x² + 3.",
+     "hi": "y = x² + C और 3 = 0 + C से y = x² + 3।"
+    },
+    "rubric": [
+     {
+      "en": "Integrates to x² + C",
+      "hi": "समाकल x² + C"
+     },
+     {
+      "en": "Uses the condition to get C = 3",
+      "hi": "शर्त से C = 3"
+     }
+    ],
+    "id": "test-s2"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve dy/dx = xy by separation.",
+     "hi": "पृथक्करण से dy/dx = xy हल करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "dy/y = x dx gives ln|y| = x²/2 + C, so y = A e^(x²/2).",
+     "hi": "dy/y = x dx से ln|y| = x²/2 + C, इसलिए y = A e^(x²/2)।"
+    },
+    "rubric": [
+     {
+      "en": "Separates as dy/y = x dx",
+      "hi": "dy/y = x dx पृथक करता"
+     },
+     {
+      "en": "Exponentiates to A e^(x²/2)",
+      "hi": "A e^(x²/2) बनाता"
+     }
+    ],
+    "id": "test-s3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve dy/dx + y = 0.",
+     "hi": "dy/dx + y = 0 हल करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The factor is e^x, so y e^x = C and y = C e^(−x).",
+     "hi": "गुणक e^x, इसलिए y e^x = C और y = C e^(−x)।"
+    },
+    "rubric": [
+     {
+      "en": "Finds the factor e^x",
+      "hi": "गुणक e^x निकालता"
+     },
+     {
+      "en": "Gets y = C e^(−x)",
+      "hi": "y = C e^(−x) पाता"
+     }
+    ],
+    "id": "test-s4"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Solve dy/dx = (x + y)/x by putting y = vx, and explain each step.",
+     "hi": "y = vx रखकर dy/dx = (x + y)/x हल करो, और हर क़दम समझाओ।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The right side is 1 + y/x, so the equation is homogeneous and y = vx is allowed. Then dy/dx = v + x dv/dx, so v + x dv/dx = 1 + v, giving x dv/dx = 1. Integrating gives v = ln|x| + C, and putting back v = y/x gives y = x(ln|x| + C).",
+     "hi": "दायाँ पक्ष 1 + y/x, इसलिए समीकरण समघातीय और y = vx ठीक। फिर dy/dx = v + x dv/dx, जिससे x dv/dx = 1। समाकलन से v = ln|x| + C, और v = y/x रखने से y = x(ln|x| + C)।"
+    },
+    "rubric": [
+     {
+      "en": "Recognises the homogeneous form",
+      "hi": "समघातीय रूप पहचानता"
+     },
+     {
+      "en": "Writes dy/dx = v + x dv/dx",
+      "hi": "dy/dx = v + x dv/dx लिखता"
+     },
+     {
+      "en": "Cancels v to get x dv/dx = 1",
+      "hi": "v काटकर x dv/dx = 1"
+     },
+     {
+      "en": "Integrates to v = ln|x| + C",
+      "hi": "समाकल v = ln|x| + C"
+     },
+     {
+      "en": "Puts back v = y/x",
+      "hi": "v = y/x वापस रखता"
+     }
+    ],
+    "id": "test-l1"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh209"
+ }
+}

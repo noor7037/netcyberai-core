@@ -1,0 +1,4401 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh2.ch12",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh2",
+ "number": 12,
+ "title": {
+  "en": "Linear Programming",
+  "hi": "रैखिक प्रोग्रामन"
+ },
+ "big_idea": {
+  "en": "One straight-line aim under straight-line limits always has its best value at a corner of the allowed region, so drawing the region solves the problem.",
+  "hi": "सीधी रेखा वाली सीमाओं में एक सीधी रेखा वाला लक्ष्य हमेशा अनुमत क्षेत्र के किसी कोने पर सबसे अच्छा मान रखता, इसलिए क्षेत्र खींचने से समस्या हल हो जाती।"
+ },
+ "outcomes": [
+  {
+   "en": "Formulate a word problem as variables, aim and limits.",
+   "hi": "शब्द समस्या को चर, लक्ष्य और सीमाओं में रचना।"
+  },
+  {
+   "en": "Draw the feasible region from the constraints.",
+   "hi": "सीमाओं से संभव क्षेत्र खींचना।"
+  },
+  {
+   "en": "Read the corner points of that region.",
+   "hi": "उस क्षेत्र के कोने पढ़ना।"
+  },
+  {
+   "en": "Choose the best plan by evaluating the aim at the corners.",
+   "hi": "कोनों पर लक्ष्य का मान निकालकर सबसे अच्छी योजना चुनना।"
+  }
+ ],
+ "minutes": 110,
+ "hook": {
+  "scene": {
+   "en": "A bakery, a tailor and a farmer each start the morning with fixed stock and one wish, and each has to decide how much of two things to make.",
+   "hi": "बेकरी, दर्ज़ी और किसान, तीनों सुबह तय भंडार और एक इच्छा के साथ शुरू करते, और हर एक को तय करना कि दो चीज़ों में से कितना बनाए।"
+  },
+  "question": {
+   "en": "How do you find the best plan when every choice has limits?",
+   "hi": "जब हर चुनाव पर सीमा हो, तो सबसे अच्छी योजना कैसे ढूँढें?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: choosing the best under limits",
+    "hi": "भूमिका: सीमाओं में सबसे अच्छा चुनना"
+   },
+   "short": {
+    "en": "Best under limits",
+    "hi": "सीमाओं में सबसे अच्छा"
+   },
+   "minutes": 11,
+   "ncert": [
+    "12.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what makes a planning problem a linear one.",
+     "hi": "योजना की समस्या को रैखिक कब कहते हैं, यह बताना।"
+    },
+    {
+     "en": "Name the aim and the limits in a word problem.",
+     "hi": "शब्द समस्या में लक्ष्य और सीमाएँ पहचानना।"
+    },
+    {
+     "en": "Tell a feasible plan from an impossible one.",
+     "hi": "संभव योजना और असंभव में फ़र्क बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Objective",
+     "hi": "लक्ष्य",
+     "gloss": {
+      "en": "What is to be made as large or as small as possible.",
+      "hi": "जिसे ज़्यादा से ज़्यादा या कम से कम करना है।"
+     }
+    },
+    {
+     "en": "Constraints",
+     "hi": "सीमाएँ",
+     "gloss": {
+      "en": "The limits on time, money or material.",
+      "hi": "समय, पैसे या सामग्री की सीमाएँ।"
+     }
+    },
+    {
+     "en": "Feasible set",
+     "hi": "संभव समुच्चय",
+     "gloss": {
+      "en": "Every plan that breaks none of the limits.",
+      "hi": "हर वह योजना जो कोई सीमा न तोड़े।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: the aim of a linear programming problem is called the",
+      "hi": "इस चैप्टर का टॉपिक 2: रैखिक प्रोग्रामन समस्या के लक्ष्य को कहते हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "objective function",
+       "hi": "लक्ष्य फलन"
+      },
+      "options": [
+       {
+        "en": "objective function",
+        "hi": "लक्ष्य फलन"
+       },
+       {
+        "en": "constraint",
+        "hi": "सीमा"
+       },
+       {
+        "en": "corner point",
+        "hi": "कोने का बिंदु"
+       },
+       {
+        "en": "feasible region",
+        "hi": "संभव क्षेत्र"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The aim is the objective.",
+        "hi": "लक्ष्य ही उद्देश्य।"
+       },
+       {
+        "en": "A limit is not an aim.",
+        "hi": "सीमा लक्ष्य नहीं।"
+       },
+       {
+        "en": "A corner is a point, not an aim.",
+        "hi": "कोना बिंदु है, लक्ष्य नहीं।"
+       },
+       {
+        "en": "That is the set of plans.",
+        "hi": "वह योजनाओं का समुच्चय है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A small bakery has one oven, a fixed bag of flour and six hours of labour each morning. It wants the largest possible sale from what it can bake, and every recipe it chooses is limited by the same three things.",
+      "hi": "छोटी बेकरी के पास एक तंदूर, तय आटा और रोज़ छह घंटे का श्रम। उसे जो बन सके उससे सबसे ज़्यादा बिक्री चाहिए, और उसकी हर पसंद उन्हीं तीन चीज़ों से सीमित।"
+     },
+     "question": {
+      "en": "How do you find the best plan when every choice has limits?",
+      "hi": "जब हर चुनाव पर सीमा हो, तो सबसे अच्छी योजना कैसे ढूँढें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "An aim, some limits, straight lines",
+      "hi": "एक लक्ष्य, कुछ सीमाएँ, सीधी रेखाएँ"
+     },
+     "plain": {
+      "en": "A linear programming problem states one aim as a straight-line expression in the decision variables, and states each limit as a straight-line inequality. The plans that break no limit form the feasible region, and the best value of the aim is always reached at a corner of that region, which is why drawing it settles the problem.",
+      "hi": "रैखिक प्रोग्रामन समस्या एक लक्ष्य को निर्णय चरों में सीधी रेखा वाले व्यंजक से बताती, और हर सीमा को सीधी रेखा वाली असमिका से। जो योजनाएँ कोई सीमा न तोड़ें वे संभव क्षेत्र बनातीं, और लक्ष्य का सबसे अच्छा मान हमेशा उस क्षेत्र के कोने पर मिलता, इसीलिए उसे खींचकर हल निकल आता।"
+     },
+     "body": [
+      {
+       "en": "The aim is a linear expression, not a product or a square.",
+       "hi": "लक्ष्य रैखिक व्यंजक, गुणनफल या वर्ग नहीं।"
+      },
+      {
+       "en": "Each limit is an inequality, so it cuts away part of the plane.",
+       "hi": "हर सीमा असमिका, इसलिए तल का कुछ भाग काट देती।"
+      },
+      {
+       "en": "The best value sits at a corner of the feasible region.",
+       "hi": "सबसे अच्छा मान संभव क्षेत्र के कोने पर।"
+      }
+     ],
+     "board": {
+      "en": "Maximise or minimise Z = ax + by under the given inequalities.",
+      "hi": "दी असमिकाओं में Z = ax + by का अधिकतम या न्यूनतम।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four pieces of every such problem",
+      "hi": "ऐसी हर समस्या के चार टुकड़े"
+     },
+     "caption": {
+      "en": "A bakery's oven hours drawn as a limit line, with the plans that fit marked on one side of it.",
+      "hi": "बेकरी के तंदूर के घंटे सीमा रेखा के रूप में, और उसके एक ओर बैठी योजनाएँ अंकित।"
+     },
+     "alt": {
+      "en": "A table of the aim, the limits, the plans that fit and the best corner.",
+      "hi": "लक्ष्य, सीमाएँ, फ़िट होती योजनाएँ और सबसे अच्छे कोने की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Parts of a linear problem",
+       "hi": "रैखिक समस्या के भाग"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "objective",
+       "hi": "लक्ष्य"
+      },
+      "r1b": {
+       "en": "largest sale, small cost",
+       "hi": "ज़्यादा बिक्री, कम लागत"
+      },
+      "r2": {
+       "en": "constraints",
+       "hi": "सीमाएँ"
+      },
+      "r2b": {
+       "en": "oven, flour, labour",
+       "hi": "तंदूर, आटा, श्रम"
+      },
+      "r3": {
+       "en": "feasible set",
+       "hi": "संभव समुच्चय"
+      },
+      "r3b": {
+       "en": "plans that break nothing",
+       "hi": "जो कोई सीमा न तोड़ें"
+      },
+      "r4": {
+       "en": "corner",
+       "hi": "कोना"
+      },
+      "r4b": {
+       "en": "where two limits meet",
+       "hi": "जहाँ दो सीमाएँ मिलें"
+      },
+      "r5": {
+       "en": "best value",
+       "hi": "सबसे अच्छा मान"
+      },
+      "r5b": {
+       "en": "found at a corner",
+       "hi": "कोने पर मिलता"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bakery makes loaves at 20 minutes of oven time each and cakes at 40 minutes. It has 240 minutes of oven time. Write the limit and say whether 5 loaves with 3 cakes fits.",
+      "hi": "बेकरी को हर लोफ़ 20 मिनट तंदूर और हर केक 40 मिनट लेता। तंदूर के 240 मिनट हैं। सीमा लिखो और बताओ कि 5 लोफ़ और 3 केक फ़िट होते हैं या नहीं।"
+     },
+     "steps": [
+      {
+       "en": "Let x be loaves and y cakes; the limit is 20x + 40y ≤ 240.",
+       "hi": "x लोफ़ और y केक; सीमा 20x + 40y ≤ 240।"
+      },
+      {
+       "en": "For 5 loaves and 3 cakes: 100 + 120 = 220.",
+       "hi": "5 लोफ़ और 3 केक: 100 + 120 = 220।"
+      },
+      {
+       "en": "220 ≤ 240, so the plan fits the oven limit.",
+       "hi": "220 ≤ 240, इसलिए योजना तंदूर की सीमा में।"
+      },
+      {
+       "en": "The same plan must also fit the flour and labour limits.",
+       "hi": "वही योजना आटे और श्रम की सीमाओं में भी होनी चाहिए।"
+      }
+     ],
+     "answer": {
+      "en": "20x + 40y ≤ 240, and the plan fits.",
+      "hi": "20x + 40y ≤ 240, और योजना फ़िट होती।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now test 6 loaves with 4 cakes.",
+       "hi": "अब 6 लोफ़ और 4 केक जाँचो।"
+      },
+      "shown": [
+       {
+        "en": "120 + 160 = 280, which is more than 240.",
+        "hi": "120 + 160 = 280, 240 से ज़्यादा।"
+       },
+       {
+        "en": "So that plan is not feasible.",
+        "hi": "इसलिए वह योजना संभव नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With 20x + 40y ≤ 240, the plan x = 6, y = 4 is",
+        "hi": "20x + 40y ≤ 240 में योजना x = 6, y = 4 है"
+       },
+       "options": [
+        {
+         "en": "the best plan",
+         "hi": "सबसे अच्छी योजना"
+        },
+        {
+         "en": "not feasible",
+         "hi": "संभव नहीं"
+        },
+        {
+         "en": "feasible",
+         "hi": "संभव"
+        },
+        {
+         "en": "exactly on the limit",
+         "hi": "ठीक सीमा पर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The aim is not checked yet.",
+         "hi": "लक्ष्य अभी देखा नहीं।"
+        },
+        {
+         "en": "280 is more than 240.",
+         "hi": "280, 240 से ज़्यादा।"
+        },
+        {
+         "en": "It breaks the oven limit.",
+         "hi": "वह तंदूर सीमा तोड़ती।"
+        },
+        {
+         "en": "Equality would need 240.",
+         "hi": "बराबरी के लिए 240 चाहिए।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Put the plan into the limit and compare.",
+      "hi": "योजना को सीमा में रखो और तुलना करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a linear programming problem the best value of the aim is found",
+       "hi": "रैखिक प्रोग्रामन में लक्ष्य का सबसे अच्छा मान मिलता है"
+      },
+      "options": [
+       {
+        "en": "anywhere in the region",
+        "hi": "क्षेत्र में कहीं भी"
+       },
+       {
+        "en": "outside the region",
+        "hi": "क्षेत्र के बाहर"
+       },
+       {
+        "en": "at a corner of the feasible region",
+        "hi": "संभव क्षेत्र के कोने पर"
+       },
+       {
+        "en": "at the centre of the region",
+        "hi": "क्षेत्र के बीच"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only corners can be checked.",
+        "hi": "सिर्फ़ कोने जाँचे जाते।"
+       },
+       {
+        "en": "Outside points break a limit.",
+        "hi": "बाहर के बिंदु सीमा तोड़ते।"
+       },
+       {
+        "en": "A linear aim improves until a corner stops it.",
+        "hi": "रैखिक लक्ष्य कोने तक सुधरता।"
+       },
+       {
+        "en": "The centre is not special.",
+        "hi": "बीच विशेष नहीं।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A linear programming problem is any problem with limits.",
+      "hi": "रैखिक प्रोग्रामन हर सीमा वाली समस्या है।"
+     },
+     "right": {
+      "en": "The aim and every limit must be linear in the decision variables.",
+      "hi": "लक्ष्य और हर सीमा निर्णय चरों में रैखिक होनी चाहिए।"
+     },
+     "why": {
+      "en": "A limit like xy ≤ 10 or x² + y ≤ 4 is curved, and the corner method no longer applies.",
+      "hi": "xy ≤ 10 या x² + y ≤ 4 जैसी सीमा मुड़ी है, और कोने का तरीक़ा वहाँ नहीं चलता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One linear aim, several linear limits.",
+       "hi": "एक रैखिक लक्ष्य, कई रैखिक सीमाएँ।"
+      },
+      {
+       "en": "Feasible plans break no limit.",
+       "hi": "संभव योजनाएँ कोई सीमा नहीं तोड़तीं।"
+      },
+      {
+       "en": "The best value is at a corner.",
+       "hi": "सबसे अच्छा मान कोने पर।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The bakery's morning is an aim plus three limits, and the answer is one of the corners those limits cut out.",
+      "hi": "बेकरी की सुबह एक लक्ष्य और तीन सीमाएँ है, और उत्तर उन सीमाओं से बने कोनों में से एक।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In a linear programming problem the limits are written as",
+       "hi": "रैखिक प्रोग्रामन में सीमाएँ लिखी जाती हैं"
+      },
+      "options": [
+       {
+        "en": "linear equations only",
+        "hi": "सिर्फ़ रैखिक समीकरण"
+       },
+       {
+        "en": "squares",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "products of variables",
+        "hi": "चरों के गुणनफल"
+       },
+       {
+        "en": "linear inequalities",
+        "hi": "रैखिक असमिकाएँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Equations would fix a line, not a side.",
+        "hi": "समीकरण रेखा देंगे, ओर नहीं।"
+       },
+       {
+        "en": "A square is not linear.",
+        "hi": "वर्ग रैखिक नहीं।"
+       },
+       {
+        "en": "Products are not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       },
+       {
+        "en": "A limit allows a range, not one value.",
+        "hi": "सीमा एक परास देती, एक मान नहीं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A plan that breaks no limit is called",
+       "hi": "जो योजना कोई सीमा न तोड़े, वह कहलाती है"
+      },
+      "options": [
+       {
+        "en": "feasible",
+        "hi": "संभव"
+       },
+       {
+        "en": "optimal",
+        "hi": "इष्टतम"
+       },
+       {
+        "en": "bounded",
+        "hi": "परिबद्ध"
+       },
+       {
+        "en": "linear",
+        "hi": "रैखिक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Feasible means allowed.",
+        "hi": "संभव का अर्थ अनुमत।"
+       },
+       {
+        "en": "Optimal is the best one.",
+        "hi": "इष्टतम सबसे अच्छी।"
+       },
+       {
+        "en": "Bounded describes the region.",
+        "hi": "परिबद्ध क्षेत्र का गुण।"
+       },
+       {
+        "en": "Linear describes the expressions.",
+        "hi": "रैखिक व्यंजकों का गुण।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With 20x + 40y ≤ 240, the plan x = 4, y = 4 gives",
+       "hi": "20x + 40y ≤ 240 में x = 4, y = 4 देता है"
+      },
+      "options": [
+       {
+        "en": "240, over the limit",
+        "hi": "240, सीमा से ज़्यादा"
+       },
+       {
+        "en": "240, exactly on the limit",
+        "hi": "240, ठीक सीमा पर"
+       },
+       {
+        "en": "260, over the limit",
+        "hi": "260, सीमा से ज़्यादा"
+       },
+       {
+        "en": "200, inside the limit",
+        "hi": "200, सीमा के भीतर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "240 is allowed, being equal.",
+        "hi": "240 अनुमत, बराबर होने से।"
+       },
+       {
+        "en": "80 + 160 = 240.",
+        "hi": "80 + 160 = 240।"
+       },
+       {
+        "en": "The sum is 240.",
+        "hi": "योग 240 है।"
+       },
+       {
+        "en": "The sum is 240.",
+        "hi": "योग 240 है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The expression to be maximised or minimised is the",
+       "hi": "जिसे अधिकतम या न्यूनतम करना है, वह है"
+      },
+      "options": [
+       {
+        "en": "constraint",
+        "hi": "सीमा"
+       },
+       {
+        "en": "corner point",
+        "hi": "कोने का बिंदु"
+       },
+       {
+        "en": "objective function",
+        "hi": "लक्ष्य फलन"
+       },
+       {
+        "en": "feasible region",
+        "hi": "संभव क्षेत्र"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a limit.",
+        "hi": "वह सीमा है।"
+       },
+       {
+        "en": "That is where the best value sits.",
+        "hi": "वहाँ सबसे अच्छा मान बैठता।"
+       },
+       {
+        "en": "That is the aim.",
+        "hi": "वही लक्ष्य है।"
+       },
+       {
+        "en": "That is the set of plans.",
+        "hi": "वह योजनाओं का समुच्चय।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The number of corners of the region x ≥ 0, y ≥ 0, x + y ≤ 4 is",
+       "hi": "क्षेत्र x ≥ 0, y ≥ 0, x + y ≤ 4 के कोनों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "1",
+        "hi": "1 ही"
+       },
+       {
+        "en": "3",
+        "hi": "3 ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The fourth side is the slanted line, not a corner.",
+        "hi": "चौथी भुजा तिरछी रेखा है, कोना नहीं।"
+       },
+       {
+        "en": "The axes add two corners.",
+        "hi": "अक्ष दो कोने जोड़ते।"
+       },
+       {
+        "en": "There are three.",
+        "hi": "तीन हैं।"
+       },
+       {
+        "en": "(0,0), (4,0) and (0,4).",
+        "hi": "(0,0), (4,0) और (0,4)।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A limit written as 3x + 2y ≥ 12 allows",
+       "hi": "3x + 2y ≥ 12 सीमा देती है"
+      },
+      "options": [
+       {
+        "en": "the side away from the origin",
+        "hi": "मूल से दूर की ओर"
+       },
+       {
+        "en": "the side near the origin",
+        "hi": "मूल के पास की ओर"
+       },
+       {
+        "en": "only the line itself",
+        "hi": "सिर्फ़ रेखा"
+       },
+       {
+        "en": "no points",
+        "hi": "कोई बिंदु नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "At the origin 0 ≥ 12 is false.",
+        "hi": "मूल पर 0 ≥ 12 असत्य।"
+       },
+       {
+        "en": "That would be ≤ 12.",
+        "hi": "वह ≤ 12 होती।"
+       },
+       {
+        "en": "The inequality is not equality.",
+        "hi": "असमिका समीकरण नहीं।"
+       },
+       {
+        "en": "Many points satisfy it.",
+        "hi": "कई बिंदु इसे संतुष्ट करते।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bakery earns ₹5 on a loaf and ₹8 on a cake. Its aim is to maximise",
+       "hi": "बेकरी को लोफ़ पर ₹5 और केक पर ₹8 मिलते। उसका लक्ष्य अधिकतम करना है"
+      },
+      "options": [
+       {
+        "en": "xy",
+        "hi": "xy ही"
+       },
+       {
+        "en": "5x + 8y",
+        "hi": "5x + 8y ही"
+       },
+       {
+        "en": "8x + 5y",
+        "hi": "8x + 5y ही"
+       },
+       {
+        "en": "5x − 8y",
+        "hi": "5x − 8y ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A product is not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       },
+       {
+        "en": "Loaves are x and cakes y.",
+        "hi": "लोफ़ x और केक y।"
+       },
+       {
+        "en": "The prices are swapped.",
+        "hi": "क़ीमतें उलटी।"
+       },
+       {
+        "en": "Both add to the sale.",
+        "hi": "दोनों बिक्री में जुड़ते।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A problem with a curved limit such as xy ≤ 10 is",
+       "hi": "xy ≤ 10 जैसी मुड़ी सीमा वाली समस्या है"
+      },
+      "options": [
+       {
+        "en": "always unbounded",
+        "hi": "सदा अपरिबद्ध"
+       },
+       {
+        "en": "always infeasible",
+        "hi": "सदा असंभव"
+       },
+       {
+        "en": "not a linear programming problem",
+        "hi": "रैखिक प्रोग्रामन समस्या नहीं"
+       },
+       {
+        "en": "a linear programming problem",
+        "hi": "रैखिक प्रोग्रामन समस्या"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Boundedness is a separate matter.",
+        "hi": "परिबद्धता अलग बात।"
+       },
+       {
+        "en": "Feasibility is a separate matter.",
+        "hi": "संभवता अलग बात।"
+       },
+       {
+        "en": "xy is a product, not a linear term.",
+        "hi": "xy गुणनफल है, रैखिक पद नहीं।"
+       },
+       {
+        "en": "Linear rules are broken.",
+        "hi": "रैखिक नियम टूटते।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "A short opening note; the formulation lab comes with 12.2.1.",
+    "hi": "सिर्फ़ भूमिका; रचना की लैब 12.2.1 के साथ।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Linear programming problem and its formulation",
+    "hi": "रैखिक प्रोग्रामन समस्या और उसकी रचना"
+   },
+   "short": {
+    "en": "The problem and its parts",
+    "hi": "समस्या और उसके भाग"
+   },
+   "minutes": 12,
+   "ncert": [
+    "12.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Name the decision variables of a problem.",
+     "hi": "समस्या के निर्णय चर बताना।"
+    },
+    {
+     "en": "Write the non-negativity restrictions.",
+     "hi": "ऋणरहित प्रतिबंध लिखना।"
+    },
+    {
+     "en": "Say why a plan with negative units is not allowed.",
+     "hi": "ऋणात्मक इकाइयों वाली योजना क्यों नहीं, यह बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Linear programming problem",
+     "hi": "रैखिक प्रोग्रामन समस्या",
+     "gloss": {
+      "en": "One linear aim under linear limits and non-negative variables.",
+      "hi": "रैखिक सीमाओं और ऋणरहित चरों में एक रैखिक लक्ष्य।"
+     }
+    },
+    {
+     "en": "Decision variables",
+     "hi": "निर्णय चर",
+     "gloss": {
+      "en": "The amounts the planner actually chooses.",
+      "hi": "जो मात्राएँ योजनाकार चुनता है।"
+     }
+    },
+    {
+     "en": "Non-negativity",
+     "hi": "ऋणरहितता",
+     "gloss": {
+      "en": "No variable may be negative.",
+      "hi": "कोई चर ऋणात्मक न हो।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: a plan that breaks no limit is called",
+      "hi": "इस चैप्टर का टॉपिक 1: जो योजना कोई सीमा न तोड़े, वह कहलाती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "feasible",
+       "hi": "संभव"
+      },
+      "options": [
+       {
+        "en": "bounded",
+        "hi": "परिबद्ध"
+       },
+       {
+        "en": "linear",
+        "hi": "रैखिक"
+       },
+       {
+        "en": "optimal",
+        "hi": "इष्टतम"
+       },
+       {
+        "en": "feasible",
+        "hi": "संभव"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Bounded is a property of the region.",
+        "hi": "परिबद्ध क्षेत्र का गुण।"
+       },
+       {
+        "en": "Linear is a property of the expressions.",
+        "hi": "रैखिक व्यंजकों का गुण।"
+       },
+       {
+        "en": "Optimal is the best one.",
+        "hi": "इष्टतम सबसे अच्छी।"
+       },
+       {
+        "en": "Feasible means allowed.",
+        "hi": "संभव का अर्थ अनुमत।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A tailor has cloth, thread and hours, and must decide how many shirts and how many trousers to stitch. The two counts are the only things he actually chooses, and everything else in the problem is built from them.",
+      "hi": "दर्ज़ी के पास कपड़ा, धागा और घंटे, और उसे तय करना कि कितनी क़मीज़ें और कितनी पतलूनें सिलें। ये दो गिनतियाँ ही उसकी असली पसंद, और समस्या का बाकी सब इन्हीं से बनता।"
+     },
+     "question": {
+      "en": "What are the things a planner really chooses?",
+      "hi": "योजनाकार असल में क्या चुनता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The counts you choose are the variables",
+      "hi": "जो गिनतियाँ चुनते हो, वही चर हैं"
+     },
+     "plain": {
+      "en": "The amounts the planner decides are the decision variables, usually x and y, and they may not be negative because a negative number of shirts cannot be stitched. Those two facts, with one linear aim and the linear limits, are all a linear programming problem contains.",
+      "hi": "जो मात्राएँ योजनाकार तय करता, वे निर्णय चर, प्रायः x और y, और वे ऋणात्मक नहीं हो सकते, क्योंकि ऋणात्मक क़मीज़ें नहीं सिली जा सकतीं। ये दो बातें, एक रैखिक लक्ष्य और रैखिक सीमाओं के साथ, पूरी रैखिक प्रोग्रामन समस्या हैं।"
+     },
+     "body": [
+      {
+       "en": "Decision variables are the counts chosen, not the profit.",
+       "hi": "निर्णय चर चुनी गिनतियाँ, लाभ नहीं।"
+      },
+      {
+       "en": "Non-negativity is written x ≥ 0, y ≥ 0.",
+       "hi": "ऋणरहितता x ≥ 0, y ≥ 0 लिखी जाती।"
+      },
+      {
+       "en": "The profit is the objective, built from the variables.",
+       "hi": "लाभ लक्ष्य है, चरों से बना।"
+      }
+     ],
+     "board": {
+      "en": "Variables x ≥ 0, y ≥ 0; one linear aim; linear limits.",
+      "hi": "चर x ≥ 0, y ≥ 0; एक रैखिक लक्ष्य; रैखिक सीमाएँ।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What the planner chooses and what follows",
+      "hi": "योजनाकार क्या चुनता और क्या निकलता"
+     },
+     "caption": {
+      "en": "Two counts chosen by a tailor, with the cloth and hour limits drawn as lines that cut the allowed plans.",
+      "hi": "दर्ज़ी की चुनी दो गिनतियाँ, और कपड़े और घंटों की सीमाएँ रेखाओं में जो अनुमत योजनाएँ काटतीं।"
+     },
+     "alt": {
+      "en": "A table of the chosen counts, the aim, the limits and the non-negative condition.",
+      "hi": "चुनी गिनतियाँ, लक्ष्य, सीमाएँ और ऋणरहित शर्त की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"286\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"224\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r0\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r0b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"238\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Building the problem",
+       "hi": "समस्या बनाना"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r0": {
+       "en": "the problem",
+       "hi": "समस्या"
+      },
+      "r0b": {
+       "en": "linear programming problem",
+       "hi": "रैखिक प्रोग्रामन समस्या"
+      },
+      "r1": {
+       "en": "decision variables",
+       "hi": "निर्णय चर"
+      },
+      "r1b": {
+       "en": "shirts and trousers",
+       "hi": "क़मीज़ें और पतलूनें"
+      },
+      "r2": {
+       "en": "objective",
+       "hi": "लक्ष्य"
+      },
+      "r2b": {
+       "en": "the profit to maximise",
+       "hi": "अधिकतम करने वाला लाभ"
+      },
+      "r3": {
+       "en": "limits",
+       "hi": "सीमाएँ"
+      },
+      "r3b": {
+       "en": "cloth, thread, hours",
+       "hi": "कपड़ा, धागा, घंटे"
+      },
+      "r4": {
+       "en": "non-negativity",
+       "hi": "ऋणरहितता"
+      },
+      "r4b": {
+       "en": "no negative counts",
+       "hi": "कोई गिनती ऋण नहीं"
+      },
+      "r5": {
+       "en": "answer",
+       "hi": "उत्तर"
+      },
+      "r5b": {
+       "en": "the best allowed counts",
+       "hi": "सबसे अच्छी अनुमत गिनतियाँ"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A tailor earns ₹120 on a shirt and ₹200 on a pair of trousers, using 2 m and 3 m of cloth, with 60 m in hand. Write the decision variables and the cloth limit.",
+      "hi": "दर्ज़ी को क़मीज़ पर ₹120 और पतलून पर ₹200, कपड़ा 2 मी और 3 मी, और 60 मी उपलब्ध। निर्णय चर और कपड़े की सीमा लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Let x be shirts and y be trousers, both whole numbers and not negative.",
+       "hi": "x क़मीज़ें और y पतलूनें, दोनों पूर्ण और ऋणरहित।"
+      },
+      {
+       "en": "The cloth used is 2x + 3y metres.",
+       "hi": "कपड़ा 2x + 3y मीटर लगता।"
+      },
+      {
+       "en": "The limit is 2x + 3y ≤ 60.",
+       "hi": "सीमा 2x + 3y ≤ 60।"
+      },
+      {
+       "en": "The aim is to maximise 120x + 200y.",
+       "hi": "लक्ष्य 120x + 200y का अधिकतम।"
+      }
+     ],
+     "answer": {
+      "en": "x ≥ 0, y ≥ 0, 2x + 3y ≤ 60, maximise 120x + 200y.",
+      "hi": "x ≥ 0, y ≥ 0, 2x + 3y ≤ 60, अधिकतम 120x + 200y।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now test the plan of 10 shirts and 12 trousers.",
+       "hi": "अब 10 क़मीज़ें और 12 पतलूनें जाँचो।"
+      },
+      "shown": [
+       {
+        "en": "2(10) + 3(12) = 56 metres.",
+        "hi": "2(10) + 3(12) = 56 मीटर।"
+       },
+       {
+        "en": "56 ≤ 60, so the plan fits the cloth.",
+        "hi": "56 ≤ 60, इसलिए योजना कपड़े में फ़िट।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With 2x + 3y ≤ 60, the plan x = 10, y = 12 uses",
+        "hi": "2x + 3y ≤ 60 में x = 10, y = 12 लगाता है"
+       },
+       "options": [
+        {
+         "en": "56 m, inside the limit",
+         "hi": "56 मी, सीमा के भीतर"
+        },
+        {
+         "en": "56 m, over the limit",
+         "hi": "56 मी, सीमा से ज़्यादा"
+        },
+        {
+         "en": "60 m, on the limit",
+         "hi": "60 मी, सीमा पर"
+        },
+        {
+         "en": "52 m, inside",
+         "hi": "52 मी, भीतर"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "20 + 36 = 56 and 56 ≤ 60.",
+         "hi": "20 + 36 = 56 और 56 ≤ 60।"
+        },
+        {
+         "en": "56 is less than 60.",
+         "hi": "56, 60 से कम।"
+        },
+        {
+         "en": "Equality would need 60.",
+         "hi": "बराबरी के लिए 60 चाहिए।"
+        },
+        {
+         "en": "20 + 36 is 56.",
+         "hi": "20 + 36 = 56।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write what is chosen before what is earned.",
+      "hi": "कमाने से पहले चुना हुआ लिखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a linear programming problem the non-negativity condition is",
+       "hi": "रैखिक प्रोग्रामन में ऋणरहित शर्त है"
+      },
+      "options": [
+       {
+        "en": "x = y",
+        "hi": "x = y ही"
+       },
+       {
+        "en": "x ≥ 0, y ≥ 0",
+        "hi": "x ≥ 0, y ≥ 0 ही"
+       },
+       {
+        "en": "x + y ≥ 0",
+        "hi": "x + y ≥ 0 ही"
+       },
+       {
+        "en": "x ≤ 0, y ≤ 0",
+        "hi": "x ≤ 0, y ≤ 0 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is an extra condition, not this one.",
+        "hi": "वह अलग शर्त है।"
+       },
+       {
+        "en": "Each count on its own cannot be negative.",
+        "hi": "हर गिनती अलग से ऋण नहीं।"
+       },
+       {
+        "en": "A sum could be positive with one negative.",
+        "hi": "योग धनात्मक हो सकता, एक ऋण के साथ।"
+       },
+       {
+        "en": "That allows only negative counts.",
+        "hi": "वह सिर्फ़ ऋण गिनतियाँ देती।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The non-negativity condition is optional.",
+      "hi": "ऋणरहित शर्त वैकल्पिक है।"
+     },
+     "right": {
+      "en": "It is part of the problem, because counts cannot be negative.",
+      "hi": "वह समस्या का हिस्सा है, क्योंकि गिनतियाँ ऋण नहीं हो सकतीं।"
+     },
+     "why": {
+      "en": "Without it the best corner could be at a negative x, which describes no real plan.",
+      "hi": "उसके बिना सबसे अच्छा कोना ऋण x पर हो सकता, जो कोई असली योजना नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Decision variables are the counts chosen.",
+       "hi": "निर्णय चर चुनी गिनतियाँ।"
+      },
+      {
+       "en": "The aim is built from them.",
+       "hi": "लक्ष्य उन्हीं से बनता।"
+      },
+      {
+       "en": "Counts cannot be negative.",
+       "hi": "गिनतियाँ ऋण नहीं हो सकतीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The tailor chooses two counts and nothing else; the cloth, the thread and the hours only say which pairs of counts he is allowed to choose.",
+      "hi": "दर्ज़ी दो गिनतियाँ चुनता, और कुछ नहीं; कपड़ा, धागा और घंटे सिर्फ़ बताते कि कौन-सी जोड़ियाँ चुनने की इजाज़त है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The decision variables of a linear programming problem are",
+       "hi": "रैखिक प्रोग्रामन समस्या के निर्णय चर हैं"
+      },
+      "options": [
+       {
+        "en": "the limits",
+        "hi": "सीमाएँ"
+       },
+       {
+        "en": "the corners",
+        "hi": "कोने"
+       },
+       {
+        "en": "the amounts the planner chooses",
+        "hi": "योजनाकार की चुनी मात्राएँ"
+       },
+       {
+        "en": "the profit",
+        "hi": "लाभ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Limits are given.",
+        "hi": "सीमाएँ दी होतीं।"
+       },
+       {
+        "en": "Corners are found later.",
+        "hi": "कोने बाद में मिलते।"
+       },
+       {
+        "en": "Those are what is decided.",
+        "hi": "वही तय किया जाता।"
+       },
+       {
+        "en": "Profit is the aim.",
+        "hi": "लाभ लक्ष्य है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A linear programming problem must have",
+       "hi": "रैखिक प्रोग्रामन समस्या में होना चाहिए"
+      },
+      "options": [
+       {
+        "en": "a square aim",
+        "hi": "वर्ग वाला लक्ष्य"
+       },
+       {
+        "en": "product limits",
+        "hi": "गुणनफल सीमाएँ"
+       },
+       {
+        "en": "no limits",
+        "hi": "कोई सीमा नहीं"
+       },
+       {
+        "en": "a linear aim and linear limits",
+        "hi": "रैखिक लक्ष्य और रैखिक सीमाएँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A square is not linear.",
+        "hi": "वर्ग रैखिक नहीं।"
+       },
+       {
+        "en": "A product is not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       },
+       {
+        "en": "Then any plan would do.",
+        "hi": "तब कोई भी योजना चलती।"
+       },
+       {
+        "en": "Linearity is the defining rule.",
+        "hi": "रैखिकता ही नियम।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The tailor's cloth limit 2x + 3y ≤ 60 means",
+       "hi": "दर्ज़ी की कपड़ा सीमा 2x + 3y ≤ 60 का अर्थ"
+      },
+      "options": [
+       {
+        "en": "the cloth used cannot exceed 60 m",
+        "hi": "कपड़ा 60 मी से ज़्यादा नहीं"
+       },
+       {
+        "en": "exactly 60 m is used",
+        "hi": "ठीक 60 मी लगता"
+       },
+       {
+        "en": "cloth is free",
+        "hi": "कपड़ा मुफ़्त"
+       },
+       {
+        "en": "x and y are equal",
+        "hi": "x और y बराबर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The inequality allows less.",
+        "hi": "असमिका कम की इजाज़त देती।"
+       },
+       {
+        "en": "Equality is one case only.",
+        "hi": "बराबरी एक स्थिति।"
+       },
+       {
+        "en": "Cloth is limited.",
+        "hi": "कपड़ा सीमित है।"
+       },
+       {
+        "en": "Nothing says they are equal.",
+        "hi": "बराबरी कहीं नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If x = 0 and y = 20 in 2x + 3y ≤ 60, the cloth used is",
+       "hi": "2x + 3y ≤ 60 में x = 0, y = 20 पर कपड़ा लगता है"
+      },
+      "options": [
+       {
+        "en": "20 m",
+        "hi": "20 मी"
+       },
+       {
+        "en": "60 m, on the limit",
+        "hi": "60 मी, सीमा पर"
+       },
+       {
+        "en": "40 m",
+        "hi": "40 मी"
+       },
+       {
+        "en": "80 m, over",
+        "hi": "80 मी, ज़्यादा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 3 multiplies y.",
+        "hi": "3, y से गुणा।"
+       },
+       {
+        "en": "3 × 20 = 60.",
+        "hi": "3 × 20 = 60।"
+       },
+       {
+        "en": "The 2x part is zero but 3y is 60.",
+        "hi": "2x शून्य, पर 3y = 60।"
+       },
+       {
+        "en": "60 is allowed.",
+        "hi": "60 अनुमत।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A negative value of x in a linear programming problem means",
+       "hi": "रैखिक प्रोग्रामन में x का ऋणात्मक मान बताता है"
+      },
+      "options": [
+       {
+        "en": "a smaller profit",
+        "hi": "कम लाभ"
+       },
+       {
+        "en": "a corner",
+        "hi": "कोना"
+       },
+       {
+        "en": "nothing real, so it is not allowed",
+        "hi": "कुछ असली नहीं, इसलिए अनुमत नहीं"
+       },
+       {
+        "en": "a loss",
+        "hi": "हानि"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Profit is the aim, not the variable.",
+        "hi": "लाभ लक्ष्य है, चर नहीं।"
+       },
+       {
+        "en": "Corners are points of the region.",
+        "hi": "कोने क्षेत्र के बिंदु।"
+       },
+       {
+        "en": "Counts cannot be negative.",
+        "hi": "गिनतियाँ ऋण नहीं।"
+       },
+       {
+        "en": "A loss would come from the aim.",
+        "hi": "हानि लक्ष्य से आती।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The aim 120x + 200y is",
+       "hi": "लक्ष्य 120x + 200y है"
+      },
+      "options": [
+       {
+        "en": "quadratic",
+        "hi": "द्विघात"
+       },
+       {
+        "en": "a product",
+        "hi": "गुणनफल"
+       },
+       {
+        "en": "a constant",
+        "hi": "अचर"
+       },
+       {
+        "en": "linear",
+        "hi": "रैखिक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No square appears.",
+        "hi": "कोई वर्ग नहीं।"
+       },
+       {
+        "en": "The variables are not multiplied.",
+        "hi": "चर गुणा नहीं होते।"
+       },
+       {
+        "en": "It changes with x and y.",
+        "hi": "वह x, y से बदलता।"
+       },
+       {
+        "en": "Each variable appears to the first power.",
+        "hi": "हर चर पहली घात में।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A problem asks for the smallest cost. Its objective function is",
+       "hi": "समस्या सबसे कम लागत पूछती। उसका लक्ष्य फलन"
+      },
+      "options": [
+       {
+        "en": "minimised",
+        "hi": "न्यूनतम किया जाता"
+       },
+       {
+        "en": "maximised",
+        "hi": "अधिकतम किया जाता"
+       },
+       {
+        "en": "ignored",
+        "hi": "छोड़ दिया जाता"
+       },
+       {
+        "en": "constant",
+        "hi": "अचर होता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Cost is to be made small.",
+        "hi": "लागत कम करनी है।"
+       },
+       {
+        "en": "Maximising cost is the opposite aim.",
+        "hi": "लागत बढ़ाना उलटा लक्ष्य।"
+       },
+       {
+        "en": "It is the aim, so it is used.",
+        "hi": "वह लक्ष्य है, इसलिए लगता।"
+       },
+       {
+        "en": "It varies with the plan.",
+        "hi": "वह योजना से बदलता।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If a tailor must stitch at least 5 shirts, the condition is",
+       "hi": "दर्ज़ी को कम से कम 5 क़मीज़ें सिलनी हों, तो शर्त है"
+      },
+      "options": [
+       {
+        "en": "x > 0",
+        "hi": "x > 0 ही"
+       },
+       {
+        "en": "x ≥ 5",
+        "hi": "x ≥ 5 ही"
+       },
+       {
+        "en": "x ≤ 5",
+        "hi": "x ≤ 5 ही"
+       },
+       {
+        "en": "x = 5",
+        "hi": "x = 5 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That allows one shirt.",
+        "hi": "वह एक क़मीज़ देती।"
+       },
+       {
+        "en": "At least five means five or more.",
+        "hi": "कम से कम पाँच का अर्थ पाँच या ज़्यादा।"
+       },
+       {
+        "en": "That is at most five.",
+        "hi": "वह अधिकतम पाँच।"
+       },
+       {
+        "en": "Equality excludes six.",
+        "hi": "बराबरी छह को छोड़ देती।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "Covered by the formulation lab of 12.2.1.",
+    "hi": "12.2.1 की रचना लैब में आ जाता।"
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Mathematical formulation of the problem",
+    "hi": "समस्या की गणितीय रचना"
+   },
+   "short": {
+    "en": "Formulating the problem",
+    "hi": "समस्या की रचना"
+   },
+   "minutes": 14,
+   "ncert": [
+    "12.2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Turn a word problem into variables, aim and limits.",
+     "hi": "शब्द समस्या को चर, लक्ष्य और सीमाओं में बदलना।"
+    },
+    {
+     "en": "Write each limit as an inequality in the variables.",
+     "hi": "हर सीमा को चरों में असमिका के रूप में लिखना।"
+    },
+    {
+     "en": "Keep units consistent across the aim and the limits.",
+     "hi": "लक्ष्य और सीमाओं में इकाइयाँ एक जैसी रखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Objective function",
+     "hi": "लक्ष्य फलन",
+     "gloss": {
+      "en": "The linear expression for the aim, such as Z = 5x + 8y.",
+      "hi": "लक्ष्य का रैखिक व्यंजक, जैसे Z = 5x + 8y।"
+     }
+    },
+    {
+     "en": "Structural constraints",
+     "hi": "संरचनात्मक सीमाएँ",
+     "gloss": {
+      "en": "The limits the resources put on the plan.",
+      "hi": "संसाधन जो योजना पर सीमा लगाते।"
+     }
+    },
+    {
+     "en": "Formulation",
+     "hi": "रचना",
+     "gloss": {
+      "en": "The whole written model of the problem.",
+      "hi": "समस्या का पूरा लिखा हुआ मॉडल।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: the decision variables of a problem are",
+      "hi": "इस चैप्टर का टॉपिक 2: समस्या के निर्णय चर हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "the amounts the planner chooses",
+       "hi": "योजनाकार की चुनी मात्राएँ"
+      },
+      "options": [
+       {
+        "en": "the profit",
+        "hi": "लाभ"
+       },
+       {
+        "en": "the limits",
+        "hi": "सीमाएँ"
+       },
+       {
+        "en": "the amounts the planner chooses",
+        "hi": "योजनाकार की चुनी मात्राएँ"
+       },
+       {
+        "en": "the corners",
+        "hi": "कोने"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Profit is the aim.",
+        "hi": "लाभ लक्ष्य है।"
+       },
+       {
+        "en": "Limits are given.",
+        "hi": "सीमाएँ दी होतीं।"
+       },
+       {
+        "en": "Those are what is decided.",
+        "hi": "वही तय किया जाता।"
+       },
+       {
+        "en": "Corners come later.",
+        "hi": "कोने बाद में।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper has 40 kg of rice and 30 kg of sugar, and can buy no more today. She mixes two gift packs: one with 2 kg rice and 1 kg sugar, another with 1 kg rice and 2 kg sugar. She wants the most packs in total.",
+      "hi": "दुकानदार के पास 40 किग्रा चावल और 30 किग्रा चीनी, आज और नहीं मिल सकती। दो उपहार पैक बनाती: एक में 2 किग्रा चावल और 1 किग्रा चीनी, दूसरे में 1 किग्रा चावल और 2 किग्रा चीनी। उसे कुल सबसे ज़्यादा पैक चाहिए।"
+     },
+     "question": {
+      "en": "How does a word problem become a set of inequalities?",
+      "hi": "शब्द समस्या असमिकाओं का समुच्चय कैसे बनती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One line of symbols per sentence",
+      "hi": "हर वाक्य के लिए एक पंक्ति"
+     },
+     "plain": {
+      "en": "Formulation means naming the variables, writing the aim as Z, and turning every stated limit into an inequality with the same units. The number of sentences that state a limit is the number of constraints, and the non-negativity conditions are written last.",
+      "hi": "रचना का अर्थ चरों के नाम, लक्ष्य को Z के रूप में, और हर बताई सीमा को उन्हीं इकाइयों वाली असमिका में बदलना। जितने वाक्य सीमा बताते, उतनी ही सीमाएँ, और ऋणरहित शर्तें अंत में लिखी जाती हैं।"
+     },
+     "body": [
+      {
+       "en": "Every quantity in the aim and the limits is in the same units.",
+       "hi": "लक्ष्य और सीमाओं की हर राशि एक ही इकाई में।"
+      },
+      {
+       "en": "Each stated resource gives one constraint.",
+       "hi": "हर बताया संसाधन एक सीमा देता।"
+      },
+      {
+       "en": "The non-negativity conditions are written separately, at the end.",
+       "hi": "ऋणरहित शर्तें अलग, अंत में।"
+      }
+     ],
+     "board": {
+      "en": "Maximise Z = x + y subject to 2x + y ≤ 40, x + 2y ≤ 30, x ≥ 0, y ≥ 0.",
+      "hi": "अधिकतम Z = x + y, जब 2x + y ≤ 40, x + 2y ≤ 30, x ≥ 0, y ≥ 0।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From sentences to symbols",
+      "hi": "वाक्यों से संकेतों तक"
+     },
+     "caption": {
+      "en": "Two resource bars, rice and sugar, each drawn as a limit line on the plan of pack counts.",
+      "hi": "चावल और चीनी के दो संसाधन, हर एक सीमा रेखा के रूप में पैक गिनतियों के तल पर।"
+     },
+     "alt": {
+      "en": "A table mapping each sentence of the problem to its inequality.",
+      "hi": "समस्या के हर वाक्य को उसकी असमिका से जोड़ती तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"286\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"224\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"175\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r0\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r0b\" class=\"t\" x=\"175\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"175\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"175\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"175\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\" style=\"font-size:12.3px\"/><text data-t=\"r4b\" class=\"t\" x=\"175\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"175\" y=\"238\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Formulating",
+       "hi": "रचना"
+      },
+      "h1": {
+       "en": "line",
+       "hi": "पंक्ति"
+      },
+      "h2": {
+       "en": "how it reads",
+       "hi": "कैसे पढ़ी जाती"
+      },
+      "r0": {
+       "en": "formulation",
+       "hi": "रचना"
+      },
+      "r0b": {
+       "en": "one line per sentence",
+       "hi": "हर वाक्य पर एक पंक्ति"
+      },
+      "r1": {
+       "en": "objective function",
+       "hi": "लक्ष्य फलन"
+      },
+      "r1b": {
+       "en": "Z = x + y",
+       "hi": "Z = x + y ही"
+      },
+      "r2": {
+       "en": "rice limit",
+       "hi": "चावल सीमा"
+      },
+      "r2b": {
+       "en": "2x + y ≤ 40",
+       "hi": "2x + y ≤ 40 ही"
+      },
+      "r3": {
+       "en": "sugar limit",
+       "hi": "चीनी सीमा"
+      },
+      "r3b": {
+       "en": "x + 2y ≤ 30",
+       "hi": "x + 2y ≤ 30 ही"
+      },
+      "r4": {
+       "en": "structural constraints",
+       "hi": "संरचनात्मक सीमाएँ"
+      },
+      "r4b": {
+       "en": "one per resource",
+       "hi": "हर संसाधन पर एक"
+      },
+      "r5": {
+       "en": "non-negativity",
+       "hi": "ऋणरहितता"
+      },
+      "r5b": {
+       "en": "x ≥ 0, y ≥ 0",
+       "hi": "x ≥ 0, y ≥ 0 ही"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A factory makes chairs and tables. Each chair needs 3 hours of carpentry and 1 hour of polish; each table needs 5 hours of carpentry and 2 of polish. There are 90 carpentry hours and 40 polish hours, and the profit is ₹300 on a chair and ₹500 on a table. Formulate the problem.",
+      "hi": "कारख़ाना कुर्सियाँ और मेज़ बनाता। हर कुर्सी पर 3 घंटे बढ़ईगीरी और 1 घंटा पॉलिश; हर मेज़ पर 5 घंटे बढ़ईगीरी और 2 घंटे पॉलिश। 90 घंटे बढ़ईगीरी और 40 घंटे पॉलिश, और लाभ कुर्सी पर ₹300 और मेज़ पर ₹500। समस्या की रचना करो।"
+     },
+     "steps": [
+      {
+       "en": "Let x be chairs and y be tables.",
+       "hi": "x कुर्सियाँ और y मेज़ें।"
+      },
+      {
+       "en": "Carpentry: 3x + 5y ≤ 90. Polish: x + 2y ≤ 40.",
+       "hi": "बढ़ईगीरी: 3x + 5y ≤ 90। पॉलिश: x + 2y ≤ 40।"
+      },
+      {
+       "en": "The aim is to maximise Z = 300x + 500y.",
+       "hi": "लक्ष्य Z = 300x + 500y का अधिकतम।"
+      },
+      {
+       "en": "With x ≥ 0, y ≥ 0 the model is complete.",
+       "hi": "x ≥ 0, y ≥ 0 के साथ मॉडल पूरा।"
+      }
+     ],
+     "answer": {
+      "en": "Maximise Z = 300x + 500y, 3x + 5y ≤ 90, x + 2y ≤ 40, x ≥ 0, y ≥ 0.",
+      "hi": "अधिकतम Z = 300x + 500y, 3x + 5y ≤ 90, x + 2y ≤ 40, x ≥ 0, y ≥ 0।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the polish hours rise to 50. What changes?",
+       "hi": "अब पॉलिश के घंटे 50 हो जाएँ। क्या बदलेगा?"
+      },
+      "shown": [
+       {
+        "en": "Only the polish constraint: x + 2y ≤ 50.",
+        "hi": "सिर्फ़ पॉलिश सीमा: x + 2y ≤ 50।"
+       },
+       {
+        "en": "The aim and the other limits stay as they were.",
+        "hi": "लक्ष्य और बाकी सीमाएँ वैसी ही रहेंगी।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "If polish hours become 50, the polish constraint is",
+        "hi": "पॉलिश के घंटे 50 हों तो पॉलिश सीमा है"
+       },
+       "options": [
+        {
+         "en": "3x + 5y ≤ 50",
+         "hi": "3x + 5y ≤ 50 ही"
+        },
+        {
+         "en": "x + 2y ≤ 40",
+         "hi": "x + 2y ≤ 40 ही"
+        },
+        {
+         "en": "2x + y ≤ 50",
+         "hi": "2x + y ≤ 50 ही"
+        },
+        {
+         "en": "x + 2y ≤ 50",
+         "hi": "x + 2y ≤ 50 ही"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is the carpentry rate.",
+         "hi": "वह बढ़ईगीरी की दर।"
+        },
+        {
+         "en": "40 is the old value.",
+         "hi": "40 पुराना मान।"
+        },
+        {
+         "en": "The hours are swapped.",
+         "hi": "घंटे उलटे।"
+        },
+        {
+         "en": "One hour per chair and two per table.",
+         "hi": "कुर्सी पर एक, मेज़ पर दो।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch12-formulate",
+     "before": {
+      "en": "The lab turns a written stock of resources into one inequality per resource and shows the plan space it allows.",
+      "hi": "लैब लिखे संसाधनों को हर संसाधन पर एक असमिका में बदलती और दिखाती कि कितनी योजनाएँ अनुमत हैं।"
+     },
+     "after": {
+      "en": "One resource gives one constraint, and together they cut the plan space down.",
+      "hi": "एक संसाधन एक सीमा, और मिलकर वे योजना का तल काटते।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Match each sentence with one resource.",
+      "hi": "हर वाक्य को एक संसाधन से मिलाओ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For 4 hours of labour per chair and 2 per table with 40 hours available, the constraint is",
+       "hi": "कुर्सी पर 4 घंटे और मेज़ पर 2 घंटे श्रम, 40 घंटे उपलब्ध हों तो सीमा है"
+      },
+      "options": [
+       {
+        "en": "4x + 2y ≤ 40",
+        "hi": "4x + 2y ≤ 40 ही"
+       },
+       {
+        "en": "2x + 4y ≤ 40",
+        "hi": "2x + 4y ≤ 40 ही"
+       },
+       {
+        "en": "4x + 2y ≥ 40",
+        "hi": "4x + 2y ≥ 40 ही"
+       },
+       {
+        "en": "6x ≤ 40",
+        "hi": "6x ≤ 40 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Chairs take 4 and tables 2.",
+        "hi": "कुर्सी 4, मेज़ 2।"
+       },
+       {
+        "en": "The rates are swapped.",
+        "hi": "दरें उलटी।"
+       },
+       {
+        "en": "Available hours are a ceiling.",
+        "hi": "उपलब्ध घंटे ऊपरी सीमा।"
+       },
+       {
+        "en": "The two are not added into one rate.",
+        "hi": "दोनों को एक दर में नहीं जोड़ते।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The objective function and a constraint are written the same way.",
+      "hi": "लक्ष्य फलन और सीमा एक ही तरह लिखे जाते।"
+     },
+     "right": {
+      "en": "The aim has no inequality; each limit has one.",
+      "hi": "लक्ष्य में असमिका नहीं; हर सीमा में होती।"
+     },
+     "why": {
+      "en": "Z = 300x + 500y is a quantity to make as large as possible, while 3x + 5y ≤ 90 is a ceiling it must stay under.",
+      "hi": "Z = 300x + 500y वह राशि है जिसे ज़्यादा से ज़्यादा करना, और 3x + 5y ≤ 90 वह छत जिसके नीचे रहना।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Name the variables first.",
+       "hi": "पहले चरों के नाम।"
+      },
+      {
+       "en": "One resource gives one constraint.",
+       "hi": "एक संसाधन एक सीमा।"
+      },
+      {
+       "en": "The aim has no inequality.",
+       "hi": "लक्ष्य में असमिका नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Each sentence of the story becomes one line of symbols, and the whole shop is written in four or five of them.",
+      "hi": "कहानी का हर वाक्य संकेतों की एक पंक्ति बनता, और पूरी दुकान चार-पाँच पंक्तियों में लिखी जाती।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In a formulation, Z stands for the",
+       "hi": "रचना में Z दिखाता है"
+      },
+      "options": [
+       {
+        "en": "corner point",
+        "hi": "कोने का बिंदु"
+       },
+       {
+        "en": "objective function",
+        "hi": "लक्ष्य फलन"
+       },
+       {
+        "en": "first constraint",
+        "hi": "पहली सीमा"
+       },
+       {
+        "en": "number of variables",
+        "hi": "चरों की संख्या"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Corners are found later.",
+        "hi": "कोने बाद में।"
+       },
+       {
+        "en": "Z is the aim.",
+        "hi": "Z लक्ष्य है।"
+       },
+       {
+        "en": "Constraints have their own lines.",
+        "hi": "सीमाओं की अपनी पंक्तियाँ।"
+       },
+       {
+        "en": "Variables are x and y.",
+        "hi": "चर x और y हैं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A resource of 40 kg used at 2 kg per unit gives the constraint",
+       "hi": "40 किग्रा संसाधन, 2 किग्रा प्रति इकाई पर सीमा देता है"
+      },
+      "options": [
+       {
+        "en": "x ≤ 40",
+        "hi": "x ≤ 40 ही"
+       },
+       {
+        "en": "2x = 40",
+        "hi": "2x = 40 ही"
+       },
+       {
+        "en": "2x ≤ 40",
+        "hi": "2x ≤ 40 ही"
+       },
+       {
+        "en": "2x ≥ 40",
+        "hi": "2x ≥ 40 ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 2 per unit is dropped.",
+        "hi": "प्रति इकाई 2 छूट जाता।"
+       },
+       {
+        "en": "Equality is one case only.",
+        "hi": "बराबरी एक स्थिति।"
+       },
+       {
+        "en": "The use cannot exceed the stock.",
+        "hi": "उपयोग भंडार से ज़्यादा नहीं।"
+       },
+       {
+        "en": "Stock is a ceiling.",
+        "hi": "भंडार छत है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The number of structural constraints equals the number of",
+       "hi": "संरचनात्मक सीमाएँ उतनी ही होती हैं जितने"
+      },
+      "options": [
+       {
+        "en": "variables",
+        "hi": "चर"
+       },
+       {
+        "en": "corners",
+        "hi": "कोने"
+       },
+       {
+        "en": "answers",
+        "hi": "उत्तर"
+       },
+       {
+        "en": "resources stated",
+        "hi": "बताए संसाधन"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two variables need not mean two limits.",
+        "hi": "दो चर का अर्थ दो सीमाएँ नहीं।"
+       },
+       {
+        "en": "Corners are found from the limits.",
+        "hi": "कोने सीमाओं से निकलते।"
+       },
+       {
+        "en": "There is one answer.",
+        "hi": "उत्तर एक।"
+       },
+       {
+        "en": "Each resource gives one limit.",
+        "hi": "हर संसाधन एक सीमा।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If each chair earns ₹300 and each table ₹500, the aim is",
+       "hi": "कुर्सी ₹300 और मेज़ ₹500 पर लक्ष्य है"
+      },
+      "options": [
+       {
+        "en": "maximise 300x + 500y",
+        "hi": "अधिकतम 300x + 500y"
+       },
+       {
+        "en": "maximise 500x + 300y",
+        "hi": "अधिकतम 500x + 300y"
+       },
+       {
+        "en": "minimise 300x + 500y",
+        "hi": "न्यूनतम 300x + 500y"
+       },
+       {
+        "en": "maximise xy",
+        "hi": "अधिकतम xy"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Chairs are x and tables y.",
+        "hi": "कुर्सी x और मेज़ y।"
+       },
+       {
+        "en": "The profits are swapped.",
+        "hi": "लाभ उलटे।"
+       },
+       {
+        "en": "Profit is to be made large.",
+        "hi": "लाभ बड़ा करना है।"
+       },
+       {
+        "en": "A product is not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The non-negativity conditions are written",
+       "hi": "ऋणरहित शर्तें लिखी जाती हैं"
+      },
+      "options": [
+       {
+        "en": "not at all",
+        "hi": "बिल्कुल नहीं"
+       },
+       {
+        "en": "separately, at the end",
+        "hi": "अलग, अंत में"
+       },
+       {
+        "en": "inside the aim",
+        "hi": "लक्ष्य के भीतर"
+       },
+       {
+        "en": "as one of the resource limits",
+        "hi": "एक संसाधन सीमा के रूप में"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They are part of the model.",
+        "hi": "वे मॉडल का हिस्सा हैं।"
+       },
+       {
+        "en": "They are not tied to a resource.",
+        "hi": "वे किसी संसाधन से बंधी नहीं।"
+       },
+       {
+        "en": "The aim is a quantity.",
+        "hi": "लक्ष्य एक राशि है।"
+       },
+       {
+        "en": "No resource is involved.",
+        "hi": "कोई संसाधन नहीं।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A model with 2 variables and 3 resources has",
+       "hi": "2 चर और 3 संसाधन वाले मॉडल में"
+      },
+      "options": [
+       {
+        "en": "5 constraints only",
+        "hi": "सिर्फ़ 5 सीमाएँ"
+       },
+       {
+        "en": "no constraints",
+        "hi": "कोई सीमा नहीं"
+       },
+       {
+        "en": "3 constraints plus non-negativity",
+        "hi": "3 सीमाएँ और ऋणरहितता"
+       },
+       {
+        "en": "2 constraints",
+        "hi": "2 सीमाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Non-negativity is written apart.",
+        "hi": "ऋणरहितता अलग लिखी जाती।"
+       },
+       {
+        "en": "Every problem has limits.",
+        "hi": "हर समस्या में सीमाएँ।"
+       },
+       {
+        "en": "One per resource, plus x ≥ 0, y ≥ 0.",
+        "hi": "हर संसाधन पर एक, और x ≥ 0, y ≥ 0।"
+       },
+       {
+        "en": "Resources give the count.",
+        "hi": "संसाधन गिनती देते।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Doubling every resource and every rate in a model",
+       "hi": "मॉडल के हर संसाधन और हर दर को दुगना करने पर"
+      },
+      "options": [
+       {
+        "en": "doubles the number of plans",
+        "hi": "योजनाएँ दुगनी होतीं"
+       },
+       {
+        "en": "makes the aim unbounded",
+        "hi": "लक्ष्य अपरिबद्ध होता"
+       },
+       {
+        "en": "removes the aim",
+        "hi": "लक्ष्य हट जाता"
+       },
+       {
+        "en": "leaves the same feasible plans",
+        "hi": "वही संभव योजनाएँ रहतीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The region is unchanged.",
+        "hi": "क्षेत्र वही रहता।"
+       },
+       {
+        "en": "The limits still close the region.",
+        "hi": "सीमाएँ क्षेत्र बंद रखतीं।"
+       },
+       {
+        "en": "The aim is untouched.",
+        "hi": "लक्ष्य अछूता।"
+       },
+       {
+        "en": "Both sides of each inequality double.",
+        "hi": "हर असमिका के दोनों पक्ष दुगने।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Writing 3x + 5y = 90 instead of 3x + 5y ≤ 90",
+       "hi": "3x + 5y ≤ 90 की जगह 3x + 5y = 90 लिखने से"
+      },
+      "options": [
+       {
+        "en": "loses most of the allowed plans",
+        "hi": "अनुमत योजनाओं का बड़ा भाग छूट जाता"
+       },
+       {
+        "en": "changes nothing",
+        "hi": "कुछ नहीं बदलता"
+       },
+       {
+        "en": "adds plans",
+        "hi": "योजनाएँ जुड़तीं"
+       },
+       {
+        "en": "removes the aim",
+        "hi": "लक्ष्य हट जाता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only the boundary line would remain.",
+        "hi": "सिर्फ़ सीमा रेखा बचती।"
+       },
+       {
+        "en": "The region shrinks to a line.",
+        "hi": "क्षेत्र रेखा तक सिकुड़ता।"
+       },
+       {
+        "en": "Equality is stricter.",
+        "hi": "बराबरी कड़ी है।"
+       },
+       {
+        "en": "The aim is untouched.",
+        "hi": "लक्ष्य अछूता।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Graphical method of solving linear programming problems",
+    "hi": "रैखिक प्रोग्रामन समस्याओं का ग्राफ़ीय हल"
+   },
+   "short": {
+    "en": "Graphical method",
+    "hi": "ग्राफ़ीय विधि"
+   },
+   "minutes": 16,
+   "ncert": [
+    "12.2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Draw each constraint and shade the feasible region.",
+     "hi": "हर सीमा खींचना और संभव क्षेत्र छायांकित करना।"
+    },
+    {
+     "en": "Read the corner points of that region.",
+     "hi": "उस क्षेत्र के कोने पढ़ना।"
+    },
+    {
+     "en": "Evaluate the aim at every corner and pick the best.",
+     "hi": "हर कोने पर लक्ष्य का मान निकालकर सबसे अच्छा चुनना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Corner point",
+     "hi": "कोने का बिंदु",
+     "gloss": {
+      "en": "A point where two boundary lines of the region meet.",
+      "hi": "जहाँ क्षेत्र की दो सीमा रेखाएँ मिलें।"
+     }
+    },
+    {
+     "en": "Feasible region",
+     "hi": "संभव क्षेत्र",
+     "gloss": {
+      "en": "The shaded part that satisfies every constraint.",
+      "hi": "वह छायांकित भाग जो हर सीमा संतुष्ट करे।"
+     }
+    },
+    {
+     "en": "Bounded region",
+     "hi": "परिबद्ध क्षेत्र",
+     "gloss": {
+      "en": "A region that fits inside a finite area.",
+      "hi": "परिमित क्षेत्र के भीतर रहने वाला क्षेत्र।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: the objective function in a formulation is written as",
+      "hi": "इस चैप्टर का टॉपिक 3: रचना में लक्ष्य फलन लिखा जाता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Z",
+       "hi": "Z ही"
+      },
+      "options": [
+       {
+        "en": "R",
+        "hi": "R ही"
+       },
+       {
+        "en": "Z",
+        "hi": "Z ही"
+       },
+       {
+        "en": "C",
+        "hi": "C ही"
+       },
+       {
+        "en": "P",
+        "hi": "P ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "R is not used for the aim.",
+        "hi": "R लक्ष्य के लिए नहीं।"
+       },
+       {
+        "en": "Z is the aim.",
+        "hi": "Z लक्ष्य है।"
+       },
+       {
+        "en": "C is a corner, not the aim.",
+        "hi": "C कोना है, लक्ष्य नहीं।"
+       },
+       {
+        "en": "P is not the convention.",
+        "hi": "P परंपरा नहीं।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A carpenter's allowed plans can be drawn on paper: each limit is a line, and the plans that break nothing lie on one side of every line. Their common part is a shape, and the best plan sits at one of its corners.",
+      "hi": "बढ़ई की अनुमत योजनाएँ काग़ज़ पर खींची जा सकतीं: हर सीमा एक रेखा, और जो योजनाएँ कुछ नहीं तोड़तीं वे हर रेखा के एक ओर। उनका साझा भाग एक आकृति बनाता, और सबसे अच्छी योजना उसके किसी कोने पर।"
+     },
+     "question": {
+      "en": "Where on the shaded shape should you look for the best plan?",
+      "hi": "छायांकित आकृति में सबसे अच्छी योजना कहाँ ढूँढें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Draw, shade, then check the corners",
+      "hi": "खींचो, छायांकित करो, फिर कोने जाँचो"
+     },
+     "plain": {
+      "en": "Each inequality is drawn as its boundary line and the allowed side is shaded, and the overlap is the feasible region. A linear aim can only improve as you move in one direction, so its best value on that region is at a corner point, which means the problem is solved by listing the corners and computing Z at each.",
+      "hi": "हर असमिका अपनी सीमा रेखा से खींची जाती और अनुमत ओर छायांकित होती, और ऊपर-नीचे का भाग संभव क्षेत्र। रैखिक लक्ष्य एक दिशा में चलने पर ही सुधरता, इसलिए उस क्षेत्र पर उसका सबसे अच्छा मान कोने पर, यानी कोने गिनकर हर एक पर Z निकालने से हल मिल जाता।"
+     },
+     "body": [
+      {
+       "en": "Two corner points on the same boundary give the same Z only if the aim runs along it.",
+       "hi": "एक ही सीमा पर दो कोने तभी समान Z देते जब लक्ष्य उसके अनुदिश हो।"
+      },
+      {
+       "en": "A bounded region always has at least three corners.",
+       "hi": "परिबद्ध क्षेत्र में कम से कम तीन कोने।"
+      },
+      {
+       "en": "The corner values include both the largest and the smallest Z.",
+       "hi": "कोनों के मानों में सबसे बड़ा और सबसे छोटा दोनों Z आते।"
+      }
+     ],
+     "board": {
+      "en": "List the corners, compute Z at each, take the largest or smallest.",
+      "hi": "कोने लिखो, हर एक पर Z निकालो, सबसे बड़ा या छोटा लो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The region and its corners",
+      "hi": "क्षेत्र और उसके कोने"
+     },
+     "caption": {
+      "en": "Two limit lines with the shaded overlap and its three corners marked.",
+      "hi": "दो सीमा रेखाएँ, छायांकित साझा भाग और उसके तीन कोने अंकित।"
+     },
+     "alt": {
+      "en": "A table of the four steps: draw, shade, list the corners, evaluate the aim.",
+      "hi": "चार क़दमों की तालिका: खींचो, छायांकित करो, कोने लिखो, लक्ष्य का मान निकालो।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\" style=\"font-size:11.8px\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Solving by corners",
+       "hi": "कोनों से हल"
+      },
+      "h1": {
+       "en": "step",
+       "hi": "क़दम"
+      },
+      "h2": {
+       "en": "what it does",
+       "hi": "क्या करता"
+      },
+      "r1": {
+       "en": "draw",
+       "hi": "खींचो"
+      },
+      "r1b": {
+       "en": "one line per constraint",
+       "hi": "हर सीमा पर एक रेखा"
+      },
+      "r2": {
+       "en": "feasible region",
+       "hi": "संभव क्षेत्र"
+      },
+      "r2b": {
+       "en": "the shaded overlap",
+       "hi": "छायांकित साझा भाग"
+      },
+      "r3": {
+       "en": "corner point",
+       "hi": "कोने का बिंदु"
+      },
+      "r3b": {
+       "en": "where two lines meet",
+       "hi": "जहाँ दो रेखाएँ मिलें"
+      },
+      "r4": {
+       "en": "evaluate",
+       "hi": "मान निकालो"
+      },
+      "r4b": {
+       "en": "Z at every corner",
+       "hi": "हर कोने पर Z"
+      },
+      "r5": {
+       "en": "bounded region",
+       "hi": "परिबद्ध क्षेत्र"
+      },
+      "r5b": {
+       "en": "closed, so a best value exists",
+       "hi": "बंद, इसलिए सबसे अच्छा मान है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Maximise Z = 3x + 2y subject to x + y ≤ 4, x ≤ 3, x ≥ 0, y ≥ 0.",
+      "hi": "Z = 3x + 2y का अधिकतम, जब x + y ≤ 4, x ≤ 3, x ≥ 0, y ≥ 0।"
+     },
+     "steps": [
+      {
+       "en": "The boundary lines are x + y = 4 and x = 3, with the axes.",
+       "hi": "सीमा रेखाएँ x + y = 4 और x = 3, अक्षों के साथ।"
+      },
+      {
+       "en": "The corners are (0, 0), (3, 0), (3, 1) and (0, 4).",
+       "hi": "कोने (0, 0), (3, 0), (3, 1) और (0, 4)।"
+      },
+      {
+       "en": "Z at these corners is 0, 9, 11 and 8.",
+       "hi": "इन कोनों पर Z = 0, 9, 11 और 8।"
+      },
+      {
+       "en": "The largest is 11 at (3, 1).",
+       "hi": "सबसे बड़ा 11, (3, 1) पर।"
+      }
+     ],
+     "answer": {
+      "en": "Maximum Z = 11 at (3, 1).",
+      "hi": "अधिकतम Z = 11, (3, 1) पर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now maximise Z = 2x + 3y under the same limits.",
+       "hi": "अब उन्हीं सीमाओं में Z = 2x + 3y का अधिकतम।"
+      },
+      "shown": [
+       {
+        "en": "At the corners Z is 0, 6, 9 and 12.",
+        "hi": "कोनों पर Z = 0, 6, 9 और 12।"
+       },
+       {
+        "en": "The largest is 12 at (0, 4).",
+        "hi": "सबसे बड़ा 12, (0, 4) पर।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Under x + y ≤ 4, x ≤ 3, x ≥ 0, y ≥ 0 the maximum of 2x + 3y is",
+        "hi": "x + y ≤ 4, x ≤ 3, x ≥ 0, y ≥ 0 में 2x + 3y का अधिकतम है"
+       },
+       "options": [
+        {
+         "en": "6 at (3, 0)",
+         "hi": "6, (3, 0) पर"
+        },
+        {
+         "en": "14 at (3, 4)",
+         "hi": "14, (3, 4) पर"
+        },
+        {
+         "en": "12 at (0, 4)",
+         "hi": "12, (0, 4) पर"
+        },
+        {
+         "en": "9 at (3, 1)",
+         "hi": "9, (3, 1) पर"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That corner is smaller.",
+         "hi": "वह कोना छोटा।"
+        },
+        {
+         "en": "(3, 4) breaks x + y ≤ 4.",
+         "hi": "(3, 4) से x + y ≤ 4 टूटती।"
+        },
+        {
+         "en": "The corner (0, 4) gives 12.",
+         "hi": "(0, 4) से 12 मिलता।"
+        },
+        {
+         "en": "That is for 3x + 2y.",
+         "hi": "वह 3x + 2y के लिए।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch12-region",
+     "before": {
+      "en": "The lab draws two constraints, shades the overlap, and marks the corners the aim is tested at.",
+      "hi": "लैब दो सीमाएँ खींचती, साझा भाग छायांकित करती, और वे कोने अंकित करती जहाँ लक्ष्य जाँचा जाता।"
+     },
+     "after": {
+      "en": "The shaded overlap is the feasible region, and its corners carry the best values.",
+      "hi": "छायांकित साझा भाग संभव क्षेत्र, और उसके कोने सबसे अच्छे मान रखते।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Find the corners before computing Z.",
+      "hi": "Z निकालने से पहले कोने ढूँढो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The region x ≥ 0, y ≥ 0, x + y ≤ 6 has corners",
+       "hi": "क्षेत्र x ≥ 0, y ≥ 0, x + y ≤ 6 के कोने हैं"
+      },
+      "options": [
+       {
+        "en": "(0, 0), (6, 6)",
+        "hi": "(0, 0), (6, 6) ही"
+       },
+       {
+        "en": "(6, 0), (0, 6), (6, 6)",
+        "hi": "(6, 0), (0, 6), (6, 6) ही"
+       },
+       {
+        "en": "(0, 0) only",
+        "hi": "सिर्फ़ (0, 0)"
+       },
+       {
+        "en": "(0, 0), (6, 0), (0, 6)",
+        "hi": "(0, 0), (6, 0), (0, 6) ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "(6, 6) breaks the limit.",
+        "hi": "(6, 6) सीमा तोड़ता।"
+       },
+       {
+        "en": "(6, 6) is outside.",
+        "hi": "(6, 6) बाहर है।"
+       },
+       {
+        "en": "The axes add two more.",
+        "hi": "अक्ष दो और जोड़ते।"
+       },
+       {
+        "en": "The axes and the line meet at three points.",
+        "hi": "अक्ष और रेखा तीन बिंदुओं पर मिलते।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The best value of Z can sit inside the region, away from any corner.",
+      "hi": "Z का सबसे अच्छा मान क्षेत्र के भीतर, किसी कोने से दूर हो सकता।"
+     },
+     "right": {
+      "en": "For a linear aim it is always at a corner, or along a whole edge when two corners tie.",
+      "hi": "रैखिक लक्ष्य के लिए वह सदा कोने पर, या पूरी भुजा पर जब दो कोने बराबर हों।"
+     },
+     "why": {
+      "en": "Moving a little inside changes Z by a straight-line step, so any improvement can be continued until a boundary, and then a corner, stops it.",
+      "hi": "भीतर थोड़ा सरकने पर Z सीधी रेखा में बदलता, इसलिए सुधार सीमा तक चलता, और फिर कोना उसे रोकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Shade the overlap of all constraints.",
+       "hi": "सभी सीमाओं का साझा भाग छायांकित करो।"
+      },
+      {
+       "en": "List every corner of that region.",
+       "hi": "उस क्षेत्र का हर कोना लिखो।"
+      },
+      {
+       "en": "Compute Z at the corners and take the best.",
+       "hi": "कोनों पर Z निकालो और सबसे अच्छा लो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The shape on the paper answers the question: its corners are the only plans worth computing, and the best of them is the answer.",
+      "hi": "काग़ज़ की आकृति उत्तर देती: उसके कोने ही गिनने लायक योजनाएँ, और उनमें सबसे अच्छा उत्तर।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The bakery, the tailor and the farmer all end up drawing the same picture: two straight limits, a shaded region, and the best plan at one of its corners.",
+      "hi": "बेकरी, दर्ज़ी और किसान, तीनों वही चित्र बनाते: दो सीधी सीमाएँ, एक छायांकित क्षेत्र, और सबसे अच्छी योजना उसके किसी कोने पर।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The feasible region is",
+       "hi": "संभव क्षेत्र है"
+      },
+      "options": [
+       {
+        "en": "the part satisfying every constraint",
+        "hi": "हर सीमा को संतुष्ट करने वाला भाग"
+       },
+       {
+        "en": "one boundary line",
+        "hi": "एक सीमा रेखा"
+       },
+       {
+        "en": "the largest corner",
+        "hi": "सबसे बड़ा कोना"
+       },
+       {
+        "en": "the objective function",
+        "hi": "लक्ष्य फलन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "All limits must hold at once.",
+        "hi": "सभी सीमाएँ एक साथ चलें।"
+       },
+       {
+        "en": "One line is not a region.",
+        "hi": "एक रेखा क्षेत्र नहीं।"
+       },
+       {
+        "en": "A corner is a point.",
+        "hi": "कोना बिंदु है।"
+       },
+       {
+        "en": "The aim is an expression.",
+        "hi": "लक्ष्य व्यंजक है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The best value of a linear aim on a bounded region is at",
+       "hi": "परिबद्ध क्षेत्र पर रैखिक लक्ष्य का सबसे अच्छा मान होता है"
+      },
+      "options": [
+       {
+        "en": "the origin always",
+        "hi": "सदा मूल पर"
+       },
+       {
+        "en": "a corner point",
+        "hi": "कोने के बिंदु पर"
+       },
+       {
+        "en": "the centre",
+        "hi": "बीच में"
+       },
+       {
+        "en": "any interior point",
+        "hi": "किसी भीतरी बिंदु पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The origin may be the worst.",
+        "hi": "मूल सबसे ख़राब हो सकता।"
+       },
+       {
+        "en": "Corners are where a linear aim stops improving.",
+        "hi": "कोनों पर रैखिक लक्ष्य सुधरना रोकता।"
+       },
+       {
+        "en": "The centre is not special.",
+        "hi": "बीच विशेष नहीं।"
+       },
+       {
+        "en": "Interior points are never needed.",
+        "hi": "भीतरी बिंदु कभी नहीं चाहिए।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The corner where x = 0 and y = 0 lies on",
+       "hi": "जहाँ x = 0 और y = 0, वह कोना किस पर है"
+      },
+      "options": [
+       {
+        "en": "no boundary",
+        "hi": "किसी सीमा पर नहीं"
+       },
+       {
+        "en": "the aim line",
+        "hi": "लक्ष्य रेखा पर"
+       },
+       {
+        "en": "both axes",
+        "hi": "दोनों अक्षों पर"
+       },
+       {
+        "en": "the line x + y = 4 only",
+        "hi": "सिर्फ़ रेखा x + y = 4 पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is on two boundaries.",
+        "hi": "वह दो सीमाओं पर है।"
+       },
+       {
+        "en": "The aim is not a boundary.",
+        "hi": "लक्ष्य सीमा नहीं।"
+       },
+       {
+        "en": "It is the origin.",
+        "hi": "वह मूल है।"
+       },
+       {
+        "en": "It is not on that line.",
+        "hi": "वह उस रेखा पर नहीं।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Under x + y ≤ 4, x ≥ 0, y ≥ 0 the maximum of Z = x + y is",
+       "hi": "x + y ≤ 4, x ≥ 0, y ≥ 0 में Z = x + y का अधिकतम है"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8 ही"
+       },
+       {
+        "en": "2",
+        "hi": "2 ही"
+       },
+       {
+        "en": "0",
+        "hi": "0 ही"
+       },
+       {
+        "en": "4",
+        "hi": "4 ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The limit caps the sum at 4.",
+        "hi": "सीमा योग को 4 पर रोकती।"
+       },
+       {
+        "en": "The corners give 0 or 4.",
+        "hi": "कोने 0 या 4 देते।"
+       },
+       {
+        "en": "That is the origin.",
+        "hi": "वह मूल है।"
+       },
+       {
+        "en": "Every corner on the line gives 4.",
+        "hi": "रेखा के हर कोने पर 4।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If two corners give the same largest Z, then",
+       "hi": "यदि दो कोने समान सबसे बड़ा Z दें, तो"
+      },
+      "options": [
+       {
+        "en": "every point on the edge between them does too",
+        "hi": "उनके बीच की भुजा का हर बिंदु भी देता"
+       },
+       {
+        "en": "the problem has no answer",
+        "hi": "समस्या का उत्तर नहीं"
+       },
+       {
+        "en": "the aim is not linear",
+        "hi": "लक्ष्य रैखिक नहीं"
+       },
+       {
+        "en": "the region is unbounded",
+        "hi": "क्षेत्र अपरिबद्ध"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Z is constant along that edge.",
+        "hi": "उस भुजा पर Z स्थिर।"
+       },
+       {
+        "en": "An answer still exists.",
+        "hi": "उत्तर फिर भी है।"
+       },
+       {
+        "en": "The tie shows linearity.",
+        "hi": "बराबरी रैखिकता दिखाती।"
+       },
+       {
+        "en": "Boundedness is separate.",
+        "hi": "परिबद्धता अलग बात।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The region x ≥ 0, y ≥ 0, x + y ≤ 4, x + y ≥ 6 has",
+       "hi": "क्षेत्र x ≥ 0, y ≥ 0, x + y ≤ 4, x + y ≥ 6 में"
+      },
+      "options": [
+       {
+        "en": "three corners",
+        "hi": "तीन कोने"
+       },
+       {
+        "en": "no feasible point",
+        "hi": "कोई संभव बिंदु नहीं"
+       },
+       {
+        "en": "one corner",
+        "hi": "एक कोना"
+       },
+       {
+        "en": "two corners",
+        "hi": "दो कोने"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The limits contradict.",
+        "hi": "सीमाएँ विरोधी हैं।"
+       },
+       {
+        "en": "No point has a sum both under 4 and over 6.",
+        "hi": "कोई बिंदु योग 4 से कम और 6 से ज़्यादा नहीं।"
+       },
+       {
+        "en": "The limits contradict.",
+        "hi": "सीमाएँ विरोधी हैं।"
+       },
+       {
+        "en": "The limits contradict.",
+        "hi": "सीमाएँ विरोधी हैं।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "At the corner (3, 1), the value of Z = 3x + 2y is",
+       "hi": "कोने (3, 1) पर Z = 3x + 2y का मान है"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12 ही"
+       },
+       {
+        "en": "8",
+        "hi": "8 ही"
+       },
+       {
+        "en": "11",
+        "hi": "11 ही"
+       },
+       {
+        "en": "9",
+        "hi": "9 ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is not this corner.",
+        "hi": "वह इस कोना पर नहीं।"
+       },
+       {
+        "en": "That is at (0, 4).",
+        "hi": "वह (0, 4) पर।"
+       },
+       {
+        "en": "9 + 2 = 11.",
+        "hi": "9 + 2 = 11।"
+       },
+       {
+        "en": "That is at (3, 0).",
+        "hi": "वह (3, 0) पर।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An unbounded feasible region can make the aim",
+       "hi": "अपरिबद्ध संभव क्षेत्र लक्ष्य को बना सकता है"
+      },
+      "options": [
+       {
+        "en": "always finite",
+        "hi": "सदा परिमित"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "negative always",
+        "hi": "सदा ऋणात्मक"
+       },
+       {
+        "en": "unbounded above",
+        "hi": "ऊपर से अपरिबद्ध"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only a bounded region guarantees a finite best.",
+        "hi": "सिर्फ़ परिबद्ध क्षेत्र परिमित सर्वोत्तम देता।"
+       },
+       {
+        "en": "Nothing forces zero.",
+        "hi": "शून्य कुछ नहीं थोपता।"
+       },
+       {
+        "en": "Nothing forces a negative.",
+        "hi": "ऋण भी नहीं थोपता।"
+       },
+       {
+        "en": "Z can grow without limit in that direction.",
+        "hi": "उस दिशा में Z बिना सीमा बढ़ सकता।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A plan that satisfies every constraint is called",
+     "hi": "जो योजना हर सीमा संतुष्ट करे, वह कहलाती है"
+    },
+    "options": [
+     {
+      "en": "feasible",
+      "hi": "संभव"
+     },
+     {
+      "en": "optimal",
+      "hi": "इष्टतम"
+     },
+     {
+      "en": "bounded",
+      "hi": "परिबद्ध"
+     },
+     {
+      "en": "linear",
+      "hi": "रैखिक"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Feasible means allowed.",
+      "hi": "संभव का अर्थ अनुमत।"
+     },
+     {
+      "en": "Optimal is the best one.",
+      "hi": "इष्टतम सबसे अच्छी।"
+     },
+     {
+      "en": "Bounded describes the region.",
+      "hi": "परिबद्ध क्षेत्र का गुण।"
+     },
+     {
+      "en": "Linear describes the expressions.",
+      "hi": "रैखिक व्यंजकों का गुण।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For 3 hours per chair and 2 per table with 60 hours, the labour constraint is",
+     "hi": "कुर्सी पर 3 घंटे, मेज़ पर 2, कुल 60 घंटे हों तो श्रम सीमा है"
+    },
+    "options": [
+     {
+      "en": "5x ≤ 60",
+      "hi": "5x ≤ 60 ही"
+     },
+     {
+      "en": "3x + 2y ≤ 60",
+      "hi": "3x + 2y ≤ 60 ही"
+     },
+     {
+      "en": "2x + 3y ≤ 60",
+      "hi": "2x + 3y ≤ 60 ही"
+     },
+     {
+      "en": "3x + 2y ≥ 60",
+      "hi": "3x + 2y ≥ 60 ही"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The rates are not added.",
+      "hi": "दरें जोड़ी नहीं जातीं।"
+     },
+     {
+      "en": "Chairs take 3 and tables 2.",
+      "hi": "कुर्सी 3, मेज़ 2।"
+     },
+     {
+      "en": "The rates are swapped.",
+      "hi": "दरें उलटी।"
+     },
+     {
+      "en": "Hours available are a ceiling.",
+      "hi": "उपलब्ध घंटे ऊपरी सीमा।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Under x + y ≤ 5, x ≥ 0, y ≥ 0 the corner points are",
+     "hi": "x + y ≤ 5, x ≥ 0, y ≥ 0 में कोने हैं"
+    },
+    "options": [
+     {
+      "en": "(5, 0), (0, 5), (5, 5)",
+      "hi": "(5, 0), (0, 5), (5, 5) ही"
+     },
+     {
+      "en": "(0, 0) only",
+      "hi": "सिर्फ़ (0, 0)"
+     },
+     {
+      "en": "(0, 0), (5, 0), (0, 5)",
+      "hi": "(0, 0), (5, 0), (0, 5) ही"
+     },
+     {
+      "en": "(0, 0), (5, 5)",
+      "hi": "(0, 0), (5, 5) ही"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "(5, 5) is outside.",
+      "hi": "(5, 5) बाहर है।"
+     },
+     {
+      "en": "The axes add two more.",
+      "hi": "अक्ष दो और जोड़ते।"
+     },
+     {
+      "en": "The axes and the line meet at three points.",
+      "hi": "अक्ष और रेखा तीन बिंदुओं पर मिलते।"
+     },
+     {
+      "en": "(5, 5) breaks the limit.",
+      "hi": "(5, 5) सीमा तोड़ता।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The maximum of Z = 2x + 3y under x + y ≤ 4, x ≥ 0, y ≥ 0 is",
+     "hi": "x + y ≤ 4, x ≥ 0, y ≥ 0 में Z = 2x + 3y का अधिकतम है"
+    },
+    "options": [
+     {
+      "en": "8",
+      "hi": "8 ही"
+     },
+     {
+      "en": "10",
+      "hi": "10 ही"
+     },
+     {
+      "en": "14",
+      "hi": "14 ही"
+     },
+     {
+      "en": "12",
+      "hi": "12 ही"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is at (4, 0).",
+      "hi": "वह (4, 0) पर।"
+     },
+     {
+      "en": "No corner gives 10.",
+      "hi": "कोई कोना 10 नहीं देता।"
+     },
+     {
+      "en": "(0, 4) is the best corner.",
+      "hi": "(0, 4) सबसे अच्छा कोना।"
+     },
+     {
+      "en": "At (0, 4), Z = 12.",
+      "hi": "(0, 4) पर Z = 12।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The objective function of a linear programming problem is",
+     "hi": "रैखिक प्रोग्रामन समस्या का लक्ष्य फलन है"
+    },
+    "options": [
+     {
+      "en": "a linear expression in the variables",
+      "hi": "चरों में रैखिक व्यंजक"
+     },
+     {
+      "en": "an inequality",
+      "hi": "एक असमिका"
+     },
+     {
+      "en": "a product of the variables",
+      "hi": "चरों का गुणनफल"
+     },
+     {
+      "en": "a fixed number",
+      "hi": "एक स्थिर संख्या"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The aim is linear.",
+      "hi": "लक्ष्य रैखिक।"
+     },
+     {
+      "en": "Limits are inequalities.",
+      "hi": "सीमाएँ असमिकाएँ।"
+     },
+     {
+      "en": "A product is not linear.",
+      "hi": "गुणनफल रैखिक नहीं।"
+     },
+     {
+      "en": "It changes with the plan.",
+      "hi": "वह योजना से बदलता।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A problem whose feasible region is empty is",
+     "hi": "जिसका संभव क्षेत्र ख़ाली हो, वह समस्या है"
+    },
+    "options": [
+     {
+      "en": "linear",
+      "hi": "रैखिक"
+     },
+     {
+      "en": "infeasible",
+      "hi": "असंभव"
+     },
+     {
+      "en": "unbounded",
+      "hi": "अपरिबद्ध"
+     },
+     {
+      "en": "optimal",
+      "hi": "इष्टतम"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Linearity is separate.",
+      "hi": "रैखिकता अलग।"
+     },
+     {
+      "en": "No plan fits all the limits.",
+      "hi": "कोई योजना सब सीमाओं में नहीं।"
+     },
+     {
+      "en": "Unbounded is a different case.",
+      "hi": "अपरिबद्ध अलग स्थिति।"
+     },
+     {
+      "en": "Nothing can be best.",
+      "hi": "कुछ सबसे अच्छा नहीं।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "In the constraint 4x + 6y ≤ 120, the point (15, 10) is",
+     "hi": "सीमा 4x + 6y ≤ 120 में बिंदु (15, 10) है"
+    },
+    "options": [
+     {
+      "en": "outside the limit",
+      "hi": "सीमा के बाहर"
+     },
+     {
+      "en": "not checkable",
+      "hi": "जाँचा नहीं जा सकता"
+     },
+     {
+      "en": "exactly on the limit",
+      "hi": "ठीक सीमा पर"
+     },
+     {
+      "en": "inside the limit",
+      "hi": "सीमा के भीतर"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It is not more than 120.",
+      "hi": "वह 120 से ज़्यादा नहीं।"
+     },
+     {
+      "en": "The values can be put in.",
+      "hi": "मान रखे जा सकते।"
+     },
+     {
+      "en": "60 + 60 = 120.",
+      "hi": "60 + 60 = 120।"
+     },
+     {
+      "en": "It is not less than 120.",
+      "hi": "वह 120 से कम नहीं।"
+     }
+    ],
+    "id": "test-q7",
+    "comp": true
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A corner point of the feasible region is",
+     "hi": "संभव क्षेत्र का कोना वह बिंदु है"
+    },
+    "options": [
+     {
+      "en": "the middle of the region",
+      "hi": "क्षेत्र का बीच"
+     },
+     {
+      "en": "any point inside",
+      "hi": "कोई भीतरी बिंदु"
+     },
+     {
+      "en": "the origin only",
+      "hi": "सिर्फ़ मूल"
+     },
+     {
+      "en": "a meeting point of two boundary lines",
+      "hi": "जहाँ दो सीमा रेखाएँ मिलें"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The middle is not a corner.",
+      "hi": "बीच कोना नहीं।"
+     },
+     {
+      "en": "Inside points are not corners.",
+      "hi": "भीतरी बिंदु कोने नहीं।"
+     },
+     {
+      "en": "There are usually several corners.",
+      "hi": "कोने प्रायः कई होते।"
+     },
+     {
+      "en": "Corners are where boundaries cross.",
+      "hi": "कोने वहाँ जहाँ सीमाएँ कटें।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: The best value of a linear aim on a bounded region is found at a corner.",
+     "hi": "A: परिबद्ध क्षेत्र पर रैखिक लक्ष्य का सबसे अच्छा मान कोने पर मिलता।"
+    },
+    "reason": {
+     "en": "R: A linear expression cannot turn back inside a region.",
+     "hi": "R: रैखिक व्यंजक क्षेत्र के भीतर लौट नहीं सकता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a1"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: The non-negativity conditions are constraints of the problem.",
+     "hi": "A: ऋणरहित शर्तें समस्या की सीमाएँ हैं।"
+    },
+    "reason": {
+     "en": "R: They are written as x ≥ 0 and y ≥ 0.",
+     "hi": "R: वे x ≥ 0 और y ≥ 0 लिखी जाती हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a2"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: A problem with xy in a constraint can still be solved by the corner method.",
+     "hi": "A: जिस सीमा में xy हो, वह भी कोने के तरीक़े से हल हो सकती।"
+    },
+    "reason": {
+     "en": "R: The corner method needs every expression to be linear.",
+     "hi": "R: कोने के तरीक़े को हर व्यंजक रैखिक चाहिए।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a3"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A: Two corner points giving the same largest Z means the problem has two answers.",
+     "hi": "A: दो कोने समान सबसे बड़ा Z दें तो समस्या के दो उत्तर हैं।"
+    },
+    "reason": {
+     "en": "R: Every point on the edge between them also gives that value.",
+     "hi": "R: उनके बीच की भुजा का हर बिंदु भी वह मान देता।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "A is true and R explains it.",
+      "hi": "A सत्य और R समझाता।"
+     },
+     {
+      "en": "A is true but R does not explain it.",
+      "hi": "A सत्य पर R नहीं समझाता।"
+     },
+     {
+      "en": "A is true, R is false.",
+      "hi": "A सत्य, R असत्य।"
+     },
+     {
+      "en": "A is false, R is true.",
+      "hi": "A असत्य, R सत्य।"
+     }
+    ],
+    "id": "test-a4"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A bakery makes loaves and cakes. A loaf takes 20 minutes of oven time and earns ₹5; a cake takes 40 minutes and earns ₹8. There are 240 oven minutes.",
+     "hi": "बेकरी लोफ़ और केक बनाती। लोफ़ 20 मिनट तंदूर और ₹5, केक 40 मिनट और ₹8। तंदूर के 240 मिनट।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "With x loaves and y cakes the oven constraint is",
+       "hi": "x लोफ़ और y केक पर तंदूर सीमा है"
+      },
+      "options": [
+       {
+        "en": "20x + 40y ≤ 240",
+        "hi": "20x + 40y ≤ 240 ही"
+       },
+       {
+        "en": "40x + 20y ≤ 240",
+        "hi": "40x + 20y ≤ 240 ही"
+       },
+       {
+        "en": "20x + 40y ≥ 240",
+        "hi": "20x + 40y ≥ 240 ही"
+       },
+       {
+        "en": "60xy ≤ 240",
+        "hi": "60xy ≤ 240 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Time per item times the count.",
+        "hi": "प्रति वस्तु समय गुणा गिनती।"
+       },
+       {
+        "en": "The times are swapped.",
+        "hi": "समय उलटे।"
+       },
+       {
+        "en": "Available time is a ceiling.",
+        "hi": "उपलब्ध समय ऊपरी सीमा।"
+       },
+       {
+        "en": "A product is not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The aim is to maximise",
+       "hi": "लक्ष्य अधिकतम करना है"
+      },
+      "options": [
+       {
+        "en": "xy",
+        "hi": "xy ही"
+       },
+       {
+        "en": "5x + 8y",
+        "hi": "5x + 8y ही"
+       },
+       {
+        "en": "8x + 5y",
+        "hi": "8x + 5y ही"
+       },
+       {
+        "en": "20x + 40y",
+        "hi": "20x + 40y ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A product is not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       },
+       {
+        "en": "Loaves earn 5 and cakes 8.",
+        "hi": "लोफ़ 5, केक 8।"
+       },
+       {
+        "en": "The earnings are swapped.",
+        "hi": "कमाई उलटी।"
+       },
+       {
+        "en": "That is oven time.",
+        "hi": "वह तंदूर समय है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the bakery makes 6 loaves and 3 cakes, the oven use is",
+       "hi": "6 लोफ़ और 3 केक पर तंदूर लगता है"
+      },
+      "options": [
+       {
+        "en": "280 minutes, over",
+        "hi": "280 मिनट, ज़्यादा"
+       },
+       {
+        "en": "300 minutes, over",
+        "hi": "300 मिनट, ज़्यादा"
+       },
+       {
+        "en": "240 minutes, on the limit",
+        "hi": "240 मिनट, सीमा पर"
+       },
+       {
+        "en": "180 minutes",
+        "hi": "180 मिनट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That would be more than 240.",
+        "hi": "वह 240 से ज़्यादा होता।"
+       },
+       {
+        "en": "That is too high.",
+        "hi": "वह बहुत ज़्यादा।"
+       },
+       {
+        "en": "120 + 120 = 240.",
+        "hi": "120 + 120 = 240।"
+       },
+       {
+        "en": "Both parts count fully.",
+        "hi": "दोनों भाग पूरे गिने जाते।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "At that plan the earning is",
+       "hi": "उस योजना पर कमाई है"
+      },
+      "options": [
+       {
+        "en": "₹48",
+        "hi": "₹48 ही"
+       },
+       {
+        "en": "₹60",
+        "hi": "₹60 ही"
+       },
+       {
+        "en": "₹30",
+        "hi": "₹30 ही"
+       },
+       {
+        "en": "₹54",
+        "hi": "₹54 ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That leaves out the loaves.",
+        "hi": "उसमें लोफ़ छूटीं।"
+       },
+       {
+        "en": "That would need more cakes.",
+        "hi": "उसके लिए ज़्यादा केक चाहिए।"
+       },
+       {
+        "en": "That is loaves only.",
+        "hi": "वह सिर्फ़ लोफ़।"
+       },
+       {
+        "en": "5(6) + 8(3) = 54.",
+        "hi": "5(6) + 8(3) = 54।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c1"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A workshop makes chairs and tables with 90 carpentry hours and 40 polish hours. A chair needs 3 and 1 hours; a table needs 5 and 2 hours.",
+     "hi": "कारख़ाना 90 घंटे बढ़ईगीरी और 40 घंटे पॉलिश से कुर्सियाँ और मेज़ें बनाता। कुर्सी 3 और 1 घंटे; मेज़ 5 और 2 घंटे।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The carpentry constraint is",
+       "hi": "बढ़ईगीरी सीमा है"
+      },
+      "options": [
+       {
+        "en": "3x + 5y ≤ 90",
+        "hi": "3x + 5y ≤ 90 ही"
+       },
+       {
+        "en": "5x + 3y ≤ 90",
+        "hi": "5x + 3y ≤ 90 ही"
+       },
+       {
+        "en": "x + 2y ≤ 90",
+        "hi": "x + 2y ≤ 90 ही"
+       },
+       {
+        "en": "3x + 5y ≥ 90",
+        "hi": "3x + 5y ≥ 90 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Chairs take 3 and tables 5.",
+        "hi": "कुर्सी 3, मेज़ 5।"
+       },
+       {
+        "en": "The rates are swapped.",
+        "hi": "दरें उलटी।"
+       },
+       {
+        "en": "Those are the polish hours.",
+        "hi": "वे पॉलिश के घंटे।"
+       },
+       {
+        "en": "Available hours are a ceiling.",
+        "hi": "उपलब्ध घंटे ऊपरी सीमा।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The polish constraint is",
+       "hi": "पॉलिश सीमा है"
+      },
+      "options": [
+       {
+        "en": "x + y ≤ 40",
+        "hi": "x + y ≤ 40 ही"
+       },
+       {
+        "en": "x + 2y ≤ 40",
+        "hi": "x + 2y ≤ 40 ही"
+       },
+       {
+        "en": "2x + y ≤ 40",
+        "hi": "2x + y ≤ 40 ही"
+       },
+       {
+        "en": "3x + 5y ≤ 40",
+        "hi": "3x + 5y ≤ 40 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The rates are not equal.",
+        "hi": "दरें बराबर नहीं।"
+       },
+       {
+        "en": "One hour per chair and two per table.",
+        "hi": "कुर्सी पर एक, मेज़ पर दो।"
+       },
+       {
+        "en": "The hours are swapped.",
+        "hi": "घंटे उलटे।"
+       },
+       {
+        "en": "Those are the carpentry hours.",
+        "hi": "वे बढ़ईगीरी के घंटे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The plan x = 10, y = 12 uses",
+       "hi": "योजना x = 10, y = 12 लगाती है"
+      },
+      "options": [
+       {
+        "en": "90 and 40 hours",
+        "hi": "90 और 40 घंटे"
+       },
+       {
+        "en": "95 and 34 hours",
+        "hi": "95 और 34 घंटे"
+       },
+       {
+        "en": "90 carpentry and 34 polish hours",
+        "hi": "90 बढ़ईगीरी और 34 पॉलिश घंटे"
+       },
+       {
+        "en": "80 and 40 hours",
+        "hi": "80 और 40 घंटे"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Polish is 34, not 40.",
+        "hi": "पॉलिश 34, 40 नहीं।"
+       },
+       {
+        "en": "Carpentry is exactly 90.",
+        "hi": "बढ़ईगीरी ठीक 90।"
+       },
+       {
+        "en": "30 + 60 = 90 and 10 + 24 = 34.",
+        "hi": "30 + 60 = 90 और 10 + 24 = 34।"
+       },
+       {
+        "en": "The carpentry sum is 90.",
+        "hi": "बढ़ईगीरी का योग 90।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "That plan is",
+       "hi": "वह योजना है"
+      },
+      "options": [
+       {
+        "en": "infeasible",
+        "hi": "असंभव"
+       },
+       {
+        "en": "feasible with both limits slack",
+        "hi": "संभव, दोनों सीमाएँ ढीली"
+       },
+       {
+        "en": "outside the polish limit",
+        "hi": "पॉलिश सीमा के बाहर"
+       },
+       {
+        "en": "feasible and on the carpentry limit",
+        "hi": "संभव और बढ़ईगीरी सीमा पर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both limits hold.",
+        "hi": "दोनों सीमाएँ चलतीं।"
+       },
+       {
+        "en": "Carpentry is tight.",
+        "hi": "बढ़ईगीरी कसी है।"
+       },
+       {
+        "en": "34 is inside 40.",
+        "hi": "34, 40 के भीतर।"
+       },
+       {
+        "en": "90 = 90 and 34 ≤ 40.",
+        "hi": "90 = 90 और 34 ≤ 40।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c2"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A farmer has 10 hectares and ₹2400. Wheat costs ₹240 a hectare to sow and earns ₹500; gram costs ₹120 a hectare and earns ₹300. She wants the largest earning.",
+     "hi": "किसान के पास 10 हेक्टेयर और ₹2400। गेहूँ पर ₹240 प्रति हेक्टेयर लागत और ₹500 कमाई; चना ₹120 और ₹300। उसे सबसे ज़्यादा कमाई चाहिए।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "With x hectares of wheat and y of gram, the land constraint is",
+       "hi": "x हेक्टेयर गेहूँ और y चना पर भूमि सीमा है"
+      },
+      "options": [
+       {
+        "en": "x + y ≤ 10",
+        "hi": "x + y ≤ 10 ही"
+       },
+       {
+        "en": "240x + 120y ≤ 10",
+        "hi": "240x + 120y ≤ 10 ही"
+       },
+       {
+        "en": "x + y ≥ 10",
+        "hi": "x + y ≥ 10 ही"
+       },
+       {
+        "en": "xy ≤ 10",
+        "hi": "xy ≤ 10 ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Land adds up to ten hectares.",
+        "hi": "भूमि मिलकर दस हेक्टेयर।"
+       },
+       {
+        "en": "That mixes money with land.",
+        "hi": "उसमें पैसा और भूमि मिलते।"
+       },
+       {
+        "en": "She may leave land empty.",
+        "hi": "वह भूमि ख़ाली छोड़ सकती।"
+       },
+       {
+        "en": "A product is not linear.",
+        "hi": "गुणनफल रैखिक नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The money constraint is",
+       "hi": "पैसे की सीमा है"
+      },
+      "options": [
+       {
+        "en": "x + y ≤ 2400",
+        "hi": "x + y ≤ 2400 ही"
+       },
+       {
+        "en": "240x + 120y ≤ 2400",
+        "hi": "240x + 120y ≤ 2400 ही"
+       },
+       {
+        "en": "120x + 240y ≤ 2400",
+        "hi": "120x + 240y ≤ 2400 ही"
+       },
+       {
+        "en": "240x + 120y ≥ 2400",
+        "hi": "240x + 120y ≥ 2400 ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That ignores the rates.",
+        "hi": "उसमें दरें नहीं।"
+       },
+       {
+        "en": "Wheat costs 240 and gram 120.",
+        "hi": "गेहूँ 240, चना 120।"
+       },
+       {
+        "en": "The costs are swapped.",
+        "hi": "लागतें उलटी।"
+       },
+       {
+        "en": "The budget is a ceiling.",
+        "hi": "बजट ऊपरी सीमा।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The aim is to maximise",
+       "hi": "लक्ष्य अधिकतम करना है"
+      },
+      "options": [
+       {
+        "en": "240x + 120y",
+        "hi": "240x + 120y ही"
+       },
+       {
+        "en": "500x − 300y",
+        "hi": "500x − 300y ही"
+       },
+       {
+        "en": "500x + 300y",
+        "hi": "500x + 300y ही"
+       },
+       {
+        "en": "300x + 500y",
+        "hi": "300x + 500y ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the cost.",
+        "hi": "वह लागत है।"
+       },
+       {
+        "en": "Both earn, so both add.",
+        "hi": "दोनों कमाते, इसलिए जुड़ते।"
+       },
+       {
+        "en": "Wheat earns 500 and gram 300.",
+        "hi": "गेहूँ 500, चना 300।"
+       },
+       {
+        "en": "The earnings are swapped.",
+        "hi": "कमाई उलटी।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "All 10 hectares in wheat uses",
+       "hi": "पूरे 10 हेक्टेयर गेहूँ में लगते हैं"
+      },
+      "options": [
+       {
+        "en": "₹1200",
+        "hi": "₹1200 ही"
+       },
+       {
+        "en": "₹2400, over the budget",
+        "hi": "₹2400, बजट से ज़्यादा"
+       },
+       {
+        "en": "₹5000",
+        "hi": "₹5000 ही"
+       },
+       {
+        "en": "₹2400, exactly the budget",
+        "hi": "₹2400, ठीक बजट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would be gram only.",
+        "hi": "वह सिर्फ़ चना होता।"
+       },
+       {
+        "en": "2400 is allowed, being equal.",
+        "hi": "2400 अनुमत, बराबर होने से।"
+       },
+       {
+        "en": "5000 is the earning, not the cost.",
+        "hi": "5000 कमाई है, लागत नहीं।"
+       },
+       {
+        "en": "10 × 240 = 2400.",
+        "hi": "10 × 240 = 2400।"
+       }
+      ]
+     }
+    ],
+    "id": "test-c3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write the constraints for 2 kg rice and 1 kg sugar per pack of the first kind and 1 kg and 2 kg for the second, with 40 kg rice and 30 kg sugar.",
+     "hi": "पहले प्रकार के पैक में 2 किग्रा चावल और 1 किग्रा चीनी, दूसरे में 1 किग्रा और 2 किग्रा, 40 किग्रा चावल और 30 किग्रा चीनी के साथ सीमाएँ लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "2x + y ≤ 40 for rice and x + 2y ≤ 30 for sugar.",
+     "hi": "चावल पर 2x + y ≤ 40 और चीनी पर x + 2y ≤ 30।"
+    },
+    "rubric": [
+     {
+      "en": "Writes one inequality per resource",
+      "hi": "हर संसाधन पर एक असमिका लिखता"
+     },
+     {
+      "en": "Keeps the rates with the right variable",
+      "hi": "दरें सही चर के साथ रखता"
+     }
+    ],
+    "id": "test-s1"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the corners of x ≥ 0, y ≥ 0, x + y ≤ 4, x ≤ 3.",
+     "hi": "x ≥ 0, y ≥ 0, x + y ≤ 4, x ≤ 3 के कोने निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The corners are (0, 0), (3, 0), (3, 1) and (0, 4).",
+     "hi": "कोने (0, 0), (3, 0), (3, 1) और (0, 4)।"
+    },
+    "rubric": [
+     {
+      "en": "Uses the axes for two corners",
+      "hi": "दो कोनों के लिए अक्ष लेता"
+     },
+     {
+      "en": "Solves the pair x = 3 with x + y = 4",
+      "hi": "x = 3 और x + y = 4 का युग्म हल करता"
+     }
+    ],
+    "id": "test-s2"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Maximise Z = 5x + 4y subject to x + y ≤ 5, x ≥ 0, y ≥ 0.",
+     "hi": "x + y ≤ 5, x ≥ 0, y ≥ 0 में Z = 5x + 4y का अधिकतम निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The corners are (0, 0), (5, 0), (0, 5) with Z = 0, 25, 20, so the maximum is 25 at (5, 0).",
+     "hi": "कोने (0, 0), (5, 0), (0, 5) और Z = 0, 25, 20, इसलिए अधिकतम 25, (5, 0) पर।"
+    },
+    "rubric": [
+     {
+      "en": "Lists the three corners",
+      "hi": "तीनों कोने लिखता"
+     },
+     {
+      "en": "Picks the largest value",
+      "hi": "सबसे बड़ा मान चुनता"
+     }
+    ],
+    "id": "test-s3"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A shop earns ₹10 on a pen and ₹25 on a notebook. Write its aim.",
+     "hi": "दुकान को कलम पर ₹10 और कॉपी पर ₹25 मिलते। उसका लक्ष्य लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Maximise Z = 10x + 25y, with x pens and y notebooks.",
+     "hi": "अधिकतम Z = 10x + 25y, x कलम और y कॉपियाँ।"
+    },
+    "rubric": [
+     {
+      "en": "Names the variables",
+      "hi": "चरों के नाम देता"
+     },
+     {
+      "en": "Writes the aim as a linear expression",
+      "hi": "लक्ष्य रैखिक व्यंजक में लिखता"
+     }
+    ],
+    "id": "test-s4"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A factory makes two products with 40 machine hours and 30 labour hours. Product A needs 2 machine and 1 labour hour and earns ₹60; product B needs 1 machine and 2 labour hours and earns ₹80. Formulate the problem, find the feasible corners and the best plan.",
+     "hi": "कारख़ाना 40 मशीन घंटे और 30 श्रम घंटे से दो उत्पाद बनाता। A को 2 मशीन और 1 श्रम घंटा, कमाई ₹60; B को 1 मशीन और 2 श्रम घंटे, कमाई ₹80। समस्या की रचना करो, संभव कोने और सबसे अच्छी योजना निकालो।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Maximise Z = 60x + 80y subject to 2x + y ≤ 40, x + 2y ≤ 30, x ≥ 0, y ≥ 0. The corners are (0, 0), (20, 0), (0, 15) and the meeting point of 2x + y = 40 with x + 2y = 30, which is (50/3, 20/3). Z there is 60(50/3) + 80(20/3) = 1000 + 533.3 = 1533.3, larger than 1200 at (20, 0) and 1200 at (0, 15), so the best plan is about 16.7 of A and 6.7 of B.",
+     "hi": "अधिकतम Z = 60x + 80y, जब 2x + y ≤ 40, x + 2y ≤ 30, x ≥ 0, y ≥ 0। कोने (0, 0), (20, 0), (0, 15) और 2x + y = 40 और x + 2y = 30 का मिलन बिंदु (50/3, 20/3)। वहाँ Z = 60(50/3) + 80(20/3) = 1000 + 533.3 = 1533.3, जो (20, 0) के 1200 और (0, 15) के 1200 से ज़्यादा, इसलिए सबसे अच्छी योजना लगभग 16.7 A और 6.7 B।"
+    },
+    "rubric": [
+     {
+      "en": "Writes both constraints from the stated rates",
+      "hi": "बताई दरों से दोनों सीमाएँ लिखता"
+     },
+     {
+      "en": "Writes the aim as a linear expression",
+      "hi": "लक्ष्य रैखिक व्यंजक में लिखता"
+     },
+     {
+      "en": "Finds the three axis corners",
+      "hi": "अक्षों के तीन कोने निकालता"
+     },
+     {
+      "en": "Solves the two boundary lines together",
+      "hi": "दोनों सीमा रेखाएँ साथ हल करता"
+     },
+     {
+      "en": "Compares Z at every corner and names the best",
+      "hi": "हर कोने पर Z तुलकर सबसे अच्छा बताता"
+     }
+    ],
+    "id": "test-l1"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh212"
+ }
+}

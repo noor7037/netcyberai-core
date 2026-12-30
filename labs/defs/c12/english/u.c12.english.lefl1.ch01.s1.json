@@ -36,8 +36,9 @@
     {
       "n": "1.5",
       "title": "Writing",
-      "labs": [],
-      "why_no_lab": "The writing task is done on paper; no tool adds to it."
+      "labs": [
+        "c12-english-lefl1-ch01-paragraph"
+      ]
     }
   ],
   "labs": [
@@ -349,6 +350,157 @@
           "say": {
             "en": "Choose one phrase and use it in a sentence about your own school.",
             "hi": "एक वाक्यांश चुनो और अपने स्कूल के बारे में एक वाक्य में उसका प्रयोग करो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-english-lefl1-ch01-paragraph",
+      "topic": "1.5",
+      "template": "match",
+      "minutes": 4,
+      "level": "core",
+      "title": {
+        "en": "Three jobs in one paragraph",
+        "hi": "एक पैराग्राफ़ में तीन काम"
+      },
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "topic sentence",
+              "hi": "विषय वाक्य"
+            },
+            "right": {
+              "en": "says what the paragraph will prove",
+              "hi": "बताता है पैराग्राफ़ क्या साबित करेगा"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "supporting detail",
+              "hi": "सहायक ब्यौरा"
+            },
+            "right": {
+              "en": "gives the example or the reason",
+              "hi": "उदाहरण या कारण देता है"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "closing line",
+              "hi": "अंतिम पंक्ति"
+            },
+            "right": {
+              "en": "returns to the point and ties it up",
+              "hi": "बात पर लौटकर उसे बाँधती है"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "link word",
+              "hi": "जोड़ने वाला शब्द"
+            },
+            "right": {
+              "en": "shows how one sentence follows the last",
+              "hi": "बताता है एक वाक्य दूसरे से कैसे जुड़ता है"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A paragraph that ends where it began has done what?",
+            "hi": "जो पैराग्राफ़ वहीं ख़त्म हो जहाँ शुरू हुआ, उसने क्या किया?"
+          },
+          "options": [
+            {
+              "id": "closed",
+              "en": "Closed the point it opened",
+              "hi": "शुरू की बात बंद की"
+            },
+            {
+              "id": "wasted",
+              "en": "Wasted a line",
+              "hi": "एक पंक्ति बरबाद की"
+            },
+            {
+              "id": "changed",
+              "en": "Changed the subject",
+              "hi": "विषय बदल दिया"
+            }
+          ],
+          "answer": "closed"
+        },
+        {
+          "kind": "do",
+          "target": "right:p1",
+          "expect": "matched:p1",
+          "say": {
+            "en": "Tap \"topic sentence\", then what the paragraph will prove.",
+            "hi": "\"विषय वाक्य\" छुओ, फिर \"बताता है पैराग्राफ़ क्या साबित करेगा\" छुओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "A two-mark answer is checked for these three jobs: a line that says the point, a detail that supports it, and a line that closes it. The link word is what makes the three read as one answer and not as three notes.",
+            "hi": "दो अंक के उत्तर में यही तीन काम देखे जाते हैं: बात कहने वाली पंक्ति, उसे सहारा देने वाला ब्यौरा, और उसे बंद करने वाली पंक्ति। जोड़ने वाला शब्द ही तीनों को एक उत्तर बनाता है, तीन टिप्पणियाँ नहीं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which job does the phrase \"For example\" do?",
+                "hi": "\"उदाहरण के लिए\" कौन सा काम करता है?"
+              },
+              "options": [
+                {
+                  "en": "supporting detail",
+                  "hi": "सहायक ब्यौरा"
+                },
+                {
+                  "en": "topic sentence",
+                  "hi": "विषय वाक्य"
+                },
+                {
+                  "en": "closing line",
+                  "hi": "अंतिम पंक्ति"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "It introduces a detail, so it supports the point.",
+                "hi": "वह ब्यौरा लाता है, इसलिए बात को सहारा देता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "A topic sentence states the point itself.",
+                  "hi": "विषय वाक्य बात ख़ुद कहता है।"
+                },
+                {
+                  "en": "A closing line comes last.",
+                  "hi": "अंतिम पंक्ति सबसे बाद आती है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write three sentences about Franz's last day and mark the topic sentence, the detail and the closing line.",
+            "hi": "फ़्रांज़ के आख़िरी दिन पर तीन वाक्य लिखो और विषय वाक्य, ब्यौरा और अंतिम पंक्ति पर निशान लगाओ।"
           }
         }
       ]

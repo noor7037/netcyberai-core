@@ -1,0 +1,187 @@
+{
+ "chapter_key": "u.c12.hindi.kham1.ch03",
+ "class": 12,
+ "subject_id": "hindi",
+ "title": "विशेष लेखन–स्वरूप और प्रकार",
+ "source": "https://ncert.nic.in/textbook/pdf/kham1ps.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "विशेष लेखन का स्वरूप",
+   "labs": [
+    "c12-hindi-kham1-ch03-feature"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "विशेष लेखन के प्रकार",
+   "labs": [],
+   "why_no_lab": "प्रकारों की सूची पढ़कर समझी जाती है; फ़ीचर का ढाँचा पिछले लैब में बन चुका है।"
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-hindi-kham1-ch03-feature",
+   "topic": "1",
+   "template": "lekhan",
+   "title": {
+    "en": "Build a feature",
+    "hi": "फ़ीचर का ढाँचा बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "form": {
+     "en": "a feature article",
+     "hi": "फ़ीचर"
+    },
+    "mode": "order",
+    "parts": [
+     {
+      "id": "head",
+      "label": {
+       "en": "a title that pulls",
+       "hi": "आकर्षक शीर्षक"
+      },
+      "line": {
+       "en": "The lane that learned to swim",
+       "hi": "वह गली जिसने तैरना सीखा"
+      }
+     },
+     {
+      "id": "hook",
+      "label": {
+       "en": "the opening hook",
+       "hi": "प्रस्तावना"
+      },
+      "line": {
+       "en": "Every July the water comes before the bus.",
+       "hi": "हर जुलाई पानी बस से पहले आ जाता है।"
+      }
+     },
+     {
+      "id": "body",
+      "label": {
+       "en": "the main account",
+       "hi": "मुख्य विवरण"
+      },
+      "line": {
+       "en": "How the families store grain above the floor",
+       "hi": "परिवार अनाज फ़र्श से ऊपर कैसे रखते हैं"
+      }
+     },
+     {
+      "id": "fact",
+      "label": {
+       "en": "a fact or example",
+       "hi": "तथ्य या उदाहरण"
+      },
+      "line": {
+       "en": "Two pumps serve 300 houses.",
+       "hi": "दो पंप 300 घरों को पानी देते हैं।"
+      }
+     },
+     {
+      "id": "close",
+      "label": {
+       "en": "the closing thought",
+       "hi": "निष्कर्ष"
+      },
+      "line": {
+       "en": "The lane waits for a drain, not a promise.",
+       "hi": "गली नाली का इंतज़ार करती है, वादे का नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What is the main difference between a feature and a news report?",
+      "hi": "फ़ीचर और खबर में मुख्य अंतर क्या है?"
+     },
+     "options": [
+      {
+       "id": "style",
+       "en": "In a feature the writer adds his own style and view",
+       "hi": "फ़ीचर में लेखक अपनी शैली और दृष्टि जोड़ता है"
+      },
+      {
+       "id": "none",
+       "en": "There is no difference",
+       "hi": "कोई अंतर नहीं"
+      }
+     ],
+     "answer": "style"
+    },
+    {
+     "kind": "do",
+     "target": "slot:head",
+     "expect": "placed:right",
+     "say": {
+      "en": "Fill the first slot: the feature's title that pulls the reader.",
+      "hi": "पहला खाना भरो: फ़ीचर का आकर्षक शीर्षक।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Specialised writing takes in the feature, the interview, the review and the reportage. A feature is not news: it has facts, but the writer adds his own style, view and language. So the title pulls and the last line leaves a thought.",
+      "hi": "विशेष लेखन में फ़ीचर, साक्षात्कार, समीक्षा और रिपोर्ताज आते हैं। फ़ीचर खबर नहीं होता: उसमें तथ्य तो होते हैं, पर लेखक अपनी शैली, दृष्टि और भाषा जोड़ता है। इसलिए शीर्षक आकर्षक होता है और अंत में एक सोच छोड़ने वाली पंक्ति आती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is a review written on?",
+        "hi": "समीक्षा किस चीज़ पर लिखी जाती है?"
+       },
+       "options": [
+        {
+         "en": "A book, a film or a show",
+         "hi": "किसी पुस्तक, फ़िल्म या कार्यक्रम पर"
+        },
+        {
+         "en": "Only the weather",
+         "hi": "सिर्फ़ मौसम पर"
+        },
+        {
+         "en": "Only the score of a match",
+         "hi": "सिर्फ़ खेल के अंकों पर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A review judges a work or a show.",
+        "hi": "समीक्षा किसी रचना या कार्यक्रम का मूल्यांकन करती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Weather can be a news subject, not a review's.",
+         "hi": "मौसम खबर का विषय हो सकता है, समीक्षा का नहीं।"
+        },
+        {
+         "en": "A score is news.",
+         "hi": "अंकों की सूचना खबर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the other slots and think of a title for a feature on your own lane.",
+      "hi": "बाकी खाने भरो और अपने मोहल्ले पर एक फ़ीचर का शीर्षक सोचो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

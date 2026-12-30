@@ -5,7 +5,7 @@
   "title": "Bhakti-Sufi Traditions",
   "source": "https://ncert.nic.in/textbook/pdf/lehs2ps.pdf",
   "topics": [
-    { "n": "1", "title": "A mosaic of religious beliefs", "labs": [], "why_no_lab": "Shared and differing beliefs are a picture of many traditions; best seen through the chapter's examples and discussion." },
+    { "n": "1", "title": "A mosaic of religious beliefs", "labs": ["c12-history-lehs2-ch06-mosaic"], "why_no_lab": null },
     { "n": "2", "title": "Poems of prayer: Alvars and Nayanars, caste and women devotees", "labs": ["c12-history-lehs2-ch06-poets"], "why_no_lab": null },
     { "n": "3", "title": "The Virashaiva tradition", "labs": [], "why_no_lab": "Covered by the poets lab; its ideas are best read in the chapter's account." },
     { "n": "4", "title": "Religious ferment and new strands of faith", "labs": [], "why_no_lab": "A debate about communities and names, best read and discussed." },
@@ -238,6 +238,208 @@
           ]
         },
         { "kind": "explore", "say": { "en": "Pick a record and ask: who wrote it, and for whom? Why does the answer change how far you can trust it?", "hi": "कोई एक दस्तावेज़ लो और पूछो: इसे किसने और किसके लिए लिखा? जवाब से तुम्हारा भरोसा कितना है, यह कैसे बदलता है?" } }
+      ]
+    },
+    {
+      "id": "c12-history-lehs2-ch06-mosaic",
+      "topic": "1",
+      "template": "sort",
+      "title": { "en": "Whose shrine is this?", "hi": "यह किसका दरबार है?" },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "goddess",
+            "label": {
+              "en": "The goddess",
+              "hi": "देवी"
+            }
+          },
+          {
+            "id": "vishnu-shiva",
+            "label": {
+              "en": "Vishnu or Shiva",
+              "hi": "विष्णु या शिव"
+            }
+          },
+          {
+            "id": "local",
+            "label": {
+              "en": "A local or village shrine",
+              "hi": "स्थानीय या गाँव का दरबार"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "lion",
+            "text": {
+              "en": "A goddess seated on a lion",
+              "hi": "शेर पर बैठी देवी"
+            },
+            "bin": "goddess",
+            "why": {
+              "en": "The lion is the mount of Durga, one of the forms of the goddess worshipped in this period.",
+              "hi": "शेर दुर्गा का वाहन है, जो इस दौर में पूजी जाने वाली देवी का एक रूप है।"
+            }
+          },
+          {
+            "id": "linga",
+            "text": {
+              "en": "A stone linga in a small shrine",
+              "hi": "छोटे दरबार में पत्थर का लिंग"
+            },
+            "bin": "vishnu-shiva",
+            "why": {
+              "en": "The linga is the form in which Shiva is worshipped.",
+              "hi": "लिंग वह रूप है जिसमें शिव की पूजा होती है।"
+            }
+          },
+          {
+            "id": "conch",
+            "text": {
+              "en": "An image of Vishnu with a conch and a wheel",
+              "hi": "शंख और चक्र वाली विष्णु की मूर्ति"
+            },
+            "bin": "vishnu-shiva",
+            "why": {
+              "en": "The conch and the wheel are Vishnu's marks, and they identify the image at a glance.",
+              "hi": "शंख और चक्र विष्णु के चिह्न हैं, और वे मूर्ति को तुरंत पहचान देते हैं।"
+            }
+          },
+          {
+            "id": "tree",
+            "text": {
+              "en": "A shrine under a tree to a village deity",
+              "hi": "पेड़ के नीचे गाँव के देवता का दरबार"
+            },
+            "bin": "local",
+            "why": {
+              "en": "Village deities were worshipped at small local shrines, often under a tree, with no large temple.",
+              "hi": "गाँव के देवता छोटे स्थानीय दरबारों में पूजे जाते थे, अक्सर पेड़ के नीचे, बड़े मंदिर के बिना।"
+            }
+          },
+          {
+            "id": "horse",
+            "text": {
+              "en": "A small clay horse left as an offering",
+              "hi": "चढ़ावे में छोड़ा छोटा मिट्टी का घोड़ा"
+            },
+            "bin": "local",
+            "why": {
+              "en": "Small clay offerings belong to local worship, where people leave a gift at a village shrine.",
+              "hi": "छोटे मिट्टी के चढ़ावे स्थानीय पूजा के हैं, जहाँ लोग गाँव के दरबार में भेंट छोड़ते हैं।"
+            }
+          },
+          {
+            "id": "lotus",
+            "text": {
+              "en": "A goddess holding a lotus, worshipped for wealth",
+              "hi": "कमल थामे देवी, धन के लिए पूजी जाती"
+            },
+            "bin": "goddess",
+            "why": {
+              "en": "The lotus and the prayer for wealth point to Lakshmi, a form of the goddess.",
+              "hi": "कमल और धन की प्रार्थना लक्ष्मी की ओर इशारा करती है, जो देवी का एक रूप हैं।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "In this period, was there one uniform way of worshipping the gods?",
+            "hi": "इस दौर में देवताओं की पूजा का एक ही ढंग था?"
+          },
+          "options": [
+            {
+              "id": "one",
+              "en": "Yes, one uniform way",
+              "hi": "हाँ, एक ही ढंग"
+            },
+            {
+              "id": "many",
+              "en": "No, many local ways together",
+              "hi": "नहीं, कई स्थानीय ढंग साथ"
+            }
+          ],
+          "answer": "many"
+        },
+        {
+          "kind": "do",
+          "target": "bin:goddess",
+          "expect": "correct:lion",
+          "say": {
+            "en": "Put 'A goddess seated on a lion' in 'The goddess'.",
+            "hi": "'शेर पर बैठी देवी' को 'देवी' में रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "bin:local",
+          "expect": "correct:tree",
+          "say": {
+            "en": "Put the shrine under a tree in 'A local or village shrine'.",
+            "hi": "पेड़ के नीचे वाले दरबार को 'स्थानीय या गाँव का दरबार' में रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The period's worship was a mosaic: the goddess in her many forms, Vishnu and Shiva with their marks, and numberless local shrines with clay offerings. The Puranic texts tried to bring these together into one story, but the local shrines kept their own life.",
+            "hi": "उस दौर की पूजा एक मोज़ेक थी: देवी के कई रूप, अपने चिह्नों वाले विष्णु और शिव, और अनगिनत स्थानीय दरबार जहाँ मिट्टी के चढ़ावे चढ़ते थे। पुराणों ने इन्हें एक कहानी में जोड़ने की कोशिश की, पर स्थानीय दरबार अपनी अलग जान बनाए रहे।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "An image shows a woman with a lion and a weapon. Which tradition does it belong to?",
+                "hi": "एक मूर्ति में शेर और हथियार के साथ एक स्त्री है। वह किस परंपरा की है?"
+              },
+              "options": [
+                {
+                  "en": "Worship of the goddess",
+                  "hi": "देवी की पूजा"
+                },
+                {
+                  "en": "Worship of Vishnu",
+                  "hi": "विष्णु की पूजा"
+                },
+                {
+                  "en": "A village shrine to a tree spirit",
+                  "hi": "पेड़ के देवता का गाँव का दरबार"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The lion and the weapons are the marks of Durga, a form of the goddess.",
+                "hi": "शेर और हथियार दुर्गा के चिह्न हैं, जो देवी का एक रूप हैं।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "Vishnu is shown with a conch, a wheel and a mace, not a lion.",
+                  "hi": "विष्णु शंख, चक्र और गदा के साथ दिखते हैं, शेर के साथ नहीं।"
+                },
+                {
+                  "en": "A tree spirit has no lion and no weapons.",
+                  "hi": "पेड़ के देवता के साथ न शेर होता है, न हथियार।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Put the linga in 'The goddess' and read why the shrine says otherwise.",
+            "hi": "लिंग को 'देवी' में रखकर पढ़ो कि दरबार क्यों कुछ और कहता है।"
+          }
+        }
       ]
     }
   ],

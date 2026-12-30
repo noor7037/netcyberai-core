@@ -1,0 +1,181 @@
+{
+ "chapter_key": "u.c12.hindi.kham1.ch05",
+ "class": 12,
+ "subject_id": "hindi",
+ "title": "कैसे बनता है रेडियो नाटक",
+ "source": "https://ncert.nic.in/textbook/pdf/kham1ps.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "रेडियो नाटक की रचना",
+   "labs": [
+    "c12-hindi-kham1-ch05-radio-play"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-hindi-kham1-ch05-radio-play",
+   "topic": "1",
+   "template": "lekhan",
+   "title": {
+    "en": "Build a radio play",
+    "hi": "रेडियो नाटक का ढाँचा बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "form": {
+     "en": "a radio play",
+     "hi": "रेडियो नाटक"
+    },
+    "mode": "order",
+    "parts": [
+     {
+      "id": "announce",
+      "label": {
+       "en": "the announcer opens",
+       "hi": "उद्घोषक की भूमिका"
+      },
+      "line": {
+       "en": "“Now a play from our studio.”",
+       "hi": "“अब हमारे स्टूडियो से एक नाटक।”"
+      }
+     },
+     {
+      "id": "dialog",
+      "label": {
+       "en": "the dialogue",
+       "hi": "संवाद"
+      },
+      "line": {
+       "en": "Short lines, one voice at a time",
+       "hi": "छोटी पंक्तियाँ, एक समय में एक आवाज़"
+      }
+     },
+     {
+      "id": "fx",
+      "label": {
+       "en": "sound effects",
+       "hi": "ध्वनि प्रभाव"
+      },
+      "line": {
+       "en": "A door, rain, footsteps on gravel",
+       "hi": "दरवाज़ा, बारिश, कंकड़ पर कदम"
+      }
+     },
+     {
+      "id": "music",
+      "label": {
+       "en": "music",
+       "hi": "संगीत"
+      },
+      "line": {
+       "en": "A short tune marks a change of place",
+       "hi": "थोड़ी धुन जगह बदलने का संकेत देती है"
+      }
+     },
+     {
+      "id": "close",
+      "label": {
+       "en": "the closing line",
+       "hi": "समापन"
+      },
+      "line": {
+       "en": "The announcer names the players",
+       "hi": "उद्घोषक कलाकारों के नाम बताता है"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A radio play shows no pictures. How does the listener know the place?",
+      "hi": "रेडियो नाटक में दृश्य नहीं दिखते। दर्शक को जगह कैसे पता चलती है?"
+     },
+     "options": [
+      {
+       "id": "fx",
+       "en": "From sound and dialogue",
+       "hi": "ध्वनि और संवाद से"
+      },
+      {
+       "id": "none",
+       "en": "There is no way to know",
+       "hi": "पता नहीं चलता"
+      }
+     ],
+     "answer": "fx"
+    },
+    {
+     "kind": "do",
+     "target": "slot:fx",
+     "expect": "placed:right",
+     "say": {
+      "en": "Fill the third slot: the sound effects.",
+      "hi": "तीसरा खाना भरो: ध्वनि प्रभाव।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A radio play is only heard, so everything must be made from voice. The announcer opens, the dialogue stays short, sound effects tell the place and time, and music marks a change of scene.",
+      "hi": "रेडियो नाटक सिर्फ़ सुनाई देता है, इसलिए सब कुछ आवाज़ से बनाना पड़ता है। उद्घोषक शुरुआत करता है, संवाद छोटे होते हैं, ध्वनि प्रभाव जगह और समय बताते हैं, और संगीत दृश्य बदलने का संकेत देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How should the dialogue be in a radio play?",
+        "hi": "रेडियो नाटक में संवाद कैसे होने चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Short and clear when spoken",
+         "hi": "छोटे और बोलकर साफ़"
+        },
+        {
+         "en": "Very long and written out",
+         "hi": "बहुत लंबे और लिखित"
+        },
+        {
+         "en": "Only in signs",
+         "hi": "सिर्फ़ संकेतों में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A listener must follow it at one hearing.",
+        "hi": "सुनने वाले को एक बार में समझ आना चाहिए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Long sentences tangle as soon as they are heard.",
+         "hi": "लंबे वाक्य सुनते ही उलझ जाते हैं।"
+        },
+        {
+         "en": "Signs cannot be seen, so the voice carries everything.",
+         "hi": "संकेत दिखाई नहीं देते, इसलिए आवाज़ ही सब कुछ है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the other slots and think of three sound effects for your story.",
+      "hi": "बाकी खाने भरो और अपनी कहानी के लिए तीन ध्वनि प्रभाव सोचो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
