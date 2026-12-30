@@ -137,3 +137,7 @@ the lead then runs them, and the first package matters even more.
 - **Physical Education, Fine Art, Home Science, Biotechnology, Computer Science, Informatics Practices:** no `catalog` block in `book.json`.
 - **Formative-only CBSE topics with no NCERT chapter** (Digestion and Absorption; s- and p-block; Gaseous State; Mathematical Induction; Minerals and
   Rocks), Boolean logic, and the Hindi book अभिव्यक्ति और माध्यम: not part of this work. The lead decides them later. Do not invent keys.
+
+## Lessons from the reviews
+
+Read every file in `reviews/` before you build another chapter. The faults listed there must not come back in any subject.
