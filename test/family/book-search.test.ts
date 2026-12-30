@@ -38,7 +38,7 @@ describe('the generated search index (C505)', () => {
   });
 });
 
-describe('a chapter whose labs are kept in section files (C677)', () => {
+describe('a chapter whose labs are kept in section files', () => {
   type Lab = { id: string; chapter_key: string; file: string };
   const defs = path.join(ROOT, 'labs/defs/c12/english');
   it('reads as one chapter with the labs of every section, and the lab list names the chapter the child reads', async () => {
