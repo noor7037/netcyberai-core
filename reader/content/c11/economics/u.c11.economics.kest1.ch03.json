@@ -1,0 +1,5728 @@
+{
+ "chapter_key": "u.c11.economics.kest1.ch03",
+ "class": 11,
+ "subject_id": "economics",
+ "book": "kest1",
+ "number": 3,
+ "title": {
+  "en": "Organisation of Data",
+  "hi": "आँकड़ों का संगठन"
+ },
+ "big_idea": {
+  "en": "Raw data become useful when they are put into classes by a clear rule, though some detail is given up.",
+  "hi": "कच्चे आँकड़े साफ़ नियम से वर्गों में रखने पर काम के बनते हैं, हालाँकि कुछ बारीकी छूट जाती है।"
+ },
+ "outcomes": [
+  {
+   "en": "Classify data by time, place, quality and quantity",
+   "hi": "आँकड़ों को समय, जगह, गुण और मात्रा से वर्गीकृत कर पाओगे"
+  },
+  {
+   "en": "Build a frequency distribution and a frequency array",
+   "hi": "बारंबारता बंटन और बारंबारता व्यूह बना पाओगे"
+  },
+  {
+   "en": "Say what grouping hides and read a two-way table",
+   "hi": "बता पाओगे कि समूह क्या छिपाता है और दोतरफ़ा तालिका पढ़ पाओगे"
+  }
+ ],
+ "minutes": 84,
+ "hook": {
+  "scene": {
+   "en": "You have the marks of 100 students written in no order. The principal asks how most students did.",
+   "hi": "तुम्हारे पास 100 छात्रों के अंक बेतरतीब लिखे हैं। प्रधानाचार्य पूछते हैं कि ज़्यादातर छात्रों का क्या हाल रहा।"
+  },
+  "question": {
+   "en": "How would you arrange the marks so that the answer shows at a glance?",
+   "hi": "अंक कैसे सजाओगे कि जवाब एक नज़र में दिखे?"
+  },
+  "answered_in": "t03"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Raw data and how to classify them",
+    "hi": "कच्चे आँकड़े और उनका वर्गीकरण"
+   },
+   "short": {
+    "en": "Classification",
+    "hi": "वर्गीकरण"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Explain raw data and classification",
+     "hi": "कच्चे आँकड़े और वर्गीकरण समझा पाओगे"
+    },
+    {
+     "en": "Tell chronological, spatial, qualitative and quantitative apart",
+     "hi": "कालानुक्रमिक, स्थानिक, गुणात्मक और मात्रात्मक वर्गीकरण पहचान पाओगे"
+    }
+   ],
+   "ncert": [
+    "1"
+   ],
+   "terms": [
+    {
+     "en": "Raw data",
+     "hi": "कच्चे आँकड़े",
+     "gloss": {
+      "en": "data not yet put in any order",
+      "hi": "जो आँकड़े अभी किसी क्रम में नहीं"
+     }
+    },
+    {
+     "en": "Classification",
+     "hi": "वर्गीकरण",
+     "gloss": {
+      "en": "arranging things into groups by a rule",
+      "hi": "किसी आधार पर चीज़ों को समूहों में रखना"
+     }
+    },
+    {
+     "en": "Attribute",
+     "hi": "गुण",
+     "gloss": {
+      "en": "a quality that cannot be measured",
+      "hi": "वह विशेषता जो नापी नहीं जा सकती"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Chapter 2: collecting data",
+      "hi": "अध्याय 2: आँकड़े जुटाना"
+     },
+     "item": {
+      "id": "t01-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A survey of every unit of the population is a",
+       "hi": "समष्टि की हर इकाई का सर्वे कहलाता है"
+      },
+      "options": [
+       {
+        "en": "sample survey",
+        "hi": "प्रतिदर्श सर्वे"
+       },
+       {
+        "en": "pilot survey",
+        "hi": "पायलट सर्वे"
+       },
+       {
+        "en": "census",
+        "hi": "जनगणना"
+       },
+       {
+        "en": "lottery",
+        "hi": "लॉटरी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A sample covers only a part.",
+        "hi": "प्रतिदर्श सिर्फ़ एक हिस्सा लेता है।"
+       },
+       {
+        "en": "A pilot tests the form.",
+        "hi": "पायलट फ़ॉर्म की जाँच है।"
+       },
+       {
+        "en": "Every unit is covered.",
+        "hi": "हर इकाई ली जाती है।"
+       },
+       {
+        "en": "A lottery selects a sample.",
+        "hi": "लॉटरी से नमूना चुना जाता है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A kabadiwallah's shop is full of papers, bottles and tins in one heap. A buyer asks for copper wire.",
+      "hi": "कबाड़ी की दुकान में काग़ज़, बोतलें और डिब्बे एक ही ढेर में हैं। एक ग्राहक ताँबे का तार माँगता है।"
+     },
+     "question": {
+      "en": "How long will he search? What should he do first?",
+      "hi": "उसे ढूँढने में कितना समय लगेगा? उसे पहले क्या करना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Raw data",
+      "hi": "कच्चे आँकड़े"
+     },
+     "plain": {
+      "en": "Data just collected, in no order, are raw data. With marks of 100 students listed at random, even the highest mark is hard to find.",
+      "hi": "अभी-अभी जुटाए, बिना क्रम वाले आँकड़े कच्चे आँकड़े (raw data) हैं। 100 छात्रों के अंक बेतरतीब लिखे हों तो सबसे बड़ा अंक ढूँढना भी मुश्किल है।"
+     },
+     "body": [
+      {
+       "en": "Classification puts facts with similar features in the same class, so that we can find, compare and draw conclusions. The junk dealer does this with his shop.",
+       "hi": "वर्गीकरण (classification) मिलती-जुलती बातों को एक वर्ग में रखता है, ताकि ढूँढना, तुलना करना और निष्कर्ष निकालना आसान हो। कबाड़ी अपनी दुकान में यही करता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A junk dealer sorts his heap",
+      "hi": "कबाड़ी अपना ढेर छाँटता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 356\" xmlns=\"http://www.w3.org/2000/svg\"><text data-t=\"h\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"att\" x=\"180\" y=\"344\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#6D28D9\"/><path d=\"M14 250H346\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 40h332\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M180 46v70M160 116h40M128 60h104M128 60l-18 34h36zM232 60l-18 34h36z\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"180\" cy=\"46\" r=\"5\" fill=\"#FBF1D3\" stroke=\"#0369A1\" stroke-width=\"2.5\"/><text data-t=\"raw\" x=\"62\" y=\"140\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"cls\" x=\"244\" y=\"156\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><g class=\"j0\"><rect x=\"30\" y=\"196\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M34 200h16M34 204h11\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><style>.j0{animation:j0 8s ease-in-out 0s infinite both}@keyframes j0{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(140px,28px)}100%{transform:translate(0,0)}}</style><g class=\"j1\"><path d=\"M56 168h6v7l4 5v18h-14v-18l4-5z\" fill=\"#BFE3D3\" stroke=\"#0F766E\" stroke-width=\"1.5\"/></g><style>.j1{animation:j1 8s ease-in-out 0.12s infinite both}@keyframes j1{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(174px,38px)}100%{transform:translate(0,0)}}</style><g class=\"j2\"><rect x=\"82\" y=\"190\" width=\"16\" height=\"20\" rx=\"3\" fill=\"#D7DCE3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M82 196h16M82 204h16\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><style>.j2{animation:j2 8s ease-in-out 0.24s infinite both}@keyframes j2{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(216px,26px)}100%{transform:translate(0,0)}}</style><g class=\"j3\"><rect x=\"44\" y=\"214\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M48 218h16M48 222h11\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><style>.j3{animation:j3 8s ease-in-out 0.36s infinite both}@keyframes j3{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(126px,-4px)}100%{transform:translate(0,0)}}</style><g class=\"j4\"><path d=\"M100 200h6v7l4 5v18h-14v-18l4-5z\" fill=\"#BFE3D3\" stroke=\"#0F766E\" stroke-width=\"1.5\"/></g><style>.j4{animation:j4 8s ease-in-out 0.48s infinite both}@keyframes j4{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(148px,6px)}100%{transform:translate(0,0)}}</style><g class=\"j5\"><rect x=\"24\" y=\"164\" width=\"16\" height=\"20\" rx=\"3\" fill=\"#D7DCE3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M24 170h16M24 178h16\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><style>.j5{animation:j5 8s ease-in-out 0.6s infinite both}@keyframes j5{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(294px,52px)}100%{transform:translate(0,0)}}</style><g class=\"j6\"><rect x=\"70\" y=\"232\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M74 236h16M74 240h11\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><style>.j6{animation:j6 8s ease-in-out 0.72s infinite both}@keyframes j6{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(100px,-36px)}100%{transform:translate(0,0)}}</style><g class=\"j7\"><path d=\"M26 214h6v7l4 5v18h-14v-18l4-5z\" fill=\"#BFE3D3\" stroke=\"#0F766E\" stroke-width=\"1.5\"/></g><style>.j7{animation:j7 8s ease-in-out 0.84s infinite both}@keyframes j7{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(240px,-8px)}100%{transform:translate(0,0)}}</style><g class=\"j8\"><rect x=\"100\" y=\"232\" width=\"16\" height=\"20\" rx=\"3\" fill=\"#D7DCE3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M100 238h16M100 246h16\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><style>.j8{animation:j8 8s ease-in-out 0.96s infinite both}@keyframes j8{0%,12%{transform:translate(0,0)}45%,88%{transform:translate(208px,-38px)}100%{transform:translate(0,0)}}</style><text data-t=\"paper\" x=\"182\" y=\"270\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"glass\" x=\"244\" y=\"270\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"metal\" x=\"312\" y=\"270\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"rd\" x=\"180\" y=\"298\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#C2410C\"/><text data-t=\"cl\" x=\"180\" y=\"320\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0F766E\"/></svg>",
+     "texts": {
+      "h": {
+       "en": "Same things, two states",
+       "hi": "वही सामान, दो हालत"
+      },
+      "raw": {
+       "en": "Heap",
+       "hi": "ढेर"
+      },
+      "cls": {
+       "en": "Classes",
+       "hi": "वर्ग"
+      },
+      "paper": {
+       "en": "Paper",
+       "hi": "काग़ज़"
+      },
+      "glass": {
+       "en": "Glass",
+       "hi": "काँच"
+      },
+      "metal": {
+       "en": "Metal",
+       "hi": "धातु"
+      },
+      "rd": {
+       "en": "Raw data: like the mixed heap",
+       "hi": "कच्चे आँकड़े: मिले-जुले ढेर जैसे"
+      },
+      "cl": {
+       "en": "Classification: like the sorted stacks",
+       "hi": "वर्गीकरण: छँटी गड्डियों जैसा"
+      },
+      "att": {
+       "en": "Attribute: material is not measured",
+       "hi": "गुण: सामग्री नापी नहीं जाती"
+      }
+     },
+     "caption": {
+      "en": "Papers, bottles and tins move from one heap into three stacks.",
+      "hi": "काग़ज़, बोतलें और डिब्बे एक ढेर से तीन गड्डियों में जाते हैं।"
+     },
+     "alt": {
+      "en": "A shop where a mixed heap is sorted into paper, glass and metal.",
+      "hi": "एक दुकान जहाँ मिला-जुला ढेर काग़ज़, काँच और धातु में बँटता है।"
+     },
+     "notice": ""
+    },
+    {
+     "type": "lab",
+     "lab": "c11-economics-kest1-ch03-kinds",
+     "before": {
+      "en": "Eight tables are waiting to be filed. On what basis is each one classified?",
+      "hi": "आठ तालिकाएँ रखी जानी हैं। हर एक किस आधार पर वर्गीकृत है?"
+     },
+     "after": {
+      "en": "Time, place, quality or number: the basis of the classes gives the name.",
+      "hi": "समय, जगह, गुण या संख्या: वर्गों का आधार ही नाम तय करता है।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four bases of classification",
+      "hi": "वर्गीकरण के चार आधार"
+     },
+     "plain": {
+      "en": "By time it is chronological. By place it is spatial. By a quality such as gender or literacy it is qualitative. By a measured number such as height or marks it is quantitative.",
+      "hi": "समय से हो तो कालानुक्रमिक (chronological)। जगह से हो तो स्थानिक (spatial)। लिंग या साक्षरता जैसे गुण से हो तो गुणात्मक (qualitative)। ऊँचाई या अंक जैसी नापी संख्या से हो तो मात्रात्मक (quantitative)।"
+     },
+     "body": [
+      {
+       "en": "An attribute such as literacy cannot be measured, but we can note whether it is present or absent, and then split each class again, for example male and female, then married and unmarried.",
+       "hi": "साक्षरता जैसा गुण (attribute) नापा नहीं जाता, पर है या नहीं, यह दर्ज होता है। फिर हर वर्ग को दोबारा बाँट सकते हैं, जैसे पुरुष-महिला, फिर विवाहित-अविवाहित।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A table gives wheat yield for India, China, France and Canada. Name the classification.",
+      "hi": "एक तालिका में भारत, चीन, फ़्रांस और कनाडा की गेहूँ पैदावार है। वर्गीकरण का नाम बताओ।"
+     },
+     "steps": [
+      {
+       "en": "What changes from row to row? The country.",
+       "hi": "पंक्ति-दर-पंक्ति क्या बदलता है? देश।"
+      },
+      {
+       "en": "A country is a place.",
+       "hi": "देश एक जगह है।"
+      }
+     ],
+     "answer": {
+      "en": "It is a spatial classification.",
+      "hi": "यह स्थानिक वर्गीकरण है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A table gives India's population for 1951, 1961, 1971 and 1981.",
+       "hi": "एक तालिका में 1951, 1961, 1971 और 1981 की भारत की जनसंख्या है।"
+      },
+      "shown": [
+       {
+        "en": "The rows differ by year.",
+        "hi": "पंक्तियाँ साल से अलग हैं।"
+       }
+      ],
+      "item": {
+       "id": "t01-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the classification is",
+        "hi": "तो वर्गीकरण है"
+       },
+       "options": [
+        {
+         "en": "chronological",
+         "hi": "कालानुक्रमिक"
+        },
+        {
+         "en": "spatial",
+         "hi": "स्थानिक"
+        },
+        {
+         "en": "qualitative",
+         "hi": "गुणात्मक"
+        },
+        {
+         "en": "quantitative",
+         "hi": "मात्रात्मक"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Years are time.",
+         "hi": "साल समय हैं।"
+        },
+        {
+         "en": "The place is the same: India.",
+         "hi": "जगह एक ही है: भारत।"
+        },
+        {
+         "en": "No quality is used.",
+         "hi": "कोई गुण आधार नहीं।"
+        },
+        {
+         "en": "Population is counted, but the classes are years.",
+         "hi": "जनसंख्या गिनी है, पर वर्ग साल हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look at what separates the classes.",
+      "hi": "देखो वर्ग किस बात से अलग होते हैं।"
+     },
+     "item": {
+      "id": "t01-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Students grouped as literate and illiterate is",
+       "hi": "साक्षर और निरक्षर में बाँटे छात्र, यह है"
+      },
+      "options": [
+       {
+        "en": "quantitative",
+        "hi": "मात्रात्मक"
+       },
+       {
+        "en": "spatial",
+        "hi": "स्थानिक"
+       },
+       {
+        "en": "chronological",
+        "hi": "कालानुक्रमिक"
+       },
+       {
+        "en": "qualitative",
+        "hi": "गुणात्मक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing is measured.",
+        "hi": "कुछ नापा नहीं गया।"
+       },
+       {
+        "en": "No place is used.",
+        "hi": "जगह आधार नहीं।"
+       },
+       {
+        "en": "No time is used.",
+        "hi": "समय आधार नहीं।"
+       },
+       {
+        "en": "Literacy is a quality, present or absent.",
+        "hi": "साक्षरता गुण है, है या नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A table of numbers is already classified because it has rows and columns.",
+      "hi": "संख्याओं की तालिका वर्गीकृत है, क्योंकि उसमें पंक्तियाँ और खाने हैं।"
+     },
+     "right": {
+      "en": "Rows and columns do not classify. Data are classified only when similar facts are put in the same group by a rule.",
+      "hi": "पंक्तियाँ और खाने वर्गीकरण नहीं करते। वर्गीकरण तब है जब मिलती-जुलती बातें किसी नियम से एक समूह में हों।"
+     },
+     "why": {
+      "en": "A hundred marks written in ten rows are still raw.",
+      "hi": "दस पंक्तियों में लिखे सौ अंक अब भी कच्चे हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Raw data are unorganised.",
+       "hi": "कच्चे आँकड़े बिना क्रम के होते हैं।"
+      },
+      {
+       "en": "Classification groups similar facts by a rule.",
+       "hi": "वर्गीकरण मिलती-जुलती बातें नियम से समूह में रखता है।"
+      },
+      {
+       "en": "Bases: time, place, quality, quantity.",
+       "hi": "आधार: समय, जगह, गुण, मात्रा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "With one heap he may search the whole shop. With stacks of paper, glass and metal he goes straight to the metal corner and looks only among copper things.",
+      "hi": "एक ढेर में उसे पूरी दुकान खंगालनी पड़ती है। काग़ज़, काँच और धातु के अलग ढेर हों तो वह सीधे धातु वाले कोने में जाकर सिर्फ़ ताँबे में देखता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Unorganised data are called",
+       "hi": "बिना क्रम के आँकड़े कहलाते हैं"
+      },
+      "options": [
+       {
+        "en": "secondary data",
+        "hi": "द्वितीयक आँकड़े"
+       },
+       {
+        "en": "raw data",
+        "hi": "कच्चे आँकड़े"
+       },
+       {
+        "en": "classified data",
+        "hi": "वर्गीकृत आँकड़े"
+       },
+       {
+        "en": "primary data",
+        "hi": "प्राथमिक आँकड़े"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That tells the source, not the order.",
+        "hi": "यह स्रोत बताता है, क्रम नहीं।"
+       },
+       {
+        "en": "They have not been classified.",
+        "hi": "इनका वर्गीकरण नहीं हुआ।"
+       },
+       {
+        "en": "Those are already grouped.",
+        "hi": "वे पहले से समूहों में हैं।"
+       },
+       {
+        "en": "That tells who collected them.",
+        "hi": "यह बताता है किसने जुटाए।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The main purpose of classification is",
+       "hi": "वर्गीकरण का मुख्य उद्देश्य है"
+      },
+      "options": [
+       {
+        "en": "to collect more data",
+        "hi": "और आँकड़े जुटाना"
+       },
+       {
+        "en": "to remove sampling error",
+        "hi": "प्रतिचयन त्रुटि हटाना"
+       },
+       {
+        "en": "to bring order so that analysis is possible",
+        "hi": "क्रम लाना ताकि विश्लेषण हो सके"
+       },
+       {
+        "en": "to change wrong answers",
+        "hi": "ग़लत जवाब बदलना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Classifying adds no new data.",
+        "hi": "वर्गीकरण से नए आँकड़े नहीं आते।"
+       },
+       {
+        "en": "Grouping cannot do that.",
+        "hi": "समूह बनाने से यह नहीं होता।"
+       },
+       {
+        "en": "Order helps us compare and conclude.",
+        "hi": "क्रम से तुलना और निष्कर्ष आसान होते हैं।"
+       },
+       {
+        "en": "Data are not changed.",
+        "hi": "आँकड़े बदले नहीं जाते।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Production of rice in Punjab, Bihar and Assam is a",
+       "hi": "पंजाब, बिहार और असम का चावल उत्पादन है"
+      },
+      "options": [
+       {
+        "en": "spatial classification",
+        "hi": "स्थानिक वर्गीकरण"
+       },
+       {
+        "en": "chronological classification",
+        "hi": "कालानुक्रमिक वर्गीकरण"
+       },
+       {
+        "en": "qualitative classification",
+        "hi": "गुणात्मक वर्गीकरण"
+       },
+       {
+        "en": "quantitative classification",
+        "hi": "मात्रात्मक वर्गीकरण"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The classes are places.",
+        "hi": "वर्ग जगहें हैं।"
+       },
+       {
+        "en": "No years are given.",
+        "hi": "साल नहीं दिए।"
+       },
+       {
+        "en": "A state is a place, not a quality.",
+        "hi": "राज्य जगह है, गुण नहीं।"
+       },
+       {
+        "en": "The classes are not number ranges.",
+        "hi": "वर्ग संख्याओं के दायरे नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Workers grouped by daily wage of ₹200-300, ₹300-400 is",
+       "hi": "मज़दूरों को ₹200-300, ₹300-400 की दिहाड़ी में बाँटना है"
+      },
+      "options": [
+       {
+        "en": "qualitative",
+        "hi": "गुणात्मक"
+       },
+       {
+        "en": "spatial",
+        "hi": "स्थानिक"
+       },
+       {
+        "en": "chronological",
+        "hi": "कालानुक्रमिक"
+       },
+       {
+        "en": "quantitative",
+        "hi": "मात्रात्मक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Wage is not a quality.",
+        "hi": "मज़दूरी गुण नहीं।"
+       },
+       {
+        "en": "No place is used.",
+        "hi": "जगह आधार नहीं।"
+       },
+       {
+        "en": "\"Daily\" is the unit, not the classes.",
+        "hi": "\"रोज़\" इकाई है, वर्ग नहीं।"
+       },
+       {
+        "en": "Wage is a measured number.",
+        "hi": "मज़दूरी नापी हुई संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these is an attribute?",
+       "hi": "इनमें गुण कौन सा है?"
+      },
+      "options": [
+       {
+        "en": "Income",
+        "hi": "आय"
+       },
+       {
+        "en": "Religion",
+        "hi": "धर्म"
+       },
+       {
+        "en": "Age",
+        "hi": "उम्र"
+       },
+       {
+        "en": "Weight",
+        "hi": "वज़न"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Income is measured in rupees.",
+        "hi": "आय रुपयों में नापी जाती है।"
+       },
+       {
+        "en": "It cannot be measured in numbers.",
+        "hi": "यह संख्या में नापा नहीं जाता।"
+       },
+       {
+        "en": "Age is measured in years.",
+        "hi": "उम्र सालों में नापी जाती है।"
+       },
+       {
+        "en": "Weight is measured in kg.",
+        "hi": "वज़न किलो में नापते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Monthly sales of a shop from January to December form a",
+       "hi": "जनवरी से दिसंबर तक की मासिक बिक्री है"
+      },
+      "options": [
+       {
+        "en": "frequency array",
+        "hi": "बारंबारता व्यूह"
+       },
+       {
+        "en": "bivariate table",
+        "hi": "द्विचर तालिका"
+       },
+       {
+        "en": "time series",
+        "hi": "काल श्रेणी"
+       },
+       {
+        "en": "spatial series",
+        "hi": "स्थानिक श्रेणी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That counts how often each value occurs.",
+        "hi": "वह गिनता है कि हर मान कितनी बार आया।"
+       },
+       {
+        "en": "Only one variable is measured.",
+        "hi": "सिर्फ़ एक चर नापा है।"
+       },
+       {
+        "en": "Values are arranged by time.",
+        "hi": "मान समय के क्रम में हैं।"
+       },
+       {
+        "en": "The shop stays in one place.",
+        "hi": "दुकान एक ही जगह है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "Raw data are hard to draw conclusions from.",
+       "hi": "कच्चे आँकड़ों से निष्कर्ष निकालना मुश्किल है।"
+      },
+      "reason": {
+       "en": "Similar facts are not yet placed together.",
+       "hi": "मिलती-जुलती बातें अभी एक साथ नहीं रखी गईं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains the assertion. With no order, comparing takes long.",
+        "hi": "दोनों सही हैं और कारण, कथन को समझाता है। क्रम नहीं, तो तुलना में देर लगती है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. With no order, comparing takes long.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। क्रम नहीं, तो तुलना में देर लगती है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. With no order, comparing takes long.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। क्रम नहीं, तो तुलना में देर लगती है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. With no order, comparing takes long.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। क्रम नहीं, तो तुलना में देर लगती है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A table splits people into male and female, then each into married and unmarried. It is",
+       "hi": "तालिका लोगों को पुरुष-महिला, फिर विवाहित-अविवाहित में बाँटती है। यह है"
+      },
+      "options": [
+       {
+        "en": "a qualitative classification in two stages",
+        "hi": "दो चरणों वाला गुणात्मक वर्गीकरण"
+       },
+       {
+        "en": "a quantitative classification",
+        "hi": "मात्रात्मक वर्गीकरण"
+       },
+       {
+        "en": "a spatial classification",
+        "hi": "स्थानिक वर्गीकरण"
+       },
+       {
+        "en": "raw data",
+        "hi": "कच्चे आँकड़े"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two attributes are used one after another.",
+        "hi": "दो गुण एक के बाद एक लिए गए।"
+       },
+       {
+        "en": "Nothing is measured.",
+        "hi": "कुछ नापा नहीं गया।"
+       },
+       {
+        "en": "No places appear.",
+        "hi": "कोई जगह नहीं।"
+       },
+       {
+        "en": "The people are already grouped.",
+        "hi": "लोग पहले से समूहों में हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Continuous and discrete variables",
+    "hi": "सतत और विविक्त चर"
+   },
+   "short": {
+    "en": "Variables",
+    "hi": "चर"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Tell a continuous variable from a discrete one",
+     "hi": "सतत और विविक्त चर में फ़र्क़ कर पाओगे"
+    },
+    {
+     "en": "Make a frequency array",
+     "hi": "बारंबारता व्यूह बना पाओगे"
+    }
+   ],
+   "ncert": [
+    "2"
+   ],
+   "terms": [
+    {
+     "en": "Continuous variable",
+     "hi": "सतत चर",
+     "gloss": {
+      "en": "can take any value in a range",
+      "hi": "किसी दायरे का कोई भी मान ले सकता है"
+     }
+    },
+    {
+     "en": "Discrete variable",
+     "hi": "विविक्त चर",
+     "gloss": {
+      "en": "changes only in jumps",
+      "hi": "सिर्फ़ छलांगों में बदलता है"
+     }
+    },
+    {
+     "en": "Frequency array",
+     "hi": "बारंबारता व्यूह",
+     "gloss": {
+      "en": "each value of a discrete variable with its count",
+      "hi": "विविक्त चर का हर मान और उसकी गिनती"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 1: classification",
+      "hi": "टॉपिक 1: वर्गीकरण"
+     },
+     "item": {
+      "id": "t02-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A classification by height in cm is",
+       "hi": "सेमी में ऊँचाई से वर्गीकरण है"
+      },
+      "options": [
+       {
+        "en": "qualitative",
+        "hi": "गुणात्मक"
+       },
+       {
+        "en": "spatial",
+        "hi": "स्थानिक"
+       },
+       {
+        "en": "chronological",
+        "hi": "कालानुक्रमिक"
+       },
+       {
+        "en": "quantitative",
+        "hi": "मात्रात्मक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A number is not a quality.",
+        "hi": "संख्या गुण नहीं।"
+       },
+       {
+        "en": "No place is used.",
+        "hi": "जगह आधार नहीं।"
+       },
+       {
+        "en": "No time is used.",
+        "hi": "समय आधार नहीं।"
+       },
+       {
+        "en": "Height is measured.",
+        "hi": "ऊँचाई नापी जाती है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Meena is 150 cm tall. Her family has 4 members. Last year she was 144 cm and the family had 3 members.",
+      "hi": "मीना 150 सेमी लंबी है। परिवार में 4 लोग हैं। पिछले साल वह 144 सेमी थी और परिवार में 3 लोग थे।"
+     },
+     "question": {
+      "en": "Was she ever 146.3 cm? Was the family ever 3.5 members?",
+      "hi": "क्या वह कभी 146.3 सेमी थी? क्या परिवार में कभी 3.5 लोग थे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two ways a number changes",
+      "hi": "संख्या बदलने के दो तरीक़े"
+     },
+     "plain": {
+      "en": "Height passes through every value between 144 and 150 cm, so it is continuous. The number of family members jumps from 3 to 4, so it is discrete.",
+      "hi": "ऊँचाई 144 और 150 सेमी के बीच के हर मान से गुज़रती है, इसलिए सतत (continuous) है। परिवार के सदस्य 3 से सीधे 4 होते हैं, इसलिए विविक्त (discrete) है।"
+     },
+     "body": [
+      {
+       "en": "Weight, time and distance are continuous. Students in a class are discrete. A discrete variable may still take fractions such as 1/8, 1/16, 1/32, as long as it jumps from one to the next.",
+       "hi": "वज़न, समय और दूरी सतत हैं। कक्षा के छात्र विविक्त हैं। विविक्त चर 1/8, 1/16, 1/32 जैसी भिन्नें भी ले सकता है, बस एक से दूसरी पर छलांग लगाए।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Sliding and jumping",
+      "hi": "खिसकना और कूदना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 344\" xmlns=\"http://www.w3.org/2000/svg\"><style>.mk{animation:mk 8s ease-in-out infinite}@keyframes mk{0%{transform:translateY(228px)}70%,100%{transform:translateY(48px)}}.f1{animation:f1 8s step-end infinite}@keyframes f1{0%{opacity:0}18%,100%{opacity:1}}.f2{animation:f2 8s step-end infinite}@keyframes f2{0%{opacity:0}36%,100%{opacity:1}}.f3{animation:f3 8s step-end infinite}@keyframes f3{0%{opacity:0}54%,100%{opacity:1}}.f4{animation:f4 8s step-end infinite}@keyframes f4{0%{opacity:0}72%,100%{opacity:1}}</style><text data-t=\"a\" x=\"88\" y=\"24\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"b\" x=\"272\" y=\"24\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M180 36V268\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"62\" y=\"40\" width=\"18\" height=\"190\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M62 228h12\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 213h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 198h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 183h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 168h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 153h12\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 138h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 123h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 108h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 93h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 78h12\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 63h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 48h7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"44\" y=\"232\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">90</text><text x=\"44\" y=\"202\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">100</text><text x=\"44\" y=\"172\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">110</text><text x=\"44\" y=\"142\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">120</text><text x=\"44\" y=\"112\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">130</text><text x=\"44\" y=\"82\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">140</text><text x=\"44\" y=\"52\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">150</text><g class=\"mk\"><path d=\"M84 0h56\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M84 0l9-6v12z\" fill=\"#C2410C\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"f0\"><circle cx=\"212\" cy=\"172\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#0369A1\" stroke-width=\"2.5\"/><path d=\"M212 182V206M212 206L202 228M212 206L222 228M212 188L199 201M212 188L225 201\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"f1\"><circle cx=\"242\" cy=\"172\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#6D28D9\" stroke-width=\"2.5\"/><path d=\"M242 182V206M242 206L232 228M242 206L252 228M242 188L229 201M242 188L255 201\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"f2\"><circle cx=\"272\" cy=\"172\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#0F766E\" stroke-width=\"2.5\"/><path d=\"M272 182V206M272 206L262 228M272 206L282 228M272 188L259 201M272 188L285 201\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"f3\"><circle cx=\"302\" cy=\"172\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2.5\"/><path d=\"M302 182V206M302 206L292 228M302 206L312 228M302 188L289 201M302 188L315 201\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"f4\"><circle cx=\"332\" cy=\"172\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"2.5\"/><path d=\"M332 182V206M332 206L322 228M332 206L342 228M332 188L319 201M332 188L345 201\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M196 236H346\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"h\" x=\"110\" y=\"258\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"n\" x=\"272\" y=\"258\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"cv\" x=\"180\" y=\"290\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#C2410C\"/><text data-t=\"dv\" x=\"180\" y=\"310\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"fa\" x=\"180\" y=\"332\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "a": {
+       "en": "Height (cm)",
+       "hi": "ऊँचाई (सेमी)"
+      },
+      "b": {
+       "en": "Members",
+       "hi": "सदस्य"
+      },
+      "h": {
+       "en": "slides",
+       "hi": "खिसकती है"
+      },
+      "n": {
+       "en": "jumps",
+       "hi": "कूदते हैं"
+      },
+      "cv": {
+       "en": "Continuous variable: height",
+       "hi": "सतत चर: ऊँचाई"
+      },
+      "dv": {
+       "en": "Discrete variable: members",
+       "hi": "विविक्त चर: सदस्य"
+      },
+      "fa": {
+       "en": "Frequency array: count of each size",
+       "hi": "बारंबारता व्यूह: हर आकार की गिनती"
+      }
+     },
+     "caption": {
+      "en": "The height pointer glides through all values; people appear one whole person at a time.",
+      "hi": "ऊँचाई का निशान हर मान से गुज़रता है; लोग एक-एक पूरे करके आते हैं।"
+     },
+     "alt": {
+      "en": "A ruler with a gliding pointer beside figures that appear one by one.",
+      "hi": "पैमाने पर खिसकता निशान और एक-एक करके आती आकृतियाँ।"
+     },
+     "notice": ""
+    },
+    {
+     "type": "lab",
+     "lab": "c11-economics-kest1-ch03-array",
+     "before": {
+      "en": "Forty households were asked how many members they have. Which size do you expect most often?",
+      "hi": "चालीस परिवारों से पूछा गया कि घर में कितने लोग हैं। कौन सी संख्या सबसे ज़्यादा बार आएगी?"
+     },
+     "after": {
+      "en": "A discrete variable is listed value by value with a count against each: a frequency array.",
+      "hi": "विविक्त चर का हर मान और उसके आगे गिनती: यही बारंबारता व्यूह है।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The frequency array",
+      "hi": "बारंबारता व्यूह"
+     },
+     "plain": {
+      "en": "For a discrete variable we write each value with the number of times it occurs. That table is a frequency array.",
+      "hi": "विविक्त चर में हर मान के आगे लिखते हैं कि वह कितनी बार आया। यह तालिका बारंबारता व्यूह (frequency array) है।"
+     },
+     "body": [
+      {
+       "en": "Household size 1, 2, 3, 4 each gets its own row. There are no classes such as 2.5 to 3.5, because no household has those values.",
+       "hi": "घर के आकार 1, 2, 3, 4 की अपनी-अपनी पंक्ति होती है। 2.5 से 3.5 जैसे वर्ग नहीं बनते, क्योंकि किसी घर में ऐसे मान होते ही नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Phones in 10 homes: 2, 1, 3, 2, 2, 4, 1, 2, 3, 2. Make a frequency array.",
+      "hi": "10 घरों में फ़ोन: 2, 1, 3, 2, 2, 4, 1, 2, 3, 2। बारंबारता व्यूह बनाओ।"
+     },
+     "steps": [
+      {
+       "en": "List the values: 1, 2, 3, 4.",
+       "hi": "मान लिखो: 1, 2, 3, 4।"
+      },
+      {
+       "en": "Count each: 1 comes 2 times, 2 comes 5 times, 3 comes 2 times, 4 once.",
+       "hi": "गिनो: 1 दो बार, 2 पाँच बार, 3 दो बार, 4 एक बार।"
+      },
+      {
+       "en": "Check the total: 2 + 5 + 2 + 1 = 10.",
+       "hi": "जोड़ जाँचो: 2 + 5 + 2 + 1 = 10।"
+      }
+     ],
+     "answer": {
+      "en": "Frequencies 2, 5, 2, 1 for 1, 2, 3, 4 phones.",
+      "hi": "1, 2, 3, 4 फ़ोन की बारंबारता 2, 5, 2, 1।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Children in 8 families: 2, 3, 1, 2, 2, 3, 2, 1.",
+       "hi": "8 परिवारों में बच्चे: 2, 3, 1, 2, 2, 3, 2, 1।"
+      },
+      "shown": [
+       {
+        "en": "Values are 1, 2 and 3.",
+        "hi": "मान 1, 2 और 3 हैं।"
+       }
+      ],
+      "item": {
+       "id": "t02-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The frequency of 2 children is",
+        "hi": "2 बच्चों की बारंबारता है"
+       },
+       "options": [
+        {
+         "en": "2",
+         "hi": "2"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "8",
+         "hi": "8"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the value, or the count of 1.",
+         "hi": "यह मान है, या 1 की गिनती।"
+        },
+        {
+         "en": "The value 2 appears four times.",
+         "hi": "2 चार बार आया।"
+        },
+        {
+         "en": "That is the number of families.",
+         "hi": "यह परिवारों की कुल संख्या है।"
+        },
+        {
+         "en": "Count again: positions 1, 4, 5, 7.",
+         "hi": "दोबारा गिनो: स्थान 1, 4, 5, 7।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Can it take a value in between?",
+      "hi": "क्या बीच का मान हो सकता है?"
+     },
+     "item": {
+      "id": "t02-s3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which is discrete?",
+       "hi": "विविक्त कौन सा है?"
+      },
+      "options": [
+       {
+        "en": "Rainfall in mm",
+        "hi": "मिमी में वर्षा"
+       },
+       {
+        "en": "Temperature",
+        "hi": "तापमान"
+       },
+       {
+        "en": "Number of cars on a road",
+        "hi": "सड़क पर कारों की संख्या"
+       },
+       {
+        "en": "Area of a field",
+        "hi": "खेत का क्षेत्रफल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Any value is possible.",
+        "hi": "कोई भी मान हो सकता है।"
+       },
+       {
+        "en": "It passes through every value.",
+        "hi": "यह हर मान से गुज़रता है।"
+       },
+       {
+        "en": "Cars are counted in whole numbers.",
+        "hi": "कारें पूरी संख्या में गिनी जाती हैं।"
+       },
+       {
+        "en": "Area is measured, not counted.",
+        "hi": "क्षेत्रफल नापा जाता है, गिना नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A discrete variable can only take whole numbers.",
+      "hi": "विविक्त चर सिर्फ़ पूरी संख्याएँ ले सकता है।"
+     },
+     "right": {
+      "en": "It can take fractions too. What matters is that it jumps and takes no value in between, as in 1/8, 1/16, 1/32.",
+      "hi": "वह भिन्नें भी ले सकता है। ज़रूरी यह है कि वह कूदे और बीच का कोई मान न ले, जैसे 1/8, 1/16, 1/32।"
+     },
+     "why": {
+      "en": "The test is the gap, not the whole number.",
+      "hi": "पहचान अंतराल से होती है, पूरी संख्या से नहीं।"
+     }
+    },
+    {
+     "type": "examtip",
+     "marks": {
+      "en": "2 marks",
+      "hi": "2 मार्क्स"
+     },
+     "tip": {
+      "en": "Give the difference and one example of each: continuous (height), discrete (number of students).",
+      "hi": "फ़र्क़ के साथ दोनों का एक-एक उदाहरण दो: सतत (ऊँचाई), विविक्त (छात्रों की संख्या)।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Continuous: any value in a range.",
+       "hi": "सतत: दायरे का कोई भी मान।"
+      },
+      {
+       "en": "Discrete: jumps between values.",
+       "hi": "विविक्त: मानों के बीच छलांग।"
+      },
+      {
+       "en": "A discrete variable is shown as a frequency array.",
+       "hi": "विविक्त चर को बारंबारता व्यूह में दिखाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes to the first: while growing from 144 to 150 cm she passed 146.3 cm. No to the second: a family goes from 3 to 4 members in one jump.",
+      "hi": "पहले का जवाब हाँ: 144 से 150 सेमी बढ़ते हुए वह 146.3 सेमी से गुज़री। दूसरे का नहीं: परिवार 3 से 4 पर एक ही छलांग में पहुँचता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A variable that can take any value in a range is",
+       "hi": "किसी दायरे का कोई भी मान लेने वाला चर है"
+      },
+      "options": [
+       {
+        "en": "continuous",
+        "hi": "सतत"
+       },
+       {
+        "en": "discrete",
+        "hi": "विविक्त"
+       },
+       {
+        "en": "an attribute",
+        "hi": "गुण"
+       },
+       {
+        "en": "a frequency",
+        "hi": "बारंबारता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "It has no gaps.",
+        "hi": "इसमें अंतराल नहीं।"
+       },
+       {
+        "en": "That one jumps.",
+        "hi": "वह कूदता है।"
+       },
+       {
+        "en": "An attribute is not a number.",
+        "hi": "गुण संख्या नहीं होता।"
+       },
+       {
+        "en": "A frequency is a count.",
+        "hi": "बारंबारता एक गिनती है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "\"Number of students in a class\" is discrete because",
+       "hi": "\"कक्षा में छात्रों की संख्या\" विविक्त है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it is always less than 100",
+        "hi": "यह हमेशा 100 से कम होती है"
+       },
+       {
+        "en": "it never changes",
+        "hi": "यह कभी नहीं बदलती"
+       },
+       {
+        "en": "it is collected by a survey",
+        "hi": "यह सर्वे से जुटती है"
+       },
+       {
+        "en": "no value lies between 25 and 26 students",
+        "hi": "25 और 26 छात्रों के बीच कोई मान नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size does not decide this.",
+        "hi": "आकार से तय नहीं होता।"
+       },
+       {
+        "en": "Then it would not be a variable.",
+        "hi": "तब तो यह चर ही न होता।"
+       },
+       {
+        "en": "Continuous data are surveyed too.",
+        "hi": "सतत आँकड़े भी सर्वे से आते हैं।"
+       },
+       {
+        "en": "Half a student is not possible.",
+        "hi": "आधा छात्र नहीं होता।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is continuous?",
+       "hi": "सतत कौन सा है?"
+      },
+      "options": [
+       {
+        "en": "Number shown on a dice",
+        "hi": "पासे पर आई संख्या"
+       },
+       {
+        "en": "Weight of a sack of wheat",
+        "hi": "गेहूँ की बोरी का वज़न"
+       },
+       {
+        "en": "Number of shops in a market",
+        "hi": "बाज़ार में दुकानें"
+       },
+       {
+        "en": "Goals in a match",
+        "hi": "मैच में गोल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only 1 to 6, with jumps.",
+        "hi": "सिर्फ़ 1 से 6, छलांग के साथ।"
+       },
+       {
+        "en": "Any value such as 49.73 kg is possible.",
+        "hi": "49.73 किलो जैसा कोई भी मान हो सकता है।"
+       },
+       {
+        "en": "Shops are counted.",
+        "hi": "दुकानें गिनी जाती हैं।"
+       },
+       {
+        "en": "There is no half goal.",
+        "hi": "आधा गोल नहीं होता।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A frequency array is made for",
+       "hi": "बारंबारता व्यूह बनता है"
+      },
+      "options": [
+       {
+        "en": "a continuous variable",
+        "hi": "सतत चर के लिए"
+       },
+       {
+        "en": "an attribute only",
+        "hi": "सिर्फ़ गुण के लिए"
+       },
+       {
+        "en": "a discrete variable",
+        "hi": "विविक्त चर के लिए"
+       },
+       {
+        "en": "time only",
+        "hi": "सिर्फ़ समय के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It needs classes instead.",
+        "hi": "उसके लिए वर्ग चाहिए।"
+       },
+       {
+        "en": "An array lists numbers.",
+        "hi": "व्यूह में संख्याएँ होती हैं।"
+       },
+       {
+        "en": "Each value gets its own row.",
+        "hi": "हर मान की अपनी पंक्ति।"
+       },
+       {
+        "en": "That is a time series.",
+        "hi": "वह काल श्रेणी है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Sizes of 20 households have frequencies 3, 7, x, 4 for sizes 1 to 4. x is",
+       "hi": "20 घरों के आकार 1 से 4 की बारंबारता 3, 7, x, 4 है। x है"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "20 − 3 − 7 − 4 = 6.",
+        "hi": "20 − 3 − 7 − 4 = 6।"
+       },
+       {
+        "en": "That is 3 + 7 + 4, the others.",
+        "hi": "यह 3 + 7 + 4 है, बाक़ियों का जोड़।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "That is the size, not the count.",
+        "hi": "यह आकार है, गिनती नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In that table, how many households have 2 members or fewer?",
+       "hi": "उसी तालिका में 2 या कम सदस्य वाले घर कितने हैं?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Those are exactly 2.",
+        "hi": "ये ठीक 2 वाले हैं।"
+       },
+       {
+        "en": "Those are exactly 1.",
+        "hi": "ये ठीक 1 वाले हैं।"
+       },
+       {
+        "en": "That includes size 3.",
+        "hi": "इसमें आकार 3 भी जुड़ गया।"
+       },
+       {
+        "en": "3 + 7 = 10.",
+        "hi": "3 + 7 = 10।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "Time is a continuous variable.",
+       "hi": "समय सतत चर है।"
+      },
+      "reason": {
+       "en": "Between any two moments there is always another moment.",
+       "hi": "किन्हीं दो पलों के बीच हमेशा एक और पल होता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains the assertion. That is what having no gaps means.",
+        "hi": "दोनों सही हैं और कारण, कथन को समझाता है। अंतराल न होने का यही मतलब है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. That is what having no gaps means.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। अंतराल न होने का यही मतलब है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. That is what having no gaps means.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। अंतराल न होने का यही मतलब है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. That is what having no gaps means.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। अंतराल न होने का यही मतलब है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Price in a shop can only be ₹5, ₹10 or ₹20. The price is",
+       "hi": "दुकान में दाम सिर्फ़ ₹5, ₹10 या ₹20 हो सकता है। दाम है"
+      },
+      "options": [
+       {
+        "en": "continuous, as money can be divided",
+        "hi": "सतत, क्योंकि पैसा बँट सकता है"
+       },
+       {
+        "en": "discrete, as it jumps between these",
+        "hi": "विविक्त, इन्हीं के बीच कूदता है"
+       },
+       {
+        "en": "an attribute",
+        "hi": "गुण"
+       },
+       {
+        "en": "not a variable",
+        "hi": "चर नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "In this shop only three prices exist.",
+        "hi": "इस दुकान में सिर्फ़ तीन दाम हैं।"
+       },
+       {
+        "en": "No value in between is allowed here.",
+        "hi": "यहाँ बीच का कोई मान नहीं हो सकता।"
+       },
+       {
+        "en": "It is a number.",
+        "hi": "यह संख्या है।"
+       },
+       {
+        "en": "It does change from item to item.",
+        "hi": "यह चीज़-दर-चीज़ बदलता है।"
+       }
+      ],
+      "comp": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "The frequency distribution",
+    "hi": "बारंबारता बंटन"
+   },
+   "short": {
+    "en": "Classes and marks",
+    "hi": "वर्ग और वर्ग चिह्न"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Read class limits, class width and class mark",
+     "hi": "वर्ग सीमाएँ, वर्ग अंतराल और वर्ग चिह्न पढ़ पाओगे"
+    },
+    {
+     "en": "Choose the number and width of classes",
+     "hi": "वर्गों की संख्या और चौड़ाई तय कर पाओगे"
+    }
+   ],
+   "ncert": [
+    "3"
+   ],
+   "terms": [
+    {
+     "en": "Frequency distribution",
+     "hi": "बारंबारता बंटन",
+     "gloss": {
+      "en": "classes of a variable with their counts",
+      "hi": "चर के वर्ग और उनकी गिनती"
+     }
+    },
+    {
+     "en": "Class limits",
+     "hi": "वर्ग सीमाएँ",
+     "gloss": {
+      "en": "the two ends of a class",
+      "hi": "वर्ग के दोनों सिरे"
+     }
+    },
+    {
+     "en": "Class width",
+     "hi": "वर्ग अंतराल",
+     "gloss": {
+      "en": "upper limit minus lower limit",
+      "hi": "ऊपरी सीमा घटा निचली सीमा"
+     }
+    },
+    {
+     "en": "Class mark",
+     "hi": "वर्ग चिह्न",
+     "gloss": {
+      "en": "the middle value of a class",
+      "hi": "वर्ग का बीच वाला मान"
+     }
+    },
+    {
+     "en": "Range",
+     "hi": "परिसर",
+     "gloss": {
+      "en": "largest minus smallest value",
+      "hi": "सबसे बड़ा घटा सबसे छोटा मान"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 2: variables",
+      "hi": "टॉपिक 2: चर"
+     },
+     "item": {
+      "id": "t03-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A table of each value of a discrete variable with its count is a",
+       "hi": "विविक्त चर के हर मान और उसकी गिनती की तालिका है"
+      },
+      "options": [
+       {
+        "en": "time series",
+        "hi": "काल श्रेणी"
+       },
+       {
+        "en": "questionnaire",
+        "hi": "प्रश्नावली"
+       },
+       {
+        "en": "frequency array",
+        "hi": "बारंबारता व्यूह"
+       },
+       {
+        "en": "spatial table",
+        "hi": "स्थानिक तालिका"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is by time.",
+        "hi": "वह समय से है।"
+       },
+       {
+        "en": "That is the list of questions.",
+        "hi": "वह सवालों की सूची है।"
+       },
+       {
+        "en": "One row per value.",
+        "hi": "हर मान की एक पंक्ति।"
+       },
+       {
+        "en": "That is by place.",
+        "hi": "वह जगह से है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A teacher has marks of 100 students, from 0 to 100. She cannot give each mark its own row.",
+      "hi": "एक शिक्षिका के पास 100 छात्रों के 0 से 100 तक के अंक हैं। वह हर अंक को अलग पंक्ति नहीं दे सकती।"
+     },
+     "question": {
+      "en": "How can she put 101 possible marks into a short table?",
+      "hi": "101 मुमकिन अंकों को वह छोटी तालिका में कैसे रखे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Classes with their counts",
+      "hi": "वर्ग और उनकी गिनती"
+     },
+     "plain": {
+      "en": "Cut the marks into groups such as 0–10, 10–20 and count how many fall in each. The table of classes and counts is a frequency distribution.",
+      "hi": "अंकों को 0–10, 10–20 जैसे समूहों में काटो और गिनो कि हर समूह में कितने हैं। वर्ग और गिनती की यह तालिका बारंबारता बंटन (frequency distribution) है।"
+     },
+     "body": [
+      {
+       "en": "For the class 60–70, the class limits are 60 and 70, the class width is 10, and the class mark is (60 + 70) ÷ 2 = 65. The number in the class is its class frequency.",
+       "hi": "60–70 वर्ग की वर्ग सीमाएँ 60 और 70 हैं, वर्ग अंतराल 10 है और वर्ग चिह्न (60 + 70) ÷ 2 = 65 है। वर्ग में आए मानों की संख्या वर्ग बारंबारता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Marks of 100 students in classes of 10",
+      "hi": "100 छात्रों के अंक 10-10 के वर्गों में"
+     },
+     "svg": "<svg viewBox=\"0 0 360 366\" xmlns=\"http://www.w3.org/2000/svg\"><style>.h0{animation:h0 8s ease-out infinite}@keyframes h0{0%,0%{transform:scaleY(0)}15%,100%{transform:scaleY(1)}}.h1{animation:h1 8s ease-out infinite}@keyframes h1{0%,5%{transform:scaleY(0)}20%,100%{transform:scaleY(1)}}.h2{animation:h2 8s ease-out infinite}@keyframes h2{0%,10%{transform:scaleY(0)}25%,100%{transform:scaleY(1)}}.h3{animation:h3 8s ease-out infinite}@keyframes h3{0%,15%{transform:scaleY(0)}30%,100%{transform:scaleY(1)}}.h4{animation:h4 8s ease-out infinite}@keyframes h4{0%,20%{transform:scaleY(0)}35%,100%{transform:scaleY(1)}}.h5{animation:h5 8s ease-out infinite}@keyframes h5{0%,25%{transform:scaleY(0)}40%,100%{transform:scaleY(1)}}.h6{animation:h6 8s ease-out infinite}@keyframes h6{0%,30%{transform:scaleY(0)}45%,100%{transform:scaleY(1)}}.h7{animation:h7 8s ease-out infinite}@keyframes h7{0%,35%{transform:scaleY(0)}50%,100%{transform:scaleY(1)}}.h8{animation:h8 8s ease-out infinite}@keyframes h8{0%,40%{transform:scaleY(0)}55%,100%{transform:scaleY(1)}}.h9{animation:h9 8s ease-out infinite}@keyframes h9{0%,45%{transform:scaleY(0)}60%,100%{transform:scaleY(1)}}.n0{animation:n0 8s ease-out infinite}@keyframes n0{0%,10%{opacity:0}15%,100%{opacity:1}}.n1{animation:n1 8s ease-out infinite}@keyframes n1{0%,15%{opacity:0}20%,100%{opacity:1}}.n2{animation:n2 8s ease-out infinite}@keyframes n2{0%,20%{opacity:0}25%,100%{opacity:1}}.n3{animation:n3 8s ease-out infinite}@keyframes n3{0%,25%{opacity:0}30%,100%{opacity:1}}.n4{animation:n4 8s ease-out infinite}@keyframes n4{0%,30%{opacity:0}35%,100%{opacity:1}}.n5{animation:n5 8s ease-out infinite}@keyframes n5{0%,35%{opacity:0}40%,100%{opacity:1}}.n6{animation:n6 8s ease-out infinite}@keyframes n6{0%,40%{opacity:0}45%,100%{opacity:1}}.n7{animation:n7 8s ease-out infinite}@keyframes n7{0%,45%{opacity:0}50%,100%{opacity:1}}.n8{animation:n8 8s ease-out infinite}@keyframes n8{0%,50%{opacity:0}55%,100%{opacity:1}}.n9{animation:n9 8s ease-out infinite}@keyframes n9{0%,55%{opacity:0}60%,100%{opacity:1}}.a-br{animation:a-br 8s infinite}@keyframes a-br{0%,65%{opacity:0}72%,100%{opacity:1}}</style><text data-t=\"fd\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M40 40V240H344\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"h0\" style=\"transform-origin:0 240px\"><rect x=\"40\" y=\"232.5\" width=\"30\" height=\"7.5\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n0\"><text x=\"55\" y=\"224.5\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text></g><g class=\"h1\" style=\"transform-origin:0 240px\"><rect x=\"70\" y=\"180\" width=\"30\" height=\"60\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n1\"><text x=\"85\" y=\"172\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">8</text></g><g class=\"h2\" style=\"transform-origin:0 240px\"><rect x=\"100\" y=\"195\" width=\"30\" height=\"45\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n2\"><text x=\"115\" y=\"187\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">6</text></g><g class=\"h3\" style=\"transform-origin:0 240px\"><rect x=\"130\" y=\"187.5\" width=\"30\" height=\"52.5\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n3\"><text x=\"145\" y=\"179.5\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">7</text></g><g class=\"h4\" style=\"transform-origin:0 240px\"><rect x=\"160\" y=\"82.5\" width=\"30\" height=\"157.5\" fill=\"#F7C59F\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n4\"><text x=\"175\" y=\"74.5\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">21</text></g><g class=\"h5\" style=\"transform-origin:0 240px\"><rect x=\"190\" y=\"67.5\" width=\"30\" height=\"172.5\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n5\"><text x=\"205\" y=\"59.5\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">23</text></g><g class=\"h6\" style=\"transform-origin:0 240px\"><rect x=\"220\" y=\"97.5\" width=\"30\" height=\"142.5\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n6\"><text x=\"235\" y=\"89.5\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">19</text></g><g class=\"h7\" style=\"transform-origin:0 240px\"><rect x=\"250\" y=\"195\" width=\"30\" height=\"45\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n7\"><text x=\"265\" y=\"187\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">6</text></g><g class=\"h8\" style=\"transform-origin:0 240px\"><rect x=\"280\" y=\"202.5\" width=\"30\" height=\"37.5\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n8\"><text x=\"295\" y=\"194.5\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">5</text></g><g class=\"h9\" style=\"transform-origin:0 240px\"><rect x=\"310\" y=\"210\" width=\"30\" height=\"30\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"1.5\"/></g><g class=\"n9\"><text x=\"325\" y=\"202\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">4</text></g><text x=\"40\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><text x=\"70\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">10</text><text x=\"100\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">20</text><text x=\"130\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">30</text><text x=\"160\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">40</text><text x=\"190\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">50</text><text x=\"220\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">60</text><text x=\"250\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">70</text><text x=\"280\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">80</text><text x=\"310\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">90</text><text x=\"340\" y=\"256\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">100</text><path d=\"M160 262v8h30v-8\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"a-br\"/><text data-t=\"cw\" x=\"175\" y=\"290\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#C2410C\"/><path d=\"M205 237v-12\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"a-br\"/><circle cx=\"205\" cy=\"240\" r=\"4\" fill=\"#6D28D9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"cm\" x=\"180\" y=\"312\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#6D28D9\"/><text data-t=\"cl\" x=\"180\" y=\"334\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"rg\" x=\"180\" y=\"356\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0F766E\"/></svg>",
+     "texts": {
+      "fd": {
+       "en": "Frequency distribution (bar height = count)",
+       "hi": "बारंबारता बंटन (ऊँचाई = गिनती)"
+      },
+      "cw": {
+       "en": "Class width of 40–50 is 10",
+       "hi": "40–50 का वर्ग अंतराल 10"
+      },
+      "cm": {
+       "en": "Class mark of 50–60 is 55",
+       "hi": "50–60 का वर्ग चिह्न 55"
+      },
+      "cl": {
+       "en": "Class limits of 60–70: 60 and 70",
+       "hi": "60–70 की वर्ग सीमाएँ: 60 और 70"
+      },
+      "rg": {
+       "en": "Range here: 100 − 0 = 100",
+       "hi": "यहाँ परिसर: 100 − 0 = 100"
+      }
+     },
+     "caption": {
+      "en": "The bars rise one class at a time.",
+      "hi": "दंड एक-एक वर्ग करके उठते हैं।"
+     },
+     "alt": {
+      "en": "A histogram of the marks of 100 students with one class width and one class mark marked.",
+      "hi": "100 छात्रों के अंकों का आयतचित्र, एक वर्ग अंतराल और एक वर्ग चिह्न के साथ।"
+     },
+     "notice": ""
+    },
+    {
+     "type": "lab",
+     "lab": "c11-economics-kest1-ch03-width",
+     "before": {
+      "en": "These 40 dots are marks of 40 students. What happens to the picture if each class is made wider?",
+      "hi": "ये 40 बिंदु 40 छात्रों के अंक हैं। हर वर्ग चौड़ा कर दें तो तस्वीर का क्या होगा?"
+     },
+     "after": {
+      "en": "Wider classes mean fewer of them, each holding more students and showing less detail.",
+      "hi": "चौड़े वर्ग यानी कम वर्ग; हर एक में ज़्यादा छात्र और कम बारीकी।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "How many classes, how wide?",
+      "hi": "कितने वर्ग, कितने चौड़े?"
+     },
+     "plain": {
+      "en": "Usually a table has between six and fifteen classes. With equal widths, number of classes = range ÷ class width.",
+      "hi": "आम तौर पर तालिका में छह से पंद्रह वर्ग होते हैं। बराबर चौड़ाई हो तो वर्गों की संख्या = परिसर ÷ वर्ग अंतराल।"
+     },
+     "body": [
+      {
+       "en": "The range is the largest value minus the smallest. For marks from 0 to 100 and width 10, there are 100 ÷ 10 = 10 classes. Choosing the number and choosing the width are one decision.",
+       "hi": "परिसर (range) यानी सबसे बड़ा घटा सबसे छोटा मान। 0 से 100 के अंक और चौड़ाई 10 हो तो 100 ÷ 10 = 10 वर्ग। संख्या तय करना और चौड़ाई तय करना एक ही फ़ैसला है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Daily wages run from ₹150 to ₹450. You want classes of width ₹50. Find the number of classes and the class mark of the first.",
+      "hi": "दिहाड़ी ₹150 से ₹450 तक है। ₹50 चौड़े वर्ग चाहिए। वर्गों की संख्या और पहले वर्ग का वर्ग चिह्न निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Range = 450 − 150 = 300.",
+       "hi": "परिसर = 450 − 150 = 300।"
+      },
+      {
+       "en": "Classes = 300 ÷ 50 = 6.",
+       "hi": "वर्ग = 300 ÷ 50 = 6।"
+      },
+      {
+       "en": "First class 150–200; mark = (150 + 200) ÷ 2 = 175.",
+       "hi": "पहला वर्ग 150–200; चिह्न = (150 + 200) ÷ 2 = 175।"
+      }
+     ],
+     "answer": {
+      "en": "6 classes, first class mark ₹175.",
+      "hi": "6 वर्ग, पहला वर्ग चिह्न ₹175।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Heights run from 120 cm to 180 cm, with width 10.",
+       "hi": "ऊँचाइयाँ 120 से 180 सेमी तक, चौड़ाई 10।"
+      },
+      "shown": [
+       {
+        "en": "Range = 180 − 120 = 60.",
+        "hi": "परिसर = 180 − 120 = 60।"
+       }
+      ],
+      "item": {
+       "id": "t03-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The number of classes is",
+        "hi": "वर्गों की संख्या है"
+       },
+       "options": [
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "18",
+         "hi": "18"
+        },
+        {
+         "en": "60",
+         "hi": "60"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "60 ÷ 10 = 6.",
+         "hi": "60 ÷ 10 = 6।"
+        },
+        {
+         "en": "That divides 180 by 10, not the range.",
+         "hi": "यहाँ परिसर के बजाय 180 को बाँटा।"
+        },
+        {
+         "en": "That is the range itself.",
+         "hi": "यह तो परिसर है।"
+        },
+        {
+         "en": "That is the width.",
+         "hi": "यह चौड़ाई है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Add the two limits and halve.",
+      "hi": "दोनों सीमाएँ जोड़कर आधा करो।"
+     },
+     "item": {
+      "id": "t03-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The class mark of 25–35 is",
+       "hi": "25–35 का वर्ग चिह्न है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the class width.",
+        "hi": "यह वर्ग अंतराल है।"
+       },
+       {
+        "en": "You added but did not halve.",
+        "hi": "जोड़ा पर आधा नहीं किया।"
+       },
+       {
+        "en": "That is the lower limit.",
+        "hi": "यह निचली सीमा है।"
+       },
+       {
+        "en": "(25 + 35) ÷ 2 = 30.",
+        "hi": "(25 + 35) ÷ 2 = 30।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The class frequency is the class mark of that class.",
+      "hi": "वर्ग बारंबारता ही वर्ग का चिह्न है।"
+     },
+     "right": {
+      "en": "The frequency counts how many values fall in the class. The class mark is the middle value of the class.",
+      "hi": "बारंबारता बताती है कि वर्ग में कितने मान आए। वर्ग चिह्न वर्ग का बीच वाला मान है।"
+     },
+     "why": {
+      "en": "In 50–60 the frequency is 23 and the mark is 55.",
+      "hi": "50–60 में बारंबारता 23 है और चिह्न 55।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Width = upper limit − lower limit.",
+       "hi": "अंतराल = ऊपरी − निचली सीमा।"
+      },
+      {
+       "en": "Class mark = (upper + lower) ÷ 2.",
+       "hi": "वर्ग चिह्न = (ऊपरी + निचली) ÷ 2।"
+      },
+      {
+       "en": "Classes = range ÷ width.",
+       "hi": "वर्ग = परिसर ÷ अंतराल।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "She groups the marks into classes of width 10, so 101 possible marks become 10 rows, each with a count.",
+      "hi": "वह अंकों को 10 चौड़े वर्गों में बाँटती है, तो 101 मुमकिन अंक 10 पंक्तियों में आ जाते हैं, हर पंक्ति में एक गिनती।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Arrange them in classes of 10 and count each. The counts show at once that most students are between 40 and 70.",
+      "hi": "उन्हें 10-10 के वर्गों में रखकर हर वर्ग गिनो। गिनती तुरंत दिखाती है कि ज़्यादातर छात्र 40 से 70 के बीच हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The difference between the upper and lower class limits is the",
+       "hi": "ऊपरी और निचली वर्ग सीमा का अंतर है"
+      },
+      "options": [
+       {
+        "en": "class mark",
+        "hi": "वर्ग चिह्न"
+       },
+       {
+        "en": "class width",
+        "hi": "वर्ग अंतराल"
+       },
+       {
+        "en": "class frequency",
+        "hi": "वर्ग बारंबारता"
+       },
+       {
+        "en": "range",
+        "hi": "परिसर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The mark is the middle.",
+        "hi": "चिह्न बीच का मान है।"
+       },
+       {
+        "en": "It is how wide the class is.",
+        "hi": "यह वर्ग की चौड़ाई है।"
+       },
+       {
+        "en": "That is a count.",
+        "hi": "वह गिनती है।"
+       },
+       {
+        "en": "Range is for all the data.",
+        "hi": "परिसर पूरे आँकड़ों का होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do we use a class mark?",
+       "hi": "वर्ग चिह्न क्यों लेते हैं?"
+      },
+      "options": [
+       {
+        "en": "It is the most common value in the data",
+        "hi": "वह आँकड़ों का सबसे आम मान है"
+       },
+       {
+        "en": "It tells how many are in the class",
+        "hi": "वह बताता है वर्ग में कितने हैं"
+       },
+       {
+        "en": "It stands for all values of the class in later calculations",
+        "hi": "आगे की गणना में वह वर्ग के सभी मानों की जगह लेता है"
+       },
+       {
+        "en": "It removes the need for classes",
+        "hi": "उससे वर्ग बनाने की ज़रूरत नहीं रहती"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is only the middle of a class.",
+        "hi": "वह सिर्फ़ वर्ग का बीच है।"
+       },
+       {
+        "en": "The frequency does that.",
+        "hi": "यह काम बारंबारता का है।"
+       },
+       {
+        "en": "Single values are no longer used.",
+        "hi": "अलग-अलग मान आगे काम नहीं आते।"
+       },
+       {
+        "en": "It comes from a class.",
+        "hi": "वह वर्ग से ही बनता है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For the class 40–50, the class mark is",
+       "hi": "40–50 का वर्ग चिह्न है"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "(40 + 50) ÷ 2.",
+        "hi": "(40 + 50) ÷ 2।"
+       },
+       {
+        "en": "That is the width.",
+        "hi": "यह अंतराल है।"
+       },
+       {
+        "en": "Halve the sum.",
+        "hi": "जोड़ को आधा करो।"
+       },
+       {
+        "en": "That is the upper limit.",
+        "hi": "यह ऊपरी सीमा है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Values run from 20 to 100 and the width is 10. Number of classes is",
+       "hi": "मान 20 से 100 तक, अंतराल 10। वर्गों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That divides 100, not the range.",
+        "hi": "100 को बाँटा, परिसर को नहीं।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह परिसर है।"
+       },
+       {
+        "en": "You added 20 instead of subtracting.",
+        "hi": "20 घटाने के बजाय जोड़ा।"
+       },
+       {
+        "en": "(100 − 20) ÷ 10 = 8.",
+        "hi": "(100 − 20) ÷ 10 = 8।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A class has mark 35 and width 10. Its limits are",
+       "hi": "एक वर्ग का चिह्न 35 और अंतराल 10 है। सीमाएँ हैं"
+      },
+      "options": [
+       {
+        "en": "25 and 45",
+        "hi": "25 और 45"
+       },
+       {
+        "en": "30 and 40",
+        "hi": "30 और 40"
+       },
+       {
+        "en": "35 and 45",
+        "hi": "35 और 45"
+       },
+       {
+        "en": "10 and 35",
+        "hi": "10 और 35"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives a width of 20.",
+        "hi": "इससे अंतराल 20 होता है।"
+       },
+       {
+        "en": "Half the width on each side of 35.",
+        "hi": "35 के दोनों ओर आधा अंतराल।"
+       },
+       {
+        "en": "Then the mark would be 40.",
+        "hi": "तब चिह्न 40 होता।"
+       },
+       {
+        "en": "The width is not a limit.",
+        "hi": "अंतराल कोई सीमा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the marks data, classes 40–50, 50–60 and 60–70 hold 21, 23 and 19 of 100 students. Together they hold",
+       "hi": "अंकों में 40–50, 50–60, 60–70 में 100 में से 21, 23 और 19 छात्र हैं। कुल हिस्सा"
+      },
+      "options": [
+       {
+        "en": "23%",
+        "hi": "23%"
+       },
+       {
+        "en": "37%",
+        "hi": "37%"
+       },
+       {
+        "en": "63%",
+        "hi": "63%"
+       },
+       {
+        "en": "44%",
+        "hi": "44%"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is only the biggest class.",
+        "hi": "यह सिर्फ़ सबसे बड़ा वर्ग है।"
+       },
+       {
+        "en": "That is the other classes.",
+        "hi": "यह बाक़ी वर्ग हैं।"
+       },
+       {
+        "en": "21 + 23 + 19 = 63 of 100.",
+        "hi": "21 + 23 + 19 = 100 में 63।"
+       },
+       {
+        "en": "You added only two classes.",
+        "hi": "सिर्फ़ दो वर्ग जोड़े।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "Making classes very wide gives a short table.",
+       "hi": "वर्ग बहुत चौड़े रखने से तालिका छोटी बनती है।"
+      },
+      "reason": {
+       "en": "The number of classes is range divided by width.",
+       "hi": "वर्गों की संख्या = परिसर ÷ अंतराल।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains the assertion. A bigger divisor gives fewer classes.",
+        "hi": "दोनों सही हैं और कारण, कथन को समझाता है। भाजक बड़ा तो वर्ग कम।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. A bigger divisor gives fewer classes.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। भाजक बड़ा तो वर्ग कम।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. A bigger divisor gives fewer classes.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। भाजक बड़ा तो वर्ग कम।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. A bigger divisor gives fewer classes.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। भाजक बड़ा तो वर्ग कम।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A table of 500 values uses only 2 classes. The problem is",
+       "hi": "500 मानों की तालिका में सिर्फ़ 2 वर्ग हैं। दिक़्क़त है"
+      },
+      "options": [
+       {
+        "en": "almost all detail is lost",
+        "hi": "लगभग सारी बारीकी खो जाती है"
+       },
+       {
+        "en": "the frequencies no longer add to 500",
+        "hi": "बारंबारता का जोड़ 500 नहीं रहता"
+       },
+       {
+        "en": "class marks cannot be found",
+        "hi": "वर्ग चिह्न नहीं निकलते"
+       },
+       {
+        "en": "the range becomes 2",
+        "hi": "परिसर 2 हो जाता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two counts say very little.",
+        "hi": "दो गिनतियाँ बहुत कम बताती हैं।"
+       },
+       {
+        "en": "Every value is still counted.",
+        "hi": "हर मान अब भी गिना जाता है।"
+       },
+       {
+        "en": "Every class has a middle.",
+        "hi": "हर वर्ग का बीच होता है।"
+       },
+       {
+        "en": "Range depends on the data.",
+        "hi": "परिसर आँकड़ों से तय है।"
+       }
+      ],
+      "comp": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Exclusive, inclusive and tally marks",
+    "hi": "अपवर्जी, समावेशी और टैली"
+   },
+   "short": {
+    "en": "Class limits",
+    "hi": "वर्ग की सीमाएँ"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Place a value that falls on a class limit",
+     "hi": "सीमा पर पड़ा मान सही वर्ग में रख पाओगे"
+    },
+    {
+     "en": "Adjust inclusive classes of a continuous variable",
+     "hi": "सतत चर के समावेशी वर्ग समायोजित कर पाओगे"
+    },
+    {
+     "en": "Count with tally marks",
+     "hi": "टैली से गिन पाओगे"
+    }
+   ],
+   "ncert": [
+    "4"
+   ],
+   "terms": [
+    {
+     "en": "Exclusive method",
+     "hi": "अपवर्जी विधि",
+     "gloss": {
+      "en": "one limit is left out of the class",
+      "hi": "एक सीमा वर्ग से बाहर रहती है"
+     }
+    },
+    {
+     "en": "Inclusive method",
+     "hi": "समावेशी विधि",
+     "gloss": {
+      "en": "both limits are counted in the class",
+      "hi": "दोनों सीमाएँ वर्ग में गिनी जाती हैं"
+     }
+    },
+    {
+     "en": "Tally mark",
+     "hi": "टैली चिह्न",
+     "gloss": {
+      "en": "a short stroke for each value counted",
+      "hi": "हर गिने मान के लिए एक छोटी रेखा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 3: class limits",
+      "hi": "टॉपिक 3: वर्ग सीमाएँ"
+     },
+     "item": {
+      "id": "t04-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The class limits of 30–40 are",
+       "hi": "30–40 की वर्ग सीमाएँ हैं"
+      },
+      "options": [
+       {
+        "en": "35 and 10",
+        "hi": "35 और 10"
+       },
+       {
+        "en": "0 and 40",
+        "hi": "0 और 40"
+       },
+       {
+        "en": "30 and 35",
+        "hi": "30 और 35"
+       },
+       {
+        "en": "30 and 40",
+        "hi": "30 और 40"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Those are the mark and width.",
+        "hi": "ये चिह्न और अंतराल हैं।"
+       },
+       {
+        "en": "The class starts at 30.",
+        "hi": "वर्ग 30 से शुरू है।"
+       },
+       {
+        "en": "35 is the middle.",
+        "hi": "35 बीच है।"
+       },
+       {
+        "en": "The two ends of the class.",
+        "hi": "वर्ग के दोनों सिरे।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A table has classes 10–20 and 20–30. A student scored exactly 20.",
+      "hi": "तालिका में 10–20 और 20–30 वर्ग हैं। एक छात्र के ठीक 20 अंक हैं।"
+     },
+     "question": {
+      "en": "In which class should the 20 be counted? Can it go in both?",
+      "hi": "20 को किस वर्ग में गिनें? क्या दोनों में गिन सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two rules for the limits",
+      "hi": "सीमाओं के दो नियम"
+     },
+     "plain": {
+      "en": "In the exclusive method with the upper limit left out, 20 goes into 20–30. In the inclusive method classes are written 11–20, 21–30, and both limits belong to the class.",
+      "hi": "अपवर्जी (exclusive) विधि में ऊपरी सीमा बाहर हो तो 20, 20–30 में जाता है। समावेशी (inclusive) विधि में वर्ग 11–20, 21–30 लिखते हैं और दोनों सीमाएँ उसी वर्ग की हैं।"
+     },
+     "body": [
+      {
+       "en": "Every value must be counted once and only once. We may also leave out the lower limit instead; what matters is to fix one rule before counting.",
+       "hi": "हर मान एक बार, सिर्फ़ एक बार गिना जाए। चाहें तो निचली सीमा बाहर रखें; ज़रूरी यह है कि गिनने से पहले एक नियम तय हो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Where does 20 go?",
+      "hi": "20 कहाँ जाएगा?"
+     },
+     "svg": "<svg viewBox=\"0 0 360 392\" xmlns=\"http://www.w3.org/2000/svg\"><style>.a-hop{animation:a-hop 10s ease-in-out infinite}@keyframes a-hop{0%,8%{transform:translate(0,0)}22%,42%{transform:translate(105px,92px)}55%,60%{transform:translate(0,0)}74%,94%{transform:translate(-105px,92px)}100%{transform:translate(0,0)}}.t4{stroke-dasharray:130;animation:t4 8s infinite}@keyframes t4{0%{stroke-dashoffset:130}50%,100%{stroke-dashoffset:0}}.t5{animation:t5 8s infinite}@keyframes t5{0%,50%{opacity:0}60%,100%{opacity:1}}</style><rect x=\"16\" y=\"112\" width=\"118\" height=\"74\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"c1\" x=\"75\" y=\"204\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"226\" y=\"112\" width=\"118\" height=\"74\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"c2\" x=\"285\" y=\"204\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ex2\" x=\"285\" y=\"222\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"in2\" x=\"75\" y=\"222\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#6D28D9\"/><g class=\"a-hop\"><circle cx=\"180\" cy=\"76\" r=\"17\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2.5\"/><text x=\"180\" y=\"81\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">20</text></g><text data-t=\"tl\" x=\"180\" y=\"256\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M112 270v28M123 270v28M134 270v28M145 270v28\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t4\"/><path d=\"M106 294L151 274\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t5\"/><text data-t=\"five\" x=\"232\" y=\"290\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"em\" x=\"180\" y=\"326\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"im\" x=\"180\" y=\"350\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#6D28D9\"/><text data-t=\"tm\" x=\"180\" y=\"376\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "c1": {
+       "en": "10–20 / 11–20",
+       "hi": "10–20 / 11–20 वर्ग"
+      },
+      "c2": {
+       "en": "20–30 / 21–30",
+       "hi": "20–30 / 21–30 वर्ग"
+      },
+      "ex2": {
+       "en": "exclusive: here",
+       "hi": "अपवर्जी: यहाँ"
+      },
+      "in2": {
+       "en": "inclusive: here",
+       "hi": "समावेशी: यहाँ"
+      },
+      "tl": {
+       "en": "Counting in fives",
+       "hi": "पाँच-पाँच में गिनती"
+      },
+      "five": {
+       "en": "5",
+       "hi": "5"
+      },
+      "em": {
+       "en": "Exclusive method: 20 goes to 20–30",
+       "hi": "अपवर्जी विधि: 20, 20–30 में"
+      },
+      "im": {
+       "en": "Inclusive method: 20 stays in 11–20",
+       "hi": "समावेशी विधि: 20, 11–20 में"
+      },
+      "tm": {
+       "en": "Tally mark: one stroke per value",
+       "hi": "टैली चिह्न: हर मान की एक रेखा"
+      }
+     },
+     "caption": {
+      "en": "The value 20 drops into one box under each rule, and strokes are tallied in fives.",
+      "hi": "20 हर नियम में एक डिब्बे में गिरता है, और रेखाएँ पाँच-पाँच में गिनी जाती हैं।"
+     },
+     "alt": {
+      "en": "Two boxes for classes, a ball marked 20 falling right under one rule and left under the other, and five tally strokes.",
+      "hi": "वर्गों के दो डिब्बे, 20 वाली गेंद एक नियम में दाएँ और दूसरे में बाएँ गिरती है, और पाँच टैली रेखाएँ।"
+     },
+     "notice": ""
+    },
+    {
+     "type": "lab",
+     "lab": "c11-economics-kest1-ch03-rule",
+     "before": {
+      "en": "The orange dots are marks that sit exactly on a class limit. What happens to them when the rule changes?",
+      "hi": "नारंगी बिंदु वे अंक हैं जो ठीक सीमा पर हैं। नियम बदलने पर इनका क्या होगा?"
+     },
+     "after": {
+      "en": "Only the values on a limit move. The rule decides them, so it must be stated.",
+      "hi": "सिर्फ़ सीमा वाले मान हिलते हैं। उनका वर्ग नियम तय करता है, इसलिए नियम बताना ज़रूरी है।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Adjusting the gap, and tallying",
+      "hi": "अंतराल भरना और टैली"
+     },
+     "plain": {
+      "en": "Inclusive classes such as 800–899, 900–999 leave a gap of 1. For a continuous variable like income, take half the gap, 0.5, from every lower limit and add it to every upper limit.",
+      "hi": "800–899, 900–999 जैसे समावेशी वर्गों के बीच 1 का अंतर रहता है। आय जैसे सतत चर में इस अंतर का आधा, 0.5, हर निचली सीमा से घटाओ और हर ऊपरी सीमा में जोड़ो।"
+     },
+     "body": [
+      {
+       "en": "The classes become 799.5–899.5, 899.5–999.5, with no gap. To count, put one tally mark per value; the fifth stroke crosses the other four, so bundles are read in fives.",
+       "hi": "वर्ग बनते हैं 799.5–899.5, 899.5–999.5, बिना अंतर के। गिनने के लिए हर मान पर एक टैली चिह्न; पाँचवीं रेखा चार को काटती है, तो पाँच-पाँच के बंडल पढ़े जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Adjust the inclusive classes 10–19, 20–29, 30–39.",
+      "hi": "समावेशी वर्ग 10–19, 20–29, 30–39 को समायोजित करो।"
+     },
+     "steps": [
+      {
+       "en": "Gap = 20 − 19 = 1.",
+       "hi": "अंतर = 20 − 19 = 1।"
+      },
+      {
+       "en": "Half of the gap = 0.5.",
+       "hi": "अंतर का आधा = 0.5।"
+      },
+      {
+       "en": "Subtract 0.5 from lower limits and add 0.5 to upper limits.",
+       "hi": "निचली सीमाओं से 0.5 घटाओ, ऊपरी में 0.5 जोड़ो।"
+      }
+     ],
+     "answer": {
+      "en": "9.5–19.5, 19.5–29.5, 29.5–39.5.",
+      "hi": "9.5–19.5, 19.5–29.5, 29.5–39.5।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Adjust the class 101–110 when the next class is 111–120.",
+       "hi": "अगला वर्ग 111–120 हो तो 101–110 को समायोजित करो।"
+      },
+      "shown": [
+       {
+        "en": "Gap = 111 − 110 = 1, half = 0.5.",
+        "hi": "अंतर = 111 − 110 = 1, आधा = 0.5।"
+       }
+      ],
+      "item": {
+       "id": "t04-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The adjusted class is",
+        "hi": "समायोजित वर्ग है"
+       },
+       "options": [
+        {
+         "en": "101.5–110.5",
+         "hi": "101.5–110.5"
+        },
+        {
+         "en": "100.5–110.5",
+         "hi": "100.5–110.5"
+        },
+        {
+         "en": "100–111",
+         "hi": "100–111"
+        },
+        {
+         "en": "101–111",
+         "hi": "101–111"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The lower limit must go down.",
+         "hi": "निचली सीमा घटनी चाहिए।"
+        },
+        {
+         "en": "Lower minus 0.5, upper plus 0.5.",
+         "hi": "निचली −0.5, ऊपरी +0.5।"
+        },
+        {
+         "en": "That uses the whole gap.",
+         "hi": "इसमें पूरा अंतर लगा दिया।"
+        },
+        {
+         "en": "Only the upper limit moved, and by the whole gap.",
+         "hi": "सिर्फ़ ऊपरी सीमा पूरे अंतर से बढ़ाई।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Upper limit left out.",
+      "hi": "ऊपरी सीमा बाहर है।"
+     },
+     "item": {
+      "id": "t04-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Classes 30–40, 40–50 with the upper limit excluded. The value 40 goes in",
+       "hi": "ऊपरी सीमा बाहर, वर्ग 30–40, 40–50। 40 जाएगा"
+      },
+      "options": [
+       {
+        "en": "30–40",
+        "hi": "30 से 40"
+       },
+       {
+        "en": "both",
+        "hi": "दोनों में"
+       },
+       {
+        "en": "40–50",
+        "hi": "40 से 50"
+       },
+       {
+        "en": "neither",
+        "hi": "किसी में नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There 40 is the excluded upper limit.",
+        "hi": "वहाँ 40 बाहर रखी ऊपरी सीमा है।"
+       },
+       {
+        "en": "Then it is counted twice.",
+        "hi": "तब वह दो बार गिना जाएगा।"
+       },
+       {
+        "en": "40 is left out of 30–40.",
+        "hi": "40, 30–40 से बाहर है।"
+       },
+       {
+        "en": "Every value must be counted once.",
+        "hi": "हर मान एक बार गिनना है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In 10–20 and 20–30, the value 20 should be counted in both.",
+      "hi": "10–20 और 20–30 में 20 दोनों में गिनना चाहिए।"
+     },
+     "right": {
+      "en": "Each value is counted only once. Fix which limit is excluded.",
+      "hi": "हर मान एक ही बार गिना जाता है। तय करो कि कौन सी सीमा बाहर है।"
+     },
+     "why": {
+      "en": "Otherwise the frequencies add to more than the number of values.",
+      "hi": "वरना बारंबारता का जोड़ मानों की संख्या से ज़्यादा होगा।"
+     }
+    },
+    {
+     "type": "examtip",
+     "marks": {
+      "en": "3 marks",
+      "hi": "3 मार्क्स"
+     },
+     "tip": {
+      "en": "In a construction question, write your rule (\"upper limit excluded\"), the tally marks and a total that matches the number of values.",
+      "hi": "बंटन बनाने के सवाल में अपना नियम (\"ऊपरी सीमा बाहर\"), टैली और मानों की संख्या से मिलता जोड़ लिखो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Exclusive: one limit is left out.",
+       "hi": "अपवर्जी: एक सीमा बाहर।"
+      },
+      {
+       "en": "Inclusive: both limits stay.",
+       "hi": "समावेशी: दोनों सीमाएँ अंदर।"
+      },
+      {
+       "en": "Adjust by half the gap.",
+       "hi": "अंतर के आधे से समायोजन करो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Only in one class. With the upper limit excluded, 20 goes into 20–30. Counting it twice would make the total wrong.",
+      "hi": "सिर्फ़ एक वर्ग में। ऊपरी सीमा बाहर हो तो 20, 20–30 में जाता है। दो बार गिनने से जोड़ ग़लत होगा।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In the inclusive method",
+       "hi": "समावेशी विधि में"
+      },
+      "options": [
+       {
+        "en": "both limits belong to the class",
+        "hi": "दोनों सीमाएँ वर्ग की होती हैं"
+       },
+       {
+        "en": "both limits are left out",
+        "hi": "दोनों सीमाएँ बाहर होती हैं"
+       },
+       {
+        "en": "only the upper limit is left out",
+        "hi": "सिर्फ़ ऊपरी सीमा बाहर"
+       },
+       {
+        "en": "classes have no limits",
+        "hi": "वर्गों की सीमा नहीं होती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both ends are counted.",
+        "hi": "दोनों सिरे गिने जाते हैं।"
+       },
+       {
+        "en": "Then limit values would be lost.",
+        "hi": "तब सीमा वाले मान छूट जाते।"
+       },
+       {
+        "en": "That is exclusive.",
+        "hi": "यह अपवर्जी है।"
+       },
+       {
+        "en": "Every class has limits.",
+        "hi": "हर वर्ग की सीमा होती है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is the gap between 899 and 900 adjusted for income?",
+       "hi": "आय में 899 और 900 के बीच का अंतर क्यों भरते हैं?"
+      },
+      "options": [
+       {
+        "en": "To make the frequencies larger",
+        "hi": "बारंबारता बढ़ाने के लिए"
+       },
+       {
+        "en": "To change the number of employees",
+        "hi": "कर्मचारियों की संख्या बदलने के लिए"
+       },
+       {
+        "en": "Because limits must be whole numbers",
+        "hi": "क्योंकि सीमाएँ पूरी संख्या हों"
+       },
+       {
+        "en": "Income is continuous, so a value like 899.60 needs a class",
+        "hi": "आय सतत है, इसलिए 899.60 जैसे मान को भी वर्ग चाहिए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No value is added.",
+        "hi": "कोई मान जुड़ता नहीं।"
+       },
+       {
+        "en": "The data stay the same.",
+        "hi": "आँकड़े वही रहते हैं।"
+       },
+       {
+        "en": "The new limits end in .5.",
+        "hi": "नई सीमाएँ .5 वाली हैं।"
+       },
+       {
+        "en": "Without adjusting it fits nowhere.",
+        "hi": "बिना समायोजन वह कहीं नहीं आता।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Classes 0–10, 10–20 with the upper limit excluded. Values 5, 10, 10, 15. Frequency of 10–20 is",
+       "hi": "ऊपरी सीमा बाहर। मान 5, 10, 10, 15। 10–20 की बारंबारता है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The two 10s belong here too.",
+        "hi": "दोनों 10 भी यहीं हैं।"
+       },
+       {
+        "en": "10, 10 and 15.",
+        "hi": "10, 10 और 15।"
+       },
+       {
+        "en": "5 is in 0–10.",
+        "hi": "5, 0–10 में है।"
+       },
+       {
+        "en": "Count 15 as well.",
+        "hi": "15 भी गिनो।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The adjusted form of 50–59 (next class 60–69) is",
+       "hi": "50–59 (अगला 60–69) का समायोजित रूप है"
+      },
+      "options": [
+       {
+        "en": "50.5–58.5",
+        "hi": "50.5–58.5"
+       },
+       {
+        "en": "49–60",
+        "hi": "49–60"
+       },
+       {
+        "en": "49.5–59.5",
+        "hi": "49.5–59.5"
+       },
+       {
+        "en": "50–60",
+        "hi": "50–60"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Signs are reversed.",
+        "hi": "चिह्न उलटे लगाए।"
+       },
+       {
+        "en": "The whole gap was used on both sides.",
+        "hi": "दोनों ओर पूरा अंतर लगाया।"
+       },
+       {
+        "en": "Half the gap on each side.",
+        "hi": "दोनों ओर अंतर का आधा।"
+       },
+       {
+        "en": "Only the upper limit moved.",
+        "hi": "सिर्फ़ ऊपरी सीमा बढ़ाई।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A class shows two bundles of five tallies and three more strokes. Frequency is",
+       "hi": "एक वर्ग में पाँच-पाँच के दो बंडल और तीन रेखाएँ हैं। बारंबारता है"
+      },
+      "options": [
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 + 5 + 3.",
+        "hi": "5 + 5 + 3।"
+       },
+       {
+        "en": "A bundle is five, not four.",
+        "hi": "बंडल पाँच का है, चार का नहीं।"
+       },
+       {
+        "en": "Count both bundles and the strokes.",
+        "hi": "दोनों बंडल और रेखाएँ गिनो।"
+       },
+       {
+        "en": "One bundle was missed.",
+        "hi": "एक बंडल छूट गया।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The class mark of the adjusted class 799.5–899.5 is",
+       "hi": "समायोजित वर्ग 799.5–899.5 का चिह्न है"
+      },
+      "options": [
+       {
+        "en": "849",
+        "hi": "849"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "899.5",
+        "hi": "899.5"
+       },
+       {
+        "en": "849.5",
+        "hi": "849.5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Add the .5 parts too.",
+        "hi": ".5 वाले भाग भी जोड़ो।"
+       },
+       {
+        "en": "That is the width.",
+        "hi": "यह अंतराल है।"
+       },
+       {
+        "en": "That is the upper limit.",
+        "hi": "यह ऊपरी सीमा है।"
+       },
+       {
+        "en": "(799.5 + 899.5) ÷ 2.",
+        "hi": "(799.5 + 899.5) ÷ 2।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q7",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "Exclusive classes leave no gap between them.",
+       "hi": "अपवर्जी वर्गों के बीच अंतर नहीं रहता।"
+      },
+      "reason": {
+       "en": "The upper limit of one class is the lower limit of the next.",
+       "hi": "एक वर्ग की ऊपरी सीमा अगले की निचली सीमा है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains the assertion. The classes touch.",
+        "hi": "दोनों सही हैं और कारण, कथन को समझाता है। वर्ग आपस में जुड़े हैं।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. The classes touch.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। वर्ग आपस में जुड़े हैं।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. The classes touch.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। वर्ग आपस में जुड़े हैं।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. The classes touch.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। वर्ग आपस में जुड़े हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Frequencies of a table add to 53, but only 50 students sat the test. The likely mistake is",
+       "hi": "बारंबारता का जोड़ 53 है, पर परीक्षा 50 छात्रों ने दी। संभावित ग़लती"
+      },
+      "options": [
+       {
+        "en": "classes are too wide",
+        "hi": "वर्ग बहुत चौड़े हैं"
+       },
+       {
+        "en": "some limit values were counted in two classes",
+        "hi": "कुछ सीमा वाले मान दो वर्गों में गिने"
+       },
+       {
+        "en": "the class marks are wrong",
+        "hi": "वर्ग चिह्न ग़लत हैं"
+       },
+       {
+        "en": "the range is small",
+        "hi": "परिसर छोटा है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Width does not change the total.",
+        "hi": "चौड़ाई से जोड़ नहीं बदलता।"
+       },
+       {
+        "en": "Double counting raises the total.",
+        "hi": "दोहरी गिनती से जोड़ बढ़ता है।"
+       },
+       {
+        "en": "Marks are not used in counting.",
+        "hi": "गिनती में चिह्न नहीं लगते।"
+       },
+       {
+        "en": "Range does not change the total.",
+        "hi": "परिसर से जोड़ नहीं बदलता।"
+       }
+      ],
+      "comp": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Loss of information and unequal classes",
+    "hi": "जानकारी का नुक़सान और असमान वर्ग"
+   },
+   "short": {
+    "en": "What grouping hides",
+    "hi": "समूह क्या छिपाता है"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Explain loss of information",
+     "hi": "जानकारी का नुक़सान समझा पाओगे"
+    },
+    {
+     "en": "Say when unequal classes help",
+     "hi": "बता पाओगे कि असमान वर्ग कब काम आते हैं"
+    }
+   ],
+   "ncert": [
+    "5"
+   ],
+   "terms": [
+    {
+     "en": "Loss of information",
+     "hi": "जानकारी का नुक़सान",
+     "gloss": {
+      "en": "single values disappear after grouping",
+      "hi": "समूह बनाने पर अलग-अलग मान ग़ायब हो जाते हैं"
+     }
+    },
+    {
+     "en": "Unequal classes",
+     "hi": "असमान वर्ग",
+     "gloss": {
+      "en": "classes of different widths",
+      "hi": "अलग-अलग चौड़ाई के वर्ग"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 3: class mark",
+      "hi": "टॉपिक 3: वर्ग चिह्न"
+     },
+     "item": {
+      "id": "t05-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The class mark of 20–30 is",
+       "hi": "20–30 का वर्ग चिह्न है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the width.",
+        "hi": "यह अंतराल है।"
+       },
+       {
+        "en": "The lower limit.",
+        "hi": "निचली सीमा।"
+       },
+       {
+        "en": "(20 + 30) ÷ 2.",
+        "hi": "(20 + 30) ÷ 2।"
+       },
+       {
+        "en": "The upper limit.",
+        "hi": "ऊपरी सीमा।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Six students in the class 20–30 scored 25, 25, 20, 22, 25 and 28. The table only says \"20–30: 6\".",
+      "hi": "20–30 वर्ग के छह छात्रों के अंक 25, 25, 20, 22, 25 और 28 हैं। तालिका सिर्फ़ कहती है \"20–30: 6\"।"
+     },
+     "question": {
+      "en": "Can you get the six marks back from the table?",
+      "hi": "क्या तालिका से वे छह अंक वापस मिल सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What the table forgets",
+      "hi": "तालिका क्या भूलती है"
+     },
+     "plain": {
+      "en": "Once values are grouped, only the count stays. Every value in 20–30 is treated as the class mark 25. This is loss of information.",
+      "hi": "समूह बनते ही सिर्फ़ गिनती बचती है। 20–30 का हर मान वर्ग चिह्न 25 मान लिया जाता है। यही जानकारी का नुक़सान (loss of information) है।"
+     },
+     "body": [
+      {
+       "en": "We accept it because a short table lets us see the pattern, which the long list of raw data hides. But results worked out from class marks may differ a little from results from the actual values.",
+       "hi": "हम इसे मानते हैं, क्योंकि छोटी तालिका में पैटर्न दिखता है, जो कच्ची लंबी सूची में छिप जाता है। पर वर्ग चिह्न से निकले नतीजे असली मानों वाले नतीजों से थोड़े अलग हो सकते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Six marks become one class mark",
+      "hi": "छह अंक एक वर्ग चिह्न बन जाते हैं"
+     },
+     "svg": "<svg viewBox=\"0 0 360 374\" xmlns=\"http://www.w3.org/2000/svg\"><style>.mk5{stroke-dasharray:6 5}</style><text data-t=\"cl\" x=\"180\" y=\"24\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M40 166H320\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 166v7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"40\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">20</text><path d=\"M96 166v7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"96\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">22</text><path d=\"M152 166v7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">24</text><path d=\"M208 166v7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"208\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">26</text><path d=\"M264 166v7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"264\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">28</text><path d=\"M320 166v7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"320\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">30</text><path d=\"M180 166v-116\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"mk5\"/><text x=\"180\" y=\"44\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#6D28D9\">25</text><g class=\"s0\"><circle cx=\"180\" cy=\"150\" r=\"9\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><style>.s0{animation:s0 8s ease-in-out infinite}@keyframes s0{0%,30%{transform:translate(0,0)}55%,90%{transform:translate(0px,0px)}100%{transform:translate(0,0)}}</style><g class=\"s1\"><circle cx=\"180\" cy=\"128\" r=\"9\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><style>.s1{animation:s1 8s ease-in-out infinite}@keyframes s1{0%,30%{transform:translate(0,0)}55%,90%{transform:translate(0px,5px)}100%{transform:translate(0,0)}}</style><g class=\"s2\"><circle cx=\"40\" cy=\"150\" r=\"9\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><style>.s2{animation:s2 8s ease-in-out infinite}@keyframes s2{0%,30%{transform:translate(0,0)}55%,90%{transform:translate(140px,-34px)}100%{transform:translate(0,0)}}</style><g class=\"s3\"><circle cx=\"96\" cy=\"150\" r=\"9\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><style>.s3{animation:s3 8s ease-in-out infinite}@keyframes s3{0%,30%{transform:translate(0,0)}55%,90%{transform:translate(84px,-51px)}100%{transform:translate(0,0)}}</style><g class=\"s4\"><circle cx=\"180\" cy=\"106\" r=\"9\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><style>.s4{animation:s4 8s ease-in-out infinite}@keyframes s4{0%,30%{transform:translate(0,0)}55%,90%{transform:translate(0px,-24px)}100%{transform:translate(0,0)}}</style><g class=\"s5\"><circle cx=\"264\" cy=\"150\" r=\"9\" fill=\"#CDE6F5\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><style>.s5{animation:s5 8s ease-in-out infinite}@keyframes s5{0%,30%{transform:translate(0,0)}55%,90%{transform:translate(-84px,-85px)}100%{transform:translate(0,0)}}</style><text data-t=\"bf\" x=\"180\" y=\"224\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0369A1\"/><text data-t=\"af\" x=\"180\" y=\"250\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#6D28D9\"/><text data-t=\"li\" x=\"180\" y=\"280\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/><rect x=\"40\" y=\"296\" width=\"120\" height=\"30\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"296\" width=\"60\" height=\"30\" rx=\"4\" fill=\"#FBE6E3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"220\" y=\"296\" width=\"60\" height=\"30\" rx=\"4\" fill=\"#FBE6E3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"40\" y=\"342\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">30</text><text x=\"160\" y=\"342\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">40</text><text x=\"220\" y=\"342\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">45</text><text x=\"280\" y=\"342\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">50</text><text data-t=\"uq\" x=\"180\" y=\"364\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#C2410C\"/></svg>",
+     "texts": {
+      "cl": {
+       "en": "Class 20–30, frequency 6",
+       "hi": "वर्ग 20–30, बारंबारता 6"
+      },
+      "bf": {
+       "en": "Raw data: 20, 22, 25, 25, 25, 28",
+       "hi": "कच्चे आँकड़े: 20, 22, 25, 25, 25, 28"
+      },
+      "af": {
+       "en": "In the table: all count as 25",
+       "hi": "तालिका में: सब 25 गिने जाते हैं"
+      },
+      "li": {
+       "en": "Loss of information",
+       "hi": "जानकारी का नुक़सान"
+      },
+      "uq": {
+       "en": "Unequal classes: narrow where crowded",
+       "hi": "असमान वर्ग: भीड़ वाली जगह पतले"
+      }
+     },
+     "caption": {
+      "en": "Six dots slide into one column at 25.",
+      "hi": "छह बिंदु खिसककर 25 पर एक स्तंभ बन जाते हैं।"
+     },
+     "alt": {
+      "en": "A number line from 20 to 30 whose six dots gather at the class mark.",
+      "hi": "20 से 30 की संख्या रेखा, जिस पर छह बिंदु वर्ग चिह्न पर आ जाते हैं।"
+     },
+     "notice": ""
+    },
+    {
+     "type": "lab",
+     "lab": "c11-economics-kest1-ch03-loss",
+     "before": {
+      "en": "The dots are real marks. Slide them to their class marks. Will the mean stay the same?",
+      "hi": "बिंदु असली अंक हैं। उन्हें वर्ग चिह्न पर ले जाओ। क्या माध्य वही रहेगा?"
+     },
+     "after": {
+      "en": "The mean from class marks is close to the real mean, not equal to it, and wider classes push it further here.",
+      "hi": "वर्ग चिह्न से निकला माध्य असली के पास होता है, बराबर नहीं, और यहाँ चौड़े वर्ग उसे और दूर करते हैं।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Unequal classes",
+      "hi": "असमान वर्ग"
+     },
+     "plain": {
+      "en": "When many values crowd into one part, we can cut that part into narrower classes. In the marks data, 40–70 holds 63 of 100 students, so it is split into classes of width 5.",
+      "hi": "जब बहुत से मान एक हिस्से में भीड़ लगाएँ, तो उस हिस्से के वर्ग पतले कर सकते हैं। अंकों में 40–70 में 100 में से 63 छात्र हैं, इसलिए वहाँ 5 चौड़े वर्ग बने।"
+     },
+     "body": [
+      {
+       "en": "The new class marks sit nearer to the values in them. Unequal classes are also used for incomes, which range from almost nothing to very large amounts.",
+       "hi": "नए वर्ग चिह्न अपने मानों के ज़्यादा पास होते हैं। आय जैसे आँकड़ों में भी असमान वर्ग लगते हैं, जो लगभग शून्य से बहुत बड़ी रकम तक फैले होते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Values 41, 43, 47, 49 are in class 40–50. Compare their real sum with the sum using the class mark.",
+      "hi": "40–50 वर्ग में 41, 43, 47, 49 हैं। असली जोड़ और वर्ग चिह्न वाला जोड़ मिलाओ।"
+     },
+     "steps": [
+      {
+       "en": "Real sum = 41 + 43 + 47 + 49 = 180.",
+       "hi": "असली जोड़ = 41 + 43 + 47 + 49 = 180।"
+      },
+      {
+       "en": "Class mark = 45, so the table sum = 4 × 45 = 180.",
+       "hi": "वर्ग चिह्न 45, तो तालिका का जोड़ = 4 × 45 = 180।"
+      },
+      {
+       "en": "Here they match, because the values are spread evenly around 45.",
+       "hi": "यहाँ मिल गए, क्योंकि मान 45 के दोनों ओर बराबर फैले हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Both 180; this is not so for every class.",
+      "hi": "दोनों 180; हर वर्ग में ऐसा नहीं होता।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Values 41, 42, 43 are in class 40–50.",
+       "hi": "40–50 में 41, 42, 43 हैं।"
+      },
+      "shown": [
+       {
+        "en": "Class mark = 45.",
+        "hi": "वर्ग चिह्न = 45।"
+       }
+      ],
+      "item": {
+       "id": "t05-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The table sum and the real sum are",
+        "hi": "तालिका का जोड़ और असली जोड़ हैं"
+       },
+       "options": [
+        {
+         "en": "135 and 126",
+         "hi": "135 और 126"
+        },
+        {
+         "en": "126 and 126",
+         "hi": "126 और 126"
+        },
+        {
+         "en": "150 and 126",
+         "hi": "150 और 126"
+        },
+        {
+         "en": "120 and 126",
+         "hi": "120 और 126"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "3 × 45 = 135; 41 + 42 + 43 = 126.",
+         "hi": "3 × 45 = 135; 41 + 42 + 43 = 126।"
+        },
+        {
+         "en": "The table uses 45 for each.",
+         "hi": "तालिका हर मान को 45 मानती है।"
+        },
+        {
+         "en": "50 is the upper limit, not the mark.",
+         "hi": "50 ऊपरी सीमा है, चिह्न नहीं।"
+        },
+        {
+         "en": "40 is the lower limit, not the mark.",
+         "hi": "40 निचली सीमा है, चिह्न नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "What does the table keep?",
+      "hi": "तालिका क्या रखती है?"
+     },
+     "item": {
+      "id": "t05-s3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which cannot be found from a grouped table?",
+       "hi": "समूहित तालिका से क्या पता नहीं चलता?"
+      },
+      "options": [
+       {
+        "en": "The class with most students",
+        "hi": "सबसे ज़्यादा छात्रों वाला वर्ग"
+       },
+       {
+        "en": "The total number of students",
+        "hi": "छात्रों की कुल संख्या"
+       },
+       {
+        "en": "The class mark of each class",
+        "hi": "हर वर्ग का चिह्न"
+       },
+       {
+        "en": "The exact highest mark",
+        "hi": "ठीक-ठीक सबसे बड़ा अंक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Compare frequencies.",
+        "hi": "बारंबारता मिलाओ।"
+       },
+       {
+        "en": "Add the frequencies.",
+        "hi": "बारंबारता जोड़ो।"
+       },
+       {
+        "en": "It comes from the limits.",
+        "hi": "सीमाओं से निकलता है।"
+       },
+       {
+        "en": "Only the class of the highest mark is known.",
+        "hi": "सिर्फ़ सबसे बड़े अंक का वर्ग पता है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Loss of information means some students are left out of the table.",
+      "hi": "जानकारी के नुक़सान का मतलब है कि कुछ छात्र तालिका से छूट गए।"
+     },
+     "right": {
+      "en": "Every student is still counted. What is lost is the exact value of each one.",
+      "hi": "हर छात्र गिना गया है। खोता है तो हर एक का सटीक मान।"
+     },
+     "why": {
+      "en": "The frequencies still add to the full number.",
+      "hi": "बारंबारता का जोड़ पूरी संख्या ही रहता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Grouped data keep counts, not single values.",
+       "hi": "समूहित आँकड़े गिनती रखते हैं, अलग मान नहीं।"
+      },
+      {
+       "en": "Each value is taken as the class mark.",
+       "hi": "हर मान वर्ग चिह्न माना जाता है।"
+      },
+      {
+       "en": "Unequal classes suit crowded or very wide data.",
+       "hi": "भीड़ या बहुत फैले आँकड़ों में असमान वर्ग ठीक।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "No. From \"20–30: 6\" you only know six marks lie there. The table treats each as 25.",
+      "hi": "नहीं। \"20–30: 6\" से इतना पता है कि छह अंक वहाँ हैं। तालिका हर एक को 25 मानती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In calculations on grouped data each value is taken as the",
+       "hi": "समूहित आँकड़ों की गणना में हर मान माना जाता है"
+      },
+      "options": [
+       {
+        "en": "upper limit",
+        "hi": "ऊपरी सीमा"
+       },
+       {
+        "en": "class mark",
+        "hi": "वर्ग चिह्न"
+       },
+       {
+        "en": "lower limit",
+        "hi": "निचली सीमा"
+       },
+       {
+        "en": "frequency",
+        "hi": "बारंबारता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That would push results up.",
+        "hi": "इससे नतीजे बढ़ जाते।"
+       },
+       {
+        "en": "It stands for the class.",
+        "hi": "वह वर्ग की जगह लेता है।"
+       },
+       {
+        "en": "That would push results down.",
+        "hi": "इससे नतीजे घट जाते।"
+       },
+       {
+        "en": "That is a count.",
+        "hi": "वह गिनती है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do we accept the loss of information?",
+       "hi": "जानकारी का नुक़सान क्यों मान लेते हैं?"
+      },
+      "options": [
+       {
+        "en": "The lost values were wrong",
+        "hi": "खोए मान ग़लत थे"
+       },
+       {
+        "en": "It makes results more exact",
+        "hi": "नतीजे ज़्यादा सटीक होते हैं"
+       },
+       {
+        "en": "The short table shows the pattern clearly",
+        "hi": "छोटी तालिका पैटर्न साफ़ दिखाती है"
+       },
+       {
+        "en": "It reduces the number of students",
+        "hi": "छात्रों की संख्या घटती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They were correct.",
+        "hi": "वे सही थे।"
+       },
+       {
+        "en": "Results become slightly less exact.",
+        "hi": "नतीजे थोड़े कम सटीक होते हैं।"
+       },
+       {
+        "en": "What we gain is worth more here.",
+        "hi": "जो मिलता है वह ज़्यादा काम का है।"
+       },
+       {
+        "en": "No one is removed.",
+        "hi": "कोई हटाया नहीं जाता।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Marks 31, 32, 33 are in 30–40. The table takes their total as",
+       "hi": "30–40 में 31, 32, 33 हैं। तालिका उनका जोड़ मानती है"
+      },
+      "options": [
+       {
+        "en": "105",
+        "hi": "105"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       },
+       {
+        "en": "120",
+        "hi": "120"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 × 35.",
+        "hi": "3 × 35।"
+       },
+       {
+        "en": "That is the real total.",
+        "hi": "यह असली जोड़ है।"
+       },
+       {
+        "en": "3 × 30 uses the lower limit.",
+        "hi": "3 × 30 निचली सीमा से है।"
+       },
+       {
+        "en": "3 × 40 uses the upper limit.",
+        "hi": "3 × 40 ऊपरी सीमा से है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A class 40–50 is split into 40–45 and 45–50 with 9 and 12 students. The old class held",
+       "hi": "40–50 को 40–45 (9 छात्र) और 45–50 (12) में बाँटा। पुराने वर्ग में थे"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is only one part.",
+        "hi": "यह एक हिस्सा है।"
+       },
+       {
+        "en": "Do not subtract.",
+        "hi": "घटाना नहीं है।"
+       },
+       {
+        "en": "Do not double.",
+        "hi": "दोगुना नहीं करना।"
+       },
+       {
+        "en": "9 + 12.",
+        "hi": "9 + 12।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For household incomes from ₹2,000 to ₹50 lakh a month, a sensible choice is",
+       "hi": "महीने की आय ₹2,000 से ₹50 लाख तक हो तो ठीक चुनाव है"
+      },
+      "options": [
+       {
+        "en": "equal classes of ₹50 lakh",
+        "hi": "₹50 लाख के बराबर वर्ग"
+       },
+       {
+        "en": "unequal classes, narrow at low incomes",
+        "hi": "असमान वर्ग, कम आय पर पतले"
+       },
+       {
+        "en": "equal classes of ₹100",
+        "hi": "₹100 के बराबर वर्ग"
+       },
+       {
+        "en": "only one class",
+        "hi": "सिर्फ़ एक वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nearly every home falls in the first class.",
+        "hi": "लगभग हर घर पहले वर्ग में आ जाएगा।"
+       },
+       {
+        "en": "Most homes are at the lower end.",
+        "hi": "ज़्यादातर घर निचले सिरे पर हैं।"
+       },
+       {
+        "en": "There would be thousands of classes.",
+        "hi": "हज़ारों वर्ग बन जाएँगे।"
+       },
+       {
+        "en": "It shows nothing.",
+        "hi": "इससे कुछ नहीं दिखता।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The class marks of 40–45 and 45–50 are",
+       "hi": "40–45 और 45–50 के वर्ग चिह्न हैं"
+      },
+      "options": [
+       {
+        "en": "45 and 45",
+        "hi": "45 और 45"
+       },
+       {
+        "en": "40 and 45",
+        "hi": "40 और 45"
+       },
+       {
+        "en": "42.5 and 47.5",
+        "hi": "42.5 और 47.5"
+       },
+       {
+        "en": "5 and 5",
+        "hi": "5 और 5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "45 is the shared limit.",
+        "hi": "45 साझा सीमा है।"
+       },
+       {
+        "en": "Those are lower limits.",
+        "hi": "ये निचली सीमाएँ हैं।"
+       },
+       {
+        "en": "Halfway between the limits.",
+        "hi": "सीमाओं के ठीक बीच।"
+       },
+       {
+        "en": "That is the width.",
+        "hi": "यह अंतराल है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q7",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "A grouped table involves loss of information.",
+       "hi": "समूहित तालिका में जानकारी का नुक़सान होता है।"
+      },
+      "reason": {
+       "en": "The actual values within a class are no longer shown.",
+       "hi": "वर्ग के अंदर के असली मान अब नहीं दिखते।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains the assertion. Only the count of the class remains.",
+        "hi": "दोनों सही हैं और कारण, कथन को समझाता है। सिर्फ़ वर्ग की गिनती बचती है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. Only the count of the class remains.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। सिर्फ़ वर्ग की गिनती बचती है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. Only the count of the class remains.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। सिर्फ़ वर्ग की गिनती बचती है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. Only the count of the class remains.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। सिर्फ़ वर्ग की गिनती बचती है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two different lists give the same frequency table. This shows that",
+       "hi": "दो अलग सूचियों से एक जैसी बारंबारता तालिका बनती है। इससे पता चलता है"
+      },
+      "options": [
+       {
+        "en": "the table cannot tell the lists apart",
+        "hi": "तालिका सूचियों में फ़र्क़ नहीं बता सकती"
+       },
+       {
+        "en": "one list must be wrong",
+        "hi": "एक सूची ग़लत होगी"
+       },
+       {
+        "en": "the class limits are wrong",
+        "hi": "वर्ग सीमाएँ ग़लत हैं"
+       },
+       {
+        "en": "the lists are the same",
+        "hi": "सूचियाँ एक ही हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Values inside a class are not recorded.",
+        "hi": "वर्ग के अंदर के मान दर्ज नहीं।"
+       },
+       {
+        "en": "Both can be correct.",
+        "hi": "दोनों सही हो सकती हैं।"
+       },
+       {
+        "en": "Good limits still hide values.",
+        "hi": "सही सीमाएँ भी मान छिपाती हैं।"
+       },
+       {
+        "en": "They are said to be different.",
+        "hi": "बताया है कि अलग हैं।"
+       }
+      ],
+      "comp": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Two variables at once",
+    "hi": "एक साथ दो चर"
+   },
+   "short": {
+    "en": "Bivariate table",
+    "hi": "द्विचर तालिका"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Read a bivariate frequency distribution",
+     "hi": "द्विचर बारंबारता बंटन पढ़ पाओगे"
+    },
+    {
+     "en": "Get each variable's distribution from its margins",
+     "hi": "किनारों से हर चर का बंटन निकाल पाओगे"
+    }
+   ],
+   "ncert": [
+    "6"
+   ],
+   "terms": [
+    {
+     "en": "Univariate distribution",
+     "hi": "एकचर बंटन",
+     "gloss": {
+      "en": "distribution of one variable",
+      "hi": "एक चर का बंटन"
+     }
+    },
+    {
+     "en": "Bivariate distribution",
+     "hi": "द्विचर बंटन",
+     "gloss": {
+      "en": "distribution of two variables together",
+      "hi": "दो चरों का साथ-साथ बंटन"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 4: counting",
+      "hi": "टॉपिक 4: गिनती"
+     },
+     "item": {
+      "id": "t06-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A short stroke used for counting is a",
+       "hi": "गिनती में लगने वाली छोटी रेखा है"
+      },
+      "options": [
+       {
+        "en": "class mark",
+        "hi": "वर्ग चिह्न"
+       },
+       {
+        "en": "class limit",
+        "hi": "वर्ग सीमा"
+       },
+       {
+        "en": "frequency array",
+        "hi": "बारंबारता व्यूह"
+       },
+       {
+        "en": "tally mark",
+        "hi": "टैली चिह्न"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the middle of a class.",
+        "hi": "वह वर्ग का बीच है।"
+       },
+       {
+        "en": "That is an end of a class.",
+        "hi": "वह वर्ग का सिरा है।"
+       },
+       {
+        "en": "That is a whole table.",
+        "hi": "वह पूरी तालिका है।"
+       },
+       {
+        "en": "One stroke per value.",
+        "hi": "हर मान की एक रेखा।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A study notes both the sales and the advertisement spending of 20 firms.",
+      "hi": "एक अध्ययन 20 फ़र्मों की बिक्री और विज्ञापन ख़र्च दोनों दर्ज करता है।"
+     },
+     "question": {
+      "en": "How can one table show both at once?",
+      "hi": "एक तालिका दोनों को साथ कैसे दिखाए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two variables for each unit",
+      "hi": "हर इकाई के दो चर"
+     },
+     "plain": {
+      "en": "When we record two things about each firm, the data are bivariate. A bivariate distribution puts classes of one variable across and of the other down.",
+      "hi": "हर फ़र्म की दो बातें दर्ज हों तो आँकड़े द्विचर (bivariate) हैं। द्विचर बंटन में एक चर के वर्ग आड़े और दूसरे के खड़े लिखते हैं।"
+     },
+     "body": [
+      {
+       "en": "Each cell shows how many firms fall in that pair of classes. A table of only sales would be univariate.",
+       "hi": "हर खाना बताता है कि उन दो वर्गों के जोड़े में कितनी फ़र्में हैं। सिर्फ़ बिक्री की तालिका एकचर (univariate) होती।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "20 firms on two scales",
+      "hi": "दो पैमानों पर 20 फ़र्में"
+     },
+     "svg": "<svg viewBox=\"0 0 360 336\" xmlns=\"http://www.w3.org/2000/svg\"><style>.d0{animation:d0 8s ease-out infinite}@keyframes d0{0%,0%{opacity:0}8%,100%{opacity:1}}.d1{animation:d1 8s ease-out infinite}@keyframes d1{0%,12%{opacity:0}20%,100%{opacity:1}}.d2{animation:d2 8s ease-out infinite}@keyframes d2{0%,24%{opacity:0}32%,100%{opacity:1}}.d3{animation:d3 8s ease-out infinite}@keyframes d3{0%,36%{opacity:0}44%,100%{opacity:1}}.d4{animation:d4 8s ease-out infinite}@keyframes d4{0%,48%{opacity:0}56%,100%{opacity:1}}</style><text data-t=\"y\" x=\"130\" y=\"36\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M56 54V244\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"56\" y=\"260\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">115</text><path d=\"M126.5 54V244\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"126.5\" y=\"260\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">130</text><path d=\"M197 54V244\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"197\" y=\"260\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">145</text><path d=\"M267.5 54V244\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"267.5\" y=\"260\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">160</text><path d=\"M338 54V244\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"338\" y=\"260\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">175</text><path d=\"M56 244H338\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"40\" y=\"248\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">62</text><path d=\"M56 187H338\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"40\" y=\"191\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">65</text><path d=\"M56 130H338\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"40\" y=\"134\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">68</text><path d=\"M56 73H338\" fill=\"none\" stroke=\"#CFC6B5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"40\" y=\"77\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\">71</text><g class=\"d0\"><circle cx=\"70.1\" cy=\"244\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d1\"><circle cx=\"88.9\" cy=\"225\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d2\"><circle cx=\"112.4\" cy=\"234.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d3\"><circle cx=\"117.1\" cy=\"206\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d4\"><circle cx=\"135.9\" cy=\"225\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d0\"><circle cx=\"159.4\" cy=\"187\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d1\"><circle cx=\"145.3\" cy=\"177.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d2\"><circle cx=\"168.8\" cy=\"158.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d3\"><circle cx=\"154.7\" cy=\"196.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d4\"><circle cx=\"182.9\" cy=\"149\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d0\"><circle cx=\"164.10000000000002\" cy=\"187\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d1\"><circle cx=\"201.70000000000002\" cy=\"168\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d2\"><circle cx=\"192.3\" cy=\"158.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d3\"><circle cx=\"215.8\" cy=\"139.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d4\"><circle cx=\"229.9\" cy=\"130\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d0\"><circle cx=\"244\" cy=\"111\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d1\"><circle cx=\"206.4\" cy=\"120.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d2\"><circle cx=\"258.1\" cy=\"101.5\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d3\"><circle cx=\"295.70000000000005\" cy=\"92\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><g class=\"d4\"><circle cx=\"323.90000000000003\" cy=\"73\" r=\"5.5\" fill=\"#FBD9B9\" stroke=\"#C2410C\" stroke-width=\"2\"/></g><text data-t=\"x\" x=\"196\" y=\"282\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"bv\" x=\"180\" y=\"308\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#C2410C\"/><text data-t=\"uv\" x=\"180\" y=\"328\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "y": {
+       "en": "Advertisement (₹ thousand)",
+       "hi": "विज्ञापन (हज़ार ₹)"
+      },
+      "x": {
+       "en": "Sales (₹ lakh), sample figures",
+       "hi": "बिक्री (लाख ₹), नमूना आँकड़े"
+      },
+      "bv": {
+       "en": "Bivariate distribution: two variables",
+       "hi": "द्विचर बंटन: दो चर"
+      },
+      "uv": {
+       "en": "Univariate distribution: one of them alone",
+       "hi": "एकचर बंटन: इनमें से एक अकेला"
+      }
+     },
+     "caption": {
+      "en": "The firms appear on the grid a few at a time.",
+      "hi": "फ़र्में जाली पर थोड़ी-थोड़ी करके आती हैं।"
+     },
+     "alt": {
+      "en": "A grid of sales against advertisement spending with twenty dots.",
+      "hi": "बिक्री और विज्ञापन ख़र्च की जाली पर बीस बिंदु।"
+     },
+     "notice": ""
+    },
+    {
+     "type": "lab",
+     "lab": "c11-economics-kest1-ch03-cells",
+     "before": {
+      "en": "Each dot is one shop, placed by its daily sales and advertisement spend. Count the cells. Where do you expect most shops?",
+      "hi": "हर बिंदु एक दुकान है, बिक्री और विज्ञापन ख़र्च के हिसाब से। खाने गिनो। ज़्यादातर दुकानें कहाँ होंगी?"
+     },
+     "after": {
+      "en": "Most counts lie on a slant: shops that spend more on advertisement tend to sell more here.",
+      "hi": "ज़्यादातर गिनती तिरछी पट्टी में है: यहाँ विज्ञापन पर ज़्यादा ख़र्च वाली दुकानें आम तौर पर ज़्यादा बेचती हैं।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Margins of the table",
+      "hi": "तालिका के किनारे"
+     },
+     "plain": {
+      "en": "Add a row and you get how many firms are in that advertisement class. Add a column and you get the sales class. The grand total is the number of firms.",
+      "hi": "एक पंक्ति जोड़ो तो उस विज्ञापन वर्ग की फ़र्में मिलती हैं। एक खाना-स्तंभ जोड़ो तो बिक्री वर्ग की। सबका जोड़ फ़र्मों की कुल संख्या।"
+     },
+     "body": [
+      {
+       "en": "So the margins give two univariate distributions. How the two variables move together is studied in the chapter on correlation.",
+       "hi": "तो किनारों से दो एकचर बंटन मिलते हैं। दोनों चर साथ कैसे बदलते हैं, यह सहसंबंध (correlation) वाले अध्याय में पढ़ोगे।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "One row of a bivariate table has cells 1, 3, 2, 0. Another row has 0, 1, 4, 1. Find both row totals and their sum.",
+      "hi": "द्विचर तालिका की एक पंक्ति 1, 3, 2, 0 है और दूसरी 0, 1, 4, 1। दोनों पंक्तियों का जोड़ और कुल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "First row: 1 + 3 + 2 + 0 = 6.",
+       "hi": "पहली पंक्ति: 1 + 3 + 2 + 0 = 6।"
+      },
+      {
+       "en": "Second row: 0 + 1 + 4 + 1 = 6.",
+       "hi": "दूसरी: 0 + 1 + 4 + 1 = 6।"
+      },
+      {
+       "en": "Together: 12.",
+       "hi": "कुल: 12।"
+      }
+     ],
+     "answer": {
+      "en": "6, 6 and 12 units.",
+      "hi": "6, 6 और 12 इकाइयाँ।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A column has cells 2, 1, 0, 3.",
+       "hi": "एक स्तंभ में 2, 1, 0, 3 हैं।"
+      },
+      "shown": [
+       {
+        "en": "Add all cells of the column.",
+        "hi": "स्तंभ के सभी खाने जोड़ो।"
+       }
+      ],
+      "item": {
+       "id": "t06-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The column total is",
+        "hi": "स्तंभ का जोड़ है"
+       },
+       "options": [
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the number of cells.",
+         "hi": "यह खानों की संख्या है।"
+        },
+        {
+         "en": "2 + 1 + 0 + 3.",
+         "hi": "2 + 1 + 0 + 3।"
+        },
+        {
+         "en": "That is only the largest cell.",
+         "hi": "यह सिर्फ़ सबसे बड़ा खाना है।"
+        },
+        {
+         "en": "One cell was missed.",
+         "hi": "एक खाना छूट गया।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Two facts about the same unit?",
+      "hi": "एक ही इकाई की दो बातें?"
+     },
+     "item": {
+      "id": "t06-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which gives bivariate data?",
+       "hi": "द्विचर आँकड़े कौन देता है?"
+      },
+      "options": [
+       {
+        "en": "Height of each student",
+        "hi": "हर छात्र की ऊँचाई"
+       },
+       {
+        "en": "Heights of boys and of girls, listed separately",
+        "hi": "लड़कों और लड़कियों की ऊँचाई अलग-अलग"
+       },
+       {
+        "en": "Height and weight of each student",
+        "hi": "हर छात्र की ऊँचाई और वज़न"
+       },
+       {
+        "en": "Number of students in ten schools",
+        "hi": "दस स्कूलों में छात्र"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only one variable.",
+        "hi": "सिर्फ़ एक चर।"
+       },
+       {
+        "en": "Still one variable, in two groups.",
+        "hi": "चर एक ही है, दो समूहों में।"
+       },
+       {
+        "en": "Two variables for one unit.",
+        "hi": "एक इकाई के दो चर।"
+       },
+       {
+        "en": "One variable only.",
+        "hi": "सिर्फ़ एक चर।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A cell of a bivariate table shows the sales of a firm.",
+      "hi": "द्विचर तालिका का खाना किसी फ़र्म की बिक्री बताता है।"
+     },
+     "right": {
+      "en": "A cell is a frequency: the number of firms that fall in both classes.",
+      "hi": "खाना एक बारंबारता है: दोनों वर्गों में आने वाली फ़र्मों की संख्या।"
+     },
+     "why": {
+      "en": "A cell reading 3 means three firms.",
+      "hi": "खाने में 3 यानी तीन फ़र्में।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Univariate: one variable.",
+       "hi": "एकचर: एक चर।"
+      },
+      {
+       "en": "Bivariate: two variables of the same unit.",
+       "hi": "द्विचर: एक ही इकाई के दो चर।"
+      },
+      {
+       "en": "Margins give each variable alone.",
+       "hi": "किनारे हर चर को अकेले देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Put sales classes across and advertisement classes down. Each cell counts the firms in that pair.",
+      "hi": "बिक्री के वर्ग आड़े और विज्ञापन के वर्ग खड़े रखो। हर खाना उस जोड़े की फ़र्में गिनता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The frequency distribution of two variables is called",
+       "hi": "दो चरों का बारंबारता बंटन कहलाता है"
+      },
+      "options": [
+       {
+        "en": "bivariate distribution",
+        "hi": "द्विचर बंटन"
+       },
+       {
+        "en": "univariate distribution",
+        "hi": "एकचर बंटन"
+       },
+       {
+        "en": "time series",
+        "hi": "काल श्रेणी"
+       },
+       {
+        "en": "frequency array",
+        "hi": "बारंबारता व्यूह"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Bi means two.",
+        "hi": "द्वि यानी दो।"
+       },
+       {
+        "en": "That has one variable.",
+        "hi": "उसमें एक चर है।"
+       },
+       {
+        "en": "That is by time.",
+        "hi": "वह समय से है।"
+       },
+       {
+        "en": "That lists one discrete variable.",
+        "hi": "उसमें एक विविक्त चर होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A cell in a bivariate table shows",
+       "hi": "द्विचर तालिका का एक खाना बताता है"
+      },
+      "options": [
+       {
+        "en": "the sum of the two variables",
+        "hi": "दोनों चरों का जोड़"
+       },
+       {
+        "en": "the average of the two classes",
+        "hi": "दोनों वर्गों का औसत"
+       },
+       {
+        "en": "the class mark",
+        "hi": "वर्ग चिह्न"
+       },
+       {
+        "en": "how many units fall in that pair of classes",
+        "hi": "उन दो वर्गों में कितनी इकाइयाँ हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Values are not added.",
+        "hi": "मान जोड़े नहीं जाते।"
+       },
+       {
+        "en": "It is a count.",
+        "hi": "यह गिनती है।"
+       },
+       {
+        "en": "Marks come from the limits.",
+        "hi": "चिह्न सीमाओं से बनता है।"
+       },
+       {
+        "en": "It is a joint frequency.",
+        "hi": "यह साझी बारंबारता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A row reads 2, 1, 0. Its total is",
+       "hi": "एक पंक्ति 2, 1, 0 है। जोड़ है"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "210",
+        "hi": "210"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only the first cell.",
+        "hi": "सिर्फ़ पहला खाना।"
+       },
+       {
+        "en": "2 + 1 + 0.",
+        "hi": "2 + 1 + 0।"
+       },
+       {
+        "en": "Add, do not write side by side.",
+        "hi": "जोड़ो, साथ मत लिखो।"
+       },
+       {
+        "en": "The average, not the total.",
+        "hi": "यह औसत है, जोड़ नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Column totals are 4, 5, 6, 3, 1, 1. The number of firms is",
+       "hi": "स्तंभ जोड़ 4, 5, 6, 3, 1, 1 हैं। फ़र्में हैं"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the number of columns.",
+        "hi": "यह स्तंभों की संख्या है।"
+       },
+       {
+        "en": "Do not add rows again.",
+        "hi": "पंक्तियाँ दोबारा मत जोड़ो।"
+       },
+       {
+        "en": "4 + 5 + 6 + 3 + 1 + 1.",
+        "hi": "4 + 5 + 6 + 3 + 1 + 1।"
+       },
+       {
+        "en": "Two small columns were missed.",
+        "hi": "दो छोटे स्तंभ छूट गए।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A table of only the sales of 20 firms is",
+       "hi": "20 फ़र्मों की सिर्फ़ बिक्री की तालिका है"
+      },
+      "options": [
+       {
+        "en": "univariate",
+        "hi": "एकचर"
+       },
+       {
+        "en": "bivariate",
+        "hi": "द्विचर"
+       },
+       {
+        "en": "qualitative",
+        "hi": "गुणात्मक"
+       },
+       {
+        "en": "raw",
+        "hi": "कच्ची"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One variable.",
+        "hi": "एक चर।"
+       },
+       {
+        "en": "Advertisement is missing.",
+        "hi": "विज्ञापन नहीं है।"
+       },
+       {
+        "en": "Sales are a number.",
+        "hi": "बिक्री संख्या है।"
+       },
+       {
+        "en": "A table with classes is organised.",
+        "hi": "वर्गों वाली तालिका व्यवस्थित है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the sales table, the column totals together form",
+       "hi": "बिक्री तालिका में स्तंभ जोड़ मिलकर बनाते हैं"
+      },
+      "options": [
+       {
+        "en": "the distribution of advertisement",
+        "hi": "विज्ञापन का बंटन"
+       },
+       {
+        "en": "a new bivariate table",
+        "hi": "नई द्विचर तालिका"
+       },
+       {
+        "en": "the raw data",
+        "hi": "कच्चे आँकड़े"
+       },
+       {
+        "en": "the univariate distribution of sales",
+        "hi": "बिक्री का एकचर बंटन"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That comes from the row totals.",
+        "hi": "वह पंक्ति जोड़ से आता है।"
+       },
+       {
+        "en": "Only one variable is left.",
+        "hi": "सिर्फ़ एक चर बचा।"
+       },
+       {
+        "en": "They are counts.",
+        "hi": "ये गिनतियाँ हैं।"
+       },
+       {
+        "en": "They count firms by sales class only.",
+        "hi": "वे सिर्फ़ बिक्री वर्ग से गिनते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q7",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "Height and weight of students give bivariate data.",
+       "hi": "छात्रों की ऊँचाई और वज़न द्विचर आँकड़े देते हैं।"
+      },
+      "reason": {
+       "en": "Two variables are measured on each student.",
+       "hi": "हर छात्र पर दो चर नापे जाते हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains the assertion. That is the meaning of bivariate.",
+        "hi": "दोनों सही हैं और कारण, कथन को समझाता है। द्विचर का यही मतलब है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. That is the meaning of bivariate.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। द्विचर का यही मतलब है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. That is the meaning of bivariate.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। द्विचर का यही मतलब है।"
+       },
+       {
+        "en": "This does not fit here. Both are true and the reason explains the assertion. That is the meaning of bivariate.",
+        "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। द्विचर का यही मतलब है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Most counts lie from the low-low cell to the high-high cell. This suggests",
+       "hi": "ज़्यादातर गिनती कम-कम खाने से ज़्यादा-ज़्यादा खाने की पट्टी में है। इससे लगता है"
+      },
+      "options": [
+       {
+        "en": "one rises as the other falls",
+        "hi": "एक बढ़े तो दूसरा घटे"
+       },
+       {
+        "en": "the two variables tend to rise together",
+        "hi": "दोनों चर साथ-साथ बढ़ते हैं"
+       },
+       {
+        "en": "they are not related at all",
+        "hi": "कोई संबंध नहीं"
+       },
+       {
+        "en": "advertisement surely causes all sales",
+        "hi": "विज्ञापन ही सारी बिक्री का कारण है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then counts would lie on the other slant.",
+        "hi": "तब गिनती दूसरी तिरछी पट्टी में होती।"
+       },
+       {
+        "en": "Low goes with low, high with high.",
+        "hi": "कम के साथ कम, ज़्यादा के साथ ज़्यादा।"
+       },
+       {
+        "en": "Then counts would be spread all over.",
+        "hi": "तब गिनती हर जगह फैली होती।"
+       },
+       {
+        "en": "A table shows a pattern, not a cause.",
+        "hi": "तालिका पैटर्न दिखाती है, कारण नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q1",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Marks of 30 students: class 0–10 has 2, 10–20 has 5, 20–30 has 9, 30–40 has 10, 40–50 has 4. The upper limit is excluded.",
+     "hi": "30 छात्रों के अंक: 0–10 में 2, 10–20 में 5, 20–30 में 9, 30–40 में 10, 40–50 में 4। ऊपरी सीमा बाहर है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The class mark of 20–30 is",
+       "hi": "20–30 का वर्ग चिह्न है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Width.",
+        "hi": "अंतराल।"
+       },
+       {
+        "en": "Frequency.",
+        "hi": "बारंबारता।"
+       },
+       {
+        "en": "(20 + 30) ÷ 2.",
+        "hi": "(20 + 30) ÷ 2।"
+       },
+       {
+        "en": "Halve it.",
+        "hi": "आधा करो।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A mark of exactly 30 is counted in",
+       "hi": "ठीक 30 अंक गिने जाएँगे"
+      },
+      "options": [
+       {
+        "en": "30–40",
+        "hi": "30 से 40"
+       },
+       {
+        "en": "20–30",
+        "hi": "20 से 30"
+       },
+       {
+        "en": "both",
+        "hi": "दोनों में"
+       },
+       {
+        "en": "neither",
+        "hi": "किसी में नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The lower limit belongs.",
+        "hi": "निचली सीमा वर्ग की है।"
+       },
+       {
+        "en": "Upper limit is excluded.",
+        "hi": "ऊपरी सीमा बाहर है।"
+       },
+       {
+        "en": "Once only.",
+        "hi": "एक ही बार।"
+       },
+       {
+        "en": "Every value is counted.",
+        "hi": "हर मान गिनते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Students with marks below 30 are",
+       "hi": "30 से कम अंक वाले छात्र"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only 20–30.",
+        "hi": "सिर्फ़ 20–30।"
+       },
+       {
+        "en": "Includes 30–40.",
+        "hi": "30–40 भी जोड़ दिया।"
+       },
+       {
+        "en": "Only below 20.",
+        "hi": "सिर्फ़ 20 से कम।"
+       },
+       {
+        "en": "2 + 5 + 9.",
+        "hi": "2 + 5 + 9।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The share of the class 30–40 is about",
+       "hi": "30–40 का हिस्सा लगभग"
+      },
+      "options": [
+       {
+        "en": "10%",
+        "hi": "10%"
+       },
+       {
+        "en": "33%",
+        "hi": "33%"
+       },
+       {
+        "en": "30%",
+        "hi": "30%"
+       },
+       {
+        "en": "67%",
+        "hi": "67%"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the count, not the share.",
+        "hi": "यह गिनती है, हिस्सा नहीं।"
+       },
+       {
+        "en": "10 ÷ 30 × 100.",
+        "hi": "10 ÷ 30 × 100।"
+       },
+       {
+        "en": "Divide 10 by 30.",
+        "hi": "10 को 30 से भाग दो।"
+       },
+       {
+        "en": "That is the rest.",
+        "hi": "यह बाक़ी हिस्सा है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A firm lists the monthly pay of 100 workers in inclusive classes: ₹8000–8999, ₹9000–9999, ₹10000–10999.",
+     "hi": "एक फ़र्म 100 मज़दूरों का मासिक वेतन समावेशी वर्गों में लिखती है: ₹8000–8999, ₹9000–9999, ₹10000–10999।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The gap between two classes is",
+       "hi": "दो वर्गों के बीच अंतर है"
+      },
+      "options": [
+       {
+        "en": "999",
+        "hi": "999"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is inside a class.",
+        "hi": "यह वर्ग के अंदर है।"
+       },
+       {
+        "en": "That is between lower limits.",
+        "hi": "यह निचली सीमाओं के बीच है।"
+       },
+       {
+        "en": "9000 − 8999.",
+        "hi": "9000 − 8999।"
+       },
+       {
+        "en": "There is a gap of one rupee.",
+        "hi": "एक रुपये का अंतर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The adjusted first class is",
+       "hi": "समायोजित पहला वर्ग है"
+      },
+      "options": [
+       {
+        "en": "7999.5–8999.5",
+        "hi": "7999.5–8999.5"
+       },
+       {
+        "en": "8000.5–8999.5",
+        "hi": "8000.5–8999.5"
+       },
+       {
+        "en": "7999–9000",
+        "hi": "7999–9000"
+       },
+       {
+        "en": "8000–9000",
+        "hi": "8000–9000"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Half a rupee each side.",
+        "hi": "दोनों ओर आधा रुपया।"
+       },
+       {
+        "en": "Lower limit must fall.",
+        "hi": "निचली सीमा घटनी चाहिए।"
+       },
+       {
+        "en": "Whole gap used.",
+        "hi": "पूरा अंतर लगा दिया।"
+       },
+       {
+        "en": "Only one limit moved.",
+        "hi": "सिर्फ़ एक सीमा बदली।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The adjusted class mark of the first class is",
+       "hi": "पहले समायोजित वर्ग का चिह्न है"
+      },
+      "options": [
+       {
+        "en": "8500",
+        "hi": "8500"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "8999.5",
+        "hi": "8999.5"
+       },
+       {
+        "en": "8499.5",
+        "hi": "8499.5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Use the adjusted limits.",
+        "hi": "समायोजित सीमाएँ लो।"
+       },
+       {
+        "en": "Width.",
+        "hi": "अंतराल।"
+       },
+       {
+        "en": "Upper limit.",
+        "hi": "ऊपरी सीमा।"
+       },
+       {
+        "en": "(7999.5 + 8999.5) ÷ 2.",
+        "hi": "(7999.5 + 8999.5) ÷ 2।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The width of the adjusted class is",
+       "hi": "समायोजित वर्ग का अंतराल है"
+      },
+      "options": [
+       {
+        "en": "999",
+        "hi": "999"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "1001",
+        "hi": "1001"
+       },
+       {
+        "en": "500",
+        "hi": "500"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That was before adjusting.",
+        "hi": "यह समायोजन से पहले था।"
+       },
+       {
+        "en": "8999.5 − 7999.5.",
+        "hi": "8999.5 − 7999.5।"
+       },
+       {
+        "en": "Half is added on each side only once.",
+        "hi": "दोनों ओर आधा ही जुड़ता है।"
+       },
+       {
+        "en": "That is half.",
+        "hi": "यह आधा है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q3",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A town survey of 50 homes records children per home: 0 (6 homes), 1 (14), 2 (20), 3 (7), 4 (3).",
+     "hi": "50 घरों के सर्वे में हर घर के बच्चे: 0 (6 घर), 1 (14), 2 (20), 3 (7), 4 (3)।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The variable is",
+       "hi": "चर है"
+      },
+      "options": [
+       {
+        "en": "continuous",
+        "hi": "सतत"
+       },
+       {
+        "en": "an attribute",
+        "hi": "गुण"
+       },
+       {
+        "en": "discrete",
+        "hi": "विविक्त"
+       },
+       {
+        "en": "spatial",
+        "hi": "स्थानिक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No in-between values.",
+        "hi": "बीच के मान नहीं।"
+       },
+       {
+        "en": "It is a number.",
+        "hi": "यह संख्या है।"
+       },
+       {
+        "en": "Children are counted.",
+        "hi": "बच्चे गिने जाते हैं।"
+       },
+       {
+        "en": "Not a place.",
+        "hi": "जगह नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "This table is a",
+       "hi": "यह तालिका है"
+      },
+      "options": [
+       {
+        "en": "frequency array",
+        "hi": "बारंबारता व्यूह"
+       },
+       {
+        "en": "bivariate table",
+        "hi": "द्विचर तालिका"
+       },
+       {
+        "en": "time series",
+        "hi": "काल श्रेणी"
+       },
+       {
+        "en": "raw data",
+        "hi": "कच्चे आँकड़े"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each value with its count.",
+        "hi": "हर मान और गिनती।"
+       },
+       {
+        "en": "One variable only.",
+        "hi": "एक ही चर।"
+       },
+       {
+        "en": "Not by time.",
+        "hi": "समय से नहीं।"
+       },
+       {
+        "en": "Already counted.",
+        "hi": "पहले से गिनी है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Homes with at most 1 child are",
+       "hi": "ज़्यादा से ज़्यादा 1 बच्चे वाले घर"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Exactly 1.",
+        "hi": "ठीक 1।"
+       },
+       {
+        "en": "That includes 2.",
+        "hi": "इसमें 2 भी है।"
+       },
+       {
+        "en": "Exactly 0.",
+        "hi": "ठीक 0।"
+       },
+       {
+        "en": "6 + 14.",
+        "hi": "6 + 14।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The total number of children is",
+       "hi": "बच्चों की कुल संख्या है"
+      },
+      "options": [
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "87",
+        "hi": "87"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "93",
+        "hi": "93"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is homes.",
+        "hi": "यह घर हैं।"
+       },
+       {
+        "en": "0 + 14 + 40 + 21 + 12.",
+        "hi": "0 + 14 + 40 + 21 + 12।"
+       },
+       {
+        "en": "Sum of the values only.",
+        "hi": "सिर्फ़ मानों का जोड़।"
+       },
+       {
+        "en": "The 6 homes with 0 children add nothing.",
+        "hi": "0 बच्चों वाले 6 घर कुछ नहीं जोड़ते।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q4",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "Classification makes analysis easier.",
+     "hi": "वर्गीकरण विश्लेषण आसान करता है।"
+    },
+    "reason": {
+     "en": "It puts similar facts together.",
+     "hi": "यह मिलती-जुलती बातें साथ रखता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains the assertion. Grouped facts can be compared.",
+      "hi": "दोनों सही हैं और कारण, कथन को समझाता है। समूह में बातें तुलना लायक़ होती हैं।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Grouped facts can be compared.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। समूह में बातें तुलना लायक़ होती हैं।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Grouped facts can be compared.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। समूह में बातें तुलना लायक़ होती हैं।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Grouped facts can be compared.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। समूह में बातें तुलना लायक़ होती हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q5",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The number of students in a school is a continuous variable.",
+     "hi": "स्कूल में छात्रों की संख्या सतत चर है।"
+    },
+    "reason": {
+     "en": "It can change from year to year.",
+     "hi": "वह साल-दर-साल बदल सकती है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "This does not fit here. The assertion is false and the reason is true. It is discrete; changing over time does not make it continuous.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। कथन ग़लत है और कारण सही है। यह विविक्त है; बदलने से सतत नहीं हो जाता।"
+     },
+     {
+      "en": "This does not fit here. The assertion is false and the reason is true. It is discrete; changing over time does not make it continuous.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। कथन ग़लत है और कारण सही है। यह विविक्त है; बदलने से सतत नहीं हो जाता।"
+     },
+     {
+      "en": "This does not fit here. The assertion is false and the reason is true. It is discrete; changing over time does not make it continuous.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। कथन ग़लत है और कारण सही है। यह विविक्त है; बदलने से सतत नहीं हो जाता।"
+     },
+     {
+      "en": "The assertion is false and the reason is true. It is discrete; changing over time does not make it continuous.",
+      "hi": "कथन ग़लत है और कारण सही है। यह विविक्त है; बदलने से सतत नहीं हो जाता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q6",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "Inclusive classes of a continuous variable need adjustment.",
+     "hi": "सतत चर के समावेशी वर्गों को समायोजन चाहिए।"
+    },
+    "reason": {
+     "en": "There is a gap between one class and the next.",
+     "hi": "एक वर्ग और अगले के बीच अंतर होता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains the assertion. Values in the gap would have no class.",
+      "hi": "दोनों सही हैं और कारण, कथन को समझाता है। अंतर में पड़े मान का कोई वर्ग नहीं होता।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Values in the gap would have no class.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। अंतर में पड़े मान का कोई वर्ग नहीं होता।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Values in the gap would have no class.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। अंतर में पड़े मान का कोई वर्ग नहीं होता।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Values in the gap would have no class.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। अंतर में पड़े मान का कोई वर्ग नहीं होता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q7",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Results from a grouped table may differ from results from raw data.",
+     "hi": "समूहित तालिका के नतीजे कच्चे आँकड़ों से अलग हो सकते हैं।"
+    },
+    "reason": {
+     "en": "Each value is replaced by its class mark.",
+     "hi": "हर मान की जगह उसका वर्ग चिह्न ले लेता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains the assertion. The mark is not the actual value.",
+      "hi": "दोनों सही हैं और कारण, कथन को समझाता है। चिह्न असली मान नहीं होता।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. The mark is not the actual value.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। चिह्न असली मान नहीं होता।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. The mark is not the actual value.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। चिह्न असली मान नहीं होता।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. The mark is not the actual value.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। चिह्न असली मान नहीं होता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q8",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The range of 12, 45, 7, 30 is",
+     "hi": "12, 45, 7, 30 का परिसर है"
+    },
+    "options": [
+     {
+      "en": "45",
+      "hi": "45"
+     },
+     {
+      "en": "52",
+      "hi": "52"
+     },
+     {
+      "en": "38",
+      "hi": "38"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Largest only.",
+      "hi": "सिर्फ़ सबसे बड़ा।"
+     },
+     {
+      "en": "Added.",
+      "hi": "जोड़ दिया।"
+     },
+     {
+      "en": "45 − 7.",
+      "hi": "45 − 7।"
+     },
+     {
+      "en": "First to last.",
+      "hi": "पहले और आख़िरी का अंतर।"
+     }
+    ]
+   },
+   {
+    "id": "test-q9",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A time series is classified",
+     "hi": "काल श्रेणी वर्गीकृत होती है"
+    },
+    "options": [
+     {
+      "en": "chronologically",
+      "hi": "कालानुक्रमिक"
+     },
+     {
+      "en": "spatially",
+      "hi": "स्थानिक"
+     },
+     {
+      "en": "qualitatively",
+      "hi": "गुणात्मक"
+     },
+     {
+      "en": "by class marks",
+      "hi": "वर्ग चिह्न से"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "By time.",
+      "hi": "समय से।"
+     },
+     {
+      "en": "By place.",
+      "hi": "जगह से।"
+     },
+     {
+      "en": "By quality.",
+      "hi": "गुण से।"
+     },
+     {
+      "en": "Marks are not a basis.",
+      "hi": "चिह्न कोई आधार नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The number of classes for values 10 to 70 with width 5 is",
+     "hi": "10 से 70 के मान, अंतराल 5, वर्ग"
+    },
+    "options": [
+     {
+      "en": "14",
+      "hi": "14"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "65",
+      "hi": "65"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "70 ÷ 5 ignores the start.",
+      "hi": "70 ÷ 5 शुरुआत भूल गया।"
+     },
+     {
+      "en": "That is width 10.",
+      "hi": "यह अंतराल 10 है।"
+     },
+     {
+      "en": "Range minus width is not used.",
+      "hi": "परिसर घटा अंतराल नहीं।"
+     },
+     {
+      "en": "60 ÷ 5.",
+      "hi": "60 ÷ 5।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which classes are exclusive?",
+     "hi": "अपवर्जी वर्ग कौन से हैं?"
+    },
+    "options": [
+     {
+      "en": "5–9, 10–14",
+      "hi": "5 से 9, 10 से 14"
+     },
+     {
+      "en": "5–10, 10–15",
+      "hi": "5 से 10, 10 से 15"
+     },
+     {
+      "en": "1–5, 6–10",
+      "hi": "1 से 5, 6 से 10"
+     },
+     {
+      "en": "5, 6, 7, 8",
+      "hi": "5, 6, 7, 8 अकेले"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "These are inclusive.",
+      "hi": "ये समावेशी हैं।"
+     },
+     {
+      "en": "The limits are shared.",
+      "hi": "सीमा साझा है।"
+     },
+     {
+      "en": "Inclusive again.",
+      "hi": "फिर समावेशी।"
+     },
+     {
+      "en": "Single values, not classes.",
+      "hi": "अलग मान, वर्ग नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The lower limit of a class with mark 62.5 and width 5 is",
+     "hi": "चिह्न 62.5, अंतराल 5 वाले वर्ग की निचली सीमा"
+    },
+    "options": [
+     {
+      "en": "57.5",
+      "hi": "57.5"
+     },
+     {
+      "en": "65",
+      "hi": "65"
+     },
+     {
+      "en": "60",
+      "hi": "60"
+     },
+     {
+      "en": "62",
+      "hi": "62"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Subtract half the width.",
+      "hi": "आधा अंतराल घटाओ।"
+     },
+     {
+      "en": "That is the upper limit.",
+      "hi": "यह ऊपरी सीमा है।"
+     },
+     {
+      "en": "62.5 − 2.5.",
+      "hi": "62.5 − 2.5।"
+     },
+     {
+      "en": "Not a limit here.",
+      "hi": "यह सीमा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Spending of 50 homes runs from ₹1007 to ₹5090. The range is",
+     "hi": "50 घरों का ख़र्च ₹1007 से ₹5090 तक। परिसर"
+    },
+    "options": [
+     {
+      "en": "₹4083",
+      "hi": "₹4083"
+     },
+     {
+      "en": "₹6097",
+      "hi": "₹6097"
+     },
+     {
+      "en": "₹5090",
+      "hi": "₹5090"
+     },
+     {
+      "en": "₹3083",
+      "hi": "₹3083"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "5090 − 1007.",
+      "hi": "5090 − 1007।"
+     },
+     {
+      "en": "Added.",
+      "hi": "जोड़ दिया।"
+     },
+     {
+      "en": "Largest only.",
+      "hi": "सिर्फ़ सबसे बड़ा।"
+     },
+     {
+      "en": "Subtraction slip.",
+      "hi": "घटाने में चूक।"
+     }
+    ]
+   },
+   {
+    "id": "test-q14",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Equal classes put 90 of 100 values in the first class. A better plan is",
+     "hi": "बराबर वर्गों में 100 में से 90 मान पहले वर्ग में आ गए। बेहतर योजना"
+    },
+    "options": [
+     {
+      "en": "fewer classes",
+      "hi": "और कम वर्ग"
+     },
+     {
+      "en": "drop the other 10 values",
+      "hi": "बाक़ी 10 मान हटा दो"
+     },
+     {
+      "en": "count each value twice",
+      "hi": "हर मान दो बार गिनो"
+     },
+     {
+      "en": "narrower classes where values crowd",
+      "hi": "जहाँ भीड़ है वहाँ पतले वर्ग"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Even more detail is lost.",
+      "hi": "और बारीकी खोएगी।"
+     },
+     {
+      "en": "Data must not be dropped.",
+      "hi": "आँकड़े हटाने नहीं चाहिए।"
+     },
+     {
+      "en": "The total would be wrong.",
+      "hi": "जोड़ ग़लत होगा।"
+     },
+     {
+      "en": "They show the detail there.",
+      "hi": "वहाँ की बारीकी दिखेगी।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "test-q15",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Two schools have the same frequency table of marks. It follows that",
+     "hi": "दो स्कूलों की अंकों की बारंबारता तालिका एक जैसी है। इससे निकलता है"
+    },
+    "options": [
+     {
+      "en": "each student has a matching mark in the other",
+      "hi": "हर छात्र का वही अंक दूसरे में है"
+     },
+     {
+      "en": "each class has the same count in both",
+      "hi": "हर वर्ग में दोनों की गिनती बराबर"
+     },
+     {
+      "en": "the highest marks are equal",
+      "hi": "सबसे बड़े अंक बराबर"
+     },
+     {
+      "en": "the raw data are identical",
+      "hi": "कच्चे आँकड़े एक जैसे"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Values within a class may differ.",
+      "hi": "वर्ग के अंदर मान अलग हो सकते हैं।"
+     },
+     {
+      "en": "That is all a table says.",
+      "hi": "तालिका बस इतना कहती है।"
+     },
+     {
+      "en": "Only their class is the same.",
+      "hi": "सिर्फ़ उनका वर्ग एक है।"
+     },
+     {
+      "en": "Loss of information hides differences.",
+      "hi": "जानकारी के नुक़सान से फ़र्क़ छिप जाता है।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "test-q16",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "What is meant by loss of information in classified data?",
+     "hi": "वर्गीकृत आँकड़ों में जानकारी के नुक़सान से क्या मतलब है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "After grouping, the individual values are not seen; each is taken as the class mark in further calculations.",
+     "hi": "समूह बनाने के बाद अलग-अलग मान नहीं दिखते; आगे की गणना में हर एक वर्ग चिह्न माना जाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Individual values disappear",
+      "hi": "अलग-अलग मान ग़ायब हो जाते हैं"
+     },
+     {
+      "en": "Class mark stands for them",
+      "hi": "वर्ग चिह्न उनकी जगह लेता है"
+     }
+    ]
+   },
+   {
+    "id": "test-q17",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Make a frequency array for: 2, 1, 2, 3, 2, 1, 4, 2.",
+     "hi": "2, 1, 2, 3, 2, 1, 4, 2 का बारंबारता व्यूह बनाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Value 1: 2 times, 2: 4 times, 3: 1 time, 4: 1 time; total 8.",
+     "hi": "मान 1: 2 बार, 2: 4 बार, 3: 1 बार, 4: 1 बार; कुल 8।"
+    },
+    "rubric": [
+     {
+      "en": "Correct counts for each value",
+      "hi": "हर मान की सही गिनती"
+     },
+     {
+      "en": "Total of 8 shown",
+      "hi": "कुल 8 दिखाया"
+     }
+    ]
+   },
+   {
+    "id": "test-q18",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Distinguish between exclusive and inclusive methods.",
+     "hi": "अपवर्जी और समावेशी विधि में अंतर बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "In the exclusive method one limit, usually the upper, is left out of the class, so 10–20 and 20–30 share a limit. In the inclusive method both limits belong, as in 10–19 and 20–29.",
+     "hi": "अपवर्जी विधि में एक सीमा, आम तौर पर ऊपरी, वर्ग से बाहर रहती है, इसलिए 10–20 और 20–30 की सीमा साझा है। समावेशी विधि में दोनों सीमाएँ वर्ग की हैं, जैसे 10–19 और 20–29।"
+    },
+    "rubric": [
+     {
+      "en": "What happens to the limits in each",
+      "hi": "हर विधि में सीमाओं का क्या होता है"
+     },
+     {
+      "en": "An example of classes for each",
+      "hi": "हर एक के वर्गों का उदाहरण"
+     }
+    ]
+   },
+   {
+    "id": "test-q19",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Give one example each of chronological and spatial classification.",
+     "hi": "कालानुक्रमिक और स्थानिक वर्गीकरण का एक-एक उदाहरण दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Chronological: wheat output of India from 2001 to 2005. Spatial: wheat yield of different countries in one year.",
+     "hi": "कालानुक्रमिक: 2001 से 2005 तक भारत का गेहूँ उत्पादन। स्थानिक: एक साल में अलग-अलग देशों की गेहूँ पैदावार।"
+    },
+    "rubric": [
+     {
+      "en": "A time-based example",
+      "hi": "समय वाला उदाहरण"
+     },
+     {
+      "en": "A place-based example",
+      "hi": "जगह वाला उदाहरण"
+     }
+    ]
+   },
+   {
+    "id": "test-q20",
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Explain how a frequency distribution is prepared from raw data, naming the five questions to be answered.",
+     "hi": "कच्चे आँकड़ों से बारंबारता बंटन कैसे बनता है, पाँच सवालों के साथ समझाओ।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Decide (1) equal or unequal class intervals, (2) how many classes, usually six to fifteen, (3) the size of each class from the range, (4) the class limits and whether exclusive or inclusive, and (5) get each frequency by tally marks. Then check that the frequencies add to the number of observations.",
+     "hi": "तय करो (1) बराबर या असमान वर्ग, (2) कितने वर्ग, आम तौर पर छह से पंद्रह, (3) परिसर से हर वर्ग की चौड़ाई, (4) वर्ग सीमाएँ और अपवर्जी या समावेशी, (5) टैली से हर बारंबारता। फिर जाँचो कि बारंबारता का जोड़ प्रेक्षणों की संख्या के बराबर है।"
+    },
+    "rubric": [
+     {
+      "en": "Equal or unequal intervals",
+      "hi": "बराबर या असमान अंतराल"
+     },
+     {
+      "en": "Number of classes",
+      "hi": "वर्गों की संख्या"
+     },
+     {
+      "en": "Size of each class from the range",
+      "hi": "परिसर से वर्ग की चौड़ाई"
+     },
+     {
+      "en": "Class limits and the method",
+      "hi": "वर्ग सीमाएँ और विधि"
+     },
+     {
+      "en": "Frequency by tally marks and check of total",
+      "hi": "टैली से बारंबारता और जोड़ की जाँच"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "kest103"
+ }
+}

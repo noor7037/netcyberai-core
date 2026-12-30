@@ -3,6 +3,7 @@
 //          (largest remainder). This is the Cabinet Mission ratio, on a sample province.
 //   vote:  five sample constituencies and three parties, counted First Past the Post and by proportion.
 //   quota: the Single Transferable Vote quota, votes ÷ (seats + 1), plus 1.
+//   house:  a House of 543; is there a majority, alone or with an ally?
 //   reserve: reserved seats for Scheduled Castes and Scheduled Tribes in proportion to population.
 // Config: share { pop: start population in lakh, shares: [a, b] in per cent (the third group gets the rest) };
 //   vote {}; quota { votes, seats }; reserve { seats, sc, st }.
@@ -22,6 +23,7 @@
   // the other modes are a row of steppers, a button and a result: { key: [label, min, max, step, unit] }
   const SPEC = {
     vote: { a: [t('Party A: swing', 'दल A: झुकाव'), -20, 20, 5, ''], c: [t('Party C: swing', 'दल C: झुकाव'), -10, 20, 5, ''], bunch: [t('Party C\'s voters', 'दल C के मतदाता'), 0, 1, 1, ''] },
+    house: { a: [t('Party A seats', 'दल A की सीटें'), 100, 300, 10, ''], b: [t('Party B seats', 'दल B की सीटें'), 10, 150, 10, ''], join: [t('Party B', 'दल B'), 0, 1, 1, ''] },
     quota: { votes: [t('Votes (MLAs)', 'वोट (विधायक)'), 100, 300, 10, ''], seats: [t('Seats to fill', 'भरने वाली सीटें'), 1, 8, 1, ''] },
     reserve: { seats: [t('Seats in the sample State', 'नमूना राज्य की सीटें'), 20, 100, 10, ''], sc: [t('Scheduled Castes in population', 'आबादी में अनुसूचित जाति'), 0, 40, 5, '%'], st: [t('Scheduled Tribes in population', 'आबादी में अनुसूचित जनजाति'), 0, 40, 5, '%'] },
   };
@@ -40,6 +42,7 @@
       const fptp = PARTY.map((_, p) => win.filter((w) => w === p).length), votes = PARTY.map((_, p) => rows.reduce((s, r) => s + r[p], 0) / rows.length);
       return { rows, win, fptp, pr: apportion(votes, 5), votes };
     }
+    if (mode === 'house') { const side = v.a + (v.join ? v.b : 0); return { side, has: side >= 272 }; }
     if (mode === 'quota') return { quota: Math.floor(v.votes / (v.seats + 1)) + 1 };
     const sc = Math.round((v.seats * v.sc) / 100), st = Math.round((v.seats * v.st) / 100);
     return { sc, st, open: v.seats - sc - st };
@@ -66,6 +69,15 @@
       else h += tx(180, 170, '?', 40);
       return svg(232, h);
     }
+    if (mode === 'house') {
+      const seats = [...Array(Math.round(v.a / 10)).fill(FILL[0]), ...Array(Math.round(v.b / 10)).fill(v.join ? '#0F766E' : '#E8702A')];
+      while (seats.length < 54) seats.push('#C9C3B6');
+      const x = 20 + (320 * 272) / 543, wa = (320 * v.a) / 543, wb = (320 * v.b) / 543;
+      let h = tx(180, 18, tr('One dot is about 10 seats', 'एक बिंदु लगभग 10 सीट')) + arc(180, 140, 112, seats);
+      h += `<g data-key="up:join"><rect x="20" y="168" width="320" height="26" fill="#FFFDF9" stroke="#1C1B1A"/><rect x="20" y="168" width="${wa}" height="26" fill="${FILL[0]}"/><rect x="${20 + wa}" y="168" width="${wb}" height="26" fill="${v.join ? '#0F766E' : '#E8702A'}"/></g><path d="M${x} 160v42" stroke="#B42318" stroke-width="3" stroke-dasharray="5 3"/>` + tx(x, 218, '272');
+      if (done) h += tx(180, 120, r.has ? '✓' : '?', 36);
+      return svg(228, h);
+    }
     if (mode === 'quota') {
       const n = v.votes / 10, q = Math.floor(v.votes / (v.seats + 1)) + 1, per = q / 10;
       let h = tx(180, 18, tr('Each figure is 10 voters', 'हर आकृति 10 वोटर'));
@@ -91,10 +103,10 @@
   }
 
   function validate(c) {
-    if (!c || (c.mode !== 'share' && !SPEC[c.mode])) return ['mode must be share, vote, quota or reserve'];
+    if (!c || (c.mode !== 'share' && !SPEC[c.mode])) return ['mode must be share, vote, house, quota or reserve'];
     const e = [];
     if (c.mode !== 'share') {
-      const want = c.mode === 'vote' ? [] : Object.keys(SPEC[c.mode]);
+      const want = c.mode === 'vote' || c.mode === 'house' ? [] : Object.keys(SPEC[c.mode]);
       Object.keys(c).forEach((k) => { if (k !== 'mode' && !want.includes(k)) e.push('unknown key: ' + k); });
       want.forEach((k) => { const [, a, b, step] = SPEC[c.mode][k]; if (!isInt(c[k], a, b) || (c[k] - a) % step) e.push(`${k}: ${a} to ${b} in steps of ${step}`); });
       return e;
@@ -121,21 +133,23 @@
 .stn-note { font-size: 13px; }`;
   function other(root, c, api) {
     const T = (x) => esc(api.t(x)), tr = (en, hi) => T(t(en, hi)), spec = SPEC[c.mode];
-    const S = { v: c.mode === 'vote' ? { a: 0, c: 0, bunch: 0 } : Object.assign({}, c), done: false };
+    const S = { v: c.mode === 'vote' ? { a: 0, c: 0, bunch: 0 } : c.mode === 'house' ? { a: 230, b: 60, join: 0 } : Object.assign({}, c), done: false };
     const dot = (p) => `<i style="background:${FILL[p]}"></i>`;
     const bar = (label, by) => `<div class="stn-row"><b>${label}</b><span>${PARTY.map((n, p) => `${dot(p)}${n}: ${by[p]}`).join(' ')}</span></div>`;
     function out() {
       const r = result(c.mode, S.v), v = S.v;
       if (c.mode === 'vote') return `${r.rows.map((row, i) => `<div class="stn-row"><span>${tr('Seat', 'सीट')} ${i + 1}: A ${row[0]}%, B ${row[1]}%, C ${row[2]}%</span><b>${dot(r.win[i])}${PARTY[r.win[i]]}</b></div>`).join('')}<p>${tr('Share of all votes', 'कुल वोट में हिस्सा')}: ${PARTY.map((n, p) => n + ' ' + Math.round(r.votes[p]) + '%').join(', ')}</p>${bar(tr('First past the post', 'सबसे आगे वाला जीते'), r.fptp)}${bar(tr('By proportion', 'अनुपात से'), r.pr)}`;
+      if (c.mode === 'house') return `<p>${tr('Majority: 272 of 543', 'बहुमत: 543 में 272')}</p><p><b>${r.has ? tr('This side has a majority.', 'इस पक्ष के पास बहुमत है।') : tr('No majority: the President must judge who can command the House.', 'बहुमत नहीं: राष्ट्रपति को परखना होगा कि सदन का समर्थन किसके पास।')}</b></p>`;
       if (c.mode === 'quota') return `<p>(${v.votes} ÷ (${v.seats} + 1)) + 1 = <b>${r.quota}</b></p><p>${tr('A candidate needs this many votes to win.', 'जीतने के लिए उम्मीदवार को इतने वोट चाहिए।')}</p>`;
       return `<p>${tr('Reserved for Scheduled Castes', 'अनुसूचित जाति के लिए आरक्षित')}: <b>${r.sc}</b></p><p>${tr('Reserved for Scheduled Tribes', 'अनुसूचित जनजाति के लिए आरक्षित')}: <b>${r.st}</b></p><p>${tr('Open seats', 'खुली सीटें')}: <b>${r.open}</b></p><p>${tr('In a reserved seat every voter votes; only candidates of that group stand.', 'आरक्षित सीट पर हर मतदाता वोट देता है; बस उस समूह के उम्मीदवार खड़े होते हैं।')}</p>`;
     }
     const NOTE = {
+      house: t('Simplified model: a House of 543 with made-up parties. A majority is more than half.', 'आसान मॉडल: 543 का सदन, काल्पनिक दल। बहुमत यानी आधे से ज़्यादा।'),
       vote: t('Simplified model: five sample seats and three made-up parties. A swing moves a party\'s support in every seat. By proportion, 5 seats follow the share of all votes (largest fractions get the left-over seats).', 'आसान मॉडल: पाँच नमूना सीटें और तीन काल्पनिक दल। झुकाव हर सीट में दल का समर्थन बदलता है। अनुपात में 5 सीटें कुल वोट के हिस्से से बँटती हैं (बची सीटें सबसे बड़े दशमलव हिस्सों को)।'),
       quota: t('The quota formula used for Rajya Sabha elections. Fractions are dropped before adding 1.', 'राज्य सभा चुनाव वाला कोटा सूत्र। 1 जोड़ने से पहले दशमलव हिस्सा हटा दिया जाता है।'),
       reserve: t('Simplified model: reserved seats follow the share in population, rounded to a whole seat. Which seats are reserved is decided by the Delimitation Commission.', 'आसान मॉडल: आरक्षित सीटें आबादी के हिस्से से, पूरी सीट तक गोल करके। कौन सी सीट आरक्षित हो, यह परिसीमन आयोग तय करता है।'),
     };
-    const show = (k, val) => (k === 'bunch' ? (val ? tr('in one seat', 'एक सीट में') : tr('spread out', 'फैले हुए')) : (c.mode === 'vote' && val > 0 ? '+' : '') + val + spec[k][4]);
+    const show = (k, val) => (k === 'join' ? (val ? tr('with A', 'A के साथ') : tr('outside', 'बाहर')) : k === 'bunch' ? (val ? tr('in one seat', 'एक सीट में') : tr('spread out', 'फैले हुए')) : (c.mode === 'vote' && val > 0 ? '+' : '') + val + spec[k][4]);
     function draw() {
       root.innerHTML = `<div class="stn">${art(c.mode, S.v, S.done, result(c.mode, S.v), tr)}${Object.entries(spec).map(([k, [label]]) => `<div class="stn-step"><span>${T(label)}</span><button type="button" data-key="down:${k}" aria-label="${T(label)} −">−</button><output>${show(k, S.v[k])}</output><button type="button" data-key="up:${k}" aria-label="${T(label)} +">+</button></div>`).join('')}
         <button type="button" class="stn-run" data-key="count">${tr('Work it out', 'हिसाब लगाओ')}</button>
@@ -193,7 +207,7 @@
     meta: {
       id: 'seatcount', colour: '#0369A1', tier: 'mid', name: t('Seat counter', 'सीट काउंटर'),
       about: t('Change the numbers and see how seats are worked out and shared.', 'संख्याएँ बदलो और देखो कि सीटें कैसे निकलती और बँटती हैं।'),
-      subjects: 'political science 11–12', config: "{ mode: 'share', pop: 100–600 (lakh), shares: [g1 %, g2 %] } | { mode: 'vote' } | { mode: 'quota', votes, seats } | { mode: 'reserve', seats, sc, st }",
+      subjects: 'political science 11–12', config: "{ mode: 'share', pop: 100–600 (lakh), shares: [g1 %, g2 %] } | { mode: 'vote' } | { mode: 'house' } | { mode: 'quota', votes, seats } | { mode: 'reserve', seats, sc, st }",
       targets: ['up:pop', 'down:pop', 'count'], events: ['changed', 'counted'], notes: 'A simplified model on sample numbers; the rule is printed on screen.',
     },
   });

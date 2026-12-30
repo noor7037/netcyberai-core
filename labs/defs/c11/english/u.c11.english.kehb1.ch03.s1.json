@@ -7,87 +7,319 @@
  "topics": [
   {
    "n": "3.1",
-   "title": "Tut's tomb and the story through time",
+   "title": "Opening the tomb in the 1920s",
    "labs": [
-    "c11-english-kehb1-ch03-tut-timeline"
+    "c11-english-kehb1-ch03-open-tomb"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.2",
-   "title": "Words of history, medicine and science",
+   "title": "The night of the CT scan",
    "labs": [
-    "c11-english-kehb1-ch03-tut-words"
+    "c11-english-kehb1-ch03-fact-or-curse"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.3",
-   "title": "Should science disturb the dead? A debate",
-   "labs": [],
-   "why_no_lab": "A class debate with two sides teaches this better than a toy."
+   "title": "A family in turmoil",
+   "labs": [
+    "c11-english-kehb1-ch03-akhenaten-or-tut"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.4",
+   "title": "Should science disturb the dead?",
+   "labs": [
+    "c11-english-kehb1-ch03-debate-card"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.5",
+   "title": "Words that paint and words that measure",
+   "labs": [
+    "c11-english-kehb1-ch03-word-picture"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.6",
+   "title": "Writing a news report",
+   "labs": [
+    "c11-english-kehb1-ch03-news-report"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-english-kehb1-ch03-tut-timeline",
+   "id": "c11-english-kehb1-ch03-open-tomb",
    "topic": "3.1",
-   "template": "sequence",
+   "template": "storyworld",
    "title": {
-    "en": "Tut and his tomb through time",
-    "hi": "तूत और उसका मकबरा: समय की यात्रा"
+    "en": "Lift the lids or scan?",
+    "hi": "ढक्कन उठाओ या scan करो?"
    },
-   "minutes": 7,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "art": "tomb",
+    "words": {
+     "scan": {
+      "en": "CT scan",
+      "hi": "CT scan"
+     },
+     "lift": {
+      "en": "Lift a layer",
+      "hi": "परत उठाओ"
+     },
+     "outer": {
+      "en": "outer coffin",
+      "hi": "बाहरी ताबूत"
+     },
+     "middle": {
+      "en": "middle coffin",
+      "hi": "बीच का ताबूत"
+     },
+     "inner": {
+      "en": "inner gold coffin",
+      "hi": "अंदर का सोने का ताबूत"
+     },
+     "body": {
+      "en": "mummy",
+      "hi": "ममी"
+     },
+     "start": {
+      "en": "Choose a tool, then tap a layer.",
+      "hi": "पहले औज़ार चुनो, फिर किसी परत को छुओ।"
+     },
+     "order": {
+      "en": "Lift from the outside first.",
+      "hi": "पहले बाहर वाली परत उठाओ।"
+     },
+     "scanned": {
+      "en": "The scan shows the bones and nothing was touched.",
+      "hi": "scan में हड्डियाँ दिखीं और कुछ छुआ नहीं गया।"
+     },
+     "lifted": {
+      "en": "One layer is off.",
+      "hi": "एक परत हट गई।"
+     },
+     "harmed": {
+      "en": "The body was stuck with resin; pulling it damaged it.",
+      "hi": "शरीर resin से चिपका था; खींचने से टूट गया।"
+     },
+     "harm": {
+      "en": "Damage",
+      "hi": "नुक़सान"
+     },
+     "rule": {
+      "en": "Lifting removes a layer; lifting the body harms it. A scan looks without touching.",
+      "hi": "उठाने से परत हटती है; शरीर उठाने से नुक़सान। scan बिना छुए देखता है।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: can the bones be seen without moving anything?",
+      "hi": "अंदाज़ा लगाओ: क्या बिना कुछ हिलाए हड्डियाँ दिख सकती हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, with a scan",
+       "hi": "हाँ, scan से"
+      },
+      {
+       "id": "b",
+       "en": "No, every lid must go",
+       "hi": "नहीं, सारे ढक्कन हटाने होंगे"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "tomb:opened",
+     "say": {
+      "en": "Choose lifting and take off the outer coffin, as Carter did first.",
+      "hi": "“परत उठाओ” चुनो और Carter की तरह बाहरी ताबूत खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "tomb:scanned",
+     "say": {
+      "en": "Now choose the CT scan and tap the mummy.",
+      "hi": "अब CT scan चुनो और ममी को छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Lifting takes things apart and cannot be undone; a scan records what is inside and leaves it in place.",
+      "hi": "उठाने से चीज़ें अलग होती हैं और वापस नहीं होतीं; scan अंदर का हाल दर्ज करता है और सब जगह पर रहता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is a CT scan kinder to a mummy?",
+        "hi": "CT scan ममी के लिए नर्म क्यों?"
+       },
+       "options": [
+        {
+         "en": "It looks inside without cutting or pulling",
+         "hi": "बिना काटे-खींचे अंदर देखता है"
+        },
+        {
+         "en": "It glues broken bones",
+         "hi": "टूटी हड्डी जोड़ता है"
+        },
+        {
+         "en": "It melts the resin",
+         "hi": "resin पिघलाता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Nothing is moved.",
+        "hi": "कुछ हिलता नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A scan only makes pictures.",
+         "hi": "scan बस तस्वीर बनाता है।"
+        },
+        {
+         "en": "Carter tried heat; a scan does not heat.",
+         "hi": "गर्मी Carter ने आज़माई थी; scan नहीं करता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Close everything, lift in order to the body and watch the damage counter.",
+      "hi": "सब बंद करो, क्रम से शरीर तक उठाओ और नुक़सान की गिनती देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch03-fact-or-curse",
+   "topic": "3.2",
+   "template": "textmark",
+   "title": {
+    "en": "Fact, mood or belief?",
+    "hi": "तथ्य, माहौल या मान्यता?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "title": {
+     "en": "The night of the scan",
+     "hi": "scan वाली रात"
+    },
+    "pens": [
      {
-      "id": "t1",
-      "text": {
-       "en": "A boy becomes pharaoh, rules about nine years and dies in his teens.",
-       "hi": "एक बालक फ़िरौन बनता है, लगभग नौ साल राज करता है और किशोरावस्था में मर जाता है।"
+      "id": "fact",
+      "label": {
+       "en": "Can be checked",
+       "hi": "जाँचा जा सकता है"
       }
      },
      {
-      "id": "t2",
+      "id": "belief",
+      "label": {
+       "en": "A belief",
+       "hi": "मान्यता"
+      }
+     }
+    ],
+    "parts": [
+     {
+      "id": "a",
       "text": {
-       "en": "His body is buried in the Valley of the Kings with gold and daily things.",
-       "hi": "उसे राजाओं की घाटी में सोने और रोज़मर्रा की चीज़ों के साथ दफ़नाया जाता है।"
+       "en": "The mummy entered the scanner at 6 p.m.",
+       "hi": "ममी शाम 6 बजे scanner में गई।"
+      },
+      "pen": "fact",
+      "why": {
+       "en": "A time can be checked.",
+       "hi": "समय जाँचा जा सकता है।"
       }
      },
      {
-      "id": "t3",
+      "id": "b",
       "text": {
-       "en": "In 1922 Howard Carter discovers the tomb.",
-       "hi": "1922 में हॉवर्ड कार्टर मकबरा खोज निकालता है।"
+       "en": "Sand got into a cooler fan.",
+       "hi": "cooler के पंखे में रेत घुसी।"
+      },
+      "pen": "fact",
+      "why": {
+       "en": "A technician can see it.",
+       "hi": "कारीगर देख सकता है।"
       }
      },
      {
-      "id": "t4",
+      "id": "c",
       "text": {
-       "en": "Carter's team chisels the hardened resin to free the mummy.",
-       "hi": "कार्टर की टीम कठोर राल छेनी से काटकर ममी को अलग करती है।"
+       "en": "The pharaoh’s curse harms those who disturb him.",
+       "hi": "राजा का श्राप छेड़ने वालों को नुक़सान देता है।"
+      },
+      "pen": "belief",
+      "why": {
+       "en": "No test can show a curse.",
+       "hi": "श्राप किसी जाँच से साबित नहीं।"
       }
      },
      {
-      "id": "t5",
+      "id": "d",
       "text": {
-       "en": "In 1968 an X-ray shows that some chest bones are missing.",
-       "hi": "1968 में एक्स-रे से पता चलता है कि छाती की कुछ हड्डियाँ गायब हैं।"
+       "en": "The gold would help the king rise again.",
+       "hi": "सोना राजा को दोबारा जिलाएगा।"
+      },
+      "pen": "belief",
+      "why": {
+       "en": "An ancient hope about the afterlife.",
+       "hi": "अगले जीवन की पुरानी आशा।"
       }
      },
      {
-      "id": "t6",
+      "id": "e",
       "text": {
-       "en": "On 5 January 2005 a CT scan takes 1,700 pictures of the mummy.",
-       "hi": "5 जनवरी 2005 को सीटी स्कैन ममी की 1,700 तस्वीरें लेता है।"
+       "en": "Dark clouds veiled the stars like grey.",
+       "hi": "काले बादलों ने तारों को धूसर परदे से ढक दिया।"
+      },
+      "pen": null,
+      "why": {
+       "en": "This paints the mood; it is neither a test result nor a belief.",
+       "hi": "यह माहौल बनाता है; न जाँच, न मान्यता।"
       }
      },
      {
-      "id": "t7",
+      "id": "f",
       "text": {
-       "en": "Experts study the pictures to learn how old Tut was and how he died.",
-       "hi": "विशेषज्ञ तस्वीरों से जानते हैं कि तूत की उम्र क्या थी और मौत कैसे हुई।"
+       "en": "The wind felt angry.",
+       "hi": "हवा गुस्से में लगती थी।"
+      },
+      "pen": null,
+      "why": {
+       "en": "Giving wind a feeling sets a mood.",
+       "hi": "हवा को भावना देना माहौल बनाना है।"
       }
      }
     ]
@@ -96,46 +328,46 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which came first: Carter finding the tomb or the CT scan?",
-      "hi": "पहले क्या हुआ: कार्टर को मकबरा मिलना या सीटी स्कैन?"
+      "en": "Predict: is “the wind was angry” a fact?",
+      "hi": "अंदाज़ा लगाओ: “हवा गुस्से में थी” तथ्य है?"
      },
      "options": [
       {
-       "id": "carter",
-       "en": "Carter finding the tomb",
-       "hi": "कार्टर को मकबरा मिलना"
+       "id": "a",
+       "en": "No, it sets a mood",
+       "hi": "नहीं, यह माहौल है"
       },
       {
-       "id": "ct",
-       "en": "The CT scan",
-       "hi": "सीटी स्कैन"
+       "id": "b",
+       "en": "Yes, winds have feelings",
+       "hi": "हाँ, हवा को भावना होती है"
       }
      ],
-     "answer": "carter"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "item:t3",
-     "expect": "placed:t3",
+     "target": "*",
+     "expect": "done:fact",
      "say": {
-      "en": "Put the card about 1922 in its place.",
-      "hi": "1922 वाला कार्ड उसकी जगह पर रखो।"
+      "en": "Mark the two lines anyone could check.",
+      "hi": "वे दो लाइनें रँगो जिन्हें कोई भी जाँच सके।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "*",
+     "expect": "all-right",
      "say": {
-      "en": "Arrange all the cards and press Check.",
-      "hi": "सारे कार्ड लगाओ और जाँचो दबाओ।"
+      "en": "Now mark the two beliefs and leave the mood lines.",
+      "hi": "अब दो मान्यताएँ रँगो; माहौल वाली लाइनें छोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Tut died over 3,300 years ago and was buried with gold. In 1922 Howard Carter found the tomb and had to cut the mummy free from hardened resin. Later scientists could look inside without cutting: first an X-ray in 1968, then a CT scan in 2005 that makes hundreds of slices into a 3D picture. Better tools let us ask better questions about the past.",
-      "hi": "तूत 3,300 साल से भी पहले मरा और सोने के साथ दफ़नाया गया। 1922 में हॉवर्ड कार्टर को मकबरा मिला और उसे कठोर राल से ममी को काटकर अलग करना पड़ा। बाद में वैज्ञानिक बिना काटे अंदर देख सके: पहले 1968 में एक्स-रे, फिर 2005 में सीटी स्कैन जो सैकड़ों टुकड़ों से 3D तस्वीर बनाता है। बेहतर औज़ार अतीत के बारे में बेहतर प्रश्न पूछने देते हैं।"
+      "en": "A reporter can mix checked facts, people’s beliefs and mood in one page; a careful reader keeps them apart.",
+      "hi": "लेखक एक पन्ने में तथ्य, मान्यता और माहौल मिला सकता है; समझदार पाठक अलग रखता है।"
      }
     },
     {
@@ -143,74 +375,38 @@
      "items": [
       {
        "q": {
-        "en": "Why was a CT scan better than cutting the mummy?",
-        "hi": "ममी को काटने से सीटी स्कैन बेहतर क्यों था?"
+        "en": "Which is a fact?",
+        "hi": "तथ्य कौन-सा?"
        },
        "options": [
         {
-         "en": "It shows the inside without damaging the body",
-         "hi": "यह शरीर को नुकसान पहुँचाए बिना अंदर दिखाता है"
+         "en": "The night was ghostly.",
+         "hi": "रात भुतही थी।"
         },
         {
-         "en": "It is cheaper than a camera",
-         "hi": "यह कैमरे से सस्ता है"
+         "en": "The curse broke the fan.",
+         "hi": "श्राप से पंखा टूटा।"
         },
         {
-         "en": "It makes the mummy younger",
-         "hi": "यह ममी को जवान बना देता है"
+         "en": "About 1,700 images were made.",
+         "hi": "क़रीब 1,700 तस्वीरें बनीं।"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "A scan looks inside safely, so the fragile mummy is not harmed.",
-        "hi": "स्कैन सुरक्षित रूप से अंदर देखता है, इसलिए नाज़ुक ममी को चोट नहीं लगती।"
+        "en": "A recorded count.",
+        "hi": "दर्ज गिनती।"
        },
        "wrong": [
-        "",
         {
-         "en": "The chapter does not talk about cost. The point is safety for the mummy.",
-         "hi": "अध्याय में खर्च की बात नहीं है। मुद्दा ममी की सुरक्षा है।"
+         "en": "A mood word.",
+         "hi": "माहौल वाला शब्द।"
         },
         {
-         "en": "A scan only shows; it cannot change the body.",
-         "hi": "स्कैन केवल दिखाता है; वह शरीर नहीं बदल सकता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why did Carter cut the mummy free?",
-        "hi": "कार्टर ने ममी को क्यों काटकर अलग किया?"
-       },
-       "options": [
-        {
-         "en": "The resin had stuck it to the gold coffin",
-         "hi": "राल ने उसे सोने के ताबूत से चिपका दिया था"
+         "en": "A belief, and a joke.",
+         "hi": "मान्यता, और मज़ाक़।"
         },
-        {
-         "en": "He wanted to steal the gold",
-         "hi": "वह सोना चुराना चाहता था"
-        },
-        {
-         "en": "The king asked him to",
-         "hi": "राजा ने उससे कहा था"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Hardened resin had cemented Tut to his coffin, and heat did not loosen it.",
-        "hi": "कठोर राल ने तूत को ताबूत से जोड़ दिया था, और गर्मी से भी वह ढीली नहीं हुई।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The text says that thieves would have ripped it apart, not Carter.",
-         "hi": "पाठ कहता है कि चोर इसे फाड़ देते, कार्टर नहीं।"
-        },
-        {
-         "en": "Tut had died more than 3,000 years earlier.",
-         "hi": "तूत को मरे 3,000 साल से भी ज़्यादा हो चुके थे।"
-        }
+        ""
        ]
       }
      ]
@@ -218,176 +414,162 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make a timeline on a strip of paper with these seven events. Add one thing you would ask a CT scan.",
-      "hi": "इन सात घटनाओं की एक समय-रेखा कागज़ की पट्टी पर बनाओ। एक चीज़ जोड़ो जो तुम सीटी स्कैन से पूछना चाहोगे।"
+      "en": "Mark a mood line on purpose and read why.",
+      "hi": "जान-बूझकर माहौल वाली लाइन रँगो और कारण पढ़ो।"
      }
     }
    ]
   },
   {
-   "id": "c11-english-kehb1-ch03-tut-words",
-   "topic": "3.2",
-   "template": "match",
+   "id": "c11-english-kehb1-ch03-akhenaten-or-tut",
+   "topic": "3.3",
+   "template": "textmark",
    "title": {
-    "en": "Words from the Tut story",
-    "hi": "तूत की कहानी के शब्द"
+    "en": "Who did it?",
+    "hi": "किसने किया?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "pairs": [
+    "title": {
+     "en": "Two kings, two directions",
+     "hi": "दो राजा, दो दिशाएँ"
+    },
+    "pens": [
      {
-      "id": "ct",
-      "left": {
-       "en": "CT scan",
-       "hi": "सीटी स्कैन"
-      },
-      "right": {
-       "en": "Many X-ray slices joined into a 3D picture",
-       "hi": "कई एक्स-रे टुकड़ों से बनी 3D तस्वीर"
-      },
-      "why": {
-       "en": "The slices are put together like slices of bread.",
-       "hi": "टुकड़ों को डबलरोटी के स्लाइसों की तरह जोड़ा जाता है।"
+      "id": "ak",
+      "label": {
+       "en": "Akhenaten",
+       "hi": "अखेनातेन"
       }
      },
      {
-      "id": "mummy",
-      "left": {
-       "en": "Mummy",
-       "hi": "ममी"
-      },
-      "right": {
-       "en": "A body preserved from decay",
-       "hi": "सड़ने से बचाकर रखा हुआ शरीर"
-      },
-      "why": {
-       "en": "The Egyptians treated bodies with resin and cloth.",
-       "hi": "मिस्रवासी शरीर पर राल और कपड़ा लगाते थे।"
-      }
-     },
-     {
-      "id": "pharaoh",
-      "left": {
-       "en": "Pharaoh",
-       "hi": "फ़िरौन"
-      },
-      "right": {
-       "en": "A ruler of ancient Egypt",
-       "hi": "प्राचीन मिस्र का शासक"
-      },
-      "why": {
-       "en": "Tut was one, though only a boy.",
-       "hi": "तूत भी एक था, हालाँकि बालक ही था।"
-      }
-     },
-     {
-      "id": "valley",
-      "left": {
-       "en": "Valley of the Kings",
-       "hi": "राजाओं की घाटी"
-      },
-      "right": {
-       "en": "A rock-cut cemetery of royal tombs",
-       "hi": "राजकीय मकबरों वाला चट्टान में कटा कब्रिस्तान"
-      },
-      "why": {
-       "en": "Tut's tomb lies there.",
-       "hi": "तूत का मकबरा वहीं है।"
-      }
-     },
-     {
-      "id": "forensic",
-      "left": {
-       "en": "Forensic",
-       "hi": "फोरेंसिक"
-      },
-      "right": {
-       "en": "Using science to learn how someone died",
-       "hi": "विज्ञान से जानना कि कोई कैसे मरा"
-      },
-      "why": {
-       "en": "The team did this with the scan data.",
-       "hi": "टीम ने स्कैन के आँकड़ों से यही किया।"
-      }
-     },
-     {
-      "id": "archaeologist",
-      "left": {
-       "en": "Archaeologist",
-       "hi": "पुरातत्वविद्"
-      },
-      "right": {
-       "en": "A person who studies the past from what is dug up",
-       "hi": "खुदाई में मिली चीज़ों से अतीत पढ़ने वाला"
-      },
-      "why": {
-       "en": "Howard Carter was one.",
-       "hi": "हॉवर्ड कार्टर एक थे।"
-      }
-     },
-     {
-      "id": "funerary",
-      "left": {
-       "en": "Funerary treasures",
-       "hi": "अंतिम संस्कार की निधियाँ"
-      },
-      "right": {
-       "en": "Things buried with the dead",
-       "hi": "मृतक के साथ दफ़नाई गई चीज़ें"
-      },
-      "why": {
-       "en": "Gold, games, food and clothes were buried with Tut.",
-       "hi": "तूत के साथ सोना, खेल, भोजन और कपड़े दफ़नाए गए।"
+      "id": "tut",
+      "label": {
+       "en": "Tutankhamun",
+       "hi": "तूतनख़ामुन"
       }
      }
     ],
-    "style": "lines"
+    "parts": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Promoted worship of the Aten.",
+       "hi": "Aten की पूजा आगे बढ़ाई।"
+      },
+      "pen": "ak",
+      "why": {
+       "en": "His new name means servant of the Aten.",
+       "hi": "नए नाम का अर्थ है Aten का सेवक।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Closed the temples of Amun.",
+       "hi": "Amun के मंदिर बंद किए।"
+      },
+      "pen": "ak",
+      "why": {
+       "en": "This was the break with the old faith.",
+       "hi": "पुराने धर्म से यही टूटना था।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Brought back the old ways.",
+       "hi": "पुराने रिवाज लौटाए।"
+      },
+      "pen": "tut",
+      "why": {
+       "en": "The boy king oversaw a restoration.",
+       "hi": "बाल-राजा के समय बहाली हुई।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Took a name honouring Amun.",
+       "hi": "Amun के सम्मान वाला नाम रखा।"
+      },
+      "pen": "tut",
+      "why": {
+       "en": "Tutankhaten became Tutankhamun.",
+       "hi": "Tutankhaten से Tutankhamun।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "Ruled for almost forty years in a golden age.",
+       "hi": "सुनहरे दौर में लगभग चालीस साल राज किया।"
+      },
+      "pen": null,
+      "why": {
+       "en": "That was Amenhotep III, before both.",
+       "hi": "वह दोनों से पहले Amenhotep III था।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "Left hardly a trace.",
+       "hi": "मुश्किल से कोई निशान छोड़ा।"
+      },
+      "pen": null,
+      "why": {
+       "en": "That describes Smenkhkare.",
+       "hi": "यह Smenkhkare के लिए है।"
+      }
+     }
+    ]
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Which word means 'using science to find out how someone died'?",
-      "hi": "कौन-सा शब्द 'विज्ञान से यह जानना कि कोई कैसे मरा' है?"
+      "en": "Predict: which king moved the religious capital?",
+      "hi": "अंदाज़ा लगाओ: धार्मिक राजधानी किसने बदली?"
      },
      "options": [
       {
-       "id": "forensic",
-       "en": "Forensic",
-       "hi": "फोरेंसिक"
+       "id": "a",
+       "en": "Akhenaten",
+       "hi": "अखेनातेन (Akhenaten)"
       },
       {
-       "id": "pharaoh",
-       "en": "Pharaoh",
-       "hi": "फ़िरौन"
+       "id": "b",
+       "en": "Tutankhamun",
+       "hi": "तूतनख़ामुन (Tutankhamun)"
       }
      ],
-     "answer": "forensic"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:ct",
-     "expect": "matched:ct",
+     "target": "*",
+     "expect": "done:ak",
      "say": {
-      "en": "Match 'CT scan' with its meaning.",
-      "hi": "'सीटी स्कैन' को उसके अर्थ से मिलाओ।"
+      "en": "Mark the two things Akhenaten did.",
+      "hi": "Akhenaten के दो काम रँगो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "*",
+     "expect": "all-right",
      "say": {
-      "en": "Match all the pairs and press Check.",
-      "hi": "सारी जोड़ियाँ मिलाओ और जाँचो दबाओ।"
+      "en": "Now mark Tut’s two. Two lines belong to other rulers.",
+      "hi": "अब Tut के दो काम रँगो। दो लाइनें दूसरे शासकों की हैं।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "These words come from different fields: history (pharaoh, archaeologist), medicine (CT scan) and detective-style science (forensic). The chapter joins all three, because finding out about a boy king needs a historian, a doctor and a scientist working together.",
-      "hi": "ये शब्द अलग-अलग क्षेत्रों से आते हैं: इतिहास (फ़िरौन, पुरातत्वविद्), चिकित्सा (सीटी स्कैन) और जासूसी जैसा विज्ञान (फोरेंसिक)। अध्याय तीनों को जोड़ता है, क्योंकि बालक राजा के बारे में जानने के लिए इतिहासकार, डॉक्टर और वैज्ञानिक साथ काम करते हैं।"
+      "en": "Akhenaten changed the religion; Tut’s reign changed it back. The names tell you which god each honoured.",
+      "hi": "Akhenaten ने धर्म बदला; Tut के समय वह लौटा। नाम बताते हैं कौन किस देवता का था।"
      }
     },
     {
@@ -395,73 +577,37 @@
      "items": [
       {
        "q": {
-        "en": "Who studies the past by digging up objects?",
-        "hi": "अतीत को खुदाई की चीज़ों से कौन पढ़ता है?"
+        "en": "What does the new name “Tutankhamun” signal?",
+        "hi": "नया नाम क्या बताता है?"
        },
        "options": [
         {
-         "en": "An archaeologist",
-         "hi": "पुरातत्वविद्"
+         "en": "A move to Amarna",
+         "hi": "Amarna जाना"
         },
         {
-         "en": "A mummy",
-         "hi": "एक ममी"
+         "en": "A return to Amun",
+         "hi": "Amun की ओर वापसी"
         },
         {
-         "en": "A pharaoh",
-         "hi": "एक फ़िरौन"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Digging and studying old remains is the archaeologist's work.",
-        "hi": "पुरानी चीज़ें खोदना और पढ़ना पुरातत्वविद् का काम है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A mummy is a preserved body; it does not study anything.",
-         "hi": "ममी सुरक्षित रखा हुआ शरीर है; वह कुछ नहीं पढ़ती।"
-        },
-        {
-         "en": "A pharaoh was a ruler, not a digger.",
-         "hi": "फ़िरौन शासक था, खुदाई करने वाला नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Funerary treasures are…",
-        "hi": "अंतिम संस्कार की निधियाँ हैं…"
-       },
-       "options": [
-        {
-         "en": "things given to guests",
-         "hi": "मेहमानों को दी गई चीज़ें"
-        },
-        {
-         "en": "things buried with the dead",
-         "hi": "मृतक के साथ दफ़नाई गई चीज़ें"
-        },
-        {
-         "en": "things sold in markets",
-         "hi": "बाज़ार में बिकने वाली चीज़ें"
+         "en": "Worship of the sun disk",
+         "hi": "सूर्य-चक्र की पूजा"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "'Funerary' is about burial, so these are the goods placed in the tomb.",
-        "hi": "'फ़्यूनरी' का संबंध दफ़नाने से है, इसलिए ये मकबरे में रखी चीज़ें हैं।"
+        "en": "Amun is in the name.",
+        "hi": "नाम में Amun है।"
        },
        "wrong": [
         {
-         "en": "Guests are not mentioned; the word is about burial.",
-         "hi": "मेहमानों की बात नहीं है; शब्द दफ़नाने से जुड़ा है।"
+         "en": "That was Akhenaten’s move.",
+         "hi": "वह Akhenaten का था।"
         },
         "",
         {
-         "en": "They were placed in the tomb, not sold.",
-         "hi": "वे मकबरे में रखी गई थीं, बेची नहीं गईं।"
+         "en": "That is Aten, the older name.",
+         "hi": "वह पुराने नाम का Aten था।"
         }
        ]
       }
@@ -470,8 +616,542 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Find out what an MRI scan shows. How is it different from a CT scan? Tell a friend.",
-      "hi": "एमआरआई स्कैन क्या दिखाता है, पता करो। वह सीटी स्कैन से कैसे अलग है? दोस्त को बताओ।"
+      "en": "Try giving Tut’s deed to Akhenaten and read the reason.",
+      "hi": "Tut का काम Akhenaten को दो और कारण पढ़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch03-debate-card",
+   "topic": "3.4",
+   "template": "writetest",
+   "title": {
+    "en": "Build a debate card",
+    "hi": "बहस का कार्ड बनाओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "page": "card",
+    "head": {
+     "en": "Should mummies be scanned?",
+     "hi": "क्या ममियों का scan हो?"
+    },
+    "min": 15,
+    "max": 60,
+    "lines": [
+     {
+      "id": "c",
+      "text": {
+       "en": "I believe scanning is fair because it teaches us how people lived.",
+       "hi": "मेरा मानना है कि scan ठीक है क्योंकि इससे पता चलता है लोग कैसे जीते थे।"
+      }
+     },
+     {
+      "id": "o",
+      "text": {
+       "en": "However, the dead cannot give consent.",
+       "hi": "लेकिन मृतक सहमति नहीं दे सकते।"
+      }
+     },
+     {
+      "id": "s",
+      "text": {
+       "en": "So we should use methods that leave the body whole.",
+       "hi": "इसलिए ऐसे तरीक़े अपनाएँ जिनसे शरीर साबुत रहे।"
+      }
+     },
+     {
+      "id": "x",
+      "text": {
+       "en": "Mummies are very very old.",
+       "hi": "ममियाँ बहुत बहुत पुरानी हैं।"
+      }
+     },
+     {
+      "id": "g",
+      "text": {
+       "en": "Gold is shiny.",
+       "hi": "सोना चमकता है।"
+      }
+     }
+    ],
+    "tests": [
+     {
+      "id": "reason",
+      "label": {
+       "en": "Gives a reason",
+       "hi": "कारण देता है"
+      },
+      "any": [
+       "because",
+       "क्योंकि"
+      ]
+     },
+     {
+      "id": "other",
+      "label": {
+       "en": "Meets the other side",
+       "hi": "दूसरा पक्ष लेता है"
+      },
+      "any": [
+       "however",
+       "लेकिन"
+      ]
+     },
+     {
+      "id": "close",
+      "label": {
+       "en": "Offers a way forward",
+       "hi": "रास्ता सुझाता है"
+      },
+      "any": [
+       "so we should",
+       "इसलिए"
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: does a card with only your own view win a debate?",
+      "hi": "अंदाज़ा लगाओ: सिर्फ़ अपनी राय वाला कार्ड बहस जीतेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, it must meet the other side",
+       "hi": "नहीं, दूसरा पक्ष भी लेना होगा"
+      },
+      {
+       "id": "b",
+       "en": "Yes, saying it firmly is enough",
+       "hi": "हाँ, ज़ोर से कहना काफ़ी है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "passed",
+     "say": {
+      "en": "Add a reason, the other side and a way forward, then test.",
+      "hi": "कारण, दूसरा पक्ष और रास्ता जोड़ो, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A strong point has a claim, a reason and an answer to the other side.",
+      "hi": "मज़बूत बात में दावा, कारण और दूसरे पक्ष का जवाब होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word starts the other side politely?",
+        "hi": "दूसरा पक्ष विनम्रता से कौन-सा शब्द शुरू करता है?"
+       },
+       "options": [
+        {
+         "en": "However",
+         "hi": "However (लेकिन)"
+        },
+        {
+         "en": "Because",
+         "hi": "Because (क्योंकि)"
+        },
+        {
+         "en": "Therefore",
+         "hi": "Therefore (इसलिए)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It turns the argument.",
+        "hi": "तर्क को मोड़ता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It starts a reason.",
+         "hi": "यह कारण शुरू करता है।"
+        },
+        {
+         "en": "It starts a conclusion.",
+         "hi": "यह नतीजा शुरू करता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Argue against scanning and test again.",
+      "hi": "scan के ख़िलाफ़ लिखकर दोबारा जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch03-word-picture",
+   "topic": "3.5",
+   "template": "writetest",
+   "title": {
+    "en": "Paint with two words",
+    "hi": "दो शब्दों से चित्र"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "page": "card",
+    "head": {
+     "en": "A night scene of your own",
+     "hi": "तुम्हारा रात का दृश्य"
+    },
+    "min": 12,
+    "max": 45,
+    "lines": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Ghostly dust curled around the old gate.",
+       "hi": "पुराने फाटक के पास भुतही धूल घूमी।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Dark-bellied clouds hid the moon.",
+       "hi": "काले पेट वाले बादलों ने चाँद छिपाया।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "The stars wore a casket grey veil.",
+       "hi": "तारों ने कब्र-सा धूसर परदा ओढ़ा।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "It was night and there were clouds.",
+       "hi": "रात थी और बादल थे।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "Things were nice and good.",
+       "hi": "सब अच्छा-बढ़िया था।"
+      }
+     }
+    ],
+    "tests": [
+     {
+      "id": "dust",
+      "label": {
+       "en": "A mood word before “dust”",
+       "hi": "“धूल” से पहले माहौल वाला शब्द"
+      },
+      "any": [
+       "ghostly",
+       "भुतही"
+      ]
+     },
+     {
+      "id": "cloud",
+      "label": {
+       "en": "A picture of clouds",
+       "hi": "बादलों का चित्र"
+      },
+      "any": [
+       "dark bellied",
+       "काले पेट"
+      ]
+     },
+     {
+      "id": "colour",
+      "label": {
+       "en": "A colour that carries a feeling",
+       "hi": "एहसास वाला रंग"
+      },
+      "any": [
+       "casket grey",
+       "कब्र सा धूसर"
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: which paints more, “grey” or “casket grey”?",
+      "hi": "अंदाज़ा लगाओ: “grey” या “casket grey”, कौन ज़्यादा चित्र बनाता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Casket grey",
+       "hi": "कब्र-सा धूसर (casket grey)"
+      },
+      {
+       "id": "b",
+       "en": "Grey",
+       "hi": "धूसर (grey)"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "passed",
+     "say": {
+      "en": "Choose lines whose word pairs make a mood, then test.",
+      "hi": "ऐसी लाइनें चुनो जिनके शब्द-जोड़े माहौल बनाएँ, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Pairs like “ghostly dust” add a feeling to a thing. “Casket grey” ties the colour of the sky to a coffin, fitting a story about a tomb.",
+      "hi": "“ghostly dust” जैसे जोड़े चीज़ में एहसास डालते हैं। “casket grey” आसमान के रंग को ताबूत से जोड़ता है, जो मक़बरे की कहानी पर जँचता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why “casket grey” and not “mouse grey”?",
+        "hi": "“mouse grey” क्यों नहीं, “casket grey” क्यों?"
+       },
+       "options": [
+        {
+         "en": "It is a brighter shade",
+         "hi": "ज़्यादा चमकीला है"
+        },
+        {
+         "en": "It is a scientific term",
+         "hi": "वैज्ञानिक शब्द है"
+        },
+        {
+         "en": "It brings in the idea of death",
+         "hi": "मौत का एहसास लाता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A casket is a coffin.",
+        "hi": "casket यानी ताबूत।"
+       },
+       "wrong": [
+        {
+         "en": "Grey here is dull.",
+         "hi": "यह फीका रंग है।"
+        },
+        {
+         "en": "It is a poetic pairing.",
+         "hi": "यह काव्यात्मक जोड़ा है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Type a pair of your own and test again.",
+      "hi": "अपना शब्द-जोड़ा लिखकर दोबारा जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch03-news-report",
+   "topic": "3.6",
+   "template": "writetest",
+   "title": {
+    "en": "Report the scan",
+    "hi": "scan की ख़बर लिखो"
+   },
+   "minutes": 9,
+   "level": "core",
+   "config": {
+    "page": "poster",
+    "head": {
+     "en": "King scanned in the desert",
+     "hi": "रेगिस्तान में राजा का scan"
+    },
+    "min": 25,
+    "max": 70,
+    "lines": [
+     {
+      "id": "w",
+      "text": {
+       "en": "On 5 January 2005 the mummy of Tut was scanned in the Valley of the Kings.",
+       "hi": "5 जनवरी 2005 को Valley of the Kings में Tut की ममी का scan हुआ।"
+      }
+     },
+     {
+      "id": "h",
+      "text": {
+       "en": "A CT machine made about 1,700 images from head to toe.",
+       "hi": "CT मशीन ने सिर से पैर तक क़रीब 1,700 तस्वीरें लीं।"
+      }
+     },
+     {
+      "id": "q",
+      "text": {
+       "en": "An official said, “I was so worried.”",
+       "hi": "एक अधिकारी ने कहा, “मुझे बहुत चिंता थी।”"
+      }
+     },
+     {
+      "id": "o",
+      "text": {
+       "en": "I think it was the best night ever.",
+       "hi": "मेरे हिसाब से वह सबसे बढ़िया रात थी।"
+      }
+     },
+     {
+      "id": "j",
+      "text": {
+       "en": "Some people like gold a lot.",
+       "hi": "कुछ लोगों को सोना बहुत पसंद है।"
+      }
+     }
+    ],
+    "tests": [
+     {
+      "id": "when",
+      "label": {
+       "en": "Says when",
+       "hi": "कब, बताता है"
+      },
+      "any": [
+       "january",
+       "जनवरी"
+      ]
+     },
+     {
+      "id": "how",
+      "label": {
+       "en": "Says how it was done",
+       "hi": "कैसे हुआ"
+      },
+      "any": [
+       "machine",
+       "मशीन"
+      ]
+     },
+     {
+      "id": "quote",
+      "label": {
+       "en": "Has a quoted voice",
+       "hi": "किसी की बात उद्धृत"
+      },
+      "any": [
+       "said",
+       "कहा"
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: should a news report start with your opinion?",
+      "hi": "अंदाज़ा लगाओ: ख़बर अपनी राय से शुरू हो?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, with what happened",
+       "hi": "नहीं, घटना से"
+      },
+      {
+       "id": "b",
+       "en": "Yes, opinion first",
+       "hi": "हाँ, पहले राय"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "passed",
+     "say": {
+      "en": "Choose lines that say when, how and who said what, then test.",
+      "hi": "कब, कैसे और किसने क्या कहा वाली लाइनें चुनो, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A report puts the facts first: who, what, when, where, then how, and a quoted voice adds life.",
+      "hi": "ख़बर पहले तथ्य देती है: कौन, क्या, कब, कहाँ, फिर कैसे; उद्धरण जान डालता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which line does not belong in a news report?",
+        "hi": "ख़बर में कौन-सी लाइन नहीं?"
+       },
+       "options": [
+        {
+         "en": "The scan took place on 5 January.",
+         "hi": "scan 5 जनवरी को हुआ।"
+        },
+        {
+         "en": "I think it was the best night ever.",
+         "hi": "मेरे हिसाब से सबसे बढ़िया रात थी।"
+        },
+        {
+         "en": "An official said he was worried.",
+         "hi": "अधिकारी ने चिंता जताई।"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "That is the writer’s opinion.",
+        "hi": "यह लेखक की राय है।"
+       },
+       "wrong": [
+        {
+         "en": "A checkable fact.",
+         "hi": "जाँचने लायक तथ्य।"
+        },
+        "",
+        {
+         "en": "A reported statement.",
+         "hi": "बताया गया कथन।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Add a headline of your own and test again.",
+      "hi": "अपना शीर्षक लिखकर दोबारा जाँचो।"
      }
     }
    ]

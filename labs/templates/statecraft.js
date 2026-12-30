@@ -1,6 +1,6 @@
 // Template: Statecraft bench. The child sets the rules of a group, a court petition or an argument, then tries an event on
 // them. Every result is worked out by a short rule that is printed on the same screen ("How this model decides"), and the
-// screen says it is a simplified model. Config: { model: 'colony'|'making'|'charter'|'rights'|'equality'|'liberty'|'work'|'faith'|'balance'|'reason',
+// screen says it is a simplified model. Config: { model: 'colony'|'making'|'charter'|'rights'|'equality'|'liberty'|'work'|'faith'|'balance'|'reason'|'system'|'eligible'|'commission'|'executive'|'advice'|'assent'|'cabinet'|'bureau',
 //   levers: [ids of that model's levers], events: [1-4 ids of its events] }. A lever left out keeps its first option.
 (function () {
   const { esc } = window.NCA_LIB;
@@ -248,6 +248,97 @@
       },
       rules: [t('The Chief Election Commissioner can be removed by the President only on a special-majority recommendation of both Houses.', 'मुख्य निर्वाचन आयुक्त को राष्ट्रपति बस दोनों सदनों की विशेष बहुमत वाली सिफ़ारिश पर हटा सकता है।'), t('Officers on election duty are under the Commission, which can transfer them or act against them.', 'चुनाव ड्यूटी पर अधिकारी आयोग के अधीन होते हैं, जो उनका तबादला या कार्रवाई कर सकता है।')],
     },
+    // on whom the head of government depends
+    executive: {
+      intro: t('Choose a system, then see who runs the government.', 'व्यवस्था चुनो, फिर देखो सरकार कौन चलाता है।'),
+      levers: { system: L(t('System', 'व्यवस्था'), { parl: t('parliamentary', 'संसदीय'), pres: t('presidential', 'अध्यक्षीय') }) },
+      events: {
+        heads: { n: t('Who heads the government?', 'सरकार का मुखिया कौन?'), run(s) {
+          if (s.system === 'parl') return res('good', 'The prime minister. A president or monarch is a mostly ceremonial head of state.', 'प्रधानमंत्री। राष्ट्रपति या राजा ज़्यादातर औपचारिक राष्ट्राध्यक्ष।');
+          return res('mid', 'The president, who is head of state and head of government together.', 'राष्ट्रपति, जो राज्य और सरकार दोनों का मुखिया।');
+        } },
+        lose: { n: t('The legislature stops supporting the government', 'विधायिका सरकार का समर्थन बंद करती है'), run(s) {
+          if (s.system === 'parl') return res('good', 'The government depends on that support, so it must resign.', 'सरकार उसी समर्थन पर टिकी है, इसलिए इस्तीफ़ा देना होगा।');
+          return res('mid', 'The president\'s office does not rest on a majority in the same way.', 'राष्ट्रपति का पद उस तरह बहुमत पर नहीं टिका।');
+        } },
+      },
+      rules: [t('Parliamentary: the government stays only while the legislature supports it.', 'संसदीय: सरकार विधायिका के समर्थन तक ही।'), t('Presidential: one person heads state and government.', 'अध्यक्षीय: एक व्यक्ति राज्य और सरकार का मुखिया।')],
+    },
+    // the advice of the Council of Ministers
+    advice: {
+      intro: t('The Council of Ministers advises the President. Choose what the President does.', 'मंत्रिपरिषद राष्ट्रपति को सलाह देती है। तय करो राष्ट्रपति क्या करें।'),
+      levers: { president: L(t('The President', 'राष्ट्रपति'), { accept: t('accepts it', 'मान लेते हैं'), back: t('asks them to reconsider', 'पुनर्विचार को कहते हैं'), refuse: t('refuses for good', 'हमेशा को मना करते हैं') }) },
+      events: {
+        first: { n: t('The advice arrives', 'सलाह आती है'), run(s) {
+          if (s.president === 'accept') return res('good', 'It is carried out: the President acts on the advice.', 'अमल होता है: राष्ट्रपति सलाह पर काम करते हैं।');
+          if (s.president === 'back') return res('mid', 'Allowed once: the Council thinks again.', 'एक बार इजाज़त है: परिषद दोबारा सोचती है।');
+          return res('bad', 'Not allowed: the advice is binding.', 'इजाज़त नहीं: सलाह बाध्य है।');
+        } },
+        second: { n: t('The same advice comes again', 'वही सलाह दोबारा आती है'), run(s) {
+          if (s.president === 'accept') return res('good', 'The President acts on it.', 'राष्ट्रपति उस पर काम करते हैं।');
+          return res('bad', 'The President must accept reconsidered advice; asking again or refusing is not open.', 'दोबारा आई सलाह माननी होगी; फिर लौटाना या मना करना मुमकिन नहीं।');
+        } },
+      },
+      rules: [t('Article 74: the President acts on the advice of the Council of Ministers.', 'अनुच्छेद 74: राष्ट्रपति मंत्रिपरिषद की सलाह पर काम करते हैं।'), t('The President may ask once for reconsideration and must then accept the advice.', 'राष्ट्रपति एक बार पुनर्विचार माँग सकते हैं, फिर सलाह माननी होगी।')],
+    },
+    // what the President can do with a Bill
+    assent: {
+      intro: t('Parliament has passed a Bill. Choose the Bill and what the President does.', 'संसद ने विधेयक पास किया। विधेयक और राष्ट्रपति का क़दम चुनो।'),
+      levers: {
+        bill: L(t('The Bill', 'विधेयक'), { ordinary: t('an ordinary Bill', 'साधारण विधेयक'), money: t('a Money Bill', 'धन विधेयक') }),
+        action: L(t('The President', 'राष्ट्रपति'), { sign: t('gives assent', 'मंज़ूरी देते हैं'), back: t('sends it back', 'वापस भेजते हैं'), hold: t('keeps it pending', 'रोके रखते हैं') }),
+      },
+      events: {
+        decide: { n: t('See what happens', 'देखो क्या होता है'), run(s) {
+          if (s.action === 'sign') return res('good', 'It becomes a law.', 'वह क़ानून बन जाता है।');
+          if (s.bill === 'money') return res('bad', 'The veto does not apply to a Money Bill.', 'धन विधेयक पर वीटो नहीं चलता।');
+          if (s.action === 'back') return res('mid', 'Parliament has to think about it again.', 'संसद को दोबारा सोचना होगा।');
+          return res('mid', 'No time limit is written, so it can stay pending: a pocket veto.', 'समय-सीमा नहीं लिखी, तो लंबित रह सकता है: पॉकेट वीटो।');
+        } },
+        again: { n: t('Parliament passes the same Bill again', 'संसद वही विधेयक दोबारा पास करती है'), run(s) {
+          if (s.bill === 'money') return res('mid', 'In this model a Money Bill is not sent back in the first place.', 'इस मॉडल में धन विधेयक पहली बार में लौटाया ही नहीं जाता।');
+          if (s.action === 'hold') return res('mid', 'A Bill that was never sent back cannot come back; it is still pending.', 'जो लौटाया ही नहीं वह वापस नहीं आता; अब भी लंबित।');
+          return res('good', 'Passed again, so the President must give assent.', 'दोबारा पास हुआ, तो राष्ट्रपति को मंज़ूरी देनी होगी।');
+        } },
+      },
+      rules: [t('The veto does not apply to Money Bills.', 'वीटो धन विधेयक पर नहीं।'), t('A Bill sent back and passed again must get assent.', 'लौटाकर दोबारा पास विधेयक को मंज़ूरी देनी होगी।'), t('The Constitution sets no time limit for sending a Bill back.', 'विधेयक लौटाने की समय-सीमा संविधान में नहीं।')],
+    },
+    // the Council stands and falls together
+    cabinet: {
+      intro: t('Choose who is in trouble, then see what happens to the Council.', 'चुनो कि मुश्किल में कौन है, फिर देखो परिषद का क्या।'),
+      levers: { who: L(t('Who is it about?', 'बात किसकी है?'), { minister: t('one minister', 'एक मंत्री'), pm: t('the Prime Minister', 'प्रधानमंत्री') }) },
+      events: {
+        resign: { n: t('That person resigns', 'वह इस्तीफ़ा देता है'), run(s) {
+          if (s.who === 'minister') return res('good', 'Only that post falls vacant.', 'बस वह पद ख़ाली होता है।');
+          return res('bad', 'The whole Council is dissolved.', 'पूरी परिषद भंग हो जाती है।');
+        } },
+        noconf: { n: t('The Lok Sabha votes no confidence in that person', 'लोक सभा उस पर अविश्वास पास करती है'), run() {
+          return res('bad', 'The whole Council must resign: the ministers are responsible together.', 'पूरी परिषद को इस्तीफ़ा देना होगा: मंत्री साथ ज़िम्मेदार हैं।');
+        } },
+      },
+      rules: [t('The Council is collectively responsible to the Lok Sabha.', 'परिषद लोक सभा के प्रति सामूहिक ज़िम्मेदार है।'), t('The Council exists only with the Prime Minister.', 'परिषद प्रधानमंत्री से ही है।')],
+    },
+    // a civil service: recruitment and political control
+    bureau: {
+      intro: t('Design a civil service, then test it.', 'सिविल सेवा बनाओ, फिर परखो।'),
+      levers: {
+        select: L(t('Officials are chosen', 'अधिकारी चुने जाते हैं'), { merit: t('on merit by a commission', 'आयोग से, योग्यता पर'), loyalty: t('for loyalty to a party', 'दल के प्रति वफ़ादारी पर') }),
+        control: L(t('Ministers', 'मंत्री'), { ministers: t('direct and check the officials', 'अधिकारियों को निर्देश और निगरानी'), none: t('have no say over officials', 'का अधिकारियों पर बस नहीं') }),
+      },
+      events: {
+        newgov: { n: t('A new government changes a policy', 'नई सरकार एक नीति बदलती है'), run(s) {
+          if (s.control === 'none') return res('bad', 'Officials may simply carry on as before, and voters cannot change the policy.', 'अधिकारी पहले जैसा चलाते रहें, और मतदाता नीति न बदल पाएँ।');
+          if (s.select === 'loyalty') return res('mid', 'Officials loyal to the old party may drag their feet.', 'पुराने दल के वफ़ादार अधिकारी टालमटोल कर सकते हैं।');
+          return res('good', 'Neutral officials help draft and carry out the new policy.', 'तटस्थ अधिकारी नई नीति बनाने और लागू करने में मदद करते हैं।');
+        } },
+        favour: { n: t('A villager from the other side asks for her ration card', 'दूसरे पक्ष की एक ग्रामीण राशन कार्ड माँगती है'), run(s) {
+          if (s.select === 'loyalty') return res('bad', 'She may be turned away for her politics.', 'उसे राजनीति के कारण लौटाया जा सकता है।');
+          if (s.control === 'none') return res('mid', 'The official is neutral, but no elected person can answer for delays.', 'अधिकारी तटस्थ है, पर देरी पर कोई चुना व्यक्ति जवाबदेह नहीं।');
+          return res('good', 'She is served like anyone else, and the minister answers for the department.', 'उसे बाक़ी सब जैसी सेवा, और विभाग के लिए मंत्री जवाबदेह।');
+        } },
+      },
+      rules: [t('Elected ministers keep political control; officials stay politically neutral.', 'चुने हुए मंत्री नियंत्रण रखें; अधिकारी राजनीतिक रूप से तटस्थ रहें।'), t('Recruitment on merit protects neutrality.', 'योग्यता वाली भर्ती तटस्थता बचाती है।')],
+    },
     // an argument in an assembly: who can accept it?
     reason: {
       intro: t('You want the assembly to protect land. Choose the reason you give.', 'तुम चाहते हो कि सभा ज़मीन की रक्षा करे। वह वजह चुनो जो तुम दोगे।'),
@@ -337,6 +428,8 @@
     noschool: man(20, 26, OR, 1.6),
     degree: man(20, 29, SK, 1.4) + P('M7 9l13-5 13 5-13 5z', K),
     me: man(20, 26, PL, 1.6) + P('M27 9h9', 'none', PL, 3),
+    redo: P('M30 16a12 12 0 1 0 1 11', 'none', OR, 4) + P('M31 7v10H21', 'none', OR, 4),
+    cross: P('M9 9l22 22M31 9L9 31', 'none', RE, 5),
     owners: man(10, 26, PL, 1.2) + man(30, 26, PL, 1.2) + P('M5 35h30', 'none', PL, 3),
   };
   const ART = {
@@ -348,8 +441,9 @@
     will: { forced: 'chain', free: 'free' }, pay: { below: 'onecoin', min: 'coins' }, age: { a12: 'child', a25: 'adult', a17: 'age17', a19: 'age19', a26: 'age26' }, place: { mine: 'factory', office: 'desk' },
     act: { preach: 'talk', force: 'force', harm: 'fire', none: 'alone', school: 'school', aid: 'noaid' },
     property: { fr: 'star', legal: 'deed' }, limit: { any: 'openbook', basic: 'pillar' }, method: { fptp: 'onewin', pr: 'seats' },
-    school: { none: 'noschool', college: 'degree' }, jail: { no: 'free', two: 'cage' }, remove: { gov: 'gov', houses: 'shield' }, control: { gov: 'gov', ec: 'shield' },
-    argument: { me: 'me', group: 'owners', all: 'group' },
+    school: { none: 'noschool', college: 'degree' }, jail: { no: 'free', two: 'cage' }, remove: { gov: 'gov', houses: 'shield' }, argument: { me: 'me', group: 'owners', all: 'group' },
+    system: { parl: 'group', pres: 'crown' }, president: { accept: 'exam', back: 'redo', refuse: 'cross' }, bill: { ordinary: 'deed', money: 'coins' }, action: { sign: 'exam', back: 'redo', hold: 'week' },
+    who: { minister: 'adult', pm: 'crown' }, select: { merit: 'exam', loyalty: 'march' }, control: { gov: 'gov', ec: 'shield', ministers: 'group', none: 'nothing' },
   };
   const icon = (l, o) => ICON[(ART[l] || {})[o]] || ICON.nothing;
   // the scene: the chosen objects stand between the trouble (left) and the people (right); an event travels as far as they let it
@@ -449,7 +543,7 @@
       id: 'statecraft', colour: '#0F766E', tier: 'mid', name: t('Statecraft bench', 'संविधान बेंच'),
       about: t('Set the rules of a group or a constitution, try an event on them and see the result a stated rule works out.', 'किसी समूह या संविधान के नियम तय करो, घटना आज़माओ और लिखे नियम से निकला नतीजा देखो।'),
       subjects: 'political science 11–12, social science 6–10 (civics)',
-      config: "{ model: 'colony'|'making'|'charter'|'rights'|'equality'|'liberty'|'work'|'faith'|'balance'|'reason', levers: [lever ids of the model], events: [event ids of the model] }",
+      config: "{ model: 'colony'|'making'|'charter'|'rights'|'equality'|'liberty'|'work'|'faith'|'balance'|'reason'|'system'|'eligible'|'commission'|'executive'|'advice'|'assent'|'cabinet'|'bureau', levers: [lever ids of the model], events: [event ids of the model] }",
       targets: ['pick:<lever>:<option>', 'run:<event>'], events: ['picked:<lever>:<option>', 'ran:<event>', 'good:<event>', 'mid:<event>', 'bad:<event>'],
       notes: 'A simplified teaching model; its rules are printed on screen.',
     },

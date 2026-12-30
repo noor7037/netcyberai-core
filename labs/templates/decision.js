@@ -8,7 +8,7 @@
 //     verdicts: [1-8 { id, when: formula, tone: 'good'|'bad'|'note', text }],
 //     scene?: [1-5 { id, icon, f: formula, per?: number, label }] }
 // A scene is the picture at the top: each row draws one small icon for every `per` of its formula (at most 20), and
-// redraws as soon as a choice is made. Icons: person crate coin shop bag doc truck factory flame share. An option may
+// redraws as soon as a choice is made. Icons: person crate coin shop bag doc truck factory flame share house. An option may
 // carry the same `icon` name, which is drawn on its button.
 // Formulas: numbers, names, + - * / ( ), < > <= >= == (1 when true), min(a,b) max(a,b). Later lines may use earlier ids.
 (function () {
@@ -62,6 +62,7 @@
     truck: '<rect x="0" y="6" width="10" height="8" fill="#E3EEF9" stroke="#0369A1"/><path d="M10 9h4l2 3v2h-6Z" fill="#FBF1D3" stroke="#C2410C"/><circle cx="4" cy="16" r="2"/><circle cx="12" cy="16" r="2"/>',
     factory: '<path d="M1 18V9l4-3v3l4-3v3h3V2h3v16Z" fill="#EFE9FB" stroke="#6D28D9"/>',
     flame: '<path d="M8 18Q1 15 4 8q1 3 3 3Q5 5 10 1q-1 5 3 7 3 8-5 10Z" fill="#E8702A" stroke="#B42318"/>',
+    house: '<path d="M2 18V9L8 3l6 6v9Z" fill="#FFFDF9" stroke="#1C1B1A"/><path d="M0 10L8 2l8 8Z" fill="#B42318" stroke="#1C1B1A"/><rect x="6" y="12" width="4" height="6" fill="#FBF1D3" stroke="#1C1B1A"/>',
     share: '<path d="M2 3h12v10q0 4-6 5-6-1-6-5Z" fill="#E4F3EA" stroke="#0F766E" stroke-width="1.4"/><path d="M5 10l2 2 4-5" fill="none" stroke="#0F766E" stroke-width="1.6"/>',
   };
   const icon = (k, x, y, cls) => `<g transform="translate(${x} ${y})"><g${cls ? ` class="${cls}"` : ''}>${ICON[k]}</g></g>`;

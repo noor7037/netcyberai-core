@@ -70,6 +70,9 @@ if (missing.length) {
   for (const m of missing) cat.templates.push(m);
   console.log(`catalogue.json: added ${missing.map((m) => m.id).join(', ')} from template meta`);
 }
+// The books whose section files are chapters of their own (book.json "sections": Class 11 Hornbill), by book code.
+const booksDir = path.join(LABS, '../reader/content');
+const ownSections = new Set(walk(booksDir).filter((f) => path.basename(f) === 'book.json').flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).sections || []));
 const labs = [];
 for (const file of walk(path.join(LABS, 'defs')).sort()) {
   let ch;
@@ -78,8 +81,9 @@ for (const file of walk(path.join(LABS, 'defs')).sort()) {
     if (!built.has(l.template)) continue;
     const tp = (ch.topics || []).find((x) => String(x.n) === String(l.topic));
     // A section file (u…ch01.s2.json) holds the labs of one lesson of a chapter: the chapter the child reads is u…ch01,
-    // and the tutor finds a chapter's labs by that key.
-    labs.push({ id: l.id, title: l.title, class: ch.class, subject_id: ch.subject_id, chapter_key: ch.chapter_key.replace(/\.s\d+$/, ''), chapter_title: ch.title, topic: l.topic, topic_title: tp ? tp.title : '', template: l.template, minutes: l.minutes || 5, level: l.level || 'core', lang: l.lang, file: path.relative(LABS, file).split(path.sep).join('/') });
+    // and the tutor finds a chapter's labs by that key. In a book of ownSections the child's chapter is the section itself.
+    const readKey = ownSections.has(ch.chapter_key.split('.')[3]) ? ch.chapter_key : ch.chapter_key.replace(/\.s\d+$/, '');
+    labs.push({ id: l.id, title: l.title, class: ch.class, subject_id: ch.subject_id, chapter_key: readKey, chapter_title: ch.title, topic: l.topic, topic_title: tp ? tp.title : '', template: l.template, minutes: l.minutes || 5, level: l.level || 'core', lang: l.lang, file: path.relative(LABS, file).split(path.sep).join('/') });
   }
 }
 labs.sort((a, b) => a.class - b.class || a.subject_id.localeCompare(b.subject_id) || a.chapter_key.localeCompare(b.chapter_key, undefined, { numeric: true }) || String(a.topic).localeCompare(String(b.topic), undefined, { numeric: true }));

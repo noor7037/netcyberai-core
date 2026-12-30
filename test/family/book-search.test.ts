@@ -52,7 +52,8 @@ describe('a chapter whose labs are kept in section files', () => {
     expect(() => lib.readChapterDef(defs, 'u.c12.english.lefl1.ch99.json')).toThrow();
     const listed = (JSON.parse(readFileSync(path.join(ROOT, 'labs/index.json'), 'utf8')) as { labs: Lab[] }).labs;
     expect(listed.filter((l) => l.chapter_key === def.chapter_key).map((l) => l.id).sort()).toEqual(def.labs.map((l) => l.id).sort());
-    expect(listed.filter((l) => /\.s\d+$/.test(l.chapter_key))).toEqual([]);
+    // Only a book whose book.json says so keeps the section in the key (Class 11 Hornbill, Writing and Aroh).
+    expect([...new Set(listed.filter((l) => /\.s\d+$/.test(l.chapter_key)).map((l) => l.chapter_key.split('.')[3]))].sort()).toEqual(['kehb1', 'keww1', 'khar1']);
   });
 
   it('a Class 12 English chapter is linked to the CBSE lesson of the same name', () => {

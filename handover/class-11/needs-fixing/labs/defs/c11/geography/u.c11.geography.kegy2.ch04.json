@@ -1,0 +1,962 @@
+{
+ "chapter_key": "u.c11.geography.kegy2.ch04",
+ "class": 11,
+ "subject_id": "geography",
+ "title": "Distribution of Oceans and Continents",
+ "source": "https://ncert.nic.in/textbook/pdf/kegy204.pdf",
+ "topics": [
+  {
+   "n": "4.1",
+   "title": "Continental drift: Wegener's idea",
+   "labs": [
+    "c11-geography-kegy2-ch04-drift"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.2",
+   "title": "Evidence for continental drift",
+   "labs": [
+    "c11-geography-kegy2-ch04-fit"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.3",
+   "title": "The ocean floor and sea floor spreading",
+   "labs": [
+    "c11-geography-kegy2-ch04-spread"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.4",
+   "title": "Plate tectonics and plate boundaries",
+   "labs": [
+    "c11-geography-kegy2-ch04-seafloor"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.5",
+   "title": "Movement of the Indian plate",
+   "labs": [
+    "c11-geography-kegy2-ch04-india",
+    "c11-geography-kegy2-ch04-himalaya"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c11-geography-kegy2-ch04-drift",
+   "topic": "4.1",
+   "template": "geoscene",
+   "title": {
+    "en": "Break Pangaea apart",
+    "hi": "पैंजिया को तोड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "scene": "drift",
+    "rule": {
+     "en": "Plain shapes, not real outlines: they start together and move apart over time.",
+     "hi": "सादी आकृतियाँ, असली सीमा नहीं: पहले साथ, फिर समय के साथ अलग।"
+    },
+    "control": {
+     "en": "Move through time",
+     "hi": "समय में आगे बढ़ो"
+    },
+    "stages": [
+     {
+      "id": "pangaea",
+      "label": {
+       "en": "200 million years ago: Pangaea",
+       "hi": "20 करोड़ साल पहले: पैंजिया"
+      },
+      "note": {
+       "en": "One landmass in one ocean.",
+       "hi": "एक महासागर में एक भूभाग।"
+      }
+     },
+     {
+      "id": "split",
+      "label": {
+       "en": "Laurasia and Gondwanaland",
+       "hi": "लॉरेशिया और गोंडवानालैंड"
+      },
+      "note": {
+       "en": "The first split: north and south.",
+       "hi": "पहला टूटना: उत्तर और दक्षिण।"
+      }
+     },
+     {
+      "id": "today",
+      "label": {
+       "en": "today: separate continents",
+       "hi": "आज: अलग महाद्वीप"
+      },
+      "note": {
+       "en": "The pieces have moved far apart.",
+       "hi": "टुकड़े दूर चले गए।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:split",
+     "say": {
+      "en": "Move to the first split.",
+      "hi": "पहले टूटने तक जाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What happens to the gap between pieces after this?",
+      "hi": "इसके बाद टुकड़ों के बीच की जगह का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It closes completely",
+       "hi": "पूरी भर जाएगी"
+      },
+      {
+       "id": "b",
+       "en": "It stays the same size",
+       "hi": "वैसी ही रहेगी"
+      },
+      {
+       "id": "c",
+       "en": "It widens",
+       "hi": "चौड़ी होगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:today",
+     "say": {
+      "en": "Now move to today.",
+      "hi": "अब आज तक जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:pangaea",
+     "say": {
+      "en": "Go back and see them joined.",
+      "hi": "पीछे जाकर जुड़े हुए देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Drift theory says the continents moved apart from one mass; the map you know is a moment in that movement.",
+      "hi": "विस्थापन सिद्धांत कहता है महाद्वीप एक भूभाग से अलग हुए; आज का नक़्शा उसी गति का एक पल है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The single supercontinent was",
+        "hi": "एक विशाल महाद्वीप था"
+       },
+       "options": [
+        {
+         "en": "Pangaea",
+         "hi": "पैंजिया"
+        },
+        {
+         "en": "Panthalassa",
+         "hi": "पैंथालासा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Surrounded by Panthalassa.",
+        "hi": "पैंथालासा से घिरा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is the ocean.",
+         "hi": "वह महासागर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide again and name each stage.",
+      "hi": "फिर खिसकाओ और हर चरण का नाम लो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-fit",
+   "topic": "4.2",
+   "template": "geoscene",
+   "title": {
+    "en": "Fit the two sides",
+    "hi": "दोनों किनारे मिलाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "scene": "fit",
+    "rule": {
+     "en": "Sketch shapes, not real coastlines: close the gap and see if the rock belts meet.",
+     "hi": "स्केच आकृतियाँ: दूरी घटाओ और देखो कि पट्टियाँ मिलती हैं या नहीं।"
+    },
+    "control": {
+     "en": "Close the gap",
+     "hi": "दूरी घटाओ"
+    },
+    "stages": [
+     {
+      "id": "far",
+      "label": {
+       "en": "far apart",
+       "hi": "दूर"
+      },
+      "note": {
+       "en": "The belts stop at the coasts.",
+       "hi": "पट्टियाँ तट पर रुकती हैं।"
+      }
+     },
+     {
+      "id": "near",
+      "label": {
+       "en": "closer",
+       "hi": "पास"
+      },
+      "note": {
+       "en": "The shapes look alike.",
+       "hi": "आकार मिलते दिखते हैं।"
+      }
+     },
+     {
+      "id": "joined",
+      "label": {
+       "en": "joined",
+       "hi": "जुड़े"
+      },
+      "note": {
+       "en": "The belts continue across.",
+       "hi": "पट्टियाँ आर-पार जारी।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:near",
+     "say": {
+      "en": "Bring the shapes closer.",
+      "hi": "आकृतियाँ पास लाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If they were once joined, what will the belts do when they touch?",
+      "hi": "अगर वे कभी जुड़े थे, तो मिलने पर पट्टियाँ क्या करेंगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Line up across the join",
+       "hi": "जोड़ के पार मिल जाएँगी"
+      },
+      {
+       "id": "b",
+       "en": "Stop with a mismatch",
+       "hi": "बेमेल रहेंगी"
+      },
+      {
+       "id": "c",
+       "en": "Disappear",
+       "hi": "ग़ायब हो जाएँगी"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:joined",
+     "say": {
+      "en": "Join them.",
+      "hi": "उन्हें जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A match in shape and rock belts is the kind of clue geologists look for.",
+      "hi": "आकार और पट्टियों का मेल वही सुराग़ है जो भूवैज्ञानिक खोजते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The computer fit used the",
+        "hi": "कंप्यूटर मेल किस रेखा पर था?"
+       },
+       "options": [
+        {
+         "en": "present shoreline",
+         "hi": "आज की तट रेखा"
+        },
+        {
+         "en": "1,000-fathom line",
+         "hi": "1,000 फ़ैदम रेखा"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Not the present shore.",
+        "hi": "आज का तट नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Bullard used a depth line.",
+         "hi": "बुलार्ड ने गहराई रेखा ली।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Separate them again and describe what breaks.",
+      "hi": "फिर अलग करो और बताओ क्या टूटता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-spread",
+   "topic": "4.3",
+   "template": "geoscene",
+   "title": {
+    "en": "Grow the sea floor",
+    "hi": "सागर तल बढ़ाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "scene": "spread",
+    "rule": {
+     "en": "The floor moves 2.5 cm a year on each side, so it widens by 5 cm a year.",
+     "hi": "तल हर ओर 2.5 cm साल खिसकता है, यानी कुल 5 cm साल चौड़ा।"
+    },
+    "control": {
+     "en": "Let time pass",
+     "hi": "समय बीतने दो"
+    },
+    "stages": [
+     {
+      "id": "start",
+      "label": {
+       "en": "now: fresh lava at the ridge",
+       "hi": "अभी: कटक पर ताज़ा लावा"
+      },
+      "note": {
+       "en": "Newest rock, age 0.",
+       "hi": "सबसे नई चट्टान, उम्र 0।"
+      }
+     },
+     {
+      "id": "two",
+      "label": {
+       "en": "after 2 million years",
+       "hi": "20 लाख साल बाद"
+      },
+      "note": {
+       "en": "The first band has split in two and moved out.",
+       "hi": "पहली पट्टी दो होकर बाहर गई।"
+      }
+     },
+     {
+      "id": "four",
+      "label": {
+       "en": "after 4 million years",
+       "hi": "40 लाख साल बाद"
+      },
+      "note": {
+       "en": "Older bands are farther out.",
+       "hi": "पुरानी पट्टियाँ और दूर।"
+      }
+     },
+     {
+      "id": "six",
+      "label": {
+       "en": "after 6 million years",
+       "hi": "60 लाख साल बाद"
+      },
+      "note": {
+       "en": "The ocean is 300 km wider.",
+       "hi": "महासागर 300 km चौड़ा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:two",
+     "say": {
+      "en": "Let 2 million years pass.",
+      "hi": "20 लाख साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "After 6 million years, where will the oldest band be?",
+      "hi": "60 लाख साल बाद सबसे पुरानी पट्टी कहाँ होगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Right at the ridge",
+       "hi": "ठीक कटक पर"
+      },
+      {
+       "id": "b",
+       "en": "Farthest from the ridge, on both sides",
+       "hi": "कटक से सबसे दूर, दोनों ओर"
+      },
+      {
+       "id": "c",
+       "en": "Only on one side",
+       "hi": "सिर्फ़ एक ओर"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:six",
+     "say": {
+      "en": "Move to 6 million years.",
+      "hi": "60 लाख साल पर जाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Ages rise away from the ridge and mirror each other on the two sides, which is what rock samples show.",
+      "hi": "कटक से दूर उम्र बढ़ती है और दोनों ओर एक सी रहती है, यही नमूने दिखाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At 5 cm a year, 6 million years widens the ocean by",
+        "hi": "5 cm साल से 60 लाख साल में महासागर कितना चौड़ा?"
+       },
+       "options": [
+        {
+         "en": "300 km",
+         "hi": "300 किमी"
+        },
+        {
+         "en": "30 km",
+         "hi": "30 किमी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "5 × 6,000,000 cm = 300 km.",
+        "hi": "5 × 60,00,000 cm = 300 km।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Ten times too small.",
+         "hi": "दस गुना कम।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Compare bands on both sides.",
+      "hi": "दोनों ओर की पट्टियाँ मिलाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-india",
+   "topic": "4.5",
+   "template": "geoscene",
+   "title": {
+    "en": "India travels north",
+    "hi": "भारत उत्तर की ओर"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "scene": "india",
+    "rule": {
+     "en": "A plain triangle stands for India; watch its latitude change.",
+     "hi": "एक सादा त्रिकोण भारत है; उसका अक्षांश बदलता देखो।"
+    },
+    "control": {
+     "en": "Move through time",
+     "hi": "समय में आगे बढ़ो"
+    },
+    "stages": [
+     {
+      "id": "far",
+      "label": {
+       "en": "about 140 million years ago, near 50° S",
+       "hi": "क़रीब 14 करोड़ साल पहले, 50° S"
+      },
+      "note": {
+       "en": "An island in a wide sea.",
+       "hi": "चौड़े सागर में एक द्वीप।"
+      }
+     },
+     {
+      "id": "deccan",
+      "label": {
+       "en": "about 60 million years ago: Deccan Traps",
+       "hi": "क़रीब 6 करोड़ साल पहले: दक्कन ट्रैप"
+      },
+      "note": {
+       "en": "Near the equator, lava pouring.",
+       "hi": "भूमध्य रेखा के पास, लावा निकलता।"
+      }
+     },
+     {
+      "id": "collide",
+      "label": {
+       "en": "40 to 50 million years ago: collision",
+       "hi": "4-5 करोड़ साल पहले: टक्कर"
+      },
+      "note": {
+       "en": "India meets Asia.",
+       "hi": "भारत एशिया से मिलता है।"
+      }
+     },
+     {
+      "id": "today",
+      "label": {
+       "en": "today: Himalaya still rising",
+       "hi": "आज: हिमालय अब भी उठ रहा"
+      },
+      "note": {
+       "en": "The push continues.",
+       "hi": "धक्का जारी है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:deccan",
+     "say": {
+      "en": "Move to the time of the Deccan lava.",
+      "hi": "दक्कन लावा के समय पर जाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where will India be next?",
+      "hi": "भारत आगे कहाँ होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Back to the far south",
+       "hi": "वापस दूर दक्षिण"
+      },
+      {
+       "id": "b",
+       "en": "Farther north, meeting Asia",
+       "hi": "और उत्तर, एशिया से मिलता"
+      },
+      {
+       "id": "c",
+       "en": "Where it is now, forever",
+       "hi": "हमेशा यहीं"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:collide",
+     "say": {
+      "en": "Move to the collision.",
+      "hi": "टक्कर तक जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "stage:today",
+     "say": {
+      "en": "Come to today.",
+      "hi": "आज तक आओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A plate moving a few centimetres a year covers thousands of kilometres over tens of millions of years.",
+      "hi": "कुछ सेंटीमीटर साल चलने वाली प्लेट करोड़ों साल में हज़ारों km तय करती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "India collided with Asia about",
+        "hi": "भारत एशिया से कब टकराया?"
+       },
+       "options": [
+        {
+         "en": "40 to 50 million years ago",
+         "hi": "4-5 करोड़ साल पहले"
+        },
+        {
+         "en": "200 million years ago",
+         "hi": "20 करोड़ साल पहले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Himalaya then rose.",
+        "hi": "तब हिमालय उठा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is when it set out.",
+         "hi": "तब वह चला था।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide back and tell the story aloud.",
+      "hi": "पीछे खिसकाओ और कहानी बोलकर सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-seafloor",
+   "topic": "4.4",
+   "template": "earth",
+   "title": {
+    "en": "A new ocean floor is born",
+    "hi": "नया समुद्र-तल बनता है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "plates",
+    "region": "world"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When two ocean plates pull apart, what do you think rises into the gap?",
+      "hi": "जब दो महासागरीय प्लेटें अलग होती हैं, तो तुम्हें क्या लगता है उस दरार में क्या ऊपर आता है?"
+     },
+     "options": [
+      {
+       "id": "magma",
+       "en": "Hot magma from below",
+       "hi": "नीचे से गर्म मैग्मा"
+      },
+      {
+       "id": "sand",
+       "en": "Sand from the beach",
+       "hi": "समुद्र-तट की रेत"
+      },
+      {
+       "id": "water",
+       "en": "Only more water",
+       "hi": "केवल और पानी"
+      }
+     ],
+     "answer": "magma"
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "revealed:mid-ocean-ridge",
+     "say": {
+      "en": "Press Play and watch the plates move apart.",
+      "hi": "\"चलाओ\" दबाओ और प्लेटों को अलग होते देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The sea floor is not still. Where two plates move apart, magma rises, cools and makes new ocean floor. The new rock builds an underwater mountain chain called a mid-ocean ridge, and pushes the older floor outwards on both sides. This sea-floor spreading is one way the continents can drift.",
+      "hi": "समुद्र-तल स्थिर नहीं है। जहाँ दो प्लेटें अलग होती हैं, वहाँ मैग्मा ऊपर आकर ठंडा होता है और नया समुद्र-तल बनाता है। नई चट्टान पानी के भीतर पर्वत-शृंखला बनाती है जिसे मध्य-महासागरीय कटक कहते हैं, और पुराने तल को दोनों ओर धकेलती है। समुद्र-तल का यह फैलाव महाद्वीपों के खिसकने का एक तरीक़ा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What forms along a mid-ocean ridge?",
+        "hi": "मध्य-महासागरीय कटक के साथ क्या बनता है?"
+       },
+       "options": [
+        {
+         "en": "New ocean floor",
+         "hi": "नया समुद्र-तल"
+        },
+        {
+         "en": "A deep trench",
+         "hi": "गहरी खाई"
+        },
+        {
+         "en": "A fold mountain",
+         "hi": "वलित पर्वत"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Magma rising between the separating plates cools into new sea floor.",
+        "hi": "अलग होती प्लेटों के बीच ऊपर आया मैग्मा ठंडा होकर नया समुद्र-तल बनाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Trenches form where plates meet and one sinks, not where they separate.",
+         "hi": "खाइयाँ वहाँ बनती हैं जहाँ प्लेटें मिलती हैं और एक धँसती है, जहाँ वे अलग होती हैं वहाँ नहीं।"
+        },
+        {
+         "en": "Fold mountains form where continents collide, not at a ridge.",
+         "hi": "वलित पर्वत वहाँ बनते हैं जहाँ महाद्वीप टकराते हैं, कटक पर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the other boundary buttons: ocean meets continent, continent meets continent, and sliding past. What forms in each?",
+      "hi": "दूसरे सीमा-बटन आज़माओ: महासागर-महाद्वीप, महाद्वीप-महाद्वीप, और एक-दूसरे से रगड़ती प्लेटें। हर एक में क्या बनता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch04-himalaya",
+   "topic": "4.5",
+   "template": "earth",
+   "title": {
+    "en": "India moves north and the Himalaya rise",
+    "hi": "भारत उत्तर की ओर खिसकता है और हिमालय उठता है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "plates",
+    "region": "india"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The Indian plate moves north into Asia. Neither is heavy enough to sink. What happens to the land where they meet?",
+      "hi": "भारतीय प्लेट उत्तर में एशिया से टकराती है। कोई भी इतनी भारी नहीं कि धँसे। मिलन-स्थल की ज़मीन का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "fold",
+       "en": "It crumples upwards into mountains",
+       "hi": "ऊपर मुड़कर पर्वत बन जाएगी"
+      },
+      {
+       "id": "flat",
+       "en": "It stays flat",
+       "hi": "सपाट रहेगी"
+      },
+      {
+       "id": "sea",
+       "en": "It sinks into a sea",
+       "hi": "समुद्र में धँस जाएगी"
+      }
+     ],
+     "answer": "fold"
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "revealed:himalaya",
+     "say": {
+      "en": "Press Play and watch the Indian plate push north.",
+      "hi": "\"चलाओ\" दबाओ और भारतीय प्लेट को उत्तर में धकेलते देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "India was once part of the southern landmass Gondwanaland. It broke away and moved north across the ocean. The Tethys Sea between India and Asia was squeezed shut, and the sediments that lay in it were pushed up into the Himalaya. The Indian plate still pushes into Asia, so the Himalaya are still rising and earthquakes are common there.",
+      "hi": "भारत कभी दक्षिणी भूखंड गोंडवानालैंड का भाग था। वह टूटकर समुद्र पार उत्तर की ओर खिसका। भारत और एशिया के बीच का टेथिस सागर दब गया और उसमें जमे अवसाद ऊपर उठकर हिमालय बने। भारतीय प्लेट अब भी एशिया में धँस रही है, इसलिए हिमालय अब भी उठ रहा है और वहाँ भूकंप आम हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why are earthquakes common in the Himalaya?",
+        "hi": "हिमालय में भूकंप आम क्यों हैं?"
+       },
+       "options": [
+        {
+         "en": "The Indian plate is still pushing into Asia",
+         "hi": "भारतीय प्लेट अब भी एशिया में धँस रही है"
+        },
+        {
+         "en": "The mountains are very old and still",
+         "hi": "पर्वत बहुत पुराने और शांत हैं"
+        },
+        {
+         "en": "The sea is nearby",
+         "hi": "समुद्र पास में है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The pushing builds strain in the rocks, which is released as earthquakes.",
+        "hi": "धक्के से चट्टानों में तनाव जमता है, जो भूकंप बनकर निकलता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The Himalaya are young, still-rising mountains, not old and still.",
+         "hi": "हिमालय युवा, अब भी उठते पर्वत हैं, पुराने और शांत नहीं।"
+        },
+        {
+         "en": "A nearby sea does not cause quakes; moving plates do.",
+         "hi": "पास का समुद्र भूकंप नहीं लाता; चलती प्लेटें लाती हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Use the time slider and watch the Tethys Sea close. About how much time passes before the Himalaya appear?",
+      "hi": "समय स्लाइडर चलाकर देखो कि टेथिस सागर कैसे बंद होता है। हिमालय के दिखने तक लगभग कितना समय बीतता है?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "MAP",
+   "topic": "4.1",
+   "use": "Pangaea sequence base",
+   "shows": "A plain relief globe or flat map of the Earth with no names, to place the continent cut-outs on",
+   "view": "16:9, soft shaded relief, oceans blue",
+   "right": "Continents with true outlines and relief",
+   "avoid": "Any borders or text"
+  },
+  {
+   "n": 2,
+   "kind": "SEQ",
+   "topic": "4.1",
+   "use": "Break-up of Pangaea",
+   "shows": "Four frames showing the supercontinent breaking into the present continents on a plain globe",
+   "view": "Same globe, same angle, colour-coded land",
+   "right": "Continent colours stay the same across frames",
+   "avoid": "Text, arrows"
+  },
+  {
+   "n": 3,
+   "kind": "MAC",
+   "topic": "4.2",
+   "use": "Tillite evidence",
+   "shows": "A real glacial tillite rock showing scratched pebbles in fine grey clay, with a ruler",
+   "view": "Top view, square, soft light",
+   "right": "Mixed pebbles in a fine matrix; scratches visible",
+   "avoid": "Brand tags, hands"
+  },
+  {
+   "n": 4,
+   "kind": "MAC",
+   "topic": "4.2",
+   "use": "Fossil evidence",
+   "shows": "A real fossil of a small freshwater reptile in grey rock, side light",
+   "view": "Top view, square, scale bar",
+   "right": "Clear bones in rock",
+   "avoid": "Labels, museum tags"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "4.3",
+   "use": "Sea-floor spreading hook",
+   "shows": "Black basalt lava pillows under water near a mid-ocean ridge, as seen by a research submersible lamp",
+   "view": "16:9, deep blue-black water",
+   "right": "Rounded pillow shapes and glowing orange cracks",
+   "avoid": "People, text"
+  },
+  {
+   "n": 6,
+   "kind": "SCN",
+   "topic": "4.5",
+   "use": "Himalaya rising hook",
+   "shows": "The high Himalaya with snow peaks seen from the plains of north India at dawn",
+   "view": "Wide, 16:9, mist over the plains",
+   "right": "Real snow peaks, haze, foreground fields",
+   "avoid": "Tourists, text"
+  }
+ ]
+}
