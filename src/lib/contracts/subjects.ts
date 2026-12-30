@@ -26,6 +26,10 @@ export const SUBJECT_IDS = [
   'computer_applications',
   'psychology',
   'sociology',
+  'biotechnology',
+  'home_science',
+  'fine_arts',
+  'physical_education',
 ] as const;
 export type Subject = (typeof SUBJECT_IDS)[number];
 export const isSubject = (v: unknown): v is Subject => typeof v === 'string' && (SUBJECT_IDS as readonly string[]).includes(v);

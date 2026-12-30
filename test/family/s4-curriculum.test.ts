@@ -16,19 +16,22 @@ describe('streams for Classes 11 and 12', () => {
   });
 
   it('a stream narrows the subjects; none chosen keeps the whole stage', () => {
-    expect(stageSubjects(11, 'CBSE', 'science')).toEqual(['mathematics', 'physics', 'chemistry', 'biology', 'english', 'hindi']);
-    expect(stageSubjects(12, 'CBSE', 'commerce')).toEqual(['mathematics', 'accountancy', 'business_studies', 'economics', 'english', 'hindi']);
-    expect(stageSubjects(12, 'CBSE', 'humanities')).toEqual(['economics', 'history', 'geography', 'political_science', 'english', 'hindi']);
+    expect(stageSubjects(11, 'CBSE', 'science')).toEqual(['mathematics', 'physics', 'chemistry', 'biology', 'biotechnology', 'computer_science', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education']);
+    expect(stageSubjects(12, 'CBSE', 'commerce')).toEqual(['mathematics', 'accountancy', 'business_studies', 'economics', 'computer_science', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education']);
+    expect(stageSubjects(12, 'CBSE', 'humanities')).toEqual(['economics', 'history', 'geography', 'political_science', 'psychology', 'sociology', 'home_science', 'fine_arts', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education']);
     expect(stageSubjects(11)).toEqual(stageSubjects(11, 'CBSE', null));
-    expect(stageSubjects(11)).toHaveLength(12);
+    expect(stageSubjects(11)).toHaveLength(21);
+    // No subject of the stage is left out of every stream.
+    const inAStream = new Set(STREAMS.flatMap((x) => stageSubjects(11, 'CBSE', x)));
+    expect(stageSubjects(11).filter((x) => !inAStream.has(x))).toEqual([]);
     // A class below 11 ignores a stream.
     expect(stageSubjects(9, 'CBSE', 'science')).toEqual(stageSubjects(9));
   });
 
   it('another stream’s catalog subjects are not added back, other subjects are', () => {
-    const got = subjectsOfClass(11, ['accountancy', 'physics', 'sanskrit'], 'CBSE', 'science');
+    const got = subjectsOfClass(11, ['accountancy', 'physics', 'artificial_intelligence'], 'CBSE', 'science');
     expect(got).not.toContain('accountancy');
-    expect(got).toContain('sanskrit');
+    expect(got).toContain('artificial_intelligence');
   });
 
   it('checkChild keeps a stream only for Classes 11 and 12 and rejects an unknown one', () => {

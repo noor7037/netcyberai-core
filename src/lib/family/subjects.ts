@@ -17,10 +17,18 @@ export type Stream = (typeof STREAMS)[number];
 export const isStream = (v: unknown): v is Stream => (STREAMS as readonly unknown[]).includes(v);
 export const STREAM_FROM_CLASS = 11;
 const STREAM_SUBJECTS: Record<Stream, readonly Subject[]> = {
-  science: ['mathematics', 'physics', 'chemistry', 'biology', 'english', 'hindi'],
-  commerce: ['mathematics', 'accountancy', 'business_studies', 'economics', 'english', 'hindi'],
-  humanities: ['history', 'geography', 'political_science', 'economics', 'english', 'hindi'],
+  science: ['mathematics', 'physics', 'chemistry', 'biology', 'biotechnology', 'computer_science', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education'],
+  commerce: ['mathematics', 'accountancy', 'business_studies', 'economics', 'computer_science', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education'],
+  humanities: ['history', 'geography', 'political_science', 'economics', 'psychology', 'sociology', 'home_science', 'fine_arts', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education'],
 };
+// Every subject taught in Classes 11 and 12, in the order the Study page shows them.
+const SENIOR_SUBJECTS: readonly Subject[] = [
+  'mathematics', 'physics', 'chemistry', 'biology', 'biotechnology', 'accountancy', 'business_studies', 'economics', 'history', 'geography', 'political_science',
+  'psychology', 'sociology', 'home_science', 'fine_arts', 'computer_science', 'informatics_practices', 'english', 'hindi', 'sanskrit', 'physical_education',
+];
+
+// ISC (CISCE) lists only the subjects its catalog file holds; its other subjects appear when the catalog has them.
+const ISC_SUBJECTS: readonly Subject[] = ['mathematics', 'physics', 'chemistry', 'biology', 'accountancy', 'business_studies', 'economics', 'history', 'geography', 'political_science', 'english', 'hindi'];
 
 export function stageSubjects(classLevel: number, board?: string, stream?: Stream | null): Subject[] {
   if (classLevel <= 0) return [];
@@ -28,8 +36,7 @@ export function stageSubjects(classLevel: number, board?: string, stream?: Strea
   if (classLevel <= 5) return ['mathematics', 'evs', 'english', 'hindi'];
   if (classLevel >= 9 && classLevel <= 10 && board === 'CISCE') return ['mathematics', 'physics', 'chemistry', 'biology', 'history', 'geography', 'english', 'hindi'];
   if (classLevel <= 10) return ['mathematics', 'science', 'social_science', 'english', 'hindi'];
-  const all: Subject[] = ['mathematics', 'physics', 'chemistry', 'biology', 'accountancy', 'business_studies', 'economics', 'history', 'geography', 'political_science', 'english', 'hindi'];
-  return stream ? all.filter((x) => STREAM_SUBJECTS[stream].includes(x)) : all;
+  return (board === 'CISCE' ? ISC_SUBJECTS : SENIOR_SUBJECTS).filter((x) => !stream || STREAM_SUBJECTS[stream].includes(x));
 }
 
 // The stage's subjects first, then any other known subject the catalog holds for the class.
@@ -47,8 +54,8 @@ export function subjectsOfClass(classLevel: number, catalogSubjects: readonly st
 // Geography, Civics, Economics). The tab the child is in wins inside a family, and is the answer when the class has
 // none of the family (Classes 1 and 2 have no EVS: a curious question is taught in the open subject). null: nothing near.
 const FAMILIES: readonly (readonly Subject[])[] = [
-  ['science', 'evs', 'physics', 'chemistry', 'biology'],
-  ['social_science', 'evs', 'history', 'geography', 'political_science', 'economics'],
+  ['science', 'evs', 'physics', 'chemistry', 'biology', 'biotechnology'],
+  ['social_science', 'evs', 'history', 'geography', 'political_science', 'economics', 'psychology', 'sociology'],
 ];
 export function nearSubject(named: Subject, ofClass: readonly Subject[], tab?: string | null): Subject | null {
   if (ofClass.includes(named)) return named;

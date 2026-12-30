@@ -570,3 +570,33 @@ Mix colours, make rangoli and symmetrical patterns, explore Indian art forms.
 - Targets: `colour:<name>`, `canvas`, `tool:<name>`, `answer`
 - Events: `mixed:<colour>`, `drawn`, `answered:right`, `answered:wrong`
 - Notes: Primary/secondary colour mixing true (paint model).
+
+## `dimension` — Dimension bench (विमा बेंच)
+
+Build units and dimensions from kg, m and s, test an equation term by term, and find the powers in a formula.
+
+- Subjects: physics 9–12 (units, dimensions, dimensional analysis)
+- Config: `{ mode: 'build', view: 'units'|'dimensions', quantities: [id ×1–8] } | { mode: 'check', equations: [id ×1–8] } | { mode: 'derive', system: 'pendulum'|'centripetal'|'stringwave' }. Quantity ids: area, volume, speed, acceleration, density, momentum, force, pressure, work, power, frequency, gravitation, surfacetension, viscosity, charge, specificheat. Equation ids: motion, motionslip, energy, vsquared, kcube, kma, khalf, ksixteen, kmixed, pendulumslip`
+- Targets: `quantity:<id>`, `up:<symbol>`, `down:<symbol>`, `brick:*`, `power:*`, `clear`, `equation:<id>`, `term:*`, `say:pass`, `say:fail`
+- Events: `picked:<id>`, `changed`, `built:<id>`, `weighed`, `weighed:all`, `verdict:right`, `verdict:wrong`, `matched`
+- Notes: Powers are exact. brick:* and power:* allow every + and − in a guided step. In check mode, ksixteen passes the test but is not true physics.
+
+## `sigfig` — Significant figures desk (सार्थक अंक डेस्क)
+
+Mark the significant digits of a reading, cut a long answer to what the data supports, and see how small errors spread.
+
+- Subjects: physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)
+- Config: `{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }`
+- Targets: `digit:*`, `number:<i>`, `check`, `keep:less`, `keep:more`, `slider:<l|b>`, `largest`, `smallest`
+- Events: `marked`, `marked:right`, `count:right`, `count:wrong`, `number:<i>`, `cut`, `cut:right`, `round:right`, `round:wrong`, `moved`, `largest`, `smallest`
+- Notes: Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen.
+
+## `powers` — Powers of ten (10 की घातें)
+
+Zoom from a proton to a galaxy at true scale, and count the orders of magnitude between any two things.
+
+- Subjects: physics 9–12, chemistry 9–12, maths 7–9 (exponents, scientific notation), geography 11
+- Config: `{ quantity: 'length'|'mass'|'time', at?: starting power }. Things: length proton/atom/virus/cell/hair/rice/child/minar/everest/earth/sun/orbit/lightyear/galaxy; mass electron/proton/mosquito/ball/student/elephant/moon/earth/sun; time light/heartbeat/period/day/year/life/earth/universe`
+- Targets: `slider:power`, `in`, `out`, `object:<id>`
+- Events: `moved`, `at:<id>`, `compared`
+- Notes: Sizes are drawn to one true scale. Order of magnitude uses the NCERT Class 11 rule (a up to 5 gives b, above 5 gives b + 1).

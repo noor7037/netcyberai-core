@@ -3,6 +3,7 @@ import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { A, accessFor, CLASS_A, CLIENT, grant, M_PRINCIPAL, M_TEACHER, PRINCIPAL, RESOURCE, seed, setEnv, TEACHER, u } from './helpers';
+import { REF } from '@/lib/mcp/refs';
 
 // Slice 2B (docs/47): a teacher's assistant, when the principal allows it. Acceptance:
 //   1. off by default; the principal's switch lets a teacher connect, and turning it off ends every teacher's grant;
@@ -60,6 +61,9 @@ async function mcp(method: string, params: unknown, bearer: string): Promise<any
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const call = async (name: string, args: unknown, bearer: string): Promise<any> => JSON.parse((await mcp('tools/call', { name, arguments: args }, bearer)).json.result.content[0].text);
+// A reference is random letters, so it can spell a short name like "7-B" by chance (about one in 9,000): names are
+// looked for in the answer without its references.
+const withoutRefs = (shown: string) => shown.replace(REF, 'ref');
 const teacherGrant = (scope: 'read' | 'read draft' = 'read draft') => grant(db, TEACHER, M_TEACHER, A, 'teacher', scope);
 
 describe('the principal’s switch (acceptance 1)', () => {
@@ -92,7 +96,8 @@ describe('only the teacher’s own classes (acceptance 2, 3)', () => {
     const { encodeRef } = await import('@/lib/mcp/refs');
     const g = await teacherGrant();
     const token = await accessFor(g, TEACHER);
-    const leaks = [encodeRef(g, CLASS_OTHER), encodeRef(g, OTHER_STUDENT), '7-B', 'Ojas', 'Otherclass'];
+    const leaks = [encodeRef(g, CLASS_OTHER), encodeRef(g, OTHER_STUDENT)];
+    const names = ['7-B', 'Ojas', 'Otherclass'];
     const ran: string[] = [];
     for (const id of TEACHER_READS) {
       const entry = assistantRead(id);
@@ -107,6 +112,7 @@ describe('only the teacher’s own classes (acceptance 2, 3)', () => {
       const out = await call('read', { reads: [{ route: id, params }] }, token);
       const shown = JSON.stringify(out);
       for (const l of leaks) expect(shown.includes(l), `${id} shows ${l}`).toBe(false);
+      for (const n of names) expect(withoutRefs(shown).includes(n), `${id} shows ${n}`).toBe(false);
       ran.push(id);
     }
     expect(ran.length).toBeGreaterThan(20);
@@ -117,7 +123,7 @@ describe('only the teacher’s own classes (acceptance 2, 3)', () => {
     const g = await teacherGrant();
     const out = await call('read', { reads: [{ route: 'GET classes' }] }, await accessFor(g, TEACHER));
     expect(JSON.stringify(out)).toContain(encodeRef(g, CLASS_A));
-    expect(JSON.stringify(out)).not.toContain('7-B');
+    expect(withoutRefs(JSON.stringify(out))).not.toContain('7-B');
   });
 
   it('another class or its student, named or carried over, is refused; so is a route outside the teacher’s list', async () => {

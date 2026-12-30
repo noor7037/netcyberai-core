@@ -59,6 +59,10 @@ export const SUBJECT_THEME: Record<Subject, SubjectTheme> = {
   computer_applications: T('butter', { path: 'M4 6h16M4 12h16M4 18h10M18 16l2 2-2 2' }),
   psychology: T('sky', { path: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' }),
   sociology: T('lilac', { path: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M12 20a6 6 0 0 1 10 0' }),
+  biotechnology: T('lilac', { path: 'M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M7 21c0-2 1-3 3-4M17 21c0-2-1-3-3-4M8 7h8M8 11h8' }),
+  home_science: T('butter', { path: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6' }),
+  fine_arts: T('blush', { path: 'M5 19c3 0 4-1 4-3s2-3 3-2 1 5-3 5zM12 14l7-9' }),
+  physical_education: T('saffron', { path: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10' }),
 };
 
 export const subjectTheme = (s: string): SubjectTheme => SUBJECT_THEME[s as Subject] ?? SUBJECT_THEME.mathematics;

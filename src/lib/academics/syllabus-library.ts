@@ -37,6 +37,9 @@ const ALIASES: Record<string, string[]> = {
   social_science: ['sst', 'social studies', 'social sciences'],
   computer_science: ['computers', 'computer'],
   informatics_practices: ['ip'],
+  fine_arts: ['fine art', 'painting'],
+  physical_education: ['pe', 'health and physical education'],
+  biotechnology: ['biotech'],
 };
 const squash = (s: string) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const BY_NAME = new Map<string, string>();

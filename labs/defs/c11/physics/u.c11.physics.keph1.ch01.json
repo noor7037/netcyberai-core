@@ -7,47 +7,1132 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Introduction: physical quantities, units, base and derived units",
-   "labs": [],
-   "why_no_lab": "An introduction to what a unit is; the reader's everyday examples, like a kilo of rice and a metre of cloth, teach it better than a simulation."
+   "title": "Physical quantities and units",
+   "labs": [
+    "c11-physics-keph1-ch01-build-units"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "The International System of Units (SI): base units and prefixes",
-   "labs": [],
-   "why_no_lab": "The seven base units and prefixes are facts to learn from the reader's table and flash cards; there is nothing to experiment with."
+   "title": "SI units and powers of ten",
+   "labs": [
+    "c11-physics-keph1-ch01-zoom"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "Significant figures: arithmetic rules, rounding off and uncertainty in results",
+   "title": "Significant figures",
    "labs": [
+    "c11-physics-keph1-ch01-count-digits",
     "c11-physics-keph1-ch01-vernier-sigfigs",
     "c11-physics-keph1-ch01-screw-gauge-hair"
    ],
    "why_no_lab": null
   },
   {
-   "n": "1.4",
-   "title": "Dimensions of physical quantities",
-   "labs": [],
-   "why_no_lab": "Dimensions are found by writing a quantity in base quantities on paper; the reader's worked table teaches it."
+   "n": "1.3.1",
+   "title": "Calculating and rounding off",
+   "labs": [
+    "c11-physics-keph1-ch01-round-density"
+   ],
+   "why_no_lab": null
   },
   {
-   "n": "1.5",
-   "title": "Dimensional formulae and dimensional equations",
-   "labs": [],
-   "why_no_lab": "This is a written skill practised through the reader's table of formulae and short exercises."
+   "n": "1.3.3",
+   "title": "Uncertainty in a result",
+   "labs": [
+    "c11-physics-keph1-ch01-error-sheet"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": "Dimensions of physical quantities",
+   "labs": [
+    "c11-physics-keph1-ch01-build-dimensions"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.6",
-   "title": "Dimensional analysis: checking equations and deducing relations",
+   "title": "Checking equations with dimensions",
    "labs": [
+    "c11-physics-keph1-ch01-test-equations"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6.2",
+   "title": "Finding a formula with dimensions",
+   "labs": [
+    "c11-physics-keph1-ch01-find-powers",
     "c11-physics-keph1-ch01-pendulum-dimensions"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
+  {
+   "id": "c11-physics-keph1-ch01-build-units",
+   "topic": "1.1",
+   "template": "dimension",
+   "title": {
+    "en": "Build a unit from kg, m and s",
+    "hi": "kg, m और s से मात्रक बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "view": "units",
+    "quantities": [
+     "speed",
+     "force",
+     "pressure",
+     "work"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "brick:*",
+     "expect": "built:speed",
+     "say": {
+      "en": "Speed is distance ÷ time. Use + on m and − on s until the bench says it is right.",
+      "hi": "चाल = दूरी ÷ समय। m पर + और s पर − दबाओ, जब तक बेंच सही न कहे।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Force is mass × acceleration. Which pieces go below the line?",
+      "hi": "बल = द्रव्यमान × त्वरण। लाइन के नीचे कौन से टुकड़े जाएँगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "s once",
+       "hi": "s एक बार"
+      },
+      {
+       "id": "b",
+       "en": "kg once",
+       "hi": "kg एक बार"
+      },
+      {
+       "id": "c",
+       "en": "s twice",
+       "hi": "s दो बार"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "quantity:force",
+     "expect": "picked:force",
+     "say": {
+      "en": "Tap Force.",
+      "hi": "बल पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "brick:*",
+     "expect": "built:force",
+     "say": {
+      "en": "Build it: one kg and one m above the line, two s below.",
+      "hi": "बनाओ: लाइन के ऊपर एक kg और एक m, नीचे दो s।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "quantity:pressure",
+     "expect": "picked:pressure",
+     "say": {
+      "en": "Now tap Pressure: force ÷ area.",
+      "hi": "अब दाब पर टैप करो: बल ÷ क्षेत्रफल।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "brick:*",
+     "expect": "built:pressure",
+     "say": {
+      "en": "Think of force, kg m s⁻², and divide it by m². What is left of the metre? Build that.",
+      "hi": "बल यानी kg m s⁻² सोचो और उसे m² से भाग दो। मीटर का क्या बचा? वही बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every derived unit came from the same three pieces. Pieces above the line have positive powers and pieces below have negative powers, so kg m ÷ s² is written kg m s⁻². The names newton and pascal are only short forms.",
+      "hi": "हर व्युत्पन्न मात्रक उन्हीं तीन टुकड़ों से बना। लाइन के ऊपर वाले टुकड़ों की घात धनात्मक है और नीचे वालों की ऋणात्मक, इसलिए kg m ÷ s² को kg m s⁻² लिखते हैं। न्यूटन और पास्कल सिर्फ़ छोटे नाम हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which unit is kg m² s⁻²?",
+        "hi": "kg m² s⁻² कौन सा मात्रक है?"
+       },
+       "options": [
+        {
+         "en": "joule",
+         "hi": "जूल"
+        },
+        {
+         "en": "newton",
+         "hi": "न्यूटन"
+        },
+        {
+         "en": "pascal",
+         "hi": "पास्कल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Force × distance = kg m s⁻² × m = kg m² s⁻².",
+        "hi": "बल × दूरी = kg m s⁻² × m = kg m² s⁻²।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The newton has only one m above the line.",
+         "hi": "न्यूटन में लाइन के ऊपर एक ही m है।"
+        },
+        {
+         "en": "The pascal has an m below the line.",
+         "hi": "पास्कल में m लाइन के नीचे है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Build the unit of work. Then clear the bench and try to make a unit no one has named.",
+      "hi": "कार्य का मात्रक बनाओ। फिर बेंच साफ़ करके ऐसा मात्रक बनाओ जिसका कोई नाम न हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-zoom",
+   "topic": "1.2",
+   "template": "powers",
+   "title": {
+    "en": "From an atom to the Earth",
+    "hi": "परमाणु से पृथ्वी तक"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "quantity": "length",
+    "at": 0
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "object:atom",
+     "expect": "at:atom",
+     "say": {
+      "en": "Tap Hydrogen atom and watch the view shrink.",
+      "hi": "हाइड्रोजन परमाणु पर टैप करो और देखो नज़ारा कितना छोटा होता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many orders of magnitude lie between the atom and the Earth?",
+      "hi": "परमाणु और पृथ्वी के बीच परिमाण की कितनी कोटि का फ़र्क़ है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "about 7",
+       "hi": "लगभग 7"
+      },
+      {
+       "id": "b",
+       "en": "about 17",
+       "hi": "लगभग 17"
+      },
+      {
+       "id": "c",
+       "en": "about 1000",
+       "hi": "लगभग 1000"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "object:earth",
+     "expect": "compared",
+     "say": {
+      "en": "Tap Earth and read the note.",
+      "hi": "पृथ्वी पर टैप करो और नीचे लिखा नोट पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:power",
+     "expect": "moved",
+     "say": {
+      "en": "Drag the slider slowly to the left and see what appears at each power.",
+      "hi": "स्लाइडर को धीरे-धीरे बाईं तरफ़ ले जाओ और देखो हर घात पर क्या दिखता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each step of the slider makes the view ten times wider or narrower. The atom is about 10⁻¹⁰ m and the Earth about 10⁷ m, so the gap is 7 − (−10) = 17 steps. Subtracting powers compares sizes that no single picture can hold.",
+      "hi": "स्लाइडर का हर स्टेप नज़ारे को 10 गुना चौड़ा या छोटा करता है। परमाणु लगभग 10⁻¹⁰ m है और पृथ्वी लगभग 10⁷ m, इसलिए फ़र्क़ 7 − (−10) = 17 स्टेप है। घात घटाकर ऐसे आकारों की तुलना हो जाती है जो एक तस्वीर में आ ही नहीं सकते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Mount Everest is 8.85 × 10³ m. Its order of magnitude is",
+        "hi": "माउंट एवरेस्ट 8.85 × 10³ m है। उसकी परिमाण की कोटि है"
+       },
+       "options": [
+        "3",
+        "8",
+        "4"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "8.85 is more than 5, so it counts as 10.",
+        "hi": "8.85, 5 से ज़्यादा है, इसलिए उसे 10 मानते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "That would need the first number to be 5 or less.",
+         "hi": "उसके लिए आगे की संख्या 5 या कम होनी चाहिए।"
+        },
+        {
+         "en": "The order is a power of ten, not the first digit.",
+         "hi": "कोटि 10 की घात है, पहला अंक नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick any two things, guess the gap first, and then check it.",
+      "hi": "कोई भी दो चीज़ें चुनो, पहले फ़र्क़ का अंदाज़ा लगाओ, फिर जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-count-digits",
+   "topic": "1.3",
+   "template": "sigfig",
+   "title": {
+    "en": "Which digits were measured?",
+    "hi": "कौन से अंक नापे गए?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "count",
+    "numbers": [
+     "0.002308",
+     "3.500",
+     "12300",
+     "0.06900"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many significant figures does 0.002308 have?",
+      "hi": "0.002308 में कितने सार्थक अंक हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "4 figures",
+       "hi": "4 अंक"
+      },
+      {
+       "id": "b",
+       "en": "6 figures",
+       "hi": "6 अंक"
+      },
+      {
+       "id": "c",
+       "en": "3 figures",
+       "hi": "3 अंक"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "digit:*",
+     "expect": "marked:right",
+     "say": {
+      "en": "Tap each significant digit of 0.002308. Tap again to undo.",
+      "hi": "0.002308 के हर सार्थक अंक पर टैप करो। हटाने के लिए फिर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "count:right",
+     "say": {
+      "en": "Press Check and read the reason for each zero.",
+      "hi": "जाँचो दबाओ और हर शून्य की वजह पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "number:1",
+     "expect": "number:1",
+     "say": {
+      "en": "Choose the second number, 3.500.",
+      "hi": "दूसरी संख्या 3.500 चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "digit:*",
+     "expect": "marked:right",
+     "say": {
+      "en": "Mark its significant digits. Think about the last two zeros.",
+      "hi": "इसके सार्थक अंक चुनो। आख़िर के दो शून्यों पर सोचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "number:2",
+     "expect": "number:2",
+     "say": {
+      "en": "Choose 12300. It has no decimal point.",
+      "hi": "12300 चुनो। इसमें दशमलव नहीं है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "digit:*",
+     "expect": "marked:right",
+     "say": {
+      "en": "Mark its significant digits.",
+      "hi": "इसके सार्थक अंक चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Front zeros only fix the place of the decimal point. Middle zeros were measured. End zeros were measured if the writer used a decimal point; without one we cannot tell, so we do not count them.",
+      "hi": "आगे के शून्य सिर्फ़ दशमलव की जगह तय करते हैं। बीच के शून्य नापे गए हैं। आख़िर के शून्य तब नापे माने जाते हैं जब दशमलव लगा हो; वरना पता नहीं चलता, इसलिए नहीं गिनते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How would you write 12300 m to show that all five digits were measured?",
+        "hi": "12300 m को कैसे लिखोगे कि पता चले पाँचों अंक नापे गए हैं?"
+       },
+       "options": [
+        "1.23 × 10⁴ m",
+        "1.2300 × 10⁴ m",
+        "012300 m"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "In scientific notation every digit of the first number counts.",
+        "hi": "वैज्ञानिक संकेतन में आगे की संख्या का हर अंक गिना जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "This shows only three measured digits.",
+         "hi": "इसमें सिर्फ़ तीन नापे हुए अंक दिखते हैं।"
+        },
+        "",
+        {
+         "en": "A zero in front adds nothing.",
+         "hi": "आगे शून्य लगाने से कुछ नहीं होता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try 0.06900. It has every kind of zero but one. Which kind is missing?",
+      "hi": "0.06900 करके देखो। इसमें एक को छोड़कर हर तरह का शून्य है। कौन सा नहीं है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-round-density",
+   "topic": "1.3.1",
+   "template": "sigfig",
+   "title": {
+    "en": "Cut Riya's density to size",
+    "hi": "रिया का घनत्व सही जगह काटो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "round",
+    "a": "4.237",
+    "op": "÷",
+    "b": "2.51",
+    "ua": "g",
+    "ub": "cm³",
+    "unit": "g/cm³"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "keep:more",
+     "expect": "cut",
+     "say": {
+      "en": "Press Keep more once. Does the longer answer tell you anything new about the stone?",
+      "hi": "ज़्यादा अंक रखो एक बार दबाओ। क्या लंबा जवाब पत्थर के बारे में कुछ नया बताता है?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The mass has 4 significant figures and the volume has 3. How many should the density have?",
+      "hi": "द्रव्यमान में 4 और आयतन में 3 सार्थक अंक हैं। घनत्व में कितने होने चाहिए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "4 figures",
+       "hi": "4 अंक"
+      },
+      {
+       "id": "b",
+       "en": "7 figures",
+       "hi": "7 अंक"
+      },
+      {
+       "id": "c",
+       "en": "3 figures",
+       "hi": "3 अंक"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "keep:less",
+     "expect": "cut:right",
+     "say": {
+      "en": "Press Keep fewer until the answer has as many figures as the data allows.",
+      "hi": "कम अंक रखो दबाते जाओ, जब तक जवाब में उतने अंक न रह जाएँ जितने डेटा देता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "round:right",
+     "say": {
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The division goes on for ever, but the stone was measured only so well. 2.51 cm³ has three significant figures, so the density has three: 1.69 g/cm³. The dropped part, 0.008…, is more than half of the last place, so the 8 went up to 9.",
+      "hi": "भाग चलता ही जाता है, पर पत्थर इतनी ही अच्छी तरह नापा गया था। 2.51 cm³ में तीन सार्थक अंक हैं, इसलिए घनत्व में भी तीन: 1.69 g/cm³। हटा हुआ हिस्सा आधे से ज़्यादा था, इसलिए 8 बढ़कर 9 हो गया।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If the volume were measured as 2.5 cm³, the density would be",
+        "hi": "आयतन अगर 2.5 cm³ नापा होता, तो घनत्व होता"
+       },
+       "options": [
+        "1.7 g/cm³",
+        "1.69 g/cm³",
+        "1.6948 g/cm³"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "4.237 ÷ 2.5 = 1.6948, and only two figures are allowed.",
+        "hi": "4.237 ÷ 2.5 = 1.6948, और सिर्फ़ दो अंक रख सकते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Now the volume has only two figures.",
+         "hi": "अब आयतन में सिर्फ़ दो अंक हैं।"
+        },
+        {
+         "en": "That copies the calculator again.",
+         "hi": "इसमें फिर कैलकुलेटर की नक़ल हो गई।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Move the cut both ways and watch how the last digit changes as it rounds.",
+      "hi": "लाइन को दोनों तरफ़ खिसकाओ और देखो राउंड होने पर आख़िरी अंक कैसे बदलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-error-sheet",
+   "topic": "1.3.3",
+   "template": "sigfig",
+   "title": {
+    "en": "How far can the area move?",
+    "hi": "क्षेत्रफल कितना खिसक सकता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "error",
+    "l": 16.2,
+    "dl": 0.1,
+    "b": 10.1,
+    "db": 0.1,
+    "unit": "cm"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:l",
+     "expect": "moved",
+     "say": {
+      "en": "Move only the length slider. Watch the area change.",
+      "hi": "सिर्फ़ लंबाई वाला स्लाइडर खिसकाओ। देखो क्षेत्रफल कैसे बदलता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When is the area largest?",
+      "hi": "क्षेत्रफल सबसे बड़ा कब होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "when both sides are at their longest",
+       "hi": "जब दोनों भुजाएँ सबसे लंबी हों"
+      },
+      {
+       "id": "b",
+       "en": "when one is long and the other short",
+       "hi": "जब एक लंबी और एक छोटी हो"
+      },
+      {
+       "id": "c",
+       "en": "at the middle values",
+       "hi": "बीच के मानों पर"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "largest",
+     "expect": "largest",
+     "say": {
+      "en": "Press Largest area.",
+      "hi": "सबसे बड़ा क्षेत्रफल दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "smallest",
+     "expect": "smallest",
+     "say": {
+      "en": "Press Smallest area and compare the two values.",
+      "hi": "सबसे छोटा क्षेत्रफल दबाओ और दोनों मान मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The middle area is 163.62 cm². The largest is 166.26 cm² and the smallest is 161.00 cm², so it can move by about 2.6 cm² either way. That is 1.6%, the sum of 0.6% and 1.0%. We report 164 ± 3 cm².",
+      "hi": "बीच का क्षेत्रफल 163.62 cm² है। सबसे बड़ा 166.26 cm² और सबसे छोटा 161.00 cm² है, यानी दोनों तरफ़ लगभग 2.6 cm² खिसक सकता है। यह 1.6% है, 0.6% और 1.0% का जोड़। हम 164 ± 3 cm² लिखते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which side adds more to the error?",
+        "hi": "त्रुटि में किस भुजा का हिस्सा ज़्यादा है?"
+       },
+       "options": [
+        {
+         "en": "the length, 16.2 cm",
+         "hi": "लंबाई, 16.2 cm"
+        },
+        {
+         "en": "the breadth, 10.1 cm",
+         "hi": "चौड़ाई, 10.1 cm"
+        },
+        {
+         "en": "both the same",
+         "hi": "दोनों का बराबर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "0.1 cm is a larger share of the shorter side.",
+        "hi": "0.1 cm छोटी भुजा का ज़्यादा बड़ा हिस्सा है।"
+       },
+       "wrong": [
+        {
+         "en": "The longer side is known better in percent.",
+         "hi": "लंबी भुजा प्रतिशत में बेहतर पता है।"
+        },
+        "",
+        {
+         "en": "The uncertainties are equal, but the percentages are not.",
+         "hi": "अनिश्चितताएँ बराबर हैं, प्रतिशत नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try to keep the area at 163.62 cm² while neither side is at its middle value.",
+      "hi": "कोशिश करो कि कोई भुजा बीच के मान पर न हो, फिर भी क्षेत्रफल 163.62 cm² के पास रहे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-build-dimensions",
+   "topic": "1.4",
+   "template": "dimension",
+   "title": {
+    "en": "Build the dimensions",
+    "hi": "विमाएँ बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "view": "dimensions",
+    "quantities": [
+     "acceleration",
+     "force",
+     "work",
+     "gravitation"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "brick:*",
+     "expect": "built:acceleration",
+     "say": {
+      "en": "Build acceleration: one L above the line and two T below.",
+      "hi": "त्वरण बनाओ: लाइन के ऊपर एक L और नीचे दो T।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Force is mass × acceleration. What will you add to the blocks of acceleration?",
+      "hi": "बल = द्रव्यमान × त्वरण। त्वरण के ब्लॉक में क्या जोड़ोगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "one M below the line",
+       "hi": "लाइन के नीचे एक M"
+      },
+      {
+       "id": "b",
+       "en": "one more L above the line",
+       "hi": "लाइन के ऊपर एक और L"
+      },
+      {
+       "id": "c",
+       "en": "one M above the line",
+       "hi": "लाइन के ऊपर एक M"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "quantity:force",
+     "expect": "picked:force",
+     "say": {
+      "en": "Tap Force.",
+      "hi": "बल पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "brick:*",
+     "expect": "built:force",
+     "say": {
+      "en": "Build it.",
+      "hi": "इसे बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "quantity:work",
+     "expect": "picked:work",
+     "say": {
+      "en": "Tap Work or energy. It is force × distance.",
+      "hi": "कार्य या ऊर्जा पर टैप करो। यह बल × दूरी है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "brick:*",
+     "expect": "built:work",
+     "say": {
+      "en": "Build it. Which letter gets one more block?",
+      "hi": "इसे बनाओ। किस अक्षर का एक ब्लॉक बढ़ेगा?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each quantity was one step from the last: × M turned acceleration into force, and × L turned force into work. The powers you see are the dimensions. No number was needed at any point.",
+      "hi": "हर राशि पिछली से एक स्टेप आगे थी: × M से त्वरण बल बना, और × L से बल कार्य बना। जो घातें दिख रही हैं वही विमाएँ हैं। कहीं भी संख्या की ज़रूरत नहीं पड़ी।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Work ÷ time gives power. Its dimensional formula is",
+        "hi": "कार्य ÷ समय = शक्ति। इसका विमीय सूत्र है"
+       },
+       "options": [
+        "[M L² T⁻³]",
+        "[M L² T⁻¹]",
+        "[M L³ T⁻²]"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "One more T goes below the line.",
+        "hi": "लाइन के नीचे एक T और आता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That takes a T away from below.",
+         "hi": "इसमें नीचे से एक T हटा दिया।"
+        },
+        {
+         "en": "That multiplies by a length.",
+         "hi": "इसमें लंबाई से गुणा हुआ।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Build the constant G. It is the only one here with M below the line.",
+      "hi": "नियतांक G बनाओ। यहाँ सिर्फ़ इसी में M लाइन के नीचे है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-test-equations",
+   "topic": "1.6",
+   "template": "dimension",
+   "title": {
+    "en": "Test the equations",
+    "hi": "समीकरणों का टेस्ट लो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "check",
+    "equations": [
+     "motionslip",
+     "motion",
+     "ksixteen",
+     "kma"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "term:*",
+     "expect": "weighed:all",
+     "say": {
+      "en": "Tap every term of Equation 1 to weigh its dimensions.",
+      "hi": "समीकरण 1 के हर पद पर टैप करके उसकी विमाएँ निकालो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One term is [L T⁻¹] and the others are [L]. What does that mean?",
+      "hi": "एक पद [L T⁻¹] है और बाक़ी [L]। इसका क्या मतलब है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the equation may still be right",
+       "hi": "समीकरण फिर भी सही हो सकता है"
+      },
+      {
+       "id": "b",
+       "en": "the equation must be wrong",
+       "hi": "समीकरण पक्का ग़लत है"
+      },
+      {
+       "id": "c",
+       "en": "the units need converting",
+       "hi": "मात्रक बदलने होंगे"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "say:fail",
+     "expect": "verdict:right",
+     "say": {
+      "en": "Give your verdict: Must be wrong.",
+      "hi": "अपना फ़ैसला दो: पक्का ग़लत है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "equation:ksixteen",
+     "expect": "picked:ksixteen",
+     "say": {
+      "en": "Open Equation 3, K = (3/16)mv².",
+      "hi": "समीकरण 3 खोलो, K = (3/16)mv²।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "term:*",
+     "expect": "weighed:all",
+     "say": {
+      "en": "Weigh both sides.",
+      "hi": "दोनों पक्ष तौलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "say:pass",
+     "expect": "verdict:right",
+     "say": {
+      "en": "The terms match, so say: Can be right. Then read the note.",
+      "hi": "पद मेल खाते हैं, इसलिए कहो: सही हो सकता है। फिर नोट पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Equation 1 lost a square on t, and the last term became a speed. A speed cannot be added to a length, so the equation is wrong for certain. Equation 3 passed although kinetic energy is ½mv², because dimensions cannot see pure numbers.",
+      "hi": "समीकरण 1 में t का वर्ग छूट गया, और आख़िरी पद चाल बन गया। चाल को लंबाई में नहीं जोड़ सकते, इसलिए समीकरण पक्का ग़लत है। समीकरण 3 पास हो गया, जबकि गतिज ऊर्जा ½mv² है, क्योंकि विमाएँ शुद्ध संख्या नहीं देख सकतीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A dimension test fails. You can be sure that",
+        "hi": "विमाओं का टेस्ट फ़ेल हुआ। तुम पक्का कह सकते हो कि"
+       },
+       "options": [
+        {
+         "en": "only the number in front is wrong",
+         "hi": "सिर्फ़ आगे की संख्या ग़लत है"
+        },
+        {
+         "en": "the equation works only in SI",
+         "hi": "समीकरण सिर्फ़ SI में चलता है"
+        },
+        {
+         "en": "the equation is wrong",
+         "hi": "समीकरण ग़लत है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Unlike quantities can never be equal or added.",
+        "hi": "अलग प्रकार की राशियाँ न बराबर हो सकती हैं, न जुड़ सकती हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A pure number cannot make the test fail.",
+         "hi": "शुद्ध संख्या से टेस्ट फ़ेल नहीं होता।"
+        },
+        {
+         "en": "The test does not depend on the units.",
+         "hi": "टेस्ट मात्रक पर निर्भर नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Test Equations 2 and 4 on your own. Decide before you press.",
+      "hi": "समीकरण 2 और 4 ख़ुद जाँचो। बटन दबाने से पहले तय करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch01-find-powers",
+   "topic": "1.6.2",
+   "template": "dimension",
+   "title": {
+    "en": "Find the powers for a pendulum",
+    "hi": "लोलक के लिए घातें निकालो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "derive",
+    "system": "pendulum"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The period needs only [T]. Which quantity cannot be in the formula?",
+      "hi": "आवर्तकाल में सिर्फ़ [T] चाहिए। कौन सी राशि सूत्र में नहीं आ सकती?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the mass of the bob",
+       "hi": "गोलक का द्रव्यमान"
+      },
+      {
+       "id": "b",
+       "en": "the length",
+       "hi": "लंबाई"
+      },
+      {
+       "id": "c",
+       "en": "gravity g",
+       "hi": "गुरुत्वीय त्वरण g"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "power:*",
+     "expect": "changed",
+     "say": {
+      "en": "Lower the power of g by one tap. See T appear in the second box.",
+      "hi": "g की घात एक टैप कम करो। दूसरे डिब्बे में T आता देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "power:*",
+     "expect": "matched",
+     "say": {
+      "en": "An L is left over. Change the power of l until both boxes match.",
+      "hi": "एक L बच गया है। l की घात बदलो, जब तक दोनों डिब्बे बराबर न हों।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "g to the power −½ gives the T you need, but it also brings L to the power −½. Raising l to ½ cancels it. The mass stays at power 0, since nothing else could cancel an M. So T = k√(l/g), whatever the bob weighs.",
+      "hi": "g की घात −½ से ज़रूरी T मिल जाता है, पर साथ में L की घात −½ भी आती है। l की घात ½ रखने से वह कट जाती है। द्रव्यमान की घात 0 रहती है, क्योंकि M को काटने वाला कुछ नहीं है। यानी T = k√(l/g), गोलक चाहे जितना भारी हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "On the Moon g is about one sixth. The period of the same pendulum there is",
+        "hi": "चाँद पर g लगभग छठा हिस्सा है। वही लोलक वहाँ"
+       },
+       "options": [
+        {
+         "en": "shorter",
+         "hi": "कम समय लेगा"
+        },
+        {
+         "en": "longer",
+         "hi": "ज़्यादा समय लेगा"
+        },
+        {
+         "en": "the same",
+         "hi": "उतना ही समय लेगा"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "g is under the root in the denominator, so a smaller g gives a larger T.",
+        "hi": "g नीचे वर्गमूल में है, इसलिए g छोटा हो तो T बड़ा होता है।"
+       },
+       "wrong": [
+        {
+         "en": "That would need g in the numerator.",
+         "hi": "उसके लिए g ऊपर होना चाहिए।"
+        },
+        "",
+        {
+         "en": "Only the mass has no effect. g does.",
+         "hi": "असर सिर्फ़ द्रव्यमान का नहीं है। g का है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Clear the bench and give the mass a power of 1. Can any powers of l and g repair it?",
+      "hi": "बेंच साफ़ करके द्रव्यमान की घात 1 करो। क्या l और g की कोई घात इसे ठीक कर सकती है?"
+     }
+    }
+   ]
+  },
   {
    "id": "c11-physics-keph1-ch01-vernier-sigfigs",
    "topic": "1.3",
@@ -370,7 +1455,7 @@
   },
   {
    "id": "c11-physics-keph1-ch01-pendulum-dimensions",
-   "topic": "1.6",
+   "topic": "1.6.2",
    "template": "waves",
    "title": {
     "en": "Dimensional analysis meets a real pendulum",
@@ -569,7 +1654,7 @@
   {
    "n": 6,
    "kind": "SCN",
-   "topic": "1.6",
+   "topic": "1.6.2",
    "use": "Pendulum experiment in a school lab",
    "shows": "A brass bob on a cotton thread from a clamp stand, with a stopwatch on the bench beside it",
    "view": "Side view at bob height, plain wall behind",
