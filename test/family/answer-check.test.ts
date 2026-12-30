@@ -139,8 +139,10 @@ describe('the question', () => {
   });
   it('the prompt asks for points only, never a score, and treats the answer as data', () => {
     const p = answerCheckPrompt('v9');
-    expect(p.version).toBe('v3');
-    expect(p.system()).toContain('one correct form is full credit');
+    expect(p.version).toBe('v4');
+    // C678: v1's marking rule, word for word, beside the newer rule for corrections.
+    const marking = (v: string) => answerCheckPrompt(v).system().split('\n').filter((l) => /^"(points|yes|partly|no)":/.test(l));
+    expect(marking('v4')).toEqual(marking('v1'));
     expect(p.system()).toContain('"wrong":null');
     expect(answerCheckPrompt('v1').system()).not.toContain('"wrong"');
     expect(p.system()).toContain('Never mention marks, scores or stars');
