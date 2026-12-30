@@ -102,13 +102,16 @@ describe('the two tests', () => {
 
   it('the result counts only children who sat both tests, and is judged once, when the answers have closed', () => {
     const some = [{ start: 8, end: 12 }, { start: 6, end: 6 }, { start: 5, end: null }, { start: null, end: null }];
-    const r = groupResult(some, 20, 10, false);
-    expect(r).toEqual({ both: 2, children: 4, startPercent: 35, endPercent: 45, points: 10, rose: 1, same: 1, fell: 0, met: null });
+    const r = groupResult(some, 20, 10, false, 1);
+    expect(r).toEqual({ both: 2, children: 4, enough: true, startPercent: 35, endPercent: 45, points: 10, rose: 1, same: 1, fell: 0, met: null });
     // Two children missed a test: they are not counted, and they do not hold the result up.
-    expect(groupResult(some, 20, 10, true).met).toBe(true);
-    expect(groupResult(some, 20, 11, true).met).toBe(false);
-    expect(groupResult([{ start: 8, end: 12 }], 20, 10, false).met).toBeNull();
-    expect(groupResult([{ start: 8, end: null }], 20, 10, true)).toMatchObject({ points: null, met: null });
+    expect(groupResult(some, 20, 10, true, 2).met).toBe(true);
+    expect(groupResult(some, 20, 11, true, 2).met).toBe(false);
+    expect(groupResult([{ start: 8, end: 12 }], 20, 10, false, 1).met).toBeNull();
+    expect(groupResult([{ start: 8, end: null }], 20, 10, true, 1)).toMatchObject({ points: null, met: null });
+    // Fewer than the agreed number sat both tests: neither reached nor missed (C680).
+    expect(groupResult(some, 20, 10, true, 3)).toMatchObject({ both: 2, enough: false, points: 10, met: null });
+    expect(groupResult(some, 20, 11, true, 3).met).toBeNull();
   });
 });
 
@@ -140,7 +143,7 @@ describe('the groups', () => {
   let group = '';
   let keys: string[] = [];
   const make = (who: Who, over: Record<string, unknown> = {}) =>
-    as(who, (c) => makeGroup(c, actor(who), { classId: C6, subject: 'science', chapterKeys: keys, studentIds: [ASHA, BILAL], startsOn: TODAY, targetPoints: 15, ...over }, TODAY));
+    as(who, (c) => makeGroup(c, actor(who), { classId: C6, subject: 'science', chapterKeys: keys, studentIds: [ASHA, BILAL], startsOn: TODAY, targetPoints: 10, minChildren: 1, ...over }, TODAY));
   const view = (who: Who, today = TODAY) => as(who, (c) => readGroup(c, actor(who), group, today));
   const save = (who: Who, studentId: string, test: 'start' | 'end', answers: number[], today = TODAY) => as(who, (c) => saveAnswers(c, actor(who), { groupId: group, studentId, test, answers }, today));
 
@@ -176,7 +179,8 @@ describe('the groups', () => {
     expect(await make(principal, { chapterKeys: ['u.c10.science.jesc1.ch09'] })).toEqual({ ok: false, reason: 'chapters' });
     expect(await make(principal, { startsOn: plus(-1) })).toEqual({ ok: false, reason: 'date' });
     expect(await make(principal, { targetPoints: 0 })).toEqual({ ok: false, reason: 'target' });
-    expect(await as(other, (c) => makeGroup(c, actor(other), { classId: C6, subject: 'science', chapterKeys: keys, studentIds: [ASHA], startsOn: TODAY, targetPoints: 15 }, TODAY))).toEqual({ ok: false, reason: 'not_found' });
+    for (const minChildren of [0, 1.5, 3]) expect(await make(principal, { minChildren })).toEqual({ ok: false, reason: 'minimum' });
+    expect(await as(other, (c) => makeGroup(c, actor(other), { classId: C6, subject: 'science', chapterKeys: keys, studentIds: [ASHA], startsOn: TODAY, targetPoints: 10, minChildren: 1 }, TODAY))).toEqual({ ok: false, reason: 'not_found' });
   });
 
   it('made once; seen by the office and the class’s own teacher only; the second paper and every answer key are kept back', async () => {
@@ -262,6 +266,11 @@ describe('the groups', () => {
     // The app's date is not the last word: the database refuses both too.
     await expect(save(t1, ASHA, 'end', right, plus(-1))).rejects.toThrow(/second test is closed/);
     await expect(as(principal, (c) => stopGroup(c, actor(principal), group, plus(-1)))).rejects.toThrow(/has ended/);
+    // The agreed minimum (C680): with two needed and one who sat both, nothing is judged; the school cannot change it.
+    await expect(as(principal, (c) => c.query(`update improvement_groups set min_children = 1 where group_id = $1`, [group]))).rejects.toThrow(/permission denied/);
+    await db.pg.query(`update improvement_groups set min_children = 2 where group_id = $1`, [group]);
+    expect((await view(principal))!).toMatchObject({ final: true, minChildren: 2, result: { both: 1, enough: false, met: null } });
+    await db.pg.query(`update improvement_groups set min_children = 1 where group_id = $1`, [group]);
     await shift(-5);
   });
 

@@ -91,13 +91,21 @@ export function ImprovementView() {
 export function Result({ g }: { g: GroupHead }) {
   const { t, lang } = useT();
   const r = g.result;
-  if (r.points === null) return <p>{t(g.final ? 'imp.met.none' : 'imp.progress', { start: g.startIn, end: g.endIn, all: r.children })}</p>;
-  const verdict = g.stopped ? 'imp.met.stopped' : !g.final ? 'imp.met.wait' : r.met ? 'imp.met.yes' : 'imp.met.no';
+  const agreed = !g.final && !g.stopped && <p data-imp-minimum>{t('imp.minimum', { target: g.targetPoints, min: g.minChildren, all: r.children })}</p>;
+  if (r.points === null)
+    return (
+      <>
+        <p>{t(g.final ? 'imp.met.none' : 'imp.progress', { start: g.startIn, end: g.endIn, all: r.children })}</p>
+        {agreed}
+      </>
+    );
+  const verdict = g.stopped ? 'imp.met.stopped' : !g.final ? 'imp.met.wait' : !r.enough ? 'imp.met.few' : r.met ? 'imp.met.yes' : 'imp.met.no';
   return (
     <div data-imp-result className="flex flex-col gap-1 rounded-md bg-off-white px-3 py-2">
       <p className="text-base font-bold">{t('imp.result', { before: r.startPercent ?? 0, after: r.endPercent ?? 0 })}</p>
       <p>{t('imp.result.children', { both: r.both, all: r.children, rose: r.rose, same: r.same, fell: r.fell })}</p>
-      <p className="font-semibold">{t(verdict, { points: r.points, target: g.targetPoints, day: dayWords(g.closesOn, lang) })}</p>
+      <p className="font-semibold">{t(verdict, { points: r.points, target: g.targetPoints, both: r.both, min: g.minChildren, day: dayWords(g.closesOn, lang) })}</p>
+      {agreed}
       {g.missed.length > 0 && <p data-imp-missed>{t('imp.missed', { names: g.missed.join(', ') })}</p>}
     </div>
   );

@@ -10,8 +10,11 @@ import { CARD, PRIMARY, QUIET, subjectKey } from './ImprovementView';
 
 const FIELD = 'min-h-[48px] w-full rounded-md border border-slate/30 bg-white px-3 text-base text-slate';
 const MAX_CHAPTERS = 6;
-const LOWEST = 10;
-const REASONS = ['chapters', 'children', 'date', 'target', 'too_few_questions'];
+// The pilot's agreed shape (C680): 20 children, 10 points, and three in four (15 of 20) must sit both tests.
+const LOWEST = 20;
+const POINTS = '10';
+const minimumFor = (children: number) => Math.ceil(children * 0.75);
+const REASONS = ['chapters', 'children', 'date', 'target', 'minimum', 'too_few_questions'];
 
 export function MakeGroup({ classes, today, onBack, onMade }: { classes: ClassChoice[]; today: string; onBack: () => void; onMade: (groupId: string) => void }) {
   const { t, lang } = useT();
@@ -21,7 +24,8 @@ export function MakeGroup({ classes, today, onBack, onMade }: { classes: ClassCh
   const [chapters, setChapters] = useState<string[]>([]);
   const [children, setChildren] = useState<string[]>([]);
   const [startsOn, setStartsOn] = useState(today);
-  const [points, setPoints] = useState('15');
+  const [points, setPoints] = useState(POINTS);
+  const [ownMinimum, setOwnMinimum] = useState<string | null>(null); // null: three in four of the children chosen
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<MessageKey | null>(null);
 
@@ -46,13 +50,15 @@ export function MakeGroup({ classes, today, onBack, onMade }: { classes: ClassCh
   const book = options?.subjects.find((s) => s.subject === subject);
   const marked = options?.children.filter((c) => c.percent !== null) ?? [];
 
+  const minimum = ownMinimum ?? String(minimumFor(children.length));
+
   async function make() {
     setBusy(true);
     setProblem(null);
     const res = await fetch('/api/app/exams/improvement', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ classId, subject, chapterKeys: chapters, studentIds: children, startsOn, targetPoints: Number(points) }),
+      body: JSON.stringify({ classId, subject, chapterKeys: chapters, studentIds: children, startsOn, targetPoints: Number(points), minChildren: Number(minimum) }),
     }).catch(() => null);
     const body = await res?.json().catch(() => null);
     setBusy(false);
@@ -122,6 +128,11 @@ export function MakeGroup({ classes, today, onBack, onMade }: { classes: ClassCh
               {t('imp.form.points')}
               <input type="number" inputMode="numeric" min={1} max={60} className={FIELD} value={points} onChange={(e) => setPoints(e.target.value)} />
               <span className="font-normal">{t('imp.form.pointsHow')}</span>
+            </label>
+            <label className="flex flex-col gap-1 font-semibold">
+              {t('imp.form.minimum')}
+              <input data-imp-min type="number" inputMode="numeric" min={1} max={children.length || 1} className={FIELD} value={minimum} onChange={(e) => setOwnMinimum(e.target.value)} />
+              <span className="font-normal">{t('imp.form.minimumHow')}</span>
             </label>
             <p>{t('imp.form.fixed')}</p>
             <button type="button" data-imp-make className={`${PRIMARY} self-start`} disabled={busy || !chapters.length || !children.length || !startsOn} onClick={() => void make()}>

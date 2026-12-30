@@ -98,8 +98,8 @@ export async function groupOptions(db: Sql, actor: Actor, classId: string, books
 
 // ---- making one ---------------------------------------------------------------------------------------------------
 
-export type MakeInput = { classId: string; subject: string; chapterKeys: string[]; studentIds: string[]; startsOn: string; targetPoints: number };
-export type MakeResult = { ok: true; groupId: string } | { ok: false; reason: 'not_allowed' | 'not_found' | 'chapters' | 'children' | 'date' | 'target' | 'too_few_questions' };
+export type MakeInput = { classId: string; subject: string; chapterKeys: string[]; studentIds: string[]; startsOn: string; targetPoints: number; minChildren: number };
+export type MakeResult = { ok: true; groupId: string } | { ok: false; reason: 'not_allowed' | 'not_found' | 'chapters' | 'children' | 'date' | 'target' | 'minimum' | 'too_few_questions' };
 type Read = (book: Book, chapter: Book['chapters'][number]) => Promise<ReaderChapter | null>;
 
 export async function makeGroup(db: PoolClient, actor: Actor, input: MakeInput, today: string, read: Read = readerChapter, books: readonly Book[] = BOOKS): Promise<MakeResult> {
@@ -116,6 +116,7 @@ export async function makeGroup(db: PoolClient, actor: Actor, input: MakeInput, 
     ? (await db.query(`select count(*)::int as n from students where school_id = $1 and class_id = $2 and status = 'active' and student_id = any ($3::uuid[])`, [actor.schoolId, input.classId, ids])).rows[0].n
     : 0;
   if (!ids.length || ids.length > MAX_CHILDREN || Number(known) !== ids.length) return { ok: false, reason: 'children' };
+  if (!Number.isInteger(input.minChildren) || input.minChildren < 1 || input.minChildren > ids.length) return { ok: false, reason: 'minimum' };
   const files = await Promise.all(chapters.map((c) => read(book, c)));
   if (files.some((f) => !f)) throw new Error('chapter file missing');
   const tests = makeTests(files as ReaderChapter[]);
@@ -123,9 +124,9 @@ export async function makeGroup(db: PoolClient, actor: Actor, input: MakeInput, 
   const endsOn = addDays(input.startsOn, DAYS);
   const groupId = (
     await db.query(
-      `insert into improvement_groups (school_id, class_id, subject, book_id, chapters, starts_on, ends_on, target_points, start_test, end_test, created_by)
-       values ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9::jsonb, $10::jsonb, $11) returning group_id`,
-      [actor.schoolId, input.classId, book.subject, book.id, JSON.stringify(chapters.map((c) => ({ key: c.key, number: c.number, title: c.title }))), input.startsOn, endsOn, input.targetPoints, JSON.stringify(tests.start), JSON.stringify(tests.end), actor.userId]
+      `insert into improvement_groups (school_id, class_id, subject, book_id, chapters, starts_on, ends_on, target_points, min_children, start_test, end_test, created_by)
+       values ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10::jsonb, $11::jsonb, $12) returning group_id`,
+      [actor.schoolId, input.classId, book.subject, book.id, JSON.stringify(chapters.map((c) => ({ key: c.key, number: c.number, title: c.title }))), input.startsOn, endsOn, input.targetPoints, input.minChildren, JSON.stringify(tests.start), JSON.stringify(tests.end), actor.userId]
     )
   ).rows[0].group_id as string;
   await db.query(`insert into improvement_members (school_id, group_id, class_id, student_id) select $1, $2, $3, x from unnest($4::uuid[]) as x`, [actor.schoolId, groupId, input.classId, ids]);
@@ -136,7 +137,7 @@ export async function makeGroup(db: PoolClient, actor: Actor, input: MakeInput, 
     eventAction: 'improvement.group_made',
     targetType: 'improvement_groups',
     targetId: groupId,
-    afterState: { class_id: input.classId, subject: book.subject, chapters: keys, children: ids.length, starts_on: input.startsOn, ends_on: endsOn, target_points: input.targetPoints },
+    afterState: { class_id: input.classId, subject: book.subject, chapters: keys, children: ids.length, starts_on: input.startsOn, ends_on: endsOn, target_points: input.targetPoints, min_children: input.minChildren },
   });
   return { ok: true, groupId };
 }
@@ -155,6 +156,7 @@ export type GroupHead = {
   final: boolean; // that day has passed: the result no longer changes
   missed: string[]; // once final: who did not sit both tests, so is not counted
   targetPoints: number;
+  minChildren: number; // how many must sit both tests for the points to be judged (C680)
   questions: number;
   stopped: boolean;
   result: GroupResult;
@@ -166,7 +168,7 @@ export type GroupChild = { studentId: string; name: string; here: boolean; start
 export type PaperQuestion = { q: Words; options: Words[] };
 export type GroupView = GroupHead & { children: GroupChild[]; open: TestName; papers: { start: PaperQuestion[]; end: PaperQuestion[] | null }; mayStop: boolean };
 
-const SELECT = `select g.group_id, g.subject, g.chapters, g.starts_on::text as starts_on, g.ends_on::text as ends_on, g.target_points, g.start_test, g.end_test, g.stopped_at,
+const SELECT = `select g.group_id, g.subject, g.chapters, g.starts_on::text as starts_on, g.ends_on::text as ends_on, g.target_points, g.min_children, g.start_test, g.end_test, g.stopped_at,
        c.name as class_name,
        (select coalesce(jsonb_agg(jsonb_build_object('id', m.student_id, 'name', s.name, 'here', s.status = 'active' and s.class_id = m.class_id,
                  'start', (select to_jsonb(a.answers) from improvement_answers a where a.group_id = m.group_id and a.student_id = m.student_id and a.test = 'start'),
@@ -205,9 +207,10 @@ function headOf(row: Row, today: string): GroupHead {
     final,
     missed: final ? children.filter((c) => c.start === null || c.end === null).map((c) => c.name) : [],
     targetPoints: Number(row.target_points),
+    minChildren: Number(row.min_children),
     questions: row.start_test.length,
     stopped: row.stopped_at !== null,
-    result: groupResult(children, row.start_test.length, Number(row.target_points), final),
+    result: groupResult(children, row.start_test.length, Number(row.target_points), final, Number(row.min_children)),
     startIn: children.filter((c) => c.start !== null).length,
     endIn: children.filter((c) => c.end !== null).length,
   };
