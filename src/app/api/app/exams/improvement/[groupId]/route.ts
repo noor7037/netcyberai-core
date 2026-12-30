@@ -24,7 +24,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     if (!IMPROVEMENT_MAKERS.includes(claims.role)) return ruleError(403, 'not_allowed');
     const body = await readJson(req);
     if (body?.stop !== true) return ruleError(400, 'not_sent_properly');
-    const done = isUuid(params.groupId) && (await stopGroup(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, params.groupId));
+    const done = isUuid(params.groupId) && (await stopGroup(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, params.groupId, indiaDate()));
     return done ? NextResponse.json({ ok: true }) : jsonError(404, 'the group was not found', { code: 'not_found' });
   });
 }

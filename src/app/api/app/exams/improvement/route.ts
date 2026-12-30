@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     if (!IMPROVEMENT_READERS.includes(claims.role)) return ruleError(403, 'not_allowed');
     const actor = { schoolId: claims.schoolId, userId: claims.sub, role: claims.role };
     const mayMake = IMPROVEMENT_MAKERS.includes(claims.role);
-    return NextResponse.json({ today: indiaDate(), groups: await listGroups(db, actor), mayMake, classes: mayMake ? await classChoices(db, actor) : [] });
+    return NextResponse.json({ today: indiaDate(), groups: await listGroups(db, actor, indiaDate()), mayMake, classes: mayMake ? await classChoices(db, actor) : [] });
   });
 }
 

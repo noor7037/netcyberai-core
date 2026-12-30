@@ -5,6 +5,8 @@ import { gunzipSync } from 'node:zlib';
 import { NextRequest, NextResponse } from 'next/server';
 import { LEARN_TYPES, allowedLearnFile, learnCacheControl, sameTag } from '@/lib/family/learn-files';
 import { isCurrentVersion, readerAssets, versionReaderPage } from '@/lib/family/reader-assets';
+import { familyClaims } from '@/lib/family/db';
+import { chapterOfFile, heldBack, leaveOutKept } from '@/lib/family/held-back';
 import { packedSource } from '@/lib/family/packed-files';
 import { requireFamily } from '@/lib/family/request';
 
@@ -31,7 +33,10 @@ export async function GET(req: NextRequest, { params }: { params: { path: string
     if (!real.startsWith(path.join(base, path.sep))) return new NextResponse('Not found', { status: 404 });
     // C657: the reader's page names its script and style by their own tags, so the phone keeps them until they change.
     const raw = packed ? gunzipSync(await readFile(real)) : await readFile(real);
-    const body = rel === 'reader/index.html' ? Buffer.from(versionReaderPage(raw.toString('utf8'), readerAssets())) : raw;
+    // C679: a chapter a school is testing on is sent without its second test's questions.
+    const chapter = chapterOfFile(rel);
+    const held = chapter !== null && (await heldBack(familyClaims(guard.session), chapter));
+    const body = rel === 'reader/index.html' ? Buffer.from(versionReaderPage(raw.toString('utf8'), readerAssets())) : held ? leaveOutKept(raw) : raw;
     const versioned = isCurrentVersion(rel, req.nextUrl.searchParams.get('v'));
     // A tag of the file's own bytes (W24): a browser asks again on every load and gets "not changed" (no body) while the
     // file is the same, so a new reader or lab reaches every phone at once, with no version number to remember.

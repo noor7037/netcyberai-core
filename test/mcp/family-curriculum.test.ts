@@ -152,6 +152,31 @@ describe('parent MCP: the child’s own books', () => {
     expect(new Set(seen).size).toBe(total);
   });
 
+  it('gives no kept question of a chapter a school is testing on, by list or by id (C679)', async () => {
+    const all = async () => {
+      const ids: string[] = [];
+      for (let from: number | null = 0; from !== null; ) {
+        const page: { questions: { questionId: string }[]; nextFrom: number | null } = (await tool(CHILD, 'questions', { chapterKey: CH1, count: 20, from })).body;
+        ids.push(...page.questions.map((x) => x.questionId));
+        from = page.nextFrom;
+      }
+      return ids;
+    };
+    const before = await all();
+    const [g] = await q(
+      `insert into improvement_groups (school_id, class_id, subject, book_id, chapters, starts_on, ends_on, target_points, start_test, end_test, created_by)
+       select '${A}', '${CLASS3}', 'english', '${BOOK}', jsonb_build_array(jsonb_build_object('key', $1::text)), $2::date, $3::date, 10, t, t, '${PRINCIPAL}'
+         from (select jsonb_agg('{}'::jsonb) as t from generate_series(1, 10)) x returning group_id`,
+      [CH1, day(0), day(30)]
+    );
+    const during = await all();
+    const gone = before.filter((x) => !during.includes(x));
+    expect(gone.length).toBeGreaterThan(0);
+    expect((await tool(CHILD, 'answers', { chapterKey: CH1, questionIds: [gone[0]] })).body).toMatchObject({ answers: [], notFound: [gone[0]] });
+    await q(`update improvement_groups set stopped_at = now(), stopped_by = '${PRINCIPAL}' where group_id = $1`, [g.group_id]);
+    expect(await all()).toEqual(before);
+  });
+
   it('says plainly when a kind of question or a topic is not there', async () => {
     expect((await tool(CHILD, 'questions', { chapterKey: CH1, type: 'case' })).body).toMatchObject({ available: false, reason: 'no_such_questions', total: 0 });
     expect((await tool(CHILD, 'chapter', { chapterKey: CH1, topicId: 't99' })).body).toMatchObject({ available: false, reason: 'no_such_topic' });
