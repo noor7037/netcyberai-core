@@ -1,0 +1,662 @@
+{
+ "chapter_key": "u.c12.geography.legy3.ch01",
+ "class": 12,
+ "subject_id": "geography",
+ "title": "Data – Its Source and Compilation",
+ "source": "https://ncert.nic.in/textbook/pdf/legy3ps.pdf",
+ "topics": [
+  {
+   "n": "1.1",
+   "title": "Data and its sources: primary, secondary and unpublished",
+   "labs": [
+    "c12-geography-legy3-ch01-data-sources"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2",
+   "title": "Tabulation and classification of data",
+   "labs": [],
+   "why_no_lab": "A paper-and-table skill; the reader's worked table teaches it better than a screen lab"
+  },
+  {
+   "n": "1.3",
+   "title": "Grouping of data into class intervals",
+   "labs": [
+    "c12-geography-legy3-ch01-class-intervals"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": "Frequency polygon",
+   "labs": [
+    "c12-geography-legy3-ch01-frequency-polygon"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-geography-legy3-ch01-data-sources",
+   "topic": "1.1",
+   "template": "sort",
+   "title": {
+    "en": "Where did this data come from?",
+    "hi": "ये आँकड़े कहाँ से आए?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "pri",
+      "label": {
+       "en": "Primary source",
+       "hi": "प्राथमिक स्रोत"
+      }
+     },
+     {
+      "id": "sec",
+      "label": {
+       "en": "Secondary source",
+       "hi": "द्वितीयक स्रोत"
+      }
+     },
+     {
+      "id": "unp",
+      "label": {
+       "en": "Unpublished source",
+       "hi": "अप्रकाशित स्रोत"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "survey",
+      "text": {
+       "en": "A survey you carry out in your own ward",
+       "hi": "अपने वार्ड में खुद किया सर्वेक्षण"
+      },
+      "bin": "pri",
+      "why": {
+       "en": "You collected it yourself, first hand.",
+       "hi": "इसे तुमने खुद, पहले हाथ से इकट्ठा किया।"
+      }
+     },
+     {
+      "id": "census",
+      "text": {
+       "en": "Census of India tables",
+       "hi": "भारत की जनगणना की तालिकाएँ"
+      },
+      "bin": "sec",
+      "why": {
+       "en": "Someone else collected it and published it.",
+       "hi": "किसी और ने इकट्ठा करके छापा।"
+      }
+     },
+     {
+      "id": "register",
+      "text": {
+       "en": "A school register kept in the office",
+       "hi": "दफ़्तर में रखा स्कूल रजिस्टर"
+      },
+      "bin": "unp",
+      "why": {
+       "en": "It exists but is not published for general use.",
+       "hi": "वह है, पर आम लोगों के लिए छपा नहीं है।"
+      }
+     },
+     {
+      "id": "visit",
+      "text": {
+       "en": "Notes from your own field visit",
+       "hi": "अपनी फ़ील्ड विज़िट के नोट"
+      },
+      "bin": "pri",
+      "why": {
+       "en": "First-hand notes are a primary source.",
+       "hi": "पहले हाथ के नोट प्राथमिक स्रोत हैं।"
+      }
+     },
+     {
+      "id": "paper",
+      "text": {
+       "en": "A table printed in a newspaper",
+       "hi": "अख़बार में छपी तालिका"
+      },
+      "bin": "sec",
+      "why": {
+       "en": "The paper reports data gathered by others.",
+       "hi": "अख़बार दूसरों के इकट्ठे किए आँकड़े छापता है।"
+      }
+     },
+     {
+      "id": "file",
+      "text": {
+       "en": "A tehsil office file never published",
+       "hi": "तहसील दफ़्तर की कभी न छपी फ़ाइल"
+      },
+      "bin": "unp",
+      "why": {
+       "en": "Office records that are not published are unpublished sources.",
+       "hi": "दफ़्तर के वे रिकॉर्ड जो छपते नहीं, अप्रकाशित स्रोत हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You count the shops on your street yourself. Is that a primary or a secondary source?",
+      "hi": "तुम अपनी गली की दुकानें खुद गिनते हो। यह प्राथमिक स्रोत है या द्वितीयक?"
+     },
+     "options": [
+      {
+       "id": "pri",
+       "en": "Primary",
+       "hi": "प्राथमिक"
+      },
+      {
+       "id": "sec",
+       "en": "Secondary",
+       "hi": "द्वितीयक"
+      }
+     ],
+     "answer": "pri"
+    },
+    {
+     "kind": "do",
+     "target": "card:register",
+     "expect": "correct:register",
+     "say": {
+      "en": "Sort the school register card into its bin.",
+      "hi": "स्कूल रजिस्टर वाला कार्ड उसके डिब्बे में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Data is any set of facts we collect to study something. A primary source is collected first hand by the person using it, like your own survey. A secondary source was collected by someone else and published, like census tables. An unpublished source exists in records but is not published, like an office file.",
+      "hi": "आँकड़े वे तथ्य हैं जो किसी चीज़ को समझने के लिए इकट्ठा किए जाते हैं। प्राथमिक स्रोत वह है जो इस्तेमाल करने वाला खुद इकट्ठा करे, जैसे तुम्हारा अपना सर्वेक्षण। द्वितीयक स्रोत किसी और ने इकट्ठा करके छापा हो, जैसे जनगणना की तालिकाएँ। अप्रकाशित स्रोत रिकॉर्ड में होता है पर छपता नहीं, जैसे दफ़्तर की फ़ाइल।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Census tables are which kind of source?",
+        "hi": "जनगणना की तालिकाएँ कौन-सा स्रोत हैं?"
+       },
+       "options": [
+        {
+         "en": "Primary",
+         "hi": "प्राथमिक"
+        },
+        {
+         "en": "Secondary",
+         "hi": "द्वितीयक"
+        },
+        {
+         "en": "Unpublished",
+         "hi": "अप्रकाशित"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The census is collected by the government and published for all to use.",
+        "hi": "जनगणना सरकार इकट्ठा करती है और सबके इस्तेमाल के लिए छापती है।"
+       },
+       "wrong": [
+        {
+         "en": "You did not collect it yourself.",
+         "hi": "तुमने इसे खुद इकट्ठा नहीं किया।"
+        },
+        "",
+        {
+         "en": "It is published, so it is not unpublished.",
+         "hi": "वह छपी हुई है, इसलिए अप्रकाशित नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort all six cards, then name one primary source you could collect this week.",
+      "hi": "छहों कार्ड डालो, फिर बताओ इस हफ़्ते तुम कौन-सा प्राथमिक स्रोत इकट्ठा कर सकते हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy3-ch01-class-intervals",
+   "topic": "1.3",
+   "template": "sort",
+   "title": {
+    "en": "Sort the workers into class intervals",
+    "hi": "श्रमिकों को वर्ग अंतरालों में छाँटो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "b1",
+      "label": {
+       "en": "10 to 20 years",
+       "hi": "10 से 20 साल"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "en": "20 to 30 years",
+       "hi": "20 से 30 साल"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "en": "30 to 40 years",
+       "hi": "30 से 40 साल"
+      }
+     },
+     {
+      "id": "b4",
+      "label": {
+       "en": "40 to 50 years",
+       "hi": "40 से 50 साल"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "w14",
+      "text": {
+       "en": "A worker aged 14 years",
+       "hi": "14 साल का एक श्रमिक"
+      },
+      "bin": "b1",
+      "why": {
+       "en": "14 is more than 10 and less than 20, so it falls in the class 10 to 20.",
+       "hi": "14, 10 से ज़्यादा और 20 से कम है, इसलिए यह 10 से 20 वाले वर्ग में जाता है।"
+      }
+     },
+     {
+      "id": "w23",
+      "text": {
+       "en": "A worker aged 23 years",
+       "hi": "23 साल का एक श्रमिक"
+      },
+      "bin": "b2",
+      "why": {
+       "en": "23 is more than 20 and less than 30, so it falls in 20 to 30.",
+       "hi": "23, 20 से ज़्यादा और 30 से कम है, इसलिए यह 20 से 30 में जाता है।"
+      }
+     },
+     {
+      "id": "w20",
+      "text": {
+       "en": "A worker aged 20 years",
+       "hi": "20 साल का एक श्रमिक"
+      },
+      "bin": "b2",
+      "why": {
+       "en": "The lower limit belongs to its own class, so 20 goes in 20 to 30, not in 10 to 20.",
+       "hi": "निचली सीमा अपने ही वर्ग की होती है, इसलिए 20, 20 से 30 में जाता है, 10 से 20 में नहीं।"
+      }
+     },
+     {
+      "id": "w31",
+      "text": {
+       "en": "A worker aged 31 years",
+       "hi": "31 साल का एक श्रमिक"
+      },
+      "bin": "b3",
+      "why": {
+       "en": "31 lies between 30 and 40, so it falls in the class 30 to 40.",
+       "hi": "31, 30 और 40 के बीच है, इसलिए यह 30 से 40 वाले वर्ग में जाता है।"
+      }
+     },
+     {
+      "id": "w47",
+      "text": {
+       "en": "A worker aged 47 years",
+       "hi": "47 साल का एक श्रमिक"
+      },
+      "bin": "b4",
+      "why": {
+       "en": "47 lies between 40 and 50, so it falls in the last class.",
+       "hi": "47, 40 और 50 के बीच है, इसलिए यह आख़िरी वर्ग में जाता है।"
+      }
+     },
+     {
+      "id": "w38",
+      "text": {
+       "en": "A worker aged 38 years",
+       "hi": "38 साल का एक श्रमिक"
+      },
+      "bin": "b3",
+      "why": {
+       "en": "38 lies between 30 and 40, so it joins the same class as 31.",
+       "hi": "38, 30 और 40 के बीच है, इसलिए यह 31 वाले ही वर्ग में जाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:w14",
+     "expect": "correct:w14",
+     "say": {
+      "en": "Tap the card of the 14 year old worker, then tap the class where that age belongs.",
+      "hi": "14 साल के श्रमिक का कार्ड छुओ, फिर वह वर्ग छुओ जिसमें यह उम्र आती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A worker is exactly 20 years old. Which class takes 20?",
+      "hi": "एक श्रमिक ठीक 20 साल का है। 20 कौन सा वर्ग लेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "10 to 20, because 20 is written there",
+       "hi": "10 से 20, क्योंकि 20 वहीं लिखा है"
+      },
+      {
+       "id": "b",
+       "en": "20 to 30, because a class includes its lower limit",
+       "hi": "20 से 30, क्योंकि वर्ग अपनी निचली सीमा को शामिल करता है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:w20",
+     "expect": "correct:w20",
+     "say": {
+      "en": "Now place the 20 year old card in the class you chose.",
+      "hi": "अब 20 साल वाला कार्ड उस वर्ग में रखो जो तुमने चुना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:w31",
+     "expect": "correct:w31",
+     "say": {
+      "en": "Place the 31 year old card in its class.",
+      "hi": "31 साल वाले का कार्ड उसके वर्ग में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:w47",
+     "expect": "correct:w47",
+     "say": {
+      "en": "Place the 47 year old card in its class.",
+      "hi": "47 साल वाले का कार्ड उसके वर्ग में रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every class here is ten years wide, and each value goes into the class whose lower limit it reaches. That is why 20 sits with the twenties and 19 would sit with the tens, and no worker is counted twice.",
+      "hi": "यहाँ हर वर्ग दस साल चौड़ा है, और हर मान उसी वर्ग में जाता है जिसकी निचली सीमा तक वह पहुँचता है। इसीलिए 20 बीस के वर्ग में बैठता है और 19 दस के वर्ग में, और कोई श्रमिक दो बार नहीं गिना जाता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the width of the class 30 to 40?",
+        "hi": "30 से 40 वर्ग की चौड़ाई क्या है?"
+       },
+       "options": [
+        {
+         "en": "10 years",
+         "hi": "10 साल"
+        },
+        {
+         "en": "30 years",
+         "hi": "30 साल"
+        },
+        {
+         "en": "40 years",
+         "hi": "40 साल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The width is the upper limit minus the lower limit, 40 minus 30, which is 10 years.",
+        "hi": "चौड़ाई ऊपरी सीमा में से निचली सीमा घटाकर निकलती है, 40 में से 30, यानी 10 साल।"
+       },
+       "wrong": [
+        "",
+        "30 is the lower limit, not the width.",
+        "40 is the upper limit, not the width."
+       ]
+      },
+      {
+       "q": {
+        "en": "Where does a worker of exactly 30 years go?",
+        "hi": "ठीक 30 साल का श्रमिक कहाँ जाएगा?"
+       },
+       "options": [
+        {
+         "en": "In 20 to 30",
+         "hi": "20 से 30 में"
+        },
+        {
+         "en": "In 30 to 40",
+         "hi": "30 से 40 में"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "30 is the lower limit of the class 30 to 40, and a lower limit belongs to its own class.",
+        "hi": "30, 30 से 40 वर्ग की निचली सीमा है, और निचली सीमा अपने ही वर्ग की होती है।"
+       },
+       "wrong": [
+        "That class ends at 30, and its upper limit is not included.",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the other cards, and then say which class has the most workers.",
+      "hi": "बाक़ी कार्ड भी आज़माओ, और फिर बताओ किस वर्ग में सबसे ज़्यादा श्रमिक हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy3-ch01-frequency-polygon",
+   "topic": "1.4",
+   "template": "data",
+   "title": {
+    "en": "From histogram to frequency polygon",
+    "hi": "आयतचित्र से बारंबारता बहुभुज तक"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "chart": "histogram",
+    "data": [
+     {
+      "label": {
+       "en": "10 to 20",
+       "hi": "10 से 20"
+      },
+      "lo": 10,
+      "hi": 20,
+      "value": 4
+     },
+     {
+      "label": {
+       "en": "20 to 30",
+       "hi": "20 से 30"
+      },
+      "lo": 20,
+      "hi": 30,
+      "value": 9
+     },
+     {
+      "label": {
+       "en": "30 to 40",
+       "hi": "30 से 40"
+      },
+      "lo": 30,
+      "hi": 40,
+      "value": 12
+     },
+     {
+      "label": {
+       "en": "40 to 50",
+       "hi": "40 से 50"
+      },
+      "lo": 40,
+      "hi": 50,
+      "value": 5
+     }
+    ],
+    "views": [
+     "histogram",
+     "frequency-polygon"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "chart:histogram",
+     "expect": "plotted",
+     "say": {
+      "en": "Show the four classes as a histogram first, so you can see the bars touching.",
+      "hi": "पहले चारों वर्गों को आयतचित्र में दिखाओ, ताकि दंडों को छूते देख सको।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A frequency polygon is drawn from the same table. Where does each point sit?",
+      "hi": "बारंबारता बहुभुज उसी तालिका से बनता है। हर बिंदु कहाँ बैठता है?"
+     },
+     "options": [
+      {
+       "id": "mid",
+       "en": "At the middle of each class, at the height of its frequency",
+       "hi": "हर वर्ग के बीच में, उसकी बारंबारता की ऊँचाई पर"
+      },
+      {
+       "id": "edge",
+       "en": "At the upper limit of each class, at the height of its frequency",
+       "hi": "हर वर्ग की ऊपरी सीमा पर, उसकी बारंबारता की ऊँचाई पर"
+      }
+     ],
+     "answer": "mid"
+    },
+    {
+     "kind": "do",
+     "target": "chart:frequency-polygon",
+     "expect": "plotted",
+     "say": {
+      "en": "Now switch the chart to the frequency polygon.",
+      "hi": "अब चित्र को बारंबारता बहुभुज पर बदलो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each point of the polygon stands at the middle of a class, at the height of that class's frequency, and the points are joined in order. The line rises to the tallest class and falls again, and the area under it is close to the area of the bars, so the polygon says the same thing as the histogram in one line.",
+      "hi": "बहुभुज का हर बिंदु किसी वर्ग के बीच में, उस वर्ग की बारंबारता की ऊँचाई पर खड़ा होता है, और बिंदु क्रम से जुड़ते हैं। रेखा सबसे ऊँचे वर्ग तक चढ़ती है और फिर उतरती है, और उसके नीचे का क्षेत्र दंडों के क्षेत्र के करीब होता है, इसलिए बहुभुज एक ही रेखा में वही बात कहता है जो आयतचित्र कहता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The class 30 to 40 has a frequency of 12. At what height does its point sit?",
+        "hi": "30 से 40 वर्ग की बारंबारता 12 है। उसका बिंदु कितनी ऊँचाई पर बैठेगा?"
+       },
+       "options": [
+        {
+         "en": "At 12",
+         "hi": "12 पर"
+        },
+        {
+         "en": "At 35",
+         "hi": "35 पर"
+        },
+        {
+         "en": "At 30",
+         "hi": "30 पर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The height of a point is the frequency of its class, which is 12; 35 is where it sits along the base, not how high.",
+        "hi": "बिंदु की ऊँचाई उसके वर्ग की बारंबारता है, यानी 12; 35 वह जगह है जहाँ वह आधार पर बैठता है, ऊँचाई नहीं।"
+       },
+       "wrong": [
+        "",
+        "35 is the middle of the class along the base.",
+        "30 is the lower limit, not the height."
+       ]
+      },
+      {
+       "q": {
+        "en": "What must be added at each end of the polygon?",
+        "hi": "बहुभुज के दोनों सिरों पर क्या जोड़ना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "A point at zero frequency, one class beyond each end",
+         "hi": "शून्य बारंबारता वाला बिंदु, हर सिरे से एक वर्ग आगे"
+        },
+        {
+         "en": "Nothing at all",
+         "hi": "कुछ नहीं"
+        },
+        {
+         "en": "A second bar",
+         "hi": "दूसरा दंड"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The line must come down to the base at both ends, so an empty class of frequency zero is taken on each side.",
+        "hi": "रेखा को दोनों सिरों पर आधार तक उतरना चाहिए, इसलिए हर ओर शून्य बारंबारता वाला खाली वर्ग लिया जाता है।"
+       },
+       "wrong": [
+        "",
+        "Without those points the line would stop in the air.",
+        "A bar is the histogram's unit, not the polygon's."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Switch between the histogram and the polygon, and say which class makes the peak and why.",
+      "hi": "आयतचित्र और बहुभुज के बीच बदलते रहो, और बताओ शिखर कौन सा वर्ग बनाता है और क्यों।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

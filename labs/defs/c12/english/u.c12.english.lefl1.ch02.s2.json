@@ -16,8 +16,9 @@
     {
       "n": "2.2",
       "title": "Talking about the poem",
-      "labs": [],
-      "why_no_lab": "Discussion of peace and the planet is held in class."
+      "labs": [
+        "c12-english-lefl1-ch02-stillness"
+      ]
     }
   ],
   "labs": [
@@ -152,6 +153,157 @@
           "say": {
             "en": "Sit quietly for one minute. Write down three sounds you can hear.",
             "hi": "एक मिनट चुपचाप बैठो। तीन आवाज़ें लिखो जो तुम सुन सकते हो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-english-lefl1-ch02-stillness",
+      "topic": "2.2",
+      "template": "match",
+      "minutes": 4,
+      "level": "core",
+      "title": {
+        "en": "What each quiet line would stop",
+        "hi": "हर शांत पंक्ति क्या रोक देगी"
+      },
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "count to twelve",
+              "hi": "बारह तक गिनना"
+            },
+            "right": {
+              "en": "a pause before anything is said",
+              "hi": "कुछ कहने से पहले एक ठहराव"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "no rush of trucks",
+              "hi": "ट्रकों की भाग-दौड़ न हो"
+            },
+            "right": {
+              "en": "the engines that keep trade moving",
+              "hi": "वे इंजन जो कारोबार चलाते हैं"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "the fisherman would not harm the whales",
+              "hi": "मछुआरा व्हेल को नुक़सान न दे"
+            },
+            "right": {
+              "en": "an old harm a pause could stop",
+              "hi": "पुराना नुक़सान जिसे ठहराव रोक सकता है"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "the salt gatherer looks at his hurt hands",
+              "hi": "नमक बीनने वाला अपने घाव हाथ देखे"
+            },
+            "right": {
+              "en": "a worker seeing his own injury",
+              "hi": "मज़दूर का अपनी चोट देखना"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "The poem asks everyone to keep still. What is the stillness for?",
+            "hi": "कविता सबसे ठहर जाने को कहती है। यह ठहराव किसलिए है?"
+          },
+          "options": [
+            {
+              "id": "look",
+              "en": "To look at what we are doing",
+              "hi": "यह देखने के लिए कि हम क्या कर रहे हैं"
+            },
+            {
+              "id": "sleep",
+              "en": "To sleep",
+              "hi": "सोने के लिए"
+            },
+            {
+              "id": "stop",
+              "en": "To stop working for ever",
+              "hi": "हमेशा के लिए काम बंद करने को"
+            }
+          ],
+          "answer": "look"
+        },
+        {
+          "kind": "do",
+          "target": "right:p3",
+          "expect": "matched:p3",
+          "say": {
+            "en": "Tap \"the fisherman would not harm the whales\", then the harm a pause could stop.",
+            "hi": "\"मछुआरा व्हेल को नुक़सान न दे\" छुओ, फिर \"पुराना नुक़सान जिसे ठहराव रोक सकता है\" छुओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The stillness is not idleness. Each line names a harm that would stop if people paused and looked at their own hands, and the poem ends by sending everyone back to work, not away from it.",
+            "hi": "ठहराव आलस नहीं है। हर पंक्ति ऐसा नुक़सान बताती है जो रुक जाए अगर लोग ठहरकर अपने हाथ देखें, और कविता अंत में सबको काम पर लौटाती है, काम से हटाती नहीं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "The poem wants the fisherman to stop",
+                "hi": "कविता मछुआरे से क्या रुकवाना चाहती है"
+              },
+              "options": [
+                {
+                  "en": "Harming the whales",
+                  "hi": "व्हेलों को नुक़सान पहुँचाना"
+                },
+                {
+                  "en": "Fishing at night",
+                  "hi": "रात में मछली पकड़ना"
+                },
+                {
+                  "en": "Counting his fish",
+                  "hi": "अपनी मछलियाँ गिनना"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The whale is what the line names.",
+                "hi": "पंक्ति व्हेल का नाम लेती है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "Night fishing is not mentioned.",
+                  "hi": "रात की मछली पकड़ने की बात नहीं।"
+                },
+                {
+                  "en": "Counting is not the harm.",
+                  "hi": "गिनना नुक़सान नहीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Name one thing you would notice if you stopped for twelve seconds right now.",
+            "hi": "बताओ अगर तुम अभी बारह सेकंड ठहर जाओ तो क्या एक चीज़ देखोगे।"
           }
         }
       ]

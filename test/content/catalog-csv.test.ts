@@ -196,44 +196,55 @@ describe('the catalog CSV', () => {
     expect(r.lines.filter((l) => l.subject !== 'hindi').every((l) => l.titleHi === null)).toBe(true);
   });
 
-  it('the committed CBSE file for classes 11 and 12 (Physics, Chemistry, Biology, Mathematics) passes the same check', () => {
+  it('the committed CBSE file for classes 11 and 12 (sciences, Mathematics, Computer Science, Informatics Practices) passes the same check', () => {
     const text = readFileSync(path.resolve(__dirname, '../../data/catalog/cbse-2026-27-classes-11-12-science-maths.csv'), 'utf8');
-    const r = readCatalogCsv(text, '2026-10-22');
+    // Class 12 lines were added on 2026-12-24 with the Class 12 reader books: Chemistry's chapters and topics,
+    // Computer Science and Informatics Practices.
+    const r = readCatalogCsv(text, '2026-12-24');
     expect(r.problems).toEqual([]);
     const count = (s: { units: unknown[]; chapters: unknown[]; topics: unknown[] }) => [s.units.length, s.chapters.length, s.topics.length];
     expect(Object.fromEntries(r.syllabi.map((s) => [`${s.board} ${s.classLevel} ${s.subject} ${s.academicYear}`, count(s)]))).toEqual({
       'CBSE 11 physics 2026-27': [10, 14, 0],
       'CBSE 12 physics 2026-27': [9, 14, 0],
       'CBSE 11 chemistry 2026-27': [11, 0, 0],
-      'CBSE 12 chemistry 2026-27': [14, 0, 0],
+      'CBSE 12 chemistry 2026-27': [14, 10, 42],
       'CBSE 11 biology 2026-27': [5, 20, 0],
       'CBSE 12 biology 2026-27': [5, 14, 0],
       'CBSE 11 mathematics 2026-27': [5, 15, 0],
       'CBSE 12 mathematics 2026-27': [6, 13, 0],
+      'CBSE 12 computer_science 2026-27': [3, 12, 21],
+      'CBSE 12 informatics_practices 2026-27': [4, 6, 24],
     });
     // One document per subject for both classes, in CBSE's Senior Secondary Curriculum Part 2; no Hindi version exists.
     expect(new Set(r.lines.map((l) => l.sourceUrl))).toEqual(
-      new Set(['Physics', 'Chemistry', 'Biology', 'Maths'].map((s) => `https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/${s}_SecP2_2026-27.pdf`))
+      new Set(['Physics', 'Chemistry', 'Biology', 'Maths', 'Computer_Science', 'Informatics_Practices'].map((s) => `https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/${s}_SecP2_2026-27.pdf`))
     );
     // CBSE prints no Hindi version; Hindi titles come from NCERT's Hindi editions (F2). Units have one only where NCERT
     // prints the same unit (Chemistry, Biology); the nine formatively assessed lines have no NCERT chapter, so none.
-    expect(r.lines.filter((l) => l.titleHi !== null)).toHaveLength(116);
+    expect(r.lines.filter((l) => l.titleHi !== null)).toHaveLength(126);
     expect(r.lines.filter((l) => l.level === 'unit' && l.titleHi !== null).every((l) => l.subject === 'chemistry' || l.subject === 'biology')).toBe(true);
+    // The ten Class 12 Chemistry chapters are the same NCERT units as their unit lines, so they carry the same Hindi title.
+    const chem = r.lines.filter((l) => l.level === 'chapter' && l.subject === 'chemistry');
+    expect(chem).toHaveLength(10);
+    expect(chem.every((l) => l.titleHi !== null && l.titleHi === r.lines.find((u) => u.key === l.parentKey)!.titleHi)).toBe(true);
+    // Computer Science and Informatics Practices have no Hindi title yet: none has been read from an NCERT Hindi edition.
+    const computing = (l: { subject: string }) => l.subject === 'computer_science' || l.subject === 'informatics_practices';
+    expect(r.lines.filter(computing).every((l) => l.titleHi === null)).toBe(true);
     const formative = ['cbse.c11.chemistry.u10', 'cbse.c11.chemistry.u11', 'cbse.c12.chemistry.u11', 'cbse.c12.chemistry.u12', 'cbse.c12.chemistry.u13', 'cbse.c12.chemistry.u14', 'cbse.c11.biology.u5.ch07', 'cbse.c12.biology.u5.ch04', 'cbse.c11.mathematics.u2.ch06'];
-    expect(r.lines.filter((l) => l.level === 'chapter' && l.titleHi === null).map((l) => l.key).sort()).toEqual(formative.filter((k) => /\.ch\d{2}$/.test(k)).sort());
+    expect(r.lines.filter((l) => l.level === 'chapter' && l.titleHi === null && !computing(l)).map((l) => l.key).sort()).toEqual(formative.filter((k) => /\.ch\d{2}$/.test(k)).sort());
     expect(r.lines.filter((l) => formative.includes(l.key)).every((l) => l.titleHi === null)).toBe(true);
   });
 
   it('every Hindi title in the Classes 9-12 CBSE Mathematics and Science files is Devanagari and has its NCERT source recorded', () => {
     const files = ['cbse-2026-27-maths-science.csv', 'cbse-2026-27-classes-11-12-science-maths.csv'];
-    const lines = files.flatMap((f) => readCatalogCsv(readFileSync(path.resolve(__dirname, '../../data/catalog', f), 'utf8'), '2026-12-22').lines);
+    const lines = files.flatMap((f) => readCatalogCsv(readFileSync(path.resolve(__dirname, '../../data/catalog', f), 'utf8'), '2026-12-24').lines);
     // The record of where each Hindi title is printed: one line per key, NCERT's Hindi PDF and page.
     const sources = parseCsvChecked(readFileSync(path.resolve(__dirname, '../../data/catalog/hindi-sources/cbse-2026-27-classes-9-12.csv'), 'utf8')).rows.filter((row) => row.some((c) => c !== ''));
     expect(sources[0]).toEqual(['key', 'title_hi', 'source_url', 'source_page', 'ncert_ref', 'ncert_title_en', 'checked_on']);
     const byKey = new Map(sources.slice(1).map(([key, titleHi, sourceUrl, sourcePage, ncertRef, ncertTitleEn, checkedOn]) => [key, { titleHi, sourceUrl, sourcePage, ncertRef, ncertTitleEn, checkedOn }]));
     expect(byKey.size).toBe(sources.length - 1);
     const withHindi = lines.filter((l) => l.titleHi !== null);
-    expect(withHindi).toHaveLength(249);
+    expect(withHindi).toHaveLength(259);
     for (const l of withHindi) {
       expect(l.titleHi, l.key).toMatch(/[ऀ-ॿ]/);
       // Typed from the page: no damaged-text joiners, no doubled spaces, no ends with a space.
@@ -328,9 +339,11 @@ describe('the catalog CSV', () => {
     expect(evs.filter((l) => l.level === 'topic' && byKey.get(l.key)!.sourcePage !== l.sourcePage).map((l) => [l.key, l.sourcePage, byKey.get(l.key)!.sourcePage])).toEqual([['cbse.c5.evs.u5.ch10.t09', '13', '14']]);
   });
 
-  it('the committed CBSE file for classes 11 and 12 (commerce, humanities, English, Hindi) passes the same check', () => {
+  it('the committed CBSE file for classes 11 and 12 (commerce, humanities, languages) passes the same check', () => {
     const text = readFileSync(path.resolve(__dirname, '../../data/catalog/cbse-2026-27-classes-11-12-commerce-humanities-languages.csv'), 'utf8');
-    const r = readCatalogCsv(text, '2026-10-22');
+    // Class 12 lines were added on 2026-12-24 with the Class 12 reader books: Psychology, Sanskrit and
+    // Sociology.
+    const r = readCatalogCsv(text, '2026-12-24');
     expect(r.problems).toEqual([]);
     const count = (s: { units: unknown[]; chapters: unknown[]; topics: unknown[] }) => [s.units.length, s.chapters.length, s.topics.length];
     expect(Object.fromEntries(r.syllabi.map((s) => [`${s.board} ${s.classLevel} ${s.subject} ${s.academicYear}`, count(s)]))).toEqual({
@@ -350,12 +363,15 @@ describe('the catalog CSV', () => {
       'CBSE 12 english 2026-27': [2, 19, 2],
       'CBSE 11 hindi 2026-27': [3, 27, 2],
       'CBSE 12 hindi 2026-27': [3, 24, 10],
+      'CBSE 12 psychology 2026-27': [7, 7, 42],
+      'CBSE 12 sanskrit 2026-27': [6, 26, 8],
+      'CBSE 12 sociology 2026-27': [2, 15, 36],
     });
     // One document per subject for both classes, in CBSE's Senior Secondary Curriculum Part 2 (English Core, Hindi Core),
     // and the contents pages of NCERT's Hindi Core books for their lessons (C273).
     expect(new Set(r.lines.map((l) => l.sourceUrl))).toEqual(
       new Set([
-        ...['Accountancy', 'BusinessStudies', 'Economics', 'History', 'Geography', 'PoliticalScience', 'English_core', 'Hindi_Core'].map(
+        ...['Accountancy', 'BusinessStudies', 'Economics', 'History', 'Geography', 'PoliticalScience', 'English_core', 'Hindi_Core', 'Psychology', 'Sanskrit_Core', 'Sociology'].map(
           (s) => `https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/${s}_SecP2_2026-27.pdf`
         ),
         ...['khar1', 'khvt1', 'kham1', 'lhar1', 'lhvt1'].map((b) => `https://ncert.nic.in/textbook/pdf/${b}ps.pdf`),

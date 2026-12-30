@@ -77,7 +77,9 @@ for (const file of walk(path.join(LABS, 'defs')).sort()) {
   for (const l of ch.labs || []) {
     if (!built.has(l.template)) continue;
     const tp = (ch.topics || []).find((x) => String(x.n) === String(l.topic));
-    labs.push({ id: l.id, title: l.title, class: ch.class, subject_id: ch.subject_id, chapter_key: ch.chapter_key, chapter_title: ch.title, topic: l.topic, topic_title: tp ? tp.title : '', template: l.template, minutes: l.minutes || 5, level: l.level || 'core', lang: l.lang, file: path.relative(LABS, file).split(path.sep).join('/') });
+    // A section file (u…ch01.s2.json) holds the labs of one lesson of a chapter: the chapter the child reads is u…ch01,
+    // and the tutor finds a chapter's labs by that key.
+    labs.push({ id: l.id, title: l.title, class: ch.class, subject_id: ch.subject_id, chapter_key: ch.chapter_key.replace(/\.s\d+$/, ''), chapter_title: ch.title, topic: l.topic, topic_title: tp ? tp.title : '', template: l.template, minutes: l.minutes || 5, level: l.level || 'core', lang: l.lang, file: path.relative(LABS, file).split(path.sep).join('/') });
   }
 }
 labs.sort((a, b) => a.class - b.class || a.subject_id.localeCompare(b.subject_id) || a.chapter_key.localeCompare(b.chapter_key, undefined, { numeric: true }) || String(a.topic).localeCompare(String(b.topic), undefined, { numeric: true }));

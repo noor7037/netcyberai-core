@@ -1,0 +1,434 @@
+{
+ "chapter_key": "u.c12.geography.legy3.ch02",
+ "class": 12,
+ "subject_id": "geography",
+ "title": "Data Processing",
+ "source": "https://ncert.nic.in/textbook/pdf/legy3ps.pdf",
+ "topics": [
+  {
+   "n": "2.1",
+   "title": "Tabulating and processing data",
+   "labs": [],
+   "why_no_lab": "A practical-notebook skill; the reader's worked example carries it"
+  },
+  {
+   "n": "2.2",
+   "title": "Measures of central tendency: mean, median and mode",
+   "labs": [
+    "c12-geography-legy3-ch02-centre"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.3",
+   "title": "Comparing the mean, median and mode",
+   "labs": [
+    "c12-geography-legy3-ch02-which-average"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-geography-legy3-ch02-centre",
+   "topic": "2.2",
+   "template": "match",
+   "title": {
+    "en": "Match each measure to how it is found",
+    "hi": "हर माप को उसके निकालने के तरीके से मिलाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "mean",
+      "left": {
+       "en": "Mean",
+       "hi": "माध्य"
+      },
+      "right": {
+       "en": "Add every value and divide by how many",
+       "hi": "सब मान जोड़ो और संख्या से बाँटो"
+      },
+      "why": {
+       "en": "The mean uses every value, so an extreme one pulls it.",
+       "hi": "माध्य हर मान को गिनता है, इसलिए एक बहुत बड़ा-छोटा मान उसे खींच लेता है।"
+      }
+     },
+     {
+      "id": "median",
+      "left": {
+       "en": "Median",
+       "hi": "माध्यिका"
+      },
+      "right": {
+       "en": "The middle value when the data is in order",
+       "hi": "क्रम में लगाने पर बीच का मान"
+      },
+      "why": {
+       "en": "The median ignores how far the extremes lie.",
+       "hi": "माध्यिका पर ध्यान नहीं देती कि अंतिम मान कितने दूर हैं।"
+      }
+     },
+     {
+      "id": "mode",
+      "left": {
+       "en": "Mode",
+       "hi": "बहुलक"
+      },
+      "right": {
+       "en": "The value that appears most often",
+       "hi": "सबसे अधिक बार आने वाला मान"
+      },
+      "why": {
+       "en": "The mode is the commonest value, useful for things like shoe size.",
+       "hi": "बहुलक सबसे आम मान है, जैसे जूते का नाप।"
+      }
+     },
+     {
+      "id": "outlier",
+      "left": {
+       "en": "One very high value in the data",
+       "hi": "आँकड़ों में एक बहुत बड़ा मान"
+      },
+      "right": {
+       "en": "Pulls the mean up but leaves the median alone",
+       "hi": "माध्य बढ़ा देता है, माध्यिका नहीं बदलता"
+      },
+      "why": {
+       "en": "That is why the median is safer for skewed data.",
+       "hi": "इसीलिए टेढ़े आँकड़ों में माध्यिका ज़्यादा सुरक्षित है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Eleven students' marks are in order. One more student joins with a huge score. Which measure changes the most?",
+      "hi": "ग्यारह छात्रों के अंक क्रम में हैं। एक और छात्र बहुत ऊँचे अंक से जुड़ता है। कौन-सा माप सबसे ज़्यादा बदलेगा?"
+     },
+     "options": [
+      {
+       "id": "mean",
+       "en": "The mean",
+       "hi": "माध्य"
+      },
+      {
+       "id": "median",
+       "en": "The median",
+       "hi": "माध्यिका"
+      }
+     ],
+     "answer": "mean"
+    },
+    {
+     "kind": "do",
+     "target": "right:median",
+     "expect": "matched:median",
+     "say": {
+      "en": "Match 'Median' with how it is found.",
+      "hi": "'माध्यिका' को उसके निकालने के तरीके से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Three measures describe the centre of a set of data. The mean adds all values and divides by the count. The median is the middle value once the data is in order. The mode is the value that appears most often. The mean uses every value, so one very large value pulls it; the median stays steady.",
+      "hi": "तीन माप आँकड़ों के केंद्र को बताते हैं। माध्य सब मान जोड़कर संख्या से बाँटता है। माध्यिका क्रम में लगाने पर बीच का मान है। बहुलक सबसे अधिक बार आने वाला मान है। माध्य हर मान को गिनता है, इसलिए एक बहुत बड़ा मान उसे खींच लेता है; माध्यिका टिकी रहती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which measure is the middle value of data arranged in order?",
+        "hi": "क्रम में लगे आँकड़ों का बीच का मान कौन-सा माप है?"
+       },
+       "options": [
+        {
+         "en": "Mean",
+         "hi": "माध्य"
+        },
+        {
+         "en": "Median",
+         "hi": "माध्यिका"
+        },
+        {
+         "en": "Mode",
+         "hi": "बहुलक"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The median is the middle value of ordered data.",
+        "hi": "माध्यिका क्रम में लगे आँकड़ों का बीच का मान है।"
+       },
+       "wrong": [
+        {
+         "en": "The mean is a calculated average, not the middle.",
+         "hi": "माध्य गणना से निकला औसत है, बीच का मान नहीं।"
+        },
+        "",
+        {
+         "en": "The mode is the commonest value.",
+         "hi": "बहुलक सबसे आम मान है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest, then work out all three for your own last test marks.",
+      "hi": "बाकी मिलाओ, फिर अपने पिछले टेस्ट के अंकों के तीनों माप निकालो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy3-ch02-which-average",
+   "topic": "2.3",
+   "template": "sort",
+   "title": {
+    "en": "Which average tells the truth here?",
+    "hi": "यहाँ कौन सा औसत सच कहता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "mean",
+      "label": {
+       "en": "The mean is the right one",
+       "hi": "माध्य ही ठीक है"
+      }
+     },
+     {
+      "id": "median",
+      "label": {
+       "en": "The median is the right one",
+       "hi": "माध्यिका ही ठीक है"
+      }
+     },
+     {
+      "id": "mode",
+      "label": {
+       "en": "The mode is the right one",
+       "hi": "बहुलक ही ठीक है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "even",
+      "text": {
+       "en": "Rainfall each day for a month, no unusual day",
+       "hi": "एक महीने की रोज़ की बारिश, कोई असामान्य दिन नहीं"
+      },
+      "bin": "mean",
+      "why": {
+       "en": "When the values are evenly spread and none is extreme, the mean uses every reading and is the steadiest single figure.",
+       "hi": "जब मान समान रूप से फैले हों और कोई चरम न हो, माध्य हर रीडिंग का उपयोग करता है और सबसे स्थिर अकेला आँकड़ा है।"
+      }
+     },
+     {
+      "id": "wage",
+      "text": {
+       "en": "Village incomes where one landlord earns fifty times more",
+       "hi": "गाँव की आय, एक ज़मींदार पचास गुना ज़्यादा कमाता है"
+      },
+      "bin": "median",
+      "why": {
+       "en": "One very large value drags the mean up and away from most people; the middle value of the sorted list describes the village better.",
+       "hi": "एक बहुत बड़ा मान माध्य को खींचकर ज़्यादातर लोगों से दूर ले जाता है; क्रम में लगी सूची का बीच का मान गाँव को बेहतर बताता है।"
+      }
+     },
+     {
+      "id": "shoe",
+      "text": {
+       "en": "The shoe size bought most often in a shop this month",
+       "hi": "इस महीने दुकान में सबसे ज़्यादा बिका जूते का नाप"
+      },
+      "bin": "mode",
+      "why": {
+       "en": "The shop needs the size that repeats most, which is the mode, not an average size that may match no foot.",
+       "hi": "दुकान को वही नाप चाहिए जो सबसे ज़्यादा दोहराता है, यानी बहुलक, वह औसत नाप नहीं जो किसी पैर पर न बैठे।"
+      }
+     },
+     {
+      "id": "sick",
+      "text": {
+       "en": "Days reported sick in a ward, with two long outbreaks",
+       "hi": "वार्ड में बीमारी के दिन, दो लंबे प्रकोपों के साथ"
+      },
+      "bin": "median",
+      "why": {
+       "en": "The two outbreaks pull the mean up, so the middle day count is the fairer summary of an ordinary month.",
+       "hi": "दोनों प्रकोप माध्य को ऊपर खींचते हैं, इसलिए दिनों की गिनती का बीच का मान आम महीने का ज़्यादा न्यायपूर्ण सार है।"
+      }
+     },
+     {
+      "id": "class",
+      "text": {
+       "en": "Class marks where almost all scored between 40 and 60",
+       "hi": "कक्षा के अंक, लगभग सब 40 से 60 के बीच"
+      },
+      "bin": "mean",
+      "why": {
+       "en": "With no extreme mark, the mean uses all the marks and gives the class's level in one number.",
+       "hi": "कोई चरम अंक न होने पर माध्य सारे अंकों का उपयोग करके एक संख्या में कक्षा का स्तर देता है।"
+      }
+     },
+     {
+      "id": "crop",
+      "text": {
+       "en": "The crop grown in most fields of a block",
+       "hi": "ब्लॉक के सबसे ज़्यादा खेतों में उगाई गई फ़सल"
+      },
+      "bin": "mode",
+      "why": {
+       "en": "The crop that appears most often is the mode, which is what the block office needs to know for seeds.",
+       "hi": "जो फ़सल सबसे ज़्यादा बार आती है वही बहुलक है, और बीज के लिए ब्लॉक दफ़्तर को यही जानना है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One landlord in a village earns fifty times what everyone else does. Will the mean income describe the village well?",
+      "hi": "गाँव में एक ज़मींदार बाक़ी सबसे पचास गुना कमाता है। क्या माध्य आय गाँव को ठीक बताएगी?"
+     },
+     "options": [
+      {
+       "id": "y",
+       "en": "Yes, because the mean uses every income",
+       "hi": "हाँ, क्योंकि माध्य हर आय का उपयोग करता है"
+      },
+      {
+       "id": "n",
+       "en": "No, because one very large income pulls the mean above what most people earn",
+       "hi": "नहीं, क्योंकि एक बहुत बड़ी आय माध्य को ज़्यादातर लोगों की कमाई से ऊपर खींच देती है"
+      }
+     ],
+     "answer": "n"
+    },
+    {
+     "kind": "do",
+     "target": "card:wage",
+     "expect": "correct:wage",
+     "say": {
+      "en": "Tap the village income card, then tap the measure that describes the village better.",
+      "hi": "गाँव की आय वाला कार्ड छुओ, फिर वह माप छुओ जो गाँव को बेहतर बताता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:shoe",
+     "expect": "correct:shoe",
+     "say": {
+      "en": "Now place the shoe size card.",
+      "hi": "अब जूते के नाप वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:even",
+     "expect": "correct:even",
+     "say": {
+      "en": "Place the rainfall card, where no day is unusual.",
+      "hi": "बारिश वाला कार्ड रखो, जहाँ कोई दिन असामान्य नहीं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The mean uses every value, so one extreme value moves it a lot. The median sits in the middle of the sorted list, so extremes do not move it. The mode is the value that repeats most, which is what you want for a size, a crop or a vote. The same village can honestly report all three, and the choice is a statement about what you are describing.",
+      "hi": "माध्य हर मान का उपयोग करता है, इसलिए एक चरम मान उसे बहुत हिला देता है। माध्यिका क्रम में लगी सूची के बीच बैठती है, इसलिए चरम मान उसे नहीं हिलाते। बहुलक वह मान है जो सबसे ज़्यादा दोहराता है, और यही नाप, फ़सल या मत के लिए चाहिए। वही गाँव तीनों ईमानदारी से बता सकता है, और चुनाव यह बताता है कि तुम क्या बता रहे हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A series is 4, 5, 6, 7, 40. Which measure is dragged up by the 40?",
+        "hi": "एक श्रेणी 4, 5, 6, 7, 40 है। 40 किस माप को ऊपर खींचता है?"
+       },
+       "options": [
+        {
+         "en": "The mean",
+         "hi": "माध्य"
+        },
+        {
+         "en": "The median",
+         "hi": "माध्यिका"
+        },
+        {
+         "en": "The mode",
+         "hi": "बहुलक"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The mean adds all five values and divides by five, so the 40 enters it; the median is the middle value, 6, and does not move.",
+        "hi": "माध्य पाँचों मान जोड़कर पाँच से बाँटता है, इसलिए 40 उसमें आता है; माध्यिका बीच का मान 6 है और नहीं हिलती।"
+       },
+       "wrong": [
+        "",
+        "The median is the middle value of the sorted list.",
+        "No value repeats here, so there is no mode."
+       ]
+      },
+      {
+       "q": {
+        "en": "Which measure answers 'what do most people do'?",
+        "hi": "'ज़्यादातर लोग क्या करते हैं' का जवाब कौन सा माप देता है?"
+       },
+       "options": [
+        {
+         "en": "The mode",
+         "hi": "बहुलक"
+        },
+        {
+         "en": "The mean",
+         "hi": "माध्य"
+        },
+        {
+         "en": "The median",
+         "hi": "माध्यिका"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The mode is the value that appears most often, which is exactly 'what most do'.",
+        "hi": "बहुलक वह मान है जो सबसे ज़्यादा बार आता है, यानी ठीक 'ज़्यादातर क्या करते हैं'।"
+       },
+       "wrong": [
+        "",
+        "The mean is an average, not the commonest value.",
+        "The median is the middle value, not the commonest."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the remaining cards, and for one of them say what the mean would hide.",
+      "hi": "बाक़ी कार्ड भी आज़माओ, और किसी एक के लिए बताओ माध्य क्या छिपा देगा।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

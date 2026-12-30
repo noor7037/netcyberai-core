@@ -1,74 +1,227 @@
 {
-  "chapter_key": "u.c12.english.lefl1.ch04.s2",
-  "class": 12,
-  "subject_id": "english",
-  "title": "A Roadside Stand",
-  "source": "https://ncert.nic.in/textbook/pdf/lefl1ps.pdf",
-  "topics": [
+ "chapter_key": "u.c12.english.lefl1.ch04.s2",
+ "class": 12,
+ "subject_id": "english",
+ "title": "A Roadside Stand",
+ "source": "https://ncert.nic.in/textbook/pdf/lefl1ps.pdf",
+ "topics": [
+  {
+   "n": "4.1",
+   "title": "Understanding the poem",
+   "labs": [
+    "c12-english-lefl1-ch04-stand"
+   ]
+  },
+  {
+   "n": "4.2",
+   "title": "Talking about the poem",
+   "labs": [],
+   "why_no_lab": "Discussion of who is noticed and who is not is held in class."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-english-lefl1-ch04-stand",
+   "topic": "4.1",
+   "template": "match",
+   "minutes": 4,
+   "level": "core",
+   "title": {
+    "en": "What the stand offers and what it gets",
+    "hi": "स्टैंड क्या देता है और क्या पाता है"
+   },
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "wooden quarts of berries",
+       "hi": "लकड़ी के बर्तन में जामुन"
+      },
+      "right": {
+       "en": "fruit picked by hand",
+       "hi": "हाथ से चुने फल"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "crook-necked squash",
+       "hi": "टेढ़ी गर्दन वाली कद्दू"
+      },
+      "right": {
+       "en": "a field vegetable for sale",
+       "hi": "खेत की सब्ज़ी, बिक्री के लिए"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "the traffic sped",
+       "hi": "यातायात भागता रहा"
+      },
+      "right": {
+       "en": "city cars passed without stopping",
+       "hi": "शहर की गाड़ियाँ रुकीं बिना निकल गईं"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "the hurt to the scenery",
+       "hi": "नज़ारे को लगी चोट"
+      },
+      "right": {
+       "en": "the city's complaint about the signs",
+       "hi": "शहर की निशानों पर शिकायत"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "4.1",
-      "title": "Understanding the poem",
-      "labs": [],
-      "why_no_lab": "The contrast between a stand and passing traffic is best read and discussed; a tool would add little."
+     "kind": "predict",
+     "say": {
+      "en": "Who is the stand built for?",
+      "hi": "स्टैंड किसके लिए बना है?"
+     },
+     "options": [
+      {
+       "id": "city",
+       "en": "People driving past from the city",
+       "hi": "शहर से गुज़रते लोग"
+      },
+      {
+       "id": "own",
+       "en": "The family itself",
+       "hi": "परिवार ख़ुद"
+      },
+      {
+       "id": "far",
+       "en": "Farmers far away",
+       "hi": "दूर के किसान"
+      }
+     ],
+     "answer": "city"
     },
     {
-      "n": "4.2",
-      "title": "Talking about the poem",
-      "labs": [],
-      "why_no_lab": "Discussion of who is noticed and who is not is held in class."
+     "kind": "do",
+     "target": "right:p1",
+     "expect": "matched:p1",
+     "say": {
+      "en": "Tap \"wooden quarts of berries\", then what it really is.",
+      "hi": "\"लकड़ी के बर्तन में जामुन\" छुओ, फिर वह असल में क्या है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every line of the poem is about a small offer made to fast traffic: fruit, squash, and a hope of city money.",
+      "hi": "कविता की हर पंक्ति तेज़ यातायात के सामने रखी छोटी पेशकश है: फल, कद्दू, और शहर के पैसे की उम्मीद।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does the stand want from the passing cars?",
+        "hi": "स्टैंड गुज़रती गाड़ियों से क्या चाहता है?"
+       },
+       "options": [
+        {
+         "en": "Their money",
+         "hi": "उनका पैसा"
+        },
+        {
+         "en": "Their pity",
+         "hi": "उनकी दया"
+        },
+        {
+         "en": "Their address",
+         "hi": "उनका पता"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The poem says it pleads for cash, not charity.",
+        "hi": "कविता कहती है वह पैसा माँगता है, दान नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The poem says it would not be fair to call it a dole.",
+         "hi": "कविता कहती है उसे दान कहना ठीक नहीं।"
+        },
+        {
+         "en": "No address is asked for.",
+         "hi": "पता नहीं माँगा जाता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Describe one thing sold at a roadside stall near you, and who it is for.",
+      "hi": "अपने पास किसी सड़क किनारे की दुकान पर बिकती एक चीज़ बताओ, और वह किसके लिए है।"
+     }
     }
-  ],
-  "labs": [],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "4.1",
-      "use": "A village roadside stand",
-      "shows": "A small roadside stand with baskets of vegetables and fruit on a wooden table, a few rain-washed tarpaulins",
-      "view": "Wide, morning light",
-      "right": "Modest, everyday trade",
-      "avoid": "Readable price boards with brand names"
-    },
-    {
-      "n": 2,
-      "kind": "SCN",
-      "topic": "4.1",
-      "use": "The vendor at dusk",
-      "shows": "A village woman at her stand as the light fades, arranging the last fruit",
-      "view": "Medium, evening light",
-      "right": "Patience and work",
-      "avoid": "Identifiable faces without consent"
-    },
-    {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "4.2",
-      "use": "A car passing without stopping",
-      "shows": "A car on a highway passing a roadside stand, a blur of motion in the frame",
-      "view": "Wide, motion blur",
-      "right": "Hurry and distance",
-      "avoid": "Readable number plates"
-    },
-    {
-      "n": 4,
-      "kind": "OBJ",
-      "topic": "4.1",
-      "use": "Fruit in a basket",
-      "shows": "Bright mangoes and oranges piled in a woven basket",
-      "view": "Close, warm light",
-      "right": "Fresh colour",
-      "avoid": "Brand stickers"
-    },
-    {
-      "n": 5,
-      "kind": "MAP",
-      "topic": "4.2",
-      "use": "Highway and village road",
-      "shows": "A simple map sketch of a highway and a smaller village road branching off it",
-      "view": "Top-down, clean",
-      "right": "Two roads, two lives",
-      "avoid": "Street-level detail"
-    }
-  ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "4.1",
+   "use": "A village roadside stand",
+   "shows": "A small roadside stand with baskets of vegetables and fruit on a wooden table, a few rain-washed tarpaulins",
+   "view": "Wide, morning light",
+   "right": "Modest, everyday trade",
+   "avoid": "Readable price boards with brand names"
+  },
+  {
+   "n": 2,
+   "kind": "SCN",
+   "topic": "4.1",
+   "use": "The vendor at dusk",
+   "shows": "A village woman at her stand as the light fades, arranging the last fruit",
+   "view": "Medium, evening light",
+   "right": "Patience and work",
+   "avoid": "Identifiable faces without consent"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "4.2",
+   "use": "A car passing without stopping",
+   "shows": "A car on a highway passing a roadside stand, a blur of motion in the frame",
+   "view": "Wide, motion blur",
+   "right": "Hurry and distance",
+   "avoid": "Readable number plates"
+  },
+  {
+   "n": 4,
+   "kind": "OBJ",
+   "topic": "4.1",
+   "use": "Fruit in a basket",
+   "shows": "Bright mangoes and oranges piled in a woven basket",
+   "view": "Close, warm light",
+   "right": "Fresh colour",
+   "avoid": "Brand stickers"
+  },
+  {
+   "n": 5,
+   "kind": "MAP",
+   "topic": "4.2",
+   "use": "Highway and village road",
+   "shows": "A simple map sketch of a highway and a smaller village road branching off it",
+   "view": "Top-down, clean",
+   "right": "Two roads, two lives",
+   "avoid": "Street-level detail"
+  }
+ ]
 }

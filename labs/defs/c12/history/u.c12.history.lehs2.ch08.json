@@ -10,7 +10,7 @@
     { "n": "3", "title": "Women in agrarian society", "labs": [], "why_no_lab": "The evidence on women's labour and land is best read and discussed from the chapter's sources." },
     { "n": "4", "title": "Forests and tribes: beyond settled villages", "labs": [], "why_no_lab": "A debate about forest life and state intrusion, best taught through the chapter's passages." },
     { "n": "5", "title": "The zamindars and the land revenue system", "labs": ["c12-history-lehs2-ch08-revenue"], "why_no_lab": null },
-    { "n": "6", "title": "The flow of silver", "labs": [], "why_no_lab": "The silver trade rests on figures from sources; a lab would need invented numbers, so it is taught through the text." },
+    { "n": "6", "title": "The flow of silver", "labs": ["c12-history-lehs2-ch08-silver"], "why_no_lab": null },
     { "n": "8", "title": "The Ain-i Akbari and its vocabulary", "labs": ["c12-history-lehs2-ch08-ain"], "why_no_lab": null },
     { "n": "9", "title": "Reading the Ain-i Akbari as a historian", "labs": [], "why_no_lab": "Judging a 16th-century text needs reading and discussion; the vocabulary lab already supports it." }
   ],
@@ -252,6 +252,155 @@
           ]
         },
         { "kind": "explore", "say": { "en": "Try the muqaddam card on the zabt pair and read the note. Why does a text need its own vocabulary explained?", "hi": "मुक़द्दम वाला कार्ड ज़ब्त वाली जोड़ी पर रखकर नोट पढ़ो। किसी ग्रंथ के अपने शब्दों को समझाना क्यों ज़रूरी है?" } }
+      ]
+    },
+    {
+      "id": "c12-history-lehs2-ch08-silver",
+      "topic": "6",
+      "template": "sequence",
+      "title": { "en": "How silver reached India", "hi": "चाँदी भारत कैसे पहुँची" },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "items": [
+          {
+            "id": "mined",
+            "text": {
+              "en": "Silver is mined in the Spanish colonies of the Americas",
+              "hi": "अमेरिका की स्पेनी बस्तियों में चाँदी निकाली जाती है"
+            }
+          },
+          {
+            "id": "atlantic",
+            "text": {
+              "en": "Spanish ships carry it across the Atlantic to Europe",
+              "hi": "स्पेनी जहाज़ उसे अटलांटिक पार करके यूरोप लाते हैं"
+            }
+          },
+          {
+            "id": "companies",
+            "text": {
+              "en": "European trading companies buy Asian goods with it",
+              "hi": "यूरोपीय व्यापारी कंपनियाँ उससे एशियाई सामान खरीदती हैं"
+            }
+          },
+          {
+            "id": "surat",
+            "text": {
+              "en": "It reaches India through ports such as Surat",
+              "hi": "वह सूरत जैसे बंदरगाहों से भारत पहुँचती है"
+            }
+          },
+          {
+            "id": "paid",
+            "text": {
+              "en": "Indian merchants are paid in silver for cloth, indigo and spices",
+              "hi": "भारतीय व्यापारियों को कपड़े, नील और मसालों के दाम चाँदी में मिलते हैं"
+            }
+          },
+          {
+            "id": "minted",
+            "text": {
+              "en": "The silver is minted into coins and enters the Mughal economy",
+              "hi": "चाँदी से सिक्के बनते हैं और मुग़ल अर्थव्यवस्था में चलते हैं"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Did the silver that circulated in Mughal India come out of Indian mines?",
+            "hi": "मुग़ल भारत में चलने वाली चाँदी भारत की खानों से आती थी?"
+          },
+          "options": [
+            {
+              "id": "india",
+              "en": "Yes, mostly from Indian mines",
+              "hi": "हाँ, ज़्यादातर भारतीय खानों से"
+            },
+            {
+              "id": "america",
+              "en": "No, mostly from the Americas",
+              "hi": "नहीं, ज़्यादातर अमेरिका से"
+            }
+          ],
+          "answer": "america"
+        },
+        {
+          "kind": "do",
+          "target": "item:mined",
+          "expect": "placed:mined",
+          "say": {
+            "en": "Place 'Silver is mined in the Americas' first.",
+            "hi": "'अमेरिका में चाँदी निकाली जाती है' को सबसे पहले रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "item:surat",
+          "expect": "placed:surat",
+          "say": {
+            "en": "Place 'It reaches India through Surat' after the companies buy goods.",
+            "hi": "'वह सूरत से भारत पहुँचती है' को कंपनियों के सामान खरीदने के बाद रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Silver came out of the American mines, crossed the Atlantic to Europe, and European companies used it to buy Asian goods. A large share came on to India through ports such as Surat, paid to merchants for cloth, indigo and spices, and was minted into coins. That flow is why Mughal India had so much silver.",
+            "hi": "चाँदी अमेरिका की खानों से निकली, अटलांटिक पार करके यूरोप पहुँची, और यूरोपीय कंपनियों ने उससे एशियाई सामान खरीदा। इसका बड़ा हिस्सा सूरत जैसे बंदरगाहों से भारत आया, कपड़े, नील और मसालों के दाम में व्यापारियों को मिला, और सिक्कों में ढल गया। इसी बहाव से मुग़ल भारत में इतनी चाँदी थी।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "What did India give in exchange for the silver that came in?",
+                "hi": "जो चाँदी आई, उसके बदले भारत ने क्या दिया?"
+              },
+              "options": [
+                {
+                  "en": "Cloth, indigo and spices",
+                  "hi": "कपड़ा, नील और मसाले"
+                },
+                {
+                  "en": "Silver of its own",
+                  "hi": "अपनी चाँदी"
+                },
+                {
+                  "en": "Nothing at all",
+                  "hi": "कुछ भी नहीं"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Indian goods were in demand in Europe and Asia, and they were paid for in silver.",
+                "hi": "भारतीय सामान यूरोप और एशिया में माँग में था, और उसका दाम चाँदी में दिया गया।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "India was the receiver of silver, not a supplier of it.",
+                  "hi": "भारत चाँदी लेने वाला था, देने वाला नहीं।"
+                },
+                {
+                  "en": "Goods were sold, not given, so something was paid.",
+                  "hi": "सामान बिका, मुफ़्त नहीं गया, इसलिए कुछ दिया गया।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Put the minting step before the mining step and read what the order tells you.",
+            "hi": "सिक्के ढालने वाले कदम को खान से पहले रखो और पढ़ो कि क्रम क्या बताता है।"
+          }
+        }
       ]
     }
   ],

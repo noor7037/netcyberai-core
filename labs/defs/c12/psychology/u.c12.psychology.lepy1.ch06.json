@@ -1,0 +1,572 @@
+{
+ "chapter_key": "u.c12.psychology.lepy1.ch06",
+ "class": 12,
+ "subject_id": "psychology",
+ "title": "Attitude and Social Cognition",
+ "source": "https://ncert.nic.in/textbook/pdf/lepy1ps.pdf",
+ "topics": [
+  {
+   "n": "6.1",
+   "title": "Explaining social behaviour",
+   "labs": [],
+   "why_no_lab": "A framing topic; the reader introduces it"
+  },
+  {
+   "n": "6.2",
+   "title": "Nature and components of attitudes",
+   "labs": [
+    "c12-psychology-lepy1-ch06-attitude-parts"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6.3",
+   "title": "Attitude formation and change",
+   "labs": [],
+   "why_no_lab": "A process topic; the reader's examples carry it"
+  },
+  {
+   "n": "6.4",
+   "title": "Prejudice and discrimination",
+   "labs": [],
+   "why_no_lab": "A discussion topic; the reader's cases teach it better than a screen lab"
+  },
+  {
+   "n": "6.5",
+   "title": "Strategies for handling prejudice",
+   "labs": [],
+   "why_no_lab": "Best practised in the reader's group activities"
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-psychology-lepy1-ch06-attitude-parts",
+   "topic": "6.2",
+   "template": "sort",
+   "title": {
+    "en": "Which part of the attitude?",
+    "hi": "रवैये का कौन-सा हिस्सा?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "cog",
+      "label": {
+       "en": "Cognitive: what you believe",
+       "hi": "संज्ञानात्मक: तुम क्या मानते हो"
+      }
+     },
+     {
+      "id": "aff",
+      "label": {
+       "en": "Affective: what you feel",
+       "hi": "भावनात्मक: तुम क्या महसूस करते हो"
+      }
+     },
+     {
+      "id": "beh",
+      "label": {
+       "en": "Behavioural: what you do",
+       "hi": "व्यवहारिक: तुम क्या करते हो"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "know",
+      "text": {
+       "en": "I know that smoking harms the lungs",
+       "hi": "मैं जानता हूँ कि धूम्रपान फेफड़ों को हानि पहुँचाता है"
+      },
+      "bin": "cog",
+      "why": {
+       "en": "A belief about a fact is the cognitive part.",
+       "hi": "तथ्य के बारे में विश्वास संज्ञानात्मक हिस्सा है।"
+      }
+     },
+     {
+      "id": "feel",
+      "text": {
+       "en": "I feel disgusted when someone smokes near me",
+       "hi": "पास धूम्रपान करने पर मुझे घिन होती है"
+      },
+      "bin": "aff",
+      "why": {
+       "en": "A feeling is the affective part.",
+       "hi": "भावना भावनात्मक हिस्सा है।"
+      }
+     },
+     {
+      "id": "act",
+      "text": {
+       "en": "I move away from smokers in the canteen",
+       "hi": "कैंटीन में धूम्रपान करने वालों से दूर हट जाता हूँ"
+      },
+      "bin": "beh",
+      "why": {
+       "en": "An action is the behavioural part.",
+       "hi": "काम व्यवहारिक हिस्सा है।"
+      }
+     },
+     {
+      "id": "run",
+      "text": {
+       "en": "I believe exercise keeps me healthy",
+       "hi": "मैं मानता हूँ कि व्यायाम मुझे स्वस्थ रखता है"
+      },
+      "bin": "cog",
+      "why": {
+       "en": "It is a belief, not yet an action.",
+       "hi": "यह विश्वास है, अभी काम नहीं।"
+      }
+     },
+     {
+      "id": "proud",
+      "text": {
+       "en": "I feel proud after a morning run",
+       "hi": "सुबह दौड़ने के बाद मुझे गर्व होता है"
+      },
+      "bin": "aff",
+      "why": {
+       "en": "Pride is a feeling.",
+       "hi": "गर्व भावना है।"
+      }
+     },
+     {
+      "id": "daily",
+      "text": {
+       "en": "I run every morning before school",
+       "hi": "स्कूल से पहले रोज़ दौड़ता हूँ"
+      },
+      "bin": "beh",
+      "why": {
+       "en": "The habit is the behaviour.",
+       "hi": "आदत व्यवहार है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A student says 'I know junk food is bad' but eats it daily. Which part of the attitude is missing in action?",
+      "hi": "एक छात्र कहता है 'मैं जानता हूँ जंक फ़ूड खराब है' पर रोज़ खाता है। कार्रवाई में कौन-सा हिस्सा नहीं दिख रहा?"
+     },
+     "options": [
+      {
+       "id": "beh",
+       "en": "The behavioural part",
+       "hi": "व्यवहारिक हिस्सा"
+      },
+      {
+       "id": "cog",
+       "en": "The cognitive part",
+       "hi": "संज्ञानात्मक हिस्सा"
+      }
+     ],
+     "answer": "beh"
+    },
+    {
+     "kind": "do",
+     "target": "card:act",
+     "expect": "correct:act",
+     "say": {
+      "en": "Sort the moving-away card into its part of attitude.",
+      "hi": "दूर हटने वाला कार्ड उसके हिस्से में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An attitude has three parts that usually fit together: what you believe about something, what you feel about it, and how you act towards it. When the three disagree, as when we know junk food is bad but eat it, the person feels uncomfortable and may change either the belief or the habit.",
+      "hi": "रवैये के तीन हिस्से होते हैं जो आमतौर पर मेल खाते हैं: तुम क्या मानते हो, क्या महसूस करते हो, और क्या करते हो। जब तीनों न मिलें, जैसे जंक फ़ूड खराब जानते हुए भी खाना, तो व्यक्ति असहज होता है और विश्वास या आदत में से एक बदल देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is the affective part of an attitude?",
+        "hi": "रवैये का भावनात्मक हिस्सा कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "A belief about the facts",
+         "hi": "तथ्यों के बारे में विश्वास"
+        },
+        {
+         "en": "A feeling towards the object",
+         "hi": "वस्तु के प्रति भावना"
+        },
+        {
+         "en": "A regular action",
+         "hi": "नियमित काम"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Affect means feeling.",
+        "hi": "भाव का अर्थ भावना है।"
+       },
+       "wrong": [
+        {
+         "en": "Beliefs are the cognitive part.",
+         "hi": "विश्वास संज्ञानात्मक हिस्सा है।"
+        },
+        "",
+        {
+         "en": "Actions are the behavioural part.",
+         "hi": "काम व्यवहारिक हिस्सा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort all six, then name one attitude of yours whose three parts disagree.",
+      "hi": "छहों डालो, फिर अपना एक रवैया बताओ जिसके तीन हिस्से नहीं मिलते।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-psychology-lepy1-ch06-attitude-change",
+   "topic": "6.3",
+   "template": "sequence",
+   "title": {
+    "en": "Order what changes an attitude",
+    "hi": "अभिवृत्ति बदलने का क्रम"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "source",
+      "text": {
+       "en": "A source the listener trusts",
+       "hi": "ऐसा स्रोत जिस पर सुनने वाला भरोसा करे"
+      }
+     },
+     {
+      "id": "message",
+      "text": {
+       "en": "A strong message that answers the objection",
+       "hi": "मज़बूत संदेश जो आपत्ति का जवाब दे"
+      }
+     },
+     {
+      "id": "target",
+      "text": {
+       "en": "A listener who is involved",
+       "hi": "सुनने वाला जो जुड़ा हो"
+      }
+     },
+     {
+      "id": "practice",
+      "text": {
+       "en": "Practice of the new way",
+       "hi": "नए तरीक़े का अभ्यास"
+      }
+     },
+     {
+      "id": "lasting",
+      "text": {
+       "en": "A change that lasts",
+       "hi": "ऐसा बदलाव जो टिके"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which comes last if the change is to last?",
+      "hi": "बदलाव टिकना है तो सबसे बाद क्या आता है?"
+     },
+     "options": [
+      {
+       "id": "practice",
+       "en": "Practice",
+       "hi": "अभ्यास"
+      },
+      {
+       "id": "source",
+       "en": "The source",
+       "hi": "स्रोत"
+      }
+     ],
+     "answer": "practice"
+    },
+    {
+     "kind": "do",
+     "target": "item:source",
+     "expect": "placed:source",
+     "say": {
+      "en": "Place the first condition.",
+      "hi": "पहली हालत रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A trusted source decides whether the message is even heard; a strong message that answers the objection survives doubt; an involved listener keeps thinking about it; and only practice makes the new attitude outlast the group's old habit.",
+      "hi": "भरोसे वाला स्रोत तय करता है कि संदेश सुना जाएगा या नहीं; आपत्ति का जवाब देने वाला मज़बूत संदेश शक से बचता है; जुड़ा सुनने वाला उस पर सोचता रहता है; और सिर्फ़ अभ्यास नई अभिवृत्ति को समूह की पुरानी आदत से ज़्यादा टिकाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Without practice, what usually happens?",
+        "hi": "अभ्यास बिना आम तौर पर क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "The change lasts",
+         "hi": "बदलाव टिकता है"
+        },
+        {
+         "en": "The old habit returns",
+         "hi": "पुरानी आदत लौटती है"
+        },
+        {
+         "en": "The source changes",
+         "hi": "स्रोत बदलता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A heard change has no experience behind it.",
+        "hi": "सुने बदलाव के पीछे अनुभव नहीं होता।"
+       },
+       "wrong": [
+        {
+         "en": "Practice is what makes it last.",
+         "hi": "अभ्यास ही उसे टिकाता है।"
+        },
+        "",
+        {
+         "en": "The source is separate.",
+         "hi": "स्रोत अलग बात है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write the message you would give a class that says bins are too far, and the practice you would add.",
+      "hi": "जो क्लास कहे कि कूड़ेदान दूर हैं, उसके लिए संदेश और अभ्यास लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-psychology-lepy1-ch06-prejudice-sort",
+   "topic": "6.4",
+   "template": "sort",
+   "title": {
+    "en": "Idea, feeling or act?",
+    "hi": "धारणा, भावना या काम?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "st",
+      "label": {
+       "en": "Stereotype",
+       "hi": "रूढ़ि"
+      }
+     },
+     {
+      "id": "pr",
+      "label": {
+       "en": "Prejudice",
+       "hi": "पूर्वाग्रह"
+      }
+     },
+     {
+      "id": "dc",
+      "label": {
+       "en": "Discrimination",
+       "hi": "भेदभाव"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "lazy",
+      "text": {
+       "en": "They are all lazy",
+       "hi": "वे सब आलसी हैं"
+      },
+      "bin": "st",
+      "why": {
+       "en": "A fixed idea about a whole group.",
+       "hi": "पूरे समूह के बारे में जकड़ी धारणा।"
+      }
+     },
+     {
+      "id": "slow",
+      "text": {
+       "en": "Their children cannot learn fast",
+       "hi": "उनके बच्चे जल्दी नहीं सीख सकते"
+      },
+      "bin": "st",
+      "why": {
+       "en": "An unchecked idea about ability.",
+       "hi": "काबिलियत के बारे में बिना जाँची धारणा।"
+      }
+     },
+     {
+      "id": "uneasy",
+      "text": {
+       "en": "I feel uneasy sitting near them",
+       "hi": "उनके पास बैठकर असहज लगता है"
+      },
+      "bin": "pr",
+      "why": {
+       "en": "A feeling about the group.",
+       "hi": "समूह के बारे में भावना।"
+      }
+     },
+     {
+      "id": "nodaughter",
+      "text": {
+       "en": "I would not let my daughter marry one",
+       "hi": "मैं बेटी की शादी उनमें नहीं करूँगा"
+      },
+      "bin": "pr",
+      "why": {
+       "en": "A negative feeling shown as a personal rule.",
+       "hi": "नकारात्मक भावना, निजी नियम की तरह।"
+      }
+     },
+     {
+      "id": "noroom",
+      "text": {
+       "en": "We do not rent rooms to them",
+       "hi": "हम उन्हें कमरा नहीं देते"
+      },
+      "bin": "dc",
+      "why": {
+       "en": "An act that treats them worse.",
+       "hi": "ऐसा काम जो उनके साथ बुरा करे।"
+      }
+     },
+     {
+      "id": "noseat",
+      "text": {
+       "en": "They may not sit in the front row",
+       "hi": "वे आगे की बेंच पर नहीं बैठ सकते"
+      },
+      "bin": "dc",
+      "why": {
+       "en": "An unequal rule applied to people.",
+       "hi": "लोगों पर लगाया असमान नियम।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which card is an act, not a feeling?",
+      "hi": "कौन-सा कार्ड काम है, भावना नहीं?"
+     },
+     "options": [
+      {
+       "id": "uneasy",
+       "en": "Feeling uneasy",
+       "hi": "असहज लगना"
+      },
+      {
+       "id": "noroom",
+       "en": "Not renting a room",
+       "hi": "कमरा न देना"
+      }
+     ],
+     "answer": "noroom"
+    },
+    {
+     "kind": "do",
+     "target": "card:noroom",
+     "expect": "correct:noroom",
+     "say": {
+      "en": "Sort the renting card.",
+      "hi": "कमरा देने वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A stereotype is a fixed idea about a whole group, prejudice is a negative feeling about it, and discrimination is an act that treats its members worse. They often travel together but can separate, which is why a person can deny prejudice and still discriminate.",
+      "hi": "रूढ़ि पूरे समूह के बारे में जकड़ी धारणा है, पूर्वाग्रह उसके बारे में नकारात्मक भावना है, और भेदभाव ऐसा काम है जो सदस्यों के साथ बुरा बर्ताव करे। वे अक्सर साथ चलते हैं पर अलग भी हो सकते हैं, इसीलिए व्यक्ति पूर्वाग्रह से इनकार करके भी भेदभाव कर सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A fixed idea about a whole group is",
+        "hi": "पूरे समूह के बारे में जकड़ी धारणा है"
+       },
+       "options": [
+        {
+         "en": "a stereotype",
+         "hi": "रूढ़ि"
+        },
+        {
+         "en": "prejudice",
+         "hi": "पूर्वाग्रह"
+        },
+        {
+         "en": "discrimination",
+         "hi": "भेदभाव"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The idea is the stereotype.",
+        "hi": "धारणा ही रूढ़ि है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Prejudice is the feeling.",
+         "hi": "पूर्वाग्रह भावना है।"
+        },
+        {
+         "en": "Discrimination is the act.",
+         "hi": "भेदभाव काम है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one sentence for each bin about a group you have heard described, then say which one you could check.",
+      "hi": "जिस समूह के बारे में तुमने सुना है, उस पर हर बिन के लिए एक वाक्य लिखो, फिर बताओ किसे जाँचा जा सकता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

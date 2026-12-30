@@ -8,8 +8,9 @@
     {
       "n": "3.1",
       "title": "Understanding the poem",
-      "labs": [],
-      "why_no_lab": "Lasting beauty is understood through reading and talk; no tool adds to the idea."
+      "labs": [
+        "c12-english-lefl1-ch03-images"
+      ]
     },
     {
       "n": "3.2",
@@ -18,7 +19,170 @@
       "why_no_lab": "Discussion of beauty and joy is held in class."
     }
   ],
-  "labs": [],
+  "labs": [
+    {
+      "id": "c12-english-lefl1-ch03-images",
+      "topic": "3.1",
+      "template": "match",
+      "minutes": 4,
+      "level": "core",
+      "title": {
+        "en": "Pictures of lasting beauty",
+        "hi": "टिकाऊ सुंदरता की तस्वीरें"
+      },
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "the sun and the moon",
+              "hi": "सूरज और चाँद"
+            },
+            "right": {
+              "en": "light that never fails us",
+              "hi": "रोशनी जो कभी नहीं छूटती"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "trees young and old",
+              "hi": "जवान और बूढ़े पेड़"
+            },
+            "right": {
+              "en": "shade for simple sheep",
+              "hi": "सीधे-सादे मेमनों की छाँव"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "daffodils",
+              "hi": "डैफ़ोडिल फूल"
+            },
+            "right": {
+              "en": "flowers inside a green world",
+              "hi": "हरी दुनिया के भीतर फूल"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "clear rills",
+              "hi": "साफ़ नदियाँ"
+            },
+            "right": {
+              "en": "cool streams in the hot season",
+              "hi": "गरमी में ठंडी धाराएँ"
+            }
+          },
+          {
+            "id": "p5",
+            "left": {
+              "en": "musk-rose in the thicket",
+              "hi": "झाड़ी में गुलाब"
+            },
+            "right": {
+              "en": "sweet smell in the mid forest",
+              "hi": "बीच जंगल की मीठी महक"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "How many of the poem's beauties are things you could see on an ordinary day?",
+            "hi": "कविता की सुंदरताओं में कितनी रोज़ देखी जा सकती हैं?"
+          },
+          "options": [
+            {
+              "id": "all",
+              "en": "most of them",
+              "hi": "उनमें से ज़्यादातर"
+            },
+            {
+              "id": "none",
+              "en": "none of them",
+              "hi": "कोई नहीं"
+            },
+            {
+              "id": "one",
+              "en": "only one",
+              "hi": "सिर्फ़ एक"
+            }
+          ],
+          "answer": "all"
+        },
+        {
+          "kind": "do",
+          "target": "right:p1",
+          "expect": "matched:p1",
+          "say": {
+            "en": "Tap \"the sun and the moon\", then what they give us.",
+            "hi": "\"सूरज और चाँद\" छुओ, फिर वे क्या देते हैं।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Keats picks common things: light, shade, flowers, streams, a rose in a thicket. Beauty is lasting because it is ordinary and always there.",
+            "hi": "कीट्स आम चीज़ें चुनते हैं: रोशनी, छाँव, फूल, धाराएँ, झाड़ी में गुलाब। सुंदरता टिकाऊ है क्योंकि वह आम है और हमेशा मौजूद।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which of these does the poem name as a source of joy?",
+                "hi": "कविता इनमें से किसे ख़ुशी का स्रोत बताती है?"
+              },
+              "options": [
+                {
+                  "en": "Shade from trees for sheep",
+                  "hi": "मेमनों के लिए पेड़ों की छाँव"
+                },
+                {
+                  "en": "A palace",
+                  "hi": "महल"
+                },
+                {
+                  "en": "A gold coin",
+                  "hi": "सोने का सिक्का"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Shade for sheep is one of the poem's pictures.",
+                "hi": "मेमनों की छाँव कविता की एक तस्वीर है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "No palace appears in the list.",
+                  "hi": "सूची में महल नहीं।"
+                },
+                {
+                  "en": "No coin is named.",
+                  "hi": "सिक्का नहीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Name one ordinary beautiful thing near you and say what it does for you.",
+            "hi": "अपने पास की एक आम सुंदर चीज़ का नाम लो और बताओ वह तुम्हारे लिए क्या करती है।"
+          }
+        }
+      ]
+    }
+  ],
   "images": [
     {
       "n": 1,

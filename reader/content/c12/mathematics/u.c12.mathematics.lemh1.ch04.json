@@ -1,0 +1,5946 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh1.ch04",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh1",
+ "number": 4,
+ "title": {
+  "en": "Determinants",
+  "hi": "सारणिक"
+ },
+ "big_idea": {
+  "en": "A determinant turns a square matrix into one number, and that number tells you the area a matrix carries and whether it can be undone.",
+  "hi": "सारणिक वर्ग आव्यूह को एक संख्या में बदल देता है, और वही संख्या बताती है आव्यूह कितना क्षेत्रफल देता है और उसे उलटा जा सकता है या नहीं।"
+ },
+ "outcomes": [
+  {
+   "en": "Evaluate determinants of order 1, 2 and 3.",
+   "hi": "कोटि 1, 2 और 3 के सारणिक निकालना।"
+  },
+  {
+   "en": "Use a determinant to find the area of a triangle and to test collinearity.",
+   "hi": "सारणिक से त्रिभुज का क्षेत्रफल निकालना और संरेखता जाँचना।"
+  },
+  {
+   "en": "Find minors, cofactors and the adjoint, and build the inverse.",
+   "hi": "उपसारणिक, सहखंड और सहखंडज निकालना, और प्रतिलोम बनाना।"
+  },
+  {
+   "en": "Solve a two-unknown system with a matrix inverse and spot the singular case.",
+   "hi": "आव्यूह प्रतिलोम से दो अज्ञात वाला निकाय हल करना और अव्युक्रमणीय हालत पहचानना।"
+  }
+ ],
+ "minutes": 95,
+ "hook": {
+  "scene": {
+   "en": "A surveyor has three pegs of a plot and a shopkeeper has two combo prices. Both want one number that settles the question: the area, and the two prices.",
+   "hi": "सर्वेयर के पास भूखंड के तीन खूँटे हैं और दुकानदार के पास दो कॉम्बो के दाम। दोनों को एक ऐसी संख्या चाहिए जो सवाल तय कर दे: क्षेत्रफल, और दोनों कीमतें।"
+  },
+  "question": {
+   "en": "What number comes out of a square of entries, and what can it settle?",
+   "hi": "प्रविष्टियों के वर्ग से कौन-सी संख्या निकलती है, और वह क्या तय कर सकती है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: determinants and where they are used",
+    "hi": "भूमिका: सारणिक और उनका इस्तेमाल"
+   },
+   "short": {
+    "en": "What a determinant is",
+    "hi": "सारणिक क्या है"
+   },
+   "minutes": 11,
+   "ncert": [
+    "4.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what a determinant is attached to.",
+     "hi": "सारणिक किससे जुड़ा होता है, यह बताना।"
+    },
+    {
+     "en": "Read a 2 × 2 determinant as a number from four entries.",
+     "hi": "2 × 2 सारणिक को चार प्रविष्टियों से मिलने वाली संख्या की तरह पढ़ना।"
+    },
+    {
+     "en": "Name two places a determinant is used.",
+     "hi": "सारणिक के इस्तेमाल की दो जगहें बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Determinant",
+     "hi": "सारणिक",
+     "gloss": {
+      "en": "A single number worked out from a square matrix.",
+      "hi": "वर्ग आव्यूह से निकलने वाली एक संख्या।"
+     }
+    },
+    {
+     "en": "Square matrix",
+     "hi": "वर्ग आव्यूह",
+     "gloss": {
+      "en": "A matrix with equal rows and columns.",
+      "hi": "जिसमें पंक्तियाँ और स्तंभ बराबर हों।"
+     }
+    },
+    {
+     "en": "Notation",
+     "hi": "अंकन",
+     "gloss": {
+      "en": "Vertical bars around the entries.",
+      "hi": "प्रविष्टियों के दोनों ओर खड़ी रेखाएँ।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter's neighbour, matrices: a matrix with equal rows and columns is called",
+      "hi": "पिछला चैप्टर, आव्यूह: जिसमें पंक्तियाँ और स्तंभ बराबर हों वह कहलाता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "square",
+       "hi": "वर्ग"
+      },
+      "options": [
+       {
+        "en": "square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "row",
+        "hi": "पंक्ति"
+       },
+       {
+        "en": "column",
+        "hi": "स्तंभ"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Equal sides make a square.",
+        "hi": "बराबर भुजाएँ वर्ग बनाती।"
+       },
+       {
+        "en": "A row matrix has one row.",
+        "hi": "पंक्ति आव्यूह में एक पंक्ति।"
+       },
+       {
+        "en": "A column matrix has one column.",
+        "hi": "स्तंभ आव्यूह में एक स्तंभ।"
+       },
+       {
+        "en": "Zero is about entries.",
+        "hi": "शून्य प्रविष्टियों की बात।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A surveyor has three corner points of a plot and wants its area. A shopkeeper has two equations for two prices and wants the prices. Both jobs come down to one number from a square of entries.",
+      "hi": "सर्वेयर के पास भूखंड के तीन कोने हैं और उसे क्षेत्रफल चाहिए। दुकानदार के पास दो कीमतों के दो समीकरण हैं और उसे कीमतें चाहिए। दोनों काम प्रविष्टियों के वर्ग से निकलने वाली एक संख्या पर आ जाते हैं।"
+     },
+     "question": {
+      "en": "What is that number called, and what does it tell you?",
+      "hi": "वह संख्या क्या कहलाती है, और वह क्या बताती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One number out of four",
+      "hi": "चार में से एक संख्या"
+     },
+     "plain": {
+      "en": "A determinant turns a square matrix into a single number. It is written with vertical bars instead of brackets.",
+      "hi": "सारणिक वर्ग आव्यूह को एक संख्या में बदल देता है। इसे कोष्ठक की जगह खड़ी रेखाओं में लिखते हैं।"
+     },
+     "body": [
+      {
+       "en": "For a 2 × 2 matrix the rule is ad − bc: multiply the diagonal and subtract the other product.",
+       "hi": "2 × 2 आव्यूह का नियम ad − bc है: विकर्ण का गुणनफल लो और दूसरा गुणनफल घटाओ।"
+      },
+      {
+       "en": "That single number tells you whether a matrix can be inverted: it can when the determinant is not zero.",
+       "hi": "वही संख्या बताती है आव्यूह उलटा जा सकता है या नहीं: जब सारणिक शून्य न हो तो वह उलटा जा सकता है।"
+      },
+      {
+       "en": "It also gives the area of a triangle from its corner points, which is the next topic's work.",
+       "hi": "वह तीन कोनों से त्रिभुज का क्षेत्रफल भी देता है, जो अगले टॉपिक का काम है।"
+      }
+     ],
+     "board": {
+      "en": "For A = [[a, b], [c, d]], |A| = ad − bc.",
+      "hi": "A = [[a, b], [c, d]] के लिए |A| = ad − bc।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a square to one number",
+      "hi": "वर्ग से एक संख्या तक"
+     },
+     "caption": {
+      "en": "A 2 × 2 determinant with its two products marked, one added and one subtracted, and the uses listed beside it.",
+      "hi": "2 × 2 सारणिक, उसके दो गुणनफल अंकित, एक जोड़ा और एक घटाया, और साथ में उसके इस्तेमाल।"
+     },
+     "alt": {
+      "en": "A two by two determinant with the diagonal products marked and the words determinant, area and inverse beside it.",
+      "hi": "दो बटा दो सारणिक, विकर्ण के गुणनफल अंकित, और साथ में सारणिक, क्षेत्रफल और प्रतिलोम शब्द।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"140\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"140\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"140\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"140\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"140\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"140\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "One number, many uses",
+       "hi": "एक संख्या, कई इस्तेमाल"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it gives",
+       "hi": "क्या देता है"
+      },
+      "r1": {
+       "en": "determinant",
+       "hi": "सारणिक"
+      },
+      "r1b": {
+       "en": "ad − bc",
+       "hi": "ad − bc"
+      },
+      "r2": {
+       "en": "notation",
+       "hi": "अंकन"
+      },
+      "r2b": {
+       "en": "|A| or det A",
+       "hi": "|A| या det A"
+      },
+      "r3": {
+       "en": "square matrix",
+       "hi": "वर्ग आव्यूह"
+      },
+      "r3b": {
+       "en": "needed for a determinant",
+       "hi": "सारणिक के लिए ज़रूरी"
+      },
+      "r4": {
+       "en": "area",
+       "hi": "क्षेत्रफल"
+      },
+      "r4b": {
+       "en": "a triangle from three points",
+       "hi": "तीन बिंदुओं से त्रिभुज"
+      },
+      "r5": {
+       "en": "inverse",
+       "hi": "प्रतिलोम"
+      },
+      "r5b": {
+       "en": "exists when it is not zero",
+       "hi": "शून्य न हो तो मिलता है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find |A| for A = [[3, 2], [1, 4]].",
+      "hi": "A = [[3, 2], [1, 4]] के लिए |A| निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Here a = 3, b = 2, c = 1, d = 4.",
+       "hi": "यहाँ a = 3, b = 2, c = 1, d = 4।"
+      },
+      {
+       "en": "ad = 12 and bc = 2.",
+       "hi": "ad = 12 और bc = 2।"
+      },
+      {
+       "en": "So |A| = 12 − 2 = 10.",
+       "hi": "इसलिए |A| = 12 − 2 = 10।"
+      },
+      {
+       "en": "Since 10 is not zero, this matrix has an inverse.",
+       "hi": "10 शून्य नहीं है, इसलिए इस आव्यूह का प्रतिलोम है।"
+      }
+     ],
+     "answer": {
+      "en": "|A| = 10, so A is invertible.",
+      "hi": "|A| = 10, इसलिए A प्रतिलोमनीय है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find |B| for B = [[2, 4], [1, 2]].",
+       "hi": "अब B = [[2, 4], [1, 2]] के लिए |B| निकालो।"
+      },
+      "shown": [
+       {
+        "en": "|B| = 4 − 4 = 0, so B has no inverse.",
+        "hi": "|B| = 4 − 4 = 0, इसलिए B का प्रतिलोम नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For B = [[2, 4], [1, 2]], |B| is",
+        "hi": "B = [[2, 4], [1, 2]] के लिए |B| है"
+       },
+       "options": [
+        {
+         "en": "−4",
+         "hi": "−4"
+        },
+        {
+         "en": "0",
+         "hi": "0"
+        },
+        {
+         "en": "8",
+         "hi": "8"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The sign is wrong.",
+         "hi": "चिह्न ग़लत है।"
+        },
+        {
+         "en": "2×2 − 4×1 = 0.",
+         "hi": "2×2 − 4×1 = 0।"
+        },
+        {
+         "en": "That adds the products.",
+         "hi": "वह गुणनफल जोड़ता है।"
+        },
+        {
+         "en": "That is one product only.",
+         "hi": "वह एक गुणनफल भर है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Multiply the main diagonal first, then the other one.",
+      "hi": "पहले मुख्य विकर्ण का गुणनफल, फिर दूसरे का।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = [[5, 1], [2, 3]], |A| is",
+       "hi": "A = [[5, 1], [2, 3]] के लिए |A| है"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 5 + 2.",
+        "hi": "वह 5 + 2 है।"
+       },
+       {
+        "en": "That is one product.",
+        "hi": "वह एक गुणनफल है।"
+       },
+       {
+        "en": "15 − 2 = 13.",
+        "hi": "15 − 2 = 13।"
+       },
+       {
+        "en": "That adds instead of subtracting.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A determinant is just another matrix.",
+      "hi": "सारणिक एक और आव्यूह है।"
+     },
+     "right": {
+      "en": "A determinant is a single number; a matrix is a grid of numbers.",
+      "hi": "सारणिक एक संख्या है; आव्यूह संख्याओं की जाली है।"
+     },
+     "why": {
+      "en": "That is why |A| can be compared with zero while A itself cannot.",
+      "hi": "इसीलिए |A| की तुलना शून्य से हो सकती है, A की नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A determinant needs a square matrix and gives one number.",
+       "hi": "सारणिक को वर्ग आव्यूह चाहिए और वह एक संख्या देता है।"
+      },
+      {
+       "en": "For 2 × 2, |A| = ad − bc.",
+       "hi": "2 × 2 के लिए |A| = ad − bc।"
+      },
+      {
+       "en": "A zero determinant means no inverse; a non-zero one means an inverse exists.",
+       "hi": "शून्य सारणिक का मतलब प्रतिलोम नहीं; शून्य न हो तो प्रतिलोम है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "That number is the determinant. It decides whether the matrix can be undone, and for three points it measures the area of the plot.",
+      "hi": "वह संख्या सारणिक है। वह तय करती है आव्यूह उलटा जा सकता है या नहीं, और तीन बिंदुओं के लिए वह भूखंड का क्षेत्रफल नापती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = [[1, 2], [3, 4]], |A| is",
+       "hi": "A = [[1, 2], [3, 4]] के लिए |A| है"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "−10",
+        "hi": "−10"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "वह जोड़ता है।"
+       },
+       {
+        "en": "That adds with a minus.",
+        "hi": "वह घटाकर ऋण करता है।"
+       },
+       {
+        "en": "4 − 6 = −2.",
+        "hi": "4 − 6 = −2।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A determinant is defined for",
+       "hi": "सारणिक परिभाषित होता है"
+      },
+      "options": [
+       {
+        "en": "square matrices",
+        "hi": "वर्ग आव्यूहों के लिए"
+       },
+       {
+        "en": "row matrices",
+        "hi": "पंक्ति आव्यूहों के लिए"
+       },
+       {
+        "en": "any matrix",
+        "hi": "किसी भी आव्यूह के लिए"
+       },
+       {
+        "en": "zero matrices only",
+        "hi": "सिर्फ़ शून्य आव्यूहों के लिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only a square has a determinant.",
+        "hi": "सिर्फ़ वर्ग का सारणिक होता है।"
+       },
+       {
+        "en": "A row matrix has none.",
+        "hi": "पंक्ति आव्यूह का नहीं।"
+       },
+       {
+        "en": "A rectangle has none.",
+        "hi": "आयत का नहीं।"
+       },
+       {
+        "en": "Any square may have one.",
+        "hi": "कोई भी वर्ग का हो सकता है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If |A| = 0, then A",
+       "hi": "यदि |A| = 0, तो A"
+      },
+      "options": [
+       {
+        "en": "is a row matrix",
+        "hi": "पंक्ति आव्यूह है"
+       },
+       {
+        "en": "has no inverse",
+        "hi": "उसका प्रतिलोम नहीं"
+       },
+       {
+        "en": "is the identity",
+        "hi": "तत्समक है"
+       },
+       {
+        "en": "has inverse A",
+        "hi": "प्रतिलोम A है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Shape is separate.",
+        "hi": "आकार अलग बात।"
+       },
+       {
+        "en": "Zero determinant blocks an inverse.",
+        "hi": "शून्य सारणिक प्रतिलोम रोकता है।"
+       },
+       {
+        "en": "The identity has |A| = 1.",
+        "hi": "तत्समक का |A| = 1।"
+       },
+       {
+        "en": "No inverse exists.",
+        "hi": "कोई प्रतिलोम नहीं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = [[2, 0], [0, 5]], |A| is",
+       "hi": "A = [[2, 0], [0, 5]] के लिए |A| है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Zero would need a zero product.",
+        "hi": "शून्य के लिए शून्य गुणनफल चाहिए।"
+       },
+       {
+        "en": "They do not subtract.",
+        "hi": "वे घटती नहीं।"
+       },
+       {
+        "en": "2 × 5 − 0 = 10.",
+        "hi": "2 × 5 − 0 = 10।"
+       },
+       {
+        "en": "Diagonal entries multiply.",
+        "hi": "विकर्ण प्रविष्टियाँ गुणा होतीं।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "|[[a, b], [c, d]]| equals",
+       "hi": "|[[a, b], [c, d]]| बराबर है"
+      },
+      "options": [
+       {
+        "en": "ab − cd",
+        "hi": "ab − cd"
+       },
+       {
+        "en": "ad + bc",
+        "hi": "ad + bc"
+       },
+       {
+        "en": "ac − bd",
+        "hi": "ac − bd"
+       },
+       {
+        "en": "ad − bc",
+        "hi": "ad − bc"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Rows are not multiplied.",
+        "hi": "पंक्तियाँ गुणा नहीं होतीं।"
+       },
+       {
+        "en": "The second product is subtracted.",
+        "hi": "दूसरा गुणनफल घटता है।"
+       },
+       {
+        "en": "Columns are not paired.",
+        "hi": "स्तंभ जुड़ते नहीं।"
+       },
+       {
+        "en": "Main diagonal minus the other.",
+        "hi": "मुख्य विकर्ण घटा दूसरा।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A determinant is written with",
+       "hi": "सारणिक लिखा जाता है"
+      },
+      "options": [
+       {
+        "en": "vertical bars",
+        "hi": "खड़ी रेखाओं से"
+       },
+       {
+        "en": "round brackets",
+        "hi": "गोल कोष्ठक से"
+       },
+       {
+        "en": "square brackets",
+        "hi": "वर्ग कोष्ठक से"
+       },
+       {
+        "en": "curly braces",
+        "hi": "घुंघराले कोष्ठक से"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "|A| uses vertical bars.",
+        "hi": "|A| में खड़ी रेखाएँ।"
+       },
+       {
+        "en": "Those hold a matrix.",
+        "hi": "वे आव्यूह रखते हैं।"
+       },
+       {
+        "en": "Those hold a matrix too.",
+        "hi": "वे भी आव्यूह रखते हैं।"
+       },
+       {
+        "en": "Those hold a set.",
+        "hi": "वे समुच्चय रखते हैं।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A = [[4, 3], [2, 1]], |A| is",
+       "hi": "यदि A = [[4, 3], [2, 1]], |A| है"
+      },
+      "options": [
+       {
+        "en": "−10",
+        "hi": "−10"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds with a minus.",
+        "hi": "वह घटाकर ऋण करता है।"
+       },
+       {
+        "en": "4 − 6 = −2.",
+        "hi": "4 − 6 = −2।"
+       },
+       {
+        "en": "Sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "वह जोड़ता है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A plot has corner points and you want its area. The tool that gives it is",
+       "hi": "भूखंड के कोने हैं और क्षेत्रफल चाहिए। वह देता है"
+      },
+      "options": [
+       {
+        "en": "a transpose",
+        "hi": "परिवर्त"
+       },
+       {
+        "en": "a scalar",
+        "hi": "अदिश"
+       },
+       {
+        "en": "a determinant",
+        "hi": "सारणिक"
+       },
+       {
+        "en": "a row matrix",
+        "hi": "पंक्ति आव्यूह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Transpose only moves entries.",
+        "hi": "परिवर्त सिर्फ़ प्रविष्टियाँ भेजता है।"
+       },
+       {
+        "en": "A scalar is a number, not a rule.",
+        "hi": "अदिश संख्या है, नियम नहीं।"
+       },
+       {
+        "en": "The determinant gives the triangle's area.",
+        "hi": "सारणिक त्रिभुज का क्षेत्रफल देता है।"
+       },
+       {
+        "en": "A row matrix is a shape.",
+        "hi": "पंक्ति आव्यूह एक आकार है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic only names the determinant and its 2 × 2 rule; the labs of the next topic expand a 3 × 3 determinant and show it as an area.",
+    "hi": "यह टॉपिक सिर्फ़ सारणिक और उसका 2 × 2 नियम बताता है; अगले टॉपिक की लैब 3 × 3 सारणिक का प्रसार और उसे क्षेत्रफल के रूप में दिखाती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Determinant of a matrix of order 1, 2 and 3",
+    "hi": "कोटि 1, 2 और 3 के आव्यूह का सारणिक"
+   },
+   "short": {
+    "en": "Determinants of order 1, 2, 3",
+    "hi": "कोटि 1, 2, 3 के सारणिक"
+   },
+   "minutes": 15,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Evaluate a 1 × 1 and a 2 × 2 determinant.",
+     "hi": "1 × 1 और 2 × 2 सारणिक निकालना।"
+    },
+    {
+     "en": "Expand a 3 × 3 determinant along its first row.",
+     "hi": "3 × 3 सारणिक का पहली पंक्ति के साथ प्रसार करना।"
+    },
+    {
+     "en": "Use the sign pattern of the expansion.",
+     "hi": "प्रसार के चिह्न-क्रम का इस्तेमाल करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Expansion",
+     "hi": "प्रसार",
+     "gloss": {
+      "en": "Breaking a determinant into smaller ones along a row.",
+      "hi": "सारणिक को एक पंक्ति के साथ छोटे सारणिकों में तोड़ना।"
+     }
+    },
+    {
+     "en": "Minor",
+     "hi": "उपसारणिक",
+     "gloss": {
+      "en": "The determinant left when a row and a column are removed.",
+      "hi": "पंक्ति और स्तंभ हटाने पर बचा सारणिक।"
+     }
+    },
+    {
+     "en": "Sign pattern",
+     "hi": "चिह्न-क्रम",
+     "gloss": {
+      "en": "The plus and minus places of an expansion.",
+      "hi": "प्रसार की जोड़ और घटाव की जगहें।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: for A = [[a, b], [c, d]], |A| is",
+      "hi": "इस चैप्टर का टॉपिक 1: A = [[a, b], [c, d]] के लिए |A| है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "ad − bc",
+       "hi": "ad − bc"
+      },
+      "options": [
+       {
+        "en": "ab − cd",
+        "hi": "ab − cd"
+       },
+       {
+        "en": "ad + bc",
+        "hi": "ad + bc"
+       },
+       {
+        "en": "ac − bd",
+        "hi": "ac − bd"
+       },
+       {
+        "en": "ad − bc",
+        "hi": "ad − bc"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Rows are not multiplied.",
+        "hi": "पंक्तियाँ गुणा नहीं।"
+       },
+       {
+        "en": "The second product subtracts.",
+        "hi": "दूसरा गुणनफल घटता।"
+       },
+       {
+        "en": "Columns are not paired.",
+        "hi": "स्तंभ जुड़ते नहीं।"
+       },
+       {
+        "en": "Main diagonal minus the other.",
+        "hi": "मुख्य विकर्ण घटा दूसरा।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A room has to be tiled, and the mason's bill depends on its area. With three corners given as coordinates, the bill comes from a 3 × 3 determinant.",
+      "hi": "एक कमरे में टाइल लगनी है, और मिस्त्री का बिल क्षेत्रफल पर है। तीन कोने निर्देशांक में दिए हों तो बिल 3 × 3 सारणिक से आता है।"
+     },
+     "question": {
+      "en": "How do you break a 3 × 3 determinant into 2 × 2 ones?",
+      "hi": "3 × 3 सारणिक को 2 × 2 में कैसे तोड़ेंगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Break it into smaller pieces",
+      "hi": "छोटे टुकड़ों में तोड़ो"
+     },
+     "plain": {
+      "en": "A 3 × 3 determinant expands along a row: each entry multiplies the 2 × 2 determinant left when its row and column are removed.",
+      "hi": "3 × 3 सारणिक एक पंक्ति के साथ खुलता है: हर प्रविष्टि उस 2 × 2 सारणिक से गुणा होती है जो उसकी पंक्ति और स्तंभ हटाने पर बचता है।"
+     },
+     "body": [
+      {
+       "en": "The signs alternate +, −, + along the first row.",
+       "hi": "पहली पंक्ति में चिह्न +, −, + बदलते हैं।"
+      },
+      {
+       "en": "For 3 × 3, |A| = a₁₁(a₂₂a₃₃ − a₂₃a₃₂) − a₁₂(a₂₁a₃₃ − a₂₃a₃₁) + a₁₃(a₂₁a₃₂ − a₂₂a₃₁).",
+       "hi": "3 × 3 के लिए |A| = a₁₁(a₂₂a₃₃ − a₂₃a₃₂) − a₁₂(a₂₁a₃₃ − a₂₃a₃₁) + a₁₃(a₂₁a₃₂ − a₂₂a₃₁)।"
+      },
+      {
+       "en": "A 1 × 1 determinant is just its single entry, and a 2 × 2 is ad − bc, so the whole rule is built from one idea.",
+       "hi": "1 × 1 सारणिक उसकी अकेली प्रविष्टि है, और 2 × 2, ad − bc है, इसलिए पूरा नियम एक ही विचार से बनता है।"
+      }
+     ],
+     "board": {
+      "en": "|A| = a₁₁M₁₁ − a₁₂M₁₂ + a₁₃M₁₃, where each M is the minor left after removing a row and a column.",
+      "hi": "|A| = a₁₁M₁₁ − a₁₂M₁₂ + a₁₃M₁₃, जहाँ हर M पंक्ति और स्तंभ हटाने पर बचा उपसारणिक है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Expanding a 3 × 3",
+      "hi": "3 × 3 का प्रसार"
+     },
+     "caption": {
+      "en": "A 3 × 3 determinant with its first row marked, the three 2 × 2 minors shown beside it and the signs +, −, + above them.",
+      "hi": "3 × 3 सारणिक, उसकी पहली पंक्ति अंकित, साथ में तीन 2 × 2 उपसारणिक और ऊपर +, −, + चिह्न।"
+     },
+     "alt": {
+      "en": "A table listing the three steps of a 3 × 3 expansion with the sign pattern and the minor used at each step.",
+      "hi": "3 × 3 प्रसार के तीन क़दमों की तालिका, हर क़दम का चिह्न और उपसारणिक।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"286\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"224\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"140\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"140\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"140\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"140\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"140\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"140\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r6\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r6b\" class=\"t\" x=\"140\" y=\"238\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Three pieces, three signs",
+       "hi": "तीन टुकड़े, तीन चिह्न"
+      },
+      "h1": {
+       "en": "what",
+       "hi": "क्या"
+      },
+      "h2": {
+       "en": "how",
+       "hi": "कैसे"
+      },
+      "r1": {
+       "en": "expansion",
+       "hi": "प्रसार"
+      },
+      "r1b": {
+       "en": "along the first row",
+       "hi": "पहली पंक्ति के साथ"
+      },
+      "r2": {
+       "en": "sign pattern",
+       "hi": "चिह्न-क्रम"
+      },
+      "r2b": {
+       "en": "+, −, +",
+       "hi": "+, −, +"
+      },
+      "r3": {
+       "en": "minor",
+       "hi": "उपसारणिक"
+      },
+      "r3b": {
+       "en": "row and column removed",
+       "hi": "पंक्ति और स्तंभ हटे"
+      },
+      "r4": {
+       "en": "first term",
+       "hi": "पहला पद"
+      },
+      "r4b": {
+       "en": "a₁₁ × its minor",
+       "hi": "a₁₁ × उसका उपसारणिक"
+      },
+      "r5": {
+       "en": "second term",
+       "hi": "दूसरा पद"
+      },
+      "r5b": {
+       "en": "minus a₁₂ × its minor",
+       "hi": "घटाओ a₁₂ × उसका उपसारणिक"
+      },
+      "r6": {
+       "en": "third term",
+       "hi": "तीसरा पद"
+      },
+      "r6b": {
+       "en": "plus a₁₃ × its minor",
+       "hi": "जोड़ो a₁₃ × उसका उपसारणिक"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find |A| for A = [[1, 2, 3], [4, 5, 6], [7, 8, 10]].",
+      "hi": "A = [[1, 2, 3], [4, 5, 6], [7, 8, 10]] के लिए |A| निकालो।"
+     },
+     "steps": [
+      {
+       "en": "First term: 1 × (5×10 − 6×8) = 1 × 2 = 2.",
+       "hi": "पहला पद: 1 × (5×10 − 6×8) = 1 × 2 = 2।"
+      },
+      {
+       "en": "Second term: −2 × (4×10 − 6×7) = −2 × (−2) = 4.",
+       "hi": "दूसरा पद: −2 × (4×10 − 6×7) = −2 × (−2) = 4।"
+      },
+      {
+       "en": "Third term: +3 × (4×8 − 5×7) = 3 × (−3) = −9.",
+       "hi": "तीसरा पद: +3 × (4×8 − 5×7) = 3 × (−3) = −9।"
+      },
+      {
+       "en": "So |A| = 2 + 4 − 9 = −3.",
+       "hi": "इसलिए |A| = 2 + 4 − 9 = −3।"
+      }
+     ],
+     "answer": {
+      "en": "|A| = −3.",
+      "hi": "|A| = −3।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the determinant of [[1, 2, 3], [4, 5, 6], [7, 8, 9]].",
+       "hi": "अब [[1, 2, 3], [4, 5, 6], [7, 8, 9]] का सारणिक निकालो।"
+      },
+      "shown": [
+       {
+        "en": "It comes to 0, because the third row is twice the second minus the first.",
+        "hi": "वह 0 आता है, क्योंकि तीसरी पंक्ति दूसरी की दुगनी में से पहली घटाने पर मिलती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The determinant of [[1, 2, 3], [4, 5, 6], [7, 8, 9]] is",
+        "hi": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]] का सारणिक है"
+       },
+       "options": [
+        {
+         "en": "0",
+         "hi": "0"
+        },
+        {
+         "en": "1",
+         "hi": "1"
+        },
+        {
+         "en": "−3",
+         "hi": "−3"
+        },
+        {
+         "en": "9",
+         "hi": "9"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "The rows are dependent, so it vanishes.",
+         "hi": "पंक्तियाँ निर्भर हैं, इसलिए शून्य।"
+        },
+        {
+         "en": "The expansion does not give 1.",
+         "hi": "प्रसार 1 नहीं देता।"
+        },
+        {
+         "en": "−3 belongs to the earlier example.",
+         "hi": "−3 पिछले उदाहरण का है।"
+        },
+        {
+         "en": "9 is not the expansion's value.",
+         "hi": "9 प्रसार का मान नहीं।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch04-det3-expand",
+     "before": {
+      "en": "The lab expands a 3 × 3 determinant step by step and shows each minor as it is used.",
+      "hi": "लैब 3 × 3 सारणिक क़दम-दर-क़दम खोलती है और हर उपसारणिक दिखाती है।"
+     },
+     "after": {
+      "en": "Each minor appeared exactly when its row and column were removed, and the signs alternated.",
+      "hi": "हर उपसारणिक तभी दिखा जब उसकी पंक्ति और स्तंभ हटे, और चिह्न बदलते रहे।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the signs before the minors.",
+      "hi": "उपसारणिक से पहले चिह्न लिखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The signs along the first row of a 3 × 3 determinant are",
+       "hi": "3 × 3 सारणिक की पहली पंक्ति के चिह्न हैं"
+      },
+      "options": [
+       {
+        "en": "−, −, −",
+        "hi": "−, −, −"
+       },
+       {
+        "en": "+, −, +",
+        "hi": "+, −, +"
+       },
+       {
+        "en": "+, +, +",
+        "hi": "+, +, +"
+       },
+       {
+        "en": "−, +, −",
+        "hi": "−, +, −"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only the second is minus.",
+        "hi": "सिर्फ़ दूसरा माइनस है।"
+       },
+       {
+        "en": "They alternate starting with plus.",
+        "hi": "वे प्लस से शुरू होकर बदलते हैं।"
+       },
+       {
+        "en": "They do alternate.",
+        "hi": "वे बदलते हैं।"
+       },
+       {
+        "en": "The first sign is plus.",
+        "hi": "पहला चिह्न प्लस है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Every entry of the expansion is added.",
+      "hi": "प्रसार की हर प्रविष्टि जुड़ती है।"
+     },
+     "right": {
+      "en": "The signs alternate, so the second and fourth terms are subtracted.",
+      "hi": "चिह्न बदलते हैं, इसलिए दूसरा और चौथा पद घटता है।"
+     },
+     "why": {
+      "en": "Forgetting one minus sign is the commonest error in a 3 × 3 expansion.",
+      "hi": "एक माइनस चिह्न भूलना 3 × 3 प्रसार की सबसे आम ग़लती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A 1 × 1 determinant is its entry; a 2 × 2 is ad − bc.",
+       "hi": "1 × 1 सारणिक उसकी प्रविष्टि; 2 × 2, ad − bc।"
+      },
+      {
+       "en": "A 3 × 3 expands along a row with alternating signs.",
+       "hi": "3 × 3 एक पंक्ति के साथ बदलते चिह्नों से खुलता है।"
+      },
+      {
+       "en": "Each term is an entry times the minor left after removing its row and column.",
+       "hi": "हर पद प्रविष्टि गुणा उसका उपसारणिक, जो पंक्ति-स्तंभ हटाने पर बचता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The 3 × 3 determinant breaks into three 2 × 2 pieces, each with its own sign, and the three numbers add to the area the mason bills for.",
+      "hi": "3 × 3 सारणिक तीन 2 × 2 टुकड़ों में टूटता है, हर एक का अपना चिह्न, और तीनों संख्याएँ मिलकर वह क्षेत्रफल देती हैं जिसका मिस्त्री बिल लेता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "|[[2, 1, 0], [0, 3, 1], [1, 0, 2]]| is",
+       "hi": "|[[2, 1, 0], [0, 3, 1], [1, 0, 2]]| है"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 drops the second term entirely.",
+        "hi": "9 दूसरा पद छोड़ देता है।"
+       },
+       {
+        "en": "7 miscounts the first minor.",
+        "hi": "7 पहला उपसारणिक ग़लत गिनता है।"
+       },
+       {
+        "en": "2(6) − 1(−1) + 0 = 12 + 1 = 13.",
+        "hi": "2(6) − 1(−1) + 0 = 12 + 1 = 13।"
+       },
+       {
+        "en": "11 loses the plus one from the second term.",
+        "hi": "11 में दूसरे पद का जोड़ा एक छूट जाता है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A 1 × 1 determinant |[7]| equals",
+       "hi": "1 × 1 सारणिक |[7]| बराबर है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "49",
+        "hi": "49"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing vanishes.",
+        "hi": "कुछ शून्य नहीं।"
+       },
+       {
+        "en": "It is not 1.",
+        "hi": "वह 1 नहीं।"
+       },
+       {
+        "en": "It is not squared.",
+        "hi": "वह वर्ग नहीं।"
+       },
+       {
+        "en": "It is the entry itself.",
+        "hi": "वह प्रविष्टि ख़ुद है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The minor of a₁₂ is found by removing",
+       "hi": "a₁₂ का उपसारणिक मिलता है हटाकर"
+      },
+      "options": [
+       {
+        "en": "row 1 and column 2",
+        "hi": "पंक्ति 1 और स्तंभ 2"
+       },
+       {
+        "en": "row 2 and column 1",
+        "hi": "पंक्ति 2 और स्तंभ 1"
+       },
+       {
+        "en": "row 1 only",
+        "hi": "सिर्फ़ पंक्ति 1"
+       },
+       {
+        "en": "column 2 only",
+        "hi": "सिर्फ़ स्तंभ 2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both the entry's row and column go.",
+        "hi": "प्रविष्टि की पंक्ति और स्तंभ दोनों जाते।"
+       },
+       {
+        "en": "The indices are swapped.",
+        "hi": "अंक बदल गए।"
+       },
+       {
+        "en": "The column must go too.",
+        "hi": "स्तंभ भी जाना चाहिए।"
+       },
+       {
+        "en": "The row must go too.",
+        "hi": "पंक्ति भी जानी चाहिए।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If two rows of a determinant are identical, its value is",
+       "hi": "यदि सारणिक की दो पंक्तियाँ एक जैसी हों, उसका मान है"
+      },
+      "options": [
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "the sum of the rows",
+        "hi": "पंक्तियों का जोड़"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is defined and equals zero.",
+        "hi": "वह परिभाषित है और शून्य है।"
+       },
+       {
+        "en": "The rows are dependent.",
+        "hi": "पंक्तियाँ निर्भर हैं।"
+       },
+       {
+        "en": "It is not 1.",
+        "hi": "वह 1 नहीं।"
+       },
+       {
+        "en": "A determinant is a product, not a sum.",
+        "hi": "सारणिक गुणनफल है, जोड़ नहीं।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The determinant of the identity matrix of order 3 is",
+       "hi": "कोटि 3 के तत्समक आव्यूह का सारणिक है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is not the order.",
+        "hi": "वह कोटि नहीं।"
+       },
+       {
+        "en": "The signs cancel but leave 1.",
+        "hi": "चिह्न कटते हैं पर 1 बचता है।"
+       },
+       {
+        "en": "Only the diagonal product survives.",
+        "hi": "सिर्फ़ विकर्ण गुणनफल बचता है।"
+       },
+       {
+        "en": "The diagonal product is 1.",
+        "hi": "विकर्ण गुणनफल 1 है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = [[3, 0, 0], [0, 4, 0], [0, 0, 5]], |A| is",
+       "hi": "A = [[3, 0, 0], [0, 4, 0], [0, 0, 5]] के लिए |A| है"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All three multiply.",
+        "hi": "तीनों गुणा होते।"
+       },
+       {
+        "en": "The zeros are off the diagonal.",
+        "hi": "शून्य विकर्ण के बाहर।"
+       },
+       {
+        "en": "All three entries count.",
+        "hi": "तीनों प्रविष्टियाँ गिनती हैं।"
+       },
+       {
+        "en": "3 × 4 × 5 = 60.",
+        "hi": "3 × 4 × 5 = 60।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Expanding a 3 × 3 determinant along the first row uses",
+       "hi": "3 × 3 सारणिक को पहली पंक्ति के साथ खोलने में लगते हैं"
+      },
+      "options": [
+       {
+        "en": "3 minors of order 2",
+        "hi": "कोटि 2 के 3 उपसारणिक"
+       },
+       {
+        "en": "2 minors of order 3",
+        "hi": "कोटि 3 के 2 उपसारणिक"
+       },
+       {
+        "en": "9 minors of order 1",
+        "hi": "कोटि 1 के 9 उपसारणिक"
+       },
+       {
+        "en": "1 minor of order 3",
+        "hi": "कोटि 3 का 1 उपसारणिक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One minor per entry of the row.",
+        "hi": "पंक्ति की हर प्रविष्टि का एक उपसारणिक।"
+       },
+       {
+        "en": "Minors are smaller, not larger.",
+        "hi": "उपसारणिक छोटे होते हैं।"
+       },
+       {
+        "en": "Three terms, not nine.",
+        "hi": "तीन पद, नौ नहीं।"
+       },
+       {
+        "en": "Three terms are needed.",
+        "hi": "तीन पद चाहिए।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "|[[1, 2], [2, 4]]| is",
+       "hi": "|[[1, 2], [2, 4]]| है"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "−8",
+        "hi": "−8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is one product.",
+        "hi": "वह एक गुणनफल।"
+       },
+       {
+        "en": "4 − 4 = 0, so the rows are dependent.",
+        "hi": "4 − 4 = 0, इसलिए पंक्तियाँ निर्भर।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "वह गुणा करता।"
+       },
+       {
+        "en": "Sign aside, it is zero.",
+        "hi": "चिह्न छोड़कर वह शून्य है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Area of a triangle",
+    "hi": "त्रिभुज का क्षेत्रफल"
+   },
+   "short": {
+    "en": "Area of a triangle",
+    "hi": "त्रिभुज का क्षेत्रफल"
+   },
+   "minutes": 13,
+   "ncert": [
+    "4.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Write the area of a triangle from its three vertices as a determinant.",
+     "hi": "तीन शीर्षों से त्रिभुज का क्षेत्रफल सारणिक के रूप में लिखना।"
+    },
+    {
+     "en": "Evaluate the area and handle the absolute value.",
+     "hi": "क्षेत्रफल निकालना और निरपेक्ष मान सँभालना।"
+    },
+    {
+     "en": "Use a zero area to test three points for collinearity.",
+     "hi": "शून्य क्षेत्रफल से तीन बिंदुओं की संरेखता जाँचना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Area of a triangle",
+     "hi": "त्रिभुज का क्षेत्रफल",
+     "gloss": {
+      "en": "Half the absolute value of a 3 × 3 determinant built from the vertices.",
+      "hi": "शीर्षों से बने 3 × 3 सारणिक के निरपेक्ष मान का आधा।"
+     }
+    },
+    {
+     "en": "Collinear points",
+     "hi": "संरेख बिंदु",
+     "gloss": {
+      "en": "Three points lying on one straight line.",
+      "hi": "एक सीधी रेखा पर पड़े तीन बिंदु।"
+     }
+    },
+    {
+     "en": "Absolute value",
+     "hi": "निरपेक्ष मान",
+     "gloss": {
+      "en": "The size of a number without its sign.",
+      "hi": "किसी संख्या का बिना चिह्न वाला मान।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: the signs along the first row of a 3 × 3 determinant are",
+      "hi": "इस चैप्टर का टॉपिक 2: 3 × 3 सारणिक की पहली पंक्ति के चिह्न हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "+, −, +",
+       "hi": "+, −, +"
+      },
+      "options": [
+       {
+        "en": "−, +, −",
+        "hi": "−, +, −"
+       },
+       {
+        "en": "−, −, −",
+        "hi": "−, −, −"
+       },
+       {
+        "en": "+, −, +",
+        "hi": "+, −, +"
+       },
+       {
+        "en": "+, +, +",
+        "hi": "+, +, +"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The first is plus.",
+        "hi": "पहला प्लस है।"
+       },
+       {
+        "en": "Only the second is minus.",
+        "hi": "सिर्फ़ दूसरा माइनस।"
+       },
+       {
+        "en": "They alternate from plus.",
+        "hi": "वे प्लस से बदलते।"
+       },
+       {
+        "en": "They do alternate.",
+        "hi": "वे बदलते हैं।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A farmer's plot has three corners marked with pegs at (0, 0), (4, 0) and (0, 3). He wants the area without measuring the sides.",
+      "hi": "किसान के भूखंड के तीन कोने खूँटों से (0, 0), (4, 0) और (0, 3) पर लगे हैं। वह भुजाएँ नापे बिना क्षेत्रफल चाहता है।"
+     },
+     "question": {
+      "en": "Can three coordinates give the area directly?",
+      "hi": "क्या तीन निर्देशांक सीधे क्षेत्रफल दे सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Half a determinant",
+      "hi": "आधा सारणिक"
+     },
+     "plain": {
+      "en": "Put the three vertices as rows with a third column of 1s. The determinant of that 3 × 3 matrix is twice the signed area.",
+      "hi": "तीनों शीर्षों को पंक्तियों में रखो और तीसरा स्तंभ 1 का। उस 3 × 3 आव्यूह का सारणिक चिह्न-सहित क्षेत्रफल का दुगना है।"
+     },
+     "body": [
+      {
+       "en": "So the area is half the absolute value of that determinant: ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|.",
+       "hi": "इसलिए क्षेत्रफल उस सारणिक के निरपेक्ष मान का आधा है: ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|।"
+      },
+      {
+       "en": "The absolute value is needed because the order of the vertices can make the determinant negative, and an area cannot be negative.",
+       "hi": "निरपेक्ष मान इसलिए चाहिए क्योंकि शीर्षों का क्रम सारणिक को ऋणात्मक बना सकता है, और क्षेत्रफल ऋणात्मक नहीं होता।"
+      },
+      {
+       "en": "If the determinant is zero, the three points are collinear, because a triangle with no area has no height.",
+       "hi": "अगर सारणिक शून्य हो, तो तीनों बिंदु संरेख हैं, क्योंकि बिना क्षेत्रफल वाले त्रिभुज की ऊँचाई नहीं होती।"
+      }
+     ],
+     "board": {
+      "en": "Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|.",
+      "hi": "क्षेत्रफल = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three points, one number",
+      "hi": "तीन बिंदु, एक संख्या"
+     },
+     "caption": {
+      "en": "A triangle drawn on axes with its three vertices, and the determinant built from them shown beside it.",
+      "hi": "अक्षों पर खींचा त्रिभुज, उसके तीन शीर्ष, और उनसे बना सारणिक साथ में।"
+     },
+     "alt": {
+      "en": "A triangle on a grid with vertices labelled, and the three steps: build the determinant, halve it, take the absolute value.",
+      "hi": "जाली पर त्रिभुज, शीर्ष अंकित, और तीन क़दम: सारणिक बनाओ, आधा करो, निरपेक्ष मान लो।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From vertices to area",
+       "hi": "शीर्षों से क्षेत्रफल तक"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it means",
+       "hi": "इसका अर्थ"
+      },
+      "r1": {
+       "en": "area of a triangle",
+       "hi": "त्रिभुज का क्षेत्रफल"
+      },
+      "r1b": {
+       "en": "half the determinant",
+       "hi": "सारणिक का आधा"
+      },
+      "r2": {
+       "en": "third column",
+       "hi": "तीसरा स्तंभ"
+      },
+      "r2b": {
+       "en": "all ones",
+       "hi": "सब 1"
+      },
+      "r3": {
+       "en": "absolute value",
+       "hi": "निरपेक्ष मान"
+      },
+      "r3b": {
+       "en": "drop the minus sign",
+       "hi": "माइनस हटाओ"
+      },
+      "r4": {
+       "en": "collinear points",
+       "hi": "संरेख बिंदु"
+      },
+      "r4b": {
+       "en": "determinant zero",
+       "hi": "सारणिक शून्य"
+      },
+      "r5": {
+       "en": "example",
+       "hi": "उदाहरण"
+      },
+      "r5b": {
+       "en": "(0,0), (4,0), (0,3)",
+       "hi": "(0,0), (4,0), (0,3)"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the area of the triangle with vertices (0, 0), (4, 0) and (0, 3).",
+      "hi": "शीर्षों (0, 0), (4, 0) और (0, 3) वाले त्रिभुज का क्षेत्रफल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Build the determinant with rows (0, 0, 1), (4, 0, 1), (0, 3, 1).",
+       "hi": "पंक्तियों (0, 0, 1), (4, 0, 1), (0, 3, 1) से सारणिक बनाओ।"
+      },
+      {
+       "en": "Expanding along the first row: 0 × (...) − 0 × (...) + 1 × (4×3 − 0×0) = 12.",
+       "hi": "पहली पंक्ति के साथ प्रसार: 0 × (...) − 0 × (...) + 1 × (4×3 − 0×0) = 12।"
+      },
+      {
+       "en": "Half of 12 is 6, and 6 is already positive.",
+       "hi": "12 का आधा 6 है, और 6 पहले से धनात्मक है।"
+      },
+      {
+       "en": "So the area is 6 square units.",
+       "hi": "इसलिए क्षेत्रफल 6 वर्ग इकाई है।"
+      }
+     ],
+     "answer": {
+      "en": "6 square units.",
+      "hi": "6 वर्ग इकाई।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now take the vertices (0, 0), (1, 1) and (2, 2).",
+       "hi": "अब शीर्ष (0, 0), (1, 1) और (2, 2) लो।"
+      },
+      "shown": [
+       {
+        "en": "The determinant is 0, so the three points lie on one line.",
+        "hi": "सारणिक 0 है, इसलिए तीनों बिंदु एक रेखा पर हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The area of the triangle (0, 0), (1, 1), (2, 2) is",
+        "hi": "त्रिभुज (0, 0), (1, 1), (2, 2) का क्षेत्रफल है"
+       },
+       "options": [
+        {
+         "en": "1 square unit",
+         "hi": "1 वर्ग इकाई"
+        },
+        {
+         "en": "2 square units",
+         "hi": "2 वर्ग इकाई"
+        },
+        {
+         "en": "4 square units",
+         "hi": "4 वर्ग इकाई"
+        },
+        {
+         "en": "0, because the points are collinear",
+         "hi": "0, क्योंकि बिंदु संरेख हैं"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "A line has no area.",
+         "hi": "रेखा का क्षेत्रफल नहीं।"
+        },
+        {
+         "en": "Two points would be needed for a segment.",
+         "hi": "खंड के लिए दो बिंदु चाहिए।"
+        },
+        {
+         "en": "The points do not enclose anything.",
+         "hi": "बिंदु कुछ घेरते नहीं।"
+        },
+        {
+         "en": "A zero determinant means no area.",
+         "hi": "शून्य सारणिक का मतलब क्षेत्रफल नहीं।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch04-triangle-area",
+     "before": {
+      "en": "The lab builds the determinant from three movable vertices and shows the area changing.",
+      "hi": "लैब तीन खिसकने वाले शीर्षों से सारणिक बनाती है और क्षेत्रफल बदलता दिखाती है।"
+     },
+     "after": {
+      "en": "Dragging a vertex onto the line of the other two sent the determinant to zero and the area with it.",
+      "hi": "एक शीर्ष को बाक़ी दो की रेखा पर खींचने से सारणिक शून्य हो गया और क्षेत्रफल भी।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write the vertices as rows with 1s, then halve the absolute value.",
+      "hi": "शीर्षों को 1 के साथ पंक्तियाँ बनाओ, फिर निरपेक्ष मान का आधा।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area of the triangle (1, 1), (4, 1), (1, 5) is",
+       "hi": "त्रिभुज (1, 1), (4, 1), (1, 5) का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "6 square units",
+        "hi": "6 वर्ग इकाई"
+       },
+       {
+        "en": "12 square units",
+        "hi": "12 वर्ग इकाई"
+       },
+       {
+        "en": "3 square units",
+        "hi": "3 वर्ग इकाई"
+       },
+       {
+        "en": "9 square units",
+        "hi": "9 वर्ग इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Base 3 and height 4 give 6.",
+        "hi": "आधार 3 और ऊँचाई 4 से 6।"
+       },
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता है।"
+       },
+       {
+        "en": "That is half of 6 again.",
+        "hi": "वह 6 का फिर आधा।"
+       },
+       {
+        "en": "That uses the wrong base.",
+        "hi": "वह ग़लत आधार लेता है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A negative determinant means a negative area.",
+      "hi": "ऋणात्मक सारणिक का मतलब ऋणात्मक क्षेत्रफल।"
+     },
+     "right": {
+      "en": "A negative determinant only means the vertices were taken in the opposite order; the area is its absolute value.",
+      "hi": "ऋणात्मक सारणिक सिर्फ़ यह बताता है कि शीर्ष उलटे क्रम में लिए गए; क्षेत्रफल उसका निरपेक्ष मान है।"
+     },
+     "why": {
+      "en": "An area is a size, so it is never reported with a minus sign.",
+      "hi": "क्षेत्रफल एक माप है, इसलिए माइनस चिह्न के साथ नहीं लिखा जाता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|.",
+       "hi": "क्षेत्रफल = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|।"
+      },
+      {
+       "en": "A zero determinant means the three points are collinear.",
+       "hi": "शून्य सारणिक का मतलब तीनों बिंदु संरेख।"
+      },
+      {
+       "en": "Take the absolute value before halving.",
+       "hi": "आधा करने से पहले निरपेक्ष मान लो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The three pegs give a 3 × 3 determinant of 12, so the plot holds 6 square units, and the farmer never measured a side.",
+      "hi": "तीन खूँटे 12 का 3 × 3 सारणिक देते हैं, इसलिए भूखंड में 6 वर्ग इकाई हैं, और किसान ने कोई भुजा नहीं नापी।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area of the triangle (0, 0), (3, 0), (0, 4) is",
+       "hi": "त्रिभुज (0, 0), (3, 0), (0, 4) का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a quarter.",
+        "hi": "वह चौथाई है।"
+       },
+       {
+        "en": "Half of 12 is 6.",
+        "hi": "12 का आधा 6।"
+       },
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता।"
+       },
+       {
+        "en": "That adds the sides.",
+        "hi": "वह भुजाएँ जोड़ता।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Three points are collinear when the determinant is",
+       "hi": "तीन बिंदु संरेख हैं जब सारणिक है"
+      },
+      "options": [
+       {
+        "en": "negative",
+        "hi": "ऋणात्मक"
+       },
+       {
+        "en": "positive",
+        "hi": "धनात्मक"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A negative value still gives an area.",
+        "hi": "ऋणात्मक भी क्षेत्रफल देता।"
+       },
+       {
+        "en": "A positive value gives an area.",
+        "hi": "धनात्मक भी क्षेत्रफल देता।"
+       },
+       {
+        "en": "No area means one line.",
+        "hi": "क्षेत्रफल नहीं मतलब एक रेखा।"
+       },
+       {
+        "en": "1 means an area of ½.",
+        "hi": "1 का मतलब ½ क्षेत्रफल।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The third column of the determinant is filled with",
+       "hi": "सारणिक का तीसरा स्तंभ भरा जाता है"
+      },
+      "options": [
+       {
+        "en": "0s",
+        "hi": "0 से"
+       },
+       {
+        "en": "the x values",
+        "hi": "x मानों से"
+       },
+       {
+        "en": "the y values",
+        "hi": "y मानों से"
+       },
+       {
+        "en": "1s",
+        "hi": "1 से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Zeros would erase a term.",
+        "hi": "शून्य एक पद मिटा देते।"
+       },
+       {
+        "en": "x is in the first column.",
+        "hi": "x पहले स्तंभ में।"
+       },
+       {
+        "en": "y is in the second column.",
+        "hi": "y दूसरे स्तंभ में।"
+       },
+       {
+        "en": "The 1s keep the coordinates on one line.",
+        "hi": "1 निर्देशांक एक सीध में रखते।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area of the triangle (2, 3), (2, 7), (6, 3) is",
+       "hi": "त्रिभुज (2, 3), (2, 7), (6, 3) का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Base 4 and height 4 give 8.",
+        "hi": "आधार 4 और ऊँचाई 4 से 8।"
+       },
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता।"
+       },
+       {
+        "en": "That halves twice.",
+        "hi": "वह दो बार आधा करता।"
+       },
+       {
+        "en": "That uses the wrong base.",
+        "hi": "वह ग़लत आधार लेता।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If the determinant comes out −10, the area is",
+       "hi": "यदि सारणिक −10 आए, तो क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "−10 square units",
+        "hi": "−10 वर्ग इकाई"
+       },
+       {
+        "en": "5 square units",
+        "hi": "5 वर्ग इकाई"
+       },
+       {
+        "en": "−5 square units",
+        "hi": "−5 वर्ग इकाई"
+       },
+       {
+        "en": "10 square units",
+        "hi": "10 वर्ग इकाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Neither half nor absolute value.",
+        "hi": "न आधा न निरपेक्ष।"
+       },
+       {
+        "en": "Half of the absolute value.",
+        "hi": "निरपेक्ष मान का आधा।"
+       },
+       {
+        "en": "An area is not negative.",
+        "hi": "क्षेत्रफल ऋणात्मक नहीं।"
+       },
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The determinant for the triangle formula has order",
+       "hi": "त्रिभुज के सूत्र का सारणिक किस कोटि का है"
+      },
+      "options": [
+       {
+        "en": "1 × 1",
+        "hi": "1 × 1"
+       },
+       {
+        "en": "4 × 4",
+        "hi": "4 × 4"
+       },
+       {
+        "en": "3 × 3",
+        "hi": "3 × 3"
+       },
+       {
+        "en": "2 × 2",
+        "hi": "2 × 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A 1 × 1 holds one entry.",
+        "hi": "1 × 1 में एक प्रविष्टि।"
+       },
+       {
+        "en": "A fourth row is not needed.",
+        "hi": "चौथी पंक्ति ज़रूरी नहीं।"
+       },
+       {
+        "en": "Three vertices, three columns.",
+        "hi": "तीन शीर्ष, तीन स्तंभ।"
+       },
+       {
+        "en": "A 2 × 2 holds only two points.",
+        "hi": "2 × 2 में दो बिंदु भर।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area of the triangle (0, 0), (5, 0), (0, 2) is",
+       "hi": "त्रिभुज (0, 0), (5, 0), (0, 2) का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "2.5",
+        "hi": "2.5"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "वह जोड़ता।"
+       },
+       {
+        "en": "That halves twice.",
+        "hi": "वह दो बार आधा करता।"
+       },
+       {
+        "en": "Half of 10 is 5.",
+        "hi": "10 का आधा 5।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A plot's three pegs give a determinant of 0. The plot is",
+       "hi": "भूखंड के तीन खूँटों से सारणिक 0 आता है। भूखंड है"
+      },
+      "options": [
+       {
+        "en": "a straight line, not a triangle",
+        "hi": "सीधी रेखा, त्रिभुज नहीं"
+       },
+       {
+        "en": "a square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "a triangle of area 1",
+        "hi": "1 क्षेत्रफल का त्रिभुज"
+       },
+       {
+        "en": "impossible",
+        "hi": "असंभव"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Zero area means the points are collinear.",
+        "hi": "शून्य क्षेत्रफल मतलब बिंदु संरेख।"
+       },
+       {
+        "en": "A square needs four corners.",
+        "hi": "वर्ग के चार कोने।"
+       },
+       {
+        "en": "Area 1 needs a non-zero determinant.",
+        "hi": "क्षेत्रफल 1 के लिए शून्य नहीं।"
+       },
+       {
+        "en": "The pegs exist; they are in a line.",
+        "hi": "खूँटे हैं, एक रेखा में।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Minors and cofactors",
+    "hi": "उपसारणिक और सहखंड"
+   },
+   "short": {
+    "en": "Minors and cofactors",
+    "hi": "उपसारणिक और सहखंड"
+   },
+   "minutes": 13,
+   "ncert": [
+    "4.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the minor of an entry.",
+     "hi": "किसी प्रविष्टि का उपसारणिक निकालना।"
+    },
+    {
+     "en": "Turn a minor into a cofactor with the sign.",
+     "hi": "उपसारणिक को चिह्न के साथ सहखंड बनाना।"
+    },
+    {
+     "en": "Write a determinant as a sum of entry times cofactor.",
+     "hi": "सारणिक को प्रविष्टि गुणा सहखंड के जोड़ के रूप में लिखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Minor",
+     "hi": "उपसारणिक",
+     "gloss": {
+      "en": "The determinant left after removing the entry's row and column.",
+      "hi": "प्रविष्टि की पंक्ति और स्तंभ हटाने पर बचा सारणिक।"
+     }
+    },
+    {
+     "en": "Cofactor",
+     "hi": "सहखंड",
+     "gloss": {
+      "en": "The minor with a plus or minus sign attached.",
+      "hi": "चिह्न के साथ जुड़ा उपसारणिक।"
+     }
+    },
+    {
+     "en": "Sign rule",
+     "hi": "चिह्न नियम",
+     "gloss": {
+      "en": "The sign is plus when row and column numbers add to an even number.",
+      "hi": "जब पंक्ति और स्तंभ के अंकों का जोड़ सम हो तो चिह्न प्लस।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: three points are collinear when their determinant is",
+      "hi": "इस चैप्टर का टॉपिक 3: तीन बिंदु संरेख हैं जब उनका सारणिक है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "0",
+       "hi": "0"
+      },
+      "options": [
+       {
+        "en": "positive",
+        "hi": "धनात्मक"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "negative",
+        "hi": "ऋणात्मक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A positive value gives an area.",
+        "hi": "धनात्मक क्षेत्रफल देता।"
+       },
+       {
+        "en": "No area means one line.",
+        "hi": "क्षेत्रफल नहीं मतलब एक रेखा।"
+       },
+       {
+        "en": "1 gives an area.",
+        "hi": "1 क्षेत्रफल देता।"
+       },
+       {
+        "en": "A negative value gives an area.",
+        "hi": "ऋणात्मक क्षेत्रफल देता।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A surveyor's table of nine numbers has to be reduced one entry at a time. Each entry leaves a smaller table behind it.",
+      "hi": "सर्वेयर की नौ संख्याओं की तालिका एक-एक प्रविष्टि से छोटी होती है। हर प्रविष्टि अपने पीछे छोटी तालिका छोड़ती है।"
+     },
+     "question": {
+      "en": "What is that smaller table called, and how does its sign work?",
+      "hi": "वह छोटी तालिका क्या कहलाती है, और उसका चिह्न कैसे तय होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Smaller tables with signs",
+      "hi": "चिह्नों के साथ छोटी तालिकाएँ"
+     },
+     "plain": {
+      "en": "Removing an entry's row and column leaves a smaller determinant, the minor; giving it the right sign makes it the cofactor.",
+      "hi": "किसी प्रविष्टि की पंक्ति और स्तंभ हटाने पर छोटा सारणिक बचता है, वह उपसारणिक; उसे सही चिह्न देने पर वह सहखंड बन जाता है।"
+     },
+     "body": [
+      {
+       "en": "The sign is (−1)^(i+j): plus when the row and column numbers add to an even number.",
+       "hi": "चिह्न (−1)^(i+j) है: जब पंक्ति और स्तंभ के अंकों का जोड़ सम हो तो प्लस।"
+      },
+      {
+       "en": "So a₁₁ has a plus sign, a₁₂ a minus, a₁₃ a plus, and so on in a chequerboard.",
+       "hi": "इसलिए a₁₁ का चिह्न प्लस, a₁₂ का माइनस, a₁₃ का प्लस, और ऐसे ही शतरंज की तरह।"
+      },
+      {
+       "en": "A determinant is the sum of each entry of a row times its cofactor, which is why the expansion works.",
+       "hi": "सारणिक किसी पंक्ति की हर प्रविष्टि गुणा उसके सहखंड का जोड़ है, इसीलिए प्रसार चलता है।"
+      }
+     ],
+     "board": {
+      "en": "Cᵢⱼ = (−1)^(i+j) Mᵢⱼ, and |A| = aᵢ₁Cᵢ₁ + aᵢ₂Cᵢ₂ + aᵢ₃Cᵢ₃ for any row i.",
+      "hi": "Cᵢⱼ = (−1)^(i+j) Mᵢⱼ, और किसी भी पंक्ति i के लिए |A| = aᵢ₁Cᵢ₁ + aᵢ₂Cᵢ₂ + aᵢ₃Cᵢ₃।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The chequerboard of signs",
+      "hi": "चिह्नों का शतरंज"
+     },
+     "caption": {
+      "en": "A 3 × 3 grid of plus and minus signs with the minor and cofactor of one entry named.",
+      "hi": "3 × 3 जाली में प्लस और माइनस के चिह्न, और एक प्रविष्टि के उपसारणिक और सहखंड के नाम।"
+     },
+     "alt": {
+      "en": "A three by three sign pattern of plus and minus with the words minor, cofactor and sign rule beside it.",
+      "hi": "तीन बटा तीन प्लस-माइनस नमूना, साथ में उपसारणिक, सहखंड और चिह्न नियम।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 286\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"286\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"224\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r6\" class=\"t\" x=\"16\" y=\"238\" text-anchor=\"start\"/><text data-t=\"r6b\" class=\"t\" x=\"150\" y=\"238\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Signs by position",
+       "hi": "जगह से चिह्न"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "how",
+       "hi": "कैसे"
+      },
+      "r1": {
+       "en": "minor",
+       "hi": "उपसारणिक"
+      },
+      "r1b": {
+       "en": "row and column removed",
+       "hi": "पंक्ति और स्तंभ हटे"
+      },
+      "r2": {
+       "en": "cofactor",
+       "hi": "सहखंड"
+      },
+      "r2b": {
+       "en": "minor with a sign",
+       "hi": "चिह्न के साथ उपसारणिक"
+      },
+      "r3": {
+       "en": "sign rule",
+       "hi": "चिह्न नियम"
+      },
+      "r3b": {
+       "en": "plus when i + j is even",
+       "hi": "i + j सम हो तो प्लस"
+      },
+      "r4": {
+       "en": "row 1",
+       "hi": "पंक्ति 1"
+      },
+      "r4b": {
+       "en": "+, −, +",
+       "hi": "+, −, +"
+      },
+      "r5": {
+       "en": "row 2",
+       "hi": "पंक्ति 2"
+      },
+      "r5b": {
+       "en": "−, +, −",
+       "hi": "−, +, −"
+      },
+      "r6": {
+       "en": "row 3",
+       "hi": "पंक्ति 3"
+      },
+      "r6b": {
+       "en": "+, −, +",
+       "hi": "+, −, +"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "For A = [[2, 3, 1], [4, 0, 5], [1, 6, 2]], find the minor and cofactor of a₁₂.",
+      "hi": "A = [[2, 3, 1], [4, 0, 5], [1, 6, 2]] के लिए a₁₂ का उपसारणिक और सहखंड निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Remove row 1 and column 2, leaving [[4, 5], [1, 2]].",
+       "hi": "पंक्ति 1 और स्तंभ 2 हटाओ, [[4, 5], [1, 2]] बचता है।"
+      },
+      {
+       "en": "Its determinant is 4×2 − 5×1 = 3, so the minor is 3.",
+       "hi": "उसका सारणिक 4×2 − 5×1 = 3 है, इसलिए उपसारणिक 3।"
+      },
+      {
+       "en": "a₁₂ has 1 + 2 = 3, odd, so its sign is minus.",
+       "hi": "a₁₂ के लिए 1 + 2 = 3, विषम, इसलिए चिह्न माइनस।"
+      },
+      {
+       "en": "So the cofactor is −3.",
+       "hi": "इसलिए सहखंड −3 है।"
+      }
+     ],
+     "answer": {
+      "en": "Minor 3, cofactor −3.",
+      "hi": "उपसारणिक 3, सहखंड −3।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the cofactor of a₁₁ in the same matrix.",
+       "hi": "अब उसी आव्यूह में a₁₁ का सहखंड निकालो।"
+      },
+      "shown": [
+       {
+        "en": "The minor is 0×2 − 5×6 = −30 and the sign is plus, so the cofactor is −30.",
+        "hi": "उपसारणिक 0×2 − 5×6 = −30 और चिह्न प्लस, इसलिए सहखंड −30।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The cofactor of a₁₁ in that matrix is",
+        "hi": "उस आव्यूह में a₁₁ का सहखंड है"
+       },
+       "options": [
+        {
+         "en": "−3",
+         "hi": "−3"
+        },
+        {
+         "en": "0",
+         "hi": "0"
+        },
+        {
+         "en": "−30",
+         "hi": "−30"
+        },
+        {
+         "en": "30",
+         "hi": "30"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "−3 is the cofactor of a₁₂.",
+         "hi": "−3, a₁₂ का सहखंड है।"
+        },
+        {
+         "en": "The minor is not zero.",
+         "hi": "उपसारणिक शून्य नहीं।"
+        },
+        {
+         "en": "Minor −30 with a plus sign.",
+         "hi": "उपसारणिक −30, चिह्न प्लस।"
+        },
+        {
+         "en": "The minor itself is negative.",
+         "hi": "उपसारणिक ख़ुद ऋणात्मक है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch04-det2-area",
+     "before": {
+      "en": "The lab shows a 2 × 2 determinant as the area of a parallelogram and flips its sign when the order of the rows changes.",
+      "hi": "लैब 2 × 2 सारणिक को समांतर चतुर्भुज के क्षेत्रफल की तरह दिखाती है और पंक्तियों का क्रम बदलने पर चिह्न पलटती है।"
+     },
+     "after": {
+      "en": "The size stayed the same while the sign flipped, which is exactly what a cofactor's sign does.",
+      "hi": "आकार वही रहा और चिह्न पलटा, ठीक वैसे ही जैसे सहखंड का चिह्न करता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Add the indices to get the sign.",
+      "hi": "चिह्न के लिए अंक जोड़ो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The sign of the cofactor of a₂₃ is",
+       "hi": "a₂₃ के सहखंड का चिह्न है"
+      },
+      "options": [
+       {
+        "en": "plus",
+        "hi": "प्लस"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "it has no sign",
+        "hi": "उसका चिह्न नहीं"
+       },
+       {
+        "en": "minus",
+        "hi": "माइनस"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Plus needs an even sum.",
+        "hi": "प्लस के लिए सम जोड़ चाहिए।"
+       },
+       {
+        "en": "A cofactor is never zero.",
+        "hi": "सहखंड कभी शून्य नहीं।"
+       },
+       {
+        "en": "Every cofactor carries a sign.",
+        "hi": "हर सहखंड का चिह्न होता है।"
+       },
+       {
+        "en": "2 + 3 = 5, odd.",
+        "hi": "2 + 3 = 5, विषम।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Minor and cofactor are the same thing.",
+      "hi": "उपसारणिक और सहखंड एक ही हैं।"
+     },
+     "right": {
+      "en": "They differ by a sign: the cofactor is the minor multiplied by +1 or −1.",
+      "hi": "उनमें चिह्न का फ़र्क है: सहखंड उपसारणिक को +1 या −1 से गुणा करके मिलता है।"
+     },
+     "why": {
+      "en": "When the sign is plus they happen to be equal, which is why the two words get mixed up.",
+      "hi": "जब चिह्न प्लस हो तब वे बराबर हो जाते हैं, इसीलिए दोनों शब्द उलझ जाते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A minor removes a row and a column; a cofactor adds the sign (−1)^(i+j).",
+       "hi": "उपसारणिक पंक्ति-स्तंभ हटाता है; सहखंड चिह्न (−1)^(i+j) जोड़ता है।"
+      },
+      {
+       "en": "The signs form a chequerboard of plus and minus.",
+       "hi": "चिह्न प्लस-माइनस का शतरंज बनाते हैं।"
+      },
+      {
+       "en": "A determinant is a row of entries times their cofactors, added.",
+       "hi": "सारणिक पंक्ति की प्रविष्टियाँ गुणा उनके सहखंड का जोड़ है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The smaller table is the minor, and the sign from the row and column numbers turns it into the cofactor.",
+      "hi": "छोटी तालिका उपसारणिक है, और पंक्ति और स्तंभ के अंकों से मिला चिह्न उसे सहखंड बनाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The minor of a₂₁ in [[1, 2], [3, 4]] is",
+       "hi": "[[1, 2], [3, 4]] में a₂₁ का उपसारणिक है"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Remove row 2 and column 1, leaving [2].",
+        "hi": "पंक्ति 2 और स्तंभ 1 हटाओ, [2] बचता है।"
+       },
+       {
+        "en": "3 was removed with the column.",
+        "hi": "3 स्तंभ के साथ हटा।"
+       },
+       {
+        "en": "4 was removed with the row.",
+        "hi": "4 पंक्ति के साथ हटा।"
+       },
+       {
+        "en": "1 is in the same row.",
+        "hi": "1 उसी पंक्ति में।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The cofactor of a₁₁ has sign",
+       "hi": "a₁₁ के सहखंड का चिह्न है"
+      },
+      "options": [
+       {
+        "en": "either",
+        "hi": "कोई भी"
+       },
+       {
+        "en": "plus",
+        "hi": "प्लस"
+       },
+       {
+        "en": "minus",
+        "hi": "माइनस"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The rule fixes it.",
+        "hi": "नियम इसे तय करता है।"
+       },
+       {
+        "en": "1 + 1 = 2, even.",
+        "hi": "1 + 1 = 2, सम।"
+       },
+       {
+        "en": "Minus needs an odd sum.",
+        "hi": "माइनस के लिए विषम जोड़।"
+       },
+       {
+        "en": "A cofactor is not zero.",
+        "hi": "सहखंड शून्य नहीं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Cofactor Cᵢⱼ equals",
+       "hi": "सहखंड Cᵢⱼ बराबर है"
+      },
+      "options": [
+       {
+        "en": "(−1)^(i−j) Mᵢⱼ",
+        "hi": "(−1)^(i−j) Mᵢⱼ"
+       },
+       {
+        "en": "1/Mᵢⱼ",
+        "hi": "1/Mᵢⱼ"
+       },
+       {
+        "en": "(−1)^(i+j) Mᵢⱼ",
+        "hi": "(−1)^(i+j) Mᵢⱼ"
+       },
+       {
+        "en": "Mᵢⱼ",
+        "hi": "Mᵢⱼ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The indices add, not subtract.",
+        "hi": "अंक जुड़ते हैं, घटते नहीं।"
+       },
+       {
+        "en": "A cofactor is not a reciprocal.",
+        "hi": "सहखंड व्युत्क्रम नहीं।"
+       },
+       {
+        "en": "That is the sign rule.",
+        "hi": "यही चिह्न नियम है।"
+       },
+       {
+        "en": "That is only the minor.",
+        "hi": "वह सिर्फ़ उपसारणिक।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For [[1, 2], [3, 4]], the cofactor of a₁₂ is",
+       "hi": "[[1, 2], [3, 4]] के लिए a₁₂ का सहखंड है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sign is minus.",
+        "hi": "चिह्न माइनस है।"
+       },
+       {
+        "en": "2 was removed with the column.",
+        "hi": "2 स्तंभ के साथ हटा।"
+       },
+       {
+        "en": "4 is not the minor.",
+        "hi": "4 उपसारणिक नहीं।"
+       },
+       {
+        "en": "Minor 3 with a minus sign.",
+        "hi": "उपसारणिक 3, चिह्न माइनस।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Expanding along any row gives",
+       "hi": "किसी भी पंक्ति के साथ प्रसार देता है"
+      },
+      "options": [
+       {
+        "en": "the same determinant",
+        "hi": "वही सारणिक"
+       },
+       {
+        "en": "a different determinant",
+        "hi": "अलग सारणिक"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "twice the determinant",
+        "hi": "सारणिक का दुगना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The value does not depend on the row.",
+        "hi": "मान पंक्ति पर नहीं टिकता।"
+       },
+       {
+        "en": "It must agree.",
+        "hi": "उसे मिलना चाहिए।"
+       },
+       {
+        "en": "Only dependent rows give zero.",
+        "hi": "सिर्फ़ निर्भर पंक्तियाँ शून्य देतीं।"
+       },
+       {
+        "en": "No doubling.",
+        "hi": "कोई दुगना नहीं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The number of cofactors a 3 × 3 matrix has is",
+       "hi": "3 × 3 आव्यूह में सहखंडों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Every entry has one.",
+        "hi": "हर प्रविष्टि का होता है।"
+       },
+       {
+        "en": "One per entry.",
+        "hi": "हर प्रविष्टि का एक।"
+       },
+       {
+        "en": "Three would be one row.",
+        "hi": "तीन एक पंक्ति होते।"
+       },
+       {
+        "en": "Six would be off-diagonal only.",
+        "hi": "छह सिर्फ़ बाहर के होते।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If a row of a determinant is all zeros, the determinant is",
+       "hi": "यदि सारणिक की कोई पंक्ति सब शून्य हो, सारणिक है"
+      },
+      "options": [
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "the other rows' sum",
+        "hi": "बाक़ी पंक्तियों का जोड़"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is defined.",
+        "hi": "वह परिभाषित है।"
+       },
+       {
+        "en": "A determinant is not a sum of rows.",
+        "hi": "सारणिक पंक्तियों का जोड़ नहीं।"
+       },
+       {
+        "en": "Every term of the expansion has a zero.",
+        "hi": "प्रसार का हर पद शून्य से गुणा।"
+       },
+       {
+        "en": "Not 1.",
+        "hi": "1 नहीं।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The cofactor of a₃₂ in a 3 × 3 determinant has sign",
+       "hi": "3 × 3 सारणिक में a₃₂ के सहखंड का चिह्न है"
+      },
+      "options": [
+       {
+        "en": "plus",
+        "hi": "प्लस"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "minus",
+        "hi": "माइनस"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Plus needs an even sum.",
+        "hi": "प्लस के लिए सम जोड़।"
+       },
+       {
+        "en": "A cofactor is not zero.",
+        "hi": "सहखंड शून्य नहीं।"
+       },
+       {
+        "en": "One sign only.",
+        "hi": "एक ही चिह्न।"
+       },
+       {
+        "en": "3 + 2 = 5, odd.",
+        "hi": "3 + 2 = 5, विषम।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Adjoint and inverse of a matrix",
+    "hi": "आव्यूह का सहखंडज और प्रतिलोम"
+   },
+   "short": {
+    "en": "Adjoint and inverse",
+    "hi": "सहखंडज और प्रतिलोम"
+   },
+   "minutes": 14,
+   "ncert": [
+    "4.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Build the adjoint from the cofactors.",
+     "hi": "सहखंडों से सहखंडज बनाना।"
+    },
+    {
+     "en": "Write A⁻¹ = adj A / |A|.",
+     "hi": "A⁻¹ = adj A / |A| लिखना।"
+    },
+    {
+     "en": "Say why a zero determinant blocks the inverse.",
+     "hi": "शून्य सारणिक प्रतिलोम क्यों रोकता है, यह बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Adjoint",
+     "hi": "सहखंडज",
+     "gloss": {
+      "en": "The transpose of the matrix of cofactors.",
+      "hi": "सहखंडों के आव्यूह का परिवर्त।"
+     }
+    },
+    {
+     "en": "Inverse",
+     "hi": "प्रतिलोम",
+     "gloss": {
+      "en": "The matrix that undoes A.",
+      "hi": "वह आव्यूह जो A को उलटता है।"
+     }
+    },
+    {
+     "en": "Singular matrix",
+     "hi": "अव्युत्क्रमणीय आव्यूह",
+     "gloss": {
+      "en": "A square matrix whose determinant is zero.",
+      "hi": "वर्ग आव्यूह जिसका सारणिक शून्य हो।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: the cofactor of aᵢⱼ is",
+      "hi": "इस चैप्टर का टॉपिक 4: aᵢⱼ का सहखंड है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "(−1)^(i+j) times its minor",
+       "hi": "(−1)^(i+j) गुणा उसका उपसारणिक"
+      },
+      "options": [
+       {
+        "en": "(−1)^(i+j) times its minor",
+        "hi": "(−1)^(i+j) गुणा उसका उपसारणिक"
+       },
+       {
+        "en": "its minor",
+        "hi": "उसका उपसारणिक"
+       },
+       {
+        "en": "its reciprocal",
+        "hi": "उसका व्युत्क्रम"
+       },
+       {
+        "en": "always positive",
+        "hi": "हमेशा धनात्मक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The sign depends on the position.",
+        "hi": "चिह्न जगह पर निर्भर।"
+       },
+       {
+        "en": "That is only the minor.",
+        "hi": "वह सिर्फ़ उपसारणिक।"
+       },
+       {
+        "en": "It is not a reciprocal.",
+        "hi": "वह व्युत्क्रम नहीं।"
+       },
+       {
+        "en": "Half the signs are minus.",
+        "hi": "आधे चिह्न माइनस।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A code machine scrambles a message with a matrix. To read the message back, the receiver needs one specific matrix: the inverse.",
+      "hi": "कोड मशीन संदेश को आव्यूह से उलझाती है। संदेश वापस पढ़ने के लिए पाने वाले को एक ख़ास आव्यूह चाहिए: प्रतिलोम।"
+     },
+     "question": {
+      "en": "How is that inverse built from the numbers of the matrix?",
+      "hi": "वह प्रतिलोम आव्यूह के अंकों से कैसे बनता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Cofactors, then a division",
+      "hi": "पहले सहखंड, फिर भाग"
+     },
+     "plain": {
+      "en": "Replace every entry by its cofactor, transpose that grid to get the adjoint, and divide by the determinant.",
+      "hi": "हर प्रविष्टि की जगह उसका सहखंड रखो, उस जाली का परिवर्त लो तो सहखंडज मिलता है, और सारणिक से भाग दो।"
+     },
+     "body": [
+      {
+       "en": "A⁻¹ = adj A / |A|, so the adjoint supplies the numbers and the determinant supplies the divisor.",
+       "hi": "A⁻¹ = adj A / |A|, इसलिए सहखंडज अंक देता है और सारणिक भाजक।"
+      },
+      {
+       "en": "If |A| = 0 the division cannot be done, and the matrix is singular: no inverse exists.",
+       "hi": "अगर |A| = 0 तो भाग नहीं हो सकता, और आव्यूह अव्युत्क्रमणीय है: कोई प्रतिलोम नहीं।"
+      },
+      {
+       "en": "A · adj A = |A| I, which is why the division restores the identity.",
+       "hi": "A · adj A = |A| I, इसीलिए भाग देने पर तत्समक लौटता है।"
+      }
+     ],
+     "board": {
+      "en": "A⁻¹ = (1/|A|) adj A, and adj A is the transpose of the cofactor matrix.",
+      "hi": "A⁻¹ = (1/|A|) adj A, और adj A सहखंड आव्यूह का परिवर्त है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three steps to the inverse",
+      "hi": "प्रतिलोम तक तीन क़दम"
+     },
+     "caption": {
+      "en": "A matrix, its cofactor grid, the transposed adjoint, and the inverse after dividing by the determinant.",
+      "hi": "आव्यूह, उसका सहखंड जाल, परिवर्त सहखंडज, और सारणिक से भाग देने पर प्रतिलोम।"
+     },
+     "alt": {
+      "en": "A table of the three steps from a matrix to its inverse, with the singular case noted.",
+      "hi": "आव्यूह से प्रतिलोम तक के तीन क़दमों की तालिका, अव्युत्क्रमणीय हालत के साथ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\" style=\"font-size:12.5px\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From A to A⁻¹",
+       "hi": "A से A⁻¹ तक"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it says",
+       "hi": "क्या कहता"
+      },
+      "r1": {
+       "en": "cofactors",
+       "hi": "सहखंड"
+      },
+      "r1b": {
+       "en": "cofactor of every entry",
+       "hi": "हर प्रविष्टि का सहखंड"
+      },
+      "r2": {
+       "en": "adjoint",
+       "hi": "सहखंडज"
+      },
+      "r2b": {
+       "en": "transpose: the adjoint",
+       "hi": "परिवर्त: सहखंडज"
+      },
+      "r3": {
+       "en": "inverse",
+       "hi": "प्रतिलोम"
+      },
+      "r3b": {
+       "en": "divide by the determinant",
+       "hi": "सारणिक से भाग"
+      },
+      "r4": {
+       "en": "singular matrix",
+       "hi": "अव्युत्क्रमणीय"
+      },
+      "r4b": {
+       "en": "determinant zero, no inverse",
+       "hi": "सारणिक शून्य, प्रतिलोम नहीं"
+      },
+      "r5": {
+       "en": "check",
+       "hi": "जाँच"
+      },
+      "r5b": {
+       "en": "A times A⁻¹ = I",
+       "hi": "A गुणा A⁻¹ = I"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find A⁻¹ for A = [[2, 1], [1, 1]].",
+      "hi": "A = [[2, 1], [1, 1]] के लिए A⁻¹ निकालो।"
+     },
+     "steps": [
+      {
+       "en": "|A| = 2×1 − 1×1 = 1.",
+       "hi": "|A| = 2×1 − 1×1 = 1।"
+      },
+      {
+       "en": "Cofactors: C₁₁ = 1, C₁₂ = −1, C₂₁ = −1, C₂₂ = 2.",
+       "hi": "सहखंड: C₁₁ = 1, C₁₂ = −1, C₂₁ = −1, C₂₂ = 2।"
+      },
+      {
+       "en": "The cofactor grid is [[1, −1], [−1, 2]] and it is already symmetric, so the adjoint is the same.",
+       "hi": "सहखंड जाल [[1, −1], [−1, 2]] है और वह सममित है, इसलिए सहखंडज वही है।"
+      },
+      {
+       "en": "Dividing by 1 leaves A⁻¹ = [[1, −1], [−1, 2]].",
+       "hi": "1 से भाग देने पर A⁻¹ = [[1, −1], [−1, 2]] रहता है।"
+      }
+     ],
+     "answer": {
+      "en": "A⁻¹ = [[1, −1], [−1, 2]].",
+      "hi": "A⁻¹ = [[1, −1], [−1, 2]]।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now try B = [[1, 2], [2, 4]].",
+       "hi": "अब B = [[1, 2], [2, 4]] लो।"
+      },
+      "shown": [
+       {
+        "en": "|B| = 4 − 4 = 0, so B has no inverse.",
+        "hi": "|B| = 4 − 4 = 0, इसलिए B का प्रतिलोम नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "B = [[1, 2], [2, 4]] is",
+        "hi": "B = [[1, 2], [2, 4]] है"
+       },
+       "options": [
+        {
+         "en": "skew symmetric",
+         "hi": "विषम सममित"
+        },
+        {
+         "en": "singular",
+         "hi": "अव्युत्क्रमणीय"
+        },
+        {
+         "en": "invertible",
+         "hi": "प्रतिलोमनीय"
+        },
+        {
+         "en": "the identity",
+         "hi": "तत्समक"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "It is symmetric.",
+         "hi": "वह सममित है।"
+        },
+        {
+         "en": "Its determinant is zero.",
+         "hi": "उसका सारणिक शून्य है।"
+        },
+        {
+         "en": "Zero blocks the inverse.",
+         "hi": "शून्य प्रतिलोम रोकता है।"
+        },
+        {
+         "en": "The identity has 1 and 0.",
+         "hi": "तत्समक में 1 और 0।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch04-inverse-steps",
+     "before": {
+      "en": "The lab walks from minors to cofactors to the adjoint and then to the inverse.",
+      "hi": "लैब उपसारणिक से सहखंड, फिर सहखंडज और फिर प्रतिलोम तक ले जाती है।"
+     },
+     "after": {
+      "en": "The product A · adj A came out as |A| times the identity, which is why the division works.",
+      "hi": "गुणनफल A · adj A, |A| गुणा तत्समक आया, इसीलिए भाग चलता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Determinant first: if it is zero, stop.",
+      "hi": "पहले सारणिक: शून्य हो तो रुक जाओ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A⁻¹ exists only when",
+       "hi": "A⁻¹ तभी है जब"
+      },
+      "options": [
+       {
+        "en": "A is diagonal",
+        "hi": "A विकर्ण हो"
+       },
+       {
+        "en": "A is a row matrix",
+        "hi": "A पंक्ति आव्यूह हो"
+       },
+       {
+        "en": "|A| is not zero",
+        "hi": "|A| शून्य न हो"
+       },
+       {
+        "en": "A is symmetric",
+        "hi": "A सममित हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Diagonal is a special case.",
+        "hi": "विकर्ण ख़ास हालत।"
+       },
+       {
+        "en": "A row matrix has no inverse.",
+        "hi": "पंक्ति आव्यूह का प्रतिलोम नहीं।"
+       },
+       {
+        "en": "The division needs a non-zero divisor.",
+        "hi": "भाग के लिए शून्य नहीं चाहिए।"
+       },
+       {
+        "en": "Symmetry is not needed.",
+        "hi": "सममिति ज़रूरी नहीं।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The adjoint is the cofactor matrix itself.",
+      "hi": "सहखंडज सहखंड आव्यूह ख़ुद है।"
+     },
+     "right": {
+      "en": "The adjoint is its transpose, so the two differ whenever the grid is not symmetric.",
+      "hi": "सहखंडज उसका परिवर्त है, इसलिए जब जाल सममित न हो तो दोनों अलग होते हैं।"
+     },
+     "why": {
+      "en": "Writing the cofactors in place and forgetting the transpose is the usual mistake.",
+      "hi": "सहखंड जगह पर लिखकर परिवर्त भूलना आम ग़लती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A⁻¹ = adj A / |A|, with the adjoint the transpose of the cofactor grid.",
+       "hi": "A⁻¹ = adj A / |A|, सहखंडज सहखंड जाल का परिवर्त।"
+      },
+      {
+       "en": "A · adj A = |A| I.",
+       "hi": "A · adj A = |A| I।"
+      },
+      {
+       "en": "A zero determinant means no inverse.",
+       "hi": "शून्य सारणिक का मतलब प्रतिलोम नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The inverse is the adjoint divided by the determinant, so the code machine needs a non-zero determinant to have a key at all.",
+      "hi": "प्रतिलोम सहखंडज बटा सारणिक है, इसलिए कोड मशीन को चाबी तभी मिलती है जब सारणिक शून्य न हो।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A⁻¹ equals",
+       "hi": "A⁻¹ बराबर है"
+      },
+      "options": [
+       {
+        "en": "|A| × adj A",
+        "hi": "|A| × सहखंडज"
+       },
+       {
+        "en": "adj A × A",
+        "hi": "सहखंडज × A"
+       },
+       {
+        "en": "|A| ÷ adj A",
+        "hi": "|A| ÷ सहखंडज"
+       },
+       {
+        "en": "adj A ÷ |A|",
+        "hi": "सहखंडज ÷ |A|"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That multiplies.",
+        "hi": "वह गुणा करता।"
+       },
+       {
+        "en": "That is |A| I, not the inverse.",
+        "hi": "वह |A| I है, प्रतिलोम नहीं।"
+       },
+       {
+        "en": "The division is the other way.",
+        "hi": "भाग उलटा है।"
+       },
+       {
+        "en": "Divide the adjoint by the determinant.",
+        "hi": "सहखंडज को सारणिक से भाग दो।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = [[1, 2], [3, 4]], |A| is",
+       "hi": "A = [[1, 2], [3, 4]] के लिए |A| है"
+      },
+      "options": [
+       {
+        "en": "−2",
+        "hi": "−2"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "−10",
+        "hi": "−10"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 − 6 = −2.",
+        "hi": "4 − 6 = −2।"
+       },
+       {
+        "en": "Sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "वह जोड़ता।"
+       },
+       {
+        "en": "That adds with a minus.",
+        "hi": "वह घटाकर ऋण करता।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A · adj A equals",
+       "hi": "A · adj A बराबर है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "|A| I",
+        "hi": "|A| I"
+       },
+       {
+        "en": "I",
+        "hi": "I"
+       },
+       {
+        "en": "A²",
+        "hi": "A²"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only for singular A.",
+        "hi": "सिर्फ़ अव्युत्क्रमणीय A के लिए।"
+       },
+       {
+        "en": "The determinant scales the identity.",
+        "hi": "सारणिक तत्समक को गुणा करता।"
+       },
+       {
+        "en": "Only when |A| = 1.",
+        "hi": "सिर्फ़ जब |A| = 1।"
+       },
+       {
+        "en": "It is not A squared.",
+        "hi": "वह A का वर्ग नहीं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The adjoint is",
+       "hi": "सहखंडज है"
+      },
+      "options": [
+       {
+        "en": "the inverse matrix",
+        "hi": "प्रतिलोम आव्यूह"
+       },
+       {
+        "en": "the minor matrix",
+        "hi": "उपसारणिक आव्यूह"
+       },
+       {
+        "en": "the transpose of the cofactor matrix",
+        "hi": "सहखंड आव्यूह का परिवर्त"
+       },
+       {
+        "en": "the cofactor matrix",
+        "hi": "सहखंड आव्यूह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The inverse needs a division.",
+        "hi": "प्रतिलोम में भाग चाहिए।"
+       },
+       {
+        "en": "Minors are not cofactors.",
+        "hi": "उपसारणिक सहखंड नहीं।"
+       },
+       {
+        "en": "Transpose after cofactors.",
+        "hi": "सहखंड के बाद परिवर्त।"
+       },
+       {
+        "en": "The transpose is missing.",
+        "hi": "परिवर्त छूट जाता।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If |A| = 0, then A",
+       "hi": "यदि |A| = 0, तो A"
+      },
+      "options": [
+       {
+        "en": "has inverse A",
+        "hi": "प्रतिलोम A है"
+       },
+       {
+        "en": "is the identity",
+        "hi": "तत्समक है"
+       },
+       {
+        "en": "is a row matrix",
+        "hi": "पंक्ति आव्यूह है"
+       },
+       {
+        "en": "is singular",
+        "hi": "अव्युत्क्रमणीय है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No inverse exists.",
+        "hi": "कोई प्रतिलोम नहीं।"
+       },
+       {
+        "en": "The identity has 1.",
+        "hi": "तत्समक का 1।"
+       },
+       {
+        "en": "Shape is separate.",
+        "hi": "आकार अलग।"
+       },
+       {
+        "en": "No division by zero.",
+        "hi": "शून्य से भाग नहीं।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For A = [[2, 1], [1, 1]], the cofactor grid is",
+       "hi": "A = [[2, 1], [1, 1]] के लिए सहखंड जाल है"
+      },
+      "options": [
+       {
+        "en": "[[1, −1], [−1, 2]]",
+        "hi": "[[1, −1], [−1, 2]]"
+       },
+       {
+        "en": "[[2, −1], [−1, 1]]",
+        "hi": "[[2, −1], [−1, 1]]"
+       },
+       {
+        "en": "[[1, 1], [1, 2]]",
+        "hi": "[[1, 1], [1, 2]]"
+       },
+       {
+        "en": "[[2, 1], [1, 1]]",
+        "hi": "[[2, 1], [1, 1]]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "C₁₁ = 1, C₁₂ = −1, C₂₁ = −1, C₂₂ = 2.",
+        "hi": "C₁₁ = 1, C₁₂ = −1, C₂₁ = −1, C₂₂ = 2।"
+       },
+       {
+        "en": "The diagonal entries are the cofactors of a₂₂ and a₁₁.",
+        "hi": "विकर्ण प्रविष्टियाँ a₂₂ और a₁₁ के सहखंड।"
+       },
+       {
+        "en": "The signs are wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "That is A itself.",
+        "hi": "वह A ख़ुद।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A diagonal matrix [[3, 0], [0, 4]] has inverse",
+       "hi": "विकर्ण आव्यूह [[3, 0], [0, 4]] का प्रतिलोम है"
+      },
+      "options": [
+       {
+        "en": "[[0, 0], [0, 0]]",
+        "hi": "[[0, 0], [0, 0]]"
+       },
+       {
+        "en": "[[1/3, 0], [0, 1/4]]",
+        "hi": "[[1/3, 0], [0, 1/4]]"
+       },
+       {
+        "en": "[[3, 0], [0, 4]]",
+        "hi": "[[3, 0], [0, 4]]"
+       },
+       {
+        "en": "[[4, 0], [0, 3]]",
+        "hi": "[[4, 0], [0, 3]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Zero is not the inverse.",
+        "hi": "शून्य प्रतिलोम नहीं।"
+       },
+       {
+        "en": "Each diagonal entry inverts.",
+        "hi": "हर विकर्ण प्रविष्टि उलटती।"
+       },
+       {
+        "en": "That is A.",
+        "hi": "वह A है।"
+       },
+       {
+        "en": "Swapping is not inverting.",
+        "hi": "बदलना उलटना नहीं।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The inverse of the identity matrix is",
+       "hi": "तत्समक आव्यूह का प्रतिलोम है"
+      },
+      "options": [
+       {
+        "en": "2I",
+        "hi": "2I"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक"
+       },
+       {
+        "en": "the zero matrix",
+        "hi": "शून्य आव्यूह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2I would give 2I squared.",
+        "hi": "2I से 2I का वर्ग।"
+       },
+       {
+        "en": "Its determinant is 1.",
+        "hi": "उसका सारणिक 1 है।"
+       },
+       {
+        "en": "I times I is I.",
+        "hi": "I गुणा I, I है।"
+       },
+       {
+        "en": "Zero has no inverse.",
+        "hi": "शून्य का प्रतिलोम नहीं।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Applications: consistency and solving linear equations",
+    "hi": "अनुप्रयोग: संगति और रैखिक समीकरण हल करना"
+   },
+   "short": {
+    "en": "Solving equations with A⁻¹",
+    "hi": "A⁻¹ से समीकरण हल करना"
+   },
+   "minutes": 15,
+   "ncert": [
+    "4.6"
+   ],
+   "outcomes": [
+    {
+     "en": "Write two linear equations as one matrix equation AX = B.",
+     "hi": "दो रैखिक समीकरणों को एक आव्यूह समीकरण AX = B के रूप में लिखना।"
+    },
+    {
+     "en": "Solve AX = B with X = A⁻¹B when the determinant is not zero.",
+     "hi": "सारणिक शून्य न हो तो X = A⁻¹B से AX = B हल करना।"
+    },
+    {
+     "en": "Use a zero determinant to spot a system with no unique solution.",
+     "hi": "शून्य सारणिक से बिना अकेले हल वाला निकाय पहचानना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Matrix equation",
+     "hi": "आव्यूह समीकरण",
+     "gloss": {
+      "en": "Several equations written as AX = B.",
+      "hi": "कई समीकरण AX = B के रूप में।"
+     }
+    },
+    {
+     "en": "Consistent system",
+     "hi": "संगत निकाय",
+     "gloss": {
+      "en": "A system that has at least one solution.",
+      "hi": "जिस निकाय का कम से कम एक हल हो।"
+     }
+    },
+    {
+     "en": "Unique solution",
+     "hi": "अकेला हल",
+     "gloss": {
+      "en": "Exactly one set of values satisfies the system.",
+      "hi": "ठीक एक मान-समूह निकाय को संतुष्ट करता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 5: A⁻¹ exists only when",
+      "hi": "इस चैप्टर का टॉपिक 5: A⁻¹ तभी है जब"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "|A| is not zero",
+       "hi": "|A| शून्य न हो"
+      },
+      "options": [
+       {
+        "en": "A is symmetric",
+        "hi": "A सममित हो"
+       },
+       {
+        "en": "A is diagonal",
+        "hi": "A विकर्ण हो"
+       },
+       {
+        "en": "A is square",
+        "hi": "A वर्ग हो"
+       },
+       {
+        "en": "|A| is not zero",
+        "hi": "|A| शून्य न हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Symmetry is not needed.",
+        "hi": "सममिति ज़रूरी नहीं।"
+       },
+       {
+        "en": "Diagonal is a case.",
+        "hi": "विकर्ण एक हालत।"
+       },
+       {
+        "en": "Every such A is square, but not every square inverts.",
+        "hi": "ऐसा A वर्ग है, पर हर वर्ग उलटता नहीं।"
+       },
+       {
+        "en": "The division needs a non-zero divisor.",
+        "hi": "भाग के लिए शून्य न हो।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Equations in a box",
+      "hi": "समीकरण एक डिब्बे में"
+     },
+     "plain": {
+      "en": "The coefficients of the unknowns make the matrix A, the unknowns make the column X, and the totals make B.",
+      "hi": "अज्ञात के गुणांक आव्यूह A बनाते हैं, अज्ञात स्तंभ X, और कुल जोड़ B।"
+     },
+     "body": [
+      {
+       "en": "2x + y = 70 and x + 3y = 110 become [[2, 1], [1, 3]] times [[x], [y]] equals [[70], [110]].",
+       "hi": "2x + y = 70 और x + 3y = 110, [[2, 1], [1, 3]] गुणा [[x], [y]] बराबर [[70], [110]] बनते हैं।"
+      },
+      {
+       "en": "If |A| is not zero, multiply both sides by A⁻¹ on the left: X = A⁻¹B.",
+       "hi": "अगर |A| शून्य न हो, दोनों तरफ़ बाएँ से A⁻¹ से गुणा करो: X = A⁻¹B।"
+      },
+      {
+       "en": "If |A| = 0, the equations carry the same information twice or contradict each other, so there is no unique solution.",
+       "hi": "अगर |A| = 0, समीकरण एक ही जानकारी दो बार देते हैं या एक-दूसरे के उलट हैं, इसलिए अकेला हल नहीं।"
+      }
+     ],
+     "board": {
+      "en": "AX = B has the unique solution X = A⁻¹B when |A| ≠ 0.",
+      "hi": "जब |A| ≠ 0 तो AX = B का अकेला हल X = A⁻¹B है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From words to one equation",
+      "hi": "शब्दों से एक समीकरण तक"
+     },
+     "caption": {
+      "en": "Two word problems turned into rows of coefficients, then into AX = B, then solved by A⁻¹B.",
+      "hi": "दो सवाल गुणांक की पंक्तियों में बदलते, फिर AX = B, फिर A⁻¹B से हल।"
+     },
+     "alt": {
+      "en": "A table showing the two equations, the matrix A, the columns X and B, and the solution step.",
+      "hi": "दो समीकरण, आव्यूह A, स्तंभ X और B, और हल का क़दम दिखाने वाली तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "The system in a box",
+       "hi": "निकाय एक डिब्बे में"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it looks like",
+       "hi": "कैसा दिखता है"
+      },
+      "r1": {
+       "en": "equations",
+       "hi": "समीकरण"
+      },
+      "r1b": {
+       "en": "2x + y = 70",
+       "hi": "2x + y = 70"
+      },
+      "r2": {
+       "en": "matrix equation",
+       "hi": "आव्यूह समीकरण"
+      },
+      "r2b": {
+       "en": "AX = B",
+       "hi": "AX = B"
+      },
+      "r3": {
+       "en": "solution",
+       "hi": "हल"
+      },
+      "r3b": {
+       "en": "X = A⁻¹B",
+       "hi": "X = A⁻¹B"
+      },
+      "r4": {
+       "en": "unique solution",
+       "hi": "अकेला हल"
+      },
+      "r4b": {
+       "en": "needs |A| not zero",
+       "hi": "|A| शून्य न हो"
+      },
+      "r5": {
+       "en": "consistent system",
+       "hi": "संगत निकाय"
+      },
+      "r5b": {
+       "en": "has at least one solution",
+       "hi": "कम से कम एक हल"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve 2x + y = 70 and x + 3y = 110.",
+      "hi": "2x + y = 70 और x + 3y = 110 हल करो।"
+     },
+     "steps": [
+      {
+       "en": "A = [[2, 1], [1, 3]], X = [[x], [y]], B = [[70], [110]].",
+       "hi": "A = [[2, 1], [1, 3]], X = [[x], [y]], B = [[70], [110]]।"
+      },
+      {
+       "en": "|A| = 6 − 1 = 5, not zero, so the solution is unique.",
+       "hi": "|A| = 6 − 1 = 5, शून्य नहीं, इसलिए हल अकेला है।"
+      },
+      {
+       "en": "A⁻¹ = (1/5)[[3, −1], [−1, 2]].",
+       "hi": "A⁻¹ = (1/5)[[3, −1], [−1, 2]]।"
+      },
+      {
+       "en": "X = A⁻¹B = (1/5)[[3×70 − 1×110], [−1×70 + 2×110]] = (1/5)[[100], [150]] = [[20], [30]].",
+       "hi": "X = A⁻¹B = (1/5)[[3×70 − 1×110], [−1×70 + 2×110]] = (1/5)[[100], [150]] = [[20], [30]]।"
+      }
+     ],
+     "answer": {
+      "en": "A pen costs ₹20 and a notebook ₹30.",
+      "hi": "एक पेन ₹20 और एक कॉपी ₹30 की।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now take 2x + y = 70 and 4x + 2y = 150.",
+       "hi": "अब 2x + y = 70 और 4x + 2y = 150 लो।"
+      },
+      "shown": [
+       {
+        "en": "|A| = 4 − 4 = 0, so there is no unique solution.",
+        "hi": "|A| = 4 − 4 = 0, इसलिए अकेला हल नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For 2x + y = 70 and 4x + 2y = 150, the system",
+        "hi": "2x + y = 70 और 4x + 2y = 150 के लिए निकाय"
+       },
+       "options": [
+        {
+         "en": "has no unique solution",
+         "hi": "का अकेला हल नहीं"
+        },
+        {
+         "en": "has one solution",
+         "hi": "का एक हल है"
+        },
+        {
+         "en": "has x = 0",
+         "hi": "में x = 0"
+        },
+        {
+         "en": "is the identity",
+         "hi": "तत्समक है"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "The determinant is zero.",
+         "hi": "सारणिक शून्य है।"
+        },
+        {
+         "en": "A unique solution needs |A| not zero.",
+         "hi": "अकेले हल के लिए |A| शून्य न हो।"
+        },
+        {
+         "en": "The equations do not allow x = 0.",
+         "hi": "समीकरण x = 0 नहीं देते।"
+        },
+        {
+         "en": "A system is not a matrix.",
+         "hi": "निकाय आव्यूह नहीं।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch04-solve-system",
+     "before": {
+      "en": "The lab solves two equations with A⁻¹ and draws the two lines crossing at the solution.",
+      "hi": "लैब A⁻¹ से दो समीकरण हल करती है और दोनों रेखाएँ हल पर काटती दिखाती है।"
+     },
+     "after": {
+      "en": "When the determinant went to zero the lines became parallel, and no crossing point was left.",
+      "hi": "जब सारणिक शून्य हुआ, रेखाएँ समांतर हो गईं और कोई कटान बिंदु नहीं बचा।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write A, X and B before doing anything else.",
+      "hi": "कुछ भी करने से पहले A, X और B लिखो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The equations x + y = 5 and x − y = 1 give A =",
+       "hi": "समीकरण x + y = 5 और x − y = 1 से A ="
+      },
+      "options": [
+       {
+        "en": "[[5, 1], [1, 1]]",
+        "hi": "[[5, 1], [1, 1]]"
+       },
+       {
+        "en": "[[1, 1], [1, −1]]",
+        "hi": "[[1, 1], [1, −1]]"
+       },
+       {
+        "en": "[[5], [1]]",
+        "hi": "[[5], [1]]"
+       },
+       {
+        "en": "[[1, −1], [1, 1]]",
+        "hi": "[[1, −1], [1, 1]]"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That mixes totals with coefficients.",
+        "hi": "वह कुल जोड़ गुणांक से मिलाता।"
+       },
+       {
+        "en": "Coefficients of x and y in order.",
+        "hi": "x और y के गुणांक क्रम से।"
+       },
+       {
+        "en": "That is B.",
+        "hi": "वह B है।"
+       },
+       {
+        "en": "The rows are swapped.",
+        "hi": "पंक्तियाँ बदली हैं।"
+       }
+      ],
+      "id": "t06-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Every system with a square A has one solution.",
+      "hi": "वर्ग A वाले हर निकाय का एक हल होता है।"
+     },
+     "right": {
+      "en": "A unique solution needs a non-zero determinant; a zero determinant means none or infinitely many.",
+      "hi": "अकेले हल के लिए शून्य न सारणिक चाहिए; शून्य सारणिक का मतलब कोई हल नहीं या अनंत।"
+     },
+     "why": {
+      "en": "The shop's second system had a zero determinant, so it could not price the items at all.",
+      "hi": "दुकान के दूसरे निकाय का सारणिक शून्य था, इसलिए वह दाम तय ही नहीं कर सका।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Write the system as AX = B, then X = A⁻¹B when |A| ≠ 0.",
+       "hi": "निकाय को AX = B लिखो, फिर |A| ≠ 0 पर X = A⁻¹B।"
+      },
+      {
+       "en": "A zero determinant means no unique solution.",
+       "hi": "शून्य सारणिक का मतलब अकेला हल नहीं।"
+      },
+      {
+       "en": "The solution column gives the unknowns in the order of the columns of A.",
+       "hi": "हल स्तंभ A के स्तंभों के क्रम में अज्ञात देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Two prices become one matrix equation: the coefficients make A, the prices make X, the totals make B, and X = A⁻¹B gives ₹20 and ₹30.",
+      "hi": "दो कीमतें एक आव्यूह समीकरण बन जाती हैं: गुणांक A, कीमतें X, कुल जोड़ B, और X = A⁻¹B से ₹20 और ₹30 मिलते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The system x + y = 5, x − y = 1 has A equal to",
+       "hi": "निकाय x + y = 5, x − y = 1 में A है"
+      },
+      "options": [
+       {
+        "en": "[[1, 5], [1, 1]]",
+        "hi": "[[1, 5], [1, 1]]"
+       },
+       {
+        "en": "[[1, −1], [1, 1]]",
+        "hi": "[[1, −1], [1, 1]]"
+       },
+       {
+        "en": "[[1, 1], [1, −1]]",
+        "hi": "[[1, 1], [1, −1]]"
+       },
+       {
+        "en": "[[5], [1]]",
+        "hi": "[[5], [1]]"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Totals are in B.",
+        "hi": "कुल जोड़ B में।"
+       },
+       {
+        "en": "Rows are swapped.",
+        "hi": "पंक्तियाँ बदली।"
+       },
+       {
+        "en": "Coefficients in order.",
+        "hi": "गुणांक क्रम से।"
+       },
+       {
+        "en": "That is B.",
+        "hi": "वह B है।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For that system, |A| is",
+       "hi": "उस निकाय के लिए |A| है"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "Not zero.",
+        "hi": "शून्य नहीं।"
+       },
+       {
+        "en": "Two products are involved.",
+        "hi": "दो गुणनफल लगते।"
+       },
+       {
+        "en": "−1 − 1 = −2.",
+        "hi": "−1 − 1 = −2।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A system has no unique solution when",
+       "hi": "निकाय का अकेला हल नहीं जब"
+      },
+      "options": [
+       {
+        "en": "|A| = 0",
+        "hi": "|A| = 0"
+       },
+       {
+        "en": "|A| > 0",
+        "hi": "|A| > 0"
+       },
+       {
+        "en": "B = 0",
+        "hi": "B = 0"
+       },
+       {
+        "en": "X = 0",
+        "hi": "X = 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Division by zero fails.",
+        "hi": "शून्य से भाग नहीं।"
+       },
+       {
+        "en": "A positive determinant is fine.",
+        "hi": "धनात्मक सारणिक ठीक।"
+       },
+       {
+        "en": "B = 0 can still have a unique solution.",
+        "hi": "B = 0 का भी अकेला हल हो सकता।"
+       },
+       {
+        "en": "X = 0 is a solution, not a condition.",
+        "hi": "X = 0 हल है, शर्त नहीं।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The solution of AX = B is",
+       "hi": "AX = B का हल है"
+      },
+      "options": [
+       {
+        "en": "X = B⁻¹A",
+        "hi": "X = B⁻¹A"
+       },
+       {
+        "en": "X = A⁻¹B",
+        "hi": "X = A⁻¹B"
+       },
+       {
+        "en": "X = BA⁻¹",
+        "hi": "X = BA⁻¹"
+       },
+       {
+        "en": "X = A/B",
+        "hi": "X = A/B"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "B need not be invertible.",
+        "hi": "B का प्रतिलोम ज़रूरी नहीं।"
+       },
+       {
+        "en": "Multiply on the left by A⁻¹.",
+        "hi": "बाएँ से A⁻¹ से गुणा करो।"
+       },
+       {
+        "en": "Order matters, so this is wrong.",
+        "hi": "क्रम मायने रखता है, यह ग़लत।"
+       },
+       {
+        "en": "Matrices do not divide like numbers.",
+        "hi": "आव्यूह संख्याओं की तरह भाग नहीं होते।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The equations 2x + y = 4 and 4x + 2y = 8 have",
+       "hi": "समीकरण 2x + y = 4 और 4x + 2y = 8 के"
+      },
+      "options": [
+       {
+        "en": "no solution",
+        "hi": "कोई हल नहीं"
+       },
+       {
+        "en": "x = y",
+        "hi": "x = y"
+       },
+       {
+        "en": "infinitely many solutions",
+        "hi": "अनंत हल हैं"
+       },
+       {
+        "en": "one solution",
+        "hi": "एक हल है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The lines coincide, so solutions exist.",
+        "hi": "रेखाएँ एक ही हैं, इसलिए हल हैं।"
+       },
+       {
+        "en": "x = y is only one of many.",
+        "hi": "x = y कई में से एक।"
+       },
+       {
+        "en": "The second equation repeats the first.",
+        "hi": "दूसरा समीकरण पहला दोहराता।"
+       },
+       {
+        "en": "A unique solution needs |A| not zero.",
+        "hi": "अकेले हल के लिए |A| शून्य न हो।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A = [[2, 1], [1, 3]], then A⁻¹ is",
+       "hi": "यदि A = [[2, 1], [1, 3]], तो A⁻¹ है"
+      },
+      "options": [
+       {
+        "en": "(1/5)[[2, −1], [−1, 3]]",
+        "hi": "(1/5)[[2, −1], [−1, 3]]"
+       },
+       {
+        "en": "[[3, −1], [−1, 2]]",
+        "hi": "[[3, −1], [−1, 2]]"
+       },
+       {
+        "en": "(1/5)[[3, 1], [1, 2]]",
+        "hi": "(1/5)[[3, 1], [1, 2]]"
+       },
+       {
+        "en": "(1/5)[[3, −1], [−1, 2]]",
+        "hi": "(1/5)[[3, −1], [−1, 2]]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The diagonal is not swapped.",
+        "hi": "विकर्ण नहीं बदला।"
+       },
+       {
+        "en": "The division by 5 is missing.",
+        "hi": "5 से भाग छूटा।"
+       },
+       {
+        "en": "The signs are wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "Adjoint over determinant 5.",
+        "hi": "सहखंडज बटा सारणिक 5।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A consistent system is one that",
+       "hi": "संगत निकाय वह है जिसका"
+      },
+      "options": [
+       {
+        "en": "has at least one solution",
+        "hi": "कम से कम एक हल हो"
+       },
+       {
+        "en": "has no solution",
+        "hi": "कोई हल न हो"
+       },
+       {
+        "en": "is always unique",
+        "hi": "हमेशा अकेला हो"
+       },
+       {
+        "en": "has a zero determinant",
+        "hi": "सारणिक शून्य हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Consistency means a solution exists.",
+        "hi": "संगति का मतलब हल है।"
+       },
+       {
+        "en": "That is inconsistent.",
+        "hi": "वह असंगत है।"
+       },
+       {
+        "en": "It may have many.",
+        "hi": "कई हो सकते हैं।"
+       },
+       {
+        "en": "A zero determinant may still be consistent.",
+        "hi": "शून्य सारणिक भी संगत हो सकता।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If X = A⁻¹B gives [[20], [30]] for a two-unknown system, then",
+       "hi": "यदि दो अज्ञात वाले निकाय में X = A⁻¹B से [[20], [30]] मिले, तो"
+      },
+      "options": [
+       {
+        "en": "A is singular",
+        "hi": "A अव्युत्क्रमणीय है"
+       },
+       {
+        "en": "the first unknown is 20",
+        "hi": "पहला अज्ञात 20 है"
+       },
+       {
+        "en": "the first unknown is 30",
+        "hi": "पहला अज्ञात 30 है"
+       },
+       {
+        "en": "there is no solution",
+        "hi": "कोई हल नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A was invertible.",
+        "hi": "A प्रतिलोमनीय था।"
+       },
+       {
+        "en": "The column order follows A.",
+        "hi": "स्तंभ क्रम A के अनुसार।"
+       },
+       {
+        "en": "The order is reversed.",
+        "hi": "क्रम उलटा।"
+       },
+       {
+        "en": "A solution exists.",
+        "hi": "हल मौजूद है।"
+       }
+      ],
+      "id": "t06-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "|[[3, 1], [2, 4]]| is",
+     "hi": "|[[3, 1], [2, 4]]| है"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "−10",
+      "hi": "−10"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "14",
+      "hi": "14"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is 4 − 2.",
+      "hi": "वह 4 − 2 है।"
+     },
+     {
+      "en": "Sign is wrong.",
+      "hi": "चिह्न ग़लत।"
+     },
+     {
+      "en": "12 − 2 = 10.",
+      "hi": "12 − 2 = 10।"
+     },
+     {
+      "en": "That adds.",
+      "hi": "वह जोड़ता।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The area of the triangle (0, 0), (6, 0), (0, 5) is",
+     "hi": "त्रिभुज (0, 0), (6, 0), (0, 5) का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "11",
+      "hi": "11"
+     },
+     {
+      "en": "7.5",
+      "hi": "7.5"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That forgets the half.",
+      "hi": "वह आधा भूलता।"
+     },
+     {
+      "en": "That adds.",
+      "hi": "वह जोड़ता।"
+     },
+     {
+      "en": "That halves twice.",
+      "hi": "वह दो बार आधा करता।"
+     },
+     {
+      "en": "Half of 30.",
+      "hi": "30 का आधा।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The cofactor of a₁₂ in [[2, 3], [4, 5]] is",
+     "hi": "[[2, 3], [4, 5]] में a₁₂ का सहखंड है"
+    },
+    "options": [
+     {
+      "en": "−4",
+      "hi": "−4"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "−3",
+      "hi": "−3"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Minor 4 with a minus sign.",
+      "hi": "उपसारणिक 4, चिह्न माइनस।"
+     },
+     {
+      "en": "The sign is minus.",
+      "hi": "चिह्न माइनस।"
+     },
+     {
+      "en": "3 is an entry.",
+      "hi": "3 एक प्रविष्टि है।"
+     },
+     {
+      "en": "5 is an entry.",
+      "hi": "5 एक प्रविष्टि है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A⁻¹ = adj A / |A| fails when",
+     "hi": "A⁻¹ = adj A / |A| तब फेल होता है जब"
+    },
+    "options": [
+     {
+      "en": "A is 2 × 2",
+      "hi": "A, 2 × 2 हो"
+     },
+     {
+      "en": "|A| = 0",
+      "hi": "|A| = 0"
+     },
+     {
+      "en": "|A| = 1",
+      "hi": "|A| = 1"
+     },
+     {
+      "en": "A is symmetric",
+      "hi": "A सममित हो"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Size does not matter.",
+      "hi": "आकार से फ़र्क नहीं।"
+     },
+     {
+      "en": "Division by zero is impossible.",
+      "hi": "शून्य से भाग नहीं।"
+     },
+     {
+      "en": "|A| = 1 is the easiest case.",
+      "hi": "|A| = 1 सबसे आसान।"
+     },
+     {
+      "en": "Symmetry does not matter.",
+      "hi": "सममिति से फ़र्क नहीं।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "If two rows of a determinant are interchanged, its value",
+     "hi": "सारणिक की दो पंक्तियाँ बदलने पर उसका मान"
+    },
+    "options": [
+     {
+      "en": "stays the same",
+      "hi": "वही रहता है"
+     },
+     {
+      "en": "becomes zero",
+      "hi": "शून्य हो जाता है"
+     },
+     {
+      "en": "changes sign",
+      "hi": "चिह्न बदल जाता है"
+     },
+     {
+      "en": "doubles",
+      "hi": "दुगना हो जाता है"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It changes unless it is zero.",
+      "hi": "जब तक शून्य न हो, बदलता।"
+     },
+     {
+      "en": "Only equal rows give zero.",
+      "hi": "बराबर पंक्तियाँ ही शून्य देतीं।"
+     },
+     {
+      "en": "Swapping rows flips the sign.",
+      "hi": "पंक्तियाँ बदलने से चिह्न पलटता।"
+     },
+     {
+      "en": "No doubling.",
+      "hi": "कोई दुगना नहीं।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "The value of |[[1, 2, 3], [4, 5, 6], [7, 8, 9]]| is",
+     "hi": "|[[1, 2, 3], [4, 5, 6], [7, 8, 9]]| का मान है"
+    },
+    "options": [
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "−3",
+      "hi": "−3"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Not 1.",
+      "hi": "1 नहीं।"
+     },
+     {
+      "en": "−3 belongs to another matrix.",
+      "hi": "−3 दूसरे आव्यूह का।"
+     },
+     {
+      "en": "9 is not the value.",
+      "hi": "9 मान नहीं।"
+     },
+     {
+      "en": "The rows are dependent.",
+      "hi": "पंक्तियाँ निर्भर हैं।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For A = [[1, 2], [3, 4]], the cofactor grid is",
+     "hi": "A = [[1, 2], [3, 4]] के लिए सहखंड जाल है"
+    },
+    "options": [
+     {
+      "en": "[[4, −3], [−2, 1]]",
+      "hi": "[[4, −3], [−2, 1]]"
+     },
+     {
+      "en": "[[1, −2], [−3, 4]]",
+      "hi": "[[1, −2], [−3, 4]]"
+     },
+     {
+      "en": "[[4, −2], [−3, 1]]",
+      "hi": "[[4, −2], [−3, 1]]"
+     },
+     {
+      "en": "[[1, 2], [3, 4]]",
+      "hi": "[[1, 2], [3, 4]]"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "C₁₁ = 4, C₁₂ = −3, C₂₁ = −2, C₂₂ = 1.",
+      "hi": "C₁₁ = 4, C₁₂ = −3, C₂₁ = −2, C₂₂ = 1।"
+     },
+     {
+      "en": "The minors are wrong.",
+      "hi": "उपसारणिक ग़लत।"
+     },
+     {
+      "en": "C₁₂ and C₂₁ are swapped.",
+      "hi": "C₁₂ और C₂₁ बदले।"
+     },
+     {
+      "en": "That is A.",
+      "hi": "वह A है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "The system x + 2y = 4, 2x + 4y = 9 has",
+     "hi": "निकाय x + 2y = 4, 2x + 4y = 9 का"
+    },
+    "options": [
+     {
+      "en": "x = 0",
+      "hi": "x = 0"
+     },
+     {
+      "en": "no solution",
+      "hi": "कोई हल नहीं"
+     },
+     {
+      "en": "one solution",
+      "hi": "एक हल"
+     },
+     {
+      "en": "infinitely many solutions",
+      "hi": "अनंत हल"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "x = 0 would need y = 2 and 4y = 9.",
+      "hi": "x = 0 पर y = 2 और 4y = 9 चाहिए।"
+     },
+     {
+      "en": "Zero determinant and the totals disagree.",
+      "hi": "शून्य सारणिक और कुल जोड़ अलग।"
+     },
+     {
+      "en": "A unique solution needs |A| not zero.",
+      "hi": "अकेले हल के लिए |A| शून्य न हो।"
+     },
+     {
+      "en": "The lines are parallel, not the same.",
+      "hi": "रेखाएँ समांतर हैं, एक नहीं।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A determinant is a number, while a matrix is a grid of numbers.",
+     "hi": "सारणिक एक संख्या है, जबकि आव्यूह संख्याओं की जाली है।"
+    },
+    "reason": {
+     "en": "A determinant is worked out from a square matrix and written as a single value.",
+     "hi": "सारणिक वर्ग आव्यूह से निकलकर एक मान के रूप में लिखा जाता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता।"
+     },
+     {
+      "en": "The reason does explain.",
+      "hi": "कारण समझाता।"
+     },
+     {
+      "en": "The assertion is true.",
+      "hi": "कथन सही।"
+     },
+     {
+      "en": "The reason is true too.",
+      "hi": "कारण भी सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "If |A| = 0, then A has an inverse.",
+     "hi": "यदि |A| = 0, तो A का प्रतिलोम है।"
+    },
+    "reason": {
+     "en": "A⁻¹ = adj A / |A| needs a non-zero divisor.",
+     "hi": "A⁻¹ = adj A / |A| को शून्य न भाजक चाहिए।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "कथन गलत, कारण सही।"
+     },
+     {
+      "en": "The division by zero cannot be done.",
+      "hi": "शून्य से भाग नहीं होता।"
+     },
+     {
+      "en": "A zero determinant blocks the inverse.",
+      "hi": "शून्य सारणिक प्रतिलोम रोकता।"
+     },
+     {
+      "en": "The reason is correct.",
+      "hi": "कारण सही है।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Three collinear points give a triangle of area zero.",
+     "hi": "तीन संरेख बिंदु शून्य क्षेत्रफल का त्रिभुज देते हैं।"
+    },
+    "reason": {
+     "en": "The determinant built from them vanishes because one row is a combination of the others.",
+     "hi": "उनसे बना सारणिक शून्य होता है क्योंकि एक पंक्ति बाक़ी का मेल है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता।"
+     },
+     {
+      "en": "The reason does explain.",
+      "hi": "कारण समझाता।"
+     },
+     {
+      "en": "The assertion is true.",
+      "hi": "कथन सही।"
+     },
+     {
+      "en": "The reason is true too.",
+      "hi": "कारण भी सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A cofactor is always positive.",
+     "hi": "सहखंड हमेशा धनात्मक होता है।"
+    },
+    "reason": {
+     "en": "The sign of a cofactor alternates with the position of the entry.",
+     "hi": "सहखंड का चिह्न प्रविष्टि की जगह के साथ बदलता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "कथन गलत, कारण सही।"
+     },
+     {
+      "en": "Half the positions carry a minus sign.",
+      "hi": "आधी जगहों पर माइनस।"
+     },
+     {
+      "en": "The alternating sign makes the assertion false.",
+      "hi": "बदलता चिह्न कथन को गलत करता।"
+     },
+     {
+      "en": "The reason is correct.",
+      "hi": "कारण सही है।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A plot has pegs at A(0, 0), B(8, 0) and C(0, 6). A second plot has pegs at P(1, 1), Q(3, 1) and R(5, 1).",
+     "hi": "एक भूखंड के खूँटे A(0, 0), B(8, 0), C(0, 6) पर हैं। दूसरे भूखंड के खूँटे P(1, 1), Q(3, 1), R(5, 1) पर हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The first plot's area is",
+       "hi": "पहले भूखंड का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the sides.",
+        "hi": "वह भुजाएँ जोड़ता।"
+       },
+       {
+        "en": "That halves twice.",
+        "hi": "वह दो बार आधा करता।"
+       },
+       {
+        "en": "Half of 8 × 6.",
+        "hi": "8 × 6 का आधा।"
+       },
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The determinant for the first plot is",
+       "hi": "पहले भूखंड का सारणिक है"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−48",
+        "hi": "−48"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the area.",
+        "hi": "वह क्षेत्रफल है।"
+       },
+       {
+        "en": "The points are not collinear.",
+        "hi": "बिंदु संरेख नहीं।"
+       },
+       {
+        "en": "This order gives a positive value.",
+        "hi": "यह क्रम धनात्मक देता।"
+       },
+       {
+        "en": "Twice the area.",
+        "hi": "क्षेत्रफल का दुगना।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The second plot's area is",
+       "hi": "दूसरे भूखंड का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "0, because the points are collinear",
+        "hi": "0, क्योंकि बिंदु संरेख हैं"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "All three lie on y = 1.",
+        "hi": "तीनों y = 1 पर हैं।"
+       },
+       {
+        "en": "No height, no area.",
+        "hi": "ऊँचाई नहीं, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "They enclose nothing.",
+        "hi": "वे कुछ घेरते नहीं।"
+       },
+       {
+        "en": "Same reason.",
+        "hi": "वही कारण।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If R moved to (5, 3), the second plot's area would be",
+       "hi": "अगर R, (5, 3) पर जाए, तो दूसरे भूखंड का क्षेत्रफल होगा"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That halves twice.",
+        "hi": "वह दो बार आधा करता।"
+       },
+       {
+        "en": "Base 4 and height 2 give 4.",
+        "hi": "आधार 4 और ऊँचाई 2 से 4।"
+       },
+       {
+        "en": "That forgets the half.",
+        "hi": "वह आधा भूलता।"
+       },
+       {
+        "en": "They are no longer collinear.",
+        "hi": "वे अब संरेख नहीं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop sells two combos: 2 pens and 1 notebook for ₹70, and 1 pen and 3 notebooks for ₹110. The owner writes the prices as a column X.",
+     "hi": "दुकान दो कॉम्बो बेचती है: 2 पेन और 1 कॉपी ₹70 में, और 1 पेन और 3 कॉपी ₹110 में। मालिक कीमतें स्तंभ X में लिखता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The coefficient matrix A is",
+       "hi": "गुणांक आव्यूह A है"
+      },
+      "options": [
+       {
+        "en": "[[70], [110]]",
+        "hi": "[[70], [110]]"
+       },
+       {
+        "en": "[[2, 3], [1, 1]]",
+        "hi": "[[2, 3], [1, 1]]"
+       },
+       {
+        "en": "[[2, 1], [1, 3]]",
+        "hi": "[[2, 1], [1, 3]]"
+       },
+       {
+        "en": "[[1, 2], [3, 1]]",
+        "hi": "[[1, 2], [3, 1]]"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is B.",
+        "hi": "वह B है।"
+       },
+       {
+        "en": "The coefficients are mixed.",
+        "hi": "गुणांक मिले।"
+       },
+       {
+        "en": "Pens first, notebooks second.",
+        "hi": "पहले पेन, फिर कॉपी।"
+       },
+       {
+        "en": "The rows are swapped.",
+        "hi": "पंक्तियाँ बदली।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "|A| is",
+       "hi": "|A| है"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "−5",
+        "hi": "−5"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds.",
+        "hi": "वह जोड़ता।"
+       },
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "The rows are independent.",
+        "hi": "पंक्तियाँ स्वतंत्र।"
+       },
+       {
+        "en": "6 − 1 = 5.",
+        "hi": "6 − 1 = 5।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A⁻¹ is",
+       "hi": "A⁻¹ है"
+      },
+      "options": [
+       {
+        "en": "(1/5)[[3, −1], [−1, 2]]",
+        "hi": "(1/5)[[3, −1], [−1, 2]]"
+       },
+       {
+        "en": "(1/5)[[2, −1], [−1, 3]]",
+        "hi": "(1/5)[[2, −1], [−1, 3]]"
+       },
+       {
+        "en": "[[3, −1], [−1, 2]]",
+        "hi": "[[3, −1], [−1, 2]]"
+       },
+       {
+        "en": "(1/5)[[3, 1], [1, 2]]",
+        "hi": "(1/5)[[3, 1], [1, 2]]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Adjoint over 5.",
+        "hi": "सहखंडज बटा 5।"
+       },
+       {
+        "en": "The diagonal is not swapped.",
+        "hi": "विकर्ण नहीं बदला।"
+       },
+       {
+        "en": "The division by 5 is missing.",
+        "hi": "5 से भाग छूटा।"
+       },
+       {
+        "en": "The signs are wrong.",
+        "hi": "चिह्न ग़लत।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The price of a pen is",
+       "hi": "एक पेन का दाम है"
+      },
+      "options": [
+       {
+        "en": "₹10",
+        "hi": "₹10"
+       },
+       {
+        "en": "₹20",
+        "hi": "₹20"
+       },
+       {
+        "en": "₹30",
+        "hi": "₹30"
+       },
+       {
+        "en": "₹35",
+        "hi": "₹35"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "10 would not satisfy the combos.",
+        "hi": "10 कॉम्बो संतुष्ट नहीं करेगा।"
+       },
+       {
+        "en": "X = A⁻¹B gives 20 first.",
+        "hi": "X = A⁻¹B पहले 20 देता।"
+       },
+       {
+        "en": "30 is the notebook.",
+        "hi": "30 कॉपी का है।"
+       },
+       {
+        "en": "35 is half of 70.",
+        "hi": "35, 70 का आधा।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A message is scrambled by the matrix M = [[2, 1], [1, 1]] and must be read back by the receiver.",
+     "hi": "संदेश आव्यूह M = [[2, 1], [1, 1]] से उलझाया जाता है और पाने वाले को वापस पढ़ना है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The receiver needs",
+       "hi": "पाने वाले को चाहिए"
+      },
+      "options": [
+       {
+        "en": "2M",
+        "hi": "2M"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक"
+       },
+       {
+        "en": "M⁻¹",
+        "hi": "M⁻¹"
+       },
+       {
+        "en": "M′",
+        "hi": "M′"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Doubling scrambles further.",
+        "hi": "दुगना और उलझाता।"
+       },
+       {
+        "en": "The identity changes nothing, so it cannot undo.",
+        "hi": "तत्समक कुछ नहीं बदलता, इसलिए उलट नहीं सकता।"
+       },
+       {
+        "en": "The inverse undoes the scrambling.",
+        "hi": "प्रतिलोम उलझाव उलटता।"
+       },
+       {
+        "en": "Transpose only moves entries.",
+        "hi": "परिवर्त सिर्फ़ प्रविष्टियाँ भेजता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "|M| is",
+       "hi": "|M| है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds.",
+        "hi": "वह जोड़ता।"
+       },
+       {
+        "en": "That is one product.",
+        "hi": "वह एक गुणनफल।"
+       },
+       {
+        "en": "The rows are independent.",
+        "hi": "पंक्तियाँ स्वतंत्र।"
+       },
+       {
+        "en": "2 − 1 = 1.",
+        "hi": "2 − 1 = 1।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "M⁻¹ is",
+       "hi": "M⁻¹ है"
+      },
+      "options": [
+       {
+        "en": "[[1, −1], [−1, 2]]",
+        "hi": "[[1, −1], [−1, 2]]"
+       },
+       {
+        "en": "[[2, −1], [−1, 1]]",
+        "hi": "[[2, −1], [−1, 1]]"
+       },
+       {
+        "en": "[[1, 1], [1, 2]]",
+        "hi": "[[1, 1], [1, 2]]"
+       },
+       {
+        "en": "[[2, 1], [1, 1]]",
+        "hi": "[[2, 1], [1, 1]]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Swap the diagonal, negate the rest, divide by 1.",
+        "hi": "विकर्ण बदलो, बाक़ी ऋण, 1 से भाग।"
+       },
+       {
+        "en": "The diagonal is not swapped.",
+        "hi": "विकर्ण नहीं बदला।"
+       },
+       {
+        "en": "The signs are wrong.",
+        "hi": "चिह्न ग़लत।"
+       },
+       {
+        "en": "That is M.",
+        "hi": "वह M है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If M⁻¹ did not exist, the message could be read back by",
+       "hi": "अगर M⁻¹ न होता, संदेश वापस पढ़ा जा सकता था"
+      },
+      "options": [
+       {
+        "en": "2M",
+        "hi": "2M से"
+       },
+       {
+        "en": "no matrix at all, because information would be lost",
+        "hi": "किसी भी आव्यूह से नहीं, क्योंकि जानकारी खो जाती"
+       },
+       {
+        "en": "the transpose",
+        "hi": "परिवर्त से"
+       },
+       {
+        "en": "the identity",
+        "hi": "तत्समक से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Doubling makes it worse.",
+        "hi": "दुगना और बिगाड़ता।"
+       },
+       {
+        "en": "A singular matrix cannot be undone.",
+        "hi": "अव्युक्रमणीय आव्यूह उलटा नहीं जा सकता।"
+       },
+       {
+        "en": "The transpose is not an inverse.",
+        "hi": "परिवर्त प्रतिलोम नहीं।"
+       },
+       {
+        "en": "The identity does nothing.",
+        "hi": "तत्समक कुछ नहीं करता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Evaluate |[[2, −1, 3], [0, 4, 1], [5, 2, −2]]|.",
+     "hi": "|[[2, −1, 3], [0, 4, 1], [5, 2, −2]]| निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Expanding along the first row: 2(4×(−2) − 1×2) − (−1)(0×(−2) − 1×5) + 3(0×2 − 4×5) = 2(−10) + 1(−5) + 3(−20) = −20 − 5 − 60 = −85.",
+     "hi": "पहली पंक्ति के साथ प्रसार: 2(4×(−2) − 1×2) − (−1)(0×(−2) − 1×5) + 3(0×2 − 4×5) = 2(−10) + 1(−5) + 3(−20) = −20 − 5 − 60 = −85।"
+    },
+    "rubric": [
+     {
+      "en": "Minors correct.",
+      "hi": "उपसारणिक सही।"
+     },
+     {
+      "en": "Signs applied and −85 reached.",
+      "hi": "चिह्न लगे और −85 मिला।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the area of the triangle with vertices (1, 2), (4, 6) and (7, 2).",
+     "hi": "शीर्षों (1, 2), (4, 6), (7, 2) वाले त्रिभुज का क्षेत्रफल निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The determinant is 1(6×1 − 2×1) − 2(4×1 − 7×1) + 1(4×2 − 6×7) using the third column of 1s, which gives 4 + 6 − 34 = −24; half its absolute value is 12 square units. Check: base 6 and height 4 give ½ × 6 × 4 = 12.",
+     "hi": "तीसरे स्तंभ में 1 लेकर सारणिक 1(6×1 − 2×1) − 2(4×1 − 7×1) + 1(4×2 − 6×7) = 4 + 6 − 34 = −24 आता है; निरपेक्ष मान का आधा 12 वर्ग इकाई। जाँच: आधार 6 और ऊँचाई 4 से ½ × 6 × 4 = 12।"
+    },
+    "rubric": [
+     {
+      "en": "Determinant built correctly.",
+      "hi": "सारणिक सही बना।"
+     },
+     {
+      "en": "Area 12 with the half taken.",
+      "hi": "आधा लेकर क्षेत्रफल 12।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find A⁻¹ for A = [[4, 2], [3, 1]].",
+     "hi": "A = [[4, 2], [3, 1]] के लिए A⁻¹ निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "|A| = 4 − 6 = −2. The cofactor grid is [[1, −3], [−2, 4]], which is also the adjoint here after transposing. Dividing by −2 gives A⁻¹ = [[−0.5, 1.5], [1, −2]].",
+     "hi": "|A| = 4 − 6 = −2। सहखंड जाल [[1, −3], [−2, 4]] है, जो परिवर्त के बाद यहाँ सहखंडज भी है। −2 से भाग देने पर A⁻¹ = [[−0.5, 1.5], [1, −2]]।"
+    },
+    "rubric": [
+     {
+      "en": "Determinant correct.",
+      "hi": "सारणिक सही।"
+     },
+     {
+      "en": "Cofactors and division correct.",
+      "hi": "सहखंड और भाग सही।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve 3x + 2y = 12 and x + y = 5 using matrices.",
+     "hi": "आव्यूहों से 3x + 2y = 12 और x + y = 5 हल करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A = [[3, 2], [1, 1]] with |A| = 1, so A⁻¹ = [[1, −2], [−1, 3]]. Then X = A⁻¹B = [[1×12 − 2×5], [−1×12 + 3×5]] = [[2], [3]]. So x = 2 and y = 3.",
+     "hi": "A = [[3, 2], [1, 1]] और |A| = 1, इसलिए A⁻¹ = [[1, −2], [−1, 3]]। तब X = A⁻¹B = [[1×12 − 2×5], [−1×12 + 3×5]] = [[2], [3]]। इसलिए x = 2 और y = 3।"
+    },
+    "rubric": [
+     {
+      "en": "A and A⁻¹ correct.",
+      "hi": "A और A⁻¹ सही।"
+     },
+     {
+      "en": "Solution x = 2, y = 3.",
+      "hi": "हल x = 2, y = 3।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "(a) Show that |[[1, 2, 3], [2, 4, 6], [1, 1, 1]]| = 0 without full expansion. (b) Say what that means for the matrix's inverse. (c) Explain why the determinant of a 2 × 2 matrix is the area of a parallelogram.",
+     "hi": "(a) बिना पूरा प्रसार किए दिखाओ कि |[[1, 2, 3], [2, 4, 6], [1, 1, 1]]| = 0। (b) बताओ आव्यूह के प्रतिलोम के लिए इसका क्या अर्थ है। (c) बताओ 2 × 2 आव्यूह का सारणिक समांतर चतुर्भुज का क्षेत्रफल क्यों है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) The second row is exactly twice the first, so the rows are dependent and the determinant vanishes. (b) With |A| = 0 the matrix is singular: adj A divided by zero cannot be formed, so no inverse exists and a system with this matrix has no unique solution. (c) The columns of the matrix are two vectors, and the parallelogram they span has area |ad − bc|: the diagonal product counts the whole rectangle and the other product removes the two triangles left out, which leaves exactly the parallelogram.",
+     "hi": "(a) दूसरी पंक्ति पहली की ठीक दुगनी है, इसलिए पंक्तियाँ निर्भर हैं और सारणिक शून्य। (b) |A| = 0 से आव्यूह अव्युक्रमणीय है: सहखंडज बटा शून्य नहीं बनता, इसलिए प्रतिलोम नहीं और ऐसे आव्यूह वाले निकाय का अकेला हल नहीं। (c) आव्यूह के स्तंभ दो सदिश हैं, और उनसे बना समांतर चतुर्भुज |ad − bc| क्षेत्रफल रखता है: विकर्ण गुणनफल पूरा आयत गिनता है और दूसरा गुणनफल छूटे दो त्रिभुज हटा देता है, जिससे ठीक समांतर चतुर्भुज बचता है।"
+    },
+    "rubric": [
+     {
+      "en": "Dependent rows identified.",
+      "hi": "निर्भर पंक्तियाँ पहचानीं।"
+     },
+     {
+      "en": "Zero determinant stated.",
+      "hi": "शून्य सारणिक बताया।"
+     },
+     {
+      "en": "Singularity linked to the missing inverse.",
+      "hi": "अव्युक्रमणीयता प्रतिलोम से जोड़ी।"
+     },
+     {
+      "en": "Columns read as vectors.",
+      "hi": "स्तंभों को सदिश माना।"
+     },
+     {
+      "en": "Area argument completed.",
+      "hi": "क्षेत्रफल का तर्क पूरा किया।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh104"
+ }
+}

@@ -6,7 +6,7 @@
   "source": "https://ncert.nic.in/textbook/pdf/lehs1ps.pdf",
   "topics": [
     { "n": "1", "title": "A glimpse of Sanchi", "labs": ["c12-history-lehs1-ch04-sanchi"], "why_no_lab": null },
-    { "n": "2", "title": "The background: sacrifice, new questions and debates", "labs": [], "why_no_lab": "Debates among thinkers are best read as argument; a lab would flatten them into a quiz." },
+    { "n": "2", "title": "The background: sacrifice, new questions and debates", "labs": ["c12-history-lehs1-ch04-teachers"], "why_no_lab": null },
     { "n": "3", "title": "The spread of Jainism", "labs": [], "why_no_lab": "Jain spread is a story of travel and patronage, taught through the chapter's narrative." },
     { "n": "5", "title": "The teachings of the Buddha", "labs": ["c12-history-lehs1-ch04-teachings"], "why_no_lab": null },
     { "n": "6", "title": "Followers of the Buddha", "labs": [], "why_no_lab": "The roles of monks, nuns and lay donors are best learnt from the chapter's own accounts." },
@@ -296,6 +296,174 @@
           ]
         },
         { "kind": "explore", "say": { "en": "Zoom out on the strip. How many centuries lie between the stupa and the temples?", "hi": "पट्टी को ज़ूम आउट करो। स्तूप और मंदिरों के बीच कितनी सदियाँ हैं?" } }
+      ]
+    },
+    {
+      "id": "c12-history-lehs1-ch04-teachers",
+      "topic": "2",
+      "template": "match",
+      "title": { "en": "What the thinkers taught", "hi": "विचारकों ने क्या सिखाया" },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "gosala",
+            "left": {
+              "en": "Makkhali Gosala",
+              "hi": "मक्खलि गोसाल"
+            },
+            "right": {
+              "en": "Fate decides everything; effort changes nothing",
+              "hi": "सब कुछ भाग्य तय करता है; कोशिश से कुछ नहीं बदलता"
+            },
+            "why": {
+              "en": "Gosala led the Ajivikas, who held that every life follows a fixed course.",
+              "hi": "गोसाल आजीविकों के नेता थे, जो मानते थे कि हर जीवन का रास्ता तय है।"
+            }
+          },
+          {
+            "id": "ajita",
+            "left": {
+              "en": "Ajita Kesakambalin",
+              "hi": "अजित केसकंबलिन"
+            },
+            "right": {
+              "en": "The body is made of four elements and ends at death",
+              "hi": "शरीर चार तत्वों से बना है और मरने पर मिट जाता है"
+            },
+            "why": {
+              "en": "Ajita taught that a person is only the elements, so nothing survives death.",
+              "hi": "अजित सिखाते थे कि इंसान सिर्फ़ तत्व हैं, इसलिए मरने पर कुछ नहीं बचता।"
+            }
+          },
+          {
+            "id": "purana",
+            "left": {
+              "en": "Purana Kassapa",
+              "hi": "पूरण कस्सप"
+            },
+            "right": {
+              "en": "Good and bad deeds bring no reward or punishment",
+              "hi": "अच्छे-बुरे कर्म का न फल न सज़ा"
+            },
+            "why": {
+              "en": "Purana Kassapa denied that action has any moral result.",
+              "hi": "पूरण कस्सप मानते थे कि कर्म का कोई नैतिक फल नहीं होता।"
+            }
+          },
+          {
+            "id": "nataputta",
+            "left": {
+              "en": "Nigantha Nataputta",
+              "hi": "निगंठ नातपुत्त"
+            },
+            "right": {
+              "en": "Guard body, speech and mind from harm",
+              "hi": "तन, वाणी और मन को हिंसा से बचाओ"
+            },
+            "why": {
+              "en": "Nataputta is the Jain teacher Mahavira, whose rule is restraint in body, speech and mind.",
+              "hi": "नातपुत्त जैन शिक्षक महावीर हैं, जिनका नियम तन, वाणी और मन का संयम है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Did all the thinkers of the sixth century BCE agree about life after death?",
+            "hi": "छठी सदी ई.पू. के सभी विचारक जीवन-मरण पर एक राय थे?"
+          },
+          "options": [
+            {
+              "id": "same",
+              "en": "Yes, they agreed",
+              "hi": "हाँ, सब एक राय थे"
+            },
+            {
+              "id": "split",
+              "en": "No, they disagreed sharply",
+              "hi": "नहीं, वे तेज़ी से अलग थे"
+            }
+          ],
+          "answer": "split"
+        },
+        {
+          "kind": "do",
+          "target": "left:gosala",
+          "expect": "matched:gosala",
+          "say": {
+            "en": "Tap 'Makkhali Gosala', then the teaching that fits him.",
+            "hi": "'मक्खलि गोसाल' पर टैप करो, फिर उनकी सीख चुनो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "left:nataputta",
+          "expect": "matched:nataputta",
+          "say": {
+            "en": "Now match 'Nigantha Nataputta' with his rule.",
+            "hi": "अब 'निगंठ नातपुत्त' को उनके नियम से मिलाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The sixth century BCE in the Ganga valley was full of teachers who disagreed: some said fate rules, some said the body ends at death, some said deeds bring no result, and Mahavira taught restraint. Kings and ordinary people listened to all of them, and the disagreements are why the chapter's debates are worth reading.",
+            "hi": "गंगा घाटी में छठी सदी ई.पू. ऐसे शिक्षकों से भरी थी जो एक-दूसरे से अलग थे: कोई कहता भाग्य राज करता है, कोई कहता शरीर मरने पर मिट जाता है, कोई कहता कर्म का फल नहीं, और महावीर ने संयम सिखाया। राजा और आम लोग सबको सुनते थे, और इन्हीं मतभेदों की वजह से अध्याय की बहसें पढ़ने लायक हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which teacher held that effort cannot change a person's course of life?",
+                "hi": "कौन-सा शिक्षक मानता था कि कोशिश जीवन का रास्ता नहीं बदल सकती?"
+              },
+              "options": [
+                {
+                  "en": "Mahavira",
+                  "hi": "महावीर"
+                },
+                {
+                  "en": "Makkhali Gosala",
+                  "hi": "मक्खलि गोसाल"
+                },
+                {
+                  "en": "Ajita Kesakambalin",
+                  "hi": "अजित केसकंबलिन"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "Gosala's Ajivika teaching made everything follow fate.",
+                "hi": "गोसाल की आजीविक शिक्षा में सब कुछ भाग्य से चलता है।"
+              },
+              "wrong": [
+                {
+                  "en": "Mahavira taught effort in restraint, the opposite claim.",
+                  "hi": "महावीर संयम में कोशिश सिखाते थे, यह उलटा दावा है।"
+                },
+                "",
+                {
+                  "en": "Ajita denied survival after death, not the value of effort.",
+                  "hi": "अजित मरने के बाद बचने से इनकार करते थे, कोशिश के मूल्य से नहीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Match 'Purana Kassapa' with the wrong line and read the hint.",
+            "hi": "'पूरण कस्सप' को गलत पंक्ति से मिलाकर संकेत पढ़ो।"
+          }
+        }
       ]
     }
   ],

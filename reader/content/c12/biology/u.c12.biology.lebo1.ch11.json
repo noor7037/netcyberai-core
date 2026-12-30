@@ -1,0 +1,5025 @@
+{
+ "chapter_key": "u.c12.biology.lebo1.ch11",
+ "class": 12,
+ "subject_id": "biology",
+ "book": "lebo1",
+ "number": 11,
+ "title": {
+  "en": "Organisms and Populations",
+  "hi": "जीव और समष्टियाँ"
+ },
+ "big_idea": {
+  "en": "An organism does not live alone. Its numbers rise and fall through four processes, they follow a curve that a habitat caps, its way of leaving young is a bet on its habitat, and every other species it meets either helps it, harms it or leaves it alone.",
+  "hi": "कोई जीव अकेला नहीं जीता। उसकी संख्या चार प्रक्रियाओं से बढ़ती-घटती है, वह उस वक्र पर चलती है जिसे आवास सीमित करता है, उसका संतान छोड़ने का तरीका उसके आवास पर दाँव है, और उससे मिलने वाली हर दूसरी जाति या मदद करती है, या हानि, या कुछ नहीं करती।"
+ },
+ "outcomes": [
+  {
+   "en": "Compute the change in a population from births, deaths, arrivals and departures.",
+   "hi": "जन्म, मृत्यु, आगमन और प्रस्थान से समष्टि का बदलाव निकालना।"
+  },
+  {
+   "en": "Read a population's future from its age pyramid.",
+   "hi": "आयु-पिरामिड से समष्टि का भविष्य पढ़ना।"
+  },
+  {
+   "en": "Tell exponential growth from logistic growth and mark K on a curve.",
+   "hi": "चरघातांकी और लॉजिस्टिक वृद्धि में अंतर बताना और वक्र पर K अंकित करना।"
+  },
+  {
+   "en": "Give the sign pair for each of the five interactions with an example.",
+   "hi": "पाँचों अंतर्क्रियाओं का चिह्न-युग्म उदाहरण के साथ बताना।"
+  }
+ ],
+ "minutes": 120,
+ "hook": {
+  "scene": {
+   "en": "A lake in winter holds flamingos, fish, algae, a thread-like plant on the shore and a worm inside the fish. In one year the flamingos rise five times; the next year the fish fall. Nothing was added to the lake and nothing was taken away.",
+   "hi": "सर्दी में एक झील में फ़्लेमिंगो, मछलियाँ, शैवाल, किनारे पर धागे जैसा पौधा और मछली के अंदर एक कीड़ा रहते हैं। एक साल फ़्लेमिंगो पाँच गुना बढ़ते हैं; अगले साल मछलियाँ घटती हैं। झील में कुछ जोड़ा नहीं गया और कुछ निकाला नहीं गया।"
+  },
+  "question": {
+   "en": "So what made the numbers move, and who gained while who lost?",
+   "hi": "तो संख्याएँ किसने हिलाईं, और किसने पाया जबकि किसने खोया?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Population attributes: density, birth, death, movement and age",
+    "hi": "समष्टि के गुण: घनत्व, जन्म, मृत्यु, आवाजाही और आयु"
+   },
+   "short": {
+    "en": "Population attributes",
+    "hi": "समष्टि के गुण"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say what population density is and how it is counted.",
+     "hi": "समष्टि घनत्व क्या है और कैसे गिना जाता है, बताना।"
+    },
+    {
+     "en": "Name the four processes that change density and give their signs.",
+     "hi": "घनत्व बदलने वाली चार प्रक्रियाएँ और उनके चिह्न बताना।"
+    },
+    {
+     "en": "Read the future of a population from the shape of its age pyramid.",
+     "hi": "आयु-पिरामिड के आकार से समष्टि का भविष्य पढ़ना।"
+    }
+   ],
+   "ncert": [
+    "11.1.1"
+   ],
+   "terms": [
+    {
+     "en": "Population density",
+     "hi": "समष्टि घनत्व",
+     "gloss": {
+      "en": "The number of individuals of one species in a unit area or a unit volume.",
+      "hi": "एक जाति के जीवों की संख्या, प्रति इकाई क्षेत्र या आयतन।"
+     }
+    },
+    {
+     "en": "Natality",
+     "hi": "जन्म दर",
+     "gloss": {
+      "en": "The number of births in the population per unit time.",
+      "hi": "प्रति इकाई समय में समष्टि में जन्मों की संख्या।"
+     }
+    },
+    {
+     "en": "Age pyramid",
+     "hi": "आयु-पिरामिड",
+     "gloss": {
+      "en": "A shape that shows the share of the population in the pre-reproductive, reproductive and post-reproductive ages.",
+      "hi": "वह आकार जो बताता है कि समष्टि का कितना हिस्सा प्रजनन-पूर्व, प्रजनन और प्रजनन-पश्चात आयु में है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 12: human health and disease",
+      "hi": "कक्षा 12: मानव स्वास्थ्य और रोग"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A disease spreads through a crowded city faster than through scattered villages because in the city there are",
+       "hi": "रोग भरे शहर में बिखरे गाँवों से तेज़ी से फैलता है क्योंकि शहर में होते हैं"
+      },
+      "options": [
+       {
+        "en": "more contacts between people",
+        "hi": "लोगों के बीच ज़्यादा संपर्क"
+       },
+       {
+        "en": "more hospitals",
+        "hi": "ज़्यादा अस्पताल"
+       },
+       {
+        "en": "colder air",
+        "hi": "ठंडी हवा"
+       },
+       {
+        "en": "fewer germs",
+        "hi": "कम रोगाणु"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "More contact passes the germ on.",
+        "hi": "ज़्यादा संपर्क रोगाणु आगे बढ़ाता है।"
+       },
+       {
+        "en": "Hospitals are not the cause.",
+        "hi": "अस्पताल कारण नहीं।"
+       },
+       {
+        "en": "Air is not the reason here.",
+        "hi": "हवा यहाँ कारण नहीं।"
+       },
+       {
+        "en": "Germs are not fewer.",
+        "hi": "रोगाणु कम नहीं होते।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "On a lake in Rajasthan the flamingos rise from a few hundred in November to several thousand in February. In those weeks not one chick hatches on the lake.",
+      "hi": "राजस्थान की एक झील पर फ़्लेमिंगो नवंबर के कुछ सौ से फ़रवरी में कई हज़ार हो जाते हैं। उन हफ़्तों में झील पर एक भी चूज़ा नहीं निकलता।"
+     },
+     "question": {
+      "en": "So where did the extra birds come from, and what happened to the density of the flock?",
+      "hi": "तो अतिरिक्त पक्षी आए कहाँ से, और झुंड का घनत्व क्या हुआ?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "More than a pile of animals",
+      "hi": "जीवों का ढेर भर नहीं"
+     },
+     "plain": {
+      "en": "A population is all the individuals of one species living in a defined area. It has properties that no single organism has: how crowded it is, how fast it is being born and dying, how it is spread across the ages, and how many of it are female. Density is the number of individuals per unit area or unit volume, and it is counted directly when the animals are large and few, or estimated from quadrats when they are small and many.",
+      "hi": "समष्टि एक निश्चित क्षेत्र में रहने वाली एक जाति के सारे जीव हैं। उसमें ऐसे गुण होते हैं जो किसी अकेले जीव में नहीं: वह कितनी भरी है, कितनी तेज़ी से जन्म ले रही और मर रही है, आयु में कैसे बँटी है, और उसमें कितनी मादा हैं। घनत्व प्रति इकाई क्षेत्र या आयतन जीवों की संख्या है, और जब जंतु बड़े और कम हों तो वह सीधे गिना जाता है, और जब छोटे और बहुत हों तो नमूना-चौकों से आँका जाता है।"
+     },
+     "body": [
+      {
+       "en": "Density is per unit area or volume, not a bare count.",
+       "hi": "घनत्व प्रति इकाई क्षेत्र या आयतन है, खाली गिनती नहीं।"
+      },
+      {
+       "en": "Four processes move it: natality and immigration add, mortality and emigration remove.",
+       "hi": "उसे चार प्रक्रियाएँ हिलाती हैं: जन्म दर और आप्रवासन जोड़ते हैं, मृत्यु दर और उत्प्रवासन घटाते हैं।"
+      },
+      {
+       "en": "So the number after a time t is N(t+1) = N(t) + [(B + I) − (D + E)].",
+       "hi": "इसलिए समय t बाद संख्या N(t+1) = N(t) + [(B + I) − (D + E)] है।"
+      },
+      {
+       "en": "Births and deaths decide the numbers over long times; arrivals and departures matter more over short times and in small areas.",
+       "hi": "लंबे समय में संख्या जन्म और मृत्यु तय करते हैं; छोटे समय और छोटे क्षेत्र में आना-जाना ज़्यादा मायने रखता है।"
+      },
+      {
+       "en": "An age pyramid divides the population into pre-reproductive, reproductive and post-reproductive groups, and its shape says whether the population will grow, hold or fall.",
+       "hi": "आयु-पिरामिड समष्टि को प्रजनन-पूर्व, प्रजनन और प्रजनन-पश्चात समूहों में बाँटता है, और उसका आकार बताता है कि समष्टि बढ़ेगी, टिकेगी या घटेगी।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Density, four processes, three pyramids",
+      "hi": "घनत्व, चार प्रक्रियाएँ, तीन पिरामिड"
+     },
+     "caption": {
+      "en": "The top card defines density. The middle card is the balance of the four processes. The bottom card is the three pyramid shapes and the future each one predicts.",
+      "hi": "ऊपर वाला कार्ड घनत्व बताता है। बीच वाला कार्ड चार प्रक्रियाओं का हिसाब है। नीचे वाला कार्ड तीन पिरामिड आकार और हर एक का बताया भविष्य है।"
+     },
+     "alt": {
+      "en": "Three cards: density as individuals per unit area; natality and immigration adding while mortality and emigration remove; a wide base, a bell shape and a narrow base for growing, steady and falling populations.",
+      "hi": "तीन कार्ड: प्रति इकाई क्षेत्र जीवों की संख्या के रूप में घनत्व; जन्म दर और आप्रवासन जोड़ते, मृत्यु दर और उत्प्रवासन घटाते; बढ़ती, स्थिर और घटती समष्टि के लिए चौड़ा आधार, घंटी आकार और सँकरा आधार।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 316\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"316\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"84\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><rect x=\"10\" y=\"118\" width=\"340\" height=\"84\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"138\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><rect x=\"10\" y=\"202\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"c3\" class=\"b\" x=\"20\" y=\"222\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"244\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"266\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"288\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A population has properties of its own",
+       "hi": "समष्टि के अपने गुण होते हैं"
+      },
+      "c1": {
+       "en": "Population density",
+       "hi": "समष्टि घनत्व"
+      },
+      "k1": {
+       "en": "Individuals of one species per unit area",
+       "hi": "एक जाति के जीव, प्रति इकाई क्षेत्र"
+      },
+      "k2": {
+       "en": "Counted directly, or by quadrats",
+       "hi": "सीधे गिनकर, या नमूना-चौकों से"
+      },
+      "c2": {
+       "en": "Four ways density changes",
+       "hi": "घनत्व चार तरह से बदलता है"
+      },
+      "k3": {
+       "en": "Natality and immigration add",
+       "hi": "जन्म दर और आप्रवासन जोड़ते हैं"
+      },
+      "k4": {
+       "en": "Mortality and emigration remove",
+       "hi": "मृत्यु दर और उत्प्रवासन घटाते हैं"
+      },
+      "c3": {
+       "en": "Age pyramid tells the future",
+       "hi": "आयु-पिरामिड भविष्य बताता है"
+      },
+      "k5": {
+       "en": "Wide base: the population will grow",
+       "hi": "चौड़ा आधार: समष्टि बढ़ेगी"
+      },
+      "k6": {
+       "en": "Bell shape: it will stay steady",
+       "hi": "घंटी जैसा: स्थिर रहेगी"
+      },
+      "k7": {
+       "en": "Narrow base: it will decline",
+       "hi": "सँकरा आधार: घटेगी"
+      }
+     },
+     "notice": [
+      {
+       "en": "Two in, two out.",
+       "hi": "दो अंदर, दो बाहर।"
+      },
+      {
+       "en": "The base decides the future.",
+       "hi": "आधार भविष्य तय करता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch11-population-changes",
+     "before": {
+      "en": "Before you open the lab, decide for each of the six events whether it adds to the population or takes away from it.",
+      "hi": "लैब खोलने से पहले छह में से हर घटना के लिए तय करो कि वह समष्टि जोड़ती है या घटाती है।"
+     },
+     "after": {
+      "en": "The lab sorts births, arrivals, deaths and departures into one balance, so density is seen as a sum with signs and not as a list to memorise.",
+      "hi": "लैब जन्म, आगमन, मृत्यु और प्रस्थान को एक हिसाब में छाँटती है, इसलिए घनत्व चिह्नों वाला जोड़ दिखता है, याद करने की सूची नहीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A lake holds 500 fish. In one month 60 eggs hatch, 25 fish die, 15 swim in from a canal and 5 are caught and taken away. How many fish are in the lake at the end of the month?",
+      "hi": "एक झील में 500 मछलियाँ हैं। एक महीने में 60 अंडे फूटते हैं, 25 मछलियाँ मरती हैं, 15 नहर से आ जाती हैं और 5 पकड़कर हटा दी जाती हैं। महीने के अंत में झील में कितनी मछलियाँ हैं?"
+     },
+     "steps": [
+      {
+       "en": "Add what comes in: B + I = 60 + 15 = 75.",
+       "hi": "जो आता है जोड़ो: B + I = 60 + 15 = 75।"
+      },
+      {
+       "en": "Add what goes out: D + E = 25 + 5 = 30.",
+       "hi": "जो जाता है जोड़ो: D + E = 25 + 5 = 30।"
+      },
+      {
+       "en": "The change is 75 − 30 = +45, so the number rises.",
+       "hi": "बदलाव 75 − 30 = +45 है, इसलिए संख्या बढ़ती है।"
+      },
+      {
+       "en": "N = 500 + 45 = 545 fish.",
+       "hi": "N = 500 + 45 = 545 मछलियाँ।"
+      }
+     ],
+     "answer": {
+      "en": "545 fish",
+      "hi": "545 मछलियाँ"
+     },
+     "faded": {
+      "problem": {
+       "en": "A herd of 240 deer loses 12 to disease and 4 that wander off, and gains 18 calves and 6 deer that join from a neighbouring herd.",
+       "hi": "240 हिरणों का झुंड बीमारी से 12 और भटककर जाने से 4 खोता है, और 18 बछड़े, साथ में पड़ोसी झुंड से आए 6 हिरण पाता है।"
+      },
+      "shown": [
+       {
+        "en": "In: 18 + 6 = 24.",
+        "hi": "अंदर: 18 + 6 = 24।"
+       },
+       {
+        "en": "Out: 12 + 4 = 16.",
+        "hi": "बाहर: 12 + 4 = 16।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The herd now has",
+        "hi": "अब झुंड में हैं"
+       },
+       "options": [
+        {
+         "en": "240 deer",
+         "hi": "240 हिरण"
+        },
+        {
+         "en": "248 deer",
+         "hi": "248 हिरण"
+        },
+        {
+         "en": "232 deer",
+         "hi": "232 हिरण"
+        },
+        {
+         "en": "264 deer",
+         "hi": "264 हिरण"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Nothing was added or lost.",
+         "hi": "कुछ जोड़ा-घटाया नहीं गया।"
+        },
+        {
+         "en": "240 + 24 − 16 = 248.",
+         "hi": "240 + 24 − 16 = 248।"
+        },
+        {
+         "en": "That subtracts the arrivals too.",
+         "hi": "यह आगमन भी घटा देता है।"
+        },
+        {
+         "en": "That ignores the losses.",
+         "hi": "यह नुकसान छोड़ देता है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch11-age-pyramids",
+     "before": {
+      "en": "Before the lab, guess which pyramid shape belongs to a population that will shrink, and say why.",
+      "hi": "लैब से पहले अनुमान लगाओ कि घटती समष्टि का पिरामिड कौन सा आकार है, और क्यों।"
+     },
+     "after": {
+      "en": "The lab sorts six descriptions into growing, stable and declining, so the shape and the future it predicts are tied in one place.",
+      "hi": "लैब छह विवरणों को बढ़ती, स्थिर और घटती में छाँटती है, इसलिए आकार और उसका बताया भविष्य एक जगह जुड़ जाते हैं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Which two processes can change a population when no animal is born and none dies?",
+      "hi": "कौन सी दो प्रक्रियाएँ समष्टि को बदल सकती हैं जब कोई जीव जन्मता नहीं और मरता नहीं?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "With no births and no deaths, the number still changes through",
+       "hi": "जन्म और मृत्यु बिना भी संख्या बदलती है"
+      },
+      "options": [
+       {
+        "en": "quadrats and counting",
+        "hi": "चौक और गिनती"
+       },
+       {
+        "en": "natality and mortality",
+        "hi": "जन्म दर और मृत्यु दर"
+       },
+       {
+        "en": "immigration and emigration",
+        "hi": "आप्रवासन और उत्प्रवासन"
+       },
+       {
+        "en": "age and sex ratio",
+        "hi": "आयु और लिंग अनुपात"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Those are ways of measuring.",
+        "hi": "वे नापने के तरीके हैं।"
+       },
+       {
+        "en": "Those are the two that need births and deaths.",
+        "hi": "वे दो जन्म-मृत्यु वाले हैं।"
+       },
+       {
+        "en": "Arrivals and departures move individuals in and out.",
+        "hi": "आना-जाना जीवों को अंदर-बाहर करता है।"
+       },
+       {
+        "en": "Those describe the population, not move it.",
+        "hi": "वे समष्टि बताते हैं, हिलाते नहीं।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A population can grow only if births are more than deaths.",
+      "hi": "समष्टि तभी बढ़ती है जब जन्म मृत्यु से ज़्यादा हों।"
+     },
+     "right": {
+      "en": "A population grows whenever what comes in is more than what goes out. In a new colony, or on a lake where birds arrive each winter, the numbers rise with no breeding at all.",
+      "hi": "समष्टि तब बढ़ती है जब अंदर आने वाला बाहर जाने वाले से ज़्यादा हो। नई बस्ती में, या उस झील पर जहाँ हर सर्दी पक्षी आते हैं, संख्या बिना प्रजनन के भी बढ़ती है।"
+     },
+     "why": {
+      "en": "Births and deaths act inside the area; arrivals and departures act at its edge. Density obeys all four, which is why a count can jump without a single chick.",
+      "hi": "जन्म और मृत्यु क्षेत्र के अंदर काम करते हैं; आना-जाना उसके किनारे पर। घनत्व चारों को मानता है, इसीलिए एक चूज़े बिना भी गिनती उछल सकती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Density is individuals per unit area or volume.",
+       "hi": "घनत्व प्रति इकाई क्षेत्र या आयतन जीवों की संख्या है।"
+      },
+      {
+       "en": "Natality and immigration add; mortality and emigration remove.",
+       "hi": "जन्म दर और आप्रवासन जोड़ते हैं; मृत्यु दर और उत्प्रवासन घटाते हैं।"
+      },
+      {
+       "en": "An age pyramid predicts growth, steadiness or decline.",
+       "hi": "आयु-पिरामिड बढ़ना, टिकना या घटना बताता है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "In a numerical question, write the four terms with their signs before you add: +B +I −D −E. Most lost marks here are a sign error, not a wrong idea.",
+      "hi": "संख्यात्मक प्रश्न में जोड़ने से पहले चारों पद चिह्न के साथ लिखो: +B +I −D −E। यहाँ ज़्यादातर अंक चिह्न की गलती से जाते हैं, विचार की नहीं।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The flamingos did not breed on the lake; they arrived. Density can jump through immigration alone, and the shape of the pyramid tells you whether such a jump will last.",
+      "hi": "फ़्लेमिंगो ने झील पर प्रजनन नहीं किया; वे आए। घनत्व सिर्फ़ आप्रवासन से उछल सकता है, और पिरामिड का आकार बताता है कि ऐसा उछाल टिकेगा या नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Population density is measured as",
+       "hi": "समष्टि घनत्व नापा जाता है"
+      },
+      "options": [
+       {
+        "en": "births per year only",
+        "hi": "सिर्फ़ प्रति वर्ष जन्म"
+       },
+       {
+        "en": "the number of species",
+        "hi": "जातियों की संख्या"
+       },
+       {
+        "en": "the age of the oldest animal",
+        "hi": "सबसे पुराने जीव की आयु"
+       },
+       {
+        "en": "individuals per unit area or volume",
+        "hi": "प्रति इकाई क्षेत्र या आयतन जीव"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Births are one process, not the density.",
+        "hi": "जन्म एक प्रक्रिया है, घनत्व नहीं।"
+       },
+       {
+        "en": "Species number is richness.",
+        "hi": "जातियों की संख्या समृद्धि है।"
+       },
+       {
+        "en": "Age is not density.",
+        "hi": "आयु घनत्व नहीं।"
+       },
+       {
+        "en": "That is the definition.",
+        "hi": "यही परिभाषा है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which pair adds individuals to a population?",
+       "hi": "कौन सी जोड़ी समष्टि में जीव जोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "Natality and immigration",
+        "hi": "जन्म दर और आप्रवासन"
+       },
+       {
+        "en": "Natality and mortality",
+        "hi": "जन्म दर और मृत्यु दर"
+       },
+       {
+        "en": "Emigration and immigration",
+        "hi": "उत्प्रवासन और आप्रवासन"
+       },
+       {
+        "en": "Mortality and emigration",
+        "hi": "मृत्यु दर और उत्प्रवासन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Births and arrivals both add.",
+        "hi": "जन्म और आगमन दोनों जोड़ते हैं।"
+       },
+       {
+        "en": "One adds and one removes.",
+        "hi": "एक जोड़ता, एक घटाता है।"
+       },
+       {
+        "en": "One removes and one adds.",
+        "hi": "एक घटाता, एक जोड़ता है।"
+       },
+       {
+        "en": "Both remove.",
+        "hi": "दोनों घटाते हैं।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A pyramid with a very wide base of young predicts",
+       "hi": "बहुत चौड़े युवा आधार वाला पिरामिड बताता है"
+      },
+      "options": [
+       {
+        "en": "a falling population",
+        "hi": "घटती समष्टि"
+       },
+       {
+        "en": "a growing population",
+        "hi": "बढ़ती समष्टि"
+       },
+       {
+        "en": "a population with no females",
+        "hi": "बिना मादा वाली समष्टि"
+       },
+       {
+        "en": "a population of one age",
+        "hi": "एक ही आयु वाली समष्टि"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A narrow base predicts a fall.",
+        "hi": "सँकरा आधार घटना बताता है।"
+       },
+       {
+        "en": "Many young mean many future parents.",
+        "hi": "बहुत युवा का अर्थ बहुत भावी जनक।"
+       },
+       {
+        "en": "Sex is not read from the base width.",
+        "hi": "लिंग आधार की चौड़ाई से नहीं पढ़ा जाता।"
+       },
+       {
+        "en": "A pyramid has three age groups.",
+        "hi": "पिरामिड में तीन आयु समूह हैं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Quadrats are used to estimate density when",
+       "hi": "चौक तब काम आते हैं जब"
+      },
+      "options": [
+       {
+        "en": "the species is extinct",
+        "hi": "जाति विलुप्त हो"
+       },
+       {
+        "en": "the animals are large and few",
+        "hi": "जंतु बड़े और कम हों"
+       },
+       {
+        "en": "the plants are small and very many",
+        "hi": "पौधे छोटे और बहुत ज़्यादा हों"
+       },
+       {
+        "en": "the area is a single tree",
+        "hi": "क्षेत्र एक पेड़ हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "An extinct species has no density.",
+        "hi": "विलुप्त जाति का घनत्व नहीं।"
+       },
+       {
+        "en": "Then a direct count is easier.",
+        "hi": "तब सीधी गिनती आसान है।"
+       },
+       {
+        "en": "Counting every blade is impossible, so a sample stands in.",
+        "hi": "हर पत्ती गिनना असंभव है, इसलिए नमूना काम आता है।"
+       },
+       {
+        "en": "One tree needs no quadrat.",
+        "hi": "एक पेड़ को चौक नहीं चाहिए।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In one month a colony of 300 bats has 20 births, 15 deaths, 10 arrivals and 5 departures. The colony now has",
+       "hi": "एक महीने में 300 चमगादड़ों की बस्ती में 20 जन्म, 15 मृत्यु, 10 आगमन और 5 प्रस्थान हुए। अब बस्ती में हैं"
+      },
+      "options": [
+       {
+        "en": "300 bats",
+        "hi": "300 चमगादड़"
+       },
+       {
+        "en": "290 bats",
+        "hi": "290 चमगादड़"
+       },
+       {
+        "en": "350 bats",
+        "hi": "350 चमगादड़"
+       },
+       {
+        "en": "310 bats",
+        "hi": "310 चमगादड़"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The gains and losses do not cancel.",
+        "hi": "लाभ और हानि कटते नहीं।"
+       },
+       {
+        "en": "That subtracts the arrivals.",
+        "hi": "यह आगमन घटा देता है।"
+       },
+       {
+        "en": "That ignores the losses.",
+        "hi": "यह हानि छोड़ देता है।"
+       },
+       {
+        "en": "300 + 30 − 20 = 310.",
+        "hi": "300 + 30 − 20 = 310।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A lake's flamingo count rises five times in one winter.",
+       "hi": "एक सर्दी में झील पर फ़्लेमिंगो की गिनती पाँच गुना हो जाती है।"
+      },
+      "reason": {
+       "en": "No chick hatched on the lake that winter.",
+       "hi": "उस सर्दी झील पर एक भी चूज़ा नहीं निकला।"
+      },
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A population with a narrow base and many old individuals will decline.",
+       "hi": "सँकरे आधार और बहुत बूढ़ों वाली समष्टि घटेगी।"
+      },
+      "reason": {
+       "en": "The number of future parents is small in that population.",
+       "hi": "उस समष्टि में भावी जनक कम हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A forest department counts deer in two ranges. Range A has 400 deer in 20 square kilometres. Range B has 300 deer in 40 square kilometres. Both ranges have the same food plants per square kilometre.",
+       "hi": "वन विभाग दो क्षेत्रों में हिरण गिनता है। क्षेत्र A में 20 वर्ग किलोमीटर में 400 हिरण हैं। क्षेत्र B में 40 वर्ग किलोमीटर में 300 हिरण हैं। दोनों क्षेत्रों में प्रति वर्ग किलोमीटर खाने के पौधे बराबर हैं।"
+      },
+      "parts": [
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The density in range A is",
+         "hi": "क्षेत्र A का घनत्व है"
+        },
+        "options": [
+         {
+          "en": "20 deer per square kilometre",
+          "hi": "20 हिरण प्रति वर्ग किलोमीटर"
+         },
+         {
+          "en": "40 deer per square kilometre",
+          "hi": "40 हिरण प्रति वर्ग किलोमीटर"
+         },
+         {
+          "en": "400 deer per square kilometre",
+          "hi": "400 हिरण प्रति वर्ग किलोमीटर"
+         },
+         {
+          "en": "7.5 deer per square kilometre",
+          "hi": "7.5 हिरण प्रति वर्ग किलोमीटर"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "400 ÷ 20 = 20.",
+          "hi": "400 ÷ 20 = 20।"
+         },
+         {
+          "en": "That is range B's density.",
+          "hi": "वह क्षेत्र B का घनत्व है।"
+         },
+         {
+          "en": "That is the count, not the density.",
+          "hi": "वह गिनती है, घनत्व नहीं।"
+         },
+         {
+          "en": "That divides the wrong way.",
+          "hi": "वह उलटा भाग है।"
+         }
+        ],
+        "id": "auto-1"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "Range B's density is",
+         "hi": "क्षेत्र B का घनत्व है"
+        },
+        "options": [
+         {
+          "en": "13 deer per square kilometre",
+          "hi": "13 हिरण प्रति वर्ग किलोमीटर"
+         },
+         {
+          "en": "7.5 deer per square kilometre",
+          "hi": "7.5 हिरण प्रति वर्ग किलोमीटर"
+         },
+         {
+          "en": "300 deer per square kilometre",
+          "hi": "300 हिरण प्रति वर्ग किलोमीटर"
+         },
+         {
+          "en": "40 deer per square kilometre",
+          "hi": "40 हिरण प्रति वर्ग किलोमीटर"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "That is not the quotient.",
+          "hi": "वह भागफल नहीं।"
+         },
+         {
+          "en": "300 ÷ 40 = 7.5.",
+          "hi": "300 ÷ 40 = 7.5।"
+         },
+         {
+          "en": "That is the count.",
+          "hi": "वह गिनती है।"
+         },
+         {
+          "en": "That is range A's density.",
+          "hi": "वह क्षेत्र A का घनत्व है।"
+         }
+        ],
+        "id": "auto-2"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "Which range is more crowded, and by what factor?",
+         "hi": "कौन सा क्षेत्र ज़्यादा भरा है, और कितने गुना?"
+        },
+        "options": [
+         {
+          "en": "Both the same",
+          "hi": "दोनों बराबर"
+         },
+         {
+          "en": "Range A, about 10 times",
+          "hi": "क्षेत्र A, लगभग 10 गुना"
+         },
+         {
+          "en": "Range A, about 2.7 times",
+          "hi": "क्षेत्र A, लगभग 2.7 गुना"
+         },
+         {
+          "en": "Range B, about 2 times",
+          "hi": "क्षेत्र B, लगभग 2 गुना"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The counts and areas differ.",
+          "hi": "गिनती और क्षेत्र अलग हैं।"
+         },
+         {
+          "en": "The factor is far smaller.",
+          "hi": "गुना बहुत कम है।"
+         },
+         {
+          "en": "20 is about 2.7 times 7.5.",
+          "hi": "20, 7.5 का लगभग 2.7 गुना है।"
+         },
+         {
+          "en": "B is less crowded.",
+          "hi": "B कम भरा है।"
+         }
+        ],
+        "id": "auto-3"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "A range with a very wide base of young deer will, in a few years,",
+         "hi": "बहुत चौड़े युवा आधार वाला क्षेत्र कुछ वर्षों में"
+        },
+        "options": [
+         {
+          "en": "fall at once",
+          "hi": "तुरंत घटेगा"
+         },
+         {
+          "en": "stay exactly the same",
+          "hi": "बिलकुल वही रहेगा"
+         },
+         {
+          "en": "lose all its females",
+          "hi": "अपनी सारी मादा खो देगा"
+         },
+         {
+          "en": "grow as those young become parents",
+          "hi": "बढ़ेगा क्योंकि वे युवा जनक बनेंगे"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "A wide base predicts growth.",
+          "hi": "चौड़ा आधार बढ़ना बताता है।"
+         },
+         {
+          "en": "Numbers will change.",
+          "hi": "संख्या बदलेगी।"
+         },
+         {
+          "en": "Sex is not lost by age shape.",
+          "hi": "आयु आकार से लिंग नहीं जाता।"
+         },
+         {
+          "en": "The young group is the future breeding group.",
+          "hi": "युवा समूह भविष्य का प्रजनक समूह है।"
+         }
+        ],
+        "id": "auto-4"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Population growth: exponential and logistic",
+    "hi": "समष्टि वृद्धि: चरघातांकी और लॉजिस्टिक"
+   },
+   "short": {
+    "en": "Growth curves",
+    "hi": "वृद्धि वक्र"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Write the exponential growth equation and name what r is.",
+     "hi": "चरघातांकी वृद्धि का समीकरण लिखना और r क्या है बताना।"
+    },
+    {
+     "en": "Explain why no population keeps growing exponentially for long.",
+     "hi": "कोई समष्टि लंबे समय चरघातांकी क्यों नहीं बढ़ती, समझाना।"
+    },
+    {
+     "en": "Mark K on a logistic curve and say what happens to growth as N nears K.",
+     "hi": "लॉजिस्टिक वक्र पर K अंकित करना और N के K के पास जाने पर वृद्धि का क्या होता है बताना।"
+    }
+   ],
+   "ncert": [
+    "11.1.2"
+   ],
+   "terms": [
+    {
+     "en": "Exponential growth",
+     "hi": "चरघातांकी वृद्धि",
+     "gloss": {
+      "en": "Growth at a rate that rises with the number present, dN/dt = rN, which draws a J-shaped curve.",
+      "hi": "ऐसी वृद्धि जिसकी दर मौजूद संख्या के साथ बढ़ती है, dN/dt = rN, जिससे J आकार का वक्र बनता है।"
+     }
+    },
+    {
+     "en": "Logistic growth",
+     "hi": "लॉजिस्टिक वृद्धि",
+     "gloss": {
+      "en": "Growth that slows as the population nears the number the habitat can support, drawing an S-shaped curve.",
+      "hi": "ऐसी वृद्धि जो आवास की क्षमता के पास पहुँचकर धीमी हो जाती है, जिससे S आकार का वक्र बनता है।"
+     }
+    },
+    {
+     "en": "Carrying capacity",
+     "hi": "वहन क्षमता",
+     "gloss": {
+      "en": "The largest number of individuals of a species that a habitat can support, written K.",
+      "hi": "किसी आवास में उस जाति के जीवों की सबसे बड़ी संख्या जो वह सँभाल सकता है, जिसे K लिखते हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter: population attributes",
+      "hi": "इसी अध्याय से: समष्टि के गुण"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The number of births minus the number of deaths per unit time is the population's",
+       "hi": "प्रति इकाई समय जन्मों की संख्या घटा मृत्युओं की संख्या है समष्टि की"
+      },
+      "options": [
+       {
+        "en": "growth in number",
+        "hi": "संख्या में वृद्धि"
+       },
+       {
+        "en": "age pyramid",
+        "hi": "आयु-पिरामिड"
+       },
+       {
+        "en": "density per hectare",
+        "hi": "प्रति हेक्टेयर घनत्व"
+       },
+       {
+        "en": "sex ratio",
+        "hi": "लिंग अनुपात"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Births minus deaths changes the number.",
+        "hi": "जन्म घटा मृत्यु संख्या बदलता है।"
+       },
+       {
+        "en": "The pyramid shows age shares.",
+        "hi": "पिरामिड आयु का हिस्सा दिखाता है।"
+       },
+       {
+        "en": "Density also needs the area.",
+        "hi": "घनत्व को क्षेत्र भी चाहिए।"
+       },
+       {
+        "en": "Sex ratio counts females and males.",
+        "hi": "लिंग अनुपात मादा-नर गिनता है।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A flask of broth is seeded with a few bacteria at nine in the morning. By evening the broth is cloudy with billions, and then the count stops rising and holds.",
+      "hi": "सुबह नौ बजे शोरबे के एक फ़्लास्क में कुछ जीवाणु डाले जाते हैं। शाम तक शोरबा अरबों जीवाणुओं से धुँधला हो जाता है, और फिर गिनती बढ़ना रुककर टिक जाती है।"
+     },
+     "question": {
+      "en": "Why does the count climb so fast at first and then stop?",
+      "hi": "गिनती पहले इतनी तेज़ क्यों चढ़ती है और फिर रुक क्यों जाती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A rate that feeds on its own numbers",
+      "hi": "अपनी ही संख्या से बढ़ती दर"
+     },
+     "plain": {
+      "en": "When food and space are not limiting, the rate of growth is proportional to the number already present: dN/dt = rN. Here r is the intrinsic rate of natural increase, a number fixed for that species by its birth and death rates in those conditions. Solving the equation gives N(t) = N(0) e raised to rt, and the graph is a J-shaped curve that climbs steeper and steeper. No real population can do this for long, because food, water and space run out. As the number rises, growth slows, and the logistic equation writes this as dN/dt = rN(K − N)/K, where K is the carrying capacity. The graph is an S-shaped curve: a slow lag, a fast middle, and a flat top where the number holds at K.",
+      "hi": "जब खाना और जगह कमी न बनें, वृद्धि की दर मौजूद संख्या के अनुपात में होती है: dN/dt = rN। यहाँ r प्राकृतिक वृद्धि की अंतर्निहित दर है, उन परिस्थितियों में जन्म और मृत्यु दरों से तय एक संख्या। समीकरण हल करने पर N(t) = N(0) e की घात rt मिलता है, और ग्राफ़ J आकार का वक्र बनता है जो और तेज़ चढ़ता जाता है। कोई असली समष्टि ऐसा लंबे समय नहीं कर सकती, क्योंकि खाना, पानी और जगह ख़त्म होते हैं। संख्या बढ़ने पर वृद्धि धीमी होती है, और लॉजिस्टिक समीकरण इसे dN/dt = rN(K − N)/K लिखता है, जहाँ K वहन क्षमता है। ग्राफ़ S आकार का वक्र बनता है: धीमी शुरुआत, तेज़ बीच, और ऊपर सपाट हिस्सा जहाँ संख्या K पर टिकती है।"
+     },
+     "body": [
+      {
+       "en": "Exponential growth is dN/dt = rN, drawn as a J.",
+       "hi": "चरघातांकी वृद्धि dN/dt = rN है, जो J की तरह बनती है।"
+      },
+      {
+       "en": "r is fixed by the birth and death rates of the species in those conditions.",
+       "hi": "r उन परिस्थितियों में जाति की जन्म और मृत्यु दरों से तय होता है।"
+      },
+      {
+       "en": "Logistic growth is dN/dt = rN(K − N)/K, drawn as an S.",
+       "hi": "लॉजिस्टिक वृद्धि dN/dt = rN(K − N)/K है, जो S की तरह बनती है।"
+      },
+      {
+       "en": "As N nears K the bracket (K − N)/K falls to zero, so growth stops.",
+       "hi": "जैसे N, K के पास जाता है, कोष्ठक (K − N)/K शून्य हो जाता है, इसलिए वृद्धि रुकती है।"
+      },
+      {
+       "en": "The logistic curve is the Verhulst-Pearl curve, and its flat top is the habitat's limit.",
+       "hi": "लॉजिस्टिक वक्र वेरहुल्स्ट-पर्ल वक्र है, और उसका सपाट शीर्ष आवास की सीमा है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two curves, one ceiling",
+      "hi": "दो वक्र, एक सीमा"
+     },
+     "caption": {
+      "en": "Two panels, time along the bottom of each and number of individuals up the side. The orange curve above is exponential growth, which climbs without a limit. The green curve below is logistic growth, which bends over and levels at the dashed line of carrying capacity K.",
+      "hi": "दो पैनल, हर एक के नीचे समय और बग़ल में जीवों की संख्या। ऊपर का नारंगी वक्र चरघातांकी वृद्धि है, जो बिना सीमा चढ़ता जाता है। नीचे का हरा वक्र लॉजिस्टिक वृद्धि है, जो मुड़कर वहन क्षमता K की टूटी रेखा पर सपाट हो जाता है।"
+     },
+     "alt": {
+      "en": "Two stacked graphs sharing the same axes. The upper one holds a J-shaped curve that keeps climbing. The lower one holds an S-shaped curve that levels off at a dashed line marked K.",
+      "hi": "एक ही अक्षों वाले दो स्तरित ग्राफ़। ऊपर वाले में J आकार का वक्र है जो चढ़ता रहता है। नीचे वाले में S आकार का वक्र है जो K अंकित टूटी रेखा पर सपाट हो जाता है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 322\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"322\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><line x1=\"30\" y1=\"150\" x2=\"306\" y2=\"150\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"46\" y1=\"164\" x2=\"46\" y2=\"46\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M46.0,150.0 L52.4,149.5 L58.7,149.0 L65.0,148.4 L71.4,147.8 L77.8,147.2 L84.1,146.5 L90.4,145.7 L96.8,144.9 L103.2,144.1 L109.5,143.2 L115.9,142.2 L122.2,141.1 L128.6,140.0 L134.9,138.8 L141.2,137.5 L147.6,136.1 L153.9,134.6 L160.3,133.0 L166.6,131.3 L173.0,129.4 L179.3,127.4 L185.7,125.3 L192.0,123.0 L198.4,120.6 L204.8,118.0 L211.1,115.2 L217.5,112.2 L223.8,108.9 L230.2,105.5 L236.5,101.7 L242.8,97.8 L249.2,93.5 L255.5,88.9 L261.9,84.0 L268.2,78.7 L274.6,73.0 L281.0,67.0 L287.3,60.5 L293.6,53.5 L300.0,46.0\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.6\"/><line x1=\"30\" y1=\"290\" x2=\"306\" y2=\"290\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"46\" y1=\"304\" x2=\"46\" y2=\"192\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M46.0,287.7 L52.4,287.3 L58.7,286.8 L65.0,286.2 L71.4,285.5 L77.8,284.7 L84.1,283.8 L90.4,282.7 L96.8,281.4 L103.2,280.0 L109.5,278.4 L115.9,276.6 L122.2,274.5 L128.6,272.2 L134.9,269.7 L141.2,266.9 L147.6,264.0 L153.9,260.9 L160.3,257.6 L166.6,254.2 L173.0,250.8 L179.3,247.4 L185.7,244.0 L192.0,240.7 L198.4,237.6 L204.8,234.7 L211.1,231.9 L217.5,229.4 L223.8,227.1 L230.2,225.0 L236.5,223.2 L242.8,221.6 L249.2,220.2 L255.5,218.9 L261.9,217.8 L268.2,216.9 L274.6,216.1 L281.0,215.4 L287.3,214.8 L293.6,214.3 L300.0,213.9\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><line x1=\"46\" y1=\"211.6\" x2=\"300\" y2=\"211.6\" stroke=\"#0369A1\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text data-t=\"k1\" class=\"t\" x=\"52\" y=\"40\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"300\" y=\"40\" text-anchor=\"end\"/><text data-t=\"k3\" class=\"t\" x=\"300\" y=\"186\" text-anchor=\"end\"/><text data-t=\"k4\" class=\"t\" x=\"300\" y=\"203.6\" text-anchor=\"end\"/><text data-t=\"k5\" class=\"t\" x=\"300\" y=\"306\" text-anchor=\"end\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Individuals",
+       "hi": "जीवों की संख्या"
+      },
+      "k2": {
+       "en": "Exponential growth",
+       "hi": "चरघातांकी वृद्धि"
+      },
+      "k3": {
+       "en": "Logistic growth",
+       "hi": "लॉजिस्टिक वृद्धि"
+      },
+      "k4": {
+       "en": "Carrying capacity K",
+       "hi": "वहन क्षमता K"
+      },
+      "k5": {
+       "en": "Time",
+       "hi": "समय"
+      }
+     },
+     "notice": [
+      {
+       "en": "Unlimited food draws a J.",
+       "hi": "बिना सीमा खाना J बनाता है।"
+      },
+      {
+       "en": "A habitat draws an S.",
+       "hi": "आवास S बनाता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch11-growth-curves",
+     "before": {
+      "en": "Before you open the lab, say which of the two curves you would expect for bacteria in a fresh flask, and which for deer in a small forest.",
+      "hi": "लैब खोलने से पहले बताओ ताज़े फ़्लास्क के जीवाणुओं के लिए कौन सा वक्र और छोटे जंगल के हिरणों के लिए कौन सा अपेक्षित है।"
+     },
+     "after": {
+      "en": "The lab sorts seven statements into the exponential and the logistic curve, so the two equations and their shapes are matched by the conditions that produce them, not by memory.",
+      "hi": "लैब सात कथनों को चरघातांकी और लॉजिस्टिक में छाँटती है, इसलिए दोनों समीकरण और उनके आकार उन्हीं परिस्थितियों से जुड़ते हैं जो उन्हें बनाती हैं, याद से नहीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bacterium in a flask divides every 20 minutes. Starting from 100 bacteria with unlimited food, how many are there after 2 hours?",
+      "hi": "फ़्लास्क में एक जीवाणु हर 20 मिनट में बँटता है। बिना सीमा खाने के साथ 100 जीवाणुओं से शुरू करके 2 घंटे बाद कितने होंगे?"
+     },
+     "steps": [
+      {
+       "en": "2 hours is 120 minutes.",
+       "hi": "2 घंटे यानी 120 मिनट।"
+      },
+      {
+       "en": "Each 20 minutes doubles the number, so there are 120 ÷ 20 = 6 doublings.",
+       "hi": "हर 20 मिनट में संख्या दुगनी होती है, इसलिए 120 ÷ 20 = 6 बार दुगनी।"
+      },
+      {
+       "en": "Each doubling multiplies by 2, so the factor is 2 × 2 × 2 × 2 × 2 × 2 = 64.",
+       "hi": "हर बार संख्या 2 से गुणा होती है, इसलिए गुणक 2 × 2 × 2 × 2 × 2 × 2 = 64 है।"
+      },
+      {
+       "en": "100 × 64 = 6400 bacteria.",
+       "hi": "100 × 64 = 6400 जीवाणु।"
+      }
+     ],
+     "answer": {
+      "en": "6400 bacteria",
+      "hi": "6400 जीवाणु"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same bacterium, the same 20-minute division, but now for 3 hours.",
+       "hi": "वही जीवाणु, वही 20 मिनट का बँटवारा, पर अब 3 घंटे तक।"
+      },
+      "shown": [
+       {
+        "en": "3 hours is 180 minutes, so 180 ÷ 20 = 9 doublings.",
+        "hi": "3 घंटे यानी 180 मिनट, इसलिए 180 ÷ 20 = 9 बार दुगनी।"
+       },
+       {
+        "en": "The factor is 2 to the power 9, which is 512.",
+        "hi": "गुणक 2 की घात 9 है, यानी 512।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "After 3 hours the number of bacteria is",
+        "hi": "3 घंटे बाद जीवाणुओं की संख्या है"
+       },
+       "options": [
+        {
+         "en": "1024",
+         "hi": "1024"
+        },
+        {
+         "en": "51,200",
+         "hi": "51,200"
+        },
+        {
+         "en": "6400",
+         "hi": "6400"
+        },
+        {
+         "en": "1800",
+         "hi": "1800"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That forgets the starting 100.",
+         "hi": "वह शुरुआती 100 भूलता है।"
+        },
+        {
+         "en": "100 × 512 = 51,200.",
+         "hi": "100 × 512 = 51,200।"
+        },
+        {
+         "en": "That is the 2-hour answer.",
+         "hi": "वह 2 घंटे का उत्तर है।"
+        },
+        {
+         "en": "That multiplies by the minutes.",
+         "hi": "वह मिनटों से गुणा करता है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look at the logistic equation. What makes the growth rate fall to zero at K?",
+      "hi": "लॉजिस्टिक समीकरण देखो। K पर वृद्धि की दर शून्य क्यों हो जाती है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In dN/dt = rN(K − N)/K, growth stops at K because",
+       "hi": "dN/dt = rN(K − N)/K में K पर वृद्धि रुकती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "K becomes zero",
+        "hi": "K शून्य हो जाता है"
+       },
+       {
+        "en": "r becomes zero",
+        "hi": "r शून्य हो जाता है"
+       },
+       {
+        "en": "the bracket (K − N) becomes zero",
+        "hi": "कोष्ठक (K − N) शून्य हो जाता है"
+       },
+       {
+        "en": "N becomes zero",
+        "hi": "N शून्य हो जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "K is the ceiling, not zero.",
+        "hi": "K सीमा है, शून्य नहीं।"
+       },
+       {
+        "en": "r is a fixed species rate.",
+        "hi": "r जाति की तय दर है।"
+       },
+       {
+        "en": "With N = K the bracket is zero, so nothing is added.",
+        "hi": "N = K पर कोष्ठक शून्य है, इसलिए कुछ जुड़ता नहीं।"
+       },
+       {
+        "en": "N is at its largest there, not zero.",
+        "hi": "वहाँ N सबसे बड़ा है, शून्य नहीं।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A population with plenty of food will keep growing exponentially until it fills the world.",
+      "hi": "बहुत खाना मिलने पर समष्टि चरघातांकी रूप से दुनिया भर तक बढ़ती रहेगी।"
+     },
+     "right": {
+      "en": "Exponential growth needs resources that never run short. In any real habitat something runs short first, and the growth bends into an S that levels at K.",
+      "hi": "चरघातांकी वृद्धि को ऐसे संसाधन चाहिए जो कभी कम न हों। किसी भी असली आवास में कुछ न कुछ पहले कम होता है, और वृद्धि मुड़कर K पर सपाट S बन जाती है।"
+     },
+     "why": {
+      "en": "The J-shaped part is real but short: it is the early stretch of the S, not a separate future.",
+      "hi": "J आकार वाला हिस्सा असली है पर छोटा: वह S की शुरुआती पट्टी है, अलग भविष्य नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Exponential growth is dN/dt = rN, a J-shaped curve.",
+       "hi": "चरघातांकी वृद्धि dN/dt = rN है, J आकार का वक्र।"
+      },
+      {
+       "en": "Logistic growth is dN/dt = rN(K − N)/K, an S-shaped curve.",
+       "hi": "लॉजिस्टिक वृद्धि dN/dt = rN(K − N)/K है, S आकार का वक्र।"
+      },
+      {
+       "en": "K is the number the habitat can support, and growth stops there.",
+       "hi": "K वह संख्या है जो आवास सँभाल सकता है, और वहीं वृद्धि रुकती है।"
+      },
+      {
+       "en": "r is fixed by the species' birth and death rates, not by the habitat's size.",
+       "hi": "r जाति की जन्म और मृत्यु दरों से तय होता है, आवास के आकार से नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "When you draw the logistic curve, mark K and label the three parts: lag, rapid rise, plateau. The marks are for the plateau, and it is the part most answers leave out.",
+      "hi": "लॉजिस्टिक वक्र बनाते समय K अंकित करो और तीन हिस्से लिखो: धीमी शुरुआत, तेज़ चढ़ाई, सपाट शीर्ष। अंक सपाट शीर्ष के हैं, और यही हिस्सा ज़्यादातर उत्तरों में छूटता है।"
+     },
+     "marks": {
+      "en": "3 marks.",
+      "hi": "3 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The broth went cloudy because a rate fed on its own numbers. It stopped because the broth ran out: the same story as K, drawn as a flat top.",
+      "hi": "शोरबा धुँधला हुआ क्योंकि दर अपनी ही संख्या से बढ़ती थी। वह रुका क्योंकि शोरबा ख़त्म हुआ: वही कहानी K की है, जो सपाट शीर्ष बनकर दिखती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Exponential growth is written as",
+       "hi": "चरघातांकी वृद्धि लिखी जाती है"
+      },
+      "options": [
+       {
+        "en": "dN/dt = rN(K − N)/K",
+        "hi": "dN/dt = rN(K − N)/K"
+       },
+       {
+        "en": "N = K − r",
+        "hi": "N = K − r"
+       },
+       {
+        "en": "dN/dt = K/N",
+        "hi": "dN/dt = K/N"
+       },
+       {
+        "en": "dN/dt = rN",
+        "hi": "dN/dt = rN"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the logistic form.",
+        "hi": "वह लॉजिस्टिक रूप है।"
+       },
+       {
+        "en": "This is not a growth equation.",
+        "hi": "यह वृद्धि समीकरण नहीं।"
+       },
+       {
+        "en": "This is not a growth equation.",
+        "hi": "यह वृद्धि समीकरण नहीं।"
+       },
+       {
+        "en": "That is the exponential form.",
+        "hi": "यही चरघातांकी रूप है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The letter K in the logistic equation stands for",
+       "hi": "लॉजिस्टिक समीकरण में K का अर्थ है"
+      },
+      "options": [
+       {
+        "en": "the carrying capacity",
+        "hi": "वहन क्षमता"
+       },
+       {
+        "en": "the death rate",
+        "hi": "मृत्यु दर"
+       },
+       {
+        "en": "the number of species",
+        "hi": "जातियों की संख्या"
+       },
+       {
+        "en": "the birth rate",
+        "hi": "जन्म दर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "K is the number the habitat supports.",
+        "hi": "K वह संख्या है जो आवास सँभालता है।"
+       },
+       {
+        "en": "Death rate is part of r.",
+        "hi": "मृत्यु दर r का हिस्सा है।"
+       },
+       {
+        "en": "Species number is richness.",
+        "hi": "जातियों की संख्या समृद्धि है।"
+       },
+       {
+        "en": "Birth rate is part of r.",
+        "hi": "जन्म दर r का हिस्सा है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The shape of the logistic curve is",
+       "hi": "लॉजिस्टिक वक्र का आकार है"
+      },
+      "options": [
+       {
+        "en": "a J",
+        "hi": "J जैसा"
+       },
+       {
+        "en": "an S",
+        "hi": "S जैसा"
+       },
+       {
+        "en": "a circle",
+        "hi": "वृत्त"
+       },
+       {
+        "en": "a straight line",
+        "hi": "सीधी रेखा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A J is the exponential curve.",
+        "hi": "J चरघातांकी वक्र है।"
+       },
+       {
+        "en": "Slow, fast, then flat makes an S.",
+        "hi": "धीमा, तेज़, फिर सपाट मिलकर S बनाते हैं।"
+       },
+       {
+        "en": "A circle is not a growth curve.",
+        "hi": "वृत्त वृद्धि वक्र नहीं।"
+       },
+       {
+        "en": "Growth changes rate, so it is not straight.",
+        "hi": "वृद्धि की दर बदलती है, इसलिए सीधी नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "r, the intrinsic rate of natural increase, is decided by",
+       "hi": "r, प्राकृतिक वृद्धि की अंतर्निहित दर, तय होती है"
+      },
+      "options": [
+       {
+        "en": "the number of predators only",
+        "hi": "सिर्फ़ परभक्षियों की संख्या से"
+       },
+       {
+        "en": "the size of the habitat",
+        "hi": "आवास के आकार से"
+       },
+       {
+        "en": "the species' birth and death rates in those conditions",
+        "hi": "उन परिस्थितियों में जाति की जन्म और मृत्यु दरों से"
+       },
+       {
+        "en": "the age of the oldest individual",
+        "hi": "सबसे पुराने जीव की आयु से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Predators are one influence, not the definition.",
+        "hi": "परभक्षी एक असर हैं, परिभाषा नहीं।"
+       },
+       {
+        "en": "Habitat size sets K, not r.",
+        "hi": "आवास का आकार K तय करता है, r नहीं।"
+       },
+       {
+        "en": "Births minus deaths per individual is r.",
+        "hi": "प्रति जीव जन्म घटा मृत्यु ही r है।"
+       },
+       {
+        "en": "Age does not set the rate.",
+        "hi": "आयु दर तय नहीं करती।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A population of 50 rabbits doubles every month. After 3 months, with no limit on food, it has",
+       "hi": "50 खरगोशों की समष्टि हर महीने दुगनी होती है। खाने की सीमा बिना, 3 महीने बाद उसमें हैं"
+      },
+      "options": [
+       {
+        "en": "200 rabbits",
+        "hi": "200 खरगोश"
+       },
+       {
+        "en": "350 rabbits",
+        "hi": "350 खरगोश"
+       },
+       {
+        "en": "150 rabbits",
+        "hi": "150 खरगोश"
+       },
+       {
+        "en": "400 rabbits",
+        "hi": "400 खरगोश"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is two doublings.",
+        "hi": "वह दो बार दुगना है।"
+       },
+       {
+        "en": "That mixes adding and doubling.",
+        "hi": "वह जोड़ और दुगना मिला देता है।"
+       },
+       {
+        "en": "That adds instead of doubling.",
+        "hi": "वह दुगना करने की जगह जोड़ता है।"
+       },
+       {
+        "en": "50 × 2 × 2 × 2 = 400.",
+        "hi": "50 × 2 × 2 × 2 = 400।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A logistic population stops growing at K.",
+       "hi": "लॉजिस्टिक समष्टि K पर बढ़ना रोक देती है।"
+      },
+      "reason": {
+       "en": "At N = K the term (K − N)/K becomes zero.",
+       "hi": "N = K पर पद (K − N)/K शून्य हो जाता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The early part of a logistic curve looks exponential.",
+       "hi": "लॉजिस्टिक वक्र का शुरुआती हिस्सा चरघातांकी जैसा दिखता है।"
+      },
+      "reason": {
+       "en": "When N is much smaller than K, the bracket (K − N)/K is close to 1.",
+       "hi": "जब N, K से बहुत छोटा है, कोष्ठक (K − N)/K लगभग 1 होता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A deer population on an island grows slowly at first, then very fast, and after several years holds steady at about 800 animals even though the grass each year is the same. In the first two years the herd grew by about a third each year.",
+       "hi": "द्वीप पर हिरणों की समष्टि पहले धीमी, फिर बहुत तेज़ बढ़ती है, और कुछ वर्षों बाद लगभग 800 पर टिक जाती है, जबकि हर साल घास उतनी ही रहती है। पहले दो वर्षों में झुंड हर साल लगभग एक तिहाई बढ़ा।"
+      },
+      "parts": [
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The steady number 800 is the island's",
+         "hi": "टिकी संख्या 800 द्वीप की है"
+        },
+        "options": [
+         {
+          "en": "carrying capacity",
+          "hi": "वहन क्षमता"
+         },
+         {
+          "en": "birth rate",
+          "hi": "जन्म दर"
+         },
+         {
+          "en": "intrinsic rate r",
+          "hi": "अंतर्निहित दर r"
+         },
+         {
+          "en": "age pyramid",
+          "hi": "आयु-पिरामिड"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "The habitat holds about 800, so that is K.",
+          "hi": "आवास लगभग 800 सँभालता है, इसलिए वही K है।"
+         },
+         {
+          "en": "The birth rate is a rate, not a number of animals.",
+          "hi": "जन्म दर दर है, जीवों की संख्या नहीं।"
+         },
+         {
+          "en": "r is a per-individual rate.",
+          "hi": "r प्रति जीव दर है।"
+         },
+         {
+          "en": "The pyramid shows age shares.",
+          "hi": "पिरामिड आयु का हिस्सा दिखाता है।"
+         }
+        ],
+        "id": "auto-5"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The curve of this herd is",
+         "hi": "इस झुंड का वक्र है"
+        },
+        "options": [
+         {
+          "en": "a falling line",
+          "hi": "गिरती रेखा"
+         },
+         {
+          "en": "an S, because growth slows near K",
+          "hi": "S, क्योंकि K के पास वृद्धि धीमी होती है"
+         },
+         {
+          "en": "a J, because it grew fast in the middle",
+          "hi": "J, क्योंकि बीच में तेज़ बढ़ा"
+         },
+         {
+          "en": "a straight line",
+          "hi": "सीधी रेखा"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The herd rose, not fell.",
+          "hi": "झुंड बढ़ा, घटा नहीं।"
+         },
+         {
+          "en": "Slow, fast, flat makes an S.",
+          "hi": "धीमा, तेज़, सपाट मिलकर S बनाते हैं।"
+         },
+         {
+          "en": "A J never levels off.",
+          "hi": "J कभी सपाट नहीं होता।"
+         },
+         {
+          "en": "The rate changes, so not straight.",
+          "hi": "दर बदलती है, इसलिए सीधी नहीं।"
+         }
+        ],
+        "id": "auto-6"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "If the herd grew by a third a year from 300 animals, after one year it had",
+         "hi": "अगर झुंड 300 से हर साल एक तिहाई बढ़ा, तो एक साल बाद उसमें थे"
+        },
+        "options": [
+         {
+          "en": "600 animals",
+          "hi": "600 हिरण"
+         },
+         {
+          "en": "300 animals",
+          "hi": "300 हिरण"
+         },
+         {
+          "en": "400 animals",
+          "hi": "400 हिरण"
+         },
+         {
+          "en": "333 animals",
+          "hi": "333 हिरण"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "That doubles the herd.",
+          "hi": "वह झुंड दुगना करता है।"
+         },
+         {
+          "en": "Nothing was added.",
+          "hi": "कुछ जोड़ा नहीं गया।"
+         },
+         {
+          "en": "300 + 100 = 400.",
+          "hi": "300 + 100 = 400।"
+         },
+         {
+          "en": "A third of 300 is 100, so 400.",
+          "hi": "300 का एक तिहाई 100 है, इसलिए 400।"
+         }
+        ],
+        "id": "auto-7"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The growth slowed near 800 because",
+         "hi": "800 के पास वृद्धि धीमी हुई क्योंकि"
+        },
+        "options": [
+         {
+          "en": "the island grew smaller",
+          "hi": "द्वीप छोटा हो गया"
+         },
+         {
+          "en": "r changed to zero for ever",
+          "hi": "r हमेशा के लिए शून्य हो गया"
+         },
+         {
+          "en": "the animals stopped breeding",
+          "hi": "जंतुओं ने प्रजनन रोक दिया"
+         },
+         {
+          "en": "food and space per animal fell as the number rose",
+          "hi": "संख्या बढ़ने पर प्रति जंतु खाना और जगह घटी"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The island stayed the same size.",
+          "hi": "द्वीप का आकार वही रहा।"
+         },
+         {
+          "en": "r is a fixed species rate.",
+          "hi": "r जाति की तय दर है।"
+         },
+         {
+          "en": "Breeding went on.",
+          "hi": "प्रजनन चलता रहा।"
+         },
+         {
+          "en": "Less food each is what slows growth.",
+          "hi": "हर एक को कम खाना ही वृद्धि धीमी करता है।"
+         }
+        ],
+        "id": "auto-8"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Life history variation",
+    "hi": "जीवन-इतिहास की विविधता"
+   },
+   "short": {
+    "en": "Life history",
+    "hi": "जीवन-इतिहास"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Describe the two ends of the life-history range with an example each.",
+     "hi": "जीवन-इतिहास की दोनों सीमाएँ उदाहरण के साथ बताना।"
+    },
+    {
+     "en": "Say why parental care and the number of young pull against each other.",
+     "hi": "अभिभावकीय देखभाल और संतान की संख्या एक-दूसरे के विरुद्ध क्यों, बताना।"
+    },
+    {
+     "en": "Match a life history to the habitat it suits.",
+     "hi": "कौन सा जीवन-इतिहास किस आवास में फ़िट बैठता है, मिलाना।"
+    }
+   ],
+   "ncert": [
+    "11.1.3"
+   ],
+   "terms": [
+    {
+     "en": "Life history",
+     "hi": "जीवन-इतिहास",
+     "gloss": {
+      "en": "The whole pattern of an organism's life: when it breeds, how many young it has, how big they are and how much care they get.",
+      "hi": "किसी जीव के जीवन का पूरा ढर्रा: कब प्रजनन, कितनी संतान, वे कितनी बड़ी और उन्हें कितनी देखभाल।"
+     }
+    },
+    {
+     "en": "Parental care",
+     "hi": "अभिभावकीय देखभाल",
+     "gloss": {
+      "en": "The feeding and guarding that parents give their young until they can live on their own.",
+      "hi": "जनक अपनी संतान को खिलाने और बचाने में जो करते हैं, जब तक वह अपने दम पर जी न सके।"
+     }
+    },
+    {
+     "en": "Offspring number",
+     "hi": "संतान की संख्या",
+     "gloss": {
+      "en": "How many young one parent produces in a breeding season or a lifetime.",
+      "hi": "एक जनक एक प्रजनन ऋतु में या जीवन भर में कितनी संतान पैदा करता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter: population growth",
+      "hi": "इसी अध्याय से: समष्टि वृद्धि"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A population at its carrying capacity K",
+       "hi": "वहन क्षमता K पर पहुँची समष्टि"
+      },
+      "options": [
+       {
+        "en": "holds roughly steady, because growth has stopped",
+        "hi": "लगभग स्थिर रहती है, क्योंकि वृद्धि रुक गई"
+       },
+       {
+        "en": "loses all its young",
+        "hi": "अपने सारे युवा खो देती है"
+       },
+       {
+        "en": "has no deaths",
+        "hi": "मरती ही नहीं"
+       },
+       {
+        "en": "keeps growing exponentially",
+        "hi": "चरघातांकी रूप से बढ़ती रहती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "At K the births and deaths balance.",
+        "hi": "K पर जन्म और मृत्यु संतुलित होते हैं।"
+       },
+       {
+        "en": "Young are still born there.",
+        "hi": "वहाँ युवा जन्मते रहते हैं।"
+       },
+       {
+        "en": "Deaths go on at K.",
+        "hi": "K पर मृत्यु चलती रहती है।"
+       },
+       {
+        "en": "Growth stops at K.",
+        "hi": "K पर वृद्धि रुकती है।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A Pacific salmon lays thousands of eggs in a river and dies. A female elephant has one calf every few years and walks beside it for a decade. Both kinds of animal are still here.",
+      "hi": "प्रशांत महासागर का सैल्मन नदी में हज़ारों अंडे देकर मर जाता है। एक हथिनी हर कुछ साल में एक बछड़ा जनती है और दस साल उसके साथ चलती है। दोनों तरह के जंतु आज भी मौजूद हैं।"
+     },
+     "question": {
+      "en": "Which way of leaving young is better, and who decides?",
+      "hi": "संतान छोड़ने का कौन सा तरीका बेहतर है, और यह कौन तय करता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Many small, or few well cared",
+      "hi": "बहुत सी छोटी, या कुछ अच्छी देखभाल वाली"
+     },
+     "plain": {
+      "en": "The life history of an organism is its whole timetable: when it breeds, how often, how many young it produces, how big they are, and how much care they get. At one end are oysters and pelagic fishes, which release a huge number of tiny young into the water and give them nothing. At the other end are elephants, humans and most birds, which have few young and guard them. Some organisms breed only once in a lifetime and die, like the Pacific salmon and the bamboo that flowers once in decades; others breed many times. Neither end is better in itself: what counts is how many young reach the age at which they can breed. A million eggs with two survivors and five calves with four survivors are the same success.",
+      "hi": "किसी जीव का जीवन-इतिहास उसका पूरा समय-पटल है: कब प्रजनन, कितनी बार, कितनी संतान, वे कितनी बड़ी, और उन्हें कितनी देखभाल। एक सिरे पर ऑयस्टर और खुले समुद्र की मछलियाँ हैं, जो पानी में बहुत बड़ी संख्या में छोटी संतान छोड़ती हैं और उन्हें कुछ नहीं देतीं। दूसरे सिरे पर हाथी, मनुष्य और ज़्यादातर पक्षी हैं, जिनकी संतान कम होती है और वे उसकी रखवाली करते हैं। कुछ जीव जीवन में सिर्फ़ एक बार प्रजनन करके मर जाते हैं, जैसे प्रशांत सैल्मन और दशकों में एक बार खिलने वाला बाँस; कुछ कई बार प्रजनन करते हैं। कोई सिरा अपने आप बेहतर नहीं: असली बात यह है कि कितनी संतान प्रजनन की आयु तक पहुँचती है। दो बचे हुए के साथ दस लाख अंडे और चार बचे हुए के साथ पाँच बछड़े, दोनों उतनी ही सफलता हैं।"
+     },
+     "body": [
+      {
+       "en": "Life history has four parts: how many times it breeds, how many young, how big they are, and how much care.",
+       "hi": "जीवन-इतिहास के चार हिस्से हैं: कितनी बार प्रजनन, कितनी संतान, वे कितनी बड़ी, और कितनी देखभाल।"
+      },
+      {
+       "en": "Many small young with no care: oysters, pelagic fishes, most insects, many weeds.",
+       "hi": "बहुत सी छोटी संतान, देखभाल बिना: ऑयस्टर, खुले समुद्र की मछलियाँ, ज़्यादातर कीट, बहुत से खरपतवार।"
+      },
+      {
+       "en": "Few large young with much care: elephants, humans, birds that guard their chicks.",
+       "hi": "कुछ बड़ी संतान, बहुत देखभाल के साथ: हाथी, मनुष्य, चूज़ों की रखवाली करते पक्षी।"
+      },
+      {
+       "en": "Breeding once (Pacific salmon, bamboo) is a separate choice from how many young are made.",
+       "hi": "एक बार प्रजनन (प्रशांत सैल्मन, बाँस) यह अलग चुनाव है कि कितनी संतान बने।"
+      },
+      {
+       "en": "Care costs time and food, so an animal that gives care cannot also raise thousands.",
+       "hi": "देखभाल में समय और खाना लगता है, इसलिए देखभाल करने वाला जंतु हज़ारों भी नहीं पाल सकता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Many small young, or few well cared",
+      "hi": "बहुत सी छोटी संतान, या कुछ अच्छी देखभाल वाली"
+     },
+     "caption": {
+      "en": "The top card defines life history. The middle card is the many-small-young end and the bottom card is the few-well-cared end, each with its examples and its trade-off.",
+      "hi": "ऊपर वाला कार्ड जीवन-इतिहास बताता है। बीच वाला कार्ड बहुत सी छोटी संतान वाला सिरा है और नीचे वाला कुछ अच्छी देखभाल वाली संतान वाला, हर एक के उदाहरण और सौदे के साथ।"
+     },
+     "alt": {
+      "en": "Three cards: a definition of life history; oysters, pelagic fishes, insects and weeds with a very large offspring number and no parental care; elephants, humans and chick-guarding birds with a small offspring number and much parental care.",
+      "hi": "तीन कार्ड: जीवन-इतिहास की परिभाषा; ऑयस्टर, खुले समुद्र की मछलियाँ, कीट और खरपतवार, बहुत बड़ी संतान संख्या और अभिभावकीय देखभाल बिना; हाथी, मनुष्य और चूज़े सँभालते पक्षी, कम संतान संख्या और बहुत अभिभावकीय देखभाल।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 382\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"382\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"84\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><rect x=\"10\" y=\"118\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"138\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><rect x=\"10\" y=\"246\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"c3\" class=\"b\" x=\"20\" y=\"266\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"288\" text-anchor=\"start\"/><text data-t=\"k8\" class=\"t\" x=\"26\" y=\"310\" text-anchor=\"start\"/><text data-t=\"k9\" class=\"t\" x=\"26\" y=\"332\" text-anchor=\"start\"/><text data-t=\"k10\" class=\"t\" x=\"26\" y=\"354\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Two ways to leave young",
+       "hi": "संतान छोड़ने के दो तरीके"
+      },
+      "c1": {
+       "en": "Life history",
+       "hi": "जीवन-इतिहास"
+      },
+      "k1": {
+       "en": "When it breeds and how many young",
+       "hi": "कब प्रजनन और कितनी संतान"
+      },
+      "k2": {
+       "en": "How big they are, how much care",
+       "hi": "कितने बड़े, कितनी देखभाल"
+      },
+      "c2": {
+       "en": "Many small young",
+       "hi": "बहुत सी छोटी संतान"
+      },
+      "k3": {
+       "en": "Oysters and pelagic fishes",
+       "hi": "ऑयस्टर और खुले समुद्र की मछलियाँ"
+      },
+      "k4": {
+       "en": "Insects and many weeds",
+       "hi": "कीट और बहुत से खरपतवार"
+      },
+      "k5": {
+       "en": "Offspring number: very large",
+       "hi": "संतान की संख्या: बहुत बड़ी"
+      },
+      "k6": {
+       "en": "No parental care",
+       "hi": "कोई अभिभावकीय देखभाल नहीं"
+      },
+      "c3": {
+       "en": "Few large young",
+       "hi": "कुछ बड़ी संतान"
+      },
+      "k7": {
+       "en": "Elephants and humans",
+       "hi": "हाथी और मनुष्य"
+      },
+      "k8": {
+       "en": "Birds that guard their chicks",
+       "hi": "चूज़ों की रखवाली करते पक्षी"
+      },
+      "k9": {
+       "en": "Offspring number: small",
+       "hi": "संतान की संख्या: कम"
+      },
+      "k10": {
+       "en": "Much parental care",
+       "hi": "बहुत अभिभावकीय देखभाल"
+      }
+     },
+     "notice": [
+      {
+       "en": "Both ends survive.",
+       "hi": "दोनों सिरे टिके हैं।"
+      },
+      {
+       "en": "Care costs numbers.",
+       "hi": "देखभाल संख्या खाती है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch11-life-history",
+     "before": {
+      "en": "Before the lab, put oysters, mango trees, elephants and a mustard plant where you think they belong, and say what decided it.",
+      "hi": "लैब से पहले ऑयस्टर, आम के पेड़, हाथी और सरसों का पौधा जहाँ तुम्हें लगे वहाँ रखो, और बताओ कि किसने तय किया।"
+     },
+     "after": {
+      "en": "The lab sorts six organisms into many small offspring and few large offspring, so the two strategies are read off real animals instead of a definition.",
+      "hi": "लैब छह जीवों को बहुत सी छोटी संतान और कुछ बड़ी संतान में छाँटती है, इसलिए दोनों रणनीतियाँ परिभाषा की जगह असली जीवों से पढ़ी जाती हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "An oyster releases 1,000,000 eggs in a season, and on average 2 of them live to breed. A female elephant has 5 calves in her life, and 4 of them live to breed. Compare the two.",
+      "hi": "एक ऑयस्टर एक मौसम में 1,000,000 अंडे छोड़ता है, और उनमें से औसतन 2 प्रजनन तक जीते हैं। एक हथिनी जीवन में 5 बछड़े जनती है, और उनमें से 4 प्रजनन तक जीते हैं। दोनों की तुलना करो।"
+     },
+     "steps": [
+      {
+       "en": "For the oyster, 2 out of 1,000,000 is 0.0002 out of 100, a tiny share.",
+       "hi": "ऑयस्टर के लिए 1,000,000 में से 2 यानी 100 में 0.0002, बहुत छोटा हिस्सा।"
+      },
+      {
+       "en": "For the elephant, 4 out of 5 is 80 out of 100.",
+       "hi": "हथिनी के लिए 5 में से 4 यानी 100 में 80।"
+      },
+      {
+       "en": "Each parent leaves 2 and 4 breeding offspring, and that is what the next generation is built from.",
+       "hi": "हर जनक 2 और 4 प्रजनन-योग्य संतान छोड़ता है, और अगली पीढ़ी इन्हीं से बनती है।"
+      },
+      {
+       "en": "So the elephant's way is not more successful in numbers of young; it is more successful in the share that survives, and the oyster pays for its huge number with a huge loss.",
+       "hi": "इसलिए हथिनी का तरीका संतान की संख्या में ज़्यादा सफल नहीं; वह बचने के हिस्से में ज़्यादा सफल है, और ऑयस्टर अपनी बड़ी संख्या का मूल्य बड़े नुकसान से चुकाता है।"
+      }
+     ],
+     "answer": {
+      "en": "Both parents leave breeding offspring, so neither strategy wins on its own.",
+      "hi": "दोनों जनक प्रजनन-योग्य संतान छोड़ते हैं, इसलिए कोई रणनीति अपने आप नहीं जीतती।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A salmon lays 4000 eggs, 40 of them hatch, and 2 return to the river to breed.",
+       "hi": "एक सैल्मन 4000 अंडे देता है, उनमें से 40 फूटते हैं, और 2 नदी में प्रजनन के लिए लौटते हैं।"
+      },
+      "shown": [
+       {
+        "en": "The share that hatches is 40 out of 4000, which is 1 out of 100.",
+        "hi": "फूटने वालों का हिस्सा 4000 में से 40 है, यानी 100 में 1।"
+       },
+       {
+        "en": "The share that reaches breeding is 2 out of 4000.",
+        "hi": "प्रजनन तक पहुँचने वालों का हिस्सा 4000 में से 2 है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Two out of 4000 eggs reaching breeding is a share of",
+        "hi": "4000 अंडों में से दो का प्रजनन तक पहुँचना है"
+       },
+       "options": [
+        {
+         "en": "0.5 out of 100",
+         "hi": "100 में 0.5"
+        },
+        {
+         "en": "0.05 out of 100",
+         "hi": "100 में 0.05"
+        },
+        {
+         "en": "5 out of 100",
+         "hi": "100 में 5"
+        },
+        {
+         "en": "50 out of 100",
+         "hi": "100 में 50"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is ten times too large.",
+         "hi": "वह दस गुना ज़्यादा है।"
+        },
+        {
+         "en": "2 ÷ 4000 = 0.0005, which is 0.05 in 100.",
+         "hi": "2 ÷ 4000 = 0.0005, यानी 100 में 0.05।"
+        },
+        {
+         "en": "That is a hundred times too large.",
+         "hi": "वह सौ गुना ज़्यादा है।"
+        },
+        {
+         "en": "That would be half of all eggs.",
+         "hi": "वह आधे अंडे होते।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "If a bird feeds and guards every chick, why can it not also have a thousand of them?",
+      "hi": "अगर एक पक्षी हर चूज़े को खिलाता और बचाता है, तो हज़ार चूज़े क्यों नहीं रख सकता?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Parental care lowers the number of young because",
+       "hi": "अभिभावकीय देखभाल संतान की संख्या घटाती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "young birds are always weak",
+        "hi": "चूज़े हमेशा कमज़ोर होते हैं"
+       },
+       {
+        "en": "chicks cannot eat much",
+        "hi": "चूज़े ज़्यादा नहीं खा सकते"
+       },
+       {
+        "en": "each young takes time and food that the parent does not have for more",
+        "hi": "हर संतान समय और खाना लेती है जो जनक के पास और के लिए नहीं बचता"
+       },
+       {
+        "en": "the parent forgets some",
+        "hi": "जनक कुछ भूल जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Many chicks grow strong.",
+        "hi": "बहुत से चूज़े मज़बूत होते हैं।"
+       },
+       {
+        "en": "Appetite is not the limit.",
+        "hi": "भूख सीमा नहीं।"
+       },
+       {
+        "en": "Time and food are finite, so care caps the number.",
+        "hi": "समय और खाना सीमित हैं, इसलिए देखभाल संख्या की सीमा बनती है।"
+       },
+       {
+        "en": "Care is not forgetfulness.",
+        "hi": "देखभाल भूलना नहीं।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The animal that produces the most young is the most successful.",
+      "hi": "सबसे ज़्यादा संतान पैदा करने वाला जंतु सबसे सफल है।"
+     },
+     "right": {
+      "en": "Success is the number of young that live to breed, not the number produced. A million eggs with two survivors is the same as five calves with four.",
+      "hi": "सफलता उन संतानों की संख्या है जो प्रजनन तक जीते हैं, पैदा हुई संख्या नहीं। दो बचे हुए के साथ दस लाख अंडे पाँच बछड़ों के चार बचने के बराबर हैं।"
+     },
+     "why": {
+      "en": "Producing more young is one way to leave survivors, and it is paid for with enormous losses. Neither way is better in itself; the habitat decides which pays.",
+      "hi": "ज़्यादा संतान पैदा करना बचे हुए छोड़ने का एक तरीका है, और उसका मूल्य बहुत बड़े नुकसान से चुकाया जाता है। कोई तरीका अपने आप बेहतर नहीं; आवास तय करता है कि कौन फ़ायदे में है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Life history is when an organism breeds, how many young it has, how big they are and how much care they get.",
+       "hi": "जीवन-इतिहास यह है कि जीव कब प्रजनन करता है, कितनी संतान, वे कितनी बड़ी और उन्हें कितनी देखभाल मिलती है।"
+      },
+      {
+       "en": "Many small young with no care and few large young with much care are the two ends.",
+       "hi": "बहुत सी छोटी संतान बिना देखभाल और कुछ बड़ी संतान बहुत देखभाल के साथ, दोनों सिरे हैं।"
+      },
+      {
+       "en": "Success is the number of young that reach breeding age.",
+       "hi": "सफलता उन संतानों की संख्या है जो प्रजनन आयु तक पहुँचती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "For a comparison question, draw two columns and put number of young, size of young, parental care and examples in the same rows. Examiners give the marks for the matched rows, not for two paragraphs.",
+      "hi": "तुलना के प्रश्न में दो स्तंभ बनाओ और संतान की संख्या, संतान का आकार, अभिभावकीय देखभाल और उदाहरण एक ही पंक्तियों में रखो। अंक मिलती पंक्तियों के मिलते हैं, दो अनुच्छेदों के नहीं।"
+     },
+     "marks": {
+      "en": "3 marks.",
+      "hi": "3 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The salmon bets everything on numbers and dies; the elephant bets on care and stays. Each bet pays in the habitat it was made for, which is why both are still here.",
+      "hi": "सैल्मन सब कुछ संख्या पर दाँव लगाकर मर जाता है; हथिनी देखभाल पर दाँव लगाकर टिकी रहती है। हर दाँव उसी आवास में फलता है जिसके लिए लगाया गया, इसीलिए दोनों आज भी हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Life history includes",
+       "hi": "जीवन-इतिहास में आता है"
+      },
+      "options": [
+       {
+        "en": "only the colour of its eggs",
+        "hi": "सिर्फ़ अंडों का रंग"
+       },
+       {
+        "en": "the name of its habitat",
+        "hi": "उसके आवास का नाम"
+       },
+       {
+        "en": "only the size of the animal",
+        "hi": "सिर्फ़ जंतु का आकार"
+       },
+       {
+        "en": "when it breeds, how many young and how much care",
+        "hi": "कब प्रजनन, कितनी संतान और कितनी देखभाल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Colour is not part of it.",
+        "hi": "रंग इसका हिस्सा नहीं।"
+       },
+       {
+        "en": "The habitat is outside the organism.",
+        "hi": "आवास जीव के बाहर है।"
+       },
+       {
+        "en": "Size is one trait, not the history.",
+        "hi": "आकार एक गुण है, इतिहास नहीं।"
+       },
+       {
+        "en": "Those are the parts of a life history.",
+        "hi": "यही जीवन-इतिहास के हिस्से हैं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An organism that breeds only once in its life is",
+       "hi": "जो जीव जीवन में सिर्फ़ एक बार प्रजनन करता है, वह है"
+      },
+      "options": [
+       {
+        "en": "a Pacific salmon",
+        "hi": "प्रशांत सैल्मन"
+       },
+       {
+        "en": "an elephant",
+        "hi": "हाथी"
+       },
+       {
+        "en": "a human",
+        "hi": "मनुष्य"
+       },
+       {
+        "en": "a mango tree that fruits yearly",
+        "hi": "हर साल फल देने वाला आम का पेड़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The salmon breeds once and dies.",
+        "hi": "सैल्मन एक बार प्रजनन करके मरता है।"
+       },
+       {
+        "en": "Elephants breed many times.",
+        "hi": "हाथी कई बार प्रजनन करते हैं।"
+       },
+       {
+        "en": "Humans breed many times.",
+        "hi": "मनुष्य कई बार प्रजनन करते हैं।"
+       },
+       {
+        "en": "Yearly fruiting is repeated breeding.",
+        "hi": "हर साल फल देना बार-बार प्रजनन है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Parental care usually goes with",
+       "hi": "अभिभावकीय देखभाल आमतौर पर साथ जाती है"
+      },
+      "options": [
+       {
+        "en": "a very large number of tiny young",
+        "hi": "बहुत बड़ी संख्या में छोटी संतान"
+       },
+       {
+        "en": "a small number of larger young",
+        "hi": "कम संख्या में बड़ी संतान"
+       },
+       {
+        "en": "breeding once and dying",
+        "hi": "एक बार प्रजनन और मरना"
+       },
+       {
+        "en": "no young at all",
+        "hi": "संतान ही न होना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Tiny young are left on their own.",
+        "hi": "छोटी संतान अपने दम पर छोड़ दी जाती है।"
+       },
+       {
+        "en": "Care is possible only when the number is small.",
+        "hi": "देखभाल तभी संभव है जब संख्या कम हो।"
+       },
+       {
+        "en": "Breeding once is a separate trait.",
+        "hi": "एक बार प्रजनन अलग गुण है।"
+       },
+       {
+        "en": "Every organism leaves young.",
+        "hi": "हर जीव संतान छोड़ता है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A million eggs with two survivors and five calves with four survivors are",
+       "hi": "दो बचे हुए के साथ दस लाख अंडे और चार बचे हुए के साथ पाँच बछड़े हैं"
+      },
+      "options": [
+       {
+        "en": "unequal, the eggs win",
+        "hi": "असमान, अंडे जीतते हैं"
+       },
+       {
+        "en": "unequal, the calves win",
+        "hi": "असमान, बछड़े जीतते हैं"
+       },
+       {
+        "en": "equal in breeding offspring",
+        "hi": "प्रजनन-योग्य संतान में बराबर"
+       },
+       {
+        "en": "both failures",
+        "hi": "दोनों असफल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Numbers of eggs do not decide it.",
+        "hi": "अंडों की संख्या इसे तय नहीं करती।"
+       },
+       {
+        "en": "Numbers of calves do not decide it.",
+        "hi": "बछड़ों की संख्या इसे तय नहीं करती।"
+       },
+       {
+        "en": "Each leaves breeding offspring.",
+        "hi": "हर एक प्रजनन-योग्य संतान छोड़ता है।"
+       },
+       {
+        "en": "Both leave survivors.",
+        "hi": "दोनों बचे हुए छोड़ते हैं।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Weeds in a field that is ploughed every season mostly",
+       "hi": "हर मौसम जोते खेत के खरपतवार ज़्यादातर"
+      },
+      "options": [
+       {
+        "en": "breed once in a century",
+        "hi": "सदी में एक बार प्रजनन करते हैं"
+       },
+       {
+        "en": "need parental care",
+        "hi": "अभिभावकीय देखभाल चाहते हैं"
+       },
+       {
+        "en": "produce few large seeds",
+        "hi": "कुछ बड़े बीज बनाते हैं"
+       },
+       {
+        "en": "produce very many small seeds",
+        "hi": "बहुत ज़्यादा छोटे बीज बनाते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Weeds breed every season.",
+        "hi": "खरपतवार हर मौसम प्रजनन करते हैं।"
+       },
+       {
+        "en": "Weeds give no care.",
+        "hi": "खरपतवार देखभाल नहीं करते।"
+       },
+       {
+        "en": "Few large seeds suit a stable habitat.",
+        "hi": "कुछ बड़े बीज स्थिर आवास के लिए हैं।"
+       },
+       {
+        "en": "A disturbed field rewards huge numbers of small seeds.",
+        "hi": "बार-बार बिगड़ता खेत बहुत बड़ी संख्या में छोटे बीज को फ़ायदा देता है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "An oyster and an elephant can both be successful in the same sea and the same forest.",
+       "hi": "एक ऑयस्टर और एक हाथी एक ही समुद्र और एक ही जंगल में दोनों सफल हो सकते हैं।"
+      },
+      "reason": {
+       "en": "They leave about the same number of young that reach breeding age.",
+       "hi": "वे लगभग उतनी ही संतान प्रजनन आयु तक पहुँचाते हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A bird that guards its chicks has fewer young in a season than a fish that scatters eggs.",
+       "hi": "अपने चूज़ों की रखवाली करता पक्षी एक मौसम में उतनी संतान नहीं रखता जितनी अंडे बिखेरती मछली।"
+      },
+      "reason": {
+       "en": "Guarding one chick takes time and food that cannot go to another.",
+       "hi": "एक चूज़े की रखवाली में वह समय और खाना लगता है जो दूसरे को नहीं मिल सकता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "analyse",
+      "stem": {
+       "en": "Two weeds grow in the same field. Weed A makes 2000 tiny seeds that blow away, and 4 of them grow into plants that set seed. Weed B makes 40 heavier seeds that stay near the parent, and 20 of them grow into plants that set seed. The field is ploughed twice a year.",
+       "hi": "एक ही खेत में दो खरपतवार उगते हैं। खरपतवार A 2000 छोटे बीज बनाता है जो हवा में उड़ जाते हैं, और उनमें से 4 पौधे बनकर बीज देते हैं। खरपतवार B 40 भारी बीज बनाता है जो जनक के पास ही रहते हैं, और उनमें से 20 पौधे बनकर बीज देते हैं। खेत साल में दो बार जोता जाता है।"
+      },
+      "parts": [
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "Weed B leaves more new plants, which shows that",
+         "hi": "खरपतवार B ज़्यादा नए पौधे छोड़ता है, जिससे दिखता है कि"
+        },
+        "options": [
+         {
+          "en": "the share that survives can matter more than the number made",
+          "hi": "बचने का हिस्सा संख्या से ज़्यादा मायने रख सकता है"
+         },
+         {
+          "en": "heavy seeds never blow away",
+          "hi": "भारी बीज कभी नहीं उड़ते"
+         },
+         {
+          "en": "weed A has no seeds",
+          "hi": "खरपतवार A के बीज ही नहीं"
+         },
+         {
+          "en": "more seeds always means more plants",
+          "hi": "ज़्यादा बीज का अर्थ हमेशा ज़्यादा पौधे"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "20 out of 40 beats 4 out of 2000.",
+          "hi": "40 में से 20, 2000 में से 4 से बेहतर है।"
+         },
+         {
+          "en": "Heavy seeds mostly stay, not never move.",
+          "hi": "भारी बीज ज़्यादातर रुकते हैं, कभी हिलते ही नहीं यह नहीं।"
+         },
+         {
+          "en": "A made 2000 seeds.",
+          "hi": "A ने 2000 बीज बनाए।"
+         },
+         {
+          "en": "A's 2000 seeds gave only 4 plants.",
+          "hi": "A के 2000 बीजों से सिर्फ़ 4 पौधे बने।"
+         }
+        ],
+        "id": "auto-9"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "Ploughing twice a year most favours",
+         "hi": "साल में दो बार जोतना सबसे ज़्यादा फ़ायदा देता है"
+        },
+        "options": [
+         {
+          "en": "the crop only",
+          "hi": "सिर्फ़ फ़सल को"
+         },
+         {
+          "en": "weed A, because its seeds scatter into new ground",
+          "hi": "खरपतवार A को, क्योंकि उसके बीज नई ज़मीन में फैलते हैं"
+         },
+         {
+          "en": "weed B, because its seeds stay together",
+          "hi": "खरपतवार B को, क्योंकि उसके बीज साथ रहते हैं"
+         },
+         {
+          "en": "neither, because ploughing kills seeds",
+          "hi": "किसी को नहीं, क्योंकि जोत बीज मार देती है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The question is about the weeds.",
+          "hi": "प्रश्न खरपतवारों के बारे में है।"
+         },
+         {
+          "en": "Disturbance rewards scattering.",
+          "hi": "बिगाड़ बिखराव को फ़ायदा देता है।"
+         },
+         {
+          "en": "Staying together loses when the ground is turned.",
+          "hi": "ज़मीन पलटने पर साथ रहना हानि है।"
+         },
+         {
+          "en": "Ploughing does not kill all seeds.",
+          "hi": "जोत सारे बीज नहीं मारती।"
+         }
+        ],
+        "id": "auto-10"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "Weed A's life history is closest to",
+         "hi": "खरपतवार A का जीवन-इतिहास सबसे नज़दीक है"
+        },
+        "options": [
+         {
+          "en": "no reproduction at all",
+          "hi": "प्रजनन ही नहीं"
+         },
+         {
+          "en": "few large young with care",
+          "hi": "कुछ बड़ी संतान, देखभाल के साथ"
+         },
+         {
+          "en": "many small young with no care",
+          "hi": "बहुत सी छोटी संतान, देखभाल बिना"
+         },
+         {
+          "en": "breeding once in a century",
+          "hi": "सदी में एक बार प्रजनन"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "It made 2000 seeds.",
+          "hi": "उसने 2000 बीज बनाए।"
+         },
+         {
+          "en": "Care goes with few young.",
+          "hi": "देखभाल कम संतान के साथ जाती है।"
+         },
+         {
+          "en": "Many tiny seeds and no care is that end of the range.",
+          "hi": "बहुत से छोटे बीज और देखभाल बिना उसी सिरे पर है।"
+         },
+         {
+          "en": "It breeds every season.",
+          "hi": "वह हर मौसम प्रजनन करता है।"
+         }
+        ],
+        "id": "auto-11"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "If the field were never ploughed and the plants competed for light and space, the advantage would move to",
+         "hi": "अगर खेत कभी न जोता जाए और पौधे रोशनी और जगह के लिए लड़ें, तो फ़ायदा जाएगा"
+        },
+        "options": [
+         {
+          "en": "weed A, with more seeds",
+          "hi": "खरपतवार A को, ज़्यादा बीजों के साथ"
+         },
+         {
+          "en": "neither, since both would die",
+          "hi": "किसी को नहीं, दोनों मर जाएँगे"
+         },
+         {
+          "en": "the taller of the two only",
+          "hi": "सिर्फ़ दोनों में ऊँचे को"
+         },
+         {
+          "en": "weed B, with fewer but better provisioned seeds",
+          "hi": "खरपतवार B को, कम पर बेहतर तैयार बीजों के साथ"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Scattering pays only where ground is opened.",
+          "hi": "बिखराव तभी फलता है जब ज़मीन खुले।"
+         },
+         {
+          "en": "Both can persist.",
+          "hi": "दोनों टिक सकते हैं।"
+         },
+         {
+          "en": "Height is not the whole story.",
+          "hi": "ऊँचाई पूरी कहानी नहीं।"
+         },
+         {
+          "en": "A stable, crowded habitat rewards provisioned seeds.",
+          "hi": "स्थिर, भरा आवास तैयार बीजों को फ़ायदा देता है।"
+         }
+        ],
+        "id": "auto-12"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Population interactions",
+    "hi": "समष्टि की अंतर्क्रियाएँ"
+   },
+   "short": {
+    "en": "Interactions",
+    "hi": "अंतर्क्रियाएँ"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Name the five interactions and give the sign pair for each.",
+     "hi": "पाँच अंतर्क्रियाएँ और हर एक का चिह्न-युग्म बताना।"
+    },
+    {
+     "en": "Explain how a predator keeps its prey's numbers from crashing.",
+     "hi": "परभक्षी अपने शिकार की संख्या को टूटने से कैसे रोकता है, समझाना।"
+    },
+    {
+     "en": "Tell parasitism from predation and mutualism from commensalism with an example each.",
+     "hi": "परजीविता और परभक्षण में, और सहजीविता व सहभोजिता में उदाहरण के साथ अंतर बताना।"
+    }
+   ],
+   "ncert": [
+    "11.1.4"
+   ],
+   "terms": [
+    {
+     "en": "Predation",
+     "hi": "परभक्षण",
+     "gloss": {
+      "en": "One species eats another: the eater gains and the eaten loses, written (+, −).",
+      "hi": "एक जाति दूसरी को खाती है: खाने वाला पाता है और खाया जाने वाला खोता है, लिखा जाता है (+, −)।"
+     }
+    },
+    {
+     "en": "Competition",
+     "hi": "स्पर्धा",
+     "gloss": {
+      "en": "Two species need the same limited thing: both lose, written (−, −).",
+      "hi": "दो जातियों को एक ही सीमित चीज़ चाहिए: दोनों खोती हैं, लिखा जाता है (−, −)।"
+     }
+    },
+    {
+     "en": "Parasitism",
+     "hi": "परजीविता",
+     "gloss": {
+      "en": "One species lives on or in another and feeds on it: the parasite gains and the host loses, written (+, −).",
+      "hi": "एक जाति दूसरी पर या उसके अंदर रहकर उससे खाती है: परजीवी पाता है और पोषक खोता है, लिखा जाता है (+, −)।"
+     }
+    },
+    {
+     "en": "Commensalism",
+     "hi": "सहभोजिता",
+     "gloss": {
+      "en": "One species gains and the other is not affected, written (+, 0).",
+      "hi": "एक जाति पाती है और दूसरी पर असर नहीं होता, लिखा जाता है (+, 0)।"
+     }
+    },
+    {
+     "en": "Mutualism",
+     "hi": "सहजीविता",
+     "gloss": {
+      "en": "Both species gain, written (+, +).",
+      "hi": "दोनों जातियाँ पाती हैं, लिखा जाता है (+, +)।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter: life history",
+      "hi": "इसी अध्याय से: जीवन-इतिहास"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An organism that gives its young a lot of care usually has",
+       "hi": "जो जीव अपनी संतान को बहुत देखभाल देता है, उसकी संतान होती है"
+      },
+      "options": [
+       {
+        "en": "few large young",
+        "hi": "कुछ बड़ी"
+       },
+       {
+        "en": "no young at all",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "young of equal size to itself",
+        "hi": "अपने बराबर आकार की"
+       },
+       {
+        "en": "very many small young",
+        "hi": "बहुत सी छोटी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Care limits the number.",
+        "hi": "देखभाल संख्या सीमित करती है।"
+       },
+       {
+        "en": "Every organism leaves young.",
+        "hi": "हर जीव संतान छोड़ता है।"
+       },
+       {
+        "en": "Young are smaller than the parent.",
+        "hi": "संतान जनक से छोटी होती है।"
+       },
+       {
+        "en": "Many small young get no care.",
+        "hi": "बहुत सी छोटी संतान को देखभाल नहीं मिलती।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "On a shallow lake the flamingos, the fish, the algae they both feed near, a thread-like plant on the shore and a worm inside the fish all live in one place. In a good year the flamingos rise; the next year the fish fall.",
+      "hi": "एक उथली झील में फ़्लेमिंगो, मछलियाँ, वे शैवाल जिनके पास दोनों खाते हैं, किनारे पर धागे जैसा पौधा और मछली के अंदर एक कीड़ा, सब एक जगह रहते हैं। अच्छे साल में फ़्लेमिंगो बढ़ते हैं; अगले साल मछलियाँ घटती हैं।"
+     },
+     "question": {
+      "en": "Who gained and who lost in that year, and can two species both gain?",
+      "hi": "उस साल किसने पाया और किसने खोया, और क्या दो जातियाँ दोनों पा सकती हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Every meeting has a sign for each side",
+      "hi": "हर मुलाक़ात का हर तरफ़ एक चिह्न है"
+     },
+     "plain": {
+      "en": "Two species that share a place affect each other, and the effect can be written as plus, minus or zero for each one. Predation is (+, −): the predator eats the prey. Competition is (−, −): both need the same limited food or space and both do worse. Parasitism is also (+, −), but the parasite lives on or in its host and feeds slowly instead of killing it at once. Commensalism is (+, 0): an orchid on a mango branch gains support and the mango is not helped or harmed. Mutualism is (+, +): the alga and the fungus in a lichen each give what the other cannot make. Predators are not only harm: by eating the prey they keep its numbers from rising past the food supply and crashing, which is why removing a predator often makes the prey boom and then collapse.",
+      "hi": "एक जगह साझा करती दो जातियाँ एक-दूसरे पर असर डालती हैं, और हर एक के लिए असर प्लस, माइनस या शून्य लिखा जा सकता है। परभक्षण (+, −) है: परभक्षी शिकार खाता है। स्पर्धा (−, −) है: दोनों को एक ही सीमित खाना या जगह चाहिए और दोनों का हाल बिगड़ता है। परजीविता भी (+, −) है, पर परजीवी अपने पोषक पर या उसके अंदर रहकर धीरे-धीरे खाता है, उसे तुरंत मारता नहीं। सहभोजिता (+, 0) है: आम की डाल पर ऑर्किड को सहारा मिलता है और आम को न लाभ न हानि। सहजीविता (+, +) है: लाइकेन में शैवाल और कवक दोनों वह देते हैं जो दूसरा नहीं बना सकता। परभक्षी सिर्फ़ हानि नहीं हैं: शिकार खाकर वे उसकी संख्या को खाने की पूर्ति से आगे बढ़कर टूटने से रोकते हैं, इसीलिए परभक्षी हटाने पर शिकार की संख्या पहले उछलती और फिर गिरती है।"
+     },
+     "body": [
+      {
+       "en": "Predation (+, −), competition (−, −), parasitism (+, −), commensalism (+, 0), mutualism (+, +).",
+       "hi": "परभक्षण (+, −), स्पर्धा (−, −), परजीविता (+, −), सहभोजिता (+, 0), सहजीविता (+, +)।"
+      },
+      {
+       "en": "Prey answer with thorns and with chemicals: cardiac glycosides in Calotropis, nicotine, caffeine.",
+       "hi": "शिकार काँटों और रसायनों से जवाब देते हैं: कैलोट्रोपिस में हृदय-ग्लाइकोसाइड, निकोटीन, कैफ़ीन।"
+      },
+      {
+       "en": "Two species with the same need cannot both stay: one excludes the other, unless each takes a different part of the tree.",
+       "hi": "एक ही ज़रूरत वाली दो जातियाँ दोनों नहीं टिक सकतीं: एक दूसरी को हटा देती है, जब तक हर एक पेड़ का अलग हिस्सा न ले।"
+      },
+      {
+       "en": "A parasite is adapted to its host: it may lose its gut, and gain hooks and suckers.",
+       "hi": "परजीवी अपने पोषक के अनुकूल होता है: उसकी आँत जा सकती है, और हुक व चूषक मिल सकते हैं।"
+      },
+      {
+       "en": "The lichen, the mycorrhiza and the fig with its wasp are all (+, +).",
+       "hi": "लाइकेन, माइकोराइज़ा और अपने ततैये के साथ अंजीर, सब (+, +) हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Five meetings, five sign pairs",
+      "hi": "पाँच मुलाक़ातें, पाँच चिह्न-युग्म"
+     },
+     "caption": {
+      "en": "Each card is one interaction with its sign pair and one example, so the name, the effect on both species and a case to remember sit together.",
+      "hi": "हर कार्ड एक अंतर्क्रिया है, चिह्न-युग्म और एक उदाहरण के साथ, इसलिए नाम, दोनों जातियों पर असर और याद रखने का उदाहरण एक साथ रहते हैं।"
+     },
+     "alt": {
+      "en": "Five cards top to bottom: predation with a lion and deer, competition with two species for one food, parasitism with Cuscuta and a tick, commensalism with an orchid on a mango branch, and mutualism with a lichen.",
+      "hi": "ऊपर से नीचे पाँच कार्ड: शेर और हिरण के साथ परभक्षण, एक ही खाने के लिए दो जातियों के साथ स्पर्धा, अमरबेल और चींचड़ के साथ परजीविता, आम की डाल पर ऑर्किड के साथ सहभोजिता, और लाइकेन के साथ सहजीविता।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 352\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"352\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"62\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"i1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"i2\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><rect x=\"10\" y=\"96\" width=\"340\" height=\"62\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"i3\" class=\"b\" x=\"20\" y=\"116\" text-anchor=\"start\"/><text data-t=\"i4\" class=\"t\" x=\"26\" y=\"138\" text-anchor=\"start\"/><rect x=\"10\" y=\"158\" width=\"340\" height=\"62\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"i5\" class=\"b\" x=\"20\" y=\"178\" text-anchor=\"start\"/><text data-t=\"i6\" class=\"t\" x=\"26\" y=\"200\" text-anchor=\"start\"/><rect x=\"10\" y=\"220\" width=\"340\" height=\"62\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.4\"/><text data-t=\"i7\" class=\"b\" x=\"20\" y=\"240\" text-anchor=\"start\"/><text data-t=\"i8\" class=\"t\" x=\"26\" y=\"262\" text-anchor=\"start\"/><rect x=\"10\" y=\"282\" width=\"340\" height=\"62\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"i9\" class=\"b\" x=\"20\" y=\"302\" text-anchor=\"start\"/><text data-t=\"i10\" class=\"t\" x=\"26\" y=\"324\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Five ways two species can meet",
+       "hi": "दो जातियाँ पाँच तरह मिल सकती हैं"
+      },
+      "i1": {
+       "en": "Predation (+ −)",
+       "hi": "परभक्षण (+ −)"
+      },
+      "i2": {
+       "en": "Lion and deer; ladybird and aphids",
+       "hi": "शेर और हिरण; लेडीबर्ड और माहू"
+      },
+      "i3": {
+       "en": "Competition (− −)",
+       "hi": "स्पर्धा (− −)"
+      },
+      "i4": {
+       "en": "Two species, one kind of food",
+       "hi": "दो जातियाँ, एक ही खाना"
+      },
+      "i5": {
+       "en": "Parasitism (+ −)",
+       "hi": "परजीविता (+ −)"
+      },
+      "i6": {
+       "en": "Cuscuta on a hedge; a tick on a dog",
+       "hi": "बाड़ पर अमरबेल; कुत्ते पर चींचड़"
+      },
+      "i7": {
+       "en": "Commensalism (+ 0)",
+       "hi": "सहभोजिता (+ 0)"
+      },
+      "i8": {
+       "en": "An orchid on a mango branch",
+       "hi": "आम की डाल पर ऑर्किड"
+      },
+      "i9": {
+       "en": "Mutualism (+ +)",
+       "hi": "सहजीविता (+ +)"
+      },
+      "i10": {
+       "en": "Lichen: an alga with a fungus",
+       "hi": "लाइकेन: शैवाल और कवक साथ"
+      }
+     },
+     "notice": [
+      {
+       "en": "A sign for each side.",
+       "hi": "हर तरफ़ एक चिह्न।"
+      },
+      {
+       "en": "Zero is a real effect.",
+       "hi": "शून्य भी असली असर है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch11-interactions",
+     "before": {
+      "en": "Before the lab, write the sign pair you expect for each of the ten cards, then let the lab sort them.",
+      "hi": "लैब से पहले दसों कार्डों के लिए अपेक्षित चिह्न-युग्म लिखो, फिर लैब को छाँटने दो।"
+     },
+     "after": {
+      "en": "The lab sorts ten real pairs into the five interactions, so the signs are decided from what each species gets, not from the name of the animal.",
+      "hi": "लैब दस असली जोड़ियों को पाँच अंतर्क्रियाओं में छाँटती है, इसलिए चिह्न इससे तय होते हैं कि हर जाति को क्या मिलता है, जंतु के नाम से नहीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Name the interaction and the sign pair for each: a lion and a deer; a tick on a dog; an orchid on a mango branch; a lichen.",
+      "hi": "हर एक के लिए अंतर्क्रिया और चिह्न-युग्म बताओ: शेर और हिरण; कुत्ते पर चींचड़; आम की डाल पर ऑर्किड; लाइकेन।"
+     },
+     "steps": [
+      {
+       "en": "The lion eats the deer: one gains, one loses, so predation (+, −).",
+       "hi": "शेर हिरण को खाता है: एक पाता, एक खोता, इसलिए परभक्षण (+, −)।"
+      },
+      {
+       "en": "The tick feeds on the dog and stays on it: parasitism (+, −).",
+       "hi": "चींचड़ कुत्ते से खाता और उस पर रहता है: परजीविता (+, −)।"
+      },
+      {
+       "en": "The orchid gets support and the mango is unaffected: commensalism (+, 0).",
+       "hi": "ऑर्किड को सहारा मिलता और आम पर असर नहीं: सहभोजिता (+, 0)।"
+      },
+      {
+       "en": "The alga and the fungus both gain: mutualism (+, +).",
+       "hi": "शैवाल और कवक दोनों पाते हैं: सहजीविता (+, +)।"
+      }
+     ],
+     "answer": {
+      "en": "Predation (+, −), parasitism (+, −), commensalism (+, 0), mutualism (+, +).",
+      "hi": "परभक्षण (+, −), परजीविता (+, −), सहभोजिता (+, 0), सहजीविता (+, +)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A cattle egret walks behind grazing cattle and eats the insects the cattle stir up out of the grass.",
+       "hi": "एक बगुला चरते मवेशियों के पीछे चलकर वे कीट खाता है जो मवेशी घास से उठा देते हैं।"
+      },
+      "shown": [
+       {
+        "en": "The bird gains food.",
+        "hi": "पक्षी को खाना मिलता है।"
+       },
+       {
+        "en": "The cattle are not helped or harmed by the bird.",
+        "hi": "पक्षी से मवेशियों को न लाभ न हानि।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The sign pair for the egret and the cattle is",
+        "hi": "बगुले और मवेशियों का चिह्न-युग्म है"
+       },
+       "options": [
+        {
+         "en": "(+, −)",
+         "hi": "(+, −)"
+        },
+        {
+         "en": "(+, 0)",
+         "hi": "(+, 0)"
+        },
+        {
+         "en": "(−, −)",
+         "hi": "(−, −)"
+        },
+        {
+         "en": "(+, +)",
+         "hi": "(+, +)"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The cattle are not harmed.",
+         "hi": "मवेशियों को हानि नहीं।"
+        },
+        {
+         "en": "One gains and the other is unaffected.",
+         "hi": "एक पाता है और दूसरे पर असर नहीं।"
+        },
+        {
+         "en": "Neither loses here.",
+         "hi": "यहाँ कोई नहीं खोता।"
+        },
+        {
+         "en": "The cattle gain nothing from the bird.",
+         "hi": "मवेशियों को पक्षी से कुछ नहीं मिलता।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Predation and parasitism have the same signs. What is different about them?",
+      "hi": "परभक्षण और परजीविता के चिह्न एक जैसे हैं। फ़र्क़ क्या है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The difference between a predator and a parasite is that",
+       "hi": "परभक्षी और परजीवी में फ़र्क़ यह है कि"
+      },
+      "options": [
+       {
+        "en": "a parasite has no host",
+        "hi": "परजीवी का पोषक ही नहीं होता"
+       },
+       {
+        "en": "a parasite never harms its host",
+        "hi": "परजीवी अपने पोषक को कभी हानि नहीं पहुँचाता"
+       },
+       {
+        "en": "a predator kills and eats many prey, while a parasite lives on one host and feeds slowly",
+        "hi": "परभक्षी बहुत से शिकार मारकर खाता है, जबकि परजीवी एक पोषक पर रहकर धीरे खाता है"
+       },
+       {
+        "en": "a predator is always bigger than its food",
+        "hi": "परभक्षी हमेशा अपने खाने से बड़ा होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A parasite lives on a host.",
+        "hi": "परजीवी पोषक पर रहता है।"
+       },
+       {
+        "en": "A parasite does harm its host.",
+        "hi": "परजीवी पोषक को हानि पहुँचाता है।"
+       },
+       {
+        "en": "Fast killing of many against slow feeding on one.",
+        "hi": "बहुतों को तेज़ मारना बनाम एक पर धीमा खाना।"
+       },
+       {
+        "en": "Size is not the test.",
+        "hi": "आकार कसौटी नहीं।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch11-predator-prey",
+     "before": {
+      "en": "Before the lab, predict what will happen to the rabbits if you remove every fox.",
+      "hi": "लैब से पहले अनुमान लगाओ कि सारे लोमड़ हटा देने पर खरगोशों का क्या होगा।"
+     },
+     "after": {
+      "en": "The lab runs grass, rabbits and foxes together, so the rise and fall of a prey number under a predator can be seen as a wobble over time instead of a claim.",
+      "hi": "लैब घास, खरगोश और लोमड़ साथ चलाती है, इसलिए परभक्षी के नीचे शिकार की संख्या का चढ़ना-उतरना दावे की जगह समय के साथ हिलते हुए दिखता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A parasite and a predator do the same thing because both take food from another species.",
+      "hi": "परजीवी और परभक्षी एक ही काम करते हैं क्योंकि दोनों दूसरी जाति से खाना लेते हैं।"
+     },
+     "right": {
+      "en": "A predator kills and eats many prey in its life. A parasite lives on or inside one host, feeds slowly and usually leaves it alive, because a dead host is a lost home.",
+      "hi": "परभक्षी जीवन में बहुत से शिकार मारकर खाता है। परजीवी एक पोषक पर या उसके अंदर रहता, धीरे खाता और आमतौर पर उसे ज़िंदा छोड़ता है, क्योंकि मरा पोषक खोया घर है।"
+     },
+     "why": {
+      "en": "The signs match but the strategy does not: quick killing of many against slow feeding on one. That is why a predator can hold a prey number steady while a parasite weakens its host instead of removing it.",
+      "hi": "चिह्न मिलते हैं पर रणनीति नहीं: बहुतों को तेज़ मारना बनाम एक पर धीमा खाना। इसीलिए परभक्षी शिकार की संख्या टिका सकता है जबकि परजीवी पोषक को हटाने की जगह कमज़ोर करता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The five interactions are predation (+, −), competition (−, −), parasitism (+, −), commensalism (+, 0) and mutualism (+, +).",
+       "hi": "पाँच अंतर्क्रियाएँ हैं परभक्षण (+, −), स्पर्धा (−, −), परजीविता (+, −), सहभोजिता (+, 0) और सहजीविता (+, +)।"
+      },
+      {
+       "en": "A predator keeps the prey from overshooting its food and crashing.",
+       "hi": "परभक्षी शिकार को उसके खाने से आगे बढ़कर टूटने से रोकता है।"
+      },
+      {
+       "en": "Two species with the same need cannot both stay unless each uses a different part of the habitat.",
+       "hi": "एक ही ज़रूरत वाली दो जातियाँ दोनों नहीं टिक सकतीं, जब तक हर एक आवास का अलग हिस्सा न ले।"
+      },
+      {
+       "en": "A lichen is mutualism, an orchid on a mango is commensalism.",
+       "hi": "लाइकेन सहजीविता है, आम पर ऑर्किड सहभोजिता।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Write the sign pair before you name the interaction. The pair is what earns the mark, and it also stops you calling every (+, −) a predation.",
+      "hi": "अंतर्क्रिया का नाम लिखने से पहले चिह्न-युग्म लिखो। अंक युग्म से मिलते हैं, और इससे हर (+, −) को परभक्षण कहने की गलती भी रुकती है।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The flamingos rose because the fish and the algae under them were having a good year, and the fish fell next year because the birds had eaten well. Nobody in that lake acts alone.",
+      "hi": "फ़्लेमिंगो बढ़े क्योंकि उनके नीचे मछलियों और शैवाल का साल अच्छा था, और अगले साल मछलियाँ घटीं क्योंकि पक्षियों ने खूब खाया। उस झील में कोई अकेला नहीं चलता।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Who gains and who loses is the whole question, and it has five answers. Two species can both gain, and one can gain while the other is untouched, which is why a shared place is a web and not a ladder.",
+      "hi": "कौन पाता और कौन खोता, यही पूरा सवाल है, और उसके पाँच जवाब हैं। दो जातियाँ दोनों पा सकती हैं, और एक पा सकती है जबकि दूसरी अछूती रहे, इसीलिए साझा जगह सीढ़ी नहीं, जाल है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The sign pair for predation is",
+       "hi": "परभक्षण का चिह्न-युग्म है"
+      },
+      "options": [
+       {
+        "en": "(−, −)",
+        "hi": "(−, −)"
+       },
+       {
+        "en": "(+, 0)",
+        "hi": "(+, 0)"
+       },
+       {
+        "en": "(+, +)",
+        "hi": "(+, +)"
+       },
+       {
+        "en": "(+, −)",
+        "hi": "(+, −)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is competition.",
+        "hi": "वह स्पर्धा है।"
+       },
+       {
+        "en": "That is commensalism.",
+        "hi": "वह सहभोजिता है।"
+       },
+       {
+        "en": "That is mutualism.",
+        "hi": "वह सहजीविता है।"
+       },
+       {
+        "en": "The eater gains and the eaten loses.",
+        "hi": "खाने वाला पाता और खाया जाने वाला खोता है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A lichen is an example of",
+       "hi": "लाइकेन उदाहरण है"
+      },
+      "options": [
+       {
+        "en": "mutualism",
+        "hi": "सहजीविता"
+       },
+       {
+        "en": "competition",
+        "hi": "स्पर्धा"
+       },
+       {
+        "en": "predation",
+        "hi": "परभक्षण"
+       },
+       {
+        "en": "parasitism",
+        "hi": "परजीविता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Alga and fungus both gain.",
+        "hi": "शैवाल और कवक दोनों पाते हैं।"
+       },
+       {
+        "en": "They do not compete for one thing.",
+        "hi": "वे एक चीज़ के लिए नहीं लड़ते।"
+       },
+       {
+        "en": "Nobody is eaten.",
+        "hi": "कोई खाया नहीं जाता।"
+       },
+       {
+        "en": "Neither is harmed.",
+        "hi": "किसी को हानि नहीं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Cuscuta growing on a hedge plant is",
+       "hi": "बाड़ के पौधे पर उगती अमरबेल है"
+      },
+      "options": [
+       {
+        "en": "a predator of insects",
+        "hi": "कीटों का परभक्षी"
+       },
+       {
+        "en": "a parasite, because it takes food from the host",
+        "hi": "परजीवी, क्योंकि वह पोषक से खाना लेती है"
+       },
+       {
+        "en": "a producer, because it is green",
+        "hi": "उत्पादक, क्योंकि वह हरी है"
+       },
+       {
+        "en": "commensal, because the host is unharmed",
+        "hi": "सहभोजी, क्योंकि पोषक को हानि नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It eats no insects.",
+        "hi": "वह कीट नहीं खाती।"
+       },
+       {
+        "en": "It has lost chlorophyll and lives on the host.",
+        "hi": "उसने क्लोरोफ़िल खो दिया है और पोषक पर जीती है।"
+       },
+       {
+        "en": "It is not green enough to feed itself.",
+        "hi": "वह अपने लिए खाना बनाने लायक हरी नहीं।"
+       },
+       {
+        "en": "The host is weakened.",
+        "hi": "पोषक कमज़ोर होता है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two species of Paramecium in one flask, with the same food, end with",
+       "hi": "एक फ़्लास्क में एक ही खाने के साथ दो जातियाँ पैरामीशियम का अंत होता है"
+      },
+      "options": [
+       {
+        "en": "a mutualism",
+        "hi": "सहजीविता"
+       },
+       {
+        "en": "both at equal numbers",
+        "hi": "दोनों बराबर संख्या पर"
+       },
+       {
+        "en": "one species crowding out the other",
+        "hi": "एक जाति दूसरी को हटा देती है"
+       },
+       {
+        "en": "both dying at once",
+        "hi": "दोनों एक साथ मर जाती हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They are competing, not helping.",
+        "hi": "वे लड़ रही हैं, मदद नहीं।"
+       },
+       {
+        "en": "Equal numbers need different needs.",
+        "hi": "बराबर संख्या के लिए अलग ज़रूरतें चाहिए।"
+       },
+       {
+        "en": "One wins the shared food and the other falls.",
+        "hi": "एक साझा खाना जीतती है और दूसरी गिरती है।"
+       },
+       {
+        "en": "One survives in that flask.",
+        "hi": "उस फ़्लास्क में एक बचती है।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A predator helps a prey population by",
+       "hi": "परभक्षी शिकार की समष्टि की मदद करता है"
+      },
+      "options": [
+       {
+        "en": "carrying its young",
+        "hi": "उसके बच्चे ढोकर"
+       },
+       {
+        "en": "keeping other plants away",
+        "hi": "दूसरे पौधे दूर रखकर"
+       },
+       {
+        "en": "feeding it",
+        "hi": "उसे खिलाकर"
+       },
+       {
+        "en": "keeping its numbers from rising past the food supply",
+        "hi": "उसकी संख्या को खाने की पूर्ति से आगे बढ़ने से रोककर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Predators do not carry young.",
+        "hi": "परभक्षी बच्चे नहीं ढोते।"
+       },
+       {
+        "en": "That is a plant's effect.",
+        "hi": "वह पौधे का असर है।"
+       },
+       {
+        "en": "A predator eats the prey.",
+        "hi": "परभक्षी शिकार खाता है।"
+       },
+       {
+        "en": "Without the predator the prey overshoot and crash.",
+        "hi": "परभक्षी बिना शिकार बढ़कर टूट जाता है।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Removing every predator from an island can harm the prey in the long run.",
+       "hi": "द्वीप से सारे परभक्षी हटा देना लंबे समय में शिकार को हानि पहुँचा सकता है।"
+      },
+      "reason": {
+       "en": "With no predator the prey can rise past the food supply and then crash.",
+       "hi": "परभक्षी बिना शिकार खाने की पूर्ति से आगे बढ़कर टूट सकता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "An orchid growing on a mango branch is not a parasite.",
+       "hi": "आम की डाल पर उगता ऑर्किड परजीवी नहीं है।"
+      },
+      "reason": {
+       "en": "It takes only support from the branch and makes its own food.",
+       "hi": "वह डाल से सिर्फ़ सहारा लेता है और अपना खाना ख़ुद बनाता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the second explains the first.",
+        "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+       },
+       {
+        "en": "Both are true but the second does not explain the first.",
+        "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+       },
+       {
+        "en": "The first is true and the second is false.",
+        "hi": "पहला सही और दूसरा गलत।"
+       },
+       {
+        "en": "The first is false and the second is true.",
+        "hi": "पहला गलत और दूसरा सही।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "case",
+      "bloom": "analyse",
+      "stem": {
+       "en": "On a rocky shore, a starfish eats mussels. When the starfish were removed from one stretch, the mussels covered the rock within a year, and the number of other species on that rock fell from fifteen to three.",
+       "hi": "चट्टानी किनारे पर एक तारा-मछली सीप खाती है। एक हिस्से से तारा-मछली हटा दी गई, तो एक साल में सीपों ने चट्टान ढक ली, और उस चट्टान पर दूसरी जातियों की संख्या पंद्रह से घटकर तीन रह गई।"
+      },
+      "parts": [
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The interaction between the starfish and the mussels is",
+         "hi": "तारा-मछली और सीपों के बीच अंतर्क्रिया है"
+        },
+        "options": [
+         {
+          "en": "predation (+, −)",
+          "hi": "परभक्षण (+, −)"
+         },
+         {
+          "en": "competition (−, −)",
+          "hi": "स्पर्धा (−, −)"
+         },
+         {
+          "en": "mutualism (+, +)",
+          "hi": "सहजीविता (+, +)"
+         },
+         {
+          "en": "commensalism (+, 0)",
+          "hi": "सहभोजिता (+, 0)"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "One eats the other.",
+          "hi": "एक दूसरे को खाती है।"
+         },
+         {
+          "en": "Only the mussels lose.",
+          "hi": "सिर्फ़ सीप खोते हैं।"
+         },
+         {
+          "en": "The mussels do not gain.",
+          "hi": "सीपों को लाभ नहीं।"
+         },
+         {
+          "en": "The mussels are harmed.",
+          "hi": "सीपों को हानि होती है।"
+         }
+        ],
+        "id": "auto-13"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The fall from fifteen species to three happened because",
+         "hi": "पंद्रह जातियों का तीन पर गिरना हुआ क्योंकि"
+        },
+        "options": [
+         {
+          "en": "the water became colder",
+          "hi": "पानी ठंडा हो गया"
+         },
+         {
+          "en": "the mussels took the space that other species needed",
+          "hi": "सीपों ने वह जगह ले ली जो दूसरी जातियों को चाहिए थी"
+         },
+         {
+          "en": "the starfish had eaten the other species",
+          "hi": "तारा-मछली ने दूसरी जातियाँ खा लीं"
+         },
+         {
+          "en": "the rock changed shape",
+          "hi": "चट्टान का आकार बदल गया"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Temperature is not mentioned.",
+          "hi": "तापमान का ज़िक्र नहीं।"
+         },
+         {
+          "en": "With no predator the mussels crowded out the rest.",
+          "hi": "परभक्षी बिना सीपों ने बाकी को हटा दिया।"
+         },
+         {
+          "en": "The starfish had been removed.",
+          "hi": "तारा-मछली हटा दी गई थी।"
+         },
+         {
+          "en": "The rock stayed the same.",
+          "hi": "चट्टान वही रही।"
+         }
+        ],
+        "id": "auto-14"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "The mussels and the other rock species were in",
+         "hi": "सीप और चट्टान की दूसरी जातियाँ थीं"
+        },
+        "options": [
+         {
+          "en": "a commensalism",
+          "hi": "सहभोजिता में"
+         },
+         {
+          "en": "no interaction at all",
+          "hi": "किसी अंतर्क्रिया में नहीं"
+         },
+         {
+          "en": "competition for space",
+          "hi": "जगह के लिए स्पर्धा में"
+         },
+         {
+          "en": "a mutualism",
+          "hi": "सहजीविता में"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Both are affected, so not commensalism.",
+          "hi": "दोनों पर असर है, इसलिए सहभोजिता नहीं।"
+         },
+         {
+          "en": "They clearly affect each other.",
+          "hi": "वे स्पष्ट एक-दूसरे पर असर डालते हैं।"
+         },
+         {
+          "en": "Both need the same rock surface.",
+          "hi": "दोनों को वही चट्टानी सतह चाहिए।"
+         },
+         {
+          "en": "Neither helps the other.",
+          "hi": "कोई किसी की मदद नहीं करता।"
+         }
+        ],
+        "id": "auto-15"
+       },
+       {
+        "type": "mcq",
+        "bloom": "understand",
+        "q": {
+         "en": "This shore shows that a predator can",
+         "hi": "यह किनारा दिखाता है कि परभक्षी"
+        },
+        "options": [
+         {
+          "en": "add new species to a rock",
+          "hi": "चट्टान पर नई जातियाँ जोड़ सकता है"
+         },
+         {
+          "en": "live without any prey",
+          "hi": "शिकार बिना रह सकता है"
+         },
+         {
+          "en": "turn into a parasite",
+          "hi": "परजीवी बन सकता है"
+         },
+         {
+          "en": "keep one species from crowding out the others",
+          "hi": "एक जाति को बाकी को हटाने से रोक सकता है"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "It does not create species.",
+          "hi": "वह जातियाँ नहीं बनाता।"
+         },
+         {
+          "en": "It needs prey.",
+          "hi": "उसे शिकार चाहिए।"
+         },
+         {
+          "en": "Predation is not parasitism.",
+          "hi": "परभक्षण परजीविता नहीं।"
+         },
+         {
+          "en": "Eating the mussels kept the rock open.",
+          "hi": "सीप खाकर उसने चट्टान खुली रखी।"
+         }
+        ],
+        "id": "auto-16"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Population density is",
+     "hi": "समष्टि घनत्व है"
+    },
+    "options": [
+     {
+      "en": "the number of individuals per unit area or volume",
+      "hi": "प्रति इकाई क्षेत्र या आयतन जीवों की संख्या"
+     },
+     {
+      "en": "the number of births per year",
+      "hi": "प्रति वर्ष जन्मों की संख्या"
+     },
+     {
+      "en": "the number of females in a herd",
+      "hi": "झुंड में मादाओं की संख्या"
+     },
+     {
+      "en": "the number of species in an area",
+      "hi": "किसी क्षेत्र में जातियों की संख्या"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "That is the definition of density.",
+      "hi": "यही घनत्व की परिभाषा है।"
+     },
+     {
+      "en": "Births are one process.",
+      "hi": "जन्म एक प्रक्रिया है।"
+     },
+     {
+      "en": "Females are part of the sex ratio.",
+      "hi": "मादाएँ लिंग अनुपात का हिस्सा हैं।"
+     },
+     {
+      "en": "Species number is richness.",
+      "hi": "जातियों की संख्या समृद्धि है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A pyramid with a narrow base and many old individuals predicts",
+     "hi": "सँकरे आधार और बहुत बूढ़ों वाला पिरामिड बताता है"
+    },
+    "options": [
+     {
+      "en": "a growing population",
+      "hi": "बढ़ती समष्टि"
+     },
+     {
+      "en": "a declining population",
+      "hi": "घटती समष्टि"
+     },
+     {
+      "en": "a steady population",
+      "hi": "स्थिर समष्टि"
+     },
+     {
+      "en": "no population at all",
+      "hi": "समष्टि ही नहीं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A wide base predicts growth.",
+      "hi": "चौड़ा आधार बढ़ना बताता है।"
+     },
+     {
+      "en": "Few young mean few future parents.",
+      "hi": "कम युवा का अर्थ कम भावी जनक।"
+     },
+     {
+      "en": "A bell shape means steady.",
+      "hi": "घंटी आकार स्थिरता बताता है।"
+     },
+     {
+      "en": "It still has individuals.",
+      "hi": "उसमें जीव अभी भी हैं।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The logistic growth equation is",
+     "hi": "लॉजिस्टिक वृद्धि का समीकरण है"
+    },
+    "options": [
+     {
+      "en": "dN/dt = N/K",
+      "hi": "dN/dt = N/K"
+     },
+     {
+      "en": "dN/dt = rN",
+      "hi": "dN/dt = rN"
+     },
+     {
+      "en": "dN/dt = rN(K − N)/K",
+      "hi": "dN/dt = rN(K − N)/K"
+     },
+     {
+      "en": "N = rK",
+      "hi": "N = rK"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "This omits r and the bracket.",
+      "hi": "इसमें r और कोष्ठक छूट गए।"
+     },
+     {
+      "en": "That is exponential growth.",
+      "hi": "वह चरघातांकी वृद्धि है।"
+     },
+     {
+      "en": "That is the logistic form with K.",
+      "hi": "वह K के साथ लॉजिस्टिक रूप है।"
+     },
+     {
+      "en": "This is not a rate equation.",
+      "hi": "यह दर समीकरण नहीं।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "An oyster that releases a million eggs and leaves two breeding young has",
+     "hi": "एक ऑयस्टर जो दस लाख अंडे छोड़कर दो प्रजनन-योग्य संतान छोड़ता है, उसका जीवन-इतिहास है"
+    },
+    "options": [
+     {
+      "en": "one large young a year",
+      "hi": "साल में एक बड़ी संतान"
+     },
+     {
+      "en": "no reproduction",
+      "hi": "प्रजनन ही नहीं"
+     },
+     {
+      "en": "few large young with much care",
+      "hi": "कुछ बड़ी संतान, बहुत देखभाल"
+     },
+     {
+      "en": "many small young with no care",
+      "hi": "बहुत सी छोटी संतान, देखभाल बिना"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "It releases a million.",
+      "hi": "वह दस लाख छोड़ता है।"
+     },
+     {
+      "en": "It does reproduce.",
+      "hi": "वह प्रजनन करता है।"
+     },
+     {
+      "en": "Care goes with few young.",
+      "hi": "देखभाल कम संतान के साथ जाती है।"
+     },
+     {
+      "en": "A million tiny young left alone is that end.",
+      "hi": "दस लाख छोटी संतान अकेली छोड़ना उसी सिरे पर है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The sign pair for competition is",
+     "hi": "स्पर्धा का चिह्न-युग्म है"
+    },
+    "options": [
+     {
+      "en": "(−, −)",
+      "hi": "(−, −)"
+     },
+     {
+      "en": "(+, +)",
+      "hi": "(+, +)"
+     },
+     {
+      "en": "(+, 0)",
+      "hi": "(+, 0)"
+     },
+     {
+      "en": "(+, −)",
+      "hi": "(+, −)"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both species lose.",
+      "hi": "दोनों जातियाँ खोती हैं।"
+     },
+     {
+      "en": "That is mutualism.",
+      "hi": "वह सहजीविता है।"
+     },
+     {
+      "en": "That is commensalism.",
+      "hi": "वह सहभोजिता है।"
+     },
+     {
+      "en": "That is predation or parasitism.",
+      "hi": "वह परभक्षण या परजीविता है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Mycorrhiza, in which a fungus and a plant root both gain, is",
+     "hi": "माइकोराइज़ा, जिसमें कवक और पौधे की जड़ दोनों पाते हैं, है"
+    },
+    "options": [
+     {
+      "en": "parasitism",
+      "hi": "परजीविता"
+     },
+     {
+      "en": "mutualism",
+      "hi": "सहजीविता"
+     },
+     {
+      "en": "commensalism",
+      "hi": "सहभोजिता"
+     },
+     {
+      "en": "competition",
+      "hi": "स्पर्धा"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Neither is harmed.",
+      "hi": "किसी को हानि नहीं।"
+     },
+     {
+      "en": "Both gain, so (+, +).",
+      "hi": "दोनों पाते हैं, इसलिए (+, +)।"
+     },
+     {
+      "en": "Commensalism has one side unaffected.",
+      "hi": "सहभोजिता में एक तरफ़ असर नहीं होता।"
+     },
+     {
+      "en": "They do not compete for one thing.",
+      "hi": "वे एक चीज़ के लिए नहीं लड़ते।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A population of 200 birds has, in one month, 30 hatchings, 20 deaths, 15 arrivals and 25 departures. Its number then is",
+     "hi": "200 पक्षियों की समष्टि में एक महीने में 30 अंडे फूटे, 20 मर गए, 15 आए और 25 चले गए। तब उसकी संख्या है"
+    },
+    "options": [
+     {
+      "en": "190 birds",
+      "hi": "190 पक्षी"
+     },
+     {
+      "en": "210 birds",
+      "hi": "210 पक्षी"
+     },
+     {
+      "en": "200 birds",
+      "hi": "200 पक्षी"
+     },
+     {
+      "en": "240 birds",
+      "hi": "240 पक्षी"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That counts only one loss.",
+      "hi": "वह एक ही हानि गिनता है।"
+     },
+     {
+      "en": "That drops the departures.",
+      "hi": "वह प्रस्थान छोड़ देता है।"
+     },
+     {
+      "en": "200 + 45 − 45 = 200.",
+      "hi": "200 + 45 − 45 = 200।"
+     },
+     {
+      "en": "That adds the gains only.",
+      "hi": "वह सिर्फ़ लाभ जोड़ता है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "In a lake, fish eat the zooplankton that eat the algae. When the fish were removed, the zooplankton rose sharply and the algae almost disappeared. The most direct conclusion is that",
+     "hi": "एक झील में मछलियाँ वह ज़ूप्लैंक्टन खाती हैं जो शैवाल खाता है। मछलियाँ हटाने पर ज़ूप्लैंक्टन तेज़ी से बढ़ा और शैवाल लगभग ख़त्म हो गए। सबसे सीधा निष्कर्ष है कि"
+    },
+    "options": [
+     {
+      "en": "the zooplankton turned into algae",
+      "hi": "ज़ूप्लैंक्टन शैवाल बन गया"
+     },
+     {
+      "en": "the lake lost its nutrients",
+      "hi": "झील के पोषक तत्व चले गए"
+     },
+     {
+      "en": "the algae needed the fish",
+      "hi": "शैवाल को मछलियाँ चाहिए थीं"
+     },
+     {
+      "en": "the fish had been holding the zooplankton down, which protected the algae",
+      "hi": "मछलियाँ ज़ूप्लैंक्टन को दबाए रखती थीं, जिससे शैवाल बचे थे"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Animals do not become plants.",
+      "hi": "जंतु पौधे नहीं बनते।"
+     },
+     {
+      "en": "Nutrients were not removed.",
+      "hi": "पोषक तत्व नहीं हटे।"
+     },
+     {
+      "en": "The fish ate the grazers, not the algae.",
+      "hi": "मछलियाँ चरने वालों को खाती थीं, शैवाल को नहीं।"
+     },
+     {
+      "en": "One predator kept a grazer in check, and the plant below it survived.",
+      "hi": "एक परभक्षी चरने वाले को दबाए रहा, और नीचे का पौधा बचा।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A population can rise without any birth in it.",
+     "hi": "समष्टि बिना किसी जन्म के बढ़ सकती है।"
+    },
+    "reason": {
+     "en": "Immigration adds individuals to the population.",
+     "hi": "आप्रवासन समष्टि में जीव जोड़ता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही और दूसरा गलत।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला गलत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "No population can grow exponentially for a long time.",
+     "hi": "कोई समष्टि लंबे समय चरघातांकी नहीं बढ़ सकती।"
+    },
+    "reason": {
+     "en": "Food, water and space are limited in every habitat.",
+     "hi": "हर आवास में खाना, पानी और जगह सीमित हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही और दूसरा गलत।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला गलत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A parasite usually does not kill its host quickly.",
+     "hi": "परजीवी आमतौर पर अपने पोषक को जल्दी नहीं मारता।"
+    },
+    "reason": {
+     "en": "A dead host is a lost home and a lost food supply.",
+     "hi": "मरा पोषक खोया घर और खोया खाना है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही और दूसरा गलत।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला गलत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Two species with exactly the same need cannot live together in one place for long.",
+     "hi": "एक ही ज़रूरत वाली दो जातियाँ एक जगह लंबे समय साथ नहीं रह सकतीं।"
+    },
+    "reason": {
+     "en": "One uses the shared resource a little better and slowly crowds the other out.",
+     "hi": "एक साझा संसाधन थोड़ा बेहतर इस्तेमाल करती है और धीरे-धीरे दूसरी को हटा देती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही और दूसरा गलत।"
+     },
+     {
+      "en": "The first is false and the second is true.",
+      "hi": "पहला गलत और दूसरा सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A forest department marks 200 deer in a range and later catches 100 deer at random, of which 20 carry a mark. The range is 50 square kilometres.",
+     "hi": "वन विभाग एक क्षेत्र में 200 हिरणों पर निशान लगाता है और बाद में यादृच्छिक रूप से 100 हिरण पकड़ता है, जिनमें 20 पर निशान है। क्षेत्र 50 वर्ग किलोमीटर है।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The estimated number of deer in the range is",
+       "hi": "क्षेत्र में हिरणों की अनुमानित संख्या है"
+      },
+      "options": [
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       },
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "2000",
+        "hi": "2000"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "200 × 100 ÷ 20 = 1000.",
+        "hi": "200 × 100 ÷ 20 = 1000।"
+       },
+       {
+        "en": "That is the number marked.",
+        "hi": "वह निशान लगाए हिरण हैं।"
+       },
+       {
+        "en": "That is five times the marked number, not the estimate.",
+        "hi": "वह निशान वालों का पाँच गुना है, अनुमान नहीं।"
+       },
+       {
+        "en": "That doubles the estimate.",
+        "hi": "वह अनुमान दुगना करता है।"
+       }
+      ],
+      "id": "auto-17"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The density of deer in the range is",
+       "hi": "क्षेत्र में हिरणों का घनत्व है"
+      },
+      "options": [
+       {
+        "en": "1000 deer per square kilometre",
+        "hi": "1000 हिरण प्रति वर्ग किलोमीटर"
+       },
+       {
+        "en": "20 deer per square kilometre",
+        "hi": "20 हिरण प्रति वर्ग किलोमीटर"
+       },
+       {
+        "en": "2 deer per square kilometre",
+        "hi": "2 हिरण प्रति वर्ग किलोमीटर"
+       },
+       {
+        "en": "50 deer per square kilometre",
+        "hi": "50 हिरण प्रति वर्ग किलोमीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the count, not the density.",
+        "hi": "वह गिनती है, घनत्व नहीं।"
+       },
+       {
+        "en": "1000 ÷ 50 = 20.",
+        "hi": "1000 ÷ 50 = 20।"
+       },
+       {
+        "en": "That divides by 500.",
+        "hi": "वह 500 से भाग देता है।"
+       },
+       {
+        "en": "That divides by 20.",
+        "hi": "वह 20 से भाग देता है।"
+       }
+      ],
+      "id": "auto-18"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If in the next year 120 fawns are born, 70 deer die and 30 leave for another range, the number becomes",
+       "hi": "अगर अगले साल 120 बछड़े जन्में, 70 हिरण मरे और 30 दूसरे क्षेत्र में चले गए, तो संख्या हो जाएगी"
+      },
+      "options": [
+       {
+        "en": "1080",
+        "hi": "1080"
+       },
+       {
+        "en": "970",
+        "hi": "970"
+       },
+       {
+        "en": "1020",
+        "hi": "1020"
+       },
+       {
+        "en": "1150",
+        "hi": "1150"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That ignores the departures.",
+        "hi": "वह प्रस्थान छोड़ देता है।"
+       },
+       {
+        "en": "That ignores the births.",
+        "hi": "वह जन्म छोड़ देता है।"
+       },
+       {
+        "en": "1000 + 120 − 70 − 30 = 1020.",
+        "hi": "1000 + 120 − 70 − 30 = 1020।"
+       },
+       {
+        "en": "That adds the births only.",
+        "hi": "वह सिर्फ़ जन्म जोड़ता है।"
+       }
+      ],
+      "id": "auto-19"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The method used in the first part works because",
+       "hi": "पहले भाग में इस्तेमाल तरीका काम करता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "every deer is caught twice",
+        "hi": "हर हिरण दो बार पकड़ा जाता है"
+       },
+       {
+        "en": "deer do not move",
+        "hi": "हिरण हिलते नहीं"
+       },
+       {
+        "en": "the range is exactly 50 square kilometres",
+        "hi": "क्षेत्र ठीक 50 वर्ग किलोमीटर है"
+       },
+       {
+        "en": "marked and unmarked deer mix evenly and are caught at random",
+        "hi": "निशान वाले और बिना निशान वाले हिरण बराबर मिलते हैं और यादृच्छिक पकड़े जाते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Each deer is caught once in the sample.",
+        "hi": "नमूने में हर हिरण एक बार पकड़ा जाता है।"
+       },
+       {
+        "en": "Deer do move; mixing is the point.",
+        "hi": "हिरण हिलते हैं; मिलना ही बात है।"
+       },
+       {
+        "en": "The area is used later, for density.",
+        "hi": "क्षेत्र बाद में, घनत्व के लिए काम आता है।"
+       },
+       {
+        "en": "The share marked in the sample estimates the share in the whole range.",
+        "hi": "नमूने में निशान वालों का हिस्सा पूरे क्षेत्र का हिस्सा आँकता है।"
+       }
+      ],
+      "id": "auto-20"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A culture of yeast in a flask grows slowly for two hours, then very fast for six hours, and then holds at about 40 million cells for the rest of the day, although sugar is still present.",
+     "hi": "फ़्लास्क में यीस्ट की संवर्ध 2 घंटे धीमी बढ़ती है, फिर 6 घंटे बहुत तेज़, और फिर दिन भर लगभग 4 करोड़ कोशिकाओं पर टिकी रहती है, जबकि शर्करा अभी भी मौजूद है।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The curve of this culture is",
+       "hi": "इस संवर्ध का वक्र है"
+      },
+      "options": [
+       {
+        "en": "an S",
+        "hi": "S जैसा"
+       },
+       {
+        "en": "a straight line",
+        "hi": "सीधी रेखा"
+       },
+       {
+        "en": "a falling line",
+        "hi": "गिरती रेखा"
+       },
+       {
+        "en": "a J",
+        "hi": "J जैसा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Slow, fast, flat makes an S.",
+        "hi": "धीमा, तेज़, सपाट मिलकर S बनते हैं।"
+       },
+       {
+        "en": "The rate changes, so not straight.",
+        "hi": "दर बदलती है, इसलिए सीधी नहीं।"
+       },
+       {
+        "en": "The culture rose, not fell.",
+        "hi": "संवर्ध बढ़ी, घटी नहीं।"
+       },
+       {
+        "en": "A J never levels off.",
+        "hi": "J कभी सपाट नहीं होता।"
+       }
+      ],
+      "id": "auto-21"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The 40 million cells is the flask's",
+       "hi": "4 करोड़ कोशिकाएँ फ़्लास्क की हैं"
+      },
+      "options": [
+       {
+        "en": "density of one cell",
+        "hi": "एक कोशिका का घनत्व"
+       },
+       {
+        "en": "carrying capacity",
+        "hi": "वहन क्षमता"
+       },
+       {
+        "en": "birth rate",
+        "hi": "जन्म दर"
+       },
+       {
+        "en": "intrinsic rate r",
+        "hi": "अंतर्निहित दर r"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One cell has no population density.",
+        "hi": "एक कोशिका का समष्टि घनत्व नहीं।"
+       },
+       {
+        "en": "The flask holds about that many, so that is K.",
+        "hi": "फ़्लास्क लगभग उतनी ही सँभालता है, इसलिए वही K है।"
+       },
+       {
+        "en": "A birth rate is a rate.",
+        "hi": "जन्म दर एक दर है।"
+       },
+       {
+        "en": "r is a per-cell rate.",
+        "hi": "r प्रति कोशिका दर है।"
+       }
+      ],
+      "id": "auto-22"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The fast middle happened because",
+       "hi": "तेज़ बीच हुआ क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the flask was shaken",
+        "hi": "फ़्लास्क हिलाया गया"
+       },
+       {
+        "en": "r changed every hour",
+        "hi": "r हर घंटे बदला"
+       },
+       {
+        "en": "sugar and space were still plentiful, so the rate rose with the number",
+        "hi": "शर्करा और जगह अभी बहुत थी, इसलिए दर संख्या के साथ बढ़ी"
+       },
+       {
+        "en": "the cells became larger",
+        "hi": "कोशिकाएँ बड़ी हो गईं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Shaking is not mentioned.",
+        "hi": "हिलाने का ज़िक्र नहीं।"
+       },
+       {
+        "en": "r is fixed for those conditions.",
+        "hi": "r उन परिस्थितियों में तय है।"
+       },
+       {
+        "en": "Exponential growth needs plentiful resources.",
+        "hi": "चरघातांकी वृद्धि को बहुत संसाधन चाहिए।"
+       },
+       {
+        "en": "Cell size is not the count.",
+        "hi": "कोशिका का आकार गिनती नहीं।"
+       }
+      ],
+      "id": "auto-23"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The culture stopped at 40 million even with sugar left because",
+       "hi": "शर्करा बचे होने पर भी संवर्ध 4 करोड़ पर रुकी क्योंकि"
+      },
+      "options": [
+       {
+        "en": "sugar is the only thing that limits growth",
+        "hi": "सिर्फ़ शर्करा वृद्धि रोकती है"
+       },
+       {
+        "en": "the cells stopped dividing for ever",
+        "hi": "कोशिकाओं ने हमेशा के लिए बँटना रोक दिया"
+       },
+       {
+        "en": "the count was wrong",
+        "hi": "गिनती गलत थी"
+       },
+       {
+        "en": "another need ran short, such as oxygen or space",
+        "hi": "कोई दूसरी ज़रूरत कम पड़ी, जैसे ऑक्सीजन या जगह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sugar is one need among several.",
+        "hi": "शर्करा कई ज़रूरतों में एक है।"
+       },
+       {
+        "en": "They divide again if conditions change.",
+        "hi": "हालात बदलें तो वे फिर बँटती हैं।"
+       },
+       {
+        "en": "There is no reason to doubt the count.",
+        "hi": "गिनती पर संदेह का कारण नहीं।"
+       },
+       {
+        "en": "K is set by whichever need runs out first.",
+        "hi": "K वहीं तय होती है जो ज़रूरत पहले कम पड़े।"
+       }
+      ],
+      "id": "auto-24"
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "In a pond, a small fish eats mosquito larvae, a heron eats the fish, and a leech attaches to the heron's legs and feeds on it. A water weed grows on the surface and shades the algae below, which do not grow back where the weed covers them.",
+     "hi": "एक तालाब में छोटी मछली मच्छर के लार्वा खाती है, बगुला मछली खाता है, और जोंक बगुले की टाँगों पर चिपककर उससे खाती है। सतह पर एक जल-खरपतवार उगता है और नीचे के शैवाल को छाया देता है, जो उसके नीचे फिर नहीं उगते।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The fish and the mosquito larvae are in",
+       "hi": "मछली और मच्छर के लार्वा हैं"
+      },
+      "options": [
+       {
+        "en": "predation",
+        "hi": "परभक्षण"
+       },
+       {
+        "en": "mutualism",
+        "hi": "सहजीविता"
+       },
+       {
+        "en": "commensalism",
+        "hi": "सहभोजिता"
+       },
+       {
+        "en": "competition",
+        "hi": "स्पर्धा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The fish eats the larvae.",
+        "hi": "मछली लार्वा खाती है।"
+       },
+       {
+        "en": "Only the fish gains.",
+        "hi": "सिर्फ़ मछली पाती है।"
+       },
+       {
+        "en": "The larvae are harmed.",
+        "hi": "लार्वा को हानि होती है।"
+       },
+       {
+        "en": "One eats the other, so not competition.",
+        "hi": "एक दूसरे को खाता है, इसलिए स्पर्धा नहीं।"
+       }
+      ],
+      "id": "auto-25"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The leech on the heron is",
+       "hi": "बगुले पर जोंक है"
+      },
+      "options": [
+       {
+        "en": "a competitor",
+        "hi": "स्पर्धक"
+       },
+       {
+        "en": "a parasite",
+        "hi": "परजीवी"
+       },
+       {
+        "en": "a predator that kills the heron",
+        "hi": "परभक्षी जो बगुले को मार देती है"
+       },
+       {
+        "en": "a commensal",
+        "hi": "सहभोजी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They do not share one food.",
+        "hi": "वे एक खाना साझा नहीं करते।"
+       },
+       {
+        "en": "It lives on the host and feeds on it.",
+        "hi": "वह पोषक पर रहकर उससे खाती है।"
+       },
+       {
+        "en": "The heron is not killed at once.",
+        "hi": "बगुला तुरंत मरता नहीं।"
+       },
+       {
+        "en": "The heron loses blood, so it is harmed.",
+        "hi": "बगुले का ख़ून जाता है, इसलिए हानि है।"
+       }
+      ],
+      "id": "auto-26"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The weed and the algae below it are in",
+       "hi": "खरपतवार और उसके नीचे के शैवाल हैं"
+      },
+      "options": [
+       {
+        "en": "parasitism",
+        "hi": "परजीविता में"
+       },
+       {
+        "en": "no interaction",
+        "hi": "किसी अंतर्क्रिया में नहीं"
+       },
+       {
+        "en": "competition for light",
+        "hi": "रोशनी के लिए स्पर्धा में"
+       },
+       {
+        "en": "mutualism",
+        "hi": "सहजीविता में"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The weed does not feed on the algae.",
+        "hi": "खरपतवार शैवाल से नहीं खाता।"
+       },
+       {
+        "en": "One clearly affects the other.",
+        "hi": "एक स्पष्ट दूसरे पर असर डालता है।"
+       },
+       {
+        "en": "Both need the same light, and the weed takes it.",
+        "hi": "दोनों को वही रोशनी चाहिए, और खरपतवार ले लेता है।"
+       },
+       {
+        "en": "The algae lose, so neither both gain.",
+        "hi": "शैवाल खोते हैं, इसलिए दोनों नहीं पाते।"
+       }
+      ],
+      "id": "auto-27"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If every heron were removed, the fish would most likely",
+       "hi": "अगर सारे बगुले हटा दिए जाएँ, तो मछलियाँ सबसे संभवतः"
+      },
+      "options": [
+       {
+        "en": "fall at once",
+        "hi": "तुरंत घटेंगी"
+       },
+       {
+        "en": "stay exactly the same",
+        "hi": "बिलकुल वही रहेंगी"
+       },
+       {
+        "en": "turn into herons",
+        "hi": "बगुले बन जाएँगी"
+       },
+       {
+        "en": "rise at first and then fall as the larvae run out",
+        "hi": "पहले बढ़ेंगी और फिर लार्वा ख़त्म होने पर घटेंगी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Their predator is gone, so they rise first.",
+        "hi": "उनका परभक्षी गया, इसलिए पहले बढ़ेंगी।"
+       },
+       {
+        "en": "Numbers change when a predator goes.",
+        "hi": "परभक्षी जाने पर संख्या बदलती है।"
+       },
+       {
+        "en": "Species do not change into each other.",
+        "hi": "जातियाँ एक-दूसरे में नहीं बदलतीं।"
+       },
+       {
+        "en": "Without a predator the numbers overshoot and then crash.",
+        "hi": "परभक्षी बिना संख्या बढ़कर फिर टूटती है।"
+       }
+      ],
+      "id": "auto-28"
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "A lake has 800 fish. In a month 90 hatch, 40 die, 30 swim in and 20 are taken out. Find the number at the end of the month and name the two processes that added fish.",
+     "hi": "एक झील में 800 मछलियाँ हैं। एक महीने में 90 अंडे फूटे, 40 मरीं, 30 आईं और 20 निकाली गईं। महीने के अंत की संख्या निकालो और वे दो प्रक्रियाएँ बताओ जिन्होंने मछलियाँ जोड़ीं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "N = 800 + (90 + 30) − (40 + 20) = 800 + 120 − 60 = 860 fish. The two processes that added fish are natality (90 hatchings) and immigration (30 arrivals).",
+     "hi": "N = 800 + (90 + 30) − (40 + 20) = 800 + 120 − 60 = 860 मछलियाँ। जोड़ने वाली दो प्रक्रियाएँ जन्म दर (90 अंडे फूटना) और आप्रवासन (30 आगमन) हैं।"
+    },
+    "rubric": [
+     {
+      "en": "The formula with all four terms and the correct net change of +60.",
+      "hi": "चारों पदों वाला सूत्र और सही शुद्ध बदलाव +60।"
+     },
+     {
+      "en": "The answer 860 fish, with natality and immigration named.",
+      "hi": "उत्तर 860 मछलियाँ, जन्म दर और आप्रवासन के नाम के साथ।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why the logistic curve is S-shaped. Use K in your answer.",
+     "hi": "लॉजिस्टिक वक्र S आकार का क्यों होता है, समझाओ। उत्तर में K का इस्तेमाल करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Growth is slow at first because there are few individuals to multiply. In the middle, food and space are still plentiful, so the number rises fast. As the number nears K, the number the habitat can support, the term (K − N)/K falls towards zero, so growth slows and the curve flattens at K. Slow, fast and flat together draw an S.",
+     "hi": "शुरुआत में वृद्धि धीमी है क्योंकि गुणा करने वाले जीव कम हैं। बीच में खाना और जगह अभी बहुत है, इसलिए संख्या तेज़ी से बढ़ती है। जैसे संख्या K के पास आती है, यानी उस संख्या के पास जो आवास सँभाल सकता है, पद (K − N)/K शून्य की ओर गिरता है, इसलिए वृद्धि धीमी होती है और वक्र K पर सपाट हो जाता है। धीमा, तेज़ और सपाट मिलकर S बनाते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "The slow start, with the reason given.",
+      "hi": "धीमी शुरुआत, कारण के साथ।"
+     },
+     {
+      "en": "The flattening at K through (K − N)/K falling to zero.",
+      "hi": "K पर सपाट होना, (K − N)/K के शून्य तक गिरने से।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give two ways in which a prey species defends itself against a predator, with one example of each.",
+     "hi": "शिकार की जाति परभक्षी से बचने के दो तरीके उदाहरण के साथ बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "First, physical defence: thorns or spines, as on Acacia, which make feeding painful. Second, chemical defence: a poisonous or bitter compound in the tissues, such as cardiac glycosides in Calotropis, nicotine in tobacco or caffeine in coffee, which makes the eater sick. Camouflage and warning colouration are further answers.",
+     "hi": "पहला, शारीरिक रक्षा: काँटे या कंटक, जैसे बबूल पर, जो खाना कष्टदायक बनाते हैं। दूसरा, रासायनिक रक्षा: ऊतकों में ज़हरीला या कड़वा यौगिक, जैसे कैलोट्रोपिस में हृदय-ग्लाइकोसाइड, तंबाकू में निकोटीन या कॉफ़ी में कैफ़ीन, जो खाने वाले को बीमार करता है। छलावरण और चेतावनी रंग भी उत्तर हैं।"
+    },
+    "rubric": [
+     {
+      "en": "One physical defence with an example.",
+      "hi": "एक शारीरिक रक्षा, उदाहरण के साथ।"
+     },
+     {
+      "en": "One chemical defence with an example.",
+      "hi": "एक रासायनिक रक्षा, उदाहरण के साथ।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Distinguish commensalism from mutualism, and give one example of each.",
+     "hi": "सहभोजिता और सहजीविता में अंतर बताओ, और हर एक का एक उदाहरण दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "In commensalism one species gains and the other is neither helped nor harmed, written (+, 0); an orchid growing on a mango branch gains support while the mango is unaffected. In mutualism both species gain, written (+, +); in a lichen the alga makes food by photosynthesis and the fungus gives shelter and minerals, and both live where neither could alone.",
+     "hi": "सहभोजिता में एक जाति पाती है और दूसरी को न लाभ न हानि होती है, लिखा जाता है (+, 0); आम की डाल पर उगता ऑर्किड सहारा पाता है और आम पर असर नहीं होता। सहजीविता में दोनों जातियाँ पाती हैं, लिखा जाता है (+, +); लाइकेन में शैवाल प्रकाश संश्लेषण से खाना बनाता है और कवक आश्रय और खनिज देता है, और दोनों वहाँ रहते हैं जहाँ कोई अकेला न रह सके।"
+    },
+    "rubric": [
+     {
+      "en": "The two sign pairs, (+, 0) and (+, +), stated.",
+      "hi": "दोनों चिह्न-युग्म, (+, 0) और (+, +), बताए गए।"
+     },
+     {
+      "en": "One correct example for each.",
+      "hi": "हर एक के लिए एक सही उदाहरण।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A new species of snail is brought to an island with no snail-eating birds. Describe how its population would grow at first and later, name the two curves and the constant K, and explain what would happen to the island's plants and to the snails if a bird that eats snails later arrived.",
+     "hi": "एक नई घोंघा जाति ऐसे द्वीप पर लाई जाती है जहाँ घोंघे खाने वाले पक्षी नहीं हैं। पहले और बाद में उसकी समष्टि कैसे बढ़ेगी, बताओ, दोनों वक्रों और स्थिरांक K के नाम लिखो, और समझाओ कि अगर बाद में घोंघे खाने वाला पक्षी आ जाए तो द्वीप के पौधों और घोंघों का क्या होगा।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "At first, with plenty of food and no predator, the snails grow exponentially: dN/dt = rN, a J-shaped curve, because the rate rises with the number present. That cannot last. As the snails eat the plants and fill the space, food and shelter run short, and growth follows the logistic equation dN/dt = rN(K − N)/K, an S-shaped curve that levels at K, the number of snails the island can support. If a snail-eating bird then arrives, the snail population falls from K, and the plants get a respite and grow back. The birds and snails then pull against each other: more snails feed more birds, more birds eat more snails, and the two numbers wobble around a level instead of either running away. That is predation (+, −), and it can keep the snails below K, which is what keeps the plants from being stripped.",
+     "hi": "पहले, भरपूर खाना और परभक्षी बिना, घोंघे चरघातांकी रूप से बढ़ते हैं: dN/dt = rN, J आकार का वक्र, क्योंकि दर मौजूद संख्या के साथ बढ़ती है। यह नहीं चल सकता। जैसे घोंघे पौधे खाते और जगह भरते हैं, खाना और आश्रय कम पड़ते हैं, और वृद्धि लॉजिस्टिक समीकरण dN/dt = rN(K − N)/K का रास्ता लेती है, S आकार का वक्र जो K पर सपाट होता है, यानी उस संख्या पर जो द्वीप सँभाल सकता है। अगर बाद में घोंघे खाने वाला पक्षी आ जाए, तो घोंघों की संख्या K से गिरती है, और पौधों को साँस लेने का मौक़ा मिलकर वे फिर बढ़ते हैं। फिर पक्षी और घोंघे एक-दूसरे से खींचते हैं: ज़्यादा घोंघे ज़्यादा पक्षियों को खिलाते हैं, ज़्यादा पक्षी ज़्यादा घोंघे खाते हैं, और दोनों संख्याएँ किसी स्तर के आसपास हिलती रहती हैं, कोई भागती नहीं। यह परभक्षण (+, −) है, और यह घोंघों को K से नीचे रख सकता है, जिससे पौधे उजड़ने से बचते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Exponential growth first, with dN/dt = rN and the J-shaped curve named.",
+      "hi": "पहले चरघातांकी वृद्धि, dN/dt = rN और J आकार के वक्र के नाम के साथ।"
+     },
+     {
+      "en": "The change to logistic growth with dN/dt = rN(K − N)/K and the S-shaped curve named.",
+      "hi": "लॉजिस्टिक वृद्धि में बदलाव, dN/dt = rN(K − N)/K और S आकार के वक्र के नाम के साथ।"
+     },
+     {
+      "en": "K named as the number the island can support, and the growth stopping there.",
+      "hi": "K का अर्थ द्वीप की क्षमता संख्या, और वहीं वृद्धि रुकना।"
+     },
+     {
+      "en": "The arrival of the bird lowering the snail number and letting the plants recover.",
+      "hi": "पक्षी के आने से घोंघों की संख्या गिरना और पौधों का सँभलना।"
+     },
+     {
+      "en": "The wobble between the two numbers described as predation (+, −).",
+      "hi": "दोनों संख्याओं का हिलना परभक्षण (+, −) के रूप में बताया गया।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lebo111"
+ }
+}

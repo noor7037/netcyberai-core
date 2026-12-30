@@ -1,0 +1,1195 @@
+{
+ "chapter_key": "u.c12.geography.legy1.ch07",
+ "class": 12,
+ "subject_id": "geography",
+ "title": "Transport and Communication",
+ "source": "https://ncert.nic.in/textbook/pdf/legy1ps.pdf",
+ "topics": [
+  {
+   "n": "7.1",
+   "title": "Transport: what it does for trade and settlement",
+   "labs": [],
+   "why_no_lab": "The modes lab for 7.2 opens with this idea; a separate lab repeats it"
+  },
+  {
+   "n": "7.2",
+   "title": "Modes of transportation",
+   "labs": [
+    "c12-geography-legy1-ch07-modes"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.3",
+   "title": "Land transport: roads, highways and road density",
+   "labs": [
+    "c12-geography-legy1-ch07-roads"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.4",
+   "title": "Trans-continental railways",
+   "labs": [
+    "c12-geography-legy1-ch07-railways"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.5",
+   "title": "Water transport: sea routes, canals, inland waterways",
+   "labs": [
+    "c12-geography-legy1-ch07-canals"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.6",
+   "title": "Air transport and inter-continental routes",
+   "labs": [],
+   "why_no_lab": "A map topic; the atlas carries the routes"
+  },
+  {
+   "n": "7.7",
+   "title": "Pipelines",
+   "labs": [
+    "c12-geography-legy1-ch07-pipelines"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.8",
+   "title": "Communications: satellite and internet",
+   "labs": [
+    "c12-geography-legy1-ch07-satellite"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-geography-legy1-ch07-modes",
+   "topic": "7.2",
+   "template": "sort",
+   "title": {
+    "en": "Which mode of transport?",
+    "hi": "परिवहन का कौन-सा साधन?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "land",
+      "label": {
+       "en": "Land",
+       "hi": "थल"
+      }
+     },
+     {
+      "id": "water",
+      "label": {
+       "en": "Water",
+       "hi": "जल"
+      }
+     },
+     {
+      "id": "air",
+      "label": {
+       "en": "Air",
+       "hi": "वायु"
+      }
+     },
+     {
+      "id": "pipe",
+      "label": {
+       "en": "Pipeline",
+       "hi": "पाइपलाइन"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "rail",
+      "text": {
+       "en": "The Trans-Siberian Railway",
+       "hi": "ट्रांस-साइबेरियन रेलवे"
+      },
+      "bin": "land",
+      "why": {
+       "en": "A railway runs on land.",
+       "hi": "रेलवे थल पर चलती है।"
+      }
+     },
+     {
+      "id": "road",
+      "text": {
+       "en": "A national highway between two cities",
+       "hi": "दो शहरों के बीच राष्ट्रीय राजमार्ग"
+      },
+      "bin": "land",
+      "why": {
+       "en": "Roads are land transport.",
+       "hi": "सड़कें थल परिवहन हैं।"
+      }
+     },
+     {
+      "id": "suez",
+      "text": {
+       "en": "The Suez Canal",
+       "hi": "स्वेज़ नहर"
+      },
+      "bin": "water",
+      "why": {
+       "en": "A canal carries ships across land, by water.",
+       "hi": "नहर जहाज़ों को जल से थल के पार ले जाती है।"
+      }
+     },
+     {
+      "id": "ship",
+      "text": {
+       "en": "A container ship crossing an ocean",
+       "hi": "समुद्र पार करता कंटेनर जहाज़"
+      },
+      "bin": "water",
+      "why": {
+       "en": "Sea routes are water transport.",
+       "hi": "समुद्री मार्ग जल परिवहन हैं।"
+      }
+     },
+     {
+      "id": "flight",
+      "text": {
+       "en": "A non-stop flight from Delhi to London",
+       "hi": "दिल्ली से लंदन की सीधी उड़ान"
+      },
+      "bin": "air",
+      "why": {
+       "en": "Aircraft fly on air routes.",
+       "hi": "विमान वायु मार्ग से उड़ते हैं।"
+      }
+     },
+     {
+      "id": "gas",
+      "text": {
+       "en": "A gas pipeline from Hazira to Jagdishpur",
+       "hi": "हज़ीरा से जगदीशपुर तक गैस पाइपलाइन"
+      },
+      "bin": "pipe",
+      "why": {
+       "en": "Pipelines move liquids and gases on their own.",
+       "hi": "पाइपलाइन द्रव और गैस अपने आप ढोती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A ship carries containers from Mumbai to Rotterdam. Which mode of transport is it?",
+      "hi": "एक जहाज़ मुंबई से रॉटरडैम तक कंटेनर ले जाता है। यह परिवहन का कौन-सा साधन है?"
+     },
+     "options": [
+      {
+       "id": "water",
+       "en": "Water",
+       "hi": "जल"
+      },
+      {
+       "id": "land",
+       "en": "Land",
+       "hi": "थल"
+      }
+     ],
+     "answer": "water"
+    },
+    {
+     "kind": "do",
+     "target": "card:suez",
+     "expect": "correct:suez",
+     "say": {
+      "en": "Sort the Suez Canal card into its mode.",
+      "hi": "स्वेज़ नहर वाला कार्ड उसके साधन में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Transport moves goods and people in four main ways. Land transport uses roads and railways and is best over short and middle distances. Water transport is cheapest for heavy goods over long distances. Air is fastest and costliest. Pipelines carry oil, gas and water without any vehicle.",
+      "hi": "परिवहन माल और लोगों को चार मुख्य तरह से ढोता है। थल परिवहन सड़क और रेल से चलता है और छोटी-मझोली दूरी के लिए ठीक है। जल परिवहन भारी माल को लंबी दूरी तक सबसे सस्ते में ले जाता है। वायु सबसे तेज़ और सबसे महँगा है। पाइपलाइन तेल, गैस और पानी बिना किसी वाहन के ढोती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which mode is cheapest for carrying heavy goods over long sea distances?",
+        "hi": "लंबी समुद्री दूरी पर भारी माल ढोने का सबसे सस्ता साधन कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Air",
+         "hi": "वायु"
+        },
+        {
+         "en": "Water",
+         "hi": "जल"
+        },
+        {
+         "en": "Road",
+         "hi": "सड़क"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A ship carries a huge load in one trip, so the cost per tonne is lowest.",
+        "hi": "जहाज़ एक बार में बहुत बड़ा माल ढोता है, इसलिए प्रति टन खर्च सबसे कम है।"
+       },
+       "wrong": [
+        {
+         "en": "Air is the fastest and the costliest.",
+         "hi": "वायु सबसे तेज़ और सबसे महँगा है।"
+        },
+        "",
+        {
+         "en": "A truck carries far less than a ship.",
+         "hi": "ट्रक जहाज़ से बहुत कम ढोता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort all six cards, then name the mode that brings your school's books.",
+      "hi": "छहों कार्ड डालो, फिर बताओ स्कूल की किताबें किस साधन से आती हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch07-canals",
+   "topic": "7.5",
+   "template": "match",
+   "title": {
+    "en": "Which water route is this?",
+    "hi": "यह कौन-सा जलमार्ग है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "suez",
+      "left": {
+       "en": "Suez Canal",
+       "hi": "स्वेज़ नहर"
+      },
+      "right": {
+       "en": "Joins the Mediterranean to the Red Sea",
+       "hi": "भूमध्य सागर को लाल सागर से जोड़ती है"
+      },
+      "why": {
+       "en": "It shortens the Europe to Asia sea route.",
+       "hi": "यह यूरोप से एशिया का समुद्री रास्ता छोटा करती है।"
+      }
+     },
+     {
+      "id": "panama",
+      "left": {
+       "en": "Panama Canal",
+       "hi": "पनामा नहर"
+      },
+      "right": {
+       "en": "Joins the Atlantic to the Pacific",
+       "hi": "अटलांटिक को प्रशांत से जोड़ती है"
+      },
+      "why": {
+       "en": "Ships save the long trip around South America.",
+       "hi": "जहाज़ दक्षिण अमेरिका के चक्कर से बच जाते हैं।"
+      }
+     },
+     {
+      "id": "inland",
+      "left": {
+       "en": "Inland waterway",
+       "hi": "अंतर्देशीय जलमार्ग"
+      },
+      "right": {
+       "en": "Rivers and canals inside a country",
+       "hi": "देश के अंदर की नदियाँ और नहरें"
+      },
+      "why": {
+       "en": "Inland waterways carry goods within the country.",
+       "hi": "अंतर्देशीय जलमार्ग देश के भीतर माल ढोते हैं।"
+      }
+     },
+     {
+      "id": "route",
+      "left": {
+       "en": "Sea route",
+       "hi": "समुद्री मार्ग"
+      },
+      "right": {
+       "en": "A path ships follow across oceans",
+       "hi": "महासागरों पार जहाज़ों का रास्ता"
+      },
+      "why": {
+       "en": "Ocean routes link continents for trade.",
+       "hi": "समुद्री मार्ग महाद्वीपों को व्यापार के लिए जोड़ते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A ship sailing from Mumbai to London saves many days by crossing a narrow canal in Egypt. Which canal is it?",
+      "hi": "मुंबई से लंदन जाता जहाज़ मिस्र की एक संकरी नहर से गुज़रकर कई दिन बचाता है। वह कौन-सी नहर है?"
+     },
+     "options": [
+      {
+       "id": "suez",
+       "en": "The Suez Canal",
+       "hi": "स्वेज़ नहर"
+      },
+      {
+       "id": "panama",
+       "en": "The Panama Canal",
+       "hi": "पनामा नहर"
+      }
+     ],
+     "answer": "suez"
+    },
+    {
+     "kind": "do",
+     "target": "right:suez",
+     "expect": "matched:suez",
+     "say": {
+      "en": "Match the Suez Canal with the seas it joins.",
+      "hi": "स्वेज़ नहर को उन समुद्रों से मिलाओ जिन्हें वह जोड़ती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Shipping canals cut across land so ships need not sail around a continent. The Suez Canal joins the Mediterranean and the Red Sea, saving the trip around Africa. The Panama Canal joins the Atlantic and the Pacific. Inland waterways use rivers and canals inside a country.",
+      "hi": "नहरें थल को काटकर बनती हैं ताकि जहाज़ों को महाद्वीप के चक्कर न लगाने पड़ें। स्वेज़ नहर भूमध्य सागर और लाल सागर को जोड़ती है और अफ़्रीका के चक्कर से बचाती है। पनामा नहर अटलांटिक और प्रशांत को जोड़ती है। अंतर्देशीय जलमार्ग देश के अंदर की नदियों और नहरों से चलते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does the Panama Canal join?",
+        "hi": "पनामा नहर किन्हें जोड़ती है?"
+       },
+       "options": [
+        {
+         "en": "The Mediterranean and the Red Sea",
+         "hi": "भूमध्य सागर और लाल सागर"
+        },
+        {
+         "en": "The Atlantic and the Pacific",
+         "hi": "अटलांटिक और प्रशांत"
+        },
+        {
+         "en": "Two rivers inside India",
+         "hi": "भारत की दो नदियाँ"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Panama links the Atlantic and Pacific across the isthmus.",
+        "hi": "पनामा अटलांटिक और प्रशांत को थलडमरू से जोड़ती है।"
+       },
+       "wrong": [
+        {
+         "en": "That is the Suez Canal.",
+         "hi": "वह स्वेज़ नहर है।"
+        },
+        "",
+        {
+         "en": "Inland waterways are inside a country, not across an ocean.",
+         "hi": "अंतर्देशीय जलमार्ग देश के भीतर होते हैं, महासागर पार नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest and trace one sea route from India to Europe.",
+      "hi": "बाकी मिलाओ और भारत से यूरोप तक एक समुद्री मार्ग बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch07-roads",
+   "topic": "7.3",
+   "template": "sort",
+   "title": {
+    "en": "Which road is this?",
+    "hi": "यह कौन सी सड़क है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "national",
+      "label": {
+       "en": "National highway: between states",
+       "hi": "राष्ट्रीय राजमार्ग: राज्यों के बीच"
+      }
+     },
+     {
+      "id": "state",
+      "label": {
+       "en": "State highway: between districts",
+       "hi": "राज्य मार्ग: ज़िलों के बीच"
+      }
+     },
+     {
+      "id": "local",
+      "label": {
+       "en": "Local road: inside a village or town",
+       "hi": "स्थानीय सड़क: गाँव या कस्बे के अंदर"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "nh",
+      "text": {
+       "en": "A four-lane road joining two state capitals",
+       "hi": "दो राज्यों की राजधानियों को जोड़ती चार लेन की सड़क"
+      },
+      "bin": "national",
+      "why": {
+       "en": "It joins states, so it is a national highway.",
+       "hi": "वह राज्यों को जोड़ती है, इसलिए राष्ट्रीय राजमार्ग है।"
+      }
+     },
+     {
+      "id": "sh",
+      "text": {
+       "en": "A road joining a district town to its villages' market",
+       "hi": "ज़िले के कस्बे को उसके गाँवों की मंडी से जोड़ती सड़क"
+      },
+      "bin": "state",
+      "why": {
+       "en": "It links a district town and its market.",
+       "hi": "वह ज़िले के कस्बे और उसकी मंडी को जोड़ती है।"
+      }
+     },
+     {
+      "id": "village",
+      "text": {
+       "en": "A lane inside a village with no number",
+       "hi": "गाँव के अंदर बिना नंबर की गली"
+      },
+      "bin": "local",
+      "why": {
+       "en": "A lane inside a settlement is a local road.",
+       "hi": "बस्ती के अंदर की गली स्थानीय सड़क है।"
+      }
+     },
+     {
+      "id": "bypass",
+      "text": {
+       "en": "A road built to take trucks around a city",
+       "hi": "शहर के बाहर से ट्रक निकालने के लिए बनी सड़क"
+      },
+      "bin": "national",
+      "why": {
+       "en": "A bypass is part of the highway it carries.",
+       "hi": "बाईपास उसी राजमार्ग का हिस्सा है जिसे वह ढोता है।"
+      }
+     },
+     {
+      "id": "district",
+      "text": {
+       "en": "A road between two towns of the same district",
+       "hi": "एक ही ज़िले के दो कस्बों के बीच की सड़क"
+      },
+      "bin": "state",
+      "why": {
+       "en": "Roads inside a district are state highways.",
+       "hi": "ज़िले के अंदर की सड़कें राज्य मार्ग हैं।"
+      }
+     },
+     {
+      "id": "street",
+      "text": {
+       "en": "The street in front of a shop",
+       "hi": "दुकान के सामने की गली"
+      },
+      "bin": "local",
+      "why": {
+       "en": "A street serving shops is a local road.",
+       "hi": "दुकानों की सेवा करने वाली गली स्थानीय सड़क है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A road joins two state capitals. Is it a national highway or a state highway?",
+      "hi": "दो राज्यों की राजधानियों को जोड़ती सड़क राष्ट्रीय राजमार्ग है या राज्य मार्ग?"
+     },
+     "options": [
+      {
+       "id": "nh",
+       "en": "A national highway",
+       "hi": "राष्ट्रीय राजमार्ग"
+      },
+      {
+       "id": "sh",
+       "en": "A state highway",
+       "hi": "राज्य मार्ग"
+      }
+     ],
+     "answer": "nh"
+    },
+    {
+     "kind": "do",
+     "target": "card:nh",
+     "expect": "correct:nh",
+     "say": {
+      "en": "Sort the four-lane inter-state road into its group.",
+      "hi": "राज्यों के बीच की चार लेन सड़क को उसके समूह में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Roads form a ladder. National highways join states and carry the longest trips. State highways join districts and their markets. Local roads run inside a village or a town. Road density is the length of road per square kilometre, so a plain with many towns has a high density and a mountain district a low one.",
+      "hi": "सड़कें सीढ़ी की तरह हैं। राष्ट्रीय राजमार्ग राज्यों को जोड़ते हैं और सबसे लंबे सफ़र ढोते हैं। राज्य मार्ग ज़िलों और उनकी मंडियों को जोड़ते हैं। स्थानीय सड़कें गाँव या कस्बे के अंदर चलती हैं। सड़क घनत्व एक वर्ग किलोमीटर पर सड़क की लंबाई है, इसलिए जिस मैदान में बहुत कस्बे हैं वहाँ घनत्व ऊँचा है और पहाड़ी ज़िले में कम।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which road joins districts and their markets?",
+        "hi": "कौन सी सड़क ज़िलों और उनकी मंडियों को जोड़ती है?"
+       },
+       "options": [
+        {
+         "en": "A state highway",
+         "hi": "राज्य मार्ग"
+        },
+        {
+         "en": "A national highway",
+         "hi": "राष्ट्रीय राजमार्ग"
+        },
+        {
+         "en": "A village lane",
+         "hi": "गाँव की गली"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "District links are state highways.",
+        "hi": "ज़िलों को जोड़ना राज्य मार्ग का काम है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "National highways join states.",
+         "hi": "राष्ट्रीय राजमार्ग राज्यों को जोड़ते हैं।"
+        },
+        {
+         "en": "A village lane is local.",
+         "hi": "गाँव की गली स्थानीय है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find one road of each kind near you and say what it carries.",
+      "hi": "अपने पास हर तरह की एक सड़क ढूँढो और बताओ वह क्या ढोती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch07-railways",
+   "topic": "7.4",
+   "template": "match",
+   "title": {
+    "en": "Which continent does this railway cross?",
+    "hi": "यह रेलमार्ग किस महाद्वीप को पार करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "trans_sib",
+      "left": {
+       "en": "Trans-Siberian Railway",
+       "hi": "ट्रांस-साइबेरियन रेलमार्ग"
+      },
+      "right": {
+       "en": "Asia and Europe",
+       "hi": "एशिया और यूरोप"
+      },
+      "why": {
+       "en": "It runs from Moscow across Siberia to the Pacific.",
+       "hi": "वह मॉस्को से साइबेरिया पार करके प्रशांत तक जाता है।"
+      }
+     },
+     {
+      "id": "canadian",
+      "left": {
+       "en": "Canadian Pacific Railway",
+       "hi": "कनाडाई प्रशांत रेलमार्ग"
+      },
+      "right": {
+       "en": "North America",
+       "hi": "उत्तरी अमेरिका"
+      },
+      "why": {
+       "en": "It crosses Canada to the Pacific coast.",
+       "hi": "वह कनाडा पार करके प्रशांत तट तक जाता है।"
+      }
+     },
+     {
+      "id": "australian",
+      "left": {
+       "en": "Trans-Australian Railway",
+       "hi": "ट्रांस-ऑस्ट्रेलियन रेलमार्ग"
+      },
+      "right": {
+       "en": "Australia",
+       "hi": "ऑस्ट्रेलिया"
+      },
+      "why": {
+       "en": "It crosses the Nullarbor plain between east and west.",
+       "hi": "वह नुल्लारबोर मैदान पार करके पूरब को पश्चिम से जोड़ता है।"
+      }
+     },
+     {
+      "id": "orient",
+      "left": {
+       "en": "Orient Express route",
+       "hi": "ओरिएंट एक्सप्रेस मार्ग"
+      },
+      "right": {
+       "en": "Europe",
+       "hi": "यूरोप"
+      },
+      "why": {
+       "en": "It linked Paris with Constantinople across Europe.",
+       "hi": "वह पेरिस को कॉन्स्टेंटिनोपल से यूरोप पार करके जोड़ता था।"
+      }
+     },
+     {
+      "id": "cape",
+      "left": {
+       "en": "Cape-to-Cairo route plan",
+       "hi": "केप-से-काहिरा मार्ग की योजना"
+      },
+      "right": {
+       "en": "Africa",
+       "hi": "अफ़्रीका"
+      },
+      "why": {
+       "en": "The plan was to run the length of Africa.",
+       "hi": "योजना अफ़्रीका की लंबाई में रेल चलाने की थी।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A railway runs from Moscow to the Pacific coast. Which continent does it cross?",
+      "hi": "रेलमार्ग मॉस्को से प्रशांत तट तक जाता है। वह कौन सा महाद्वीप पार करता है?"
+     },
+     "options": [
+      {
+       "id": "asia",
+       "en": "Asia and Europe",
+       "hi": "एशिया और यूरोप"
+      },
+      {
+       "id": "na",
+       "en": "North America",
+       "hi": "उत्तरी अमेरिका"
+      }
+     ],
+     "answer": "asia"
+    },
+    {
+     "kind": "do",
+     "target": "right:trans_sib",
+     "expect": "matched:trans_sib",
+     "say": {
+      "en": "Match the Trans-Siberian Railway with its continent.",
+      "hi": "ट्रांस-साइबेरियन रेलमार्ग को उसके महाद्वीप से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Trans-continental railways cross a whole continent and join its far coasts. The Trans-Siberian runs from Moscow across Siberia to the Pacific. The Canadian Pacific crosses Canada. The Trans-Australian crosses the Nullarbor between east and west. They carry ore, grain and containers over land where no ship can go.",
+      "hi": "महाद्वीप-पार रेलमार्ग पूरा महाद्वीप पार करके उसके दूर के तटों को जोड़ते हैं। ट्रांस-साइबेरियन मॉस्को से साइबेरिया पार करके प्रशांत तक जाता है। कनाडाई प्रशांत रेलमार्ग कनाडा पार करता है। ट्रांस-ऑस्ट्रेलियन पूरब और पश्चिम के बीच नुल्लारबोर पार करता है। वे अयस्क, अनाज और कंटेनर वहाँ ढोते हैं जहाँ जहाज़ नहीं जा सकता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does a trans-continental railway matter for freight?",
+        "hi": "महाद्वीप-पार रेलमार्ग माल ढुलाई के लिए क्यों मायने रखता है?"
+       },
+       "options": [
+        {
+         "en": "it carries bulk goods across land where no sea route runs",
+         "hi": "वह थोक माल उस ज़मीन पर ढोता है जहाँ समुद्री रास्ता नहीं"
+        },
+        {
+         "en": "it is faster than a plane",
+         "hi": "वह हवाई जहाज़ से तेज़ है"
+        },
+        {
+         "en": "it carries no freight",
+         "hi": "वह कोई माल नहीं ढोता"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Bulk goods need a land route across a continent.",
+        "hi": "थोक माल को महाद्वीप पार करने के लिए ज़मीनी रास्ता चाहिए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A train is slower than a plane.",
+         "hi": "रेल हवाई जहाज़ से धीमी है।"
+        },
+        {
+         "en": "It carries ore, grain and containers.",
+         "hi": "वह अयस्क, अनाज और कंटेनर ढोती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name one trans-continental railway and one thing it carries.",
+      "hi": "एक महाद्वीप-पार रेलमार्ग और उससे ढोई जाने वाली एक चीज़ बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch07-pipelines",
+   "topic": "7.7",
+   "template": "sort",
+   "title": {
+    "en": "Can a pipeline carry this?",
+    "hi": "क्या पाइपलाइन इसे ढो सकती है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "fluid",
+      "label": {
+       "en": "Yes: it flows",
+       "hi": "हाँ: वह बहता है"
+      }
+     },
+     {
+      "id": "solid",
+      "label": {
+       "en": "No: it must go by rail or road",
+       "hi": "नहीं: उसे रेल या सड़क से जाना पड़ेगा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "crude",
+      "text": {
+       "en": "Crude oil from a well to a refinery",
+       "hi": "कुएँ से रिफ़ाइनरी तक कच्चा तेल"
+      },
+      "bin": "fluid",
+      "why": {
+       "en": "Crude oil flows, so a pipeline carries it.",
+       "hi": "कच्चा तेल बहता है, इसलिए पाइपलाइन उसे ढोती है।"
+      }
+     },
+     {
+      "id": "gas",
+      "text": {
+       "en": "Natural gas from a field to a city",
+       "hi": "गैस क्षेत्र से शहर तक प्राकृतिक गैस"
+      },
+      "bin": "fluid",
+      "why": {
+       "en": "Gas flows under pressure.",
+       "hi": "गैस दबाव में बहती है।"
+      }
+     },
+     {
+      "id": "water",
+      "text": {
+       "en": "Water from a dam to a town",
+       "hi": "बाँध से कस्बे तक पानी"
+      },
+      "bin": "fluid",
+      "why": {
+       "en": "Water is pumped through pipes every day.",
+       "hi": "पानी रोज़ पाइपों से पंप होता है।"
+      }
+     },
+     {
+      "id": "coal",
+      "text": {
+       "en": "Coal from a mine to a power plant",
+       "hi": "खदान से बिजलीघर तक कोयला"
+      },
+      "bin": "solid",
+      "why": {
+       "en": "Coal is solid and goes by rail.",
+       "hi": "कोयला ठोस है और रेल से जाता है।"
+      }
+     },
+     {
+      "id": "grain",
+      "text": {
+       "en": "Wheat from a market to a mill",
+       "hi": "मंडी से मिल तक गेहूँ"
+      },
+      "bin": "solid",
+      "why": {
+       "en": "Grain is solid and goes in bags or wagons.",
+       "hi": "अनाज ठोस है और बोरियों या डिब्बों में जाता है।"
+      }
+     },
+     {
+      "id": "milk",
+      "text": {
+       "en": "Milk from a village collection point to a dairy",
+       "hi": "गाँव के संग्रह केंद्र से डेयरी तक दूध"
+      },
+      "bin": "fluid",
+      "why": {
+       "en": "Milk is pumped through chilled lines.",
+       "hi": "दूध ठंडी लाइनों से पंप होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A pipeline carries gas 1,400 km to a city. Could the same pipeline carry coal?",
+      "hi": "पाइपलाइन 1,400 किमी गैस ढोकर शहर पहुँचाती है। क्या वही पाइपलाइन कोयला ढो सकती है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No: coal is solid",
+       "hi": "नहीं: कोयला ठोस है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, if it is fast",
+       "hi": "हाँ, अगर तेज़ हो"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:coal",
+     "expect": "correct:coal",
+     "say": {
+      "en": "Sort the coal card into its group.",
+      "hi": "कोयले वाला कार्ड उसके समूह में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A pipeline carries only what flows: crude oil, gas, water, milk. It is cheap to run once built and it keeps running in rain or snow, but it cannot change its load and it must be watched for leaks.",
+      "hi": "पाइपलाइन सिर्फ़ वही ढोती है जो बहता है: कच्चा तेल, गैस, पानी, दूध। बन जाने के बाद उसका ख़र्च कम है और वह बारिश या बर्फ़ में भी चलती रहती है, पर वह अपना माल बदल नहीं सकती और उसे रिसाव के लिए देखना पड़ता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which load can a pipeline carry?",
+        "hi": "पाइपलाइन कौन सा माल ढो सकती है?"
+       },
+       "options": [
+        {
+         "en": "natural gas",
+         "hi": "प्राकृतिक गैस"
+        },
+        {
+         "en": "coal",
+         "hi": "कोयला"
+        },
+        {
+         "en": "baled cotton",
+         "hi": "गाँठों में कपास"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Gas flows, so a pipeline carries it.",
+        "hi": "गैस बहती है, इसलिए पाइपलाइन उसे ढोती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Coal is solid.",
+         "hi": "कोयला ठोस है।"
+        },
+        {
+         "en": "Cotton is solid.",
+         "hi": "कपास ठोस है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name two things a pipeline near you carries.",
+      "hi": "अपने पास की पाइपलाइन दो चीज़ें बताओ जो ढोती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch07-satellite",
+   "topic": "7.8",
+   "template": "sort",
+   "title": {
+    "en": "What is the satellite doing?",
+    "hi": "उपग्रह क्या कर रहा है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "weather",
+      "label": {
+       "en": "Watching weather and storms",
+       "hi": "मौसम और तूफ़ान देखना"
+      }
+     },
+     {
+      "id": "comms",
+      "label": {
+       "en": "Carrying messages and broadcasts",
+       "hi": "संदेश और प्रसारण ढोना"
+      }
+     },
+     {
+      "id": "earth",
+      "label": {
+       "en": "Mapping land, crops and water",
+       "hi": "ज़मीन, फ़सल और पानी का नक्शा बनाना"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "cyclone",
+      "text": {
+       "en": "Tracking a cyclone towards the coast",
+       "hi": "तट की ओर बढ़ता चक्रवात देखना"
+      },
+      "bin": "weather",
+      "why": {
+       "en": "A storm is watched from above.",
+       "hi": "तूफ़ान ऊपर से देखा जाता है।"
+      }
+     },
+     {
+      "id": "tv",
+      "text": {
+       "en": "Sending a cricket match to every state",
+       "hi": "हर राज्य तक क्रिकेट मैच भेजना"
+      },
+      "bin": "comms",
+      "why": {
+       "en": "A broadcast is carried by a satellite.",
+       "hi": "प्रसारण उपग्रह ढोता है।"
+      }
+     },
+     {
+      "id": "crop",
+      "text": {
+       "en": "Measuring which fields are green in a dry month",
+       "hi": "सूखे महीने में कौन से खेत हरे हैं, यह नापना"
+      },
+      "bin": "earth",
+      "why": {
+       "en": "Crop cover is mapped from above.",
+       "hi": "फ़सल का फैलाव ऊपर से नक्शे में आता है।"
+      }
+     },
+     {
+      "id": "phone",
+      "text": {
+       "en": "Connecting a ship's phone far from land",
+       "hi": "ज़मीन से दूर जहाज़ का फ़ोन जोड़ना"
+      },
+      "bin": "comms",
+      "why": {
+       "en": "A satellite links places with no cable.",
+       "hi": "उपग्रह उन जगहों को जोड़ता है जहाँ केबल नहीं।"
+      }
+     },
+     {
+      "id": "rain",
+      "text": {
+       "en": "Estimating rainfall over a river basin",
+       "hi": "नदी के बेसिन पर बारिश का अनुमान"
+      },
+      "bin": "weather",
+      "why": {
+       "en": "Rainfall is estimated from cloud images.",
+       "hi": "बारिश बादलों की तस्वीरों से अनुमानित होती है।"
+      }
+     },
+     {
+      "id": "forest",
+      "text": {
+       "en": "Spotting where a forest is being cut",
+       "hi": "जंगल कहाँ कट रहा है, यह पकड़ना"
+      },
+      "bin": "earth",
+      "why": {
+       "en": "Forest loss is seen in images of the land.",
+       "hi": "जंगल का नुकसान ज़मीन की तस्वीरों में दिखता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A weather office warns a coastal district about a cyclone. Which satellite job is that?",
+      "hi": "मौसम दफ़्तर तटीय ज़िले को चक्रवात की चेतावनी देता है। उपग्रह का कौन सा काम यह है?"
+     },
+     "options": [
+      {
+       "id": "weather",
+       "en": "Watching weather",
+       "hi": "मौसम देखना"
+      },
+      {
+       "id": "comms",
+       "en": "Carrying broadcasts",
+       "hi": "प्रसारण ढोना"
+      }
+     ],
+     "answer": "weather"
+    },
+    {
+     "kind": "do",
+     "target": "card:cyclone",
+     "expect": "correct:cyclone",
+     "say": {
+      "en": "Sort the cyclone card into its group.",
+      "hi": "चक्रवात वाला कार्ड उसके समूह में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Satellites do three jobs for geography. They watch the weather, so storms are seen before they land. They carry messages, so ships, planes and far villages are linked where no cable runs. They map the land, so crops, forests and water can be measured. The internet reaches a village through a cable or through a satellite link.",
+      "hi": "उपग्रह भूगोल के लिए तीन काम करते हैं। वे मौसम देखते हैं, इसलिए तूफ़ान ज़मीन पर आने से पहले दिख जाते हैं। वे संदेश ढोते हैं, इसलिए जहाज़, हवाई जहाज़ और दूर के गाँव जुड़े रहते हैं जहाँ केबल नहीं जाती। वे ज़मीन का नक्शा बनाते हैं, इसलिए फ़सल, जंगल और पानी नापे जा सकते हैं। इंटरनेट गाँव तक केबल से या उपग्रह संपर्क से पहुँचता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A ship 2,000 km from land calls its office. Which satellite job is this?",
+        "hi": "ज़मीन से 2,000 किमी दूर जहाज़ अपने दफ़्तर को फ़ोन करता है। यह उपग्रह का कौन सा काम है?"
+       },
+       "options": [
+        {
+         "en": "carrying messages",
+         "hi": "संदेश ढोना"
+        },
+        {
+         "en": "watching weather",
+         "hi": "मौसम देखना"
+        },
+        {
+         "en": "mapping crops",
+         "hi": "फ़सल का नक्शा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The call is a message carried by the satellite.",
+        "hi": "कॉल वह संदेश है जो उपग्रह ढोता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No weather is being watched here.",
+         "hi": "यहाँ मौसम नहीं देखा जा रहा।"
+        },
+        {
+         "en": "No crop is being mapped.",
+         "hi": "कोई फ़सल नहीं नापी जा रही।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name one thing a satellite map can show about your district.",
+      "hi": "उपग्रह के नक्शे से आपके ज़िले के बारे में एक चीज़ बताओ जो दिख सकती है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

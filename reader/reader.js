@@ -827,7 +827,15 @@
   // ---------- views ----------
   // The book on show comes from the address: ?book=c10/science, or the folder at the start of the #chapter link;
   // with neither, the first book in the registry (content/books.json, written by scripts/index.mjs).
-  const SUBJ = { english: ['English', 'अंग्रेज़ी'], hindi: ['Hindi', 'हिंदी'], mathematics: ['Mathematics', 'गणित'], sanskrit: ['Sanskrit', 'संस्कृत'], science: ['Science', 'विज्ञान'], social_science: ['Social Science', 'सामाजिक विज्ञान'], evs: ['Environmental Studies (EVS)', 'पर्यावरण अध्ययन (EVS)'] };
+  const SUBJ = { english: ['English', 'अंग्रेज़ी'], hindi: ['Hindi', 'हिंदी'], mathematics: ['Mathematics', 'गणित'], sanskrit: ['Sanskrit', 'संस्कृत'], science: ['Science', 'विज्ञान'], social_science: ['Social Science', 'सामाजिक विज्ञान'], evs: ['Environmental Studies (EVS)', 'पर्यावरण अध्ययन (EVS)'],
+    // Class 12 subjects (2026-27). Without an entry the chip falls back to the raw id, so the page
+    // reads "Computer_science" in English, and in Hindi the same raw English id inside a Hindi chip.
+    accountancy: ['Accountancy', 'लेखांकन'], business_studies: ['Business Studies', 'व्यवसाय अध्ययन'],
+    economics: ['Economics', 'अर्थशास्त्र'], computer_science: ['Computer Science', 'कंप्यूटर विज्ञान'],
+    informatics_practices: ['Informatics Practices', 'सूचना प्रणाली'], geography: ['Geography', 'भूगोल'],
+    history: ['History', 'इतिहास'], political_science: ['Political Science', 'राजनीति विज्ञान'],
+    sociology: ['Sociology', 'समाजशास्त्र'], psychology: ['Psychology', 'मनोविज्ञान'],
+    physics: ['Physics', 'भौतिकी'], chemistry: ['Chemistry', 'रसायन विज्ञान'], biology: ['Biology', 'जीव विज्ञान'] };
   const hashBook = () => ((decodeURIComponent(location.hash.slice(1)).match(/^(c\d\d\/[a-z_]+(?:\.[a-z0-9]+)?)\//) || [])[1]) || '';
   let BOOK = new URLSearchParams(location.search).get('book') || hashBook();
   const subjName = (id) => { const e = SUBJ[id]; return e ? t({ en: e[0], hi: e[1] }) : String(id || '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()); };

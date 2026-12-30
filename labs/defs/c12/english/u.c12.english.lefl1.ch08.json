@@ -22,8 +22,9 @@
     {
       "n": "8.3",
       "title": "Notice these expressions",
-      "labs": [],
-      "why_no_lab": "Expressions are explained by context; no tool adds to them."
+      "labs": [
+        "c12-english-lefl1-ch08-words"
+      ]
     },
     {
       "n": "8.4",
@@ -210,6 +211,157 @@
           "say": {
             "en": "Choose one character and write what they might want to do in five years.",
             "hi": "एक पात्र चुनो और लिखो कि पाँच साल में वह क्या करना चाहेगा।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-english-lefl1-ch08-words",
+      "topic": "8.3",
+      "template": "match",
+      "minutes": 4,
+      "level": "core",
+      "title": {
+        "en": "The life she wants and the life she has",
+        "hi": "जो ज़िंदगी वह चाहती है और जो उसे मिली"
+      },
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "boutique",
+              "hi": "बुटीक"
+            },
+            "right": {
+              "en": "the shop she dreams of running",
+              "hi": "वह दुकान जो वह खोलना चाहती है"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "biscuit factory",
+              "hi": "बिस्कुट फ़ैक्टरी"
+            },
+            "right": {
+              "en": "the work that is actually offered to her",
+              "hi": "वह काम जो उसे असल में मिल सकता है"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "film studio",
+              "hi": "फ़िल्म स्टूडियो"
+            },
+            "right": {
+              "en": "where she imagines meeting a star",
+              "hi": "जहाँ वह किसी स्टार से मिलने की सोचती है"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "apprentice mechanic",
+              "hi": "मैकेनिक का शागिर्द"
+            },
+            "right": {
+              "en": "the job Geoff really does",
+              "hi": "वह काम जो ज्योफ़ असल में करता है"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Sophie talks about a boutique. Is that her work now, or her wish?",
+            "hi": "सोफ़ी बुटीक की बात करती है। वह उसका काम है या उसकी इच्छा?"
+          },
+          "options": [
+            {
+              "id": "wish",
+              "en": "Her wish",
+              "hi": "उसकी इच्छा"
+            },
+            {
+              "id": "work",
+              "en": "Her work",
+              "hi": "उसका काम"
+            },
+            {
+              "id": "school",
+              "en": "Her school",
+              "hi": "उसका स्कूल"
+            }
+          ],
+          "answer": "wish"
+        },
+        {
+          "kind": "do",
+          "target": "right:p2",
+          "expect": "matched:p2",
+          "say": {
+            "en": "Tap \"biscuit factory\", then the work that is actually offered to her.",
+            "hi": "\"बिस्कुट फ़ैक्टरी\" छुओ, फिर \"वह काम जो उसे असल में मिल सकता है\" छुओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Sophie keeps two lists in her head: the boutique, the studio and the star, and the factory that her family's money and her schooling really lead to. Sorting the words is how a reader keeps the two lists apart.",
+            "hi": "सोफ़ी के मन में दो सूचियाँ हैं: बुटीक, स्टूडियो और स्टार, और वह फ़ैक्टरी जिस तक उसके घर के पैसे और उसकी पढ़ाई असल में ले जाते हैं। शब्दों को छाँटना ही पाठक के लिए दोनों सूचियाँ अलग रखता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which one belongs to the life Sophie is given?",
+                "hi": "इनमें कौन उस ज़िंदगी का है जो सोफ़ी को मिली है?"
+              },
+              "options": [
+                {
+                  "en": "The biscuit factory",
+                  "hi": "बिस्कुट फ़ैक्टरी"
+                },
+                {
+                  "en": "The boutique",
+                  "hi": "बुटीक"
+                },
+                {
+                  "en": "The film studio",
+                  "hi": "फ़िल्म स्टूडियो"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The factory is the job her family can actually find her.",
+                "hi": "फ़ैक्टरी वह काम है जो उसका घर असल में दिला सकता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "The boutique is what she dreams of.",
+                  "hi": "बुटीक उसकी इच्छा है।"
+                },
+                {
+                  "en": "The studio is where she places her dream meeting.",
+                  "hi": "स्टूडियो वह जगह है जहाँ वह मुलाक़ात की कल्पना करती है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Name one wish you keep and one job you could really get today.",
+            "hi": "एक इच्छा बताओ जो तुम मन में रखते हो, और एक काम जो तुम्हें आज मिल सकता है।"
           }
         }
       ]

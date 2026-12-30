@@ -6,7 +6,7 @@
   "source": "https://ncert.nic.in/textbook/pdf/lehs2ps.pdf",
   "topics": [
     { "n": "1", "title": "Al-Biruni and the Kitab-ul-Hind", "labs": ["c12-history-lehs2-ch05-travellers"], "why_no_lab": null },
-    { "n": "2", "title": "Ibn Battuta's Rihla: an early globe-trotter", "labs": [], "why_no_lab": "The travel route is best followed in the text; the timeline lab gives the dates." },
+    { "n": "2", "title": "Ibn Battuta's Rihla: an early globe-trotter", "labs": ["c12-history-lehs2-ch05-route"], "why_no_lab": null },
     { "n": "3", "title": "Bernier and the Mughal court", "labs": [], "why_no_lab": "Bernier's comparisons are read and weighed in discussion, not sorted." },
     { "n": "4", "title": "Making sense of an alien world", "labs": ["c12-history-lehs2-ch05-understanding"], "why_no_lab": null },
     { "n": "5", "title": "Ibn Battuta and Indian cities: coconut, paan and communication", "labs": ["c12-history-lehs2-ch05-observations"], "why_no_lab": null },
@@ -182,6 +182,155 @@
           ]
         },
         { "kind": "explore", "say": { "en": "Try the paan card on the coconut pair and read the note. Which everyday detail would you have noticed if you were the traveller?", "hi": "पान वाला कार्ड नारियल वाली जोड़ी पर रखकर नोट पढ़ो। अगर तुम यात्री होते, तो रोज़ की कौन-सी बात तुम्हारी नज़र में आती?" } }
+      ]
+    },
+    {
+      "id": "c12-history-lehs2-ch05-route",
+      "topic": "2",
+      "template": "sequence",
+      "title": { "en": "Ibn Battuta's route", "hi": "इब्न बतूता का रास्ता" },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "items": [
+          {
+            "id": "tangier",
+            "text": {
+              "en": "He leaves Tangier and travels through Mecca and the Middle East",
+              "hi": "वह तंजा से निकलता है और मक्का तथा मध्य-पूर्व से चलता है"
+            }
+          },
+          {
+            "id": "sind",
+            "text": {
+              "en": "He reaches Sind in 1333 and goes on to Delhi",
+              "hi": "1333 में सिंध पहुँचता है और आगे दिल्ली जाता है"
+            }
+          },
+          {
+            "id": "daulatabad",
+            "text": {
+              "en": "He is sent to Daulatabad, then travels to the Malabar coast",
+              "hi": "उसे दौलताबाद भेजा जाता है, फिर वह मालाबार तट जाता है"
+            }
+          },
+          {
+            "id": "maldives",
+            "text": {
+              "en": "He visits the Maldives and Sri Lanka",
+              "hi": "वह मालदीव और श्रीलंका जाता है"
+            }
+          },
+          {
+            "id": "china",
+            "text": {
+              "en": "He travels by way of Bengal to China",
+              "hi": "वह बंगाल होते हुए चीन जाता है"
+            }
+          },
+          {
+            "id": "fez",
+            "text": {
+              "en": "He returns home to Fez and dictates the Rihla",
+              "hi": "वह घर फ़ेज़ लौटता है और रिहला बोलकर लिखवाता है"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Did Ibn Battuta travel to India before or after he had crossed the Middle East?",
+            "hi": "इब्न बतूता भारत मध्य-पूर्व पार करने से पहले गया या बाद में?"
+          },
+          "options": [
+            {
+              "id": "before",
+              "en": "Before",
+              "hi": "पहले"
+            },
+            {
+              "id": "after",
+              "en": "After",
+              "hi": "बाद में"
+            }
+          ],
+          "answer": "after"
+        },
+        {
+          "kind": "do",
+          "target": "item:tangier",
+          "expect": "placed:tangier",
+          "say": {
+            "en": "Place 'He leaves Tangier' in the first slot.",
+            "hi": "'वह तंजा से निकलता है' को पहले खाने में रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "item:sind",
+          "expect": "placed:sind",
+          "say": {
+            "en": "Place 'He reaches Sind in 1333' in the second slot.",
+            "hi": "'1333 में सिंध पहुँचता है' को दूसरे खाने में रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Ibn Battuta left Tangier, crossed the Middle East and reached Sind in 1333, then Delhi. From Delhi he was sent to Daulatabad and went on to the Malabar coast, the Maldives and Sri Lanka, then by way of Bengal to China. Back home in Fez he dictated the Rihla, the book that carries his travels to us.",
+            "hi": "इब्न बतूता तंजा से निकला, मध्य-पूर्व पार किया और 1333 में सिंध पहुँचा, फिर दिल्ली। दिल्ली से उसे दौलताबाद भेजा गया और वह मालाबार तट, मालदीव और श्रीलंका गया, फिर बंगाल होते हुए चीन। घर फ़ेज़ लौटकर उसने रिहला बोलकर लिखवाई, वही किताब जो उसकी यात्राएँ हम तक लाती है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Why does the order of the journey matter to a historian?",
+                "hi": "इतिहासकार के लिए यात्रा का क्रम क्यों ज़रूरी है?"
+              },
+              "options": [
+                {
+                  "en": "It shows where he was when he saw each thing",
+                  "hi": "इससे पता चलता है कि उसने कौन-सी चीज़ कब और कहाँ देखी"
+                },
+                {
+                  "en": "It makes the story longer",
+                  "hi": "इससे कहानी लंबी हो जाती है"
+                },
+                {
+                  "en": "It proves he never stayed in one place",
+                  "hi": "इससे साबित होता है कि वह कहीं ठहरा नहीं"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "A traveller's account is read with his route: what he saw depends on where and when he was there.",
+                "hi": "यात्री का विवरण उसके रास्ते के साथ पढ़ा जाता है: उसने क्या देखा, यह इस पर निर्भर है कि वह कब और कहाँ था।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "Length is not the point; the route fixes what he could see.",
+                  "hi": "लंबाई बात नहीं है; रास्ता तय करता है कि वह क्या देख सकता था।"
+                },
+                {
+                  "en": "He stayed in Delhi for years, so this is false.",
+                  "hi": "वह सालों दिल्ली में रहा, इसलिए यह गलत है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Put 'He returns home to Fez' first and read what the order tells you.",
+            "hi": "'वह घर फ़ेज़ लौटता है' को सबसे पहले रखो और पढ़ो कि क्रम क्या बताता है।"
+          }
+        }
       ]
     }
   ],

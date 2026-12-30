@@ -1,0 +1,5041 @@
+{
+ "chapter_key": "u.c12.chemistry.lech1.ch03",
+ "class": 12,
+ "subject_id": "chemistry",
+ "book": "chemistry",
+ "number": 3,
+ "title": {
+  "en": "Chemical Kinetics",
+  "hi": "रासायनिक बलगतिकी"
+ },
+ "big_idea": {
+  "en": "The rate of a reaction is set by how often particles meet with enough energy, and a rate law plus its integrated form let you say how fast and for how long.",
+  "hi": "अभिक्रिया की दर इस पर तय होती है कि कण कितनी बार पर्याप्त ऊर्जा के साथ मिलते हैं, और दर नियम और उसका समाकलित रूप बताते हैं कि कितनी तेज़ और कितनी देर।"
+ },
+ "outcomes": [
+  {
+   "en": "Measure a rate and write a rate law from experiments.",
+   "hi": "दर नापना और प्रयोगों से दर नियम लिखना।"
+  },
+  {
+   "en": "Use zero and first order integrated equations and half-life.",
+   "hi": "शून्य और प्रथम कोटि के समाकलित समीकरण और अर्धायु लगाना।"
+  },
+  {
+   "en": "Use the Arrhenius equation to compare rates at two temperatures.",
+   "hi": "अरैनियस समीकरण से दो तापमानों पर दर की तुलना करना।"
+  },
+  {
+   "en": "Explain rate with collision theory and say what a catalyst changes.",
+   "hi": "टकराव सिद्धांत से दर समझाना और उत्प्रेरक क्या बदलता है बताना।"
+  }
+ ],
+ "minutes": 80,
+ "hook": {
+  "scene": {
+   "en": "A chemist in a plant watches a batch darken too fast in summer and too slowly in winter, and wonders whether to heat the vessel or add a catalyst.",
+   "hi": "संयंत्र का रसायनशाला में एक बैच गर्मी में जल्दी और सर्दी में धीरे रंग बदलता देखता है, और सोचता है कि बर्तन गर्म करे या उत्प्रेरक डाले।"
+  },
+  "question": {
+   "en": "What decides how fast a reaction goes, and how much does heat help?",
+   "hi": "अभिक्रिया कितनी तेज़ चलेगी यह क्या तय करता है, और गर्मी कितनी मदद करती है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Rate of a chemical reaction: average and instantaneous",
+    "hi": "अभिक्रिया की दर: औसत और तात्कालिक"
+   },
+   "short": {
+    "en": "Rate of reaction",
+    "hi": "अभिक्रिया की दर"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Write a rate from a change in concentration over time.",
+     "hi": "सांद्रता के बदलाव से दर लिखना।"
+    },
+    {
+     "en": "Tell an average rate from an instantaneous one.",
+     "hi": "औसत दर और तात्कालिक दर में फ़र्क़ बताना।"
+    }
+   ],
+   "ncert": [
+    "3.1"
+   ],
+   "terms": [
+    {
+     "en": "Rate of reaction",
+     "hi": "अभिक्रिया की दर",
+     "gloss": {
+      "en": "How fast a reactant's concentration falls, or a product's rises, per unit time.",
+      "hi": "समय के साथ अभिकारक की सांद्रता कितनी तेज़ी से घटती या उत्पाद की बढ़ती है।"
+     }
+    },
+    {
+     "en": "Instantaneous rate",
+     "hi": "तात्कालिक दर",
+     "gloss": {
+      "en": "The rate at one exact moment, the slope of the concentration curve there.",
+      "hi": "किसी एक पल की दर, वहाँ सांद्रता की रेखा की ढाल।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: concentration is moles per litre",
+      "hi": "कक्षा 11: सांद्रता मोल प्रति लीटर है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Concentration of a solution is measured in",
+       "hi": "विलयन की सांद्रता नापी जाती है"
+      },
+      "options": [
+       {
+        "en": "mol per litre",
+        "hi": "मोल प्रति लीटर"
+       },
+       {
+        "en": "grams per mole",
+        "hi": "ग्राम प्रति मोल"
+       },
+       {
+        "en": "litres per mole",
+        "hi": "लीटर प्रति मोल"
+       },
+       {
+        "en": "joules",
+        "hi": "जूल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Moles per litre is molarity.",
+        "hi": "मोल प्रति लीटर ही मोलरता है।"
+       },
+       {
+        "en": "That is molar mass.",
+        "hi": "वह मोलर द्रव्यमान है।"
+       },
+       {
+        "en": "That is the reciprocal.",
+        "hi": "वह उलटा है।"
+       },
+       {
+        "en": "Joule is energy.",
+        "hi": "जूल ऊर्जा है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper drops a tablet into a glass of water. In cold water it fizzes slowly for three minutes; in warm water it is gone in forty seconds.",
+      "hi": "दुकानदार पानी के गिलास में एक गोली डालता है। ठंडे पानी में वह तीन मिनट धीरे-धीरे फ़िज़ करती है; गर्म पानी में चालीस सेकंड में ख़त्म।"
+     },
+     "question": {
+      "en": "How do we put a number on how fast a reaction is going?",
+      "hi": "अभिक्रिया कितनी तेज़ चल रही है, इसे अंक में कैसे लिखें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A rate is a change divided by a time",
+      "hi": "दर यानी बदलाव बटे समय"
+     },
+     "plain": {
+      "en": "The rate of a reaction is the fall in a reactant's concentration or the rise in a product's, divided by the time taken.",
+      "hi": "अभिक्रिया की दर अभिकारक की सांद्रता का घटना या उत्पाद का बढ़ना है, समय से बाँटकर।"
+     },
+     "body": [
+      {
+       "en": "For a reactant, rate = −Δ[R]/Δt; the minus sign makes the rate positive because the concentration is falling.",
+       "hi": "अभिकारक के लिए दर = −Δ[R]/Δt; ऋण चिह्न दर को धनात्मक बनाता है क्योंकि सांद्रता घट रही है।"
+      },
+      {
+       "en": "Divided by the coefficient in the balanced equation, every substance gives the same rate.",
+       "hi": "संतुलित समीकरण के गुणांक से बाँटने पर हर पदार्थ एक ही दर देता है।"
+      },
+      {
+       "en": "An average rate covers a stretch of time; the instantaneous rate is the slope of the curve at one point, found from a tangent.",
+       "hi": "औसत दर समय के एक हिस्से पर होती है; तात्कालिक दर एक बिंदु पर रेखा की ढाल है, जो स्पर्श रेखा से मिलती है।"
+      }
+     ],
+     "board": {
+      "en": "For aA + bB -> cC: rate = −(1/a)Δ[A]/Δt = (1/c)Δ[C]/Δt. Units: mol L-1 s-1.",
+      "hi": "aA + bB -> cC के लिए: दर = −(1/a)Δ[A]/Δt = (1/c)Δ[C]/Δt। इकाई: mol L-1 s-1।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The curve flattens as the reaction runs",
+      "hi": "अभिक्रिया चलने पर रेखा सपाट होती है"
+     },
+     "caption": {
+      "en": "Concentration falls fast at the start and slowly later, so the average rate over a stretch differs from the slope at one instant.",
+      "hi": "सांद्रता शुरू में तेज़ी से घटती है और बाद में धीरे, इसलिए एक हिस्से की औसत दर एक पल की ढाल से अलग होती है।"
+     },
+     "alt": {
+      "en": "A falling curve of reactant concentration against time, with a steep early slope and a flat late slope, labelled for rate of reaction and instantaneous rate.",
+      "hi": "समय के साथ गिरती अभिकारक सांद्रता की रेखा, शुरू में तेज़ ढाल और बाद में सपाट, अभिक्रिया की दर और तात्कालिक दर के लेबल के साथ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"300\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><line x1=\"28\" y1=\"200\" x2=\"338\" y2=\"200\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"44\" y1=\"226\" x2=\"44\" y2=\"30\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M60.0,60.0 L100.0,96.0 L140.0,126.0 L180.0,150.0 L220.0,168.0 L260.0,182.0 L300.0,190.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"l1\" class=\"t\" x=\"56\" y=\"44\" text-anchor=\"start\"/><text data-t=\"l2\" class=\"t\" x=\"60\" y=\"236\" text-anchor=\"start\"/><text data-t=\"l3\" class=\"t\" x=\"60\" y=\"258\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Reactant concentration",
+       "hi": "अभिकारक की सांद्रता"
+      },
+      "l1": {
+       "en": "rate of reaction: fast at first",
+       "hi": "अभिक्रिया की दर: शुरू में तेज़"
+      },
+      "l2": {
+       "en": "instantaneous rate: slope here",
+       "hi": "तात्कालिक दर: यहाँ की ढाल"
+      },
+      "l3": {
+       "en": "slower as time passes",
+       "hi": "समय के साथ धीमी"
+      }
+     },
+     "notice": [
+      {
+       "en": "A steeper line means a faster rate.",
+       "hi": "तेज़ ढाल मतलब तेज़ दर।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "For 2N2O5 -> 4NO2 + O2, oxygen appears at 0.0040 mol L-1 s-1. Find the rate of the reaction and the rate at which N2O5 disappears.",
+      "hi": "2N2O5 -> 4NO2 + O2 में ऑक्सीजन 0.0040 mol L-1 s-1 की दर से बनती है। अभिक्रिया की दर और N2O5 के घटने की दर निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Rate = (1/1) Δ[O2]/Δt = 0.0040 mol L-1 s-1.",
+       "hi": "दर = (1/1) Δ[O2]/Δt = 0.0040 mol L-1 s-1।"
+      },
+      {
+       "en": "For N2O5 the coefficient is 2, so −Δ[N2O5]/Δt = 2 × 0.0040.",
+       "hi": "N2O5 का गुणांक 2 है, इसलिए −Δ[N2O5]/Δt = 2 × 0.0040।"
+      },
+      {
+       "en": "That gives 0.0080 mol L-1 s-1.",
+       "hi": "इससे 0.0080 mol L-1 s-1 मिलता है।"
+      }
+     ],
+     "answer": {
+      "en": "Rate of reaction 0.0040; N2O5 disappears at 0.0080 mol L-1 s-1.",
+      "hi": "अभिक्रिया की दर 0.0040; N2O5 0.0080 mol L-1 s-1 से घटता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find the rate at which NO2 appears.",
+       "hi": "अब NO2 के बनने की दर निकालो।"
+      },
+      "shown": [
+       {
+        "en": "NO2 has coefficient 4.",
+        "hi": "NO2 का गुणांक 4 है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "NO2 appears at",
+        "hi": "NO2 बनता है"
+       },
+       "options": [
+        {
+         "en": "0.0080",
+         "hi": "0.0080"
+        },
+        {
+         "en": "0.016",
+         "hi": "0.016"
+        },
+        {
+         "en": "0.0010",
+         "hi": "0.0010"
+        },
+        {
+         "en": "0.0040",
+         "hi": "0.0040"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is N2O5's rate.",
+         "hi": "यह N2O5 की दर है।"
+        },
+        {
+         "en": "4 × 0.0040 = 0.016 mol L-1 s-1.",
+         "hi": "4 × 0.0040 = 0.016 mol L-1 s-1।"
+        },
+        {
+         "en": "That divides instead of multiplying.",
+         "hi": "यह गुणा की जगह बाँटता है।"
+        },
+        {
+         "en": "That is oxygen's rate.",
+         "hi": "यह ऑक्सीजन की दर है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-rate-intervals",
+     "before": {
+      "en": "Read the concentration at each time and predict where the rate is fastest before you answer.",
+      "hi": "हर समय पर सांद्रता पढ़ो और जवाब देने से पहले अंदाज़ा लगाओ कहाँ दर सबसे तेज़ है।"
+     },
+     "after": {
+      "en": "The biggest fall comes in the first interval and the smallest at the end, which is why the curve flattens.",
+      "hi": "सबसे बड़ी गिरावट पहले हिस्से में और सबसे छोटी अंत में होती है, इसीलिए रेखा सपाट हो जाती है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Divide by the coefficient before comparing substances.",
+      "hi": "पदार्थों की तुलना से पहले गुणांक से बाँटो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In A -> 2B, A disappears at 0.010 mol L-1 s-1. B appears at",
+       "hi": "A -> 2B में A 0.010 mol L-1 s-1 से घटता है। B बनता है"
+      },
+      "options": [
+       {
+        "en": "0.0050",
+        "hi": "0.0050"
+       },
+       {
+        "en": "0.010",
+        "hi": "0.010"
+       },
+       {
+        "en": "0.020",
+        "hi": "0.020"
+       },
+       {
+        "en": "0.040",
+        "hi": "0.040"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That halves it.",
+        "hi": "यह आधा करता है।"
+       },
+       {
+        "en": "That ignores the coefficient 2.",
+        "hi": "यह गुणांक 2 छोड़ देता है।"
+       },
+       {
+        "en": "2 × 0.010 = 0.020 mol L-1 s-1.",
+        "hi": "2 × 0.010 = 0.020 mol L-1 s-1।"
+       },
+       {
+        "en": "That multiplies by four.",
+        "hi": "यह चार से गुणा करता है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The rate stays the same until the reaction stops.",
+      "hi": "अभिक्रिया रुकने तक दर वही रहती है।"
+     },
+     "right": {
+      "en": "The rate is fastest at the start and falls as the reactants are used up.",
+      "hi": "दर शुरू में सबसे तेज़ होती है और अभिकारक ख़त्म होने पर घटती है।"
+     },
+     "why": {
+      "en": "Fewer reactant particles mean fewer collisions each second.",
+      "hi": "कम अभिकारक कण मतलब हर सेकंड कम टकराव।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Rate is a change in concentration per unit time.",
+       "hi": "दर प्रति इकाई समय सांद्रता का बदलाव है।"
+      },
+      {
+       "en": "Divide by the coefficient so every substance gives one rate.",
+       "hi": "गुणांक से बाँटो ताकि हर पदार्थ एक ही दर दे।"
+      },
+      {
+       "en": "Instantaneous rate is the slope of the tangent.",
+       "hi": "तात्कालिक दर स्पर्श रेखा की ढाल है।"
+      },
+      {
+       "en": "Rate falls as reactants are used up.",
+       "hi": "अभिकारक ख़त्म होने पर दर घटती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A rate is a change in concentration divided by the time, and the tablet in warm water shows a bigger change in a shorter time.",
+      "hi": "दर सांद्रता का बदलाव बटे समय है, और गर्म पानी की गोली कम समय में बड़ा बदलाव दिखाती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The rate of a reaction has the unit",
+       "hi": "अभिक्रिया की दर की इकाई है"
+      },
+      "options": [
+       {
+        "en": "mol s-1",
+        "hi": "मोल s-1"
+       },
+       {
+        "en": "L s-1",
+        "hi": "L s-1"
+       },
+       {
+        "en": "s-1",
+        "hi": "s-1"
+       },
+       {
+        "en": "mol L-1 s-1",
+        "hi": "मोल L-1 s-1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The volume is missing.",
+        "hi": "आयतन छूट गया।"
+       },
+       {
+        "en": "That is a flow rate.",
+        "hi": "वह बहाव दर है।"
+       },
+       {
+        "en": "That is a first-order constant.",
+        "hi": "वह प्रथम कोटि स्थिरांक है।"
+       },
+       {
+        "en": "Concentration per time.",
+        "hi": "सांद्रता प्रति समय।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "For a reactant, rate is written with a minus sign because",
+       "hi": "अभिकारक के लिए दर पर ऋण चिह्न इसलिए लगता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "its concentration falls",
+        "hi": "उसकी सांद्रता घटती है"
+       },
+       {
+        "en": "it is a product",
+        "hi": "वह उत्पाद है"
+       },
+       {
+        "en": "time is negative",
+        "hi": "समय ऋणात्मक है"
+       },
+       {
+        "en": "its mass grows",
+        "hi": "उसका द्रव्यमान बढ़ता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The minus keeps the rate positive.",
+        "hi": "ऋण चिह्न दर को धनात्मक रखता है।"
+       },
+       {
+        "en": "A product's rate has no minus sign.",
+        "hi": "उत्पाद की दर पर ऋण चिह्न नहीं।"
+       },
+       {
+        "en": "Time is always positive.",
+        "hi": "समय हमेशा धनात्मक है।"
+       },
+       {
+        "en": "Mass does not grow here.",
+        "hi": "यहाँ द्रव्यमान नहीं बढ़ता।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The instantaneous rate at a point is",
+       "hi": "किसी बिंदु पर तात्कालिक दर है"
+      },
+      "options": [
+       {
+        "en": "the average over the whole reaction",
+        "hi": "पूरी अभिक्रिया का औसत"
+       },
+       {
+        "en": "the slope of the tangent there",
+        "hi": "वहाँ स्पर्श रेखा की ढाल"
+       },
+       {
+        "en": "the final concentration",
+        "hi": "अंतिम सांद्रता"
+       },
+       {
+        "en": "zero always",
+        "hi": "हमेशा शून्य"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the average rate.",
+        "hi": "वह औसत दर है।"
+       },
+       {
+        "en": "The tangent gives the rate at that instant.",
+        "hi": "स्पर्श रेखा उस पल की दर देती है।"
+       },
+       {
+        "en": "A concentration is not a rate.",
+        "hi": "सांद्रता दर नहीं है।"
+       },
+       {
+        "en": "Only at the end of the reaction.",
+        "hi": "सिर्फ़ अभिक्रिया के अंत में।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In A -> 3B, B appears at 0.030 mol L-1 s-1. The rate of reaction is",
+       "hi": "A -> 3B में B 0.030 mol L-1 s-1 से बनता है। अभिक्रिया की दर है"
+      },
+      "options": [
+       {
+        "en": "0.090",
+        "hi": "0.090"
+       },
+       {
+        "en": "0.0030",
+        "hi": "0.0030"
+       },
+       {
+        "en": "0.010",
+        "hi": "0.010"
+       },
+       {
+        "en": "0.030",
+        "hi": "0.030"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies by 3.",
+        "hi": "यह 3 से गुणा करता है।"
+       },
+       {
+        "en": "That divides by ten too much.",
+        "hi": "यह दस से ज़्यादा बाँटता है।"
+       },
+       {
+        "en": "0.030 ÷ 3 = 0.010.",
+        "hi": "0.030 ÷ 3 = 0.010।"
+       },
+       {
+        "en": "That is B's rate, not the reaction's.",
+        "hi": "यह B की दर है, अभिक्रिया की नहीं।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The rate of most reactions falls with time because",
+       "hi": "ज़्यादातर अभिक्रियाओं की दर समय के साथ घटती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the vessel shrinks",
+        "hi": "बर्तन सिकुड़ता है"
+       },
+       {
+        "en": "the products vanish",
+        "hi": "उत्पाद ग़ायब होते हैं"
+       },
+       {
+        "en": "temperature falls",
+        "hi": "तापमान घटता है"
+       },
+       {
+        "en": "reactant concentration falls",
+        "hi": "अभिकारक की सांद्रता घटती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The vessel stays the same.",
+        "hi": "बर्तन वही रहता है।"
+       },
+       {
+        "en": "Products build up instead.",
+        "hi": "उत्पाद बनते हैं।"
+       },
+       {
+        "en": "Temperature need not change.",
+        "hi": "तापमान बदलना ज़रूरी नहीं।"
+       },
+       {
+        "en": "Fewer reactant particles mean fewer collisions.",
+        "hi": "कम अभिकारक कण मतलब कम टकराव।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An average rate over 0 to 10 s uses",
+       "hi": "0 से 10 s की औसत दर लेती है"
+      },
+      "options": [
+       {
+        "en": "the change over the whole 10 s",
+        "hi": "पूरे 10 s का बदलाव"
+       },
+       {
+        "en": "the final value only",
+        "hi": "सिर्फ़ अंतिम मान"
+       },
+       {
+        "en": "the initial value only",
+        "hi": "सिर्फ़ शुरुआती मान"
+       },
+       {
+        "en": "the slope at 5 s",
+        "hi": "5 s की ढाल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "An average uses the two ends of the stretch.",
+        "hi": "औसत हिस्से के दोनों सिरे लेती है।"
+       },
+       {
+        "en": "One value is not a change.",
+        "hi": "एक मान बदलाव नहीं है।"
+       },
+       {
+        "en": "The start alone is not a change either.",
+        "hi": "अकेला शुरू भी बदलाव नहीं।"
+       },
+       {
+        "en": "That is an instantaneous rate.",
+        "hi": "वह तात्कालिक दर है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which change makes the rate of a reaction larger at the start?",
+       "hi": "कौन सा बदलाव शुरू में दर बड़ी करता है"
+      },
+      "options": [
+       {
+        "en": "a lower temperature",
+        "hi": "कम तापमान"
+       },
+       {
+        "en": "a higher concentration of reactants",
+        "hi": "अभिकारकों की ज़्यादा सांद्रता"
+       },
+       {
+        "en": "a bigger vessel",
+        "hi": "बड़ा बर्तन"
+       },
+       {
+        "en": "adding sand",
+        "hi": "रेत डालना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Lower temperature slows it.",
+        "hi": "कम तापमान धीमा करता है।"
+       },
+       {
+        "en": "More particles in each litre mean more collisions.",
+        "hi": "हर लीटर में ज़्यादा कण मतलब ज़्यादा टकराव।"
+       },
+       {
+        "en": "A bigger vessel spreads them out.",
+        "hi": "बड़ा बर्तन उन्हें फैला देता है।"
+       },
+       {
+        "en": "Sand does not react.",
+        "hi": "रेत अभिक्रिया नहीं करती।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For 2A -> B, if A falls at 0.020 mol L-1 s-1, B forms at",
+       "hi": "2A -> B में यदि A 0.020 mol L-1 s-1 से घटता है, B बनता है"
+      },
+      "options": [
+       {
+        "en": "0.040",
+        "hi": "0.040"
+       },
+       {
+        "en": "0.0050",
+        "hi": "0.0050"
+       },
+       {
+        "en": "0.010",
+        "hi": "0.010"
+       },
+       {
+        "en": "0.020",
+        "hi": "0.020"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies by two.",
+        "hi": "यह दो से गुणा करता है।"
+       },
+       {
+        "en": "That divides by four.",
+        "hi": "यह चार से बाँटता है।"
+       },
+       {
+        "en": "0.020 ÷ 2 = 0.010.",
+        "hi": "0.020 ÷ 2 = 0.010।"
+       },
+       {
+        "en": "That ignores the coefficient 2.",
+        "hi": "यह गुणांक 2 छोड़ देता है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Factors that affect rate: rate law, order of a reaction, molecularity",
+    "hi": "दर को प्रभावित करने वाले कारक: दर नियम, अभिक्रिया की कोटि, आण्विकता"
+   },
+   "short": {
+    "en": "Rate law, order and molecularity",
+    "hi": "दर नियम, कोटि और आण्विकता"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Write a rate law from a table of experiments.",
+     "hi": "प्रयोगों की तालिका से दर नियम लिखना।"
+    },
+    {
+     "en": "Tell order from molecularity.",
+     "hi": "कोटि और आण्विकता में फ़र्क़ बताना।"
+    }
+   ],
+   "ncert": [
+    "3.2"
+   ],
+   "terms": [
+    {
+     "en": "Rate law",
+     "hi": "दर नियम",
+     "gloss": {
+      "en": "An equation that gives rate in terms of the concentrations that control it.",
+      "hi": "ऐसा समीकरण जो दर को उन सांद्रताओं से देता है जो उसे तय करती हैं।"
+     }
+    },
+    {
+     "en": "Order of reaction",
+     "hi": "अभिक्रिया की कोटि",
+     "gloss": {
+      "en": "The power to which a reactant's concentration is raised in the rate law.",
+      "hi": "दर नियम में किसी अभिकारक की सांद्रता की घात।"
+     }
+    },
+    {
+     "en": "Molecularity",
+     "hi": "आण्विकता",
+     "gloss": {
+      "en": "The number of particles that collide in one step of the mechanism.",
+      "hi": "क्रियाविधि के एक चरण में टकराने वाले कणों की संख्या।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: rate is a change over time",
+      "hi": "इस चैप्टर का टॉपिक 1: दर समय पर बदलाव है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The rate of a reaction falls with time because",
+       "hi": "अभिक्रिया की दर समय के साथ घटती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "products are removed",
+        "hi": "उत्पाद हटाए जाते हैं"
+       },
+       {
+        "en": "the catalyst dies",
+        "hi": "उत्प्रेरक मर जाता है"
+       },
+       {
+        "en": "temperature rises",
+        "hi": "तापमान बढ़ता है"
+       },
+       {
+        "en": "reactant concentration falls",
+        "hi": "अभिकारक की सांद्रता घटती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Products are not removed in a closed flask.",
+        "hi": "बंद फ्लास्क में उत्पाद नहीं हटते।"
+       },
+       {
+        "en": "A catalyst is not used up.",
+        "hi": "उत्प्रेरक ख़र्च नहीं होता।"
+       },
+       {
+        "en": "Temperature is not the reason here.",
+        "hi": "यहाँ तापमान कारण नहीं।"
+       },
+       {
+        "en": "Fewer reactant particles collide less often.",
+        "hi": "कम अभिकारक कण कम टकराते हैं।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A chemist doubles the concentration of one reactant and the reaction runs four times faster. She doubles the other reactant and nothing changes at all.",
+      "hi": "एक रसायनशाला में एक अभिकारक की सांद्रता दुगनी करने पर अभिक्रिया चार गुना तेज़ चलती है। दूसरे को दुगना करने पर कुछ नहीं बदलता।"
+     },
+     "question": {
+      "en": "How do we write down which reactant controls the rate, and by how much?",
+      "hi": "कौन अभिकारक दर तय करता है और कितना, इसे लिखते कैसे हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The rate law records what the experiments show",
+      "hi": "दर नियम वही लिखता है जो प्रयोग दिखाते हैं"
+     },
+     "plain": {
+      "en": "A rate law is found by experiment, not by reading the equation: rate = k[A]^x[B]^y, where x and y are the orders.",
+      "hi": "दर नियम प्रयोग से मिलता है, समीकरण पढ़कर नहीं: दर = k[A]^x[B]^y, जहाँ x और y कोटियाँ हैं।"
+     },
+     "body": [
+      {
+       "en": "Order can be 0, 1, 2 or even a fraction, and it is not tied to the coefficients.",
+       "hi": "कोटि 0, 1, 2 या भिन्न भी हो सकती है, और वह गुणांकों से बँधी नहीं।"
+      },
+      {
+       "en": "A reactant with order 0 does not appear in the rate law at all, so its concentration does not matter.",
+       "hi": "जिस अभिकारक की कोटि 0 है वह दर नियम में आता ही नहीं, इसलिए उसकी सांद्रता मायने नहीं रखती।"
+      },
+      {
+       "en": "Molecularity is different: it counts the particles colliding in one step, so it is always a small whole number and only for an elementary step.",
+       "hi": "आण्विकता अलग है: वह एक चरण में टकराने वाले कण गिनती है, इसलिए वह हमेशा छोटी पूर्ण संख्या है और सिर्फ़ प्रारंभिक चरण के लिए।"
+      },
+      {
+       "en": "The unit of k shows the order: s-1 for first order, mol-1 L s-1 for second, mol L-1 s-1 for zero.",
+       "hi": "k की इकाई कोटि बताती है: प्रथम के लिए s-1, द्वितीय के लिए mol-1 L s-1, शून्य के लिए mol L-1 s-1।"
+      }
+     ],
+     "board": {
+      "en": "rate = k[A]^x[B]^y; overall order = x + y.",
+      "hi": "दर = k[A]^x[B]^y; कुल कोटि = x + y।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four things that change a rate",
+      "hi": "दर बदलने के चार कारक"
+     },
+     "caption": {
+      "en": "Read down: concentration, temperature, catalyst and surface area each change how often or how hard particles meet.",
+      "hi": "नीचे पढ़ो: सांद्रता, तापमान, उत्प्रेरक और सतह का क्षेत्र, हर एक बदलता है कि कण कितनी बार या कितने ज़ोर से मिलते हैं।"
+     },
+     "alt": {
+      "en": "Four stacked boxes: concentration raises collisions, temperature raises both speed and energy, a catalyst lowers the energy needed, and surface area exposes more particles.",
+      "hi": "चार डिब्बे: सांद्रता टकराव बढ़ाती है, तापमान गति और ऊर्जा दोनों बढ़ाता है, उत्प्रेरक ज़रूरी ऊर्जा घटाता है, और सतह का क्षेत्र ज़्यादा कण खोलता है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "s1": {
+       "en": "Rate law: rate = k[A]^x[B]^y",
+       "hi": "दर नियम: दर = k[A]^x[B]^y"
+      },
+      "s2": {
+       "en": "Order of reaction: the powers x and y",
+       "hi": "अभिक्रिया की कोटि: घातें x और y"
+      },
+      "s3": {
+       "en": "Molecularity: particles in one step",
+       "hi": "आण्विकता: एक चरण के कण"
+      },
+      "s4": {
+       "en": "Order is from experiment, not coefficients",
+       "hi": "कोटि प्रयोग से, गुणांकों से नहीं"
+      }
+     },
+     "notice": [
+      {
+       "en": "Only an elementary step has a molecularity.",
+       "hi": "आण्विकता सिर्फ़ प्रारंभिक चरण की होती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Experiments on A + B -> C give: doubling [A] with [B] fixed makes the rate 4 times larger; doubling [B] with [A] fixed leaves the rate unchanged. Write the rate law and the overall order.",
+      "hi": "A + B -> C पर प्रयोग: [B] स्थिर रखकर [A] दुगना करने पर दर 4 गुना; [A] स्थिर रखकर [B] दुगना करने पर दर वही। दर नियम और कुल कोटि लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Doubling [A] gives 4 times the rate, so 2^x = 4 and x = 2.",
+       "hi": "[A] दुगना करने पर दर 4 गुना, इसलिए 2^x = 4 और x = 2।"
+      },
+      {
+       "en": "Doubling [B] changes nothing, so 2^y = 1 and y = 0.",
+       "hi": "[B] दुगना करने पर कुछ नहीं बदलता, इसलिए 2^y = 1 और y = 0।"
+      },
+      {
+       "en": "rate = k[A]^2[B]^0 = k[A]^2, and the overall order is 2.",
+       "hi": "दर = k[A]^2[B]^0 = k[A]^2, और कुल कोटि 2।"
+      }
+     ],
+     "answer": {
+      "en": "rate = k[A]^2, overall order 2, and B is zero order.",
+      "hi": "दर = k[A]^2, कुल कोटि 2, और B शून्य कोटि है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the rate is 0.020 mol L-1 s-1 when [A] = 0.10 M.",
+       "hi": "अब [A] = 0.10 M पर दर 0.020 mol L-1 s-1 है।"
+      },
+      "shown": [
+       {
+        "en": "k = rate ÷ [A]^2.",
+        "hi": "k = दर ÷ [A]^2।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The value of k is",
+        "hi": "k का मान है"
+       },
+       "options": [
+        {
+         "en": "2.0",
+         "hi": "2.0"
+        },
+        {
+         "en": "20",
+         "hi": "20"
+        },
+        {
+         "en": "0.020",
+         "hi": "0.020"
+        },
+        {
+         "en": "0.20",
+         "hi": "0.20"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "0.020 ÷ 0.010 = 2.0 mol-1 L s-1.",
+         "hi": "0.020 ÷ 0.010 = 2.0 mol-1 L s-1।"
+        },
+        {
+         "en": "That is ten times too large.",
+         "hi": "यह दस गुना ज़्यादा है।"
+        },
+        {
+         "en": "That is the rate itself.",
+         "hi": "यह दर ख़ुद है।"
+        },
+        {
+         "en": "That divides once by 0.10 and once wrongly.",
+         "hi": "यह 0.10 से एक बार बाँटता है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-order-sort",
+     "before": {
+      "en": "For each rate law on a card, say the overall order before you sort it.",
+      "hi": "हर कार्ड के दर नियम की कुल कोटि बताओ, फिर छाँटो।"
+     },
+     "after": {
+      "en": "Add the powers only: rate = k[A][B]^2 is third order, whatever the equation's coefficients say.",
+      "hi": "सिर्फ़ घातें जोड़ो: दर = k[A][B]^2 तीसरी कोटि है, समीकरण के गुणांक कुछ भी कहें।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-order-vs-molecularity",
+     "before": {
+      "en": "Sort each statement as order or molecularity.",
+      "hi": "हर कथन को कोटि या आण्विकता में छाँटो।"
+     },
+     "after": {
+      "en": "Order can be zero or a fraction and belongs to the whole reaction; molecularity is a whole number and belongs to one step.",
+      "hi": "कोटि शून्य या भिन्न हो सकती है और पूरी अभिक्रिया की होती है; आण्विकता पूर्ण संख्या है और एक चरण की।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare two experiments where only one concentration changes.",
+      "hi": "दो प्रयोग देखो जिनमें सिर्फ़ एक सांद्रता बदलती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Doubling [A] doubles the rate. The order with respect to A is",
+       "hi": "दुगना [A] दर दुगनी करता है। A के सापेक्ष कोटि है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "one half",
+        "hi": "आधी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Zero order would leave the rate unchanged.",
+        "hi": "शून्य कोटि दर वही रखती।"
+       },
+       {
+        "en": "2^1 = 2, so the order is 1.",
+        "hi": "2^1 = 2, इसलिए कोटि 1।"
+       },
+       {
+        "en": "Order 2 would give four times.",
+        "hi": "कोटि 2 चार गुना देती।"
+       },
+       {
+        "en": "Half order would give about 1.4 times.",
+        "hi": "आधी कोटि लगभग 1.4 गुना देती।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The order of a reaction can be read from its balanced equation.",
+      "hi": "अभिक्रिया की कोटि संतुलित समीकरण से पढ़ी जा सकती है।"
+     },
+     "right": {
+      "en": "The order comes from experiment; the coefficients say nothing about it.",
+      "hi": "कोटि प्रयोग से आती है; गुणांक उसके बारे में कुछ नहीं बताते।"
+     },
+     "why": {
+      "en": "A slow step decides the rate, and its own particles decide the order.",
+      "hi": "धीमा चरण दर तय करता है, और उसके अपने कण कोटि तय करते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Rate law is found by experiment.",
+       "hi": "दर नियम प्रयोग से मिलता है।"
+      },
+      {
+       "en": "Order is the power of a concentration in the rate law.",
+       "hi": "कोटि दर नियम में सांद्रता की घात है।"
+      },
+      {
+       "en": "Molecularity counts particles in one step and is a whole number.",
+       "hi": "आण्विकता एक चरण के कण गिनती है और पूर्ण संख्या है।"
+      },
+      {
+       "en": "The unit of k tells the order.",
+       "hi": "k की इकाई कोटि बताती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The rate law names each reactant's power: the first reactant enters squared, so doubling it multiplies the rate by four, and the second enters with power zero, so doubling it changes nothing.",
+      "hi": "दर नियम हर अभिकारक की घात बताता है: पहला अभिकारक वर्ग में आता है, इसलिए दुगना करने पर दर चार गुनी, और दूसरा घात शून्य पर, इसलिए दुगना करने पर कुछ नहीं बदलता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The overall order of rate = k[A][B]^2 is",
+       "hi": "दर = k[A][B]^2 की कुल कोटि है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That counts only A.",
+        "hi": "यह सिर्फ़ A गिनता है।"
+       },
+       {
+        "en": "That counts only B.",
+        "hi": "यह सिर्फ़ B गिनता है।"
+       },
+       {
+        "en": "1 + 2 = 3.",
+        "hi": "1 + 2 = 3।"
+       },
+       {
+        "en": "Zero order needs no concentrations.",
+        "hi": "शून्य कोटि में सांद्रता नहीं आती।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A reactant of order zero",
+       "hi": "शून्य कोटि का अभिकारक"
+      },
+      "options": [
+       {
+        "en": "halves the rate",
+        "hi": "दर आधी करता है"
+       },
+       {
+        "en": "stops the reaction",
+        "hi": "अभिक्रिया रोक देता है"
+       },
+       {
+        "en": "doubles the rate",
+        "hi": "दर दुगनी करता है"
+       },
+       {
+        "en": "does not affect the rate",
+        "hi": "दर पर असर नहीं डालता"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Order zero leaves it unchanged.",
+        "hi": "शून्य कोटि उसे वैसा रखती है।"
+       },
+       {
+        "en": "The reaction still runs.",
+        "hi": "अभिक्रिया चलती रहती है।"
+       },
+       {
+        "en": "Order one would double it.",
+        "hi": "कोटि एक दुगना करती।"
+       },
+       {
+        "en": "Its concentration is absent from the rate law.",
+        "hi": "उसकी सांद्रता दर नियम में नहीं आती।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Molecularity is always",
+       "hi": "आण्विकता हमेशा"
+      },
+      "options": [
+       {
+        "en": "a whole number",
+        "hi": "पूर्ण संख्या"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "negative",
+        "hi": "ऋणात्मक"
+       },
+       {
+        "en": "a fraction",
+        "hi": "भिन्न"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Particles are counted, so it is a whole number.",
+        "hi": "कण गिने जाते हैं, इसलिए पूर्ण संख्या।"
+       },
+       {
+        "en": "A step needs at least one particle.",
+        "hi": "एक चरण में कम से कम एक कण चाहिए।"
+       },
+       {
+        "en": "Particle counts are not negative.",
+        "hi": "कणों की गिनती ऋणात्मक नहीं।"
+       },
+       {
+        "en": "Fractions belong to order.",
+        "hi": "भिन्न कोटि की होती हैं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The unit of k for a first order reaction is",
+       "hi": "प्रथम कोटि अभिक्रिया के k की इकाई है"
+      },
+      "options": [
+       {
+        "en": "mol-2 L2 s-1",
+        "hi": "मोल-2 L2 s-1"
+       },
+       {
+        "en": "s-1",
+        "hi": "s-1"
+       },
+       {
+        "en": "mol L-1 s-1",
+        "hi": "मोल L-1 s-1"
+       },
+       {
+        "en": "mol-1 L s-1",
+        "hi": "मोल-1 L s-1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is third order.",
+        "hi": "वह तृतीय कोटि है।"
+       },
+       {
+        "en": "First order gives s-1.",
+        "hi": "प्रथम कोटि s-1 देती है।"
+       },
+       {
+        "en": "That is zero order.",
+        "hi": "वह शून्य कोटि है।"
+       },
+       {
+        "en": "That is second order.",
+        "hi": "वह द्वितीय कोटि है।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Tripling [A] makes the rate 9 times larger. The order in A is",
+       "hi": "[A] तीन गुना करने पर दर 9 गुनी हो जाती है। A में कोटि है"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Order 9 is not possible here.",
+        "hi": "कोटि 9 यहाँ नहीं हो सकती।"
+       },
+       {
+        "en": "Order 1 would triple it.",
+        "hi": "कोटि 1 तीन गुना करती।"
+       },
+       {
+        "en": "3^2 = 9, so the order is 2.",
+        "hi": "3^2 = 9, इसलिए कोटि 2।"
+       },
+       {
+        "en": "Order 3 would give 27 times.",
+        "hi": "कोटि 3 अट्ठाईस गुना देती।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which factor does not appear in a rate law?",
+       "hi": "कौन सा कारक दर नियम में नहीं आता"
+      },
+      "options": [
+       {
+        "en": "rate constant",
+        "hi": "दर स्थिरांक"
+       },
+       {
+        "en": "concentration of a reactant",
+        "hi": "अभिकारक की सांद्रता"
+       },
+       {
+        "en": "order",
+        "hi": "कोटि"
+       },
+       {
+        "en": "the colour of the flask",
+        "hi": "फ्लास्क का रंग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "k is part of every rate law.",
+        "hi": "k हर दर नियम में है।"
+       },
+       {
+        "en": "Concentrations are the variables.",
+        "hi": "सांद्रताएँ चर हैं।"
+       },
+       {
+        "en": "Orders are the powers.",
+        "hi": "कोटियाँ घातें हैं।"
+       },
+       {
+        "en": "Colour has no chemical effect.",
+        "hi": "रंग का रासायनिक असर नहीं।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A reaction is second order overall. Doubling every concentration makes the rate",
+       "hi": "अभिक्रिया कुल द्वितीय कोटि है। हर सांद्रता दुगनी करने पर दर"
+      },
+      "options": [
+       {
+        "en": "4 times",
+        "hi": "4 गुना"
+       },
+       {
+        "en": "8 times",
+        "hi": "8 गुना"
+       },
+       {
+        "en": "unchanged",
+        "hi": "वही"
+       },
+       {
+        "en": "2 times",
+        "hi": "2 गुना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2^2 = 4.",
+        "hi": "2^2 = 4।"
+       },
+       {
+        "en": "That is third order.",
+        "hi": "वह तृतीय कोटि है।"
+       },
+       {
+        "en": "Zero order would leave it unchanged.",
+        "hi": "शून्य कोटि उसे वही रखती।"
+       },
+       {
+        "en": "That is first order.",
+        "hi": "वह प्रथम कोटि है।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Order and molecularity differ because",
+       "hi": "कोटि और आण्विकता अलग हैं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "order is always larger",
+        "hi": "कोटि हमेशा बड़ी होती है"
+       },
+       {
+        "en": "order is experimental and molecularity is counted for one step",
+        "hi": "कोटि प्रयोग से और आण्विकता एक चरण के लिए गिनी जाती है"
+       },
+       {
+        "en": "molecularity can be zero",
+        "hi": "आण्विकता शून्य हो सकती है"
+       },
+       {
+        "en": "they are the same thing",
+        "hi": "दोनों एक ही हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Order may be smaller than molecularity.",
+        "hi": "कोटि आण्विकता से छोटी हो सकती है।"
+       },
+       {
+        "en": "One comes from data, the other from the mechanism.",
+        "hi": "एक डेटा से, दूसरी क्रियाविधि से।"
+       },
+       {
+        "en": "A step needs at least one particle.",
+        "hi": "चरण में कम से कम एक कण चाहिए।"
+       },
+       {
+        "en": "They coincide only in a one-step reaction.",
+        "hi": "वे सिर्फ़ एक-चरण अभिक्रिया में मिलती हैं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Integrated rate equations: zero order, first order and half-life",
+    "hi": "समाकलित दर समीकरण: शून्य कोटि, प्रथम कोटि और अर्धायु"
+   },
+   "short": {
+    "en": "Integrated rate equations",
+    "hi": "समाकलित दर समीकरण"
+   },
+   "minutes": 15,
+   "outcomes": [
+    {
+     "en": "Use the first order equation to find k, a time or a concentration.",
+     "hi": "प्रथम कोटि समीकरण से k, समय या सांद्रता निकालना।"
+    },
+    {
+     "en": "Say how a zero order reaction differs from a first order one.",
+     "hi": "शून्य कोटि अभिक्रिया प्रथम कोटि से कैसे अलग है, यह बताना।"
+    }
+   ],
+   "ncert": [
+    "3.3"
+   ],
+   "terms": [
+    {
+     "en": "Half-life",
+     "hi": "अर्धायु",
+     "gloss": {
+      "en": "The time in which half of the reactant is used up.",
+      "hi": "जितने समय में आधा अभिकारक ख़त्म हो जाता है।"
+     }
+    },
+    {
+     "en": "Integrated rate equation",
+     "hi": "समाकलित दर समीकरण",
+     "gloss": {
+      "en": "The rate law rewritten to link concentration directly with time.",
+      "hi": "दर नियम, सांद्रता को सीधे समय से जोड़ने के लिए फिर से लिखा हुआ।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: order comes from experiment",
+      "hi": "इस चैप्टर का टॉपिक 2: कोटि प्रयोग से आती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A rate law rate = k[A] is of order",
+       "hi": "दर नियम दर = k[A] की कोटि है"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Order 3 would need [A]^3.",
+        "hi": "कोटि 3 के लिए [A]^3 चाहिए।"
+       },
+       {
+        "en": "Order zero has no [A].",
+        "hi": "शून्य कोटि में [A] नहीं।"
+       },
+       {
+        "en": "The power of [A] is 1.",
+        "hi": "[A] की घात 1 है।"
+       },
+       {
+        "en": "Order 2 would need [A]^2.",
+        "hi": "कोटि 2 के लिए [A]^2 चाहिए।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A radiologist notes that a tracer in a patient's blood halves every six hours. At the same time, a pharmacy's nitrous oxide cylinder loses gas at a steady 2 g per hour whatever is left.",
+      "hi": "एक रेडियोलॉजिस्ट देखता है कि मरीज़ के खून में ट्रेसर हर छह घंटे में आधा हो जाता है। उसी समय फ़ार्मेसी का नाइट्रस ऑक्साइड सिलेंडर हर घंटे 2 g गैस खोता है, चाहे कितना भी बचा हो।"
+     },
+     "question": {
+      "en": "Why does one amount halve in equal times while the other falls by equal amounts?",
+      "hi": "एक मात्रा बराबर समय में आधी क्यों होती है और दूसरी बराबर मात्रा में क्यों घटती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two shapes of decay",
+      "hi": "घटने के दो ढंग"
+     },
+     "plain": {
+      "en": "A first order reaction uses up a fixed fraction in each interval, so its half-life stays the same. A zero order reaction uses up a fixed amount, so its half-life shrinks as it goes.",
+      "hi": "प्रथम कोटि अभिक्रिया हर अंतराल में तय हिस्सा ख़र्च करती है, इसलिए उसकी अर्धायु वही रहती है। शून्य कोटि तय मात्रा ख़र्च करती है, इसलिए उसकी अर्धायु घटती जाती है।"
+     },
+     "body": [
+      {
+       "en": "Zero order: [A] = [A]0 − kt, so a plot of [A] against t is a straight line with slope −k, and t½ = [A]0 ÷ 2k.",
+       "hi": "शून्य कोटि: [A] = [A]0 − kt, इसलिए [A] बनाम t की रेखा सीधी होती है जिसकी ढाल −k है, और t½ = [A]0 ÷ 2k।"
+      },
+      {
+       "en": "First order: log([A]0/[A]) = kt ÷ 2.303, so a plot of log[A] against t is straight with slope −k/2.303.",
+       "hi": "प्रथम कोटि: log([A]0/[A]) = kt ÷ 2.303, इसलिए log[A] बनाम t की रेखा सीधी होती है जिसकी ढाल −k/2.303 है।"
+      },
+      {
+       "en": "For first order t½ = 0.693 ÷ k, which does not depend on the starting concentration.",
+       "hi": "प्रथम कोटि के लिए t½ = 0.693 ÷ k, जो शुरुआती सांद्रता पर निर्भर नहीं।"
+      },
+      {
+       "en": "That fixed half-life is why a first order curve looks the same however much you start with.",
+       "hi": "यही तय अर्धायु कारण है कि प्रथम कोटि की रेखा शुरुआत कितनी भी हो एक जैसी दिखती है।"
+      }
+     ],
+     "board": {
+      "en": "Zero order: [A] = [A]0 − kt, t½ = [A]0/2k. First order: k = (2.303/t) log([A]0/[A]), t½ = 0.693/k.",
+      "hi": "शून्य कोटि: [A] = [A]0 − kt, t½ = [A]0/2k। प्रथम कोटि: k = (2.303/t) log([A]0/[A]), t½ = 0.693/k।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A straight fall and a halving curve",
+      "hi": "सीधी गिरावट और आधी होती रेखा"
+     },
+     "caption": {
+      "en": "The first order curve halves in equal times, so it approaches zero without ever reaching it.",
+      "hi": "प्रथम कोटि की रेखा बराबर समय में आधी होती है, इसलिए वह शून्य के पास जाती है, पहुँचती नहीं।"
+     },
+     "alt": {
+      "en": "A first order curve that halves in equal times, falling steeply at first and flattening, labelled with half-life and the integrated rate equation.",
+      "hi": "प्रथम कोटि की रेखा जो बराबर समय में आधी होती है, शुरू में तेज़ गिरती और फिर सपाट होती, अर्धायु और समाकलित दर समीकरण के लेबल के साथ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"300\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><line x1=\"28\" y1=\"200\" x2=\"338\" y2=\"200\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"44\" y1=\"226\" x2=\"44\" y2=\"30\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M60.0,60.0 L110.0,92.0 L160.0,124.0 L210.0,152.0 L260.0,176.0 L300.0,192.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"l1\" class=\"t\" x=\"56\" y=\"44\" text-anchor=\"start\"/><text data-t=\"l2\" class=\"t\" x=\"60\" y=\"236\" text-anchor=\"start\"/><text data-t=\"l3\" class=\"t\" x=\"60\" y=\"258\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "First order decay",
+       "hi": "प्रथम कोटि का घटना"
+      },
+      "l1": {
+       "en": "first order: halves each time",
+       "hi": "प्रथम कोटि: हर बार आधा"
+      },
+      "l2": {
+       "en": "half-life stays the same",
+       "hi": "अर्धायु वही रहती है"
+      },
+      "l3": {
+       "en": "integrated rate equation",
+       "hi": "समाकलित दर समीकरण"
+      }
+     },
+     "notice": [
+      {
+       "en": "Equal drops in equal times mean zero order.",
+       "hi": "बराबर समय में बराबर गिरावट मतलब शून्य कोटि।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A first order reaction starts at 0.100 M and falls to 0.025 M in 60 minutes. Find k and the half-life.",
+      "hi": "प्रथम कोटि अभिक्रिया 0.100 M से शुरू होकर 60 मिनट में 0.025 M हो जाती है। k और अर्धायु निकालो।"
+     },
+     "steps": [
+      {
+       "en": "k = (2.303 ÷ 60) log(0.100 ÷ 0.025).",
+       "hi": "k = (2.303 ÷ 60) log(0.100 ÷ 0.025)।"
+      },
+      {
+       "en": "log 4 = 0.602, so k = 2.303 × 0.602 ÷ 60 = 0.0231 min-1.",
+       "hi": "log 4 = 0.602, इसलिए k = 2.303 × 0.602 ÷ 60 = 0.0231 min-1।"
+      },
+      {
+       "en": "t½ = 0.693 ÷ 0.0231 = 30 min, which fits: two halves in 60 minutes.",
+       "hi": "t½ = 0.693 ÷ 0.0231 = 30 मिनट, जो मेल खाता है: 60 मिनट में दो आधे।"
+      }
+     ],
+     "answer": {
+      "en": "k = 0.0231 min-1; half-life 30 minutes.",
+      "hi": "k = 0.0231 min-1; अर्धायु 30 मिनट।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same reaction is started at 0.400 M instead.",
+       "hi": "वही अभिक्रिया अब 0.400 M से शुरू की जाती है।"
+      },
+      "shown": [
+       {
+        "en": "For first order the half-life does not depend on the start.",
+        "hi": "प्रथम कोटि में अर्धायु शुरुआत पर निर्भर नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The half-life is now",
+        "hi": "अब अर्धायु है"
+       },
+       "options": [
+        {
+         "en": "60 min",
+         "hi": "60 मिनट"
+        },
+        {
+         "en": "120 min",
+         "hi": "120 मिनट"
+        },
+        {
+         "en": "7.5 min",
+         "hi": "7.5 मिनट"
+        },
+        {
+         "en": "30 min",
+         "hi": "30 मिनट"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is twice as long.",
+         "hi": "यह दुगना है।"
+        },
+        {
+         "en": "That is four times as long.",
+         "hi": "यह चार गुना है।"
+        },
+        {
+         "en": "That is a quarter of it.",
+         "hi": "यह उसका चौथाई है।"
+        },
+        {
+         "en": "t½ = 0.693/k uses only k.",
+         "hi": "t½ = 0.693/k सिर्फ़ k लेता है।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-zero-order",
+     "before": {
+      "en": "Read the concentration at each time and check whether the fall is equal or a fixed fraction.",
+      "hi": "हर समय पर सांद्रता पढ़ो और देखो गिरावट बराबर है या तय हिस्सा।"
+     },
+     "after": {
+      "en": "Equal falls in equal times mean zero order, and the half-life gets shorter as the reaction goes on.",
+      "hi": "बराबर समय में बराबर गिरावट मतलब शून्य कोटि, और चलने पर अर्धायु छोटी होती जाती है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-half-life",
+     "before": {
+      "en": "Check whether the concentration halves at equal time gaps.",
+      "hi": "देखो कि सांद्रता बराबर समय के अंतराल पर आधी होती है या नहीं।"
+     },
+     "after": {
+      "en": "Every gap halves the value, which is the signature of a first order reaction and a fixed half-life.",
+      "hi": "हर अंतराल मान को आधा करता है, यही प्रथम कोटि और तय अर्धायु की पहचान है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Use t½ = 0.693/k first, then scale the time.",
+      "hi": "पहले t½ = 0.693/k लगाओ, फिर समय नापो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A first order reaction has k = 0.0693 min-1. Its half-life is",
+       "hi": "प्रथम कोटि अभिक्रिया का k = 0.0693 min-1 है। अर्धायु है"
+      },
+      "options": [
+       {
+        "en": "10 min",
+        "hi": "10 मिनट"
+       },
+       {
+        "en": "69 min",
+        "hi": "69 मिनट"
+       },
+       {
+        "en": "100 min",
+        "hi": "100 मिनट"
+       },
+       {
+        "en": "1 min",
+        "hi": "1 मिनट"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "0.693 ÷ 0.0693 = 10 min.",
+        "hi": "0.693 ÷ 0.0693 = 10 मिनट।"
+       },
+       {
+        "en": "That multiplies instead of dividing.",
+        "hi": "यह बाँटने की जगह गुणा करता है।"
+       },
+       {
+        "en": "That is ten times the answer.",
+        "hi": "यह उत्तर का दस गुना है।"
+       },
+       {
+        "en": "That would need k = 0.693.",
+        "hi": "इसके लिए k = 0.693 चाहिए।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A first order reaction takes the same time to finish whatever the starting amount.",
+      "hi": "प्रथम कोटि अभिक्रिया शुरुआती मात्रा कुछ भी हो, ख़त्म होने में एक ही समय लेती है।"
+     },
+     "right": {
+      "en": "Each half-life is the same, but the number of half-lives to reach a tiny amount is finite yet the curve never reaches zero.",
+      "hi": "हर अर्धायु वही है, पर बहुत छोटी मात्रा तक पहुँचने में कई अर्धायु लगती हैं और रेखा शून्य तक पहुँचती ही नहीं।"
+     },
+     "why": {
+      "en": "The concentration keeps halving, so it approaches zero without ever arriving.",
+      "hi": "सांद्रता आधी होती रहती है, इसलिए वह शून्य के पास जाती है, पहुँचती नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Zero order: [A] falls by equal amounts, [A] = [A]0 − kt.",
+       "hi": "शून्य कोटि: [A] बराबर मात्रा में घटती है, [A] = [A]0 − kt।"
+      },
+      {
+       "en": "First order: k = (2.303/t) log([A]0/[A]).",
+       "hi": "प्रथम कोटि: k = (2.303/t) log([A]0/[A])।"
+      },
+      {
+       "en": "First order half-life is 0.693/k and does not depend on the start.",
+       "hi": "प्रथम कोटि की अर्धायु 0.693/k है और शुरुआत पर निर्भर नहीं।"
+      },
+      {
+       "en": "A log[A] against t plot is straight for first order.",
+       "hi": "प्रथम कोटि में log[A] बनाम t की रेखा सीधी होती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The tracer follows a first order decay, so a fixed fraction, half, goes in each six hours; the cylinder loses a fixed amount each hour, which is zero order, so its half-life keeps getting shorter.",
+      "hi": "ट्रेसर प्रथम कोटि से घटता है, इसलिए हर छह घंटे में तय हिस्सा, यानी आधा, जाता है; सिलेंडर हर घंटे तय मात्रा खोता है, यानी शून्य कोटि, इसलिए उसकी अर्धायु छोटी होती जाती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For a first order reaction, t½ equals",
+       "hi": "प्रथम कोटि अभिक्रिया के लिए t½ बराबर है"
+      },
+      "options": [
+       {
+        "en": "0.693 k",
+        "hi": "0.693 k"
+       },
+       {
+        "en": "0.693 ÷ k",
+        "hi": "0.693 ÷ k"
+       },
+       {
+        "en": "k ÷ 0.693",
+        "hi": "k ÷ 0.693"
+       },
+       {
+        "en": "[A]0 ÷ 2k",
+        "hi": "[A]0 ÷ 2k"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That multiplies by k.",
+        "hi": "यह k से गुणा करता है।"
+       },
+       {
+        "en": "This is the standard relation.",
+        "hi": "यह मानक संबंध है।"
+       },
+       {
+        "en": "That inverts it.",
+        "hi": "यह उलट देता है।"
+       },
+       {
+        "en": "That is the zero order half-life.",
+        "hi": "वह शून्य कोटि की अर्धायु है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a zero order reaction, a plot of [A] against t is",
+       "hi": "शून्य कोटि अभिक्रिया में [A] बनाम t की रेखा है"
+      },
+      "options": [
+       {
+        "en": "a straight line rising",
+        "hi": "ऊपर जाती सीधी रेखा"
+       },
+       {
+        "en": "a horizontal line",
+        "hi": "क्षैतिज रेखा"
+       },
+       {
+        "en": "a straight line falling",
+        "hi": "नीचे जाती सीधी रेखा"
+       },
+       {
+        "en": "a curve halving",
+        "hi": "आधी होती मुड़ी रेखा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The concentration falls, not rises.",
+        "hi": "सांद्रता घटती है, बढ़ती नहीं।"
+       },
+       {
+        "en": "It falls steadily.",
+        "hi": "वह लगातार घटती है।"
+       },
+       {
+        "en": "Slope −k gives a falling straight line.",
+        "hi": "ढाल −k नीचे जाती सीधी रेखा देती है।"
+       },
+       {
+        "en": "Halving curves belong to first order.",
+        "hi": "आधी होती रेखा प्रथम कोटि की है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A first order reaction has k = 0.0231 min-1. Its half-life is",
+       "hi": "प्रथम कोटि अभिक्रिया का k = 0.0231 min-1 है। अर्धायु है"
+      },
+      "options": [
+       {
+        "en": "45 min",
+        "hi": "45 मिनट"
+       },
+       {
+        "en": "60 min",
+        "hi": "60 मिनट"
+       },
+       {
+        "en": "15 min",
+        "hi": "15 मिनट"
+       },
+       {
+        "en": "30 min",
+        "hi": "30 मिनट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is one and a half times.",
+        "hi": "यह डेढ़ गुना है।"
+       },
+       {
+        "en": "That is twice the answer.",
+        "hi": "यह उत्तर का दुगना है।"
+       },
+       {
+        "en": "That halves the answer again.",
+        "hi": "यह उत्तर को फिर आधा करता है।"
+       },
+       {
+        "en": "0.693 ÷ 0.0231 = 30 min.",
+        "hi": "0.693 ÷ 0.0231 = 30 मिनट।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which reaction keeps the same half-life at every stage?",
+       "hi": "कौन सी अभिक्रिया हर चरण पर वही अर्धायु रखती है"
+      },
+      "options": [
+       {
+        "en": "First order",
+        "hi": "प्रथम कोटि"
+       },
+       {
+        "en": "Second order",
+        "hi": "द्वितीय कोटि"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Zero order",
+        "hi": "शून्य कोटि"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "t½ = 0.693/k has no concentration in it.",
+        "hi": "t½ = 0.693/k में सांद्रता नहीं है।"
+       },
+       {
+        "en": "A second order half-life changes with concentration.",
+        "hi": "द्वितीय कोटि की अर्धायु सांद्रता से बदलती है।"
+       },
+       {
+        "en": "First order does keep it.",
+        "hi": "प्रथम कोटि इसे रखती है।"
+       },
+       {
+        "en": "Its half-life shrinks as it runs.",
+        "hi": "उसकी अर्धायु घटती जाती है।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "After three half-lives, the fraction of reactant left is",
+       "hi": "तीन अर्धायु के बाद बचा अभिकारक हिस्सा है"
+      },
+      "options": [
+       {
+        "en": "one quarter",
+        "hi": "चौथाई"
+       },
+       {
+        "en": "one eighth",
+        "hi": "आठवाँ"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "one half",
+        "hi": "आधा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is two half-lives.",
+        "hi": "वह दो अर्धायु हैं।"
+       },
+       {
+        "en": "Each half-life halves it: 1/2, 1/4, 1/8.",
+        "hi": "हर अर्धायु आधा करती है: 1/2, 1/4, 1/8।"
+       },
+       {
+        "en": "It never quite reaches zero.",
+        "hi": "वह शून्य तक पहुँचती नहीं।"
+       },
+       {
+        "en": "That is one half-life.",
+        "hi": "वह एक अर्धायु है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The unit of k for a zero order reaction is",
+       "hi": "शून्य कोटि अभिक्रिया के k की इकाई है"
+      },
+      "options": [
+       {
+        "en": "L mol-1",
+        "hi": "L मोल-1"
+       },
+       {
+        "en": "s-1",
+        "hi": "s-1"
+       },
+       {
+        "en": "mol L-1 s-1",
+        "hi": "मोल L-1 s-1"
+       },
+       {
+        "en": "mol-1 L s-1",
+        "hi": "मोल-1 L s-1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is not a rate constant unit.",
+        "hi": "वह दर स्थिरांक की इकाई नहीं।"
+       },
+       {
+        "en": "That is first order.",
+        "hi": "वह प्रथम कोटि है।"
+       },
+       {
+        "en": "Zero order keeps the rate unit.",
+        "hi": "शून्य कोटि दर की इकाई रखती है।"
+       },
+       {
+        "en": "That is second order.",
+        "hi": "वह द्वितीय कोटि है।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A first order reaction is 50% complete in 20 min. The time for 75% completion is",
+       "hi": "प्रथम कोटि अभिक्रिया 20 मिनट में 50% पूरी होती है। 75% के लिए समय है"
+      },
+      "options": [
+       {
+        "en": "60 min",
+        "hi": "60 मिनट"
+       },
+       {
+        "en": "20 min",
+        "hi": "20 मिनट"
+       },
+       {
+        "en": "30 min",
+        "hi": "30 मिनट"
+       },
+       {
+        "en": "40 min",
+        "hi": "40 मिनट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is three half-lives.",
+        "hi": "वह तीन अर्धायु हैं।"
+       },
+       {
+        "en": "That is one half-life.",
+        "hi": "वह एक अर्धायु है।"
+       },
+       {
+        "en": "75% needs two half-lives, not one and a half.",
+        "hi": "75% के लिए दो अर्धायु चाहिए, डेढ़ नहीं।"
+       },
+       {
+        "en": "50% then 75% is two half-lives, so 40 min.",
+        "hi": "50% फिर 75%, यानी दो अर्धायु, इसलिए 40 मिनट।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "For a first order reaction, a plot of log[A] against t is",
+       "hi": "प्रथम कोटि अभिक्रिया में log[A] बनाम t की रेखा है"
+      },
+      "options": [
+       {
+        "en": "a falling straight line",
+        "hi": "नीचे जाती सीधी रेखा"
+       },
+       {
+        "en": "a rising straight line",
+        "hi": "ऊपर जाती सीधी रेखा"
+       },
+       {
+        "en": "a halving curve",
+        "hi": "आधी होती मुड़ी रेखा"
+       },
+       {
+        "en": "horizontal",
+        "hi": "क्षैतिज"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Slope −k/2.303 makes it fall.",
+        "hi": "ढाल −k/2.303 इसे गिराती है।"
+       },
+       {
+        "en": "The concentration falls with time.",
+        "hi": "सांद्रता समय के साथ घटती है।"
+       },
+       {
+        "en": "The log plot is straight.",
+        "hi": "log वाली रेखा सीधी है।"
+       },
+       {
+        "en": "A horizontal line means no reaction.",
+        "hi": "क्षैतिज रेखा मतलब कोई अभिक्रिया नहीं।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Temperature dependence of rate (Arrhenius) and the effect of a catalyst",
+    "hi": "दर का तापमान पर निर्भर होना (अरैनियस) और उत्प्रेरक का असर"
+   },
+   "short": {
+    "en": "Temperature and catalysts",
+    "hi": "तापमान और उत्प्रेरक"
+   },
+   "minutes": 15,
+   "outcomes": [
+    {
+     "en": "Use the Arrhenius equation to compare rates at two temperatures.",
+     "hi": "अरैनियस समीकरण से दो तापमानों पर दर की तुलना करना।"
+    },
+    {
+     "en": "Say what a catalyst changes and what it leaves alone.",
+     "hi": "उत्प्रेरक क्या बदलता है और क्या नहीं छेड़ता, यह बताना।"
+    }
+   ],
+   "ncert": [
+    "3.4"
+   ],
+   "terms": [
+    {
+     "en": "Activation energy",
+     "hi": "सक्रियण ऊर्जा",
+     "gloss": {
+      "en": "The least energy a collision needs before the reaction can happen.",
+      "hi": "वह कम से कम ऊर्जा जो टकराव को अभिक्रिया करने के लिए चाहिए।"
+     }
+    },
+    {
+     "en": "Arrhenius equation",
+     "hi": "अरैनियस समीकरण",
+     "gloss": {
+      "en": "k = A e^(-Ea/RT), which links the rate constant to temperature.",
+      "hi": "k = A e^(-Ea/RT), जो दर स्थिरांक को तापमान से जोड़ता है।"
+     }
+    },
+    {
+     "en": "Catalyst",
+     "hi": "उत्प्रेरक",
+     "gloss": {
+      "en": "A substance that speeds up a reaction and is left unchanged at the end.",
+      "hi": "ऐसा पदार्थ जो अभिक्रिया तेज़ करता है और अंत में बदला हुआ नहीं रहता।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 3: k is fixed at a fixed temperature",
+      "hi": "इस चैप्टर का टॉपिक 3: तय तापमान पर k तय रहता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The rate constant k of a reaction depends on",
+       "hi": "अभिक्रिया का दर स्थिरांक k निर्भर करता है"
+      },
+      "options": [
+       {
+        "en": "the volume of the flask",
+        "hi": "फ्लास्क के आयतन पर"
+       },
+       {
+        "en": "temperature",
+        "hi": "तापमान पर"
+       },
+       {
+        "en": "the colour of the solution",
+        "hi": "घोल के रंग पर"
+       },
+       {
+        "en": "pressure only",
+        "hi": "सिर्फ़ दबाव पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Volume changes concentration, not k.",
+        "hi": "आयतन सांद्रता बदलता है, k नहीं।"
+       },
+       {
+        "en": "k rises sharply with temperature.",
+        "hi": "k तापमान के साथ तेज़ी से बढ़ता है।"
+       },
+       {
+        "en": "Colour has no effect.",
+        "hi": "रंग का असर नहीं।"
+       },
+       {
+        "en": "Pressure matters for gases but k is defined by temperature.",
+        "hi": "दबाव गैसों में मायने रखता है, पर k तापमान से तय है।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A pressure cooker cuts cooking time by a third. A refrigerator slows milk turning sour from hours to days. Both are the same reaction, run at a different temperature.",
+      "hi": "प्रेशर कुकर खाना पकाने का समय एक तिहाई कर देता है। फ़्रिज दूध के खट्टे होने को घंटों से दिनों में बदल देता है। दोनों एक ही अभिक्रिया हैं, अलग तापमान पर।"
+     },
+     "question": {
+      "en": "Why does a small change of temperature change a rate so much, and how can a catalyst do the same without heat?",
+      "hi": "थोड़ा सा तापमान बदलाव दर इतनी क्यों बदल देता है, और उत्प्रेरक बिना गर्मी के वही कैसे कर लेता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The energy barrier is what temperature and catalysts fight",
+      "hi": "ऊर्जा की रुकावट से ही तापमान और उत्प्रेरक लड़ते हैं"
+     },
+     "plain": {
+      "en": "Only collisions with at least the activation energy can react. Raising the temperature puts far more collisions above that barrier.",
+      "hi": "सिर्फ़ वे टकराव अभिक्रिया कर सकते हैं जिनमें कम से कम सक्रियण ऊर्जा हो। तापमान बढ़ाने से उस रुकावट से ऊपर बहुत ज़्यादा टकराव पहुँचते हैं।"
+     },
+     "body": [
+      {
+       "en": "The fraction of collisions with enough energy rises exponentially with temperature, which is why k roughly doubles for every 10 K near room temperature.",
+       "hi": "पर्याप्त ऊर्जा वाले टकरावों का हिस्सा तापमान के साथ तेज़ी से बढ़ता है, इसीलिए कमरे के तापमान के पास हर 10 K पर k लगभग दुगना हो जाता है।"
+      },
+      {
+       "en": "The Arrhenius equation writes that: k = A e^(-Ea/RT), where A is how often molecules meet and the exponential is how many meet hard enough.",
+       "hi": "अरैनियस समीकरण यही लिखता है: k = A e^(-Ea/RT), जहाँ A बताता है अणु कितनी बार मिलते हैं और घातांक बताता है कितने ज़ोर से मिलते हैं।"
+      },
+      {
+       "en": "Taking logs of two temperatures gives log(k2/k1) = Ea ÷ 2.303R × (1/T1 − 1/T2).",
+       "hi": "दो तापमानों का log लेने पर log(k2/k1) = Ea ÷ 2.303R × (1/T1 − 1/T2) मिलता है।"
+      },
+      {
+       "en": "A catalyst offers a different path with a lower activation energy, so more collisions clear it; it does not change the reactants, the products or ΔH.",
+       "hi": "उत्प्रेरक कम सक्रियण ऊर्जा वाला दूसरा रास्ता देता है, इसलिए ज़्यादा टकराव उसे पार करते हैं; वह अभिकारक, उत्पाद या ΔH नहीं बदलता।"
+      }
+     ],
+     "board": {
+      "en": "k = A e^(-Ea/RT); log(k2/k1) = Ea(1/T1 − 1/T2) ÷ 2.303R. A catalyst lowers Ea only.",
+      "hi": "k = A e^(-Ea/RT); log(k2/k1) = Ea(1/T1 − 1/T2) ÷ 2.303R। उत्प्रेरक सिर्फ़ Ea घटाता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Heat lifts more collisions over the barrier",
+      "hi": "गर्मी ज़्यादा टकराव रुकावट के पार पहुँचाती है"
+     },
+     "caption": {
+      "en": "Read down: the activation energy is the barrier, temperature lifts more particles over it, a catalyst lowers the barrier itself, and ΔH stays the same either way.",
+      "hi": "नीचे पढ़ो: सक्रियण ऊर्जा रुकावट है, तापमान ज़्यादा कण उसके पार पहुँचाता है, उत्प्रेरक रुकावट को नीचा करता है, और ΔH दोनों हालत में वही रहता है।"
+     },
+     "alt": {
+      "en": "Four stacked boxes: activation energy as the barrier, temperature raising the fraction over it, a catalyst lowering the barrier, and ΔH unchanged by the catalyst.",
+      "hi": "चार डिब्बे: सक्रियण ऊर्जा रुकावट के रूप में, तापमान उसके पार का हिस्सा बढ़ाता हुआ, उत्प्रेरक रुकावट घटाता हुआ, और उत्प्रेरक से ΔH अपरिवर्तित।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "s1": {
+       "en": "Activation energy: the barrier",
+       "hi": "सक्रियण ऊर्जा: रुकावट"
+      },
+      "s2": {
+       "en": "Higher temperature clears it more often",
+       "hi": "ज़्यादा तापमान इसे ज़्यादा बार पार कराता है"
+      },
+      "s3": {
+       "en": "Catalyst lowers the barrier",
+       "hi": "उत्प्रेरक रुकावट नीची करता है"
+      },
+      "s4": {
+       "en": "Arrhenius equation links k and T",
+       "hi": "अरैनियस समीकरण k और T जोड़ता है"
+      }
+     },
+     "notice": [
+      {
+       "en": "A catalyst is not used up.",
+       "hi": "उत्प्रेरक ख़र्च नहीं होता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A reaction's rate constant doubles when the temperature rises from 300 K to 310 K. Find the activation energy, R = 8.314 J K-1 mol-1.",
+      "hi": "300 K से 310 K पर दर स्थिरांक दुगना हो जाता है। सक्रियण ऊर्जा निकालो, R = 8.314 J K-1 mol-1।"
+     },
+     "steps": [
+      {
+       "en": "log(k2/k1) = log 2 = 0.301.",
+       "hi": "log(k2/k1) = log 2 = 0.301।"
+      },
+      {
+       "en": "1/T1 − 1/T2 = 1/300 − 1/310 = 1.075 × 10^-4 K-1.",
+       "hi": "1/T1 − 1/T2 = 1/300 − 1/310 = 1.075 × 10^-4 K-1।"
+      },
+      {
+       "en": "Ea = 2.303 R × 0.301 ÷ 1.075 × 10^-4 = 53.6 kJ/mol.",
+       "hi": "Ea = 2.303 R × 0.301 ÷ 1.075 × 10^-4 = 53.6 kJ/मोल।"
+      }
+     ],
+     "answer": {
+      "en": "Ea is about 53.6 kJ/mol, a typical value for a slow reaction.",
+      "hi": "Ea लगभग 53.6 kJ/मोल, धीमी अभिक्रिया के लिए आम मान।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a catalyst is added and the rate at 300 K becomes equal to the old rate at 310 K.",
+       "hi": "अब उत्प्रेरक डाला जाता है और 300 K पर दर पुरानी 310 K वाली दर के बराबर हो जाती है।"
+      },
+      "shown": [
+       {
+        "en": "The catalyst changes Ea, not the temperatures.",
+        "hi": "उत्प्रेरक Ea बदलता है, तापमान नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The catalyst has",
+        "hi": "उत्प्रेरक ने"
+       },
+       "options": [
+        {
+         "en": "been used up",
+         "hi": "ख़र्च हो गया"
+        },
+        {
+         "en": "raised Ea by about 54 kJ/mol",
+         "hi": "Ea लगभग 54 kJ/मोल बढ़ाई"
+        },
+        {
+         "en": "lowered Ea so that k doubles at the same temperature",
+         "hi": "Ea घटाई ताकि उसी तापमान पर k दुगना हो"
+        },
+        {
+         "en": "changed ΔH",
+         "hi": "ΔH बदली"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "A catalyst comes out unchanged.",
+         "hi": "उत्प्रेरक बदला हुए बिना निकलता है।"
+        },
+        {
+         "en": "A catalyst lowers the barrier.",
+         "hi": "उत्प्रेरक रुकावट घटाता है।"
+        },
+        {
+         "en": "A doubled rate at the same T needs a lower Ea.",
+         "hi": "उसी T पर दुगनी दर के लिए कम Ea चाहिए।"
+        },
+        {
+         "en": "ΔH depends on reactants and products only.",
+         "hi": "ΔH सिर्फ़ अभिकारक और उत्पाद पर निर्भर है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-temperature-rate",
+     "before": {
+      "en": "Read the rate constant at each temperature and predict the trend before you answer.",
+      "hi": "हर तापमान पर दर स्थिरांक पढ़ो और जवाब देने से पहले रुझान का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "k climbs steeply, not in a straight line, which is the exponential in the Arrhenius equation at work.",
+      "hi": "k सीधी रेखा में नहीं, तेज़ी से चढ़ता है, यही अरैनियस समीकरण का घातांक है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-catalyst-truths",
+     "before": {
+      "en": "Sort each statement about catalysts into true and false.",
+      "hi": "उत्प्रेरक के बारे में हर कथन को सही या ग़लत में छाँटो।"
+     },
+     "after": {
+      "en": "A catalyst lowers Ea, is not used up, and leaves ΔH alone; it cannot make a reaction go where thermodynamics forbids.",
+      "hi": "उत्प्रेरक Ea घटाता है, ख़र्च नहीं होता, और ΔH नहीं छेड़ता; जहाँ ऊष्मागतिकी मना करे वहाँ वह अभिक्रिया नहीं चला सकता।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare two temperatures with the log form.",
+      "hi": "दो तापमानों की तुलना log वाले रूप से करो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If Ea is large, raising the temperature",
+       "hi": "यदि Ea बड़ी है तो तापमान बढ़ाने से"
+      },
+      "options": [
+       {
+        "en": "stops the reaction",
+        "hi": "अभिक्रिया रुक जाती है"
+       },
+       {
+        "en": "makes Ea smaller",
+        "hi": "Ea छोटी हो जाती है"
+       },
+       {
+        "en": "changes k very little",
+        "hi": "k बहुत कम बदलता है"
+       },
+       {
+        "en": "changes k a great deal",
+        "hi": "k बहुत ज़्यादा बदलता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Heat speeds it up.",
+        "hi": "गर्मी इसे तेज़ करती है।"
+       },
+       {
+        "en": "Ea is a property of the reaction.",
+        "hi": "Ea अभिक्रिया का गुण है।"
+       },
+       {
+        "en": "A large barrier makes the change bigger, not smaller.",
+        "hi": "बड़ी रुकावट बदलाव बड़ा करती है, छोटा नहीं।"
+       },
+       {
+        "en": "The exponential is more sensitive when Ea is large.",
+        "hi": "Ea बड़ी हो तो घातांक ज़्यादा संवेदी होता है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A catalyst makes a reaction give more product.",
+      "hi": "उत्प्रेरक अभिक्रिया से ज़्यादा उत्पाद देता है।"
+     },
+     "right": {
+      "en": "A catalyst only gets the reaction to the same product faster.",
+      "hi": "उत्प्रेरक वही उत्पाद जल्दी बनाता है, ज़्यादा नहीं।"
+     },
+     "why": {
+      "en": "The final amount is set by the equilibrium, which a catalyst does not move.",
+      "hi": "अंतिम मात्रा साम्य तय करता है, जिसे उत्प्रेरक नहीं बदलता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "k rises sharply with temperature.",
+       "hi": "k तापमान के साथ तेज़ी से बढ़ता है।"
+      },
+      {
+       "en": "k = A e^(-Ea/RT); two temperatures give the log form.",
+       "hi": "k = A e^(-Ea/RT); दो तापमान log वाला रूप देते हैं।"
+      },
+      {
+       "en": "A catalyst lowers Ea and is not used up.",
+       "hi": "उत्प्रेरक Ea घटाता है और ख़र्च नहीं होता।"
+      },
+      {
+       "en": "A catalyst does not change ΔH or the equilibrium amount.",
+       "hi": "उत्प्रेरक ΔH या साम्य मात्रा नहीं बदलता।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Heat puts far more collisions over the activation barrier, so a small temperature change moves the rate a lot; a catalyst does the same by lowering the barrier itself, and leaves ΔH untouched.",
+      "hi": "गर्मी बहुत ज़्यादा टकराव सक्रियण रुकावट के पार पहुँचा देती है, इसलिए थोड़ा तापमान बदलाव दर बहुत बदल देता है; उत्प्रेरक रुकावट को ही नीचा करके वही करता है, और ΔH नहीं छेड़ता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In k = A e^(-Ea/RT), Ea is",
+       "hi": "k = A e^(-Ea/RT) में Ea है"
+      },
+      "options": [
+       {
+        "en": "the activation energy",
+        "hi": "सक्रियण ऊर्जा"
+       },
+       {
+        "en": "the frequency factor",
+        "hi": "आवृत्ति गुणक"
+       },
+       {
+        "en": "the gas constant",
+        "hi": "गैस स्थिरांक"
+       },
+       {
+        "en": "the rate constant",
+        "hi": "दर स्थिरांक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Ea is the energy barrier.",
+        "hi": "Ea ऊर्जा की रुकावट है।"
+       },
+       {
+        "en": "A is the frequency factor.",
+        "hi": "A आवृत्ति गुणक है।"
+       },
+       {
+        "en": "R is the gas constant.",
+        "hi": "R गैस स्थिरांक है।"
+       },
+       {
+        "en": "k is the rate constant itself.",
+        "hi": "k ख़ुद दर स्थिरांक है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Raising the temperature raises k because",
+       "hi": "तापमान बढ़ाने से k बढ़ता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "Ea falls",
+        "hi": "Ea घटती है"
+       },
+       {
+        "en": "more collisions have enough energy",
+        "hi": "ज़्यादा टकरावों में पर्याप्त ऊर्जा होती है"
+       },
+       {
+        "en": "A falls",
+        "hi": "A घटता है"
+       },
+       {
+        "en": "the products change",
+        "hi": "उत्पाद बदल जाते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Ea is a property of the reaction, not of T.",
+        "hi": "Ea अभिक्रिया का गुण है, T का नहीं।"
+       },
+       {
+        "en": "The exponential term grows with T.",
+        "hi": "घातांक वाला पद T के साथ बढ़ता है।"
+       },
+       {
+        "en": "A changes very little.",
+        "hi": "A बहुत कम बदलता है।"
+       },
+       {
+        "en": "The products stay the same.",
+        "hi": "उत्पाद वही रहते हैं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A catalyst speeds up a reaction by",
+       "hi": "उत्प्रेरक अभिक्रिया कैसे तेज़ करता है"
+      },
+      "options": [
+       {
+        "en": "adding more reactant",
+        "hi": "ज़्यादा अभिकारक डालकर"
+       },
+       {
+        "en": "raising the temperature",
+        "hi": "तापमान बढ़ाकर"
+       },
+       {
+        "en": "lowering the activation energy",
+        "hi": "सक्रियण ऊर्जा घटाकर"
+       },
+       {
+        "en": "changing ΔH",
+        "hi": "ΔH बदलकर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It adds no reactant.",
+        "hi": "वह अभिकारक नहीं जोड़ता।"
+       },
+       {
+        "en": "It works at the same temperature.",
+        "hi": "वह उसी तापमान पर काम करता है।"
+       },
+       {
+        "en": "A lower barrier lets more collisions react.",
+        "hi": "कम रुकावट ज़्यादा टकरावों को अभिक्रिया करने देती है।"
+       },
+       {
+        "en": "ΔH stays the same.",
+        "hi": "ΔH वही रहता है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A catalyst at the end of a reaction is",
+       "hi": "अभिक्रिया के अंत में उत्प्रेरक"
+      },
+      "options": [
+       {
+        "en": "turned into product",
+        "hi": "उत्पाद बन जाता है"
+       },
+       {
+        "en": "removed by heat",
+        "hi": "गर्मी से हट जाता है"
+       },
+       {
+        "en": "used up",
+        "hi": "ख़र्च हो जाता है"
+       },
+       {
+        "en": "chemically unchanged",
+        "hi": "रासायनिक रूप से वही रहता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It is not a product.",
+        "hi": "वह उत्पाद नहीं है।"
+       },
+       {
+        "en": "It is not removed.",
+        "hi": "वह हटता नहीं।"
+       },
+       {
+        "en": "It is recovered.",
+        "hi": "वह वापस मिल जाता है।"
+       },
+       {
+        "en": "That is why a small amount works.",
+        "hi": "इसीलिए थोड़ी मात्रा काम करती है।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Near room temperature, k usually doubles for a rise of about",
+       "hi": "कमरे के तापमान के पास k लगभग कितने बढ़ने पर दुगना होता है"
+      },
+      "options": [
+       {
+        "en": "10 K",
+        "hi": "10 K"
+       },
+       {
+        "en": "100 K",
+        "hi": "100 K"
+       },
+       {
+        "en": "1000 K",
+        "hi": "1000 K"
+       },
+       {
+        "en": "1 K",
+        "hi": "1 K"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "About 10 K is the usual rule of thumb.",
+        "hi": "लगभग 10 K आम अनुमान है।"
+       },
+       {
+        "en": "That would be enormous.",
+        "hi": "यह बहुत बड़ी बढ़त होगी।"
+       },
+       {
+        "en": "That is far beyond a normal reaction.",
+        "hi": "यह सामान्य अभिक्रिया से बहुत आगे है।"
+       },
+       {
+        "en": "Too small a rise.",
+        "hi": "यह बहुत कम बढ़त है।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A catalyst does not change",
+       "hi": "उत्प्रेरक नहीं बदलता"
+      },
+      "options": [
+       {
+        "en": "the rate",
+        "hi": "दर"
+       },
+       {
+        "en": "ΔH of the reaction",
+        "hi": "अभिक्रिया की ΔH"
+       },
+       {
+        "en": "the path of the reaction",
+        "hi": "अभिक्रिया का रास्ता"
+       },
+       {
+        "en": "the activation energy",
+        "hi": "सक्रियण ऊर्जा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It raises the rate.",
+        "hi": "वह दर बढ़ाता है।"
+       },
+       {
+        "en": "ΔH depends on the reactants and products only.",
+        "hi": "ΔH सिर्फ़ अभिकारक और उत्पाद पर निर्भर है।"
+       },
+       {
+        "en": "It provides a new path.",
+        "hi": "वह नया रास्ता देता है।"
+       },
+       {
+        "en": "It lowers it.",
+        "hi": "वह उसे घटाता है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If Ea = 0, the rate constant",
+       "hi": "यदि Ea = 0 तो दर स्थिरांक"
+      },
+      "options": [
+       {
+        "en": "becomes negative",
+        "hi": "ऋणात्मक हो जाता है"
+       },
+       {
+        "en": "is zero",
+        "hi": "शून्य है"
+       },
+       {
+        "en": "equals A and barely changes with T",
+        "hi": "A के बराबर है और T से लगभग नहीं बदलता"
+       },
+       {
+        "en": "falls with T",
+        "hi": "T के साथ घटता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A rate constant is positive.",
+        "hi": "दर स्थिरांक धनात्मक होता है।"
+       },
+       {
+        "en": "A zero barrier gives the fastest rate, not zero.",
+        "hi": "शून्य रुकावट सबसे तेज़ दर देती है, शून्य नहीं।"
+       },
+       {
+        "en": "e^0 = 1, so k = A.",
+        "hi": "e^0 = 1, इसलिए k = A।"
+       },
+       {
+        "en": "It does not fall with T.",
+        "hi": "वह T के साथ नहीं घटता।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two reactions have Ea of 40 and 80 kJ/mol. The one whose rate rises more on heating is",
+       "hi": "दो अभिक्रियाओं की Ea 40 और 80 kJ/मोल है। गर्म करने पर दर ज़्यादा बढ़ेगी"
+      },
+      "options": [
+       {
+        "en": "both equally",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "neither",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "the 40 kJ/mol one",
+        "hi": "40 kJ/मोल वाली"
+       },
+       {
+        "en": "the 80 kJ/mol one",
+        "hi": "80 kJ/मोल वाली"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The barriers differ.",
+        "hi": "रुकावटें अलग हैं।"
+       },
+       {
+        "en": "Both respond to heat.",
+        "hi": "दोनों गर्मी पर बदलती हैं।"
+       },
+       {
+        "en": "A smaller barrier makes k less sensitive.",
+        "hi": "छोटी रुकावट k को कम संवेदी बनाती है।"
+       },
+       {
+        "en": "A larger Ea makes the exponential more sensitive to T.",
+        "hi": "बड़ी Ea घातांक को T के लिए ज़्यादा संवेदी बनाती है।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Collision theory of chemical reactions",
+    "hi": "रासायनिक अभिक्रियाओं का टकराव सिद्धांत"
+   },
+   "short": {
+    "en": "Collision theory",
+    "hi": "टकराव सिद्धांत"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say which collisions lead to a reaction and which do not.",
+     "hi": "कौन से टकराव अभिक्रिया करते हैं और कौन नहीं, यह बताना।"
+    },
+    {
+     "en": "Explain why a reaction with a huge Ea is still slow at room temperature.",
+     "hi": "बहुत बड़ी Ea वाली अभिक्रिया कमरे के तापमान पर धीमी क्यों रहती है, यह समझाना।"
+    }
+   ],
+   "ncert": [
+    "3.5"
+   ],
+   "terms": [
+    {
+     "en": "Effective collision",
+     "hi": "प्रभावी टकराव",
+     "gloss": {
+      "en": "A collision with enough energy and the right orientation to react.",
+      "hi": "ऐसा टकराव जिसमें अभिक्रिया के लिए पर्याप्त ऊर्जा और सही दिशा हो।"
+     }
+    },
+    {
+     "en": "Threshold energy",
+     "hi": "देहली ऊर्जा",
+     "gloss": {
+      "en": "The energy the colliding particles must have together to react.",
+      "hi": "अभिक्रिया के लिए टकराने वाले कणों में मिलकर जो ऊर्जा होनी चाहिए।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4: temperature lifts more collisions over the barrier",
+      "hi": "इस चैप्टर का टॉपिक 4: तापमान ज़्यादा टकराव रुकावट के पार पहुँचाता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Raising the temperature raises k because",
+       "hi": "तापमान बढ़ाने से k बढ़ता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "more collisions carry enough energy",
+        "hi": "ज़्यादा टकरावों में पर्याप्त ऊर्जा होती है"
+       },
+       {
+        "en": "the products change",
+        "hi": "उत्पाद बदलते हैं"
+       },
+       {
+        "en": "A falls",
+        "hi": "A घटता है"
+       },
+       {
+        "en": "Ea falls",
+        "hi": "Ea घटती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The fraction above Ea grows.",
+        "hi": "Ea से ऊपर का हिस्सा बढ़ता है।"
+       },
+       {
+        "en": "Products stay the same.",
+        "hi": "उत्पाद वही रहते हैं।"
+       },
+       {
+        "en": "A changes very little.",
+        "hi": "A बहुत कम बदलता है।"
+       },
+       {
+        "en": "Ea does not depend on temperature.",
+        "hi": "Ea तापमान पर निर्भर नहीं।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Hydrogen and oxygen mixed in a balloon do nothing at room temperature. Touch a flame to it and the same mixture reacts in a flash.",
+      "hi": "कमरे के तापमान पर गुब्बारे में मिली हाइड्रोजन और ऑक्सीजन कुछ नहीं करतीं। उसमें आग लगाओ तो वही मिश्रण पलक में अभिक्रिया कर देता है।"
+     },
+     "question": {
+      "en": "The molecules are already colliding all the time, so why does nothing happen until the flame?",
+      "hi": "अणु तो हर समय टकराते रहते हैं, फिर आग लगने तक कुछ क्यों नहीं होता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Most collisions are wasted",
+      "hi": "ज़्यादातर टकराव बेकार जाते हैं"
+     },
+     "plain": {
+      "en": "Particles collide millions of times a second, but a collision only reacts if the pair has enough energy and meets the right way round.",
+      "hi": "कण हर सेकंड लाखों बार टकराते हैं, पर टकराव तभी अभिक्रिया करता है जब जोड़ी में पर्याप्त ऊर्जा हो और वे सही दिशा में मिलें।"
+     },
+     "body": [
+      {
+       "en": "The rate depends on how often they meet and on the fraction of those meetings with enough energy: rate ∝ Z e^(-Ea/RT).",
+       "hi": "दर इस पर निर्भर है कि वे कितनी बार मिलते हैं और उनमें से कितनों में पर्याप्त ऊर्जा है: दर ∝ Z e^(-Ea/RT)।"
+      },
+      {
+       "en": "That exponential is why a reaction with a large Ea is almost still at room temperature and fast at a flame.",
+       "hi": "वही घातांक कारण है कि बड़ी Ea वाली अभिक्रिया कमरे के तापमान पर लगभग रुकी और आग पर तेज़ होती है।"
+      },
+      {
+       "en": "Orientation matters too: a collision that hits the wrong end of a molecule bounces off even with enough energy.",
+       "hi": "दिशा भी मायने रखती है: पर्याप्त ऊर्जा होने पर भी ग़लत सिरे पर लगा टकराव टकराकर लौट जाता है।"
+      },
+      {
+       "en": "A catalyst helps here as well, because a lower barrier means more collisions count.",
+       "hi": "उत्प्रेरक यहाँ भी मदद करता है, क्योंकि कम रुकावट मतलब ज़्यादा टकराव गिने जाते हैं।"
+      }
+     ],
+     "board": {
+      "en": "rate = P Z e^(-Ea/RT), where P is the chance of the right orientation and Z the collision frequency.",
+      "hi": "दर = P Z e^(-Ea/RT), जहाँ P सही दिशा की संभावना और Z टकराव की आवृत्ति है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three things a collision needs",
+      "hi": "टकराव को तीन चीज़ें चाहिए"
+     },
+     "caption": {
+      "en": "Read down: particles must meet, with enough energy, in the right direction, and only then is the collision effective.",
+      "hi": "नीचे पढ़ो: कण मिलें, पर्याप्त ऊर्जा के साथ, सही दिशा में, तभी टकराव प्रभावी होता है।"
+     },
+     "alt": {
+      "en": "Four stacked boxes: particles collide, threshold energy must be met, orientation must be right, and only then is it an effective collision.",
+      "hi": "चार डिब्बे: कण टकराते हैं, देहली ऊर्जा तक पहुँचना ज़रूरी, दिशा सही होनी चाहिए, और तभी वह प्रभावी टकराव है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "s1": {
+       "en": "Particles must collide",
+       "hi": "कणों का टकराना ज़रूरी"
+      },
+      "s2": {
+       "en": "Threshold energy must be reached",
+       "hi": "देहली ऊर्जा तक पहुँचना ज़रूरी"
+      },
+      "s3": {
+       "en": "Orientation must be right",
+       "hi": "दिशा सही होनी चाहिए"
+      },
+      "s4": {
+       "en": "Then it is an effective collision",
+       "hi": "तब वह प्रभावी टकराव है"
+      }
+     },
+     "notice": [
+      {
+       "en": "Most collisions fail one of the three tests.",
+       "hi": "ज़्यादातर टकराव इन तीन में से एक में फेल होते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Hydrogen and oxygen have a very large activation energy. Use collision theory to explain why the mixture is stable at room temperature but explodes at a flame.",
+      "hi": "हाइड्रोजन और ऑक्सीजन की सक्रियण ऊर्जा बहुत बड़ी है। टकराव सिद्धांत से बताओ कि मिश्रण कमरे के तापमान पर स्थिर क्यों है पर आग पर फट क्यों जाता है।"
+     },
+     "steps": [
+      {
+       "en": "The two gases collide very often, so Z is large.",
+       "hi": "दोनों गैसें बहुत बार टकराती हैं, इसलिए Z बड़ा है।"
+      },
+      {
+       "en": "But Ea is large, so e^(-Ea/RT) is almost zero at 298 K: hardly any collision carries enough energy.",
+       "hi": "पर Ea बड़ी है, इसलिए 298 K पर e^(-Ea/RT) लगभग शून्य है: कम ही टकरावों में पर्याप्त ऊर्जा है।"
+      },
+      {
+       "en": "A flame raises T, the exponential grows quickly, and a huge number of collisions now count, so the reaction runs at once.",
+       "hi": "आग T बढ़ाती है, घातांक तेज़ी से बढ़ता है, और अब बहुत सारे टकराव गिने जाते हैं, इसलिए अभिक्रिया तुरंत चल पड़ती है।"
+      }
+     ],
+     "answer": {
+      "en": "At room temperature almost no collision reaches Ea, so the mixture waits; a flame supplies the energy and the rate jumps.",
+      "hi": "कमरे के तापमान पर लगभग कोई टकराव Ea तक नहीं पहुँचता, इसलिए मिश्रण रुका रहता है; आग ऊर्जा देती है और दर कूद जाती है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the same mixture is passed over a platinum catalyst at room temperature.",
+       "hi": "अब वही मिश्रण कमरे के तापमान पर प्लैटिनम उत्प्रेरक के ऊपर से गुज़ारा जाता है।"
+      },
+      "shown": [
+       {
+        "en": "The catalyst offers a path with a much lower Ea.",
+        "hi": "उत्प्रेरक बहुत कम Ea वाला रास्ता देता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "With the catalyst, at the same temperature",
+        "hi": "उत्प्रेरक के साथ, उसी तापमान पर"
+       },
+       "options": [
+        {
+         "en": "nothing changes",
+         "hi": "कुछ नहीं बदलता"
+        },
+        {
+         "en": "many more collisions are effective",
+         "hi": "बहुत ज़्यादा टकराव प्रभावी होते हैं"
+        },
+        {
+         "en": "Ea becomes zero",
+         "hi": "Ea शून्य हो जाती है"
+        },
+        {
+         "en": "the gases stop colliding",
+         "hi": "गैसें टकराना बंद कर देती हैं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "A lower barrier changes the count.",
+         "hi": "कम रुकावट गिनती बदलती है।"
+        },
+        {
+         "en": "A lower Ea lifts the exponential, so more collisions count.",
+         "hi": "कम Ea घातांक बढ़ाती है, इसलिए ज़्यादा टकराव गिने जाते हैं।"
+        },
+        {
+         "en": "A catalyst lowers Ea but does not remove it.",
+         "hi": "उत्प्रेरक Ea घटाता है, मिटाता नहीं।"
+        },
+        {
+         "en": "Collisions continue as before.",
+         "hi": "टकराव पहले जैसे चलते रहते हैं।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-chemistry-lech1-ch03-effective-collision",
+     "before": {
+      "en": "Sort each collision picture as effective or not, and say which of the three tests it fails.",
+      "hi": "हर टकराव के चित्र को प्रभावी या नहीं में छाँटो, और बताओ वह तीन में से कौन सी जाँच में फेल होता है।"
+     },
+     "after": {
+      "en": "Enough energy and the right direction are both needed; a hard hit at the wrong end still does nothing.",
+      "hi": "पर्याप्त ऊर्जा और सही दिशा दोनों चाहिए; ग़लत सिरे पर ज़ोरदार चोट भी कुछ नहीं करती।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which of the three conditions the collision is missing.",
+      "hi": "पूछो टकराव में तीन में से कौन सी शर्त ग़ायब है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two molecules collide gently at room temperature and nothing happens. The reason is",
+       "hi": "दो अणु कमरे के तापमान पर हल्के से टकराते हैं और कुछ नहीं होता। कारण है"
+      },
+      "options": [
+       {
+        "en": "there was no catalyst",
+        "hi": "उत्प्रेरक नहीं था"
+       },
+       {
+        "en": "they did not collide",
+        "hi": "वे टकराए नहीं"
+       },
+       {
+        "en": "the collision was below the threshold energy",
+        "hi": "टकराव देहली ऊर्जा से नीचे था"
+       },
+       {
+        "en": "the flask was too small",
+        "hi": "फ्लास्क बहुत छोटा था"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A catalyst is not always needed.",
+        "hi": "उत्प्रेरक हमेशा ज़रूरी नहीं।"
+       },
+       {
+        "en": "They did collide.",
+        "hi": "वे टकराए तो।"
+       },
+       {
+        "en": "Too little energy means no reaction.",
+        "hi": "कम ऊर्जा मतलब कोई अभिक्रिया नहीं।"
+       },
+       {
+        "en": "Flask size is not the point.",
+        "hi": "फ्लास्क का आकार मुद्दा नहीं।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If molecules collide, they must react.",
+      "hi": "अगर अणु टकराते हैं तो अभिक्रिया होनी ही चाहिए।"
+     },
+     "right": {
+      "en": "Only effective collisions react; most just bounce apart.",
+      "hi": "सिर्फ़ प्रभावी टकराव अभिक्रिया करते हैं; ज़्यादातर टकराकर लौट जाते हैं।"
+     },
+     "why": {
+      "en": "A collision needs enough energy and the right orientation before the bonds can break.",
+      "hi": "बंध टूटने से पहले टकराव में पर्याप्त ऊर्जा और सही दिशा चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Rate depends on collision frequency and the fraction with enough energy.",
+       "hi": "दर टकराव की आवृत्ति और पर्याप्त ऊर्जा वाले हिस्से पर निर्भर है।"
+      },
+      {
+       "en": "rate ∝ Z e^(-Ea/RT).",
+       "hi": "दर ∝ Z e^(-Ea/RT)।"
+      },
+      {
+       "en": "Orientation decides whether a hard collision counts.",
+       "hi": "दिशा तय करती है ज़ोरदार टकराव गिना जाए या नहीं।"
+      },
+      {
+       "en": "A large Ea makes a reaction almost still at room temperature.",
+       "hi": "बड़ी Ea अभिक्रिया को कमरे के तापमान पर लगभग रोक देती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The molecules do collide all the time, but almost none of those collisions carries the energy hydrogen and oxygen need, so the mixture waits for the flame.",
+      "hi": "अणु हर समय टकराते हैं, पर उनमें से लगभग कोई भी हाइड्रोजन और ऑक्सीजन की ज़रूरी ऊर्जा नहीं रखता, इसलिए मिश्रण आग का इंतज़ार करता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The molecules do collide all the time, but almost none of those collisions carries the large activation energy hydrogen and oxygen need, so the mixture waits; the flame supplies that energy and suddenly a huge number of collisions count.",
+      "hi": "अणु हर समय टकराते हैं, पर उनमें से लगभग कोई भी हाइड्रोजन और ऑक्सीजन की बड़ी सक्रियण ऊर्जा नहीं रखता, इसलिए मिश्रण रुका रहता है; आग वह ऊर्जा देती है और अचानक बहुत सारे टकराव गिने जाते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An effective collision needs",
+       "hi": "प्रभावी टकराव के लिए चाहिए"
+      },
+      "options": [
+       {
+        "en": "enough energy and the right orientation",
+        "hi": "पर्याप्त ऊर्जा और सही दिशा"
+       },
+       {
+        "en": "only a catalyst",
+        "hi": "सिर्फ़ उत्प्रेरक"
+       },
+       {
+        "en": "only high pressure",
+        "hi": "सिर्फ़ ऊँचा दबाव"
+       },
+       {
+        "en": "only a collision",
+        "hi": "सिर्फ़ टकराव"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both energy and direction decide it.",
+        "hi": "ऊर्जा और दिशा दोनों तय करते हैं।"
+       },
+       {
+        "en": "A catalyst only lowers the barrier.",
+        "hi": "उत्प्रेरक सिर्फ़ रुकावट घटाता है।"
+       },
+       {
+        "en": "Pressure changes concentration, not orientation.",
+        "hi": "दबाव सांद्रता बदलता है, दिशा नहीं।"
+       },
+       {
+        "en": "Most collisions are not effective.",
+        "hi": "ज़्यादातर टकराव प्रभावी नहीं होते।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In rate ∝ Z e^(-Ea/RT), Z stands for",
+       "hi": "दर ∝ Z e^(-Ea/RT) में Z बताता है"
+      },
+      "options": [
+       {
+        "en": "the collision frequency",
+        "hi": "टकराव की आवृत्ति"
+       },
+       {
+        "en": "the orientation factor",
+        "hi": "दिशा का गुणक"
+       },
+       {
+        "en": "the gas constant",
+        "hi": "गैस स्थिरांक"
+       },
+       {
+        "en": "the activation energy",
+        "hi": "सक्रियण ऊर्जा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Z counts how often particles meet.",
+        "hi": "Z बताता है कण कितनी बार मिलते हैं।"
+       },
+       {
+        "en": "Orientation is a separate factor P.",
+        "hi": "दिशा अलग गुणक P है।"
+       },
+       {
+        "en": "R is the gas constant.",
+        "hi": "R गैस स्थिरांक है।"
+       },
+       {
+        "en": "Ea is in the exponent.",
+        "hi": "Ea घातांक में है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A reaction with a very large Ea at room temperature is",
+       "hi": "बहुत बड़ी Ea वाली अभिक्रिया कमरे के तापमान पर"
+      },
+      "options": [
+       {
+        "en": "very fast",
+        "hi": "बहुत तेज़"
+       },
+       {
+        "en": "very slow",
+        "hi": "बहुत धीमी"
+       },
+       {
+        "en": "instantaneous",
+        "hi": "तुरंत"
+       },
+       {
+        "en": "impossible",
+        "hi": "असंभव"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The exponential is tiny.",
+        "hi": "घातांक बहुत छोटा है।"
+       },
+       {
+        "en": "Very few collisions clear the barrier.",
+        "hi": "बहुत कम टकराव रुकावट पार करते हैं।"
+       },
+       {
+        "en": "It would need a flame or a catalyst.",
+        "hi": "उसे आग या उत्प्रेरक चाहिए।"
+       },
+       {
+        "en": "It is slow, not impossible.",
+        "hi": "वह धीमी है, असंभव नहीं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two molecules hit hard but at the wrong end. The collision is",
+       "hi": "दो अणु ज़ोर से पर ग़लत सिरे पर टकराते हैं। टकराव है"
+      },
+      "options": [
+       {
+        "en": "at equilibrium",
+        "hi": "संतुलन पर"
+       },
+       {
+        "en": "effective",
+        "hi": "प्रभावी"
+       },
+       {
+        "en": "not effective",
+        "hi": "प्रभावी नहीं"
+       },
+       {
+        "en": "catalytic",
+        "hi": "उत्प्रेरकीय"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Equilibrium is about rates, not one collision.",
+        "hi": "संतुलन दरों की बात है, एक टकराव की नहीं।"
+       },
+       {
+        "en": "Orientation must also be right.",
+        "hi": "दिशा भी सही चाहिए।"
+       },
+       {
+        "en": "Wrong orientation wastes the energy.",
+        "hi": "ग़लत दिशा ऊर्जा बेकार करती है।"
+       },
+       {
+        "en": "No catalyst is involved.",
+        "hi": "यहाँ उत्प्रेरक नहीं।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Increasing the concentration of reactants increases the rate because",
+       "hi": "अभिकारकों की सांद्रता बढ़ाने से दर बढ़ती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "orientation improves",
+        "hi": "दिशा बेहतर होती है"
+       },
+       {
+        "en": "the threshold vanishes",
+        "hi": "देहली ग़ायब हो जाती है"
+       },
+       {
+        "en": "Ea falls",
+        "hi": "Ea घटती है"
+       },
+       {
+        "en": "particles collide more often",
+        "hi": "कण ज़्यादा बार टकराते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Orientation is not changed by concentration.",
+        "hi": "सांद्रता दिशा नहीं बदलती।"
+       },
+       {
+        "en": "The threshold stays.",
+        "hi": "देहली वही रहती है।"
+       },
+       {
+        "en": "Ea does not depend on concentration.",
+        "hi": "Ea सांद्रता पर निर्भर नहीं।"
+       },
+       {
+        "en": "More particles in each litre mean more meetings.",
+        "hi": "हर लीटर में ज़्यादा कण मतलब ज़्यादा मुलाक़ातें।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A catalyst raises the rate because it",
+       "hi": "उत्प्रेरक दर बढ़ाता है क्योंकि वह"
+      },
+      "options": [
+       {
+        "en": "lowers the threshold energy",
+        "hi": "देहली ऊर्जा घटाता है"
+       },
+       {
+        "en": "increases Z only",
+        "hi": "सिर्फ़ Z बढ़ाता है"
+       },
+       {
+        "en": "changes orientation only",
+        "hi": "सिर्फ़ दिशा बदलता है"
+       },
+       {
+        "en": "raises the temperature",
+        "hi": "तापमान बढ़ाता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A lower barrier lets more collisions count.",
+        "hi": "कम रुकावट ज़्यादा टकराव गिनने देती है।"
+       },
+       {
+        "en": "Z changes little.",
+        "hi": "Z बहुत कम बदलता है।"
+       },
+       {
+        "en": "Orientation is not its main effect.",
+        "hi": "दिशा उसका मुख्य असर नहीं।"
+       },
+       {
+        "en": "It works at the same temperature.",
+        "hi": "वह उसी तापमान पर काम करता है।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The fraction of collisions with energy above Ea is given by",
+       "hi": "Ea से ऊपर ऊर्जा वाले टकरावों का हिस्सा मिलता है"
+      },
+      "options": [
+       {
+        "en": "Z/Ea",
+        "hi": "Z/Ea"
+       },
+       {
+        "en": "e^(-Ea/RT)",
+        "hi": "e^(-Ea/RT)"
+       },
+       {
+        "en": "Ea/RT",
+        "hi": "Ea/RT"
+       },
+       {
+        "en": "RT/Ea",
+        "hi": "RT/Ea"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Z is a frequency.",
+        "hi": "Z आवृत्ति है।"
+       },
+       {
+        "en": "That exponential is the fraction.",
+        "hi": "वही घातांक हिस्सा है।"
+       },
+       {
+        "en": "That is the exponent, not the fraction.",
+        "hi": "वह घातांक है, हिस्सा नहीं।"
+       },
+       {
+        "en": "That is its reciprocal.",
+        "hi": "वह उलटा है।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which change does not raise the rate of a gas reaction?",
+       "hi": "कौन सा बदलाव गैस अभिक्रिया की दर नहीं बढ़ाता"
+      },
+      "options": [
+       {
+        "en": "compressing the gases",
+        "hi": "गैसें दबाना"
+       },
+       {
+        "en": "adding a catalyst",
+        "hi": "उत्प्रेरक डालना"
+       },
+       {
+        "en": "cooling the flask",
+        "hi": "फ्लास्क ठंडा करना"
+       },
+       {
+        "en": "raising the temperature",
+        "hi": "तापमान बढ़ाना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Compression raises concentration.",
+        "hi": "दबाना सांद्रता बढ़ाता है।"
+       },
+       {
+        "en": "A catalyst lowers the barrier.",
+        "hi": "उत्प्रेरक रुकावट घटाता है।"
+       },
+       {
+        "en": "Cooling slows both collisions and energy.",
+        "hi": "ठंडा करना टकराव और ऊर्जा दोनों घटाता है।"
+       },
+       {
+        "en": "Heat lifts the fraction above Ea.",
+        "hi": "गर्मी Ea से ऊपर का हिस्सा बढ़ाती है।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For 2A -> B, A falls at 0.020 mol L-1 s-1. The rate of reaction is",
+     "hi": "2A -> B में A 0.020 mol L-1 s-1 से घटता है। अभिक्रिया की दर है"
+    },
+    "options": [
+     {
+      "en": "0.020",
+      "hi": "0.020"
+     },
+     {
+      "en": "0.040",
+      "hi": "0.040"
+     },
+     {
+      "en": "0.0050",
+      "hi": "0.0050"
+     },
+     {
+      "en": "0.010",
+      "hi": "0.010"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The coefficient 2 is left out.",
+      "hi": "गुणांक 2 छूट गया।"
+     },
+     {
+      "en": "That multiplies by two.",
+      "hi": "यह दो से गुणा करता है।"
+     },
+     {
+      "en": "That divides by four.",
+      "hi": "यह चार से बाँटता है।"
+     },
+     {
+      "en": "0.020 ÷ 2 = 0.010.",
+      "hi": "0.020 ÷ 2 = 0.010।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The overall order of rate = k[A]^2[B] is",
+     "hi": "दर = k[A]^2[B] की कुल कोटि है"
+    },
+    "options": [
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "2 + 1 = 3.",
+      "hi": "2 + 1 = 3।"
+     },
+     {
+      "en": "Zero order has no concentrations.",
+      "hi": "शून्य कोटि में सांद्रता नहीं।"
+     },
+     {
+      "en": "That counts only B.",
+      "hi": "यह सिर्फ़ B गिनता है।"
+     },
+     {
+      "en": "That counts only A.",
+      "hi": "यह सिर्फ़ A गिनता है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "For a first order reaction, t½ is",
+     "hi": "प्रथम कोटि अभिक्रिया के लिए t½ है"
+    },
+    "options": [
+     {
+      "en": "0.693 k",
+      "hi": "0.693 k"
+     },
+     {
+      "en": "0.693 ÷ k",
+      "hi": "0.693 ÷ k"
+     },
+     {
+      "en": "k ÷ 0.693",
+      "hi": "k ÷ 0.693"
+     },
+     {
+      "en": "[A]0 ÷ 2k",
+      "hi": "[A]0 ÷ 2k"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That multiplies.",
+      "hi": "यह गुणा करता है।"
+     },
+     {
+      "en": "This is the standard form.",
+      "hi": "यह मानक रूप है।"
+     },
+     {
+      "en": "That inverts it.",
+      "hi": "यह उलट देता है।"
+     },
+     {
+      "en": "That is zero order.",
+      "hi": "वह शून्य कोटि है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A catalyst changes",
+     "hi": "उत्प्रेरक बदलता है"
+    },
+    "options": [
+     {
+      "en": "the reactants",
+      "hi": "अभिकारक"
+     },
+     {
+      "en": "ΔH",
+      "hi": "ΔH"
+     },
+     {
+      "en": "the activation energy",
+      "hi": "सक्रियण ऊर्जा"
+     },
+     {
+      "en": "the products",
+      "hi": "उत्पाद"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Reactants are unchanged.",
+      "hi": "अभिकारक नहीं बदलते।"
+     },
+     {
+      "en": "ΔH stays the same.",
+      "hi": "ΔH वही रहता है।"
+     },
+     {
+      "en": "A lower barrier is its whole job.",
+      "hi": "कम रुकावट ही उसका काम है।"
+     },
+     {
+      "en": "Products are unchanged.",
+      "hi": "उत्पाद नहीं बदलते।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "An effective collision needs",
+     "hi": "प्रभावी टकराव को चाहिए"
+    },
+    "options": [
+     {
+      "en": "neither",
+      "hi": "कोई नहीं"
+     },
+     {
+      "en": "energy only",
+      "hi": "सिर्फ़ ऊर्जा"
+     },
+     {
+      "en": "orientation only",
+      "hi": "सिर्फ़ दिशा"
+     },
+     {
+      "en": "both energy and orientation",
+      "hi": "ऊर्जा और दिशा दोनों"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Then every collision would react.",
+      "hi": "तब हर टकराव अभिक्रिया करता।"
+     },
+     {
+      "en": "Energy alone is not enough.",
+      "hi": "अकेली ऊर्जा काफ़ी नहीं।"
+     },
+     {
+      "en": "Orientation alone is not enough.",
+      "hi": "अकेली दिशा काफ़ी नहीं।"
+     },
+     {
+      "en": "Both tests must pass.",
+      "hi": "दोनों जाँच पास होनी चाहिए।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A first order reaction has k = 0.0693 s-1. Its half-life is",
+     "hi": "प्रथम कोटि अभिक्रिया का k = 0.0693 s-1 है। अर्धायु है"
+    },
+    "options": [
+     {
+      "en": "10 s",
+      "hi": "10 s"
+     },
+     {
+      "en": "69 s",
+      "hi": "69 s"
+     },
+     {
+      "en": "100 s",
+      "hi": "100 s"
+     },
+     {
+      "en": "1 s",
+      "hi": "1 s"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "0.693 ÷ 0.0693 = 10 s.",
+      "hi": "0.693 ÷ 0.0693 = 10 s।"
+     },
+     {
+      "en": "That multiplies.",
+      "hi": "यह गुणा करता है।"
+     },
+     {
+      "en": "That is ten times too long.",
+      "hi": "यह दस गुना ज़्यादा है।"
+     },
+     {
+      "en": "That needs k = 0.693.",
+      "hi": "इसके लिए k = 0.693 चाहिए।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In a zero order reaction, the rate",
+     "hi": "शून्य कोटि अभिक्रिया में दर"
+    },
+    "options": [
+     {
+      "en": "falls with concentration",
+      "hi": "सांद्रता के साथ घटती है"
+     },
+     {
+      "en": "does not depend on concentration",
+      "hi": "सांद्रता पर निर्भर नहीं"
+     },
+     {
+      "en": "rises with concentration",
+      "hi": "सांद्रता के साथ बढ़ती है"
+     },
+     {
+      "en": "is always zero",
+      "hi": "हमेशा शून्य है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Concentration is absent from the law.",
+      "hi": "सांद्रता नियम में नहीं है।"
+     },
+     {
+      "en": "That is what order zero means.",
+      "hi": "शून्य कोटि का यही मतलब है।"
+     },
+     {
+      "en": "That would be positive order.",
+      "hi": "वह धनात्मक कोटि होती।"
+     },
+     {
+      "en": "A zero order reaction still runs.",
+      "hi": "शून्य कोटि अभिक्रिया चलती है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Data: doubling [A] leaves the rate unchanged; doubling [B] makes it four times larger. The rate law is",
+     "hi": "डेटा: [A] दुगना करने पर दर वही; [B] दुगना करने पर चार गुनी। दर नियम है"
+    },
+    "options": [
+     {
+      "en": "rate = k[A][B]^2",
+      "hi": "दर = k[A][B]^2"
+     },
+     {
+      "en": "rate = k[A][B]",
+      "hi": "दर = k[A][B]"
+     },
+     {
+      "en": "rate = k[B]^2",
+      "hi": "दर = k[B]^2"
+     },
+     {
+      "en": "rate = k[A]^2",
+      "hi": "दर = k[A]^2"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That would make A first order.",
+      "hi": "तब A प्रथम कोटि होता।"
+     },
+     {
+      "en": "A would matter there.",
+      "hi": "वहाँ A का असर होता।"
+     },
+     {
+      "en": "A is zero order and B is second order.",
+      "hi": "A शून्य कोटि और B द्वितीय कोटि है।"
+     },
+     {
+      "en": "That is the other way round.",
+      "hi": "यह उलटा है।"
+     }
+    ],
+    "id": "test-q9",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A catalyst lowers the activation energy of a reaction.",
+     "hi": "उत्प्रेरक अभिक्रिया की सक्रियण ऊर्जा घटाता है।"
+    },
+    "reason": {
+     "en": "A catalyst provides an alternative path with a lower barrier.",
+     "hi": "उत्प्रेरक कम रुकावट वाला दूसरा रास्ता देता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the second is the reason.",
+      "hi": "दोनों सही और दूसरा कारण है।"
+     },
+     {
+      "en": "The reason explains it.",
+      "hi": "कारण इसे समझाता है।"
+     },
+     {
+      "en": "Both are true.",
+      "hi": "दोनों सही हैं।"
+     },
+     {
+      "en": "Both true, so the last does not fit.",
+      "hi": "दोनों सही, इसलिए आख़िरी नहीं।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A first order reaction's half-life does not change as it proceeds.",
+     "hi": "प्रथम कोटि अभिक्रिया की अर्धायु चलने पर नहीं बदलती।"
+    },
+    "reason": {
+     "en": "Its rate constant falls as the reactant is used up.",
+     "hi": "अभिकारक ख़त्म होने पर उसका दर स्थिरांक घटता है।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "The second statement is false.",
+      "hi": "दूसरा कथन ग़लत है।"
+     },
+     {
+      "en": "k is constant at a fixed temperature.",
+      "hi": "तय तापमान पर k स्थिर है।"
+     },
+     {
+      "en": "The half-life is fixed but k does not fall.",
+      "hi": "अर्धायु तय है पर k नहीं घटता।"
+     },
+     {
+      "en": "The assertion is true.",
+      "hi": "अभिकथन सही है।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Raising the temperature raises the rate of most reactions.",
+     "hi": "तापमान बढ़ाने से ज़्यादातर अभिक्रियाओं की दर बढ़ती है।"
+    },
+    "reason": {
+     "en": "The fraction of collisions with energy above Ea grows.",
+     "hi": "Ea से ऊपर ऊर्जा वाले टकरावों का हिस्सा बढ़ता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the second is why.",
+      "hi": "दोनों सही और दूसरा कारण है।"
+     },
+     {
+      "en": "The reason explains it.",
+      "hi": "कारण इसे समझाता है।"
+     },
+     {
+      "en": "Both are true.",
+      "hi": "दोनों सही हैं।"
+     },
+     {
+      "en": "Both true, so the last does not fit.",
+      "hi": "दोनों सही, इसलिए आख़िरी नहीं।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Molecularity can be a fraction.",
+     "hi": "आण्विकता भिन्न हो सकती है।"
+    },
+    "reason": {
+     "en": "It counts the particles colliding in one step.",
+     "hi": "वह एक चरण में टकराने वाले कण गिनती है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The assertion is false.",
+      "hi": "अभिकथन ग़लत है।"
+     },
+     {
+      "en": "The assertion is false, so this does not fit.",
+      "hi": "अभिकथन ग़लत है, इसलिए यह नहीं बैठता।"
+     },
+     {
+      "en": "Both would have to be true.",
+      "hi": "दोनों को सही होना चाहिए।"
+     },
+     {
+      "en": "A particle count is a whole number, so the assertion is false and the reason is true.",
+      "hi": "कणों की गिनती पूर्ण संख्या है, इसलिए अभिकथन ग़लत और कारण सही।"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A first order reaction starts at 0.200 M and its half-life is 15 minutes.",
+     "hi": "एक प्रथम कोटि अभिक्रिया 0.200 M से शुरू होती है और उसकी अर्धायु 15 मिनट है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The rate constant is",
+       "hi": "दर स्थिरांक है"
+      },
+      "options": [
+       {
+        "en": "0.693 min-1",
+        "hi": "0.693 min-1"
+       },
+       {
+        "en": "0.010 min-1",
+        "hi": "0.010 min-1"
+       },
+       {
+        "en": "0.023 min-1",
+        "hi": "0.023 min-1"
+       },
+       {
+        "en": "0.046 min-1",
+        "hi": "0.046 min-1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.693 is the numerator only.",
+        "hi": "0.693 सिर्फ़ अंश है।"
+       },
+       {
+        "en": "That is 15 ÷ 0.693 reversed wrongly.",
+        "hi": "यह 15 ÷ 0.693 उलटा है।"
+       },
+       {
+        "en": "That is the value from a 30 minute half-life.",
+        "hi": "वह 30 मिनट की अर्धायु का मान है।"
+       },
+       {
+        "en": "0.693 ÷ 15 = 0.046 min-1.",
+        "hi": "0.693 ÷ 15 = 0.046 min-1।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "The concentration after 30 minutes is",
+       "hi": "30 मिनट बाद सांद्रता है"
+      },
+      "options": [
+       {
+        "en": "0.050 M",
+        "hi": "0.050 M"
+       },
+       {
+        "en": "0.025 M",
+        "hi": "0.025 M"
+       },
+       {
+        "en": "0.150 M",
+        "hi": "0.150 M"
+       },
+       {
+        "en": "0.100 M",
+        "hi": "0.100 M"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two half-lives leave a quarter of 0.200 M.",
+        "hi": "दो अर्धायु 0.200 M का चौथाई छोड़ती हैं।"
+       },
+       {
+        "en": "That is three half-lives.",
+        "hi": "वह तीन अर्धायु हैं।"
+       },
+       {
+        "en": "Concentration falls, not rises.",
+        "hi": "सांद्रता घटती है, बढ़ती नहीं।"
+       },
+       {
+        "en": "That is one half-life.",
+        "hi": "वह एक अर्धायु है।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "The time for 75% completion is",
+       "hi": "75% पूरा होने का समय है"
+      },
+      "options": [
+       {
+        "en": "15 min",
+        "hi": "15 मिनट"
+       },
+       {
+        "en": "30 min",
+        "hi": "30 मिनट"
+       },
+       {
+        "en": "45 min",
+        "hi": "45 मिनट"
+       },
+       {
+        "en": "60 min",
+        "hi": "60 मिनट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 50%.",
+        "hi": "वह 50% है।"
+       },
+       {
+        "en": "75% needs two half-lives.",
+        "hi": "75% को दो अर्धायु चाहिए।"
+       },
+       {
+        "en": "That is three half-lives.",
+        "hi": "वह तीन अर्धायु हैं।"
+       },
+       {
+        "en": "That is four.",
+        "hi": "वह चार हैं।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "If the start were 0.400 M instead, the half-life would be",
+       "hi": "अगर शुरुआत 0.400 M होती तो अर्धायु होती"
+      },
+      "options": [
+       {
+        "en": "60 min",
+        "hi": "60 मिनट"
+       },
+       {
+        "en": "7.5 min",
+        "hi": "7.5 मिनट"
+       },
+       {
+        "en": "15 min",
+        "hi": "15 मिनट"
+       },
+       {
+        "en": "30 min",
+        "hi": "30 मिनट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is four times.",
+        "hi": "यह चार गुना है।"
+       },
+       {
+        "en": "That halves it wrongly.",
+        "hi": "यह ग़लत तरीक़े से आधा करता है।"
+       },
+       {
+        "en": "First order half-life does not depend on the start.",
+        "hi": "प्रथम कोटि की अर्धायु शुरुआत पर निर्भर नहीं।"
+       },
+       {
+        "en": "That doubles it.",
+        "hi": "यह दुगना करता है।"
+       }
+      ],
+      "bloom": "understand"
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A reaction's rate constant is measured at 300 K and 320 K and it rises from 2.0 × 10^-3 to 8.0 × 10^-3 s-1.",
+     "hi": "एक अभिक्रिया का दर स्थिरांक 300 K और 320 K पर नापा जाता है और 2.0 × 10^-3 से 8.0 × 10^-3 s-1 हो जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The rate constant has become",
+       "hi": "दर स्थिरांक हो गया है"
+      },
+      "options": [
+       {
+        "en": "eight times larger",
+        "hi": "आठ गुना"
+       },
+       {
+        "en": "unchanged",
+        "hi": "वही"
+       },
+       {
+        "en": "two times larger",
+        "hi": "दो गुना"
+       },
+       {
+        "en": "four times larger",
+        "hi": "चार गुना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would need 16.",
+        "hi": "उसके लिए 16 चाहिए।"
+       },
+       {
+        "en": "It changed.",
+        "hi": "वह बदला है।"
+       },
+       {
+        "en": "8 ÷ 2 = 4, not 2.",
+        "hi": "8 ÷ 2 = 4, 2 नहीं।"
+       },
+       {
+        "en": "8.0 ÷ 2.0 = 4.",
+        "hi": "8.0 ÷ 2.0 = 4।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "A four-fold rise over 20 K means the reaction",
+       "hi": "20 K में चार गुनी बढ़त मतलब अभिक्रिया"
+      },
+      "options": [
+       {
+        "en": "is strongly temperature dependent",
+        "hi": "तापमान पर ज़ोर से निर्भर"
+       },
+       {
+        "en": "has zero Ea",
+        "hi": "Ea शून्य है"
+       },
+       {
+        "en": "is zero order",
+        "hi": "शून्य कोटि है"
+       },
+       {
+        "en": "is not affected by temperature",
+        "hi": "तापमान से प्रभावित नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A big jump over a small rise means a large Ea.",
+        "hi": "छोटी बढ़त पर बड़ी छलांग बड़ी Ea बताती है।"
+       },
+       {
+        "en": "Zero Ea would leave k almost fixed.",
+        "hi": "शून्य Ea k को लगभग स्थिर रखती।"
+       },
+       {
+        "en": "Order is about concentrations.",
+        "hi": "कोटि सांद्रताओं की बात है।"
+       },
+       {
+        "en": "It clearly is affected.",
+        "hi": "वह साफ़ प्रभावित है।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "The unit s-1 tells us the reaction is",
+       "hi": "s-1 इकाई बताती है अभिक्रिया है"
+      },
+      "options": [
+       {
+        "en": "zero order",
+        "hi": "शून्य कोटि"
+       },
+       {
+        "en": "first order",
+        "hi": "प्रथम कोटि"
+       },
+       {
+        "en": "second order",
+        "hi": "द्वितीय कोटि"
+       },
+       {
+        "en": "third order",
+        "hi": "तृतीय कोटि"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Zero order has mol L-1 s-1.",
+        "hi": "शून्य कोटि में mol L-1 s-1।"
+       },
+       {
+        "en": "First order gives s-1.",
+        "hi": "प्रथम कोटि s-1 देती है।"
+       },
+       {
+        "en": "Second order has mol-1 L s-1.",
+        "hi": "द्वितीय कोटि में mol-1 L s-1।"
+       },
+       {
+        "en": "Third order differs again.",
+        "hi": "तृतीय कोटि फिर अलग है।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "Adding a catalyst at 300 K would",
+       "hi": "300 K पर उत्प्रेरक डालने से"
+      },
+      "options": [
+       {
+        "en": "stop the reaction",
+        "hi": "अभिक्रिया रुकती"
+       },
+       {
+        "en": "raise Ea",
+        "hi": "Ea बढ़ती"
+       },
+       {
+        "en": "lower Ea and raise k",
+        "hi": "Ea घटती और k बढ़ता"
+       },
+       {
+        "en": "change ΔH",
+        "hi": "ΔH बदलती"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It speeds it up.",
+        "hi": "वह इसे तेज़ करता है।"
+       },
+       {
+        "en": "A catalyst lowers it.",
+        "hi": "उत्प्रेरक उसे घटाता है।"
+       },
+       {
+        "en": "A lower barrier raises k at the same temperature.",
+        "hi": "कम रुकावट उसी तापमान पर k बढ़ाती है।"
+       },
+       {
+        "en": "ΔH is untouched.",
+        "hi": "ΔH नहीं छूती।"
+       }
+      ],
+      "bloom": "understand"
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "Zinc granules react with dilute acid giving hydrogen. The same mass of zinc powder reacts much faster, and warming the acid speeds both up.",
+     "hi": "ज़िंक के दाने तनु अम्ल से अभिक्रिया कर हाइड्रोजन देते हैं। उतनी ही ज़िंक पाउडर बहुत ज़्यादा तेज़ अभिक्रिया करती है, और अम्ल गर्म करने पर दोनों तेज़ हो जाती हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Powder reacts faster because it has",
+       "hi": "पाउडर तेज़ अभिक्रिया करता है क्योंकि उसका"
+      },
+      "options": [
+       {
+        "en": "a lower Ea",
+        "hi": "Ea कम है"
+       },
+       {
+        "en": "a different product",
+        "hi": "उत्पाद अलग है"
+       },
+       {
+        "en": "more mass",
+        "hi": "द्रव्यमान ज़्यादा है"
+       },
+       {
+        "en": "more surface area",
+        "hi": "सतह का क्षेत्र ज़्यादा है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Ea is a property of the reaction.",
+        "hi": "Ea अभिक्रिया का गुण है।"
+       },
+       {
+        "en": "The product is the same.",
+        "hi": "उत्पाद वही है।"
+       },
+       {
+        "en": "The mass is the same.",
+        "hi": "द्रव्यमान वही है।"
+       },
+       {
+        "en": "More exposed surface means more collisions.",
+        "hi": "ज़्यादा खुली सतह मतलब ज़्यादा टकराव।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "Warming the acid raises the rate because",
+       "hi": "अम्ल गर्म करने से दर बढ़ती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "more collisions carry enough energy",
+        "hi": "ज़्यादा टकरावों में पर्याप्त ऊर्जा होती है"
+       },
+       {
+        "en": "zinc melts",
+        "hi": "ज़िंक पिघलता है"
+       },
+       {
+        "en": "the acid gets stronger",
+        "hi": "अम्ल तेज़ होता है"
+       },
+       {
+        "en": "Ea falls",
+        "hi": "Ea घटती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The exponential grows with T.",
+        "hi": "घातांक T के साथ बढ़ता है।"
+       },
+       {
+        "en": "The acid is far below zinc's melting point.",
+        "hi": "अम्ल ज़िंक के गलनांक से बहुत नीचे है।"
+       },
+       {
+        "en": "Strength is about ions, not heat.",
+        "hi": "तेज़ी आयनों की बात है, गर्मी की नहीं।"
+       },
+       {
+        "en": "Ea does not depend on T.",
+        "hi": "Ea T पर निर्भर नहीं।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "Doubling the acid concentration with the same zinc",
+       "hi": "उसी ज़िंक के साथ अम्ल की सांद्रता दुगनी करने से"
+      },
+      "options": [
+       {
+        "en": "changes the product",
+        "hi": "उत्पाद बदलता है"
+       },
+       {
+        "en": "doubles the collisions and so the rate",
+        "hi": "टकराव और इसलिए दर दुगनी होती है"
+       },
+       {
+        "en": "has no effect",
+        "hi": "कोई असर नहीं"
+       },
+       {
+        "en": "stops the reaction",
+        "hi": "अभिक्रिया रुकती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The product stays hydrogen.",
+        "hi": "उत्पाद हाइड्रोजन ही रहता है।"
+       },
+       {
+        "en": "More acid particles in each litre.",
+        "hi": "हर लीटर में ज़्यादा अम्ल कण।"
+       },
+       {
+        "en": "Concentration is in the rate law.",
+        "hi": "सांद्रता दर नियम में है।"
+       },
+       {
+        "en": "It runs faster.",
+        "hi": "वह तेज़ चलती है।"
+       }
+      ],
+      "bloom": "understand"
+     },
+     {
+      "q": {
+       "en": "The reaction slows down as it proceeds because",
+       "hi": "अभिक्रिया चलने पर धीमी होती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "temperature falls at once",
+        "hi": "तापमान तुरंत गिरता है"
+       },
+       {
+        "en": "the acid gets stronger",
+        "hi": "अम्ल तेज़ होता है"
+       },
+       {
+        "en": "the acid is used up",
+        "hi": "अम्ल ख़र्च होता है"
+       },
+       {
+        "en": "zinc gets heavier",
+        "hi": "ज़िंक भारी होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The fall is from concentration.",
+        "hi": "गिरावट सांद्रता से है।"
+       },
+       {
+        "en": "It is consumed, not strengthened.",
+        "hi": "वह ख़र्च होता है, तेज़ नहीं होता।"
+       },
+       {
+        "en": "Less acid means fewer collisions.",
+        "hi": "कम अम्ल मतलब कम टकराव।"
+       },
+       {
+        "en": "Zinc loses mass as it dissolves.",
+        "hi": "ज़िंक घुलकर द्रव्यमान खोती है।"
+       }
+      ],
+      "bloom": "understand"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Write the integrated rate equation for a first order reaction and say what a plot of log[A] against t looks like.",
+     "hi": "प्रथम कोटि अभिक्रिया का समाकलित दर समीकरण लिखो और बताओ log[A] बनाम t की रेखा कैसी होती है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "k = (2.303/t) log([A]0/[A]), which rearranges to log[A] = log[A]0 − (k/2.303)t. A plot of log[A] against t is a straight line with slope −k/2.303.",
+     "hi": "k = (2.303/t) log([A]0/[A]), जिसे log[A] = log[A]0 − (k/2.303)t लिख सकते हैं। log[A] बनाम t की रेखा सीधी होती है जिसकी ढाल −k/2.303 है।"
+    },
+    "rubric": [
+     {
+      "en": "Writes the equation with 2.303.",
+      "hi": "2.303 के साथ समीकरण लिखा।"
+     },
+     {
+      "en": "Says the plot is a falling straight line.",
+      "hi": "कहा कि रेखा नीचे जाती सीधी है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why can the order of a reaction not be read from its balanced equation?",
+     "hi": "अभिक्रिया की कोटि उसके संतुलित समीकरण से क्यों नहीं पढ़ी जा सकती?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The equation only lists what goes in and what comes out. The rate is set by the slowest step of the mechanism, and the order records what the experiments show about that step, so it can be zero, fractional, or different from the coefficients.",
+     "hi": "समीकरण सिर्फ़ बताता है क्या अंदर जाता और क्या बाहर आता है। दर क्रियाविधि का सबसे धीमा चरण तय करता है, और कोटि उस चरण के बारे में प्रयोग जो दिखाते हैं वही लिखती है, इसलिए वह शून्य, भिन्न या गुणांकों से अलग हो सकती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the rate comes from the slow step.",
+      "hi": "कहा कि दर धीमे चरण से आती है।"
+     },
+     {
+      "en": "Says order is experimental.",
+      "hi": "कहा कि कोटि प्रयोग से मिलती है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why a small rise in temperature makes a large change in rate.",
+     "hi": "तापमान की छोटी बढ़त दर में बड़ा बदलाव क्यों करती है, समझाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The fraction of collisions with energy above Ea is e^(-Ea/RT), and that exponential is very sensitive to temperature. A 10 K rise near room temperature raises that fraction so much that k roughly doubles.",
+     "hi": "Ea से ऊपर ऊर्जा वाले टकरावों का हिस्सा e^(-Ea/RT) है, और वह घातांक तापमान के प्रति बहुत संवेदी है। कमरे के तापमान के पास 10 K की बढ़त उस हिस्से को इतना बढ़ा देती है कि k लगभग दुगना हो जाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Names the exponential fraction.",
+      "hi": "घातांक वाला हिस्सा बताया।"
+     },
+     {
+      "en": "Links it to the doubling of k.",
+      "hi": "इसे k के दुगने होने से जोड़ा।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "A catalyst speeds up a reaction but does not change the amount of product formed at equilibrium. Explain.",
+     "hi": "उत्प्रेरक अभिक्रिया तेज़ करता है पर संतुलन पर बनने वाले उत्पाद की मात्रा नहीं बदलता। समझाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "It lowers the activation energy of both the forward and the backward reaction equally, so the reaction reaches the same equilibrium sooner. The equilibrium position depends on ΔH and temperature, not on the path.",
+     "hi": "वह आगे और पीछे दोनों अभिक्रियाओं की सक्रियण ऊर्जा बराबर घटाता है, इसलिए अभिक्रिया वही संतुलन जल्दी पा लेती है। संतुलन की स्थिति ΔH और तापमान पर निर्भर है, रास्ते पर नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Says both directions are lowered equally.",
+      "hi": "कहा कि दोनों दिशाओं की ऊर्जा बराबर घटती है।"
+     },
+     {
+      "en": "Says equilibrium depends on ΔH and T.",
+      "hi": "कहा कि संतुलन ΔH और T पर निर्भर है।"
+     }
+    ],
+    "id": "test-q20"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "For the reaction A -> products the following data are given: [A]0 = 0.100 M, and after 20 minutes [A] = 0.050 M; after 40 minutes [A] = 0.025 M. (a) Show that the reaction is first order. (b) Find k in min-1. (c) Find the half-life and the time for 87.5% completion. (d) State what happens to the rate if [A]0 is doubled. (e) Name one industrial use of knowing such a rate law.",
+     "hi": "A -> उत्पाद के लिए डेटा: [A]0 = 0.100 M, और 20 मिनट बाद [A] = 0.050 M; 40 मिनट बाद [A] = 0.025 M। (a) दिखाओ कि अभिक्रिया प्रथम कोटि है। (b) k को min-1 में निकालो। (c) अर्धायु और 87.5% पूरा होने का समय निकालो। (d) बताओ [A]0 दुगना करने पर दर का क्या होगा। (e) ऐसा दर नियम जानने का एक औद्योगिक उपयोग बताओ।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) Each 20 minutes halves the concentration: 0.100 to 0.050 to 0.025. A fixed fraction going in equal times is the signature of first order. (b) k = 0.693 ÷ 20 = 0.0347 min-1, or from the integrated form k = (2.303/20) log 2 = 0.0347. (c) Half-life 20 minutes; 87.5% completion leaves 12.5%, which is three halvings, so 60 minutes. (d) For first order the rate doubles when [A]0 doubles, because rate = k[A]. (e) A drug's shelf life or a food's best-before date is set from such a rate law, so a pharmacist can say when a syrup will fall below its stated strength.",
+     "hi": "(a) हर 20 मिनट सांद्रता आधी करते हैं: 0.100 से 0.050 से 0.025। बराबर समय में तय हिस्सा जाना प्रथम कोटि की पहचान है। (b) k = 0.693 ÷ 20 = 0.0347 min-1, या समाकलित रूप से k = (2.303/20) log 2 = 0.0347। (c) अर्धायु 20 मिनट; 87.5% पूरा होने पर 12.5% बचता है, यानी तीन बार आधा, इसलिए 60 मिनट। (d) प्रथम कोटि में [A]0 दुगना करने पर दर दुगनी होती है, क्योंकि दर = k[A]। (e) दवा की शेल्फ़ लाइफ़ या खाने की बेस्ट-बिफ़ोर तारीख़ ऐसे दर नियम से तय होती है, जिससे फ़ार्मासिस्ट बता सके कि सिरप कब अपनी तय ताक़त से नीचे गिरेगा।"
+    },
+    "rubric": [
+     {
+      "en": "Shows equal halvings in equal times.",
+      "hi": "बराबर समय में बराबर आधा होना दिखाया।"
+     },
+     {
+      "en": "k = 0.0347 min-1 with working.",
+      "hi": "k = 0.0347 min-1, हिसाब के साथ।"
+     },
+     {
+      "en": "Half-life 20 min and 60 min for 87.5%.",
+      "hi": "अर्धायु 20 मिनट और 87.5% के लिए 60 मिनट।"
+     },
+     {
+      "en": "Rate doubles when [A]0 doubles.",
+      "hi": "[A]0 दुगना करने पर दर दुगनी।"
+     },
+     {
+      "en": "Names a real use such as a shelf life.",
+      "hi": "शेल्फ़ लाइफ़ जैसा असली उपयोग बताया।"
+     }
+    ],
+    "id": "test-q21"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lech103"
+ }
+}

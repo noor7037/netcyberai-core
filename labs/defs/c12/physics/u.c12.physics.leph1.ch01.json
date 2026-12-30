@@ -68,8 +68,10 @@
   {
    "n": "1.9",
    "title": "Electric flux",
-   "labs": [],
-   "why_no_lab": "Flux is the field passing through a surface, an idea best shown by the reader's drawing of a tilted surface in a field."
+   "labs": [
+    "c12-physics-leph1-ch01-flux-angle"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.10",
@@ -82,8 +84,10 @@
   {
    "n": "1.11",
    "title": "Dipole in a uniform external field: torque",
-   "labs": [],
-   "why_no_lab": "The torque p × E on a dipole needs a uniform field between plates, which the reader's diagram and a worked example teach clearly."
+   "labs": [
+    "c12-physics-leph1-ch01-dipole-torque"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.12",
@@ -1222,6 +1226,354 @@
      "say": {
       "en": "Explore freely: drag the two charges a little apart and back. Watch the lines between them thin out as they separate.",
       "hi": "अब ख़ुद आज़माओ: दोनों आवेशों को थोड़ा दूर करो और फिर पास लाओ। देखो अलग होने पर उनके बीच की रेखाएँ कैसे विरल होती हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-physics-leph1-ch01-flux-angle",
+   "topic": "1.9",
+   "template": "grapher",
+   "title": {
+    "en": "Flux through a tilting area",
+    "hi": "तिरछी होती सतह से फ़्लक्स"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "trig",
+    "expr": "a*cos(x)",
+    "params": {
+     "a": [
+      0.2,
+      1,
+      1
+     ]
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you touch the slider: at which angle is the flux through a flat area the largest?",
+      "hi": "स्लाइडर छूने से पहले सोचो: किस कोण पर सपाट सतह से फ़्लक्स सबसे ज़्यादा होगा?"
+     },
+     "options": [
+      {
+       "id": "zero",
+       "en": "When the area faces the field squarely",
+       "hi": "जब सतह क्षेत्र की सीध में हो"
+      },
+      {
+       "id": "ninety",
+       "en": "When the area is edge-on to the field",
+       "hi": "जब सतह क्षेत्र के किनारे पर हो"
+      },
+      {
+       "id": "same",
+       "en": "The angle makes no difference",
+       "hi": "कोण से कोई फ़र्क़ नहीं पड़ता"
+      }
+     ],
+     "answer": "zero"
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "changed",
+     "say": {
+      "en": "Move the slider a and watch the height of the curve. This sets how strong the field is.",
+      "hi": "स्लाइडर a आगे-पीछे करो और वक्र की ऊँचाई देखो। यह क्षेत्र की ताक़त तय करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:x",
+     "expect": "changed",
+     "say": {
+      "en": "Now slide x along the angle axis and watch the curve fall and turn over.",
+      "hi": "अब x को कोण वाली धुरी पर खिसकाओ और वक्र को गिरते और उलटते देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Flux through a flat area is E A cos θ. At θ = 0 the area faces the field and cos θ = 1, so the flux is largest. At θ = 90° the area is edge-on, cos θ = 0 and no field crosses it. Past 90° the flux turns negative because the field enters the other face.",
+      "hi": "सपाट सतह से फ़्लक्स E A cos θ होता है। θ = 0 पर सतह क्षेत्र की सीध में है और cos θ = 1, इसलिए फ़्लक्स सबसे ज़्यादा। θ = 90° पर सतह किनारे पर है, cos θ = 0 और कोई क्षेत्र उसे पार नहीं करता। 90° के बाद फ़्लक्स ऋणात्मक हो जाता है क्योंकि क्षेत्र दूसरी सतह से घुसता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A flat sheet is turned so its normal makes 60° with a field of 200 N/C. Its area is 0.5 m². The flux is",
+        "hi": "एक सपाट चादर घुमाई जाती है ताकि उसका अभिलंब 200 N/C के क्षेत्र से 60° बनाए। क्षेत्रफल 0.5 वर्ग मीटर है। फ़्लक्स है"
+       },
+       "options": [
+        {
+         "en": "50 N m² C⁻¹",
+         "hi": "50 न्यूटन·मीटर² प्रति कूलॉम"
+        },
+        {
+         "en": "100 N m² C⁻¹",
+         "hi": "100 न्यूटन·मीटर² प्रति कूलॉम"
+        },
+        {
+         "en": "87 N m² C⁻¹",
+         "hi": "87 न्यूटन·मीटर² प्रति कूलॉम"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "EA cos 60° = 200 × 0.5 × 0.5 = 50.",
+        "hi": "EA cos 60° = 200 × 0.5 × 0.5 = 50।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is EA without the cosine.",
+         "hi": "वह बिना कोसाइन के EA है।"
+        },
+        {
+         "en": "That uses sin 60° instead of cos 60°.",
+         "hi": "वह cos 60° की जगह sin 60° लेता है।"
+        },
+        {
+         "en": "Flux is zero only when the sheet is edge-on.",
+         "hi": "फ़्लक्स सिर्फ़ किनारे पर होने पर शून्य होता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "At what angle to the field is the flux through a given area zero?",
+        "hi": "क्षेत्र से किस कोण पर किसी दिए क्षेत्रफल से फ़्लक्स शून्य होता है?"
+       },
+       "options": [
+        {
+         "en": "0°",
+         "hi": "शून्य अंश"
+        },
+        {
+         "en": "45°",
+         "hi": "45 अंश"
+        },
+        {
+         "en": "90°",
+         "hi": "90 अंश"
+        },
+        {
+         "en": "180°",
+         "hi": "180 अंश"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "At 90° the area is edge-on, so no field line crosses it.",
+        "hi": "90° पर सतह किनारे पर है, इसलिए कोई क्षेत्र रेखा उसे पार नहीं करती।"
+       },
+       "wrong": [
+        {
+         "en": "At 0° the flux is largest, not zero.",
+         "hi": "0° पर फ़्लक्स सबसे ज़्यादा है, शून्य नहीं।"
+        },
+        {
+         "en": "At 45° cos 45° is about 0.71, not zero.",
+         "hi": "45° पर cos 45° लगभग 0.71 है, शून्य नहीं।"
+        },
+        "",
+        {
+         "en": "At 180° the size is the same as at 0°, only the sign flips.",
+         "hi": "180° पर मान 0° जितना ही है, सिर्फ़ चिह्न बदलता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide a up and down and watch how the peak grows, then slide x past 90° and see the curve go below the axis.",
+      "hi": "a को ऊपर-नीचे करो और देखो शिखर कैसे बढ़ता है, फिर x को 90° के पार ले जाओ और वक्र को अक्ष के नीचे जाते देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-physics-leph1-ch01-dipole-torque",
+   "topic": "1.11",
+   "template": "grapher",
+   "title": {
+    "en": "Torque on a dipole against angle",
+    "hi": "कोण के साथ द्विध्रुव पर बलाघूर्ण"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "trig",
+    "expr": "a*sin(x)",
+    "params": {
+     "a": [
+      0.2,
+      1,
+      1
+     ]
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A dipole sits in a uniform field. At which angle is the torque on it the largest?",
+      "hi": "एक द्विध्रुव एक-से बाहरी क्षेत्र में है। किस कोण पर उस पर बलाघूर्ण सबसे ज़्यादा होगा?"
+     },
+     "options": [
+      {
+       "id": "along",
+       "en": "When it lines up with the field",
+       "hi": "जब वह क्षेत्र की सीध में हो"
+      },
+      {
+       "id": "across",
+       "en": "When it lies across the field",
+       "hi": "जब वह क्षेत्र के आर-पार हो"
+      },
+      {
+       "id": "same",
+       "en": "The torque is the same at every angle",
+       "hi": "हर कोण पर बलाघूर्ण एक जैसा है"
+      }
+     ],
+     "answer": "across"
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "changed",
+     "say": {
+      "en": "Slide a to change the strength of the dipole and the field together, and watch the height of the curve.",
+      "hi": "स्लाइडर a से द्विध्रुव और क्षेत्र की ताक़त बदलो और वक्र की ऊँचाई देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:x",
+     "expect": "changed",
+     "say": {
+      "en": "Slide x along the angle axis and find the two angles where the torque falls to zero.",
+      "hi": "x को कोण वाली धुरी पर खिसकाओ और वे दो कोण खोजो जहाँ बलाघूर्ण शून्य हो जाता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The torque on a dipole is p E sin θ. At θ = 0 the two forces act along the same line and cancel, so there is no turning effect even though the forces are there. At θ = 90° they are farthest apart and the torque is p E. At 180° the dipole is again in line, but this time it is the unstable position.",
+      "hi": "द्विध्रुव पर बलाघूर्ण p E sin θ होता है। θ = 0 पर दोनों बल एक ही रेखा में लगते हैं और कट जाते हैं, इसलिए बल होने पर भी मोड़ने का असर नहीं। θ = 90° पर वे सबसे दूर हैं और बलाघूर्ण p E है। 180° पर द्विध्रुव फिर सीध में है, पर इस बार वह अस्थिर स्थिति है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A dipole of moment 2 × 10⁻⁸ C·m lies at 30° to a field of 5 × 10⁴ N/C. The torque is",
+        "hi": "2 × 10⁻⁸ C·m आघूर्ण का द्विध्रुव 5 × 10⁴ N/C के क्षेत्र से 30° पर है। बलाघूर्ण है"
+       },
+       "options": [
+        {
+         "en": "5 × 10⁻⁴ N m",
+         "hi": "5 × 10⁻⁴ न्यूटन·मीटर"
+        },
+        {
+         "en": "1 × 10⁻³ N m",
+         "hi": "1 × 10⁻³ न्यूटन·मीटर"
+        },
+        {
+         "en": "8.7 × 10⁻⁴ N m",
+         "hi": "8.7 × 10⁻⁴ न्यूटन·मीटर"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "pE sin 30° = 2 × 10⁻⁸ × 5 × 10⁴ × 0.5 = 5 × 10⁻⁴.",
+        "hi": "pE sin 30° = 2 × 10⁻⁸ × 5 × 10⁴ × 0.5 = 5 × 10⁻⁴।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is pE without the sine.",
+         "hi": "वह बिना साइन के pE है।"
+        },
+        {
+         "en": "That uses cos 30° instead of sin 30°.",
+         "hi": "वह sin 30° की जगह cos 30° लेता है।"
+        },
+        {
+         "en": "The torque is zero only when the dipole lines up with the field.",
+         "hi": "बलाघूर्ण सिर्फ़ तब शून्य है जब द्विध्रुव क्षेत्र की सीध में हो।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which position of a dipole in a uniform field is stable?",
+        "hi": "एक-से क्षेत्र में द्विध्रुव की कौन सी स्थिति स्थिर है?"
+       },
+       "options": [
+        {
+         "en": "Dipole along the field",
+         "hi": "द्विध्रुव क्षेत्र की सीध में"
+        },
+        {
+         "en": "Dipole against the field",
+         "hi": "द्विध्रुव क्षेत्र के उलट"
+        },
+        {
+         "en": "Dipole across the field",
+         "hi": "द्विध्रुव क्षेत्र के आर-पार"
+        },
+        {
+         "en": "Every position is stable",
+         "hi": "हर स्थिति स्थिर है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Along the field a small turn produces a torque that brings it back.",
+        "hi": "क्षेत्र की सीध में छोटा-सा मोड़ ऐसा बलाघूर्ण देता है जो उसे लौटा लाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Against the field a small turn pushes it further away.",
+         "hi": "क्षेत्र के उलट छोटा मोड़ उसे और दूर धकेलता है।"
+        },
+        {
+         "en": "Across the field the torque is largest, so it cannot stay.",
+         "hi": "आर-पार बलाघूर्ण सबसे ज़्यादा है, इसलिए वह रुक नहीं सकता।"
+        },
+        {
+         "en": "Only two positions have zero torque, one stable and one not.",
+         "hi": "सिर्फ़ दो स्थितियों में बलाघूर्ण शून्य है, एक स्थिर और एक नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try a small a and then a large a. The shape stays a sine curve; only its height changes.",
+      "hi": "पहले छोटा a और फिर बड़ा a लो। आकार साइन वक्र ही रहता है; सिर्फ़ ऊँचाई बदलती है।"
      }
     }
    ]

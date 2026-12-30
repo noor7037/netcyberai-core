@@ -1,0 +1,3575 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh1.ch02",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh1",
+ "number": 2,
+ "title": {
+  "en": "Inverse Trigonometric Functions",
+  "hi": "प्रतिलोम त्रिकोणमितीय फलन"
+ },
+ "big_idea": {
+  "en": "A repeating trigonometric function can be undone only after we keep one short piece of it, and the answer that piece gives is the principal value.",
+  "hi": "दोहराता त्रिकोणमितीय फलन तभी उलटा जा सकता है जब उसका एक छोटा टुकड़ा रखें, और उस टुकड़े से मिला उत्तर ही मुख्य मान है।"
+ },
+ "outcomes": [
+  {
+   "en": "Explain why a trigonometric function needs a restriction before it can be inverted.",
+   "hi": "बताना कि त्रिकोणमितीय फलन को उलटने से पहले सीमा क्यों चाहिए।"
+  },
+  {
+   "en": "Write the domain and principal range of sin⁻¹, cos⁻¹ and tan⁻¹.",
+   "hi": "sin⁻¹, cos⁻¹ और tan⁻¹ का प्रांत और मुख्य परिसर लिखना।"
+  },
+  {
+   "en": "Evaluate principal values and sums using the inverse identities.",
+   "hi": "प्रतिलोम सर्वसमिकाओं से मुख्य मान और जोड़ निकालना।"
+  },
+  {
+   "en": "Use an inverse trigonometric function in a real measurement such as a ladder or a roof panel.",
+   "hi": "सीढ़ी या छत के पैनल जैसी असली नाप में प्रतिलोम त्रिकोणमितीय फलन का इस्तेमाल करना।"
+  }
+ ],
+ "minutes": 80,
+ "hook": {
+  "scene": {
+   "en": "A fitter holds two roof pieces at angles whose sines are 0.6 and 0.8 and wants the joint to be a right angle. He checks it with a formula instead of a protractor.",
+   "hi": "फिटर दो छत के टुकड़े ऐसे कोणों पर रखता है जिनके साइन 0.6 और 0.8 हैं और जोड़ समकोण चाहता है। वह कोणमापक की जगह सूत्र से जाँचता है।"
+  },
+  "question": {
+   "en": "How can inverse trigonometric values be combined without measuring the angles?",
+   "hi": "कोण नापे बिना प्रतिलोम त्रिकोणमितीय मान कैसे जोड़े जा सकते हैं?"
+  },
+  "answered_in": "t03"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: why inverse trigonometric functions are needed",
+    "hi": "भूमिका: प्रतिलोम त्रिकोणमितीय फलन क्यों चाहिए"
+   },
+   "short": {
+    "en": "Why an inverse is needed",
+    "hi": "प्रतिलोम क्यों चाहिए"
+   },
+   "minutes": 12,
+   "ncert": [
+    "2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Say why sin x has no inverse on all of R.",
+     "hi": "बताना कि पूरे R पर sin x का प्रतिलोम क्यों नहीं है।"
+    },
+    {
+     "en": "Explain what a restriction of the domain does.",
+     "hi": "प्रांत को सीमित करने से क्या होता है, यह समझाना।"
+    },
+    {
+     "en": "Read a principal value as the one angle the inverse returns.",
+     "hi": "मुख्य मान को वह एक कोण मानना जो प्रतिलोम लौटाता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Inverse function",
+     "hi": "प्रतिलोम फलन",
+     "gloss": {
+      "en": "A function that undoes another and gives back the input.",
+      "hi": "ऐसा फलन जो दूसरे को उलटकर इनपुट लौटाए।"
+     }
+    },
+    {
+     "en": "Restriction",
+     "hi": "सीमा",
+     "gloss": {
+      "en": "Keeping only part of a function's domain so that it becomes one-one.",
+      "hi": "प्रांत का सिर्फ़ एक हिस्सा रखना ताकि फलन एकैकी हो जाए।"
+     }
+    },
+    {
+     "en": "Principal value",
+     "hi": "मुख्य मान",
+     "gloss": {
+      "en": "The single angle an inverse trigonometric function is allowed to return.",
+      "hi": "वह अकेला कोण जो प्रतिलोम त्रिकोणमितीय फलन लौटा सकता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: sin 30° equals",
+      "hi": "कक्षा 11: sin 30° बराबर है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "1/2",
+       "hi": "1/2"
+      },
+      "options": [
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "√3/2",
+        "hi": "√3/2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "sin 30° is one half.",
+        "hi": "sin 30°, आधा है।"
+       },
+       {
+        "en": "That is sin 60°.",
+        "hi": "वह sin 60° है।"
+       },
+       {
+        "en": "That is sin 90°.",
+        "hi": "वह sin 90° है।"
+       },
+       {
+        "en": "That is sin 0°.",
+        "hi": "वह sin 0° है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A surveyor knows the height of a hill is half the length of the wire to its top. He wants the angle the wire makes with the ground.",
+      "hi": "सर्वेयर जानता है कि पहाड़ी की ऊँचाई उसके शिखर तक तार की लंबाई की आधी है। उसे तार का ज़मीन से बना कोण चाहिए।"
+     },
+     "question": {
+      "en": "He knows the sine but wants the angle. What operation does he need?",
+      "hi": "उसे साइन पता है पर कोण चाहिए। उसे कौन-सी क्रिया चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Turning the question around",
+      "hi": "सवाल उलटा करना"
+     },
+     "plain": {
+      "en": "Sin takes an angle and gives a ratio. The inverse takes the ratio and gives back an angle.",
+      "hi": "sin कोण लेकर अनुपात देता है। प्रतिलोम अनुपात लेकर कोण देता है।"
+     },
+     "body": [
+      {
+       "en": "Sine is not one-one on all of R: sin 30° and sin 150° are both 1/2.",
+       "hi": "पूरे R पर साइन एकैकी नहीं है: sin 30° और sin 150°, दोनों 1/2 हैं।"
+      },
+      {
+       "en": "So an inverse on all of R would not know which angle to return.",
+       "hi": "इसलिए पूरे R पर प्रतिलोम को पता नहीं चलेगा कौन-सा कोण लौटाए।"
+      },
+      {
+       "en": "We keep only a piece of the domain where sine is one-one: from −90° to 90°. That is the restriction.",
+       "hi": "प्रांत का सिर्फ़ वह टुकड़ा रखते हैं जहाँ साइन एकैकी है: −90° से 90° तक। यही सीमा है।"
+      }
+     ],
+     "board": {
+      "en": "sin⁻¹: [−1, 1] → [−π/2, π/2] is the inverse of sine restricted to [−π/2, π/2].",
+      "hi": "sin⁻¹: [−1, 1] → [−π/2, π/2], [−π/2, π/2] तक सीमित साइन का प्रतिलोम है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Why sine must be cut down",
+      "hi": "साइन को सीमित क्यों करना पड़ता है"
+     },
+     "caption": {
+      "en": "The sine wave repeats, so one height has many angles; cutting the wave to a short piece leaves one angle for each height.",
+      "hi": "साइन की लहर दोहराती है, इसलिए एक ऊँचाई के कई कोण होते हैं; लहर का छोटा टुकड़ा लेने पर हर ऊँचाई के लिए एक कोण बचता है।"
+     },
+     "alt": {
+      "en": "A repeating sine curve with a short marked piece between minus pi by 2 and pi by 2, where each height is reached once.",
+      "hi": "दोहराती साइन लहर, जिस पर माइनस पाई बटा 2 से पाई बटा 2 तक का छोटा टुकड़ा अंकित, जहाँ हर ऊँचाई एक बार मिलती है।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"226\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"164\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"120\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1a\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r1b\" class=\"t\" x=\"120\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2a\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r2b\" class=\"t\" x=\"120\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3a\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"120\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4a\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\" style=\"font-size:11.4px\"/><text data-t=\"r4b\" class=\"t\" x=\"120\" y=\"178\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "One curve, many angles",
+       "hi": "एक वक्र, कई कोण"
+      },
+      "h1": {
+       "en": "idea",
+       "hi": "विचार"
+      },
+      "h2": {
+       "en": "what it means",
+       "hi": "इसका अर्थ"
+      },
+      "r1a": {
+       "en": "sine repeats",
+       "hi": "साइन दोहराता है"
+      },
+      "r1b": {
+       "en": "sin 30° = sin 150°",
+       "hi": "sin 30° = sin 150°"
+      },
+      "r2a": {
+       "en": "inverse function",
+       "hi": "प्रतिलोम फलन"
+      },
+      "r2b": {
+       "en": "needs one angle per value",
+       "hi": "हर मान पर एक कोण"
+      },
+      "r3a": {
+       "en": "restriction",
+       "hi": "सीमा"
+      },
+      "r3b": {
+       "en": "keep −90° to 90° only",
+       "hi": "सिर्फ़ −90° से 90° रखो"
+      },
+      "r4a": {
+       "en": "principal value",
+       "hi": "मुख्य मान"
+      },
+      "r4b": {
+       "en": "the one angle we return",
+       "hi": "वही एक कोण जो लौटाते हैं"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the angle whose sine is 1/2, using the principal value.",
+      "hi": "वह कोण निकालो जिसका साइन 1/2 है, मुख्य मान का इस्तेमाल करो।"
+     },
+     "steps": [
+      {
+       "en": "On the restricted piece, sine rises from −1 to 1 exactly once.",
+       "hi": "सीमित टुकड़े पर साइन −1 से 1 तक ठीक एक बार बढ़ता है।"
+      },
+      {
+       "en": "sin 30° = 1/2, and 30° lies inside the restricted piece.",
+       "hi": "sin 30° = 1/2, और 30° सीमित टुकड़े के अंदर है।"
+      },
+      {
+       "en": "So sin⁻¹(1/2) = 30°, that is π/6.",
+       "hi": "इसलिए sin⁻¹(1/2) = 30°, यानी π/6।"
+      },
+      {
+       "en": "150° is also a solution of the equation, but it is outside the restriction, so it is not the principal value.",
+       "hi": "150° भी समीकरण का हल है, पर वह सीमा के बाहर है, इसलिए मुख्य मान नहीं है।"
+      }
+     ],
+     "answer": {
+      "en": "sin⁻¹(1/2) = π/6.",
+      "hi": "sin⁻¹(1/2) = π/6।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now sin⁻¹(−1/2). Which angle comes back?",
+       "hi": "अब sin⁻¹(−1/2)। कौन-सा कोण लौटेगा?"
+      },
+      "shown": [
+       {
+        "en": "−π/6, because −30° lies in the restricted piece.",
+        "hi": "−π/6, क्योंकि −30° सीमित टुकड़े में है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "sin⁻¹(−1/2) is",
+        "hi": "sin⁻¹(−1/2) है"
+       },
+       "options": [
+        {
+         "en": "−π/3",
+         "hi": "−π/3"
+        },
+        {
+         "en": "−π/6",
+         "hi": "−π/6"
+        },
+        {
+         "en": "π/6",
+         "hi": "π/6"
+        },
+        {
+         "en": "7π/6",
+         "hi": "7π/6"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "sin(−π/3) is −√3/2.",
+         "hi": "sin(−π/3), −√3/2 है।"
+        },
+        {
+         "en": "Sine is odd on the restricted piece.",
+         "hi": "सीमित टुकड़े पर साइन विषम है।"
+        },
+        {
+         "en": "That gives +1/2.",
+         "hi": "उससे +1/2 मिलता है।"
+        },
+        {
+         "en": "7π/6 is outside the principal range.",
+         "hi": "7π/6 मुख्य परिसर के बाहर है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look at the restricted piece: the answer must lie between −90° and 90°.",
+      "hi": "सीमित टुकड़ा देखो: उत्तर −90° और 90° के बीच होना चाहिए।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(0) is",
+       "hi": "sin⁻¹(0) है"
+      },
+      "options": [
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "−π",
+        "hi": "−π"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "sin π/2 = 1.",
+        "hi": "sin π/2 = 1।"
+       },
+       {
+        "en": "−π is outside the range too.",
+        "hi": "−π भी परिसर के बाहर है।"
+       },
+       {
+        "en": "sin 0 = 0 and 0 is inside the range.",
+        "hi": "sin 0 = 0 और 0 परिसर के अंदर है।"
+       },
+       {
+        "en": "π is outside the principal range.",
+        "hi": "π मुख्य परिसर के बाहर है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "sin⁻¹x looks like a reciprocal.",
+      "hi": "sin⁻¹x व्युत्क्रम जैसा दिखता है।"
+     },
+     "right": {
+      "en": "sin⁻¹x is the inverse function, not 1/sin x.",
+      "hi": "sin⁻¹x प्रतिलोम फलन है, 1/sin x नहीं।"
+     },
+     "why": {
+      "en": "The −1 in the exponent means inverse here; a reciprocal would be written (sin x)⁻¹ or cosec x.",
+      "hi": "यहाँ घात का −1 प्रतिलोम बताता है; व्युत्क्रम को (sin x)⁻¹ या cosec x लिखते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Sine repeats, so its inverse needs a restriction to be one-one.",
+       "hi": "साइन दोहराता है, इसलिए प्रतिलोम के लिए सीमा चाहिए।"
+      },
+      {
+       "en": "The restriction for sine is −90° to 90°.",
+       "hi": "साइन की सीमा −90° से 90° है।"
+      },
+      {
+       "en": "The principal value is the one angle inside the restriction.",
+       "hi": "मुख्य मान वही एक कोण है जो सीमा के अंदर है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The surveyor needs the angle, not the ratio, so he uses the inverse: sin⁻¹(1/2) = 30°. The restriction is what makes that answer unique.",
+      "hi": "सर्वेयर को अनुपात नहीं, कोण चाहिए, इसलिए वह प्रतिलोम लेता है: sin⁻¹(1/2) = 30°। सीमा ही इस उत्तर को अकेला बनाती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "sin⁻¹x is defined for x in",
+       "hi": "sin⁻¹x किसके लिए परिभाषित है"
+      },
+      "options": [
+       {
+        "en": "all real x",
+        "hi": "सभी वास्तविक x"
+       },
+       {
+        "en": "[0, 1]",
+        "hi": "[0, 1]"
+       },
+       {
+        "en": "(−1, 1)",
+        "hi": "(−1, 1)"
+       },
+       {
+        "en": "[−1, 1]",
+        "hi": "[−1, 1]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sine never gives 2, so no angle has sine 2.",
+        "hi": "साइन कभी 2 नहीं देता, इसलिए किसी कोण का साइन 2 नहीं।"
+       },
+       {
+        "en": "Negative ratios are allowed.",
+        "hi": "ऋणात्मक अनुपात चलते हैं।"
+       },
+       {
+        "en": "The ends −1 and 1 are reached.",
+        "hi": "सिरे −1 और 1 मिलते हैं।"
+       },
+       {
+        "en": "Sine values never leave −1 to 1.",
+        "hi": "साइन के मान −1 से 1 के बाहर नहीं जाते।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The principal range of sin⁻¹ is",
+       "hi": "sin⁻¹ का मुख्य परिसर है"
+      },
+      "options": [
+       {
+        "en": "[−π/2, π/2]",
+        "hi": "[−π/2, π/2]"
+       },
+       {
+        "en": "[0, π]",
+        "hi": "[0, π]"
+       },
+       {
+        "en": "(−π/2, π/2)",
+        "hi": "(−π/2, π/2)"
+       },
+       {
+        "en": "[−π, π]",
+        "hi": "[−π, π]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Sine is one-one and takes every value there.",
+        "hi": "वहाँ साइन एकैकी है और हर मान लेता है।"
+       },
+       {
+        "en": "[0, π] is the range for cosine.",
+        "hi": "[0, π] कोसाइन का परिसर है।"
+       },
+       {
+        "en": "The ends are included: sin(±π/2) = ±1.",
+        "hi": "सिरे शामिल हैं: sin(±π/2) = ±1।"
+       },
+       {
+        "en": "Sine is not one-one on [−π, π].",
+        "hi": "[−π, π] पर साइन एकैकी नहीं।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(1) is",
+       "hi": "sin⁻¹(1) है"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1 is the input, not the angle.",
+        "hi": "1 इनपुट है, कोण नहीं।"
+       },
+       {
+        "en": "sin π/2 = 1.",
+        "hi": "sin π/2 = 1।"
+       },
+       {
+        "en": "sin π = 0.",
+        "hi": "sin π = 0।"
+       },
+       {
+        "en": "sin 0 = 0.",
+        "hi": "sin 0 = 0।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is 150° not the value of sin⁻¹(1/2)?",
+       "hi": "150° को sin⁻¹(1/2) का मान क्यों नहीं कहते?"
+      },
+      "options": [
+       {
+        "en": "It is not an angle",
+        "hi": "वह कोण नहीं है"
+       },
+       {
+        "en": "Sine is negative there",
+        "hi": "वहाँ साइन ऋणात्मक है"
+       },
+       {
+        "en": "It lies outside the principal range",
+        "hi": "वह मुख्य परिसर के बाहर है"
+       },
+       {
+        "en": "Its sine is not 1/2",
+        "hi": "उसका साइन 1/2 नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is an angle, just the wrong one.",
+        "hi": "वह कोण है, बस ग़लत वाला।"
+       },
+       {
+        "en": "sin 150° is positive.",
+        "hi": "sin 150° धनात्मक है।"
+       },
+       {
+        "en": "Only angles in [−π/2, π/2] are returned.",
+        "hi": "सिर्फ़ [−π/2, π/2] के कोण लौटते हैं।"
+       },
+       {
+        "en": "sin 150° is 1/2.",
+        "hi": "sin 150°, 1/2 है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The restriction of sin x used for its inverse is",
+       "hi": "sin x के प्रतिलोम के लिए इस्तेमाल सीमा है"
+      },
+      "options": [
+       {
+        "en": "[0, 2π]",
+        "hi": "[0, 2π]"
+       },
+       {
+        "en": "[−π, 0]",
+        "hi": "[−π, 0]"
+       },
+       {
+        "en": "[π/2, 3π/2]",
+        "hi": "[π/2, 3π/2]"
+       },
+       {
+        "en": "[−π/2, π/2]",
+        "hi": "[−π/2, π/2]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sine repeats inside [0, 2π].",
+        "hi": "[0, 2π] में साइन दोहराता है।"
+       },
+       {
+        "en": "There sine falls and repeats.",
+        "hi": "वहाँ साइन गिरता और दोहराता है।"
+       },
+       {
+        "en": "That piece is not one-one either.",
+        "hi": "वह टुकड़ा भी एकैकी नहीं।"
+       },
+       {
+        "en": "There sine is one-one and onto [−1, 1].",
+        "hi": "वहाँ साइन एकैकी और [−1, 1] पर आच्छादक है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "cos⁻¹x takes values in",
+       "hi": "cos⁻¹x के मान होते हैं"
+      },
+      "options": [
+       {
+        "en": "[0, π]",
+        "hi": "[0, π]"
+       },
+       {
+        "en": "[−π/2, π/2]",
+        "hi": "[−π/2, π/2]"
+       },
+       {
+        "en": "[0, 2π]",
+        "hi": "[0, 2π]"
+       },
+       {
+        "en": "[−π, 0]",
+        "hi": "[−π, 0]"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Cosine is one-one and onto there.",
+        "hi": "वहाँ कोसाइन एकैकी और आच्छादक है।"
+       },
+       {
+        "en": "That is the sine range.",
+        "hi": "वह साइन का परिसर है।"
+       },
+       {
+        "en": "Cosine repeats inside a full turn.",
+        "hi": "पूरे चक्कर में कोसाइन दोहराता है।"
+       },
+       {
+        "en": "Cosine rises there, so not one-one.",
+        "hi": "वहाँ कोसाइन बढ़ता है, इसलिए एकैकी नहीं।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A ramp rises 1 m over a 2 m wire. The angle with the ground is",
+       "hi": "रैंप 2 मीटर तार पर 1 मीटर ऊँचा है। ज़मीन से कोण है"
+      },
+      "options": [
+       {
+        "en": "tan⁻¹(2)",
+        "hi": "tan⁻¹(2)"
+       },
+       {
+        "en": "sin⁻¹(1/2)",
+        "hi": "sin⁻¹(1/2)"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "cos⁻¹(2)",
+        "hi": "cos⁻¹(2)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "tan would use rise over run, not the wire.",
+        "hi": "tan ऊँचाई बटा आधार लेता है, तार नहीं।"
+       },
+       {
+        "en": "Sine of the angle is 1/2, so the angle is its inverse.",
+        "hi": "कोण का साइन 1/2 है, इसलिए कोण उसका प्रतिलोम है।"
+       },
+       {
+        "en": "1/2 is the ratio, not the angle.",
+        "hi": "1/2 अनुपात है, कोण नहीं।"
+       },
+       {
+        "en": "cos⁻¹ needs an input up to 1.",
+        "hi": "cos⁻¹ का इनपुट 1 तक होता है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The statement sin⁻¹(sin 200°) = 200° is",
+       "hi": "कथन sin⁻¹(sin 200°) = 200° है"
+      },
+      "options": [
+       {
+        "en": "false, because sin 200° is undefined",
+        "hi": "गलत, क्योंकि sin 200° परिभाषित नहीं"
+       },
+       {
+        "en": "true only in degrees",
+        "hi": "सिर्फ़ अंशों में सही"
+       },
+       {
+        "en": "false, because 200° is outside the principal range",
+        "hi": "गलत, क्योंकि 200° मुख्य परिसर के बाहर है"
+       },
+       {
+        "en": "true",
+        "hi": "सही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "sin 200° is perfectly defined.",
+        "hi": "sin 200° ठीक परिभाषित है।"
+       },
+       {
+        "en": "The unit does not change the rule.",
+        "hi": "इकाई नियम नहीं बदलती।"
+       },
+       {
+        "en": "The inverse returns a value in [−90°, 90°].",
+        "hi": "प्रतिलोम [−90°, 90°] में मान देता है।"
+       },
+       {
+        "en": "The inverse does not give back angles outside its range.",
+        "hi": "प्रतिलोम अपने परिसर से बाहर के कोण नहीं देता।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic only explains why a restriction is needed; the labs of the next topic cut the sine and find principal values on the unit circle.",
+    "hi": "यह टॉपिक सिर्फ़ समझाता है कि सीमा क्यों चाहिए; अगले टॉपिक की लैब साइन काटकर इकाई वृत्त पर मुख्य मान निकालती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Basic concepts: domains, branches and principal values",
+    "hi": "मूल बातें: प्रांत, शाखाएँ और मुख्य मान"
+   },
+   "short": {
+    "en": "Branches and principal values",
+    "hi": "शाखाएँ और मुख्य मान"
+   },
+   "minutes": 14,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Write the domain and principal range of sin⁻¹, cos⁻¹ and tan⁻¹.",
+     "hi": "sin⁻¹, cos⁻¹ और tan⁻¹ का प्रांत और मुख्य परिसर लिखना।"
+    },
+    {
+     "en": "Find a principal value from a known sine, cosine or tangent value.",
+     "hi": "ज्ञात साइन, कोसाइन या स्पर्शज्या मान से मुख्य मान निकालना।"
+    },
+    {
+     "en": "Explain why the branch is a choice, not a calculation.",
+     "hi": "बताना कि शाखा एक चुनाव है, गणना नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Branch",
+     "hi": "शाखा",
+     "gloss": {
+      "en": "The piece of a repeating function that we keep so it can be undone.",
+      "hi": "दोहराते फलन का वह टुकड़ा जिसे हम रखते हैं ताकि उसे उलटा जा सके।"
+     }
+    },
+    {
+     "en": "Domain",
+     "hi": "प्रांत",
+     "gloss": {
+      "en": "The set of inputs a function accepts.",
+      "hi": "वे इनपुट जो फलन स्वीकार करता है।"
+     }
+    },
+    {
+     "en": "Principal value",
+     "hi": "मुख्य मान",
+     "gloss": {
+      "en": "The one value the inverse returns, taken from its principal branch.",
+      "hi": "वह एक मान जो प्रतिलोम देता है, उसकी मुख्य शाखा से।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: the principal range of sin⁻¹ is",
+      "hi": "इस चैप्टर का टॉपिक 1: sin⁻¹ का मुख्य परिसर है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The principal range of sin⁻¹ is",
+       "hi": "sin⁻¹ का मुख्य परिसर है"
+      },
+      "options": [
+       {
+        "en": "[0, π]",
+        "hi": "[0, π]"
+       },
+       {
+        "en": "[−π, π]",
+        "hi": "[−π, π]"
+       },
+       {
+        "en": "[0, 2π]",
+        "hi": "[0, 2π]"
+       },
+       {
+        "en": "[−π/2, π/2]",
+        "hi": "[−π/2, π/2]"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the cosine branch.",
+        "hi": "वह कोसाइन की शाखा है।"
+       },
+       {
+        "en": "Sine repeats inside a full turn each way.",
+        "hi": "साइन हर तरफ़ पूरे चक्कर में दोहराता है।"
+       },
+       {
+        "en": "A full turn is far too long to be one-one.",
+        "hi": "पूरा चक्कर एकैकी होने के लिए बहुत लंबा है।"
+       },
+       {
+        "en": "There sine is one-one and covers every value once.",
+        "hi": "वहाँ साइन एकैकी है और हर मान एक बार देता है।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A clock shows the same hand position at 3 o'clock and at 15 o'clock. To read a time backwards you must first agree on a twelve-hour window.",
+      "hi": "घड़ी 3 बजे और 15 बजे एक ही स्थिति दिखाती है। समय उलटा पढ़ने के लिए पहले बारह घंटे की खिड़की तय करनी पड़ती है।"
+     },
+     "question": {
+      "en": "What plays the role of the twelve-hour window for inverse sine?",
+      "hi": "प्रतिलोम साइन में बारह घंटे की खिड़की का काम कौन करता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A branch is a choice",
+      "hi": "शाखा एक चुनाव है"
+     },
+     "plain": {
+      "en": "Each inverse trigonometric function keeps one piece of its curve. The answers all come from that piece.",
+      "hi": "हर प्रतिलोम त्रिकोणमितीय फलन अपने वक्र का एक टुकड़ा रखता है। सारे उत्तर उसी टुकड़े से आते हैं।"
+     },
+     "body": [
+      {
+       "en": "sin⁻¹ returns values from −90° to 90°, because there sine runs once from −1 to 1.",
+       "hi": "sin⁻¹, −90° से 90° तक मान देता है, क्योंकि वहाँ साइन −1 से 1 तक एक बार चलता है।"
+      },
+      {
+       "en": "cos⁻¹ returns values from 0° to 180°, because there cosine runs once from 1 down to −1.",
+       "hi": "cos⁻¹, 0° से 180° तक मान देता है, क्योंकि वहाँ कोसाइन 1 से −1 तक एक बार चलता है।"
+      },
+      {
+       "en": "tan⁻¹ returns values between −90° and 90°, open at both ends, because tangent never reaches those two angles.",
+       "hi": "tan⁻¹, −90° और 90° के बीच मान देता है, दोनों सिरे खुले, क्योंकि स्पर्शज्या उन दो कोणों तक नहीं पहुँचती।"
+      }
+     ],
+     "board": {
+      "en": "The principal value is the unique angle in the principal branch whose sine, cosine or tangent is the given number.",
+      "hi": "मुख्य मान वह अकेला कोण है जो मुख्य शाखा में है और जिसका साइन, कोसाइन या स्पर्शज्या दी गई संख्या है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The principal branches",
+      "hi": "मुख्य शाखाएँ"
+     },
+     "caption": {
+      "en": "A table of the three inverse functions with the piece each one keeps and the values it returns.",
+      "hi": "तीन प्रतिलोम फलनों की तालिका, हर एक का रखा हुआ टुकड़ा और लौटाए जाने वाले मान।"
+     },
+     "alt": {
+      "en": "A table giving the domain and principal range of inverse sine, inverse cosine and inverse tangent.",
+      "hi": "प्रतिलोम साइन, प्रतिलोम कोसाइन और प्रतिलोम स्पर्शज्या के प्रांत और मुख्य परिसर की तालिका।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"130\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r1a\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r1b\" class=\"t\" x=\"130\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2a\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"130\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3a\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"130\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4a\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r4b\" class=\"t\" x=\"130\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5a\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\" style=\"font-size:12.6px\"/><text data-t=\"r5b\" class=\"t\" x=\"130\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Which piece each inverse keeps",
+       "hi": "हर प्रतिलोम कौन-सा टुकड़ा रखता है"
+      },
+      "h1": {
+       "en": "inverse",
+       "hi": "प्रतिलोम"
+      },
+      "h2": {
+       "en": "domain and range",
+       "hi": "प्रांत और परिसर"
+      },
+      "r1a": {
+       "en": "sin⁻¹",
+       "hi": "sin⁻¹"
+      },
+      "r1b": {
+       "en": "[−1, 1] → [−π/2, π/2]",
+       "hi": "[−1, 1] → [−π/2, π/2]"
+      },
+      "r2a": {
+       "en": "cos⁻¹",
+       "hi": "cos⁻¹"
+      },
+      "r2b": {
+       "en": "[−1, 1] → [0, π]",
+       "hi": "[−1, 1] → [0, π]"
+      },
+      "r3a": {
+       "en": "tan⁻¹",
+       "hi": "tan⁻¹"
+      },
+      "r3b": {
+       "en": "R → (−π/2, π/2)",
+       "hi": "R → (−π/2, π/2)"
+      },
+      "r4a": {
+       "en": "branch",
+       "hi": "शाखा"
+      },
+      "r4b": {
+       "en": "the piece we keep",
+       "hi": "जो टुकड़ा हम रखते हैं"
+      },
+      "r5a": {
+       "en": "principal value",
+       "hi": "मुख्य मान"
+      },
+      "r5b": {
+       "en": "the answer inside it",
+       "hi": "उसके अंदर का उत्तर"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find cos⁻¹(−1/2).",
+      "hi": "cos⁻¹(−1/2) निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The answer must lie in [0, π], the principal branch of cosine.",
+       "hi": "उत्तर [0, π] में होना चाहिए, कोसाइन की मुख्य शाखा।"
+      },
+      {
+       "en": "We need an angle there whose cosine is −1/2.",
+       "hi": "वहाँ वह कोण चाहिए जिसका कोसाइन −1/2 हो।"
+      },
+      {
+       "en": "cos 60° = 1/2, and cosine falls from 1 to −1 on [0, π], so the angle is past 90°.",
+       "hi": "cos 60° = 1/2, और [0, π] पर कोसाइन 1 से −1 तक गिरता है, इसलिए कोण 90° के आगे है।"
+      },
+      {
+       "en": "cos 120° = −1/2, so cos⁻¹(−1/2) = 120° = 2π/3.",
+       "hi": "cos 120° = −1/2, इसलिए cos⁻¹(−1/2) = 120° = 2π/3।"
+      }
+     ],
+     "answer": {
+      "en": "2π/3, that is 120°.",
+      "hi": "2π/3, यानी 120°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now tan⁻¹(−1). Which value comes back?",
+       "hi": "अब tan⁻¹(−1)। कौन-सा मान लौटेगा?"
+      },
+      "shown": [
+       {
+        "en": "−π/4, because −45° lies between −90° and 90°.",
+        "hi": "−π/4, क्योंकि −45° −90° और 90° के बीच है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "tan⁻¹(−1) is",
+        "hi": "tan⁻¹(−1) है"
+       },
+       "options": [
+        {
+         "en": "−π/4",
+         "hi": "−π/4"
+        },
+        {
+         "en": "π/4",
+         "hi": "π/4"
+        },
+        {
+         "en": "3π/4",
+         "hi": "3π/4"
+        },
+        {
+         "en": "−π/2",
+         "hi": "−π/2"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Tangent is odd, and −45° is in the branch.",
+         "hi": "स्पर्शज्या विषम है, और −45° शाखा में है।"
+        },
+        {
+         "en": "That gives +1.",
+         "hi": "उससे +1 मिलता है।"
+        },
+        {
+         "en": "3π/4 is outside the tangent branch.",
+         "hi": "3π/4 स्पर्शज्या की शाखा के बाहर है।"
+        },
+        {
+         "en": "Tangent is not defined at −π/2.",
+         "hi": "−π/2 पर स्पर्शज्या परिभाषित नहीं।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch02-restrict-sine",
+     "before": {
+      "en": "The lab cuts the sine curve down and shows how many angles share one height before and after the cut.",
+      "hi": "लैब साइन वक्र काटती है और दिखाती है कि कटाई से पहले और बाद में एक ऊँचाई के कितने कोण हैं।"
+     },
+     "after": {
+      "en": "After the cut each height had one angle, so the inverse could return a single value.",
+      "hi": "कटाई के बाद हर ऊँचाई के एक ही कोण रहा, इसलिए प्रतिलोम एक ही मान लौटा सका।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which branch the function returns values from, then look for the angle inside it.",
+      "hi": "पूछो फलन किस शाखा से मान देता है, फिर उसके अंदर कोण ढूँढो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(−1) is",
+       "hi": "sin⁻¹(−1) है"
+      },
+      "options": [
+       {
+        "en": "−π",
+        "hi": "−π"
+       },
+       {
+        "en": "−π/2",
+        "hi": "−π/2"
+       },
+       {
+        "en": "3π/2",
+        "hi": "3π/2"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "sin(−π) = 0.",
+        "hi": "sin(−π) = 0।"
+       },
+       {
+        "en": "sin(−π/2) = −1 and it is in the branch.",
+        "hi": "sin(−π/2) = −1 और वह शाखा में है।"
+       },
+       {
+        "en": "3π/2 is outside the sine branch.",
+        "hi": "3π/2 साइन की शाखा के बाहर है।"
+       },
+       {
+        "en": "sin(π/2) = +1.",
+        "hi": "sin(π/2) = +1।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The branch is part of the definition, so the same ratio can have only one principal value.",
+      "hi": "शाखा परिभाषा का हिस्सा है, इसलिए एक अनुपात का सिर्फ़ एक मुख्य मान होता है।"
+     },
+     "right": {
+      "en": "Every inverse trigonometric answer is the one angle inside its principal branch, even when other angles share the ratio.",
+      "hi": "हर प्रतिलोम त्रिकोणमितीय उत्तर वही एक कोण है जो उसकी मुख्य शाखा में है, चाहे और कोण भी वही अनुपात रखें।"
+     },
+     "why": {
+      "en": "That is why sin⁻¹(1/2) is π/6 and never 5π/6.",
+      "hi": "इसीलिए sin⁻¹(1/2), π/6 है और 5π/6 कभी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "sin⁻¹: [−1, 1] → [−π/2, π/2]; cos⁻¹: [−1, 1] → [0, π]; tan⁻¹: R → (−π/2, π/2).",
+       "hi": "sin⁻¹: [−1, 1] → [−π/2, π/2]; cos⁻¹: [−1, 1] → [0, π]; tan⁻¹: R → (−π/2, π/2)।"
+      },
+      {
+       "en": "The branch is chosen so the function is one-one there.",
+       "hi": "शाखा इसलिए चुनी जाती है कि वहाँ फलन एकैकी हो।"
+      },
+      {
+       "en": "The principal value is the answer inside that branch.",
+       "hi": "मुख्य मान उसी शाखा के अंदर का उत्तर है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The twelve-hour window is the branch: inverse sine only answers between −90° and 90°, just as a clock only answers between 1 and 12.",
+      "hi": "बारह घंटे की खिड़की ही शाखा है: प्रतिलोम साइन सिर्फ़ −90° से 90° के बीच उत्तर देता है, जैसे घड़ी सिर्फ़ 1 से 12 के बीच बताती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The domain of cos⁻¹ is",
+       "hi": "cos⁻¹ का प्रांत है"
+      },
+      "options": [
+       {
+        "en": "[0, π]",
+        "hi": "[0, π]"
+       },
+       {
+        "en": "[−π/2, π/2]",
+        "hi": "[−π/2, π/2]"
+       },
+       {
+        "en": "[−1, 1]",
+        "hi": "[−1, 1]"
+       },
+       {
+        "en": "R",
+        "hi": "R"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "[0, π] is its range, not its domain.",
+        "hi": "[0, π] उसका परिसर है, प्रांत नहीं।"
+       },
+       {
+        "en": "That is the sine range.",
+        "hi": "वह साइन का परिसर है।"
+       },
+       {
+        "en": "Cosine values lie between −1 and 1.",
+        "hi": "कोसाइन के मान −1 और 1 के बीच हैं।"
+       },
+       {
+        "en": "Cosine never gives 5, for example.",
+        "hi": "कोसाइन कभी 5 नहीं देता।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "tan⁻¹(1) is",
+       "hi": "tan⁻¹(1) है"
+      },
+      "options": [
+       {
+        "en": "3π/4",
+        "hi": "3π/4"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "−π/4",
+        "hi": "−π/4"
+       },
+       {
+        "en": "π/4",
+        "hi": "π/4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3π/4 is outside the tangent branch.",
+        "hi": "3π/4 स्पर्शज्या की शाखा के बाहर है।"
+       },
+       {
+        "en": "Tangent is undefined at π/2.",
+        "hi": "π/2 पर स्पर्शज्या परिभाषित नहीं।"
+       },
+       {
+        "en": "tan(−45°) = −1.",
+        "hi": "tan(−45°) = −1।"
+       },
+       {
+        "en": "tan 45° = 1 and 45° is in the branch.",
+        "hi": "tan 45° = 1 और 45° शाखा में है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "cos⁻¹(0) is",
+       "hi": "cos⁻¹(0) है"
+      },
+      "options": [
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "−π/2",
+        "hi": "−π/2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "cos 90° = 0.",
+        "hi": "cos 90° = 0।"
+       },
+       {
+        "en": "cos 0 = 1.",
+        "hi": "cos 0 = 1।"
+       },
+       {
+        "en": "cos π = −1.",
+        "hi": "cos π = −1।"
+       },
+       {
+        "en": "−π/2 is outside the cosine branch.",
+        "hi": "−π/2 कोसाइन की शाखा के बाहर है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The number of values of sin⁻¹(1/2) in the principal branch is",
+       "hi": "मुख्य शाखा में sin⁻¹(1/2) के मानों की संख्या है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "infinitely many",
+        "hi": "अनंत"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1/2 is in the domain.",
+        "hi": "1/2 प्रांत में है।"
+       },
+       {
+        "en": "The branch is one-one, so exactly one.",
+        "hi": "शाखा एकैकी है, इसलिए ठीक एक।"
+       },
+       {
+        "en": "Two angles share the ratio, but only one is in the branch.",
+        "hi": "दो कोण अनुपात साझा करते हैं, पर शाखा में एक ही है।"
+       },
+       {
+        "en": "Sine repeats, but the branch does not.",
+        "hi": "साइन दोहराता है, शाखा नहीं।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(−√3/2) is",
+       "hi": "sin⁻¹(−√3/2) है"
+      },
+      "options": [
+       {
+        "en": "4π/3",
+        "hi": "4π/3"
+       },
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       },
+       {
+        "en": "−π/3",
+        "hi": "−π/3"
+       },
+       {
+        "en": "−π/6",
+        "hi": "−π/6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4π/3 is outside the branch.",
+        "hi": "4π/3 शाखा के बाहर है।"
+       },
+       {
+        "en": "sin(π/3) is positive.",
+        "hi": "sin(π/3) धनात्मक है।"
+       },
+       {
+        "en": "sin(−60°) = −√3/2.",
+        "hi": "sin(−60°) = −√3/2।"
+       },
+       {
+        "en": "sin(−30°) = −1/2.",
+        "hi": "sin(−30°) = −1/2।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "tan⁻¹x is defined for",
+       "hi": "tan⁻¹x किसके लिए परिभाषित है"
+      },
+      "options": [
+       {
+        "en": "−1 ≤ x ≤ 1",
+        "hi": "−1 ≤ x ≤ 1"
+       },
+       {
+        "en": "x > 0",
+        "hi": "x > 0"
+       },
+       {
+        "en": "0 ≤ x ≤ π",
+        "hi": "0 ≤ x ≤ π"
+       },
+       {
+        "en": "every real x",
+        "hi": "हर वास्तविक x"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the sine and cosine domain.",
+        "hi": "वह साइन और कोसाइन का प्रांत है।"
+       },
+       {
+        "en": "Negative ratios are allowed.",
+        "hi": "ऋणात्मक अनुपात चलते हैं।"
+       },
+       {
+        "en": "A range is not a domain.",
+        "hi": "परिसर प्रांत नहीं है।"
+       },
+       {
+        "en": "Tangent takes every real value.",
+        "hi": "स्पर्शज्या हर वास्तविक मान लेती है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A principal value of cos⁻¹(−1) is",
+       "hi": "cos⁻¹(−1) का मुख्य मान है"
+      },
+      "options": [
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−π",
+        "hi": "−π"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "cos π = −1 and π is in [0, π].",
+        "hi": "cos π = −1 और π, [0, π] में है।"
+       },
+       {
+        "en": "cos 0 = 1.",
+        "hi": "cos 0 = 1।"
+       },
+       {
+        "en": "−π is outside the cosine branch.",
+        "hi": "−π कोसाइन की शाखा के बाहर है।"
+       },
+       {
+        "en": "cos π/2 = 0.",
+        "hi": "cos π/2 = 0।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do the three inverses have different branches?",
+       "hi": "तीनों प्रतिलोमों की शाखाएँ अलग क्यों हैं?"
+      },
+      "options": [
+       {
+        "en": "One is not a function",
+        "hi": "एक फलन नहीं है"
+       },
+       {
+        "en": "Each is one-one on a different piece",
+        "hi": "हर एक अलग टुकड़े पर एकैकी है"
+       },
+       {
+        "en": "They use different units",
+        "hi": "वे अलग इकाइयाँ लेते हैं"
+       },
+       {
+        "en": "Their domains differ in size",
+        "hi": "उनके प्रांत अलग आकार के हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "All three are functions.",
+        "hi": "तीनों फलन हैं।"
+       },
+       {
+        "en": "The piece where each curve runs once decides its branch.",
+        "hi": "जहाँ हर वक्र एक बार चलता है वही टुकड़ा उसकी शाखा तय करता है।"
+       },
+       {
+        "en": "All three use radians.",
+        "hi": "तीनों रेडियन में हैं।"
+       },
+       {
+        "en": "Sine and cosine share the same domain.",
+        "hi": "साइन और कोसाइन का प्रांत एक ही है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Properties of inverse trigonometric functions",
+    "hi": "प्रतिलोम त्रिकोणमितीय फलनों के गुण"
+   },
+   "short": {
+    "en": "Properties of the inverses",
+    "hi": "प्रतिलोमों के गुण"
+   },
+   "minutes": 14,
+   "ncert": [
+    "2.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Use the odd property of sin⁻¹ and tan⁻¹.",
+     "hi": "sin⁻¹ और tan⁻¹ के विषम गुण का इस्तेमाल करना।"
+    },
+    {
+     "en": "Use sin⁻¹x + cos⁻¹x = π/2 to add inverse values.",
+     "hi": "sin⁻¹x + cos⁻¹x = π/2 से प्रतिलोम मान जोड़ना।"
+    },
+    {
+     "en": "Decide when sin⁻¹(sin x) gives back x and when it does not.",
+     "hi": "sin⁻¹(sin x) कब x देता है और कब नहीं, यह तय करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Identity",
+     "hi": "सर्वसमिका",
+     "gloss": {
+      "en": "A statement that is true for every value in its domain.",
+      "hi": "ऐसा कथन जो अपने प्रांत के हर मान के लिए सही हो।"
+     }
+    },
+    {
+     "en": "Complementary angles",
+     "hi": "पूरक कोण",
+     "gloss": {
+      "en": "Two angles that add up to 90°, that is π/2.",
+      "hi": "दो कोण जिनका जोड़ 90°, यानी π/2 हो।"
+     }
+    },
+    {
+     "en": "Odd function",
+     "hi": "विषम फलन",
+     "gloss": {
+      "en": "A function where f(−x) = −f(x).",
+      "hi": "ऐसा फलन जहाँ f(−x) = −f(x)।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 2: cos⁻¹(−1/2) is",
+      "hi": "इस चैप्टर का टॉपिक 2: cos⁻¹(−1/2) है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "cos⁻¹(−1/2) is",
+       "hi": "cos⁻¹(−1/2) है"
+      },
+      "options": [
+       {
+        "en": "−π/3",
+        "hi": "−π/3"
+       },
+       {
+        "en": "5π/3",
+        "hi": "5π/3"
+       },
+       {
+        "en": "2π/3",
+        "hi": "2π/3"
+       },
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "−π/3 is outside the cosine branch.",
+        "hi": "−π/3 कोसाइन की शाखा के बाहर है।"
+       },
+       {
+        "en": "5π/3 is outside the branch too.",
+        "hi": "5π/3 भी शाखा के बाहर है।"
+       },
+       {
+        "en": "cos 120° = −1/2 and 120° is in the cosine branch.",
+        "hi": "cos 120° = −1/2 और 120° कोसाइन की शाखा में है।"
+       },
+       {
+        "en": "cos 60° = +1/2, the wrong sign.",
+        "hi": "cos 60° = +1/2, चिह्न ग़लत।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Properties instead of a calculator",
+      "hi": "कैलकुलेटर की जगह गुण"
+     },
+     "plain": {
+      "en": "The inverse functions are tied together by a few identities. They let you switch from one inverse to another and add pairs without finding each angle.",
+      "hi": "प्रतिलोम फलन कुछ सर्वसमिकाओं से जुड़े हैं। इनसे एक प्रतिलोम से दूसरे पर जा सकते हैं और कोण निकाले बिना जोड़े जोड़ सकते हैं।"
+     },
+     "body": [
+      {
+       "en": "Sine and tangent are odd, so sin⁻¹(−x) = −sin⁻¹x and tan⁻¹(−x) = −tan⁻¹x.",
+       "hi": "साइन और स्पर्शज्या विषम हैं, इसलिए sin⁻¹(−x) = −sin⁻¹x और tan⁻¹(−x) = −tan⁻¹x।"
+      },
+      {
+       "en": "Cosine is not odd on its branch; instead cos⁻¹(−x) = π − cos⁻¹x.",
+       "hi": "कोसाइन अपनी शाखा पर विषम नहीं है; इसकी जगह cos⁻¹(−x) = π − cos⁻¹x।"
+      },
+      {
+       "en": "Sine and cosine of complementary angles are equal, so sin⁻¹x + cos⁻¹x = π/2; the same holds for tan⁻¹ and cot⁻¹.",
+       "hi": "पूरक कोणों के साइन और कोसाइन बराबर होते हैं, इसलिए sin⁻¹x + cos⁻¹x = π/2; यही tan⁻¹ और cot⁻¹ पर भी लागू है।"
+      }
+     ],
+     "board": {
+      "en": "sin⁻¹x + cos⁻¹x = π/2 for x in [−1, 1]; tan⁻¹x + cot⁻¹x = π/2 for every real x.",
+      "hi": "x ∈ [−1, 1] के लिए sin⁻¹x + cos⁻¹x = π/2; हर वास्तविक x के लिए tan⁻¹x + cot⁻¹x = π/2।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four properties that save work",
+      "hi": "चार गुण जो काम बचाते हैं"
+     },
+     "caption": {
+      "en": "A table of four identities: the odd property of inverse sine, the negative rule for inverse cosine, and the two complementary pairs.",
+      "hi": "चार सर्वसमिकाओं की तालिका: प्रतिलोम साइन का विषम गुण, प्रतिलोम कोसाइन का ऋण नियम, और दो पूरक जोड़े।"
+     },
+     "alt": {
+      "en": "A table listing four inverse trigonometric identities with the value each one gives.",
+      "hi": "चार प्रतिलोम त्रिकोणमितीय सर्वसमिकाओं की तालिका, हर एक का दिया हुआ मान।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 256\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"256\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"32\" width=\"340\" height=\"194\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" class=\"b\" x=\"16\" y=\"58\" text-anchor=\"start\"/><text data-t=\"h2\" class=\"b\" x=\"150\" y=\"58\" text-anchor=\"start\"/><text data-t=\"r0\" class=\"t\" x=\"16\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r0b\" class=\"t\" x=\"150\" y=\"88\" text-anchor=\"start\"/><text data-t=\"r2\" class=\"t\" x=\"16\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r2b\" class=\"t\" x=\"150\" y=\"118\" text-anchor=\"start\"/><text data-t=\"r3\" class=\"t\" x=\"16\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r3b\" class=\"t\" x=\"150\" y=\"148\" text-anchor=\"start\"/><text data-t=\"r4\" class=\"t\" x=\"16\" y=\"178\" text-anchor=\"start\" style=\"font-size:11.0px\"/><text data-t=\"r4b\" class=\"t\" x=\"150\" y=\"178\" text-anchor=\"start\"/><text data-t=\"r5\" class=\"t\" x=\"16\" y=\"208\" text-anchor=\"start\" style=\"font-size:11.2px\"/><text data-t=\"r5b\" class=\"t\" x=\"150\" y=\"208\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "One identity, four uses",
+       "hi": "एक सर्वसमिका, चार इस्तेमाल"
+      },
+      "h1": {
+       "en": "pair",
+       "hi": "जोड़ी"
+      },
+      "h2": {
+       "en": "the rule",
+       "hi": "नियम"
+      },
+      "r0": {
+       "en": "odd function",
+       "hi": "विषम फलन"
+      },
+      "r0b": {
+       "en": "sin⁻¹(−x) = −sin⁻¹x",
+       "hi": "sin⁻¹(−x) = −sin⁻¹x"
+      },
+      "r2": {
+       "en": "negative input",
+       "hi": "ऋण इनपुट"
+      },
+      "r2b": {
+       "en": "cos⁻¹(−x) = π − cos⁻¹x",
+       "hi": "cos⁻¹(−x) = π − cos⁻¹x"
+      },
+      "r3": {
+       "en": "sine and cosine",
+       "hi": "साइन और कोज्या"
+      },
+      "r3b": {
+       "en": "sin⁻¹x + cos⁻¹x = π/2",
+       "hi": "sin⁻¹x + cos⁻¹x = π/2"
+      },
+      "r4": {
+       "en": "tangent and cotangent",
+       "hi": "स्पर्शज्या और कोटि"
+      },
+      "r4b": {
+       "en": "tan⁻¹x + cot⁻¹x = π/2",
+       "hi": "tan⁻¹x + cot⁻¹x = π/2"
+      },
+      "r5": {
+       "en": "complementary angles",
+       "hi": "पूरक कोण"
+      },
+      "r5b": {
+       "en": "each pair adds to π/2",
+       "hi": "हर जोड़ π/2 तक"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find sin⁻¹(1/2) + cos⁻¹(1/2) without a calculator.",
+      "hi": "कैलकुलेटर के बिना sin⁻¹(1/2) + cos⁻¹(1/2) निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Both inverses are taken at the same x, here x = 1/2.",
+       "hi": "दोनों प्रतिलोम एक ही x पर हैं, यहाँ x = 1/2।"
+      },
+      {
+       "en": "The identity says the two add to π/2 for every x in [−1, 1].",
+       "hi": "सर्वसमिका कहती है कि [−1, 1] के हर x के लिए दोनों का जोड़ π/2 है।"
+      },
+      {
+       "en": "Check with values: sin⁻¹(1/2) = π/6 and cos⁻¹(1/2) = π/3.",
+       "hi": "मानों से जाँचो: sin⁻¹(1/2) = π/6 और cos⁻¹(1/2) = π/3।"
+      },
+      {
+       "en": "π/6 + π/3 = π/2, which matches the identity.",
+       "hi": "π/6 + π/3 = π/2, जो सर्वसमिका से मिलता है।"
+      }
+     ],
+     "answer": {
+      "en": "π/2.",
+      "hi": "π/2।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now cos⁻¹(−1/2) using the negative rule, not the branch table.",
+       "hi": "अब ऋण नियम से cos⁻¹(−1/2), शाखा तालिका से नहीं।"
+      },
+      "shown": [
+       {
+        "en": "cos⁻¹(1/2) = π/3, so cos⁻¹(−1/2) = π − π/3.",
+        "hi": "cos⁻¹(1/2) = π/3, इसलिए cos⁻¹(−1/2) = π − π/3।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "cos⁻¹(−1/2) is",
+        "hi": "cos⁻¹(−1/2) है"
+       },
+       "options": [
+        {
+         "en": "π/3",
+         "hi": "π/3"
+        },
+        {
+         "en": "−π/3",
+         "hi": "−π/3"
+        },
+        {
+         "en": "π/6",
+         "hi": "π/6"
+        },
+        {
+         "en": "2π/3",
+         "hi": "2π/3"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is cos⁻¹(1/2).",
+         "hi": "वह cos⁻¹(1/2) है।"
+        },
+        {
+         "en": "The cosine branch is [0, π], so no negative answer.",
+         "hi": "कोसाइन की शाखा [0, π] है, ऋणात्मक उत्तर नहीं।"
+        },
+        {
+         "en": "π/6 is the sine answer.",
+         "hi": "π/6 साइन का उत्तर है।"
+        },
+        {
+         "en": "π − π/3 = 2π/3.",
+         "hi": "π − π/3 = 2π/3।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh1-ch02-true-false",
+     "before": {
+      "en": "The lab states inverse trigonometric results and asks true or false. Decide each before you tap.",
+      "hi": "लैब प्रतिलोम त्रिकोणमितीय परिणाम देती है और सही या गलत पूछती है। टैप से पहले तय करो।"
+     },
+     "after": {
+      "en": "Every false statement broke one rule: the branch, the odd property or the complementary pair.",
+      "hi": "हर गलत कथन ने एक नियम तोड़ा: शाखा, विषम गुण या पूरक जोड़ा।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Which identity has the same x on both sides?",
+      "hi": "किस सर्वसमिका में दोनों तरफ़ एक ही x है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "tan⁻¹(2) + cot⁻¹(2) is",
+       "hi": "tan⁻¹(2) + cot⁻¹(2) है"
+      },
+      "options": [
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "π/4",
+        "hi": "π/4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The pair adds to a right angle for every x.",
+        "hi": "हर x के लिए यह जोड़ा समकोण देता है।"
+       },
+       {
+        "en": "π would be two right angles.",
+        "hi": "π दो समकोण होते।"
+       },
+       {
+        "en": "Both are positive here.",
+        "hi": "दोनों यहाँ धनात्मक हैं।"
+       },
+       {
+        "en": "π/4 is a single angle, not their sum.",
+        "hi": "π/4 एक कोण है, उनका जोड़ नहीं।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "sin⁻¹(sin x) always returns x.",
+      "hi": "sin⁻¹(sin x) हमेशा x देता है।"
+     },
+     "right": {
+      "en": "It returns x only when x is already inside the principal range.",
+      "hi": "वह x तभी देता है जब x पहले से मुख्य परिसर में हो।"
+     },
+     "why": {
+      "en": "sin⁻¹(sin 200°) is sin⁻¹ of a value, and the answer must land in [−90°, 90°], so it cannot be 200°.",
+      "hi": "sin⁻¹(sin 200°) किसी मान का sin⁻¹ है, और उत्तर [−90°, 90°] में आना चाहिए, इसलिए 200° नहीं हो सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "sin⁻¹(−x) = −sin⁻¹x and tan⁻¹(−x) = −tan⁻¹x, because both are odd on their branches.",
+       "hi": "sin⁻¹(−x) = −sin⁻¹x और tan⁻¹(−x) = −tan⁻¹x, क्योंकि दोनों अपनी शाखाओं पर विषम हैं।"
+      },
+      {
+       "en": "cos⁻¹(−x) = π − cos⁻¹x, because the cosine branch runs from 0 to π.",
+       "hi": "cos⁻¹(−x) = π − cos⁻¹x, क्योंकि कोसाइन की शाखा 0 से π तक चलती है।"
+      },
+      {
+       "en": "sin⁻¹x + cos⁻¹x = π/2 and tan⁻¹x + cot⁻¹x = π/2: each pair is complementary.",
+       "hi": "sin⁻¹x + cos⁻¹x = π/2 और tan⁻¹x + cot⁻¹x = π/2: हर जोड़ा पूरक है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Marks come for naming the identity you use, not only for the final value.",
+      "hi": "अंक इस्तेमाल की सर्वसमिका लिखने पर मिलते हैं, सिर्फ़ अंतिम मान पर नहीं।"
+     },
+     "marks": {
+      "en": "A two-mark question often asks for a sum like sin⁻¹(3/5) + cos⁻¹(3/5).",
+      "hi": "दो अंक का सवाल अक्सर sin⁻¹(3/5) + cos⁻¹(3/5) जैसा जोड़ पूछता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "He adds sin⁻¹(0.6) and sin⁻¹(0.8). The identity sin⁻¹x + cos⁻¹x = π/2 does the work once he notices 0.8 is the cosine of the other angle, so the pair is complementary and the joint is square.",
+      "hi": "वह sin⁻¹(0.6) और sin⁻¹(0.8) जोड़ता है। सर्वसमिका sin⁻¹x + cos⁻¹x = π/2 काम कर देती है जब वह देखता है कि 0.8 दूसरे कोण का कोसाइन है, इसलिए जोड़ा पूरक है और जोड़ समकोण है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(−1/2) + cos⁻¹(−1/2) is",
+       "hi": "sin⁻¹(−1/2) + cos⁻¹(−1/2) है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "−π/2",
+        "hi": "−π/2"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "−π/6 + 2π/3 is not zero.",
+        "hi": "−π/6 + 2π/3 शून्य नहीं।"
+       },
+       {
+        "en": "The complementary identity holds for negative x too.",
+        "hi": "पूरक सर्वसमिका ऋण x पर भी लागू है।"
+       },
+       {
+        "en": "Both terms are not negative together.",
+        "hi": "दोनों पद एक साथ ऋणात्मक नहीं।"
+       },
+       {
+        "en": "π is two right angles.",
+        "hi": "π दो समकोण हैं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "cos⁻¹(−x) equals",
+       "hi": "cos⁻¹(−x) बराबर है"
+      },
+      "options": [
+       {
+        "en": "cos⁻¹x − π",
+        "hi": "cos⁻¹x − π"
+       },
+       {
+        "en": "π/2 − cos⁻¹x",
+        "hi": "π/2 − cos⁻¹x"
+       },
+       {
+        "en": "π − cos⁻¹x",
+        "hi": "π − cos⁻¹x"
+       },
+       {
+        "en": "−cos⁻¹x",
+        "hi": "−cos⁻¹x"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That gives a negative angle.",
+        "hi": "वह ऋणात्मक कोण देगा।"
+       },
+       {
+        "en": "That is the sine identity.",
+        "hi": "वह साइन की सर्वसमिका है।"
+       },
+       {
+        "en": "Cosine is not odd on its branch.",
+        "hi": "कोसाइन अपनी शाखा पर विषम नहीं।"
+       },
+       {
+        "en": "That would leave the branch.",
+        "hi": "वह शाखा से बाहर चला जाएगा।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "tan⁻¹(−1) + cot⁻¹(−1) is",
+       "hi": "tan⁻¹(−1) + cot⁻¹(−1) है"
+      },
+      "options": [
+       {
+        "en": "−π/2",
+        "hi": "−π/2"
+       },
+       {
+        "en": "−π/4",
+        "hi": "−π/4"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "−π/4 + 3π/4 is positive.",
+        "hi": "−π/4 + 3π/4 धनात्मक है।"
+       },
+       {
+        "en": "That is only the first term.",
+        "hi": "वह सिर्फ़ पहला पद है।"
+       },
+       {
+        "en": "π is too large.",
+        "hi": "π बहुत बड़ा है।"
+       },
+       {
+        "en": "The pair is complementary for every real x.",
+        "hi": "हर वास्तविक x के लिए जोड़ा पूरक है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(sin 30°) is",
+       "hi": "sin⁻¹(sin 30°) है"
+      },
+      "options": [
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "150°",
+        "hi": "150°"
+       },
+       {
+        "en": "0°",
+        "hi": "0°"
+       },
+       {
+        "en": "−30°",
+        "hi": "−30°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "30° is already in the principal range.",
+        "hi": "30° पहले से मुख्य परिसर में है।"
+       },
+       {
+        "en": "150° is outside the range.",
+        "hi": "150° परिसर के बाहर है।"
+       },
+       {
+        "en": "sin 30° is not zero.",
+        "hi": "sin 30° शून्य नहीं।"
+       },
+       {
+        "en": "The sine of 30° is positive.",
+        "hi": "30° का साइन धनात्मक है।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "sin⁻¹(sin 150°) is",
+       "hi": "sin⁻¹(sin 150°) है"
+      },
+      "options": [
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "150°",
+        "hi": "150°"
+       },
+       {
+        "en": "−30°",
+        "hi": "−30°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "sin 120° is √3/2.",
+        "hi": "sin 120°, √3/2 है।"
+       },
+       {
+        "en": "sin 150° = 1/2, and sin⁻¹(1/2) = 30°.",
+        "hi": "sin 150° = 1/2, और sin⁻¹(1/2) = 30°।"
+       },
+       {
+        "en": "150° is outside the principal range.",
+        "hi": "150° मुख्य परिसर के बाहर है।"
+       },
+       {
+        "en": "The value is positive, so the answer is positive.",
+        "hi": "मान धनात्मक है, इसलिए उत्तर धनात्मक।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The value of sin⁻¹(3/5) + cos⁻¹(3/5) is",
+       "hi": "sin⁻¹(3/5) + cos⁻¹(3/5) का मान है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "cannot be found",
+        "hi": "नहीं निकाला जा सकता"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both terms are positive.",
+        "hi": "दोनों पद धनात्मक हैं।"
+       },
+       {
+        "en": "The identity gives it at once.",
+        "hi": "सर्वसमिका तुरंत दे देती है।"
+       },
+       {
+        "en": "Same x on both sides, so the pair is complementary.",
+        "hi": "दोनों तरफ़ एक ही x, इसलिए जोड़ा पूरक है।"
+       },
+       {
+        "en": "π would double it.",
+        "hi": "π इसे दुगना कर देता।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which statement is true?",
+       "hi": "कौन कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "sin⁻¹x + cos⁻¹x = π for all x",
+        "hi": "सभी x के लिए sin⁻¹x + cos⁻¹x = π"
+       },
+       {
+        "en": "cos⁻¹(−x) = −cos⁻¹x",
+        "hi": "cos⁻¹(−x) = −cos⁻¹x"
+       },
+       {
+        "en": "tan⁻¹x + cot⁻¹x = π",
+        "hi": "tan⁻¹x + cot⁻¹x = π"
+       },
+       {
+        "en": "sin⁻¹x + cos⁻¹x = π/2 for x in [−1, 1]",
+        "hi": "x ∈ [−1, 1] के लिए sin⁻¹x + cos⁻¹x = π/2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "π is twice the correct sum.",
+        "hi": "π सही जोड़ का दुगना है।"
+       },
+       {
+        "en": "Cosine is not odd on its branch.",
+        "hi": "कोसाइन अपनी शाखा पर विषम नहीं।"
+       },
+       {
+        "en": "That sum is π/2, not π.",
+        "hi": "वह जोड़ π/2 है, π नहीं।"
+       },
+       {
+        "en": "The pair adds to a right angle.",
+        "hi": "जोड़ा समकोण देता है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "sin⁻¹(2x) is defined only when",
+       "hi": "sin⁻¹(2x) तभी परिभाषित है जब"
+      },
+      "options": [
+       {
+        "en": "−1/2 ≤ x ≤ 1/2",
+        "hi": "−1/2 ≤ x ≤ 1/2"
+       },
+       {
+        "en": "−1 ≤ x ≤ 1",
+        "hi": "−1 ≤ x ≤ 1"
+       },
+       {
+        "en": "x ≥ 0",
+        "hi": "x ≥ 0"
+       },
+       {
+        "en": "x is any real",
+        "hi": "x कोई भी वास्तविक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2x must lie between −1 and 1.",
+        "hi": "2x को −1 और 1 के बीच होना चाहिए।"
+       },
+       {
+        "en": "That would allow 2x up to 2.",
+        "hi": "उसमें 2x, 2 तक जा सकता है।"
+       },
+       {
+        "en": "Negative x is allowed.",
+        "hi": "ऋणात्मक x चलता है।"
+       },
+       {
+        "en": "The sine inverse has a small domain.",
+        "hi": "साइन प्रतिलोम का प्रांत छोटा है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The value of sin⁻¹(−√3/2) is",
+     "hi": "sin⁻¹(−√3/2) का मान है"
+    },
+    "options": [
+     {
+      "en": "π/3",
+      "hi": "π/3"
+     },
+     {
+      "en": "−π/3",
+      "hi": "−π/3"
+     },
+     {
+      "en": "−π/6",
+      "hi": "−π/6"
+     },
+     {
+      "en": "4π/3",
+      "hi": "4π/3"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "sin 60° is positive.",
+      "hi": "sin 60° धनात्मक है।"
+     },
+     {
+      "en": "sin(−60°) = −√3/2.",
+      "hi": "sin(−60°) = −√3/2।"
+     },
+     {
+      "en": "That gives −1/2.",
+      "hi": "उससे −1/2 मिलता है।"
+     },
+     {
+      "en": "4π/3 is outside the branch.",
+      "hi": "4π/3 शाखा के बाहर है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "cos⁻¹(1/2) + cos⁻¹(−1/2) is",
+     "hi": "cos⁻¹(1/2) + cos⁻¹(−1/2) है"
+    },
+    "options": [
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "2π/3",
+      "hi": "2π/3"
+     },
+     {
+      "en": "π",
+      "hi": "π"
+     },
+     {
+      "en": "π/2",
+      "hi": "π/2"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both terms are positive.",
+      "hi": "दोनों पद धनात्मक हैं।"
+     },
+     {
+      "en": "That is only the second term.",
+      "hi": "वह सिर्फ़ दूसरा पद है।"
+     },
+     {
+      "en": "π/3 + 2π/3 = π.",
+      "hi": "π/3 + 2π/3 = π।"
+     },
+     {
+      "en": "The sum is a straight angle.",
+      "hi": "जोड़ आसान कोण है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The principal value branch of tan⁻¹ is",
+     "hi": "tan⁻¹ की मुख्य मान शाखा है"
+    },
+    "options": [
+     {
+      "en": "[−π/2, π/2]",
+      "hi": "[−π/2, π/2]"
+     },
+     {
+      "en": "[0, π]",
+      "hi": "[0, π]"
+     },
+     {
+      "en": "[−π, π]",
+      "hi": "[−π, π]"
+     },
+     {
+      "en": "(−π/2, π/2)",
+      "hi": "(−π/2, π/2)"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The ends are not included.",
+      "hi": "सिरे शामिल नहीं हैं।"
+     },
+     {
+      "en": "That is the cosine branch.",
+      "hi": "वह कोसाइन की शाखा है।"
+     },
+     {
+      "en": "Tangent repeats there.",
+      "hi": "वहाँ स्पर्शज्या दोहराती है।"
+     },
+     {
+      "en": "Tangent is undefined at both ends.",
+      "hi": "दोनों सिरों पर स्पर्शज्या परिभाषित नहीं।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "sin⁻¹(sin 5π/6) is",
+     "hi": "sin⁻¹(sin 5π/6) है"
+    },
+    "options": [
+     {
+      "en": "π/6",
+      "hi": "π/6"
+     },
+     {
+      "en": "5π/6",
+      "hi": "5π/6"
+     },
+     {
+      "en": "−π/6",
+      "hi": "−π/6"
+     },
+     {
+      "en": "π",
+      "hi": "π"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "sin 5π/6 = 1/2 and sin⁻¹(1/2) = π/6.",
+      "hi": "sin 5π/6 = 1/2 और sin⁻¹(1/2) = π/6।"
+     },
+     {
+      "en": "5π/6 is outside the principal range.",
+      "hi": "5π/6 मुख्य परिसर के बाहर है।"
+     },
+     {
+      "en": "The sine value is positive.",
+      "hi": "साइन मान धनात्मक है।"
+     },
+     {
+      "en": "sin π = 0.",
+      "hi": "sin π = 0।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "tan⁻¹(√3) is",
+     "hi": "tan⁻¹(√3) है"
+    },
+    "options": [
+     {
+      "en": "2π/3",
+      "hi": "2π/3"
+     },
+     {
+      "en": "π/3",
+      "hi": "π/3"
+     },
+     {
+      "en": "π/6",
+      "hi": "π/6"
+     },
+     {
+      "en": "π/4",
+      "hi": "π/4"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "2π/3 is outside the branch.",
+      "hi": "2π/3 शाखा के बाहर है।"
+     },
+     {
+      "en": "tan 60° = √3.",
+      "hi": "tan 60° = √3।"
+     },
+     {
+      "en": "tan 30° = 1/√3.",
+      "hi": "tan 30° = 1/√3।"
+     },
+     {
+      "en": "tan 45° = 1.",
+      "hi": "tan 45° = 1।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "For x in [−1, 1], sin⁻¹x + cos⁻¹x is",
+     "hi": "x ∈ [−1, 1] के लिए sin⁻¹x + cos⁻¹x है"
+    },
+    "options": [
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "π/4",
+      "hi": "π/4"
+     },
+     {
+      "en": "π/2",
+      "hi": "π/2"
+     },
+     {
+      "en": "π",
+      "hi": "π"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both terms are positive.",
+      "hi": "दोनों पद धनात्मक हैं।"
+     },
+     {
+      "en": "π/4 is one angle only.",
+      "hi": "π/4 सिर्फ़ एक कोण है।"
+     },
+     {
+      "en": "The pair is complementary.",
+      "hi": "जोड़ा पूरक है।"
+     },
+     {
+      "en": "π is double.",
+      "hi": "π दुगना है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "cos⁻¹(cos 4π/3) is",
+     "hi": "cos⁻¹(cos 4π/3) है"
+    },
+    "options": [
+     {
+      "en": "4π/3",
+      "hi": "4π/3"
+     },
+     {
+      "en": "π/3",
+      "hi": "π/3"
+     },
+     {
+      "en": "−2π/3",
+      "hi": "−2π/3"
+     },
+     {
+      "en": "2π/3",
+      "hi": "2π/3"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "4π/3 is outside the cosine branch.",
+      "hi": "4π/3 कोसाइन की शाखा के बाहर है।"
+     },
+     {
+      "en": "cos π/3 is positive.",
+      "hi": "cos π/3 धनात्मक है।"
+     },
+     {
+      "en": "The branch has no negative angles.",
+      "hi": "शाखा में ऋणात्मक कोण नहीं।"
+     },
+     {
+      "en": "cos 4π/3 = −1/2, and cos⁻¹(−1/2) = 2π/3.",
+      "hi": "cos 4π/3 = −1/2, और cos⁻¹(−1/2) = 2π/3।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A ladder leans so that its foot is 1 m from a wall and the ladder is 2 m long. The angle at the ground is",
+     "hi": "सीढ़ी इस तरह झुकी है कि उसका पैर दीवार से 1 मीटर और लंबाई 2 मीटर है। ज़मीन पर कोण है"
+    },
+    "options": [
+     {
+      "en": "cos⁻¹(1/2), that is π/3",
+      "hi": "cos⁻¹(1/2), यानी π/3"
+     },
+     {
+      "en": "sin⁻¹(1/2), that is π/6",
+      "hi": "sin⁻¹(1/2), यानी π/6"
+     },
+     {
+      "en": "tan⁻¹(2), that is about 63°",
+      "hi": "tan⁻¹(2), लगभग 63°"
+     },
+     {
+      "en": "π/2",
+      "hi": "π/2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The base over the ladder is the cosine of the angle.",
+      "hi": "आधार बटा सीढ़ी कोण का कोसाइन है।"
+     },
+     {
+      "en": "Sine would use the height over the ladder.",
+      "hi": "साइन ऊँचाई बटा सीढ़ी लेता है।"
+     },
+     {
+      "en": "Tangent uses height over base.",
+      "hi": "स्पर्शज्या ऊँचाई बटा आधार लेती है।"
+     },
+     {
+      "en": "The ladder is not vertical.",
+      "hi": "सीढ़ी खड़ी नहीं है।"
+     }
+    ],
+    "id": "test-q9",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "For every x in [−1, 1], sin⁻¹x + cos⁻¹x = π/2.",
+     "hi": "हर x ∈ [−1, 1] के लिए sin⁻¹x + cos⁻¹x = π/2।"
+    },
+    "reason": {
+     "en": "sin⁻¹ and cos⁻¹ return complementary angles for the same ratio.",
+     "hi": "sin⁻¹ और cos⁻¹ एक ही अनुपात के लिए पूरक कोण देते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason is the identity at work.",
+      "hi": "दोनों सही और कारण ही सर्वसमिका है।"
+     },
+     {
+      "en": "The reason explains the assertion directly.",
+      "hi": "कारण कथन को सीधे समझाता है।"
+     },
+     {
+      "en": "The assertion is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "The reason is true too.",
+      "hi": "कारण भी सही है।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "sin⁻¹x is the reciprocal of sin x.",
+     "hi": "sin⁻¹x, sin x का व्युत्क्रम है।"
+    },
+    "reason": {
+     "en": "The −1 in the notation marks an inverse function.",
+     "hi": "अंकन में −1 प्रतिलोम फलन बताता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The assertion is false and the reason is true.",
+      "hi": "कथन गलत और कारण सही।"
+     },
+     {
+      "en": "1/sin x would be cosec x.",
+      "hi": "1/sin x तो cosec x होता।"
+     },
+     {
+      "en": "The notation marks an inverse, not a power.",
+      "hi": "अंकन प्रतिलोम बताता है, घात नहीं।"
+     },
+     {
+      "en": "sin⁻¹ takes a ratio and returns an angle; cosec takes an angle.",
+      "hi": "sin⁻¹ अनुपात लेकर कोण देता है; cosec कोण लेता है।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "cos⁻¹(−1/2) = −cos⁻¹(1/2).",
+     "hi": "cos⁻¹(−1/2) = −cos⁻¹(1/2)।"
+    },
+    "reason": {
+     "en": "Cosine is an even function, so its inverse should be odd.",
+     "hi": "कोसाइन सम फलन है, इसलिए उसका प्रतिलोम विषम होना चाहिए।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "The assertion is true and the reason is false.",
+      "hi": "कथन सही और कारण गलत।"
+     },
+     {
+      "en": "The assertion is false: 2π/3 is not −π/3.",
+      "hi": "कथन गलत: 2π/3, −π/3 नहीं है।"
+     },
+     {
+      "en": "Cosine is even, but its inverse is not odd on [0, π].",
+      "hi": "कोसाइन सम है, पर उसका प्रतिलोम [0, π] पर विषम नहीं।"
+     },
+     {
+      "en": "The inverse stays inside [0, π], where no negative value occurs.",
+      "hi": "प्रतिलोम [0, π] में रहता है, जहाँ ऋणात्मक मान नहीं।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "tan⁻¹(1) + tan⁻¹(2) + tan⁻¹(3) = π.",
+     "hi": "tan⁻¹(1) + tan⁻¹(2) + tan⁻¹(3) = π।"
+    },
+    "reason": {
+     "en": "tan⁻¹(1) = π/4 and the other two are each less than π/2.",
+     "hi": "tan⁻¹(1) = π/4 और बाक़ी दोनों π/2 से कम हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "The three angles add to a straight angle.",
+      "hi": "तीनों कोण मिलकर आसान कोण देते हैं।"
+     },
+     {
+      "en": "The reason explains why the sum can reach π.",
+      "hi": "कारण बताता है कि जोड़ π तक क्यों पहुँच सकता है।"
+     },
+     {
+      "en": "The assertion holds.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "The reason holds as well.",
+      "hi": "कारण भी सही है।"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A roof panel rises from the eave to the ridge. The panel is 4 m long and the ridge is 2 m above the eave. A fitter needs the angle the panel makes with the horizontal, and also the angle it makes with the vertical.",
+     "hi": "छत का पैनल किनारे से चोटी तक उठता है। पैनल 4 मीटर लंबा है और चोटी किनारे से 2 मीटर ऊपर है। फिटर को पैनल का क्षैतिज से कोण चाहिए, और लंबवत से भी।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The angle with the horizontal is",
+       "hi": "क्षैतिज से कोण है"
+      },
+      "options": [
+       {
+        "en": "sin⁻¹(2)",
+        "hi": "sin⁻¹(2)"
+       },
+       {
+        "en": "sin⁻¹(1/2)",
+        "hi": "sin⁻¹(1/2)"
+       },
+       {
+        "en": "cos⁻¹(1/2)",
+        "hi": "cos⁻¹(1/2)"
+       },
+       {
+        "en": "tan⁻¹(2)",
+        "hi": "tan⁻¹(2)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "sin⁻¹(2) is not defined.",
+        "hi": "sin⁻¹(2) परिभाषित नहीं।"
+       },
+       {
+        "en": "The rise over the panel is the sine of that angle.",
+        "hi": "ऊँचाई बटा पैनल उस कोण का साइन है।"
+       },
+       {
+        "en": "Cosine would use the run, which is not given.",
+        "hi": "कोसाइन आधार लेता है, जो दिया नहीं।"
+       },
+       {
+        "en": "Tangent needs the run as well.",
+        "hi": "स्पर्शज्या को आधार भी चाहिए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "That angle is",
+       "hi": "वह कोण है"
+      },
+      "options": [
+       {
+        "en": "π/4",
+        "hi": "π/4"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "π/6",
+        "hi": "π/6"
+       },
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "π/4 needs a ratio of 1/√2.",
+        "hi": "π/4 के लिए अनुपात 1/√2 चाहिए।"
+       },
+       {
+        "en": "π/2 would be vertical.",
+        "hi": "π/2 लंबवत होता।"
+       },
+       {
+        "en": "sin⁻¹(1/2) = 30°.",
+        "hi": "sin⁻¹(1/2) = 30°।"
+       },
+       {
+        "en": "π/3 would need a ratio of √3/2.",
+        "hi": "π/3 के लिए अनुपात √3/2 चाहिए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The angle with the vertical is",
+       "hi": "लंबवत से कोण है"
+      },
+      "options": [
+       {
+        "en": "π/6",
+        "hi": "π/6"
+       },
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That repeats the horizontal angle.",
+        "hi": "वह क्षैतिज कोण दोहराता है।"
+       },
+       {
+        "en": "π/2 would be horizontal.",
+        "hi": "π/2 क्षैतिज होता।"
+       },
+       {
+        "en": "0 would be vertical.",
+        "hi": "0 लंबवत होता।"
+       },
+       {
+        "en": "The two angles are complementary, so π/2 − π/6 = π/3.",
+        "hi": "दोनों कोण पूरक हैं, इसलिए π/2 − π/6 = π/3।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the panel were twice as long with the same rise, the angle with the horizontal would",
+       "hi": "अगर पैनल उसी ऊँचाई पर दुगना लंबा हो, तो क्षैतिज से कोण"
+      },
+      "options": [
+       {
+        "en": "get smaller",
+        "hi": "कम हो जाएगा"
+       },
+       {
+        "en": "stay the same",
+        "hi": "वही रहेगा"
+       },
+       {
+        "en": "double",
+        "hi": "दुगना हो जाएगा"
+       },
+       {
+        "en": "become π/2",
+        "hi": "π/2 हो जाएगा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The sine halves, so the angle shrinks.",
+        "hi": "साइन आधा हो जाता है, इसलिए कोण घटता है।"
+       },
+       {
+        "en": "The ratio changes, so the angle changes.",
+        "hi": "अनुपात बदलता है, इसलिए कोण बदलता है।"
+       },
+       {
+        "en": "Sine does not scale angles that way.",
+        "hi": "साइन कोणों को ऐसे नहीं बढ़ाता।"
+       },
+       {
+        "en": "π/2 needs the run to be zero.",
+        "hi": "π/2 के लिए आधार शून्य चाहिए।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A surveyor measures a hill's slope as a ratio of rise to run and records it as 1. He also records the wire length and the height it reaches.",
+     "hi": "सर्वेयर पहाड़ी की ढाल ऊँचाई बटा आधार के रूप में 1 दर्ज करता है। वह तार की लंबाई और उसकी ऊँचाई भी दर्ज करता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The angle of the slope is",
+       "hi": "ढाल का कोण है"
+      },
+      "options": [
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "π/4",
+        "hi": "π/4"
+       },
+       {
+        "en": "π/6",
+        "hi": "π/6"
+       },
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "π/2 has no tangent.",
+        "hi": "π/2 की स्पर्शज्या नहीं।"
+       },
+       {
+        "en": "tan⁻¹(1) = 45°.",
+        "hi": "tan⁻¹(1) = 45°।"
+       },
+       {
+        "en": "tan 30° is not 1.",
+        "hi": "tan 30°, 1 नहीं है।"
+       },
+       {
+        "en": "tan 60° is √3.",
+        "hi": "tan 60°, √3 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the slope ratio were 1/√3, the angle would be",
+       "hi": "अगर ढाल 1/√3 होती, तो कोण होता"
+      },
+      "options": [
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       },
+       {
+        "en": "π",
+        "hi": "π"
+       },
+       {
+        "en": "π/6",
+        "hi": "π/6"
+       },
+       {
+        "en": "π/4",
+        "hi": "π/4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "tan 60° = √3.",
+        "hi": "tan 60° = √3।"
+       },
+       {
+        "en": "tan π = 0.",
+        "hi": "tan π = 0।"
+       },
+       {
+        "en": "tan 30° = 1/√3.",
+        "hi": "tan 30° = 1/√3।"
+       },
+       {
+        "en": "tan 45° = 1.",
+        "hi": "tan 45° = 1।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The angle whose tangent is 1 and the angle whose tangent is 1/√3 are",
+       "hi": "जिनके स्पर्शज्या 1 और 1/√3 हैं वे कोण हैं"
+      },
+      "options": [
+       {
+        "en": "30° and 45°",
+        "hi": "30° और 45°"
+       },
+       {
+        "en": "60° and 45°",
+        "hi": "60° और 45°"
+       },
+       {
+        "en": "45° and 60°",
+        "hi": "45° और 60°"
+       },
+       {
+        "en": "45° and 30°",
+        "hi": "45° और 30°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The order is reversed.",
+        "hi": "क्रम उलटा है।"
+       },
+       {
+        "en": "60° gives √3.",
+        "hi": "60° से √3 मिलता है।"
+       },
+       {
+        "en": "60° gives √3, not 1/√3.",
+        "hi": "60° से √3 मिलता है, 1/√3 नहीं।"
+       },
+       {
+        "en": "tan 45° = 1 and tan 30° = 1/√3.",
+        "hi": "tan 45° = 1 और tan 30° = 1/√3।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A slope of 1 means the rise and the run are",
+       "hi": "ढाल 1 का मतलब ऊँचाई और आधार हैं"
+      },
+      "options": [
+       {
+        "en": "equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "rise twice the run",
+        "hi": "ऊँचाई आधार की दुगनी"
+       },
+       {
+        "en": "run twice the rise",
+        "hi": "आधार ऊँचाई की दुगनी"
+       },
+       {
+        "en": "both zero",
+        "hi": "दोनों शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A ratio of 1 means equal parts.",
+        "hi": "अनुपात 1 का मतलब बराबर हिस्से।"
+       },
+       {
+        "en": "That would be a ratio of 2.",
+        "hi": "वह अनुपात 2 होता।"
+       },
+       {
+        "en": "That would be a ratio of 1/2.",
+        "hi": "वह अनुपात 1/2 होता।"
+       },
+       {
+        "en": "A zero run has no slope.",
+        "hi": "शून्य आधार की ढाल नहीं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "A pendulum is pulled aside so that its bob rises 10 cm on a 20 cm string. The angle from the vertical is asked for, and then the pendulum is pulled to twice that angle.",
+     "hi": "लोलक को इतना खींचा जाता है कि 20 सेमी डोरी पर गोला 10 सेमी ऊपर उठे। लंबवत से कोण पूछा जाता है, फिर लोलक को उससे दुगने कोण तक खींचा जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The angle from the vertical is",
+       "hi": "लंबवत से कोण है"
+      },
+      "options": [
+       {
+        "en": "π/2",
+        "hi": "π/2"
+       },
+       {
+        "en": "cos⁻¹(1/2)",
+        "hi": "cos⁻¹(1/2)"
+       },
+       {
+        "en": "sin⁻¹(1/2)",
+        "hi": "sin⁻¹(1/2)"
+       },
+       {
+        "en": "tan⁻¹(2)",
+        "hi": "tan⁻¹(2)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The string is not horizontal.",
+        "hi": "डोरी क्षैतिज नहीं।"
+       },
+       {
+        "en": "The vertical drop against the string is a cosine.",
+        "hi": "लंबवत गिरावट बटा डोरी कोसाइन है।"
+       },
+       {
+        "en": "Sine would use the sideways shift.",
+        "hi": "साइन बग़ल की दूरी लेता है।"
+       },
+       {
+        "en": "Tangent needs the sideways shift too.",
+        "hi": "स्पर्शज्या को बग़ल की दूरी भी चाहिए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "That angle is",
+       "hi": "वह कोण है"
+      },
+      "options": [
+       {
+        "en": "π/4",
+        "hi": "π/4"
+       },
+       {
+        "en": "2π/3",
+        "hi": "2π/3"
+       },
+       {
+        "en": "π/3",
+        "hi": "π/3"
+       },
+       {
+        "en": "π/6",
+        "hi": "π/6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "cos 45° is 1/√2.",
+        "hi": "cos 45°, 1/√2 है।"
+       },
+       {
+        "en": "2π/3 is beyond the vertical drop shown.",
+        "hi": "2π/3 दिखाई गिरावट से आगे है।"
+       },
+       {
+        "en": "cos⁻¹(1/2) = 60°.",
+        "hi": "cos⁻¹(1/2) = 60°।"
+       },
+       {
+        "en": "cos 30° is √3/2.",
+        "hi": "cos 30°, √3/2 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "At twice that angle, the cosine of the angle is",
+       "hi": "दुगने कोण पर कोण का कोसाइन है"
+      },
+      "options": [
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       },
+       {
+        "en": "−1/2",
+        "hi": "−1/2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the first angle.",
+        "hi": "वह पहला कोण है।"
+       },
+       {
+        "en": "cos 90° is 0, not 120°.",
+        "hi": "cos 90° = 0, 120° नहीं।"
+       },
+       {
+        "en": "cos 180° is −1.",
+        "hi": "cos 180° = −1।"
+       },
+       {
+        "en": "cos 120° = −1/2.",
+        "hi": "cos 120° = −1/2।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "At that doubled angle the bob has risen",
+       "hi": "उस दुगने कोण पर गोला उठा है"
+      },
+      "options": [
+       {
+        "en": "above the starting height",
+        "hi": "शुरुआती ऊँचाई से ऊपर"
+       },
+       {
+        "en": "to the same height",
+        "hi": "उसी ऊँचाई तक"
+       },
+       {
+        "en": "below the starting height",
+        "hi": "शुरुआती ऊँचाई से नीचे"
+       },
+       {
+        "en": "by 40 cm",
+        "hi": "40 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A negative cosine means the bob is above the pivot's level.",
+        "hi": "ऋणात्मक कोसाइन का मतलब गोला धुरी के स्तर से ऊपर है।"
+       },
+       {
+        "en": "The cosine changed sign, so the height changed.",
+        "hi": "कोसाइन का चिह्न बदला, इसलिए ऊँचाई बदली।"
+       },
+       {
+        "en": "It rose rather than fell.",
+        "hi": "वह गिरा नहीं, उठा।"
+       },
+       {
+        "en": "40 cm would need a longer string.",
+        "hi": "40 सेमी के लिए लंबी डोरी चाहिए।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the principal value of cos⁻¹(−√3/2).",
+     "hi": "cos⁻¹(−√3/2) का मुख्य मान निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The answer must lie in [0, π]. cos(π/6) = √3/2, so cos(π − π/6) = −√3/2, that is cos(5π/6) = −√3/2. So cos⁻¹(−√3/2) = 5π/6.",
+     "hi": "उत्तर [0, π] में होना चाहिए। cos(π/6) = √3/2, इसलिए cos(π − π/6) = −√3/2, यानी cos(5π/6) = −√3/2। इसलिए cos⁻¹(−√3/2) = 5π/6।"
+    },
+    "rubric": [
+     {
+      "en": "Branch named.",
+      "hi": "शाखा बताई।"
+     },
+     {
+      "en": "Value 5π/6 reached.",
+      "hi": "मान 5π/6 निकाला।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Show that tan⁻¹(1) + tan⁻¹(2) + tan⁻¹(3) = π.",
+     "hi": "दिखाओ कि tan⁻¹(1) + tan⁻¹(2) + tan⁻¹(3) = π।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "tan⁻¹(1) = π/4. For the other two, tan(A + B) = (2 + 3)/(1 − 6) = −1, so tan⁻¹(2) + tan⁻¹(3) = π − π/4 = 3π/4 because the sum lies between 0 and π. Adding π/4 gives π.",
+     "hi": "tan⁻¹(1) = π/4। बाक़ी दो के लिए, tan(A + B) = (2 + 3)/(1 − 6) = −1, इसलिए tan⁻¹(2) + tan⁻¹(3) = π − π/4 = 3π/4, क्योंकि जोड़ 0 और π के बीच है। π/4 जोड़ने पर π मिलता है।"
+    },
+    "rubric": [
+     {
+      "en": "Addition formula used.",
+      "hi": "जोड़ सूत्र इस्तेमाल हुआ।"
+     },
+     {
+      "en": "Quadrant handled and π reached.",
+      "hi": "चतुर्थांश सँभाला और π मिला।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve sin⁻¹(2x) = π/6.",
+     "hi": "sin⁻¹(2x) = π/6 हल करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Take sine of both sides: 2x = sin(π/6) = 1/2, so x = 1/4. Check that 2x = 1/2 lies inside [−1, 1], which it does.",
+     "hi": "दोनों तरफ़ साइन लो: 2x = sin(π/6) = 1/2, इसलिए x = 1/4। जाँचो कि 2x = 1/2, [−1, 1] के अंदर है, और वह है।"
+    },
+    "rubric": [
+     {
+      "en": "Both sides operated on correctly.",
+      "hi": "दोनों तरफ़ सही क्रिया।"
+     },
+     {
+      "en": "Domain check shown.",
+      "hi": "प्रांत की जाँच दिखाई।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A 6 m ladder makes 60° with the ground. How far is its foot from the wall?",
+     "hi": "6 मीटर की सीढ़ी ज़मीन से 60° बनाती है। उसका पैर दीवार से कितनी दूर है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The foot distance is the side next to the 60° angle, so it is 6 cos 60° = 6 × 1/2 = 3 m.",
+     "hi": "पैर की दूरी 60° कोण से लगी भुजा है, इसलिए वह 6 cos 60° = 6 × 1/2 = 3 मीटर है।"
+    },
+    "rubric": [
+     {
+      "en": "Correct ratio chosen.",
+      "hi": "सही अनुपात चुना।"
+     },
+     {
+      "en": "Answer 3 m with units.",
+      "hi": "उत्तर 3 मीटर इकाई के साथ।"
+     }
+    ],
+    "id": "test-q20"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "(a) State the principal range of sin⁻¹, cos⁻¹ and tan⁻¹. (b) Evaluate sin⁻¹(1/2) + 2cos⁻¹(1/2). (c) Explain why sin⁻¹(sin 210°) is not 210°.",
+     "hi": "(a) sin⁻¹, cos⁻¹ और tan⁻¹ का मुख्य परिसर लिखो। (b) sin⁻¹(1/2) + 2cos⁻¹(1/2) का मान निकालो। (c) बताओ कि sin⁻¹(sin 210°) 210° क्यों नहीं है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) sin⁻¹: [−π/2, π/2]; cos⁻¹: [0, π]; tan⁻¹: (−π/2, π/2). (b) sin⁻¹(1/2) = π/6 and cos⁻¹(1/2) = π/3, so the value is π/6 + 2π/3 = 5π/6. (c) sin 210° = −1/2, and the inverse must return an angle in [−π/2, π/2], so it gives −π/6, not 210°.",
+     "hi": "(a) sin⁻¹: [−π/2, π/2]; cos⁻¹: [0, π]; tan⁻¹: (−π/2, π/2)। (b) sin⁻¹(1/2) = π/6 और cos⁻¹(1/2) = π/3, इसलिए मान π/6 + 2π/3 = 5π/6 है। (c) sin 210° = −1/2, और प्रतिलोम को [−π/2, π/2] में कोण देना है, इसलिए वह −π/6 देता है, 210° नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Three ranges correct.",
+      "hi": "तीनों परिसर सही।"
+     },
+     {
+      "en": "Both inverse values correct.",
+      "hi": "दोनों प्रतिलोम मान सही।"
+     },
+     {
+      "en": "Sum 5π/6 shown.",
+      "hi": "जोड़ 5π/6 दिखाया।"
+     },
+     {
+      "en": "sin 210° evaluated.",
+      "hi": "sin 210° निकाला।"
+     },
+     {
+      "en": "Branch rule used to explain the answer.",
+      "hi": "शाखा नियम से उत्तर समझाया।"
+     }
+    ],
+    "id": "test-q21"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh102"
+ }
+}

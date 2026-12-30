@@ -1,0 +1,618 @@
+{
+  "chapter_key": "u.c12.psychology.lepy1.ch03",
+  "class": 12,
+  "subject_id": "psychology",
+  "title": "Meeting Life Challenges",
+  "source": "https://ncert.nic.in/textbook/pdf/lepy1ps.pdf",
+  "topics": [
+    {
+      "n": "3.1",
+      "title": "Nature, types and sources of stress",
+      "labs": [
+        "c12-psychology-lepy1-ch03-stress-sources"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "3.2",
+      "title": "Effects of stress on health: general adaptation syndrome",
+      "labs": [
+        "c12-psychology-lepy1-ch03-gas"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "3.3",
+      "title": "Coping with stress and stress management",
+      "labs": [
+        "c12-psychology-lepy1-ch03-coping-sort"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "3.4",
+      "title": "Promoting positive health and well-being",
+      "labs": [],
+      "why_no_lab": "A reflective topic; the reader's exercises carry it"
+    },
+    {
+      "n": "3.5",
+      "title": "Life skills",
+      "labs": [],
+      "why_no_lab": "Best practised in the reader's activity, not a screen lab"
+    }
+  ],
+  "labs": [
+    {
+      "id": "c12-psychology-lepy1-ch03-stress-sources",
+      "topic": "3.1",
+      "template": "sort",
+      "title": {
+        "en": "What kind of stressor is this?",
+        "hi": "यह कौन-सा तनाव है?"
+      },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "phys",
+            "label": {
+              "en": "Physical and environmental",
+              "hi": "शारीरिक और पर्यावरणीय"
+            }
+          },
+          {
+            "id": "psy",
+            "label": {
+              "en": "Psychological",
+              "hi": "मनोवैज्ञानिक"
+            }
+          },
+          {
+            "id": "soc",
+            "label": {
+              "en": "Social",
+              "hi": "सामाजिक"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "noise",
+            "text": {
+              "en": "A loud generator outside your window all night",
+              "hi": "रात भर खिड़की के बाहर शोर करता जनरेटर"
+            },
+            "bin": "phys",
+            "why": {
+              "en": "Noise and heat are physical stressors.",
+              "hi": "शोर और गर्मी शारीरिक तनाव हैं।"
+            }
+          },
+          {
+            "id": "exam",
+            "text": {
+              "en": "Worry that you will fail the board exam",
+              "hi": "बोर्ड परीक्षा में फेल होने की चिंता"
+            },
+            "bin": "psy",
+            "why": {
+              "en": "Fear about the future is a psychological stressor.",
+              "hi": "भविष्य का डर मनोवैज्ञानिक तनाव है।"
+            }
+          },
+          {
+            "id": "fight",
+            "text": {
+              "en": "A quarrel with your closest friend",
+              "hi": "सबसे अच्छे दोस्त से झगड़ा"
+            },
+            "bin": "soc",
+            "why": {
+              "en": "Broken relationships are social stressors.",
+              "hi": "टूटते रिश्ते सामाजिक तनाव हैं।"
+            }
+          },
+          {
+            "id": "crowd",
+            "text": {
+              "en": "Living in a crowded, noisy colony",
+              "hi": "भीड़-भाड़ वाली शोरगुल वाली कॉलोनी में रहना"
+            },
+            "bin": "phys",
+            "why": {
+              "en": "Crowding and noise are environmental stressors.",
+              "hi": "भीड़ और शोर पर्यावरणीय तनाव हैं।"
+            }
+          },
+          {
+            "id": "compare",
+            "text": {
+              "en": "Feeling you are not as good as your cousin",
+              "hi": "यह लगना कि तुम अपने कज़िन से कम हो"
+            },
+            "bin": "psy",
+            "why": {
+              "en": "Comparing yourself down is an inner stressor.",
+              "hi": "अपने को कम आँकना भीतरी तनाव है।"
+            }
+          },
+          {
+            "id": "job",
+            "text": {
+              "en": "Your father losing his job",
+              "hi": "पिता की नौकरी जाना"
+            },
+            "bin": "soc",
+            "why": {
+              "en": "A family event like job loss is social stress.",
+              "hi": "नौकरी जाना जैसी पारिवारिक घटना सामाजिक तनाव है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "You cannot sleep because of heat and street noise. Which kind of stressor is this?",
+            "hi": "गर्मी और गली के शोर से नींद नहीं आती। यह कौन-सा तनाव है?"
+          },
+          "options": [
+            {
+              "id": "phys",
+              "en": "Physical and environmental",
+              "hi": "शारीरिक और पर्यावरणीय"
+            },
+            {
+              "id": "soc",
+              "en": "Social",
+              "hi": "सामाजिक"
+            }
+          ],
+          "answer": "phys"
+        },
+        {
+          "kind": "do",
+          "target": "card:noise",
+          "expect": "correct:noise",
+          "say": {
+            "en": "Sort the noise card into its kind of stressor.",
+            "hi": "शोर वाला कार्ड उसके तनाव-प्रकार में डालो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Stress is the strain we feel when demands seem heavier than our resources. Its sources are physical and environmental (noise, heat, crowding), psychological (fear, low self-worth, conflict inside us) and social (quarrels, job loss, pressure from people around us).",
+            "hi": "तनाव वह दबाव है जो तब महसूस होता है जब माँगें हमारे साधनों से भारी लगें। इसके स्रोत शारीरिक और पर्यावरणीय (शोर, गर्मी, भीड़), मनोवैज्ञानिक (डर, कम आत्म-मूल्य, भीतरी टकराव) और सामाजिक (झगड़े, नौकरी जाना, आसपास के लोगों का दबाव) हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "A quarrel with a close friend is which kind of stressor?",
+                "hi": "करीबी दोस्त से झगड़ा कौन-सा तनाव है?"
+              },
+              "options": [
+                {
+                  "en": "Physical",
+                  "hi": "शारीरिक"
+                },
+                {
+                  "en": "Social",
+                  "hi": "सामाजिक"
+                },
+                {
+                  "en": "Environmental",
+                  "hi": "पर्यावरणीय"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "It comes from a relationship with another person.",
+                "hi": "यह किसी दूसरे व्यक्ति के रिश्ते से आता है।"
+              },
+              "wrong": [
+                {
+                  "en": "Nothing physical is causing it.",
+                  "hi": "इसमें कोई शारीरिक कारण नहीं है।"
+                },
+                "",
+                {
+                  "en": "It is not about surroundings like noise or heat.",
+                  "hi": "यह शोर-गर्मी जैसे परिवेश की बात नहीं है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Sort the rest, then write one stressor of each kind from your own week.",
+            "hi": "बाकी डालो, फिर अपने हफ़्ते से हर प्रकार का एक तनाव लिखो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-psychology-lepy1-ch03-gas",
+      "topic": "3.2",
+      "template": "match",
+      "title": {
+        "en": "Match each stress stage to what happens",
+        "hi": "हर अवस्था को उसकी घटना से मिलाओ"
+      },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "style": "cards",
+        "pairs": [
+          {
+            "id": "alarm",
+            "left": {
+              "en": "Alarm stage",
+              "hi": "चेतावनी अवस्था"
+            },
+            "right": {
+              "en": "The body first notices the threat and gets ready",
+              "hi": "शरीर पहले खतरे को भाँपकर तैयार होता है"
+            },
+            "why": {
+              "en": "Heart rate and alertness rise first.",
+              "hi": "पहले धड़कन और सतर्कता बढ़ती है।"
+            }
+          },
+          {
+            "id": "resist",
+            "left": {
+              "en": "Resistance stage",
+              "hi": "प्रतिरोध अवस्था"
+            },
+            "right": {
+              "en": "The body fights the stressor and holds on",
+              "hi": "शरीर तनाव से लड़ता है और टिका रहता है"
+            },
+            "why": {
+              "en": "It copes while the stressor continues.",
+              "hi": "तनाव बना रहे तो शरीर सामना करता है।"
+            }
+          },
+          {
+            "id": "exhaust",
+            "left": {
+              "en": "Exhaustion stage",
+              "hi": "थकावट अवस्था"
+            },
+            "right": {
+              "en": "Resources run out and illness can follow",
+              "hi": "साधन खत्म होते हैं और बीमारी आ सकती है"
+            },
+            "why": {
+              "en": "Long stress wears the body down.",
+              "hi": "लंबा तनाव शरीर को गला देता है।"
+            }
+          },
+          {
+            "id": "gas",
+            "left": {
+              "en": "General Adaptation Syndrome",
+              "hi": "सामान्य अनुकूलन संलक्षण"
+            },
+            "right": {
+              "en": "Selye's name for these three stages",
+              "hi": "इन तीन अवस्थाओं का सेली का नाम"
+            },
+            "why": {
+              "en": "Selye described the body's general response.",
+              "hi": "सेली ने शरीर की सामान्य प्रतिक्रिया बताई।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A student feels alert and tense the moment the exam paper is handed out. Which stage of the general adaptation syndrome is this?",
+            "hi": "पेपर मिलते ही छात्र सतर्क और तनाव में आ जाता है। सामान्य अनुकूलन संलक्षण की कौन-सी अवस्था है?"
+          },
+          "options": [
+            {
+              "id": "alarm",
+              "en": "Alarm",
+              "hi": "चेतावनी"
+            },
+            {
+              "id": "exhaust",
+              "en": "Exhaustion",
+              "hi": "थकावट"
+            }
+          ],
+          "answer": "alarm"
+        },
+        {
+          "kind": "do",
+          "target": "right:alarm",
+          "expect": "matched:alarm",
+          "say": {
+            "en": "Match 'Alarm stage' with what the body does.",
+            "hi": "'चेतावनी अवस्था' को शरीर की प्रतिक्रिया से मिलाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Hans Selye described a general adaptation syndrome with three stages. In alarm the body notices the threat and gets ready. In resistance it fights the stressor and keeps going. In exhaustion its resources run out, and long stress can make it ill.",
+            "hi": "हान्स सेली ने तीन अवस्थाओं वाला सामान्य अनुकूलन संलक्षण बताया। चेतावनी में शरीर खतरा भाँपकर तैयार होता है। प्रतिरोध में वह तनाव से लड़ता और टिका रहता है। थकावट में उसके साधन खत्म हो जाते हैं और लंबा तनाव बीमार कर सकता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "What happens in the exhaustion stage?",
+                "hi": "थकावट अवस्था में क्या होता है?"
+              },
+              "options": [
+                {
+                  "en": "The body first notices the threat",
+                  "hi": "शरीर पहले खतरा भाँपता है"
+                },
+                {
+                  "en": "The body's resources run out",
+                  "hi": "शरीर के साधन खत्म हो जाते हैं"
+                },
+                {
+                  "en": "The stressor disappears",
+                  "hi": "तनाव खत्म हो जाता है"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "After long resistance the body's resources are spent.",
+                "hi": "लंबे प्रतिरोध के बाद शरीर के साधन खर्च हो जाते हैं।"
+              },
+              "wrong": [
+                {
+                  "en": "Noticing the threat is the alarm stage.",
+                  "hi": "खतरा भाँपना चेतावनी अवस्था है।"
+                },
+                "",
+                {
+                  "en": "The stressor may still be there; the body is what gives way.",
+                  "hi": "तनाव रह भी सकता है; हार शरीर की होती है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Match the rest and recall one long stress you passed through all three stages.",
+            "hi": "बाकी मिलाओ और याद करो कोई लंबा तनाव जिसमें तीनों अवस्थाएँ आईं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-psychology-lepy1-ch03-coping-sort",
+      "topic": "3.3",
+      "template": "sort",
+      "title": {
+        "en": "Which kind of coping?",
+        "hi": "कौन-सी कॉपिंग?"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "problem",
+            "label": {
+              "en": "Problem-focused: change it",
+              "hi": "समस्या-केंद्रित: बदलो"
+            }
+          },
+          {
+            "id": "emotion",
+            "label": {
+              "en": "Emotion-focused: steady it",
+              "hi": "भावना-केंद्रित: सँभालो"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "plan",
+            "text": {
+              "en": "I made a week-by-week revision plan",
+              "hi": "मैंने हफ़्ते-दर-हफ़्ते रिवीज़न प्लान बनाया"
+            },
+            "bin": "problem",
+            "why": {
+              "en": "A plan changes the situation, so it is problem-focused.",
+              "hi": "प्लान हालात बदलता है, इसलिए वह समस्या-केंद्रित है।"
+            }
+          },
+          {
+            "id": "breathe",
+            "text": {
+              "en": "I breathe slowly for two minutes",
+              "hi": "मैं दो मिनट धीरे साँस लेता हूँ"
+            },
+            "bin": "emotion",
+            "why": {
+              "en": "Slow breathing calms the distress, so it is emotion-focused.",
+              "hi": "धीमी साँस तकलीफ़ शांत करती है, इसलिए वह भावना-केंद्रित है।"
+            }
+          },
+          {
+            "id": "teacher",
+            "text": {
+              "en": "I asked the teacher for the difficult chapters",
+              "hi": "मैंने टीचर से मुश्किल चैप्टर पूछे"
+            },
+            "bin": "problem",
+            "why": {
+              "en": "Asking for the chapters changes the work itself.",
+              "hi": "चैप्टर पूछना काम ख़ुद बदलता है।"
+            }
+          },
+          {
+            "id": "friend",
+            "text": {
+              "en": "I told a friend how scared I feel",
+              "hi": "मैंने दोस्त को बताया कि मैं कितना डरा हुआ हूँ"
+            },
+            "bin": "emotion",
+            "why": {
+              "en": "Sharing the fear works on the feeling, not the exam.",
+              "hi": "डर बाँटना भावना पर काम करता है, पेपर पर नहीं।"
+            }
+          },
+          {
+            "id": "quiet",
+            "text": {
+              "en": "I moved my desk away from the TV",
+              "hi": "मैंने अपनी मेज़ टीवी से दूर की"
+            },
+            "bin": "problem",
+            "why": {
+              "en": "Changing the place removes a demand.",
+              "hi": "जगह बदलना एक माँग हटाता है।"
+            }
+          },
+          {
+            "id": "write",
+            "text": {
+              "en": "I wrote my worries on one page",
+              "hi": "मैंने अपनी चिंताएँ एक पन्ने पर लिखीं"
+            },
+            "bin": "emotion",
+            "why": {
+              "en": "Writing the worry lowers its pressure, so it is emotion-focused.",
+              "hi": "चिंता लिखना उसका दबाव घटाता है, इसलिए वह भावना-केंद्रित है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A student says, 'I cannot change the exam date, so I will stop checking the notice every hour.' Which kind of coping is that?",
+            "hi": "एक छात्र कहता है, 'पेपर की तारीख़ मैं नहीं बदल सकता, इसलिए हर घंटे नोटिस देखना बंद करूँगा।' यह कौन-सी कॉपिंग है?"
+          },
+          "options": [
+            {
+              "id": "problem",
+              "en": "Problem-focused",
+              "hi": "समस्या-केंद्रित"
+            },
+            {
+              "id": "emotion",
+              "en": "Emotion-focused",
+              "hi": "भावना-केंद्रित"
+            },
+            {
+              "id": "neither",
+              "en": "Neither, it is luck",
+              "hi": "कोई नहीं, यह किस्मत है"
+            }
+          ],
+          "answer": "emotion"
+        },
+        {
+          "kind": "do",
+          "target": "card:plan",
+          "expect": "placed:plan",
+          "say": {
+            "en": "Tap the revision-plan card, then tap its group.",
+            "hi": "रिवीज़न प्लान वाला कार्ड छुओ, फिर उसका समूह छुओ।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:breathe",
+          "expect": "placed:breathe",
+          "say": {
+            "en": "Now place the slow-breathing card.",
+            "hi": "अब धीमी साँस वाला कार्ड रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:teacher",
+          "expect": "placed:teacher",
+          "say": {
+            "en": "Place the card about asking the teacher.",
+            "hi": "टीचर से पूछने वाला कार्ड रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Problem-focused coping changes the situation: a plan, a question to the teacher, a quieter desk. Emotion-focused coping changes the distress: slow breathing, sharing a fear, writing worries down. A good plan usually uses both.",
+            "hi": "समस्या-केंद्रित कॉपिंग हालात बदलती है: प्लान, टीचर से सवाल, शांत मेज़। भावना-केंद्रित कॉपिंग तकलीफ़ बदलती है: धीमी साँस, डर बाँटना, चिंता लिखना। अच्छा प्लान अक्सर दोनों लेता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which card is emotion-focused?",
+                "hi": "कौन-सा कार्ड भावना-केंद्रित है?"
+              },
+              "options": [
+                {
+                  "en": "I moved my desk away from the TV",
+                  "hi": "मैंने अपनी मेज़ टीवी से दूर की"
+                },
+                {
+                  "en": "I told a friend how scared I feel",
+                  "hi": "मैंने दोस्त को बताया कि मैं कितना डरा हुआ हूँ"
+                },
+                {
+                  "en": "I asked the teacher for the difficult chapters",
+                  "hi": "मैंने टीचर से मुश्किल चैप्टर पूछे"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "Sharing the fear works on the feeling. Moving the desk and asking the teacher change the situation.",
+                "hi": "डर बाँटना भावना पर काम करता है। मेज़ हटाना और टीचर से पूछना हालात बदलते हैं।"
+              },
+              "wrong": [
+                {
+                  "en": "Moving the desk removes a demand, so it is problem-focused.",
+                  "hi": "मेज़ हटाना माँग हटाता है, इसलिए वह समस्या-केंद्रित है।"
+                },
+                "",
+                {
+                  "en": "Asking the teacher changes the work itself.",
+                  "hi": "टीचर से पूछना काम ख़ुद बदलता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Tap any card you placed wrongly and read its reason. Then add one more card of your own to each group.",
+            "hi": "जो कार्ड ग़लत रखा उसे छुओ और कारण पढ़ो। फिर हर समूह में अपना एक कार्ड और जोड़ो।"
+          }
+        }
+      ]
+    }
+  ],
+  "images": []
+}

@@ -1,0 +1,5604 @@
+{
+ "chapter_key": "u.c12.computer_science.lecs1.ch04",
+ "class": 12,
+ "subject_id": "computer_science",
+ "book": "lecs1",
+ "number": 4,
+ "title": {
+  "en": "Queue",
+  "hi": "Queue नाम"
+ },
+ "big_idea": {
+  "en": "A queue serves in arrival order, and a deque adds work at both ends when a program needs it.",
+  "hi": "queue आने के क्रम में सेवा देती है, और जब प्रोग्राम को दोनों सिरों पर काम चाहिए तो deque देती है।"
+ },
+ "outcomes": [
+  {
+   "en": "Describe a queue and its FIFO order with a real line.",
+   "hi": "सच्ची कतार से queue और उसका FIFO क्रम बताना।"
+  },
+  {
+   "en": "Use enqueue and dequeue and check for overflow and underflow.",
+   "hi": "enqueue और dequeue लेना और overflow और underflow जाँचना।"
+  },
+  {
+   "en": "Build a queue with a Python list and say what it costs.",
+   "hi": "Python list से queue बनाना और उसका खर्च बताना।"
+  },
+  {
+   "en": "Describe a deque, its four operations and its uses.",
+   "hi": "deque, उसके चार काम और इस्तेमाल बताना।"
+  },
+  {
+   "en": "Use collections.deque in a program.",
+   "hi": "प्रोग्राम में collections.deque इस्तेमाल करना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "A ticket line, a printer's waiting documents and a call centre all serve in arrival order, while a game needs work at both ends.",
+   "hi": "टिकट की कतार, प्रिंटर के रुके दस्तावेज़ और call centre, सब आने के क्रम में सेवा देते हैं, जबकि एक खेल को दोनों सिरों पर काम चाहिए।"
+  },
+  "question": {
+   "en": "Which structure serves in arrival order, and which one works at both ends?",
+   "hi": "कौन सी संरचना आने के क्रम में सेवा देती है, और कौन दोनों सिरों पर काम करती है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Queue, FIFO and its applications",
+    "hi": "कतार, FIFO और उसके इस्तेमाल"
+   },
+   "short": {
+    "en": "What a queue is",
+    "hi": "कतार क्या है"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Describe a queue with a real line of people.",
+     "hi": "लोगों की सच्ची कतार से queue बताना।"
+    },
+    {
+     "en": "Name two places where a queue fits the work.",
+     "hi": "दो जगहें बताना जहाँ queue काम आती है।"
+    }
+   ],
+   "ncert": [
+    "4.1"
+   ],
+   "terms": [
+    {
+     "en": "Queue",
+     "hi": "कतार",
+     "gloss": {
+      "en": "A collection where items join at one end and leave from the other.",
+      "hi": "ऐसा संग्रह जिसमें चीज़ें एक सिरे से जुड़ती और दूसरे से निकलती हैं।"
+     }
+    },
+    {
+     "en": "FIFO",
+     "hi": "FIFO क्रम",
+     "gloss": {
+      "en": "First In, First Out: the item that arrived first leaves first.",
+      "hi": "पहले आया, पहले गया: जो चीज़ पहले आई वही पहले निकलती है।"
+     }
+    },
+    {
+     "en": "Front",
+     "hi": "आगे का सिरा",
+     "gloss": {
+      "en": "The end of a queue where items leave.",
+      "hi": "queue का वह सिरा जहाँ से चीज़ें निकलती हैं।"
+     }
+    },
+    {
+     "en": "Rear",
+     "hi": "पीछे का सिरा",
+     "gloss": {
+      "en": "The end of a queue where new items join.",
+      "hi": "queue का वह सिरा जहाँ नई चीज़ें जुड़ती हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter's predecessor, topic 3.1: a stack is LIFO",
+      "hi": "पिछले चैप्टर का टॉपिक 3.1: स्टैक LIFO है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A stack removes items in which order?",
+       "hi": "स्टैक किस क्रम में चीज़ें हटाता है?"
+      },
+      "options": [
+       {
+        "en": "Last in, first out",
+        "hi": "आख़िर में आया, पहले गया"
+       },
+       {
+        "en": "Sorted order",
+        "hi": "क्रम में लगा"
+       },
+       {
+        "en": "Any order",
+        "hi": "कोई भी क्रम"
+       },
+       {
+        "en": "First in, first out",
+        "hi": "पहले आया, पहले गया"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The newest item leaves first.",
+        "hi": "सबसे नई चीज़ पहले निकलती है।"
+       },
+       {
+        "en": "A stack does not sort.",
+        "hi": "स्टैक क्रम नहीं लगाता।"
+       },
+       {
+        "en": "Its order is fixed.",
+        "hi": "उसका क्रम तय है।"
+       },
+       {
+        "en": "That is a queue.",
+        "hi": "वह queue है।"
+       }
+      ],
+      "id": "t01-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "At a ticket window a line of people waits. A new person joins at the back and the person at the front is served next, even if someone at the back is in a hurry.",
+      "hi": "टिकट खिड़की पर लोगों की कतार है। नया आदमी पीछे जुड़ता है और आगे वाले को अगली बार सेवा मिलती है, चाहे पीछे वाले को जल्दी हो।"
+     },
+     "question": {
+      "en": "Why is the order of service fixed, and what would change if it were not?",
+      "hi": "सेवा का क्रम तय क्यों है, और अगर तय न हो तो क्या बदलेगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Join at the back, leave from the front",
+      "hi": "पीछे से जुड़ो, आगे से निकलो"
+     },
+     "plain": {
+      "en": "A queue is a collection with two working ends. New items join at the rear and items leave from the front.",
+      "hi": "queue ऐसा संग्रह है जिसके दो काम करने वाले सिरे हैं। नई चीज़ें rear से जुड़ती हैं और front से निकलती हैं।"
+     },
+     "body": [
+      {
+       "en": "Because nothing can jump the line, the item that arrived first is the one served first. That order is FIFO.",
+       "hi": "कोई कतार नहीं काट सकता, इसलिए जो पहले आया वही पहले सेवा पाता है। यह क्रम FIFO है।"
+      },
+      {
+       "en": "A printer queue works this way: the document sent first prints first.",
+       "hi": "प्रिंटर की queue इसी तरह चलती है: जो दस्तावेज़ पहले भेजा गया वह पहले छपता है।"
+      },
+      {
+       "en": "So does a computer serving jobs in arrival order, and a call centre answering calls in the order they came.",
+       "hi": "कंप्यूटर का काम आने के क्रम में करना, और call centre का कॉल आने के क्रम में उठाना भी इसी तरह है।"
+      },
+      {
+       "en": "Fairness is the reason: every item waits the same way, and no item is starved.",
+       "hi": "वजह न्याय है: हर चीज़ एक ही तरह इंतज़ार करती है, और कोई भूखा नहीं रहता।"
+      }
+     ],
+     "board": {
+      "en": "A queue is a FIFO structure: insertions happen at the rear and deletions at the front.",
+      "hi": "queue FIFO संरचना है: जोड़ना rear पर और हटाना front पर होता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A queue has two open ends",
+      "hi": "कतार के दोनों सिरे खुले हैं"
+     },
+     "caption": {
+      "en": "Items join at the rear and leave from the front, so arrival order is service order.",
+      "hi": "चीज़ें rear से जुड़ती और front से निकलती हैं, इसलिए आने का क्रम ही सेवा का क्रम है।"
+     },
+     "alt": {
+      "en": "Four rows: new items joining at the rear, items leaving from the front, the first arrival being served first, and the name FIFO.",
+      "hi": "चार पंक्तियाँ: नई चीज़ों का rear से जुड़ना, चीज़ों का front से निकलना, पहले आए को पहले सेवा, और नाम FIFO।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A queue has two open ends",
+       "hi": "कतार के दोनों सिरे खुले हैं"
+      },
+      "a0": {
+       "en": "new items join at the rear",
+       "hi": "नई चीज़ें पीछे से जुड़ती हैं"
+      },
+      "b0": {
+       "en": "items leave from the front",
+       "hi": "चीज़ें आगे से निकलती हैं"
+      },
+      "c0": {
+       "en": "the first to arrive is the first served",
+       "hi": "जो पहले आया वही पहले जाता है"
+      },
+      "d0": {
+       "en": "this order is called FIFO",
+       "hi": "इस क्रम को FIFO कहते हैं"
+      },
+      "n": {
+       "en": "First In, First Out.",
+       "hi": "पहले आया, पहले गया।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Two ends are used, one for each job.",
+       "hi": "दो सिरे काम आते हैं, हर काम के लिए एक।"
+      },
+      {
+       "en": "Nobody jumps the line.",
+       "hi": "कोई कतार नहीं काटता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Three students join a queue in the order Asha, Bina, Chetan. Two are served. Who is left, and who was served first?",
+      "hi": "तीन छात्र कतार में Asha, Bina, Chetan के क्रम में जुड़ते हैं। दो की सेवा हो जाती है। कौन बचता है, और पहले किसकी सेवा हुई?"
+     },
+     "steps": [
+      {
+       "en": "Asha joins first, so she is at the front and Bina behind her; Chetan is at the rear.",
+       "hi": "Asha पहले जुड़ती है, इसलिए वह front पर है और उसके पीछे Bina; Chetan rear पर है।"
+      },
+      {
+       "en": "The first service takes the front, which is Asha.",
+       "hi": "पहली सेवा front से होती है, यानी Asha।"
+      },
+      {
+       "en": "The second service takes the new front, which is Bina.",
+       "hi": "दूसरी सेवा नए front से होती है, यानी Bina।"
+      },
+      {
+       "en": "Chetan is still at the front of what remains.",
+       "hi": "Chetan बची हुई कतार के front पर है।"
+      }
+     ],
+     "answer": {
+      "en": "Asha was served first and Chetan is left.",
+      "hi": "पहले Asha की सेवा हुई और Chetan बचता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a fourth student, Dev, joins before anyone is served.",
+       "hi": "अब चौथा छात्र Dev सेवा शुरू होने से पहले जुड़ता है।"
+      },
+      "shown": [
+       {
+        "en": "Dev joins at the rear.",
+        "hi": "Dev rear से जुड़ता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Who is at the front now?",
+        "hi": "अब front पर कौन है?"
+       },
+       "options": [
+        {
+         "en": "Dev",
+         "hi": "Dev नाम"
+        },
+        {
+         "en": "Asha",
+         "hi": "Asha नाम"
+        },
+        {
+         "en": "Bina",
+         "hi": "Bina नाम"
+        },
+        {
+         "en": "Chetan",
+         "hi": "Chetan नाम"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Dev is last.",
+         "hi": "Dev सबसे पीछे है।"
+        },
+        {
+         "en": "The front does not change when someone joins at the rear.",
+         "hi": "rear से जुड़ने पर front नहीं बदलता।"
+        },
+        {
+         "en": "Bina is behind Asha.",
+         "hi": "Bina, Asha के पीछे है।"
+        },
+        {
+         "en": "Chetan is behind Bina.",
+         "hi": "Chetan, Bina के पीछे है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch04-fifo",
+     "before": {
+      "en": "Predict who is served first and who is served last.",
+      "hi": "अंदाज़ा लगाओ पहले किसकी सेवा होगी और आख़िर में किसकी।"
+     },
+     "after": {
+      "en": "Service followed the arrival order exactly, because the queue only removes from the front.",
+      "hi": "सेवा ठीक आने के क्रम में हुई, क्योंकि queue सिर्फ़ front से हटाती है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which end a new item joins.",
+      "hi": "पूछो नई चीज़ किस सिरे से जुड़ती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A queue holds P, Q, R with P at the front. Where does S join?",
+       "hi": "queue में P, Q, R हैं और front पर P है। S कहाँ जुड़ता है?"
+      },
+      "options": [
+       {
+        "en": "Anywhere",
+        "hi": "कहीं भी"
+       },
+       {
+        "en": "Before P",
+        "hi": "P से पहले"
+       },
+       {
+        "en": "After R, at the rear",
+        "hi": "R के बाद, rear पर"
+       },
+       {
+        "en": "Between Q and R",
+        "hi": "Q और R के बीच"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There is one rear.",
+        "hi": "rear एक ही है।"
+       },
+       {
+        "en": "Nothing joins at the front.",
+        "hi": "front से कुछ नहीं जुड़ता।"
+       },
+       {
+        "en": "New items join at the rear.",
+        "hi": "नई चीज़ें rear से जुड़ती हैं।"
+       },
+       {
+        "en": "The middle is not used.",
+        "hi": "बीच इस्तेमाल नहीं होता।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A queue and a stack are the same thing with different names.",
+      "hi": "queue और स्टैक एक ही चीज़ हैं, नाम अलग है।"
+     },
+     "right": {
+      "en": "A stack uses one end and is LIFO; a queue uses two ends and is FIFO.",
+      "hi": "स्टैक एक सिरा इस्तेमाल करता है और LIFO है; queue दो सिरे इस्तेमाल करती है और FIFO है।"
+     },
+     "why": {
+      "en": "The number of working ends decides the order, so the two structures cannot behave the same way.",
+      "hi": "काम करने वाले सिरों की गिनती क्रम तय करती है, इसलिए दोनों संरचनाएँ एक जैसी नहीं चल सकतीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A queue joins at the rear and leaves from the front.",
+       "hi": "queue rear से जोड़ती और front से हटाती है।"
+      },
+      {
+       "en": "Its order is FIFO.",
+       "hi": "उसका क्रम FIFO है।"
+      },
+      {
+       "en": "A printer queue and a call centre use this order.",
+       "hi": "प्रिंटर queue और call centre इसी क्रम से चलते हैं।"
+      },
+      {
+       "en": "Fairness is why the order is fixed.",
+       "hi": "क्रम तय होने की वजह न्याय है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The order is fixed because the queue only takes from the front, so the person who arrived first is served first. Without that rule a later arrival could take someone else's turn.",
+      "hi": "क्रम इसलिए तय है कि queue सिर्फ़ front से लेती है, इसलिए जो पहले आया उसकी सेवा पहले होती है। यह नियम न हो तो बाद में आया किसी और की बारी ले सकता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which order does a queue follow?",
+       "hi": "queue कौन सा क्रम चलाती है?"
+      },
+      "options": [
+       {
+        "en": "Sorted order",
+        "hi": "क्रम में लगा"
+       },
+       {
+        "en": "Any order",
+        "hi": "कोई भी क्रम"
+       },
+       {
+        "en": "Last in, first out",
+        "hi": "आख़िर में आया, पहले गया"
+       },
+       {
+        "en": "First in, first out",
+        "hi": "पहले आया, पहले गया"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing is sorted.",
+        "hi": "कुछ क्रम में नहीं लगता।"
+       },
+       {
+        "en": "The order is fixed.",
+        "hi": "क्रम तय है।"
+       },
+       {
+        "en": "That is a stack.",
+        "hi": "वह स्टैक है।"
+       },
+       {
+        "en": "The first arrival is served first.",
+        "hi": "पहले आया पहले सेवा पाता है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where does a new item join a queue?",
+       "hi": "नई चीज़ queue में कहाँ जुड़ती है?"
+      },
+      "options": [
+       {
+        "en": "At the rear",
+        "hi": "rear पर"
+       },
+       {
+        "en": "In the middle",
+        "hi": "बीच में"
+       },
+       {
+        "en": "Anywhere",
+        "hi": "कहीं भी"
+       },
+       {
+        "en": "At the front",
+        "hi": "front पर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "New items wait at the back.",
+        "hi": "नई चीज़ें पीछे रुकती हैं।"
+       },
+       {
+        "en": "The middle is not used.",
+        "hi": "बीच इस्तेमाल नहीं होता।"
+       },
+       {
+        "en": "Only the rear is used.",
+        "hi": "सिर्फ़ rear इस्तेमाल होता है।"
+       },
+       {
+        "en": "The front is where items leave.",
+        "hi": "front वह जगह है जहाँ से चीज़ें निकलती हैं।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these uses a queue?",
+       "hi": "इनमें से कौन queue इस्तेमाल करता है?"
+      },
+      "options": [
+       {
+        "en": "Undo in an editor",
+        "hi": "editor में undo"
+       },
+       {
+        "en": "A printer's waiting documents",
+        "hi": "प्रिंटर के रुके दस्तावेज़"
+       },
+       {
+        "en": "Bracket matching",
+        "hi": "bracket मिलाना"
+       },
+       {
+        "en": "A stack of plates",
+        "hi": "प्लेटों का ढेर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Undo uses a stack.",
+        "hi": "undo स्टैक इस्तेमाल करता है।"
+       },
+       {
+        "en": "Documents print in arrival order.",
+        "hi": "दस्तावेज़ आने के क्रम में छपते हैं।"
+       },
+       {
+        "en": "Brackets use a stack.",
+        "hi": "brackets स्टैक इस्तेमाल करते हैं।"
+       },
+       {
+        "en": "A pile of plates is a stack.",
+        "hi": "प्लेटों का ढेर स्टैक है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A queue uses two ends, one for joining and one for leaving.",
+       "hi": "queue दो सिरे इस्तेमाल करती है, एक जुड़ने के लिए और एक निकलने के लिए।"
+      },
+      "reason": {
+       "en": "Items join at the rear and leave from the front, which is what keeps the arrival order.",
+       "hi": "चीज़ें rear से जुड़ती और front से निकलती हैं, और इसी से आने का क्रम बना रहता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A queue is fair because every item waits in the same order.",
+       "hi": "queue न्यायपूर्ण है क्योंकि हर चीज़ एक ही क्रम में इंतज़ार करती है।"
+      },
+      "reason": {
+       "en": "Nothing can join except at the rear, so no item can take another's turn.",
+       "hi": "rear के अलावा कहीं जुड़ा नहीं जा सकता, इसलिए कोई चीज़ किसी और की बारी नहीं ले सकती।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A print server receives three documents: report, letter, photo. The printer is busy for a minute.",
+       "hi": "एक print server तीन दस्तावेज़ पाता है: report, letter, photo। प्रिंटर एक मिनट व्यस्त है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which document prints first?",
+         "hi": "कौन सा दस्तावेज़ पहले छपता है?"
+        },
+        "options": [
+         {
+          "en": "photo",
+          "hi": "photo शब्द"
+         },
+         {
+          "en": "The smallest",
+          "hi": "सबसे छोटा"
+         },
+         {
+          "en": "report",
+          "hi": "report शब्द"
+         },
+         {
+          "en": "letter",
+          "hi": "letter शब्द"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "It arrived last.",
+          "hi": "वह आख़िर में आया।"
+         },
+         {
+          "en": "Size does not decide the order.",
+          "hi": "आकार क्रम तय नहीं करता।"
+         },
+         {
+          "en": "It arrived first and sits at the front.",
+          "hi": "वह पहले आया और front पर है।"
+         },
+         {
+          "en": "It arrived second.",
+          "hi": "वह दूसरे नंबर पर आया।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Where does a fourth document wait?",
+         "hi": "चौथा दस्तावेज़ कहाँ रुकता है?"
+        },
+        "options": [
+         {
+          "en": "In front of report",
+          "hi": "report से पहले"
+         },
+         {
+          "en": "Between report and letter",
+          "hi": "report और letter के बीच"
+         },
+         {
+          "en": "It is printed at once",
+          "hi": "वह तुरंत छप जाता है"
+         },
+         {
+          "en": "Behind photo",
+          "hi": "photo के पीछे"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Nothing joins at the front.",
+          "hi": "front से कुछ नहीं जुड़ता।"
+         },
+         {
+          "en": "The middle is not used.",
+          "hi": "बीच इस्तेमाल नहीं होता।"
+         },
+         {
+          "en": "The printer is busy.",
+          "hi": "प्रिंटर व्यस्त है।"
+         },
+         {
+          "en": "New work joins at the rear.",
+          "hi": "नया काम rear से जुड़ता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A call centre answers calls in the order they arrive. Three calls arrive: first a short one, then a long one, then another short one.",
+       "hi": "एक call centre कॉल आने के क्रम में उठाता है। तीन कॉल आते हैं: पहले छोटा, फिर लंबा, फिर एक और छोटा।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which call is answered first?",
+         "hi": "कौन सा कॉल पहले उठाया जाता है?"
+        },
+        "options": [
+         {
+          "en": "The first short call",
+          "hi": "पहला छोटा कॉल"
+         },
+         {
+          "en": "The long call",
+          "hi": "लंबा कॉल"
+         },
+         {
+          "en": "The second short call",
+          "hi": "दूसरा छोटा कॉल"
+         },
+         {
+          "en": "The shortest",
+          "hi": "सबसे छोटा"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "It arrived first.",
+          "hi": "वह पहले आया।"
+         },
+         {
+          "en": "It arrived second.",
+          "hi": "वह दूसरे नंबर पर आया।"
+         },
+         {
+          "en": "It arrived last.",
+          "hi": "वह आख़िर में आया।"
+         },
+         {
+          "en": "Length does not decide the order.",
+          "hi": "लंबाई क्रम तय नहीं करती।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What would a stack order do instead?",
+         "hi": "स्टैक का क्रम इसके बजाय क्या करता?"
+        },
+        "options": [
+         {
+          "en": "Answer no call",
+          "hi": "कोई कॉल न उठाना"
+         },
+         {
+          "en": "Answer the newest call first",
+          "hi": "सबसे नए कॉल को पहले उठाना"
+         },
+         {
+          "en": "Answer the oldest call first",
+          "hi": "सबसे पुराने कॉल को पहले उठाना"
+         },
+         {
+          "en": "Answer the shortest call first",
+          "hi": "सबसे छोटे कॉल को पहले उठाना"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Calls are answered in both.",
+          "hi": "दोनों में कॉल उठाए जाते हैं।"
+         },
+         {
+          "en": "A stack takes the newest item.",
+          "hi": "स्टैक सबसे नई चीज़ लेता है।"
+         },
+         {
+          "en": "That is what the queue already does.",
+          "hi": "वह queue पहले से करती है।"
+         },
+         {
+          "en": "Neither structure looks at length.",
+          "hi": "कोई संरचना लंबाई नहीं देखती।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does FIFO stand for?",
+       "hi": "FIFO का पूरा रूप क्या है?"
+      },
+      "options": [
+       {
+        "en": "First In, Final Out",
+        "hi": "पहले अंदर, आख़िर में बाहर"
+       },
+       {
+        "en": "Fixed In, Fixed Out",
+        "hi": "तय अंदर, तय बाहर"
+       },
+       {
+        "en": "First In, First Out",
+        "hi": "पहले आया, पहले गया"
+       },
+       {
+        "en": "Fast In, Fast Out",
+        "hi": "तेज़ अंदर, तेज़ बाहर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The first item does not leave last.",
+        "hi": "पहली चीज़ आख़िर में नहीं निकलती।"
+       },
+       {
+        "en": "Nothing is fixed in size by the name.",
+        "hi": "नाम से आकार तय नहीं होता।"
+       },
+       {
+        "en": "Arrival order is service order.",
+        "hi": "आने का क्रम ही सेवा का क्रम है।"
+       },
+       {
+        "en": "Speed is not part of the name.",
+        "hi": "रफ़्तार नाम में नहीं है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Operations on a queue: enqueue, dequeue, overflow, underflow",
+    "hi": "queue पर काम: enqueue, dequeue, overflow, underflow"
+   },
+   "short": {
+    "en": "enqueue, dequeue and their errors",
+    "hi": "enqueue, dequeue और उनकी गलतियाँ"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say which end enqueue and dequeue each use.",
+     "hi": "बताना कि enqueue और dequeue कौन सा सिरा इस्तेमाल करते हैं।"
+    },
+    {
+     "en": "Say when overflow and underflow happen in a queue.",
+     "hi": "बताना कि queue में overflow और underflow कब होते हैं।"
+    }
+   ],
+   "ncert": [
+    "4.2"
+   ],
+   "terms": [
+    {
+     "en": "enqueue",
+     "hi": "जोड़ना",
+     "gloss": {
+      "en": "The operation that adds an item at the rear of a queue.",
+      "hi": "वह काम जो queue के rear पर चीज़ जोड़ता है।"
+     }
+    },
+    {
+     "en": "dequeue",
+     "hi": "हटाना",
+     "gloss": {
+      "en": "The operation that removes and returns the item at the front.",
+      "hi": "वह काम जो front की चीज़ हटाकर लौटाता है।"
+     }
+    },
+    {
+     "en": "Overflow",
+     "hi": "भर जाना",
+     "gloss": {
+      "en": "The error when an enqueue is asked of a queue that is already full.",
+      "hi": "वह गलती जब भरी queue में enqueue माँगा जाए।"
+     }
+    },
+    {
+     "en": "Underflow",
+     "hi": "खाली होना",
+     "gloss": {
+      "en": "The error when a dequeue is asked of a queue that is empty.",
+      "hi": "वह गलती जब खाली queue से dequeue माँगा जाए।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4.1: a queue is FIFO",
+      "hi": "इस चैप्टर का टॉपिक 4.1: queue FIFO है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which item leaves a queue first?",
+       "hi": "queue से कौन सी चीज़ पहले निकलती है?"
+      },
+      "options": [
+       {
+        "en": "The largest",
+        "hi": "सबसे बड़ी"
+       },
+       {
+        "en": "Any",
+        "hi": "कोई भी"
+       },
+       {
+        "en": "The newest",
+        "hi": "सबसे नई"
+       },
+       {
+        "en": "The oldest",
+        "hi": "सबसे पुरानी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size does not decide.",
+        "hi": "आकार तय नहीं करता।"
+       },
+       {
+        "en": "The order is fixed.",
+        "hi": "क्रम तय है।"
+       },
+       {
+        "en": "That would be a stack.",
+        "hi": "वह स्टैक होता।"
+       },
+       {
+        "en": "The front holds the first arrival.",
+        "hi": "front पर पहली आई चीज़ है।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school office keeps a queue of at most five visitors. A sixth visitor arrives and the clerk says the office is full. Later the clerk tries to call the next visitor when nobody is waiting.",
+      "hi": "स्कूल के दफ़्तर में पाँच आगंतुकों की queue है। छठा आगंतुक आता है और क्लर्क कहता है दफ़्तर भर गया है। बाद में जब कोई नहीं है तब क्लर्क अगला आगंतुक बुलाने की कोशिश करता है।"
+     },
+     "question": {
+      "en": "What are the two refusals called?",
+      "hi": "दोनों मनाही को क्या कहते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One operation for each end",
+      "hi": "हर सिरे के लिए एक काम"
+     },
+     "plain": {
+      "en": "enqueue adds an item at the rear. dequeue removes the item at the front and returns it.",
+      "hi": "enqueue rear पर चीज़ जोड़ता है। dequeue front की चीज़ हटाकर लौटाता है।"
+     },
+     "body": [
+      {
+       "en": "A queue of fixed size can hold only so many items, so enqueue on a full queue is overflow.",
+       "hi": "तय आकार की queue सिर्फ़ उतनी चीज़ें रख सकती है, इसलिए भरी queue पर enqueue overflow है।"
+      },
+      {
+       "en": "dequeue on an empty queue is underflow.",
+       "hi": "खाली queue पर dequeue underflow है।"
+      },
+      {
+       "en": "Both are checked before the operation, so the program reports a message instead of failing.",
+       "hi": "दोनों जाँच काम से पहले होती है, इसलिए प्रोग्राम गिरने की जगह message देता है।"
+      },
+      {
+       "en": "The front item can be read without removing it, which is often called peek or front.",
+       "hi": "front की चीज़ हटाए बिना भी पढ़ी जा सकती है, जिसे अक्सर peek या front कहते हैं।"
+      }
+     ],
+     "board": {
+      "en": "enqueue inserts at the rear and dequeue deletes from the front; enqueue on a full queue is overflow and dequeue on an empty queue is underflow.",
+      "hi": "enqueue rear पर जोड़ता है और dequeue front से हटाता है; भरी queue पर enqueue overflow है और खाली queue से dequeue underflow।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "enqueue and dequeue",
+      "hi": "enqueue और dequeue"
+     },
+     "caption": {
+      "en": "Each operation uses its own end, and each has its own refusal.",
+      "hi": "हर काम अपना सिरा इस्तेमाल करता है, और हर एक की अपनी मनाही है।"
+     },
+     "alt": {
+      "en": "Four rows: enqueue at the rear, dequeue at the front, overflow when a full queue is enqueued, and underflow when an empty queue is dequeued.",
+      "hi": "चार पंक्तियाँ: rear पर enqueue, front पर dequeue, भरी queue पर enqueue का overflow, और खाली queue से dequeue का underflow।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "enqueue and dequeue",
+       "hi": "enqueue और dequeue"
+      },
+      "a0": {
+       "en": "enqueue adds at the rear",
+       "hi": "enqueue rear पर जोड़ता है"
+      },
+      "b0": {
+       "en": "dequeue removes from the front",
+       "hi": "dequeue front से हटाता है"
+      },
+      "c0": {
+       "en": "overflow: enqueue into a full queue",
+       "hi": "overflow: भरी queue में enqueue"
+      },
+      "d0": {
+       "en": "underflow: dequeue from an empty queue",
+       "hi": "underflow: खाली queue से dequeue"
+      },
+      "n": {
+       "en": "The two ends do different jobs.",
+       "hi": "दोनों सिरे अलग काम करते हैं।"
+      }
+     },
+     "notice": [
+      {
+       "en": "enqueue never touches the front.",
+       "hi": "enqueue front को नहीं छूता।"
+      },
+      {
+       "en": "dequeue never touches the rear.",
+       "hi": "dequeue rear को नहीं छूता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A queue of size 3 is empty. These happen: enqueue A, enqueue B, dequeue, enqueue C, enqueue D, enqueue E. Say what the queue holds and where an error occurs.",
+      "hi": "आकार 3 की queue खाली है। ये होते हैं: enqueue A, enqueue B, dequeue, enqueue C, enqueue D, enqueue E। बताओ queue में क्या है और कहाँ गलती होती है।"
+     },
+     "steps": [
+      {
+       "en": "A and B join, so the queue is A at the front and B behind it.",
+       "hi": "A और B जुड़ते हैं, इसलिए front पर A और उसके पीछे B है।"
+      },
+      {
+       "en": "dequeue removes A, leaving B at the front.",
+       "hi": "dequeue A हटाता है, front पर B बचता है।"
+      },
+      {
+       "en": "C and D join, so the queue is B, C, D from front to rear and is now full.",
+       "hi": "C और D जुड़ते हैं, इसलिए front से rear तक queue B, C, D है और अब भरी है।"
+      },
+      {
+       "en": "The last enqueue E finds the queue full, so it is overflow and the queue stays B, C, D.",
+       "hi": "आख़िरी enqueue E queue को भरी पाता है, इसलिए वह overflow है और queue B, C, D ही रहती है।"
+      }
+     ],
+     "answer": {
+      "en": "B, C, D from front to rear, and the last enqueue is overflow.",
+      "hi": "front से rear तक B, C, D, और आख़िरी enqueue overflow है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now two dequeue calls run after the overflow.",
+       "hi": "अब overflow के बाद दो dequeue calls चलती हैं।"
+      },
+      "shown": [
+       {
+        "en": "The queue holds B, C, D.",
+        "hi": "queue में B, C, D हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is at the front after those two dequeues?",
+        "hi": "उन दो dequeues के बाद front पर क्या है?"
+       },
+       "options": [
+        {
+         "en": "D",
+         "hi": "D"
+        },
+        {
+         "en": "Nothing, the queue is empty",
+         "hi": "कुछ नहीं, queue खाली है"
+        },
+        {
+         "en": "B",
+         "hi": "B"
+        },
+        {
+         "en": "C",
+         "hi": "C"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Two items left, so D is at the front.",
+         "hi": "दो चीज़ें गईं, इसलिए front पर D है।"
+        },
+        {
+         "en": "One item is still waiting.",
+         "hi": "एक चीज़ अभी रुकी है।"
+        },
+        {
+         "en": "B left in the first dequeue.",
+         "hi": "B पहली dequeue में चला गया।"
+        },
+        {
+         "en": "C left in the second.",
+         "hi": "C दूसरी में चला गया।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch04-full",
+     "before": {
+      "en": "Predict which operation is refused and which succeeds.",
+      "hi": "अंदाज़ा लगाओ कौन सा काम मना होगा और कौन सफल।"
+     },
+     "after": {
+      "en": "The full queue refused the enqueue and the empty queue refused the dequeue.",
+      "hi": "भरी queue ने enqueue मना किया और खाली queue ने dequeue।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count the items before each operation.",
+      "hi": "हर काम से पहले चीज़ें गिनो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An empty queue of size 2 gets enqueue 1, enqueue 2, enqueue 3. What happens on the third?",
+       "hi": "आकार 2 की खाली queue enqueue 1, enqueue 2, enqueue 3 पाती है। तीसरे पर क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It succeeds",
+        "hi": "वह सफल होता है"
+       },
+       {
+        "en": "Overflow",
+        "hi": "Overflow नाम"
+       },
+       {
+        "en": "Underflow",
+        "hi": "Underflow नाम"
+       },
+       {
+        "en": "A dequeue runs",
+        "hi": "एक dequeue चलती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The queue is full.",
+        "hi": "queue भरी है।"
+       },
+       {
+        "en": "enqueue on a full queue is overflow.",
+        "hi": "भरी queue पर enqueue overflow है।"
+       },
+       {
+        "en": "Underflow belongs to dequeue.",
+        "hi": "underflow dequeue का है।"
+       },
+       {
+        "en": "No dequeue was called.",
+        "hi": "कोई dequeue call नहीं हुई।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "enqueue and dequeue both work at the same end of a queue.",
+      "hi": "enqueue और dequeue दोनों queue के एक ही सिरे पर काम करते हैं।"
+     },
+     "right": {
+      "en": "enqueue works at the rear and dequeue at the front.",
+      "hi": "enqueue rear पर और dequeue front पर काम करता है।"
+     },
+     "why": {
+      "en": "If both used one end, the order would be LIFO and the queue would behave like a stack.",
+      "hi": "अगर दोनों एक सिरे पर होते, क्रम LIFO होता और queue स्टैक की तरह चलती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "enqueue adds at the rear.",
+       "hi": "enqueue rear पर जोड़ता है।"
+      },
+      {
+       "en": "dequeue removes from the front.",
+       "hi": "dequeue front से हटाता है।"
+      },
+      {
+       "en": "Overflow is an enqueue on a full queue.",
+       "hi": "overflow भरी queue पर enqueue है।"
+      },
+      {
+       "en": "Underflow is a dequeue on an empty queue.",
+       "hi": "underflow खाली queue से dequeue है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The sixth visitor is overflow and the empty call is underflow. The clerk checks the count before each operation so the office can say what happened.",
+      "hi": "छठा आगंतुक overflow है और खाली हालत में बुलाना underflow। क्लर्क हर काम से पहले गिनती जाँचता है ताकि दफ़्तर बता सके क्या हुआ।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which operation adds an item to a queue?",
+       "hi": "कौन सा काम queue में चीज़ जोड़ता है?"
+      },
+      "options": [
+       {
+        "en": "pop",
+        "hi": "pop शब्द"
+       },
+       {
+        "en": "dequeue",
+        "hi": "dequeue शब्द"
+       },
+       {
+        "en": "enqueue",
+        "hi": "enqueue शब्द"
+       },
+       {
+        "en": "peek",
+        "hi": "peek शब्द"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "pop belongs to a stack.",
+        "hi": "pop स्टैक का है।"
+       },
+       {
+        "en": "dequeue removes.",
+        "hi": "dequeue हटाता है।"
+       },
+       {
+        "en": "enqueue inserts at the rear.",
+        "hi": "enqueue rear पर जोड़ता है।"
+       },
+       {
+        "en": "peek only looks.",
+        "hi": "peek सिर्फ़ देखता है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which end does dequeue use?",
+       "hi": "dequeue कौन सा सिरा इस्तेमाल करता है?"
+      },
+      "options": [
+       {
+        "en": "The middle",
+        "hi": "बीच"
+       },
+       {
+        "en": "Both ends",
+        "hi": "दोनों सिरे"
+       },
+       {
+        "en": "The rear",
+        "hi": "पीछे का सिरा"
+       },
+       {
+        "en": "The front",
+        "hi": "आगे का सिरा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The middle is not used.",
+        "hi": "बीच इस्तेमाल नहीं होता।"
+       },
+       {
+        "en": "One end per operation.",
+        "hi": "हर काम के लिए एक सिरा।"
+       },
+       {
+        "en": "The rear is for joining.",
+        "hi": "rear जुड़ने के लिए है।"
+       },
+       {
+        "en": "Items leave from the front.",
+        "hi": "चीज़ें front से निकलती हैं।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is an enqueue on a full queue called?",
+       "hi": "भरी queue पर enqueue को क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "Overflow",
+        "hi": "Overflow नाम"
+       },
+       {
+        "en": "Peek",
+        "hi": "Peek नाम"
+       },
+       {
+        "en": "Dequeue",
+        "hi": "Dequeue नाम"
+       },
+       {
+        "en": "Underflow",
+        "hi": "Underflow नाम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "There is no room.",
+        "hi": "जगह नहीं है।"
+       },
+       {
+        "en": "Peek only looks.",
+        "hi": "peek सिर्फ़ देखता है।"
+       },
+       {
+        "en": "Dequeue removes.",
+        "hi": "dequeue हटाता है।"
+       },
+       {
+        "en": "Underflow is the empty case.",
+        "hi": "underflow खाली हालत है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A queue can overflow even if nothing has ever been dequeued.",
+       "hi": "जिस queue से कभी dequeue न हुआ हो, वह भी overflow हो सकती है।"
+      },
+      "reason": {
+       "en": "enqueue alone fills a queue, so dequeues are not needed for it to become full.",
+       "hi": "अकेला enqueue queue भर देता है, इसलिए भरने के लिए dequeue की ज़रूरत नहीं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "dequeue changes the rear of a queue.",
+       "hi": "dequeue queue का rear बदलता है।"
+      },
+      "reason": {
+       "en": "dequeue removes from the front, so the rear is untouched.",
+       "hi": "dequeue front से हटाता है, इसलिए rear नहीं छूता।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A queue of size 3 holds X, Y, Z with X at the front. A program runs dequeue, enqueue W.",
+       "hi": "आकार 3 की queue में X, Y, Z हैं और front पर X है। प्रोग्राम dequeue, enqueue W चलाता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is at the front after both operations?",
+         "hi": "दोनों कामों के बाद front पर क्या है?"
+        },
+        "options": [
+         {
+          "en": "X",
+          "hi": "X"
+         },
+         {
+          "en": "Y",
+          "hi": "Y"
+         },
+         {
+          "en": "W",
+          "hi": "W"
+         },
+         {
+          "en": "Z",
+          "hi": "Z"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "X was dequeued.",
+          "hi": "X dequeue हो गया।"
+         },
+         {
+          "en": "Y moves to the front when X leaves.",
+          "hi": "X के जाने पर Y front पर आ जाता है।"
+         },
+         {
+          "en": "W joined at the rear.",
+          "hi": "W rear पर जुड़ा।"
+         },
+         {
+          "en": "Z is behind Y.",
+          "hi": "Z, Y के पीछे है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is at the rear?",
+         "hi": "rear पर क्या है?"
+        },
+        "options": [
+         {
+          "en": "Y",
+          "hi": "Y"
+         },
+         {
+          "en": "X",
+          "hi": "X"
+         },
+         {
+          "en": "W",
+          "hi": "W"
+         },
+         {
+          "en": "Z",
+          "hi": "Z"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Y is at the front.",
+          "hi": "Y front पर है।"
+         },
+         {
+          "en": "X has left.",
+          "hi": "X जा चुका है।"
+         },
+         {
+          "en": "W joined last.",
+          "hi": "W आख़िर में जुड़ा।"
+         },
+         {
+          "en": "Z was at the rear before W.",
+          "hi": "W से पहले Z rear पर था।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A canteen token counter keeps a queue of at most four tokens. Five tokens are issued before any is served.",
+       "hi": "कैंटीन का टोकन काउंटर चार टोकन तक की queue रखता है। सेवा शुरू होने से पहले पाँच टोकन जारी होते हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What happens to the fifth token?",
+         "hi": "पाँचवें टोकन का क्या होता है?"
+        },
+        "options": [
+         {
+          "en": "It replaces the first token",
+          "hi": "वह पहले टोकन की जगह ले लेता है"
+         },
+         {
+          "en": "Underflow",
+          "hi": "Underflow नाम"
+         },
+         {
+          "en": "It is served first",
+          "hi": "उसकी सेवा पहले होती है"
+         },
+         {
+          "en": "Overflow, so it is refused",
+          "hi": "overflow, इसलिए वह मना कर दिया जाता है"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Nothing is replaced in a queue.",
+          "hi": "queue में कुछ बदला नहीं जाता।"
+         },
+         {
+          "en": "Underflow is the empty case.",
+          "hi": "underflow खाली हालत है।"
+         },
+         {
+          "en": "Service starts at the front.",
+          "hi": "सेवा front से शुरू होती है।"
+         },
+         {
+          "en": "The queue is full, so no more can join.",
+          "hi": "queue भरी है, इसलिए और नहीं जुड़ सकता।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which token is served first?",
+         "hi": "कौन सा टोकन पहले सेवा पाता है?"
+        },
+        "options": [
+         {
+          "en": "The first issued",
+          "hi": "पहला जारी"
+         },
+         {
+          "en": "The fourth issued",
+          "hi": "चौथा जारी"
+         },
+         {
+          "en": "The fifth",
+          "hi": "पाँचवाँ"
+         },
+         {
+          "en": "Any of them",
+          "hi": "इनमें से कोई भी"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "It is at the front.",
+          "hi": "वह front पर है।"
+         },
+         {
+          "en": "It is behind three others.",
+          "hi": "उससे आगे तीन और हैं।"
+         },
+         {
+          "en": "It was refused.",
+          "hi": "वह मना कर दिया गया।"
+         },
+         {
+          "en": "The order is fixed.",
+          "hi": "क्रम तय है।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair of errors belongs to a queue?",
+       "hi": "queue की कौन सी दो गलतियाँ हैं?"
+      },
+      "options": [
+       {
+        "en": "Input and output",
+        "hi": "input और output"
+       },
+       {
+        "en": "Overflow and underflow",
+        "hi": "overflow और underflow"
+       },
+       {
+        "en": "Syntax and runtime",
+        "hi": "syntax और runtime"
+       },
+       {
+        "en": "Read and write",
+        "hi": "read और write"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Those are data directions.",
+        "hi": "वे डेटा की दिशाएँ हैं।"
+       },
+       {
+        "en": "The full case and the empty case.",
+        "hi": "भरी हालत और खाली हालत।"
+       },
+       {
+        "en": "Those are program errors.",
+        "hi": "वे प्रोग्राम की गलतियाँ हैं।"
+       },
+       {
+        "en": "Those are file operations.",
+        "hi": "वे फ़ाइल के काम हैं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Implementation of a queue using Python",
+    "hi": "Python से queue बनाना"
+   },
+   "short": {
+    "en": "A queue in Python",
+    "hi": "Python में queue"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Use a list as a queue with append and pop(0).",
+     "hi": "append और pop(0) से list को queue की तरह चलाना।"
+    },
+    {
+     "en": "Say why a long queue in a list is slow and what fixes it.",
+     "hi": "बताना कि list में लंबी queue धीमी क्यों है और उसका हल क्या है।"
+    }
+   ],
+   "ncert": [
+    "4.3"
+   ],
+   "terms": [
+    {
+     "en": "pop(0)",
+     "hi": "pop(0) कॉल",
+     "gloss": {
+      "en": "The list method that removes the first item and moves the rest left.",
+      "hi": "वह list method जो पहली चीज़ हटाकर बाकी को बाएँ खिसका देती है।"
+     }
+    },
+    {
+     "en": "Shift",
+     "hi": "खिसकाव",
+     "gloss": {
+      "en": "The movement of every remaining item one place left after the front is removed.",
+      "hi": "front हटने के बाद हर बची चीज़ का एक जगह बाएँ सरकना।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4.2: enqueue and dequeue",
+      "hi": "इस चैप्टर का टॉपिक 4.2: enqueue और dequeue"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which end does enqueue use?",
+       "hi": "enqueue कौन सा सिरा इस्तेमाल करता है?"
+      },
+      "options": [
+       {
+        "en": "Both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "The front",
+        "hi": "आगे का सिरा"
+       },
+       {
+        "en": "The rear",
+        "hi": "पीछे का सिरा"
+       },
+       {
+        "en": "The middle",
+        "hi": "बीच"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One end per operation.",
+        "hi": "हर काम के लिए एक सिरा।"
+       },
+       {
+        "en": "Items leave from the front.",
+        "hi": "चीज़ें front से निकलती हैं।"
+       },
+       {
+        "en": "New items join at the rear.",
+        "hi": "नई चीज़ें rear से जुड़ती हैं।"
+       },
+       {
+        "en": "The middle is not used.",
+        "hi": "बीच इस्तेमाल नहीं होता।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A ticket program keeps the waiting list in a list and removes the first person with pop(0). It works well for twenty people and becomes slow for twenty thousand.",
+      "hi": "टिकट का प्रोग्राम प्रतीक्षा सूची को list में रखता है और pop(0) से पहले आदमी को हटाता है। बीस लोगों के लिए वह ठीक चलता है और बीस हज़ार के लिए धीमा हो जाता है।"
+     },
+     "question": {
+      "en": "What does pop(0) do to the rest of the list, and why does that cost time?",
+      "hi": "pop(0) बाकी list के साथ क्या करता है, और उसमें समय क्यों लगता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The end is the rear, the start is the front",
+      "hi": "अंत rear है, शुरू front है"
+     },
+     "plain": {
+      "en": "A list grows at its end, so append is a natural enqueue.",
+      "hi": "list अपने अंत से बढ़ती है, इसलिए append स्वाभाविक enqueue है।"
+     },
+     "body": [
+      {
+       "en": "The front of the queue is the start of the list, so dequeue is pop(0).",
+       "hi": "queue का front list का शुरू है, इसलिए dequeue है pop(0)।"
+      },
+      {
+       "en": "Removing the first item leaves a gap, so Python moves every other item one place left. That is the shift.",
+       "hi": "पहली चीज़ हटने से खाली जगह बनती है, इसलिए Python बाकी हर चीज़ को एक जगह बाएँ खिसका देता है। यही खिसकाव है।"
+      },
+      {
+       "en": "The shift makes pop(0) slower as the queue grows, while append stays fast.",
+       "hi": "खिसकाव के कारण queue बढ़ने पर pop(0) धीमा होता जाता है, जबकि append तेज़ रहता है।"
+      },
+      {
+       "en": "A deque, or a front pointer that moves forward, avoids the shift entirely.",
+       "hi": "deque, या आगे बढ़ता front pointer, खिसकाव से बच जाता है।"
+      }
+     ],
+     "board": {
+      "en": "With a list, enqueue is append and dequeue is pop(0); pop(0) shifts every remaining item, which costs time in a long queue.",
+      "hi": "list के साथ enqueue है append और dequeue है pop(0); pop(0) हर बची चीज़ को खिसकाता है, जिसमें लंबी queue में समय लगता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A queue as a Python list",
+      "hi": "Python list की तरह queue"
+     },
+     "caption": {
+      "en": "The list's end is the rear and its start is the front. Taking from the front moves everything else.",
+      "hi": "list का अंत rear है और शुरू front। front से लेने पर बाकी सब खिसकता है।"
+     },
+     "alt": {
+      "en": "Four rows: the end of the list as the rear, enqueue as append, dequeue as pop of position zero, and the shifting that follows.",
+      "hi": "चार पंक्तियाँ: list का अंत rear, enqueue के रूप में append, dequeue के रूप में जगह शून्य का pop, और उसके बाद का खिसकाव।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A queue as a Python list",
+       "hi": "Python list की तरह queue"
+      },
+      "a0": {
+       "en": "the end of the list is the rear",
+       "hi": "list का अंत rear है"
+      },
+      "b0": {
+       "en": "enqueue is append(item)",
+       "hi": "enqueue है append(item)"
+      },
+      "c0": {
+       "en": "dequeue is pop(0), which removes the front",
+       "hi": "dequeue है pop(0), जो front हटाता है"
+      },
+      "d0": {
+       "en": "pop(0) shifts every other item left",
+       "hi": "pop(0) बाकी हर चीज़ को बाएँ खिसका देता है"
+      },
+      "n": {
+       "en": "The shifting is why a list is slow for long queues.",
+       "hi": "इसी खिसकाव से लंबी queue के लिए list धीमी है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "append is fast.",
+       "hi": "append तेज़ है।"
+      },
+      {
+       "en": "pop(0) gets slower as the queue grows.",
+       "hi": "queue बढ़ने पर pop(0) धीमा होता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write the three lines that enqueue 4, enqueue 6 and dequeue one item from an empty list q, and say what q holds.",
+      "hi": "तीन लाइनें लिखो जो खाली list q में 4 enqueue करें, 6 enqueue करें और एक चीज़ dequeue करें, और बताओ q में क्या बचता है।"
+     },
+     "steps": [
+      {
+       "en": "q = [] makes the empty queue.",
+       "hi": "q = [] खाली queue बनाता है।"
+      },
+      {
+       "en": "q.append(4) then q.append(6) put 4 at the front and 6 at the rear.",
+       "hi": "q.append(4) फिर q.append(6) से front पर 4 और rear पर 6 आता है।"
+      },
+      {
+       "en": "q.pop(0) removes the first item, which is 4.",
+       "hi": "q.pop(0) पहली चीज़ हटाता है, यानी 4।"
+      },
+      {
+       "en": "q now holds [6].",
+       "hi": "अब q में [6] है।"
+      }
+     ],
+     "answer": {
+      "en": "q holds [6] after the dequeue.",
+      "hi": "dequeue के बाद q में [6] है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The program now calls q.pop(0) once more on that list.",
+       "hi": "अब प्रोग्राम उस list पर एक बार और q.pop(0) call करता है।"
+      },
+      "shown": [
+       {
+        "en": "q holds one item.",
+        "hi": "q में एक चीज़ है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What does that call return?",
+        "hi": "वह call क्या लौटाती है?"
+       },
+       "options": [
+        {
+         "en": "4, and 6 is left",
+         "hi": "4, और 6 बचता है"
+        },
+        {
+         "en": "Nothing, and 6 is left",
+         "hi": "कुछ नहीं, और 6 बचता है"
+        },
+        {
+         "en": "An error",
+         "hi": "एक error"
+        },
+        {
+         "en": "6, and the list is empty",
+         "hi": "6, और list खाली"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "4 already left.",
+         "hi": "4 पहले ही जा चुका है।"
+        },
+        {
+         "en": "A non-empty list returns its first item.",
+         "hi": "खाली न हो तो list अपनी पहली चीज़ लौटाती है।"
+        },
+        {
+         "en": "One item was there.",
+         "hi": "एक चीज़ थी।"
+        },
+        {
+         "en": "The front holds 6, so it leaves and the list becomes empty.",
+         "hi": "front पर 6 है, इसलिए वह जाता है और list खाली हो जाती है।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch04-listq",
+     "before": {
+      "en": "Predict what the list holds after each append and pop(0).",
+      "hi": "अंदाज़ा लगाओ हर append और pop(0) के बाद list में क्या रहेगा।"
+     },
+     "after": {
+      "en": "append added at the rear and pop(0) took from the front, so the list behaved like a queue.",
+      "hi": "append ने rear पर जोड़ा और pop(0) ने front से लिया, इसलिए list queue की तरह चली।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which position holds the front.",
+      "hi": "पूछो front किस जगह पर है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "q = [3, 6, 9]. What does q.pop(0) return?",
+       "hi": "q = [3, 6, 9]. q.pop(0) क्या लौटाता है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "संख्या 3"
+       },
+       {
+        "en": "6",
+        "hi": "संख्या 6"
+       },
+       {
+        "en": "9",
+        "hi": "संख्या 9"
+       },
+       {
+        "en": "The whole list",
+        "hi": "पूरी list"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Position zero is the front.",
+        "hi": "जगह शून्य front है।"
+       },
+       {
+        "en": "6 is at position one.",
+        "hi": "6 जगह एक पर है।"
+       },
+       {
+        "en": "9 is at the end.",
+        "hi": "9 अंत में है।"
+       },
+       {
+        "en": "It returns one item.",
+        "hi": "वह एक चीज़ लौटाता है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "pop(0) is as fast as append, so a list is the best queue.",
+      "hi": "pop(0), append जितना तेज़ है, इसलिए list सबसे अच्छी queue है।"
+     },
+     "right": {
+      "en": "pop(0) shifts every remaining item, so a long queue in a list is slow; a deque avoids the shift.",
+      "hi": "pop(0) हर बची चीज़ खिसकाता है, इसलिए list में लंबी queue धीमी है; deque खिसकाव से बच जाती है।"
+     },
+     "why": {
+      "en": "append touches one place at the end, while pop(0) has to move every item after the first.",
+      "hi": "append अंत की एक जगह छूता है, जबकि pop(0) को पहली के बाद की हर चीज़ हिलानी पड़ती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A list's end is the rear and its start is the front.",
+       "hi": "list का अंत rear और शुरू front है।"
+      },
+      {
+       "en": "append is enqueue and pop(0) is dequeue.",
+       "hi": "append ही enqueue है और pop(0) ही dequeue।"
+      },
+      {
+       "en": "pop(0) shifts the rest of the list.",
+       "hi": "pop(0) बाकी list खिसका देता है।"
+      },
+      {
+       "en": "A deque avoids that cost.",
+       "hi": "deque उस खर्च से बच जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "pop(0) removes the first person and moves everyone else one place left, so a long waiting list costs time with every removal. A deque removes from the front without moving anybody.",
+      "hi": "pop(0) पहले आदमी को हटाकर बाकी सबको एक जगह बाएँ खिसका देता है, इसलिए लंबी प्रतीक्षा सूची में हर बार समय लगता है। deque बिना किसी को हिलाए front से हटा देती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which list method is a queue's enqueue?",
+       "hi": "कौन सी list method queue का enqueue है?"
+      },
+      "options": [
+       {
+        "en": "sort",
+        "hi": "sort शब्द"
+       },
+       {
+        "en": "append",
+        "hi": "append शब्द"
+       },
+       {
+        "en": "pop(0)",
+        "hi": "pop(0) कॉल"
+       },
+       {
+        "en": "insert",
+        "hi": "insert शब्द"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "sort orders.",
+        "hi": "sort क्रम लगाता है।"
+       },
+       {
+        "en": "append adds at the rear.",
+        "hi": "append rear पर जोड़ता है।"
+       },
+       {
+        "en": "pop(0) removes the front.",
+        "hi": "pop(0) front हटाता है।"
+       },
+       {
+        "en": "insert needs a position.",
+        "hi": "insert को जगह चाहिए।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "q = [2, 5]. After q.append(8), what is q?",
+       "hi": "q = [2, 5]. q.append(8) के बाद q क्या है?"
+      },
+      "options": [
+       {
+        "en": "[5, 8]",
+        "hi": "[5, 8]"
+       },
+       {
+        "en": "[8, 2, 5]",
+        "hi": "[8, 2, 5]"
+       },
+       {
+        "en": "[2, 5, 8]",
+        "hi": "[2, 5, 8]"
+       },
+       {
+        "en": "[2, 8, 5]",
+        "hi": "[2, 8, 5]"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 is not removed.",
+        "hi": "2 नहीं हटता।"
+       },
+       {
+        "en": "append adds at the end.",
+        "hi": "append अंत में जोड़ता है।"
+       },
+       {
+        "en": "8 goes after 5.",
+        "hi": "8, 5 के बाद जाता है।"
+       },
+       {
+        "en": "That would need insert.",
+        "hi": "उसके लिए insert चाहिए।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is pop(0) slow in a long list?",
+       "hi": "लंबी list में pop(0) धीमा क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Because it sorts the list",
+        "hi": "क्योंकि वह list क्रम में लगाता है"
+       },
+       {
+        "en": "Because it copies the list",
+        "hi": "क्योंकि वह list की नकल बनाता है"
+       },
+       {
+        "en": "Because it prints the list",
+        "hi": "क्योंकि वह list छापता है"
+       },
+       {
+        "en": "Because it shifts every remaining item left",
+        "hi": "क्योंकि वह हर बची चीज़ को बाएँ खिसकाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing is sorted.",
+        "hi": "कुछ क्रम में नहीं लगता।"
+       },
+       {
+        "en": "No copy is made.",
+        "hi": "कोई नकल नहीं बनती।"
+       },
+       {
+        "en": "Nothing is printed.",
+        "hi": "कुछ नहीं छपता।"
+       },
+       {
+        "en": "Every item after the first moves one place.",
+        "hi": "पहली के बाद हर चीज़ एक जगह हिलती है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A Python list can act as a queue without a new class.",
+       "hi": "Python list नई class के बिना queue का काम कर सकती है।"
+      },
+      "reason": {
+       "en": "append adds at the rear and pop(0) removes the front, which are the two queue operations.",
+       "hi": "append rear पर जोड़ता है और pop(0) front हटाता है, जो queue के दो काम हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A list is the fastest structure for a very long queue.",
+       "hi": "बहुत लंबी queue के लिए list सबसे तेज़ संरचना है।"
+      },
+      "reason": {
+       "en": "pop(0) moves every remaining item, so the cost grows with the length of the queue.",
+       "hi": "pop(0) हर बची चीज़ हिलाता है, इसलिए खर्च queue की लंबाई के साथ बढ़ता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A canteen program keeps its token queue in a list called q. It appends a token for every new customer and pops position zero when a token is served.",
+       "hi": "कैंटीन का प्रोग्राम टोकन की queue q नाम की list में रखता है। हर नए ग्राहक के लिए वह append करता है और टोकन देने पर जगह शून्य का pop करता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which token is served first?",
+         "hi": "कौन सा टोकन पहले दिया जाता है?"
+        },
+        "options": [
+         {
+          "en": "The first appended",
+          "hi": "पहला append किया"
+         },
+         {
+          "en": "The last appended",
+          "hi": "आख़िरी append किया"
+         },
+         {
+          "en": "The middle one",
+          "hi": "बीच वाला"
+         },
+         {
+          "en": "Any one",
+          "hi": "कोई भी"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "It sits at position zero.",
+          "hi": "वह जगह शून्य पर है।"
+         },
+         {
+          "en": "It sits at the end.",
+          "hi": "वह अंत में है।"
+         },
+         {
+          "en": "The middle is not used.",
+          "hi": "बीच इस्तेमाल नहीं होता।"
+         },
+         {
+          "en": "The order is fixed.",
+          "hi": "क्रम तय है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What must the program check before popping?",
+         "hi": "pop करने से पहले प्रोग्राम को क्या जाँचना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "That the list is new",
+          "hi": "कि list नई है"
+         },
+         {
+          "en": "That the list is not empty",
+          "hi": "कि list खाली नहीं है"
+         },
+         {
+          "en": "That the list is sorted",
+          "hi": "कि list क्रम में है"
+         },
+         {
+          "en": "That the list is long",
+          "hi": "कि list लंबी है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The list's age does not matter.",
+          "hi": "list की उम्र मायने नहीं रखती।"
+         },
+         {
+          "en": "An empty list would raise an error.",
+          "hi": "खाली list error उठाएगी।"
+         },
+         {
+          "en": "Sorting would break the order.",
+          "hi": "क्रम लगाना क्रम तोड़ देगा।"
+         },
+         {
+          "en": "Length does not prevent the error.",
+          "hi": "लंबाई error नहीं रोकती।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A bus queue at a stop has ten people. The bus takes the first four.",
+       "hi": "बस स्टॉप पर दस लोगों की कतार है। बस पहले चार को ले जाती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Who boards first?",
+         "hi": "कौन पहले चढ़ता है?"
+        },
+        "options": [
+         {
+          "en": "The tallest",
+          "hi": "सबसे लंबा"
+         },
+         {
+          "en": "Anyone",
+          "hi": "कोई भी"
+         },
+         {
+          "en": "The person at the front",
+          "hi": "front वाला आदमी"
+         },
+         {
+          "en": "The person at the rear",
+          "hi": "rear वाला आदमी"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Height does not decide.",
+          "hi": "लंबाई तय नहीं करती।"
+         },
+         {
+          "en": "The order is fixed.",
+          "hi": "क्रम तय है।"
+         },
+         {
+          "en": "The queue serves from the front.",
+          "hi": "queue front से सेवा देती है।"
+         },
+         {
+          "en": "The rear is the last place.",
+          "hi": "rear आख़िरी जगह है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "How many are left after the bus leaves?",
+         "hi": "बस जाने के बाद कितने बचते हैं?"
+        },
+        "options": [
+         {
+          "en": "Ten",
+          "hi": "दस"
+         },
+         {
+          "en": "None",
+          "hi": "कोई नहीं"
+         },
+         {
+          "en": "Four",
+          "hi": "चार"
+         },
+         {
+          "en": "Six",
+          "hi": "छह"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Four left the queue.",
+          "hi": "चार कतार से गए।"
+         },
+         {
+          "en": "Six are still waiting.",
+          "hi": "छह अभी रुके हैं।"
+         },
+         {
+          "en": "Four boarded.",
+          "hi": "चार चढ़े।"
+         },
+         {
+          "en": "Ten minus four is six.",
+          "hi": "दस में से चार घटाओ तो छह।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does q.pop(0) return when q = [7]?",
+       "hi": "जब q = [7] है, q.pop(0) क्या लौटाता है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "संख्या 7"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "An error",
+        "hi": "एक error"
+       },
+       {
+        "en": "An empty list",
+        "hi": "खाली list"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The only item is returned and removed.",
+        "hi": "वही एक चीज़ लौटती और हटती है।"
+       },
+       {
+        "en": "A value comes back.",
+        "hi": "एक मान लौटता है।"
+       },
+       {
+        "en": "The list was not empty.",
+        "hi": "list खाली नहीं थी।"
+       },
+       {
+        "en": "It returns the item.",
+        "hi": "वह चीज़ लौटाता है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Introduction to deque, its applications and operations",
+    "hi": "deque: भूमिका, इस्तेमाल और काम"
+   },
+   "short": {
+    "en": "What a deque is",
+    "hi": "deque क्या है"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Describe a deque and its four operations.",
+     "hi": "deque और उसके चार काम बताना।"
+    },
+    {
+     "en": "Say why a deque suits a palindrome check.",
+     "hi": "बताना कि palindrome जाँच के लिए deque क्यों ठीक है।"
+    }
+   ],
+   "ncert": [
+    "4.4"
+   ],
+   "terms": [
+    {
+     "en": "Deque",
+     "hi": "दोनों सिरों की कतार",
+     "gloss": {
+      "en": "A double-ended queue: items can be added or removed at either end.",
+      "hi": "दोनों सिरों वाली queue: चीज़ें किसी भी सिरे से जोड़ी या हटाई जा सकती हैं।"
+     }
+    },
+    {
+     "en": "Palindrome",
+     "hi": "palindrome (दोनों ओर से एक जैसा)",
+     "gloss": {
+      "en": "A word that reads the same forwards and backwards, such as madam.",
+      "hi": "ऐसा शब्द जो आगे और पीछे दोनों तरफ़ एक जैसा पढ़ा जाए, जैसे madam।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4.3: a list as a queue",
+      "hi": "इस चैप्टर का टॉपिक 4.3: list queue की तरह"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which call removes the front of a list used as a queue?",
+       "hi": "queue की तरह इस्तेमाल होती list का front कौन सी call हटाती है?"
+      },
+      "options": [
+       {
+        "en": "append",
+        "hi": "append शब्द"
+       },
+       {
+        "en": "pop(0)",
+        "hi": "pop(0) कॉल"
+       },
+       {
+        "en": "pop()",
+        "hi": "pop() कॉल"
+       },
+       {
+        "en": "insert",
+        "hi": "insert शब्द"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "append adds at the end.",
+        "hi": "append अंत में जोड़ता है।"
+       },
+       {
+        "en": "pop(0) removes position zero, the front.",
+        "hi": "pop(0) जगह शून्य, यानी front हटाता है।"
+       },
+       {
+        "en": "pop() removes the last item.",
+        "hi": "pop() आख़िरी चीज़ हटाता है।"
+       },
+       {
+        "en": "insert adds at a position.",
+        "hi": "insert किसी जगह जोड़ता है।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A game keeps a list of moves that can be undone from the newest end and also replayed from the oldest end. A plain stack or a plain queue can do only one of the two.",
+      "hi": "एक खेल चालों की सूची रखता है जिसे सबसे नए सिरे से हटाया भी जा सकता है और सबसे पुराने सिरे से दोहराया भी। सादा स्टैक या सादी queue दोनों में से सिर्फ़ एक कर सकते हैं।"
+     },
+     "question": {
+      "en": "Which structure works from both ends?",
+      "hi": "कौन सी संरचना दोनों सिरों से काम करती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Both ends open",
+      "hi": "दोनों सिरे खुले"
+     },
+     "plain": {
+      "en": "A deque is a double-ended queue. Items can be added or removed at the front and at the rear.",
+      "hi": "deque दोनों सिरों वाली queue है। चीज़ें front पर और rear पर, दोनों जगह जोड़ी या हटाई जा सकती हैं।"
+     },
+     "body": [
+      {
+       "en": "So it has four operations: add at the front, add at the rear, remove from the front, remove from the rear.",
+       "hi": "इसलिए इसके चार काम हैं: front पर जोड़ना, rear पर जोड़ना, front से हटाना, rear से हटाना।"
+      },
+      {
+       "en": "If only the rear is used for adding and the front for removing, a deque behaves as a queue.",
+       "hi": "अगर सिर्फ़ rear से जोड़ें और front से हटाएँ, तो deque queue की तरह चलती है।"
+      },
+      {
+       "en": "If one end is used for both, it behaves as a stack.",
+       "hi": "अगर एक ही सिरे से दोनों काम करें, तो वह स्टैक की तरह चलती है।"
+      },
+      {
+       "en": "A palindrome is checked by comparing the two ends again and again, which is exactly what a deque allows.",
+       "hi": "palindrome दोनों सिरों की बार-बार तुलना से जाँचा जाता है, और deque ठीक यही करने देती है।"
+      }
+     ],
+     "board": {
+      "en": "A deque allows insertion and deletion at both ends, so it can serve as a queue, as a stack, or as a two-ended structure.",
+      "hi": "deque दोनों सिरों पर जोड़ने और हटाने देती है, इसलिए वह queue, स्टैक या दोनों सिरों वाली संरचना का काम कर सकती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A deque works at both ends",
+      "hi": "deque दोनों सिरों पर चलती है"
+     },
+     "caption": {
+      "en": "Four operations, two at each end, which is what makes a deque more general than a queue.",
+      "hi": "चार काम, हर सिरे पर दो, और इसी से deque queue से ज़्यादा काम की है।"
+     },
+     "alt": {
+      "en": "Four rows: inserting at the front or the rear, deleting from the front or the rear, behaving as a queue or a stack, and checking a palindrome from both ends.",
+      "hi": "चार पंक्तियाँ: front या rear पर जोड़ना, front या rear से हटाना, queue या स्टैक की तरह चलना, और palindrome को दोनों सिरों से जाँचना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A deque works at both ends",
+       "hi": "deque दोनों सिरों पर चलती है"
+      },
+      "a0": {
+       "en": "insert at the front or at the rear",
+       "hi": "front पर या rear पर जोड़ो"
+      },
+      "b0": {
+       "en": "delete from the front or from the rear",
+       "hi": "front से या rear से हटाओ"
+      },
+      "c0": {
+       "en": "it can act as a queue or as a stack",
+       "hi": "वह queue या स्टैक दोनों का काम कर सकती है"
+      },
+      "d0": {
+       "en": "a palindrome is checked from both ends",
+       "hi": "palindrome दोनों सिरों से जाँचा जाता है"
+      },
+      "n": {
+       "en": "Two ends open, four operations.",
+       "hi": "दो सिरे खुले, चार काम।"
+      }
+     },
+     "notice": [
+      {
+       "en": "A queue uses two ends in one direction only.",
+       "hi": "queue दो सिरे सिर्फ़ एक दिशा में इस्तेमाल करती है।"
+      },
+      {
+       "en": "A deque can do both directions.",
+       "hi": "deque दोनों दिशाओं में कर सकती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A deque holds m, a, d, a, m with m at the front. Show how two removals and the comparisons check whether it is a palindrome.",
+      "hi": "deque में m, a, d, a, m हैं और front पर m है। दो हटाने और तुलनाओं से दिखाओ कि वह palindrome है या नहीं।"
+     },
+     "steps": [
+      {
+       "en": "Compare the front m with the rear m: they match, so remove both.",
+       "hi": "front का m और rear का m तुलना करो: दोनों मिलते हैं, इसलिए दोनों हटाओ।"
+      },
+      {
+       "en": "The deque is now a, d, a. Compare a with a: they match, so remove both.",
+       "hi": "अब deque में a, d, a है। a की a से तुलना करो: मिलते हैं, इसलिए दोनों हटाओ।"
+      },
+      {
+       "en": "One item, d, is left in the middle.",
+       "hi": "बीच में एक चीज़ d बचती है।"
+      },
+      {
+       "en": "Every pair matched, so the word is a palindrome.",
+       "hi": "हर जोड़ा मिला, इसलिए शब्द palindrome है।"
+      }
+     ],
+     "answer": {
+      "en": "Every pair matched, so madam is a palindrome.",
+      "hi": "हर जोड़ा मिला, इसलिए madam palindrome है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the deque holds r, a, d, a, r.",
+       "hi": "अब deque में r, a, d, a, r हैं।"
+      },
+      "shown": [
+       {
+        "en": "The first pair, r and r, matches.",
+        "hi": "पहला जोड़ा r और r मिलता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What happens next?",
+        "hi": "आगे क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "The word is not a palindrome",
+         "hi": "शब्द palindrome नहीं है"
+        },
+        {
+         "en": "The middle d is removed first",
+         "hi": "बीच का d पहले हटता है"
+        },
+        {
+         "en": "Compare a and a, then one item is left",
+         "hi": "a और a की तुलना, फिर एक चीज़ बचती है"
+        },
+        {
+         "en": "The deque is empty at once",
+         "hi": "deque तुरंत खाली हो जाती है"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The pairs match.",
+         "hi": "जोड़े मिलते हैं।"
+        },
+        {
+         "en": "The ends are compared first.",
+         "hi": "पहले सिरों की तुलना होती है।"
+        },
+        {
+         "en": "The next pair from the ends is a and a.",
+         "hi": "सिरों से अगला जोड़ा a और a है।"
+        },
+        {
+         "en": "Three items remain.",
+         "hi": "तीन चीज़ें बची हैं।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch04-deque",
+     "before": {
+      "en": "Predict which end each operation changes.",
+      "hi": "अंदाज़ा लगाओ कौन सा काम किस सिरे को बदलता है।"
+     },
+     "after": {
+      "en": "Each operation changed only its own end, and the deque could act as a queue or a stack.",
+      "hi": "हर काम ने सिर्फ़ अपना सिरा बदला, और deque queue या स्टैक दोनों की तरह चल सकी।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count the items left after each pair is removed.",
+      "hi": "हर जोड़ा हटने के बाद बची चीज़ें गिनो।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many comparisons does a palindrome check need for a five-letter word?",
+       "hi": "पाँच अक्षरों के शब्द की palindrome जाँच में कितनी तुलनाएँ चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Five",
+        "hi": "पाँच"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Each pair counts once.",
+        "hi": "हर जोड़ा एक बार गिना जाता है।"
+       },
+       {
+        "en": "Three would be for six letters.",
+        "hi": "तीन छह अक्षरों के लिए होते।"
+       },
+       {
+        "en": "One pair is not enough.",
+        "hi": "एक जोड़ा काफ़ी नहीं।"
+       },
+       {
+        "en": "Two pairs are compared and the middle stands alone.",
+        "hi": "दो जोड़ों की तुलना होती है और बीच वाला अकेला रहता है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A deque is only a queue with a longer name.",
+      "hi": "deque सिर्फ़ लंबे नाम वाली queue है।"
+     },
+     "right": {
+      "en": "A deque allows work at both ends, while a queue works in one direction only.",
+      "hi": "deque दोनों सिरों पर काम देती है, जबकि queue सिर्फ़ एक दिशा में चलती है।"
+     },
+     "why": {
+      "en": "A queue can only add at the rear and remove from the front; a deque can do either at either end.",
+      "hi": "queue सिर्फ़ rear पर जोड़ और front से हटा सकती है; deque किसी भी सिरे पर दोनों कर सकती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A deque works at both ends.",
+       "hi": "deque दोनों सिरों पर काम करती है।"
+      },
+      {
+       "en": "It has four operations.",
+       "hi": "उसके चार काम हैं।"
+      },
+      {
+       "en": "It can act as a queue or a stack.",
+       "hi": "वह queue या स्टैक दोनों बन सकती है।"
+      },
+      {
+       "en": "A palindrome is checked from both ends.",
+       "hi": "palindrome दोनों सिरों से जाँचा जाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A deque works at both ends, so the game can undo from the newest end and replay from the oldest, which neither a stack nor a queue can do alone.",
+      "hi": "deque दोनों सिरों पर काम करती है, इसलिए खेल सबसे नए सिरे से हटा भी सकता है और सबसे पुराने से दोहरा भी, जो न स्टैक अकेला कर सकता है न queue।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many ends does a deque use?",
+       "hi": "deque कितने सिरे इस्तेमाल करती है?"
+      },
+      "options": [
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both ends are open.",
+        "hi": "दोनों सिरे खुले हैं।"
+       },
+       {
+        "en": "There are only two ends.",
+        "hi": "सिरे सिर्फ़ दो हैं।"
+       },
+       {
+        "en": "Both ends are used.",
+        "hi": "दोनों सिरे काम आते हैं।"
+       },
+       {
+        "en": "That would be a stack or a queue.",
+        "hi": "वह स्टैक या queue होता।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which structure can act as both a queue and a stack?",
+       "hi": "कौन सी संरचना queue और स्टैक दोनों का काम कर सकती है?"
+      },
+      "options": [
+       {
+        "en": "A dictionary",
+        "hi": "कुंजी-मान संग्रह"
+       },
+       {
+        "en": "A deque",
+        "hi": "दोनों सिरों की कतार"
+       },
+       {
+        "en": "A plain queue",
+        "hi": "सादी queue"
+       },
+       {
+        "en": "A plain stack",
+        "hi": "सादा स्टैक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A dictionary stores keys and values.",
+        "hi": "dictionary key और मान रखती है।"
+       },
+       {
+        "en": "Both ends are open, so either pattern works.",
+        "hi": "दोनों सिरे खुले हैं, इसलिए दोनों तरीक़े चलते हैं।"
+       },
+       {
+        "en": "A queue works one way only.",
+        "hi": "queue सिर्फ़ एक तरह चलती है।"
+       },
+       {
+        "en": "A stack works one way only.",
+        "hi": "स्टैक सिर्फ़ एक तरह चलता है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which job suits a deque?",
+       "hi": "कौन सा काम deque के लिए ठीक है?"
+      },
+      "options": [
+       {
+        "en": "Finding the largest value",
+        "hi": "सबसे बड़ा मान ढूँढ़ना"
+       },
+       {
+        "en": "Storing one value",
+        "hi": "एक मान रखना"
+       },
+       {
+        "en": "Checking a word from both ends",
+        "hi": "शब्द को दोनों सिरों से जाँचना"
+       },
+       {
+        "en": "Sorting marks",
+        "hi": "marks क्रम में लगाना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Finding the largest compares values.",
+        "hi": "सबसे बड़ा ढूँढ़ना मानों की तुलना है।"
+       },
+       {
+        "en": "One value needs no structure.",
+        "hi": "एक मान के लिए संरचना नहीं चाहिए।"
+       },
+       {
+        "en": "Both ends are needed for that.",
+        "hi": "उसके लिए दोनों सिरे चाहिए।"
+       },
+       {
+        "en": "Sorting compares values.",
+        "hi": "क्रम लगाना मानों की तुलना है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A deque with only the rear used for adding and the front for removing behaves like a queue.",
+       "hi": "जिस deque में सिर्फ़ rear से जोड़ें और front से हटाएँ, वह queue की तरह चलती है।"
+      },
+      "reason": {
+       "en": "That is exactly the queue rule, and a deque allows it.",
+       "hi": "यही queue का नियम है, और deque उसे करने देती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A deque cannot be used as a stack.",
+       "hi": "deque को स्टैक की तरह इस्तेमाल नहीं किया जा सकता।"
+      },
+      "reason": {
+       "en": "Using one end for both adding and removing is exactly the stack rule, and a deque allows it.",
+       "hi": "एक ही सिरे से जोड़ना और हटाना ही स्टैक का नियम है, और deque उसे करने देती है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A word game checks whether the entered word reads the same both ways, using a deque.",
+       "hi": "एक शब्द खेल deque से जाँचता है कि दर्ज शब्द दोनों तरफ़ एक जैसा पढ़ा जाता है या नहीं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What does the game compare first?",
+         "hi": "खेल पहले क्या तुलना करता है?"
+        },
+        "options": [
+         {
+          "en": "The two middle letters",
+          "hi": "बीच के दो अक्षर"
+         },
+         {
+          "en": "The first and second",
+          "hi": "पहला और दूसरा"
+         },
+         {
+          "en": "Nothing",
+          "hi": "कुछ नहीं"
+         },
+         {
+          "en": "The front and the rear",
+          "hi": "front और rear"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The middle is reached last.",
+          "hi": "बीच में आख़िर में पहुँचते हैं।"
+         },
+         {
+          "en": "That is not a both-ends check.",
+          "hi": "वह दोनों सिरों की जाँच नहीं है।"
+         },
+         {
+          "en": "Comparisons are needed.",
+          "hi": "तुलनाएँ ज़रूरी हैं।"
+         },
+         {
+          "en": "The two ends decide first.",
+          "hi": "पहले दोनों सिरे तय करते हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "When is the word a palindrome?",
+         "hi": "शब्द palindrome कब होता है?"
+        },
+        "options": [
+         {
+          "en": "When every pair from the ends matches",
+          "hi": "जब सिरों से हर जोड़ा मिले"
+         },
+         {
+          "en": "When the first letter is repeated",
+          "hi": "जब पहला अक्षर दोहराया जाए"
+         },
+         {
+          "en": "When the word is short",
+          "hi": "जब शब्द छोटा हो"
+         },
+         {
+          "en": "When the middle letter is removed",
+          "hi": "जब बीच का अक्षर हटा दिया जाए"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Matching pairs on both sides is the test.",
+          "hi": "दोनों तरफ़ के जोड़ों का मिलना ही जाँच है।"
+         },
+         {
+          "en": "One repeated letter proves nothing.",
+          "hi": "एक दोहराया अक्षर कुछ साबित नहीं करता।"
+         },
+         {
+          "en": "Length does not decide.",
+          "hi": "लंबाई तय नहीं करती।"
+         },
+         {
+          "en": "Removing a letter changes the word.",
+          "hi": "अक्षर हटाने से शब्द बदल जाता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A browser keeps visited pages in a structure where the newest page can be dropped and the oldest can also be dropped when the list is full.",
+       "hi": "एक browser खोले गए पेज ऐसी संरचना में रखता है जहाँ सबसे नया पेज हटाया जा सकता है और सूची भरने पर सबसे पुराना भी।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which structure fits?",
+         "hi": "कौन सी संरचना ठीक है?"
+        },
+        "options": [
+         {
+          "en": "A dictionary",
+          "hi": "कुंजी-मान संग्रह"
+         },
+         {
+          "en": "A deque",
+          "hi": "दोनों सिरों की कतार"
+         },
+         {
+          "en": "A plain stack",
+          "hi": "सादा स्टैक"
+         },
+         {
+          "en": "A plain queue",
+          "hi": "सादी queue"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "A dictionary has no ends.",
+          "hi": "dictionary के सिरे नहीं होते।"
+         },
+         {
+          "en": "Both ends must be usable.",
+          "hi": "दोनों सिरे काम आने चाहिए।"
+         },
+         {
+          "en": "A stack works at one end only.",
+          "hi": "स्टैक सिर्फ़ एक सिरे पर चलता है।"
+         },
+         {
+          "en": "A queue removes only from the front.",
+          "hi": "queue सिर्फ़ front से हटाती है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which page is dropped when the list is full?",
+         "hi": "सूची भरने पर कौन सा पेज हटता है?"
+        },
+        "options": [
+         {
+          "en": "The middle one",
+          "hi": "बीच वाला"
+         },
+         {
+          "en": "Any page",
+          "hi": "कोई भी पेज"
+         },
+         {
+          "en": "The oldest",
+          "hi": "सबसे पुराना"
+         },
+         {
+          "en": "The newest",
+          "hi": "सबसे नया"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The middle is not used.",
+          "hi": "बीच इस्तेमाल नहीं होता।"
+         },
+         {
+          "en": "The rule is fixed.",
+          "hi": "नियम तय है।"
+         },
+         {
+          "en": "The question says the oldest is dropped.",
+          "hi": "सवाल कहता है सबसे पुराना हटता है।"
+         },
+         {
+          "en": "The newest is dropped on back.",
+          "hi": "सबसे नया back पर हटता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair of operations does a deque have that a queue does not?",
+       "hi": "queue में न होकर deque में कौन से दो काम हैं?"
+      },
+      "options": [
+       {
+        "en": "Add at the rear, remove from the front",
+        "hi": "rear पर जोड़ना, front से हटाना"
+       },
+       {
+        "en": "Overflow and underflow",
+        "hi": "overflow और underflow"
+       },
+       {
+        "en": "Peek and print",
+        "hi": "peek और print"
+       },
+       {
+        "en": "Add at the front, remove from the rear",
+        "hi": "front पर जोड़ना, rear से हटाना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Those are the two queue operations.",
+        "hi": "वे queue के दो काम हैं।"
+       },
+       {
+        "en": "Both structures have those errors.",
+        "hi": "दोनों संरचनाओं में वे गलतियाँ हैं।"
+       },
+       {
+        "en": "Those are not end operations.",
+        "hi": "वे सिरों के काम नहीं हैं।"
+       },
+       {
+        "en": "A queue never touches those ends that way.",
+        "hi": "queue उन सिरों को उस तरह नहीं छूती।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Implementation of a deque using Python",
+    "hi": "Python से deque बनाना"
+   },
+   "short": {
+    "en": "A deque in Python",
+    "hi": "Python में deque"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Use collections.deque with its four methods.",
+     "hi": "collections.deque को उसके चार methods के साथ इस्तेमाल करना।"
+    },
+    {
+     "en": "Say why a deque is faster than a list at the front.",
+     "hi": "बताना कि front पर deque list से तेज़ क्यों है।"
+    }
+   ],
+   "ncert": [
+    "4.5"
+   ],
+   "terms": [
+    {
+     "en": "appendleft()",
+     "hi": "appendleft() कॉल",
+     "gloss": {
+      "en": "The deque method that adds an item at the front.",
+      "hi": "वह deque method जो front पर चीज़ जोड़ती है।"
+     }
+    },
+    {
+     "en": "popleft()",
+     "hi": "popleft() कॉल",
+     "gloss": {
+      "en": "The deque method that removes and returns the front item.",
+      "hi": "वह deque method जो front की चीज़ हटाकर लौटाती है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 4.4: a deque works at both ends",
+      "hi": "इस चैप्टर का टॉपिक 4.4: deque दोनों सिरों पर चलती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many operations does a deque have?",
+       "hi": "deque के कितने काम हैं?"
+      },
+      "options": [
+       {
+        "en": "Four",
+        "hi": "चार"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Six",
+        "hi": "छह"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two ends with two operations each.",
+        "hi": "दो सिरे, हर एक पर दो काम।"
+       },
+       {
+        "en": "Both ends are used.",
+        "hi": "दोनों सिरे काम आते हैं।"
+       },
+       {
+        "en": "Four are needed.",
+        "hi": "चार चाहिए।"
+       },
+       {
+        "en": "A queue has two.",
+        "hi": "queue के दो हैं।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A student's deque program is fast at the rear and slow at the front, because it was built on a list with pop(0). A classmate changes one import and both ends become fast.",
+      "hi": "एक छात्र का deque प्रोग्राम rear पर तेज़ और front पर धीमा है, क्योंकि वह pop(0) वाली list पर बना है। साथी एक import बदलता है और दोनों सिरे तेज़ हो जाते हैं।"
+     },
+     "question": {
+      "en": "What does the library structure do differently?",
+      "hi": "लाइब्रेरी की संरचना क्या अलग करती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The library keeps both ends cheap",
+      "hi": "लाइब्रेरी दोनों सिरे सस्ते रखती है"
+     },
+     "plain": {
+      "en": "Python's collections module has a deque. It is imported with from collections import deque.",
+      "hi": "Python के collections module में deque है। उसे from collections import deque से लाया जाता है।"
+     },
+     "body": [
+      {
+       "en": "append adds at the rear and appendleft adds at the front.",
+       "hi": "append rear पर जोड़ता है और appendleft front पर।"
+      },
+      {
+       "en": "pop removes from the rear and popleft removes from the front.",
+       "hi": "pop rear से हटाता है और popleft front से।"
+      },
+      {
+       "en": "Neither end needs the other items to move, so both ends stay fast even in a long structure.",
+       "hi": "किसी भी सिरे पर बाकी चीज़ें हिलानी नहीं पड़तीं, इसलिए लंबी संरचना में भी दोनों सिरे तेज़ रहते हैं।"
+      },
+      {
+       "en": "Using append with popleft gives a queue; using append with pop gives a stack.",
+       "hi": "append के साथ popleft queue देता है; append के साथ pop स्टैक देता है।"
+      }
+     ],
+     "board": {
+      "en": "from collections import deque gives append, appendleft, pop and popleft, and neither end needs a shift.",
+      "hi": "from collections import deque से append, appendleft, pop और popleft मिलते हैं, और किसी सिरे पर खिसकाव नहीं चाहिए।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A deque in Python",
+      "hi": "Python में deque"
+     },
+     "caption": {
+      "en": "Four methods, two for each end, and no shifting at either end.",
+      "hi": "चार methods, हर सिरे के लिए दो, और किसी सिरे पर खिसकाव नहीं।"
+     },
+     "alt": {
+      "en": "Four rows: the import line, append and appendleft adding at the two ends, pop and popleft removing from them, and the note that no shifting happens.",
+      "hi": "चार पंक्तियाँ: import की लाइन, दोनों सिरों पर append और appendleft का जोड़ना, उनसे pop और popleft का हटाना, और यह बात कि कोई खिसकाव नहीं होता।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A deque in Python",
+       "hi": "Python में deque"
+      },
+      "a0": {
+       "en": "from collections import deque",
+       "hi": "deque लाने की लाइन: from collections import deque"
+      },
+      "b0": {
+       "en": "append and appendleft add at the two ends",
+       "hi": "append और appendleft दोनों सिरों पर जोड़ते हैं"
+      },
+      "c0": {
+       "en": "pop and popleft remove from the two ends",
+       "hi": "pop और popleft दोनों सिरों से हटाते हैं"
+      },
+      "d0": {
+       "en": "no shifting happens, so both ends stay fast",
+       "hi": "कोई खिसकाव नहीं, इसलिए दोनों सिरे तेज़ रहते हैं"
+      },
+      "n": {
+       "en": "The library call keeps it fast.",
+       "hi": "लाइब्रेरी की call इसे तेज़ रखती है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "append with popleft is a queue.",
+       "hi": "append और popleft मिलकर queue हैं।"
+      },
+      {
+       "en": "append with pop is a stack.",
+       "hi": "append और pop मिलकर स्टैक हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write the lines that add 3 at the rear, add 5 at the front, then remove one item from each end of a deque called d.",
+      "hi": "ऐसी लाइनें लिखो जो d नाम की deque में rear पर 3 जोड़ें, front पर 5 जोड़ें, और फिर हर सिरे से एक-एक चीज़ हटाएँ।"
+     },
+     "steps": [
+      {
+       "en": "from collections import deque, then d = deque() makes an empty deque.",
+       "hi": "from collections import deque, फिर d = deque() खाली deque बनाता है।"
+      },
+      {
+       "en": "d.append(3) puts 3 at the rear.",
+       "hi": "d.append(3) rear पर 3 रखता है।"
+      },
+      {
+       "en": "d.appendleft(5) puts 5 at the front, so the deque reads 5, 3.",
+       "hi": "d.appendleft(5) front पर 5 रखता है, इसलिए deque 5, 3 पढ़ी जाती है।"
+      },
+      {
+       "en": "d.popleft() returns 5 and d.pop() returns 3, leaving the deque empty.",
+       "hi": "d.popleft() 5 लौटाता है और d.pop() 3, और deque खाली बचती है।"
+      }
+     ],
+     "answer": {
+      "en": "The deque ends empty, having given 5 from the front and 3 from the rear.",
+      "hi": "deque खाली बचती है, front से 5 और rear से 3 देकर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the program adds 1, 2, 3 with append only, then calls popleft twice.",
+       "hi": "अब प्रोग्राम सिर्फ़ append से 1, 2, 3 जोड़ता है, फिर दो बार popleft call करता है।"
+      },
+      "shown": [
+       {
+        "en": "The deque holds 1, 2, 3 with 1 at the front.",
+        "hi": "deque में 1, 2, 3 हैं और front पर 1 है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is at the front after the two calls?",
+        "hi": "दो calls के बाद front पर क्या है?"
+       },
+       "options": [
+        {
+         "en": "2",
+         "hi": "संख्या 2"
+        },
+        {
+         "en": "3",
+         "hi": "संख्या 3"
+        },
+        {
+         "en": "Nothing",
+         "hi": "कुछ नहीं"
+        },
+        {
+         "en": "1",
+         "hi": "संख्या 1"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "2 left in the second.",
+         "hi": "2 दूसरी में चला गया।"
+        },
+        {
+         "en": "Two were removed, so 3 is at the front.",
+         "hi": "दो हटे, इसलिए front पर 3 है।"
+        },
+        {
+         "en": "One item is left.",
+         "hi": "एक चीज़ बची है।"
+        },
+        {
+         "en": "1 left in the first call.",
+         "hi": "1 पहली call में चला गया।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch04-palindrome",
+     "before": {
+      "en": "Predict which end each method changes.",
+      "hi": "अंदाज़ा लगाओ कौन सी method कौन सा सिरा बदलती है।"
+     },
+     "after": {
+      "en": "Each method changed only its own end, and the palindrome check compared the two ends without any shifting.",
+      "hi": "हर method ने सिर्फ़ अपना सिरा बदला, और palindrome जाँच ने बिना खिसकाव दोनों सिरों की तुलना की।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask which method works at the front.",
+      "hi": "पूछो कौन सी method front पर काम करती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "d = deque([1, 2, 3]). What does d.popleft() return?",
+       "hi": "d = deque([1, 2, 3]). d.popleft() क्या लौटाता है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "संख्या 2"
+       },
+       {
+        "en": "The whole deque",
+        "hi": "पूरी deque"
+       },
+       {
+        "en": "1",
+        "hi": "संख्या 1"
+       },
+       {
+        "en": "3",
+        "hi": "संख्या 3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 is in the middle.",
+        "hi": "2 बीच में है।"
+       },
+       {
+        "en": "It returns one item.",
+        "hi": "वह एक चीज़ लौटाता है।"
+       },
+       {
+        "en": "popleft removes the front.",
+        "hi": "popleft front हटाता है।"
+       },
+       {
+        "en": "3 is at the rear.",
+        "hi": "3 rear पर है।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A deque made from a list is just as fast at the front.",
+      "hi": "list से बनी deque front पर उतनी ही तेज़ है।"
+     },
+     "right": {
+      "en": "A list must shift its items at the front; the deque structure does not, so only the deque stays fast at both ends.",
+      "hi": "list को front पर चीज़ें खिसकानी पड़ती हैं; deque संरचना में नहीं, इसलिए सिर्फ़ deque दोनों सिरों पर तेज़ रहती है।"
+     },
+     "why": {
+      "en": "The two store their items differently, which is why the library structure exists.",
+      "hi": "दोनों अपनी चीज़ें अलग तरह से रखती हैं, और इसीलिए लाइब्रेरी की संरचना बनी है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Import deque from the collections module.",
+       "hi": "deque को collections module से लाओ।"
+      },
+      {
+       "en": "append and appendleft add at the rear and the front.",
+       "hi": "append और appendleft rear और front पर जोड़ते हैं।"
+      },
+      {
+       "en": "pop and popleft remove from the rear and the front.",
+       "hi": "pop और popleft rear और front से हटाते हैं।"
+      },
+      {
+       "en": "Neither end needs a shift.",
+       "hi": "किसी सिरे पर खिसकाव नहीं चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The library deque stores its items so that neither end needs the others to move, which is why both ends stay fast. That also closes the chapter question: a queue serves in arrival order, and a deque adds work at both ends when a program needs it.",
+      "hi": "लाइब्रेरी की deque अपनी चीज़ें ऐसे रखती है कि किसी सिरे पर बाकी को हिलना नहीं पड़ता, इसीलिए दोनों सिरे तेज़ रहते हैं। इससे चैप्टर का सवाल भी हल होता है: queue आने के क्रम में सेवा देती है, और जब प्रोग्राम को दोनों सिरों पर काम चाहिए तो deque देती है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The library deque holds its items so that neither end needs the rest to move, which is why the two ends stay fast even when the structure is long. That answers the chapter question as well: a queue serves in arrival order, and a deque adds work at both ends when a program needs it.",
+      "hi": "लाइब्रेरी की deque अपनी चीज़ें ऐसे रखती है कि किसी सिरे पर बाकी को हिलना नहीं पड़ता, इसीलिए लंबी संरचना में भी दोनों सिरे तेज़ रहते हैं। इससे चैप्टर का सवाल भी हल होता है: queue आने के क्रम में सेवा देती है, और जब प्रोग्राम को दोनों सिरों पर काम चाहिए तो deque देती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which module holds deque?",
+       "hi": "deque किस module में है?"
+      },
+      "options": [
+       {
+        "en": "random",
+        "hi": "random शब्द"
+       },
+       {
+        "en": "pickle",
+        "hi": "pickle मॉड्यूल"
+       },
+       {
+        "en": "math",
+        "hi": "math मॉड्यूल"
+       },
+       {
+        "en": "collections",
+        "hi": "collections शब्द"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "random makes random values.",
+        "hi": "random बेतरतीब मान बनाता है।"
+       },
+       {
+        "en": "pickle saves objects.",
+        "hi": "pickle object सहेजता है।"
+       },
+       {
+        "en": "math does calculations.",
+        "hi": "math गणना करता है।"
+       },
+       {
+        "en": "collections holds deque.",
+        "hi": "collections में deque है।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which method adds at the front of a deque?",
+       "hi": "कौन सी method deque के front पर जोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "appendleft",
+        "hi": "appendleft शब्द"
+       },
+       {
+        "en": "pop",
+        "hi": "pop शब्द"
+       },
+       {
+        "en": "popleft",
+        "hi": "popleft शब्द"
+       },
+       {
+        "en": "append",
+        "hi": "append शब्द"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "appendleft adds at the front.",
+        "hi": "appendleft front पर जोड़ता है।"
+       },
+       {
+        "en": "pop removes.",
+        "hi": "pop हटाता है।"
+       },
+       {
+        "en": "popleft removes.",
+        "hi": "popleft हटाता है।"
+       },
+       {
+        "en": "append adds at the rear.",
+        "hi": "append rear पर जोड़ता है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "d = deque([4, 5, 6]). After d.appendleft(2), what is at the front?",
+       "hi": "d = deque([4, 5, 6]). d.appendleft(2) के बाद front पर क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "संख्या 5"
+       },
+       {
+        "en": "2",
+        "hi": "संख्या 2"
+       },
+       {
+        "en": "4",
+        "hi": "संख्या 4"
+       },
+       {
+        "en": "6",
+        "hi": "संख्या 6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 is in the middle.",
+        "hi": "5 बीच में है।"
+       },
+       {
+        "en": "It was added at the front.",
+        "hi": "वह front पर जोड़ा गया।"
+       },
+       {
+        "en": "4 moved one place back.",
+        "hi": "4 एक जगह पीछे हटा।"
+       },
+       {
+        "en": "6 is at the rear.",
+        "hi": "6 rear पर है।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A deque stays fast at the front because no other item has to move.",
+       "hi": "deque front पर तेज़ रहती है क्योंकि बाकी चीज़ें हिलानी नहीं पड़तीं।"
+      },
+      "reason": {
+       "en": "Its structure keeps the two ends independent, so adding or removing at one end leaves the other items in place.",
+       "hi": "उसकी संरचना दोनों सिरों को अलग रखती है, इसलिए एक सिरे पर जोड़ने या हटाने से बाकी चीज़ें अपनी जगह रहती हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A deque can be used as a queue by using append and pop.",
+       "hi": "append और pop लेकर deque को queue की तरह इस्तेमाल किया जा सकता है।"
+      },
+      "reason": {
+       "en": "That pair adds at the rear and removes from the rear, which is a stack, not a queue.",
+       "hi": "वह जोड़ा rear पर जोड़ता है और rear से हटाता है, जो स्टैक है, queue नहीं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A program checks a word with a deque: it removes one letter from each end and compares them until one letter or none is left.",
+       "hi": "एक प्रोग्राम deque से शब्द जाँचता है: वह हर सिरे से एक अक्षर हटाकर उनकी तुलना करता है जब तक एक अक्षर या कुछ न बचे।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which two methods does it use?",
+         "hi": "वह कौन सी दो methods इस्तेमाल करता है?"
+        },
+        "options": [
+         {
+          "en": "popleft and appendleft",
+          "hi": "popleft और appendleft"
+         },
+         {
+          "en": "pop and append",
+          "hi": "pop और append"
+         },
+         {
+          "en": "popleft and pop",
+          "hi": "popleft और pop"
+         },
+         {
+          "en": "append and appendleft",
+          "hi": "append और appendleft"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "One adds, one removes.",
+          "hi": "एक जोड़ती है, एक हटाती है।"
+         },
+         {
+          "en": "Both work at the rear.",
+          "hi": "दोनों rear पर काम करती हैं।"
+         },
+         {
+          "en": "One removes the front and the other the rear.",
+          "hi": "एक front हटाती है और दूसरी rear।"
+         },
+         {
+          "en": "Both of those add.",
+          "hi": "वे दोनों जोड़ती हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What ends the loop?",
+         "hi": "लूप कब ख़त्म होता है?"
+        },
+        "options": [
+         {
+          "en": "After five comparisons",
+          "hi": "पाँच तुलनाओं के बाद"
+         },
+         {
+          "en": "When the deque is full",
+          "hi": "जब deque भर जाए"
+         },
+         {
+          "en": "When the first letters match",
+          "hi": "जब पहले अक्षर मिल जाएँ"
+         },
+         {
+          "en": "When one letter or none is left",
+          "hi": "जब एक अक्षर या कुछ न बचे"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The count depends on the word.",
+          "hi": "गिनती शब्द पर निर्भर है।"
+         },
+         {
+          "en": "The deque only shrinks.",
+          "hi": "deque सिर्फ़ छोटी होती है।"
+         },
+         {
+          "en": "One match is not the end.",
+          "hi": "एक मेल अंत नहीं है।"
+         },
+         {
+          "en": "Nothing is left to compare then.",
+          "hi": "तब तुलना करने को कुछ नहीं बचता।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A program must keep the last ten searches, drop the oldest when an eleventh arrives, and also allow the newest to be removed.",
+       "hi": "एक प्रोग्राम आख़िरी दस खोजें रखता है, ग्यारहवीं आने पर सबसे पुरानी हटाता है, और सबसे नई को हटाने देता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which pair of methods drops the oldest and removes the newest?",
+         "hi": "कौन सी दो methods सबसे पुरानी हटाती हैं और सबसे नई निकालती हैं?"
+        },
+        "options": [
+         {
+          "en": "popleft for the oldest, pop for the newest",
+          "hi": "सबसे पुरानी के लिए popleft, सबसे नई के लिए pop"
+         },
+         {
+          "en": "pop for the oldest, popleft for the newest",
+          "hi": "सबसे पुरानी के लिए pop, सबसे नई के लिए popleft"
+         },
+         {
+          "en": "append and appendleft",
+          "hi": "append और appendleft"
+         },
+         {
+          "en": "pop and pop",
+          "hi": "pop और pop"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "The oldest sits at the front and the newest at the rear.",
+          "hi": "सबसे पुरानी front पर और सबसे नई rear पर है।"
+         },
+         {
+          "en": "That is the wrong way round.",
+          "hi": "यह उलटा है।"
+         },
+         {
+          "en": "Those two add.",
+          "hi": "वे दोनों जोड़ती हैं।"
+         },
+         {
+          "en": "Two pops remove from one end.",
+          "hi": "दो pop एक ही सिरे से हटाते हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Why is a deque better than a list here?",
+         "hi": "यहाँ list से deque बेहतर क्यों है?"
+        },
+        "options": [
+         {
+          "en": "Because it prints faster",
+          "hi": "क्योंकि वह तेज़ छापती है"
+         },
+         {
+          "en": "Because removing the front does not shift the rest",
+          "hi": "क्योंकि front हटाने से बाकी नहीं खिसकता"
+         },
+         {
+          "en": "Because it sorts the searches",
+          "hi": "क्योंकि वह खोजें क्रम में लगाती है"
+         },
+         {
+          "en": "Because it stores fewer items",
+          "hi": "क्योंकि वह कम चीज़ें रखती है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Printing is not involved.",
+          "hi": "छापना शामिल नहीं।"
+         },
+         {
+          "en": "A list would move every remaining search left.",
+          "hi": "list हर बची खोज को बाएँ खिसकाती।"
+         },
+         {
+          "en": "Nothing is sorted.",
+          "hi": "कुछ क्रम में नहीं लगता।"
+         },
+         {
+          "en": "The number of items is the same.",
+          "hi": "चीज़ों की गिनती एक जैसी है।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which method removes the rear of a deque?",
+       "hi": "कौन सी method deque का rear हटाती है?"
+      },
+      "options": [
+       {
+        "en": "append",
+        "hi": "append शब्द"
+       },
+       {
+        "en": "appendleft",
+        "hi": "appendleft शब्द"
+       },
+       {
+        "en": "pop",
+        "hi": "pop शब्द"
+       },
+       {
+        "en": "popleft",
+        "hi": "popleft शब्द"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "append adds at the rear.",
+        "hi": "append rear पर जोड़ता है।"
+       },
+       {
+        "en": "appendleft adds at the front.",
+        "hi": "appendleft front पर जोड़ता है।"
+       },
+       {
+        "en": "pop removes the rear.",
+        "hi": "pop rear हटाता है।"
+       },
+       {
+        "en": "popleft removes the front.",
+        "hi": "popleft front हटाता है।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which order does a queue follow?",
+     "hi": "queue कौन सा क्रम चलाती है?"
+    },
+    "options": [
+     {
+      "en": "Sorted order",
+      "hi": "क्रम में लगा"
+     },
+     {
+      "en": "Any order",
+      "hi": "कोई भी क्रम"
+     },
+     {
+      "en": "Last in, first out",
+      "hi": "आख़िर में आया, पहले गया"
+     },
+     {
+      "en": "First in, first out",
+      "hi": "पहले आया, पहले गया"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Nothing is sorted.",
+      "hi": "कुछ क्रम में नहीं लगता।"
+     },
+     {
+      "en": "The order is fixed.",
+      "hi": "क्रम तय है।"
+     },
+     {
+      "en": "That is a stack.",
+      "hi": "वह स्टैक है।"
+     },
+     {
+      "en": "The first arrival is served first.",
+      "hi": "पहले आया पहले सेवा पाता है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which end does dequeue use?",
+     "hi": "dequeue कौन सा सिरा इस्तेमाल करता है?"
+    },
+    "options": [
+     {
+      "en": "The front",
+      "hi": "आगे का सिरा"
+     },
+     {
+      "en": "The middle",
+      "hi": "बीच"
+     },
+     {
+      "en": "Both ends",
+      "hi": "दोनों सिरे"
+     },
+     {
+      "en": "The rear",
+      "hi": "पीछे का सिरा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Items leave from the front.",
+      "hi": "चीज़ें front से निकलती हैं।"
+     },
+     {
+      "en": "The middle is not used.",
+      "hi": "बीच इस्तेमाल नहीं होता।"
+     },
+     {
+      "en": "One end per operation.",
+      "hi": "हर काम के लिए एक सिरा।"
+     },
+     {
+      "en": "The rear is for joining.",
+      "hi": "rear जुड़ने के लिए है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which list call acts as dequeue?",
+     "hi": "कौन सी list call dequeue का काम करती है?"
+    },
+    "options": [
+     {
+      "en": "append",
+      "hi": "append शब्द"
+     },
+     {
+      "en": "pop(0)",
+      "hi": "pop(0) कॉल"
+     },
+     {
+      "en": "pop()",
+      "hi": "pop() कॉल"
+     },
+     {
+      "en": "insert",
+      "hi": "insert शब्द"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "append adds.",
+      "hi": "append जोड़ता है।"
+     },
+     {
+      "en": "pop(0) removes the front.",
+      "hi": "pop(0) front हटाता है।"
+     },
+     {
+      "en": "pop() removes the rear.",
+      "hi": "pop() rear हटाता है।"
+     },
+     {
+      "en": "insert adds at a position.",
+      "hi": "insert किसी जगह जोड़ता है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which method adds at the front of a deque?",
+     "hi": "कौन सी method deque के front पर जोड़ती है?"
+    },
+    "options": [
+     {
+      "en": "popleft",
+      "hi": "popleft शब्द"
+     },
+     {
+      "en": "append",
+      "hi": "append शब्द"
+     },
+     {
+      "en": "appendleft",
+      "hi": "appendleft शब्द"
+     },
+     {
+      "en": "pop",
+      "hi": "pop शब्द"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "popleft removes.",
+      "hi": "popleft हटाता है।"
+     },
+     {
+      "en": "append adds at the rear.",
+      "hi": "append rear पर जोड़ता है।"
+     },
+     {
+      "en": "appendleft adds at the front.",
+      "hi": "appendleft front पर जोड़ता है।"
+     },
+     {
+      "en": "pop removes.",
+      "hi": "pop हटाता है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is a dequeue on an empty queue called?",
+     "hi": "खाली queue से dequeue को क्या कहते हैं?"
+    },
+    "options": [
+     {
+      "en": "Peek",
+      "hi": "Peek नाम"
+     },
+     {
+      "en": "Enqueue",
+      "hi": "Enqueue नाम"
+     },
+     {
+      "en": "Overflow",
+      "hi": "Overflow नाम"
+     },
+     {
+      "en": "Underflow",
+      "hi": "Underflow नाम"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Peek only looks.",
+      "hi": "peek सिर्फ़ देखता है।"
+     },
+     {
+      "en": "Enqueue adds.",
+      "hi": "enqueue जोड़ता है।"
+     },
+     {
+      "en": "Overflow is the full case.",
+      "hi": "overflow भरी हालत है।"
+     },
+     {
+      "en": "Nothing is there to remove.",
+      "hi": "हटाने को कुछ नहीं है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is pop(0) slow in a long list?",
+     "hi": "लंबी list में pop(0) धीमा क्यों है?"
+    },
+    "options": [
+     {
+      "en": "It shifts every remaining item left",
+      "hi": "वह हर बची चीज़ बाएँ खिसकाता है"
+     },
+     {
+      "en": "It sorts the list",
+      "hi": "वह list क्रम में लगाता है"
+     },
+     {
+      "en": "It prints the list",
+      "hi": "वह list छापता है"
+     },
+     {
+      "en": "It copies the list",
+      "hi": "वह list की नकल बनाता है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Every item after the first moves one place.",
+      "hi": "पहली के बाद हर चीज़ एक जगह हिलती है।"
+     },
+     {
+      "en": "Nothing is sorted.",
+      "hi": "कुछ क्रम में नहीं लगता।"
+     },
+     {
+      "en": "Nothing is printed.",
+      "hi": "कुछ नहीं छपता।"
+     },
+     {
+      "en": "No copy is made.",
+      "hi": "कोई नकल नहीं बनती।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A canteen queue holds 5 tokens. A program dequeues one and enqueues one, and prints the front. The front is the second token that was issued. What does that show?",
+     "hi": "कैंटीन की queue में 5 टोकन हैं। प्रोग्राम एक dequeue और एक enqueue करके front छापता है। front दूसरा जारी टोकन है। इससे क्या पता चलता है?"
+    },
+    "options": [
+     {
+      "en": "The queue overflowed",
+      "hi": "queue overflow हो गई"
+     },
+     {
+      "en": "The queue behaves as FIFO, so the first token left",
+      "hi": "queue FIFO चलती है, इसलिए पहला टोकन निकल गया"
+     },
+     {
+      "en": "The queue behaves as LIFO",
+      "hi": "queue LIFO चलती है"
+     },
+     {
+      "en": "The queue is empty",
+      "hi": "queue खाली है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Nothing was refused.",
+      "hi": "कुछ मना नहीं हुआ।"
+     },
+     {
+      "en": "One dequeue removes the oldest, so the second becomes the front.",
+      "hi": "एक dequeue सबसे पुराना हटाता है, इसलिए दूसरा front बनता है।"
+     },
+     {
+      "en": "A LIFO structure would show the newest.",
+      "hi": "LIFO संरचना सबसे नया दिखाती।"
+     },
+     {
+      "en": "Five tokens were there.",
+      "hi": "पाँच टोकन थे।"
+     }
+    ],
+    "id": "test-q9",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A queue removes items from the same end at which they join.",
+     "hi": "queue चीज़ें उसी सिरे से हटाती है जहाँ वे जुड़ती हैं।"
+    },
+    "reason": {
+     "en": "Items join at the rear and leave from the front, so the two ends are different.",
+     "hi": "चीज़ें rear से जुड़ती और front से निकलती हैं, इसलिए दोनों सिरे अलग हैं।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A deque can behave as a queue when append and popleft are used.",
+     "hi": "append और popleft लेने पर deque queue की तरह चल सकती है।"
+    },
+    "reason": {
+     "en": "append adds at the rear and popleft removes the front, which is the queue rule.",
+     "hi": "append rear पर जोड़ता है और popleft front हटाता है, जो queue का नियम है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Underflow in a queue happens when the queue is full.",
+     "hi": "queue में underflow तब होता है जब queue भरी हो।"
+    },
+    "reason": {
+     "en": "Underflow is the empty case; the full case is overflow.",
+     "hi": "underflow खाली हालत है; भरी हालत overflow है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A deque needs no shifting when an item is removed from the front.",
+     "hi": "deque से front की चीज़ हटाने पर कोई खिसकाव नहीं होता।"
+    },
+    "reason": {
+     "en": "The two ends are kept independent, so the other items stay where they are.",
+     "hi": "दोनों सिरे अलग रखे जाते हैं, इसलिए बाकी चीज़ें अपनी जगह रहती हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A queue of size 3 starts empty. A program runs: enqueue A, enqueue B, dequeue, enqueue C, enqueue D, enqueue E.",
+     "hi": "आकार 3 की queue खाली है। प्रोग्राम चलाता है: enqueue A, enqueue B, dequeue, enqueue C, enqueue D, enqueue E।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What does the queue hold before the last enqueue?",
+       "hi": "आख़िरी enqueue से पहले queue में क्या है?"
+      },
+      "options": [
+       {
+        "en": "B, C",
+        "hi": "B, C"
+       },
+       {
+        "en": "C, D",
+        "hi": "C, D"
+       },
+       {
+        "en": "B, C, D from front to rear",
+        "hi": "front से rear तक B, C, D"
+       },
+       {
+        "en": "A, B, C",
+        "hi": "A, B, C"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "D also joined.",
+        "hi": "D भी जुड़ा।"
+       },
+       {
+        "en": "B is still at the front.",
+        "hi": "B अभी front पर है।"
+       },
+       {
+        "en": "A left, and C and D joined.",
+        "hi": "A निकला, और C और D जुड़े।"
+       },
+       {
+        "en": "A was dequeued.",
+        "hi": "A dequeue हो गया।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What happens on the last enqueue?",
+       "hi": "आख़िरी enqueue पर क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "Underflow",
+        "hi": "Underflow नाम"
+       },
+       {
+        "en": "It removes the front",
+        "hi": "वह front हटा देता है"
+       },
+       {
+        "en": "It succeeds",
+        "hi": "वह सफल होता है"
+       },
+       {
+        "en": "Overflow, because the queue is full",
+        "hi": "overflow, क्योंकि queue भरी है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Underflow belongs to dequeue.",
+        "hi": "underflow dequeue का है।"
+       },
+       {
+        "en": "enqueue never removes.",
+        "hi": "enqueue कभी हटाता नहीं।"
+       },
+       {
+        "en": "Three items are already there.",
+        "hi": "तीन चीज़ें पहले से हैं।"
+       },
+       {
+        "en": "enqueue on a full queue is overflow.",
+        "hi": "भरी queue पर enqueue overflow है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which item is at the front now?",
+       "hi": "अब front पर कौन सी चीज़ है?"
+      },
+      "options": [
+       {
+        "en": "B",
+        "hi": "B"
+       },
+       {
+        "en": "C",
+        "hi": "C"
+       },
+       {
+        "en": "D",
+        "hi": "D"
+       },
+       {
+        "en": "E",
+        "hi": "E"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "B has been at the front since A left.",
+        "hi": "A के जाने से B front पर है।"
+       },
+       {
+        "en": "C is behind B.",
+        "hi": "C, B के पीछे है।"
+       },
+       {
+        "en": "D is at the rear.",
+        "hi": "D rear पर है।"
+       },
+       {
+        "en": "E was refused.",
+        "hi": "E मना कर दिया गया।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How can the program avoid the overflow?",
+       "hi": "प्रोग्राम overflow से कैसे बच सकता है?"
+      },
+      "options": [
+       {
+        "en": "Sort the queue",
+        "hi": "queue क्रम में लगाए"
+       },
+       {
+        "en": "Check the length before each enqueue",
+        "hi": "हर enqueue से पहले लंबाई जाँचे"
+       },
+       {
+        "en": "Dequeue before every enqueue",
+        "hi": "हर enqueue से पहले dequeue करे"
+       },
+       {
+        "en": "Use a bigger list and never check",
+        "hi": "बड़ी list ले और कभी जाँच न करे"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Sorting does not change the size.",
+        "hi": "क्रम लगाने से आकार नहीं बदलता।"
+       },
+       {
+        "en": "A length check catches the full case.",
+        "hi": "लंबाई की जाँच भरी हालत पकड़ती है।"
+       },
+       {
+        "en": "That would throw away waiting items.",
+        "hi": "उससे रुकी चीज़ें चली जाएँगी।"
+       },
+       {
+        "en": "A bigger list only moves the limit.",
+        "hi": "बड़ी list सीमा आगे खिसका देती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A ticket counter serves in arrival order. Three people wait: Ravi, Sita, Gita. Ravi is served and two more join behind Gita.",
+     "hi": "टिकट काउंटर आने के क्रम में सेवा देता है। तीन लोग रुके हैं: Ravi, Sita, Gita। Ravi की सेवा होती है और Gita के पीछे दो और जुड़ते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Who is served next?",
+       "hi": "अगली सेवा किसकी होती है?"
+      },
+      "options": [
+       {
+        "en": "The first of the two who joined",
+        "hi": "बाद में जुड़े दो में से पहला"
+       },
+       {
+        "en": "Anyone",
+        "hi": "कोई भी"
+       },
+       {
+        "en": "Sita",
+        "hi": "Sita नाम"
+       },
+       {
+        "en": "Gita",
+        "hi": "Gita नाम"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They joined last.",
+        "hi": "वे आख़िर में जुड़े।"
+       },
+       {
+        "en": "The order is fixed.",
+        "hi": "क्रम तय है।"
+       },
+       {
+        "en": "Sita is now at the front.",
+        "hi": "Sita अब front पर है।"
+       },
+       {
+        "en": "Gita is behind Sita.",
+        "hi": "Gita, Sita के पीछे है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many people are waiting after Ravi is served and the two join?",
+       "hi": "Ravi की सेवा और दो के जुड़ने के बाद कितने रुके हैं?"
+      },
+      "options": [
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "Five",
+        "hi": "पाँच"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "Four",
+        "hi": "चार"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One was served.",
+        "hi": "एक की सेवा हुई।"
+       },
+       {
+        "en": "Five were there before the service.",
+        "hi": "सेवा से पहले पाँच थे।"
+       },
+       {
+        "en": "Two joined as well.",
+        "hi": "दो जुड़े भी।"
+       },
+       {
+        "en": "Two were waiting and two joined.",
+        "hi": "दो रुके थे और दो जुड़े।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Where do the two new people wait?",
+       "hi": "दो नए लोग कहाँ रुकते हैं?"
+      },
+      "options": [
+       {
+        "en": "Behind everyone else",
+        "hi": "सबके पीछे"
+       },
+       {
+        "en": "In front of Sita",
+        "hi": "Sita से आगे"
+       },
+       {
+        "en": "Between Sita and Gita",
+        "hi": "Sita और Gita के बीच"
+       },
+       {
+        "en": "They are served at once",
+        "hi": "उनकी सेवा तुरंत होती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "New arrivals join at the rear.",
+        "hi": "नए लोग rear से जुड़ते हैं।"
+       },
+       {
+        "en": "Nothing joins at the front.",
+        "hi": "front से कुछ नहीं जुड़ता।"
+       },
+       {
+        "en": "The middle is not used.",
+        "hi": "बीच इस्तेमाल नहीं होता।"
+       },
+       {
+        "en": "They must wait their turn.",
+        "hi": "उन्हें अपनी बारी का इंतज़ार है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What would change if the counter used a stack instead?",
+       "hi": "अगर काउंटर स्टैक इस्तेमाल करता तो क्या बदलता?"
+      },
+      "options": [
+       {
+        "en": "The counter would close",
+        "hi": "काउंटर बंद हो जाता"
+       },
+       {
+        "en": "The newest arrival would be served first",
+        "hi": "सबसे नया आने वाला पहले सेवा पाता"
+       },
+       {
+        "en": "Nothing would change",
+        "hi": "कुछ नहीं बदलता"
+       },
+       {
+        "en": "The oldest would still be served first",
+        "hi": "सबसे पुराना फिर भी पहले सेवा पाता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The counter still works.",
+        "hi": "काउंटर फिर भी चलता।"
+       },
+       {
+        "en": "A stack takes the newest item.",
+        "hi": "स्टैक सबसे नई चीज़ लेता है।"
+       },
+       {
+        "en": "The order would be reversed.",
+        "hi": "क्रम उलट जाता।"
+       },
+       {
+        "en": "That is what the queue does.",
+        "hi": "वह queue करती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A program keeps the last ten searches in a deque. An eleventh search arrives and the oldest is dropped; the user can also remove the newest search.",
+     "hi": "एक प्रोग्राम आख़िरी दस खोजें deque में रखता है। ग्यारहवीं खोज आती है और सबसे पुरानी हटती है; user सबसे नई खोज भी हटा सकता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which method drops the oldest search?",
+       "hi": "सबसे पुरानी खोज कौन सी method हटाती है?"
+      },
+      "options": [
+       {
+        "en": "append",
+        "hi": "append शब्द"
+       },
+       {
+        "en": "appendleft",
+        "hi": "appendleft शब्द"
+       },
+       {
+        "en": "popleft",
+        "hi": "popleft शब्द"
+       },
+       {
+        "en": "pop",
+        "hi": "pop शब्द"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "append adds.",
+        "hi": "append जोड़ती है।"
+       },
+       {
+        "en": "appendleft adds at the front.",
+        "hi": "appendleft front पर जोड़ती है।"
+       },
+       {
+        "en": "The oldest sits at the front.",
+        "hi": "सबसे पुरानी front पर है।"
+       },
+       {
+        "en": "pop removes the newest.",
+        "hi": "pop सबसे नई हटाती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which method removes the newest search?",
+       "hi": "सबसे नई खोज कौन सी method हटाती है?"
+      },
+      "options": [
+       {
+        "en": "popleft",
+        "hi": "popleft शब्द"
+       },
+       {
+        "en": "append",
+        "hi": "append शब्द"
+       },
+       {
+        "en": "appendleft",
+        "hi": "appendleft शब्द"
+       },
+       {
+        "en": "pop",
+        "hi": "pop शब्द"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "popleft removes the oldest.",
+        "hi": "popleft सबसे पुरानी हटाती है।"
+       },
+       {
+        "en": "append adds at the rear.",
+        "hi": "append rear पर जोड़ती है।"
+       },
+       {
+        "en": "appendleft adds at the front.",
+        "hi": "appendleft front पर जोड़ती है।"
+       },
+       {
+        "en": "The newest sits at the rear.",
+        "hi": "सबसे नई rear पर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why does a deque suit this better than a list?",
+       "hi": "list से deque इसके लिए बेहतर क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Because neither end needs the other items to shift",
+        "hi": "क्योंकि किसी सिरे पर बाकी चीज़ें खिसकानी नहीं पड़तीं"
+       },
+       {
+        "en": "Because it sorts the searches",
+        "hi": "क्योंकि वह खोजें क्रम में लगाती है"
+       },
+       {
+        "en": "Because it holds more items",
+        "hi": "क्योंकि वह ज़्यादा चीज़ें रखती है"
+       },
+       {
+        "en": "Because it prints faster",
+        "hi": "क्योंकि वह तेज़ छापती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both ends stay fast.",
+        "hi": "दोनों सिरे तेज़ रहते हैं।"
+       },
+       {
+        "en": "Nothing is sorted.",
+        "hi": "कुछ क्रम में नहीं लगता।"
+       },
+       {
+        "en": "The number of items is the same.",
+        "hi": "चीज़ों की गिनती एक जैसी है।"
+       },
+       {
+        "en": "Printing is not involved.",
+        "hi": "छापना शामिल नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which structure could not do both jobs?",
+       "hi": "कौन सी संरचना दोनों काम नहीं कर सकती?"
+      },
+      "options": [
+       {
+        "en": "collections.deque",
+        "hi": "collections.deque लाइब्रेरी"
+       },
+       {
+        "en": "A plain queue",
+        "hi": "सादी queue"
+       },
+       {
+        "en": "A deque",
+        "hi": "दोनों सिरों की कतार"
+       },
+       {
+        "en": "A list used as a deque",
+        "hi": "deque की तरह इस्तेमाल होती list"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a deque.",
+        "hi": "वह deque है।"
+       },
+       {
+        "en": "A queue removes only from the front.",
+        "hi": "queue सिर्फ़ front से हटाती है।"
+       },
+       {
+        "en": "A deque does both.",
+        "hi": "deque दोनों करती है।"
+       },
+       {
+        "en": "A list can be made to do both, slowly.",
+        "hi": "list से दोनों हो सकते हैं, धीरे।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two sentences why a queue is called FIFO.",
+     "hi": "दो वाक्यों में बताओ कि queue को FIFO क्यों कहते हैं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Items join at the rear and leave from the front, so the item that arrived first is served first. That order is First In, First Out.",
+     "hi": "चीज़ें rear से जुड़ती और front से निकलती हैं, इसलिए जो पहले आई वही पहले सेवा पाती है। यही क्रम पहले आया, पहले गया है।"
+    },
+    "rubric": [
+     {
+      "en": "Says items join at the rear and leave from the front.",
+      "hi": "कहता है चीज़ें rear से जुड़ती और front से निकलती हैं।"
+     },
+     {
+      "en": "Says the first arrival is served first.",
+      "hi": "कहता है पहली आई चीज़ पहले सेवा पाती है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give one difference between a queue and a deque.",
+     "hi": "queue और deque में एक फ़र्क़ बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A queue adds at the rear and removes from the front only, while a deque can add and remove at both ends.",
+     "hi": "queue सिर्फ़ rear पर जोड़ती और front से हटाती है, जबकि deque दोनों सिरों पर जोड़ और हटा सकती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the queue works in one direction.",
+      "hi": "कहता है queue एक दिशा में चलती है।"
+     },
+     {
+      "en": "Says the deque works at both ends.",
+      "hi": "कहता है deque दोनों सिरों पर चलती है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is a list a poor choice for a long queue? Answer in one or two sentences.",
+     "hi": "लंबी queue के लिए list खराब चुनाव क्यों है? एक-दो वाक्यों में बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Removing the front with pop(0) moves every remaining item one place left, so the cost grows with the length of the queue.",
+     "hi": "pop(0) से front हटाने पर हर बची चीज़ एक जगह बाएँ खिसकती है, इसलिए खर्च queue की लंबाई के साथ बढ़ता है।"
+    },
+    "rubric": [
+     {
+      "en": "Names pop(0) as the cause.",
+      "hi": "pop(0) को वजह बताता है।"
+     },
+     {
+      "en": "Says the remaining items shift.",
+      "hi": "कहता है बची चीज़ें खिसकती हैं।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Explain how a queue is used to serve five customers in arrival order, and how a deque would be used to check whether the word level is a palindrome. Give the operations in order and say what each one does.",
+     "hi": "समझाओ कि पाँच ग्राहकों को आने के क्रम में सेवा देने के लिए queue कैसे काम आती है, और शब्द level के palindrome होने की जाँच के लिए deque कैसे इस्तेमाल होगी। कामों का क्रम बताओ और हर एक क्या करता है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "For the queue, each customer joins with enqueue at the rear and is served with dequeue from the front, so the first to arrive is served first and the fifth last; the program checks for overflow before an enqueue and underflow before a dequeue. For level, the letters go into a deque, then the program removes one letter from each end with popleft and pop and compares them; l and l match, e and e match, and one letter v is left, so every pair matched and the word is a palindrome.",
+     "hi": "queue के लिए हर ग्राहक rear पर enqueue से जुड़ता है और front से dequeue से सेवा पाता है, इसलिए पहले आया पहले और पाँचवाँ आख़िर में सेवा पाता है; प्रोग्राम enqueue से पहले overflow और dequeue से पहले underflow जाँचता है। level के लिए अक्षर deque में जाते हैं, फिर प्रोग्राम popleft और pop से हर सिरे से एक अक्षर हटाकर उनकी तुलना करता है; l और l मिलते हैं, e और e मिलते हैं, और एक अक्षर v बचता है, इसलिए हर जोड़ा मिला और शब्द palindrome है।"
+    },
+    "rubric": [
+     {
+      "en": "Uses enqueue at the rear and dequeue at the front.",
+      "hi": "rear पर enqueue और front पर dequeue बताता है।"
+     },
+     {
+      "en": "Says the first arrival is served first.",
+      "hi": "कहता है पहले आए को पहले सेवा मिलती है।"
+     },
+     {
+      "en": "Checks overflow before enqueue and underflow before dequeue.",
+      "hi": "enqueue से पहले overflow और dequeue से पहले underflow जाँचता है।"
+     },
+     {
+      "en": "Compares letters from both ends with popleft and pop.",
+      "hi": "popleft और pop से दोनों सिरों से अक्षरों की तुलना करता है।"
+     },
+     {
+      "en": "Reaches one middle letter and concludes it is a palindrome.",
+      "hi": "एक बीच वाले अक्षर तक पहुँचकर नतीजा निकालता है कि वह palindrome है।"
+     }
+    ],
+    "id": "test-q20"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A hospital's registration desk takes patients in arrival order. Three patients wait: one for a fever, one for a fracture and one for a check-up. The fever patient is called and two more arrive behind the check-up patient.",
+     "hi": "अस्पताल का पंजीकरण काउंटर मरीज़ों को आने के क्रम में लेता है। तीन मरीज़ रुके हैं: एक बुखार, एक हड्डी टूटने और एक जाँच के लिए। बुखार वाले मरीज़ को बुलाया जाता है और जाँच वाले के पीछे दो और आ जाते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which patient is called next?",
+       "hi": "अगला मरीज़ कौन बुलाया जाता है?"
+      },
+      "options": [
+       {
+        "en": "The last one to arrive",
+        "hi": "सबसे बाद में आने वाला"
+       },
+       {
+        "en": "Any of them",
+        "hi": "उनमें से कोई भी"
+       },
+       {
+        "en": "The fracture patient",
+        "hi": "हड्डी टूटने वाला मरीज़"
+       },
+       {
+        "en": "The check-up patient",
+        "hi": "जाँच वाला मरीज़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "New arrivals join at the rear.",
+        "hi": "नए लोग rear से जुड़ते हैं।"
+       },
+       {
+        "en": "The order is fixed.",
+        "hi": "क्रम तय है।"
+       },
+       {
+        "en": "The fracture patient is now at the front.",
+        "hi": "हड्डी टूटने वाला मरीज़ अब front पर है।"
+       },
+       {
+        "en": "The check-up patient is behind.",
+        "hi": "जाँच वाला मरीज़ पीछे है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Where do the two new patients wait?",
+       "hi": "दो नए मरीज़ कहाँ रुकते हैं?"
+      },
+      "options": [
+       {
+        "en": "In front of the fracture patient",
+        "hi": "हड्डी वाले से आगे"
+       },
+       {
+        "en": "Between the two waiting patients",
+        "hi": "रुके दो मरीज़ों के बीच"
+       },
+       {
+        "en": "They go first",
+        "hi": "वे पहले जाते हैं"
+       },
+       {
+        "en": "Behind everyone",
+        "hi": "सबके पीछे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing joins at the front.",
+        "hi": "front से कुछ नहीं जुड़ता।"
+       },
+       {
+        "en": "The middle is not used.",
+        "hi": "बीच इस्तेमाल नहीं होता।"
+       },
+       {
+        "en": "They must wait their turn.",
+        "hi": "उन्हें अपनी बारी का इंतज़ार है।"
+       },
+       {
+        "en": "New arrivals join at the rear.",
+        "hi": "नए लोग rear से जुड़ते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What would change if the desk used a stack instead?",
+       "hi": "अगर काउंटर स्टैक इस्तेमाल करता तो क्या बदलता?"
+      },
+      "options": [
+       {
+        "en": "The newest arrival would be called first",
+        "hi": "सबसे नया आने वाला पहले बुलाया जाता"
+       },
+       {
+        "en": "Nothing would change",
+        "hi": "कुछ नहीं बदलता"
+       },
+       {
+        "en": "The oldest would still go first",
+        "hi": "सबसे पुराना फिर भी पहले जाता"
+       },
+       {
+        "en": "The desk would close",
+        "hi": "काउंटर बंद हो जाता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A stack takes the newest item.",
+        "hi": "स्टैक सबसे नई चीज़ लेता है।"
+       },
+       {
+        "en": "The order would be reversed.",
+        "hi": "क्रम उलट जाता।"
+       },
+       {
+        "en": "That is what the queue does.",
+        "hi": "वह queue करती है।"
+       },
+       {
+        "en": "The desk still works.",
+        "hi": "काउंटर फिर भी चलता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which structure lets the desk also call the last patient first when needed?",
+       "hi": "कौन सी संरचना काउंटर को ज़रूरत पड़ने पर आख़िरी मरीज़ को पहले बुलाने देती है?"
+      },
+      "options": [
+       {
+        "en": "None of them",
+        "hi": "इनमें से कोई नहीं"
+       },
+       {
+        "en": "A deque",
+        "hi": "दोनों सिरों की कतार"
+       },
+       {
+        "en": "A plain queue",
+        "hi": "सादी queue"
+       },
+       {
+        "en": "A plain stack",
+        "hi": "सादा स्टैक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One of them can.",
+        "hi": "इनमें से एक कर सकती है।"
+       },
+       {
+        "en": "A deque works at both ends.",
+        "hi": "deque दोनों सिरों पर चलती है।"
+       },
+       {
+        "en": "A queue only removes from the front.",
+        "hi": "queue सिर्फ़ front से हटाती है।"
+       },
+       {
+        "en": "A stack could not keep arrival order.",
+        "hi": "स्टैक आने का क्रम नहीं रख सकता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q21"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Name one place where a queue is used and say why arrival order matters there. Answer in two sentences.",
+     "hi": "एक जगह बताओ जहाँ queue काम आती है और बताओ कि वहाँ आने का क्रम क्यों मायने रखता है। दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A printer keeps its waiting documents in a queue, and they print in the order they were sent. Serving the newest first would let an early document wait forever.",
+     "hi": "प्रिंटर अपने रुके दस्तावेज़ों को queue में रखता है, और वे भेजे जाने के क्रम में छपते हैं। सबसे नए को पहले छापने से कोई पुराना दस्तावेज़ हमेशा रुका रह जाता।"
+    },
+    "rubric": [
+     {
+      "en": "Names a place where a queue is used.",
+      "hi": "ऐसी जगह बताता है जहाँ queue काम आती है।"
+     },
+     {
+      "en": "Says the work happens in arrival order and why that is fair.",
+      "hi": "कहता है काम आने के क्रम में होता है और यह क्यों ठीक है।"
+     }
+    ],
+    "id": "test-q22"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lecs104"
+ }
+}

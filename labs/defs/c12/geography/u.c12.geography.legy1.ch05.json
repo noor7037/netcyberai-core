@@ -1,0 +1,807 @@
+{
+ "chapter_key": "u.c12.geography.legy1.ch05",
+ "class": 12,
+ "subject_id": "geography",
+ "title": "Secondary Activities",
+ "source": "https://ncert.nic.in/textbook/pdf/legy1ps.pdf",
+ "topics": [
+  {
+   "n": "5.1",
+   "title": "Modern large-scale manufacturing and what makes it different",
+   "labs": [
+    "c12-geography-legy1-ch05-workshop-to-factory"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5.2",
+   "title": "Factors that decide where an industry locates",
+   "labs": [
+    "c12-geography-legy1-ch05-locate-why"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5.3",
+   "title": "Classifying industries: size, inputs, output, ownership",
+   "labs": [
+    "c12-geography-legy1-ch05-basis-of-classification"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5.4",
+   "title": "High-tech industry",
+   "labs": [
+    "c12-geography-legy1-ch05-high-tech"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-geography-legy1-ch05-workshop-to-factory",
+   "topic": "5.1",
+   "template": "sort",
+   "title": {
+    "en": "Workshop or factory?",
+    "hi": "कारखाना या फैक्टरी?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "modern",
+      "label": {
+       "en": "Modern large-scale manufacturing",
+       "hi": "आधुनिक बड़े पैमाने का उत्पादन"
+      }
+     },
+     {
+      "id": "craft",
+      "label": {
+       "en": "Small craft workshop",
+       "hi": "छोटी हस्तशिल्प इकाई"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "identical",
+      "text": {
+       "en": "Turns out thousands of identical parts a day on machines",
+       "hi": "मशीनों पर दिन में हज़ारों एक जैसे पुर्ज़े बनाता है"
+      },
+      "bin": "modern",
+      "why": {
+       "en": "Large scale means many identical goods from machines, not from hand.",
+       "hi": "बड़ा पैमाना यानी मशीनों से एक जैसी चीज़ें बहुत बड़ी संख्या में, हाथ से नहीं।"
+      }
+     },
+     {
+      "id": "onebyone",
+      "text": {
+       "en": "One potter shapes one pot at a time",
+       "hi": "एक कुम्हार एक समय में एक ही बर्तन बनाता है"
+      },
+      "bin": "craft",
+      "why": {
+       "en": "Craft production makes single pieces by hand.",
+       "hi": "हस्तशिल्प में चीज़ें हाथ से, एक-एक करके बनती हैं।"
+      }
+     },
+     {
+      "id": "workers",
+      "text": {
+       "en": "Hundreds of workers under one roof, each doing one step",
+       "hi": "सैकड़ों मज़दूर एक छत के नीचे, हर एक का एक ही काम"
+      },
+      "bin": "modern",
+      "why": {
+       "en": "Division of labour into steps is a mark of the modern factory.",
+       "hi": "काम का चरणों में बँटना आधुनिक फैक्टरी की पहचान है।"
+      }
+     },
+     {
+      "id": "capital",
+      "text": {
+       "en": "Needs a big machine, power and a large investment to start",
+       "hi": "शुरू करने के लिए बड़ी मशीन, बिजली और बहुत पैसा चाहिए"
+      },
+      "bin": "modern",
+      "why": {
+       "en": "Heavy capital and power are part of large-scale manufacturing.",
+       "hi": "भारी पूँजी और बिजली बड़े पैमाने के उत्पादन के हिस्से हैं।"
+      }
+     },
+     {
+      "id": "family",
+      "text": {
+       "en": "A family works in its own courtyard",
+       "hi": "एक परिवार अपने आँगन में काम करता है"
+      },
+      "bin": "craft",
+      "why": {
+       "en": "Family labour at home is craft production, not a factory.",
+       "hi": "घर पर परिवार का श्रम हस्तशिल्प है, फैक्टरी नहीं।"
+      }
+     },
+     {
+      "id": "brand",
+      "text": {
+       "en": "Sells a branded product in shops across the country",
+       "hi": "देश भर की दुकानों में ब्रांड वाला माल बेचता है"
+      },
+      "bin": "modern",
+      "why": {
+       "en": "Mass output is sold far away, under a brand.",
+       "hi": "बड़े पैमाने का माल ब्रांड के नाम से दूर-दूर बिकता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A workshop makes one chair at a time by hand. A factory makes 2,000 identical chairs a day. Which one is modern large-scale manufacturing?",
+      "hi": "एक कारीगर हाथ से एक बार में एक कुर्सी बनाता है। एक फैक्टरी दिन में 2,000 एक जैसी कुर्सियाँ बनाती है। इनमें आधुनिक बड़े पैमाने का उत्पादन कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "factory",
+       "en": "The factory",
+       "hi": "फैक्टरी"
+      },
+      {
+       "id": "workshop",
+       "en": "The workshop",
+       "hi": "कारीगर की कारीगरी"
+      }
+     ],
+     "answer": "factory"
+    },
+    {
+     "kind": "do",
+     "target": "card:identical",
+     "expect": "correct:identical",
+     "say": {
+      "en": "Sort the machine-made parts card into the right bin.",
+      "hi": "मशीन से बने पुर्ज़ों वाला कार्ड सही डिब्बे में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Modern large-scale manufacturing uses machines, power and big money to make huge numbers of the same thing. Hundreds of workers split the work into small steps. A craft workshop makes one piece at a time by hand, often with the family working at home.",
+      "hi": "आधुनिक बड़े पैमाने का उत्पादन मशीन, बिजली और बड़ी पूँजी से एक ही चीज़ की बहुत बड़ी संख्या बनाता है। सैकड़ों मज़दूर काम को छोटे चरणों में बाँटते हैं। हस्तशिल्प में हाथ से एक-एक चीज़ बनती है, अक्सर परिवार घर पर ही काम करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a sign of modern large-scale manufacturing?",
+        "hi": "आधुनिक बड़े पैमाने के उत्पादन की पहचान क्या है?"
+       },
+       "options": [
+        {
+         "en": "One person makes the whole thing by hand",
+         "hi": "एक व्यक्ति पूरी चीज़ हाथ से बनाता है"
+        },
+        {
+         "en": "Work is split into steps done by different workers",
+         "hi": "काम चरणों में बँटा है, हर चरण अलग मज़दूर करता है"
+        },
+        {
+         "en": "Nothing is sold outside the village",
+         "hi": "गाँव के बाहर कुछ नहीं बिकता"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Splitting work into steps lets a factory make many identical goods quickly.",
+        "hi": "काम को चरणों में बाँटने से फैक्टरी जल्दी से बहुत सी एक जैसी चीज़ें बना सकती है।"
+       },
+       "wrong": [
+        {
+         "en": "Hand-making the whole piece is craft production.",
+         "hi": "पूरी चीज़ हाथ से बनाना हस्तशिल्प है।"
+        },
+        "",
+        {
+         "en": "Large-scale output is sold far beyond the village.",
+         "hi": "बड़े पैमाने का माल गाँव से बहुत दूर बिकता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the rest of the cards and see which ones surprise you.",
+      "hi": "बाकी कार्ड भी आज़माओ और देखो कौन-से चौंकाते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch05-locate-why",
+   "topic": "5.2",
+   "template": "match",
+   "title": {
+    "en": "Why is this industry here?",
+    "hi": "यह उद्योग यहीं क्यों है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "raw",
+      "left": {
+       "en": "Near the raw material",
+       "hi": "कच्चे माल के पास"
+      },
+      "right": {
+       "en": "A sugar mill stands in the cane fields",
+       "hi": "गन्ने के खेतों के बीच चीनी मिल"
+      },
+      "why": {
+       "en": "Cane loses sugar and gets heavy to carry, so it is crushed where it grows.",
+       "hi": "गन्ना कटने के बाद जल्दी खराब होता है और भारी होता है, इसलिए वहीं पेरा जाता है।"
+      }
+     },
+     {
+      "id": "power",
+      "left": {
+       "en": "Near cheap power",
+       "hi": "सस्ती बिजली के पास"
+      },
+      "right": {
+       "en": "An aluminium smelter beside a hydel plant",
+       "hi": "पनबिजली संयंत्र के पास एल्युमिनियम का कारखाना"
+      },
+      "why": {
+       "en": "Smelting aluminium uses huge electricity.",
+       "hi": "एल्युमिनियम गलाने में बहुत बिजली लगती है।"
+      }
+     },
+     {
+      "id": "market",
+      "left": {
+       "en": "Near the market",
+       "hi": "बाज़ार के पास"
+      },
+      "right": {
+       "en": "A bakery in a big city",
+       "hi": "बड़े शहर में बेकरी"
+      },
+      "why": {
+       "en": "Bread is perishable, so it is baked close to the people who buy it.",
+       "hi": "ब्रेड जल्दी खराब होती है, इसलिए वहाँ बनती है जहाँ खरीदार हैं।"
+      }
+     },
+     {
+      "id": "labour",
+      "left": {
+       "en": "Where labour is available",
+       "hi": "जहाँ श्रमिक मिलें"
+      },
+      "right": {
+       "en": "A garment unit in a crowded city",
+       "hi": "भीड़-भाड़ वाले शहर में कपड़े की इकाई"
+      },
+      "why": {
+       "en": "Garment making needs many hands, so it goes where workers are.",
+       "hi": "कपड़े बनाने में बहुत हाथ चाहिए, इसलिए वहाँ लगता है जहाँ मज़दूर हैं।"
+      }
+     },
+     {
+      "id": "port",
+      "left": {
+       "en": "Near a port",
+       "hi": "बंदरगाह के पास"
+      },
+      "right": {
+       "en": "An oil refinery that imports crude",
+       "hi": "कच्चा तेल आयात करने वाली रिफ़ाइनरी"
+      },
+      "why": {
+       "en": "Imported crude comes by ship, so refining sits by the port.",
+       "hi": "आयातित कच्चा तेल जहाज़ से आता है, इसलिए रिफ़ाइनरी बंदरगाह के पास होती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Sugar cane becomes heavy and loses juice within a day of cutting. Where will its mill be built?",
+      "hi": "कटाई के बाद गन्ना भारी हो जाता है और एक दिन में रस खोता है। उसकी मिल कहाँ बनेगी?"
+     },
+     "options": [
+      {
+       "id": "field",
+       "en": "In the cane fields",
+       "hi": "गन्ने के खेतों में"
+      },
+      {
+       "id": "far",
+       "en": "Far away near a big city",
+       "hi": "दूर किसी बड़े शहर के पास"
+      }
+     ],
+     "answer": "field"
+    },
+    {
+     "kind": "do",
+     "target": "right:raw",
+     "expect": "matched:raw",
+     "say": {
+      "en": "Match 'Near the raw material' with its example.",
+      "hi": "'कच्चे माल के पास' को उसके उदाहरण से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An industry sits where its costs are lowest. If the raw material is bulky or spoils fast, the factory moves to it. If it needs huge power, it sits near cheap electricity. If the product is perishable or heavy to ship, it sits near the market.",
+      "hi": "उद्योग वहाँ लगता है जहाँ उसका खर्च सबसे कम हो। अगर कच्चा माल भारी है या जल्दी खराब होता है, तो कारखाना उसी के पास जाता है। बहुत बिजली चाहिए तो सस्ती बिजली के पास। उत्पाद जल्दी खराब हो या ढोने में भारी हो, तो बाज़ार के पास।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is an aluminium smelter built beside a hydel plant?",
+        "hi": "एल्युमिनियम का कारखाना पनबिजली संयंत्र के पास क्यों बनता है?"
+       },
+       "options": [
+        {
+         "en": "It needs very little electricity",
+         "hi": "उसे बहुत कम बिजली चाहिए"
+        },
+        {
+         "en": "Smelting uses a huge amount of electricity",
+         "hi": "गलाने में बहुत ज़्यादा बिजली लगती है"
+        },
+        {
+         "en": "Aluminium spoils quickly",
+         "hi": "एल्युमिनियम जल्दी खराब हो जाता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Power is the biggest cost in smelting, so cheap power pulls the plant.",
+        "hi": "गलाने में बिजली सबसे बड़ा खर्च है, इसलिए सस्ती बिजली कारखाने को खींचती है।"
+       },
+       "wrong": [
+        {
+         "en": "Smelting is one of the most power-hungry industries.",
+         "hi": "गलाना बिजली खाने वाले उद्योगों में सबसे आगे है।"
+        },
+        "",
+        {
+         "en": "Aluminium does not spoil; it is the power cost that decides.",
+         "hi": "एल्युमिनियम खराब नहीं होता; फ़ैसला बिजली के खर्च से होता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the remaining factors and check the reason each time.",
+      "hi": "बाकी कारकों को भी मिलाओ और हर बार कारण देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch05-basis-of-classification",
+   "topic": "5.3",
+   "template": "sort",
+   "title": {
+    "en": "On what basis is it classified?",
+    "hi": "किस आधार पर वर्गीकृत है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "size",
+      "label": {
+       "en": "Size",
+       "hi": "आकार"
+      }
+     },
+     {
+      "id": "input",
+      "label": {
+       "en": "Input / raw material",
+       "hi": "कच्चा माल"
+      }
+     },
+     {
+      "id": "output",
+      "label": {
+       "en": "Output / product",
+       "hi": "उत्पाद"
+      }
+     },
+     {
+      "id": "owner",
+      "label": {
+       "en": "Ownership",
+       "hi": "स्वामित्व"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "cottage",
+      "text": {
+       "en": "A cottage unit run by six people",
+       "hi": "छह लोगों की कुटीर इकाई"
+      },
+      "bin": "size",
+      "why": {
+       "en": "Number of workers and investment decide size.",
+       "hi": "मज़दूरों की संख्या और पूँजी आकार तय करते हैं।"
+      }
+     },
+     {
+      "id": "agro",
+      "text": {
+       "en": "A plant that crushes oilseeds",
+       "hi": "सरसों-तिलहन पेरने का कारखाना"
+      },
+      "bin": "input",
+      "why": {
+       "en": "It is named for the farm raw material it uses.",
+       "hi": "इसका नाम उसी खेती-आधारित कच्चे माल से है।"
+      }
+     },
+     {
+      "id": "consumer",
+      "text": {
+       "en": "A factory making school bags",
+       "hi": "स्कूल बस्ते बनाने की फैक्टरी"
+      },
+      "bin": "output",
+      "why": {
+       "en": "Consumer goods are named for what people finally use.",
+       "hi": "उपभोक्ता वस्तुएँ उस चीज़ से पहचानी जाती हैं जो लोग अंत में इस्तेमाल करते हैं।"
+      }
+     },
+     {
+      "id": "coop",
+      "text": {
+       "en": "A sugar mill owned by the cane farmers",
+       "hi": "गन्ना किसानों का सहकारी चीनी मिल"
+      },
+      "bin": "owner",
+      "why": {
+       "en": "Cooperative ownership is an ownership class.",
+       "hi": "सहकारी स्वामित्व एक प्रकार का स्वामित्व है।"
+      }
+     },
+     {
+      "id": "joint",
+      "text": {
+       "en": "A steel plant owned by government and a firm together",
+       "hi": "सरकार और निजी कंपनी का संयुक्त इस्पात संयंत्र"
+      },
+      "bin": "owner",
+      "why": {
+       "en": "Joint sector is decided by who owns it.",
+       "hi": "संयुक्त क्षेत्र यह बताता है कि मालिक कौन है।"
+      }
+     },
+     {
+      "id": "heavy",
+      "text": {
+       "en": "An iron and steel plant with huge machines",
+       "hi": "विशाल मशीनों वाला लोहा-इस्पात संयंत्र"
+      },
+      "bin": "size",
+      "why": {
+       "en": "Heavy industry is a size class.",
+       "hi": "भारी उद्योग आकार का वर्ग है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two units are both sugar mills. One belongs to the farmers who grow the cane. On what basis are these two mills different?",
+      "hi": "दोनों चीनी मिलें हैं। एक उन्हीं किसानों की है जो गन्ना उगाते हैं। ये दोनों किस आधार पर अलग हैं?"
+     },
+     "options": [
+      {
+       "id": "owner",
+       "en": "Ownership",
+       "hi": "स्वामित्व"
+      },
+      {
+       "id": "size",
+       "en": "Size",
+       "hi": "आकार"
+      },
+      {
+       "id": "input",
+       "en": "Raw material",
+       "hi": "कच्चा माल"
+      }
+     ],
+     "answer": "owner"
+    },
+    {
+     "kind": "do",
+     "target": "card:coop",
+     "expect": "correct:coop",
+     "say": {
+      "en": "Sort the farmers' cooperative mill into its bin.",
+      "hi": "किसानों की सहकारी मिल को उसके डिब्बे में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Industries are grouped in four common ways: by size (cottage, small, heavy), by the raw material they use (agro-based, mineral-based), by what they make (consumer or capital goods), and by who owns them (private, public, joint, cooperative).",
+      "hi": "उद्योग चार आम तरह से बाँटे जाते हैं: आकार से (कुटीर, छोटा, भारी), कच्चे माल से (कृषि-आधारित, खनिज-आधारित), उत्पाद से (उपभोक्ता या पूँजीगत वस्तु), और स्वामित्व से (निजी, सार्वजनिक, संयुक्त, सहकारी)।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A factory making machines for other factories is classified by its...",
+        "hi": "दूसरी फैक्टरियों के लिए मशीन बनाने वाली फैक्टरी किस आधार पर बँटती है?"
+       },
+       "options": [
+        {
+         "en": "output: it makes capital goods",
+         "hi": "उत्पाद: यह पूँजीगत वस्तु बनाती है"
+        },
+        {
+         "en": "ownership",
+         "hi": "स्वामित्व"
+        },
+        {
+         "en": "raw material",
+         "hi": "कच्चा माल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Machines used to make other goods are capital goods, so this is an output class.",
+        "hi": "दूसरी वस्तुएँ बनाने वाली मशीनें पूँजीगत वस्तुएँ हैं, इसलिए यह उत्पाद का वर्ग है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Ownership asks who owns the plant, not what it makes.",
+         "hi": "स्वामित्व पूछता है कि कारखाना किसका है, यह नहीं कि वह क्या बनाता है।"
+        },
+        {
+         "en": "The raw material here is metal, but the machines it makes name the class.",
+         "hi": "यहाँ कच्चा माल धातु है, पर वर्ग उन मशीनों से तय होता है जो वह बनाती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort every card, then say which basis was hardest to spot.",
+      "hi": "सारे कार्ड डालो, फिर बताओ कौन-सा आधार पहचानना सबसे कठिन था।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy1-ch05-high-tech",
+   "topic": "5.4",
+   "template": "sort",
+   "title": {
+    "en": "Is this high-tech industry?",
+    "hi": "क्या यह उच्च तकनीक उद्योग है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "ht",
+      "label": {
+       "en": "High-tech industry",
+       "hi": "उच्च तकनीक उद्योग"
+      }
+     },
+     {
+      "id": "no",
+      "label": {
+       "en": "Not high-tech",
+       "hi": "उच्च तकनीक नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "chip",
+      "text": {
+       "en": "Designing computer chips in a research park",
+       "hi": "अनुसंधान पार्क में कंप्यूटर चिप डिज़ाइन करना"
+      },
+      "bin": "ht",
+      "why": {
+       "en": "It spends heavily on research and skilled workers.",
+       "hi": "इसमें अनुसंधान और कुशल कर्मचारियों पर बहुत खर्च होता है।"
+      }
+     },
+     {
+      "id": "biotech",
+      "text": {
+       "en": "Making medicines from gene research",
+       "hi": "जीन शोध से दवाइयाँ बनाना"
+      },
+      "bin": "ht",
+      "why": {
+       "en": "Biotechnology is research-led, the mark of high-tech.",
+       "hi": "जैव तकनीक शोध पर टिकी है, यही उच्च तकनीक की पहचान है।"
+      }
+     },
+     {
+      "id": "biscuit",
+      "text": {
+       "en": "Baking biscuits with a standard recipe",
+       "hi": "तय विधि से बिस्कुट बनाना"
+      },
+      "bin": "no",
+      "why": {
+       "en": "The same recipe for years, little research.",
+       "hi": "सालों से वही विधि, अनुसंधान बहुत कम।"
+      }
+     },
+     {
+      "id": "handloom",
+      "text": {
+       "en": "Weaving cloth on a handloom",
+       "hi": "हथकरघे पर कपड़ा बुनना"
+      },
+      "bin": "no",
+      "why": {
+       "en": "It is craft production, not research-based.",
+       "hi": "यह हस्तशिल्प है, शोध पर आधारित नहीं।"
+      }
+     },
+     {
+      "id": "robot",
+      "text": {
+       "en": "Fitting aircraft parts with robots and computers",
+       "hi": "रोबोट और कंप्यूटर से हवाई जहाज़ के पुर्ज़े जोड़ना"
+      },
+      "bin": "ht",
+      "why": {
+       "en": "Computer-controlled precision work is high-tech.",
+       "hi": "कंप्यूटर से नियंत्रित सटीक काम उच्च तकनीक है।"
+      }
+     },
+     {
+      "id": "repair",
+      "text": {
+       "en": "Repairing bicycles in a lane",
+       "hi": "गली में साइकिल ठीक करना"
+      },
+      "bin": "no",
+      "why": {
+       "en": "A repair service with hand tools is not high-tech industry.",
+       "hi": "हाथ के औज़ारों से मरम्मत उच्च तकनीक उद्योग नहीं है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A firm spends one-fifth of its money on research and hires scientists and engineers. Is it a high-tech industry?",
+      "hi": "एक कंपनी अपने पैसे का पाँचवाँ हिस्सा शोध पर लगाती है और वैज्ञानिक-इंजीनियर रखती है। क्या यह उच्च तकनीक उद्योग है?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes: research is its main input",
+       "hi": "हाँ: शोध ही उसका मुख्य आधार है"
+      },
+      {
+       "id": "no",
+       "en": "No: only computers count",
+       "hi": "नहीं: सिर्फ़ कंप्यूटर गिने जाते हैं"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "card:chip",
+     "expect": "correct:chip",
+     "say": {
+      "en": "Sort the chip-design card into its bin.",
+      "hi": "चिप डिज़ाइन वाला कार्ड उसके डिब्बे में डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "High-tech industries put a large share of money into research and development and need highly skilled workers: computer hardware and software, biotechnology, medicines, aircraft and precision instruments. Older industries that repeat a fixed recipe are not high-tech even when they are large.",
+      "hi": "उच्च तकनीक उद्योग अपने खर्च का बड़ा हिस्सा शोध और विकास पर लगाते हैं और बहुत कुशल कर्मचारी चाहते हैं: कंप्यूटर हार्डवेयर-सॉफ़्टवेयर, जैव तकनीक, दवाइयाँ, हवाई जहाज़ और सटीक यंत्र। पुराने उद्योग जो तय विधि दोहराते हैं, बड़े होने पर भी उच्च तकनीक नहीं कहलाते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which one is high-tech industry?",
+        "hi": "इनमें उच्च तकनीक उद्योग कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "A biscuit factory",
+         "hi": "बिस्कुट फैक्टरी"
+        },
+        {
+         "en": "A biotechnology firm",
+         "hi": "जैव तकनीक कंपनी"
+        },
+        {
+         "en": "A handloom unit",
+         "hi": "हथकरघा इकाई"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Biotechnology grows out of research, which is what makes an industry high-tech.",
+        "hi": "जैव तकनीक शोध से निकलती है, यही उद्योग को उच्च तकनीक बनाता है।"
+       },
+       "wrong": [
+        {
+         "en": "A biscuit factory repeats a fixed recipe.",
+         "hi": "बिस्कुट फैक्टरी तय विधि दोहराती है।"
+        },
+        "",
+        {
+         "en": "A handloom is craft work.",
+         "hi": "हथकरघा हस्तशिल्प है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Finish the cards, then name one high-tech industry near your own city.",
+      "hi": "कार्ड पूरे करो, फिर अपने शहर के पास का एक उच्च तकनीक उद्योग बताओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

@@ -22,8 +22,9 @@
     {
       "n": "2.3",
       "title": "Notice these expressions",
-      "labs": [],
-      "why_no_lab": "Meanings come from the context and a dictionary; the lab does not add to them."
+      "labs": [
+        "c12-english-lefl1-ch02-words"
+      ]
     },
     {
       "n": "2.4",
@@ -208,6 +209,157 @@
           "say": {
             "en": "List three things every child needs for a happy childhood. Compare the list with your own day.",
             "hi": "तीन चीज़ों की सूची बनाओ जो हर बच्चे को ख़ुशहाल बचपन के लिए चाहिए। उसकी तुलना अपने दिन से करो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-english-lefl1-ch02-words",
+      "topic": "2.3",
+      "template": "match",
+      "minutes": 4,
+      "level": "core",
+      "title": {
+        "en": "Expressions that carry a whole life",
+        "hi": "पूरा जीवन उठाने वाले मुहावरे"
+      },
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "Saheb-e-Alam",
+              "hi": "साहेब-ए-आलम"
+            },
+            "right": {
+              "en": "lord of the universe, the name of a boy who picks rags",
+              "hi": "ब्रह्मांड का मालिक, उस लड़के का नाम जो कूड़ा बीनता है"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "garbage to them is gold",
+              "hi": "कूड़ा ही उनके लिए सोना है"
+            },
+            "right": {
+              "en": "what others throw away is their living",
+              "hi": "जो दूसरे फेंक दें वही उनकी जीविका है"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "a god-given lineage",
+              "hi": "ईश्वर का दिया ख़ानदान"
+            },
+            "right": {
+              "en": "a caste said to be born to that work",
+              "hi": "ऐसी जाति जिसे उसी काम के लिए जन्मा माना जाता है"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "slog over the dumps",
+              "hi": "कूड़े के ढेर पर दिन काटना"
+            },
+            "right": {
+              "en": "work with no fixed employer and no fixed wage",
+              "hi": "बिना तय मालिक और बिना तय दाम का काम"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A name that means \"lord of the universe\" belongs to a boy who picks rags. What is the writer showing?",
+            "hi": "\"ब्रह्मांड का मालिक\" नाम उस लड़के का है जो कूड़ा बीनता है। लेखिका क्या दिखा रही हैं?"
+          },
+          "options": [
+            {
+              "id": "gap",
+              "en": "The gap between the name and the life",
+              "hi": "नाम और ज़िंदगी के बीच का फ़ासला"
+            },
+            {
+              "id": "wealth",
+              "en": "That the boy is rich",
+              "hi": "कि लड़का अमीर है"
+            },
+            {
+              "id": "joke",
+              "en": "That it is a joke",
+              "hi": "कि यह मज़ाक है"
+            }
+          ],
+          "answer": "gap"
+        },
+        {
+          "kind": "do",
+          "target": "right:p2",
+          "expect": "matched:p2",
+          "say": {
+            "en": "Tap \"garbage to them is gold\", then what others throw away.",
+            "hi": "\"कूड़ा ही उनके लिए सोना है\" छुओ, फिर \"जो दूसरे फेंक दें\" छुओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Each of these expressions holds a whole life in a few words. An answer that unpacks one of them, and then says what it shows, is worth more than a list of five that are only named.",
+            "hi": "इनमें से हर मुहावरा कुछ शब्दों में पूरा जीवन उठाता है। जो उत्तर एक को खोलकर बताए कि वह क्या दिखाता है, वह पाँच के नाम गिनाने से बेहतर है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "\"Garbage to them is gold\" means",
+                "hi": "\"कूड़ा ही उनके लिए सोना है\" का अर्थ है"
+              },
+              "options": [
+                {
+                  "en": "What is waste to others is their living",
+                  "hi": "जो दूसरों के लिए कूड़ा है, वही उनकी रोज़ी-रोटी है"
+                },
+                {
+                  "en": "They sell gold",
+                  "hi": "वे सोना बेचते हैं"
+                },
+                {
+                  "en": "They like the smell",
+                  "hi": "उन्हें वह गंध पसंद है"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The sentence is about what the dump gives them.",
+                "hi": "वाक्य उस बारे में है जो ढेर उन्हें देता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "No gold is sold.",
+                  "hi": "कोई सोना नहीं बेचा जाता।"
+                },
+                {
+                  "en": "The smell is the misery, not the meaning.",
+                  "hi": "बदबू मुश्किल है, अर्थ नहीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Find one phrase in your own language that holds a whole life, and explain it in English.",
+            "hi": "अपनी भाषा का एक ऐसा मुहावरा ढूँढ़ो जो पूरा जीवन उठाता है, और उसे अंग्रेज़ी में समझाओ।"
           }
         }
       ]
