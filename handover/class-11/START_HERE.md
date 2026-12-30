@@ -114,10 +114,17 @@ node labs/scripts/index.mjs && node reader/scripts/index.mjs && node reader/scri
 node reader/scripts/diagram-tool.mjs extract reader/content/c11/<subject>/<key>.json out
 node reader/scripts/diagram-render.mjs out out-en.png en      (then hi; look at both pictures)
 node labs/scripts/smoke.mjs <template id>                     (each new template)
-node labs/scripts/play.mjs                                     (its first lines show how to play a lab to the end)
+node handover/class-11/play/<subject>.mjs labs/defs/c11/<subject>/<key>.json en <part of a lab id>    (then hi)
 ```
 
-The last three need `npx playwright install chromium`. All must report 0 problems. If you cannot run commands, say so in `REPORT.md`;
+The last three need `npx playwright install chromium`. All must report 0 problems.
+
+**Playing the labs.** `labs/scripts/play.mjs` plays only `dimension`, `sigfig` and `powers` and leaves out every other template. Do not use it. Each subject has
+its own player in `play/`, written by that subject's builder. It knows the moves of that subject's templates; for a new template or mode, add
+its moves in `moves()`: the presses, slider values or drag points that satisfy each step's `target` and `expect`. The arguments differ a little between
+players, so read the top of the file. A lab passes when the player prints `finished`, in English and in Hindi. Opening on step 1 is
+not a pass. Play one lab at a time where the player takes a lab name: all at once on a busy computer times out and looks like a fault.
+Only the Physics player has been tried again from this folder. If you cannot run commands, say so in `REPORT.md`;
 the lead then runs them, and the first package matters even more.
 
 ## 6. Subject notes that change the work
