@@ -212,7 +212,7 @@ describe('the catalog CSV', () => {
       'CBSE 12 biology 2026-27': [5, 14, 0],
       'CBSE 11 mathematics 2026-27': [5, 15, 0],
       'CBSE 12 mathematics 2026-27': [6, 13, 0],
-      'CBSE 12 computer_science 2026-27': [3, 12, 20],
+      'CBSE 12 computer_science 2026-27': [3, 12, 21],
       'CBSE 12 informatics_practices 2026-27': [4, 6, 24],
     });
     // One document per subject for both classes, in CBSE's Senior Secondary Curriculum Part 2; no Hindi version exists.
@@ -363,7 +363,7 @@ describe('the catalog CSV', () => {
       'CBSE 12 english 2026-27': [2, 19, 2],
       'CBSE 11 hindi 2026-27': [3, 27, 2],
       'CBSE 12 hindi 2026-27': [3, 24, 10],
-      'CBSE 12 psychology 2026-27': [7, 7, 41],
+      'CBSE 12 psychology 2026-27': [7, 7, 42],
       'CBSE 12 sanskrit 2026-27': [6, 26, 8],
       'CBSE 12 sociology 2026-27': [2, 15, 36],
     });
