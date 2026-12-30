@@ -7,37 +7,33 @@
  "topics": [
   {
    "n": "6.1",
-   "title": "Introduction: rigid bodies, translation and rotation",
+   "title": "Rigid bodies: sliding, turning and both",
    "labs": [],
-   "why_no_lab": "An overview of how a rigid body can slide and turn; the reader's photos of a rolling wheel and a spinning top set the scene."
+   "why_no_lab": "The three motions are told apart by watching a real door, a box and a wheel, so the diagram and the checks do the work here."
   },
   {
    "n": "6.2",
-   "title": "Centre of mass",
-   "labs": [],
-   "why_no_lab": "Finding the centre of mass is a weighted average worked on paper; the reader's photo of a ruler balanced on a finger and worked examples teach it, and no template yet places masses on a free rod."
+   "title": "Centre of mass: where the whole mass sits",
+   "labs": [
+    "c11-physics-keph1-ch06-com-rod"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.3",
-   "title": "Motion of centre of mass",
+   "title": "How the centre of mass moves",
    "labs": [],
-   "why_no_lab": "The reader's picture of a firecracker shell bursting in the sky, whose pieces' centre of mass keeps the old path, teaches this better than a lab."
-  },
-  {
-   "n": "6.4",
-   "title": "Linear momentum of a system of particles",
-   "labs": [],
-   "why_no_lab": "It extends momentum conservation from Chapter 4's carts lab to many particles; the reader's derivation covers it."
+   "why_no_lab": "A burst needs a simulation of flying pieces, and the momentum sums above do the same work; the labs of this chapter go to the turning topics."
   },
   {
    "n": "6.5",
-   "title": "Vector product of two vectors",
+   "title": "The turning effect: vector product and torque",
    "labs": [],
-   "why_no_lab": "The cross product and the right-hand rule are vector algebra on paper, shown by the reader's hand-and-arrow figure."
+   "why_no_lab": "A torque bench needs a force you can drag round a pivot at any angle; the diagram and the worked sums carry the angle rule until that bench exists."
   },
   {
    "n": "6.6",
-   "title": "Angular velocity and its relation with linear velocity; angular acceleration",
+   "title": "Angular velocity and the speed of a turning point",
    "labs": [
     "c11-physics-keph1-ch06-angular-velocity"
    ],
@@ -45,15 +41,16 @@
   },
   {
    "n": "6.7",
-   "title": "Torque (moment of force) and angular momentum",
+   "title": "Angular momentum: the quantity a torque changes",
    "labs": [
+    "c11-physics-keph1-ch06-spin-momentum",
     "c11-physics-keph1-ch06-torque-wheelbarrow"
    ],
    "why_no_lab": null
   },
   {
    "n": "6.8",
-   "title": "Equilibrium of a rigid body: principle of moments and centre of gravity",
+   "title": "Balance: equilibrium of a rigid body",
    "labs": [
     "c11-physics-keph1-ch06-moments-seesaw"
    ],
@@ -61,30 +58,813 @@
   },
   {
    "n": "6.9",
-   "title": "Moment of inertia",
-   "labs": [],
-   "why_no_lab": "Moment of inertia needs bodies of different shapes spinning; no template does that yet, so the reader's table of rings, discs and rods with a door-handle example teaches it."
+   "title": "Moment of inertia: how hard a body is to spin",
+   "labs": [
+    "c11-physics-keph1-ch06-inertia-torque"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.10",
-   "title": "Kinematics of rotational motion about a fixed axis",
-   "labs": [],
-   "why_no_lab": "The rotational equations mirror the straight-line ones; the reader's side-by-side table with a ceiling fan example teaches them."
-  },
-  {
-   "n": "6.11",
-   "title": "Dynamics of rotational motion about a fixed axis",
-   "labs": [],
-   "why_no_lab": "τ = Iα and rotational work and power are worked through the reader's analogy table and examples."
+   "title": "Turning with numbers: the rotational laws",
+   "labs": [
+    "c11-physics-keph1-ch06-torque-spin"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.12",
-   "title": "Angular momentum about a fixed axis and its conservation",
-   "labs": [],
-   "why_no_lab": "The reader's photo sequence of a kathak dancer spinning faster as she pulls in her arms shows conservation of angular momentum; no template spins a body yet."
+   "title": "Conservation of angular momentum",
+   "labs": [
+    "c11-physics-keph1-ch06-skater-pull"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
+  {
+   "id": "c11-physics-keph1-ch06-com-rod",
+   "topic": "6.2",
+   "template": "combench",
+   "title": {
+    "en": "Where must the shoulder go?",
+    "hi": "कंधा कहाँ रखना है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "m1": 1,
+    "m2": 3,
+    "x1": 0.2,
+    "x2": 1.6,
+    "p0": 0.5
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The rod carries 1 kg on the left and 3 kg on the right. Where will it lie level?",
+      "hi": "छड़ पर बाएँ 1 kg और दाएँ 3 kg हैं। वह कहाँ सीधी रहेगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "nearer the 3 kg mass",
+       "hi": "3 kg के द्रव्यमान के पास"
+      },
+      {
+       "id": "b",
+       "en": "exactly in the middle",
+       "hi": "ठीक बीच में"
+      },
+      {
+       "id": "c",
+       "en": "nearer the 1 kg mass",
+       "hi": "1 kg के द्रव्यमान के पास"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:pivot",
+     "expect": "moved:pivot",
+     "say": {
+      "en": "Slide the pivot and watch which way the rod tips.",
+      "hi": "धुरी सरकाओ और देखो छड़ किस तरफ़ झुकती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The side with the larger moment m × d dips. The pivot must sit where the two moments match.",
+      "hi": "जिस तरफ़ आघूर्ण m × d बड़ा है, वह तरफ़ झुकती है। धुरी वहाँ बैठे जहाँ दोनों आघूर्ण बराबर हों।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:x1",
+     "expect": "moved:x1",
+     "say": {
+      "en": "Move the left mass further out. Which way does the level point go?",
+      "hi": "बायाँ द्रव्यमान और बाहर सरकाओ। संतुलन बिंदु किस तरफ़ जाता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "level",
+     "expect": "level",
+     "say": {
+      "en": "Press the button that puts the pivot at the centre of mass. Read x.",
+      "hi": "वह बटन दबाओ जो धुरी को द्रव्यमान केंद्र पर रखे। x पढ़ो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "With 1 kg at 0.2 m and 3 kg at 1.6 m, the centre of mass is at",
+        "hi": "0.2 m पर 1 kg और 1.6 m पर 3 kg के साथ द्रव्यमान केंद्र है"
+       },
+       "options": [
+        {
+         "en": "about 0.9 m",
+         "hi": "लगभग 0.9 m"
+        },
+        {
+         "en": "about 1.25 m",
+         "hi": "लगभग 1.25 m"
+        },
+        {
+         "en": "about 1.6 m",
+         "hi": "लगभग 1.6 m"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "(1 × 0.2 + 3 × 1.6)/4 = 1.25 m.",
+        "hi": "(1 × 0.2 + 3 × 1.6)/4 = 1.25 m।"
+       },
+       "wrong": [
+        {
+         "en": "That is the plain middle of the two masses.",
+         "hi": "वह दोनों द्रव्यमानों का सीधा बीच है।"
+        },
+        "",
+        {
+         "en": "That is where the heavy mass sits.",
+         "hi": "वह भारी द्रव्यमान की जगह है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "If both masses are doubled and left in place, the centre of mass",
+        "hi": "अगर दोनों द्रव्यमान दुगुने कर दिए जाएँ और जगह वही रहे, तो द्रव्यमान केंद्र"
+       },
+       "options": [
+        {
+         "en": "moves to the right",
+         "hi": "दाईं तरफ़ चला जाता है"
+        },
+        {
+         "en": "moves to the left",
+         "hi": "बाईं तरफ़ चला जाता है"
+        },
+        {
+         "en": "stays at 1.25 m",
+         "hi": "1.25 m पर ही रहता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Every term and the total are doubled, so the ratio is unchanged.",
+        "hi": "हर पद और कुल दुगुने हो जाते हैं, इसलिए अनुपात वही रहता है।"
+       },
+       "wrong": [
+        {
+         "en": "Both masses changed in the same ratio.",
+         "hi": "दोनों द्रव्यमान उसी अनुपात में बदले।"
+        },
+        {
+         "en": "Neither side gained weight over the other.",
+         "hi": "किसी तरफ़ दूसरे से ज़्यादा वज़न नहीं बढ़ा।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make the two moments equal by moving only the right mass. Where does it have to sit, and does that match the centre of mass?",
+      "hi": "सिर्फ़ दायाँ द्रव्यमान सरकाकर दोनों आघूर्ण बराबर करो। वह कहाँ बैठना पड़ता है, और क्या वह द्रव्यमान केंद्र से मिलता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch06-spin-momentum",
+   "topic": "6.7",
+   "template": "spinbench",
+   "title": {
+    "en": "Pull the mass in, the spin grows",
+    "hi": "द्रव्यमान पास खींचो, घुमाव बढ़ता है"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "skater",
+    "m": 2,
+    "mbody": 1.6,
+    "L0": 12,
+    "tau0": 4,
+    "r0": 1.2
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The angular momentum stays fixed. If the masses are pulled in to a small radius, the spin will",
+      "hi": "कोणीय संवेग तय है। द्रव्यमान छोटी त्रिज्या पर खींचे जाएँ तो घुमाव"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "grow",
+       "hi": "बढ़ेगा"
+      },
+      {
+       "id": "b",
+       "en": "stay the same",
+       "hi": "वैसा ही रहेगा"
+      },
+      {
+       "id": "c",
+       "en": "shrink",
+       "hi": "घटेगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:r",
+     "expect": "moved:r",
+     "say": {
+      "en": "Slide the arm radius down towards 0.2 m and watch ω.",
+      "hi": "भुजा की त्रिज्या 0.2 m की तरफ़ घटाओ और ω देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "I falls as r falls, and with L = I ω fixed, ω rises by the same factor. The energy ½ I ω² rises too.",
+      "hi": "r घटने से I घटता है, और L = I ω तय होने से ω उसी अनुपात में बढ़ता है। ऊर्जा ½ I ω² भी बढ़ती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spin",
+     "expect": "spun",
+     "say": {
+      "en": "Press Spin it and watch the numbers while it turns.",
+      "hi": "घुमाओ दबाओ और घूमते समय नंबर देखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "When the radius is halved, the moment of inertia of the two masses",
+        "hi": "त्रिज्या आधी होने पर दो द्रव्यमानों का जड़त्व आघूर्ण"
+       },
+       "options": [
+        {
+         "en": "halves",
+         "hi": "आधा रह जाता है"
+        },
+        {
+         "en": "falls to a quarter",
+         "hi": "चौथाई रह जाता है"
+        },
+        {
+         "en": "doubles",
+         "hi": "दुगुना हो जाता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "I has r², so halving r quarters that part.",
+        "hi": "I में r² है, इसलिए r आधा होने पर वह हिस्सा चौथाई रह जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "The distance is squared in I.",
+         "hi": "I में दूरी का वर्ग लगता है।"
+        },
+        "",
+        {
+         "en": "A smaller radius lowers I, it does not raise it.",
+         "hi": "छोटी त्रिज्या I घटाती है, बढ़ाती नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The bench shows L staying at 12 kg m²/s while ω changes. That is because",
+        "hi": "बेंच L को 12 kg m²/s पर टिका दिखाती है जबकि ω बदलता है। इसका कारण है"
+       },
+       "options": [
+        {
+         "en": "the body has no mass",
+         "hi": "पिंड का द्रव्यमान नहीं है"
+        },
+        {
+         "en": "energy is conserved instead",
+         "hi": "बदले में ऊर्जा संरक्षित है"
+        },
+        {
+         "en": "no outside torque acts about the axle",
+         "hi": "धुरी के परितः कोई बाहरी आघूर्ण नहीं लगता"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "That is the conservation condition.",
+        "hi": "यही संरक्षण की शर्त है।"
+       },
+       "wrong": [
+        {
+         "en": "The masses are shown in the readout.",
+         "hi": "द्रव्यमान रीडआउट में दिखते हैं।"
+        },
+        {
+         "en": "The energy actually rises here.",
+         "hi": "यहाँ ऊर्जा बढ़ती है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a radius where ω is exactly twice the starting value. What does that say about I?",
+      "hi": "ऐसी त्रिज्या ढूँढो जहाँ ω शुरुआती मान का ठीक दुगुना हो। इससे I के बारे में क्या पता चलता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch06-inertia-torque",
+   "topic": "6.9",
+   "template": "spinbench",
+   "title": {
+    "en": "Same torque, different spin-up",
+    "hi": "वही आघूर्ण, अलग तेज़ी"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "inertia",
+    "m": 2,
+    "mbody": 1.6,
+    "L0": 12,
+    "tau0": 6,
+    "r0": 1.2
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The torque is kept the same. With the mass far out, the spin-up will be",
+      "hi": "बल आघूर्ण वही रहेगा। द्रव्यमान दूर हो तो तेज़ी"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "slower",
+       "hi": "धीमी"
+      },
+      {
+       "id": "b",
+       "en": "faster",
+       "hi": "तेज़"
+      },
+      {
+       "id": "c",
+       "en": "the same",
+       "hi": "वही"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:tau",
+     "expect": "moved:tau",
+     "say": {
+      "en": "Set the torque to 6 N m.",
+      "hi": "बल आघूर्ण 6 N m करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "α = τ / I. A larger I gives a smaller angular acceleration for the same torque.",
+      "hi": "α = τ / I। बड़े I पर उसी आघूर्ण से छोटा कोणीय त्वरण मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spin",
+     "expect": "spun",
+     "say": {
+      "en": "Press Spin it and watch ω grow. Read I in the panel.",
+      "hi": "घुमाओ दबाओ और ω बढ़ता देखो। पैनल में I पढ़ो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "With the arms at 1.2 m, I is about",
+        "hi": "1.2 m भुजाओं पर I लगभग है"
+       },
+       "options": [
+        {
+         "en": "about 2.9 kg m²",
+         "hi": "लगभग 2.9 kg m²"
+        },
+        {
+         "en": "about 5.9 kg m²",
+         "hi": "लगभग 5.9 kg m²"
+        },
+        {
+         "en": "about 1.44 kg m²",
+         "hi": "लगभग 1.44 kg m²"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "2 × 2 × 1.44 + 1.6 × 0.09 = 5.9 kg m².",
+        "hi": "2 × 2 × 1.44 + 1.6 × 0.09 = 5.9 kg m²।"
+       },
+       "wrong": [
+        {
+         "en": "You used one arm mass, not two.",
+         "hi": "तुमने एक भुजा का द्रव्यमान लिया, दो नहीं।"
+        },
+        "",
+        {
+         "en": "That is only r².",
+         "hi": "वह सिर्फ़ r² है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "At that I and τ = 6 N m, α is about",
+        "hi": "उस I और τ = 6 N m पर α लगभग है"
+       },
+       "options": [
+        {
+         "en": "about 6.0",
+         "hi": "लगभग 6.0"
+        },
+        {
+         "en": "about 0.17",
+         "hi": "लगभग 0.17"
+        },
+        {
+         "en": "about 1.0",
+         "hi": "लगभग 1.0"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "α = 6/5.9 ≈ 1.0.",
+        "hi": "α = 6/5.9 ≈ 1.0।"
+       },
+       "wrong": [
+        {
+         "en": "You left out I.",
+         "hi": "तुमने I छोड़ दिया।"
+        },
+        {
+         "en": "You divided the other way.",
+         "hi": "तुमने उलटा भाग दिया।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pull the radius to 0.4 m with the same torque and time how fast ω reaches 10 rad/s. Compare with the wide setting.",
+      "hi": "उसी आघूर्ण के साथ त्रिज्या 0.4 m करो और नापो कि ω कितनी जल्दी 10 rad/s तक पहुँचता है। चौड़ी सेटिंग से तुलना करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch06-torque-spin",
+   "topic": "6.10",
+   "template": "spinbench",
+   "title": {
+    "en": "Torque, spin and energy",
+    "hi": "आघूर्ण, घुमाव और ऊर्जा"
+   },
+   "minutes": 7,
+   "level": "stretch",
+   "config": {
+    "mode": "inertia",
+    "m": 1.5,
+    "mbody": 1.2,
+    "L0": 10,
+    "tau0": 4,
+    "r0": 0.8
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With a steady torque from rest, the angular velocity grows",
+      "hi": "रुकी हालत से एक जैसे आघूर्ण पर कोणीय वेग बढ़ता है"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "at a steady rate",
+       "hi": "एक जैसी दर से"
+      },
+      {
+       "id": "b",
+       "en": "faster and faster by itself",
+       "hi": "अपने आप और तेज़ी से"
+      },
+      {
+       "id": "c",
+       "en": "not at all",
+       "hi": "बिलकुल नहीं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:tau",
+     "expect": "moved:tau",
+     "say": {
+      "en": "Set the torque to 4 N m.",
+      "hi": "बल आघूर्ण 4 N m करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "α = τ / I is constant, so ω rises in a straight line with time, and K = ½ I ω² grows with the square of ω.",
+      "hi": "α = τ / I एक जैसा है, इसलिए ω समय के साथ सीधी लाइन में बढ़ता है, और K = ½ I ω², ω के वर्ग से बढ़ती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spin",
+     "expect": "spun",
+     "say": {
+      "en": "Press Spin it and watch ω and K in the panel.",
+      "hi": "घुमाओ दबाओ और पैनल में ω तथा K देखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "When ω doubles, the kinetic energy",
+        "hi": "ω दुगुना होने पर गतिज ऊर्जा"
+       },
+       "options": [
+        {
+         "en": "doubles",
+         "hi": "दुगुनी हो जाती है"
+        },
+        {
+         "en": "becomes four times",
+         "hi": "चार गुना हो जाती है"
+        },
+        {
+         "en": "stays the same",
+         "hi": "वैसी ही रहती है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "K has ω², so doubling ω quadruples K.",
+        "hi": "K में ω² है, इसलिए ω दुगुना होने पर K चार गुना।"
+       },
+       "wrong": [
+        {
+         "en": "The square makes it more than double.",
+         "hi": "वर्ग इसे दुगुने से ज़्यादा करता है।"
+        },
+        "",
+        {
+         "en": "She is spinning faster, so she has more energy.",
+         "hi": "वह तेज़ घूम रही है, इसलिए ऊर्जा ज़्यादा है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The work done by the torque in this run becomes",
+        "hi": "इस चक्कर में बल आघूर्ण का किया काम बनता है"
+       },
+       "options": [
+        {
+         "en": "angular momentum",
+         "hi": "कोणीय संवेग"
+        },
+        {
+         "en": "nothing at all",
+         "hi": "कुछ भी नहीं"
+        },
+        {
+         "en": "the kinetic energy of the spin",
+         "hi": "घुमाव की गतिज ऊर्जा"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "W = τ θ, and that work is stored as ½ I ω².",
+        "hi": "W = τ θ, और वह काम ½ I ω² के रूप में जमा होता है।"
+       },
+       "wrong": [
+        {
+         "en": "Work adds energy, not momentum directly.",
+         "hi": "काम ऊर्जा जोड़ता है, सीधे संवेग नहीं।"
+        },
+        {
+         "en": "The spin clearly grows.",
+         "hi": "घुमाव साफ़ बढ़ता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Keep the torque at 4 N m and halve I by pulling the radius in. Does ω reach 20 rad/s in half the time?",
+      "hi": "आघूर्ण 4 N m रखो और त्रिज्या पास खींचकर I आधा करो। क्या ω आधे समय में 20 rad/s तक पहुँचता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch06-skater-pull",
+   "topic": "6.12",
+   "template": "spinbench",
+   "title": {
+    "en": "The skater pulls her arms in",
+    "hi": "स्केटर हाथ पास खींचती है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "skater",
+    "m": 2.5,
+    "mbody": 1.4,
+    "L0": 9,
+    "tau0": 3,
+    "r0": 1.4
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The skater starts with her arms wide. As she pulls them in, her angular velocity",
+      "hi": "स्केटर हाथ फैलाए शुरू करती है। हाथ पास खींचने पर उसका कोणीय वेग"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "rises",
+       "hi": "बढ़ता है"
+      },
+      {
+       "id": "b",
+       "en": "falls",
+       "hi": "घटता है"
+      },
+      {
+       "id": "c",
+       "en": "does not change",
+       "hi": "नहीं बदलता"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:r",
+     "expect": "moved:r",
+     "say": {
+      "en": "Pull the arm radius in slowly and watch ω and K.",
+      "hi": "भुजा की त्रिज्या धीरे-धीरे पास खींचो और ω तथा K देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "L = I ω does not change, so a smaller I gives a bigger ω; the energy ½ I ω² rises because her muscles did work.",
+      "hi": "L = I ω नहीं बदलता, इसलिए छोटे I पर बड़ा ω मिलता है; ऊर्जा ½ I ω² बढ़ती है क्योंकि उसकी मांसपेशियों ने काम किया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:r",
+     "expect": "pulled",
+     "say": {
+      "en": "Take the radius down to about 0.3 m.",
+      "hi": "त्रिज्या लगभग 0.3 m तक ले जाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "While the arms come in, the angular momentum shown stays at",
+        "hi": "हाथ पास आते समय दिखाया कोणीय संवेग टिका रहता है"
+       },
+       "options": [
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "9 kg m²/s",
+         "hi": "9 kg m²/s के आसपास"
+        },
+        {
+         "en": "a growing value",
+         "hi": "बढ़ता मान"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "That is L0 in this lab, and no outside torque acts.",
+        "hi": "यह इस लैब में L0 है, और कोई बाहरी आघूर्ण नहीं लगता।"
+       },
+       "wrong": [
+        {
+         "en": "The body is spinning.",
+         "hi": "पिंड घूम रहा है।"
+        },
+        "",
+        {
+         "en": "Only ω and K grow here.",
+         "hi": "यहाँ सिर्फ़ ω और K बढ़ते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "If I falls to one third, ω becomes",
+        "hi": "अगर I एक-तिहाई रह जाए, तो ω हो जाता है"
+       },
+       "options": [
+        {
+         "en": "one third",
+         "hi": "एक-तिहाई"
+        },
+        {
+         "en": "nine times",
+         "hi": "नौ गुना"
+        },
+        {
+         "en": "three times",
+         "hi": "तीन गुना"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "I ω fixed means ω rises in the same ratio.",
+        "hi": "I ω तय का मतलब ω उसी अनुपात में बढ़ेगा।"
+       },
+       "wrong": [
+        {
+         "en": "That would break the conservation.",
+         "hi": "उससे संरक्षण टूटेगा।"
+        },
+        {
+         "en": "The relation is linear in I.",
+         "hi": "संबंध I में सीधा है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the radius at which ω is exactly three times its starting value, and read K before and after.",
+      "hi": "वह त्रिज्या ढूँढो जहाँ ω शुरुआती मान का ठीक तीन गुना हो, और पहले तथा बाद की K पढ़ो।"
+     }
+    }
+   ]
+  },
   {
    "id": "c11-physics-keph1-ch06-angular-velocity",
    "topic": "6.6",

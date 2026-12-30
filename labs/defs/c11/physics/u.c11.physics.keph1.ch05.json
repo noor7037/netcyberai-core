@@ -7,57 +7,39 @@
  "topics": [
   {
    "n": "5.1",
-   "title": "Introduction and the scalar (dot) product",
-   "labs": [],
-   "why_no_lab": "The dot product is a rule of vector algebra worked on paper; the reader's arrow diagrams and the work labs that follow use it."
+   "title": "The scalar product of two vectors",
+   "labs": [
+    "c11-physics-keph1-ch05-components"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.2",
-   "title": "Notions of work and kinetic energy: the work-energy theorem",
+   "title": "Work, kinetic energy and the work-energy theorem",
    "labs": [
-    "c11-physics-keph1-ch05-slide-ke"
+    "c11-physics-keph1-ch05-work-friction"
    ],
    "why_no_lab": null
-  },
-  {
-   "n": "5.3",
-   "title": "Work",
-   "labs": [
-    "c11-physics-keph1-ch05-ramp-work"
-   ],
-   "why_no_lab": null
-  },
-  {
-   "n": "5.4",
-   "title": "Kinetic energy",
-   "labs": [],
-   "why_no_lab": "Kinetic energy is one formula, ½mv²; the reader's table of a cricket ball, a scooter and a bullet teaches it, and the pendulum lab shows it rise and fall."
   },
   {
    "n": "5.5",
-   "title": "Work done by a variable force",
+   "title": "Work by a variable force: the area under the graph",
    "labs": [
-    "c11-physics-keph1-ch05-variable-force"
+    "c11-physics-keph1-ch05-area-work"
    ],
    "why_no_lab": null
   },
   {
-   "n": "5.6",
-   "title": "The work-energy theorem for a variable force",
-   "labs": [],
-   "why_no_lab": "A short derivation on paper that joins the area idea of 5.5 with the theorem of 5.2; the reader works it."
-  },
-  {
    "n": "5.7",
-   "title": "The concept of potential energy",
+   "title": "The idea of potential energy",
    "labs": [],
-   "why_no_lab": "The idea of stored energy is set up in the reader with a lifted bag of wheat; the pendulum lab of 5.8 shows it changing into motion."
+   "why_no_lab": "Nothing moves in this idea: potential energy is a store read from a height. The falling-ball lab in 5.8 and the spring lab in 5.9 show the same store being spent and refilled."
   },
   {
    "n": "5.8",
-   "title": "The conservation of mechanical energy",
+   "title": "Conservation of mechanical energy",
    "labs": [
-    "c11-physics-keph1-ch05-pendulum-energy"
+    "c11-physics-keph1-ch05-fall-energy"
    ],
    "why_no_lab": null
   },
@@ -65,81 +47,103 @@
    "n": "5.9",
    "title": "The potential energy of a spring",
    "labs": [
-    "c11-physics-keph1-ch05-spring-area"
+    "c11-physics-keph1-ch05-spring-energy"
    ],
    "why_no_lab": null
   },
   {
    "n": "5.10",
-   "title": "Power",
-   "labs": [],
-   "why_no_lab": "Power is work divided by time, best taught with the reader's examples of a water pump filling a tank and the kilowatt-hour on an electricity bill."
+   "title": "Power: the rate of doing work",
+   "labs": [
+    "c11-physics-keph1-ch05-power-motor"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.11",
-   "title": "Collisions: elastic and inelastic, in one and two dimensions",
+   "title": "Collisions: elastic, inelastic and two-dimensional",
    "labs": [
-    "c11-physics-keph1-ch05-elastic-carts"
+    "c11-physics-keph1-ch05-sticky-collision"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-physics-keph1-ch05-slide-ke",
-   "topic": "5.2",
-   "template": "forces",
+   "id": "c11-physics-keph1-ch05-components",
+   "topic": "5.1",
+   "template": "vectorbench",
    "title": {
-    "en": "Sliding down a slope: work becomes kinetic energy",
-    "hi": "ढलान पर फिसलना: कार्य गतिज ऊर्जा बनता है"
+    "en": "One arrow, a choice of axes",
+    "hi": "एक तीर, अक्षों का चुनाव"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "inclined",
-    "surface": "ice",
-    "mass": 4
+    "mode": "resolve",
+    "a": [
+     4,
+     3
+    ]
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A 4 kg block slides down an icy slope. At the bottom, its kinetic energy equals which work?",
-      "hi": "4 kg का एक गुटका बर्फ़ीली ढलान से नीचे फिसलता है। नीचे पहुँचकर इसकी गतिज ऊर्जा किस कार्य के बराबर होगी?"
+      "en": "The arrow is 4 units across and 3 units up. How long is the arrow?",
+      "hi": "तीर 4 इकाई आगे और 3 इकाई ऊपर है। तीर कितना लंबा है?"
      },
      "options": [
       {
-       "id": "net",
-       "en": "Work done by gravity minus the work lost to friction",
-       "hi": "गुरुत्व द्वारा किया गया कार्य, घर्षण में गया कार्य घटाकर"
+       "id": "a",
+       "en": "5 units",
+       "hi": "5 इकाई"
       },
       {
-       "id": "grav",
-       "en": "Work done by gravity only",
-       "hi": "केवल गुरुत्व द्वारा किया गया कार्य"
+       "id": "b",
+       "en": "7 units",
+       "hi": "7 इकाई"
       },
       {
-       "id": "zero",
-       "en": "Zero, because the block started at rest",
-       "hi": "शून्य, क्योंकि गुटका रुकी हुई अवस्था से चला था"
+       "id": "c",
+       "en": "3.5 units",
+       "hi": "3.5 इकाई"
       }
      ],
-     "answer": "net"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "release",
-     "expect": "stopped",
+     "target": "slider:tilt",
+     "expect": "tilt:30",
      "say": {
-      "en": "Press Let go and watch the block slide to the bottom.",
-      "hi": "\"छोड़ो\" दबाओ और गुटके को नीचे तक फिसलते देखो।"
+      "en": "Turn the axes by 30° and watch the two parts of the same arrow.",
+      "hi": "अक्ष 30° घुमाओ और उसी तीर के दोनों हिस्सों को देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Gravity pulls along the slope in the direction of motion, so it does positive work. Friction acts against the motion, so its work is negative. The work-energy theorem says the change in kinetic energy equals the total (net) work of all the forces. Ice has little friction, so almost all of gravity's work shows up as speed.",
-      "hi": "गुरुत्व ढलान के साथ गति की दिशा में खींचता है, इसलिए वह धनात्मक कार्य करता है। घर्षण गति के विरुद्ध लगता है, इसलिए उसका कार्य ऋणात्मक है। कार्य-ऊर्जा प्रमेय कहता है कि गतिज ऊर्जा में बदलाव सभी बलों के कुल (नेट) कार्य के बराबर होता है। बर्फ़ पर घर्षण कम है, इसलिए गुरुत्व का लगभग सारा कार्य चाल बनकर दिखता है।"
+      "en": "The parts changed to 4.96 and 0.6, but the arrow is still 5 long. A component is the part of one vector along a chosen line, which is exactly what the scalar product uses.",
+      "hi": "हिस्से 4.96 और 0.6 हो गए, पर तीर अब भी 5 लंबा है। घटक किसी चुनी हुई लाइन के अनुदिश सदिश का हिस्सा है, और अदिश गुणनफल ठीक यही इस्तेमाल करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drag:a",
+     "expect": "yzero",
+     "say": {
+      "en": "Drag the tip until the up part is zero.",
+      "hi": "सिरे को तब तक खींचो जब ऊपर वाला हिस्सा शून्य हो जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drag:a",
+     "expect": "equal",
+     "say": {
+      "en": "Now make both parts equal. Read the angle that shows.",
+      "hi": "अब दोनों हिस्से बराबर करो। जो कोण दिखे उसे पढ़ो।"
      }
     },
     {
@@ -147,73 +151,55 @@
      "items": [
       {
        "q": {
-        "en": "The normal force from the slope pushes at right angles to the block's motion. How much work does it do?",
-        "hi": "ढलान का अभिलंब बल गुटके की गति के लंबवत धकेलता है। यह कितना कार्य करता है?"
+        "en": "The two parts are equal when the angle is",
+        "hi": "दोनों हिस्से बराबर होते हैं जब कोण हो"
        },
        "options": [
-        {
-         "en": "Zero",
-         "hi": "शून्य"
-        },
-        {
-         "en": "Positive, because it pushes the block",
-         "hi": "धनात्मक, क्योंकि यह गुटके को धकेलता है"
-        },
-        {
-         "en": "Negative, because it slows the block",
-         "hi": "ऋणात्मक, क्योंकि यह गुटके को धीमा करता है"
-        }
+        "30°",
+        "45°",
+        "90°"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Work is F·d = F d cos θ; at 90° cos θ = 0, so a force at right angles to the motion does no work.",
-        "hi": "कार्य F·d = F d cos θ है; 90° पर cos θ = 0, इसलिए गति के लंबवत बल कोई कार्य नहीं करता।"
+        "en": "cos 45° = sin 45°.",
+        "hi": "cos 45° = sin 45°।"
        },
        "wrong": [
+        {
+         "en": "At 30° the across part is much bigger.",
+         "hi": "30° पर आगे वाला हिस्सा कहीं बड़ा है।"
+        },
         "",
         {
-         "en": "A push does work only if it has a part along the motion; this one has none.",
-         "hi": "धक्का तभी कार्य करता है जब उसका कुछ भाग गति की दिशा में हो; इसका कोई भाग नहीं है।"
-        },
-        {
-         "en": "It does not slow the block; slowing is friction's job, and the normal force is at 90°.",
-         "hi": "यह गुटके को धीमा नहीं करता; धीमा करना घर्षण का काम है, और अभिलंब बल 90° पर है।"
+         "en": "At 90° the along part is zero.",
+         "hi": "90° पर अनुदिश हिस्सा शून्य है।"
         }
        ]
       },
       {
        "q": {
-        "en": "On a rougher slope (wood), the block reaches the bottom with:",
-        "hi": "खुरदरी (लकड़ी की) ढलान पर गुटका नीचे पहुँचता है:"
+        "en": "A 10 N force at 60° to the x-axis has an x-component of",
+        "hi": "x-अक्ष से 60° पर 10 N बल का x-घटक है"
        },
        "options": [
-        {
-         "en": "Less kinetic energy",
-         "hi": "कम गतिज ऊर्जा के साथ"
-        },
-        {
-         "en": "The same kinetic energy",
-         "hi": "उतनी ही गतिज ऊर्जा के साथ"
-        },
-        {
-         "en": "More kinetic energy",
-         "hi": "ज़्यादा गतिज ऊर्जा के साथ"
-        }
+        "5 N",
+        "8.7 N",
+        "10 N"
        ],
        "answer": 0,
        "why": {
-        "en": "Gravity does the same work, but friction takes away more, so the net work and the kinetic energy are smaller.",
-        "hi": "गुरुत्व उतना ही कार्य करता है, पर घर्षण ज़्यादा ले लेता है, इसलिए कुल कार्य और गतिज ऊर्जा कम होती है।"
+        "en": "10 cos 60° = 5 N.",
+        "hi": "10 cos 60° = 5 N।"
        },
        "wrong": [
         "",
         {
-         "en": "That ignores friction's negative work, which grows on a rough surface.",
-         "hi": "इसमें घर्षण के ऋणात्मक कार्य को भुला दिया गया, जो खुरदरी सतह पर बढ़ता है।"
+         "en": "8.7 N is the y-component.",
+         "hi": "8.7 N y-घटक है।"
         },
         {
-         "en": "Friction never adds energy to a sliding block; it only takes it away as heat.",
-         "hi": "घर्षण फिसलते गुटके को कभी ऊर्जा नहीं देता; वह उसे केवल ऊष्मा के रूप में लेता है।"
+         "en": "10 N is the whole force.",
+         "hi": "10 N पूरा बल है।"
         }
        ]
       }
@@ -222,76 +208,76 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the angle and the surface, then let go again. Find a surface and angle where the block does not slide at all.",
-      "hi": "कोण और सतह बदलकर फिर छोड़ो। ऐसी सतह और कोण खोजो जहाँ गुटका बिल्कुल न फिसले।"
+      "en": "Drag the tip into all four quarters. Which parts are negative, and why does the length stay the same?",
+      "hi": "सिरे को चारों चौथाइयों में ले जाओ। कौन से हिस्से ऋणात्मक हैं, और लंबाई वही क्यों रहती है?"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch05-ramp-work",
-   "topic": "5.3",
+   "id": "c11-physics-keph1-ch05-work-friction",
+   "topic": "5.2",
    "template": "forces",
    "title": {
-    "en": "Pushing up a ramp: less force, longer path",
-    "hi": "ढलान पर ऊपर धकेलना: कम बल, लंबा रास्ता"
+    "en": "Push a block until friction stops it",
+    "hi": "ब्लॉक को धकेलो जब तक घर्षण रोक दे"
    },
    "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "inclined",
+    "mode": "friction",
     "surface": "wood",
-    "mass": 4
+    "mass": 2
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "release",
-     "expect": "stopped",
-     "say": {
-      "en": "Press Let go so the block slides to the bottom of the ramp.",
-      "hi": "\"छोड़ो\" दबाओ ताकि गुटका ढलान के नीचे तक फिसल जाए।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Now you must bring the 4 kg block back up. Compared with lifting it straight up, pushing it up the ramp needs:",
-      "hi": "अब 4 kg के गुटके को वापस ऊपर लाना है। सीधे ऊपर उठाने की तुलना में ढलान पर धकेलने में लगता है:"
+      "en": "The block is pushed once and then left alone. What stops it?",
+      "hi": "ब्लॉक को एक बार धकेलकर छोड़ दिया जाता है। उसे रोकता कौन है?"
      },
      "options": [
       {
-       "id": "less",
-       "en": "A smaller force, over a longer distance",
-       "hi": "कम बल, पर ज़्यादा दूरी तक"
+       "id": "a",
+       "en": "the push, still acting",
+       "hi": "धक्का, जो अब भी लग रहा है"
       },
       {
-       "id": "more",
-       "en": "A bigger force, over a shorter distance",
-       "hi": "ज़्यादा बल, पर कम दूरी तक"
+       "id": "b",
+       "en": "friction between block and surface",
+       "hi": "ब्लॉक और सतह के बीच घर्षण"
       },
       {
-       "id": "same",
-       "en": "The same force, over the same distance",
-       "hi": "उतना ही बल, उतनी ही दूरी तक"
+       "id": "c",
+       "en": "the block's weight",
+       "hi": "ब्लॉक का भार"
       }
      ],
-     "answer": "less"
+     "answer": "b"
     },
     {
      "kind": "do",
      "target": "push",
-     "expect": "lifted",
+     "expect": "measured",
      "say": {
-      "en": "Press Push it up and watch the force needed.",
-      "hi": "\"ऊपर धकेलो\" दबाओ और देखो कितना बल लगता है।"
+      "en": "Push the block and read how far it slides before stopping.",
+      "hi": "ब्लॉक को धकेलो और पढ़ो कि रुकने से पहले कितनी दूर फिसलता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Lifting straight up needs a force equal to the weight, about 39 N. Up the ramp you only fight the part of the weight along the slope plus friction, about 30 N, but you push it further. Work is force times distance moved along the force. Without friction, the smaller force over the longer path does exactly the same work as lifting, m g h.",
-      "hi": "सीधे ऊपर उठाने में भार के बराबर बल, लगभग 39 N, लगता है। ढलान पर तुम केवल ढलान के साथ भार के हिस्से और घर्षण से लड़ते हो, लगभग 30 N, पर दूरी ज़्यादा है। कार्य = बल × बल की दिशा में चली दूरी। घर्षण न हो तो कम बल और लंबे रास्ते से उतना ही कार्य होता है जितना सीधे उठाने में, यानी m g h।"
+      "en": "The push gave the block kinetic energy. Friction then did negative work over the sliding distance, and the block stopped when that work had taken all of it away.",
+      "hi": "धक्के ने ब्लॉक को गतिज ऊर्जा दी। फिर घर्षण ने फिसलने की दूरी पर ऋणात्मक कार्य किया, और ब्लॉक तब रुका जब उस कार्य ने सारी ऊर्जा ले ली।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "surface:ice",
+     "expect": "measured",
+     "say": {
+      "en": "Change the surface to ice and push again. Compare the sliding distance.",
+      "hi": "सतह बर्फ़ करो और फिर धकेलो। फिसलने की दूरी की तुलना करो।"
      }
     },
     {
@@ -299,73 +285,28 @@
      "items": [
       {
        "q": {
-        "en": "A porter carries a 20 kg sack along a flat railway platform at steady speed. The work done by his upward holding force on the sack is:",
-        "hi": "एक कुली 20 kg की बोरी को समतल प्लेटफ़ॉर्म पर एक-सी चाल से ले जाता है। बोरी को थामने वाले उसके ऊपरी बल द्वारा किया गया कार्य है:"
+        "en": "On the smoother surface the block slides",
+        "hi": "चिकनी सतह पर ब्लॉक फिसलता है"
        },
        "options": [
-        {
-         "en": "Zero",
-         "hi": "शून्य"
-        },
-        {
-         "en": "20 × 9.8 × the distance walked",
-         "hi": "20 × 9.8 × चली गई दूरी"
-        },
-        {
-         "en": "Negative",
-         "hi": "ऋणात्मक"
-        }
+        "further, because friction is smaller",
+        "the same distance",
+        "less far, because ice is cold"
        ],
        "answer": 0,
        "why": {
-        "en": "The force is upward but the motion is sideways, at 90°, so this force does no work, even though he feels tired.",
-        "hi": "बल ऊपर की ओर है पर गति बगल में, 90° पर, इसलिए यह बल कोई कार्य नहीं करता, भले वह थकान महसूस करे।"
+        "en": "Smaller friction means less work per metre, so the same kinetic energy carries it further.",
+        "hi": "कम घर्षण यानी हर मीटर पर कम कार्य, इसलिए वही गतिज ऊर्जा उसे आगे तक ले जाती है।"
        },
        "wrong": [
         "",
         {
-         "en": "That multiplies the force by a distance that is not along the force; only the part along the motion counts.",
-         "hi": "इसमें बल को ऐसी दूरी से गुणा किया गया जो बल की दिशा में नहीं है; केवल गति की दिशा वाला भाग गिना जाता है।"
+         "en": "The surface changes the friction force, so the distance must change.",
+         "hi": "सतह घर्षण बल बदलती है, इसलिए दूरी बदलेगी।"
         },
         {
-         "en": "Negative work needs a force against the motion; this force is at right angles to it.",
-         "hi": "ऋणात्मक कार्य के लिए बल गति के विरुद्ध होना चाहिए; यह बल गति के लंबवत है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do the loading ramps at a godown save effort but not work?",
-        "hi": "गोदाम पर सामान चढ़ाने की ढलानें प्रयास तो बचाती हैं, पर कार्य क्यों नहीं?"
-       },
-       "options": [
-        {
-         "en": "The force is smaller but the distance is longer, so force × distance stays at least m g h",
-         "hi": "बल कम है पर दूरी ज़्यादा, इसलिए बल × दूरी कम से कम m g h रहता है"
-        },
-        {
-         "en": "A ramp removes the weight of the load",
-         "hi": "ढलान भार का वज़न हटा देती है"
-        },
-        {
-         "en": "A ramp makes the load lighter by friction",
-         "hi": "ढलान घर्षण से भार को हल्का कर देती है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Raising a load by height h always needs at least m g h of work; a ramp only spreads it over a longer path.",
-        "hi": "किसी भार को h ऊँचाई तक उठाने में कम से कम m g h कार्य हमेशा लगता है; ढलान उसे केवल लंबे रास्ते पर फैला देती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The weight m g is still there; the ramp only takes part of it on its surface.",
-         "hi": "भार m g तब भी रहता है; ढलान केवल उसका कुछ भाग अपनी सतह पर ले लेती है।"
-        },
-        {
-         "en": "Friction adds to the force you need; it never makes the load lighter.",
-         "hi": "घर्षण आवश्यक बल को बढ़ाता है; यह भार को कभी हल्का नहीं करता।"
+         "en": "Temperature is not what the simulation changes here.",
+         "hi": "यहाँ सिमुलेशन तापमान नहीं बदलता।"
         }
        ]
       }
@@ -374,95 +315,87 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try a steeper angle and the ice surface. Compare the force needed up the ramp with the straight lift each time.",
-      "hi": "ज़्यादा खड़ा कोण और बर्फ़ की सतह आज़माओ। हर बार ढलान पर लगने वाले बल की तुलना सीधे उठाने वाले बल से करो।"
+      "en": "Try the other surfaces and the mass slider. Which one changes the stopping distance the most?",
+      "hi": "बाक़ी सतहें और द्रव्यमान स्लाइडर आज़माओ। किससे रुकने की दूरी सबसे ज़्यादा बदलती है?"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch05-variable-force",
+   "id": "c11-physics-keph1-ch05-area-work",
    "topic": "5.5",
-   "template": "grapher",
+   "template": "workarea",
    "title": {
-    "en": "Work by a changing force: the area under the graph",
-    "hi": "बदलते बल से कार्य: ग्राफ़ के नीचे का क्षेत्रफल"
+    "en": "Work as the area under a force graph",
+    "hi": "बल-ग्राफ़ के नीचे के क्षेत्रफल से कार्य"
    },
-   "minutes": 7,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "integral",
-    "expr": "c*(6 - x)",
-    "params": {
-     "a": [
-      0,
-      6,
-      0,
-      0.5
-     ],
-     "b": [
-      0,
-      6,
-      4,
-      0.5
-     ],
-     "c": [
-      1,
-      4,
-      2,
-      0.5
-     ]
-    }
+    "mode": "ramp",
+    "f0": 0,
+    "f1": 100,
+    "d": 20,
+    "mass": 2
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A tired worker pushes a handcart. The push starts at 12 N and falls steadily to 4 N over 4 m (x is distance in metres, the curve is force in newtons). The work done is:",
-      "hi": "एक थका मज़दूर ठेला धकेलता है। धक्का 12 N से शुरू होकर 4 m में धीरे-धीरे 4 N रह जाता है (x मीटर में दूरी है, वक्र न्यूटन में बल है)। किया गया कार्य है:"
+      "en": "The force grows evenly from 0 to 100 N over 20 m. Before you drag anything, is the work closer to 1000 J or 2000 J?",
+      "hi": "20 m में बल 0 से 100 N तक बराबर बढ़ता है। कुछ खींचने से पहले सोचो, कार्य 1000 J के क़रीब है या 2000 J के?"
      },
      "options": [
       {
-       "id": "32",
-       "en": "32 J",
-       "hi": "32 जूल"
+       "id": "a",
+       "en": "1000 J",
+       "hi": "1000 J जूल"
       },
       {
-       "id": "48",
-       "en": "48 J",
-       "hi": "48 जूल"
+       "id": "b",
+       "en": "2000 J",
+       "hi": "2000 J जूल"
       },
       {
-       "id": "16",
-       "en": "16 J",
-       "hi": "16 जूल"
+       "id": "c",
+       "en": "0 J",
+       "hi": "0 J जूल"
       }
      ],
-     "answer": "32"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "area",
-     "expect": "plotted",
+     "target": "slider:f1",
+     "expect": "changed:f1",
      "say": {
-      "en": "Press the Area button to shade the region under the force line from a to b.",
-      "hi": "\"क्षेत्रफल\" बटन दबाओ ताकि a से b तक बल-रेखा के नीचे का भाग रंग जाए।"
+      "en": "Raise the final force and watch the shaded triangle grow.",
+      "hi": "आख़िरी बल बढ़ाओ और रंगा त्रिभुज बढ़ते देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "When the force changes, work is not one force times the distance. Cut the path into tiny steps: each step adds F × Δx, a thin strip under the graph. Adding the strips gives the area under the force-distance graph. Here the shape is a trapezium: ½ × (12 + 4) × 4 = 32 J.",
-      "hi": "जब बल बदलता है, तब कार्य एक बल × दूरी नहीं होता। रास्ते को बहुत छोटे क़दमों में काटो: हर क़दम F × Δx जोड़ता है, यानी ग्राफ़ के नीचे एक पतली पट्टी। सारी पट्टियाँ जोड़ने पर बल-दूरी ग्राफ़ के नीचे का क्षेत्रफल मिलता है। यहाँ आकृति समलंब है: ½ × (12 + 4) × 4 = 32 J।"
+      "en": "The shaded area is ½ × final force × distance, which is ½ × 100 × 20 = 1000 J at the starting setting. The block leaves with exactly that much kinetic energy.",
+      "hi": "रंगा क्षेत्रफल ½ × आख़िरी बल × दूरी है, शुरुआती सेटिंग पर ½ × 100 × 20 = 1000 J। ब्लॉक ठीक उतनी गतिज ऊर्जा लेकर निकलता है।"
      }
     },
     {
      "kind": "do",
-     "target": "slider:b",
-     "expect": "changed",
+     "target": "slider:d",
+     "expect": "changed:d",
      "say": {
-      "en": "Move the slider b to 6, where the push has fallen to zero.",
-      "hi": "स्लाइडर b को 6 तक ले जाओ, जहाँ धक्का घटकर शून्य हो जाता है।"
+      "en": "Double the distance and watch both the area and the final speed.",
+      "hi": "दूरी दोगुनी करो और क्षेत्रफल तथा आख़िरी चाल, दोनों देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "played",
+     "say": {
+      "en": "Play the motion and watch the block leave the patch.",
+      "hi": "गति चलाओ और ब्लॉक को पट्टी से निकलते देखो।"
      }
     },
     {
@@ -470,64 +403,28 @@
      "items": [
       {
        "q": {
-        "en": "From 0 to 6 m the shaded shape is a triangle. The total work is:",
-        "hi": "0 से 6 m तक रंगी आकृति एक त्रिभुज है। कुल कार्य है:"
+        "en": "If the final force doubles while the distance stays the same, the work",
+        "hi": "दूरी वही रहे और आख़िरी बल दोगुना हो जाए, तो कार्य"
        },
        "options": [
-        "36 J",
-        "72 J",
-        "12 J"
+        "doubles",
+        "stays the same",
+        "becomes four times larger"
        ],
        "answer": 0,
        "why": {
-        "en": "Triangle area = ½ × base × height = ½ × 6 × 12 = 36 J.",
-        "hi": "त्रिभुज का क्षेत्रफल = ½ × आधार × ऊँचाई = ½ × 6 × 12 = 36 J।"
+        "en": "The area is ½ F d, so it is proportional to F.",
+        "hi": "क्षेत्रफल ½ F d है, इसलिए वह F के समानुपाती है।"
        },
        "wrong": [
         "",
         {
-         "en": "72 J is 12 N × 6 m, as if the full starting push lasted all the way; it does not.",
-         "hi": "72 J तो 12 N × 6 m है, जैसे शुरुआती पूरा धक्का अंत तक रहा हो; ऐसा नहीं है।"
+         "en": "The height of the triangle changed, so the area changed.",
+         "hi": "त्रिभुज की ऊँचाई बदली, इसलिए क्षेत्रफल भी बदला।"
         },
         {
-         "en": "12 J would be the force at the start times 1 m; the area covers all 6 m.",
-         "hi": "12 J तो शुरुआती बल × 1 m होगा; क्षेत्रफल पूरे 6 m का है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why was 48 J wrong for the first 4 m?",
-        "hi": "पहले 4 m के लिए 48 J गलत क्यों था?"
-       },
-       "options": [
-        {
-         "en": "It used the starting force for the whole path, but the force kept falling",
-         "hi": "इसमें पूरे रास्ते के लिए शुरुआती बल लिया गया, जबकि बल लगातार घट रहा था"
-        },
-        {
-         "en": "Work does not depend on force",
-         "hi": "कार्य बल पर निर्भर नहीं करता"
-        },
-        {
-         "en": "The distance should have been squared",
-         "hi": "दूरी का वर्ग लेना चाहिए था"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "12 N × 4 m treats the force as constant; a falling force does less work, the area under the sloping line.",
-        "hi": "12 N × 4 m बल को स्थिर मानता है; घटता बल कम कार्य करता है, जो ढलती रेखा के नीचे का क्षेत्रफल है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Work is built from force: every strip is F × Δx.",
-         "hi": "कार्य बल से ही बनता है: हर पट्टी F × Δx है।"
-        },
-        {
-         "en": "Squaring the distance has no basis here; the units of work are N × m.",
-         "hi": "यहाँ दूरी का वर्ग लेने का कोई आधार नहीं; कार्य की इकाई N × m है।"
+         "en": "Four times would need both the force and the distance to double.",
+         "hi": "चार गुना तब होता जब बल और दूरी, दोनों दोगुने हों।"
         }
        ]
       }
@@ -536,67 +433,76 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change c to make the worker push harder, and move a and b to find the work done over any part of the path.",
-      "hi": "c बदलकर मज़दूर का धक्का बढ़ाओ, और a तथा b खिसकाकर रास्ते के किसी भी हिस्से का कार्य निकालो।"
+      "en": "Try a big force over a short distance, then a small force over a long one. Which pair gives the same area?",
+      "hi": "छोटी दूरी पर बड़ा बल आज़माओ, फिर लंबी दूरी पर छोटा बल। कौन सी जोड़ी एक ही क्षेत्रफल देती है?"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch05-pendulum-energy",
+   "id": "c11-physics-keph1-ch05-fall-energy",
    "topic": "5.8",
-   "template": "forces",
+   "template": "motion",
    "title": {
-    "en": "The swinging bob: energy changes form but is kept",
-    "hi": "झूलता गोलक: ऊर्जा रूप बदलती है पर बनी रहती है"
+    "en": "A ball dropped from a height",
+    "hi": "ऊँचाई से गिरती गेंद"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "energy",
-    "object": "pendulum",
-    "mass": 0.5
+    "mode": "free-fall",
+    "vehicle": "ball",
+    "g": 9.8
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A 0.5 kg bob is let go from 40°. If the bob were twice as heavy, its speed at the lowest point would be:",
-      "hi": "0.5 kg का गोलक 40° से छोड़ा जाता है। अगर गोलक दुगुना भारी होता, तो सबसे नीचे के बिंदु पर उसकी चाल होती:"
+      "en": "A ball is dropped from rest. What happens to its speed as it falls?",
+      "hi": "गेंद विराम से गिराई जाती है। गिरते समय उसकी चाल का क्या होता है?"
      },
      "options": [
       {
-       "id": "same",
-       "en": "The same",
-       "hi": "उतनी ही"
+       "id": "a",
+       "en": "it grows steadily",
+       "hi": "वह लगातार बढ़ती है"
       },
       {
-       "id": "double",
-       "en": "Twice as much",
-       "hi": "दुगुनी"
+       "id": "b",
+       "en": "it stays the same",
+       "hi": "वह वही रहती है"
       },
       {
-       "id": "half",
-       "en": "Half as much",
-       "hi": "आधी"
+       "id": "c",
+       "en": "it grows and then falls",
+       "hi": "वह बढ़ती है फिर घटती है"
       }
      ],
-     "answer": "same"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "release",
-     "expect": "moved",
+     "target": "play",
+     "expect": "moving",
      "say": {
-      "en": "Press Release and watch the blue (potential) and orange (kinetic) energy bars.",
-      "hi": "\"छोड़ो\" दबाओ और नीली (स्थितिज) और नारंगी (गतिज) ऊर्जा की पट्टियाँ देखो।"
+      "en": "Start the fall and watch the speed and the height together.",
+      "hi": "गिरना शुरू करो और चाल तथा ऊँचाई, दोनों को साथ देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "At the top the bob is still, so all its energy is potential, m g h. As it falls, potential energy turns into kinetic energy, ½mv², and the green total bar stays the same: mechanical energy is conserved when only gravity does work. From m g h = ½mv², v = √(2gh); the mass cancels, so a heavier bob swings just as fast.",
-      "hi": "सबसे ऊपर गोलक रुका होता है, इसलिए उसकी सारी ऊर्जा स्थितिज, m g h, होती है। गिरते समय स्थितिज ऊर्जा गतिज ऊर्जा, ½mv², में बदलती है, और हरी कुल पट्टी वैसी ही रहती है: जब केवल गुरुत्व कार्य करे, यांत्रिक ऊर्जा संरक्षित रहती है। m g h = ½mv² से v = √(2gh); द्रव्यमान कट जाता है, इसलिए भारी गोलक भी उतनी ही तेज़ी से झूलता है।"
+      "en": "The height store shrank as the ball fell, and the speed grew by the same amount of energy. At the ground all of the store had become motion.",
+      "hi": "गेंद गिरते समय ऊँचाई का भंडार घटा, और चाल उतनी ही ऊर्जा से बढ़ी। ज़मीन पर सारा भंडार गति बन चुका था।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "reset",
+     "expect": "stopped",
+     "say": {
+      "en": "Reset and let it fall again from the start.",
+      "hi": "रीसेट करो और शुरू से फिर गिरने दो।"
      }
     },
     {
@@ -604,73 +510,28 @@
      "items": [
       {
        "q": {
-        "en": "At the two ends of the swing, the kinetic energy is:",
-        "hi": "झूले के दोनों सिरों पर गतिज ऊर्जा होती है:"
+        "en": "Halfway down, the ball's kinetic energy is",
+        "hi": "आधे रास्ते पर गेंद की गतिज ऊर्जा है"
        },
        "options": [
-        {
-         "en": "Zero",
-         "hi": "शून्य"
-        },
-        {
-         "en": "Largest",
-         "hi": "सबसे अधिक"
-        },
-        {
-         "en": "Equal to the potential energy at the bottom",
-         "hi": "नीचे की स्थितिज ऊर्जा के बराबर"
-        }
+        "half of the starting potential energy",
+        "the same as at the start",
+        "twice the starting potential energy"
        ],
        "answer": 0,
        "why": {
-        "en": "At the ends the bob stops for an instant before turning back, so v = 0 and all the energy is potential.",
-        "hi": "सिरों पर गोलक लौटने से पहले एक पल रुकता है, इसलिए v = 0 और सारी ऊर्जा स्थितिज होती है।"
+        "en": "Half the height has been used, so half the store has become motion.",
+        "hi": "आधी ऊँचाई ख़र्च हुई, इसलिए आधा भंडार गति बना।"
        },
        "wrong": [
         "",
         {
-         "en": "Kinetic energy is largest at the bottom, where the bob moves fastest.",
-         "hi": "गतिज ऊर्जा सबसे नीचे सबसे अधिक होती है, जहाँ गोलक सबसे तेज़ चलता है।"
+         "en": "The whole store would be motion only at the ground.",
+         "hi": "पूरा भंडार ज़मीन पर ही गति बनता है।"
         },
         {
-         "en": "At the bottom the potential energy is the lowest; the ends hold the most potential energy, not kinetic.",
-         "hi": "नीचे स्थितिज ऊर्जा सबसे कम होती है; सिरों पर सबसे अधिक स्थितिज ऊर्जा होती है, गतिज नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A real swing in a park slowly stops. Where did its mechanical energy go?",
-        "hi": "पार्क का असली झूला धीरे-धीरे रुक जाता है। उसकी यांत्रिक ऊर्जा कहाँ गई?"
-       },
-       "options": [
-        {
-         "en": "Into heat and sound through air drag and friction at the hook",
-         "hi": "हवा के प्रतिरोध और कुंडे के घर्षण से ऊष्मा और ध्वनि में"
-        },
-        {
-         "en": "It was destroyed",
-         "hi": "वह नष्ट हो गई"
-        },
-        {
-         "en": "Into extra potential energy",
-         "hi": "अतिरिक्त स्थितिज ऊर्जा में"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Non-conservative forces like friction turn mechanical energy into heat; the total energy is still conserved.",
-        "hi": "घर्षण जैसे असंरक्षी बल यांत्रिक ऊर्जा को ऊष्मा में बदलते हैं; कुल ऊर्जा फिर भी संरक्षित रहती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Energy is never destroyed; it only changes into forms we do not see as motion.",
-         "hi": "ऊर्जा कभी नष्ट नहीं होती; वह केवल ऐसे रूपों में बदलती है जो गति जैसे नहीं दिखते।"
-        },
-        {
-         "en": "A stopping swing ends at the bottom, with the least potential energy, not more.",
-         "hi": "रुकता झूला नीचे ठहरता है, जहाँ स्थितिज ऊर्जा सबसे कम है, अधिक नहीं।"
+         "en": "Energy cannot exceed what the ball started with.",
+         "hi": "ऊर्जा शुरुआती मान से ज़्यादा नहीं हो सकती।"
         }
        ]
       }
@@ -679,229 +540,77 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the starting angle and the mass, then release again. Try the skater on the half-pipe too.",
-      "hi": "शुरुआती कोण और द्रव्यमान बदलकर फिर छोड़ो। अर्ध-पाइप पर स्केटर भी आज़माओ।"
+      "en": "Change the starting speed if the bench allows it, and see whether the speed at the ground changes.",
+      "hi": "अगर बेंच में हो तो शुरुआती चाल बदलो और देखो कि ज़मीन पर चाल बदलती है या नहीं।"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch05-spring-area",
+   "id": "c11-physics-keph1-ch05-spring-energy",
    "topic": "5.9",
-   "template": "grapher",
+   "template": "workarea",
    "title": {
-    "en": "Energy stored in a stretched spring",
+    "en": "The energy stored in a stretched spring",
     "hi": "खिंची स्प्रिंग में जमा ऊर्जा"
    },
-   "minutes": 6,
-   "level": "stretch",
-   "config": {
-    "mode": "integral",
-    "expr": "c*x",
-    "params": {
-     "a": [
-      0,
-      3,
-      0,
-      0.5
-     ],
-     "b": [
-      0,
-      3,
-      1,
-      0.5
-     ],
-     "c": [
-      0.5,
-      3,
-      1,
-      0.5
-     ]
-    }
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "area",
-     "expect": "plotted",
-     "say": {
-      "en": "A toy slinky pulls back with F = k x (here k = c = 1 N/m). Press Area to shade the work done in stretching it 1 m.",
-      "hi": "खिलौना स्लिंकी F = k x से वापस खींचती है (यहाँ k = c = 1 N/m)। \"क्षेत्रफल\" दबाकर उसे 1 m खींचने में किया गया कार्य रंगो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Stretching 1 m stores 0.5 J. If you stretch it 2 m, the stored energy becomes:",
-      "hi": "1 m खींचने पर 0.5 J जमा होती है। अगर इसे 2 m खींचो, तो जमा ऊर्जा होगी:"
-     },
-     "options": [
-      {
-       "id": "4x",
-       "en": "2 J, four times as much",
-       "hi": "2 J, चार गुनी"
-      },
-      {
-       "id": "2x",
-       "en": "1 J, twice as much",
-       "hi": "1 J, दुगुनी"
-      },
-      {
-       "id": "same",
-       "en": "0.5 J, the same",
-       "hi": "0.5 J, उतनी ही"
-      }
-     ],
-     "answer": "4x"
-    },
-    {
-     "kind": "do",
-     "target": "slider:b",
-     "expect": "changed",
-     "say": {
-      "en": "Move the slider b to 2 to stretch the spring 2 m.",
-      "hi": "स्लाइडर b को 2 तक ले जाओ ताकि स्प्रिंग 2 m खिंचे।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The spring force grows in step with the stretch, so the graph is a straight line through the origin. The work done is the triangle under it: ½ × x × k x = ½ k x². Doubling x doubles both the base and the height, so the area, the stored potential energy, becomes four times as big.",
-      "hi": "स्प्रिंग का बल खिंचाव के साथ बराबर बढ़ता है, इसलिए ग्राफ़ मूलबिंदु से जाती सीधी रेखा है। किया गया कार्य उसके नीचे का त्रिभुज है: ½ × x × k x = ½ k x²। x दुगुना करने पर आधार और ऊँचाई दोनों दुगुने होते हैं, इसलिए क्षेत्रफल, यानी जमा स्थितिज ऊर्जा, चार गुना हो जाती है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A spring with k = 2 N/m is stretched 3 m. The energy stored is:",
-        "hi": "k = 2 N/m वाली स्प्रिंग 3 m खींची जाती है। जमा ऊर्जा है:"
-       },
-       "options": [
-        "9 J",
-        "6 J",
-        "18 J"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "½ k x² = ½ × 2 × 3² = 9 J.",
-        "hi": "½ k x² = ½ × 2 × 3² = 9 J।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "6 J is k × x; it misses one x and the ½ from the triangle.",
-         "hi": "6 J तो k × x है; इसमें एक x और त्रिभुज वाला ½ छूट गया।"
-        },
-        {
-         "en": "18 J is k x² without the ½; the force starts at zero, so only half the rectangle counts.",
-         "hi": "18 J बिना ½ के k x² है; बल शून्य से शुरू होता है, इसलिए आयत का केवल आधा भाग गिना जाता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is the area a triangle and not a rectangle?",
-        "hi": "क्षेत्रफल त्रिभुज क्यों है, आयत क्यों नहीं?"
-       },
-       "options": [
-        {
-         "en": "The spring force starts at zero and grows with the stretch",
-         "hi": "स्प्रिंग का बल शून्य से शुरू होकर खिंचाव के साथ बढ़ता है"
-        },
-        {
-         "en": "The spring force is the same at every stretch",
-         "hi": "हर खिंचाव पर स्प्रिंग का बल एक-सा रहता है"
-        },
-        {
-         "en": "The spring stores no energy at small stretches",
-         "hi": "छोटे खिंचाव पर स्प्रिंग कोई ऊर्जा जमा नहीं करती"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "F = k x is zero at x = 0 and rises in a straight line, which makes a triangle with the x-axis.",
-        "hi": "F = k x, x = 0 पर शून्य है और सीधी रेखा में बढ़ता है, जो x-अक्ष के साथ त्रिभुज बनाता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A constant force would give a rectangle; a spring pulls harder the more it is stretched.",
-         "hi": "स्थिर बल से आयत बनता; स्प्रिंग जितनी खिंचे, उतना ज़्यादा खींचती है।"
-        },
-        {
-         "en": "Every bit of stretch stores some energy; the strips are thin near zero, not missing.",
-         "hi": "हर थोड़ा खिंचाव कुछ ऊर्जा जमा करता है; शून्य के पास पट्टियाँ पतली हैं, गायब नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Make the spring stiffer with c, and set a to 1 and b to 2 to find the energy needed for the second metre of stretch alone.",
-      "hi": "c से स्प्रिंग को कड़ा करो, और a को 1 तथा b को 2 पर रखकर केवल दूसरे मीटर के खिंचाव की ऊर्जा निकालो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-physics-keph1-ch05-elastic-carts",
-   "topic": "5.11",
-   "template": "forces",
-   "title": {
-    "en": "A bouncy collision: equal carts swap speeds",
-    "hi": "उछालदार टक्कर: बराबर गाड़ियाँ चाल बदल लेती हैं"
-   },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "collision",
-    "object": "elastic",
+    "mode": "spring",
+    "k": 200,
+    "xm": 0.2,
     "mass": 1
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Cart A (1 kg) rolls at 2 m/s into cart B (1 kg) at rest. They have springy bumpers, so the collision is elastic. What happens?",
-      "hi": "गाड़ी A (1 kg) 2 m/s से रुकी हुई गाड़ी B (1 kg) से टकराती है। दोनों पर स्प्रिंग वाले बंपर हैं, इसलिए टक्कर प्रत्यास्थ है। क्या होगा?"
+      "en": "If you double the stretch of a spring, the stored energy becomes",
+      "hi": "स्प्रिंग का खिंचाव दोगुना करने पर जमा ऊर्जा हो जाती है"
      },
      "options": [
       {
-       "id": "swap",
-       "en": "A stops and B moves off at 2 m/s",
-       "hi": "A रुक जाती है और B 2 m/s से चल पड़ती है"
+       "id": "a",
+       "en": "twice",
+       "hi": "दोगुनी"
       },
       {
-       "id": "both",
-       "en": "Both move together at 1 m/s",
-       "hi": "दोनों साथ-साथ 1 m/s से चलती हैं"
+       "id": "b",
+       "en": "four times",
+       "hi": "चार गुनी"
       },
       {
-       "id": "back",
-       "en": "A bounces back at 2 m/s and B stays still",
-       "hi": "A 2 m/s से वापस उछलती है और B रुकी रहती है"
+       "id": "c",
+       "en": "the same",
+       "hi": "वही"
       }
      ],
-     "answer": "swap"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "release",
-     "expect": "collided",
+     "target": "slider:xm",
+     "expect": "changed:xm",
      "say": {
-      "en": "Press Release cart A and watch the bumpers meet.",
-      "hi": "\"गाड़ी A छोड़ो\" दबाओ और बंपरों को टकराते देखो।"
+      "en": "Change the stretch and watch the shaded triangle and the stored energy.",
+      "hi": "खिंचाव बदलो और रंगा त्रिभुज तथा जमा ऊर्जा देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In every collision the total momentum is conserved. In an elastic one the total kinetic energy is conserved too. For equal masses the only way to keep both 2 kg·m/s of momentum and 2 J of kinetic energy is for the carts to exchange velocities: A stops, B takes 2 m/s.",
-      "hi": "हर टक्कर में कुल संवेग संरक्षित रहता है। प्रत्यास्थ टक्कर में कुल गतिज ऊर्जा भी संरक्षित रहती है। बराबर द्रव्यमानों के लिए 2 kg·m/s संवेग और 2 J गतिज ऊर्जा दोनों बचाने का एक ही तरीक़ा है कि गाड़ियाँ अपने वेग आपस में बदल लें: A रुक जाती है, B 2 m/s ले लेती है।"
+      "en": "The spring force grows in a straight line with the stretch, so the graph is a triangle and the energy is ½ k x². Doubling x makes the area four times larger.",
+      "hi": "स्प्रिंग का बल खिंचाव के साथ सीधी लाइन में बढ़ता है, इसलिए ग्राफ़ त्रिभुज है और ऊर्जा ½ k x²। x दोगुना करने पर क्षेत्रफल चार गुना हो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:k",
+     "expect": "changed:k",
+     "say": {
+      "en": "Make the spring stiffer and keep the stretch the same. Watch the energy.",
+      "hi": "स्प्रिंग को सख़्त करो और खिंचाव वही रखो। ऊर्जा देखो।"
      }
     },
     {
@@ -909,73 +618,28 @@
      "items": [
       {
        "q": {
-        "en": "Why can \"both move together at 1 m/s\" not be the result here?",
-        "hi": "यहाँ \"दोनों साथ 1 m/s से चलती हैं\" परिणाम क्यों नहीं हो सकता?"
+        "en": "With k = 200 N m⁻¹ and x = 0.2 m, the stored energy is",
+        "hi": "k = 200 N m⁻¹ और x = 0.2 m पर जमा ऊर्जा है"
        },
        "options": [
-        {
-         "en": "It keeps momentum but halves the kinetic energy, which an elastic collision does not allow",
-         "hi": "इसमें संवेग तो बचता है पर गतिज ऊर्जा आधी हो जाती है, जो प्रत्यास्थ टक्कर में नहीं होता"
-        },
-        {
-         "en": "It breaks the conservation of momentum",
-         "hi": "यह संवेग संरक्षण तोड़ता है"
-        },
-        {
-         "en": "Carts can never move together",
-         "hi": "गाड़ियाँ कभी साथ नहीं चल सकतीं"
-        }
+        "4 J",
+        "2 J",
+        "40 J"
        ],
        "answer": 0,
        "why": {
-        "en": "2 kg at 1 m/s has ½ × 2 × 1² = 1 J, not 2 J; that is a sticky (perfectly inelastic) collision.",
-        "hi": "2 kg, 1 m/s पर ½ × 2 × 1² = 1 J रखते हैं, 2 J नहीं; यह चिपकने वाली (पूर्ण अप्रत्यास्थ) टक्कर है।"
+        "en": "½ × 200 × 0.04 = 4 J.",
+        "hi": "½ × 200 × 0.04 = 4 J।"
        },
        "wrong": [
         "",
         {
-         "en": "2 kg × 1 m/s = 2 kg·m/s, the same as before, so momentum is kept; the kinetic energy is what fails.",
-         "hi": "2 kg × 1 m/s = 2 kg·m/s, पहले जितना, इसलिए संवेग बचता है; गड़बड़ गतिज ऊर्जा में है।"
+         "en": "2 J forgets that x is squared and uses 0.1 m.",
+         "hi": "2 J में x का वर्ग नहीं लिया गया।"
         },
         {
-         "en": "Sticky pads make them move together; that is allowed, just not elastic.",
-         "hi": "चिपकने वाले पैड से वे साथ चलती हैं; यह संभव है, बस प्रत्यास्थ नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "If cart A were 2 kg and B 1 kg (A still at 2 m/s), after an elastic collision A would:",
-        "hi": "अगर गाड़ी A 2 kg की और B 1 kg की होती (A अब भी 2 m/s पर), तो प्रत्यास्थ टक्कर के बाद A:"
-       },
-       "options": [
-        {
-         "en": "Keep moving forward, more slowly (about 0.67 m/s)",
-         "hi": "आगे चलती रहती, धीरे (लगभग 0.67 m/s)"
-        },
-        {
-         "en": "Stop dead",
-         "hi": "एकदम रुक जाती"
-        },
-        {
-         "en": "Bounce backwards",
-         "hi": "पीछे उछलती"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "v₁ = (m₁ − m₂)/(m₁ + m₂) × u = (1/3) × 2 ≈ 0.67 m/s forward; B goes off at about 2.67 m/s.",
-        "hi": "v₁ = (m₁ − m₂)/(m₁ + m₂) × u = (1/3) × 2 ≈ 0.67 m/s आगे; B लगभग 2.67 m/s से चलती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Stopping happens only for equal masses.",
-         "hi": "रुकना केवल बराबर द्रव्यमानों में होता है।"
-        },
-        {
-         "en": "A cart bounces back only when it hits a heavier one.",
-         "hi": "गाड़ी तभी पीछे उछलती है जब वह किसी भारी गाड़ी से टकराए।"
+         "en": "40 J uses x instead of x².",
+         "hi": "40 J में x² की जगह x है।"
         }
        ]
       }
@@ -984,8 +648,222 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change the masses of A and B and release again; then switch to sticky pads and compare the kinetic energy before and after.",
-      "hi": "A और B के द्रव्यमान बदलकर फिर छोड़ो; फिर चिपकने वाले पैड चुनो और टक्कर से पहले और बाद की गतिज ऊर्जा की तुलना करो।"
+      "en": "Find a stretch and a spring constant that store exactly 8 J. How many such pairs can you make?",
+      "hi": "ऐसा खिंचाव और नियतांक खोजो जो ठीक 8 J जमा करे। ऐसी कितनी जोड़ियाँ बन सकती हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch05-power-motor",
+   "topic": "5.10",
+   "template": "workarea",
+   "title": {
+    "en": "Power from force and speed",
+    "hi": "बल और चाल से शक्ति"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "power",
+    "force": 400,
+    "speed": 2
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A motor pulls with 400 N at 2 m s⁻¹. Its power is",
+      "hi": "मोटर 400 N से 2 m s⁻¹ पर खींचती है। उसकी शक्ति है"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "800 W",
+       "hi": "800 W वाट"
+      },
+      {
+       "id": "b",
+       "en": "200 W",
+       "hi": "200 W वाट"
+      },
+      {
+       "id": "c",
+       "en": "400 W",
+       "hi": "400 W वाट"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "slider:speed",
+     "expect": "changed:speed",
+     "say": {
+      "en": "Raise the speed and keep the force the same. Watch the power.",
+      "hi": "चाल बढ़ाओ और बल वही रखो। शक्ति देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Power is force times speed, so at the same force a higher speed needs more power. The same motor at a fixed power would have to pull less hard to go faster.",
+      "hi": "शक्ति बल गुणा चाल है, इसलिए उसी बल पर ज़्यादा चाल को ज़्यादा शक्ति चाहिए। तय शक्ति वाली मोटर को तेज़ जाने के लिए कम ज़ोर लगाना पड़ेगा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:force",
+     "expect": "changed:force",
+     "say": {
+      "en": "Now raise the force at the same speed.",
+      "hi": "अब उसी चाल पर बल बढ़ाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Doubling the force at the same speed does what to the power?",
+        "hi": "उसी चाल पर बल दोगुना करने से शक्ति का क्या होता है?"
+       },
+       "options": [
+        "doubles",
+        "halves",
+        "stays the same"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "P = F v, so P is proportional to F.",
+        "hi": "P = F v, इसलिए P, F के समानुपाती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Halving would need the force to drop.",
+         "hi": "आधी तब होती जब बल घटे।"
+        },
+        {
+         "en": "A bigger force at the same speed moves the same energy in less time per metre.",
+         "hi": "उसी चाल पर बड़ा बल हर मीटर में ज़्यादा ऊर्जा देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find two settings with the same power, one with a big force and one with a big speed.",
+      "hi": "एक ही शक्ति वाली दो सेटिंग खोजो, एक में बड़ा बल और एक में बड़ी चाल।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch05-sticky-collision",
+   "topic": "5.11",
+   "template": "forces",
+   "title": {
+    "en": "A collision that sticks",
+    "hi": "चिपकने वाली टक्कर"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "collision",
+    "object": "sticky",
+    "mass": 1
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two trolleys stick together after the hit. Is the total kinetic energy the same afterwards?",
+      "hi": "टक्कर के बाद दो ट्रॉलियाँ चिपक जाती हैं। क्या बाद में कुल गतिज ऊर्जा वही रहती है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "yes, energy is always conserved",
+       "hi": "हाँ, ऊर्जा हमेशा संरक्षित रहती है"
+      },
+      {
+       "id": "b",
+       "en": "no, some of it becomes heat and sound",
+       "hi": "नहीं, उसका कुछ हिस्सा ऊष्मा और आवाज़ बन जाता है"
+      },
+      {
+       "id": "c",
+       "en": "no, momentum is lost instead",
+       "hi": "नहीं, इसके बदले संवेग चला जाता है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "release",
+     "expect": "collided",
+     "say": {
+      "en": "Release the moving trolley and watch the two move off together.",
+      "hi": "चलती ट्रॉली छोड़ो और दोनों को साथ चलते देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "They left together, slower than the one that came in, and the total momentum before and after matched. The kinetic energy after was smaller, and the difference went into heat and sound in the bumpers.",
+      "hi": "दोनों साथ निकले, आने वाले से धीमे, और पहले तथा बाद का कुल संवेग मेल खाया। बाद की गतिज ऊर्जा कम थी, और फ़र्क़ बंपरों में ऊष्मा और आवाज़ बन गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "release",
+     "expect": "collided",
+     "say": {
+      "en": "Change the mass of the moving trolley, then release it again.",
+      "hi": "चलती ट्रॉली का द्रव्यमान बदलो, फिर उसे दोबारा छोड़ो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "When the moving trolley is much heavier than the target, the common velocity is",
+        "hi": "जब चलती ट्रॉली लक्ष्य से कहीं भारी हो, तो साझा वेग होता है"
+       },
+       "options": [
+        "close to the original speed",
+        "close to zero",
+        "double the original speed"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A heavy body dragging a light one along keeps nearly its speed.",
+        "hi": "भारी पिंड हल्के को साथ लेकर लगभग अपनी चाल बनाए रखता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Close to zero would need a very heavy target.",
+         "hi": "शून्य के क़रीब तब होता जब लक्ष्य बहुत भारी हो।"
+        },
+        {
+         "en": "A sticking collision can never speed the pair up.",
+         "hi": "चिपकने वाली टक्कर कभी जोड़ी की चाल नहीं बढ़ाती।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try a light trolley into a heavy one. Which way does the pair move, and how fast?",
+      "hi": "हल्की ट्रॉली को भारी से टकराओ। जोड़ी किस तरफ़ जाती है और कितनी तेज़?"
      }
     }
    ]
@@ -996,61 +874,61 @@
    "n": 1,
    "kind": "SCN",
    "topic": "5.3",
-   "use": "Chapter hook: work in daily life",
-   "shows": "A loader pushing a loaded handcart up a short concrete ramp into a godown",
-   "view": "Side view at waist height, the ramp angle clearly visible, morning light",
-   "right": "The push is along the ramp; the cart is moving, not parked",
-   "avoid": "Faces in focus, shop signboards, brand names on sacks"
+   "use": "hook",
+   "shows": "a porter dragging a suitcase by a tilted strap along a station platform",
+   "view": "side view at knee height, the strap clearly tilted",
+   "right": "the strap angle and the suitcase wheels visible",
+   "avoid": "no words, no arrows drawn on the photo"
   },
   {
    "n": 2,
-   "kind": "DIA",
-   "topic": "5.3",
-   "use": "Work and the angle between force and motion",
-   "shows": "Three panels: force along the motion (positive work), at 90° (zero work), against the motion (negative work), with a box and arrows F and d",
-   "view": "Flat diagram, white background, the same box in each panel",
-   "right": "cos θ shown as +1, 0, −1; arrows drawn to scale",
-   "avoid": "Cluttered labels, 3D shading"
+   "kind": "OBJ",
+   "topic": "5.4",
+   "use": "worked example",
+   "shows": "a cricket ball and a scooter side by side with a scale for size",
+   "view": "both on the same plain background",
+   "right": "true relative size",
+   "avoid": "no speed numbers, no text"
   },
   {
    "n": 3,
-   "kind": "SEQ",
+   "kind": "SCN",
    "topic": "5.8",
-   "use": "Energy swap in a swing",
-   "shows": "Four frames of a child on a park swing: highest back point, halfway down, lowest point, highest front point",
-   "view": "Fixed camera from the side, same light, the swing frame fully in view",
-   "right": "Highest points level with each other; motion blur only at the lowest point",
-   "avoid": "The child's face in focus, crowds"
+   "use": "hook",
+   "shows": "a ball half way down beside a high wall, with the drop clearly visible",
+   "view": "side view, wall giving the height",
+   "right": "the ball small against the wall to show the height",
+   "avoid": "no motion blur arrows, no text"
   },
   {
    "n": 4,
    "kind": "OBJ",
    "topic": "5.9",
-   "use": "Spring energy lab and the reader",
-   "shows": "A metal toy slinky, first file relaxed, second file stretched between two hands",
-   "view": "Straight on, plain light background",
-   "right": "Coils evenly spaced when stretched",
-   "avoid": "Plastic rainbow colours that hide the coils, brand marks"
+   "use": "diagram support",
+   "shows": "a spring balance with a hook and a set of slotted weights",
+   "view": "close up, the scale readable",
+   "right": "the pointer at a real reading",
+   "avoid": "no added labels"
   },
   {
    "n": 5,
-   "kind": "SEQ",
-   "topic": "5.11",
-   "use": "Elastic collision of equal masses",
-   "shows": "Three frames on a carrom board: striker moving toward a coin at rest; contact; striker stopped and the coin moving away",
-   "view": "Top view, board lines parallel to the frame edges",
-   "right": "Head-on hit; the striker nearly stops",
-   "avoid": "Fingers in frame, glare on the board"
+   "kind": "SCN",
+   "topic": "5.10",
+   "use": "hook",
+   "shows": "two people carrying identical loads up the same staircase, one ahead of the other",
+   "view": "side view of the staircase",
+   "right": "the loads identical, the positions clearly different",
+   "avoid": "no text, no clock drawn in"
   },
   {
    "n": 6,
-   "kind": "SCN",
-   "topic": "5.10",
-   "use": "Power: work done per second",
-   "shows": "An electric water pump on a rooftop filling an overhead plastic tank, with a stopwatch-style overlay area left blank",
-   "view": "From the side, the pipe running up to the tank visible",
-   "right": "Water visibly flowing in at the top of the tank",
-   "avoid": "Brand names on the pump or tank"
+   "kind": "SEQ",
+   "topic": "5.11",
+   "use": "explain",
+   "shows": "three frames of two carrom coins meeting, one stopping, one sliding off",
+   "view": "top view of the board",
+   "right": "the striker and coin in the same positions across frames",
+   "avoid": "no arrows or words in the frames"
   }
  ]
 }

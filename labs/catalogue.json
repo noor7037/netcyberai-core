@@ -3447,6 +3447,26 @@
       "subjects": "accountancy 11 (users, solvency, liquidity), accountancy 12 (ratios), business studies 11–12",
       "config": "{ business: {en,hi}, readers: ['supplier'|'bank'|'investor'|'union' ×2–4], profit: { start, max }, cash: { start, max }, step, due, interest, capital, want: percent, last }",
       "targets": ["read:*", "read:who:<reader>", "read:who:*", "read:set:profit", "read:set:cash", "read:set:*"], "events": ["met:<reader>", "met:all", "yes:<reader>", "no:<reader>", "says:<those who say yes, joined by +, or none>"],
-      "notes": "yes, no and says fire only when an answer changes. The rules are simple teaching rules, not real lending rules." }
+      "notes": "yes, no and says fire only when an answer changes. The rules are simple teaching rules, not real lending rules." },
+    { "id": "combench", "colour": "#0369A1", "tier": "easy",
+      "name": { "en": "Centre-of-mass bench", "hi": "द्रव्यमान केंद्र बेंच" }, "about": { "en": "Slide two masses on a rod and slide the pivot until the rod lies level; the bench works out the moments and the centre of mass.", "hi": "छड़ पर दो द्रव्यमान सरकाओ और धुरी को तब तक सरकाओ जब तक छड़ सीधी हो जाए; बेंच आघूर्ण और द्रव्यमान केंद्र निकालती है।" },
+      "subjects": "physics 11 (centre of mass, principle of moments), physics 9 (turning effect)",
+      "config": "{ m1, m2, x1, x2, p0 }",
+      "targets": ["slider:pivot", "slider:x1", "slider:x2", "level", "reset"], "events": ["moved:pivot", "moved:x1", "moved:x2", "balanced", "level", "reset"],
+      "notes": "The rod itself is taken as light. The tip is drawn from the net moment m₁(x₁ − p) + m₂(x₂ − p), capped at a small angle, so the picture and the numbers always agree." },
+
+    { "id": "spinbench", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Spin bench", "hi": "घुमाव बेंच" }, "about": { "en": "Move the mass along the arms of a spinning body and read its moment of inertia, angular velocity, angular momentum and energy from the real relations.", "hi": "घूमते पिंड की भुजाओं पर द्रव्यमान सरकाओ और उसका जड़त्व आघूर्ण, कोणीय वेग, कोणीय संवेग और ऊर्जा असली संबंधों से पढ़ो।" },
+      "subjects": "physics 11–12 (moment of inertia, angular momentum, rotational dynamics)",
+      "config": "{ mode: \"skater\"|\"inertia\", m, mbody, L0, tau0, r0 }",
+      "targets": ["slider:r", "slider:tau", "spin", "reset"], "events": ["moved:r", "moved:tau", "pulled", "spun", "reset"],
+      "notes": "I = 2 m r² + mbody × 0.09, taking the body as a disc of radius 0.3 m. In skater mode L is held fixed, so ω = L / I; in inertia mode ω grows as τ / I. Kinetic energy is ½ I ω²." },
+
+    { "id": "workarea", "colour": "#C2410C", "tier": "medium",
+      "name": { "en": "Work and power bench", "hi": "कार्य और शक्ति बेंच" }, "about": { "en": "Shade the area under a force graph to read the work, and set a force and a speed to read the power.", "hi": "बल-ग्राफ़ के नीचे का क्षेत्रफल रंगकर कार्य पढ़ो, और बल तथा चाल सेट करके शक्ति पढ़ो।" },
+      "subjects": "physics 11–12 (work, energy, power, springs)",
+      "config": "{ mode: 'ramp', f0, f1, d, mass } | { mode: 'spring', k, xm, mass } | { mode: 'power', force, speed }",
+      "targets": ["slider:f1", "slider:d", "slider:mass", "slider:k", "slider:xm", "slider:force", "slider:speed", "play", "reset"], "events": ["changed:f1", "changed:d", "changed:mass", "changed:k", "changed:xm", "changed:force", "changed:speed", "played", "reset"],
+      "notes": "Work and energy are computed from the stated rule; the block moves only after Play. Sliders change the numbers and the shaded area together." }
   ]
 }
