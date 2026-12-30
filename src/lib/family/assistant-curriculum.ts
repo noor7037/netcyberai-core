@@ -3,6 +3,8 @@ import { boardNameOf, isPrePrimary, listChildren, syllabusBoardOf, type FamilyCh
 import { consentState } from './consent';
 import { safeLine } from './daily-brain';
 import { familyClaims, withFamilyContext } from './db';
+import { heldBack } from './held-back';
+import { withoutKept } from '@/lib/contracts/kept-questions';
 import { readerChapter, readerTopicKey } from './reader-library';
 import { activeLinks, appSubjectFor, examDatesFor, matchedStudent, schoolBooksFor, schoolSyllabusFor } from './school';
 import { CHILD_TOKEN, indiaDay, type AssistantReader } from './assistant-read';
@@ -149,7 +151,9 @@ async function open(ctx: AssistantReader, chapterKey: string): Promise<Opened | 
   const raw = await readerChapter(found.book, found.chapter);
   // A registered chapter whose file is not there is our fault, not an empty chapter: the call fails and is logged so.
   if (!raw) throw new Error('chapter file missing');
-  return { m, ...found, raw: raw as unknown as RawChapter };
+  // C679: while an improvement group runs on this chapter, its second test's questions are not given here either.
+  const shown = (await heldBack(familyClaims({ accountId: ctx.accountId, tokenVersion: ctx.tokenVersion }), found.chapter.key)) ? withoutKept(raw) : raw;
+  return { m, ...found, raw: shown as unknown as RawChapter };
 }
 const isOpen = (o: Opened | ReturnType<typeof no>): o is Opened => 'raw' in o;
 const headOf = (o: Opened, lang: Lang) => ({ child: CHILD_TOKEN, available: true, subject: o.book.subject, book: o.book.title, chapterKey: o.chapter.key, number: o.chapter.number, title: say(o.chapter.title, lang), language: lang });

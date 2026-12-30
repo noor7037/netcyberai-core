@@ -5,6 +5,7 @@ import { BOOKS } from '@/lib/family/books';
 import { readerChapter, type ReaderChapter } from '@/lib/family/reader-library';
 import { groupOptions, listGroups, makeGroup, practiceFor, readGroup, saveAnswers, stopGroup } from '@/lib/improvement/groups';
 import { writtenOf } from '@/lib/improvement/practice';
+import { itemRef, keptForSecondTest, withoutKept } from '@/lib/contracts/kept-questions';
 import { countRight, groupResult, makeTests, TEST_LENGTH } from '@/lib/improvement/tests';
 import { indiaDate } from '@/lib/time/india';
 
@@ -64,16 +65,50 @@ describe('the two tests', () => {
     expect(makeTests([{ chapter_key: 'u.x', topics: [] }])).toEqual({ ok: false, reason: 'too_few_questions' });
   });
 
-  it('the result counts only children who sat both tests, and the promise is judged only when every one has', () => {
-    const r = groupResult([{ start: 8, end: 12, here: true }, { start: 6, end: 6, here: true }, { start: 5, end: null, here: true }, { start: null, end: null, here: true }], 20, 10);
+  it('every topic of every book keeps up to three questions for second tests: its check still has enough, and none is asked elsewhere in the chapter', async () => {
+    const wrong: string[] = [];
+    for (const book of BOOKS) {
+      for (const chapter of book.chapters) {
+        const raw = await readerChapter(book, chapter);
+        if (!raw) continue;
+        const kept = keptForSecondTest(raw);
+        const shown = withoutKept(raw);
+        const rest = JSON.stringify(shown);
+        raw.topics.forEach((t, n) => {
+          const items = t.check?.items ?? [];
+          const gone = items.filter((i) => kept.has(itemRef(t.id, i.id)));
+          const left = shown.topics[n].check?.items ?? [];
+          if (gone.length > 3 || left.length !== items.length - gone.length || left.length < Math.min(items.length, items.length >= 8 ? (t.check?.draw ?? 0) : 2)) wrong.push(`${chapter.key} ${t.id}`);
+          for (const g of gone) if (rest.includes(JSON.stringify((g.q as { en: string }).en))) wrong.push(`${chapter.key} ${t.id} ${g.id}`);
+        });
+      }
+    }
+    expect(wrong).toEqual([]);
+  }, 60_000);
+
+  it('the second test asks only kept questions and the first none, however often tests are made', async () => {
+    const book = BOOKS.find((b) => b.classLevel === 6 && b.subject === 'science' && b.audience === 'board')!;
+    const chapters = await Promise.all(book.chapters.slice(4, 6).map(async (c) => (await readerChapter(book, c))!));
+    const shown = JSON.stringify(chapters.map(withoutKept));
+    const inApp = (q: string) => shown.includes(JSON.stringify(q));
+    for (let n = 0; n < 20; n += 1) {
+      const made = makeTests(chapters);
+      if (!made.ok) throw new Error('no tests');
+      expect(made.start).toHaveLength(TEST_LENGTH);
+      expect(made.end.filter((q) => inApp(q.q.en))).toEqual([]);
+      expect(made.start.every((q) => inApp(q.q.en))).toBe(true);
+    }
+  });
+
+  it('the result counts only children who sat both tests, and is judged once, when the answers have closed', () => {
+    const some = [{ start: 8, end: 12 }, { start: 6, end: 6 }, { start: 5, end: null }, { start: null, end: null }];
+    const r = groupResult(some, 20, 10, false);
     expect(r).toEqual({ both: 2, children: 4, startPercent: 35, endPercent: 45, points: 10, rose: 1, same: 1, fell: 0, met: null });
-    expect(groupResult([{ start: 8, end: 12, here: true }, { start: 6, end: 6, here: true }], 20, 10).met).toBe(true);
-    expect(groupResult([{ start: 8, end: 9, here: true }], 20, 10).met).toBe(false);
-    // A child who never sat the first test holds the result back too, unless they have left the class.
-    const one = { start: 8, end: 12, here: true };
-    expect(groupResult([one, { start: null, end: null, here: true }], 20, 10).met).toBeNull();
-    expect(groupResult([one, { start: null, end: null, here: false }], 20, 10).met).toBe(true);
-    expect(groupResult([], 20, 10).points).toBeNull();
+    // Two children missed a test: they are not counted, and they do not hold the result up.
+    expect(groupResult(some, 20, 10, true).met).toBe(true);
+    expect(groupResult(some, 20, 11, true).met).toBe(false);
+    expect(groupResult([{ start: 8, end: 12 }], 20, 10, false).met).toBeNull();
+    expect(groupResult([{ start: 8, end: null }], 20, 10, true)).toMatchObject({ points: null, met: null });
   });
 });
 
@@ -156,7 +191,7 @@ describe('the groups', () => {
     expect(await view(t2)).toBeNull();
     expect(await view(accountant)).toBeNull();
     expect(await view(other)).toBeNull();
-    expect(await as(t2, (c) => listGroups(c, actor(t2)))).toEqual([]);
+    expect(await as(t2, (c) => listGroups(c, actor(t2), TODAY))).toEqual([]);
   });
 
   it('the written practice is for those who see the group, and only its own chapters', async () => {
@@ -205,14 +240,49 @@ describe('the groups', () => {
     expect(await save(t1, ASHA, 'start', right.map(() => -1))).toEqual({ ok: false, reason: 'closed' });
     expect(await save(t1, ASHA, 'end', right)).toEqual({ ok: true, right: right.length });
     expect((await view(principal))!.result).toMatchObject({ both: 1, children: 2, points: 100, met: null });
+    expect((await view(principal))!.missed).toEqual([]);
     await save(t1, BILAL, 'end', right.map(() => -1));
-    expect((await view(principal))!.result).toMatchObject({ both: 2, rose: 1, fell: 1, met: true });
+    expect((await view(principal))!.result).toMatchObject({ both: 2, rose: 1, fell: 1, met: null });
+    expect((await view(principal))!.final).toBe(false);
+  });
+
+  it('three days after the last day the result is final: nothing is changed, a missed test is named, and it cannot be stopped', async () => {
+    const shift = (n: number) => db.pg.query(`update improvement_groups set starts_on = starts_on - $2::int, ends_on = ends_on - $2::int where group_id = $1`, [group, n]);
+    const [{ end_test: test }] = (await db.pg.query(`select end_test from improvement_groups where group_id = $1`, [group])).rows;
+    const right = test.map((q: { answer: number }) => q.answer);
+    await db.pg.query(`delete from improvement_answers where group_id = $1 and student_id = $2 and test = 'end'`, [group, BILAL]);
+    await shift(4); // the last day an answer is taken
+    const v = (await view(principal))!;
+    expect(v.closesOn).toBe(TODAY);
+    expect(await save(t1, ASHA, 'end', right)).toEqual({ ok: true, right: right.length });
+    await shift(1);
+    expect((await view(principal))!).toMatchObject({ final: true, missed: ['Bilal'], mayStop: false, result: { both: 1, children: 2, points: 100, met: true } });
+    expect(await save(t1, BILAL, 'end', right)).toEqual({ ok: false, reason: 'closed' });
+    expect(await as(principal, (c) => stopGroup(c, actor(principal), group, TODAY))).toBe(false);
+    // The app's date is not the last word: the database refuses both too.
+    await expect(save(t1, ASHA, 'end', right, plus(-1))).rejects.toThrow(/second test is closed/);
+    await expect(as(principal, (c) => stopGroup(c, actor(principal), group, plus(-1)))).rejects.toThrow(/has ended/);
+    await shift(-5);
+  });
+
+  it('the app learns only whether a chapter is being tested on, and hides its kept questions until the answers close', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const held = (key: string) => db.pg.transaction(async (tx: any) => {
+      await tx.query('set local role family_app');
+      return (await tx.query(`select family.chapter_in_second_test($1) as held`, [key])).rows[0].held;
+    });
+    expect(await held(keys[0])).toBe(true);
+    expect(await held('u.c10.science.jesc1.ch09')).toBe(false);
+    await db.pg.query(`update improvement_groups set ends_on = ends_on - 5, starts_on = starts_on - 5 where group_id = $1`, [group]);
+    expect(await held(keys[0])).toBe(false);
+    await db.pg.query(`update improvement_groups set ends_on = ends_on + 5, starts_on = starts_on + 5 where group_id = $1`, [group]);
+    await expect(as(principal, (c) => c.query(`select family.chapter_in_second_test('x')`))).rejects.toThrow(/permission denied/);
   });
 
   it('the office stops a group; nothing more is entered and what was recorded stays', async () => {
-    expect(await as(t1, (c) => stopGroup(c, actor(t1), group))).toBe(false);
-    expect(await as(principal, (c) => stopGroup(c, actor(principal), group))).toBe(true);
+    expect(await as(t1, (c) => stopGroup(c, actor(t1), group, TODAY))).toBe(false);
+    expect(await as(principal, (c) => stopGroup(c, actor(principal), group, TODAY))).toBe(true);
     expect(await save(t1, ASHA, 'end', [])).toEqual({ ok: false, reason: 'stopped' });
-    expect((await view(principal))!.endIn).toBe(2);
+    expect((await view(principal))!).toMatchObject({ endIn: 1, final: false, result: { met: null } });
   });
 });

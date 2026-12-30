@@ -1,4 +1,4 @@
-import { NEEDS_MORE, words, type Words } from './tests';
+import { NEEDS_MORE, words, type Words } from '@/lib/contracts/kept-questions';
 
 // Written practice for an improvement group (C670): the short and long questions of one of its chapters, with the model
 // answer and one marking point per mark, for the teacher to print. Practice only: neither test asks them and no mark is

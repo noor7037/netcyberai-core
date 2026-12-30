@@ -3510,10 +3510,19 @@ const impResult = async (page) => {
   await db.pg.query(`update improvement_groups set starts_on = starts_on - 29, ends_on = ends_on - 29 where school_id = '${SCHOOL}' and ends_on > current_date + 5`);
   await db.pg.query(`insert into improvement_answers (school_id, group_id, class_id, student_id, test, answers, entered_by)
     select a.school_id, a.group_id, a.class_id, a.student_id, 'end', (select array_agg((q ->> 'answer')::smallint order by n) from jsonb_array_elements(g.end_test) with ordinality x(q, n)), a.entered_by
-      from improvement_answers a join improvement_groups g using (group_id) where a.school_id = '${SCHOOL}' and a.test = 'start' on conflict do nothing`);
+      from improvement_answers a join improvement_groups g using (group_id) where a.school_id = '${SCHOOL}' and a.test = 'start' and g.ends_on >= current_date on conflict do nothing`);
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('[data-imp-result]').first().waitFor({ timeout: 20000 });
 };
+// C679: the answers have closed; the result is final and a child who missed the second test is named.
+const impFinal = async (page) => {
+  await impResult(page);
+  await db.pg.query(`update improvement_groups set starts_on = starts_on - 6, ends_on = ends_on - 6 where school_id = '${SCHOOL}' and ends_on > current_date - 3`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-imp-group] button').first().click();
+  await page.locator('[data-imp-missed]').waitFor({ timeout: 20000 });
+};
+const impFinalDone = async (page) => ((await page.locator('[data-imp-enter]').count()) === 0 ? null : 'answers can still be entered after the result is final');
 const impResultDone = async (page) => ((await page.locator('[data-imp-result]').count()) > 0 ? null : 'no result is shown');
 const impHindi = async (page) => {
   await impGroup(page);
@@ -8031,6 +8040,7 @@ const SCREENS = [
   ['principal', 'c668-group', '/app/exams/improvement', impGroup, impGroupDone],
   ['principal', 'c668-answers', '/app/exams/improvement', impAnswers, impAnswersDone],
   ['principal', 'c668-result', '/app/exams/improvement', impResult, impResultDone],
+  ['principal', 'c679-final', '/app/exams/improvement', impFinal, impFinalDone],
   ['principal', 'c668-hindi', '/app/exams/improvement', impHindi, async () => null],
   ['principal', 'c670-practice', '/app/exams/improvement', impPractice(false), impPracticeDone],
   ['principal', 'c670-sheet', '/app/exams/improvement', impSheet(false), impSheetDone],

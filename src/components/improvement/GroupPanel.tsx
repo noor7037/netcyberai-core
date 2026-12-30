@@ -64,7 +64,7 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
     void load();
   }
   const printIn = (l: Lang) => print(<Paper paper={paper} lang={l} test={group.open} title={`${group.className} · ${say(l, subjectKey(group.subject))}`} />);
-  const score = (n: number | null) => (n === null ? t('imp.notYet') : `${n} / ${group.questions}`);
+  const score = (n: number | null) => (n === null ? t(group.final ? 'imp.missedOne' : 'imp.notYet') : `${n} / ${group.questions}`);
 
   return (
     <section lang={lang} data-imp-panel className="flex max-w-3xl flex-col gap-4">
@@ -76,10 +76,10 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
         <ul className="list-disc pl-5">{group.chapters.map((c) => <li key={c.key}>{`${c.number}. ${c.title[lang]}`}</li>)}</ul>
         <Result g={group} />
       </div>
-      {!group.stopped && (
+      {!group.stopped && !group.final && (
         <div className={CARD}>
           <h3 className="text-base font-bold">{t(group.open === 'start' ? 'imp.paper.start' : 'imp.paper.end')}</h3>
-          <p>{t(group.open === 'start' ? 'imp.paper.startHow' : 'imp.paper.endHow', { day: dayWords(group.endOpensOn, lang) })}</p>
+          <p>{t(group.open === 'start' ? 'imp.paper.startHow' : 'imp.paper.endHow', { day: dayWords(group.open === 'start' ? group.endOpensOn : group.closesOn, lang) })}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" data-imp-print className={PRIMARY} onClick={() => printIn('en')}>{t('imp.print.en')}</button>
             <button type="button" className={QUIET} onClick={() => printIn('hi')}>{t('imp.print.hi')}</button>
@@ -93,7 +93,7 @@ export function GroupPanel({ groupId, onBack }: { groupId: string; onBack: () =>
             <li key={c.studentId} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
               <span className="min-w-[8rem] flex-1 text-base font-semibold">{c.name}{!c.here && <span className="block text-sm font-normal">{t('imp.left')}</span>}</span>
               <span>{t('imp.scores', { start: score(c.start), end: score(c.end) })}</span>
-              {!group.stopped && (
+              {!group.stopped && !group.final && (
                 <button type="button" data-imp-enter className={QUIET} aria-label={`${t('imp.enter')}: ${c.name}`} onClick={() => setEntering(c)}>
                   {t(c[group.open] === null ? 'imp.enter' : 'imp.change')}
                 </button>

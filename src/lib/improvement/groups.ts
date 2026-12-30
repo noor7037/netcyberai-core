@@ -20,6 +20,9 @@ export const MAX_CHAPTERS = 6;
 const DAYS = 30;
 // The second paper opens this many days before the last day; the first test's answers close then (the table's own rule).
 const OPENS_BEFORE = 2;
+// The second test's answers are entered or corrected until this many days after the last day; then the result is final
+// (C679, the table's own rule too).
+const CLOSES_AFTER = 3;
 
 type Sql = Pick<PoolClient, 'query'>;
 export type Actor = { schoolId: string; userId: string; role: SchoolRole };
@@ -27,6 +30,7 @@ export type TestName = 'start' | 'end';
 
 const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 export const endOpensOn = (endsOn: string) => addDays(endsOn, -OPENS_BEFORE);
+export const closesOn = (endsOn: string) => addDays(endsOn, CLOSES_AFTER);
 
 // ---- what a group can be made of ----------------------------------------------------------------------------------
 
@@ -147,6 +151,9 @@ export type GroupHead = {
   startsOn: string;
   endsOn: string;
   endOpensOn: string;
+  closesOn: string; // the last day an answer can be entered
+  final: boolean; // that day has passed: the result no longer changes
+  missed: string[]; // once final: who did not sit both tests, so is not counted
   targetPoints: number;
   questions: number;
   stopped: boolean;
@@ -182,9 +189,10 @@ function childrenOf(row: Row): GroupChild[] {
     endAnswers: c.end,
   }));
 }
-function headOf(row: Row): GroupHead {
+function headOf(row: Row, today: string): GroupHead {
   const children = childrenOf(row);
   const endsOn = row.ends_on as string;
+  const final = row.stopped_at === null && today > closesOn(endsOn);
   return {
     groupId: row.group_id as string,
     className: row.class_name as string,
@@ -193,29 +201,32 @@ function headOf(row: Row): GroupHead {
     startsOn: row.starts_on as string,
     endsOn,
     endOpensOn: endOpensOn(endsOn),
+    closesOn: closesOn(endsOn),
+    final,
+    missed: final ? children.filter((c) => c.start === null || c.end === null).map((c) => c.name) : [],
     targetPoints: Number(row.target_points),
     questions: row.start_test.length,
     stopped: row.stopped_at !== null,
-    result: groupResult(children, row.start_test.length, Number(row.target_points)),
+    result: groupResult(children, row.start_test.length, Number(row.target_points), final),
     startIn: children.filter((c) => c.start !== null).length,
     endIn: children.filter((c) => c.end !== null).length,
   };
 }
 
-export async function listGroups(db: Sql, actor: Actor): Promise<GroupHead[]> {
+export async function listGroups(db: Sql, actor: Actor, today: string): Promise<GroupHead[]> {
   if (!IMPROVEMENT_READERS.includes(actor.role)) return [];
-  return ((await db.query(`${SELECT} order by g.created_at desc limit 50`, [actor.schoolId])).rows as Row[]).map(headOf);
+  return ((await db.query(`${SELECT} order by g.created_at desc limit 50`, [actor.schoolId])).rows as Row[]).map((r) => headOf(r, today));
 }
 
 export async function readGroup(db: Sql, actor: Actor, groupId: string, today: string): Promise<GroupView | null> {
   if (!IMPROVEMENT_READERS.includes(actor.role)) return null;
   const row = (await db.query(`${SELECT} and g.group_id = $2`, [actor.schoolId, groupId])).rows[0] as Row | undefined;
   if (!row) return null;
-  const head = headOf(row);
+  const head = headOf(row, today);
   const paper = (test: TestQuestion[]): PaperQuestion[] => test.map((q) => ({ q: q.q, options: q.options }));
   const open: TestName = today >= head.endOpensOn ? 'end' : 'start';
   // The second paper is not sent before it opens, so nobody teaches to its questions.
-  return { ...head, children: childrenOf(row), open, papers: { start: paper(row.start_test), end: open === 'end' ? paper(row.end_test) : null }, mayStop: IMPROVEMENT_MAKERS.includes(actor.role) && !head.stopped };
+  return { ...head, children: childrenOf(row), open, papers: { start: paper(row.start_test), end: open === 'end' ? paper(row.end_test) : null }, mayStop: IMPROVEMENT_MAKERS.includes(actor.role) && !head.stopped && !head.final };
 }
 
 // One chapter's written practice (C670). Null when the person may not see the group (the table's own row security
@@ -244,6 +255,7 @@ export async function saveAnswers(db: PoolClient, actor: Actor, input: { groupId
   const endOpen = today >= endOpensOn(row.ends_on as string);
   if (input.test === 'start' && endOpen) return { ok: false, reason: 'closed' };
   if (input.test === 'end' && !endOpen) return { ok: false, reason: 'not_open' };
+  if (today > closesOn(row.ends_on as string)) return { ok: false, reason: 'closed' };
   const test = input.test === 'start' ? row.start_test : row.end_test;
   if (input.answers.length !== test.length || !input.answers.every((a, i) => Number.isInteger(a) && a >= -1 && a < test[i].options.length)) return { ok: false, reason: 'answers' };
   const right = countRight(test, input.answers);
@@ -267,9 +279,10 @@ export async function saveAnswers(db: PoolClient, actor: Actor, input: { groupId
   return { ok: true, right };
 }
 
-export async function stopGroup(db: PoolClient, actor: Actor, groupId: string): Promise<boolean> {
+// A group is stopped only while it runs: a final result stays on record as it is.
+export async function stopGroup(db: PoolClient, actor: Actor, groupId: string, today: string): Promise<boolean> {
   if (!IMPROVEMENT_MAKERS.includes(actor.role)) return false;
-  const done = await db.query(`update improvement_groups set stopped_by = $3, stopped_at = now() where school_id = $1 and group_id = $2 and stopped_at is null returning group_id`, [actor.schoolId, groupId, actor.userId]);
+  const done = await db.query(`update improvement_groups set stopped_by = $3, stopped_at = now() where school_id = $1 and group_id = $2 and stopped_at is null and ends_on >= $4::date returning group_id`, [actor.schoolId, groupId, actor.userId, addDays(today, -CLOSES_AFTER)]);
   if (!done.rows[0]) return false;
   await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'improvement.group_stopped', targetType: 'improvement_groups', targetId: groupId });
   return true;
