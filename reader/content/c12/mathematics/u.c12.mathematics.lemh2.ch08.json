@@ -1,0 +1,2777 @@
+{
+ "chapter_key": "u.c12.mathematics.lemh2.ch08",
+ "class": 12,
+ "subject_id": "mathematics",
+ "book": "lemh2",
+ "number": 8,
+ "title": {
+  "en": "Application of Integrals",
+  "hi": "समाकलन के अनुप्रयोग"
+ },
+ "big_idea": {
+  "en": "The definite integral measures the area of a region with a curved boundary, by adding thinner and thinner strips until the estimate becomes exact.",
+  "hi": "निश्चित समाकल मुड़ी सीमा वाले क्षेत्र का क्षेत्रफल नापता है, पतली से पतली पट्टियाँ जोड़कर, जब तक अंदाज़ा सटीक न हो जाए।"
+ },
+ "outcomes": [
+  {
+   "en": "Explain how a curved region is measured by strips and why the integral is the exact answer.",
+   "hi": "बताना कि घुमावदार क्षेत्र पट्टियों से कैसे नापा जाता है और समाकल सटीक उत्तर क्यों है।"
+  },
+  {
+   "en": "Set up and evaluate the integral for the area under a simple curve between two limits.",
+   "hi": "दो सीमाओं के बीच सरल वक्र के नीचे के क्षेत्रफल का समाकल बनाना और हल करना।"
+  },
+  {
+   "en": "Handle a region that lies below the x-axis without reporting a negative area.",
+   "hi": "x-अक्ष के नीचे के क्षेत्र को ऋणात्मक क्षेत्रफल बताए बिना सँभालना।"
+  },
+  {
+   "en": "Use an area integral in a real measurement, such as paint, grass or distance from a speed graph.",
+   "hi": "असली नाप में क्षेत्रफल वाले समाकल का इस्तेमाल करना, जैसे पेंट, घास या चाल-ग्राफ से दूरी।"
+  }
+ ],
+ "minutes": 90,
+ "hook": {
+  "scene": {
+   "en": "A farmer stands at the corner of a field whose fourth side follows a canal that bends the whole way. He knows the price per square metre but cannot use length times breadth on a bent side.",
+   "hi": "एक किसान खेत के कोने पर खड़ा है जिसकी चौथी भुजा पूरे रास्ते मुड़ती नहर के साथ चलती है। उसे प्रति वर्ग मीटर दाम पता है, पर मुड़ी भुजा पर लंबाई गुणा चौड़ाई नहीं लगा सकता।"
+  },
+  "question": {
+   "en": "How can the exact area of a field with one curved side be found?",
+   "hi": "एक मुड़ी भुजा वाले खेत का सटीक क्षेत्रफल कैसे निकाला जा सकता है?"
+  },
+  "answered_in": "t02"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction: finding areas of curved regions",
+    "hi": "भूमिका: घुमावदार आकृतियों का क्षेत्रफल"
+   },
+   "short": {
+    "en": "Areas of curved regions",
+    "hi": "घुमावदार आकृतियों का क्षेत्रफल"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Explain why the area formulas of rectangles and triangles cannot measure a region with a curved side.",
+     "hi": "बताना कि आयत और त्रिभुज के क्षेत्रफल के सूत्र घुमावदार भुजा वाले क्षेत्र को क्यों नहीं नाप सकते।"
+    },
+    {
+     "en": "Break a curved region into thin strips and see the area as the sum of the strips.",
+     "hi": "घुमावदार क्षेत्र को पतली पट्टियों में बाँटना और क्षेत्रफल को उन पट्टियों के जोड़ के रूप में देखना।"
+    },
+    {
+     "en": "Say why thinner strips give a closer answer.",
+     "hi": "पतली पट्टियाँ ज़्यादा सही उत्तर क्यों देती हैं, यह बताना।"
+    }
+   ],
+   "ncert": [
+    "8.1"
+   ],
+   "terms": [
+    {
+     "en": "Curved region",
+     "hi": "घुमावदार क्षेत्र",
+     "gloss": {
+      "en": "A flat area with at least one side that bends instead of running straight.",
+      "hi": "ऐसा सपाट क्षेत्र जिसकी कम से कम एक भुजा सीधी न होकर मुड़ती है।"
+     }
+    },
+    {
+     "en": "Thin strip",
+     "hi": "पतली पट्टी",
+     "gloss": {
+      "en": "A very narrow rectangle used to fill a curved region so its area can be added up.",
+      "hi": "बहुत पतला आयत जिससे घुमावदार क्षेत्र भरकर उसका क्षेत्रफल जोड़ा जाता है।"
+     }
+    },
+    {
+     "en": "Estimate",
+     "hi": "अंदाज़ा",
+     "gloss": {
+      "en": "A close answer found by counting or adding, before the exact value is calculated.",
+      "hi": "गिनकर या जोड़कर निकाला गया लगभग उत्तर, सटीक मान से पहले।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: definite integrals as the limit of a sum",
+      "hi": "कक्षा 11: निश्चित समाकल, योग की सीमा के रूप में"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From Class 11: the definite integral of a positive function from a to b gives",
+       "hi": "कक्षा 11 से: a से b तक किसी धनात्मक फलन का निश्चित समाकल देता है"
+      },
+      "options": [
+       {
+        "en": "the area between the curve and the x-axis",
+        "hi": "वक्र और x-अक्ष के बीच का क्षेत्रफल"
+       },
+       {
+        "en": "the highest value of the function",
+        "hi": "फलन का सबसे बड़ा मान"
+       },
+       {
+        "en": "the length of the curve",
+        "hi": "वक्र की लंबाई"
+       },
+       {
+        "en": "the slope of the curve",
+        "hi": "वक्र की ढाल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Adding thin strips of height f(x) and width dx gives exactly that area.",
+        "hi": "ऊँचाई f(x) और चौड़ाई dx की पतली पट्टियाँ जोड़ने से ठीक वही क्षेत्रफल मिलता है।"
+       },
+       {
+        "en": "The maximum is a value of the function, not an area.",
+        "hi": "अधिकतम मान फलन का मान है, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "Curve length needs a different formula entirely.",
+        "hi": "वक्र की लंबाई का सूत्र बिलकुल अलग होता है।"
+       },
+       {
+        "en": "A slope comes from differentiating, not integrating.",
+        "hi": "ढाल विभेदन से मिलती है, समाकलन से नहीं।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A farmer in Punjab stands at the corner of a field. Three sides are straight bunds; the fourth follows a canal that bends the whole way.",
+      "hi": "पंजाब में एक किसान खेत के कोने पर खड़ा है। तीन तरफ़ सीधी मेड़ें हैं; चौथी तरफ़ नहर है जो पूरे रास्ते मुड़ती रहती है।"
+     },
+     "question": {
+      "en": "He knows the price per square metre. How does he find the area of a field with one bent side?",
+      "hi": "उसे प्रति वर्ग मीटर दाम पता है। एक मुड़ी भुजा वाले खेत का क्षेत्रफल वह कैसे निकाले?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Why the old formulas stop working",
+      "hi": "पुराने सूत्र काम क्यों नहीं करते"
+     },
+     "plain": {
+      "en": "A rectangle's area is length times breadth. That works because the top edge is the same height everywhere.",
+      "hi": "आयत का क्षेत्रफल लंबाई गुणा चौड़ाई होता है। यह इसलिए चलता है कि ऊपर की भुजा हर जगह एक ही ऊँचाई पर है।"
+     },
+     "body": [
+      {
+       "en": "A field with a canal along one side is not the same height everywhere. Near the bend it is narrower than at the ends.",
+       "hi": "एक तरफ़ नहर वाला खेत हर जगह एक सी ऊँचाई का नहीं होता। मोड़ के पास वह सिरों से पतला है।"
+      },
+      {
+       "en": "So one multiplication cannot describe it. We need to add up many small pieces instead.",
+       "hi": "इसलिए एक गुणा से यह नहीं नापा जा सकता। हमें कई छोटे हिस्से जोड़ने पड़ेंगे।"
+      },
+      {
+       "en": "Cut the field into thin strips running from the straight side to the canal. Each strip is almost a rectangle.",
+       "hi": "खेत को सीधी भुजा से नहर तक जाती पतली पट्टियों में काटो। हर पट्टी लगभग आयत है।"
+      },
+      {
+       "en": "Add the strips and you have the area. Make them thinner and the answer gets closer to the true one.",
+       "hi": "पट्टियाँ जोड़ो तो क्षेत्रफल मिल जाता है। उन्हें पतला करते जाओ तो उत्तर सही मान के और पास जाता है।"
+      }
+     ],
+     "board": {
+      "en": "Area = lim(n→∞) Σ f(x) Δx, which is the definite integral of f from a to b.",
+      "hi": "क्षेत्रफल = lim(n→∞) Σ f(x) Δx, यानी a से b तक f का निश्चित समाकल।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A curved region broken into strips",
+      "hi": "घुमावदार क्षेत्र, पट्टियों में बँटा"
+     },
+     "caption": {
+      "en": "The shaded part is the curved region. The thin strips are the rectangles we add instead of measuring the curve directly.",
+      "hi": "छाया वाला भाग घुमावदार क्षेत्र है। पतली पट्टियाँ वे आयत हैं जिन्हें हम वक्र को सीधे नापने की जगह जोड़ते हैं।"
+     },
+     "alt": {
+      "en": "A curved boundary over a shaded area, with narrow vertical strips marked and labels for the curve, the strips and the estimate.",
+      "hi": "छाया वाले क्षेत्र के ऊपर घुमावदार सीमा, उसमें खड़ी पतली पट्टियाँ, और वक्र, पट्टियों और अंदाज़े के लेबल।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"280\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><line x1=\"28\" y1=\"200\" x2=\"338\" y2=\"200\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"44\" y1=\"226\" x2=\"44\" y2=\"30\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M60.0,200 L60.0,190.0 L90.0,150.0 L120.0,116.0 L150.0,96.0 L180.0,88.0 L210.0,96.0 L240.0,116.0 L270.0,150.0 L300.0,190.0 L300.0,200 Z\" fill=\"#E3EEF9\" stroke=\"none\"/><rect x=\"60.0\" y=\"165.4\" width=\"18.5\" height=\"34.6\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"78.5\" y=\"142.2\" width=\"18.5\" height=\"57.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"96.9\" y=\"121.2\" width=\"18.5\" height=\"78.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"115.4\" y=\"106.8\" width=\"18.5\" height=\"93.2\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"133.8\" y=\"95.4\" width=\"18.5\" height=\"104.6\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"152.3\" y=\"90.5\" width=\"18.5\" height=\"109.5\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"170.8\" y=\"90.5\" width=\"18.5\" height=\"109.5\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"189.2\" y=\"90.5\" width=\"18.5\" height=\"109.5\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"207.7\" y=\"95.4\" width=\"18.5\" height=\"104.6\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"226.2\" y=\"106.8\" width=\"18.5\" height=\"93.2\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"244.6\" y=\"121.2\" width=\"18.5\" height=\"78.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"263.1\" y=\"142.2\" width=\"18.5\" height=\"57.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><rect x=\"281.5\" y=\"165.4\" width=\"18.5\" height=\"34.6\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"0.9\" opacity=\"0.85\"/><path d=\"M60.0,190.0 L90.0,150.0 L120.0,116.0 L150.0,96.0 L180.0,88.0 L210.0,96.0 L240.0,116.0 L270.0,150.0 L300.0,190.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"curve\" class=\"t\" x=\"56\" y=\"46\" text-anchor=\"start\"/><text data-t=\"strips\" class=\"t\" x=\"16\" y=\"232\" text-anchor=\"start\"/><text data-t=\"est\" class=\"t\" x=\"16\" y=\"258\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A curved region",
+       "hi": "घुमावदार क्षेत्र"
+      },
+      "curve": {
+       "en": "curve, not a straight line",
+       "hi": "घुमावदार रेखा, सीधी नहीं"
+      },
+      "strips": {
+       "en": "thin strips fill it",
+       "hi": "पतली पट्टियाँ इसे भरती हैं"
+      },
+      "est": {
+       "en": "estimate, then exact",
+       "hi": "पहले अंदाज़ा, फिर सटीक"
+      }
+     },
+     "notice": [
+      {
+       "en": "The strips reach the curve at different heights.",
+       "hi": "पट्टियाँ वक्र तक अलग-अलग ऊँचाई पर पहुँचती हैं।"
+      },
+      {
+       "en": "Every strip is a rectangle, so its area is easy.",
+       "hi": "हर पट्टी आयत है, इसलिए उसका क्षेत्रफल आसान है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A region is bounded by a curve on top, the x-axis below, and the lines x = 0 and x = 4. Its height at x is about 4 - x²/4, in metres. Estimate its area with four strips of width 1 m.",
+      "hi": "एक क्षेत्र के ऊपर वक्र, नीचे x-अक्ष और x = 0 और x = 4 की रेखाएँ हैं। x पर ऊँचाई लगभग 4 - x²/4 मीटर है। 1 मीटर चौड़ी चार पट्टियों से इसका क्षेत्रफल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Heights at x = 0, 1, 2, 3, 4 are 4, 3.75, 3, 1.75 and 0 metres.",
+       "hi": "x = 0, 1, 2, 3, 4 पर ऊँचाइयाँ 4, 3.75, 3, 1.75 और 0 मीटर हैं।"
+      },
+      {
+       "en": "Take each strip's height at its left edge: 4, 3.75, 3 and 1.75.",
+       "hi": "हर पट्टी की ऊँचाई उसके बाएँ सिरे पर लो: 4, 3.75, 3 और 1.75।"
+      },
+      {
+       "en": "Each strip is 1 m wide, so the sum is 4 + 3.75 + 3 + 1.75 = 12.5.",
+       "hi": "हर पट्टी 1 मीटर चौड़ी है, इसलिए जोड़ 4 + 3.75 + 3 + 1.75 = 12.5 है।"
+      },
+      {
+       "en": "The estimate is 12.5 square metres. The true value is a little less, because the left edge is the tallest point of each strip.",
+       "hi": "अंदाज़ा 12.5 वर्ग मीटर है। सही मान थोड़ा कम है, क्योंकि बायाँ सिरा हर पट्टी का सबसे ऊँचा बिंदु है।"
+      }
+     ],
+     "answer": {
+      "en": "About 12.5 square metres.",
+      "hi": "लगभग 12.5 वर्ग मीटर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Same region, same heights, but take each strip's height at its right edge.",
+       "hi": "वही क्षेत्र, वही ऊँचाइयाँ, पर हर पट्टी की ऊँचाई दाएँ सिरे पर लो।"
+      },
+      "shown": [
+       {
+        "en": "Right-edge heights are 3.75, 3, 1.75 and 0.",
+        "hi": "दाएँ सिरे की ऊँचाइयाँ 3.75, 3, 1.75 और 0 हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the sum of the four right-edge strips?",
+        "hi": "चारों दाएँ-सिरे वाली पट्टियों का जोड़ क्या है?"
+       },
+       "options": [
+        {
+         "en": "12.5 square metres",
+         "hi": "12.5 वर्ग मीटर"
+        },
+        {
+         "en": "8.5 square metres",
+         "hi": "8.5 वर्ग मीटर"
+        },
+        {
+         "en": "10.5 square metres",
+         "hi": "10.5 वर्ग मीटर"
+        },
+        {
+         "en": "4 square metres",
+         "hi": "4 वर्ग मीटर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the left-edge sum from the worked example.",
+         "hi": "यह उदाहरण का बाएँ-सिरे वाला जोड़ है।"
+        },
+        {
+         "en": "3.75 + 3 + 1.75 + 0 = 8.5.",
+         "hi": "3.75 + 3 + 1.75 + 0 = 8.5।"
+        },
+        {
+         "en": "Check the addition again.",
+         "hi": "जोड़ फिर से जाँचो।"
+        },
+        {
+         "en": "That is the width of one strip, not a sum of four.",
+         "hi": "यह एक पट्टी की चौड़ाई है, चार का जोड़ नहीं।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count how many strips there would be if each were half a metre wide.",
+      "hi": "गिनो कि अगर हर पट्टी आधा मीटर चौड़ी हो तो कितनी पट्टियाँ बनेंगी।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A region 4 m wide is cut into strips 0.5 m wide. How many strips?",
+       "hi": "4 मीटर चौड़े क्षेत्र को 0.5 मीटर चौड़ी पट्टियों में काटा जाए। कितनी पट्टियाँ बनेंगी?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Sixteen would be strips of 0.25 m.",
+        "hi": "सोलह पट्टियाँ 0.25 मीटर चौड़ी होंगी।"
+       },
+       {
+        "en": "That is the width in metres, not the number of strips.",
+        "hi": "यह चौड़ाई मीटर में है, पट्टियों की संख्या नहीं।"
+       },
+       {
+        "en": "4 divided by 0.5 is 8.",
+        "hi": "4 को 0.5 से भाग दो तो 8 आता है।"
+       },
+       {
+        "en": "Two strips would be 1 m each.",
+        "hi": "दो पट्टियाँ हों तो हर एक 1 मीटर की होगी।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Thinner strips change the shape of the region, so the answer changes with them.",
+      "hi": "पतली पट्टियाँ क्षेत्र का आकार बदल देती हैं, इसलिए उत्तर भी उनके साथ बदलता है।"
+     },
+     "right": {
+      "en": "The region stays the same; thinner strips fit its edge better, so the sum gets closer to the true area.",
+      "hi": "क्षेत्र वही रहता है; पतली पट्टियाँ उसके किनारे पर ज़्यादा अच्छी बैठती हैं, इसलिए जोड़ सही क्षेत्रफल के और पास जाता है।"
+     },
+     "why": {
+      "en": "Every strip is inside or just under the curve. Making strips thinner only removes the gaps at the stepped edge.",
+      "hi": "हर पट्टी वक्र के अंदर या ठीक नीचे है। पट्टियाँ पतली करने से सिर्फ़ सीढ़ीनुमा किनारे के खाली हिस्से हटते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A curved side cannot be measured by one length times one breadth.",
+       "hi": "मुड़ी भुजा को एक लंबाई गुणा एक चौड़ाई से नहीं नापा जा सकता।"
+      },
+      {
+       "en": "Cut the region into thin strips; each strip is nearly a rectangle.",
+       "hi": "क्षेत्र को पतली पट्टियों में काटो; हर पट्टी लगभग आयत है।"
+      },
+      {
+       "en": "Adding the strips gives an estimate; thinner strips give a closer one.",
+       "hi": "पट्टियाँ जोड़ने से अंदाज़ा मिलता है; पतली पट्टियाँ ज़्यादा सही अंदाज़ा देती हैं।"
+      },
+      {
+       "en": "The exact answer is the limit of that sum, the definite integral.",
+       "hi": "सटीक उत्तर उस जोड़ की सीमा है, यानी निश्चित समाकल।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The farmer measures the straight width of the field at many points along the canal, multiplies each by the small spacing, and adds them. That sum is his area, and it is exactly what the integral does.",
+      "hi": "किसान नहर के किनारे-किनारे कई जगहों पर खेत की सीधी चौड़ाई नापता है, हर एक को छोटी दूरी से गुणा करता है, और जोड़ देता है। वही जोड़ उसका क्षेत्रफल है, और समाकल ठीक यही करता है।"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "This topic only sets up the idea of strips; the area labs in the next topic measure the parabola, the circle and a region below the axis.",
+    "hi": "यह टॉपिक सिर्फ़ पट्टियों का विचार बनाता है; अगले टॉपिक की लैब परवलय, वृत्त और अक्ष के नीचे के क्षेत्र को नापती हैं।"
+   },
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A field has one curved side. Which measurement cannot give its area directly?",
+       "hi": "एक खेत की एक भुजा मुड़ी है। कौन सी नाप उसका क्षेत्रफल सीधे नहीं दे सकती?"
+      },
+      "options": [
+       {
+        "en": "Adding thin strips",
+        "hi": "पतली पट्टियाँ जोड़ना"
+       },
+       {
+        "en": "Counting squares on graph paper",
+        "hi": "ग्राफ़ कागज़ पर वर्ग गिनना"
+       },
+       {
+        "en": "Integrating the height along the width",
+        "hi": "चौड़ाई के साथ ऊँचाई का समाकल"
+       },
+       {
+        "en": "Length times breadth",
+        "hi": "लंबाई गुणा चौड़ाई"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Strips are exactly the method that works.",
+        "hi": "पट्टियाँ ही वह तरीक़ा हैं जो चलता है।"
+       },
+       {
+        "en": "Counting squares gives an estimate that improves with smaller squares.",
+        "hi": "वर्ग गिनने से अंदाज़ा मिलता है जो छोटे वर्गों से बेहतर होता है।"
+       },
+       {
+        "en": "Integrating is the exact version of the strip sum.",
+        "hi": "समाकलन पट्टियों के जोड़ का सटीक रूप है।"
+       },
+       {
+        "en": "One multiplication assumes the same height everywhere.",
+        "hi": "एक गुणा मानता है कि ऊँचाई हर जगह एक जैसी है।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Each strip in an estimate is treated as",
+       "hi": "अंदाज़े में हर पट्टी को माना जाता है"
+      },
+      "options": [
+       {
+        "en": "a rectangle",
+        "hi": "आयत"
+       },
+       {
+        "en": "a circle",
+        "hi": "वृत्त"
+       },
+       {
+        "en": "a curve",
+        "hi": "वक्र"
+       },
+       {
+        "en": "a triangle",
+        "hi": "त्रिभुज"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A strip has one height and one width, so it is a rectangle.",
+        "hi": "पट्टी की एक ऊँचाई और एक चौड़ाई है, इसलिए वह आयत है।"
+       },
+       {
+        "en": "A circle would leave gaps at every edge.",
+        "hi": "वृत्त हर किनारे पर खाली जगह छोड़ेगा।"
+       },
+       {
+        "en": "The curve is the boundary being measured, not a strip.",
+        "hi": "वक्र वह सीमा है जिसे नापा जा रहा है, पट्टी नहीं।"
+       },
+       {
+        "en": "A triangle needs a slanted top, which is the next refinement.",
+        "hi": "त्रिभुज के लिए तिरछा ऊपर चाहिए, जो अगला सुधार है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Doubling the number of strips of the same region makes the estimate",
+       "hi": "एक ही क्षेत्र की पट्टियों की संख्या दोगुनी करने से अंदाज़ा"
+      },
+      "options": [
+       {
+        "en": "worse",
+        "hi": "ख़राब"
+       },
+       {
+        "en": "closer to the true area",
+        "hi": "सही क्षेत्रफल के पास"
+       },
+       {
+        "en": "exactly the true area",
+        "hi": "ठीक सही क्षेत्रफल"
+       },
+       {
+        "en": "unrelated to the true area",
+        "hi": "सही क्षेत्रफल से बेमेल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "More strips fit the edge better, not worse.",
+        "hi": "ज़्यादा पट्टियाँ किनारे पर बेहतर बैठती हैं, ख़राब नहीं।"
+       },
+       {
+        "en": "Each strip is narrower, so the stepped edge hugs the curve more closely.",
+        "hi": "हर पट्टी पतली है, इसलिए सीढ़ीनुमा किनारा वक्र से ज़्यादा चिपकता है।"
+       },
+       {
+        "en": "It only becomes exact in the limit, not at a finite count.",
+        "hi": "यह सिर्फ़ सीमा में सटीक होता है, सीमित संख्या पर नहीं।"
+       },
+       {
+        "en": "The estimate always relates to the true area.",
+        "hi": "अंदाज़ा हमेशा सही क्षेत्रफल से जुड़ा रहता है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In the worked example the left-edge sum was 12.5 square metres. Why is the true area a little less?",
+       "hi": "उदाहरण में बाएँ सिरे वाला जोड़ 12.5 वर्ग मीटर था। सही क्षेत्रफल थोड़ा कम क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Adding four numbers is never exact",
+        "hi": "चार संख्याएँ जोड़ना कभी सटीक नहीं होता"
+       },
+       {
+        "en": "The strips were measured in the wrong unit",
+        "hi": "पट्टियाँ ग़लत इकाई में नापी गईं"
+       },
+       {
+        "en": "Each left edge is the tallest point of its strip, so the strips overhang the curve",
+        "hi": "हर बायाँ सिरा अपनी पट्टी का सबसे ऊँचा बिंदु है, इसलिए पट्टियाँ वक्र से बाहर निकलती हैं"
+       },
+       {
+        "en": "The curve goes below the x-axis",
+        "hi": "वक्र x-अक्ष के नीचे जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The addition was correct; the strip heights were the approximation.",
+        "hi": "जोड़ सही था; पट्टियों की ऊँचाई अंदाज़ा थी।"
+       },
+       {
+        "en": "The unit was metres throughout.",
+        "hi": "इकाई हर जगह मीटर थी।"
+       },
+       {
+        "en": "On a falling curve the left edge is the highest, so every strip is a little too tall.",
+        "hi": "घटते वक्र पर बायाँ सिरा सबसे ऊँचा है, इसलिए हर पट्टी थोड़ी ज़्यादा ऊँची है।"
+       },
+       {
+        "en": "The region here is above the axis throughout.",
+        "hi": "यहाँ क्षेत्र पूरा अक्ष के ऊपर है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A region is 6 m wide and is cut into strips 0.25 m wide. How many strips?",
+       "hi": "एक क्षेत्र 6 मीटर चौड़ा है और उसे 0.25 मीटर चौड़ी पट्टियों में काटा जाता है। कितनी पट्टियाँ?"
+      },
+      "options": [
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Forty-eight strips would be 0.125 m each.",
+        "hi": "अड़तालीस पट्टियाँ 0.125 मीटर की होंगी।"
+       },
+       {
+        "en": "That is the width in metres.",
+        "hi": "यह चौड़ाई मीटर में है।"
+       },
+       {
+        "en": "Twelve strips would be 0.5 m each.",
+        "hi": "बारह पट्टियाँ 0.5 मीटर की होंगी।"
+       },
+       {
+        "en": "6 divided by 0.25 is 24.",
+        "hi": "6 को 0.25 से भाग दो तो 24।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which statement about the strip method is true?",
+       "hi": "पट्टियों के तरीक़े के बारे में कौन सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "It gives an estimate that improves as strips get thinner",
+        "hi": "यह अंदाज़ा देता है जो पट्टियाँ पतली होने पर बेहतर होता है"
+       },
+       {
+        "en": "It only works for straight-sided regions",
+        "hi": "यह सिर्फ़ सीधी भुजाओं वाले क्षेत्रों पर चलता है"
+       },
+       {
+        "en": "It changes the shape of the region",
+        "hi": "यह क्षेत्र का आकार बदल देता है"
+       },
+       {
+        "en": "It gives the exact area with any number of strips",
+        "hi": "किसी भी संख्या की पट्टियों से सटीक क्षेत्रफल देता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "More strips mean a smaller stepped gap, so a closer answer.",
+        "hi": "ज़्यादा पट्टियों का मतलब छोटा सीढ़ीनुमा खाली हिस्सा, यानी करीब उत्तर।"
+       },
+       {
+        "en": "It is built for curved regions; straight ones are the easy case.",
+        "hi": "यह मुड़े क्षेत्रों के लिए बना है; सीधे तो आसान हैं।"
+       },
+       {
+        "en": "The region is fixed; only the fit changes.",
+        "hi": "क्षेत्र वही रहता है; सिर्फ़ बैठक बदलती है।"
+       },
+       {
+        "en": "Exactness comes only in the limit of infinitely many strips.",
+        "hi": "सटीकता सिर्फ़ असीमित पतली पट्टियों की सीमा में आती है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The strip method is the idea behind",
+       "hi": "पट्टियों का तरीक़ा किसका विचार है"
+      },
+      "options": [
+       {
+        "en": "the midpoint of a line",
+        "hi": "रेखा के मध्य बिंदु"
+       },
+       {
+        "en": "the definite integral",
+        "hi": "निश्चित समाकल"
+       },
+       {
+        "en": "the derivative",
+        "hi": "अवकलज"
+       },
+       {
+        "en": "the quadratic formula",
+        "hi": "द्विघात सूत्र"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A midpoint is a point, not an area.",
+        "hi": "मध्य बिंदु एक बिंदु है, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "The integral is the limit of the strip sum.",
+        "hi": "समाकल पट्टियों के जोड़ की सीमा है।"
+       },
+       {
+        "en": "A derivative measures change, not area.",
+        "hi": "अवकलज बदलाव नापता है, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "That solves quadratic equations only.",
+        "hi": "वह सिर्फ़ द्विघात समीकरण हल करता है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A region's height is read at the right edge of each strip instead of the left. The estimate will be",
+       "hi": "हर पट्टी की ऊँचाई बाएँ सिरे की जगह दाएँ सिरे पर पढ़ी जाती है। अंदाज़ा होगा"
+      },
+      "options": [
+       {
+        "en": "unaffected by the curve's slope",
+        "hi": "वक्र की ढाल से अछूता"
+       },
+       {
+        "en": "larger for a rising curve",
+        "hi": "चढ़ते वक्र के लिए बड़ा"
+       },
+       {
+        "en": "smaller for a rising curve",
+        "hi": "चढ़ते वक्र के लिए छोटा"
+       },
+       {
+        "en": "always zero",
+        "hi": "हमेशा शून्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The slope decides which edge is taller, so it matters.",
+        "hi": "ढाल तय करती है कौन सा सिरा ऊँचा है, इसलिए वह मायने रखती है।"
+       },
+       {
+        "en": "On a rising curve the left edge is the shortest, so the left sum is the small one.",
+        "hi": "चढ़ते वक्र पर बायाँ सिरा सबसे छोटा है, इसलिए बायाँ जोड़ छोटा होता है।"
+       },
+       {
+        "en": "The right edge is the tallest point of each strip on a rising curve, so the sum grows.",
+        "hi": "चढ़ते वक्र पर दायाँ सिरा हर पट्टी का सबसे ऊँचा बिंदु है, इसलिए जोड़ बढ़ता है।"
+       },
+       {
+        "en": "The heights are positive, so the sum is not zero.",
+        "hi": "ऊँचाइयाँ धनात्मक हैं, इसलिए जोड़ शून्य नहीं।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Area under simple curves",
+    "hi": "सरल वक्रों के नीचे का क्षेत्रफल"
+   },
+   "short": {
+    "en": "Area under a curve",
+    "hi": "वक्र के नीचे का क्षेत्रफल"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Write the area between a curve, the x-axis and two vertical lines as a definite integral.",
+     "hi": "वक्र, x-अक्ष और दो खड़ी रेखाओं के बीच के क्षेत्रफल को निश्चित समाकल के रूप में लिखना।"
+    },
+    {
+     "en": "Find the area under y = x² between two limits by integrating.",
+     "hi": "y = x² के नीचे दी गई सीमाओं के बीच का क्षेत्रफल समाकलन से निकालना।"
+    },
+    {
+     "en": "Spot when a region lies below the x-axis and handle its sign correctly.",
+     "hi": "पहचानना कि क्षेत्र x-अक्ष के नीचे है और उसका चिह्न ठीक से सँभालना।"
+    }
+   ],
+   "ncert": [
+    "8.2"
+   ],
+   "terms": [
+    {
+     "en": "Definite integral",
+     "hi": "निश्चित समाकल",
+     "gloss": {
+      "en": "The exact area between a curve and the x-axis from one limit to another.",
+      "hi": "एक सीमा से दूसरी सीमा तक वक्र और x-अक्ष के बीच का सटीक क्षेत्रफल।"
+     }
+    },
+    {
+     "en": "Area under a curve",
+     "hi": "वक्र के नीचे का क्षेत्रफल",
+     "gloss": {
+      "en": "The region trapped between the curve, the x-axis and the two vertical lines at the limits.",
+      "hi": "वक्र, x-अक्ष और सीमाओं पर खड़ी दो रेखाओं के बीच फँसा क्षेत्र।"
+     }
+    },
+    {
+     "en": "Limits of integration",
+     "hi": "समाकलन की सीमाएँ",
+     "gloss": {
+      "en": "The two x values where the region starts and ends.",
+      "hi": "वे दो x मान जहाँ क्षेत्र शुरू और ख़त्म होता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 1: strips and the limit of a sum",
+      "hi": "इस चैप्टर का टॉपिक 1: पट्टियाँ और योग की सीमा"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From topic 1: making the strips thinner makes the strip sum",
+       "hi": "टॉपिक 1 से: पट्टियाँ पतली करने से उनका जोड़"
+      },
+      "options": [
+       {
+        "en": "exactly zero",
+        "hi": "ठीक शून्य हो जाता है"
+       },
+       {
+        "en": "impossible to add",
+        "hi": "जोड़ना मुश्किल हो जाता है"
+       },
+       {
+        "en": "further from the true area",
+        "hi": "सही क्षेत्रफल से दूर जाता है"
+       },
+       {
+        "en": "closer to the true area",
+        "hi": "सही क्षेत्रफल के पास जाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sum grows smaller but does not become zero.",
+        "hi": "जोड़ घटता है पर शून्य नहीं होता।"
+       },
+       {
+        "en": "The sum is always addable; it is the width that changes.",
+        "hi": "जोड़ हमेशा हो सकता है; बदलती चौड़ाई है।"
+       },
+       {
+        "en": "Thinner strips fit the curved edge better, not worse.",
+        "hi": "पतली पट्टियाँ मुड़े किनारे पर ज़्यादा अच्छी बैठती हैं, कम नहीं।"
+       },
+       {
+        "en": "The gaps at the stepped edge shrink as strips get thinner.",
+        "hi": "पट्टियाँ पतली होने पर सीढ़ीनुमा किनारे के खाली हिस्से घटते हैं।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The integral is the exact strip sum",
+      "hi": "समाकल ठीक पट्टियों का जोड़ है"
+     },
+     "plain": {
+      "en": "When the strips become infinitely thin, their sum stops being an estimate and becomes the definite integral.",
+      "hi": "जब पट्टियाँ बहुत ही पतली हो जाती हैं, तो उनका जोड़ अंदाज़ा नहीं रहता, निश्चित समाकल बन जाता है।"
+     },
+     "body": [
+      {
+       "en": "The region sits between x = a and x = b. Those two numbers are the limits of integration.",
+       "hi": "क्षेत्र x = a और x = b के बीच है। ये दोनों संख्याएँ समाकलन की सीमाएँ हैं।"
+      },
+      {
+       "en": "The curve's height at any x is f(x). A strip there has area f(x) dx.",
+       "hi": "किसी x पर वक्र की ऊँचाई f(x) है। वहाँ की पट्टी का क्षेत्रफल f(x) dx है।"
+      },
+      {
+       "en": "Adding every strip from a to b is written as the integral of f(x) dx between a and b.",
+       "hi": "a से b तक हर पट्टी जोड़ना, a और b के बीच f(x) dx का समाकल लिखा जाता है।"
+      },
+      {
+       "en": "So the area under a curve is found by integrating, not by measuring.",
+       "hi": "इसलिए वक्र के नीचे का क्षेत्रफल नापकर नहीं, समाकलन से निकलता है।"
+      }
+     ],
+     "board": {
+      "en": "Area = integral from a to b of f(x) dx, where f(x) is not negative on [a, b].",
+      "hi": "क्षेत्रफल = a से b तक f(x) dx का समाकल, जहाँ [a, b] पर f(x) ऋणात्मक नहीं है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Area, limits and the integral",
+      "hi": "क्षेत्रफल, सीमाएँ और समाकल"
+     },
+     "caption": {
+      "en": "The shaded region under the curve from a to b is the area under a curve. Its exact value is the definite integral, and a and b are the limits of integration.",
+      "hi": "a से b तक वक्र के नीचे का छाया वाला भाग वक्र के नीचे का क्षेत्रफल है। इसका सटीक मान निश्चित समाकल है, और a और b समाकलन की सीमाएँ हैं।"
+     },
+     "alt": {
+      "en": "A rising curve above the x-axis, shaded from a to b, with labels for the area, the integral, the limits and the x-axis.",
+      "hi": "x-अक्ष के ऊपर चढ़ता वक्र, a से b तक छाया हुआ, और क्षेत्रफल, समाकल, सीमाओं और x-अक्ष के लेबल।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"280\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><line x1=\"28\" y1=\"200\" x2=\"338\" y2=\"200\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><line x1=\"44\" y1=\"226\" x2=\"44\" y2=\"30\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><path d=\"M60.0,200 L60.0,200.0 L90.0,197.0 L120.0,188.0 L150.0,172.0 L180.0,148.0 L210.0,116.0 L240.0,76.0 L262.0,44.0 L262.0,200 Z\" fill=\"#E3EEF9\" stroke=\"none\"/><path d=\"M60.0,200.0 L90.0,197.0 L120.0,188.0 L150.0,172.0 L180.0,148.0 L210.0,116.0 L240.0,76.0 L262.0,44.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"a\" class=\"t\" x=\"60\" y=\"218\" text-anchor=\"middle\"/><text data-t=\"b\" class=\"t\" x=\"262\" y=\"218\" text-anchor=\"middle\"/><text data-t=\"integ\" class=\"t\" x=\"56\" y=\"46\" text-anchor=\"start\"/><text data-t=\"lim\" class=\"t\" x=\"16\" y=\"244\" text-anchor=\"start\"/><text data-t=\"xax\" class=\"t\" x=\"348\" y=\"268\" text-anchor=\"end\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Area under a curve",
+       "hi": "वक्र के नीचे का क्षेत्रफल"
+      },
+      "integ": {
+       "en": "definite integral: the exact area",
+       "hi": "निश्चित समाकल: सटीक क्षेत्रफल"
+      },
+      "lim": {
+       "en": "limits of integration a and b",
+       "hi": "समाकलन की सीमाएँ a और b"
+      },
+      "xax": {
+       "en": "x-axis",
+       "hi": "x-अक्ष"
+      },
+      "a": {
+       "en": "a",
+       "hi": "a"
+      },
+      "b": {
+       "en": "b",
+       "hi": "b"
+      }
+     },
+     "notice": [
+      {
+       "en": "The shaded part starts at a and stops at b.",
+       "hi": "छाया वाला भाग a से शुरू होकर b पर रुकता है।"
+      },
+      {
+       "en": "Height is read from the curve at each x.",
+       "hi": "हर x पर ऊँचाई वक्र से पढ़ी जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the area under y = x² between x = 0 and x = 2.",
+      "hi": "y = x² के नीचे x = 0 और x = 2 के बीच का क्षेत्रफल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Here f(x) = x², a = 0 and b = 2.",
+       "hi": "यहाँ f(x) = x², a = 0 और b = 2 है।"
+      },
+      {
+       "en": "An antiderivative of x² is x³/3.",
+       "hi": "x² का एक प्रतिअवकलज x³/3 है।"
+      },
+      {
+       "en": "Put in the upper limit: 2³/3 = 8/3.",
+       "hi": "ऊपरी सीमा रखो: 2³/3 = 8/3।"
+      },
+      {
+       "en": "Put in the lower limit: 0³/3 = 0.",
+       "hi": "निचली सीमा रखो: 0³/3 = 0।"
+      },
+      {
+       "en": "Subtract: 8/3 - 0 = 8/3, about 2.67 square units.",
+       "hi": "घटाओ: 8/3 - 0 = 8/3, लगभग 2.67 वर्ग इकाई।"
+      }
+     ],
+     "answer": {
+      "en": "8/3 square units, about 2.67.",
+      "hi": "8/3 वर्ग इकाई, लगभग 2.67।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the area under y = x² between x = 1 and x = 2.",
+       "hi": "y = x² के नीचे x = 1 और x = 2 के बीच का क्षेत्रफल निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Antiderivative: x³/3.",
+        "hi": "प्रतिअवकलज: x³/3।"
+       },
+       {
+        "en": "Upper limit gives 8/3.",
+        "hi": "ऊपरी सीमा से 8/3 मिलता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the area?",
+        "hi": "क्षेत्रफल क्या है?"
+       },
+       "options": [
+        {
+         "en": "7/3 square units",
+         "hi": "7/3 वर्ग इकाई"
+        },
+        {
+         "en": "8/3 square units",
+         "hi": "8/3 वर्ग इकाई"
+        },
+        {
+         "en": "1/3 square units",
+         "hi": "1/3 वर्ग इकाई"
+        },
+        {
+         "en": "3 square units",
+         "hi": "3 वर्ग इकाई"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "8/3 - 1/3 = 7/3.",
+         "hi": "8/3 - 1/3 = 7/3।"
+        },
+        {
+         "en": "That is the area from 0 to 2, without subtracting the lower part.",
+         "hi": "यह 0 से 2 तक का क्षेत्रफल है, निचला हिस्सा घटाया नहीं।"
+        },
+        {
+         "en": "That is only the lower limit's value.",
+         "hi": "यह सिर्फ़ निचली सीमा का मान है।"
+        },
+        {
+         "en": "The area is a fraction of 3, not 3 itself.",
+         "hi": "क्षेत्रफल 3 का भाग है, 3 नहीं।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-mathematics-lemh2-ch08-parabola",
+     "before": {
+      "en": "Predict whether the shaded area under y = x² from 0 to 2 will be more or less than 3 square units.",
+      "hi": "अंदाज़ा लगाओ कि y = x² के नीचे 0 से 2 तक का छाया वाला क्षेत्रफल 3 वर्ग इकाई से ज़्यादा होगा या कम।"
+     },
+     "after": {
+      "en": "The lab shades the strips and the total settles at 2.67, so the prediction can be checked against the exact value.",
+      "hi": "लैब पट्टियों को छाया दिखाती है और कुल जोड़ 2.67 पर ठहरता है, इसलिए अंदाज़े को सटीक मान से जाँचा जा सकता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Look at where the curve crosses the x-axis: that point splits the region.",
+      "hi": "देखो वक्र x-अक्ष को कहाँ काटता है: वही बिंदु क्षेत्र को बाँटता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A curve crosses the x-axis at x = 3 and the region runs from x = 0 to x = 6. How should the area be found?",
+       "hi": "एक वक्र x-अक्ष को x = 3 पर काटता है और क्षेत्र x = 0 से x = 6 तक है। क्षेत्रफल कैसे निकालें?"
+      },
+      "options": [
+       {
+        "en": "Integrate once from 0 to 6",
+        "hi": "0 से 6 तक एक बार समाकल करो"
+       },
+       {
+        "en": "Integrate from 0 to 3 and from 3 to 6, then add the sizes",
+        "hi": "0 से 3 और 3 से 6 तक अलग-अलग समाकल करो, फिर मान जोड़ो"
+       },
+       {
+        "en": "Integrate from 3 to 6 only",
+        "hi": "सिर्फ़ 3 से 6 तक समाकल करो"
+       },
+       {
+        "en": "Multiply the width 6 by the height at 3",
+        "hi": "चौड़ाई 6 को 3 पर ऊँचाई से गुणा करो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The parts below the axis would subtract from the parts above.",
+        "hi": "अक्ष के नीचे के हिस्से ऊपर के हिस्सों से घट जाएँगे।"
+       },
+       {
+        "en": "Each piece is positive when integrated separately, then added.",
+        "hi": "अलग-अलग समाकल करने पर हर हिस्सा धनात्मक मिलता है, फिर जोड़ो।"
+       },
+       {
+        "en": "That ignores the part from 0 to 3.",
+        "hi": "इससे 0 से 3 वाला हिस्सा छूट जाता है।"
+       },
+       {
+        "en": "Area is not a single rectangle here.",
+        "hi": "यहाँ क्षेत्रफल एक आयत नहीं है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A region below the x-axis has a negative area, so the answer is negative.",
+      "hi": "x-अक्ष के नीचे का क्षेत्रफल ऋणात्मक होता है, इसलिए उत्तर ऋणात्मक आता है।"
+     },
+     "right": {
+      "en": "The integral is negative there, but an area is a size, so take its value without the minus sign.",
+      "hi": "वहाँ समाकल ऋणात्मक आता है, पर क्षेत्रफल एक माप है, इसलिए उसका मान बिना ऋण चिह्न के लो।"
+     },
+     "why": {
+      "en": "The minus sign only says the region is below the axis; a size cannot be negative.",
+      "hi": "ऋण चिह्न सिर्फ़ यह बताता है कि क्षेत्र अक्ष के नीचे है; माप ऋणात्मक नहीं होता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Area is the integral of f(x) from a to b when the curve stays above the x-axis.",
+       "hi": "जब वक्र x-अक्ष के ऊपर रहे तो क्षेत्रफल a से b तक f(x) का समाकल है।"
+      },
+      {
+       "en": "a and b are the limits of integration: where the region starts and ends.",
+       "hi": "a और b समाकलन की सीमाएँ हैं: क्षेत्र कहाँ से शुरू और कहाँ ख़त्म होता है।"
+      },
+      {
+       "en": "If the curve crosses the axis inside the range, integrate each piece separately and add the sizes.",
+       "hi": "अगर वक्र बीच में अक्ष काटता है, तो हर हिस्से का समाकल अलग करो और माप जोड़ो।"
+      },
+      {
+       "en": "Antiderivative first, then upper limit minus lower limit.",
+       "hi": "पहले प्रतिअवकलज, फिर ऊपरी सीमा में से निचली सीमा।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Marks are given for showing the limits and the antiderivative before the final number.",
+      "hi": "अंक सीमाएँ और प्रतिअवकलज दिखाने पर मिलते हैं, सिर्फ़ आख़िरी संख्या पर नहीं।"
+     },
+     "marks": {
+      "en": "Three-mark questions usually ask for the sketch and the integral together.",
+      "hi": "तीन अंक के सवाल अक्सर रेखाचित्र और समाकल दोनों माँगते हैं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The tailor integrates the curve of the panel's top edge between the two ends of the cloth. The number that comes out is the exact area he charges for, and the estimate is no longer needed.",
+      "hi": "दर्ज़ी कपड़े के दोनों सिरों के बीच पैनल के ऊपरी किनारे के वक्र का समाकलन करता है। जो संख्या आती है वही सटीक क्षेत्रफल है जिसका वह दाम लेता है, और अंदाज़े की ज़रूरत नहीं रहती।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area under y = x² from 0 to 1 is",
+       "hi": "y = x² के नीचे 0 से 1 तक का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "1 square unit",
+        "hi": "1 वर्ग इकाई"
+       },
+       {
+        "en": "1/2 square unit",
+        "hi": "1/2 वर्ग इकाई"
+       },
+       {
+        "en": "1/3 square unit",
+        "hi": "1/3 वर्ग इकाई"
+       },
+       {
+        "en": "2/3 square unit",
+        "hi": "2/3 वर्ग इकाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the width, not the area.",
+        "hi": "यह चौड़ाई है, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "That is the area under y = x.",
+        "hi": "यह y = x के नीचे का क्षेत्रफल है।"
+       },
+       {
+        "en": "x³/3 at 1 is 1/3.",
+        "hi": "x³/3 में 1 रखो तो 1/3।"
+       },
+       {
+        "en": "That would be x³/2 at 1.",
+        "hi": "वह x³/2 में 1 रखने पर होता।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In the integral from a to b of f(x) dx, the letters a and b are",
+       "hi": "a से b तक f(x) dx के समाकल में, अक्षर a और b हैं"
+      },
+      "options": [
+       {
+        "en": "the slope at the ends",
+        "hi": "सिरों पर ढाल"
+       },
+       {
+        "en": "constants of integration",
+        "hi": "समाकलन के अचर"
+       },
+       {
+        "en": "the heights of the curve",
+        "hi": "वक्र की ऊँचाइयाँ"
+       },
+       {
+        "en": "the limits of integration",
+        "hi": "समाकलन की सीमाएँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Slope would need the derivative.",
+        "hi": "ढाल के लिए अवकलज चाहिए।"
+       },
+       {
+        "en": "A definite integral has no constant of integration.",
+        "hi": "निश्चित समाकल में कोई अचर नहीं होता।"
+       },
+       {
+        "en": "Heights come from f(x), not from the limits.",
+        "hi": "ऊँचाइयाँ f(x) से आती हैं, सीमाओं से नहीं।"
+       },
+       {
+        "en": "They say where the region starts and ends.",
+        "hi": "वे बताते हैं क्षेत्र कहाँ से शुरू और कहाँ ख़त्म होता है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area under y = x from 2 to 5 is",
+       "hi": "y = x के नीचे 2 से 5 तक का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "10.5 square units",
+        "hi": "10.5 वर्ग इकाई"
+       },
+       {
+        "en": "25 square units",
+        "hi": "25 वर्ग इकाई"
+       },
+       {
+        "en": "12.5 square units",
+        "hi": "12.5 वर्ग इकाई"
+       },
+       {
+        "en": "4 square units",
+        "hi": "4 वर्ग इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "x²/2 at 5 is 12.5 and at 2 is 2, so the area is 10.5.",
+        "hi": "x²/2 में 5 रखो तो 12.5 और 2 रखो तो 2, इसलिए क्षेत्रफल 10.5।"
+       },
+       {
+        "en": "That is x² at 5, without subtracting.",
+        "hi": "यह 5 पर x² है, घटाया नहीं।"
+       },
+       {
+        "en": "That is the area from 0 to 5.",
+        "hi": "यह 0 से 5 तक का क्षेत्रफल है।"
+       },
+       {
+        "en": "That is the width of the region.",
+        "hi": "यह क्षेत्र की चौड़ाई है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A curve stays below the x-axis between 1 and 3. The integral from 1 to 3 of f(x) dx is",
+       "hi": "एक वक्र 1 और 3 के बीच x-अक्ष के नीचे रहता है। 1 से 3 तक f(x) dx का समाकल है"
+      },
+      "options": [
+       {
+        "en": "the area, positive",
+        "hi": "क्षेत्रफल, धनात्मक"
+       },
+       {
+        "en": "negative, with the area equal to its size",
+        "hi": "ऋणात्मक, क्षेत्रफल उसका माप"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "undefined",
+        "hi": "अपरिभाषित"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Below the axis the integral carries a minus sign.",
+        "hi": "अक्ष के नीचे समाकल पर ऋण चिह्न आता है।"
+       },
+       {
+        "en": "f(x) is negative throughout, so the integral is negative and the area is its modulus.",
+        "hi": "f(x) हर जगह ऋणात्मक है, इसलिए समाकल ऋणात्मक और क्षेत्रफल उसका निरपेक्ष मान है।"
+       },
+       {
+        "en": "Zero needs equal parts above and below.",
+        "hi": "शून्य के लिए ऊपर-नीचे बराबर हिस्से चाहिए।"
+       },
+       {
+        "en": "The function is continuous, so the integral exists.",
+        "hi": "फलन सतत है, इसलिए समाकल मौजूद है।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The area of the region between y = x² and the x-axis from 0 to 3 is",
+       "hi": "y = x² और x-अक्ष के बीच 0 से 3 तक के क्षेत्र का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "3 square units",
+        "hi": "3 वर्ग इकाई"
+       },
+       {
+        "en": "18 square units",
+        "hi": "18 वर्ग इकाई"
+       },
+       {
+        "en": "9 square units",
+        "hi": "9 वर्ग इकाई"
+       },
+       {
+        "en": "27 square units",
+        "hi": "27 वर्ग इकाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the width.",
+        "hi": "यह चौड़ाई है।"
+       },
+       {
+        "en": "That is twice the area.",
+        "hi": "यह क्षेत्रफल का दोगुना है।"
+       },
+       {
+        "en": "x³/3 at 3 is 9.",
+        "hi": "x³/3 में 3 रखो तो 9।"
+       },
+       {
+        "en": "That is the cube of 3.",
+        "hi": "यह 3 का घन है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which change makes the value of a definite integral change?",
+       "hi": "कौन सा बदलाव निश्चित समाकल का मान बदल देता है?"
+      },
+      "options": [
+       {
+        "en": "Writing the function in a different order",
+        "hi": "फलन को दूसरे क्रम में लिखना"
+       },
+       {
+        "en": "Adding a constant to the whole expression",
+        "hi": "पूरी अभिव्यक्ति में अचर जोड़ना"
+       },
+       {
+        "en": "Renaming x to t inside the integral",
+        "hi": "समाकल के अंदर x का नाम t रखना"
+       },
+       {
+        "en": "Changing the limits",
+        "hi": "सीमाएँ बदलना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The order of terms in a sum does not change it.",
+        "hi": "जोड़ का क्रम मान नहीं बदलता।"
+       },
+       {
+        "en": "A definite integral is a fixed number, not an expression to adjust.",
+        "hi": "निश्चित समाकल एक तय संख्या है, बदलने वाली अभिव्यक्ति नहीं।"
+       },
+       {
+        "en": "The variable name is only a label.",
+        "hi": "चर का नाम सिर्फ़ लेबल है।"
+       },
+       {
+        "en": "The limits set the width of the region, so the value moves with them.",
+        "hi": "सीमाएँ क्षेत्र की चौड़ाई तय करती हैं, इसलिए मान उनके साथ बदलता है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A region runs from x = 0 to x = 4 and the curve crosses the axis at x = 2. The total area is found by",
+       "hi": "क्षेत्र x = 0 से x = 4 तक है और वक्र अक्ष को x = 2 पर काटता है। कुल क्षेत्रफल निकलता है"
+      },
+      "options": [
+       {
+        "en": "two integrals, added as sizes",
+        "hi": "दो समाकल, माप के रूप में जोड़कर"
+       },
+       {
+        "en": "one integral from 2 to 4",
+        "hi": "2 से 4 तक एक समाकल"
+       },
+       {
+        "en": "the height at x = 2 times 4",
+        "hi": "x = 2 पर ऊँचाई गुणा 4"
+       },
+       {
+        "en": "one integral from 0 to 4",
+        "hi": "0 से 4 तक एक समाकल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Separate integration keeps both parts positive.",
+        "hi": "अलग-अलग समाकल करने से दोनों हिस्से धनात्मक रहते हैं।"
+       },
+       {
+        "en": "That leaves out the first half.",
+        "hi": "इससे पहला आधा छूट जाता है।"
+       },
+       {
+        "en": "One height cannot give an area.",
+        "hi": "एक ऊँचाई क्षेत्रफल नहीं दे सकती।"
+       },
+       {
+        "en": "The two sides have opposite signs, so one integral subtracts.",
+        "hi": "दोनों तरफ़ के चिह्न उलटे हैं, इसलिए एक समाकल घटा देगा।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The area under y = 2x from 0 to 3 equals the area of",
+       "hi": "y = 2x के नीचे 0 से 3 तक का क्षेत्रफल बराबर है"
+      },
+      "options": [
+       {
+        "en": "a rectangle 3 by 6",
+        "hi": "3 गुणा 6 के आयत के"
+       },
+       {
+        "en": "a triangle with base 3 and height 6",
+        "hi": "आधार 3 और ऊँचाई 6 के त्रिभुज के"
+       },
+       {
+        "en": "a square of side 3",
+        "hi": "भुजा 3 के वर्ग के"
+       },
+       {
+        "en": "a triangle with base 6 and height 3",
+        "hi": "आधार 6 और ऊँचाई 3 के त्रिभुज के"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The region is a triangle, so half the rectangle.",
+        "hi": "क्षेत्र त्रिभुज है, आयत का आधा।"
+       },
+       {
+        "en": "Half of 3 times 6 is 9, which is x² at 3.",
+        "hi": "3 गुणा 6 का आधा 9 है, जो 3 पर x² है।"
+       },
+       {
+        "en": "A square of side 3 has area 9 but the wrong shape and heights.",
+        "hi": "भुजा 3 के वर्ग का क्षेत्रफल 9 है पर आकार और ऊँचाइयाँ ग़लत।"
+       },
+       {
+        "en": "That triangle would have area 9 as well, but the base and height are swapped from this graph.",
+        "hi": "उस त्रिभुज का क्षेत्रफल भी 9 होता, पर इस ग्राफ़ में आधार और ऊँचाई उलटे हैं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The area under y = x² from x = 0 to x = 3 is",
+     "hi": "y = x² के नीचे x = 0 से x = 3 तक का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "27 square units",
+      "hi": "27 वर्ग इकाई"
+     },
+     {
+      "en": "6 square units",
+      "hi": "6 वर्ग इकाई"
+     },
+     {
+      "en": "9 square units",
+      "hi": "9 वर्ग इकाई"
+     },
+     {
+      "en": "3 square units",
+      "hi": "3 वर्ग इकाई"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is 3³, the cube, before dividing by 3.",
+      "hi": "यह 3³ है, 3 से भाग देने से पहले।"
+     },
+     {
+      "en": "That would be the area under y = 2x from 0 to 3.",
+      "hi": "यह 0 से 3 तक y = 2x के नीचे का क्षेत्रफल होता।"
+     },
+     {
+      "en": "x³/3 at 3 gives 27/3 = 9.",
+      "hi": "x³/3 में 3 रखो तो 27/3 = 9।"
+     },
+     {
+      "en": "That is the upper limit itself, not the integral.",
+      "hi": "यह ऊपरी सीमा है, समाकल नहीं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The area under y = x from x = 0 to x = 4 is",
+     "hi": "y = x के नीचे x = 0 से x = 4 तक का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "2 square units",
+      "hi": "2 वर्ग इकाई"
+     },
+     {
+      "en": "16 square units",
+      "hi": "16 वर्ग इकाई"
+     },
+     {
+      "en": "4 square units",
+      "hi": "4 वर्ग इकाई"
+     },
+     {
+      "en": "8 square units",
+      "hi": "8 वर्ग इकाई"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Too small: the height reaches 4 at the end.",
+      "hi": "बहुत कम: ऊँचाई अंत में 4 तक पहुँचती है।"
+     },
+     {
+      "en": "That is 4², a square of side 4, not the triangle under the line.",
+      "hi": "यह 4² है, भुजा 4 का वर्ग, रेखा के नीचे का त्रिभुज नहीं।"
+     },
+     {
+      "en": "That is the width, not the area.",
+      "hi": "यह चौड़ाई है, क्षेत्रफल नहीं।"
+     },
+     {
+      "en": "A triangle of base 4 and height 4 has area half of 16.",
+      "hi": "आधार 4 और ऊँचाई 4 वाले त्रिभुज का क्षेत्रफल 16 का आधा है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The area of the region bounded by x² + y² = 9 in the first quadrant is",
+     "hi": "प्रथम चतुर्थांश में x² + y² = 9 से घिरे क्षेत्र का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "9π/4 square units",
+      "hi": "9π/4 वर्ग इकाई"
+     },
+     {
+      "en": "3π square units",
+      "hi": "3π वर्ग इकाई"
+     },
+     {
+      "en": "9π/2 square units",
+      "hi": "9π/2 वर्ग इकाई"
+     },
+     {
+      "en": "9π square units",
+      "hi": "9π वर्ग इकाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Radius is 3, so the whole circle is 9π and a quarter is 9π/4.",
+      "hi": "त्रिज्या 3 है, पूरा वृत्त 9π और चौथाई 9π/4।"
+     },
+     {
+      "en": "That is the quarter of a circle of radius 2.",
+      "hi": "यह त्रिज्या 2 वाले वृत्त का चौथाई है।"
+     },
+     {
+      "en": "That is half the circle.",
+      "hi": "यह आधा वृत्त है।"
+     },
+     {
+      "en": "That is the whole circle.",
+      "hi": "यह पूरा वृत्त है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The area under y = sin x from x = 0 to x = π is",
+     "hi": "y = sin x के नीचे x = 0 से x = π तक का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "π square units",
+      "hi": "π वर्ग इकाई"
+     },
+     {
+      "en": "2 square units",
+      "hi": "2 वर्ग इकाई"
+     },
+     {
+      "en": "1 square unit",
+      "hi": "1 वर्ग इकाई"
+     },
+     {
+      "en": "0 square units",
+      "hi": "0 वर्ग इकाई"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "π is the width, not the area.",
+      "hi": "π चौड़ाई है, क्षेत्रफल नहीं।"
+     },
+     {
+      "en": "The antiderivative is -cos x, and -cos π + cos 0 = 1 + 1 = 2.",
+      "hi": "प्रतिअवकलज -cos x है, और -cos π + cos 0 = 1 + 1 = 2।"
+     },
+     {
+      "en": "That is the area from 0 to π/2.",
+      "hi": "यह 0 से π/2 तक का क्षेत्रफल है।"
+     },
+     {
+      "en": "Zero is what you get by integrating over a full period, not a half.",
+      "hi": "शून्य पूरे आवर्त पर समाकल करने से आता है, आधे पर नहीं।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "The area between y = x² and y = x from x = 0 to x = 1 is",
+     "hi": "y = x² और y = x के बीच x = 0 से x = 1 तक का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "1/3 square unit",
+      "hi": "1/3 वर्ग इकाई"
+     },
+     {
+      "en": "1 square unit",
+      "hi": "1 वर्ग इकाई"
+     },
+     {
+      "en": "1/6 square unit",
+      "hi": "1/6 वर्ग इकाई"
+     },
+     {
+      "en": "1/2 square unit",
+      "hi": "1/2 वर्ग इकाई"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is the area under y = x² alone.",
+      "hi": "यह सिर्फ़ y = x² के नीचे का क्षेत्रफल है।"
+     },
+     {
+      "en": "The two curves meet at 1, so the gap is small.",
+      "hi": "दोनों वक्र 1 पर मिलते हैं, इसलिए बीच की जगह छोटी है।"
+     },
+     {
+      "en": "1/2 - 1/3 = 1/6.",
+      "hi": "1/2 - 1/3 = 1/6।"
+     },
+     {
+      "en": "That is the area under y = x alone.",
+      "hi": "यह सिर्फ़ y = x के नीचे का क्षेत्रफल है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "For a region below the x-axis, the value of the definite integral is",
+     "hi": "x-अक्ष के नीचे के क्षेत्र के लिए निश्चित समाकल का मान होता है"
+    },
+    "options": [
+     {
+      "en": "always zero",
+      "hi": "हमेशा शून्य"
+     },
+     {
+      "en": "the same as the height",
+      "hi": "ऊँचाई के बराबर"
+     },
+     {
+      "en": "the area itself, positive",
+      "hi": "क्षेत्रफल ही, धनात्मक"
+     },
+     {
+      "en": "negative, and the area is its size without the sign",
+      "hi": "ऋणात्मक, और क्षेत्रफल उसका बिना चिह्न वाला मान है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Zero only when the parts above and below cancel exactly.",
+      "hi": "शून्य तभी जब ऊपर और नीचे के हिस्से ठीक कट जाएँ।"
+     },
+     {
+      "en": "Height is a length, not an area.",
+      "hi": "ऊँचाई लंबाई है, क्षेत्रफल नहीं।"
+     },
+     {
+      "en": "The integral carries the minus sign; the area does not.",
+      "hi": "समाकल पर ऋण चिह्न रहता है; क्षेत्रफल पर नहीं।"
+     },
+     {
+      "en": "Below the axis f(x) is negative, so the integral is negative and the area is its modulus.",
+      "hi": "अक्ष के नीचे f(x) ऋणात्मक है, इसलिए समाकल ऋणात्मक और क्षेत्रफल उसका निरपेक्ष मान है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The area under y = 4 - x² from x = 0 to x = 2 is",
+     "hi": "y = 4 - x² के नीचे x = 0 से x = 2 तक का क्षेत्रफल है"
+    },
+    "options": [
+     {
+      "en": "16/3 square units",
+      "hi": "16/3 वर्ग इकाई"
+     },
+     {
+      "en": "8 square units",
+      "hi": "8 वर्ग इकाई"
+     },
+     {
+      "en": "4 square units",
+      "hi": "4 वर्ग इकाई"
+     },
+     {
+      "en": "8/3 square units",
+      "hi": "8/3 वर्ग इकाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "4x - x³/3 at 2 gives 8 - 8/3 = 16/3.",
+      "hi": "4x - x³/3 में 2 रखो तो 8 - 8/3 = 16/3।"
+     },
+     {
+      "en": "That is 4x alone, before subtracting the curve part.",
+      "hi": "यह सिर्फ़ 4x है, वक्र वाला हिस्सा घटाने से पहले।"
+     },
+     {
+      "en": "That is the height at x = 0.",
+      "hi": "यह x = 0 पर ऊँचाई है।"
+     },
+     {
+      "en": "That is only the part you subtract.",
+      "hi": "यह सिर्फ़ वह हिस्सा है जो घटाया जाता है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A water tank's cross-section is bounded by y = x²/2 on top and the x-axis below, from x = 0 to x = 4, in metres. A litre of paint covers 1 square metre. How much paint does one side need?",
+     "hi": "एक पानी की टंकी का काट x = 0 से x = 4 मीटर तक ऊपर y = x²/2 और नीचे x-अक्ष से घिरा है। एक लीटर पेंट 1 वर्ग मीटर में लगता है। एक तरफ़ को कितना पेंट चाहिए?"
+    },
+    "options": [
+     {
+      "en": "About 4 litres",
+      "hi": "लगभग 4 लीटर"
+     },
+     {
+      "en": "About 32/3 litres, roughly 10.7",
+      "hi": "लगभग 32/3 लीटर, करीब 10.7"
+     },
+     {
+      "en": "About 8 litres",
+      "hi": "लगभग 8 लीटर"
+     },
+     {
+      "en": "About 16 litres",
+      "hi": "लगभग 16 लीटर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the area under y = x/2, not y = x²/2.",
+      "hi": "यह y = x/2 के नीचे का क्षेत्रफल है, y = x²/2 का नहीं।"
+     },
+     {
+      "en": "x³/6 at 4 gives 64/6 = 32/3.",
+      "hi": "x³/6 में 4 रखो तो 64/6 = 32/3।"
+     },
+     {
+      "en": "That is x²/2 at x = 4, a single height.",
+      "hi": "यह x = 4 पर x²/2 है, एक ऊँचाई।"
+     },
+     {
+      "en": "That is the height at the top times the width, a rectangle.",
+      "hi": "यह ऊपर की ऊँचाई गुणा चौड़ाई है, एक आयत।"
+     }
+    ],
+    "id": "test-q9",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The area under y = x² from 0 to 2 is 8/3 square units.",
+     "hi": "y = x² के नीचे 0 से 2 तक का क्षेत्रफल 8/3 वर्ग इकाई है।"
+    },
+    "reason": {
+     "en": "The antiderivative of x² is x³/3.",
+     "hi": "x² का प्रतिअवकलज x³/3 है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the second explains the first.",
+      "hi": "दोनों सही हैं और दूसरा पहले को समझाता है।"
+     },
+     {
+      "en": "Both are true but the second does not explain the first.",
+      "hi": "दोनों सही हैं पर दूसरा पहले को नहीं समझाता।"
+     },
+     {
+      "en": "The first is true, the second is false.",
+      "hi": "पहला सही, दूसरा गलत।"
+     },
+     {
+      "en": "The first is false, the second is true.",
+      "hi": "पहला गलत, दूसरा सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A region below the x-axis has a positive area.",
+     "hi": "x-अक्ष के नीचे के क्षेत्र का क्षेत्रफल धनात्मक होता है।"
+    },
+    "reason": {
+     "en": "The definite integral of a function below the axis is negative.",
+     "hi": "अक्ष के नीचे के फलन का निश्चित समाकल ऋणात्मक होता है।"
+    },
+    "answer": 1,
+    "why": [
+     {
+      "en": "The second states the sign of the integral, not the size of the area.",
+      "hi": "दूसरा समाकल का चिह्न बताता है, क्षेत्रफल का माप नहीं।"
+     },
+     {
+      "en": "Both are true; the negative integral is why we take the size for area.",
+      "hi": "दोनों सही हैं; ऋणात्मक समाकल ही वजह है कि क्षेत्रफल के लिए माप लेते हैं।"
+     },
+     {
+      "en": "Both statements are true as written.",
+      "hi": "दोनों कथन जैसे हैं वैसे सही हैं।"
+     },
+     {
+      "en": "The first is true and the second is false.",
+      "hi": "पहला सही है और दूसरा गलत।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Thinner strips give a better estimate of a curved region's area.",
+     "hi": "पतली पट्टियाँ घुमावदार क्षेत्र के क्षेत्रफल का बेहतर अंदाज़ा देती हैं।"
+    },
+    "reason": {
+     "en": "Thinner strips leave smaller gaps between the stepped edge and the curve.",
+     "hi": "पतली पट्टियों में सीढ़ीनुमा किनारे और वक्र के बीच कम खाली जगह बचती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the smaller gaps are the reason.",
+      "hi": "दोनों सही हैं और कम खाली जगह ही वजह है।"
+     },
+     {
+      "en": "Both are true but unrelated.",
+      "hi": "दोनों सही हैं पर बिना संबंध।"
+     },
+     {
+      "en": "The first is true, the second is false.",
+      "hi": "पहला सही, दूसरा गलत।"
+     },
+     {
+      "en": "The first is false, the second is true.",
+      "hi": "पहला गलत, दूसरा सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The area under y = x from 0 to 4 equals the area under y = x² from 0 to 2.",
+     "hi": "y = x के नीचे 0 से 4 तक का क्षेत्रफल y = x² के नीचे 0 से 2 तक के क्षेत्रफल के बराबर है।"
+    },
+    "reason": {
+     "en": "Both integrals give 8/3.",
+     "hi": "दोनों समाकल 8/3 देते हैं।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The first area is 8, so the statement is false even though the reason is true of neither.",
+      "hi": "पहला क्षेत्रफल 8 है, इसलिए कथन गलत है।"
+     },
+     {
+      "en": "The areas are 8 and 8/3, so they differ.",
+      "hi": "क्षेत्रफल 8 और 8/3 हैं, इसलिए अलग हैं।"
+     },
+     {
+      "en": "The first statement is true, so this cannot be the answer.",
+      "hi": "पहला कथन सही है, इसलिए यह उत्तर नहीं हो सकता।"
+     },
+     {
+      "en": "The area under y = x is 8 and under y = x² is 8/3, so the assertion is false; the reason is also false.",
+      "hi": "y = x के नीचे 8 और y = x² के नीचे 8/3 है, इसलिए कथन गलत है; कारण भी गलत है।"
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A garden bed is bounded by the curve y = x² on top and the x-axis below, between x = 0 and x = 3 metres. The gardener wants grass at 50 rupees per square metre and a border along the curve.",
+     "hi": "एक बगीचे की क्यारी ऊपर वक्र y = x² और नीचे x-अक्ष से घिरी है, x = 0 से x = 3 मीटर के बीच। माली 50 रुपये प्रति वर्ग मीटर पर घास और वक्र के किनारे बॉर्डर चाहता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the area of the bed?",
+       "hi": "क्यारी का क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "27 square metres",
+        "hi": "27 वर्ग मीटर"
+       },
+       {
+        "en": "6 square metres",
+        "hi": "6 वर्ग मीटर"
+       },
+       {
+        "en": "9 square metres",
+        "hi": "9 वर्ग मीटर"
+       },
+       {
+        "en": "3 square metres",
+        "hi": "3 वर्ग मीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 3³ before dividing.",
+        "hi": "यह 3 से भाग देने से पहले 3³ है।"
+       },
+       {
+        "en": "That is the area under y = 2x.",
+        "hi": "यह y = 2x के नीचे का क्षेत्रफल है।"
+       },
+       {
+        "en": "x³/3 at 3 is 9.",
+        "hi": "x³/3 में 3 रखो तो 9।"
+       },
+       {
+        "en": "That is the width.",
+        "hi": "यह चौड़ाई है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the grass cost?",
+       "hi": "घास का ख़र्च क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "150 rupees",
+        "hi": "150 रुपये"
+       },
+       {
+        "en": "900 rupees",
+        "hi": "900 रुपये"
+       },
+       {
+        "en": "300 rupees",
+        "hi": "300 रुपये"
+       },
+       {
+        "en": "450 rupees",
+        "hi": "450 रुपये"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would be 3 square metres.",
+        "hi": "यह 3 वर्ग मीटर का होता।"
+       },
+       {
+        "en": "That would be 18 square metres.",
+        "hi": "यह 18 वर्ग मीटर का होता।"
+       },
+       {
+        "en": "That would be 6 square metres.",
+        "hi": "यह 6 वर्ग मीटर का होता।"
+       },
+       {
+        "en": "9 square metres at 50 rupees is 450.",
+        "hi": "9 वर्ग मीटर गुणा 50 रुपये = 450।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the top boundary were the straight line y = 3 instead of the curve, the area would be",
+       "hi": "अगर ऊपर की सीमा वक्र की जगह सीधी रेखा y = 3 होती, तो क्षेत्रफल होता"
+      },
+      "options": [
+       {
+        "en": "more than 9 square metres",
+        "hi": "9 वर्ग मीटर से ज़्यादा"
+       },
+       {
+        "en": "less than 9 square metres",
+        "hi": "9 वर्ग मीटर से कम"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "the same 9 square metres",
+        "hi": "वही 9 वर्ग मीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The line stays at 3, so its area is 9 while the curve dips below it.",
+        "hi": "रेखा 3 पर टिकी है, उसका क्षेत्रफल 9 है जबकि वक्र उसके नीचे जाता है।"
+       },
+       {
+        "en": "A straight top at the highest point cannot give less.",
+        "hi": "सबसे ऊँचाई पर सीधी सीमा कम नहीं दे सकती।"
+       },
+       {
+        "en": "The width is 3, so the area is not zero.",
+        "hi": "चौड़ाई 3 है, इसलिए क्षेत्रफल शून्य नहीं।"
+       },
+       {
+        "en": "The curve is below the line except at x = 3, so the areas differ.",
+        "hi": "x = 3 के अलावा वक्र रेखा के नीचे है, इसलिए क्षेत्रफल अलग होंगे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The border follows the curve from x = 0 to x = 3. Which quantity gives its length?",
+       "hi": "बॉर्डर वक्र के साथ x = 0 से x = 3 तक चलता है। उसकी लंबाई कौन सी राशि देती है?"
+      },
+      "options": [
+       {
+        "en": "The integral of x²",
+        "hi": "x² का समाकल"
+       },
+       {
+        "en": "The integral of the square root of 1 + 4x²",
+        "hi": "1 + 4x² के वर्गमूल का समाकल"
+       },
+       {
+        "en": "The integral of 2x",
+        "hi": "2x का समाकल"
+       },
+       {
+        "en": "The height at x = 3",
+        "hi": "x = 3 पर ऊँचाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives the area, not the length.",
+        "hi": "वह क्षेत्रफल देता है, लंबाई नहीं।"
+       },
+       {
+        "en": "Arc length adds small slanted pieces, each of length the square root of 1 + (dy/dx)².",
+        "hi": "चाप की लंबाई छोटे तिरछे टुकड़े जोड़ती है, हर एक की लंबाई 1 + (dy/dx)² का वर्गमूल।"
+       },
+       {
+        "en": "That gives the slope, not a length.",
+        "hi": "वह ढाल देता है, लंबाई नहीं।"
+       },
+       {
+        "en": "One height cannot measure a curved path.",
+        "hi": "एक ऊँचाई मुड़े रास्ते को नहीं नाप सकती।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A satellite dish's face is modelled by the region between y = 4 - x² and the x-axis, in metres, from x = -2 to x = 2. The makers quote the area of the face in their catalogue.",
+     "hi": "एक सैटेलाइट डिश का चेहरा y = 4 - x² और x-अक्ष के बीच के क्षेत्र से बनाया गया है, मीटर में, x = -2 से x = 2 तक। निर्माता कैटलॉग में चेहरे का क्षेत्रफल लिखते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The curve meets the x-axis at",
+       "hi": "वक्र x-अक्ष से मिलता है"
+      },
+      "options": [
+       {
+        "en": "x = 4 and x = -4",
+        "hi": "x = 4 और x = -4 पर"
+       },
+       {
+        "en": "x = 2 only",
+        "hi": "सिर्फ़ x = 2 पर"
+       },
+       {
+        "en": "x = -2 and x = 2",
+        "hi": "x = -2 और x = 2 पर"
+       },
+       {
+        "en": "x = 0 only",
+        "hi": "सिर्फ़ x = 0 पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Those are values of y, not x.",
+        "hi": "वे y के मान हैं, x के नहीं।"
+       },
+       {
+        "en": "It meets at both ends of the range.",
+        "hi": "यह दोनों सिरों पर मिलता है।"
+       },
+       {
+        "en": "Setting 4 - x² = 0 gives x = 2 or x = -2.",
+        "hi": "4 - x² = 0 रखने पर x = 2 या x = -2 मिलता है।"
+       },
+       {
+        "en": "At x = 0 the height is 4, not zero.",
+        "hi": "x = 0 पर ऊँचाई 4 है, शून्य नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Because the region is symmetric about the y-axis, the area is",
+       "hi": "क्षेत्र y-अक्ष के दोनों ओर समान है, इसलिए क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "the same as the area from 0 to 2",
+        "hi": "0 से 2 तक के क्षेत्रफल के बराबर"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "four times the area from 0 to 2",
+        "hi": "0 से 2 तक के क्षेत्रफल का चार गुना"
+       },
+       {
+        "en": "twice the area from 0 to 2",
+        "hi": "0 से 2 तक के क्षेत्रफल का दोगुना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That counts only the right half.",
+        "hi": "यह सिर्फ़ दायाँ आधा गिनता है।"
+       },
+       {
+        "en": "Both halves are above the axis, so nothing cancels.",
+        "hi": "दोनों आधे अक्ष के ऊपर हैं, कुछ कटता नहीं।"
+       },
+       {
+        "en": "Two halves, not four.",
+        "hi": "दो आधे हैं, चार नहीं।"
+       },
+       {
+        "en": "The left half mirrors the right half.",
+        "hi": "बायाँ आधा दाएँ आधे का प्रतिबिंब है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The area of the face is",
+       "hi": "चेहरे का क्षेत्रफल है"
+      },
+      "options": [
+       {
+        "en": "32/3 square metres",
+        "hi": "32/3 वर्ग मीटर"
+       },
+       {
+        "en": "16 square metres",
+        "hi": "16 वर्ग मीटर"
+       },
+       {
+        "en": "4 square metres",
+        "hi": "4 वर्ग मीटर"
+       },
+       {
+        "en": "8/3 square metres",
+        "hi": "8/3 वर्ग मीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4x - x³/3 from 0 to 2 is 16/3, doubled is 32/3.",
+        "hi": "4x - x³/3 का 0 से 2 तक मान 16/3 है, दोगुना 32/3।"
+       },
+       {
+        "en": "That is the square of the width.",
+        "hi": "यह चौड़ाई का वर्ग है।"
+       },
+       {
+        "en": "That is the height at the centre.",
+        "hi": "यह केंद्र पर ऊँचाई है।"
+       },
+       {
+        "en": "That is one half of the region only.",
+        "hi": "यह क्षेत्र का सिर्फ़ एक आधा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the dish were cut off at y = 3 instead, the area would",
+       "hi": "अगर डिश y = 3 पर काट दी जाए तो क्षेत्रफल"
+      },
+      "options": [
+       {
+        "en": "stay the same",
+        "hi": "वही रहेगा"
+       },
+       {
+        "en": "get smaller",
+        "hi": "कम हो जाएगा"
+       },
+       {
+        "en": "get larger",
+        "hi": "बढ़ जाएगा"
+       },
+       {
+        "en": "become negative",
+        "hi": "ऋणात्मक हो जाएगा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The top of the curve reaches 4, so cutting at 3 removes area.",
+        "hi": "वक्र की चोटी 4 तक जाती है, इसलिए 3 पर काटने से क्षेत्र घटेगा।"
+       },
+       {
+        "en": "Only the part up to y = 3 is kept, so less area remains.",
+        "hi": "सिर्फ़ y = 3 तक का हिस्सा रहता है, इसलिए क्षेत्रफल कम होगा।"
+       },
+       {
+        "en": "A lower cut cannot add area.",
+        "hi": "नीची कटाई क्षेत्रफल नहीं बढ़ा सकती।"
+       },
+       {
+        "en": "The remaining region is still above the axis.",
+        "hi": "बचा हुआ क्षेत्र अब भी अक्ष के ऊपर है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "A car's speed is recorded as v = 3t² metres per second for the first 4 seconds, where t is in seconds. The distance travelled is the area under the speed-time graph.",
+     "hi": "एक कार की चाल पहले 4 सेकंड में v = 3t² मीटर प्रति सेकंड दर्ज की गई, जहाँ t सेकंड में है। तय दूरी चाल-समय ग्राफ के नीचे का क्षेत्रफल है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which integral gives the distance?",
+       "hi": "कौन सा समाकल दूरी देता है?"
+      },
+      "options": [
+       {
+        "en": "3t² at t = 4",
+        "hi": "t = 4 पर 3t²"
+       },
+       {
+        "en": "The integral of 6t from 0 to 4",
+        "hi": "6t का 0 से 4 तक समाकल"
+       },
+       {
+        "en": "The integral of 3t² from 0 to 4",
+        "hi": "3t² का 0 से 4 तक समाकल"
+       },
+       {
+        "en": "The integral of 3t² from 0 to 2",
+        "hi": "3t² का 0 से 2 तक समाकल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One speed value is not a distance.",
+        "hi": "एक चाल मान दूरी नहीं है।"
+       },
+       {
+        "en": "6t is the acceleration, not the speed.",
+        "hi": "6t त्वरण है, चाल नहीं।"
+       },
+       {
+        "en": "Speed integrated over the whole time gives distance.",
+        "hi": "पूरे समय पर चाल का समाकल दूरी देता है।"
+       },
+       {
+        "en": "That covers only half the time.",
+        "hi": "यह सिर्फ़ आधा समय लेता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The distance travelled in the first 4 seconds is",
+       "hi": "पहले 4 सेकंड में तय दूरी है"
+      },
+      "options": [
+       {
+        "en": "48 metres",
+        "hi": "48 मीटर"
+       },
+       {
+        "en": "192 metres",
+        "hi": "192 मीटर"
+       },
+       {
+        "en": "16 metres",
+        "hi": "16 मीटर"
+       },
+       {
+        "en": "64 metres",
+        "hi": "64 मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 3t² at t = 4.",
+        "hi": "यह t = 4 पर 3t² है।"
+       },
+       {
+        "en": "That is three times 64, the 3 left in by mistake.",
+        "hi": "यह 64 का तीन गुना है, 3 गुणा में छूट गया।"
+       },
+       {
+        "en": "That is t² at 4.",
+        "hi": "यह t = 4 पर t² है।"
+       },
+       {
+        "en": "t³ at 4 is 64.",
+        "hi": "t³ में 4 रखो तो 64।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The distance travelled between t = 2 and t = 4 is",
+       "hi": "t = 2 से t = 4 के बीच तय दूरी है"
+      },
+      "options": [
+       {
+        "en": "56 metres",
+        "hi": "56 मीटर"
+       },
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       },
+       {
+        "en": "72 metres",
+        "hi": "72 मीटर"
+       },
+       {
+        "en": "64 metres",
+        "hi": "64 मीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "64 - 8 = 56.",
+        "hi": "64 - 8 = 56।"
+       },
+       {
+        "en": "That is the distance in the first 2 seconds.",
+        "hi": "यह पहले 2 सेकंड की दूरी है।"
+       },
+       {
+        "en": "The second interval is shorter than the first.",
+        "hi": "दूसरा हिस्सा पहले से छोटा है।"
+       },
+       {
+        "en": "That is the whole distance from 0 to 4.",
+        "hi": "यह 0 से 4 तक की पूरी दूरी है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The graph of v = 3t² is a curve, not a straight line, so the distance is",
+       "hi": "v = 3t² का ग्राफ वक्र है, सीधी रेखा नहीं, इसलिए दूरी है"
+      },
+      "options": [
+       {
+        "en": "a triangle's area",
+        "hi": "त्रिभुज का क्षेत्रफल"
+       },
+       {
+        "en": "the area under a curve, found by integration",
+        "hi": "वक्र के नीचे का क्षेत्रफल, समाकलन से"
+       },
+       {
+        "en": "the average speed times zero",
+        "hi": "औसत चाल गुणा शून्य"
+       },
+       {
+        "en": "the final speed alone",
+        "hi": "सिर्फ़ अंतिम चाल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A triangle needs a straight speed line.",
+        "hi": "त्रिभुज के लिए सीधी चाल रेखा चाहिए।"
+       },
+       {
+        "en": "Only integration measures the area under a curved speed graph.",
+        "hi": "सिर्फ़ समाकलन मुड़े चाल ग्राफ के नीचे का क्षेत्रफल नापता है।"
+       },
+       {
+        "en": "Zero time would give zero distance.",
+        "hi": "शून्य समय शून्य दूरी देता।"
+       },
+       {
+        "en": "One value cannot be an area.",
+        "hi": "एक मान क्षेत्रफल नहीं हो सकता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the area under y = √x from x = 0 to x = 4.",
+     "hi": "y = √x के नीचे x = 0 से x = 4 तक का क्षेत्रफल निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The antiderivative of x to the power one half is (2/3) x to the power three halves. At 4 that is (2/3)(8) = 16/3, and at 0 it is 0, so the area is 16/3 square units, about 5.33.",
+     "hi": "x की घात एक बटा दो का प्रतिअवकलज (2/3) x की घात तीन बटा दो है। 4 पर यह (2/3)(8) = 16/3 है, और 0 पर 0, इसलिए क्षेत्रफल 16/3 वर्ग इकाई, लगभग 5.33।"
+    },
+    "rubric": [
+     {
+      "en": "Correct antiderivative written.",
+      "hi": "सही प्रतिअवकलज लिखा।"
+     },
+     {
+      "en": "Both limits applied and the value 16/3 reached.",
+      "hi": "दोनों सीमाएँ लगाकर 16/3 तक पहुँचे।"
+     }
+    ],
+    "id": "auto-1"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why must a region that crosses the x-axis be integrated in pieces?",
+     "hi": "x-अक्ष को काटने वाले क्षेत्र का समाकल टुकड़ों में क्यों करना पड़ता है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "On one side of the crossing the integral is positive and on the other it is negative. A single integral would subtract one part from the other and report something smaller than the real area. Integrating each piece and adding the sizes gives the true area.",
+     "hi": "काटने के एक तरफ़ समाकल धनात्मक और दूसरी तरफ़ ऋणात्मक होता है। एक ही समाकल एक हिस्से को दूसरे से घटा देगा और असली क्षेत्रफल से कम बताएगा। हर टुकड़े का समाकल करके माप जोड़ने से सही क्षेत्रफल मिलता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the two pieces have opposite signs.",
+      "hi": "बताया कि दोनों टुकड़ों के चिह्न उलटे हैं।"
+     },
+     {
+      "en": "Says the sizes are added after separate integration.",
+      "hi": "कहा कि अलग समाकल के बाद माप जोड़े जाते हैं।"
+     }
+    ],
+    "id": "auto-2"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A curve y = f(x) is above the x-axis from a to c and below it from c to b. Write how you would find the total area between the curve and the axis from a to b.",
+     "hi": "एक वक्र y = f(x) a से c तक x-अक्ष के ऊपर और c से b तक नीचे है। a से b तक वक्र और अक्ष के बीच का कुल क्षेत्रफल कैसे निकालोगे, लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Integrate f from a to c, then integrate f from c to b and take the modulus of that value, then add the two. In symbols the total area is the integral from a to c plus the size of the integral from c to b.",
+     "hi": "पहले a से c तक f का समाकल करो, फिर c से b तक f का समाकल करके उसका निरपेक्ष मान लो, और दोनों जोड़ दो। संकेतों में कुल क्षेत्रफल a से c तक का समाकल प्लस c से b तक के समाकल का माप है।"
+    },
+    "rubric": [
+     {
+      "en": "Splits at c.",
+      "hi": "c पर बाँटा।"
+     },
+     {
+      "en": "Takes the modulus of the lower piece and adds.",
+      "hi": "निचले टुकड़े का निरपेक्ष मान लेकर जोड़ा।"
+     }
+    ],
+    "id": "auto-3"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A park bed is bounded above by y = 4 - x² and below by the x-axis. (a) Sketch the region and mark where the curve meets the axis. (b) Find its area by integration. (c) The same bed is to be edged with a low wall along the curve. Explain why the area integral cannot give the wall's length, and name the quantity that can.",
+     "hi": "एक पार्क की क्यारी ऊपर y = 4 - x² और नीचे x-अक्ष से घिरी है। (a) क्षेत्र का रेखाचित्र बनाओ और वक्र अक्ष से कहाँ मिलता है, अंकित करो। (b) समाकलन से इसका क्षेत्रफल निकालो। (c) उसी क्यारी के वक्र के किनारे नीची दीवार बननी है। बताओ कि क्षेत्रफल वाला समाकल दीवार की लंबाई क्यों नहीं दे सकता, और कौन सी राशि दे सकती है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) The curve is a downward parabola with its top at (0, 4) and it meets the x-axis at x = -2 and x = 2, so the region is the part between those two points. (b) By symmetry the area is twice the integral from 0 to 2 of 4 - x². The antiderivative is 4x - x³/3, which gives 8 - 8/3 = 16/3 at x = 2, so the area is 32/3 square units, about 10.67. (c) The area integral adds up thin vertical strips, each of height f(x) and width dx; it measures how much surface there is, not how far the edge runs. The wall follows the curve, so its length is the arc length, found by integrating the square root of 1 + (dy/dx)², here the square root of 1 + 4x², from -2 to 2.",
+     "hi": "(a) वक्र नीचे की ओर खुलता परवलय है जिसका शीर्ष (0, 4) पर है और वह x-अक्ष से x = -2 और x = 2 पर मिलता है, इसलिए क्षेत्र इन दोनों बिंदुओं के बीच का भाग है। (b) समानता से क्षेत्रफल 0 से 2 तक 4 - x² के समाकल का दोगुना है। प्रतिअवकलज 4x - x³/3 है, जो x = 2 पर 8 - 8/3 = 16/3 देता है, इसलिए क्षेत्रफल 32/3 वर्ग इकाई, लगभग 10.67 है। (c) क्षेत्रफल वाला समाकल पतली खड़ी पट्टियाँ जोड़ता है, हर एक की ऊँचाई f(x) और चौड़ाई dx; यह बताता है कि सतह कितनी है, यह नहीं कि किनारा कितनी दूर तक चलता है। दीवार वक्र के साथ चलती है, इसलिए उसकी लंबाई चाप की लंबाई है, जो 1 + (dy/dx)² के वर्गमूल का, यहाँ 1 + 4x² के वर्गमूल का, -2 से 2 तक समाकल करने से मिलती है।"
+    },
+    "rubric": [
+     {
+      "en": "Region and intercepts correct.",
+      "hi": "क्षेत्र और अंतःखंड सही।"
+     },
+     {
+      "en": "Symmetry used to halve the work.",
+      "hi": "समानता से काम आधा किया।"
+     },
+     {
+      "en": "Correct antiderivative shown.",
+      "hi": "सही प्रतिअवकलज दिखाया।"
+     },
+     {
+      "en": "Area 32/3 with the arithmetic shown.",
+      "hi": "क्षेत्रफल 32/3, हिसाब दिखाया।"
+     },
+     {
+      "en": "Explains area against arc length and names the arc-length integral.",
+      "hi": "क्षेत्रफल और चाप-लंबाई का अंतर बताया और चाप-लंबाई वाला समाकल लिखा।"
+     }
+    ],
+    "id": "auto-4"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A region is bounded by y = x² above and the x-axis below, from x = 1 to x = 3. A second region is a rectangle 2 units wide and 2 units high. Which is larger, and by how much?",
+     "hi": "एक क्षेत्र ऊपर y = x² और नीचे x-अक्ष से घिरा है, x = 1 से x = 3 तक। दूसरा क्षेत्र 2 इकाई चौड़ा और 2 इकाई ऊँचा आयत है। कौन बड़ा है, और कितना?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The curved region has area x³/3 from 1 to 3, which is 9 - 1/3 = 26/3, about 8.67 square units. The rectangle has area 4. The curved region is larger by about 4.67 square units.",
+     "hi": "मुड़े क्षेत्र का क्षेत्रफल x³/3 का 1 से 3 तक मान है, यानी 9 - 1/3 = 26/3, लगभग 8.67 वर्ग इकाई। आयत का क्षेत्रफल 4 है। मुड़ा क्षेत्र लगभग 4.67 वर्ग इकाई बड़ा है।"
+    },
+    "rubric": [
+     {
+      "en": "Both areas found correctly.",
+      "hi": "दोनों क्षेत्रफल सही निकाले।"
+     },
+     {
+      "en": "The difference stated with the direction.",
+      "hi": "अंतर दिशा के साथ बताया।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lemh208"
+ }
+}

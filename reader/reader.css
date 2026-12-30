@@ -13,7 +13,13 @@
   --mint: #E4F3EA; --mint-a: #0F766E; --butter: #FBF1D3; --butter-a: #8A5300; --lilac: #EFE9FB; --lilac-a: #6D28D9; --blush: #FBE6E3; --blush-a: #B42318; --sky: #E3EEF9; --sky-a: #0369A1;
   --shadow: 0 1px 2px rgb(28 27 26 / 0.05), 0 4px 12px -6px rgb(28 27 26 / 0.1), 0 18px 36px -20px rgb(28 27 26 / 0.18);
   --font-display: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  /* Two families appended after everything the reader names, for characters the primary fonts have no
+     glyph for: the Unicode subscripts and superscripts the science and maths labels set (U+2080-209C,
+     U+2070-207F) and the Greek and operators beside them. Additive: they only engage where an earlier
+     family has no glyph, so nothing already drawn changes. Verified against the fonts themselves -
+     DejaVu Sans carries 28 of 29 subscripts and 14 of 16 superscripts; Noto Sans Symbols 2 carries none
+     of them, so it is deliberately not named here. */
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif, "DejaVu Sans", "Noto Sans";
   --r: 16px; --bar: 64px; --scale: 1;
 }
 * { box-sizing: border-box; }
@@ -85,7 +91,7 @@ ul.pts li { margin: .25em 0; }
 @media (min-width: 640px) { .cols2 { grid-template-columns: 1fr 1fr; } }
 
 /* equations: wrap at + and the arrow, never a sideways scrollbar */
-.eq { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-family: "Mukta", system-ui, sans-serif; font-weight: 600; font-size: 1.05em; max-width: 100%; }
+.eq { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-family: "Mukta", system-ui, sans-serif, "DejaVu Sans", "Noto Sans"; font-weight: 600; font-size: 1.05em; max-width: 100%; }
 .eq .sp { white-space: nowrap; }
 .eq .co { color: var(--action); margin-right: 1px; }
 .eq .st { font-size: .78em; font-weight: 500; color: var(--ink-2); }

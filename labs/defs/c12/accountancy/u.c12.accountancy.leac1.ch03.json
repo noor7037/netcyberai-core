@@ -52,8 +52,10 @@
   {
    "n": "3.6",
    "title": "Adjustment of accumulated profits and losses",
-   "labs": [],
-   "why_no_lab": "Reserves and past losses are shared in the old ratio as on admission; they are added into the amount-due lab of this chapter."
+   "labs": [
+    "c12-accountancy-leac1-ch03-reserves"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "3.7",
@@ -1390,6 +1392,249 @@
      "say": {
       "en": "Tap Next to see who is paid and to try the turnover basis.",
       "hi": "कौन भुगतान पाएगा यह देखने और बिक्री आधार आज़माने के लिए आगे दबाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-accountancy-leac1-ch03-reserves",
+   "topic": "3.6",
+   "template": "scenario",
+   "title": {
+    "en": "Split the reserve and the past loss",
+    "hi": "संचय और पुरानी हानि बाँटो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "setting": "office",
+    "role": {
+     "en": "Accountant of the firm",
+     "hi": "फ़र्म का लेखाकार"
+    },
+    "scenes": [
+     {
+      "id": "a1",
+      "text": {
+       "en": "The firm has a general reserve of ₹90,000 and an accumulated loss of ₹30,000. Ravi retires and his share is 1/3. What is his net share of these two balances?",
+       "hi": "फ़र्म में सामान्य संचय ₹90,000 है और पुरानी हानि ₹30,000 है। रवि सेवानिवृत्त होता है और उसका हिस्सा 1/3 है। इन दोनों में उसका शेष हिस्सा क्या है?"
+      },
+      "choices": [
+       {
+        "id": "n20000",
+        "text": {
+         "en": "₹20,000 credited to him",
+         "hi": "उसे ₹20,000 जमा"
+        },
+        "next": "a2",
+        "feedback": {
+         "en": "Right. His share of the reserve is ₹30,000 and of the loss ₹10,000, so ₹20,000 is credited to his capital.",
+         "hi": "सही। संचय में उसका हिस्सा ₹30,000 और हानि में ₹10,000, इसलिए उसकी पूँजी में ₹20,000 जमा होते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "n30000",
+        "text": {
+         "en": "₹30,000 credited to him",
+         "hi": "उसे ₹30,000 जमा"
+        },
+        "next": "a2",
+        "feedback": {
+         "en": "That is only his share of the reserve; the past loss is also his to bear.",
+         "hi": "यह सिर्फ़ संचय में उसका हिस्सा है; पुरानी हानि भी उसी को उठानी है।"
+        },
+        "good": false
+       },
+       {
+        "id": "n40000",
+        "text": {
+         "en": "₹40,000 credited to him",
+         "hi": "उसे ₹40,000 जमा"
+        },
+        "next": "a2",
+        "feedback": {
+         "en": "A past loss reduces what he gets; it is not added to the reserve.",
+         "hi": "पुरानी हानि उसका मिलने वाला घटाती है; संचय में जोड़ी नहीं जाती।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "a2",
+      "text": {
+       "en": "Whose capital accounts carry the rest of the reserve and of the loss, and in what ratio?",
+       "hi": "बाक़ी संचय और हानि किनकी पूँजी पर जाती है, और किस अनुपात में?"
+      },
+      "choices": [
+       {
+        "id": "cont",
+        "text": {
+         "en": "The continuing partners, in the old ratio",
+         "hi": "बाक़ी साझेदारों पर, पुराने अनुपात में"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Right. Both balances arose before Ravi left, so they are shared in the old ratio and his share leaves with him.",
+         "hi": "सही। दोनों राशियाँ रवि के जाने से पहले की हैं, इसलिए पुराने अनुपात में बँटती हैं और उसका हिस्सा उसके साथ जाता है।"
+        },
+        "good": true
+       },
+       {
+        "id": "new",
+        "text": {
+         "en": "The continuing partners, in the new ratio",
+         "hi": "बाक़ी साझेदारों पर, नए अनुपात में"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The new ratio applies to profit earned after he leaves, not to balances built before.",
+         "hi": "नया अनुपात उसके जाने के बाद के मुनाफ़े पर लगता है, पहले बनी राशियों पर नहीं।"
+        },
+        "good": false
+       },
+       {
+        "id": "all",
+        "text": {
+         "en": "All three partners, including Ravi",
+         "hi": "तीनों साझेदारों पर, रवि समेत"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Ravi has left; his share is settled with him, not left in the firm's books.",
+         "hi": "रवि जा चुका है; उसका हिस्सा उससे निपटाया जाता है, किताबों में नहीं छोड़ा जाता।"
+        },
+        "good": false
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A general reserve and an old loss are both in the books when Ravi retires. What does the old loss do to his capital?",
+      "hi": "रवि के सेवानिवृत्त होते समय किताबों में सामान्य संचय भी है और पुरानी हानि भी। पुरानी हानि उसकी पूँजी का क्या करती है?"
+     },
+     "options": [
+      {
+       "id": "less",
+       "en": "It reduces his capital",
+       "hi": "उसकी पूँजी घटाती है"
+      },
+      {
+       "id": "more",
+       "en": "It increases his capital",
+       "hi": "उसकी पूँजी बढ़ाती है"
+      },
+      {
+       "id": "none",
+       "en": "Nothing, because he is leaving",
+       "hi": "कुछ नहीं, क्योंकि वह जा रहा है"
+      }
+     ],
+     "answer": "less"
+    },
+    {
+     "kind": "do",
+     "target": "choice:a1:n20000",
+     "expect": "chose:n20000",
+     "say": {
+      "en": "Find 1/3 of the reserve and 1/3 of the loss, take the loss away, and tap his net share.",
+      "hi": "संचय का 1/3 और हानि का 1/3 निकालो, हानि घटाओ, और उसका शेष हिस्सा चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "His share of the reserve is ₹90,000 × 1/3 = ₹30,000, credited to his capital. His share of the old loss is ₹30,000 × 1/3 = ₹10,000, debited to it. The net effect is a credit of ₹20,000. Both balances were built while he was a partner, so both are shared in the old ratio.",
+      "hi": "संचय में उसका हिस्सा ₹90,000 × 1/3 = ₹30,000 है, जो उसकी पूँजी में जमा होता है। पुरानी हानि में उसका हिस्सा ₹30,000 × 1/3 = ₹10,000 है, जो उसकी पूँजी में नाम होता है। कुल असर ₹20,000 का जमा है। दोनों राशियाँ तब बनीं जब वह साझेदार था, इसलिए दोनों पुराने अनुपात में बँटती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A firm has a general reserve of ₹60,000 and an accumulated loss of ₹24,000. Meena retires, and her old share is 1/4. What is the net effect on her capital?",
+        "hi": "फ़र्म में सामान्य संचय ₹60,000 और संचित हानि ₹24,000 है। मीना सेवानिवृत्त होती है और उसका पुराना हिस्सा 1/4 है। उसकी पूँजी पर कुल असर क्या है?"
+       },
+       "options": [
+        {
+         "en": "₹15,000 credited",
+         "hi": "₹15,000 जमा"
+        },
+        {
+         "en": "₹9,000 credited",
+         "hi": "₹9,000 जमा"
+        },
+        {
+         "en": "₹21,000 credited",
+         "hi": "₹21,000 जमा"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "₹60,000 × 1/4 = ₹15,000 credited, less ₹24,000 × 1/4 = ₹6,000 debited, leaves ₹9,000 credited.",
+        "hi": "₹60,000 × 1/4 = ₹15,000 जमा, इसमें से ₹24,000 × 1/4 = ₹6,000 नाम घटाओ, तो ₹9,000 जमा बचते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "That is only her share of the reserve. Her ₹6,000 share of the loss must be taken away.",
+         "hi": "यह सिर्फ़ संचय में उसका हिस्सा है। हानि में उसका ₹6,000 का हिस्सा घटाना होगा।"
+        },
+        "",
+        {
+         "en": "That adds her share of the loss. A loss is debited, so it reduces her capital.",
+         "hi": "इसमें हानि का हिस्सा जोड़ दिया गया। हानि नाम होती है, इसलिए पूँजी घटाती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How is an accumulated loss closed when a partner retires?",
+        "hi": "साझेदार के सेवानिवृत्त होने पर संचित हानि का खाता कैसे बंद होता है?"
+       },
+       "options": [
+        {
+         "en": "Debit all the partners' capital accounts in the old ratio",
+         "hi": "सभी साझेदारों के पूँजी खाते पुराने अनुपात में नाम करके"
+        },
+        {
+         "en": "Credit all the partners' capital accounts in the old ratio",
+         "hi": "सभी साझेदारों के पूँजी खाते पुराने अनुपात में जमा करके"
+        },
+        {
+         "en": "Debit only the continuing partners' capital accounts in the new ratio",
+         "hi": "सिर्फ़ बाक़ी साझेदारों के पूँजी खाते नए अनुपात में नाम करके"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The loss was made while all of them were partners, so each bears a share in the old ratio, the retiring partner too.",
+        "hi": "हानि तब हुई जब सब साझेदार थे, इसलिए हर एक पुराने अनुपात में अपना हिस्सा उठाता है, सेवानिवृत्त साझेदार भी।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A credit raises capital. That is how a reserve is shared, not a loss.",
+         "hi": "जमा करने से पूँजी बढ़ती है। ऐसे संचय बँटता है, हानि नहीं।"
+        },
+        {
+         "en": "That lets the retiring partner leave without his share of a loss made in his time.",
+         "hi": "इससे सेवानिवृत्त साझेदार अपने समय की हानि का हिस्सा उठाए बिना चला जाएगा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap Next and decide who carries the rest. Then restart and try the wrong amounts to read why they fail.",
+      "hi": "आगे दबाओ और तय करो कि बाक़ी राशि किनके हिस्से आती है। फिर दोबारा शुरू करके ग़लत राशियाँ आज़माओ और पढ़ो वे क्यों ग़लत हैं।"
      }
     }
    ]

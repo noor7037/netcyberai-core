@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readChapterDef } from './books-lib.mjs';
 
 const READER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(READER, '..');
@@ -316,7 +317,7 @@ for (const file of files) {
   const labFile = LABS_OVERRIDE || path.join(ROOT, 'labs', 'defs', `c${String(ch.class).padStart(2, '0')}`, ch.subject_id || '', `${ch.chapter_key}.json`);
   let labIds = new Set();
   let defTopicCount = null;
-  try { const def = JSON.parse(fs.readFileSync(labFile, 'utf8')); labIds = new Set(def.labs.map((l) => l.id)); defTopicCount = Array.isArray(def.topics) ? def.topics.length : null; } catch (e) { bad(`no labs/defs file at ${rel(labFile)}`); }
+  try { const def = LABS_OVERRIDE ? JSON.parse(fs.readFileSync(labFile, 'utf8')) : readChapterDef(path.dirname(labFile), path.basename(labFile)); labIds = new Set(def.labs.map((l) => l.id)); defTopicCount = Array.isArray(def.topics) ? def.topics.length : null; } catch (e) { bad(`no labs/defs file at ${rel(labFile)}`); }
   const ids = new Set();
   const answers = [];
   const usedImages = new Set();
@@ -499,13 +500,22 @@ for (const file of files) {
   const plain = test.filter((x) => x.type === 'mcq' && !x.comp).reduce((a, x) => a + marksOf(x), 0);
   const pc = (v) => Math.round((v / marks) * 100);
   if (!MIDDLE && marks && (pc(comp) < 45 || pc(comp) > 55 || pc(plain) < 15 || pc(plain) > 25 || pc(constructed) < 25 || pc(constructed) > 35)) bad(`test mix by marks is ${pc(comp)}/${pc(plain)}/${pc(constructed)} (competency/plain MCQ/constructed); CBSE wants 50/20/30 (45–55, 15–25, 25–35)`);
+  // A technical term is not prose (main, 24 Dec 2026): for Classes 9-12 a bookish word that sits inside a term of this
+  // chapter - its title, a topic title or short name, or one of its key terms - is not counted as an advisory. The
+  // terms come from the chapter file itself, so the recognition is grounded in what the chapter declares.
+  const TERM_HI = ch.class >= 9
+    ? [ch.title, ...(ch.topics || []).flatMap((t) => [t.title, t.short, ...(t.terms || []).map((k) => ({ en: k.en, hi: k.hi }))])]
+        .filter((x) => x && typeof x.hi === 'string').map((x) => x.hi.trim())
+        .filter((s) => s.split(/\s+/).length >= 2).sort((a, b) => b.length - a.length)
+    : [];
+  const maskTerms = (s) => TERM_HI.reduce((acc, t) => acc.split(t).join(' '), s);
   // Spoken-Hindi and language-hygiene sweep over every "hi" string in the chapter.
   (function sweep(x, where) {
     if (Array.isArray(x)) return x.forEach((v, i) => sweep(v, `${where}[${i}]`));
     if (!x || typeof x !== 'object') return;
     if (typeof x.hi === 'string' && typeof x.en === 'string') {
       for (const w of BANNED_HI) if (x.hi.includes(w)) { if (ch.class <= 8) bad(`${where}: Hindi uses "${w}" (see CONTRACT §1)`); else W.push(`banned Hindi: "${w}"`); }
-      for (const w of spokenHits(x.hi)) { if (ch.class <= 8) bad(`${where}: say "${SPOKEN_HI[w]}", not "${w}" (everyday Hindi)`); else W.push(`spoken Hindi: "${w}" → "${SPOKEN_HI[w]}"`); }
+      for (const w of spokenHits(maskTerms(x.hi))) { if (ch.class <= 8) bad(`${where}: say "${SPOKEN_HI[w]}", not "${w}" (everyday Hindi)`); else W.push(`spoken Hindi: "${w}" → "${SPOKEN_HI[w]}"`); }
       for (const lang of ['en', 'hi']) { const m = String(x[lang]).match(/\\[A-Za-z]+|[\^_]\{/); if (m) bad(`${where}: LaTeX "${m[0]}" in ${lang}; write maths as plain symbols (π, ×, ², √, ∠, θ, °)`); }
       const bare = x.hi.replace(/\{\{eq:[^}]*\}\}/g, '').replace(/\([^)]*[A-Za-z][^)]*\)/g, '');
       if (!D1 && BARE_EN.test(bare)) bad(`${where}: English word "${bare.match(BARE_EN)[0]}" left in Hindi prose`);

@@ -1,0 +1,5620 @@
+{
+ "chapter_key": "u.c12.computer_science.lecs1.ch13",
+ "class": 12,
+ "subject_id": "computer_science",
+ "book": "lecs1",
+ "number": 13,
+ "title": {
+  "en": "Project Based Learning",
+  "hi": "परियोजना आधारित सीखना"
+ },
+ "big_idea": {
+  "en": "A project runs from a problem statement through a plan and a team to a tested program, and the three projects of this chapter show the same steps on a bill, a puzzle and a learning game.",
+  "hi": "परियोजना समस्या कथन से चलकर योजना और टीम से होते हुए जाँचे प्रोग्राम तक जाती है, और इस चैप्टर की तीनों परियोजनाएँ वही चरण बिल, पहेली और सीखने वाले खेल पर दिखाती हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Name the steps of a project in order.",
+   "hi": "परियोजना के चरण क्रम में बताना।"
+  },
+  {
+   "en": "Write a problem statement and a plan with owners.",
+   "hi": "समस्या कथन और मालिकों वाली योजना लिखना।"
+  },
+  {
+   "en": "Say what a team needs to work well.",
+   "hi": "टीम को अच्छा काम करने के लिए क्या चाहिए, बताना।"
+  },
+  {
+   "en": "Say what the restaurant program must do.",
+   "hi": "रेस्टोरेंट प्रोग्राम को क्या करना है, बताना।"
+  },
+  {
+   "en": "Describe the rules of the guessing puzzle.",
+   "hi": "अनुमान की पहेली के नियम बताना।"
+  },
+  {
+   "en": "Say what a learning game needs besides a score.",
+   "hi": "अंक के अलावा सीखने वाले खेल को क्या चाहिए, बताना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "Four teams build four different programs in the same month, and only one of them can be handed to its owner with a straight face.",
+   "hi": "चार टीमें एक ही महीने में चार अलग प्रोग्राम बनाती हैं, और उनमें से सिर्फ़ एक ही अपने मालिक को सीधे मुँह से दिया जा सकता है।"
+  },
+  "question": {
+   "en": "What did that team do that the other three did not?",
+   "hi": "उस टीम ने क्या किया जो बाक़ी तीन ने नहीं किया?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Steps in project based learning",
+    "hi": "परियोजना आधारित सीखने के चरण"
+   },
+   "short": {
+    "en": "The steps of a project",
+    "hi": "परियोजना के चरण"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Name the steps of a project in order.",
+     "hi": "परियोजना के चरण क्रम में बताना।"
+    },
+    {
+     "en": "Write a problem statement for a small project.",
+     "hi": "छोटी परियोजना के लिए समस्या कथन लिखना।"
+    }
+   ],
+   "ncert": [
+    "13.1"
+   ],
+   "terms": [
+    {
+     "en": "problem statement",
+     "hi": "समस्या कथन",
+     "gloss": {
+      "en": "One or two sentences that say what must change and for whom.",
+      "hi": "एक-दो वाक्य जो बताते हैं क्या बदलना है और किसके लिए।"
+     }
+    },
+    {
+     "en": "plan",
+     "hi": "योजना",
+     "gloss": {
+      "en": "The list of parts, who does each and by when.",
+      "hi": "हिस्सों की सूची, कौन क्या करेगा और कब तक।"
+     }
+    },
+    {
+     "en": "present",
+     "hi": "प्रस्तुति",
+     "gloss": {
+      "en": "Showing the working result and saying what it does and does not do.",
+      "hi": "चलता नतीजा दिखाना और बताना वह क्या करता है और क्या नहीं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 12.9: a denial of service floods a server",
+      "hi": "इस चैप्टर का टॉपिक 12.9: सेवा-अस्वीकृति सर्वर पर बाढ़ लाती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which attack floods a server?",
+       "hi": "कौन सा हमला सर्वर पर बाढ़ लाता है?"
+      },
+      "options": [
+       {
+        "en": "A denial of service",
+        "hi": "सेवा-अस्वीकृति"
+       },
+       {
+        "en": "Snooping",
+        "hi": "सूँघना"
+       },
+       {
+        "en": "Eavesdropping",
+        "hi": "छिपकर सुनना"
+       },
+       {
+        "en": "Spam",
+        "hi": "स्पैम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Flooding is its method.",
+        "hi": "बाढ़ उसका तरीक़ा है।"
+       },
+       {
+        "en": "Snooping reads stored data.",
+        "hi": "सूँघना रखा डेटा पढ़ता है।"
+       },
+       {
+        "en": "Listening needs moving data.",
+        "hi": "सुनने को चलता डेटा चाहिए।"
+       },
+       {
+        "en": "Spam is mail.",
+        "hi": "स्पैम डाक है।"
+       }
+      ],
+      "id": "t01-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two teams build the same restaurant billing program, and only one is ready when the owner asks for a change in the bill.",
+      "hi": "दो टीमें वही रेस्टोरेंट बिलिंग प्रोग्राम बनाती हैं, और जब मालिक बिल में बदलाव माँगता है तभी एक ही तैयार निकलती है।"
+     },
+     "question": {
+      "en": "What did the ready team do before writing code?",
+      "hi": "तैयार टीम ने कोड लिखने से पहले क्या किया?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Say the problem, plan the work, then build and test",
+      "hi": "पहले समस्या कहो, काम की योजना बनाओ, फिर बनाओ और जाँचो"
+     },
+     "plain": {
+      "en": "A project starts with a problem statement, then a plan that divides the work, then building and testing, and ends with a present of the working result.",
+      "hi": "परियोजना समस्या कथन से शुरू होती है, फिर योजना जो काम बाँटती है, फिर बनाना और जाँचना, और अंत में चलते नतीजे की प्रस्तुति।"
+     },
+     "body": [
+      {
+       "en": "The problem statement says what must change and for whom, so the team knows when it is done.",
+       "hi": "समस्या कथन बताता है क्या बदलना है और किसके लिए, ताकि टीम जाने काम कब पूरा हुआ।"
+      },
+      {
+       "en": "The plan lists the parts of the work, who takes each part and by when, so two people do not write the same part twice.",
+       "hi": "योजना काम के हिस्से, हर हिस्सा कौन लेगा और कब तक, यह सूची बनाती है, ताकि दो लोग वही हिस्सा दो बार न लिखें।"
+      },
+      {
+       "en": "Building means writing the program one part at a time, and testing each part before the next.",
+       "hi": "बनाने का मतलब है प्रोग्राम एक-एक हिस्सा लिखना, और अगले से पहले हर हिस्सा जाँचना।"
+      },
+      {
+       "en": "Testing needs cases that must work and cases that must be refused, such as an empty name or a bill with no item.",
+       "hi": "जाँच के लिए वे मामले चाहिए जो चलने चाहिए और वे जो रुकने चाहिए, जैसे खाली नाम या बिना मद वाला बिल।"
+      },
+      {
+       "en": "The present shows the working result, and says plainly what it does not do yet.",
+       "hi": "प्रस्तुति चलता नतीजा दिखाती है, और साफ़ बताती है कि अभी क्या नहीं करता।"
+      }
+     ],
+     "board": {
+      "en": "Problem statement, plan, build and test each part, then present what works and what does not.",
+      "hi": "समस्या कथन, योजना, हर हिस्सा बनाकर जाँचना, फिर प्रस्तुति कि क्या चलता है और क्या नहीं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a problem to a working program",
+      "hi": "समस्या से चलते प्रोग्राम तक"
+     },
+     "caption": {
+      "en": "A problem statement says what must change, a plan says who does which part, and the team tests the program and presents the result.",
+      "hi": "समस्या कथन बताता है क्या बदलना है, योजना बताती है कौन कौन सा हिस्सा करेगा, और टीम प्रोग्राम जाँचकर नतीजा प्रस्तुत करती है।"
+     },
+     "alt": {
+      "en": "Three rows: the problem, the plan and the test before the present.",
+      "hi": "तीन पंक्तियाँ: समस्या, योजना और प्रस्तुति से पहले की जाँच।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 318\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"318\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"264\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From a problem to a working program",
+       "hi": "समस्या से चलते प्रोग्राम तक"
+      },
+      "a0": {
+       "en": "problem statement: what must change",
+       "hi": "समस्या कथन: क्या बदलना है"
+      },
+      "b0": {
+       "en": "plan: who does which part",
+       "hi": "योजना: कौन कौन सा हिस्सा करेगा"
+      },
+      "c0": {
+       "en": "test, then present the result",
+       "hi": "जाँचो, फिर नतीजा दिखाओ"
+      },
+      "n": {
+       "en": "A project is judged by what it does.",
+       "hi": "परियोजना उससे आँकी जाती है जो वह करती है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "A vague problem statement hides the finish.",
+       "hi": "धुँधला समस्या कथन अंत छिपा देता है।"
+      },
+      {
+       "en": "Untested parts fail in the present.",
+       "hi": "बिना जाँचे हिस्से प्रस्तुति में बिगड़ते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A canteen writes bills by hand and makes mistakes at the rush hour. Write a problem statement and the first three lines of a plan.",
+      "hi": "एक कैंटीन हाथ से बिल लिखती है और भीड़ के समय गलती करती है। समस्या कथन और योजना की पहली तीन पंक्तियाँ लिखो।"
+     },
+     "steps": [
+      {
+       "en": "The problem statement names the person and the change: the canteen's bills must be correct and quick at the rush hour.",
+       "hi": "समस्या कथन व्यक्ति और बदलाव बताता है: कैंटीन के बिल भीड़ के समय सही और जल्दी बनने चाहिए।"
+      },
+      {
+       "en": "The first plan line is the bill entry, which one student takes.",
+       "hi": "योजना की पहली पंक्ति बिल भरना है, जो एक विद्यार्थी लेता है।"
+      },
+      {
+       "en": "The second line is the total and the tax, which a second student takes.",
+       "hi": "दूसरी पंक्ति जोड़ और कर है, जो दूसरा विद्यार्थी लेता है।"
+      },
+      {
+       "en": "The third line is the testing, with a bill of three items and a bill with no item, which the third student takes.",
+       "hi": "तीसरी पंक्ति जाँच है, तीन मद वाला बिल और बिना मद वाला बिल, जो तीसरा विद्यार्थी लेता है।"
+      }
+     ],
+     "answer": {
+      "en": "A statement that bills must be correct and quick at the rush hour, and a plan split into bill entry, totals and testing.",
+      "hi": "कथन कि बिल भीड़ के समय सही और जल्दी बनें, और योजना बिल भरने, जोड़ और जाँच में बँटी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a team member says the statement is \"make a good program\".",
+       "hi": "अब टीम का सदस्य कहता है कथन है अच्छा प्रोग्राम बनाओ।"
+      },
+      "shown": [
+       {
+        "en": "A statement must name what changes and for whom.",
+        "hi": "कथन को बताना चाहिए क्या बदलेगा और किसके लिए।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Why is that statement weak?",
+        "hi": "वह कथन कमज़ोर क्यों है?"
+       },
+       "options": [
+        {
+         "en": "It uses English",
+         "hi": "वह अंग्रेज़ी में है"
+        },
+        {
+         "en": "It names no change and no person",
+         "hi": "वह कोई बदलाव और कोई व्यक्ति नहीं बताता"
+        },
+        {
+         "en": "It is too short",
+         "hi": "वह बहुत छोटा है"
+        },
+        {
+         "en": "It has no numbers",
+         "hi": "उसमें अंक नहीं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The language is fine.",
+         "hi": "भाषा ठीक है।"
+        },
+        {
+         "en": "A statement must be testable.",
+         "hi": "कथन जाँचने योग्य होना चाहिए।"
+        },
+        {
+         "en": "Length is not the problem.",
+         "hi": "लंबाई मुद्दा नहीं।"
+        },
+        {
+         "en": "Numbers are not required.",
+         "hi": "अंक ज़रूरी नहीं।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch13-steps",
+     "before": {
+      "en": "Predict the order of the steps before you sort the cards.",
+      "hi": "क्रम में लगाने से पहले चरणों का क्रम अंदाज़ो।"
+     },
+     "after": {
+      "en": "The cards fell into problem, plan, build, test and present, and no card fitted before the problem statement.",
+      "hi": "कार्ड समस्या, योजना, बनाना, जाँचना और प्रस्तुति में बैठे, और कोई कार्ड समस्या कथन से पहले नहीं बैठा।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what must be known before the next step can start.",
+      "hi": "पूछो अगला चरण शुरू होने से पहले क्या पता होना चाहिए।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What comes first in a project?",
+       "hi": "परियोजना में पहले क्या आता है?"
+      },
+      "options": [
+       {
+        "en": "The present",
+        "hi": "प्रस्तुति"
+       },
+       {
+        "en": "The code",
+        "hi": "कोड"
+       },
+       {
+        "en": "The problem statement",
+        "hi": "समस्या कथन"
+       },
+       {
+        "en": "The testing",
+        "hi": "जाँच"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The present comes last.",
+        "hi": "प्रस्तुति अंत में आती है।"
+       },
+       {
+        "en": "Code follows the plan.",
+        "hi": "कोड योजना के बाद आता है।"
+       },
+       {
+        "en": "The problem decides the rest.",
+        "hi": "समस्या बाक़ी सब तय करती है।"
+       },
+       {
+        "en": "Testing comes after building.",
+        "hi": "जाँच बनाने के बाद आती है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A project is finished when the code is written.",
+      "hi": "कोड लिखते ही परियोजना पूरी हो जाती है।"
+     },
+     "right": {
+      "en": "A project is finished when the tested result does what the problem statement asked.",
+      "hi": "परियोजना तब पूरी होती है जब जाँचा नतीजा वह करे जो समस्या कथन ने माँगा।"
+     },
+     "why": {
+      "en": "Untested code may fail on the very case the owner cares about.",
+      "hi": "बिना जाँचा कोड उसी मामले में बिगड़ सकता है जो मालिक के लिए ज़रूरी है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A problem statement says what must change and for whom.",
+       "hi": "समस्या कथन बताता है क्या बदलना है और किसके लिए।"
+      },
+      {
+       "en": "A plan divides the work and sets who does each part.",
+       "hi": "योजना काम बाँटती है और तय करती है कौन कौन सा हिस्सा करेगा।"
+      },
+      {
+       "en": "Each part is tested before the next.",
+       "hi": "हर हिस्सा अगले से पहले जाँचा जाता है।"
+      },
+      {
+       "en": "The present shows what works and what does not.",
+       "hi": "प्रस्तुति दिखाती है क्या चलता है और क्या नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "It wrote a problem statement first, so it knew that a bill must be correct and quick at the rush hour, and it tested that case. The other team built without a statement, so a change in the bill had nowhere to fit.",
+      "hi": "उसने पहले समस्या कथन लिखा, इसलिए जानती थी कि बिल भीड़ के समय सही और जल्दी बनना चाहिए, और उसने वही मामला जाँचा। दूसरी टीम ने बिना कथन बनाया, इसलिए बिल में बदलाव कहीं बैठ नहीं सका।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a problem statement say?",
+       "hi": "समस्या कथन क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "Which language to use",
+        "hi": "कौन सी भाषा लेनी है"
+       },
+       {
+        "en": "Who wrote the code",
+        "hi": "कोड किसने लिखा"
+       },
+       {
+        "en": "How long the cable is",
+        "hi": "तार कितना लंबा है"
+       },
+       {
+        "en": "What must change and for whom",
+        "hi": "क्या बदलना है और किसके लिए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The language is a choice, not the problem.",
+        "hi": "भाषा चुनाव है, समस्या नहीं।"
+       },
+       {
+        "en": "The author is not the statement.",
+        "hi": "लेखक कथन नहीं है।"
+       },
+       {
+        "en": "A cable is hardware.",
+        "hi": "तार हार्डवेयर है।"
+       },
+       {
+        "en": "Change and person are named.",
+        "hi": "बदलाव और व्यक्ति बताए जाते हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a plan do?",
+       "hi": "योजना क्या करती है?"
+      },
+      "options": [
+       {
+        "en": "Divides the work and sets who does each part",
+        "hi": "काम बाँटती है और तय करती है कौन कौन सा हिस्सा करेगा"
+       },
+       {
+        "en": "Tests the program",
+        "hi": "प्रोग्राम जाँचती है"
+       },
+       {
+        "en": "Shows the result",
+        "hi": "नतीजा दिखाती है"
+       },
+       {
+        "en": "Writes the code",
+        "hi": "कोड लिखती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Division is its job.",
+        "hi": "बाँटना उसका काम है।"
+       },
+       {
+        "en": "Testing is a separate step.",
+        "hi": "जाँच अलग चरण है।"
+       },
+       {
+        "en": "The present shows the result.",
+        "hi": "प्रस्तुति नतीजा दिखाती है।"
+       },
+       {
+        "en": "People write the code.",
+        "hi": "कोड लोग लिखते हैं।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When should a part be tested?",
+       "hi": "हिस्सा कब जाँचा जाना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Only if it fails",
+        "hi": "सिर्फ़ बिगड़ने पर"
+       },
+       {
+        "en": "Before the next part is built",
+        "hi": "अगला हिस्सा बनने से पहले"
+       },
+       {
+        "en": "After the present",
+        "hi": "प्रस्तुति के बाद"
+       },
+       {
+        "en": "Never",
+        "hi": "कभी नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A fault is cheaper to find early.",
+        "hi": "गलती जल्दी पकड़ना सस्ता है।"
+       },
+       {
+        "en": "Each part is checked in turn.",
+        "hi": "हर हिस्सा बारी-बारी जाँचा जाता है।"
+       },
+       {
+        "en": "The present needs a tested result.",
+        "hi": "प्रस्तुति को जाँचा नतीजा चाहिए।"
+       },
+       {
+        "en": "Untested parts fail later.",
+        "hi": "बिना जाँचे हिस्से बाद में बिगड़ते हैं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A project is complete once the code is written.",
+       "hi": "कोड लिखते ही परियोजना पूरी है।"
+      },
+      "reason": {
+       "en": "The result must be tested and must do what the problem statement asked.",
+       "hi": "नतीजा जाँचा जाना चाहिए और वह करना चाहिए जो समस्या कथन ने माँगा।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A plan keeps two people from writing the same part twice.",
+       "hi": "योजना दो लोगों को वही हिस्सा दो बार लिखने से रोकती है।"
+      },
+      "reason": {
+       "en": "The plan names who takes each part before the work starts.",
+       "hi": "योजना काम शुरू होने से पहले तय करती है कौन कौन सा हिस्सा लेगा।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The reason explains the division.",
+        "hi": "कारण बँटवारा समझाता है।"
+       },
+       {
+        "en": "The reason supports the statement.",
+        "hi": "कारण कथन का समर्थन करता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "Both are true and linked.",
+        "hi": "दोनों सही और जुड़े हैं।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A team of four must build a canteen bill program in two weeks.",
+       "hi": "चार लोगों की टीम को दो हफ़्ते में कैंटीन बिल प्रोग्राम बनाना है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What should the team write first?",
+         "hi": "टीम को पहले क्या लिखना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "The whole code",
+          "hi": "पूरा कोड"
+         },
+         {
+          "en": "The report",
+          "hi": "रिपोर्ट"
+         },
+         {
+          "en": "A problem statement",
+          "hi": "समस्या कथन"
+         },
+         {
+          "en": "The final present",
+          "hi": "आख़िरी प्रस्तुति"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Code follows a plan.",
+          "hi": "कोड योजना के बाद आता है।"
+         },
+         {
+          "en": "A report comes after testing.",
+          "hi": "रिपोर्ट जाँच के बाद आती है।"
+         },
+         {
+          "en": "The problem decides the work.",
+          "hi": "समस्या काम तय करती है।"
+         },
+         {
+          "en": "The present comes at the end.",
+          "hi": "प्रस्तुति अंत में आती है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What should the plan name for each part?",
+         "hi": "योजना को हर हिस्से के लिए क्या बताना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "The colour of the screen",
+          "hi": "स्क्रीन का रंग"
+         },
+         {
+          "en": "The length of the cable",
+          "hi": "तार की लंबाई"
+         },
+         {
+          "en": "The printer's name",
+          "hi": "प्रिंटर का नाम"
+         },
+         {
+          "en": "Who takes it and by when",
+          "hi": "कौन लेगा और कब तक"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Colour is design, not plan.",
+          "hi": "रंग डिज़ाइन है, योजना नहीं।"
+         },
+         {
+          "en": "Cable length is hardware.",
+          "hi": "तार की लंबाई हार्डवेयर है।"
+         },
+         {
+          "en": "A printer is a device.",
+          "hi": "प्रिंटर उपकरण है।"
+         },
+         {
+          "en": "Owner and time make the plan.",
+          "hi": "कर्ता और समय योजना बनाते हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A team's program works for a bill of three items and shows a wrong total for a bill with no item.",
+       "hi": "टीम का प्रोग्राम तीन मद वाले बिल पर चलता है और बिना मद वाले बिल पर गलत जोड़ दिखाता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What was missing in the testing?",
+         "hi": "जाँच में क्या छूटा?"
+        },
+        "options": [
+         {
+          "en": "A case that must be refused",
+          "hi": "वह मामला जो रुकना चाहिए"
+         },
+         {
+          "en": "A larger screen",
+          "hi": "बड़ी स्क्रीन"
+         },
+         {
+          "en": "A faster computer",
+          "hi": "तेज़ कंप्यूटर"
+         },
+         {
+          "en": "A second printer",
+          "hi": "दूसरा प्रिंटर"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "An empty bill is such a case.",
+          "hi": "खाली बिल ऐसा मामला है।"
+         },
+         {
+          "en": "A screen does not test logic.",
+          "hi": "स्क्रीन तर्क नहीं जाँचती।"
+         },
+         {
+          "en": "Speed does not test logic.",
+          "hi": "गति तर्क नहीं जाँचती।"
+         },
+         {
+          "en": "A printer is unrelated.",
+          "hi": "प्रिंटर असंबंधित।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Where in the project does this belong?",
+         "hi": "यह परियोजना में कहाँ आता है?"
+        },
+        "options": [
+         {
+          "en": "Nowhere",
+          "hi": "कहीं नहीं"
+         },
+         {
+          "en": "In the test step, before the present",
+          "hi": "जाँच चरण में, प्रस्तुति से पहले"
+         },
+         {
+          "en": "In the present only",
+          "hi": "सिर्फ़ प्रस्तुति में"
+         },
+         {
+          "en": "After the present",
+          "hi": "प्रस्तुति के बाद"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Every case belongs in testing.",
+          "hi": "हर मामला जाँच में आता है।"
+         },
+         {
+          "en": "Tests come before showing.",
+          "hi": "जाँच दिखाने से पहले आती है।"
+         },
+         {
+          "en": "The present shows a tested result.",
+          "hi": "प्रस्तुति जाँचा नतीजा दिखाती है।"
+         },
+         {
+          "en": "Too late after the present.",
+          "hi": "प्रस्तुति के बाद बहुत देर है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should the present say about a part that does not work yet?",
+       "hi": "जो हिस्सा अभी नहीं चलता उसके बारे में प्रस्तुति क्या कहे?"
+      },
+      "options": [
+       {
+        "en": "Say it works",
+        "hi": "कहो वह चलता है"
+       },
+       {
+        "en": "Blame another team",
+        "hi": "दूसरी टीम को दोष दो"
+       },
+       {
+        "en": "Say plainly that it does not work yet",
+        "hi": "साफ़ कहो कि वह अभी नहीं चलता"
+       },
+       {
+        "en": "Hide it",
+        "hi": "उसे छिपाओ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A false claim is soon found.",
+        "hi": "झूठी बात जल्दी पकड़ी जाती है।"
+       },
+       {
+        "en": "Blame is not a result.",
+        "hi": "दोष नतीजा नहीं है।"
+       },
+       {
+        "en": "Honesty is part of the present.",
+        "hi": "सच बोलना प्रस्तुति का हिस्सा है।"
+       },
+       {
+        "en": "Hiding it fails on the first question.",
+        "hi": "छिपाना पहले सवाल पर बिगड़ता है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Team work and collaboration",
+    "hi": "टीम वर्क और सहयोग"
+   },
+   "short": {
+    "en": "Working as a team",
+    "hi": "टीम में काम करना"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Say what makes a team work.",
+     "hi": "टीम को चलाने वाली बातें बताना।"
+    },
+    {
+     "en": "Say why decisions are written down.",
+     "hi": "निर्णय लिखे क्यों जाते हैं, बताना।"
+    }
+   ],
+   "ncert": [
+    "13.2"
+   ],
+   "terms": [
+    {
+     "en": "role",
+     "hi": "भूमिका",
+     "gloss": {
+      "en": "The part of the work one member owns.",
+      "hi": "काम का वह हिस्सा जो एक सदस्य का है।"
+     }
+    },
+    {
+     "en": "review",
+     "hi": "समीक्षा",
+     "gloss": {
+      "en": "A second person reading the work to find what is wrong.",
+      "hi": "दूसरे व्यक्ति का काम पढ़कर गलती ढूँढ़ना।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 13.1: a plan divides the work and names who takes each part",
+      "hi": "इस चैप्टर का टॉपिक 13.1: योजना काम बाँटती है और तय करती है कौन कौन सा हिस्सा लेगा"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a plan name for each part?",
+       "hi": "योजना हर हिस्से के लिए क्या बताती है?"
+      },
+      "options": [
+       {
+        "en": "The screen colour",
+        "hi": "स्क्रीन का रंग"
+       },
+       {
+        "en": "The cable length",
+        "hi": "तार की लंबाई"
+       },
+       {
+        "en": "The printer's name",
+        "hi": "प्रिंटर का नाम"
+       },
+       {
+        "en": "Who takes it and by when",
+        "hi": "कौन लेगा और कब तक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Colour is design.",
+        "hi": "रंग डिज़ाइन है।"
+       },
+       {
+        "en": "Length is hardware.",
+        "hi": "लंबाई हार्डवेयर है।"
+       },
+       {
+        "en": "A printer is a device.",
+        "hi": "प्रिंटर उपकरण है।"
+       },
+       {
+        "en": "Owner and time make the plan.",
+        "hi": "कर्ता और समय योजना बनाते हैं।"
+       }
+      ],
+      "id": "t02-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A team of four loses a week because two members wrote the same part and nobody had written down which one was final.",
+      "hi": "चार लोगों की टीम एक हफ़्ता खो देती है क्योंकि दो सदस्यों ने वही हिस्सा लिखा और किसी ने लिखा नहीं था कि कौन सा अंतिम है।"
+     },
+     "question": {
+      "en": "What would have saved that week?",
+      "hi": "वह हफ़्ता किससे बचता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Clear parts, short talks, one written record",
+      "hi": "साफ़ हिस्से, छोटी बातें, एक लिखा हिसाब"
+     },
+     "plain": {
+      "en": "A team works when each member has a clear role, when the members talk often and write the decisions down, and when one copy is shared and reviewed.",
+      "hi": "टीम तब चलती है जब हर सदस्य की साफ़ भूमिका हो, सदस्य बार-बार बात करें और निर्णय लिख लें, और एक नकल साझा होकर उसकी समीक्षा हो।"
+     },
+     "body": [
+      {
+       "en": "A role says which part one member owns, so two people do not write the same part.",
+       "hi": "भूमिका बताती है कौन सा हिस्सा एक सदस्य का है, ताकि दो लोग वही हिस्सा न लिखें।"
+      },
+      {
+       "en": "Short regular talks catch a part that is stuck before the week is lost.",
+       "hi": "छोटी नियमित बातें अटके हिस्से को हफ़्ता बरबाद होने से पहले पकड़ लेती हैं।"
+      },
+      {
+       "en": "A written decision ends an argument that would otherwise return every day.",
+       "hi": "लिखा निर्णय वह बहस ख़त्म करता है जो वरना हर दिन लौटती।"
+      },
+      {
+       "en": "One shared copy means everyone builds the same program, not four similar ones.",
+       "hi": "एक साझा नकल का मतलब सब वही प्रोग्राम बनाते हैं, चार मिलते-जुलते नहीं।"
+      },
+      {
+       "en": "A review by a second member finds what the writer cannot see in their own part.",
+       "hi": "दूसरे सदस्य की समीक्षा वह पकड़ती है जो लिखने वाला अपने हिस्से में नहीं देख पाता।"
+      }
+     ],
+     "board": {
+      "en": "A clear role for each member, short regular talks, written decisions, one shared copy and a second reader.",
+      "hi": "हर सदस्य की साफ़ भूमिका, छोटी नियमित बातें, लिखे निर्णय, एक साझा नकल और दूसरा पढ़ने वाला।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What a team needs",
+      "hi": "टीम को क्या चाहिए"
+     },
+     "caption": {
+      "en": "Each member needs a role, the team talks often and writes its decisions, and one copy is shared and reviewed by a second member.",
+      "hi": "हर सदस्य को भूमिका चाहिए, टीम बार-बार बात करती है और निर्णय लिखती है, और एक नकल साझा होकर दूसरे सदस्य से जाँची जाती है।"
+     },
+     "alt": {
+      "en": "Three rows: the roles, the written record and the shared copy under review.",
+      "hi": "तीन पंक्तियाँ: भूमिकाएँ, लिखा हिसाब और समीक्षा में साझा नकल।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 318\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"318\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"264\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "What a team needs",
+       "hi": "टीम को क्या चाहिए"
+      },
+      "a0": {
+       "en": "role: each member's part",
+       "hi": "भूमिका: हर सदस्य का हिस्सा"
+      },
+      "b0": {
+       "en": "talk often and write decisions",
+       "hi": "बार-बार बात करो और निर्णय लिखो"
+      },
+      "c0": {
+       "en": "share one copy, then review it",
+       "hi": "एक नकल साझा करो, फिर उसकी समीक्षा करो"
+      },
+      "n": {
+       "en": "A written decision ends an argument.",
+       "hi": "लिखा निर्णय बहस ख़त्म करता है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Two owners of one part waste a week.",
+       "hi": "एक हिस्से के दो मालिक हफ़्ता बरबाद करते हैं।"
+      },
+      {
+       "en": "A second reader sees what the writer cannot.",
+       "hi": "दूसरा पढ़ने वाला वह देखता है जो लिखने वाला नहीं देख सकता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Four students have two weeks for a puzzle project. One is good at the logic, one at the screen, one at testing, one at writing the report. How should the work be divided, and what must be written down?",
+      "hi": "चार विद्यार्थियों के पास पहेली परियोजना के लिए दो हफ़्ते हैं। एक तर्क में, एक स्क्रीन में, एक जाँच में, एक रिपोर्ट लिखने में अच्छा है। काम कैसे बाँटा जाए, और क्या लिखा जाना चाहिए?"
+     },
+     "steps": [
+      {
+       "en": "Each strength becomes a role, so the logic, the screen, the testing and the report each have one owner.",
+       "hi": "हर ताक़त एक भूमिका बनती है, इसलिए तर्क, स्क्रीन, जाँच और रिपोर्ट का एक-एक मालिक होता है।"
+      },
+      {
+       "en": "The plan sets a date for each part, so the screen is not waiting for the logic on the last day.",
+       "hi": "योजना हर हिस्से की तारीख़ तय करती है, ताकि स्क्रीन आख़िरी दिन तर्क का इंतज़ार न करे।"
+      },
+      {
+       "en": "The team writes the decisions, such as how many guesses the puzzle allows, so nobody changes it alone.",
+       "hi": "टीम निर्णय लिखती है, जैसे पहेली में कितने अनुमान होंगे, ताकि कोई अकेले न बदले।"
+      },
+      {
+       "en": "The tester reviews the logic owner's part, and the report owner reviews the tester's cases.",
+       "hi": "जाँच वाला तर्क वाले का हिस्सा जाँचता है, और रिपोर्ट वाला जाँच वाले के मामले जाँचता है।"
+      }
+     ],
+     "answer": {
+      "en": "One role each with a date, written decisions, and each part reviewed by another member.",
+      "hi": "हर एक को एक भूमिका और तारीख़, लिखे निर्णय, और हर हिस्से की समीक्षा दूसरे सदस्य से।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the logic owner is ill for three days and tells nobody.",
+       "hi": "अब तर्क वाला तीन दिन बीमार है और किसी को बताता नहीं।"
+      },
+      "shown": [
+       {
+        "en": "Short regular talks catch a stuck part early.",
+        "hi": "छोटी नियमित बातें अटका हिस्सा जल्दी पकड़ती हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What would have helped?",
+        "hi": "किसने मदद की होती?"
+       },
+       "options": [
+        {
+         "en": "A daily short talk",
+         "hi": "रोज़ की छोटी बात"
+        },
+        {
+         "en": "A larger screen",
+         "hi": "बड़ी स्क्रीन"
+        },
+        {
+         "en": "A faster printer",
+         "hi": "तेज़ प्रिंटर"
+        },
+        {
+         "en": "A new keyboard",
+         "hi": "नया कीबोर्ड"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "A talk shows who is stuck.",
+         "hi": "बात से पता चलता है कौन अटका है।"
+        },
+        {
+         "en": "A screen does not inform the team.",
+         "hi": "स्क्रीन टीम को नहीं बताती।"
+        },
+        {
+         "en": "A printer is unrelated.",
+         "hi": "प्रिंटर असंबंधित।"
+        },
+        {
+         "en": "A keyboard is hardware.",
+         "hi": "कीबोर्ड हार्डवेयर है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch13-team",
+     "before": {
+      "en": "Predict which team habit each card describes before you sort them.",
+      "hi": "क्रम में लगाने से पहले अंदाज़ा लगाओ हर कार्ड कौन सी टीम आदत बताता है।"
+     },
+     "after": {
+      "en": "The cards about a clear owner went to roles, the ones about a written note to decisions, and the ones about a second reader to review.",
+      "hi": "साफ़ मालिक वाले कार्ड भूमिकाओं में गए, लिखे नोट वाले निर्णयों में, और दूसरे पढ़ने वाले वाले समीक्षा में।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether the habit prevents double work or finds a mistake.",
+      "hi": "पूछो आदत दोहरा काम रोकती है या गलती पकड़ती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a review do?",
+       "hi": "समीक्षा क्या करती है?"
+      },
+      "options": [
+       {
+        "en": "It buys a computer",
+        "hi": "वह कंप्यूटर खरीदती है"
+       },
+       {
+        "en": "A second member reads the part to find mistakes",
+        "hi": "दूसरा सदस्य हिस्सा पढ़कर गलती ढूँढ़ता है"
+       },
+       {
+        "en": "It writes the code",
+        "hi": "वह कोड लिखती है"
+       },
+       {
+        "en": "It prints the report",
+        "hi": "वह रिपोर्ट छापती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Buying is unrelated.",
+        "hi": "खरीदना असंबंधित।"
+       },
+       {
+        "en": "A second reader is the point.",
+        "hi": "दूसरा पढ़ने वाला ही मुद्दा है।"
+       },
+       {
+        "en": "The owner writes the code.",
+        "hi": "कोड मालिक लिखता है।"
+       },
+       {
+        "en": "Printing is separate.",
+        "hi": "छापना अलग है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A team works best when everyone does everything together.",
+      "hi": "टीम सबसे अच्छी तब चलती है जब सब मिलकर सब कुछ करें।"
+     },
+     "right": {
+      "en": "A team works best when each part has one owner and the parts are reviewed by others.",
+      "hi": "टीम सबसे अच्छी तब चलती है जब हर हिस्से का एक मालिक हो और हिस्से दूसरों से जाँचे जाएँ।"
+     },
+     "why": {
+      "en": "Without an owner nobody is answerable, and without a reader mistakes stay hidden.",
+      "hi": "मालिक बिना कोई जवाबदेह नहीं, और पढ़ने वाले बिना गलतियाँ छिपी रहती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Each member needs a clear role.",
+       "hi": "हर सदस्य को साफ़ भूमिका चाहिए।"
+      },
+      {
+       "en": "Short regular talks catch a stuck part early.",
+       "hi": "छोटी नियमित बातें अटका हिस्सा जल्दी पकड़ती हैं।"
+      },
+      {
+       "en": "Decisions are written down.",
+       "hi": "निर्णय लिखे जाते हैं।"
+      },
+      {
+       "en": "One copy is shared and reviewed by a second member.",
+       "hi": "एक नकल साझा होकर दूसरे सदस्य से जाँची जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A written decision and a clear role. If the plan had named one owner for that part and the decision had been written down, the second member would have seen that the work was already taken.",
+      "hi": "लिखा निर्णय और साफ़ भूमिका। अगर योजना उस हिस्से का एक मालिक बता देती और निर्णय लिखा होता, तो दूसरे सदस्य को दिख जाता कि काम पहले ही लिया जा चुका है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a role say?",
+       "hi": "भूमिका क्या बताती है?"
+      },
+      "options": [
+       {
+        "en": "Who wrote the report",
+        "hi": "रिपोर्ट किसने लिखी"
+       },
+       {
+        "en": "Who bought the computer",
+        "hi": "कंप्यूटर किसने खरीदा"
+       },
+       {
+        "en": "Which part one member owns",
+        "hi": "कौन सा हिस्सा एक सदस्य का है"
+       },
+       {
+        "en": "Who is the fastest",
+        "hi": "कौन सबसे तेज़ है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A report is one part.",
+        "hi": "रिपोर्ट एक हिस्सा है।"
+       },
+       {
+        "en": "Buying is unrelated.",
+        "hi": "खरीदना असंबंधित।"
+       },
+       {
+        "en": "Ownership is what a role gives.",
+        "hi": "मालिकाना ही भूमिका देती है।"
+       },
+       {
+        "en": "Speed is not a role.",
+        "hi": "गति भूमिका नहीं।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why are decisions written down?",
+       "hi": "निर्णय लिखे क्यों जाते हैं?"
+      },
+      "options": [
+       {
+        "en": "To fill the page",
+        "hi": "ताकि पेज भरे"
+       },
+       {
+        "en": "To slow the team",
+        "hi": "ताकि टीम धीमी हो"
+       },
+       {
+        "en": "To avoid testing",
+        "hi": "ताकि जाँच बचे"
+       },
+       {
+        "en": "So the same argument does not return",
+        "hi": "ताकि वही बहस न लौटे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Pages are not the reason.",
+        "hi": "पेज कारण नहीं।"
+       },
+       {
+        "en": "A record speeds the team.",
+        "hi": "लिखा हिसाब टीम को तेज़ करता है।"
+       },
+       {
+        "en": "Testing is still needed.",
+        "hi": "जाँच फिर भी चाहिए।"
+       },
+       {
+        "en": "A written record settles it.",
+        "hi": "लिखा हिसाब उसे तय कर देता है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a review need?",
+       "hi": "समीक्षा को क्या चाहिए?"
+      },
+      "options": [
+       {
+        "en": "A second member reading the part",
+        "hi": "हिस्सा पढ़ता दूसरा सदस्य"
+       },
+       {
+        "en": "A bigger screen",
+        "hi": "बड़ी स्क्रीन"
+       },
+       {
+        "en": "A faster printer",
+        "hi": "तेज़ प्रिंटर"
+       },
+       {
+        "en": "A new cable",
+        "hi": "नया तार"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A second reader is the review.",
+        "hi": "दूसरा पढ़ने वाला ही समीक्षा है।"
+       },
+       {
+        "en": "A screen is hardware.",
+        "hi": "स्क्रीन हार्डवेयर है।"
+       },
+       {
+        "en": "A printer is unrelated.",
+        "hi": "प्रिंटर असंबंधित।"
+       },
+       {
+        "en": "A cable is hardware.",
+        "hi": "तार हार्डवेयर है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A team works best when every member does every part together.",
+       "hi": "टीम सबसे अच्छी तब चलती है जब हर सदस्य हर हिस्सा साथ करे।"
+      },
+      "reason": {
+       "en": "Each part needs one owner, and a second member reviews it.",
+       "hi": "हर हिस्से को एक मालिक चाहिए, और दूसरा सदस्य उसे जाँचे।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A short daily talk catches a stuck part before the deadline.",
+       "hi": "रोज़ की छोटी बात समय-सीमा से पहले अटका हिस्सा पकड़ लेती है।"
+      },
+      "reason": {
+       "en": "The member says what is stuck, and the team can move the work in time.",
+       "hi": "सदस्य बताता है क्या अटका है, और टीम समय रहते काम आगे बढ़ा सकती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The reason explains the early catch.",
+        "hi": "कारण जल्दी पकड़ना समझाता है।"
+       },
+       {
+        "en": "The reason supports the statement.",
+        "hi": "कारण कथन का समर्थन करता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "Both are true and linked.",
+        "hi": "दोनों सही और जुड़े हैं।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A team of four keeps three copies of the program and each copy is a little different.",
+       "hi": "चार लोगों की टीम प्रोग्राम की तीन नकलें रखती है और हर नकल थोड़ी अलग है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is the problem?",
+         "hi": "समस्या क्या है?"
+        },
+        "options": [
+         {
+          "en": "The cable is short",
+          "hi": "तार छोटा है"
+         },
+         {
+          "en": "There is no single shared copy",
+          "hi": "एक साझा नकल नहीं है"
+         },
+         {
+          "en": "The screen is small",
+          "hi": "स्क्रीन छोटी है"
+         },
+         {
+          "en": "The printer is slow",
+          "hi": "प्रिंटर धीमा है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "A cable is hardware.",
+          "hi": "तार हार्डवेयर है।"
+         },
+         {
+          "en": "Three copies drift apart.",
+          "hi": "तीन नकलें अलग-अलग हो जाती हैं।"
+         },
+         {
+          "en": "A screen does not split the work.",
+          "hi": "स्क्रीन काम नहीं बाँटती।"
+         },
+         {
+          "en": "A printer is unrelated.",
+          "hi": "प्रिंटर असंबंधित।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What should the team do?",
+         "hi": "टीम को क्या करना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "Stop testing",
+          "hi": "जाँच बंद करो"
+         },
+         {
+          "en": "Stop talking",
+          "hi": "बात बंद करो"
+         },
+         {
+          "en": "Keep one shared copy and review it",
+          "hi": "एक साझा नकल रखो और उसकी समीक्षा करो"
+         },
+         {
+          "en": "Make a fourth copy",
+          "hi": "चौथी नकल बनाओ"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Testing is needed.",
+          "hi": "जाँच चाहिए।"
+         },
+         {
+          "en": "Talks keep the team together.",
+          "hi": "बातें टीम को जोड़े रखती हैं।"
+         },
+         {
+          "en": "One copy keeps the work together.",
+          "hi": "एक नकल काम को जोड़े रखती है।"
+         },
+         {
+          "en": "More copies add confusion.",
+          "hi": "और नकलें उलझन बढ़ाती हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A team agrees on how many guesses the puzzle allows, and a week later two members disagree about it.",
+       "hi": "टीम तय करती है पहेली में कितने अनुमान होंगे, और एक हफ़्ते बाद दो सदस्य उस पर असहमत हो जाते हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What was missing?",
+         "hi": "क्या छूटा था?"
+        },
+        "options": [
+         {
+          "en": "A larger screen",
+          "hi": "बड़ी स्क्रीन"
+         },
+         {
+          "en": "A faster computer",
+          "hi": "तेज़ कंप्यूटर"
+         },
+         {
+          "en": "A second printer",
+          "hi": "दूसरा प्रिंटर"
+         },
+         {
+          "en": "The decision was not written down",
+          "hi": "निर्णय लिखा नहीं गया"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "A screen is hardware.",
+          "hi": "स्क्रीन हार्डवेयर है।"
+         },
+         {
+          "en": "Speed does not settle a decision.",
+          "hi": "गति निर्णय नहीं तय करती।"
+         },
+         {
+          "en": "A printer is unrelated.",
+          "hi": "प्रिंटर असंबंधित।"
+         },
+         {
+          "en": "A written record would settle it.",
+          "hi": "लिखा हिसाब उसे तय कर देता।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What should the team do now?",
+         "hi": "अब टीम को क्या करना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "Decide again and write it down",
+          "hi": "फिर तय करो और लिख लो"
+         },
+         {
+          "en": "Let each member choose",
+          "hi": "हर सदस्य चुन ले"
+         },
+         {
+          "en": "Drop the feature",
+          "hi": "सुविधा छोड़ दो"
+         },
+         {
+          "en": "Stop meeting",
+          "hi": "मिलना बंद करो"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "A written decision ends it.",
+          "hi": "लिखा निर्णय इसे ख़त्म करता है।"
+         },
+         {
+          "en": "Two choices split the program.",
+          "hi": "दो चुनाव प्रोग्राम बाँट देते हैं।"
+         },
+         {
+          "en": "Dropping loses the feature.",
+          "hi": "छोड़ने से सुविधा जाती है।"
+         },
+         {
+          "en": "Meetings keep the team aligned.",
+          "hi": "मिलना टीम को एक रखता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which habit wastes the most time?",
+       "hi": "कौन सी आदत सबसे ज़्यादा समय बरबाद करती है?"
+      },
+      "options": [
+       {
+        "en": "A short daily talk",
+        "hi": "रोज़ की छोटी बात"
+       },
+       {
+        "en": "Two members writing the same part",
+        "hi": "दो सदस्यों का वही हिस्सा लिखना"
+       },
+       {
+        "en": "Writing decisions",
+        "hi": "निर्णय लिखना"
+       },
+       {
+        "en": "Reviewing a part",
+        "hi": "हिस्से की समीक्षा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A talk catches stuck work.",
+        "hi": "बात अटका काम पकड़ती है।"
+       },
+       {
+        "en": "Double work is lost work.",
+        "hi": "दोहरा काम खोया काम है।"
+       },
+       {
+        "en": "Writing saves arguments.",
+        "hi": "लिखना बहस बचाता है।"
+       },
+       {
+        "en": "Review finds mistakes.",
+        "hi": "समीक्षा गलतियाँ पकड़ती है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Project 1: Automation of order processing in a restaurant",
+    "hi": "परियोजना 1: रेस्टोरेंट में ऑर्डर प्रक्रिया का स्वचालन"
+   },
+   "short": {
+    "en": "Project 1: the restaurant bill",
+    "hi": "परियोजना 1: रेस्टोरेंट का बिल"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say what the restaurant program must do.",
+     "hi": "रेस्टोरेंट प्रोग्राम को क्या करना है, बताना।"
+    },
+    {
+     "en": "Test a bill with an empty order.",
+     "hi": "खाली ऑर्डर वाला बिल जाँचना।"
+    }
+   ],
+   "ncert": [
+    "13.3"
+   ],
+   "terms": [
+    {
+     "en": "order",
+     "hi": "ऑर्डर",
+     "gloss": {
+      "en": "One item and the number of plates asked for.",
+      "hi": "एक मद और माँगी गई प्लेटों की संख्या।"
+     }
+    },
+    {
+     "en": "total",
+     "hi": "जोड़",
+     "gloss": {
+      "en": "The prices of the items added together with the tax.",
+      "hi": "मदों के दाम और कर मिलाकर बना योग।"
+     }
+    },
+    {
+     "en": "record",
+     "hi": "हिसाब",
+     "gloss": {
+      "en": "The bills of a day kept so the owner can check them later.",
+      "hi": "एक दिन के बिल जो मालिक बाद में जाँच सके।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 13.2: one shared copy is reviewed by a second member",
+      "hi": "इस चैप्टर का टॉपिक 13.2: एक साझा नकल दूसरे सदस्य से जाँची जाती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a review need?",
+       "hi": "समीक्षा को क्या चाहिए?"
+      },
+      "options": [
+       {
+        "en": "A faster printer",
+        "hi": "तेज़ प्रिंटर"
+       },
+       {
+        "en": "A new cable",
+        "hi": "नया तार"
+       },
+       {
+        "en": "A second member reading the part",
+        "hi": "हिस्सा पढ़ता दूसरा सदस्य"
+       },
+       {
+        "en": "A bigger screen",
+        "hi": "बड़ी स्क्रीन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A printer is unrelated.",
+        "hi": "प्रिंटर असंबंधित।"
+       },
+       {
+        "en": "A cable is hardware.",
+        "hi": "तार हार्डवेयर है।"
+       },
+       {
+        "en": "A second reader is the review.",
+        "hi": "दूसरा पढ़ने वाला ही समीक्षा है।"
+       },
+       {
+        "en": "A screen is hardware.",
+        "hi": "स्क्रीन हार्डवेयर है।"
+       }
+      ],
+      "id": "t03-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "At the rush hour a canteen adds three bills wrong in ten minutes, and by evening nobody can say which bills were paid.",
+      "hi": "भीड़ के समय एक कैंटीन दस मिनट में तीन बिल गलत जोड़ती है, और शाम तक कोई नहीं बता सकता कौन से बिल दिए गए।"
+     },
+     "question": {
+      "en": "What should the program do that the hand does not?",
+      "hi": "प्रोग्राम वह क्या करे जो हाथ नहीं करता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "An order in, a bill out, a record kept",
+      "hi": "ऑर्डर अंदर, बिल बाहर, हिसाब रखा"
+     },
+     "plain": {
+      "en": "The program takes an order of items and counts, adds the prices and the tax into a total, prints the bill and keeps a record of the day.",
+      "hi": "प्रोग्राम मदों और संख्याओं का ऑर्डर लेता है, दाम और कर जोड़कर जोड़ बनाता है, बिल छापता है और दिन का हिसाब रखता है।"
+     },
+     "body": [
+      {
+       "en": "The menu holds each item's name and price, so the program never asks a person for a price it already knows.",
+       "hi": "मेन्यू में हर मद का नाम और दाम रहता है, इसलिए प्रोग्राम वह दाम किसी से नहीं पूछता जो उसे पता है।"
+      },
+      {
+       "en": "An order is a list of items with counts, and the same item twice should be added, not entered twice by hand.",
+       "hi": "ऑर्डर मदों और संख्याओं की सूची है, और वही मद दो बार आए तो जुड़ना चाहिए, हाथ से दो बार डालना नहीं।"
+      },
+      {
+       "en": "The total is the sum of price times count for every item, and the tax is added after that sum, not to each price.",
+       "hi": "जोड़ हर मद के दाम गुणा संख्या का योग है, और कर उस योग पर जुड़ता है, हर दाम पर नहीं।"
+      },
+      {
+       "en": "The bill shows the items, the total and the tax separately, so a customer can check it.",
+       "hi": "बिल मदें, जोड़ और कर अलग-अलग दिखाता है, ताकि ग्राहक जाँच सके।"
+      },
+      {
+       "en": "The record keeps each bill with its number and time, so the owner can match the money with the day's work.",
+       "hi": "हिसाब हर बिल को उसके अंक और समय के साथ रखता है, ताकि मालिक पैसे को दिन के काम से मिला सके।"
+      },
+      {
+       "en": "An empty order must be refused, or the program prints a bill of zero and the record fills with false bills.",
+       "hi": "खाली ऑर्डर रुकना चाहिए, वरना प्रोग्राम शून्य का बिल छापता है और हिसाब झूठे बिलों से भर जाता है।"
+      }
+     ],
+     "board": {
+      "en": "Menu prices, an order of items and counts, a total with tax added on the sum, a printed bill and a numbered record.",
+      "hi": "मेन्यू के दाम, मदों और संख्याओं का ऑर्डर, योग पर जुड़ा कर, छपा बिल और अंक वाला हिसाब।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From the table to the bill",
+      "hi": "मेज़ से बिल तक"
+     },
+     "caption": {
+      "en": "The program takes an order of an item and how many, works out the total with the tax, and keeps a record of the day's bills.",
+      "hi": "प्रोग्राम मद और उसकी संख्या का ऑर्डर लेता है, कर के साथ जोड़ निकालता है, और दिन के बिलों का हिसाब रखता है।"
+     },
+     "alt": {
+      "en": "Three rows: the order, the total and the record.",
+      "hi": "तीन पंक्तियाँ: ऑर्डर, जोड़ और हिसाब।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 318\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"318\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"264\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From the table to the bill",
+       "hi": "मेज़ से बिल तक"
+      },
+      "a0": {
+       "en": "order: item and how many",
+       "hi": "ऑर्डर: मद और कितनी"
+      },
+      "b0": {
+       "en": "total: prices plus tax",
+       "hi": "जोड़: दाम और कर"
+      },
+      "c0": {
+       "en": "record: the day's bills kept",
+       "hi": "हिसाब: दिन के बिल रखे हुए"
+      },
+      "n": {
+       "en": "A bill is easy; the record is what lasts.",
+       "hi": "बिल आसान है; हिसाब टिकता है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Tax is added to the sum, not to each price.",
+       "hi": "कर योग पर जुड़ता है, हर दाम पर नहीं।"
+      },
+      {
+       "en": "An empty order is refused.",
+       "hi": "खाली ऑर्डर रुकता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A table orders two plates at 80 and one plate at 50, and the tax is 5 percent on the sum. Work out the total and say what the bill shows.",
+      "hi": "एक मेज़ 80 की दो प्लेटें और 50 की एक प्लेट माँगती है, और कर योग पर 5 प्रतिशत है। जोड़ निकालो और बताओ बिल क्या दिखाता है।"
+     },
+     "steps": [
+      {
+       "en": "Two plates at 80 make 160, and one plate at 50 makes 50.",
+       "hi": "80 की दो प्लेटें 160 बनती हैं, और 50 की एक प्लेट 50।"
+      },
+      {
+       "en": "The sum before tax is 160 plus 50, which is 210.",
+       "hi": "कर से पहले योग 160 और 50, यानी 210 है।"
+      },
+      {
+       "en": "Five percent of 210 is 10.5, so the total is 220.5.",
+       "hi": "210 का पाँच प्रतिशत 10.5 है, इसलिए जोड़ 220.5 है।"
+      },
+      {
+       "en": "The bill shows the two items with their counts, the sum, the tax and the total.",
+       "hi": "बिल दोनों मदें उनकी संख्याओं के साथ, योग, कर और जोड़ दिखाता है।"
+      }
+     ],
+     "answer": {
+      "en": "A total of 220.5, with the items, the sum of 210 and the tax of 10.5 shown separately.",
+      "hi": "जोड़ 220.5, जिसमें मदें, 210 का योग और 10.5 का कर अलग-अलग दिखें।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the waiter enters the same item twice by mistake.",
+       "hi": "अब वेटर गलती से वही मद दो बार डाल देता है।"
+      },
+      "shown": [
+       {
+        "en": "The same item should be added, not entered twice.",
+        "hi": "वही मद जुड़ना चाहिए, दो बार डालना नहीं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What should the program do?",
+        "hi": "प्रोग्राम को क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Print two bills",
+         "hi": "दो बिल छापे"
+        },
+        {
+         "en": "Refuse the table",
+         "hi": "मेज़ रोक दे"
+        },
+        {
+         "en": "Change the price",
+         "hi": "दाम बदल दे"
+        },
+        {
+         "en": "Add the counts of that item",
+         "hi": "उस मद की संख्याएँ जोड़ दे"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "One order makes one bill.",
+         "hi": "एक ऑर्डर एक बिल बनाता है।"
+        },
+        {
+         "en": "The table did nothing wrong.",
+         "hi": "मेज़ ने कुछ गलत नहीं किया।"
+        },
+        {
+         "en": "A price is not changed by a count.",
+         "hi": "संख्या से दाम नहीं बदलता।"
+        },
+        {
+         "en": "One line with the sum of counts.",
+         "hi": "संख्याओं के योग वाली एक पंक्ति।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch13-bill",
+     "before": {
+      "en": "Predict the total before the program prints it.",
+      "hi": "प्रोग्राम छापने से पहले जोड़ का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The total matched the sum with the tax added on the sum, and the empty order was refused with a message instead of a zero bill.",
+      "hi": "जोड़ योग पर कर जोड़कर मिला, और खाली ऑर्डर शून्य बिल के बजाय संदेश के साथ रुक गया।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether the tax goes on each price or on the sum.",
+      "hi": "पूछो कर हर दाम पर जुड़ता है या योग पर।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where is the tax added?",
+       "hi": "कर कहाँ जुड़ता है?"
+      },
+      "options": [
+       {
+        "en": "On the sum of the prices",
+        "hi": "दामों के योग पर"
+       },
+       {
+        "en": "On each price",
+        "hi": "हर दाम पर"
+       },
+       {
+        "en": "On the count",
+        "hi": "संख्या पर"
+       },
+       {
+        "en": "Nowhere",
+        "hi": "कहीं नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The sum carries the tax.",
+        "hi": "योग पर कर लगता है।"
+       },
+       {
+        "en": "That would charge tax twice.",
+        "hi": "उससे कर दो बार लगेगा।"
+       },
+       {
+        "en": "A count is not money.",
+        "hi": "संख्या पैसा नहीं है।"
+       },
+       {
+        "en": "A bill carries tax.",
+        "hi": "बिल पर कर लगता है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The bill is the only thing the program has to keep.",
+      "hi": "बिल ही एकमात्र चीज़ है जो प्रोग्राम को रखनी है।"
+     },
+     "right": {
+      "en": "The record of the day's bills matters more, because the owner checks the money against it.",
+      "hi": "दिन के बिलों का हिसाब ज़्यादा मायने रखता है, क्योंकि मालिक उससे पैसे मिलाता है।"
+     },
+     "why": {
+      "en": "A printed bill is given away, and the record is what is left to check.",
+      "hi": "छपा बिल दे दिया जाता है, और जाँचने के लिए हिसाब बचता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The menu holds each item's price.",
+       "hi": "मेन्यू में हर मद का दाम रहता है।"
+      },
+      {
+       "en": "An order is a list of items with counts.",
+       "hi": "ऑर्डर मदों और संख्याओं की सूची है।"
+      },
+      {
+       "en": "The tax is added to the sum, not to each price.",
+       "hi": "कर योग पर जुड़ता है, हर दाम पर नहीं।"
+      },
+      {
+       "en": "An empty order is refused.",
+       "hi": "खाली ऑर्डर रुकता है।"
+      },
+      {
+       "en": "The record keeps each numbered bill for the owner.",
+       "hi": "हिसाब हर अंक वाला बिल मालिक के लिए रखता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Add the same item's counts, work the tax on the sum, refuse an empty order and number every bill. A program does those four things the same way at every hour, which is what a hand at the rush hour cannot do.",
+      "hi": "वही मद की संख्याएँ जोड़े, कर योग पर निकाले, खाली ऑर्डर रोके और हर बिल पर अंक लगाए। प्रोग्राम ये चार काम हर घड़ी एक ही तरह करता है, जो भीड़ में हाथ नहीं कर पाता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the menu hold?",
+       "hi": "मेन्यू में क्या रहता है?"
+      },
+      "options": [
+       {
+        "en": "The tax rate only",
+        "hi": "सिर्फ़ कर की दर"
+       },
+       {
+        "en": "Each item's name and price",
+        "hi": "हर मद का नाम और दाम"
+       },
+       {
+        "en": "The customer's name",
+        "hi": "ग्राहक का नाम"
+       },
+       {
+        "en": "The day's bills",
+        "hi": "दिन के बिल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Prices are needed too.",
+        "hi": "दाम भी चाहिए।"
+       },
+       {
+        "en": "Name and price are needed.",
+        "hi": "नाम और दाम चाहिए।"
+       },
+       {
+        "en": "A customer may not give a name.",
+        "hi": "ग्राहक नाम न दे।"
+       },
+       {
+        "en": "Bills are the record.",
+        "hi": "बिल हिसाब हैं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two plates at 60 and one at 40, before tax, make what sum?",
+       "hi": "60 की दो और 40 की एक प्लेट, कर से पहले, कितना योग बनाती हैं?"
+      },
+      "options": [
+       {
+        "en": "140",
+        "hi": "संख्या 140"
+       },
+       {
+        "en": "200",
+        "hi": "संख्या 200"
+       },
+       {
+        "en": "160",
+        "hi": "संख्या 160"
+       },
+       {
+        "en": "100",
+        "hi": "संख्या 100"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is one plate short.",
+        "hi": "वह एक प्लेट कम है।"
+       },
+       {
+        "en": "That is too much.",
+        "hi": "वह ज़्यादा है।"
+       },
+       {
+        "en": "Two sixties and a forty.",
+        "hi": "दो साठ और एक चालीस।"
+       },
+       {
+        "en": "That leaves out one plate.",
+        "hi": "उसमें एक प्लेट छूट गई।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should happen to an empty order?",
+       "hi": "खाली ऑर्डर का क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "A zero bill is printed",
+        "hi": "शून्य बिल छपे"
+       },
+       {
+        "en": "The price is doubled",
+        "hi": "दाम दुगना हो"
+       },
+       {
+        "en": "The table is closed",
+        "hi": "मेज़ बंद हो"
+       },
+       {
+        "en": "It is refused with a message",
+        "hi": "संदेश के साथ रुक जाए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That fills the record with false bills.",
+        "hi": "उससे हिसाब झूठे बिलों से भरता है।"
+       },
+       {
+        "en": "No price was asked.",
+        "hi": "कोई दाम माँगा नहीं गया।"
+       },
+       {
+        "en": "The table did nothing wrong.",
+        "hi": "मेज़ ने कुछ गलत नहीं किया।"
+       },
+       {
+        "en": "A zero bill is false work.",
+        "hi": "शून्य बिल झूठा काम है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The tax is added to each item's price.",
+       "hi": "कर हर मद के दाम पर जुड़ता है।"
+      },
+      "reason": {
+       "en": "The tax is worked on the sum of the prices, so adding it to each price would charge it twice.",
+       "hi": "कर दामों के योग पर निकाला जाता है, इसलिए हर दाम पर जोड़ने से वह दो बार लगेगा।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The record of bills matters as much as the printed bill.",
+       "hi": "बिलों का हिसाब छपे बिल जितना ही मायने रखता है।"
+      },
+      "reason": {
+       "en": "The printed bill goes to the customer, and the record is what the owner checks the money against.",
+       "hi": "छपा बिल ग्राहक को जाता है, और हिसाब वह है जिससे मालिक पैसे मिलाता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The reason explains the record's use.",
+        "hi": "कारण हिसाब का काम समझाता है।"
+       },
+       {
+        "en": "The reason supports the statement.",
+        "hi": "कारण कथन का समर्थन करता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "Both are true and linked.",
+        "hi": "दोनों सही और जुड़े हैं।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A table orders two plates at 80, one at 50 and two at 30, and the tax is 5 percent on the sum.",
+       "hi": "एक मेज़ 80 की दो, 50 की एक और 30 की दो प्लेटें माँगती है, और कर योग पर 5 प्रतिशत है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is the sum before tax?",
+         "hi": "कर से पहले योग क्या है?"
+        },
+        "options": [
+         {
+          "en": "270",
+          "hi": "संख्या 270"
+         },
+         {
+          "en": "220",
+          "hi": "संख्या 220"
+         },
+         {
+          "en": "300",
+          "hi": "संख्या 300"
+         },
+         {
+          "en": "250",
+          "hi": "संख्या 250"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "160 plus 50 plus 60 is 270.",
+          "hi": "160 और 50 और 60 मिलकर 270।"
+         },
+         {
+          "en": "That leaves out one plate.",
+          "hi": "उसमें एक प्लेट छूटी।"
+         },
+         {
+          "en": "That is too much.",
+          "hi": "वह ज़्यादा है।"
+         },
+         {
+          "en": "That is short by 20.",
+          "hi": "वह 20 कम है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the total with tax?",
+         "hi": "कर के साथ जोड़ क्या है?"
+        },
+        "options": [
+         {
+          "en": "280",
+          "hi": "संख्या 280"
+         },
+         {
+          "en": "283.5",
+          "hi": "संख्या 283.5"
+         },
+         {
+          "en": "270",
+          "hi": "संख्या 270"
+         },
+         {
+          "en": "297",
+          "hi": "संख्या 297"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "That is not the tax.",
+          "hi": "वह कर नहीं है।"
+         },
+         {
+          "en": "Five percent of 270 is 13.5.",
+          "hi": "270 का पाँच प्रतिशत 13.5 है।"
+         },
+         {
+          "en": "That is the sum before tax.",
+          "hi": "वह कर से पहले योग है।"
+         },
+         {
+          "en": "That is ten percent.",
+          "hi": "वह दस प्रतिशत है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A waiter enters one item twice on the same order by mistake.",
+       "hi": "वेटर गलती से एक ही ऑर्डर में एक मद दो बार डाल देता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What should the program do?",
+         "hi": "प्रोग्राम को क्या करना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "Refuse the order",
+          "hi": "ऑर्डर रोक दे"
+         },
+         {
+          "en": "Change the price",
+          "hi": "दाम बदल दे"
+         },
+         {
+          "en": "Add the counts into one line",
+          "hi": "संख्याएँ जोड़कर एक पंक्ति बनाए"
+         },
+         {
+          "en": "Print two bills",
+          "hi": "दो बिल छापे"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The order is valid.",
+          "hi": "ऑर्डर सही है।"
+         },
+         {
+          "en": "A count does not change a price.",
+          "hi": "संख्या दाम नहीं बदलती।"
+         },
+         {
+          "en": "One item, one line.",
+          "hi": "एक मद, एक पंक्ति।"
+         },
+         {
+          "en": "One order makes one bill.",
+          "hi": "एक ऑर्डर एक बिल बनाता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which step catches this?",
+         "hi": "कौन सा चरण इसे पकड़ता है?"
+        },
+        "options": [
+         {
+          "en": "The present",
+          "hi": "प्रस्तुति"
+         },
+         {
+          "en": "The report",
+          "hi": "रिपोर्ट"
+         },
+         {
+          "en": "The printer",
+          "hi": "प्रिंटर"
+         },
+         {
+          "en": "The test with a repeated item",
+          "hi": "दोहराई मद वाला मामला जाँचना"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The present comes after testing.",
+          "hi": "प्रस्तुति जाँच के बाद आती है।"
+         },
+         {
+          "en": "A report describes, it does not catch.",
+          "hi": "रिपोर्ट बताती है, पकड़ती नहीं।"
+         },
+         {
+          "en": "A printer only prints.",
+          "hi": "प्रिंटर सिर्फ़ छापता है।"
+         },
+         {
+          "en": "A test case is written for it.",
+          "hi": "उसके लिए मामला लिखा जाता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is a numbered bill useful in the record?",
+       "hi": "हिसाब में अंक वाला बिल क्यों काम आता है?"
+      },
+      "options": [
+       {
+        "en": "It can be matched with the money taken",
+        "hi": "उसे लिए पैसे से मिलाया जा सकता है"
+       },
+       {
+        "en": "It looks neat",
+        "hi": "वह साफ़ दिखता है"
+       },
+       {
+        "en": "It is shorter",
+        "hi": "वह छोटा है"
+       },
+       {
+        "en": "It prints faster",
+        "hi": "वह जल्दी छपता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A number ties a bill to a payment.",
+        "hi": "अंक बिल को भुगतान से जोड़ता है।"
+       },
+       {
+        "en": "Neatness is not the purpose.",
+        "hi": "सफ़ाई उद्देश्य नहीं।"
+       },
+       {
+        "en": "Length is irrelevant.",
+        "hi": "लंबाई असंबंधित।"
+       },
+       {
+        "en": "Speed is not the purpose.",
+        "hi": "गति उद्देश्य नहीं।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Project 2: Development of a puzzle",
+    "hi": "परियोजना 2: पहेली का विकास"
+   },
+   "short": {
+    "en": "Project 2: the guessing puzzle",
+    "hi": "परियोजना 2: अनुमान की पहेली"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Describe the rules of the puzzle in words.",
+     "hi": "पहेली के नियम शब्दों में बताना।"
+    },
+    {
+     "en": "Say which cases must be tested.",
+     "hi": "कौन से मामले जाँचने चाहिए, बताना।"
+    }
+   ],
+   "ncert": [
+    "13.4"
+   ],
+   "terms": [
+    {
+     "en": "secret number",
+     "hi": "गुप्त अंक",
+     "gloss": {
+      "en": "The number the program picks and the player must find.",
+      "hi": "वह अंक जो प्रोग्राम चुनता है और खिलाड़ी को ढूँढ़ना है।"
+     }
+    },
+    {
+     "en": "guess",
+     "hi": "अनुमान",
+     "gloss": {
+      "en": "One number the player offers as an answer.",
+      "hi": "खिलाड़ी का दिया एक अंक।"
+     }
+    },
+    {
+     "en": "limit",
+     "hi": "सीमा",
+     "gloss": {
+      "en": "The number of guesses after which the game stops.",
+      "hi": "अनुमानों की वह संख्या जिसके बाद खेल रुक जाता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 13.3: the tax is added to the sum, not to each price",
+      "hi": "इस चैप्टर का टॉपिक 13.3: कर योग पर जुड़ता है, हर दाम पर नहीं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where is the tax added on a bill?",
+       "hi": "बिल पर कर कहाँ जुड़ता है?"
+      },
+      "options": [
+       {
+        "en": "Nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "On the sum of the prices",
+        "hi": "दामों के योग पर"
+       },
+       {
+        "en": "On each price",
+        "hi": "हर दाम पर"
+       },
+       {
+        "en": "On the count",
+        "hi": "संख्या पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A bill carries tax.",
+        "hi": "बिल पर कर लगता है।"
+       },
+       {
+        "en": "The sum carries the tax.",
+        "hi": "योग पर कर लगता है।"
+       },
+       {
+        "en": "That would charge twice.",
+        "hi": "उससे दो बार लगेगा।"
+       },
+       {
+        "en": "A count is not money.",
+        "hi": "संख्या पैसा नहीं है।"
+       }
+      ],
+      "id": "t04-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A player needs seven guesses to find a number between one and a hundred, while the record shows someone found it in four.",
+      "hi": "एक खिलाड़ी को एक से सौ के बीच का अंक ढूँढ़ने में सात अनुमान लगते हैं, जबकि हिसाब दिखाता है किसी ने चार में ढूँढ़ लिया।"
+     },
+     "question": {
+      "en": "What does the second player know that the first does not?",
+      "hi": "दूसरा खिलाड़ी क्या जानता है जो पहला नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A secret number, answers, and a limit",
+      "hi": "गुप्त अंक, जवाब, और एक सीमा"
+     },
+     "plain": {
+      "en": "The program picks a secret number, answers each guess with higher or lower, and stops the game when the limit on guesses is reached.",
+      "hi": "प्रोग्राम गुप्त अंक चुनता है, हर अनुमान का जवाब ऊँचा या नीचा देता है, और अनुमानों की सीमा पूरी होने पर खेल रोक देता है।"
+     },
+     "body": [
+      {
+       "en": "The rules must be written before the code, so the team agrees what a guess means and when the game ends.",
+       "hi": "नियम कोड से पहले लिखे जाने चाहिए, ताकि टीम तय करे अनुमान का मतलब क्या है और खेल कब ख़त्म होता है।"
+      },
+      {
+       "en": "A guess above the secret number gets lower and one below gets higher, and a correct guess ends the game at once.",
+       "hi": "गुप्त अंक से ऊपर का अनुमान नीचा कहता है और नीचे का ऊँचा, और सही अनुमान खेल तुरंत ख़त्म कर देता है।"
+      },
+      {
+       "en": "The answer must tell the player which way to move, so each guess should remove half the remaining numbers.",
+       "hi": "जवाब खिलाड़ी को दिशा बताता है, इसलिए हर अनुमान बचे अंकों का आधा हटा देता है।"
+      },
+      {
+       "en": "The limit makes the game finite, and when it is reached the program shows the secret number instead of letting the player guess for ever.",
+       "hi": "सीमा खेल को सीमित रखती है, और वह पूरी होने पर प्रोग्राम गुप्त अंक दिखा देता है, खिलाड़ी को बेहद अनुमान लगाने नहीं देता।"
+      },
+      {
+       "en": "A guess outside the range must be refused without using up a turn, or the player loses turns to a typing mistake.",
+       "hi": "सीमा से बाहर का अनुमान बिना बारी ख़र्च किए रुकना चाहिए, वरना खिलाड़ी टाइप की गलती में बारियाँ खो देता है।"
+      }
+     ],
+     "board": {
+      "en": "A secret number, higher or lower for each guess, a refused guess outside the range, and a limit that ends the game.",
+      "hi": "गुप्त अंक, हर अनुमान पर ऊँचा या नीचा, सीमा से बाहर का अनुमान रुकना, और खेल ख़त्म करने वाली सीमा।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "How the guessing puzzle works",
+      "hi": "अनुमान वाली पहेली कैसे चलती है"
+     },
+     "caption": {
+      "en": "The program picks a secret number, answers each guess with higher or lower, and a limit on guesses ends the game.",
+      "hi": "प्रोग्राम गुप्त अंक चुनता है, हर अनुमान पर ऊँचा या नीचा बताता है, और अनुमानों की सीमा खेल ख़त्म करती है।"
+     },
+     "alt": {
+      "en": "Three rows: the secret, the answer to each guess and the limit.",
+      "hi": "तीन पंक्तियाँ: गुप्त अंक, हर अनुमान का जवाब और सीमा।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 318\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"318\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"264\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "How the guessing puzzle works",
+       "hi": "अनुमान वाली पहेली कैसे चलती है"
+      },
+      "a0": {
+       "en": "the program picks a secret number",
+       "hi": "प्रोग्राम गुप्त अंक चुनता है"
+      },
+      "b0": {
+       "en": "each guess is answered higher or lower",
+       "hi": "हर अनुमान पर ऊँचा या नीचा"
+      },
+      "c0": {
+       "en": "a limit on guesses ends the game",
+       "hi": "अनुमानों की सीमा खेल ख़त्म करती है"
+      },
+      "n": {
+       "en": "Fewer guesses is the whole game.",
+       "hi": "कम अनुमान ही पूरा खेल है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Each guess should halve the range.",
+       "hi": "हर अनुमान सीमा आधी करे।"
+      },
+      {
+       "en": "A guess outside the range is refused.",
+       "hi": "सीमा से बाहर का अनुमान रुकता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The secret number is 73, the range is one to a hundred, and the first three guesses are 50, 75 and 63. What is said to each, and what should the fourth guess be?",
+      "hi": "गुप्त अंक 73 है, सीमा एक से सौ, और पहले तीन अनुमान 50, 75 और 63 हैं। हर एक पर क्या कहा जाता है, और चौथा अनुमान क्या होना चाहिए?"
+     },
+     "steps": [
+      {
+       "en": "Fifty is below 73, so the answer is higher.",
+       "hi": "पचास 73 से नीचे है, इसलिए जवाब है ऊँचा।"
+      },
+      {
+       "en": "Seventy-five is above 73, so the answer is lower.",
+       "hi": "पचहत्तर 73 से ऊपर है, इसलिए जवाब है नीचा।"
+      },
+      {
+       "en": "Sixty-three is below 73, so the answer is higher, and only 64 to 74 are left.",
+       "hi": "तिरसठ 73 से नीचे है, इसलिए जवाब है ऊँचा, और अब 64 से 74 बचे हैं।"
+      },
+      {
+       "en": "A guess near the middle of what is left, such as 69, removes about half of it.",
+       "hi": "जो बचा है उसके बीच के लगभग का अनुमान, जैसे 69, उसका लगभग आधा हटा देता है।"
+      }
+     ],
+     "answer": {
+      "en": "Higher, lower, higher; the fourth guess should sit near the middle of 64 to 74.",
+      "hi": "ऊँचा, नीचा, ऊँचा; चौथा अनुमान 64 से 74 के बीच के लगभग पर होना चाहिए।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a player types 150 into the same game.",
+       "hi": "अब खिलाड़ी उसी खेल में 150 लिखता है।"
+      },
+      "shown": [
+       {
+        "en": "The range is one to a hundred.",
+        "hi": "सीमा एक से सौ है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What should the program do?",
+        "hi": "प्रोग्राम को क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Say lower",
+         "hi": "नीचा कहे"
+        },
+        {
+         "en": "End the game",
+         "hi": "खेल ख़त्म कर दे"
+        },
+        {
+         "en": "Refuse it without using a turn",
+         "hi": "बिना बारी ख़र्च किए रोक दे"
+        },
+        {
+         "en": "Say higher",
+         "hi": "ऊँचा कहे"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "It is not a valid guess.",
+         "hi": "वह सही अनुमान नहीं।"
+        },
+        {
+         "en": "The game is not over.",
+         "hi": "खेल ख़त्म नहीं हुआ।"
+        },
+        {
+         "en": "It is outside the range.",
+         "hi": "वह सीमा से बाहर है।"
+        },
+        {
+         "en": "No answer is owed for it.",
+         "hi": "उसका जवाब नहीं बनता।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch13-guess",
+     "before": {
+      "en": "Predict how many guesses a halving player needs before you run it.",
+      "hi": "चलाने से पहले अंदाज़ा लगाओ आधा करने वाले खिलाड़ी को कितने अनुमान लगेंगे।"
+     },
+     "after": {
+      "en": "Halving the range found the number in seven guesses at most, while guessing in order took far more, and a guess outside the range used no turn.",
+      "hi": "सीमा आधा करने वाले ने अधिकतम सात अनुमानों में अंक ढूँढ़ लिया, जबकि क्रम से अनुमान लगाने में बहुत ज़्यादा लगे, और सीमा से बाहर के अनुमान ने कोई बारी नहीं ली।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what each answer removes from the numbers left.",
+      "hi": "पूछो हर जवाब बचे अंकों में से क्या हटाता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should a guess do to the numbers left?",
+       "hi": "अनुमान बचे अंकों का क्या करे?"
+      },
+      "options": [
+       {
+        "en": "Remove one of them",
+        "hi": "उनमें से एक हटा दे"
+       },
+       {
+        "en": "Add more of them",
+        "hi": "उनमें और जोड़ दे"
+       },
+       {
+        "en": "Change nothing",
+        "hi": "कुछ न बदले"
+       },
+       {
+        "en": "Remove about half of them",
+        "hi": "उनमें से लगभग आधे हटा दे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One at a time is slow.",
+        "hi": "एक-एक करना धीमा है।"
+       },
+       {
+        "en": "Adding makes it longer.",
+        "hi": "जोड़ना उसे लंबा करता है।"
+       },
+       {
+        "en": "A guess must narrow it.",
+        "hi": "अनुमान उसे सँकरा करे।"
+       },
+       {
+        "en": "Halving is the strong move.",
+        "hi": "आधा करना मज़बूत चाल है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The player who guesses the smallest number wins.",
+      "hi": "जो सबसे छोटा अंक अनुमान लगाए वह जीतता है।"
+     },
+     "right": {
+      "en": "The player who halves the range each time needs the fewest guesses.",
+      "hi": "जो हर बार सीमा आधा करता है उसे सबसे कम अनुमान लगते हैं।"
+     },
+     "why": {
+      "en": "Halving a hundred reaches one in about seven steps, while one at a time can need a hundred.",
+      "hi": "सौ को आधा करते हुए लगभग सात कदमों में एक तक पहुँचते हैं, जबकि एक-एक करने में सौ लग सकते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The program picks a secret number.",
+       "hi": "प्रोग्राम गुप्त अंक चुनता है।"
+      },
+      {
+       "en": "Each guess is answered higher or lower.",
+       "hi": "हर अनुमान पर ऊँचा या नीचा बताया जाता है।"
+      },
+      {
+       "en": "A guess outside the range is refused without a turn.",
+       "hi": "सीमा से बाहर का अनुमान बिना बारी रुकता है।"
+      },
+      {
+       "en": "A limit ends the game and shows the number.",
+       "hi": "सीमा खेल ख़त्म करके अंक दिखाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "It halves what is left. After each answer the second player cuts the remaining numbers in two, so a hundred numbers come down to one in about seven guesses, while guessing in order can take a hundred.",
+      "hi": "वह बचे अंक आधे करता है। हर जवाब के बाद दूसरा खिलाड़ी बचे अंकों को दो में बाँट देता है, इसलिए सौ अंक लगभग सात अनुमानों में एक रह जाते हैं, जबकि क्रम से अनुमान लगाने में सौ लग सकते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the program pick?",
+       "hi": "प्रोग्राम क्या चुनता है?"
+      },
+      "options": [
+       {
+        "en": "A secret number",
+        "hi": "एक गुप्त अंक"
+       },
+       {
+        "en": "A price",
+        "hi": "एक दाम"
+       },
+       {
+        "en": "A password",
+        "hi": "एक पासवर्ड"
+       },
+       {
+        "en": "A cable",
+        "hi": "एक तार"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The player must find it.",
+        "hi": "खिलाड़ी को उसे ढूँढ़ना है।"
+       },
+       {
+        "en": "A price belongs to the bill project.",
+        "hi": "दाम बिल परियोजना का है।"
+       },
+       {
+        "en": "A password is not the game.",
+        "hi": "पासवर्ड खेल नहीं।"
+       },
+       {
+        "en": "A cable is hardware.",
+        "hi": "तार हार्डवेयर है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The secret is 40 and the guess is 60. What is the answer?",
+       "hi": "गुप्त 40 है और अनुमान 60। जवाब क्या है?"
+      },
+      "options": [
+       {
+        "en": "Refused",
+        "hi": "रुका"
+       },
+       {
+        "en": "Lower",
+        "hi": "नीचा"
+       },
+       {
+        "en": "Higher",
+        "hi": "ऊँचा"
+       },
+       {
+        "en": "Correct",
+        "hi": "सही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is inside the range.",
+        "hi": "वह सीमा के अंदर है।"
+       },
+       {
+        "en": "Sixty is above forty.",
+        "hi": "साठ चालीस से ऊपर है।"
+       },
+       {
+        "en": "Higher would move away.",
+        "hi": "ऊँचा दूर ले जाएगा।"
+       },
+       {
+        "en": "It is not the secret.",
+        "hi": "वह गुप्त अंक नहीं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should happen to a guess outside the range?",
+       "hi": "सीमा से बाहर के अनुमान का क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "It ends the game",
+        "hi": "वह खेल ख़त्म कर दे"
+       },
+       {
+        "en": "It becomes the secret",
+        "hi": "वह गुप्त अंक बन जाए"
+       },
+       {
+        "en": "It is refused without a turn",
+        "hi": "बिना बारी रुक जाए"
+       },
+       {
+        "en": "It uses a turn",
+        "hi": "वह बारी ले ले"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The game is not over.",
+        "hi": "खेल ख़त्म नहीं हुआ।"
+       },
+       {
+        "en": "The secret does not change.",
+        "hi": "गुप्त अंक नहीं बदलता।"
+       },
+       {
+        "en": "A typing mistake costs nothing.",
+        "hi": "टाइप की गलती में कुछ न जाए।"
+       },
+       {
+        "en": "A bad guess should not cost a turn.",
+        "hi": "गलत अनुमान बारी न ले।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Guessing numbers in order finds the secret quickly.",
+       "hi": "क्रम से अंक अनुमान लगाना गुप्त अंक जल्दी ढूँढ़ता है।"
+      },
+      "reason": {
+       "en": "Halving the range reaches one out of a hundred in about seven guesses, while one at a time can need a hundred.",
+       "hi": "सीमा आधा करना सौ में से एक तक लगभग सात अनुमानों में पहुँचता है, जबकि एक-एक करने में सौ लग सकते हैं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A limit on guesses is needed for the game to end.",
+       "hi": "खेल ख़त्म होने के लिए अनुमानों की सीमा चाहिए।"
+      },
+      "reason": {
+       "en": "Without a limit a player who never guesses right could keep playing for ever.",
+       "hi": "सीमा बिना वह खिलाड़ी जो कभी सही न लगाए हमेशा खेलता रह सकता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "The reason explains why it ends.",
+        "hi": "कारण बताता है खेल क्यों ख़त्म होता है।"
+       },
+       {
+        "en": "The reason supports the statement.",
+        "hi": "कारण कथन का समर्थन करता है।"
+       },
+       {
+        "en": "The statement is true.",
+        "hi": "कथन सही है।"
+       },
+       {
+        "en": "Both are true and linked.",
+        "hi": "दोनों सही और जुड़े हैं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A game picks a number from one to a hundred, answers higher or lower, and allows seven guesses.",
+       "hi": "एक खेल एक से सौ तक का अंक चुनता है, ऊँचा या नीचा बताता है, और सात अनुमान देता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which first guess leaves the fewest numbers?",
+         "hi": "कौन सा पहला अनुमान सबसे कम अंक बचाता है?"
+        },
+        "options": [
+         {
+          "en": "One",
+          "hi": "एक"
+         },
+         {
+          "en": "A hundred",
+          "hi": "सौ"
+         },
+         {
+          "en": "Ninety-nine",
+          "hi": "निन्यानवे"
+         },
+         {
+          "en": "About fifty",
+          "hi": "लगभग पचास"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "One leaves almost all.",
+          "hi": "एक लगभग सब बचा देता है।"
+         },
+         {
+          "en": "A hundred leaves almost all.",
+          "hi": "सौ लगभग सब बचा देता है।"
+         },
+         {
+          "en": "Ninety-nine leaves almost all.",
+          "hi": "निन्यानवे लगभग सब बचा देता है।"
+         },
+         {
+          "en": "It halves the range.",
+          "hi": "वह सीमा आधा करता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "How many numbers can seven halvings separate?",
+         "hi": "सात आधे करने से कितने अंक अलग हो सकते हैं?"
+        },
+        "options": [
+         {
+          "en": "More than a hundred",
+          "hi": "सौ से ज़्यादा"
+         },
+         {
+          "en": "Exactly seven",
+          "hi": "ठीक सात"
+         },
+         {
+          "en": "Exactly one",
+          "hi": "ठीक एक"
+         },
+         {
+          "en": "Ten",
+          "hi": "दस"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Two to the seventh is 128.",
+          "hi": "दो की सातवीं घात 128 है।"
+         },
+         {
+          "en": "Seven is the count of guesses.",
+          "hi": "सात अनुमानों की संख्या है।"
+         },
+         {
+          "en": "One number is not a range.",
+          "hi": "एक अंक सीमा नहीं।"
+         },
+         {
+          "en": "Ten is too few.",
+          "hi": "दस बहुत कम हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A player types a word instead of a number.",
+       "hi": "खिलाड़ी अंक के बजाय कोई शब्द लिख देता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What should the program do?",
+         "hi": "प्रोग्राम को क्या करना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "Use two turns",
+          "hi": "दो बारी ले ले"
+         },
+         {
+          "en": "Ask again without using a turn",
+          "hi": "बिना बारी ख़र्च किए फिर पूछे"
+         },
+         {
+          "en": "End the game",
+          "hi": "खेल ख़त्म कर दे"
+         },
+         {
+          "en": "Say higher",
+          "hi": "ऊँचा कहे"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "It should cost nothing.",
+          "hi": "उससे कुछ न जाए।"
+         },
+         {
+          "en": "A wrong input is not a guess.",
+          "hi": "गलत इनपुट अनुमान नहीं।"
+         },
+         {
+          "en": "The game is not over.",
+          "hi": "खेल ख़त्म नहीं हुआ।"
+         },
+         {
+          "en": "No comparison was made.",
+          "hi": "कोई तुलना नहीं हुई।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which case does this belong to in the plan?",
+         "hi": "यह योजना में किस मामले में आता है?"
+        },
+        "options": [
+         {
+          "en": "The present",
+          "hi": "प्रस्तुति"
+         },
+         {
+          "en": "The report",
+          "hi": "रिपोर्ट"
+         },
+         {
+          "en": "A case that must be refused",
+          "hi": "वह मामला जो रुकना चाहिए"
+         },
+         {
+          "en": "A case that must work",
+          "hi": "वह मामला जो चलना चाहिए"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The present shows the game.",
+          "hi": "प्रस्तुति खेल दिखाती है।"
+         },
+         {
+          "en": "A report describes it.",
+          "hi": "रिपोर्ट उसे बताती है।"
+         },
+         {
+          "en": "A bad input is refused.",
+          "hi": "गलत इनपुट रुकता है।"
+         },
+         {
+          "en": "A word is not a valid guess.",
+          "hi": "शब्द सही अनुमान नहीं।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why must the rules be written before the code?",
+       "hi": "नियम कोड से पहले क्यों लिखे जाने चाहिए?"
+      },
+      "options": [
+       {
+        "en": "To make the code shorter",
+        "hi": "ताकि कोड छोटा हो"
+       },
+       {
+        "en": "To avoid testing",
+        "hi": "ताकि जाँच बचे"
+       },
+       {
+        "en": "To print faster",
+        "hi": "ताकि छपाई तेज़ हो"
+       },
+       {
+        "en": "So the team agrees what a guess means",
+        "hi": "ताकि टीम तय करे अनुमान का मतलब क्या है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Length is not the purpose.",
+        "hi": "लंबाई उद्देश्य नहीं।"
+       },
+       {
+        "en": "Testing is still needed.",
+        "hi": "जाँच फिर भी चाहिए।"
+       },
+       {
+        "en": "Printing is unrelated.",
+        "hi": "छपाई असंबंधित।"
+       },
+       {
+        "en": "Shared rules avoid different games.",
+        "hi": "साझा नियम अलग-अलग खेल रोकते हैं।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Project 3: Development of an educational game",
+    "hi": "परियोजना 3: सीखने वाले खेल का विकास"
+   },
+   "short": {
+    "en": "Project 3: the learning game",
+    "hi": "परियोजना 3: सीखने वाला खेल"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what a learning game needs besides a score.",
+     "hi": "अंक के अलावा सीखने वाले खेल को क्या चाहिए, बताना।"
+    },
+    {
+     "en": "Test a game with a wrong answer and a blank answer.",
+     "hi": "गलत जवाब और खाली जवाब से खेल जाँचना।"
+    }
+   ],
+   "ncert": [
+    "13.5"
+   ],
+   "terms": [
+    {
+     "en": "question",
+     "hi": "सवाल",
+     "gloss": {
+      "en": "One task the player must answer before the next appears.",
+      "hi": "एक काम जिसका जवाब खिलाड़ी दे, तभी अगला आए।"
+     }
+    },
+    {
+     "en": "score",
+     "hi": "अंक",
+     "gloss": {
+      "en": "The count of right answers so far.",
+      "hi": "अब तक के सही जवाबों की गिनती।"
+     }
+    },
+    {
+     "en": "feedback",
+     "hi": "प्रतिक्रिया",
+     "gloss": {
+      "en": "The message that says what was wrong and what is right.",
+      "hi": "वह संदेश जो बताता है क्या गलत था और सही क्या है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 13.4: a guess outside the range is refused without a turn",
+      "hi": "इस चैप्टर का टॉपिक 13.4: सीमा से बाहर का अनुमान बिना बारी रुकता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should happen to a guess outside the range?",
+       "hi": "सीमा से बाहर के अनुमान का क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "It is refused without a turn",
+        "hi": "बिना बारी रुक जाए"
+       },
+       {
+        "en": "It uses a turn",
+        "hi": "वह बारी ले ले"
+       },
+       {
+        "en": "It ends the game",
+        "hi": "वह खेल ख़त्म कर दे"
+       },
+       {
+        "en": "It becomes the secret",
+        "hi": "वह गुप्त अंक बन जाए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A typing mistake costs nothing.",
+        "hi": "टाइप की गलती में कुछ न जाए।"
+       },
+       {
+        "en": "A bad guess should not cost a turn.",
+        "hi": "गलत अनुमान बारी न ले।"
+       },
+       {
+        "en": "The game is not over.",
+        "hi": "खेल ख़त्म नहीं हुआ।"
+       },
+       {
+        "en": "The secret does not change.",
+        "hi": "गुप्त अंक नहीं बदलता।"
+       }
+      ],
+      "id": "t05-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A multiplication game gives ten questions and a score, and after a week the class is no better at multiplication.",
+      "hi": "गुणा का खेल दस सवाल और अंक देता है, और एक हफ़्ते बाद कक्षा गुणा में बेहतर नहीं होती।"
+     },
+     "question": {
+      "en": "What is the game missing?",
+      "hi": "खेल में क्या छूटा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A question, a score and an explanation",
+      "hi": "सवाल, अंक और समझाना"
+     },
+     "plain": {
+      "en": "A learning game shows one question at a time, counts the right answers in a score, and gives feedback that says what went wrong.",
+      "hi": "सीखने वाला खेल एक बार में एक सवाल दिखाता है, सही जवाबों को अंक में गिनता है, और ऐसी प्रतिक्रिया देता है जो बताती है क्या गलत हुआ।"
+     },
+     "body": [
+      {
+       "en": "One question at a time keeps the task clear, so the player knows what is being asked.",
+       "hi": "एक बार में एक सवाल काम साफ़ रखता है, ताकि खिलाड़ी जाने क्या पूछा जा रहा है।"
+      },
+      {
+       "en": "The score counts right answers, and a wrong answer should not be counted as right even if the number looks close.",
+       "hi": "अंक सही जवाब गिनता है, और गलत जवाब सही नहीं गिना जाना चाहिए चाहे अंक पास दिखे।"
+      },
+      {
+       "en": "Feedback tells the player the right answer and, where possible, how it is found, which is what makes the game teach.",
+       "hi": "प्रतिक्रिया खिलाड़ी को सही जवाब बताती है और जहाँ हो सके, वह कैसे निकलता है, इसी से खेल सिखाता है।"
+      },
+      {
+       "en": "A blank answer must be refused with a message, or the game counts it as wrong and the score falls for nothing.",
+       "hi": "खाली जवाब संदेश के साथ रुकना चाहिए, वरना खेल उसे गलत गिनता है और अंक बेवजह घटता है।"
+      },
+      {
+       "en": "The questions should be checked by a teacher, because a game that teaches a wrong method is worse than no game.",
+       "hi": "सवाल शिक्षक से जाँचे जाने चाहिए, क्योंकि गलत तरीक़ा सिखाने वाला खेल बिना खेल से बुरा है।"
+      }
+     ],
+     "board": {
+      "en": "One question at a time, a score of right answers, feedback that explains, a refused blank answer and questions checked by a teacher.",
+      "hi": "एक बार में एक सवाल, सही जवाबों का अंक, समझाने वाली प्रतिक्रिया, रुका हुआ खाली जवाब और शिक्षक से जाँचे सवाल।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What a learning game needs",
+      "hi": "सीखने वाले खेल को क्या चाहिए"
+     },
+     "caption": {
+      "en": "A learning game shows one question at a time, keeps a score of right answers, and gives feedback that says what went wrong.",
+      "hi": "सीखने वाला खेल एक बार में एक सवाल दिखाता है, सही जवाबों का अंक रखता है, और ऐसी प्रतिक्रिया देता है जो बताती है क्या गलत हुआ।"
+     },
+     "alt": {
+      "en": "Three rows: the question, the score and the feedback.",
+      "hi": "तीन पंक्तियाँ: सवाल, अंक और प्रतिक्रिया।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 318\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"318\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"264\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "What a learning game needs",
+       "hi": "सीखने वाले खेल को क्या चाहिए"
+      },
+      "a0": {
+       "en": "question: one task at a time",
+       "hi": "सवाल: एक बार में एक काम"
+      },
+      "b0": {
+       "en": "score: right answers counted",
+       "hi": "अंक: सही जवाब गिने जाते हैं"
+      },
+      "c0": {
+       "en": "feedback: say what went wrong",
+       "hi": "प्रतिक्रिया: बताओ क्या गलत हुआ"
+      },
+      "n": {
+       "en": "A game that never explains teaches little.",
+       "hi": "जो खेल कभी न समझाए वह कम सिखाता है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "A score alone does not teach.",
+       "hi": "अकेला अंक नहीं सिखाता।"
+      },
+      {
+       "en": "A blank answer is refused.",
+       "hi": "खाली जवाब रुकता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The game asks 6 times 7 and the player answers 41. What should the game say, and how should the score change?",
+      "hi": "खेल 6 गुणा 7 पूछता है और खिलाड़ी 41 कहता है। खेल को क्या कहना चाहिए, और अंक कैसे बदलना चाहिए?"
+     },
+     "steps": [
+      {
+       "en": "Forty-one is not forty-two, so the answer is wrong even though it is close.",
+       "hi": "इकतालीस बयालीस नहीं है, इसलिए जवाब गलत है चाहे वह पास हो।"
+      },
+      {
+       "en": "The feedback says the right answer is 42.",
+       "hi": "प्रतिक्रिया कहती है सही जवाब 42 है।"
+      },
+      {
+       "en": "The feedback also says how to find it, such as six sevens or seven sixes.",
+       "hi": "प्रतिक्रिया यह भी बताती है वह कैसे निकले, जैसे छह सात या सात छह।"
+      },
+      {
+       "en": "The score does not rise, because only right answers are counted.",
+       "hi": "अंक नहीं बढ़ता, क्योंकि सिर्फ़ सही जवाब गिने जाते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Say that 42 is right and show how it is found, and leave the score unchanged.",
+      "hi": "कहो कि 42 सही है और वह कैसे निकलता है दिखाओ, और अंक वही रहने दो।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the player presses enter without typing anything.",
+       "hi": "अब खिलाड़ी बिना कुछ लिखे एंटर दबाता है।"
+      },
+      "shown": [
+       {
+        "en": "A blank answer is not a wrong answer.",
+        "hi": "खाली जवाब गलत जवाब नहीं है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What should the game do?",
+        "hi": "खेल को क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Show the next question",
+         "hi": "अगला सवाल दिखा दे"
+        },
+        {
+         "en": "Ask for an answer without changing the score",
+         "hi": "अंक बदले बिना जवाब माँगे"
+        },
+        {
+         "en": "Count it wrong",
+         "hi": "उसे गलत गिने"
+        },
+        {
+         "en": "End the game",
+         "hi": "खेल ख़त्म कर दे"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The question is not answered.",
+         "hi": "सवाल का जवाब नहीं मिला।"
+        },
+        {
+         "en": "A blank is refused, not scored.",
+         "hi": "खाली रुकता है, गिना नहीं जाता।"
+        },
+        {
+         "en": "The score should not fall for it.",
+         "hi": "उससे अंक न घटे।"
+        },
+        {
+         "en": "The game goes on.",
+         "hi": "खेल चलता रहता है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch13-guess",
+     "before": {
+      "en": "Predict what the game will say to a right answer, a wrong answer and a blank one.",
+      "hi": "अंदाज़ा लगाओ खेल सही, गलत और खाली जवाब पर क्या कहेगा।"
+     },
+     "after": {
+      "en": "The right answer raised the score, the wrong one showed the right answer and left the score alone, and the blank one was refused with no change.",
+      "hi": "सही जवाब ने अंक बढ़ाया, गलत ने सही जवाब दिखाकर अंक वही रखा, और खाली जवाब बिना बदलाव के रुक गया।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what the player learns from each answer.",
+      "hi": "पूछो हर जवाब से खिलाड़ी क्या सीखता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What makes the game teach?",
+       "hi": "खेल को सिखाने वाला क्या बनाता है?"
+      },
+      "options": [
+       {
+        "en": "A fast timer",
+        "hi": "तेज़ घड़ी"
+       },
+       {
+        "en": "Colourful buttons",
+        "hi": "रंगीन बटन"
+       },
+       {
+        "en": "Feedback that explains the answer",
+        "hi": "जवाब समझाने वाली प्रतिक्रिया"
+       },
+       {
+        "en": "A large score",
+        "hi": "बड़ा अंक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Speed does not teach.",
+        "hi": "गति नहीं सिखाती।"
+       },
+       {
+        "en": "Colour is decoration.",
+        "hi": "रंग सजावट है।"
+       },
+       {
+        "en": "Explanation is what teaches.",
+        "hi": "समझाना ही सिखाता है।"
+       },
+       {
+        "en": "A score alone does not teach.",
+        "hi": "अकेला अंक नहीं सिखाता।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A game with a score is an educational game.",
+      "hi": "अंक वाला खेल सीखने वाला खेल है।"
+     },
+     "right": {
+      "en": "A learning game must explain the answer, or the score teaches nothing.",
+      "hi": "सीखने वाले खेल को जवाब समझाना चाहिए, वरना अंक कुछ नहीं सिखाता।"
+     },
+     "why": {
+      "en": "A player who is told only right or wrong repeats the same mistake.",
+      "hi": "जिसे सिर्फ़ सही या गलत बताया जाए वह वही गलती दोहराता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One question appears at a time.",
+       "hi": "एक बार में एक सवाल आता है।"
+      },
+      {
+       "en": "The score counts only right answers.",
+       "hi": "अंक सिर्फ़ सही जवाब गिनता है।"
+      },
+      {
+       "en": "Feedback explains the right answer.",
+       "hi": "प्रतिक्रिया सही जवाब समझाती है।"
+      },
+      {
+       "en": "A blank answer is refused and changes nothing.",
+       "hi": "खाली जवाब रुकता है और कुछ नहीं बदलता।"
+      },
+      {
+       "en": "A teacher checks the questions.",
+       "hi": "शिक्षक सवाल जाँचते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The feedback. The game counted answers but never explained one, so a player who was wrong learned only that she was wrong. With the right answer and the way to it shown each time, the same ten questions begin to teach.",
+      "hi": "प्रतिक्रिया। खेल जवाब गिनता था पर कभी समझाता नहीं, इसलिए जो खिलाड़ी गलत थी उसे सिर्फ़ इतना पता चला कि वह गलत थी। हर बार सही जवाब और उसका तरीक़ा दिखाने से वही दस सवाल सिखाने लगते हैं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "A project runs from a problem statement through a plan, building and testing to a present, and a team keeps one owner for each part with written decisions and a second reader. The three projects show the same steps: the restaurant program works the tax on the sum and refuses an empty order, the puzzle halves the range and refuses a guess outside it, and the learning game counts only right answers, refuses a blank one and explains each answer so the player learns.",
+      "hi": "परियोजना समस्या कथन से चलकर योजना, बनाने और जाँचने से होते हुए प्रस्तुति तक जाती है, और टीम हर हिस्से का एक मालिक, लिखे निर्णय और दूसरा पढ़ने वाला रखती है। तीनों परियोजनाएँ वही चरण दिखाती हैं: रेस्टोरेंट का प्रोग्राम कर योग पर निकालता है और खाली ऑर्डर रोकता है, पहेली सीमा आधा करती है और सीमा से बाहर का अनुमान रोकती है, और सीखने वाला खेल सिर्फ़ सही जवाब गिनता है, खाली जवाब रोकता है और हर जवाब समझाता है ताकि खिलाड़ी सीखे।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a learning game show at a time?",
+       "hi": "सीखने वाला खेल एक बार में क्या दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "All questions",
+        "hi": "सारे सवाल"
+       },
+       {
+        "en": "The score only",
+        "hi": "सिर्फ़ अंक"
+       },
+       {
+        "en": "The printer",
+        "hi": "प्रिंटर"
+       },
+       {
+        "en": "One question",
+        "hi": "एक सवाल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All at once confuses.",
+        "hi": "सब एक साथ उलझाता है।"
+       },
+       {
+        "en": "A score is not a question.",
+        "hi": "अंक सवाल नहीं।"
+       },
+       {
+        "en": "A printer is unrelated.",
+        "hi": "प्रिंटर असंबंधित।"
+       },
+       {
+        "en": "One at a time keeps it clear.",
+        "hi": "एक बार में एक साफ़ रहता है।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What makes the game teach?",
+       "hi": "खेल को सिखाने वाला क्या है?"
+      },
+      "options": [
+       {
+        "en": "Feedback that explains",
+        "hi": "समझाने वाली प्रतिक्रिया"
+       },
+       {
+        "en": "A bigger score",
+        "hi": "बड़ा अंक"
+       },
+       {
+        "en": "A faster timer",
+        "hi": "तेज़ घड़ी"
+       },
+       {
+        "en": "More colours",
+        "hi": "ज़्यादा रंग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Explanation teaches.",
+        "hi": "समझाना सिखाता है।"
+       },
+       {
+        "en": "A score alone does not.",
+        "hi": "अकेला अंक नहीं।"
+       },
+       {
+        "en": "Speed does not.",
+        "hi": "गति नहीं।"
+       },
+       {
+        "en": "Colour does not.",
+        "hi": "रंग नहीं।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A player presses enter with nothing typed. What should happen?",
+       "hi": "खिलाड़ी बिना कुछ लिखे एंटर दबाता है। क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Move on",
+        "hi": "आगे बढ़ जाए"
+       },
+       {
+        "en": "Ask again without changing the score",
+        "hi": "अंक बदले बिना फिर पूछे"
+       },
+       {
+        "en": "Count it wrong",
+        "hi": "उसे गलत गिने"
+       },
+       {
+        "en": "End the game",
+        "hi": "खेल ख़त्म कर दे"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The question is unanswered.",
+        "hi": "सवाल अनुत्तरित है।"
+       },
+       {
+        "en": "A blank is not an answer.",
+        "hi": "खाली जवाब नहीं है।"
+       },
+       {
+        "en": "The score should not fall.",
+        "hi": "अंक न घटे।"
+       },
+       {
+        "en": "The game goes on.",
+        "hi": "खेल चलता है।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A score alone is enough for a learning game.",
+       "hi": "सीखने वाले खेल के लिए अकेला अंक काफ़ी है।"
+      },
+      "reason": {
+       "en": "Without feedback a wrong player repeats the same mistake, because she is never told the right answer.",
+       "hi": "प्रतिक्रिया बिना गलत खिलाड़ी वही गलती दोहराता है, क्योंकि उसे सही जवाब कभी नहीं बताया जाता।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A wrong answer that is close should be counted as right.",
+       "hi": "पास वाला गलत जवाब सही गिना जाना चाहिए।"
+      },
+      "reason": {
+       "en": "The score counts right answers, and a close answer is still not the right one.",
+       "hi": "अंक सही जवाब गिनता है, और पास वाला जवाब फिर भी सही नहीं है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A game asks 8 times 9 and the player answers 71.",
+       "hi": "खेल 8 गुणा 9 पूछता है और खिलाड़ी 71 कहता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is the right answer?",
+         "hi": "सही जवाब क्या है?"
+        },
+        "options": [
+         {
+          "en": "81",
+          "hi": "संख्या 81"
+         },
+         {
+          "en": "63",
+          "hi": "संख्या 63"
+         },
+         {
+          "en": "72",
+          "hi": "संख्या 72"
+         },
+         {
+          "en": "71",
+          "hi": "संख्या 71"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "That is nine nines.",
+          "hi": "वह नौ नौ हैं।"
+         },
+         {
+          "en": "That is seven nines.",
+          "hi": "वह सात नौ हैं।"
+         },
+         {
+          "en": "Eight nines are seventy-two.",
+          "hi": "आठ नौ मिलकर बहत्तर।"
+         },
+         {
+          "en": "That is the player's answer.",
+          "hi": "वह खिलाड़ी का जवाब है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What should the game do with the score?",
+         "hi": "खेल अंक का क्या करे?"
+        },
+        "options": [
+         {
+          "en": "Raise it",
+          "hi": "उसे बढ़ाए"
+         },
+         {
+          "en": "Halve it",
+          "hi": "उसे आधा करे"
+         },
+         {
+          "en": "Reset it",
+          "hi": "उसे शून्य करे"
+         },
+         {
+          "en": "Leave it unchanged",
+          "hi": "उसे वही रखे"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "It was wrong.",
+          "hi": "वह गलत था।"
+         },
+         {
+          "en": "Nothing halves a score.",
+          "hi": "कोई अंक आधा नहीं करता।"
+         },
+         {
+          "en": "The game goes on.",
+          "hi": "खेल चलता रहता है।"
+         },
+         {
+          "en": "Only right answers count.",
+          "hi": "सिर्फ़ सही जवाब गिनते हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A teacher finds a question in the game with a wrong method in its explanation.",
+       "hi": "शिक्षक को खेल में एक सवाल मिलता है जिसकी प्रतिक्रिया में गलत तरीक़ा बताया गया है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Why is that serious?",
+         "hi": "वह गंभीर क्यों है?"
+        },
+        "options": [
+         {
+          "en": "The game would teach the wrong method",
+          "hi": "खेल गलत तरीक़ा सिखाएगा"
+         },
+         {
+          "en": "The score would be lower",
+          "hi": "अंक कम होगा"
+         },
+         {
+          "en": "The game would run slowly",
+          "hi": "खेल धीमा चलेगा"
+         },
+         {
+          "en": "The screen would flicker",
+          "hi": "स्क्रीन टिमटिमाएगी"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Feedback is what teaches.",
+          "hi": "प्रतिक्रिया ही सिखाती है।"
+         },
+         {
+          "en": "The score is not the harm.",
+          "hi": "अंक हानि नहीं।"
+         },
+         {
+          "en": "Speed is not the harm.",
+          "hi": "गति हानि नहीं।"
+         },
+         {
+          "en": "A screen is hardware.",
+          "hi": "स्क्रीन हार्डवेयर है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What must happen before the game is used?",
+         "hi": "खेल उपयोग से पहले क्या होना चाहिए?"
+        },
+        "options": [
+         {
+          "en": "The colours change",
+          "hi": "रंग बदल दिए जाएँ"
+         },
+         {
+          "en": "A teacher checks every question",
+          "hi": "शिक्षक हर सवाल जाँचे"
+         },
+         {
+          "en": "The score is removed",
+          "hi": "अंक हटा दिया जाए"
+         },
+         {
+          "en": "The timer is added",
+          "hi": "घड़ी जोड़ दी जाए"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Colour does not fix content.",
+          "hi": "रंग सामग्री नहीं सुधारता।"
+         },
+         {
+          "en": "A teacher checks the content.",
+          "hi": "शिक्षक सामग्री जाँचता है।"
+         },
+         {
+          "en": "The score is useful.",
+          "hi": "अंक काम का है।"
+         },
+         {
+          "en": "A timer is optional.",
+          "hi": "घड़ी वैकल्पिक है।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the plan's first step for this project?",
+       "hi": "इस परियोजना में योजना का पहला कदम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Choosing colours",
+        "hi": "रंग चुनना"
+       },
+       {
+        "en": "Printing the report",
+        "hi": "रिपोर्ट छापना"
+       },
+       {
+        "en": "A problem statement naming what the class must learn",
+        "hi": "समस्या कथन जो बताए कक्षा को क्या सीखना है"
+       },
+       {
+        "en": "Writing the score code",
+        "hi": "अंक का कोड लिखना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Colour is design.",
+        "hi": "रंग डिज़ाइन है।"
+       },
+       {
+        "en": "A report comes after testing.",
+        "hi": "रिपोर्ट जाँच के बाद आती है।"
+       },
+       {
+        "en": "The problem decides the rest.",
+        "hi": "समस्या बाक़ी सब तय करती है।"
+       },
+       {
+        "en": "Code follows the problem.",
+        "hi": "कोड समस्या के बाद आता है।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What comes first in a project?",
+     "hi": "परियोजना में पहले क्या आता है?"
+    },
+    "options": [
+     {
+      "en": "The testing",
+      "hi": "जाँच"
+     },
+     {
+      "en": "The present",
+      "hi": "प्रस्तुति"
+     },
+     {
+      "en": "The code",
+      "hi": "कोड"
+     },
+     {
+      "en": "The problem statement",
+      "hi": "समस्या कथन"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Testing comes after building.",
+      "hi": "जाँच बनाने के बाद आती है।"
+     },
+     {
+      "en": "The present comes last.",
+      "hi": "प्रस्तुति अंत में आती है।"
+     },
+     {
+      "en": "Code follows the plan.",
+      "hi": "कोड योजना के बाद आता है।"
+     },
+     {
+      "en": "The problem decides the rest.",
+      "hi": "समस्या बाक़ी सब तय करती है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What does a plan name for each part?",
+     "hi": "योजना हर हिस्से के लिए क्या बताती है?"
+    },
+    "options": [
+     {
+      "en": "Who takes it and by when",
+      "hi": "कौन लेगा और कब तक"
+     },
+     {
+      "en": "The screen colour",
+      "hi": "स्क्रीन का रंग"
+     },
+     {
+      "en": "The cable length",
+      "hi": "तार की लंबाई"
+     },
+     {
+      "en": "The printer's name",
+      "hi": "प्रिंटर का नाम"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Owner and time make the plan.",
+      "hi": "कर्ता और समय योजना बनाते हैं।"
+     },
+     {
+      "en": "Colour is design.",
+      "hi": "रंग डिज़ाइन है।"
+     },
+     {
+      "en": "Length is hardware.",
+      "hi": "लंबाई हार्डवेयर है।"
+     },
+     {
+      "en": "A printer is a device.",
+      "hi": "प्रिंटर उपकरण है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why are team decisions written down?",
+     "hi": "टीम के निर्णय लिखे क्यों जाते हैं?"
+    },
+    "options": [
+     {
+      "en": "To avoid testing",
+      "hi": "ताकि जाँच बचे"
+     },
+     {
+      "en": "So the same argument does not return",
+      "hi": "ताकि वही बहस न लौटे"
+     },
+     {
+      "en": "To fill the page",
+      "hi": "ताकि पेज भरे"
+     },
+     {
+      "en": "To slow the team",
+      "hi": "ताकि टीम धीमी हो"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Testing is still needed.",
+      "hi": "जाँच फिर भी चाहिए।"
+     },
+     {
+      "en": "A written record settles it.",
+      "hi": "लिखा हिसाब उसे तय कर देता है।"
+     },
+     {
+      "en": "Pages are not the reason.",
+      "hi": "पेज कारण नहीं।"
+     },
+     {
+      "en": "A record speeds the team.",
+      "hi": "लिखा हिसाब टीम को तेज़ करता है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "On a restaurant bill, where is the tax added?",
+     "hi": "रेस्टोरेंट के बिल पर कर कहाँ जुड़ता है?"
+    },
+    "options": [
+     {
+      "en": "On the count of plates",
+      "hi": "प्लेटों की संख्या पर"
+     },
+     {
+      "en": "Nowhere",
+      "hi": "कहीं नहीं"
+     },
+     {
+      "en": "On the sum of the prices",
+      "hi": "दामों के योग पर"
+     },
+     {
+      "en": "On each price",
+      "hi": "हर दाम पर"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "A count is not money.",
+      "hi": "संख्या पैसा नहीं है।"
+     },
+     {
+      "en": "A bill carries tax.",
+      "hi": "बिल पर कर लगता है।"
+     },
+     {
+      "en": "The sum carries the tax.",
+      "hi": "योग पर कर लगता है।"
+     },
+     {
+      "en": "That would charge it twice.",
+      "hi": "उससे दो बार लगेगा।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What should happen to an empty order or a blank answer?",
+     "hi": "खाली ऑर्डर या खाली जवाब का क्या होना चाहिए?"
+    },
+    "options": [
+     {
+      "en": "It is counted as wrong",
+      "hi": "उसे गलत गिना जाए"
+     },
+     {
+      "en": "It ends the program",
+      "hi": "वह प्रोग्राम ख़त्म कर दे"
+     },
+     {
+      "en": "It is printed",
+      "hi": "वह छप जाए"
+     },
+     {
+      "en": "It is refused with a message",
+      "hi": "संदेश के साथ रुक जाए"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "A blank is not an answer.",
+      "hi": "खाली जवाब नहीं है।"
+     },
+     {
+      "en": "The program goes on.",
+      "hi": "प्रोग्राम चलता रहता है।"
+     },
+     {
+      "en": "Printing it would be false work.",
+      "hi": "छापना झूठा काम होगा।"
+     },
+     {
+      "en": "A bad input is not a result.",
+      "hi": "गलत इनपुट नतीजा नहीं।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In the guessing puzzle, what should a guess do?",
+     "hi": "अनुमान की पहेली में अनुमान क्या करे?"
+    },
+    "options": [
+     {
+      "en": "Remove about half the numbers left",
+      "hi": "बचे अंकों का लगभग आधा हटा दे"
+     },
+     {
+      "en": "Remove one number",
+      "hi": "एक अंक हटा दे"
+     },
+     {
+      "en": "Add numbers",
+      "hi": "अंक जोड़ दे"
+     },
+     {
+      "en": "Change the secret",
+      "hi": "गुप्त अंक बदल दे"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Halving is the strong move.",
+      "hi": "आधा करना मज़बूत चाल है।"
+     },
+     {
+      "en": "One at a time is slow.",
+      "hi": "एक-एक करना धीमा है।"
+     },
+     {
+      "en": "Adding lengthens it.",
+      "hi": "जोड़ना उसे लंबा करता है।"
+     },
+     {
+      "en": "The secret does not change.",
+      "hi": "गुप्त अंक नहीं बदलता।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which statement about the three projects is correct?",
+     "hi": "तीनों परियोजनाओं के बारे में कौन सा कथन सही है?"
+    },
+    "options": [
+     {
+      "en": "The game needs no teacher's check",
+      "hi": "खेल को शिक्षक की जाँच नहीं चाहिए"
+     },
+     {
+      "en": "The bill works tax on the sum, the puzzle refuses a guess outside the range, and the game explains each answer",
+      "hi": "बिल योग पर कर निकालता है, पहेली सीमा से बाहर का अनुमान रोकती है, और खेल हर जवाब समझाता है"
+     },
+     {
+      "en": "The bill adds tax to each price and the game counts blank answers",
+      "hi": "बिल हर दाम पर कर जोड़ता है और खेल खाली जवाब गिनता है"
+     },
+     {
+      "en": "The puzzle keeps guessing for ever",
+      "hi": "पहेली हमेशा अनुमान लेती रहती है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A teacher checks the questions.",
+      "hi": "शिक्षक सवाल जाँचते हैं।"
+     },
+     {
+      "en": "Each project is described by its own rule.",
+      "hi": "हर परियोजना अपने नियम से बताई गई है।"
+     },
+     {
+      "en": "Both parts of that are wrong.",
+      "hi": "उसके दोनों हिस्से गलत हैं।"
+     },
+     {
+      "en": "A limit ends the game.",
+      "hi": "सीमा खेल ख़त्म करती है।"
+     }
+    ],
+    "id": "test-q7",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A project is complete once the code is written.",
+     "hi": "कोड लिखते ही परियोजना पूरी है।"
+    },
+    "reason": {
+     "en": "The result must be tested and must do what the problem statement asked.",
+     "hi": "नतीजा जाँचा जाना चाहिए और वह करना चाहिए जो समस्या कथन ने माँगा।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A plan keeps two members from writing the same part twice.",
+     "hi": "योजना दो सदस्यों को वही हिस्सा दो बार लिखने से रोकती है।"
+    },
+    "reason": {
+     "en": "The plan names who takes each part before the work starts.",
+     "hi": "योजना काम शुरू होने से पहले तय करती है कौन कौन सा हिस्सा लेगा।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "The reason explains the division.",
+      "hi": "कारण बँटवारा समझाता है।"
+     },
+     {
+      "en": "The reason supports the statement.",
+      "hi": "कारण कथन का समर्थन करता है।"
+     },
+     {
+      "en": "The statement is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "Both are true and linked.",
+      "hi": "दोनों सही और जुड़े हैं।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The tax on a bill is added to each item's price.",
+     "hi": "बिल पर कर हर मद के दाम पर जुड़ता है।"
+    },
+    "reason": {
+     "en": "The tax is worked on the sum, so adding it to each price would charge it twice.",
+     "hi": "कर योग पर निकाला जाता है, इसलिए हर दाम पर जोड़ने से वह दो बार लगेगा।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A learning game needs feedback as well as a score.",
+     "hi": "सीखने वाले खेल को अंक के साथ प्रतिक्रिया भी चाहिए।"
+    },
+    "reason": {
+     "en": "Without an explanation a wrong player repeats the same mistake.",
+     "hi": "समझाए बिना गलत खिलाड़ी वही गलती दोहराता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "The reason explains why feedback teaches.",
+      "hi": "कारण बताता है प्रतिक्रिया क्यों सिखाती है।"
+     },
+     {
+      "en": "The reason supports the statement.",
+      "hi": "कारण कथन का समर्थन करता है।"
+     },
+     {
+      "en": "The statement is true.",
+      "hi": "कथन सही है।"
+     },
+     {
+      "en": "Both are true and linked.",
+      "hi": "दोनों सही और जुड़े हैं।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A canteen wants a program that prints a bill for a table and keeps the day's bills.",
+     "hi": "एक कैंटीन ऐसा प्रोग्राम चाहती है जो मेज़ का बिल छापे और दिन के बिल रखे।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What should be written first?",
+       "hi": "पहले क्या लिखना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "The report",
+        "hi": "रिपोर्ट"
+       },
+       {
+        "en": "The printer's name",
+        "hi": "प्रिंटर का नाम"
+       },
+       {
+        "en": "A problem statement",
+        "hi": "समस्या कथन"
+       },
+       {
+        "en": "The final bill",
+        "hi": "आख़िरी बिल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A report comes at the end.",
+        "hi": "रिपोर्ट अंत में आती है।"
+       },
+       {
+        "en": "A printer is a device.",
+        "hi": "प्रिंटर उपकरण है।"
+       },
+       {
+        "en": "The problem decides the rest.",
+        "hi": "समस्या बाक़ी सब तय करती है।"
+       },
+       {
+        "en": "A bill comes from the program.",
+        "hi": "बिल प्रोग्राम से आता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Two plates at 70 and one at 45, before tax, make what sum?",
+       "hi": "70 की दो और 45 की एक प्लेट, कर से पहले, कितना योग बनाती हैं?"
+      },
+      "options": [
+       {
+        "en": "115",
+        "hi": "संख्या 115"
+       },
+       {
+        "en": "160",
+        "hi": "संख्या 160"
+       },
+       {
+        "en": "200",
+        "hi": "संख्या 200"
+       },
+       {
+        "en": "185",
+        "hi": "संख्या 185"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That leaves out one plate.",
+        "hi": "उसमें एक प्लेट छूटी।"
+       },
+       {
+        "en": "That is short by 25.",
+        "hi": "वह 25 कम है।"
+       },
+       {
+        "en": "That is too much.",
+        "hi": "वह ज़्यादा है।"
+       },
+       {
+        "en": "140 plus 45 is 185.",
+        "hi": "140 और 45 मिलकर 185।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Where is a five percent tax added?",
+       "hi": "पाँच प्रतिशत कर कहाँ जुड़ता है?"
+      },
+      "options": [
+       {
+        "en": "On the sum of 185",
+        "hi": "185 के योग पर"
+       },
+       {
+        "en": "On each price",
+        "hi": "हर दाम पर"
+       },
+       {
+        "en": "On the count of plates",
+        "hi": "प्लेटों की संख्या पर"
+       },
+       {
+        "en": "Not at all",
+        "hi": "बिल्कुल नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The sum carries the tax.",
+        "hi": "योग पर कर लगता है।"
+       },
+       {
+        "en": "That charges it twice.",
+        "hi": "उससे दो बार लगेगा।"
+       },
+       {
+        "en": "A count is not money.",
+        "hi": "संख्या पैसा नहीं।"
+       },
+       {
+        "en": "A bill carries tax.",
+        "hi": "बिल पर कर लगता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What must the record keep for each bill?",
+       "hi": "हिसाब को हर बिल के लिए क्या रखना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "The printer's model",
+        "hi": "प्रिंटर का मॉडल"
+       },
+       {
+        "en": "Its number and time",
+        "hi": "उसका अंक और समय"
+       },
+       {
+        "en": "The customer's address",
+        "hi": "ग्राहक का पता"
+       },
+       {
+        "en": "The waiter's age",
+        "hi": "वेटर की उम्र"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A model is hardware.",
+        "hi": "मॉडल हार्डवेयर है।"
+       },
+       {
+        "en": "A number ties it to the money.",
+        "hi": "अंक उसे पैसे से जोड़ता है।"
+       },
+       {
+        "en": "An address is not needed.",
+        "hi": "पता ज़रूरी नहीं।"
+       },
+       {
+        "en": "Age is irrelevant.",
+        "hi": "उम्र असंबंधित।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A team builds the guessing puzzle for numbers from one to a hundred with seven guesses allowed.",
+     "hi": "एक टीम एक से सौ तक के अंकों की अनुमान पहेली बनाती है जिसमें सात अनुमान मिलते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which first guess is best?",
+       "hi": "कौन सा पहला अनुमान सबसे अच्छा है?"
+      },
+      "options": [
+       {
+        "en": "A hundred",
+        "hi": "सौ"
+       },
+       {
+        "en": "Ninety-nine",
+        "hi": "निन्यानवे"
+       },
+       {
+        "en": "About fifty",
+        "hi": "लगभग पचास"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A hundred leaves almost all.",
+        "hi": "सौ लगभग सब बचा देता है।"
+       },
+       {
+        "en": "Ninety-nine leaves almost all.",
+        "hi": "निन्यानवे लगभग सब बचा देता है।"
+       },
+       {
+        "en": "It halves the range.",
+        "hi": "वह सीमा आधा करता है।"
+       },
+       {
+        "en": "One leaves almost all.",
+        "hi": "एक लगभग सब बचा देता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A player types 150. What should happen?",
+       "hi": "खिलाड़ी 150 लिखता है। क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Say higher",
+        "hi": "ऊँचा कहे"
+       },
+       {
+        "en": "Say lower",
+        "hi": "नीचा कहे"
+       },
+       {
+        "en": "End the game",
+        "hi": "खेल ख़त्म कर दे"
+       },
+       {
+        "en": "It is refused without a turn",
+        "hi": "बिना बारी रुक जाए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No answer is owed.",
+        "hi": "जवाब नहीं बनता।"
+       },
+       {
+        "en": "It is not a valid guess.",
+        "hi": "वह सही अनुमान नहीं।"
+       },
+       {
+        "en": "The game goes on.",
+        "hi": "खेल चलता है।"
+       },
+       {
+        "en": "It is outside the range.",
+        "hi": "वह सीमा से बाहर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the answer higher mean?",
+       "hi": "ऊँचा का जवाब क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "The secret is above the guess",
+        "hi": "गुप्त अंक अनुमान से ऊपर है"
+       },
+       {
+        "en": "The secret is below",
+        "hi": "गुप्त अंक नीचे है"
+       },
+       {
+        "en": "The guess was right",
+        "hi": "अनुमान सही था"
+       },
+       {
+        "en": "The game is over",
+        "hi": "खेल ख़त्म है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The player must move up.",
+        "hi": "खिलाड़ी को ऊपर जाना है।"
+       },
+       {
+        "en": "Below would be lower.",
+        "hi": "नीचे का मतलब नीचा।"
+       },
+       {
+        "en": "A right guess ends it.",
+        "hi": "सही अनुमान उसे ख़त्म करता है।"
+       },
+       {
+        "en": "The game goes on.",
+        "hi": "खेल चलता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What ends the game when nobody guesses right?",
+       "hi": "जब कोई सही अनुमान न लगाए तो खेल क्या ख़त्म करता है?"
+      },
+      "options": [
+       {
+        "en": "The screen",
+        "hi": "स्क्रीन"
+       },
+       {
+        "en": "The limit on guesses",
+        "hi": "अनुमानों की सीमा"
+       },
+       {
+        "en": "The printer",
+        "hi": "प्रिंटर"
+       },
+       {
+        "en": "The score",
+        "hi": "अंक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A screen shows.",
+        "hi": "स्क्रीन दिखाती है।"
+       },
+       {
+        "en": "Seven guesses and it stops.",
+        "hi": "सात अनुमान और वह रुक जाता है।"
+       },
+       {
+        "en": "A printer does not decide.",
+        "hi": "प्रिंटर तय नहीं करता।"
+       },
+       {
+        "en": "A score does not end it.",
+        "hi": "अंक उसे ख़त्म नहीं करता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A learning game gives ten multiplication questions and a score, and the class does not improve.",
+     "hi": "सीखने वाला खेल गुणा के दस सवाल और अंक देता है, और कक्षा बेहतर नहीं होती।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is missing?",
+       "hi": "क्या छूटा है?"
+      },
+      "options": [
+       {
+        "en": "A faster timer",
+        "hi": "तेज़ घड़ी"
+       },
+       {
+        "en": "More colours",
+        "hi": "ज़्यादा रंग"
+       },
+       {
+        "en": "Feedback that explains the answer",
+        "hi": "जवाब समझाने वाली प्रतिक्रिया"
+       },
+       {
+        "en": "A bigger score",
+        "hi": "बड़ा अंक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Speed does not teach.",
+        "hi": "गति नहीं सिखाती।"
+       },
+       {
+        "en": "Colour is decoration.",
+        "hi": "रंग सजावट है।"
+       },
+       {
+        "en": "Explanation is what teaches.",
+        "hi": "समझाना ही सिखाता है।"
+       },
+       {
+        "en": "A score alone does not.",
+        "hi": "अकेला अंक नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The game asks 7 times 8 and the player answers 54. What is the right answer?",
+       "hi": "खेल 7 गुणा 8 पूछता है और खिलाड़ी 54 कहता है। सही जवाब क्या है?"
+      },
+      "options": [
+       {
+        "en": "54",
+        "hi": "संख्या 54"
+       },
+       {
+        "en": "64",
+        "hi": "संख्या 64"
+       },
+       {
+        "en": "48",
+        "hi": "संख्या 48"
+       },
+       {
+        "en": "56",
+        "hi": "संख्या 56"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the player's answer.",
+        "hi": "वह खिलाड़ी का जवाब है।"
+       },
+       {
+        "en": "That is eight eights.",
+        "hi": "वह आठ आठ हैं।"
+       },
+       {
+        "en": "That is six eights.",
+        "hi": "वह छह आठ हैं।"
+       },
+       {
+        "en": "Seven eights are fifty-six.",
+        "hi": "सात आठ मिलकर छप्पन।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What should the score do?",
+       "hi": "अंक को क्या करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Stay unchanged",
+        "hi": "वही रहना चाहिए"
+       },
+       {
+        "en": "Rise",
+        "hi": "बढ़ना चाहिए"
+       },
+       {
+        "en": "Halve",
+        "hi": "आधा होना चाहिए"
+       },
+       {
+        "en": "Reset",
+        "hi": "शून्य होना चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only right answers count.",
+        "hi": "सिर्फ़ सही जवाब गिनते हैं।"
+       },
+       {
+        "en": "The answer was wrong.",
+        "hi": "जवाब गलत था।"
+       },
+       {
+        "en": "Nothing halves a score.",
+        "hi": "कोई अंक आधा नहीं करता।"
+       },
+       {
+        "en": "The game goes on.",
+        "hi": "खेल चलता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What should be true of every question before the class uses it?",
+       "hi": "कक्षा के उपयोग से पहले हर सवाल में क्या सही होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "It is in colour",
+        "hi": "वह रंगीन हो"
+       },
+       {
+        "en": "A teacher has checked it",
+        "hi": "शिक्षक ने उसे जाँच लिया हो"
+       },
+       {
+        "en": "It is very short",
+        "hi": "वह बहुत छोटा हो"
+       },
+       {
+        "en": "It has a timer",
+        "hi": "उसमें घड़ी हो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Colour is decoration.",
+        "hi": "रंग सजावट है।"
+       },
+       {
+        "en": "A teacher checks the content.",
+        "hi": "शिक्षक सामग्री जाँचता है।"
+       },
+       {
+        "en": "Length proves nothing.",
+        "hi": "लंबाई कुछ साबित नहीं करती।"
+       },
+       {
+        "en": "A timer does not make it right.",
+        "hi": "घड़ी उसे सही नहीं करती।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A team of four has one week for the learning game, and two members want to write the score part.",
+     "hi": "चार लोगों की टीम के पास सीखने वाले खेल के लिए एक हफ़्ता है, और दो सदस्य अंक वाला हिस्सा लिखना चाहते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What does the team need to settle this?",
+       "hi": "इसे तय करने के लिए टीम को क्या चाहिए?"
+      },
+      "options": [
+       {
+        "en": "A faster printer",
+        "hi": "तेज़ प्रिंटर"
+       },
+       {
+        "en": "A new keyboard",
+        "hi": "नया कीबोर्ड"
+       },
+       {
+        "en": "The plan, with one owner for each part",
+        "hi": "योजना, हर हिस्से का एक मालिक"
+       },
+       {
+        "en": "A larger screen",
+        "hi": "बड़ी स्क्रीन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A printer is unrelated.",
+        "hi": "प्रिंटर असंबंधित।"
+       },
+       {
+        "en": "A keyboard is hardware.",
+        "hi": "कीबोर्ड हार्डवेयर है।"
+       },
+       {
+        "en": "One owner per part is the rule.",
+        "hi": "हर हिस्से का एक मालिक नियम है।"
+       },
+       {
+        "en": "A screen is hardware.",
+        "hi": "स्क्रीन हार्डवेयर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What must be written down when they decide?",
+       "hi": "तय करते समय क्या लिखा जाना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "The colour scheme",
+        "hi": "रंग योजना"
+       },
+       {
+        "en": "The room number",
+        "hi": "कमरे का अंक"
+       },
+       {
+        "en": "The printer's model",
+        "hi": "प्रिंटर का मॉडल"
+       },
+       {
+        "en": "The decision itself",
+        "hi": "निर्णय खुद"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Colour is design.",
+        "hi": "रंग डिज़ाइन है।"
+       },
+       {
+        "en": "A room number is not the decision.",
+        "hi": "कमरे का अंक निर्णय नहीं।"
+       },
+       {
+        "en": "A model is hardware.",
+        "hi": "मॉडल हार्डवेयर है।"
+       },
+       {
+        "en": "A written decision ends the argument.",
+        "hi": "लिखा निर्णय बहस ख़त्म करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Who should read the score part before the present?",
+       "hi": "प्रस्तुति से पहले अंक वाला हिस्सा कौन पढ़े?"
+      },
+      "options": [
+       {
+        "en": "A second member, as a review",
+        "hi": "दूसरा सदस्य, समीक्षा के रूप में"
+       },
+       {
+        "en": "Nobody",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Only the writer",
+        "hi": "सिर्फ़ लिखने वाला"
+       },
+       {
+        "en": "The printer",
+        "hi": "प्रिंटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A second reader finds mistakes.",
+        "hi": "दूसरा पढ़ने वाला गलतियाँ पकड़ता है।"
+       },
+       {
+        "en": "Nobody means no check.",
+        "hi": "कोई नहीं का मतलब कोई जाँच नहीं।"
+       },
+       {
+        "en": "The writer cannot see her own slip.",
+        "hi": "लिखने वाला अपनी चूक नहीं देख पाता।"
+       },
+       {
+        "en": "A printer only prints.",
+        "hi": "प्रिंटर सिर्फ़ छापता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What should the present say about a part that does not work?",
+       "hi": "जो हिस्सा नहीं चलता उसके बारे में प्रस्तुति क्या कहे?"
+      },
+      "options": [
+       {
+        "en": "That another team broke it",
+        "hi": "कि दूसरी टीम ने बिगाड़ा"
+       },
+       {
+        "en": "That it does not work yet",
+        "hi": "कि वह अभी नहीं चलता"
+       },
+       {
+        "en": "That it works",
+        "hi": "कि वह चलता है"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Blame is not a result.",
+        "hi": "दोष नतीजा नहीं।"
+       },
+       {
+        "en": "Honesty is part of the present.",
+        "hi": "सच बोलना प्रस्तुति का हिस्सा है।"
+       },
+       {
+        "en": "A false claim is found at once.",
+        "hi": "झूठी बात तुरंत पकड़ी जाती है।"
+       },
+       {
+        "en": "Silence is not a report.",
+        "hi": "चुप्पी रिपोर्ट नहीं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give one difference between a plan and a problem statement. Answer in one sentence.",
+     "hi": "योजना और समस्या कथन में एक फ़र्क़ बताओ। एक वाक्य में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The problem statement says what must change and for whom, while the plan says which parts the work has and who takes each.",
+     "hi": "समस्या कथन बताता है क्या बदलना है और किसके लिए, जबकि योजना बताती है काम के कौन से हिस्से हैं और कौन कौन सा लेगा।"
+    },
+    "rubric": [
+     {
+      "en": "Says the statement names the change.",
+      "hi": "कहता है कथन बदलाव बताता है।"
+     },
+     {
+      "en": "Says the plan names who takes each part.",
+      "hi": "कहता है योजना बताती है कौन कौन सा हिस्सा लेगा।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why must an empty order be refused in the restaurant program? Answer in two sentences.",
+     "hi": "रेस्टोरेंट प्रोग्राम में खाली ऑर्डर क्यों रुकना चाहिए? दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "An empty order has no items, so its total is zero and the bill says nothing about any sale. If it is printed, the record fills with false bills and the owner cannot match the money with the day's work.",
+     "hi": "खाली ऑर्डर में कोई मद नहीं होती, इसलिए उसका जोड़ शून्य है और बिल किसी बिक्री के बारे में कुछ नहीं कहता। अगर वह छपे, तो हिसाब झूठे बिलों से भर जाता है और मालिक पैसे को दिन के काम से नहीं मिला सकता।"
+    },
+    "rubric": [
+     {
+      "en": "Says a zero bill records no sale.",
+      "hi": "कहता है शून्य बिल कोई बिक्री दर्ज नहीं करता।"
+     },
+     {
+      "en": "Says the record would hold false bills.",
+      "hi": "कहता है हिसाब में झूठे बिल रहेंगे।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does halving the range find a number quickly? Answer in one or two sentences.",
+     "hi": "सीमा आधा करना अंक जल्दी क्यों ढूँढ़ता है? एक-दो वाक्य में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Each answer removes about half of the numbers that are left, so the range falls from a hundred to one in about seven steps. Guessing in order removes only one number at a time.",
+     "hi": "हर जवाब बचे अंकों का लगभग आधा हटा देता है, इसलिए सीमा लगभग सात कदमों में सौ से एक रह जाती है। क्रम से अनुमान एक बार में एक ही अंक हटाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says each answer removes about half.",
+      "hi": "कहता है हर जवाब लगभग आधा हटाता है।"
+     },
+     {
+      "en": "Says a hundred falls to one in about seven steps.",
+      "hi": "कहता है सौ लगभग सात कदमों में एक रह जाता है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why must a learning game explain the answer? Answer in two sentences.",
+     "hi": "सीखने वाले खेल को जवाब क्यों समझाना चाहिए? दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A score tells a player only whether she was right, so a wrong player repeats the same mistake. Feedback shows the right answer and the way to it, which is what makes the game teach.",
+     "hi": "अंक खिलाड़ी को सिर्फ़ इतना बताता है कि वह सही थी या नहीं, इसलिए गलत खिलाड़ी वही गलती दोहराता है। प्रतिक्रिया सही जवाब और उसका तरीक़ा दिखाती है, इसी से खेल सिखाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says a score alone does not correct a mistake.",
+      "hi": "कहता है अकेला अंक गलती नहीं सुधारता।"
+     },
+     {
+      "en": "Says feedback shows the right answer and the way.",
+      "hi": "कहता है प्रतिक्रिया सही जवाब और तरीक़ा दिखाती है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Your team must build the canteen bill program in two weeks. Write the problem statement in one or two sentences, give the four parts of the plan with an owner and a date for each, name two test cases that must work and one that must be refused, say how the record is kept, and say what the present will show and what it will admit.",
+     "hi": "तुम्हारी टीम को दो हफ़्ते में कैंटीन बिल प्रोग्राम बनाना है। समस्या कथन एक-दो वाक्य में लिखो, योजना के चार हिस्से हर एक के मालिक और तारीख़ के साथ दो, दो ऐसे मामले बताओ जो चलने चाहिए और एक जो रुकना चाहिए, बताओ हिसाब कैसे रखा जाएगा, और बताओ प्रस्तुति क्या दिखाएगी और क्या मान लेगी।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The problem statement: the canteen's bills must be correct and quick at the rush hour, and the day's bills must be checkable at closing. The plan has four parts: the menu and prices, owned by one member by day three; the bill entry and total, owned by a second by day seven; the tax and the printed bill, owned by a third by day nine; and the record of numbered bills, owned by the fourth by day eleven, with the whole team testing on days twelve and thirteen. Two cases that must work are two plates at 80 with one at 50 giving a sum of 210 and a tax of 10.5, and the same item entered twice being added into one line. One case that must be refused is an empty order, which must show a message and print no bill. The record keeps each bill with its number, time, items, sum, tax and total in a file, so the owner can match the money with the day's work. The present shows a real order turned into a printed bill and then found in the record, and it admits that the program does not yet handle a discount or a split bill.",
+     "hi": "समस्या कथन: कैंटीन के बिल भीड़ के समय सही और जल्दी बनने चाहिए, और दिन के बिल बंद होते समय जाँचे जा सकने चाहिए। योजना के चार हिस्से हैं: मेन्यू और दाम, एक सदस्य के, तीसरे दिन तक; बिल भरना और जोड़, दूसरे सदस्य के, सातवें दिन तक; कर और छपा बिल, तीसरे सदस्य के, नौवें दिन तक; और अंक वाले बिलों का हिसाब, चौथे सदस्य के, ग्यारहवें दिन तक, और पूरी टीम बारहवें-तेरहवें दिन जाँच करे। दो मामले जो चलने चाहिए: 80 की दो और 50 की एक प्लेट, जिसका योग 210 और कर 10.5 हो, और वही मद दो बार डालने पर एक पंक्ति में जुड़ जाना। एक मामला जो रुकना चाहिए: खाली ऑर्डर, जिस पर संदेश दिखे और कोई बिल न छपे। हिसाब हर बिल को उसके अंक, समय, मदों, योग, कर और जोड़ के साथ एक फ़ाइल में रखता है, ताकि मालिक पैसे को दिन के काम से मिला सके। प्रस्तुति एक असली ऑर्डर को छपे बिल में बदलकर और फिर हिसाब में दिखाकर करती है, और मान लेती है कि प्रोग्राम अभी छूट या बँटे बिल को नहीं संभालता।"
+    },
+    "rubric": [
+     {
+      "en": "Writes a problem statement naming the change and the person.",
+      "hi": "समस्या कथन लिखता है जिसमें बदलाव और व्यक्ति बताए हों।"
+     },
+     {
+      "en": "Gives four plan parts, each with an owner and a date.",
+      "hi": "योजना के चार हिस्से देता है, हर एक के मालिक और तारीख़ के साथ।"
+     },
+     {
+      "en": "Gives two cases that must work with the right sums.",
+      "hi": "दो चलने वाले मामले सही जोड़ के साथ देता है।"
+     },
+     {
+      "en": "Gives the refused case and the record's fields.",
+      "hi": "रुकने वाला मामला और हिसाब के खाने देता है।"
+     },
+     {
+      "en": "Says what the present shows and what it admits.",
+      "hi": "बताता है प्रस्तुति क्या दिखाएगी और क्या मान लेगी।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lecs113"
+ }
+}

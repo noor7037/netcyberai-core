@@ -372,7 +372,19 @@ Each subject has one document for both classes, linked from https://cbseacademic
 | XI | mathematics | Mathematics (Code 041), Classes XI–XII: https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf | 5 | 15 | 0 | 2 (course structure: units), 2–4 (numbered chapter headings), 6 (formatively assessed table: last chapter of Unit II) |
 | XII | mathematics | same document | 6 | 13 | 0 | 7 (course structure: units), 7–9 (numbered chapter headings) |
 
-155 lines in all (65 units, 90 chapters). Not used: Applied Mathematics (`Applied_Mathematics_SecP2_2026-27.pdf`) and
+155 lines in all (65 units, 90 chapters).
+
+**Added on 2026-12-24 with the Class 12 reader books (121 lines, `in_review`; the supervisor should confirm).** The
+reader's `book.json` files name a catalog chapter for each book chapter, and these had none: Class XII Chemistry's ten
+chapters and 42 topics, Computer Science (3 units, 12 chapters, 20 topics) and Informatics Practices (4 units, 6
+chapters, 24 topics). They depart from two rules below: a Chemistry chapter is named after its unit (CBSE names no
+chapters there), and topics split CBSE's running text. The ten Chemistry chapters carry their unit's Hindi title, with
+the same NCERT source; the other new lines have no Hindi title. They were delivered with the reader content and have not
+been read against CBSE's PDFs again; check first the Computer Science chapters "Queue", "Sorting", "Searching" and
+"Understanding Data", which are chapters of NCERT's book. The table above and the counts below are for the lines read on
+2026-10-22.
+
+Not used: Applied Mathematics (`Applied_Mathematics_SecP2_2026-27.pdf`) and
 Biotechnology (`BioTechnology_SecP2_2026-27.pdf`), separate subjects; the "Reading Material" PDFs linked beside
 Chemistry and Biology (`Chemistry_SecP2_2026-27_RM.pdf`, `Biology_SrSecXI_2026-27_RM.pdf`), which hold the textbook
 text for the formatively assessed topics, not curriculum lines.
@@ -773,6 +785,12 @@ PDF's page numbers (page 1 is the first page of the file); a line printed across
 | XII | english | same document | 2 | 19 | 2 | 12 ("Prescribed Books") |
 | XI | hindi | "Hindi Core", हिंदी (आधार), code 302: https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Hindi_Core_SecP2_2026-27.pdf | 3 | 27 | 2 | 9 (निर्धारित पाठ्यपुस्तकें); the lessons from NCERT's books (below) |
 | XII | hindi | same document | 3 | 24 | 10 | 11 (निर्धारित पुस्तकें); the lessons from NCERT's books (below) |
+
+**Added on 2026-12-24 with the Class 12 reader books (148 lines, `in_review`; the supervisor should confirm).** Class XII
+Psychology (7 units, 7 chapters, 41 topics), Sanskrit Core (6 units, 26 chapters, 8 topics) and Sociology (2 units, 15
+chapters, 36 topics), so that the reader's `book.json` files can name a catalog chapter for each book chapter. No Hindi
+title is filled in. They were delivered with the reader content and have not been read against CBSE's PDFs again. The
+counts in this section are for the lines read on 2026-10-22.
 
 ### How the lines were taken from the documents
 

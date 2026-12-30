@@ -1,0 +1,337 @@
+{
+ "chapter_key": "u.c12.geography.legy3.ch03",
+ "class": 12,
+ "subject_id": "geography",
+ "title": "Graphical Representation of Data",
+ "source": "https://ncert.nic.in/textbook/pdf/legy3ps.pdf",
+ "topics": [
+  {
+   "n": "3.1",
+   "title": "General rules and types of diagrams and graphs",
+   "labs": [
+    "c12-geography-legy3-ch03-which-diagram"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.2",
+   "title": "Thematic maps: dot, choropleth and isopleth",
+   "labs": [
+    "c12-geography-legy3-ch03-thematic-maps"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-geography-legy3-ch03-which-diagram",
+   "topic": "3.1",
+   "template": "match",
+   "title": {
+    "en": "Which diagram answers the question?",
+    "hi": "कौन-सा आरेख सवाल का जवाब देता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "line",
+      "left": {
+       "en": "Line graph",
+       "hi": "रेखा ग्राफ़"
+      },
+      "right": {
+       "en": "How a value changes over time",
+       "hi": "समय के साथ मान कैसे बदलता है"
+      },
+      "why": {
+       "en": "A line joins points in time order.",
+       "hi": "रेखा समय के क्रम में बिंदुओं को जोड़ती है।"
+      }
+     },
+     {
+      "id": "bar",
+      "left": {
+       "en": "Bar diagram",
+       "hi": "दंड आरेख"
+      },
+      "right": {
+       "en": "Comparing quantities of different items",
+       "hi": "अलग-अलग मदों की मात्रा की तुलना"
+      },
+      "why": {
+       "en": "Bar length shows size at a glance.",
+       "hi": "दंड की लंबाई आकार तुरंत दिखाती है।"
+      }
+     },
+     {
+      "id": "pie",
+      "left": {
+       "en": "Pie diagram",
+       "hi": "वृत्त आरेख"
+      },
+      "right": {
+       "en": "Parts of a whole, as shares of a circle",
+       "hi": "पूरे के हिस्से, वृत्त के भागों में"
+      },
+      "why": {
+       "en": "All slices add up to the whole circle.",
+       "hi": "सारे टुकड़े मिलकर पूरा वृत्त बनाते हैं।"
+      }
+     },
+     {
+      "id": "flow",
+      "left": {
+       "en": "Flowchart",
+       "hi": "प्रवाह चार्ट"
+      },
+      "right": {
+       "en": "The steps of a process in order",
+       "hi": "किसी प्रक्रिया के चरण क्रम में"
+      },
+      "why": {
+       "en": "Arrows show what follows what.",
+       "hi": "तीर दिखाते हैं कि किसके बाद क्या आता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You want to show how your town's rainfall changed month by month. Which graph fits best?",
+      "hi": "तुम अपने शहर की बारिश महीने-दर-महीने कैसे बदली, यह दिखाना चाहते हो। कौन-सा ग्राफ़ सबसे अच्छा है?"
+     },
+     "options": [
+      {
+       "id": "line",
+       "en": "A line graph",
+       "hi": "रेखा ग्राफ़"
+      },
+      {
+       "id": "pie",
+       "en": "A pie diagram",
+       "hi": "वृत्त आरेख"
+      }
+     ],
+     "answer": "line"
+    },
+    {
+     "kind": "do",
+     "target": "right:line",
+     "expect": "matched:line",
+     "say": {
+      "en": "Match 'Line graph' with what it shows.",
+      "hi": "'रेखा ग्राफ़' को उससे मिलाओ जो वह दिखाता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Choose the diagram for the question you are asking. A line graph shows change over time. A bar diagram compares quantities of different items. A pie diagram shows parts of a whole. A flowchart shows the steps of a process. Every diagram needs a title, a scale and a key.",
+      "hi": "जो सवाल पूछना है, उसके लिए आरेख चुनो। रेखा ग्राफ़ समय के साथ बदलाव दिखाता है। दंड आरेख अलग मदों की मात्रा की तुलना करता है। वृत्त आरेख पूरे के हिस्से दिखाता है। प्रवाह चार्ट प्रक्रिया के चरण दिखाता है। हर आरेख को शीर्षक, मापक और संकेत चाहिए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which diagram shows parts of a whole?",
+        "hi": "पूरे के हिस्से कौन-सा आरेख दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "Line graph",
+         "hi": "रेखा ग्राफ़"
+        },
+        {
+         "en": "Pie diagram",
+         "hi": "वृत्त आरेख"
+        },
+        {
+         "en": "Flowchart",
+         "hi": "प्रवाह चार्ट"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The slices of a pie add up to one whole.",
+        "hi": "वृत्त के टुकड़े मिलकर एक पूरा बनते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A line graph shows change over time.",
+         "hi": "रेखा ग्राफ़ समय के साथ बदलाव दिखाता है।"
+        },
+        "",
+        {
+         "en": "A flowchart shows steps, not shares.",
+         "hi": "प्रवाह चार्ट चरण दिखाता है, हिस्से नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest, then pick the best diagram for your class's subject marks.",
+      "hi": "बाकी मिलाओ, फिर अपनी कक्षा के विषय-अंकों के लिए सबसे अच्छा आरेख चुनो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-geography-legy3-ch03-thematic-maps",
+   "topic": "3.2",
+   "template": "match",
+   "title": {
+    "en": "Which thematic map is this?",
+    "hi": "यह कौन-सा थीमैटिक मानचित्र है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "dot",
+      "left": {
+       "en": "Dot map",
+       "hi": "बिंदु मानचित्र"
+      },
+      "right": {
+       "en": "Dots, each standing for a number of things",
+       "hi": "बिंदु, हर बिंदु कुछ चीज़ों की संख्या"
+      },
+      "why": {
+       "en": "Dots show where things are and how many.",
+       "hi": "बिंदु दिखाते हैं कि चीज़ें कहाँ हैं और कितनी।"
+      }
+     },
+     {
+      "id": "choro",
+      "left": {
+       "en": "Choropleth map",
+       "hi": "कोरोप्लेथ मानचित्र"
+      },
+      "right": {
+       "en": "Shades of colour for values in each area",
+       "hi": "हर क्षेत्र के मान के लिए रंग की छटाएँ"
+      },
+      "why": {
+       "en": "Darker shade means a higher value.",
+       "hi": "गहरी छाया का अर्थ है ऊँचा मान।"
+      }
+     },
+     {
+      "id": "iso",
+      "left": {
+       "en": "Isopleth map",
+       "hi": "आइसोप्लेथ मानचित्र"
+      },
+      "right": {
+       "en": "Lines joining places of equal value",
+       "hi": "समान मान वाले स्थानों को जोड़ती रेखाएँ"
+      },
+      "why": {
+       "en": "Like rainfall or height lines on a weather map.",
+       "hi": "जैसे मौसम मानचित्र पर बारिश या ऊँचाई की रेखाएँ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You must show the literacy rate of each district of a state as one shade per district. Which map is it?",
+      "hi": "एक राज्य के हर ज़िले की साक्षरता दर एक-एक रंग-छाया में दिखानी है। कौन-सा मानचित्र है?"
+     },
+     "options": [
+      {
+       "id": "choro",
+       "en": "A choropleth map",
+       "hi": "कोरोप्लेथ मानचित्र"
+      },
+      {
+       "id": "dot",
+       "en": "A dot map",
+       "hi": "बिंदु मानचित्र"
+      }
+     ],
+     "answer": "choro"
+    },
+    {
+     "kind": "do",
+     "target": "right:choro",
+     "expect": "matched:choro",
+     "say": {
+      "en": "Match 'Choropleth map' with what it does.",
+      "hi": "'कोरोप्लेथ मानचित्र' को उसके काम से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Thematic maps show one theme over an area. A dot map puts dots where things are, each dot standing for a fixed number. A choropleth map shades whole districts or states by their value. An isopleth map draws lines through places with the same value, like rainfall.",
+      "hi": "थीमैटिक मानचित्र किसी क्षेत्र पर एक विषय दिखाते हैं। बिंदु मानचित्र वहाँ बिंदु लगाता है जहाँ चीज़ें हैं, हर बिंदु तय संख्या का। कोरोप्लेथ मानचित्र पूरे ज़िले या राज्य को उसके मान के अनुसार रंगता है। आइसोप्लेथ मानचित्र समान मान वाले स्थानों से रेखाएँ खींचता है, जैसे बारिश की।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A map with lines joining places of equal rainfall is a...",
+        "hi": "समान बारिश वाले स्थानों को जोड़ती रेखाओं वाला मानचित्र क्या है?"
+       },
+       "options": [
+        {
+         "en": "Dot map",
+         "hi": "बिंदु मानचित्र"
+        },
+        {
+         "en": "Isopleth map",
+         "hi": "आइसोप्लेथ मानचित्र"
+        },
+        {
+         "en": "Choropleth map",
+         "hi": "कोरोप्लेथ मानचित्र"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Lines of equal value are isopleths.",
+        "hi": "समान मान की रेखाएँ आइसोप्लेथ होती हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Dots stand for counts of things, not equal values.",
+         "hi": "बिंदु चीज़ों की गिनती बताते हैं, समान मान नहीं।"
+        },
+        "",
+        {
+         "en": "A choropleth shades whole areas instead of drawing lines.",
+         "hi": "कोरोप्लेथ रेखाएँ नहीं खींचता, पूरे क्षेत्र को रंगता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest and find one choropleth map in your atlas.",
+      "hi": "बाकी मिलाओ और अपने एटलस में एक कोरोप्लेथ मानचित्र खोजो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

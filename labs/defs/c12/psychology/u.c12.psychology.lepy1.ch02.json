@@ -1,0 +1,858 @@
+{
+  "chapter_key": "u.c12.psychology.lepy1.ch02",
+  "class": 12,
+  "subject_id": "psychology",
+  "title": "Self and Personality",
+  "source": "https://ncert.nic.in/textbook/pdf/lepy1ps.pdf",
+  "topics": [
+    {
+      "n": "2.1",
+      "title": "Introduction: self and personality",
+      "labs": [],
+      "why_no_lab": "The reader opens the chapter; a lab here would repeat the 2.2 sort"
+    },
+    {
+      "n": "2.2",
+      "title": "Self and personality: the concept of self",
+      "labs": [
+        "c12-psychology-lepy1-ch02-self-identities"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "2.3",
+      "title": "Cognitive and behavioural aspects of self",
+      "labs": [],
+      "why_no_lab": "Best taught by the reader's self-observation tasks"
+    },
+    {
+      "n": "2.4",
+      "title": "Culture and self",
+      "labs": [
+        "c12-psychology-lepy1-ch02-culture-self"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "2.5",
+      "title": "The concept of personality",
+      "labs": [],
+      "why_no_lab": "Covered by the approaches lab for 2.7"
+    },
+    {
+      "n": "2.6",
+      "title": "Major approaches to the study of personality",
+      "labs": [
+        "c12-psychology-lepy1-ch02-approaches"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "2.7",
+      "title": "Assessment of personality",
+      "labs": [
+        "c12-psychology-lepy1-ch02-assessment"
+      ],
+      "why_no_lab": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "c12-psychology-lepy1-ch02-approaches",
+      "topic": "2.6",
+      "template": "sort",
+      "title": {
+        "en": "Which approach to personality?",
+        "hi": "व्यक्तित्व का कौन-सा उपागम?"
+      },
+      "minutes": 7,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "type",
+            "label": {
+              "en": "Type approach",
+              "hi": "प्रकार उपागम"
+            }
+          },
+          {
+            "id": "trait",
+            "label": {
+              "en": "Trait approach",
+              "hi": "गुण उपागम"
+            }
+          },
+          {
+            "id": "psych",
+            "label": {
+              "en": "Psychodynamic",
+              "hi": "मनोविश्लेषणात्मक"
+            }
+          },
+          {
+            "id": "beh",
+            "label": {
+              "en": "Behavioural",
+              "hi": "व्यवहारवादी"
+            }
+          },
+          {
+            "id": "hum",
+            "label": {
+              "en": "Humanistic",
+              "hi": "मानवतावादी"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "types",
+            "text": {
+              "en": "Sorts people into a few broad types",
+              "hi": "लोगों को कुछ मोटे प्रकारों में बाँटता है"
+            },
+            "bin": "type",
+            "why": {
+              "en": "A type approach puts each person in one box.",
+              "hi": "प्रकार उपागम हर व्यक्ति को एक खाने में रखता है।"
+            }
+          },
+          {
+            "id": "traits",
+            "text": {
+              "en": "Scores each person on several traits",
+              "hi": "हर व्यक्ति को कई गुणों पर अंक देता है"
+            },
+            "bin": "trait",
+            "why": {
+              "en": "Traits are measured along a scale, not in boxes.",
+              "hi": "गुण पैमाने पर नापे जाते हैं, खानों में नहीं।"
+            }
+          },
+          {
+            "id": "unconscious",
+            "text": {
+              "en": "Looks at hidden urges and early childhood",
+              "hi": "छिपी इच्छाओं और बचपन को देखता है"
+            },
+            "bin": "psych",
+            "why": {
+              "en": "Freud's approach centres on the unconscious.",
+              "hi": "फ़्रायड का उपागम अचेतन पर टिका है।"
+            }
+          },
+          {
+            "id": "learning",
+            "text": {
+              "en": "Explains personality by what was rewarded",
+              "hi": "व्यक्तित्व को पुरस्कार और सीख से समझाता है"
+            },
+            "bin": "beh",
+            "why": {
+              "en": "Behaviourists explain personality by learning.",
+              "hi": "व्यवहारवादी व्यक्तित्व को सीखने से समझाते हैं।"
+            }
+          },
+          {
+            "id": "growth",
+            "text": {
+              "en": "Says people grow towards their full self",
+              "hi": "कहता है लोग अपने पूरे स्व की ओर बढ़ते हैं"
+            },
+            "bin": "hum",
+            "why": {
+              "en": "Humanistic theory stresses growth and self-actualisation.",
+              "hi": "मानवतावादी सिद्धांत विकास और आत्म-सिद्धि पर ज़ोर देता है।"
+            }
+          },
+          {
+            "id": "body",
+            "text": {
+              "en": "Links personality to body build or blood",
+              "hi": "व्यक्तित्व को शरीर या रक्त से जोड़ता है"
+            },
+            "bin": "type",
+            "why": {
+              "en": "Old body-type theories are type approaches.",
+              "hi": "पुराने शरीर-प्रकार सिद्धांत प्रकार उपागम हैं।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A psychologist gives you a score for friendliness, a score for patience and a score for curiosity. Which approach is this?",
+            "hi": "एक मनोवैज्ञानिक तुम्हें मिलनसारी, धैर्य और जिज्ञासा पर अलग-अलग अंक देता है। यह कौन-सा उपागम है?"
+          },
+          "options": [
+            {
+              "id": "trait",
+              "en": "The trait approach",
+              "hi": "गुण उपागम"
+            },
+            {
+              "id": "type",
+              "en": "The type approach",
+              "hi": "प्रकार उपागम"
+            }
+          ],
+          "answer": "trait"
+        },
+        {
+          "kind": "do",
+          "target": "card:traits",
+          "expect": "correct:traits",
+          "say": {
+            "en": "Sort the trait card into its approach.",
+            "hi": "गुण वाला कार्ड उसके उपागम में डालो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Approaches to personality differ in what they look at. Type approaches put people into a few boxes. Trait approaches score everyone on several traits. The psychodynamic approach looks at unconscious urges and early childhood. Behavioural approaches explain personality by learning and reward. Humanistic approaches stress growth towards one's full self.",
+            "hi": "व्यक्तित्व के उपागम अलग-अलग चीज़ें देखते हैं। प्रकार उपागम लोगों को कुछ खानों में रखते हैं। गुण उपागम सबको कई गुणों पर अंक देते हैं। मनोविश्लेषणात्मक उपागम अचेतन इच्छाओं और बचपन को देखता है। व्यवहारवादी उपागम व्यक्तित्व को सीख और पुरस्कार से समझाते हैं। मानवतावादी उपागम पूरे स्व की ओर विकास पर ज़ोर देते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which approach explains personality mainly through learning and reward?",
+                "hi": "कौन-सा उपागम व्यक्तित्व को मुख्यतः सीख और पुरस्कार से समझाता है?"
+              },
+              "options": [
+                {
+                  "en": "Psychodynamic",
+                  "hi": "मनोविश्लेषणात्मक"
+                },
+                {
+                  "en": "Behavioural",
+                  "hi": "व्यवहारवादी"
+                },
+                {
+                  "en": "Trait",
+                  "hi": "गुण"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "Behaviourists look at what was rewarded and learnt.",
+                "hi": "व्यवहारवादी देखते हैं कि क्या सिखाया और पुरस्कृत हुआ।"
+              },
+              "wrong": [
+                {
+                  "en": "Psychodynamic theory looks at unconscious urges.",
+                  "hi": "मनोविश्लेषणात्मक सिद्धांत अचेतन इच्छाओं को देखता है।"
+                },
+                "",
+                {
+                  "en": "Trait theory measures stable qualities.",
+                  "hi": "गुण सिद्धांत स्थिर विशेषताएँ नापता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Sort all the cards, then say which approach explains you best and why.",
+            "hi": "सारे कार्ड डालो, फिर बताओ कौन-सा उपागम तुम्हें सबसे अच्छी तरह समझाता है और क्यों।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-psychology-lepy1-ch02-assessment",
+      "topic": "2.7",
+      "template": "match",
+      "title": {
+        "en": "Match the assessment to what it does",
+        "hi": "मापन को उसके काम से मिलाओ"
+      },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "style": "cards",
+        "pairs": [
+          {
+            "id": "self",
+            "left": {
+              "en": "Self-report measure",
+              "hi": "स्व-प्रतिवेदन माप"
+            },
+            "right": {
+              "en": "You answer questions about yourself",
+              "hi": "तुम अपने बारे में प्रश्नों के उत्तर देते हो"
+            },
+            "why": {
+              "en": "The person reports on their own feelings.",
+              "hi": "व्यक्ति अपनी भावनाएँ खुद बताता है।"
+            }
+          },
+          {
+            "id": "proj",
+            "left": {
+              "en": "Projective technique",
+              "hi": "प्रक्षेपण तकनीक"
+            },
+            "right": {
+              "en": "You describe an unclear picture or inkblot",
+              "hi": "तुम धुँधली तस्वीर या स्याही-धब्बे का अर्थ बताते हो"
+            },
+            "why": {
+              "en": "Hidden needs are projected onto the ambiguous picture.",
+              "hi": "छिपी ज़रूरतें धुँधली तस्वीर पर प्रक्षेपित होती हैं।"
+            }
+          },
+          {
+            "id": "beh",
+            "left": {
+              "en": "Behavioural analysis",
+              "hi": "व्यवहार विश्लेषण"
+            },
+            "right": {
+              "en": "A trained observer records what you do",
+              "hi": "प्रशिक्षित पर्यवेक्षक तुम्हारे काम लिखता है"
+            },
+            "why": {
+              "en": "It watches behaviour instead of asking about it.",
+              "hi": "यह पूछने की जगह व्यवहार देखता है।"
+            }
+          },
+          {
+            "id": "int",
+            "left": {
+              "en": "Intelligence test",
+              "hi": "बुद्धि परीक्षण"
+            },
+            "right": {
+              "en": "Gives a score for mental ability",
+              "hi": "मानसिक क्षमता का अंक देता है"
+            },
+            "why": {
+              "en": "Ability is measured with timed tasks.",
+              "hi": "क्षमता समयबद्ध कामों से नापी जाती है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A counsellor shows you a blurry picture and asks what you see. Which technique is that?",
+            "hi": "एक काउंसलर तुम्हें धुँधली तस्वीर दिखाकर पूछता है कि तुम्हें क्या दिखता है। यह कौन-सी तकनीक है?"
+          },
+          "options": [
+            {
+              "id": "proj",
+              "en": "A projective technique",
+              "hi": "प्रक्षेपण तकनीक"
+            },
+            {
+              "id": "self",
+              "en": "A self-report measure",
+              "hi": "स्व-प्रतिवेदन माप"
+            }
+          ],
+          "answer": "proj"
+        },
+        {
+          "kind": "do",
+          "target": "right:proj",
+          "expect": "matched:proj",
+          "say": {
+            "en": "Match 'Projective technique' with what the person does.",
+            "hi": "'प्रक्षेपण तकनीक' को उससे मिलाओ जो व्यक्ति करता है।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Personality is assessed in three common ways. Self-report measures ask you to answer about yourself. Projective techniques show an unclear picture and read meaning into your answer. Behavioural analysis watches and records what you actually do. Each has a weakness: people may not know themselves, or may answer to look good.",
+            "hi": "व्यक्तित्व तीन आम तरीकों से नापा जाता है। स्व-प्रतिवेदन में तुम अपने बारे में उत्तर देते हो। प्रक्षेपण तकनीक में धुँधली तस्वीर दिखाकर तुम्हारे उत्तर में अर्थ खोजा जाता है। व्यवहार विश्लेषण में देखा-लिखा जाता है कि तुम असल में क्या करते हो। हर तरीके की कमज़ोरी है: लोग खुद को नहीं जान पाते या अच्छा दिखने के लिए उत्तर देते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which method watches what a person actually does?",
+                "hi": "कौन-सी विधि देखती है कि व्यक्ति असल में क्या करता है?"
+              },
+              "options": [
+                {
+                  "en": "Self-report",
+                  "hi": "स्व-प्रतिवेदन"
+                },
+                {
+                  "en": "Behavioural analysis",
+                  "hi": "व्यवहार विश्लेषण"
+                },
+                {
+                  "en": "Projective technique",
+                  "hi": "प्रक्षेपण तकनीक"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "Behavioural analysis records observed behaviour.",
+                "hi": "व्यवहार विश्लेषण देखे गए व्यवहार को लिखता है।"
+              },
+              "wrong": [
+                {
+                  "en": "Self-report relies on what the person says.",
+                  "hi": "स्व-प्रतिवेदन व्यक्ति के कहने पर टिका है।"
+                },
+                "",
+                {
+                  "en": "Projective tests read meaning into a picture.",
+                  "hi": "प्रक्षेपण परीक्षण तस्वीर में अर्थ खोजते हैं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Match the rest and decide which method you would trust for a friend.",
+            "hi": "बाकी मिलाओ और तय करो दोस्त के लिए कौन-सी विधि पर भरोसा करोगे।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-psychology-lepy1-ch02-self-identities",
+      "topic": "2.2",
+      "template": "sort",
+      "title": {
+        "en": "Personal or social identity?",
+        "hi": "निजी पहचान या सामाजिक पहचान?"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "personal",
+            "label": {
+              "en": "Personal identity: my own qualities",
+              "hi": "निजी पहचान: मेरे अपने गुण"
+            }
+          },
+          {
+            "id": "social",
+            "label": {
+              "en": "Social identity: groups I belong to",
+              "hi": "सामाजिक पहचान: जिन समूहों में मैं हूँ"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "left",
+            "text": {
+              "en": "I write with my left hand",
+              "hi": "मैं बाएँ हाथ से लिखता हूँ"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "A quality of the person himself, so it is personal identity.",
+              "hi": "यह व्यक्ति का अपना गुण है, इसलिए निजी पहचान।"
+            }
+          },
+          {
+            "id": "sister",
+            "text": {
+              "en": "I am a sister to two brothers",
+              "hi": "मैं दो भाइयों की बहन हूँ"
+            },
+            "bin": "social",
+            "why": {
+              "en": "A position in a family comes from a group, so it is social identity.",
+              "hi": "परिवार में जगह समूह से आती है, इसलिए सामाजिक पहचान।"
+            }
+          },
+          {
+            "id": "whistle",
+            "text": {
+              "en": "I can whistle any tune",
+              "hi": "मैं कोई भी धुन सीटी पर बजा सकता हूँ"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "A skill of the person, so personal identity.",
+              "hi": "व्यक्ति का हुनर, इसलिए निजी पहचान।"
+            }
+          },
+          {
+            "id": "tamil",
+            "text": {
+              "en": "I speak Tamil at home",
+              "hi": "घर पर मैं तमिल बोलती हूँ"
+            },
+            "bin": "social",
+            "why": {
+              "en": "A language group, so social identity.",
+              "hi": "भाषा का समूह, इसलिए सामाजिक पहचान।"
+            }
+          },
+          {
+            "id": "patient",
+            "text": {
+              "en": "I lose patience with slow work",
+              "hi": "धीमे काम पर मेरा धैर्य छूट जाता है"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "A usual way of feeling in the person, so personal identity.",
+              "hi": "व्यक्ति के महसूस करने का आम ढंग, इसलिए निजी पहचान।"
+            }
+          },
+          {
+            "id": "club",
+            "text": {
+              "en": "I am in the school science club",
+              "hi": "मैं स्कूल के साइंस क्लब में हूँ"
+            },
+            "bin": "social",
+            "why": {
+              "en": "A club membership is a group, so social identity.",
+              "hi": "क्लब की सदस्यता समूह है, इसलिए सामाजिक पहचान।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A girl says, 'I am the captain of my team.' Which part of her identity does the word captain come from?",
+            "hi": "एक लड़की कहती है, 'मैं अपनी टीम की कैप्टन हूँ।' 'कैप्टन' शब्द उसकी पहचान के किस हिस्से से आता है?"
+          },
+          "options": [
+            {
+              "id": "personal",
+              "en": "Personal identity",
+              "hi": "निजी पहचान"
+            },
+            {
+              "id": "social",
+              "en": "Social identity",
+              "hi": "सामाजिक पहचान"
+            },
+            {
+              "id": "neither",
+              "en": "Neither, it is luck",
+              "hi": "कोई नहीं, यह किस्मत है"
+            }
+          ],
+          "answer": "social"
+        },
+        {
+          "kind": "do",
+          "target": "card:left",
+          "expect": "placed:left",
+          "say": {
+            "en": "Tap the card about the left hand, then tap the group where it belongs.",
+            "hi": "बाएँ हाथ वाला कार्ड छुओ, फिर वह समूह छुओ जहाँ वह आता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:sister",
+          "expect": "placed:sister",
+          "say": {
+            "en": "Now place the card about being a sister.",
+            "hi": "अब बहन वाला कार्ड रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:club",
+          "expect": "placed:club",
+          "say": {
+            "en": "Place the science-club card in its group.",
+            "hi": "साइंस क्लब वाला कार्ड उसके समूह में रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Your own qualities, such as a skill or a habit, make up personal identity. The groups you belong to, such as a family, a language or a club, make up social identity. Both are part of the same self-concept.",
+            "hi": "तुम्हारे अपने गुण, जैसे कोई हुनर या आदत, निजी पहचान बनाते हैं। जिन समूहों में तुम हो, जैसे परिवार, भाषा या क्लब, वे सामाजिक पहचान बनाते हैं। दोनों एक ही आत्म-बोध के हिस्से हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which card belongs to social identity?",
+                "hi": "कौन-सा कार्ड सामाजिक पहचान में आता है?"
+              },
+              "options": [
+                {
+                  "en": "I can whistle any tune",
+                  "hi": "मैं कोई भी धुन सीटी पर बजा सकता हूँ"
+                },
+                {
+                  "en": "I speak Tamil at home",
+                  "hi": "घर पर मैं तमिल बोलती हूँ"
+                },
+                {
+                  "en": "I lose patience with slow work",
+                  "hi": "धीमे काम पर मेरा धैर्य छूट जाता है"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "A language is a group, so it is social identity. A skill and a habit belong to the person himself.",
+                "hi": "भाषा एक समूह है, इसलिए वह सामाजिक पहचान है। हुनर और आदत व्यक्ति के अपने हैं।"
+              },
+              "wrong": [
+                {
+                  "en": "A skill belongs to the person, not to a group.",
+                  "hi": "हुनर व्यक्ति का होता है, समूह का नहीं।"
+                },
+                "",
+                {
+                  "en": "A habit is a personal pattern, so it is personal identity.",
+                  "hi": "आदत निजी ढंग है, इसलिए निजी पहचान।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Tap any card you placed wrongly, read its reason, and place it again. Then write one line about yourself that carries both kinds of identity.",
+            "hi": "जो कार्ड ग़लत रखा, उसका कारण पढ़ो और फिर से रखो। फिर अपने बारे में एक लाइन लिखो जिसमें दोनों तरह की पहचान हों।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-psychology-lepy1-ch02-culture-self",
+      "topic": "2.4",
+      "template": "sort",
+      "title": {
+        "en": "Independent or interdependent self?",
+        "hi": "स्वतंत्र या परस्पर जुड़ा आत्म-बोध?"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "independent",
+            "label": {
+              "en": "Independent self: I decide alone",
+              "hi": "स्वतंत्र आत्म-बोध: मैं अकेले तय करता हूँ"
+            }
+          },
+          {
+            "id": "interdependent",
+            "label": {
+              "en": "Interdependent self: we decide",
+              "hi": "परस्पर जुड़ा आत्म-बोध: हम तय करें"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "own",
+            "text": {
+              "en": "I will choose my own career",
+              "hi": "मैं अपना करियर ख़ुद चुनूँगा"
+            },
+            "bin": "independent",
+            "why": {
+              "en": "The personal goal comes first, which is the independent self.",
+              "hi": "निजी लक्ष्य पहले है, यह स्वतंत्र आत्म-बोध है।"
+            }
+          },
+          {
+            "id": "ask",
+            "text": {
+              "en": "I will ask my family before deciding",
+              "hi": "तय करने से पहले परिवार से पूछूँगी"
+            },
+            "bin": "interdependent",
+            "why": {
+              "en": "The family's view comes before the decision, which is the interdependent self.",
+              "hi": "परिवार का नज़रिया फ़ैसले से पहले है, यह परस्पर जुड़ा आत्म-बोध है।"
+            }
+          },
+          {
+            "id": "quiet",
+            "text": {
+              "en": "I keep quiet in a new group to keep peace",
+              "hi": "नए ग्रुप में तालमेल के लिए चुप रहता हूँ"
+            },
+            "bin": "interdependent",
+            "why": {
+              "en": "Keeping harmony in the group is the interdependent self.",
+              "hi": "समूह में तालमेल बचाना परस्पर जुड़ा आत्म-बोध है।"
+            }
+          },
+          {
+            "id": "say",
+            "text": {
+              "en": "I say what I think even if others disagree",
+              "hi": "दूसरे न मानें तो भी मैं अपनी बात कहता हूँ"
+            },
+            "bin": "independent",
+            "why": {
+              "en": "The person's own view is voiced first, which is the independent self.",
+              "hi": "व्यक्ति का अपना विचार पहले रखा जाता है, यह स्वतंत्र आत्म-बोध है।"
+            }
+          },
+          {
+            "id": "duty",
+            "text": {
+              "en": "I send money home from my first salary",
+              "hi": "पहली तनख़्वाह से घर पैसे भेजता हूँ"
+            },
+            "bin": "interdependent",
+            "why": {
+              "en": "A duty to the family is kept in view, which is the interdependent self.",
+              "hi": "परिवार के प्रति ज़िम्मेदारी सामने रखी जाती है, यह परस्पर जुड़ा आत्म-बोध है।"
+            }
+          },
+          {
+            "id": "alone",
+            "text": {
+              "en": "I move to another city for my own training",
+              "hi": "अपनी ट्रेनिंग के लिए मैं दूसरे शहर जाता हूँ"
+            },
+            "bin": "independent",
+            "why": {
+              "en": "The personal goal leads the move, which is the independent self.",
+              "hi": "निजी लक्ष्य कदम चलाता है, यह स्वतंत्र आत्म-बोध है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A student says, 'I will not take the job if my parents have to live alone.' Which view of the self is this?",
+            "hi": "एक छात्र कहता है, 'अगर माता-पिता अकेले रहें, तो मैं नौकरी नहीं लूँगा।' यह आत्म-बोध का कौन-सा नज़रिया है?"
+          },
+          "options": [
+            {
+              "id": "independent",
+              "en": "Independent self",
+              "hi": "स्वतंत्र आत्म-बोध"
+            },
+            {
+              "id": "interdependent",
+              "en": "Interdependent self",
+              "hi": "परस्पर जुड़ा आत्म-बोध"
+            },
+            {
+              "id": "neither",
+              "en": "Neither, it is fear",
+              "hi": "कोई नहीं, यह डर है"
+            }
+          ],
+          "answer": "interdependent"
+        },
+        {
+          "kind": "do",
+          "target": "card:own",
+          "expect": "placed:own",
+          "say": {
+            "en": "Tap the career card, then tap the group it belongs to.",
+            "hi": "करियर वाला कार्ड छुओ, फिर वह समूह छुओ जिसमें वह आता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:ask",
+          "expect": "placed:ask",
+          "say": {
+            "en": "Now place the card about asking the family first.",
+            "hi": "अब पहले परिवार से पूछने वाला कार्ड रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:duty",
+          "expect": "placed:duty",
+          "say": {
+            "en": "Place the card about sending money home.",
+            "hi": "घर पैसे भेजने वाला कार्ड रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The independent self puts the person's own goal and choice first. The interdependent self puts the relationship and the group's goal first. Both are complete ways of being a person, and most people use both in different situations.",
+            "hi": "स्वतंत्र आत्म-बोध व्यक्ति का अपना लक्ष्य और चुनाव पहले रखता है। परस्पर जुड़ा आत्म-बोध रिश्ता और समूह का लक्ष्य पहले रखता है। दोनों व्यक्ति होने के पूरे तरीक़े हैं, और ज़्यादातर लोग अलग हालात में दोनों इस्तेमाल करते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which card fits the independent self?",
+                "hi": "कौन-सा कार्ड स्वतंत्र आत्म-बोध में बैठता है?"
+              },
+              "options": [
+                {
+                  "en": "I send money home from my first salary",
+                  "hi": "पहली तनख़्वाह से घर पैसे भेजता हूँ"
+                },
+                {
+                  "en": "I say what I think even if others disagree",
+                  "hi": "दूसरे न मानें तो भी मैं अपनी बात कहता हूँ"
+                },
+                {
+                  "en": "I keep quiet in a new group to keep peace",
+                  "hi": "नए ग्रुप में तालमेल के लिए चुप रहता हूँ"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "Saying one's own view first is the independent self. Sending money home and keeping peace protect the relationship.",
+                "hi": "अपनी बात पहले कहना स्वतंत्र आत्म-बोध है। घर पैसे भेजना और तालमेल बचाना रिश्ता बचाते हैं।"
+              },
+              "wrong": [
+                {
+                  "en": "Sending money home keeps the family duty, so it is the interdependent view.",
+                  "hi": "घर पैसे भेजना परिवार की ज़िम्मेदारी है, इसलिए वह परस्पर जुड़ा नज़रिया है。"
+                },
+                "",
+                {
+                  "en": "Keeping peace for the group is the interdependent view.",
+                  "hi": "समूह के लिए तालमेल बचाना परस्पर जुड़ा नज़रिया है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Tap any card you placed wrongly and read the reason. Then think of one decision you made last month and say which view it came from.",
+            "hi": "जो कार्ड ग़लत रखा उसे छुओ और कारण पढ़ो। फिर पिछले महीने का एक फ़ैसला सोचो और बताओ कि वह किस नज़रिये से आया।"
+          }
+        }
+      ]
+    }
+  ],
+  "images": []
+}

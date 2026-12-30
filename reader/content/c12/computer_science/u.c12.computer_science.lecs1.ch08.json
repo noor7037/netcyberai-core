@@ -1,0 +1,5604 @@
+{
+ "chapter_key": "u.c12.computer_science.lecs1.ch08",
+ "class": 12,
+ "subject_id": "computer_science",
+ "book": "lecs1",
+ "number": 8,
+ "title": {
+  "en": "Database Concepts",
+  "hi": "database की बुनियादी बातें"
+ },
+ "big_idea": {
+  "en": "A database keeps one fact in one place under a schema, and keys identify rows and link tables.",
+  "hi": "database एक बात एक जगह नक्शे के तहत रखता है, और कुंजियाँ पंक्तियाँ पहचानती और table जोड़ती हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Say what a database keeps and why one place helps.",
+   "hi": "बताना कि database क्या रखता है और एक जगह क्यों काम आती है।"
+  },
+  {
+   "en": "Name the problems a file system brings.",
+   "hi": "फ़ाइल तंत्र की दिक्कतें बताना।"
+  },
+  {
+   "en": "Say what a DBMS, a schema and a constraint each do.",
+   "hi": "बताना कि DBMS, नक्शा और नियम क्या करते हैं।"
+  },
+  {
+   "en": "Apply the properties of a relation to a table.",
+   "hi": "संबंध के गुण table पर लगाना।"
+  },
+  {
+   "en": "Choose a primary key and use a foreign key.",
+   "hi": "मुख्य कुंजी चुनना और विदेशी कुंजी इस्तेमाल करना।"
+  }
+ ],
+ "minutes": 64,
+ "hook": {
+  "scene": {
+   "en": "A school office keeps the same student facts in three files, and after one correction the three files give three different answers.",
+   "hi": "स्कूल दफ़्तर एक ही विद्यार्थी की बातें तीन फ़ाइलों में रखता है, और एक सुधार के बाद तीनों फ़ाइलें तीन अलग उत्तर देती हैं।"
+  },
+  "question": {
+   "en": "What would keep the three answers the same, and how would one row still be found?",
+   "hi": "तीनों उत्तर एक कैसे रहेंगे, और एक पंक्ति फिर भी कैसे मिलेगी?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction to databases",
+    "hi": "database की पहचान"
+   },
+   "short": {
+    "en": "What a database is",
+    "hi": "database क्या है"
+   },
+   "minutes": 11,
+   "outcomes": [
+    {
+     "en": "Say what a database keeps and why one place helps.",
+     "hi": "बताना कि database क्या रखता है और एक जगह क्यों काम आती है।"
+    },
+    {
+     "en": "Name the parts: table, record, field.",
+     "hi": "हिस्से बताना: table, दर्ज, फ़ील्ड।"
+    }
+   ],
+   "ncert": [
+    "8.1"
+   ],
+   "terms": [
+    {
+     "en": "database",
+     "hi": "डेटाबेस",
+     "gloss": {
+      "en": "An organised collection of related records kept in one place.",
+      "hi": "जुड़े दर्ज का एक जगह रखा सुव्यवस्थित संग्रह।"
+     }
+    },
+    {
+     "en": "table",
+     "hi": "तालिका",
+     "gloss": {
+      "en": "One kind of thing in a database, held as rows and columns.",
+      "hi": "database में एक तरह की चीज़, पंक्तियों और स्तंभों में रखी।"
+     }
+    },
+    {
+     "en": "query",
+     "hi": "सवाल",
+     "gloss": {
+      "en": "A question asked of the records, such as which students are in class 12.",
+      "hi": "दर्ज से पूछा गया सवाल, जैसे कक्षा 12 में कौन से विद्यार्थी हैं।"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "What a database is can be seen from the school register picture, so the labs begin with the problems of plain files.",
+    "hi": "database क्या है यह स्कूल रजिस्टर की तस्वीर से दिख जाता है, इसलिए lab सादी फ़ाइलों की दिक्कतों से शुरू होते हैं।"
+   },
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter opens the topic; the last chapter ended with the mean and the range of a class.",
+      "hi": "यह चैप्टर विषय खोलता है; पिछला चैप्टर कक्षा के माध्य और परास पर ख़त्म हुआ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the range show?",
+       "hi": "परास क्या दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "How far apart the values are",
+        "hi": "मान कितने दूर-दूर हैं"
+       },
+       {
+        "en": "Where the middle is",
+        "hi": "बीच कहाँ है"
+       },
+       {
+        "en": "How many values there are",
+        "hi": "कितने मान हैं"
+       },
+       {
+        "en": "The sum of the values",
+        "hi": "मानों का जोड़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Biggest minus smallest is the spread.",
+        "hi": "सबसे बड़ा घटा सबसे छोटा फैलाव है।"
+       },
+       {
+        "en": "The centre is the mean.",
+        "hi": "केंद्र माध्य है।"
+       },
+       {
+        "en": "The count is separate.",
+        "hi": "गिनती अलग है।"
+       },
+       {
+        "en": "The sum is not the spread.",
+        "hi": "जोड़ फैलाव नहीं।"
+       }
+      ],
+      "id": "t01-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school keeps one register with a page for each class, and the office keeps a second list of the same students for fees. When a student changes address, one list is corrected and the other is not.",
+      "hi": "स्कूल एक रजिस्टर रखता है जिसमें हर कक्षा का पन्ना है, और दफ़्तर उन्हीं विद्यार्थियों की दूसरी सूची फ़ीस के लिए रखता है। जब किसी विद्यार्थी का पता बदलता है, एक सूची सुधरती है और दूसरी नहीं।"
+     },
+     "question": {
+      "en": "Why is keeping the same fact in two lists a problem?",
+      "hi": "एक ही बात दो सूचियों में रखना दिक्कत क्यों है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One place for one fact",
+      "hi": "एक बात के लिए एक जगह"
+     },
+     "plain": {
+      "en": "A database is an organised collection of related records kept in one place. A table holds one kind of thing, a record is one row, and a field is one column.",
+      "hi": "database जुड़े दर्ज का एक जगह रखा सुव्यवस्थित संग्रह है। एक table एक तरह की चीज़ रखती है, एक दर्ज एक पंक्ति है, और फ़ील्ड एक स्तंभ।"
+     },
+     "body": [
+      {
+       "en": "Because the fact is kept once, correcting it once corrects it everywhere.",
+       "hi": "क्योंकि बात एक ही जगह रहती है, एक बार सुधारने से हर जगह सुधर जाती है।"
+      },
+      {
+       "en": "A query asks the records a question, such as which students are in class 12 or which fees are unpaid.",
+       "hi": "query दर्ज से सवाल पूछती है, जैसे कक्षा 12 में कौन से विद्यार्थी हैं या कौन सी फ़ीस बाकी है।"
+      },
+      {
+       "en": "The records are related, so one table can point at another instead of copying its values.",
+       "hi": "दर्ज जुड़े होते हैं, इसलिए एक table दूसरी की ओर इशारा कर सकती है, उसके मान नकल नहीं करने पड़ते।"
+      },
+      {
+       "en": "Two people can use the same records at once without each keeping a private copy.",
+       "hi": "दो लोग एक ही दर्ज एक साथ काम में ले सकते हैं, हर एक को अपनी नकल रखने की ज़रूरत नहीं।"
+      }
+     ],
+     "board": {
+      "en": "A database keeps related records in one place, so one fact is stored once and a query can ask the records a question.",
+      "hi": "database जुड़े दर्ज एक जगह रखता है, इसलिए एक बात एक ही बार रखी जाती है और query दर्ज से सवाल पूछ सकती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What a database holds",
+      "hi": "database में क्या रहता है"
+     },
+     "caption": {
+      "en": "A database keeps related records together, each record is one row of a table, a table holds one kind of thing, and a query asks the records a question.",
+      "hi": "database जुड़े दर्ज साथ रखता है, हर दर्ज table की एक पंक्ति है, एक table एक तरह की चीज़ें रखती है, और query दर्ज से सवाल पूछती है।"
+     },
+     "alt": {
+      "en": "Four rows: related records together, one record as a row, a table holding one kind of thing, and a query asking a question.",
+      "hi": "चार पंक्तियाँ: जुड़े दर्ज साथ, एक दर्ज एक पंक्ति, एक table एक तरह की चीज़ें, और query का सवाल पूछना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "What a database holds",
+       "hi": "database में क्या रहता है"
+      },
+      "a0": {
+       "en": "a database keeps related records together",
+       "hi": "database जुड़े दर्ज साथ रखता है"
+      },
+      "b0": {
+       "en": "each record is one row of a table",
+       "hi": "हर दर्ज table की एक पंक्ति है"
+      },
+      "c0": {
+       "en": "a table holds one kind of thing",
+       "hi": "एक table एक तरह की चीज़ें रखती है"
+      },
+      "d0": {
+       "en": "a query asks the records a question",
+       "hi": "query दर्ज से सवाल पूछती है"
+      },
+      "n": {
+       "en": "One place, many questions.",
+       "hi": "एक जगह, कई सवाल।"
+      }
+     },
+     "notice": [
+      {
+       "en": "A copy in two places will disagree.",
+       "hi": "दो जगह की नकल टकराएगी।"
+      },
+      {
+       "en": "Ask once, answer everywhere.",
+       "hi": "एक बार पूछो, हर जगह उत्तर।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A school office keeps a table of students with the fields roll, name, class and city. Say what one record is, and what a query could ask.",
+      "hi": "स्कूल दफ़्तर students की table रखता है जिसके फ़ील्ड roll, name, class और city हैं। बताओ एक दर्ज क्या है, और query क्या पूछ सकती है।"
+     },
+     "steps": [
+      {
+       "en": "The four column names are the fields, each holding one kind of value.",
+       "hi": "चारों स्तंभ नाम फ़ील्ड हैं, हर एक एक तरह का मान रखता है।"
+      },
+      {
+       "en": "One record is one student's roll, name, class and city together.",
+       "hi": "एक दर्ज एक विद्यार्थी के roll, name, class और city को साथ रखता है।"
+      },
+      {
+       "en": "A query could ask which students are in class 12, and the answer is a set of records.",
+       "hi": "query पूछ सकती है कि कक्षा 12 में कौन से विद्यार्थी हैं, और उत्तर दर्ज का समूह है।"
+      },
+      {
+       "en": "Another query could count the students in each city, which uses the city field.",
+       "hi": "दूसरी query हर शहर के विद्यार्थी गिन सकती है, जो city फ़ील्ड इस्तेमाल करती है।"
+      }
+     ],
+     "answer": {
+      "en": "A record is one student's row, and a query asks the rows a question such as which ones are in class 12.",
+      "hi": "दर्ज एक विद्यार्थी की पंक्ति है, और query पंक्तियों से सवाल पूछती है, जैसे कौन कक्षा 12 में है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The office adds a table of fees with the fields roll and amount.",
+       "hi": "दफ़्तर फ़ीस की table जोड़ता है जिसके फ़ील्ड roll और amount हैं।"
+      },
+      "shown": [
+       {
+        "en": "Both tables hold the roll field.",
+        "hi": "दोनों table में roll फ़ील्ड है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Why do both tables hold roll?",
+        "hi": "दोनों table में roll क्यों है?"
+       },
+       "options": [
+        {
+         "en": "To copy the names",
+         "hi": "ताकि नाम नकल हों"
+        },
+        {
+         "en": "So a fee row can be linked to its student",
+         "hi": "ताकि फ़ीस की पंक्ति अपने विद्यार्थी से जुड़ सके"
+        },
+        {
+         "en": "To make the tables longer",
+         "hi": "ताकि table लंबी हो"
+        },
+        {
+         "en": "Because rolls are numbers",
+         "hi": "क्योंकि roll संख्याएँ हैं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The names stay in one table.",
+         "hi": "नाम एक ही table में रहते हैं।"
+        },
+        {
+         "en": "The shared field links the records.",
+         "hi": "साझा फ़ील्ड दर्ज जोड़ता है।"
+        },
+        {
+         "en": "Length is not the reason.",
+         "hi": "लंबाई वजह नहीं।"
+        },
+        {
+         "en": "The kind of value does not decide it.",
+         "hi": "मान की तरह यह तय नहीं करती।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Decide whether the value names a whole thing or one kind of value.",
+      "hi": "तय करो मान पूरी चीज़ बताता है या एक तरह का मान।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the students table, is 'class 12' a record or a field?",
+       "hi": "students table में 'class 12' दर्ज है या फ़ील्ड?"
+      },
+      "options": [
+       {
+        "en": "A field",
+        "hi": "फ़ील्ड"
+       },
+       {
+        "en": "A table",
+        "hi": "तालिका"
+       },
+       {
+        "en": "Neither, it is a value in the class field",
+        "hi": "कोई नहीं, यह class फ़ील्ड का मान है"
+       },
+       {
+        "en": "A record",
+        "hi": "दर्ज"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The field is named class.",
+        "hi": "फ़ील्ड का नाम class है।"
+       },
+       {
+        "en": "The table holds all students.",
+        "hi": "table सब विद्यार्थी रखती है।"
+       },
+       {
+        "en": "It sits in one cell of the class column.",
+        "hi": "वह class स्तंभ की एक कोठरी में है।"
+       },
+       {
+        "en": "A record is a whole row.",
+        "hi": "दर्ज पूरी पंक्ति है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A database is just a big file.",
+      "hi": "database सिर्फ़ एक बड़ी फ़ाइल है।"
+     },
+     "right": {
+      "en": "A database keeps related records in a fixed shape and answers queries about them.",
+      "hi": "database जुड़े दर्ज तय आकार में रखता है और उनके बारे में query का उत्तर देता है।"
+     },
+     "why": {
+      "en": "The shape and the questions are the point; a big file with no fields cannot be asked anything.",
+      "hi": "आकार और सवाल ही मुख्य हैं; बिना फ़ील्ड वाली बड़ी फ़ाइल से कुछ पूछा नहीं जा सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A database keeps related records in one place.",
+       "hi": "database जुड़े दर्ज एक जगह रखता है।"
+      },
+      {
+       "en": "A table holds one kind of thing as rows and columns.",
+       "hi": "table एक तरह की चीज़ें पंक्तियों और स्तंभों में रखती है।"
+      },
+      {
+       "en": "A record is one row and a field is one column.",
+       "hi": "दर्ज एक पंक्ति और फ़ील्ड एक स्तंभ है।"
+      },
+      {
+       "en": "A query asks the records a question.",
+       "hi": "query दर्ज से सवाल पूछती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Two lists hold the same address, so correcting one leaves the other wrong. In a database the address is stored once, and both the class register and the fee list read that one place.",
+      "hi": "दो सूचियों में एक ही पता है, इसलिए एक सुधरने पर दूसरा गलत रह जाता है। database में पता एक ही जगह रखा जाता है, और कक्षा का रजिस्टर और फ़ीस की सूची दोनों वही जगह पढ़ते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a database?",
+       "hi": "database क्या है?"
+      },
+      "options": [
+       {
+        "en": "One long file",
+        "hi": "एक लंबी फ़ाइल"
+       },
+       {
+        "en": "A chart of numbers",
+        "hi": "संख्याओं का चार्ट"
+       },
+       {
+        "en": "A single row",
+        "hi": "एक अकेली पंक्ति"
+       },
+       {
+        "en": "An organised collection of related records",
+        "hi": "जुड़े दर्ज का सुव्यवस्थित संग्रह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A file has no fields to ask about.",
+        "hi": "फ़ाइल में पूछने के लिए फ़ील्ड नहीं।"
+       },
+       {
+        "en": "A chart is a picture.",
+        "hi": "चार्ट तस्वीर है।"
+       },
+       {
+        "en": "A row is one record.",
+        "hi": "पंक्ति एक दर्ज है।"
+       },
+       {
+        "en": "Records are kept together in order.",
+        "hi": "दर्ज क्रम से साथ रखे जाते हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a record?",
+       "hi": "दर्ज क्या है?"
+      },
+      "options": [
+       {
+        "en": "One row of a table",
+        "hi": "table की एक पंक्ति"
+       },
+       {
+        "en": "One column",
+        "hi": "एक स्तंभ"
+       },
+       {
+        "en": "A whole table",
+        "hi": "पूरी table"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A row holds one thing's values.",
+        "hi": "पंक्ति एक चीज़ के मान रखती है।"
+       },
+       {
+        "en": "A column is a field.",
+        "hi": "स्तंभ फ़ील्ड है।"
+       },
+       {
+        "en": "The table holds all records.",
+        "hi": "table सारे दर्ज रखती है।"
+       },
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a query do?",
+       "hi": "query क्या करती है?"
+      },
+      "options": [
+       {
+        "en": "Prints the file",
+        "hi": "फ़ाइल छापती है"
+       },
+       {
+        "en": "Asks the records a question",
+        "hi": "दर्ज से सवाल पूछती है"
+       },
+       {
+        "en": "Deletes the records",
+        "hi": "दर्ज हटाती है"
+       },
+       {
+        "en": "Copies the table",
+        "hi": "table की नकल बनाती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Printing is not asking.",
+        "hi": "छापना पूछना नहीं।"
+       },
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "Deleting is a different action.",
+        "hi": "हटाना अलग काम है।"
+       },
+       {
+        "en": "Copying is not asking.",
+        "hi": "नकल पूछना नहीं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Keeping one fact in one place avoids disagreement.",
+       "hi": "एक बात एक जगह रखने से टकराव टलता है।"
+      },
+      "reason": {
+       "en": "With one copy there is nothing to drift apart, so a correction reaches every use.",
+       "hi": "एक नकल हो तो अलग होने को कुछ नहीं, इसलिए सुधार हर जगह पहुँचता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A database is only useful for very large schools.",
+       "hi": "database सिर्फ़ बहुत बड़े स्कूलों के लिए काम आता है।"
+      },
+      "reason": {
+       "en": "A small office gains the same benefit, because the records are kept once and answered by a query.",
+       "hi": "छोटा दफ़्तर भी वही फ़ायदा पाता है, क्योंकि दर्ज एक जगह रहते हैं और query उत्तर देती है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school keeps one table of students and one table of fees, and both hold the roll field.",
+       "hi": "एक स्कूल students की एक table और fees की एक table रखता है, और दोनों में roll फ़ील्ड है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Why is the roll field in both tables?",
+         "hi": "roll फ़ील्ड दोनों table में क्यों है?"
+        },
+        "options": [
+         {
+          "en": "Because rolls are numbers",
+          "hi": "क्योंकि roll संख्याएँ हैं"
+         },
+         {
+          "en": "To copy the names",
+          "hi": "ताकि नाम नकल हों"
+         },
+         {
+          "en": "So a fee row can be linked to its student",
+          "hi": "ताकि फ़ीस की पंक्ति अपने विद्यार्थी से जुड़ सके"
+         },
+         {
+          "en": "To make the tables longer",
+          "hi": "ताकि table लंबी हो"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The kind of value does not decide it.",
+          "hi": "मान की तरह यह तय नहीं करती।"
+         },
+         {
+          "en": "The names stay in one table.",
+          "hi": "नाम एक ही table में रहते हैं।"
+         },
+         {
+          "en": "The shared field links the records.",
+          "hi": "साझा फ़ील्ड दर्ज जोड़ता है।"
+         },
+         {
+          "en": "Length is not the reason.",
+          "hi": "लंबाई वजह नहीं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is one row of the fees table?",
+         "hi": "fees table की एक पंक्ति क्या है?"
+        },
+        "options": [
+         {
+          "en": "All fees of the school",
+          "hi": "स्कूल की सारी फ़ीस"
+         },
+         {
+          "en": "The amount field",
+          "hi": "amount फ़ील्ड"
+         },
+         {
+          "en": "The whole table",
+          "hi": "पूरी table"
+         },
+         {
+          "en": "One student's fee record",
+          "hi": "एक विद्यार्थी का फ़ीस दर्ज"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "All fees need every row.",
+          "hi": "सारी फ़ीस के लिए हर पंक्ति चाहिए।"
+         },
+         {
+          "en": "The field is named amount.",
+          "hi": "फ़ील्ड का नाम amount है।"
+         },
+         {
+          "en": "The table holds all rows.",
+          "hi": "table सारी पंक्तियाँ रखती है।"
+         },
+         {
+          "en": "One row holds one thing's values.",
+          "hi": "एक पंक्ति एक चीज़ के मान रखती है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A library keeps one table of books and one table of loans, and a student asks which books are out on loan.",
+       "hi": "एक पुस्तकालय books की एक table और loans की एक table रखता है, और एक विद्यार्थी पूछता है कौन सी किताबें loan पर हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What kind of question is that for the database?",
+         "hi": "database के लिए वह किस तरह का सवाल है?"
+        },
+        "options": [
+         {
+          "en": "A query",
+          "hi": "सवाल"
+         },
+         {
+          "en": "A record",
+          "hi": "दर्ज"
+         },
+         {
+          "en": "A field",
+          "hi": "फ़ील्ड"
+         },
+         {
+          "en": "A table",
+          "hi": "तालिका"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "It asks the records a question.",
+          "hi": "वह दर्ज से सवाल पूछता है।"
+         },
+         {
+          "en": "A record is one row.",
+          "hi": "दर्ज एक पंक्ति है।"
+         },
+         {
+          "en": "A field is one column.",
+          "hi": "फ़ील्ड एक स्तंभ है।"
+         },
+         {
+          "en": "A table is where the rows live.",
+          "hi": "table वह जगह है जहाँ पंक्तियाँ रहती हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which table holds the answer?",
+         "hi": "उत्तर कौन सी table रखती है?"
+        },
+        "options": [
+         {
+          "en": "A new table",
+          "hi": "नई table"
+         },
+         {
+          "en": "The loans table",
+          "hi": "loans की तालिका"
+         },
+         {
+          "en": "The books table",
+          "hi": "books की तालिका"
+         },
+         {
+          "en": "Neither table",
+          "hi": "कोई table नहीं"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "No new table is needed.",
+          "hi": "नई table नहीं चाहिए।"
+         },
+         {
+          "en": "A loan is what makes a book out.",
+          "hi": "loan ही किताब को बाहर रखता है।"
+         },
+         {
+          "en": "The books table holds the titles.",
+          "hi": "books table नाम रखती है।"
+         },
+         {
+          "en": "One table has it.",
+          "hi": "एक table में है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does one table hold?",
+       "hi": "एक table क्या रखती है?"
+      },
+      "options": [
+       {
+        "en": "Only numbers",
+        "hi": "सिर्फ़ संख्याएँ"
+       },
+       {
+        "en": "Only names",
+        "hi": "सिर्फ़ नाम"
+       },
+       {
+        "en": "One kind of thing",
+        "hi": "एक तरह की चीज़ें"
+       },
+       {
+        "en": "Every kind of thing",
+        "hi": "हर तरह की चीज़ें"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A table can hold words too.",
+        "hi": "table शब्द भी रख सकती है।"
+       },
+       {
+        "en": "Numbers are allowed too.",
+        "hi": "संख्याएँ भी चलती हैं।"
+       },
+       {
+        "en": "A table is about one kind of thing.",
+        "hi": "table एक तरह की चीज़ों के बारे में है।"
+       },
+       {
+        "en": "Different kinds go in different tables.",
+        "hi": "अलग तरहें अलग table में जाती हैं।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "File system and its limitations",
+    "hi": "फ़ाइल तंत्र और उसकी सीमाएँ"
+   },
+   "short": {
+    "en": "Why plain files fail",
+    "hi": "सादी फ़ाइलें क्यों चूकती हैं"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Name the problems a file system brings.",
+     "hi": "फ़ाइल तंत्र की दिक्कतें बताना।"
+    },
+    {
+     "en": "Explain redundancy and inconsistency with an example.",
+     "hi": "दोहराव और असंगति को उदाहरण से समझाना।"
+    }
+   ],
+   "ncert": [
+    "8.2"
+   ],
+   "terms": [
+    {
+     "en": "redundancy",
+     "hi": "दोहराव",
+     "gloss": {
+      "en": "The same fact stored again in another place.",
+      "hi": "एक ही बात किसी दूसरी जगह फिर रखी जाना।"
+     }
+    },
+    {
+     "en": "inconsistency",
+     "hi": "असंगति",
+     "gloss": {
+      "en": "Two copies of one fact that no longer agree.",
+      "hi": "एक ही बात की दो नकलें जो अब नहीं मिलतीं।"
+     }
+    },
+    {
+     "en": "file system",
+     "hi": "फ़ाइल तंत्र",
+     "gloss": {
+      "en": "The way a computer keeps separate files, each with no link to the others.",
+      "hi": "कंप्यूटर अलग-अलग फ़ाइलें रखता है, हर एक का दूसरों से जोड़ नहीं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 8.1: a database keeps one fact in one place",
+      "hi": "इस चैप्टर का टॉपिक 8.1: database एक बात एक जगह रखता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a record?",
+       "hi": "दर्ज क्या है?"
+      },
+      "options": [
+       {
+        "en": "One column",
+        "hi": "एक स्तंभ"
+       },
+       {
+        "en": "A whole table",
+        "hi": "पूरी table"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       },
+       {
+        "en": "One row of a table",
+        "hi": "table की एक पंक्ति"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A column is a field.",
+        "hi": "स्तंभ फ़ील्ड है।"
+       },
+       {
+        "en": "The table holds all records.",
+        "hi": "table सारे दर्ज रखती है।"
+       },
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "A row holds one thing's values.",
+        "hi": "पंक्ति एक चीज़ के मान रखती है।"
+       }
+      ],
+      "id": "t02-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shop keeps one file for sales and one for stock. The same item code is typed into both, and after a week the sales file says 12 in stock while the stock file says 8.",
+      "hi": "दुकान बिक्री के लिए एक फ़ाइल और स्टॉक के लिए एक रखती है। एक ही सामान कोड दोनों में लिखा जाता है, और हफ़्ते भर बाद बिक्री की फ़ाइल 12 स्टॉक बताती है जबकि स्टॉक की फ़ाइल 8।"
+     },
+     "question": {
+      "en": "Which file is right, and why can nobody tell?",
+      "hi": "कौन सी फ़ाइल सही है, और क्यों कोई नहीं बता सकता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four problems with separate files",
+      "hi": "अलग-अलग फ़ाइलों की चार दिक्कतें"
+     },
+     "plain": {
+      "en": "A file system keeps separate files with no link between them. The same fact ends up stored more than once, which brings problems that a database is built to avoid.",
+      "hi": "फ़ाइल तंत्र अलग-अलग फ़ाइलें रखता है जिनके बीच कोई जोड़ नहीं। एक ही बात एक से ज़्यादा बार रखी जाती है, और इससे वे दिक्कतें आती हैं जिन्हें टालने के लिए database बनता है।"
+     },
+     "body": [
+      {
+       "en": "Redundancy is the same fact stored again, so the files take more space and more typing.",
+       "hi": "दोहराव एक ही बात का फिर रखा जाना है, इसलिए फ़ाइलें ज़्यादा जगह और ज़्यादा टाइपिंग लेती हैं।"
+      },
+      {
+       "en": "Inconsistency is two copies that no longer agree, which is what the shop's two stock numbers show.",
+       "hi": "असंगति दो नकलों का न मिलना है, जो दुकान के दो स्टॉक अंकों में दिखती है।"
+      },
+      {
+       "en": "Nothing in a plain file stops a wrong entry, such as a mark of 780 in a test out of 100.",
+       "hi": "सादी फ़ाइल में गलत प्रविष्टि रोकने वाला कोई नहीं, जैसे सौ में से परीक्षा में 780 अंक।"
+      },
+      {
+       "en": "Two people editing one file at the same time can overwrite each other, and a crash can leave the file half written.",
+       "hi": "दो लोग एक ही फ़ाइल एक साथ बदलें तो एक-दूसरे को मिटा सकते हैं, और बीच में रुकने पर फ़ाइल आधी लिखी रह सकती है।"
+      }
+     ],
+     "board": {
+      "en": "A file system repeats facts and cannot keep copies in step, so redundancy, inconsistency and weak checks follow.",
+      "hi": "फ़ाइल तंत्र बातें दोहराता है और नकलें साथ नहीं रख पाता, इसलिए दोहराव, असंगति और कमज़ोर जाँच पीछे आते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Problems with plain files",
+      "hi": "सादी फ़ाइलों की दिक्कतें"
+     },
+     "caption": {
+      "en": "A plain file repeats the same fact, the copies drift apart into inconsistency, nothing stops a wrong entry, and two people cannot share it safely.",
+      "hi": "सादी फ़ाइल एक ही बात दोहराती है, नकलें अलग होकर असंगति बनती हैं, गलत प्रविष्टि रोकने वाला कोई नहीं, और दो लोग उसे सुरक्षित साझा नहीं कर सकते।"
+     },
+     "alt": {
+      "en": "Four rows: a repeated fact, copies drifting apart, no check on an entry, and unsafe sharing.",
+      "hi": "चार पंक्तियाँ: दोहराई बात, नकलों का अलग होना, प्रविष्टि पर कोई जाँच नहीं, और असुरक्षित साझा करना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Problems with plain files",
+       "hi": "सादी फ़ाइलों की दिक्कतें"
+      },
+      "a0": {
+       "en": "redundancy repeats the same fact",
+       "hi": "दोहराव एक ही बात दोहराता है"
+      },
+      "b0": {
+       "en": "inconsistency is copies that drift apart",
+       "hi": "असंगति नकलों का अलग हो जाना है"
+      },
+      "c0": {
+       "en": "nothing stops a wrong entry",
+       "hi": "गलत प्रविष्टि रोकने वाला कोई नहीं"
+      },
+      "d0": {
+       "en": "a file system cannot share safely",
+       "hi": "फ़ाइल तंत्र सुरक्षित साझा नहीं कर सकता"
+      },
+      "n": {
+       "en": "Each problem has a name.",
+       "hi": "हर दिक्कत का एक नाम है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "One fact, two files, two answers.",
+       "hi": "एक बात, दो फ़ाइलें, दो उत्तर।"
+      },
+      {
+       "en": "A database fixes all four.",
+       "hi": "database चारों सुधारता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A school keeps a students file and a fees file, both with roll, name and class. A student changes class. What goes wrong?",
+      "hi": "स्कूल students फ़ाइल और fees फ़ाइल रखता है, दोनों में roll, name और class हैं। एक विद्यार्थी कक्षा बदलता है। क्या गड़बड़ होती है?"
+     },
+     "steps": [
+      {
+       "en": "The class is stored twice, once in each file, which is redundancy.",
+       "hi": "class दो बार रखी है, हर फ़ाइल में एक बार, यही दोहराव है।"
+      },
+      {
+       "en": "The office corrects the class in the students file and forgets the fees file.",
+       "hi": "दफ़्तर students फ़ाइल में class सुधारता है और fees फ़ाइल भूल जाता है।"
+      },
+      {
+       "en": "The two files now disagree about the class, which is inconsistency.",
+       "hi": "अब दोनों फ़ाइलें class पर नहीं मिलतीं, यही असंगति है।"
+      },
+      {
+       "en": "A list printed from the fees file shows the student in the old class.",
+       "hi": "fees फ़ाइल से छपी सूची विद्यार्थी को पुरानी कक्षा में दिखाती है।"
+      }
+     ],
+     "answer": {
+      "en": "The class was stored twice, so one correction left the two files disagreeing.",
+      "hi": "class दो बार रखी थी, इसलिए एक सुधार ने दोनों फ़ाइलें अलग कर दीं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the office also stores the name in a third file for the library.",
+       "hi": "अब दफ़्तर नाम तीसरी फ़ाइल में भी रखता है, पुस्तकालय के लिए।"
+      },
+      "shown": [
+       {
+        "en": "The name is now stored three times.",
+        "hi": "नाम अब तीन बार रखा जाता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What does the third copy increase?",
+        "hi": "तीसरी नकल क्या बढ़ाती है?"
+       },
+       "options": [
+        {
+         "en": "Redundancy",
+         "hi": "दोहराव"
+        },
+        {
+         "en": "The number of students",
+         "hi": "विद्यार्थियों की गिनती"
+        },
+        {
+         "en": "The class strength",
+         "hi": "कक्षा की संख्या"
+        },
+        {
+         "en": "The fees",
+         "hi": "फ़ीस"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "The same fact is stored again.",
+         "hi": "वही बात फिर रखी जाती है।"
+        },
+        {
+         "en": "The students do not change.",
+         "hi": "विद्यार्थी नहीं बदलते।"
+        },
+        {
+         "en": "The strength is a count.",
+         "hi": "संख्या गिनती है।"
+        },
+        {
+         "en": "Fees are not affected.",
+         "hi": "फ़ीस पर असर नहीं।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch08-limits",
+     "before": {
+      "en": "Predict which cards describe problems of plain files.",
+      "hi": "अंदाज़ा लगाओ कौन से कार्ड सादी फ़ाइलों की दिक्कतें बताते हैं।"
+     },
+     "after": {
+      "en": "Every card went to its problem, and redundancy and inconsistency were the two that came from storing one fact twice.",
+      "hi": "हर कार्ड अपनी दिक्कत में गया, और दोहराव और असंगति वे दो थीं जो एक बात दो बार रखने से आईं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether the same fact appears in more than one place.",
+      "hi": "पूछो क्या एक ही बात एक से ज़्यादा जगह दिखती है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two files both hold a student's address and one is out of date. What is that called?",
+       "hi": "दो फ़ाइलों में एक ही विद्यार्थी का पता है और एक पुराना है। इसे क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "A record",
+        "hi": "दर्ज"
+       },
+       {
+        "en": "Inconsistency",
+        "hi": "असंगति"
+       },
+       {
+        "en": "Redundancy",
+        "hi": "दोहराव"
+       },
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A record is a row.",
+        "hi": "दर्ज एक पंक्ति है।"
+       },
+       {
+        "en": "The copies no longer agree.",
+        "hi": "नकलें अब नहीं मिलतीं।"
+       },
+       {
+        "en": "Redundancy is the second copy itself.",
+        "hi": "दोहराव दूसरी नकल है।"
+       },
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two copies of a fact make the data safer.",
+      "hi": "बात की दो नकलें डेटा को सुरक्षित बनाती हैं।"
+     },
+     "right": {
+      "en": "Two copies can drift apart, and then nobody knows which one is right.",
+      "hi": "दो नकलें अलग हो सकती हैं, और फिर कोई नहीं जानता कौन सी सही है।"
+     },
+     "why": {
+      "en": "Safety comes from one correct copy that is backed up, not from two copies that can disagree.",
+      "hi": "सुरक्षा एक सही नकल और उसके बैकअप से आती है, दो नकलों से नहीं जो टकरा सकें।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A file system keeps separate files with no link.",
+       "hi": "फ़ाइल तंत्र अलग-अलग फ़ाइलें बिना जोड़ के रखता है।"
+      },
+      {
+       "en": "Redundancy stores the same fact again.",
+       "hi": "दोहराव वही बात फिर रखता है।"
+      },
+      {
+       "en": "Inconsistency is two copies that disagree.",
+       "hi": "असंगति दो नकलों का न मिलना है।"
+      },
+      {
+       "en": "A wrong entry can pass because nothing checks it.",
+       "hi": "गलत प्रविष्टि निकल जाती है क्योंकि जाँचने वाला कोई नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Neither file is right, because the stock number was stored twice and each copy was changed separately. The database answer is to keep one stock figure and let both views read it.",
+      "hi": "कोई फ़ाइल सही नहीं, क्योंकि स्टॉक का अंक दो बार रखा गया और हर नकल अलग बदली गई। database का उत्तर है एक ही स्टॉक अंक रखना और दोनों जगहों को उसे पढ़ने देना।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is redundancy?",
+       "hi": "दोहराव क्या है?"
+      },
+      "options": [
+       {
+        "en": "A missing record",
+        "hi": "छूटा दर्ज"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       },
+       {
+        "en": "The same fact stored again",
+        "hi": "वही बात फिर रखी जाना"
+       },
+       {
+        "en": "A wrong entry",
+        "hi": "गलत प्रविष्टि"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A missing record is a gap.",
+        "hi": "छूटा दर्ज खाली जगह है।"
+       },
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "A second copy is redundancy.",
+        "hi": "दूसरी नकल दोहराव है।"
+       },
+       {
+        "en": "A wrong entry is a different problem.",
+        "hi": "गलत प्रविष्टि अलग दिक्कत है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is inconsistency?",
+       "hi": "असंगति क्या है?"
+      },
+      "options": [
+       {
+        "en": "One wrong number",
+        "hi": "एक गलत संख्या"
+       },
+       {
+        "en": "A slow file",
+        "hi": "धीमी फ़ाइल"
+       },
+       {
+        "en": "A large file",
+        "hi": "बड़ी फ़ाइल"
+       },
+       {
+        "en": "Two copies that no longer agree",
+        "hi": "दो नकलें जो अब नहीं मिलतीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That may cause it, but the name means the disagreement.",
+        "hi": "वह कारण हो सकता है, पर नाम टकराव का है।"
+       },
+       {
+        "en": "Speed is not part of it.",
+        "hi": "रफ़्तार इसका हिस्सा नहीं।"
+       },
+       {
+        "en": "Size is not part of it.",
+        "hi": "आकार इसका हिस्सा नहीं।"
+       },
+       {
+        "en": "The copies drifted apart.",
+        "hi": "नकलें अलग हो गईं।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which problem lets a mark of 780 stand in a test out of 100?",
+       "hi": "कौन सी दिक्कत सौ में से परीक्षा में 780 अंक खड़ा रहने देती है?"
+      },
+      "options": [
+       {
+        "en": "No check on the entry",
+        "hi": "प्रविष्टि पर कोई जाँच नहीं"
+       },
+       {
+        "en": "Redundancy",
+        "hi": "दोहराव"
+       },
+       {
+        "en": "Inconsistency",
+        "hi": "असंगति"
+       },
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A plain file accepts what is typed.",
+        "hi": "सादी फ़ाइल जो टाइप हो वही ले लेती है।"
+       },
+       {
+        "en": "Redundancy is a second copy.",
+        "hi": "दोहराव दूसरी नकल है।"
+       },
+       {
+        "en": "Inconsistency is a disagreement.",
+        "hi": "असंगति टकराव है।"
+       },
+       {
+        "en": "A query only asks.",
+        "hi": "query सिर्फ़ पूछती है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Storing the same fact in two files makes the data more reliable.",
+       "hi": "एक ही बात दो फ़ाइलों में रखना डेटा को ज़्यादा भरोसेमंद बनाता है।"
+      },
+      "reason": {
+       "en": "The two copies can be changed separately and then disagree, so nobody knows which is right.",
+       "hi": "दोनों नकलें अलग बदली जा सकती हैं और फिर टकरा सकती हैं, इसलिए कोई नहीं जानता कौन सही है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A file system keeps no link between two files.",
+       "hi": "फ़ाइल तंत्र दो फ़ाइलों के बीच कोई जोड़ नहीं रखता।"
+      },
+      "reason": {
+       "en": "Each file stands alone, so nothing makes one file follow a change in another.",
+       "hi": "हर फ़ाइल अकेली खड़ी है, इसलिए कोई फ़ाइल दूसरी के बदलाव का पीछा नहीं करती।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A clinic keeps a patients file and a visits file, and both hold the patient's phone number.",
+       "hi": "एक clinic patients फ़ाइल और visits फ़ाइल रखता है, और दोनों में मरीज़ का फ़ोन नंबर है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is the phone number in two files an example of?",
+         "hi": "दो फ़ाइलों में फ़ोन नंबर किसका उदाहरण है?"
+        },
+        "options": [
+         {
+          "en": "A record",
+          "hi": "दर्ज"
+         },
+         {
+          "en": "Redundancy",
+          "hi": "दोहराव"
+         },
+         {
+          "en": "Inconsistency",
+          "hi": "असंगति"
+         },
+         {
+          "en": "A query",
+          "hi": "सवाल"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "A record is a row.",
+          "hi": "दर्ज एक पंक्ति है।"
+         },
+         {
+          "en": "The same fact is stored twice.",
+          "hi": "वही बात दो बार रखी है।"
+         },
+         {
+          "en": "That comes after one copy is changed.",
+          "hi": "वह एक नकल बदलने के बाद आती है।"
+         },
+         {
+          "en": "A query is a question.",
+          "hi": "query सवाल है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What goes wrong when the number changes?",
+         "hi": "नंबर बदलने पर क्या गड़बड़ होती है?"
+        },
+        "options": [
+         {
+          "en": "The clinic closes",
+          "hi": "clinic बंद हो जाती है"
+         },
+         {
+          "en": "Nothing goes wrong",
+          "hi": "कुछ गड़बड़ नहीं"
+         },
+         {
+          "en": "One file keeps the old number",
+          "hi": "एक फ़ाइल पुराना नंबर रखती है"
+         },
+         {
+          "en": "Both files change at once",
+          "hi": "दोनों फ़ाइलें एक साथ बदलती हैं"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The clinic still runs.",
+          "hi": "clinic चलती रहती है।"
+         },
+         {
+          "en": "The copies disagree.",
+          "hi": "नकलें टकरा जाती हैं।"
+         },
+         {
+          "en": "Someone must change both, and often does not.",
+          "hi": "दोनों बदलनी पड़ती हैं, और अक्सर नहीं बदलतीं।"
+         },
+         {
+          "en": "Nothing links them.",
+          "hi": "उन्हें कुछ जोड़ता नहीं।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "Two clerks open the same sales file at the same time and both save their changes.",
+       "hi": "दो क्लर्क एक ही बिक्री फ़ाइल एक साथ खोलते हैं और दोनों अपने बदलाव सहेजते हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What can happen to the first clerk's work?",
+         "hi": "पहले क्लर्क का काम क्या हो सकता है?"
+        },
+        "options": [
+         {
+          "en": "It is doubled",
+          "hi": "वह दुगुना हो जाता है"
+         },
+         {
+          "en": "It is sorted",
+          "hi": "वह क्रम में लग जाता है"
+         },
+         {
+          "en": "It becomes a query",
+          "hi": "वह query बन जाता है"
+         },
+         {
+          "en": "It can be overwritten",
+          "hi": "वह मिट सकता है"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Nothing doubles it.",
+          "hi": "कुछ दुगुना नहीं होता।"
+         },
+         {
+          "en": "Sorting is separate.",
+          "hi": "छँटाई अलग है।"
+         },
+         {
+          "en": "A query is a question.",
+          "hi": "query सवाल है।"
+         },
+         {
+          "en": "The second save replaces the first.",
+          "hi": "दूसरा सहेजना पहले को बदल देता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What does a database add here?",
+         "hi": "database यहाँ क्या जोड़ता है?"
+        },
+        "options": [
+         {
+          "en": "A rule about who may change what",
+          "hi": "कौन क्या बदल सकता है, इसका नियम"
+         },
+         {
+          "en": "A larger file",
+          "hi": "बड़ी फ़ाइल"
+         },
+         {
+          "en": "A second copy",
+          "hi": "दूसरी नकल"
+         },
+         {
+          "en": "Nothing",
+          "hi": "कुछ नहीं"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Sharing is managed by rules.",
+          "hi": "साझा करना नियमों से सँभलता है।"
+         },
+         {
+          "en": "Size is not the gain.",
+          "hi": "आकार फ़ायदा नहीं।"
+         },
+         {
+          "en": "Copies are the problem, not the fix.",
+          "hi": "नकलें दिक्कत हैं, हल नहीं।"
+         },
+         {
+          "en": "It changes the outcome.",
+          "hi": "वह नतीजा बदलता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is a limitation of plain files?",
+       "hi": "इनमें से कौन सादी फ़ाइलों की सीमा है?"
+      },
+      "options": [
+       {
+        "en": "They print too fast",
+        "hi": "वे बहुत तेज़ छापती हैं"
+       },
+       {
+        "en": "The same fact is stored more than once",
+        "hi": "एक ही बात एक से ज़्यादा बार रखी जाती है"
+       },
+       {
+        "en": "They hold too few columns",
+        "hi": "उनमें बहुत कम स्तंभ होते हैं"
+       },
+       {
+        "en": "They cannot store numbers",
+        "hi": "वे संख्याएँ नहीं रख सकतीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Speed is not the issue.",
+        "hi": "रफ़्तार दिक्कत नहीं।"
+       },
+       {
+        "en": "Redundancy is the main problem.",
+        "hi": "दोहराव मुख्य दिक्कत है।"
+       },
+       {
+        "en": "Column count is not the issue.",
+        "hi": "स्तंभों की गिनती दिक्कत नहीं।"
+       },
+       {
+        "en": "Files store numbers fine.",
+        "hi": "फ़ाइलें संख्याएँ ठीक रखती हैं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Database management system and key concepts",
+    "hi": "database प्रबंधन तंत्र और मुख्य विचार"
+   },
+   "short": {
+    "en": "The software that manages the data",
+    "hi": "डेटा सँभालने वाला सॉफ़्टवेयर"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say what a DBMS does.",
+     "hi": "बताना कि DBMS क्या करता है।"
+    },
+    {
+     "en": "Name what the schema holds and why rules matter.",
+     "hi": "बताना कि schema में क्या है और नियम क्यों ज़रूरी हैं।"
+    }
+   ],
+   "ncert": [
+    "8.3"
+   ],
+   "terms": [
+    {
+     "en": "DBMS",
+     "hi": "डेटाबेस प्रबंधन तंत्र",
+     "gloss": {
+      "en": "The software that stores the records, checks them and answers queries.",
+      "hi": "वह सॉफ़्टवेयर जो दर्ज रखता, जाँचता और सवालों के उत्तर देता है।"
+     }
+    },
+    {
+     "en": "schema",
+     "hi": "नक्शा",
+     "gloss": {
+      "en": "The plan of the database: its tables and their fields.",
+      "hi": "database का नक्शा: उसकी table और उनके फ़ील्ड।"
+     }
+    },
+    {
+     "en": "constraint",
+     "hi": "नियम",
+     "gloss": {
+      "en": "A rule an entry must obey, such as a mark that cannot exceed 100.",
+      "hi": "ऐसा नियम जो हर प्रविष्टि को मानना है, जैसे अंक 100 से ज़्यादा न हो।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 8.2: plain files repeat facts and let copies drift apart",
+      "hi": "इस चैप्टर का टॉपिक 8.2: सादी फ़ाइलें बातें दोहराती और नकलें बिगाड़ती हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is redundancy?",
+       "hi": "दोहराव क्या है?"
+      },
+      "options": [
+       {
+        "en": "A missing record",
+        "hi": "छूटा दर्ज"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       },
+       {
+        "en": "The same fact stored again",
+        "hi": "वही बात फिर रखी जाना"
+       },
+       {
+        "en": "A wrong entry",
+        "hi": "गलत प्रविष्टि"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A missing record is a gap.",
+        "hi": "छूटा दर्ज खाली जगह है।"
+       },
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "A second copy is redundancy.",
+        "hi": "दूसरी नकल दोहराव है।"
+       },
+       {
+        "en": "A wrong entry is a different problem.",
+        "hi": "गलत प्रविष्टि अलग दिक्कत है।"
+       }
+      ],
+      "id": "t03-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two schools keep the same student data in plain files. In one, a clerk types a mark of 780 and it stays. In the other, the software refuses the entry at once.",
+      "hi": "दो स्कूल वही विद्यार्थी डेटा सादी फ़ाइलों में रखते हैं। एक में क्लर्क 780 अंक टाइप करता है और वह रह जाता है। दूसरे में सॉफ़्टवेयर उसी समय प्रविष्टि मना कर देता है।"
+     },
+     "question": {
+      "en": "Which school has a DBMS, and what did it do?",
+      "hi": "किस स्कूल में DBMS है, और उसने क्या किया?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Software that keeps the rules",
+      "hi": "नियम सँभालने वाला सॉफ़्टवेयर"
+     },
+     "plain": {
+      "en": "A DBMS is the software that holds the records, checks them and answers queries. The schema is the plan of the tables, and a constraint is a rule every entry must obey.",
+      "hi": "DBMS वह सॉफ़्टवेयर है जो दर्ज रखता, जाँचता और सवालों के उत्तर देता है। schema table का नक्शा है, और नियम वह बात है जो हर प्रविष्टि को माननी है।"
+     },
+     "body": [
+      {
+       "en": "The schema names the tables and their fields, so the shape is written once and shared by every user.",
+       "hi": "नक्शा table और उनके फ़ील्ड के नाम रखता है, इसलिए आकार एक बार लिखा जाता है और हर उपयोगकर्ता उसे पाता है।"
+      },
+      {
+       "en": "A constraint rejects a wrong entry before it is stored, such as a mark above 100 or a roll that already exists.",
+       "hi": "नियम गलत प्रविष्टि रखे जाने से पहले मना कर देता है, जैसे 100 से ऊपर का अंक या पहले से मौजूद roll।"
+      },
+      {
+       "en": "The DBMS decides who may read and who may change, and it keeps a backup so a crash does not lose the records.",
+       "hi": "DBMS तय करता है कौन पढ़ सकता है और कौन बदल सकता है, और बैकअप रखता है ताकि रुकावट से दर्ज न डूबें।"
+      },
+      {
+       "en": "It also keeps two users from overwriting each other, which a plain file cannot do.",
+       "hi": "वह दो उपयोगकर्ताओं को एक-दूसरे को मिटाने से भी रोकता है, जो सादी फ़ाइल नहीं कर सकती।"
+      }
+     ],
+     "board": {
+      "en": "A DBMS is the software that stores the records under a schema and enforces the constraints, so every user works on one correct set.",
+      "hi": "DBMS वह सॉफ़्टवेयर है जो दर्ज को नक्शे के तहत रखता और नियम लागू करता है, इसलिए हर उपयोगकर्ता एक ही सही समूह पर काम करता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What a DBMS adds",
+      "hi": "DBMS क्या जोड़ता है"
+     },
+     "caption": {
+      "en": "A DBMS is the software that holds the data, the schema is the plan of the tables, it checks every entry against a constraint, and it lets many users share safely.",
+      "hi": "DBMS वह सॉफ़्टवेयर है जो डेटा रखता है, schema table का नक्शा है, वह हर प्रविष्टि को नियम से जाँचता है, और कई उपयोगकर्ताओं को सुरक्षित साझा करने देता है।"
+     },
+     "alt": {
+      "en": "Four rows: the DBMS holding the data, the schema as the plan, entries checked against a constraint, and safe sharing.",
+      "hi": "चार पंक्तियाँ: DBMS का डेटा रखना, schema का नक्शा होना, प्रविष्टियों की नियम से जाँच, और सुरक्षित साझा करना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "What a DBMS adds",
+       "hi": "DBMS क्या जोड़ता है"
+      },
+      "a0": {
+       "en": "a DBMS is the software that holds the data",
+       "hi": "DBMS वह सॉफ़्टवेयर है जो डेटा रखता है"
+      },
+      "b0": {
+       "en": "the schema is the plan of the tables",
+       "hi": "schema table का नक्शा है"
+      },
+      "c0": {
+       "en": "it checks each entry against a constraint",
+       "hi": "वह हर प्रविष्टि को नियम से जाँचता है"
+      },
+      "d0": {
+       "en": "it lets many users share safely",
+       "hi": "वह कई उपयोगकर्ताओं को सुरक्षित साझा करने देता है"
+      },
+      "n": {
+       "en": "The data plus the rules around it.",
+       "hi": "डेटा और उसके नियम साथ।"
+      }
+     },
+     "notice": [
+      {
+       "en": "The rules live in the software.",
+       "hi": "नियम सॉफ़्टवेयर में रहते हैं।"
+      },
+      {
+       "en": "One shape, every user.",
+       "hi": "एक आकार, हर उपयोगकर्ता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A school database has a schema with students, roll, name, class and marks, and a constraint that marks lie between 0 and 100. What happens to the entries 72, 780 and a second roll 14?",
+      "hi": "स्कूल database में students, roll, name, class और marks का नक्शा है, और नियम है कि अंक 0 से 100 के बीच हों। 72, 780 और दूसरा roll 14 दर्ज करने पर क्या होता है?"
+     },
+     "steps": [
+      {
+       "en": "The schema tells the software that marks is a field of the students table and holds a number.",
+       "hi": "नक्शा सॉफ़्टवेयर को बताता है कि marks, students table का फ़ील्ड है और संख्या रखता है।"
+      },
+      {
+       "en": "72 obeys the constraint, so it is stored.",
+       "hi": "72 नियम मानता है, इसलिए वह रखा जाता है।"
+      },
+      {
+       "en": "780 breaks the constraint, so the DBMS refuses it and the record keeps its old value.",
+       "hi": "780 नियम तोड़ता है, इसलिए DBMS उसे मना कर देता है और दर्ज अपना पुराना मान रखता है।"
+      },
+      {
+       "en": "A second roll 14 breaks the uniqueness rule, so that entry is refused too.",
+       "hi": "दूसरा roll 14 अलग होने का नियम तोड़ता है, इसलिए वह प्रविष्टि भी मना हो जाती है।"
+      }
+     ],
+     "answer": {
+      "en": "72 is stored, while 780 and the duplicate roll are refused before they can spoil the data.",
+      "hi": "72 रखा जाता है, जबकि 780 और दोहराया roll डेटा बिगड़ने से पहले मना कर दिए जाते हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a clerk tries to enter a blank name.",
+       "hi": "अब क्लर्क खाली नाम दर्ज करने की कोशिश करता है।"
+      },
+      "shown": [
+       {
+        "en": "The schema says name may not be empty.",
+        "hi": "नक्शा कहता है नाम खाली नहीं हो सकता।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What does the DBMS do?",
+        "hi": "DBMS क्या करता है?"
+       },
+       "options": [
+        {
+         "en": "Stores it as zero",
+         "hi": "उसे शून्य के रूप में रखता है"
+        },
+        {
+         "en": "Deletes the table",
+         "hi": "table हटा देता है"
+        },
+        {
+         "en": "Asks a query",
+         "hi": "query चलाता है"
+        },
+        {
+         "en": "Refuses the entry",
+         "hi": "प्रविष्टि मना कर देता है"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "A name is not a number.",
+         "hi": "नाम संख्या नहीं है।"
+        },
+        {
+         "en": "One bad entry does not remove the table.",
+         "hi": "एक गलत प्रविष्टि table नहीं हटाती।"
+        },
+        {
+         "en": "A query is a question, not a check.",
+         "hi": "query सवाल है, जाँच नहीं।"
+        },
+        {
+         "en": "A rule says the name cannot be empty.",
+         "hi": "नियम कहता है नाम खाली नहीं हो सकता।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch08-terms",
+     "before": {
+      "en": "Predict which card belongs to each idea before you match them.",
+      "hi": "मिलाने से पहले अंदाज़ा लगाओ कौन सा कार्ड किस विचार का है।"
+     },
+     "after": {
+      "en": "Each idea found its card, and the schema, the constraint and the DBMS were told apart by what each one does.",
+      "hi": "हर विचार अपना कार्ड पा गया, और नक्शा, नियम और DBMS अपने काम से अलग पहचाने गए।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether the thing is software, a plan, or a rule.",
+      "hi": "पूछो वह चीज़ सॉफ़्टवेयर है, नक्शा है या नियम।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A rule that a roll number cannot repeat is what kind of thing?",
+       "hi": "यह नियम कि roll number दोहराया नहीं जा सकता, किस तरह की चीज़ है?"
+      },
+      "options": [
+       {
+        "en": "A constraint",
+        "hi": "नियम"
+       },
+       {
+        "en": "A schema",
+        "hi": "नक्शा"
+       },
+       {
+        "en": "A DBMS",
+        "hi": "डेटाबेस प्रबंधन तंत्र"
+       },
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "It is a rule an entry must obey.",
+        "hi": "वह नियम है जो प्रविष्टि को मानना है।"
+       },
+       {
+        "en": "The schema is the plan of tables.",
+        "hi": "नक्शा table का नक्शा है।"
+       },
+       {
+        "en": "The DBMS is the software.",
+        "hi": "DBMS सॉफ़्टवेयर है।"
+       },
+       {
+        "en": "A query asks a question.",
+        "hi": "query सवाल पूछती है।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A DBMS only stores the data.",
+      "hi": "DBMS सिर्फ़ डेटा रखता है।"
+     },
+     "right": {
+      "en": "It also checks entries, controls who may change them and keeps the records recoverable.",
+      "hi": "वह प्रविष्टियाँ जाँचता, कौन बदल सकता है यह तय करता और दर्ज वापस पाने योग्य रखता है।"
+     },
+     "why": {
+      "en": "Storage alone is what a plain file already does; the gain is the rules and the sharing.",
+      "hi": "सिर्फ़ रखना तो सादी फ़ाइल भी करती है; फ़ायदा नियमों और साझा करने में है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A DBMS is the software that holds and checks the records.",
+       "hi": "DBMS वह सॉफ़्टवेयर है जो दर्ज रखता और जाँचता है।"
+      },
+      {
+       "en": "The schema is the plan of the tables and fields.",
+       "hi": "नक्शा table और फ़ील्ड का नक्शा है।"
+      },
+      {
+       "en": "A constraint is a rule every entry must obey.",
+       "hi": "नियम वह बात है जो हर प्रविष्टि को माननी है।"
+      },
+      {
+       "en": "The DBMS controls access and keeps a backup.",
+       "hi": "DBMS पहुँच नियंत्रित करता और बैकअप रखता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The second school has the DBMS, because its software holds the rule that marks stop at 100 and refused the entry at once. The first school's file has no rule to consult, so the wrong mark is simply stored.",
+      "hi": "दूसरे स्कूल में DBMS है, क्योंकि उसका सॉफ़्टवेयर नियम रखता है कि अंक 100 पर रुकते हैं और उसने प्रविष्टि तुरंत मना कर दी। पहले स्कूल की फ़ाइल के पास पूछने का कोई नियम नहीं, इसलिए गलत अंक रख लिया जाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a DBMS?",
+       "hi": "DBMS क्या है?"
+      },
+      "options": [
+       {
+        "en": "A file name",
+        "hi": "फ़ाइल का नाम"
+       },
+       {
+        "en": "Software that holds and checks the records",
+        "hi": "दर्ज रखने और जाँचने वाला सॉफ़्टवेयर"
+       },
+       {
+        "en": "A single table",
+        "hi": "एक अकेली table"
+       },
+       {
+        "en": "A printed report",
+        "hi": "छपी रिपोर्ट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A file name is just a label.",
+        "hi": "फ़ाइल का नाम सिर्फ़ लेबल है।"
+       },
+       {
+        "en": "It is the software around the data.",
+        "hi": "वह डेटा के आसपास का सॉफ़्टवेयर है।"
+       },
+       {
+        "en": "A table is part of the data.",
+        "hi": "table डेटा का हिस्सा है।"
+       },
+       {
+        "en": "A report is printed from it.",
+        "hi": "रिपोर्ट उससे छपती है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the schema hold?",
+       "hi": "नक्शे में क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "The queries",
+        "hi": "सवाल"
+       },
+       {
+        "en": "The backups",
+        "hi": "बैकअप"
+       },
+       {
+        "en": "The tables and their fields",
+        "hi": "table और उनके फ़ील्ड"
+       },
+       {
+        "en": "Only the marks",
+        "hi": "सिर्फ़ अंक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Queries are asked of the data.",
+        "hi": "query डेटा से पूछी जाती है।"
+       },
+       {
+        "en": "Backups are copies of the data.",
+        "hi": "बैकअप डेटा की नकलें हैं।"
+       },
+       {
+        "en": "It is the plan of the shape.",
+        "hi": "वह आकार का नक्शा है।"
+       },
+       {
+        "en": "Marks are one field of one table.",
+        "hi": "अंक एक table का एक फ़ील्ड है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a constraint?",
+       "hi": "नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "A kind of table",
+        "hi": "एक तरह की table"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       },
+       {
+        "en": "A backup copy",
+        "hi": "बैकअप नकल"
+       },
+       {
+        "en": "A rule every entry must obey",
+        "hi": "हर प्रविष्टि को मानने वाला नियम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A table holds records.",
+        "hi": "table दर्ज रखती है।"
+       },
+       {
+        "en": "A query asks a question.",
+        "hi": "query सवाल पूछती है।"
+       },
+       {
+        "en": "A backup is a copy.",
+        "hi": "बैकअप नकल है।"
+       },
+       {
+        "en": "It rejects a wrong entry.",
+        "hi": "वह गलत प्रविष्टि मना करता है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A DBMS refuses an entry that breaks a constraint.",
+       "hi": "DBMS नियम तोड़ने वाली प्रविष्टि मना कर देता है।"
+      },
+      "reason": {
+       "en": "The constraint is checked before the value is stored, so a wrong value never reaches the table.",
+       "hi": "मान रखे जाने से पहले नियम जाँचा जाता है, इसलिए गलत मान table तक नहीं पहुँचता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A DBMS is needed only to save disk space.",
+       "hi": "DBMS सिर्फ़ जगह बचाने के लिए चाहिए।"
+      },
+      "reason": {
+       "en": "Its gain is the rules, the sharing and the recoverable records, not the size on the disk.",
+       "hi": "उसका फ़ायदा नियम, साझा करना और वापस पाने योग्य दर्ज हैं, डिस्क पर जगह नहीं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school's database refuses a mark of 780, a duplicate roll number and a blank name.",
+       "hi": "स्कूल का database 780 अंक, दोहराया roll number और खाली नाम मना कर देता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What refused the mark of 780?",
+         "hi": "780 अंक को किसने मना किया?"
+        },
+        "options": [
+         {
+          "en": "A constraint on marks",
+          "hi": "अंकों का नियम"
+         },
+         {
+          "en": "The schema",
+          "hi": "नक्शा"
+         },
+         {
+          "en": "A query",
+          "hi": "सवाल"
+         },
+         {
+          "en": "A backup",
+          "hi": "बैकअप"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Marks must lie between 0 and 100.",
+          "hi": "अंक 0 से 100 के बीच होने चाहिए।"
+         },
+         {
+          "en": "The schema names the fields.",
+          "hi": "नक्शा फ़ील्ड के नाम रखता है।"
+         },
+         {
+          "en": "A query only asks.",
+          "hi": "query सिर्फ़ पूछती है।"
+         },
+         {
+          "en": "A backup copies the data.",
+          "hi": "बैकअप डेटा की नकल है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which rule refused the duplicate roll?",
+         "hi": "दोहराए roll को कौन सा नियम मना करता है?"
+        },
+        "options": [
+         {
+          "en": "No rule covers it",
+          "hi": "कोई नियम नहीं"
+         },
+         {
+          "en": "The roll must be unique",
+          "hi": "roll अलग होना चाहिए"
+         },
+         {
+          "en": "The roll must be a number",
+          "hi": "roll संख्या होनी चाहिए"
+         },
+         {
+          "en": "The roll must be short",
+          "hi": "roll छोटा होना चाहिए"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "A rule does cover it.",
+          "hi": "नियम है।"
+         },
+         {
+          "en": "Two students cannot share a roll.",
+          "hi": "दो विद्यार्थी एक roll नहीं रख सकते।"
+         },
+         {
+          "en": "A number can still repeat.",
+          "hi": "संख्या फिर भी दोहरा सकती है।"
+         },
+         {
+          "en": "Length does not decide it.",
+          "hi": "लंबाई यह तय नहीं करती।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A hospital database lets doctors read records and lets clerks add a new patient, and nobody may delete a record.",
+       "hi": "अस्पताल का database डॉक्टरों को दर्ज पढ़ने देता है और क्लर्कों को नया मरीज़ जोड़ने देता है, और कोई दर्ज नहीं हटा सकता।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is this an example of?",
+         "hi": "यह किसका उदाहरण है?"
+        },
+        "options": [
+         {
+          "en": "Redundancy",
+          "hi": "दोहराव"
+         },
+         {
+          "en": "A backup",
+          "hi": "बैकअप"
+         },
+         {
+          "en": "Access control by the DBMS",
+          "hi": "DBMS का पहुँच नियंत्रण"
+         },
+         {
+          "en": "A schema",
+          "hi": "नक्शा"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Redundancy is a repeated fact.",
+          "hi": "दोहराव दोहराई बात है।"
+         },
+         {
+          "en": "A backup is a copy kept for recovery.",
+          "hi": "बैकअप वापसी के लिए रखी नकल है।"
+         },
+         {
+          "en": "The software decides who may do what.",
+          "hi": "सॉफ़्टवेयर तय करता है कौन क्या कर सकता है।"
+         },
+         {
+          "en": "The schema is the plan of tables.",
+          "hi": "नक्शा table का नक्शा है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Why is deleting records kept from the clerks?",
+         "hi": "क्लर्कों से हटाना क्यों रोका गया है?"
+        },
+        "options": [
+         {
+          "en": "Clerks cannot type",
+          "hi": "क्लर्क टाइप नहीं कर सकते"
+         },
+         {
+          "en": "The table is too small",
+          "hi": "table बहुत छोटी है"
+         },
+         {
+          "en": "There is no reason",
+          "hi": "कोई वजह नहीं"
+         },
+         {
+          "en": "A deleted record may be needed later",
+          "hi": "हटाया दर्ज बाद में चाहिए हो सकता है"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Typing is not the issue.",
+          "hi": "टाइपिंग दिक्कत नहीं।"
+         },
+         {
+          "en": "Size is not the issue.",
+          "hi": "आकार दिक्कत नहीं।"
+         },
+         {
+          "en": "There is a reason.",
+          "hi": "वजह है।"
+         },
+         {
+          "en": "Records carry medical history.",
+          "hi": "दर्ज में इलाज का इतिहास है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What keeps two users from overwriting each other's changes?",
+       "hi": "दो उपयोगकर्ताओं को एक-दूसरे के बदलाव मिटाने से क्या रोकता है?"
+      },
+      "options": [
+       {
+        "en": "The DBMS",
+        "hi": "डेटाबेस प्रबंधन तंत्र"
+       },
+       {
+        "en": "The schema",
+        "hi": "नक्शा"
+       },
+       {
+        "en": "The printer",
+        "hi": "प्रिंटर"
+       },
+       {
+        "en": "The file name",
+        "hi": "फ़ाइल का नाम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The software manages sharing.",
+        "hi": "सॉफ़्टवेयर साझा करना सँभालता है।"
+       },
+       {
+        "en": "The schema is the plan.",
+        "hi": "नक्शा नक्शा है।"
+       },
+       {
+        "en": "A printer only prints.",
+        "hi": "प्रिंटर सिर्फ़ छापता है।"
+       },
+       {
+        "en": "A name is a label.",
+        "hi": "नाम लेबल है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Relational data model and the properties of a relation",
+    "hi": "संबंधात्मक डेटा मॉडल और संबंध के गुण"
+   },
+   "short": {
+    "en": "Tables with strict rules",
+    "hi": "कड़े नियमों वाली table"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Use the words relation, tuple and attribute correctly.",
+     "hi": "relation, tuple और attribute शब्द ठीक इस्तेमाल करना।"
+    },
+    {
+     "en": "Say three properties every relation must have.",
+     "hi": "बताना कि हर संबंध में कौन से तीन गुण होने चाहिए।"
+    }
+   ],
+   "ncert": [
+    "8.4"
+   ],
+   "terms": [
+    {
+     "en": "relation",
+     "hi": "संबंध",
+     "gloss": {
+      "en": "A table with a fixed set of columns and no duplicate rows.",
+      "hi": "तय स्तंभों वाली table जिसमें कोई पंक्ति दोहराई न हो।"
+     }
+    },
+    {
+     "en": "tuple",
+     "hi": "पंक्ति-समूह",
+     "gloss": {
+      "en": "One row of a relation, holding one value for each attribute.",
+      "hi": "संबंध की एक पंक्ति, जिसमें हर विशेषता का एक मान हो।"
+     }
+    },
+    {
+     "en": "attribute",
+     "hi": "विशेषता",
+     "gloss": {
+      "en": "One column of a relation, naming one kind of value.",
+      "hi": "संबंध का एक स्तंभ, जो एक तरह के मान का नाम बताता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 8.3: the schema is the plan of the tables",
+      "hi": "इस चैप्टर का टॉपिक 8.3: नक्शा table का नक्शा है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a constraint?",
+       "hi": "नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "A backup copy",
+        "hi": "बैकअप नकल"
+       },
+       {
+        "en": "A rule every entry must obey",
+        "hi": "हर प्रविष्टि को मानने वाला नियम"
+       },
+       {
+        "en": "A kind of table",
+        "hi": "एक तरह की table"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A backup is a copy.",
+        "hi": "बैकअप नकल है।"
+       },
+       {
+        "en": "It rejects a wrong entry.",
+        "hi": "वह गलत प्रविष्टि मना करता है।"
+       },
+       {
+        "en": "A table holds records.",
+        "hi": "table दर्ज रखती है।"
+       },
+       {
+        "en": "A query asks a question.",
+        "hi": "query सवाल पूछती है।"
+       }
+      ],
+      "id": "t04-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two tables hold the same three students. One lists them Aman, Bhavna, Chetan and the other Chetan, Aman, Bhavna, and both are treated as the same relation.",
+      "hi": "दो table में वही तीन विद्यार्थी हैं। एक में Aman, Bhavna, Chetan हैं और दूसरी में Chetan, Aman, Bhavna, और दोनों को एक ही संबंध माना जाता है।"
+     },
+     "question": {
+      "en": "Why does the order of the rows not change the relation?",
+      "hi": "पंक्तियों का क्रम संबंध क्यों नहीं बदलता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Rows and columns under rules",
+      "hi": "नियमों के तहत पंक्तियाँ और स्तंभ"
+     },
+     "plain": {
+      "en": "A relation is a table with a fixed set of columns. Each tuple is one row holding one value for every attribute, and each attribute is one column.",
+      "hi": "संबंध तय स्तंभों वाली table है। हर पंक्ति-समूह एक पंक्ति है जिसमें हर विशेषता का एक मान होता है, और हर विशेषता एक स्तंभ है।"
+     },
+     "body": [
+      {
+       "en": "A relation has no duplicate rows, because a set holds each member once.",
+       "hi": "संबंध में कोई पंक्ति दोहराई नहीं जाती, क्योंकि समूह हर सदस्य को एक बार रखता है।"
+      },
+      {
+       "en": "The order of rows and of columns does not matter; only the values and the attribute names do.",
+       "hi": "पंक्तियों और स्तंभों का क्रम मायने नहीं रखता; मान और विशेषताओं के नाम मायने रखते हैं।"
+      },
+      {
+       "en": "Every cell holds one value only, so a list of phone numbers belongs in its own table.",
+       "hi": "हर कोठरी में एक ही मान होता है, इसलिए कई फ़ोन नंबरों की सूची अपनी अलग table में जाती है।"
+      },
+      {
+       "en": "Every value in a column comes from the same domain, such as marks from 0 to 100.",
+       "hi": "किसी स्तंभ का हर मान एक ही सीमा से आता है, जैसे अंक 0 से 100 तक।"
+      }
+     ],
+     "board": {
+      "en": "A relation is a table of tuples and attributes with no duplicate rows, one value per cell and no meaning in the order.",
+      "hi": "संबंध पंक्ति-समूहों और विशेषताओं की table है जिसमें कोई पंक्ति दोहराई नहीं, हर कोठरी में एक मान, और क्रम का कोई अर्थ नहीं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A relation and its rules",
+      "hi": "संबंध और उसके नियम"
+     },
+     "caption": {
+      "en": "A relation is a table with fixed columns, each tuple is one row, each attribute is one column, and no duplicate rows are allowed with one value per cell.",
+      "hi": "संबंध तय स्तंभों वाली table है, हर पंक्ति-समूह एक पंक्ति है, हर विशेषता एक स्तंभ है, और कोई पंक्ति दोहराई नहीं जाती और हर कोठरी में एक मान होता है।"
+     },
+     "alt": {
+      "en": "Four rows: a relation as a fixed table, a tuple as a row, an attribute as a column, and the rules against duplicates and multiple values.",
+      "hi": "चार पंक्तियाँ: संबंध का तय table होना, पंक्ति-समूह का पंक्ति होना, विशेषता का स्तंभ होना, और दोहराव और कई मानों के विरुद्ध नियम।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A relation and its rules",
+       "hi": "संबंध और उसके नियम"
+      },
+      "a0": {
+       "en": "a relation is a table with fixed columns",
+       "hi": "संबंध तय स्तंभों वाली table है"
+      },
+      "b0": {
+       "en": "each tuple is one row",
+       "hi": "हर पंक्ति एक पंक्ति-समूह है"
+      },
+      "c0": {
+       "en": "each attribute is one column",
+       "hi": "हर विशेषता एक स्तंभ है"
+      },
+      "d0": {
+       "en": "no duplicate rows and one value per cell",
+       "hi": "दोहराई पंक्ति नहीं, हर कोठरी में एक मान"
+      },
+      "n": {
+       "en": "Order never matters in a relation.",
+       "hi": "संबंध में क्रम मायने नहीं रखता।"
+      }
+     },
+     "notice": [
+      {
+       "en": "One value in one cell.",
+       "hi": "एक कोठरी में एक मान।"
+      },
+      {
+       "en": "Order is not information.",
+       "hi": "क्रम जानकारी नहीं है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A table has the attributes roll, name and phone, and one row holds roll 14, name Aman and two phone numbers. Why is this not a relation?",
+      "hi": "table में विशेषताएँ roll, name और phone हैं, और एक पंक्ति में roll 14, नाम Aman और दो फ़ोन नंबर हैं। यह संबंध क्यों नहीं है?"
+     },
+     "steps": [
+      {
+       "en": "A relation allows one value in each cell, and the phone cell holds two numbers.",
+       "hi": "संबंध हर कोठरी में एक मान देता है, और phone कोठरी में दो नंबर हैं।"
+      },
+      {
+       "en": "Splitting the two numbers into a separate table of phones fixes it, with roll and phone as its attributes.",
+       "hi": "दोनों नंबरों को phones की अलग table में बाँटने से यह ठीक हो जाता है, जिसकी विशेषताएँ roll और phone हों।"
+      },
+      {
+       "en": "Then each cell holds one number and the relation rule is met.",
+       "hi": "तब हर कोठरी में एक नंबर रहता है और संबंध का नियम पूरा होता है।"
+      },
+      {
+       "en": "The two tables stay linked by the roll attribute.",
+       "hi": "दोनों table roll विशेषता से जुड़ी रहती हैं।"
+      }
+     ],
+     "answer": {
+      "en": "The two numbers in one cell break the rule, and a separate phones table restores the relation.",
+      "hi": "एक कोठरी में दो नंबर नियम तोड़ते हैं, और अलग phones table संबंध फिर बना देती है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now two rows in the table are identical in every attribute.",
+       "hi": "अब table में दो पंक्तियाँ हर विशेषता में एक जैसी हैं।"
+      },
+      "shown": [
+       {
+        "en": "A relation holds each row once.",
+        "hi": "संबंध हर पंक्ति एक बार रखता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What must be done?",
+        "hi": "क्या करना होगा?"
+       },
+       "options": [
+        {
+         "en": "Change the attribute names",
+         "hi": "विशेषताओं के नाम बदलने होंगे"
+        },
+        {
+         "en": "Nothing",
+         "hi": "कुछ नहीं"
+        },
+        {
+         "en": "Remove the duplicate row",
+         "hi": "दोहराई पंक्ति हटानी होगी"
+        },
+        {
+         "en": "Add a third copy",
+         "hi": "तीसरी नकल जोड़नी होगी"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The names are fine.",
+         "hi": "नाम ठीक हैं।"
+        },
+        {
+         "en": "One row must go.",
+         "hi": "एक पंक्ति हटानी होगी।"
+        },
+        {
+         "en": "Duplicates are not allowed.",
+         "hi": "दोहराव की इजाज़त नहीं।"
+        },
+        {
+         "en": "A third copy adds the same problem.",
+         "hi": "तीसरी नकल वही दिक्कत जोड़ती है।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch08-rules",
+     "before": {
+      "en": "Predict which tables break a rule of a relation.",
+      "hi": "अंदाज़ा लगाओ कौन सी table संबंध का नियम तोड़ती है।"
+     },
+     "after": {
+      "en": "The tables with duplicate rows and with two values in one cell were the ones that broke a rule.",
+      "hi": "जिन table में पंक्तियाँ दोहराई थीं और जिनमें एक कोठरी में दो मान थे, वही नियम तोड़ती मिलीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Check one cell at a time and ask whether it holds exactly one value.",
+      "hi": "एक-एक कोठरी देखो और पूछो उसमें ठीक एक मान है या नहीं।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A cell holds the value Delhi. Does that break a rule of a relation?",
+       "hi": "एक कोठरी में मान Delhi है। क्या वह संबंध का नियम तोड़ता है?"
+      },
+      "options": [
+       {
+        "en": "Yes, it holds words",
+        "hi": "हाँ, उसमें शब्द है"
+       },
+       {
+        "en": "Yes, it is too short",
+        "hi": "हाँ, वह बहुत छोटा है"
+       },
+       {
+        "en": "Only if repeated",
+        "hi": "सिर्फ़ दोहराने पर"
+       },
+       {
+        "en": "No, one value in one cell is correct",
+        "hi": "नहीं, एक कोठरी में एक मान सही है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Words are allowed.",
+        "hi": "शब्द चलते हैं।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई मायने नहीं रखती।"
+       },
+       {
+        "en": "A repeat inside the cell would break it, not the word itself.",
+        "hi": "कोठरी में दोहराव तोड़ेगा, शब्द नहीं।"
+       },
+       {
+        "en": "One value per cell is the rule.",
+        "hi": "एक कोठरी में एक मान ही नियम है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The order of the rows is part of the relation.",
+      "hi": "पंक्तियों का क्रम संबंध का हिस्सा है।"
+     },
+     "right": {
+      "en": "A relation is a set of tuples, so two tables with the same rows in a different order are the same relation.",
+      "hi": "संबंध पंक्ति-समूहों का समूह है, इसलिए अलग क्रम में वही पंक्तियाँ रखने वाली दो table एक ही संबंध हैं।"
+     },
+     "why": {
+      "en": "Only the values and the attribute names carry meaning, and a set does not keep an order.",
+      "hi": "सिर्फ़ मान और विशेषताओं के नाम अर्थ रखते हैं, और समूह क्रम नहीं रखता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A relation is a table with a fixed set of columns.",
+       "hi": "संबंध तय स्तंभों वाली table है।"
+      },
+      {
+       "en": "A tuple is one row and an attribute is one column.",
+       "hi": "पंक्ति-समूह एक पंक्ति और विशेषता एक स्तंभ है।"
+      },
+      {
+       "en": "No duplicate rows are allowed.",
+       "hi": "कोई पंक्ति दोहराई नहीं जाती।"
+      },
+      {
+       "en": "Every cell holds one value, and the order means nothing.",
+       "hi": "हर कोठरी में एक मान, और क्रम का कोई अर्थ नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A relation is a set of tuples, and a set does not remember an order, so listing the same three students differently gives the same relation. What matters is which values sit under which attribute names.",
+      "hi": "संबंध पंक्ति-समूहों का समूह है, और समूह क्रम याद नहीं रखता, इसलिए वही तीन विद्यार्थी अलग क्रम में लिखने से वही संबंध बनता है। मायने यह रखता है कि कौन से मान किस विशेषता के नीचे हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a relation?",
+       "hi": "संबंध क्या है?"
+      },
+      "options": [
+       {
+        "en": "A table with fixed columns and no duplicate rows",
+        "hi": "तय स्तंभों वाली table जिसमें कोई पंक्ति दोहराई न हो"
+       },
+       {
+        "en": "One row",
+        "hi": "एक पंक्ति"
+       },
+       {
+        "en": "One column",
+        "hi": "एक स्तंभ"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is the definition.",
+        "hi": "यही परिभाषा है।"
+       },
+       {
+        "en": "A row is a tuple.",
+        "hi": "पंक्ति एक पंक्ति-समूह है।"
+       },
+       {
+        "en": "A column is an attribute.",
+        "hi": "स्तंभ एक विशेषता है।"
+       },
+       {
+        "en": "A query asks a question.",
+        "hi": "query सवाल पूछती है।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a tuple?",
+       "hi": "पंक्ति-समूह क्या है?"
+      },
+      "options": [
+       {
+        "en": "A rule",
+        "hi": "एक नियम"
+       },
+       {
+        "en": "One row of a relation",
+        "hi": "संबंध की एक पंक्ति"
+       },
+       {
+        "en": "One column",
+        "hi": "एक स्तंभ"
+       },
+       {
+        "en": "A whole table",
+        "hi": "पूरी table"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A rule is a constraint.",
+        "hi": "नियम एक बंधन है।"
+       },
+       {
+        "en": "A tuple holds one value per attribute.",
+        "hi": "पंक्ति-समूह हर विशेषता का एक मान रखता है।"
+       },
+       {
+        "en": "A column is an attribute.",
+        "hi": "स्तंभ विशेषता है।"
+       },
+       {
+        "en": "The table holds all tuples.",
+        "hi": "table सारे पंक्ति-समूह रखती है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many values may one cell hold?",
+       "hi": "एक कोठरी में कितने मान हो सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "As many as fit",
+        "hi": "जितने बैठें"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Space is not the limit.",
+        "hi": "जगह सीमा नहीं।"
+       },
+       {
+        "en": "A cell holds a value.",
+        "hi": "कोठरी मान रखती है।"
+       },
+       {
+        "en": "One value per cell is the rule.",
+        "hi": "हर कोठरी में एक मान ही नियम है।"
+       },
+       {
+        "en": "Two would break it.",
+        "hi": "दो तोड़ देंगे।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Two tables with the same rows in a different order are the same relation.",
+       "hi": "अलग क्रम में वही पंक्तियाँ रखने वाली दो table एक ही संबंध हैं।"
+      },
+      "reason": {
+       "en": "A relation is a set of tuples, and a set carries no order.",
+       "hi": "संबंध पंक्ति-समूहों का समूह है, और समूह क्रम नहीं रखता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A relation may hold the same row twice.",
+       "hi": "संबंध एक ही पंक्ति दो बार रख सकता है।"
+      },
+      "reason": {
+       "en": "A set holds each member once, so a repeated tuple is not a new tuple.",
+       "hi": "समूह हर सदस्य को एक बार रखता है, इसलिए दोहराया पंक्ति-समूह नया नहीं है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A table of students has the attributes roll, name and city, with the rows 14 Aman Pune, 15 Bhavna Delhi and 14 Aman Pune.",
+       "hi": "students की table में विशेषताएँ roll, name और city हैं, और पंक्तियाँ 14 Aman Pune, 15 Bhavna Delhi और 14 Aman Pune।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What breaks the rule here?",
+         "hi": "यहाँ कौन सा नियम टूटता है?"
+        },
+        "options": [
+         {
+          "en": "The city values",
+          "hi": "city के मान"
+         },
+         {
+          "en": "The number of columns",
+          "hi": "स्तंभों की गिनती"
+         },
+         {
+          "en": "Nothing",
+          "hi": "कुछ नहीं"
+         },
+         {
+          "en": "The duplicate row",
+          "hi": "दोहराई पंक्ति"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Cities are single values.",
+          "hi": "city एक-एक मान हैं।"
+         },
+         {
+          "en": "Three attributes are fine.",
+          "hi": "तीन विशेषताएँ ठीक हैं।"
+         },
+         {
+          "en": "A rule is broken.",
+          "hi": "नियम टूटता है।"
+         },
+         {
+          "en": "Two rows are identical.",
+          "hi": "दो पंक्तियाँ एक जैसी हैं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the relation after the fix?",
+         "hi": "सुधार के बाद संबंध क्या है?"
+        },
+        "options": [
+         {
+          "en": "Two rows: 14 Aman Pune and 15 Bhavna Delhi",
+          "hi": "दो पंक्तियाँ: 14 Aman Pune और 15 Bhavna Delhi"
+         },
+         {
+          "en": "Three rows",
+          "hi": "तीन पंक्तियाँ"
+         },
+         {
+          "en": "One row",
+          "hi": "एक पंक्ति"
+         },
+         {
+          "en": "No rows",
+          "hi": "कोई पंक्ति नहीं"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "The duplicate is removed.",
+          "hi": "दोहराई पंक्ति हट जाती है।"
+         },
+         {
+          "en": "Three would keep the duplicate.",
+          "hi": "तीन में दोहराव रहेगा।"
+         },
+         {
+          "en": "One row loses a student.",
+          "hi": "एक पंक्ति में एक विद्यार्थी छूटेगा।"
+         },
+         {
+          "en": "The table holds data.",
+          "hi": "table में डेटा है।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A shop's table has one row for each sale, with the attributes bill, item and amount, and one bill holds three items in one row.",
+       "hi": "दुकान की table में हर बिक्री के लिए एक पंक्ति है, विशेषताएँ bill, item और amount हैं, और एक बिल की एक पंक्ति में तीन सामान हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is wrong with the three items in one row?",
+         "hi": "एक पंक्ति में तीन सामान में क्या गड़बड़ है?"
+        },
+        "options": [
+         {
+          "en": "Nothing is wrong",
+          "hi": "कुछ गड़बड़ नहीं"
+         },
+         {
+          "en": "One cell holds more than one value",
+          "hi": "एक कोठरी में एक से ज़्यादा मान हैं"
+         },
+         {
+          "en": "The bill number is missing",
+          "hi": "बिल नंबर नहीं है"
+         },
+         {
+          "en": "The amount is a number",
+          "hi": "amount संख्या है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The rule is broken.",
+          "hi": "नियम टूटता है।"
+         },
+         {
+          "en": "The item cell holds three values.",
+          "hi": "item कोठरी में तीन मान हैं।"
+         },
+         {
+          "en": "The bill attribute is present.",
+          "hi": "bill विशेषता मौजूद है।"
+         },
+         {
+          "en": "An amount is a number by design.",
+          "hi": "amount संख्या ही होता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the fix?",
+         "hi": "हल क्या है?"
+        },
+        "options": [
+         {
+          "en": "Remove the amount",
+          "hi": "amount हटा दो"
+         },
+         {
+          "en": "Add a second table name",
+          "hi": "दूसरा table नाम जोड़ो"
+         },
+         {
+          "en": "One row per item",
+          "hi": "हर सामान के लिए एक पंक्ति"
+         },
+         {
+          "en": "One row for the whole shop",
+          "hi": "पूरी दुकान के लिए एक पंक्ति"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The amount is needed.",
+          "hi": "amount चाहिए।"
+         },
+         {
+          "en": "A name does not split the values.",
+          "hi": "नाम मान नहीं बाँटता।"
+         },
+         {
+          "en": "Each row then holds one item.",
+          "hi": "तब हर पंक्ति एक सामान रखती है।"
+         },
+         {
+          "en": "The shop has many sales.",
+          "hi": "दुकान में कई बिक्री हैं।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why must all values in a column come from one domain?",
+       "hi": "किसी स्तंभ के सारे मान एक ही सीमा से क्यों आने चाहिए?"
+      },
+      "options": [
+       {
+        "en": "So the table is small",
+        "hi": "ताकि table छोटी हो"
+       },
+       {
+        "en": "So the rows sort themselves",
+        "hi": "ताकि पंक्तियाँ ख़ुद क्रम में लगें"
+       },
+       {
+        "en": "So no backup is needed",
+        "hi": "ताकि बैकअप न चाहिए"
+       },
+       {
+        "en": "So comparisons in that column mean the same thing",
+        "hi": "ताकि उस स्तंभ की तुलनाओं का एक ही मतलब हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size is not the reason.",
+        "hi": "आकार वजह नहीं।"
+       },
+       {
+        "en": "Sorting is separate.",
+        "hi": "छँटाई अलग है।"
+       },
+       {
+        "en": "Backups are still needed.",
+        "hi": "बैकअप फिर भी चाहिए।"
+       },
+       {
+        "en": "A mark and a name cannot be compared.",
+        "hi": "अंक और नाम की तुलना नहीं हो सकती।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Keys: candidate, primary, composite and foreign",
+    "hi": "कुंजियाँ: उम्मीदवार, मुख्य, मिश्रित और विदेशी"
+   },
+   "short": {
+    "en": "How a row is identified",
+    "hi": "पंक्ति कैसे पहचानी जाती है"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Tell a candidate key from a primary key.",
+     "hi": "उम्मीदवार और मुख्य कुंजी में फ़र्क़ बताना।"
+    },
+    {
+     "en": "Say what a composite key and a foreign key do.",
+     "hi": "बताना कि मिश्रित और विदेशी कुंजी क्या करती हैं।"
+    }
+   ],
+   "ncert": [
+    "8.5"
+   ],
+   "terms": [
+    {
+     "en": "candidate key",
+     "hi": "उम्मीदवार कुंजी",
+     "gloss": {
+      "en": "A column or set of columns that can identify one row on its own.",
+      "hi": "एक स्तंभ या स्तंभों का समूह जो अकेले एक पंक्ति पहचान सके।"
+     }
+    },
+    {
+     "en": "primary key",
+     "hi": "मुख्य कुंजी",
+     "gloss": {
+      "en": "The candidate key that is chosen to identify the rows of a table.",
+      "hi": "वह उम्मीदवार कुंजी जिसे table की पंक्तियाँ पहचानने के लिए चुना जाए।"
+     }
+    },
+    {
+     "en": "foreign key",
+     "hi": "विदेशी कुंजी",
+     "gloss": {
+      "en": "A column in one table that holds the primary key of another table.",
+      "hi": "एक table का स्तंभ जो दूसरी table की मुख्य कुंजी रखता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 8.4: a relation allows no duplicate rows",
+      "hi": "इस चैप्टर का टॉपिक 8.4: संबंध में कोई पंक्ति दोहराई नहीं जाती"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a tuple?",
+       "hi": "पंक्ति-समूह क्या है?"
+      },
+      "options": [
+       {
+        "en": "One row of a relation",
+        "hi": "संबंध की एक पंक्ति"
+       },
+       {
+        "en": "One column",
+        "hi": "एक स्तंभ"
+       },
+       {
+        "en": "A whole table",
+        "hi": "पूरी table"
+       },
+       {
+        "en": "A rule",
+        "hi": "एक नियम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A tuple holds one value per attribute.",
+        "hi": "पंक्ति-समूह हर विशेषता का एक मान रखता है।"
+       },
+       {
+        "en": "A column is an attribute.",
+        "hi": "स्तंभ विशेषता है।"
+       },
+       {
+        "en": "The table holds all tuples.",
+        "hi": "table सारे पंक्ति-समूह रखती है।"
+       },
+       {
+        "en": "A rule is a constraint.",
+        "hi": "नियम बंधन है।"
+       }
+      ],
+      "id": "t05-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A class has two students called Aman. The office needs one column that tells them apart, and the roll number does it while the name does not.",
+      "hi": "कक्षा में दो विद्यार्थी Aman नाम के हैं। दफ़्तर को एक ऐसा स्तंभ चाहिए जो उन्हें अलग बताए, और roll number वह कर देता है जबकि नाम नहीं।"
+     },
+     "question": {
+      "en": "What makes a column fit to identify a row?",
+      "hi": "किसी स्तंभ को पंक्ति पहचानने लायक क्या बनाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Keys identify and keys link",
+      "hi": "कुंजियाँ पहचानती और जोड़ती हैं"
+     },
+     "plain": {
+      "en": "A candidate key is a column or set of columns that can identify one row on its own. The primary key is the candidate key chosen for the table, and a foreign key holds another table's primary key.",
+      "hi": "उम्मीदवार कुंजी एक स्तंभ या स्तंभों का समूह है जो अकेले एक पंक्ति पहचान सके। मुख्य कुंजी वह उम्मीदवार कुंजी है जो table के लिए चुनी जाती है, और विदेशी कुंजी दूसरी table की मुख्य कुंजी रखती है।"
+     },
+     "body": [
+      {
+       "en": "A candidate key must be unique for every row and must never be empty, so a name that repeats cannot serve.",
+       "hi": "उम्मीदवार कुंजी हर पंक्ति के लिए अलग होनी चाहिए और कभी खाली नहीं, इसलिए दोहराने वाला नाम काम नहीं आता।"
+      },
+      {
+       "en": "When two columns are needed together, such as class and roll, the key is called composite.",
+       "hi": "जब दो स्तंभ साथ चाहिए, जैसे class और roll, तो उस कुंजी को मिश्रित कहते हैं।"
+      },
+      {
+       "en": "A foreign key holds the primary key of another table, and that is what links a fee row to its student.",
+       "hi": "विदेशी कुंजी दूसरी table की मुख्य कुंजी रखती है, और इसी से फ़ीस की पंक्ति अपने विद्यार्थी से जुड़ती है।"
+      },
+      {
+       "en": "A foreign key value must exist in the other table, or the link points at nothing.",
+       "hi": "विदेशी कुंजी का मान दूसरी table में होना चाहिए, वरना जोड़ कहीं नहीं जाता।"
+      }
+     ],
+     "board": {
+      "en": "A candidate key can identify a row, the primary key is the chosen one, a composite key uses two columns, and a foreign key points at another table.",
+      "hi": "उम्मीदवार कुंजी पंक्ति पहचान सकती है, मुख्य कुंजी चुनी हुई है, मिश्रित कुंजी दो स्तंभ लेती है, और विदेशी कुंजी दूसरी table की ओर इशारा करती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Choosing and using keys",
+      "hi": "कुंजियाँ चुनना और इस्तेमाल करना"
+     },
+     "caption": {
+      "en": "A candidate key can identify one row, the primary key is the chosen one, a composite key uses two columns together, and a foreign key points at another table.",
+      "hi": "उम्मीदवार कुंजी एक पंक्ति पहचान सकती है, मुख्य कुंजी चुनी हुई होती है, मिश्रित कुंजी दो स्तंभ साथ लेती है, और विदेशी कुंजी दूसरी table की ओर इशारा करती है।"
+     },
+     "alt": {
+      "en": "Four rows: a candidate key identifying a row, the primary key as the chosen one, a composite key of two columns, and a foreign key pointing at another table.",
+      "hi": "चार पंक्तियाँ: उम्मीदवार कुंजी का पंक्ति पहचानना, मुख्य कुंजी का चुना हुआ होना, दो स्तंभों की मिश्रित कुंजी, और विदेशी कुंजी का दूसरी table की ओर इशारा करना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Choosing and using keys",
+       "hi": "कुंजियाँ चुनना और इस्तेमाल करना"
+      },
+      "a0": {
+       "en": "a candidate key can identify one row",
+       "hi": "उम्मीदवार कुंजी एक पंक्ति पहचान सकती है"
+      },
+      "b0": {
+       "en": "the primary key is the chosen one",
+       "hi": "मुख्य कुंजी चुनी हुई होती है"
+      },
+      "c0": {
+       "en": "a composite key uses two columns together",
+       "hi": "मिश्रित कुंजी दो स्तंभ साथ लेती है"
+      },
+      "d0": {
+       "en": "a foreign key points at another table",
+       "hi": "विदेशी कुंजी दूसरी table की ओर इशारा करती है"
+      },
+      "n": {
+       "en": "One key identifies, one key links.",
+       "hi": "एक कुंजी पहचानती, एक जोड़ती।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Unique and never empty.",
+       "hi": "अलग और कभी खाली नहीं।"
+      },
+      {
+       "en": "A link must land on a real row.",
+       "hi": "जोड़ को असली पंक्ति पर पहुँचना है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A students table has roll, name, class, city and phone. Which columns could be a candidate key, and which should be the primary key?",
+      "hi": "students table में roll, name, class, city और phone हैं। कौन से स्तंभ उम्मीदवार कुंजी हो सकते हैं, और किसे मुख्य कुंजी बनाना चाहिए?"
+     },
+     "steps": [
+      {
+       "en": "roll is different for every student and never empty, so it can identify a row.",
+       "hi": "roll हर विद्यार्थी के लिए अलग है और कभी खाली नहीं, इसलिए वह पंक्ति पहचान सकता है।"
+      },
+      {
+       "en": "name repeats, class and city repeat, so none of them can identify a row alone.",
+       "hi": "name दोहराता है, class और city दोहराते हैं, इसलिए इनमें से कोई अकेले पंक्ति नहीं पहचान सकता।"
+      },
+      {
+       "en": "phone is usually unique, so it is a candidate key as well, but a student may not have one.",
+       "hi": "phone आम तौर पर अलग होता है, इसलिए वह भी उम्मीदवार कुंजी है, पर विद्यार्थी के पास वह न हो सकता है।"
+      },
+      {
+       "en": "roll is chosen as the primary key because it is always present and short.",
+       "hi": "roll को मुख्य कुंजी चुना जाता है क्योंकि वह हमेशा मौजूद और छोटा है।"
+      }
+     ],
+     "answer": {
+      "en": "roll and possibly phone are candidate keys, and roll becomes the primary key.",
+      "hi": "roll और शायद phone उम्मीदवार कुंजियाँ हैं, और roll मुख्य कुंजी बनता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the school adds a fees table with the columns roll and amount.",
+       "hi": "अब स्कूल fees की table जोड़ता है जिसके स्तंभ roll और amount हैं।"
+      },
+      "shown": [
+       {
+        "en": "roll is the primary key of students.",
+        "hi": "roll, students की मुख्य कुंजी है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is roll in the fees table?",
+        "hi": "fees table में roll क्या है?"
+       },
+       "options": [
+        {
+         "en": "A composite key",
+         "hi": "मिश्रित कुंजी"
+        },
+        {
+         "en": "A foreign key",
+         "hi": "विदेशी कुंजी"
+        },
+        {
+         "en": "The primary key",
+         "hi": "मुख्य कुंजी"
+        },
+        {
+         "en": "A candidate key",
+         "hi": "उम्मीदवार कुंजी"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "One column alone is not composite.",
+         "hi": "अकेला स्तंभ मिश्रित नहीं।"
+        },
+        {
+         "en": "It points at the students table.",
+         "hi": "वह students table की ओर इशारा करता है।"
+        },
+        {
+         "en": "A fee row needs its own key.",
+         "hi": "फ़ीस की पंक्ति को अपनी कुंजी चाहिए।"
+        },
+        {
+         "en": "It is unique there too, but its role here is the link.",
+         "hi": "वहाँ भी अलग है, पर यहाँ उसका काम जोड़ना है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch08-keys",
+     "before": {
+      "en": "Predict which columns can identify a row on their own.",
+      "hi": "अंदाज़ा लगाओ कौन से स्तंभ अकेले पंक्ति पहचान सकते हैं।"
+     },
+     "after": {
+      "en": "Only the unique and never-empty columns were candidate keys, and the chosen one became the primary key.",
+      "hi": "सिर्फ़ अलग और कभी खाली न होने वाले स्तंभ उम्मीदवार कुंजियाँ थे, और उनमें से चुना हुआ मुख्य कुंजी बना।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether the column can repeat or be empty.",
+      "hi": "पूछो क्या स्तंभ दोहरा सकता है या खाली हो सकता है।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Can the class column be a primary key of a students table?",
+       "hi": "क्या class स्तंभ students table की मुख्य कुंजी बन सकता है?"
+      },
+      "options": [
+       {
+        "en": "Yes, if the class is small",
+        "hi": "हाँ, अगर कक्षा छोटी हो"
+       },
+       {
+        "en": "Only with a name",
+        "hi": "सिर्फ़ नाम के साथ"
+       },
+       {
+        "en": "No, many students share a class",
+        "hi": "नहीं, एक कक्षा में कई विद्यार्थी हैं"
+       },
+       {
+        "en": "Yes, it is a number",
+        "hi": "हाँ, वह संख्या है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Size does not fix the repeat.",
+        "hi": "आकार दोहराव नहीं सुधारता।"
+       },
+       {
+        "en": "A name repeats too.",
+        "hi": "नाम भी दोहराता है।"
+       },
+       {
+        "en": "It repeats for every student in the class.",
+        "hi": "वह कक्षा के हर विद्यार्थी के लिए दोहराता है।"
+       },
+       {
+        "en": "Being a number does not make it unique.",
+        "hi": "संख्या होना उसे अलग नहीं बनाता।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any column can be the primary key.",
+      "hi": "कोई भी स्तंभ मुख्य कुंजी बन सकता है।"
+     },
+     "right": {
+      "en": "Only a column that is unique and never empty can identify a row.",
+      "hi": "सिर्फ़ वह स्तंभ जो अलग और कभी खाली न हो, पंक्ति पहचान सकता है।"
+     },
+     "why": {
+      "en": "A key that repeats cannot tell two rows apart, and an empty key points at nothing.",
+      "hi": "दोहराने वाली कुंजी दो पंक्तियाँ अलग नहीं बता सकती, और खाली कुंजी कहीं नहीं पहुँचती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A candidate key can identify one row on its own.",
+       "hi": "उम्मीदवार कुंजी अकेले एक पंक्ति पहचान सकती है।"
+      },
+      {
+       "en": "The primary key is the candidate key chosen for the table.",
+       "hi": "मुख्य कुंजी table के लिए चुनी उम्मीदवार कुंजी है।"
+      },
+      {
+       "en": "A composite key uses two columns together.",
+       "hi": "मिश्रित कुंजी दो स्तंभ साथ लेती है।"
+      },
+      {
+       "en": "A foreign key holds another table's primary key.",
+       "hi": "विदेशी कुंजी दूसरी table की मुख्य कुंजी रखती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A column identifies a row when no two rows share its value and no row leaves it empty, which is why the roll number works and the name does not. The school then chooses roll as the primary key and uses it in other tables as a foreign key.",
+      "hi": "स्तंभ पंक्ति तभी पहचानता है जब किन्हीं दो पंक्तियों का मान एक न हो और कोई पंक्ति उसे खाली न छोड़े, इसीलिए roll number काम करता है और नाम नहीं। फिर स्कूल roll को मुख्य कुंजी चुनता है और दूसरी table में उसे विदेशी कुंजी की तरह इस्तेमाल करता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The roll number identifies the row and the foreign key links the fee row to it. That also answers the chapter question: one table of students holds each fact once, and a query follows the roll to find a row.",
+      "hi": "roll number पंक्ति पहचानता है और विदेशी कुंजी फ़ीस की पंक्ति उससे जोड़ती है। इससे चैप्टर का सवाल भी हल होता है: students की एक table हर बात एक बार रखती है, और query roll का पीछा करके पंक्ति ढूँढ़ लेती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a candidate key?",
+       "hi": "उम्मीदवार कुंजी क्या है?"
+      },
+      "options": [
+       {
+        "en": "Any column",
+        "hi": "कोई भी स्तंभ"
+       },
+       {
+        "en": "A column that repeats",
+        "hi": "दोहराने वाला स्तंभ"
+       },
+       {
+        "en": "A query",
+        "hi": "एक query"
+       },
+       {
+        "en": "A column that can identify one row on its own",
+        "hi": "एक स्तंभ जो अकेले एक पंक्ति पहचान सके"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A repeating column cannot.",
+        "hi": "दोहराने वाला स्तंभ नहीं कर सकता।"
+       },
+       {
+        "en": "Repeating rules it out.",
+        "hi": "दोहराव उसे रोक देता है।"
+       },
+       {
+        "en": "A query asks a question.",
+        "hi": "query सवाल पूछती है।"
+       },
+       {
+        "en": "It identifies a row by itself.",
+        "hi": "वह अकेले पंक्ति पहचानती है।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the primary key?",
+       "hi": "मुख्य कुंजी क्या है?"
+      },
+      "options": [
+       {
+        "en": "The candidate key chosen for the table",
+        "hi": "table के लिए चुनी उम्मीदवार कुंजी"
+       },
+       {
+        "en": "Every candidate key",
+        "hi": "हर उम्मीदवार कुंजी"
+       },
+       {
+        "en": "A key from another table",
+        "hi": "दूसरी table की कुंजी"
+       },
+       {
+        "en": "The longest column",
+        "hi": "सबसे लंबा स्तंभ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One key is chosen as the main one.",
+        "hi": "एक कुंजी मुख्य बनाई जाती है।"
+       },
+       {
+        "en": "Only one is chosen.",
+        "hi": "सिर्फ़ एक चुनी जाती है।"
+       },
+       {
+        "en": "A key from another table is a foreign key.",
+        "hi": "दूसरी table की कुंजी विदेशी कुंजी है।"
+       },
+       {
+        "en": "Length does not decide it.",
+        "hi": "लंबाई यह तय नहीं करती।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a foreign key do?",
+       "hi": "विदेशी कुंजी क्या करती है?"
+      },
+      "options": [
+       {
+        "en": "It backs up the table",
+        "hi": "वह table का बैकअप लेती है"
+       },
+       {
+        "en": "It holds another table's primary key",
+        "hi": "वह दूसरी table की मुख्य कुंजी रखती है"
+       },
+       {
+        "en": "It sorts the table",
+        "hi": "वह table छाँटती है"
+       },
+       {
+        "en": "It hides a column",
+        "hi": "वह स्तंभ छिपाती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Backups are separate.",
+        "hi": "बैकअप अलग हैं।"
+       },
+       {
+        "en": "That is what links two tables.",
+        "hi": "इसी से दो table जुड़ती हैं।"
+       },
+       {
+        "en": "Sorting is separate.",
+        "hi": "छँटाई अलग है।"
+       },
+       {
+        "en": "Nothing is hidden.",
+        "hi": "कुछ नहीं छिपता।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A column that repeats can be a primary key.",
+       "hi": "दोहराने वाला स्तंभ मुख्य कुंजी बन सकता है।"
+      },
+      "reason": {
+       "en": "A key that repeats cannot tell two rows apart, so it fails the one job a key has.",
+       "hi": "दोहराने वाली कुंजी दो पंक्तियाँ अलग नहीं बता सकती, इसलिए वह कुंजी का एक ही काम चूक जाती है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A foreign key value must exist in the other table.",
+       "hi": "विदेशी कुंजी का मान दूसरी table में होना चाहिए।"
+      },
+      "reason": {
+       "en": "The key is a link, and a link to a row that does not exist points nowhere.",
+       "hi": "कुंजी जोड़ है, और न होने वाली पंक्ति का जोड़ कहीं नहीं पहुँचता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A library's loans table has the columns book_id, member_id and date, and neither column alone is unique but the pair is.",
+       "hi": "पुस्तकालय की loans table में स्तंभ book_id, member_id और date हैं, और कोई स्तंभ अकेले अलग नहीं, पर जोड़ा अलग है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What kind of key is the pair?",
+         "hi": "वह जोड़ा किस तरह की कुंजी है?"
+        },
+        "options": [
+         {
+          "en": "A single primary key",
+          "hi": "एक अकेली मुख्य कुंजी"
+         },
+         {
+          "en": "Not a key",
+          "hi": "कुंजी नहीं"
+         },
+         {
+          "en": "A composite key",
+          "hi": "मिश्रित कुंजी"
+         },
+         {
+          "en": "A foreign key",
+          "hi": "विदेशी कुंजी"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "One column alone is not unique.",
+          "hi": "एक स्तंभ अकेले अलग नहीं।"
+         },
+         {
+          "en": "The pair does identify a row.",
+          "hi": "जोड़ा पंक्ति पहचानता है।"
+         },
+         {
+          "en": "Two columns together identify the row.",
+          "hi": "दो स्तंभ मिलकर पंक्ति पहचानते हैं।"
+         },
+         {
+          "en": "A foreign key points at another table.",
+          "hi": "विदेशी कुंजी दूसरी table की ओर इशारा करती है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is member_id in this table?",
+         "hi": "इस table में member_id क्या है?"
+        },
+        "options": [
+         {
+          "en": "The primary key",
+          "hi": "मुख्य कुंजी"
+         },
+         {
+          "en": "A query",
+          "hi": "सवाल"
+         },
+         {
+          "en": "A schema",
+          "hi": "नक्शा"
+         },
+         {
+          "en": "A foreign key to the members table",
+          "hi": "members table की विदेशी कुंजी"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The primary key is the pair.",
+          "hi": "मुख्य कुंजी जोड़ा है।"
+         },
+         {
+          "en": "A query is a question.",
+          "hi": "query सवाल है।"
+         },
+         {
+          "en": "The schema is the plan.",
+          "hi": "नक्शा नक्शा है।"
+         },
+         {
+          "en": "It holds the member's key from the members table.",
+          "hi": "वह members table से सदस्य की कुंजी रखता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school's students table has roll as its primary key, and the marks table holds the columns roll and subject.",
+       "hi": "स्कूल की students table में roll मुख्य कुंजी है, और marks table में स्तंभ roll और subject हैं।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Why can marks not hold a roll that students does not have?",
+         "hi": "marks में वह roll क्यों नहीं हो सकता जो students में नहीं है?"
+        },
+        "options": [
+         {
+          "en": "The foreign key would point at nothing",
+          "hi": "विदेशी कुंजी कहीं नहीं पहुँचेगी"
+         },
+         {
+          "en": "The table would be too long",
+          "hi": "table बहुत लंबी हो जाएगी"
+         },
+         {
+          "en": "The subject would repeat",
+          "hi": "subject दोहरा जाएगा"
+         },
+         {
+          "en": "There is no reason",
+          "hi": "कोई वजह नहीं"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Every foreign key value must exist in the other table.",
+          "hi": "हर विदेशी कुंजी का मान दूसरी table में होना चाहिए।"
+         },
+         {
+          "en": "Length is not the reason.",
+          "hi": "लंबाई वजह नहीं।"
+         },
+         {
+          "en": "Subject repeats anyway.",
+          "hi": "subject फिर भी दोहराता है।"
+         },
+         {
+          "en": "There is a reason.",
+          "hi": "वजह है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What is the pair roll and subject in marks?",
+         "hi": "marks में roll और subject का जोड़ा क्या है?"
+        },
+        "options": [
+         {
+          "en": "Not a key",
+          "hi": "कुंजी नहीं"
+         },
+         {
+          "en": "A composite key",
+          "hi": "मिश्रित कुंजी"
+         },
+         {
+          "en": "Two foreign keys only",
+          "hi": "सिर्फ़ दो विदेशी कुंजियाँ"
+         },
+         {
+          "en": "A single primary key",
+          "hi": "एक अकेली मुख्य कुंजी"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "They do identify a row.",
+          "hi": "वे पंक्ति पहचानते हैं।"
+         },
+         {
+          "en": "Together they identify one mark.",
+          "hi": "मिलकर वे एक अंक पहचानते हैं।"
+         },
+         {
+          "en": "roll is foreign, subject is not.",
+          "hi": "roll विदेशी है, subject नहीं।"
+         },
+         {
+          "en": "One column alone repeats.",
+          "hi": "एक स्तंभ अकेले दोहराता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What must be true of a primary key's values?",
+       "hi": "मुख्य कुंजी के मानों में क्या सच होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Always short",
+        "hi": "हमेशा छोटे"
+       },
+       {
+        "en": "Always sorted",
+        "hi": "हमेशा क्रम में"
+       },
+       {
+        "en": "Unique and never empty",
+        "hi": "अलग और कभी खाली नहीं"
+       },
+       {
+        "en": "Always numbers",
+        "hi": "हमेशा संख्याएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Length is not required.",
+        "hi": "लंबाई ज़रूरी नहीं।"
+       },
+       {
+        "en": "Order is not required.",
+        "hi": "क्रम ज़रूरी नहीं।"
+       },
+       {
+        "en": "Both conditions are needed.",
+        "hi": "दोनों शर्तें चाहिए।"
+       },
+       {
+        "en": "Words can serve as keys.",
+        "hi": "शब्द भी कुंजी बन सकते हैं।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is a database?",
+     "hi": "database क्या है?"
+    },
+    "options": [
+     {
+      "en": "One long file",
+      "hi": "एक लंबी फ़ाइल"
+     },
+     {
+      "en": "A chart of numbers",
+      "hi": "संख्याओं का चार्ट"
+     },
+     {
+      "en": "A single row",
+      "hi": "एक अकेली पंक्ति"
+     },
+     {
+      "en": "An organised collection of related records",
+      "hi": "जुड़े दर्ज का सुव्यवस्थित संग्रह"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "A file has no fields to ask about.",
+      "hi": "फ़ाइल में पूछने के लिए फ़ील्ड नहीं।"
+     },
+     {
+      "en": "A chart is a picture.",
+      "hi": "चार्ट तस्वीर है।"
+     },
+     {
+      "en": "A row is one record.",
+      "hi": "पंक्ति एक दर्ज है।"
+     },
+     {
+      "en": "Records are kept together in order.",
+      "hi": "दर्ज क्रम से साथ रखे जाते हैं।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which problem means two copies of one fact no longer agree?",
+     "hi": "कौन सी दिक्कत का मतलब है कि एक बात की दो नकलें अब नहीं मिलतीं?"
+    },
+    "options": [
+     {
+      "en": "Inconsistency",
+      "hi": "असंगति"
+     },
+     {
+      "en": "Redundancy",
+      "hi": "दोहराव"
+     },
+     {
+      "en": "A query",
+      "hi": "सवाल"
+     },
+     {
+      "en": "A schema",
+      "hi": "नक्शा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The copies drifted apart.",
+      "hi": "नकलें अलग हो गईं।"
+     },
+     {
+      "en": "Redundancy is the second copy itself.",
+      "hi": "दोहराव दूसरी नकल है।"
+     },
+     {
+      "en": "A query asks a question.",
+      "hi": "query सवाल पूछती है।"
+     },
+     {
+      "en": "The schema is the plan.",
+      "hi": "नक्शा नक्शा है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is a constraint?",
+     "hi": "नियम क्या है?"
+    },
+    "options": [
+     {
+      "en": "A backup copy",
+      "hi": "बैकअप नकल"
+     },
+     {
+      "en": "A rule every entry must obey",
+      "hi": "हर प्रविष्टि को मानने वाला नियम"
+     },
+     {
+      "en": "A kind of table",
+      "hi": "एक तरह की table"
+     },
+     {
+      "en": "A query",
+      "hi": "एक query"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A backup is a copy.",
+      "hi": "बैकअप नकल है।"
+     },
+     {
+      "en": "It rejects a wrong entry.",
+      "hi": "वह गलत प्रविष्टि मना करता है।"
+     },
+     {
+      "en": "A table holds records.",
+      "hi": "table दर्ज रखती है।"
+     },
+     {
+      "en": "A query asks a question.",
+      "hi": "query सवाल पूछती है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "How many values may one cell of a relation hold?",
+     "hi": "संबंध की एक कोठरी में कितने मान हो सकते हैं?"
+    },
+    "options": [
+     {
+      "en": "As many as fit",
+      "hi": "जितने बैठें"
+     },
+     {
+      "en": "None",
+      "hi": "कोई नहीं"
+     },
+     {
+      "en": "One",
+      "hi": "एक"
+     },
+     {
+      "en": "Two",
+      "hi": "दो"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Space is not the limit.",
+      "hi": "जगह सीमा नहीं।"
+     },
+     {
+      "en": "A cell holds a value.",
+      "hi": "कोठरी मान रखती है।"
+     },
+     {
+      "en": "One value per cell is the rule.",
+      "hi": "हर कोठरी में एक मान ही नियम है।"
+     },
+     {
+      "en": "Two would break it.",
+      "hi": "दो तोड़ देंगे।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which column can be a primary key?",
+     "hi": "कौन सा स्तंभ मुख्य कुंजी बन सकता है?"
+    },
+    "options": [
+     {
+      "en": "A city name",
+      "hi": "शहर का नाम"
+     },
+     {
+      "en": "A class number",
+      "hi": "कक्षा की संख्या"
+     },
+     {
+      "en": "A student's name",
+      "hi": "विद्यार्थी का नाम"
+     },
+     {
+      "en": "A roll number that never repeats",
+      "hi": "roll number जो कभी न दोहराए"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Cities repeat.",
+      "hi": "शहर दोहराते हैं।"
+     },
+     {
+      "en": "Classes repeat.",
+      "hi": "कक्षाएँ दोहराती हैं।"
+     },
+     {
+      "en": "Names repeat.",
+      "hi": "नाम दोहराते हैं।"
+     },
+     {
+      "en": "Unique and never empty is the test.",
+      "hi": "अलग और कभी खाली न हो, यही कसौटी है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is a foreign key?",
+     "hi": "विदेशी कुंजी क्या है?"
+    },
+    "options": [
+     {
+      "en": "A column holding another table's primary key",
+      "hi": "दूसरी table की मुख्य कुंजी रखने वाला स्तंभ"
+     },
+     {
+      "en": "A key from a foreign country",
+      "hi": "विदेश से आई कुंजी"
+     },
+     {
+      "en": "A key that repeats",
+      "hi": "दोहराने वाली कुंजी"
+     },
+     {
+      "en": "The longest column",
+      "hi": "सबसे लंबा स्तंभ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "It links the two tables.",
+      "hi": "वह दोनों table जोड़ती है।"
+     },
+     {
+      "en": "The name has nothing to do with countries.",
+      "hi": "नाम का देश से लेना-देना नहीं।"
+     },
+     {
+      "en": "A repeating key identifies nothing.",
+      "hi": "दोहराने वाली कुंजी कुछ पहचानती नहीं।"
+     },
+     {
+      "en": "Length does not decide it.",
+      "hi": "लंबाई यह तय नहीं करती।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A school keeps a students file and a fees file, both with roll and class. A student moves to another class and only the students file is corrected. What has happened?",
+     "hi": "स्कूल students फ़ाइल और fees फ़ाइल रखता है, दोनों में roll और class हैं। एक विद्यार्थी दूसरी कक्षा में जाता है और सिर्फ़ students फ़ाइल सुधरती है। क्या हुआ?"
+    },
+    "options": [
+     {
+      "en": "The fees were paid twice",
+      "hi": "फ़ीस दो बार दी गई"
+     },
+     {
+      "en": "Inconsistency, because the two copies now disagree",
+      "hi": "असंगति, क्योंकि दोनों नकलें अब नहीं मिलतीं"
+     },
+     {
+      "en": "Nothing, the files are separate",
+      "hi": "कुछ नहीं, फ़ाइलें अलग हैं"
+     },
+     {
+      "en": "The roll number changed",
+      "hi": "roll number बदल गया"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No payment is mentioned.",
+      "hi": "भुगतान का ज़िक्र नहीं।"
+     },
+     {
+      "en": "The class is stored twice and now differs.",
+      "hi": "class दो बार रखी है और अब अलग है।"
+     },
+     {
+      "en": "Separate files are exactly the problem.",
+      "hi": "अलग फ़ाइलें ही दिक्कत हैं।"
+     },
+     {
+      "en": "Nothing says the roll changed.",
+      "hi": "roll बदलने की बात नहीं।"
+     }
+    ],
+    "id": "test-q7",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A database stores one fact once, so a correction reaches every use.",
+     "hi": "database एक बात एक बार रखता है, इसलिए सुधार हर जगह पहुँचता है।"
+    },
+    "reason": {
+     "en": "With one copy there is nothing to drift apart, so every query reads the corrected value.",
+     "hi": "एक नकल हो तो अलग होने को कुछ नहीं, इसलिए हर query सुधरा मान पढ़ती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A relation may hold the same row twice.",
+     "hi": "संबंध एक ही पंक्ति दो बार रख सकता है।"
+    },
+    "reason": {
+     "en": "A set holds each member once, so a repeated tuple is not a new tuple.",
+     "hi": "समूह हर सदस्य को एक बार रखता है, इसलिए दोहराया पंक्ति-समूह नया नहीं है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A DBMS is needed only to save disk space.",
+     "hi": "DBMS सिर्फ़ जगह बचाने के लिए चाहिए।"
+    },
+    "reason": {
+     "en": "Its gain is the rules, the sharing and the recoverable records, not the size on the disk.",
+     "hi": "उसका फ़ायदा नियम, साझा करना और वापस पाने योग्य दर्ज हैं, डिस्क पर जगह नहीं।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A foreign key may hold a value that no row of the other table has.",
+     "hi": "विदेशी कुंजी ऐसा मान रख सकती है जो दूसरी table की किसी पंक्ति में न हो।"
+    },
+    "reason": {
+     "en": "The key is a link, so a value with no matching row points at nothing and breaks the link.",
+     "hi": "कुंजी जोड़ है, इसलिए बिना मिलती पंक्ति वाला मान कहीं नहीं पहुँचता और जोड़ टूट जाता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school's students table has the attributes roll, name, class and city, with the rows 14 Aman 12 Pune, 15 Bhavna 12 Delhi and 14 Aman 12 Pune.",
+     "hi": "स्कूल की students table में विशेषताएँ roll, name, class और city हैं, और पंक्तियाँ 14 Aman 12 Pune, 15 Bhavna 12 Delhi और 14 Aman 12 Pune।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is wrong with the table?",
+       "hi": "table में क्या गड़बड़ है?"
+      },
+      "options": [
+       {
+        "en": "There are four attributes",
+        "hi": "चार विशेषताएँ हैं"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "Two rows are identical",
+        "hi": "दो पंक्तियाँ एक जैसी हैं"
+       },
+       {
+        "en": "A city is missing",
+        "hi": "एक city नहीं है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Four attributes are allowed.",
+        "hi": "चार विशेषताएँ चलती हैं।"
+       },
+       {
+        "en": "The duplicate breaks the rule.",
+        "hi": "दोहराव नियम तोड़ता है।"
+       },
+       {
+        "en": "The first and third rows match exactly.",
+        "hi": "पहली और तीसरी पंक्ति पूरी तरह मिलती हैं।"
+       },
+       {
+        "en": "Both cities are present.",
+        "hi": "दोनों city मौजूद हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which attribute can be the primary key?",
+       "hi": "कौन सी विशेषता मुख्य कुंजी बन सकती है?"
+      },
+      "options": [
+       {
+        "en": "name",
+        "hi": "name शब्द"
+       },
+       {
+        "en": "class",
+        "hi": "class शब्द"
+       },
+       {
+        "en": "city",
+        "hi": "city शब्द"
+       },
+       {
+        "en": "roll",
+        "hi": "roll शब्द"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "name can repeat.",
+        "hi": "name दोहरा सकता है।"
+       },
+       {
+        "en": "class repeats.",
+        "hi": "class दोहराता है।"
+       },
+       {
+        "en": "city repeats.",
+        "hi": "city दोहराता है।"
+       },
+       {
+        "en": "roll is unique once the duplicate is removed.",
+        "hi": "दोहराव हटने पर roll अलग है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is 12 Delhi?",
+       "hi": "12 Delhi क्या है?"
+      },
+      "options": [
+       {
+        "en": "A value in the class field and one in the city field",
+        "hi": "class फ़ील्ड का एक मान और city फ़ील्ड का एक मान"
+       },
+       {
+        "en": "A record",
+        "hi": "दर्ज"
+       },
+       {
+        "en": "A field",
+        "hi": "फ़ील्ड"
+       },
+       {
+        "en": "A key",
+        "hi": "कुंजी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "They are two cells of one row.",
+        "hi": "वे एक पंक्ति की दो कोठरियाँ हैं।"
+       },
+       {
+        "en": "A record is the whole row.",
+        "hi": "दर्ज पूरी पंक्ति है।"
+       },
+       {
+        "en": "A field is a whole column.",
+        "hi": "फ़ील्ड पूरा स्तंभ है।"
+       },
+       {
+        "en": "A key identifies a row.",
+        "hi": "कुंजी पंक्ति पहचानती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the table after the duplicate is removed?",
+       "hi": "दोहराव हटने के बाद table क्या है?"
+      },
+      "options": [
+       {
+        "en": "No rows",
+        "hi": "कोई पंक्ति नहीं"
+       },
+       {
+        "en": "Two rows, 14 Aman 12 Pune and 15 Bhavna 12 Delhi",
+        "hi": "दो पंक्तियाँ, 14 Aman 12 Pune और 15 Bhavna 12 Delhi"
+       },
+       {
+        "en": "Three rows",
+        "hi": "तीन पंक्तियाँ"
+       },
+       {
+        "en": "One row",
+        "hi": "एक पंक्ति"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The table holds data.",
+        "hi": "table में डेटा है।"
+       },
+       {
+        "en": "Only the duplicate goes.",
+        "hi": "सिर्फ़ दोहराव हटता है।"
+       },
+       {
+        "en": "Three would keep it.",
+        "hi": "तीन में वह रहेगा।"
+       },
+       {
+        "en": "One row loses a student.",
+        "hi": "एक में एक विद्यार्थी छूटेगा।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A clinic's patients table has patient_id as its primary key, and its visits table holds patient_id, date and notes.",
+     "hi": "clinic की patients table में patient_id मुख्य कुंजी है, और visits table में patient_id, date और notes हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is patient_id in the visits table?",
+       "hi": "visits table में patient_id क्या है?"
+      },
+      "options": [
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       },
+       {
+        "en": "A schema",
+        "hi": "नक्शा"
+       },
+       {
+        "en": "A foreign key",
+        "hi": "विदेशी कुंजी"
+       },
+       {
+        "en": "The primary key",
+        "hi": "मुख्य कुंजी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "The schema is the plan.",
+        "hi": "नक्शा नक्शा है।"
+       },
+       {
+        "en": "It holds the patients table's key.",
+        "hi": "वह patients table की कुंजी रखता है।"
+       },
+       {
+        "en": "The primary key of visits is the pair.",
+        "hi": "visits की मुख्य कुंजी जोड़ा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What identifies one visit?",
+       "hi": "एक दौरे को क्या पहचानता है?"
+      },
+      "options": [
+       {
+        "en": "patient_id alone",
+        "hi": "अकेला patient_id"
+       },
+       {
+        "en": "date alone",
+        "hi": "अकेली date"
+       },
+       {
+        "en": "notes",
+        "hi": "notes शब्द"
+       },
+       {
+        "en": "patient_id and date together",
+        "hi": "patient_id और date मिलकर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One patient has many visits.",
+        "hi": "एक मरीज़ के कई दौरे हैं।"
+       },
+       {
+        "en": "Two patients can come on one date.",
+        "hi": "एक तारीख़ पर दो मरीज़ आ सकते हैं।"
+       },
+       {
+        "en": "Notes do not identify a row.",
+        "hi": "notes पंक्ति नहीं पहचानते।"
+       },
+       {
+        "en": "A patient can visit on two dates.",
+        "hi": "एक मरीज़ दो तारीख़ों पर आ सकता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why must patient_id exist in patients?",
+       "hi": "patient_id patients में क्यों होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "So the foreign key points at a real patient",
+        "hi": "ताकि विदेशी कुंजी असली मरीज़ पर पहुँचे"
+       },
+       {
+        "en": "So the table is long",
+        "hi": "ताकि table लंबी हो"
+       },
+       {
+        "en": "So the notes are short",
+        "hi": "ताकि notes छोटे हों"
+       },
+       {
+        "en": "No reason",
+        "hi": "कोई वजह नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A link must land on a row.",
+        "hi": "जोड़ को पंक्ति पर पहुँचना है।"
+       },
+       {
+        "en": "Length is not the point.",
+        "hi": "लंबाई बात नहीं।"
+       },
+       {
+        "en": "Notes are free text.",
+        "hi": "notes खुला पाठ हैं।"
+       },
+       {
+        "en": "There is a reason.",
+        "hi": "वजह है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the pair patient_id and date called?",
+       "hi": "patient_id और date के जोड़े को क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "A constraint",
+        "hi": "नियम"
+       },
+       {
+        "en": "A composite key",
+        "hi": "मिश्रित कुंजी"
+       },
+       {
+        "en": "A single primary key",
+        "hi": "अकेली मुख्य कुंजी"
+       },
+       {
+        "en": "A schema",
+        "hi": "नक्शा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A constraint is a rule.",
+        "hi": "नियम एक बंधन है।"
+       },
+       {
+        "en": "Two columns identify the row.",
+        "hi": "दो स्तंभ पंक्ति पहचानते हैं।"
+       },
+       {
+        "en": "Neither alone is unique.",
+        "hi": "कोई अकेला अलग नहीं।"
+       },
+       {
+        "en": "The schema is the plan.",
+        "hi": "नक्शा नक्शा है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop keeps sales and items files. The same item name is typed into both, and the item's price is stored in both.",
+     "hi": "दुकान sales और items फ़ाइलें रखती है। एक ही सामान का नाम दोनों में लिखा जाता है, और सामान की कीमत दोनों में रखी जाती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is storing the price twice an example of?",
+       "hi": "कीमत दो बार रखना किसका उदाहरण है?"
+      },
+      "options": [
+       {
+        "en": "A constraint",
+        "hi": "नियम"
+       },
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       },
+       {
+        "en": "Redundancy",
+        "hi": "दोहराव"
+       },
+       {
+        "en": "A foreign key",
+        "hi": "विदेशी कुंजी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A constraint is a rule.",
+        "hi": "नियम एक बंदन है।"
+       },
+       {
+        "en": "A query asks a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "The same fact is stored twice.",
+        "hi": "वही बात दो बार रखी है।"
+       },
+       {
+        "en": "A foreign key is a link, not a copy.",
+        "hi": "विदेशी कुंजी जोड़ है, नकल नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What follows when the price changes?",
+       "hi": "कीमत बदलने पर क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "Both change by themselves",
+        "hi": "दोनों अपने आप बदलती हैं"
+       },
+       {
+        "en": "The item is deleted",
+        "hi": "सामान हट जाता है"
+       },
+       {
+        "en": "Nothing changes",
+        "hi": "कुछ नहीं बदलता"
+       },
+       {
+        "en": "The two files can disagree",
+        "hi": "दोनों फ़ाइलें टकरा सकती हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Plain files do not follow each other.",
+        "hi": "सादी फ़ाइलें एक-दूसरे का पीछा नहीं करतीं।"
+       },
+       {
+        "en": "The item stays.",
+        "hi": "सामान रहता है।"
+       },
+       {
+        "en": "Both copies can change.",
+        "hi": "दोनों नकलें बदल सकती हैं।"
+       },
+       {
+        "en": "Nothing links the copies.",
+        "hi": "नकलों को कुछ जोड़ता नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does a database do instead?",
+       "hi": "database इसके बजाय क्या करता है?"
+      },
+      "options": [
+       {
+        "en": "Stores the price once and links by item id",
+        "hi": "कीमत एक बार रखता और item id से जोड़ता है"
+       },
+       {
+        "en": "Stores the price three times",
+        "hi": "कीमत तीन बार रखता है"
+       },
+       {
+        "en": "Drops the price",
+        "hi": "कीमत हटा देता है"
+       },
+       {
+        "en": "Keeps no items",
+        "hi": "सामान नहीं रखता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One fact, one place, one link.",
+        "hi": "एक बात, एक जगह, एक जोड़।"
+       },
+       {
+        "en": "More copies make more trouble.",
+        "hi": "ज़्यादा नकलें ज़्यादा दिक्कत।"
+       },
+       {
+        "en": "The price is needed.",
+        "hi": "कीमत चाहिए।"
+       },
+       {
+        "en": "Items must be stored.",
+        "hi": "सामान रखना पड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What would the item id be in the sales table?",
+       "hi": "sales table में item id क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       },
+       {
+        "en": "A foreign key",
+        "hi": "विदेशी कुंजी"
+       },
+       {
+        "en": "The primary key",
+        "hi": "मुख्य कुंजी"
+       },
+       {
+        "en": "A constraint",
+        "hi": "नियम"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A query is a question.",
+        "hi": "query सवाल है।"
+       },
+       {
+        "en": "It points at the items table.",
+        "hi": "वह items table की ओर इशारा करता है।"
+       },
+       {
+        "en": "The sale needs its own key.",
+        "hi": "बिक्री को अपनी कुंजी चाहिए।"
+       },
+       {
+        "en": "A constraint is a rule.",
+        "hi": "नियम एक बंधन है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A library wants to stop a loan being recorded for a member who does not exist.",
+     "hi": "एक पुस्तकालय ऐसा loan रोकना चाहता है जो न होने वाले सदस्य के नाम दर्ज हो।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What enforces this?",
+       "hi": "इसे कौन लागू करता है?"
+      },
+      "options": [
+       {
+        "en": "The schema name",
+        "hi": "नक्शे का नाम"
+       },
+       {
+        "en": "A query",
+        "hi": "सवाल"
+       },
+       {
+        "en": "A foreign key rule in the DBMS",
+        "hi": "DBMS का विदेशी कुंजी नियम"
+       },
+       {
+        "en": "The printer",
+        "hi": "प्रिंटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A name is a label.",
+        "hi": "नाम लेबल है।"
+       },
+       {
+        "en": "A query only asks.",
+        "hi": "query सिर्फ़ पूछती है।"
+       },
+       {
+        "en": "The link must land on a real member.",
+        "hi": "जोड़ को असली सदस्य पर पहुँचना है।"
+       },
+       {
+        "en": "A printer only prints.",
+        "hi": "प्रिंटर सिर्फ़ छापता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What happens to an entry with an unknown member?",
+       "hi": "अज्ञात सदस्य वाली प्रविष्टि का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It is stored with a blank",
+        "hi": "वह खाली के साथ रखी जाती है"
+       },
+       {
+        "en": "It is stored twice",
+        "hi": "वह दो बार रखी जाती है"
+       },
+       {
+        "en": "It is sorted",
+        "hi": "वह क्रम में लग जाती है"
+       },
+       {
+        "en": "It is refused",
+        "hi": "वह मना कर दी जाती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A blank would point nowhere.",
+        "hi": "खाली कहीं नहीं पहुँचेगा।"
+       },
+       {
+        "en": "Nothing doubles it.",
+        "hi": "कुछ दुगुना नहीं होता।"
+       },
+       {
+        "en": "Sorting is separate.",
+        "hi": "छँटाई अलग है।"
+       },
+       {
+        "en": "The rule rejects it.",
+        "hi": "नियम उसे मना करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why does this matter for the library's reports?",
+       "hi": "पुस्तकालय की रिपोर्ट के लिए यह क्यों मायने रखता है?"
+      },
+      "options": [
+       {
+        "en": "Every loan counts a real member",
+        "hi": "हर loan एक असली सदस्य गिनता है"
+       },
+       {
+        "en": "The reports print faster",
+        "hi": "रिपोर्ट तेज़ छपती हैं"
+       },
+       {
+        "en": "The tables get smaller",
+        "hi": "table छोटी हो जाती हैं"
+       },
+       {
+        "en": "No backup is needed",
+        "hi": "बैकअप नहीं चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A count of loans matches real people.",
+        "hi": "loan की गिनती असली लोगों से मिलती है।"
+       },
+       {
+        "en": "Speed is not the gain.",
+        "hi": "रफ़्तार फ़ायदा नहीं।"
+       },
+       {
+        "en": "Size is not the gain.",
+        "hi": "आकार फ़ायदा नहीं।"
+       },
+       {
+        "en": "Backups are still needed.",
+        "hi": "बैकअप फिर भी चाहिए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What kind of key is member_id in the loans table?",
+       "hi": "loans table में member_id किस तरह की कुंजी है?"
+      },
+      "options": [
+       {
+        "en": "A composite key",
+        "hi": "मिश्रित कुंजी"
+       },
+       {
+        "en": "A foreign key",
+        "hi": "विदेशी कुंजी"
+       },
+       {
+        "en": "A primary key",
+        "hi": "मुख्य कुंजी"
+       },
+       {
+        "en": "A candidate key only",
+        "hi": "सिर्फ़ उम्मीदवार कुंजी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One column is not composite.",
+        "hi": "एक स्तंभ मिश्रित नहीं।"
+       },
+       {
+        "en": "It points at the members table.",
+        "hi": "वह members table की ओर इशारा करता है।"
+       },
+       {
+        "en": "The loan's key is its own pair.",
+        "hi": "loan की कुंजी उसका अपना जोड़ा है।"
+       },
+       {
+        "en": "Its role is the link.",
+        "hi": "उसका काम जोड़ना है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two sentences why a plain file system repeats facts.",
+     "hi": "दो वाक्यों में बताओ कि सादा फ़ाइल तंत्र बातें क्यों दोहराता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Each file is written for one purpose and keeps its own copy of the facts it needs. Nothing links two files, so the same student's class is typed into the students file and again into the fees file.",
+     "hi": "हर फ़ाइल एक काम के लिए लिखी जाती है और अपने काम की बातें अपनी नकल में रखती है। दो फ़ाइलों को कुछ जोड़ता नहीं, इसलिए एक ही विद्यार्थी की class students फ़ाइल में और फिर fees फ़ाइल में लिखी जाती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says each file keeps its own copy.",
+      "hi": "कहता है हर फ़ाइल अपनी नकल रखती है।"
+     },
+     {
+      "en": "Says nothing links the files.",
+      "hi": "कहता है फ़ाइलों को कुछ नहीं जोड़ता।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give one difference between a candidate key and a primary key.",
+     "hi": "उम्मीदवार कुंजी और मुख्य कुंजी में एक फ़र्क़ बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Every column that can identify a row on its own is a candidate key, while the primary key is the one candidate key that the table actually chooses.",
+     "hi": "हर वह स्तंभ जो अकेले पंक्ति पहचान सके उम्मीदवार कुंजी है, जबकि मुख्य कुंजी वही एक उम्मीदवार कुंजी है जिसे table सचमुच चुनती है।"
+    },
+    "rubric": [
+     {
+      "en": "Says a candidate key can identify a row.",
+      "hi": "कहता है उम्मीदवार कुंजी पंक्ति पहचान सकती है।"
+     },
+     {
+      "en": "Says the primary key is the chosen one.",
+      "hi": "कहता है मुख्य कुंजी चुनी हुई है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why must every cell of a relation hold only one value? Answer in one or two sentences.",
+     "hi": "संबंध की हर कोठरी में सिर्फ़ एक मान क्यों होना चाहिए? एक-दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A cell with several values cannot be compared or checked as one value, so the field stops having one meaning. Splitting the values into their own table keeps every column comparable.",
+     "hi": "कई मानों वाली कोठरी की एक मान की तरह तुलना या जाँच नहीं हो सकती, इसलिए फ़ील्ड का एक मतलब ख़त्म हो जाता है। मानों को अपनी अलग table में बाँटने से हर स्तंभ तुलनीय रहता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says several values spoil the one meaning.",
+      "hi": "कहता है कई मान एक मतलब बिगाड़ते हैं।"
+     },
+     {
+      "en": "Suggests a separate table.",
+      "hi": "अलग table का सुझाव देता है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "What does a DBMS check that a plain file does not? Answer in one sentence.",
+     "hi": "DBMS क्या जाँचता है जो सादी फ़ाइल नहीं जाँचती? एक वाक्य में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "It checks each entry against the constraints of the schema, such as a mark between 0 and 100 or a roll that must be unique.",
+     "hi": "वह हर प्रविष्टि को नक्शे के नियमों से जाँचता है, जैसे अंक 0 से 100 के बीच या roll जो अलग होना चाहिए।"
+    },
+    "rubric": [
+     {
+      "en": "Names a constraint being checked.",
+      "hi": "नियम की जाँच बताता है।"
+     },
+     {
+      "en": "Mentions that the entry can be refused.",
+      "hi": "कहता है प्रविष्टि मना हो सकती है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A school keeps two tables: students with the attributes roll, name and class, and marks with the attributes roll, subject and mark. Name the primary key of each table, say whether any key is composite or foreign, and explain why the class must not be copied into the marks table.",
+     "hi": "स्कूल दो table रखता है: students में विशेषताएँ roll, name और class, और marks में roll, subject और mark। हर table की मुख्य कुंजी बताओ, बताओ कि कोई कुंजी मिश्रित या विदेशी है या नहीं, और समझाओ कि class को marks table में नकल क्यों नहीं करनी चाहिए।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "In students the primary key is roll, because it is unique for every student and never empty, while name and class repeat. In marks neither roll nor subject is unique alone, since a student has many subjects and a subject has many students, but the pair together identifies one mark, so marks has a composite primary key of roll and subject. In marks, roll is also a foreign key, because it holds the primary key of students and links each mark to its student. The class must not be copied into marks: it is already stored once in students, so copying it would create redundancy, and if a student changed class one copy would be corrected and the other left behind, which is inconsistency. The class can always be found by following the roll to the students table.",
+     "hi": "students में मुख्य कुंजी roll है, क्योंकि वह हर विद्यार्थी के लिए अलग है और कभी खाली नहीं, जबकि name और class दोहराते हैं। marks में न roll अकेला अलग है न subject, क्योंकि एक विद्यार्थी के कई विषय हैं और एक विषय के कई विद्यार्थी, पर जोड़ा मिलकर एक अंक पहचानता है, इसलिए marks की मुख्य कुंजी roll और subject की मिश्रित कुंजी है। marks में roll विदेशी कुंजी भी है, क्योंकि वह students की मुख्य कुंजी रखता है और हर अंक को उसके विद्यार्थी से जोड़ता है। class को marks में नकल नहीं करनी चाहिए: वह students में एक ही बार रखी है, इसलिए नकल करने से दोहराव बनेगा, और विद्यार्थी की कक्षा बदलने पर एक नकल सुधरेगी और दूसरी पीछे रह जाएगी, यही असंगति है। class हमेशा roll से students table तक जाकर मिल जाती है।"
+    },
+    "rubric": [
+     {
+      "en": "Names roll as the primary key of students.",
+      "hi": "students की मुख्य कुंजी roll बताता है।"
+     },
+     {
+      "en": "Gives marks a composite key of roll and subject.",
+      "hi": "marks की मिश्रित कुंजी roll और subject बताता है।"
+     },
+     {
+      "en": "Calls roll in marks a foreign key.",
+      "hi": "marks में roll को विदेशी कुंजी कहता है।"
+     },
+     {
+      "en": "Says copying class would create redundancy.",
+      "hi": "कहता है class की नकल दोहराव बनाएगी।"
+     },
+     {
+      "en": "Says one copy would be corrected and the other left behind.",
+      "hi": "कहता है एक नकल सुधरेगी और दूसरी पीछे रह जाएगी।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lecs108"
+ }
+}

@@ -1,0 +1,5612 @@
+{
+ "chapter_key": "u.c12.computer_science.lecs1.ch07",
+ "class": 12,
+ "subject_id": "computer_science",
+ "book": "lecs1",
+ "number": 7,
+ "title": {
+  "en": "Understanding Data",
+  "hi": "डेटा को समझना"
+ },
+ "big_idea": {
+  "en": "Data is recorded, gathered, stored and processed by fixed steps, and two numbers, a centre and a spread, describe what it says.",
+  "hi": "डेटा दर्ज होता है, जुटाया जाता है, रखा जाता है और तय कदमों से प्रसंस्करण होता है, और दो संख्याएँ, केंद्र और फैलाव, बताती हैं कि वह क्या कहता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Tell discrete data from continuous data.",
+   "hi": "असंतत और सतत डेटा में फ़र्क़ बताना।"
+  },
+  {
+   "en": "Gather data with a fair sample and record it fully.",
+   "hi": "ठीक नमूने से डेटा जुटाना और पूरा दर्ज करना।"
+  },
+  {
+   "en": "Store records in a table of records and fields.",
+   "hi": "दर्ज और फ़ील्ड वाली table में रखना।"
+  },
+  {
+   "en": "Clean the records and apply fixed steps to them.",
+   "hi": "दर्ज की सफ़ाई करके उन पर तय कदम लगाना।"
+  },
+  {
+   "en": "Work out a mean, a median and a range, and read them together.",
+   "hi": "माध्य, माध्यिका और परास निकालकर साथ पढ़ना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "A class's survey of pocket money ends in a table, and the teacher asks for one number that describes the class and one that says how much the students differ.",
+   "hi": "कक्षा का जेब-ख़र्ची सर्वे एक table पर ख़त्म होता है, और शिक्षक एक संख्या माँगता है जो कक्षा को बताए और एक जो बताए विद्यार्थी कितने अलग हैं।"
+  },
+  "question": {
+   "en": "Which single number would you trust for a typical student, and what else must be reported with it?",
+   "hi": "आम विद्यार्थी के लिए कौन सी एक संख्या पर भरोसा करेंगे, और उसके साथ क्या बताना ज़रूरी है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction to data: importance and types of data",
+    "hi": "डेटा की पहचान: महत्व और तरहें"
+   },
+   "short": {
+    "en": "What data is and its kinds",
+    "hi": "डेटा क्या है और उसकी तरहें"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what data is and why it matters.",
+     "hi": "बताना कि डेटा क्या है और क्यों मायने रखता है।"
+    },
+    {
+     "en": "Tell discrete data from continuous data.",
+     "hi": "असंतत और सतत डेटा में फ़र्क़ बताना।"
+    }
+   ],
+   "ncert": [
+    "7.1"
+   ],
+   "terms": [
+    {
+     "en": "data",
+     "hi": "डेटा",
+     "gloss": {
+      "en": "Recorded values collected about something, such as marks or heights.",
+      "hi": "किसी चीज़ के बारे में दर्ज किए मान, जैसे अंक या ऊँचाई।"
+     }
+    },
+    {
+     "en": "discrete data",
+     "hi": "असंतत डेटा",
+     "gloss": {
+      "en": "Data that is counted in whole steps, such as the number of students.",
+      "hi": "ऐसा डेटा जो पूरे कदमों में गिना जाए, जैसे विद्यार्थियों की गिनती।"
+     }
+    },
+    {
+     "en": "continuous data",
+     "hi": "सतत डेटा",
+     "gloss": {
+      "en": "Data that is measured and can take any value in between, such as height.",
+      "hi": "ऐसा डेटा जो मापा जाए और बीच का कोई भी मान ले सके, जैसे ऊँचाई।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter opens the topic; the last chapter ended with hashing a key into a table.",
+      "hi": "यह चैप्टर विषय खोलता है; पिछला चैप्टर चाबी को table में hash करने पर ख़त्म हुआ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a hash function give?",
+       "hi": "hash फ़ंक्शन क्या देता है?"
+      },
+      "options": [
+       {
+        "en": "A place in a table",
+        "hi": "table में जगह"
+       },
+       {
+        "en": "A sorted list",
+        "hi": "क्रम में लगी list"
+       },
+       {
+        "en": "A new key",
+        "hi": "नई चाबी"
+       },
+       {
+        "en": "A comparison count",
+        "hi": "तुलनाओं की गिनती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The number picks the place.",
+        "hi": "संख्या जगह चुनती है।"
+       },
+       {
+        "en": "Sorting is a different job.",
+        "hi": "छँटाई अलग काम है।"
+       },
+       {
+        "en": "The key stays the same.",
+        "hi": "चाबी वही रहती है।"
+       },
+       {
+        "en": "It gives a place, not a count.",
+        "hi": "वह जगह देता है, गिनती नहीं।"
+       }
+      ],
+      "id": "t01-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school nurse writes down every student's height and the number of times each student visited the clinic. One list is measured, the other is counted.",
+      "hi": "स्कूल की नर्स हर विद्यार्थी की ऊँचाई और हर विद्यार्थी के clinic आने की गिनती लिखती है। एक सूची मापी जाती है, दूसरी गिनी जाती है।"
+     },
+     "question": {
+      "en": "Why do the two lists need different charts and different averages?",
+      "hi": "दोनों सूचियों को अलग चार्ट और अलग औसत क्यों चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Counted or measured",
+      "hi": "गिना या मापा"
+     },
+     "plain": {
+      "en": "Data is a set of recorded values. Discrete data is counted in whole steps, and continuous data is measured and can take any value in between.",
+      "hi": "डेटा दर्ज किए मानों का समूह है। असंतत डेटा पूरे कदमों में गिना जाता है, और सतत डेटा मापा जाता है और बीच का कोई भी मान ले सकता है।"
+     },
+     "body": [
+      {
+       "en": "The number of students in a class is discrete, because a class cannot hold two and a half students.",
+       "hi": "कक्षा में विद्यार्थियों की गिनती असंतत है, क्योंकि कक्षा में ढाई विद्यार्थी नहीं हो सकते।"
+      },
+      {
+       "en": "A height of 152.4 cm is continuous, because between 152 and 153 there are more possible values.",
+       "hi": "152.4 सेमी की ऊँचाई सतत है, क्योंकि 152 और 153 के बीच और भी मान हो सकते हैं।"
+      },
+      {
+       "en": "Data matters because a decision rests on it: which class needs a bigger room, or which month needs more stock.",
+       "hi": "डेटा इसलिए मायने रखता है कि फ़ैसला उस पर टिकता है: किस कक्षा को बड़ा कमरा चाहिए, या किस महीने में ज़्यादा सामान चाहिए।"
+      },
+      {
+       "en": "Bad data gives a confident wrong answer, so recording it carefully is part of the work.",
+       "hi": "खराब डेटा पूरे भरोसे के साथ गलत उत्तर देता है, इसलिए उसे ध्यान से दर्ज करना काम का हिस्सा है।"
+      }
+     ],
+     "board": {
+      "en": "Data is recorded values; discrete data is counted in whole steps and continuous data is measured and can take values in between.",
+      "hi": "डेटा दर्ज किए मान हैं; असंतत डेटा पूरे कदमों में गिना जाता है और सतत डेटा मापा जाता है और बीच के मान ले सकता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two kinds of data",
+      "hi": "दो तरह का डेटा"
+     },
+     "caption": {
+      "en": "Data is a set of recorded values, discrete data is counted in whole steps, continuous data is measured, and the kind decides the chart and the average.",
+      "hi": "डेटा दर्ज किए मानों का समूह है, असंतत डेटा पूरे कदमों में गिना जाता है, सतत डेटा मापा जाता है, और तरह से चार्ट और औसत तय होते हैं।"
+     },
+     "alt": {
+      "en": "Four rows: what data is, discrete data counted, continuous data measured, and the kind deciding chart and average.",
+      "hi": "चार पंक्तियाँ: डेटा क्या है, असंतत डेटा की गिनती, सतत डेटा का मापन, और तरह से चार्ट और औसत तय होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Two kinds of data",
+       "hi": "दो तरह का डेटा"
+      },
+      "a0": {
+       "en": "data is a set of recorded values",
+       "hi": "डेटा दर्ज किए मानों का समूह है"
+      },
+      "b0": {
+       "en": "discrete data is counted in whole steps",
+       "hi": "असंतत डेटा पूरे कदमों में गिना जाता है"
+      },
+      "c0": {
+       "en": "continuous data is measured, not counted",
+       "hi": "सतत डेटा मापा जाता है, गिना नहीं"
+      },
+      "d0": {
+       "en": "the kind decides the chart and the average",
+       "hi": "तरह से चार्ट और औसत तय होते हैं"
+      },
+      "n": {
+       "en": "Counted or measured?",
+       "hi": "गिना या मापा?"
+      }
+     },
+     "notice": [
+      {
+       "en": "A count cannot be a fraction.",
+       "hi": "गिनती भिन्न नहीं हो सकती।"
+      },
+      {
+       "en": "A measurement always can.",
+       "hi": "माप हमेशा हो सकता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A class records four values: 12 students absent, 38 students present, a room temperature of 27.5 degrees, and 4 fans running. Which are discrete and which continuous?",
+      "hi": "एक कक्षा चार मान दर्ज करती है: 12 विद्यार्थी अनुपस्थित, 38 विद्यार्थी उपस्थित, कमरे का तापमान 27.5 डिग्री, और 4 पंखे चल रहे हैं। कौन असंतत है और कौन सतत?"
+     },
+     "steps": [
+      {
+       "en": "The absent and present counts are whole numbers of people, so they are discrete.",
+       "hi": "अनुपस्थित और उपस्थित की गिनती लोगों की पूरी संख्या है, इसलिए वे असंतत हैं।"
+      },
+      {
+       "en": "The number of fans is also a count, so it is discrete.",
+       "hi": "पंखों की गिनती भी गिनती है, इसलिए वह असंतत है।"
+      },
+      {
+       "en": "The temperature is measured and could be 27.4 or 27.6, so it is continuous.",
+       "hi": "तापमान मापा जाता है और 27.4 या 27.6 हो सकता है, इसलिए वह सतत है।"
+      },
+      {
+       "en": "So three values are discrete and one is continuous.",
+       "hi": "इसलिए तीन मान असंतत हैं और एक सतत।"
+      }
+     ],
+     "answer": {
+      "en": "The three counts are discrete and the temperature is continuous.",
+      "hi": "तीनों गिनतियाँ असंतत हैं और तापमान सतत।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The class adds the time taken for a race: 12.6 seconds.",
+       "hi": "कक्षा दौड़ का समय जोड़ती है: 12.6 सेकंड।"
+      },
+      "shown": [
+       {
+        "en": "A time is measured on a scale.",
+        "hi": "समय पैमाने पर मापा जाता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What kind of data is the race time?",
+        "hi": "दौड़ का समय किस तरह का डेटा है?"
+       },
+       "options": [
+        {
+         "en": "Both",
+         "hi": "दोनों"
+        },
+        {
+         "en": "Continuous",
+         "hi": "सतत"
+        },
+        {
+         "en": "Discrete",
+         "hi": "असंतत"
+        },
+        {
+         "en": "Neither",
+         "hi": "कोई नहीं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "It cannot be both.",
+         "hi": "वह दोनों नहीं हो सकता।"
+        },
+        {
+         "en": "It could be 12.61 seconds.",
+         "hi": "वह 12.61 सेकंड हो सकता है।"
+        },
+        {
+         "en": "It is not counted in whole steps.",
+         "hi": "वह पूरे कदमों में नहीं गिना जाता।"
+        },
+        {
+         "en": "It is one of the two.",
+         "hi": "वह दोनों में से एक है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch07-types",
+     "before": {
+      "en": "Predict which of the cards hold discrete data before you sort them.",
+      "hi": "क्रम में लगाने से पहले अंदाज़ा लगाओ कौन से कार्ड असंतत डेटा रखते हैं।"
+     },
+     "after": {
+      "en": "Every card with a count went to discrete and every card with a measurement went to continuous.",
+      "hi": "गिनती वाला हर कार्ड असंतत में गया और माप वाला हर कार्ड सतत में।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask whether a value between two numbers would make sense.",
+      "hi": "पूछो कि दो संख्याओं के बीच का मान बन सकता है या नहीं।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A bag holds 3.5 kg of rice. Is the weight discrete or continuous?",
+       "hi": "थैले में 3.5 किलो चावल है। वज़न असंतत है या सतत?"
+      },
+      "options": [
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "It depends on the bag",
+        "hi": "थैले पर निर्भर है"
+       },
+       {
+        "en": "Continuous",
+        "hi": "सतत"
+       },
+       {
+        "en": "Discrete",
+        "hi": "असंतत"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is one of the two.",
+        "hi": "वह दोनों में से एक है।"
+       },
+       {
+        "en": "The bag does not change the kind.",
+        "hi": "थैला तरह नहीं बदलता।"
+       },
+       {
+        "en": "Weight is measured and can be 3.51 kg.",
+        "hi": "वज़न मापा जाता है और 3.51 किलो हो सकता है।"
+       },
+       {
+        "en": "It is not a count of things.",
+        "hi": "वह चीज़ों की गिनती नहीं है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any number is discrete data.",
+      "hi": "हर संख्या असंतत डेटा है।"
+     },
+     "right": {
+      "en": "A value is discrete only when it is counted in whole steps; a measured value is continuous.",
+      "hi": "मान असंतत तभी है जब वह पूरे कदमों में गिना जाए; मापा गया मान सतत है।"
+     },
+     "why": {
+      "en": "The kind comes from how the value was obtained, not from whether it has a decimal point.",
+      "hi": "तरह इससे आती है कि मान कैसे मिला, इससे नहीं कि उसमें दशमलव है या नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Data is a set of recorded values.",
+       "hi": "डेटा दर्ज किए मानों का समूह है।"
+      },
+      {
+       "en": "Discrete data is counted in whole steps.",
+       "hi": "असंतत डेटा पूरे कदमों में गिना जाता है।"
+      },
+      {
+       "en": "Continuous data is measured and can take values in between.",
+       "hi": "सतत डेटा मापा जाता है और बीच के मान ले सकता है।"
+      },
+      {
+       "en": "The kind of data decides the chart and the average.",
+       "hi": "डेटा की तरह से चार्ट और औसत तय होते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The heights can be shown on a smooth scale and averaged with a mean, while the visit counts are whole numbers that suit a bar chart of separate bars. The kind of data decides which picture and which average make sense.",
+      "hi": "ऊँचाइयाँ चिकने पैमाने पर दिखाई जा सकती हैं और औसत से जोड़ी जा सकती हैं, जबकि clinic आने की गिनती पूरी संख्याएँ हैं जो अलग-अलग डंडों वाले चार्ट में ठीक बैठती हैं। डेटा की तरह तय करती है कौन सी तस्वीर और कौन सा औसत ठीक है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is data?",
+       "hi": "डेटा क्या है?"
+      },
+      "options": [
+       {
+        "en": "A single opinion",
+        "hi": "एक राय"
+       },
+       {
+        "en": "A chart",
+        "hi": "एक चार्ट"
+       },
+       {
+        "en": "A computer",
+        "hi": "एक कंप्यूटर"
+       },
+       {
+        "en": "A set of recorded values",
+        "hi": "दर्ज किए मानों का समूह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "An opinion is not a recorded value.",
+        "hi": "राय दर्ज मान नहीं है।"
+       },
+       {
+        "en": "A chart shows data, it is not the data.",
+        "hi": "चार्ट डेटा दिखाता है, डेटा नहीं है।"
+       },
+       {
+        "en": "A computer is a tool.",
+        "hi": "कंप्यूटर एक साधन है।"
+       },
+       {
+        "en": "Values are recorded and kept.",
+        "hi": "मान दर्ज होकर रखे जाते हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is discrete data?",
+       "hi": "इनमें से कौन असंतत डेटा है?"
+      },
+      "options": [
+       {
+        "en": "The number of books in a bag",
+        "hi": "थैले में किताबों की गिनती"
+       },
+       {
+        "en": "The weight of a bag",
+        "hi": "थैले का वज़न"
+       },
+       {
+        "en": "The height of a door",
+        "hi": "दरवाज़े की ऊँचाई"
+       },
+       {
+        "en": "The time of a race",
+        "hi": "दौड़ का समय"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Books are counted in whole steps.",
+        "hi": "किताबें पूरे कदमों में गिनी जाती हैं।"
+       },
+       {
+        "en": "Weight is measured.",
+        "hi": "वज़न मापा जाता है।"
+       },
+       {
+        "en": "Height is measured.",
+        "hi": "ऊँचाई मापी जाती है।"
+       },
+       {
+        "en": "Time is measured.",
+        "hi": "समय मापा जाता है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is continuous data?",
+       "hi": "इनमें से कौन सतत डेटा है?"
+      },
+      "options": [
+       {
+        "en": "Three bags of rice",
+        "hi": "चावल के तीन थैले"
+       },
+       {
+        "en": "A room temperature of 27.5 degrees",
+        "hi": "कमरे का तापमान 27.5 डिग्री"
+       },
+       {
+        "en": "Four fans running",
+        "hi": "चार पंखे चलना"
+       },
+       {
+        "en": "Twelve absent students",
+        "hi": "बारह विद्यार्थी अनुपस्थित"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Bags are counted.",
+        "hi": "थैले गिने जाते हैं।"
+       },
+       {
+        "en": "Temperature is measured on a scale.",
+        "hi": "तापमान पैमाने पर मापा जाता है।"
+       },
+       {
+        "en": "Fans are counted.",
+        "hi": "पंखे गिने जाते हैं।"
+       },
+       {
+        "en": "Students are counted.",
+        "hi": "विद्यार्थी गिने जाते हैं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A height of 152.4 cm is continuous data.",
+       "hi": "152.4 सेमी की ऊँचाई सतत डेटा है।"
+      },
+      "reason": {
+       "en": "It is measured, and values between 152 and 153 are possible.",
+       "hi": "वह मापी जाती है, और 152 और 153 के बीच के मान बन सकते हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A value with a decimal point is always continuous.",
+       "hi": "दशमलव वाला मान हमेशा सतत होता है।"
+      },
+      "reason": {
+       "en": "A count can be written as 3.0 and stay discrete, because nothing lies between the third and the fourth item.",
+       "hi": "गिनती 3.0 लिखी जा सकती है और असंतत रहती है, क्योंकि तीसरी और चौथी चीज़ के बीच कुछ नहीं होता।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A shop records four values for one day: 40 customers, a total sale of 1250.50 rupees, 6 hours open and a temperature of 31.2 degrees.",
+       "hi": "एक दुकान एक दिन के चार मान दर्ज करती है: 40 ग्राहक, कुल बिक्री 1250.50 रुपये, 6 घंटे खुली और तापमान 31.2 डिग्री।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which value is a count?",
+         "hi": "कौन सा मान गिनती है?"
+        },
+        "options": [
+         {
+          "en": "6 hours",
+          "hi": "6 घंटे"
+         },
+         {
+          "en": "31.2 degrees",
+          "hi": "31.2 डिग्री"
+         },
+         {
+          "en": "40 customers",
+          "hi": "40 ग्राहक"
+         },
+         {
+          "en": "1250.50 rupees",
+          "hi": "1250.50 रुपये"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Time is measured.",
+          "hi": "समय मापा जाता है।"
+         },
+         {
+          "en": "Temperature is measured.",
+          "hi": "तापमान मापा जाता है।"
+         },
+         {
+          "en": "Customers are counted.",
+          "hi": "ग्राहक गिने जाते हैं।"
+         },
+         {
+          "en": "Money is measured to paise.",
+          "hi": "पैसा पैसे तक मापा जाता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which value is continuous?",
+         "hi": "कौन सा मान सतत है?"
+        },
+        "options": [
+         {
+          "en": "40 customers",
+          "hi": "40 ग्राहक"
+         },
+         {
+          "en": "6 hours",
+          "hi": "6 घंटे"
+         },
+         {
+          "en": "Both counts",
+          "hi": "दोनों गिनतियाँ"
+         },
+         {
+          "en": "31.2 degrees",
+          "hi": "31.2 डिग्री"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "Customers are counted.",
+          "hi": "ग्राहक गिने जाते हैं।"
+         },
+         {
+          "en": "Hours here are a whole count of open hours.",
+          "hi": "यहाँ घंटे खुले रहने की पूरी गिनती हैं।"
+         },
+         {
+          "en": "Counts are discrete.",
+          "hi": "गिनतियाँ असंतत हैं।"
+         },
+         {
+          "en": "Temperature is measured on a scale.",
+          "hi": "तापमान पैमाने पर मापा जाता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A nurse keeps the heights of 30 students and the number of clinic visits each made.",
+       "hi": "एक नर्स 30 विद्यार्थियों की ऊँचाई और हर एक के clinic आने की गिनती रखती है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which list is continuous?",
+         "hi": "कौन सी सूची सतत है?"
+        },
+        "options": [
+         {
+          "en": "The heights",
+          "hi": "ऊँचाइयाँ"
+         },
+         {
+          "en": "The visit counts",
+          "hi": "आने की गिनतियाँ"
+         },
+         {
+          "en": "Both lists",
+          "hi": "दोनों सूचियाँ"
+         },
+         {
+          "en": "Neither list",
+          "hi": "कोई सूची नहीं"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Heights are measured.",
+          "hi": "ऊँचाइयाँ मापी जाती हैं।"
+         },
+         {
+          "en": "Visits are counted.",
+          "hi": "आना गिना जाता है।"
+         },
+         {
+          "en": "Only one is continuous.",
+          "hi": "सिर्फ़ एक सतत है।"
+         },
+         {
+          "en": "One is continuous.",
+          "hi": "एक सतत है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which chart suits the visit counts better?",
+         "hi": "आने की गिनतियों के लिए कौन सा चार्ट ठीक है?"
+        },
+        "options": [
+         {
+          "en": "No chart at all",
+          "hi": "कोई चार्ट नहीं"
+         },
+         {
+          "en": "Separate bars for each count",
+          "hi": "हर गिनती के लिए अलग डंडे"
+         },
+         {
+          "en": "A smooth curve",
+          "hi": "चिकना वक्र"
+         },
+         {
+          "en": "A map",
+          "hi": "नक्शा"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "A chart helps the reader.",
+          "hi": "चार्ट पाठक की मदद करता है।"
+         },
+         {
+          "en": "Whole counts fit separate bars.",
+          "hi": "पूरी गिनतियाँ अलग डंडों में ठीक बैठती हैं।"
+         },
+         {
+          "en": "A smooth curve suits measured values.",
+          "hi": "चिकना वक्र मापे मानों के लिए है।"
+         },
+         {
+          "en": "A map shows places.",
+          "hi": "नक्शा जगहें दिखाता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does data matter for a decision?",
+       "hi": "फ़ैसले के लिए डेटा क्यों मायने रखता है?"
+      },
+      "options": [
+       {
+        "en": "It fills a page",
+        "hi": "वह पन्ना भरता है"
+       },
+       {
+        "en": "It needs a computer",
+        "hi": "उसे कंप्यूटर चाहिए"
+       },
+       {
+        "en": "The decision rests on the recorded values",
+        "hi": "फ़ैसला दर्ज मानों पर टिकता है"
+       },
+       {
+        "en": "It looks neat",
+        "hi": "वह सुंदर दिखता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Space is not the point.",
+        "hi": "जगह बात नहीं है।"
+       },
+       {
+        "en": "A computer is only a tool.",
+        "hi": "कंप्यूटर सिर्फ़ साधन है।"
+       },
+       {
+        "en": "Numbers carry the reason.",
+        "hi": "संख्याएँ कारण साथ रखती हैं।"
+       },
+       {
+        "en": "Neatness is not the point.",
+        "hi": "सुंदरता बात नहीं है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Data collection",
+    "hi": "डेटा इकट्ठा करना"
+   },
+   "short": {
+    "en": "Gathering the values",
+    "hi": "मान जुटाना"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what data collection means.",
+     "hi": "बताना कि डेटा इकट्ठा करने का मतलब क्या है।"
+    },
+    {
+     "en": "Tell primary data from secondary data.",
+     "hi": "प्राथमिक और द्वितीयक डेटा में फ़र्क़ बताना।"
+    }
+   ],
+   "ncert": [
+    "7.2"
+   ],
+   "terms": [
+    {
+     "en": "data collection",
+     "hi": "डेटा इकट्ठा करना",
+     "gloss": {
+      "en": "Gathering the values a question needs, in a way that can be checked.",
+      "hi": "सवाल के लिए चाहिए मान जुटाना, ऐसे तरीके से कि जाँचा जा सके।"
+     }
+    },
+    {
+     "en": "primary data",
+     "hi": "प्राथमिक डेटा",
+     "gloss": {
+      "en": "Data gathered by the person who will use it.",
+      "hi": "वह डेटा जो उसे इस्तेमाल करने वाला ख़ुद जुटाता है।"
+     }
+    },
+    {
+     "en": "secondary data",
+     "hi": "द्वितीयक डेटा",
+     "gloss": {
+      "en": "Data that someone else gathered earlier, such as a school register.",
+      "hi": "पहले किसी और ने जुटाया डेटा, जैसे स्कूल का रजिस्टर।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 7.1: discrete data is counted and continuous data is measured",
+      "hi": "इस चैप्टर का टॉपिक 7.1: असंतत डेटा गिना और सतत डेटा मापा जाता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is discrete data?",
+       "hi": "इनमें से कौन असंतत डेटा है?"
+      },
+      "options": [
+       {
+        "en": "The weight of a bag",
+        "hi": "थैले का वज़न"
+       },
+       {
+        "en": "The height of a door",
+        "hi": "दरवाज़े की ऊँचाई"
+       },
+       {
+        "en": "The time of a race",
+        "hi": "दौड़ का समय"
+       },
+       {
+        "en": "The number of books in a bag",
+        "hi": "थैले में किताबों की गिनती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Weight is measured.",
+        "hi": "वज़न मापा जाता है।"
+       },
+       {
+        "en": "Height is measured.",
+        "hi": "ऊँचाई मापी जाती है।"
+       },
+       {
+        "en": "Time is measured.",
+        "hi": "समय मापा जाता है।"
+       },
+       {
+        "en": "Books are counted.",
+        "hi": "किताबें गिनी जाती हैं।"
+       }
+      ],
+      "id": "t02-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two students ask the class which snack they prefer. One asks the first ten friends who walk past; the other asks every tenth student on the class list.",
+      "hi": "दो छात्र कक्षा से पूछते हैं कौन सा नाश्ता पसंद है। एक उन दस दोस्तों से पूछता है जो सामने से गुज़रते हैं; दूसरा कक्षा की सूची में हर दसवें विद्यार्थी से।"
+     },
+     "question": {
+      "en": "Which answer would you trust for the whole class, and why?",
+      "hi": "पूरी कक्षा के लिए आप किस उत्तर पर भरोसा करेंगे, और क्यों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Ask first, then gather",
+      "hi": "पहले पूछो, फिर जुटाओ"
+     },
+     "plain": {
+      "en": "Data collection is gathering the values a question needs. Primary data is gathered by the person who will use it, and secondary data was gathered earlier by someone else.",
+      "hi": "डेटा इकट्ठा करना सवाल के लिए चाहिए मान जुटाना है। प्राथमिक डेटा उसे इस्तेमाल करने वाला ख़ुद जुटाता है, और द्वितीयक डेटा पहले किसी और ने जुटाया होता है।"
+     },
+     "body": [
+      {
+       "en": "The question must be settled first, because it decides which values to record.",
+       "hi": "पहले सवाल तय होना चाहिए, क्योंकि वही तय करता है कौन से मान दर्ज करने हैं।"
+      },
+      {
+       "en": "Every record needs the same units and the same rules, or the values cannot be compared.",
+       "hi": "हर दर्ज में एक ही इकाई और एक ही नियम चाहिए, वरना मानों की तुलना नहीं हो सकती।"
+      },
+      {
+       "en": "A group chosen so that every member had an equal chance is called a sample, and it speaks for the whole better than a convenient few.",
+       "hi": "ऐसा समूह जिसमें हर सदस्य का चुना जाना बराबर संभव हो, नमूना कहलाता है, और वह पूरे समूह के लिए सुविधा से मिले कुछ लोगों से बेहतर बोलता है।"
+      },
+      {
+       "en": "A record that cannot be checked later is worth little, so the date and the method are written down too.",
+       "hi": "जो दर्ज बाद में जाँचा न जा सके उसका मूल्य कम है, इसलिए तारीख़ और तरीका भी लिखा जाता है।"
+      }
+     ],
+     "board": {
+      "en": "Data collection gathers the values a question needs, using primary data you gather or secondary data gathered earlier by someone else.",
+      "hi": "डेटा इकट्ठा करना सवाल के लिए चाहिए मान जुटाता है, चाहे आप ख़ुद जुटाएँ प्राथमिक डेटा या पहले किसी और ने जुटाया द्वितीयक डेटा।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From question to record",
+      "hi": "सवाल से दर्ज तक"
+     },
+     "caption": {
+      "en": "Data collection starts with a question, primary data is gathered by you, secondary data was gathered by someone else, and a clear question keeps the record honest.",
+      "hi": "डेटा इकट्ठा करना सवाल से शुरू होता है, प्राथमिक डेटा आप जुटाते हैं, द्वितीयक डेटा किसी और ने जुटाया होता है, और साफ़ सवाल दर्ज को ईमानदार रखता है।"
+     },
+     "alt": {
+      "en": "Four rows: the question, primary data gathered by you, secondary data gathered by another, and a clear question keeping the record honest.",
+      "hi": "चार पंक्तियाँ: सवाल, आपका जुटाया प्राथमिक डेटा, किसी और का जुटाया द्वितीयक डेटा, और साफ़ सवाल का दर्ज को ईमानदार रखना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From question to record",
+       "hi": "सवाल से दर्ज तक"
+      },
+      "a0": {
+       "en": "data collection starts with a question",
+       "hi": "डेटा इकट्ठा करना सवाल से शुरू होता है"
+      },
+      "b0": {
+       "en": "primary data is gathered by you",
+       "hi": "प्राथमिक डेटा आप ख़ुद जुटाते हैं"
+      },
+      "c0": {
+       "en": "secondary data was gathered by someone else",
+       "hi": "द्वितीयक डेटा किसी और ने जुटाया होता है"
+      },
+      "d0": {
+       "en": "a clear question keeps the record honest",
+       "hi": "साफ़ सवाल दर्ज को ईमानदार रखता है"
+      },
+      "n": {
+       "en": "Ask first, then gather.",
+       "hi": "पहले पूछो, फिर जुटाओ।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Write down how it was gathered.",
+       "hi": "लिखो कि वह कैसे जुटा।"
+      },
+      {
+       "en": "A sample must be chosen fairly.",
+       "hi": "नमूना ठीक से चुना जाना चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A student wants to know how much pocket money the class gets. Say which data is primary, which is secondary, and what one record should hold.",
+      "hi": "एक छात्र जानना चाहता है कक्षा को कितनी जेब-ख़र्ची मिलती है। बताओ कौन सा डेटा प्राथमिक है, कौन सा द्वितीयक, और एक दर्ज में क्या होना चाहिए।"
+     },
+     "steps": [
+      {
+       "en": "Asking each classmate this week gives primary data, because the student gathers it.",
+       "hi": "इस हफ़्ते हर सहपाठी से पूछना प्राथमिक डेटा देता है, क्योंकि छात्र ख़ुद जुटाता है।"
+      },
+      {
+       "en": "The school office's record of last year's fees is secondary data, because someone else gathered it earlier.",
+       "hi": "स्कूल दफ़्तर का पिछले साल की फ़ीस का रिकॉर्ड द्वितीयक डेटा है, क्योंकि उसे पहले किसी और ने जुटाया।"
+      },
+      {
+       "en": "One record should hold the amount in rupees, the week it is for, and the class of the student.",
+       "hi": "एक दर्ज में रुपयों में रकम, वह हफ़्ता, और विद्यार्थी की कक्षा होनी चाहिए।"
+      },
+      {
+       "en": "With the same units and the same week, the amounts can be compared.",
+       "hi": "एक ही इकाई और एक ही हफ़्ते से रकमों की तुलना हो सकती है।"
+      }
+     ],
+     "answer": {
+      "en": "The asking gives primary data, the office record is secondary, and each record needs amount, week and class.",
+      "hi": "पूछना प्राथमिक डेटा देता है, दफ़्तर का रिकॉर्ड द्वितीयक है, और हर दर्ज में रकम, हफ़्ता और कक्षा चाहिए।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the student adds each classmate's height to the same sheet.",
+       "hi": "अब छात्र उसी पर्ची पर हर सहपाठी की ऊँचाई जोड़ता है।"
+      },
+      "shown": [
+       {
+        "en": "Height is measured in centimetres.",
+        "hi": "ऊँचाई सेमी में मापी जाती है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What must the sheet also record for the heights?",
+        "hi": "ऊँचाइयों के लिए पर्ची पर और क्या दर्ज होना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "The unit used",
+         "hi": "इस्तेमाल की इकाई"
+        },
+        {
+         "en": "The student's favourite colour",
+         "hi": "छात्र का पसंदीदा रंग"
+        },
+        {
+         "en": "Nothing more",
+         "hi": "और कुछ नहीं"
+        },
+        {
+         "en": "The price of the ruler",
+         "hi": "पैमाने की कीमत"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Without a unit the numbers cannot be compared.",
+         "hi": "इकाई के बिना संख्याओं की तुलना नहीं हो सकती।"
+        },
+        {
+         "en": "Colour does not belong to this question.",
+         "hi": "रंग इस सवाल का हिस्सा नहीं।"
+        },
+        {
+         "en": "A unit is needed.",
+         "hi": "इकाई चाहिए।"
+        },
+        {
+         "en": "The ruler's price does not matter.",
+         "hi": "पैमाने की कीमत मायने नहीं रखती।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch07-journey",
+     "before": {
+      "en": "Predict the order of the steps from question to record.",
+      "hi": "सवाल से दर्ज तक कदमों का क्रम अंदाज़ा से बताओ।"
+     },
+     "after": {
+      "en": "The steps ran question, method, gather, check and record, because each one needs the one before it.",
+      "hi": "कदम सवाल, तरीका, जुटाना, जाँच और दर्ज के क्रम में चले, क्योंकि हर एक को अपने पिछले की ज़रूरत है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask who gathered the value and when.",
+      "hi": "पूछो मान किसने और कब जुटाया।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A newspaper reports last year's rainfall. What kind of data is that for a student's project?",
+       "hi": "अख़बार पिछले साल की बारिश बताता है। छात्र के प्रोजेक्ट के लिए वह किस तरह का डेटा है?"
+      },
+      "options": [
+       {
+        "en": "Not data",
+        "hi": "डेटा नहीं"
+       },
+       {
+        "en": "Secondary",
+        "hi": "द्वितीयक"
+       },
+       {
+        "en": "Primary",
+        "hi": "प्राथमिक"
+       },
+       {
+        "en": "Continuous only",
+        "hi": "सिर्फ़ सतत"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is data.",
+        "hi": "वह डेटा है।"
+       },
+       {
+        "en": "Someone else gathered it earlier.",
+        "hi": "उसे पहले किसी और ने जुटाया।"
+       },
+       {
+        "en": "The student did not gather it.",
+        "hi": "छात्र ने उसे नहीं जुटाया।"
+       },
+       {
+        "en": "It is a measured value, but the kind asked here is about the source.",
+        "hi": "वह मापा मान है, पर यहाँ सवाल स्रोत का है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Asking the first ten friends gives an answer for the whole class.",
+      "hi": "पहले दस दोस्तों से पूछना पूरी कक्षा का उत्तर देता है।"
+     },
+     "right": {
+      "en": "A group chosen for convenience speaks only for itself, so the answer can be wrong for the class.",
+      "hi": "सुविधा से चुना समूह सिर्फ़ अपने लिए बोलता है, इसलिए कक्षा के लिए उत्तर गलत हो सकता है।"
+     },
+     "why": {
+      "en": "Friends tend to be alike, so their answers repeat one view instead of covering the class.",
+      "hi": "दोस्त एक जैसे होते हैं, इसलिए उनके उत्तर एक ही राय दोहराते हैं, पूरी कक्षा नहीं छूते।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Data collection gathers the values a question needs.",
+       "hi": "डेटा इकट्ठा करना सवाल के लिए चाहिए मान जुटाता है।"
+      },
+      {
+       "en": "Primary data is gathered by the person who uses it.",
+       "hi": "प्राथमिक डेटा उसे इस्तेमाल करने वाला जुटाता है।"
+      },
+      {
+       "en": "Secondary data was gathered earlier by someone else.",
+       "hi": "द्वितीयक डेटा पहले किसी और ने जुटाया होता है।"
+      },
+      {
+       "en": "A fair sample speaks for the whole group.",
+       "hi": "ठीक नमूना पूरे समूह के लिए बोलता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The student who asks every tenth name on the list gives every classmate the same chance, so the answers cover the class. The friends who walk past share one view, and the class may prefer something else.",
+      "hi": "जो छात्र सूची में हर दसवें नाम से पूछता है वह हर सहपाठी को बराबर मौका देता है, इसलिए उत्तर कक्षा को ढक लेते हैं। सामने से गुज़रने वाले दोस्त एक ही राय रखते हैं, और कक्षा को कुछ और पसंद हो सकता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is data collection?",
+       "hi": "डेटा इकट्ठा करना क्या है?"
+      },
+      "options": [
+       {
+        "en": "Averaging numbers",
+        "hi": "संख्याओं का औसत निकालना"
+       },
+       {
+        "en": "Deleting records",
+        "hi": "दर्ज हटाना"
+       },
+       {
+        "en": "Gathering the values a question needs",
+        "hi": "सवाल के लिए चाहिए मान जुटाना"
+       },
+       {
+        "en": "Drawing a chart",
+        "hi": "चार्ट बनाना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "An average comes after the data.",
+        "hi": "औसत डेटा के बाद आता है।"
+       },
+       {
+        "en": "Nothing is deleted.",
+        "hi": "कुछ नहीं हटता।"
+       },
+       {
+        "en": "Values are gathered first.",
+        "hi": "पहले मान जुटाए जाते हैं।"
+       },
+       {
+        "en": "A chart comes later.",
+        "hi": "चार्ट बाद में आता है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is primary data?",
+       "hi": "प्राथमिक डेटा क्या है?"
+      },
+      "options": [
+       {
+        "en": "Data from a newspaper",
+        "hi": "अख़बार का डेटा"
+       },
+       {
+        "en": "Data from a school register",
+        "hi": "स्कूल रजिस्टर का डेटा"
+       },
+       {
+        "en": "Data that is old",
+        "hi": "पुराना डेटा"
+       },
+       {
+        "en": "Data gathered by the person who uses it",
+        "hi": "उसे इस्तेमाल करने वाले का जुटाया डेटा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A newspaper gathered it for you.",
+        "hi": "अख़बार ने आपके लिए जुटाया।"
+       },
+       {
+        "en": "The school gathered that record.",
+        "hi": "वह रिकॉर्ड स्कूल ने जुटाया।"
+       },
+       {
+        "en": "Age does not decide the kind.",
+        "hi": "उम्र तरह तय नहीं करती।"
+       },
+       {
+        "en": "The user gathers it himself.",
+        "hi": "इस्तेमाल करने वाला ख़ुद जुटाता है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why must one record carry the same units as the others?",
+       "hi": "एक दर्ज में बाकी जैसी ही इकाई क्यों होनी चाहिए?"
+      },
+      "options": [
+       {
+        "en": "So the values can be compared",
+        "hi": "ताकि मानों की तुलना हो सके"
+       },
+       {
+        "en": "So the sheet looks neat",
+        "hi": "ताकि पर्ची सुंदर लगे"
+       },
+       {
+        "en": "So the chart is colourful",
+        "hi": "ताकि चार्ट रंगीन हो"
+       },
+       {
+        "en": "So the data is primary",
+        "hi": "ताकि डेटा प्राथमिक हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Different units cannot be compared.",
+        "hi": "अलग इकाइयों की तुलना नहीं होती।"
+       },
+       {
+        "en": "Neatness is not the reason.",
+        "hi": "सुंदरता वजह नहीं।"
+       },
+       {
+        "en": "Colour is not the reason.",
+        "hi": "रंग वजह नहीं।"
+       },
+       {
+        "en": "Units do not decide the source.",
+        "hi": "इकाई स्रोत तय नहीं करती।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A school register is secondary data for a student's project.",
+       "hi": "छात्र के प्रोजेक्ट के लिए स्कूल रजिस्टर द्वितीयक डेटा है।"
+      },
+      "reason": {
+       "en": "The school gathered it earlier, so the student is not the one who collected it.",
+       "hi": "स्कूल ने उसे पहले जुटाया, इसलिए छात्र उसे जुटाने वाला नहीं है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Any group of people gives a fair sample.",
+       "hi": "लोगों का कोई भी समूह ठीक नमूना देता है।"
+      },
+      "reason": {
+       "en": "A group chosen for convenience shares one view, so it can miss the rest of the class.",
+       "hi": "सुविधा से चुना समूह एक ही राय रखता है, इसलिए वह कक्षा के बाकी हिस्से को छोड़ सकता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A student collects the number of hours each classmate studies, asking only the students sitting in the front row.",
+       "hi": "एक छात्र हर सहपाठी के पढ़ने के घंटे जुटाता है, सिर्फ़ आगे की कतार में बैठे विद्यार्थियों से पूछकर।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is wrong with the group asked?",
+         "hi": "पूछे गए समूह में क्या गड़बड़ है?"
+        },
+        "options": [
+         {
+          "en": "Nothing is wrong",
+          "hi": "कुछ गड़बड़ नहीं"
+         },
+         {
+          "en": "It is not a fair sample",
+          "hi": "वह ठीक नमूना नहीं है"
+         },
+         {
+          "en": "It is too large",
+          "hi": "वह बहुत बड़ा है"
+         },
+         {
+          "en": "It is primary data",
+          "hi": "वह प्राथमिक डेटा है"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "The group is biased.",
+          "hi": "समूह एकतरफ़ा है।"
+         },
+         {
+          "en": "One row does not speak for the class.",
+          "hi": "एक कतार कक्षा के लिए नहीं बोलती।"
+         },
+         {
+          "en": "Size is not the problem.",
+          "hi": "आकार दिक्कत नहीं।"
+         },
+         {
+          "en": "Primary data is not a fault.",
+          "hi": "प्राथमिक डेटा गलती नहीं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What would make the group fair?",
+         "hi": "समूह को ठीक क्या बनाएगा?"
+        },
+        "options": [
+         {
+          "en": "Asking only toppers",
+          "hi": "सिर्फ़ टॉपरों से पूछना"
+         },
+         {
+          "en": "Asking nobody",
+          "hi": "किसी से न पूछना"
+         },
+         {
+          "en": "Choosing names spread over the whole class list",
+          "hi": "पूरी कक्षा-सूची में फैले नाम चुनना"
+         },
+         {
+          "en": "Asking more front-row students",
+          "hi": "आगे की कतार से और पूछना"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Toppers are one group too.",
+          "hi": "टॉपर भी एक ही समूह हैं।"
+         },
+         {
+          "en": "Then there is no data.",
+          "hi": "तब डेटा ही नहीं।"
+         },
+         {
+          "en": "A spread gives everyone a chance.",
+          "hi": "फैलाव हर किसी को मौका देता है।"
+         },
+         {
+          "en": "That repeats the same view.",
+          "hi": "वह वही राय दोहराता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A school wants to know how many students walk to school, so it reads last year's attendance register and also asks 60 students chosen from all classes.",
+       "hi": "एक स्कूल जानना चाहता है कितने विद्यार्थी पैदल आते हैं, इसलिए वह पिछले साल का हाज़िरी रजिस्टर देखता है और सभी कक्षाओं से चुने 60 विद्यार्थियों से भी पूछता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which part is secondary data?",
+         "hi": "कौन सा हिस्सा द्वितीयक डेटा है?"
+        },
+        "options": [
+         {
+          "en": "The 60 answers",
+          "hi": "60 उत्तर"
+         },
+         {
+          "en": "Both parts",
+          "hi": "दोनों हिस्से"
+         },
+         {
+          "en": "Neither part",
+          "hi": "कोई हिस्सा नहीं"
+         },
+         {
+          "en": "The register",
+          "hi": "रजिस्टर"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The answers are gathered now, by the survey.",
+          "hi": "उत्तर अब सर्वे में जुटाए गए।"
+         },
+         {
+          "en": "Only one part is old data.",
+          "hi": "सिर्फ़ एक हिस्सा पुराना डेटा है।"
+         },
+         {
+          "en": "One part is secondary.",
+          "hi": "एक हिस्सा द्वितीयक है।"
+         },
+         {
+          "en": "It was gathered earlier by the school.",
+          "hi": "उसे पहले स्कूल ने जुटाया।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Why ask 60 students from all classes?",
+         "hi": "सभी कक्षाओं से 60 विद्यार्थियों से क्यों पूछें?"
+        },
+        "options": [
+         {
+          "en": "So the answer covers the whole school",
+          "hi": "ताकि उत्तर पूरे स्कूल को ढके"
+         },
+         {
+          "en": "So it takes longer",
+          "hi": "ताकि ज़्यादा समय लगे"
+         },
+         {
+          "en": "So the register is ignored",
+          "hi": "ताकि रजिस्टर छोड़ा जाए"
+         },
+         {
+          "en": "So the count is smaller",
+          "hi": "ताकि गिनती छोटी हो"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "A spread sample speaks for all.",
+          "hi": "फैला नमूना सबके लिए बोलता है।"
+         },
+         {
+          "en": "Speed is not the aim.",
+          "hi": "रफ़्तार लक्ष्य नहीं।"
+         },
+         {
+          "en": "The register still helps.",
+          "hi": "रजिस्टर फिर भी काम आता है।"
+         },
+         {
+          "en": "The count is a sample, not the point.",
+          "hi": "गिनती नमूना है, बात नहीं।"
+         }
+        ]
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What should a record carry besides the value?",
+       "hi": "मान के अलावा दर्ज में क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "The unit and the date",
+        "hi": "इकाई और तारीख़"
+       },
+       {
+        "en": "The colour of the pen",
+        "hi": "कलम का रंग"
+       },
+       {
+        "en": "The name of the shop",
+        "hi": "दुकान का नाम"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A bare number cannot be checked.",
+        "hi": "अकेली संख्या जाँची नहीं जा सकती।"
+       },
+       {
+        "en": "Both are needed to check the value.",
+        "hi": "मान जाँचने के लिए दोनों चाहिए।"
+       },
+       {
+        "en": "The pen colour does not matter.",
+        "hi": "कलम का रंग मायने नहीं रखता।"
+       },
+       {
+        "en": "The shop is not part of every record.",
+        "hi": "दुकान हर दर्ज का हिस्सा नहीं।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Data storage",
+    "hi": "डेटा भंडारण"
+   },
+   "short": {
+    "en": "Keeping records in a table",
+    "hi": "दर्ज table में रखना"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what data storage is for.",
+     "hi": "बताना कि डेटा भंडारण किसलिए है।"
+    },
+    {
+     "en": "Name the parts of a table: row, column, field.",
+     "hi": "table के हिस्से बताना: पंक्ति, स्तंभ, फ़ील्ड।"
+    }
+   ],
+   "ncert": [
+    "7.3"
+   ],
+   "terms": [
+    {
+     "en": "data storage",
+     "hi": "डेटा भंडारण",
+     "gloss": {
+      "en": "Keeping records in a fixed shape so they can be found and used later.",
+      "hi": "दर्ज को तय आकार में रखना ताकि बाद में मिल सकें और काम आएँ।"
+     }
+    },
+    {
+     "en": "record",
+     "hi": "दर्ज",
+     "gloss": {
+      "en": "One row of a table, holding every value about one thing.",
+      "hi": "table की एक पंक्ति, जिसमें एक चीज़ के सारे मान हों।"
+     }
+    },
+    {
+     "en": "field",
+     "hi": "फ़ील्ड",
+     "gloss": {
+      "en": "One column of a table, naming one kind of value.",
+      "hi": "table का एक स्तंभ, जो एक तरह के मान का नाम बताता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 7.2: primary data is gathered by you",
+      "hi": "इस चैप्टर का टॉपिक 7.2: प्राथमिक डेटा आप जुटाते हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is primary data?",
+       "hi": "प्राथमिक डेटा क्या है?"
+      },
+      "options": [
+       {
+        "en": "Data from a register",
+        "hi": "रजिस्टर का डेटा"
+       },
+       {
+        "en": "Data that is old",
+        "hi": "पुराना डेटा"
+       },
+       {
+        "en": "Data gathered by the person who uses it",
+        "hi": "उसे इस्तेमाल करने वाले का जुटाया डेटा"
+       },
+       {
+        "en": "Data from a newspaper",
+        "hi": "अख़बार का डेटा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The school gathered that record.",
+        "hi": "वह रिकॉर्ड स्कूल ने जुटाया।"
+       },
+       {
+        "en": "Age does not decide the kind.",
+        "hi": "उम्र तरह तय नहीं करती।"
+       },
+       {
+        "en": "The user gathers it.",
+        "hi": "इस्तेमाल करने वाला जुटाता है।"
+       },
+       {
+        "en": "A newspaper gathered it for you.",
+        "hi": "अख़बार ने आपके लिए जुटाया।"
+       }
+      ],
+      "id": "t03-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two classes count how many students walk to school. One class keeps the counts on loose slips of paper, and the other keeps a table with a name, a class and a count in each row.",
+      "hi": "दो कक्षाएँ गिनती करती हैं कि कितने विद्यार्थी पैदल आते हैं। एक कक्षा गिनतियाँ अलग पर्चियों पर रखती है, दूसरी table में जिसकी हर पंक्ति में नाम, कक्षा और गिनती है।"
+     },
+     "question": {
+      "en": "Which class can answer a question next month?",
+      "hi": "अगले महीने सवाल का उत्तर कौन सी कक्षा दे सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Rows are records, columns are fields",
+      "hi": "पंक्तियाँ दर्ज, स्तंभ फ़ील्ड"
+     },
+     "plain": {
+      "en": "Data storage keeps records in a fixed shape so they can be found and used later. A table is the usual shape: each row is a record and each column is a field.",
+      "hi": "डेटा भंडारण दर्ज को तय आकार में रखता है ताकि बाद में मिल सकें और काम आएँ। table सामान्य आकार है: हर पंक्ति एक दर्ज है और हर स्तंभ एक फ़ील्ड।"
+     },
+     "body": [
+      {
+       "en": "A record holds every value about one thing, such as one student's name, class and count.",
+       "hi": "एक दर्ज एक चीज़ के सारे मान रखता है, जैसे एक विद्यार्थी का नाम, कक्षा और गिनती।"
+      },
+      {
+       "en": "A field names one kind of value, so every entry in a column means the same thing.",
+       "hi": "फ़ील्ड एक तरह के मान का नाम है, इसलिए स्तंभ की हर प्रविष्टि का मतलब एक ही है।"
+      },
+      {
+       "en": "A fixed shape lets a program add up a column or pick rows that match a rule.",
+       "hi": "तय आकार से प्रोग्राम स्तंभ जोड़ सकता है या नियम से मेल खाती पंक्तियाँ चुन सकता है।"
+      },
+      {
+       "en": "Storing the same value twice in two places invites disagreement, so one place is chosen for each value.",
+       "hi": "एक ही मान दो जगह रखना मतभेद बुलाता है, इसलिए हर मान के लिए एक जगह चुनी जाती है।"
+      }
+     ],
+     "board": {
+      "en": "Data storage keeps records in a table, where each record is a row and each field is a column with one meaning.",
+      "hi": "डेटा भंडारण दर्ज को table में रखता है, जहाँ हर दर्ज एक पंक्ति है और हर फ़ील्ड एक अर्थ वाला स्तंभ।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Where the records live",
+      "hi": "दर्ज कहाँ रहते हैं"
+     },
+     "caption": {
+      "en": "Data storage keeps records for later, a table gives each value a row and a column, a record is one row, and the field names the column's meaning.",
+      "hi": "डेटा भंडारण दर्ज आगे के लिए रखता है, table हर मान को पंक्ति और स्तंभ देती है, एक दर्ज एक पंक्ति है, और फ़ील्ड स्तंभ का अर्थ बताता है।"
+     },
+     "alt": {
+      "en": "Four rows: storage keeping records, a table giving rows and columns, one record as a row, and a field naming a column's meaning.",
+      "hi": "चार पंक्तियाँ: भंडारण का दर्ज रखना, table का पंक्ति और स्तंभ देना, एक दर्ज का एक पंक्ति होना, और फ़ील्ड का स्तंभ का अर्थ बताना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Where the records live",
+       "hi": "दर्ज कहाँ रहते हैं"
+      },
+      "a0": {
+       "en": "data storage keeps records for later",
+       "hi": "डेटा भंडारण दर्ज आगे के लिए रखता है"
+      },
+      "b0": {
+       "en": "a table gives each value a row and column",
+       "hi": "table हर मान को पंक्ति और स्तंभ देती है"
+      },
+      "c0": {
+       "en": "a record is one row of the table",
+       "hi": "एक दर्ज table की एक पंक्ति है"
+      },
+      "d0": {
+       "en": "the field names the column's meaning",
+       "hi": "फ़ील्ड स्तंभ का अर्थ बताता है"
+      },
+      "n": {
+       "en": "Rows are records, columns are fields.",
+       "hi": "पंक्तियाँ दर्ज, स्तंभ फ़ील्ड।"
+      }
+     },
+     "notice": [
+      {
+       "en": "One value, one place.",
+       "hi": "एक मान, एक जगह।"
+      },
+      {
+       "en": "A column means one thing.",
+       "hi": "एक स्तंभ का एक ही मतलब।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A table has three columns, student, city and marks, and three rows: Aman in Pune with 78, Bhavna in Delhi with 85, Chetan in Pune with 66. Say which values are fields and which are records.",
+      "hi": "table में तीन स्तंभ हैं, student, city और marks, और तीन पंक्तियाँ: Aman, Pune, 78; Bhavna, Delhi, 85; Chetan, Pune, 66। बताओ कौन से मान फ़ील्ड हैं और कौन से दर्ज।"
+     },
+     "steps": [
+      {
+       "en": "The three column names student, city and marks are the fields.",
+       "hi": "तीन स्तंभ नाम student, city और marks फ़ील्ड हैं।"
+      },
+      {
+       "en": "Aman with Pune and 78 is one record, because it holds every value about one student.",
+       "hi": "Aman, Pune और 78 मिलकर एक दर्ज है, क्योंकि उसमें एक विद्यार्थी के सारे मान हैं।"
+      },
+      {
+       "en": "Bhavna and Chetan have their own records in the same shape.",
+       "hi": "Bhavna और Chetan के अपने दर्ज उसी आकार में हैं।"
+      },
+      {
+       "en": "To count the Pune students, a program reads the city field of each record and counts the matches.",
+       "hi": "Pune के विद्यार्थी गिनने के लिए प्रोग्राम हर दर्ज का city फ़ील्ड पढ़कर मेल गिनता है।"
+      }
+     ],
+     "answer": {
+      "en": "Three fields and three records, and the city field answers the Pune question.",
+      "hi": "तीन फ़ील्ड और तीन दर्ज, और city फ़ील्ड Pune का सवाल हल करता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the class adds a fourth column for height.",
+       "hi": "अब कक्षा ऊँचाई के लिए चौथा स्तंभ जोड़ती है।"
+      },
+      "shown": [
+       {
+        "en": "Heights are in centimetres.",
+        "hi": "ऊँचाइयाँ सेमी में हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the new column called in the table?",
+        "hi": "table में नया स्तंभ क्या कहलाता है?"
+       },
+       "options": [
+        {
+         "en": "A record",
+         "hi": "दर्ज"
+        },
+        {
+         "en": "A row",
+         "hi": "पंक्ति"
+        },
+        {
+         "en": "A sample",
+         "hi": "नमूना"
+        },
+        {
+         "en": "A field",
+         "hi": "फ़ील्ड"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Records are rows.",
+         "hi": "दर्ज पंक्तियाँ हैं।"
+        },
+        {
+         "en": "A row holds one thing's values.",
+         "hi": "पंक्ति एक चीज़ के मान रखती है।"
+        },
+        {
+         "en": "A sample is a group chosen.",
+         "hi": "नमूना चुना समूह है।"
+        },
+        {
+         "en": "Columns are fields.",
+         "hi": "स्तंभ फ़ील्ड हैं।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch07-table",
+     "before": {
+      "en": "Predict which rows the question will keep before you run the query.",
+      "hi": "चलाने से पहले अंदाज़ा लगाओ सवाल किन पंक्तियों को रखेगा।"
+     },
+     "after": {
+      "en": "The query read one field of every record and kept only the rows that matched, which is what a fixed table shape allows.",
+      "hi": "सवाल ने हर दर्ज का एक फ़ील्ड पढ़ा और सिर्फ़ मेल खाती पंक्तियाँ रखीं, यही तय आकार वाली table देती है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Decide whether the value describes one thing or one kind of value.",
+      "hi": "तय करो मान एक चीज़ बताता है या एक तरह का मान।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the table above, what is 85?",
+       "hi": "ऊपर की table में 85 क्या है?"
+      },
+      "options": [
+       {
+        "en": "A value in the marks field",
+        "hi": "marks फ़ील्ड का मान"
+       },
+       {
+        "en": "A field",
+        "hi": "फ़ील्ड"
+       },
+       {
+        "en": "A record",
+        "hi": "दर्ज"
+       },
+       {
+        "en": "A column",
+        "hi": "स्तंभ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "It sits in one cell of the marks column.",
+        "hi": "वह marks स्तंभ की एक कोठरी में है।"
+       },
+       {
+        "en": "The field is named marks.",
+        "hi": "फ़ील्ड का नाम marks है।"
+       },
+       {
+        "en": "A record is the whole row.",
+        "hi": "दर्ज पूरी पंक्ति है।"
+       },
+       {
+        "en": "A column is named, not numbered here.",
+        "hi": "स्तंभ का नाम होता है, संख्या नहीं।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A table is just a neat way to write the numbers down.",
+      "hi": "table सिर्फ़ संख्याएँ सुंदर लिखने का तरीका है।"
+     },
+     "right": {
+      "en": "The fixed shape is what lets a program add a column or pick matching rows.",
+      "hi": "तय आकार ही प्रोग्राम को स्तंभ जोड़ने या मेल खाती पंक्तियाँ चुनने देता है।"
+     },
+     "why": {
+      "en": "Without named columns a program cannot tell which number is a mark and which is a city code.",
+      "hi": "नाम वाले स्तंभों के बिना प्रोग्राम नहीं बता सकता कौन सी संख्या अंक है और कौन सी city कोड।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Data storage keeps records for later use.",
+       "hi": "डेटा भंडारण दर्ज आगे के काम के लिए रखता है।"
+      },
+      {
+       "en": "A record is one row of a table.",
+       "hi": "एक दर्ज table की एक पंक्ति है।"
+      },
+      {
+       "en": "A field is one column with one meaning.",
+       "hi": "फ़ील्ड एक अर्थ वाला एक स्तंभ है।"
+      },
+      {
+       "en": "One value is kept in one place.",
+       "hi": "एक मान एक ही जगह रखा जाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The table keeps the class with every count, so next month the rows can be read again and added up. The loose slips have no fields, so nobody can tell which count belongs to which class.",
+      "hi": "table हर गिनती के साथ कक्षा रखती है, इसलिए अगले महीने पंक्तियाँ फिर पढ़ी और जोड़ी जा सकती हैं। अलग पर्चियों में फ़ील्ड नहीं, इसलिए पता नहीं चलता कौन सी गिनती किस कक्षा की है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a record in a table?",
+       "hi": "table में दर्ज क्या है?"
+      },
+      "options": [
+       {
+        "en": "A chart",
+        "hi": "एक चार्ट"
+       },
+       {
+        "en": "One row",
+        "hi": "एक पंक्ति"
+       },
+       {
+        "en": "One column",
+        "hi": "एक स्तंभ"
+       },
+       {
+        "en": "The table's name",
+        "hi": "table का नाम"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A chart is a picture.",
+        "hi": "चार्ट तस्वीर है।"
+       },
+       {
+        "en": "A row holds one thing's values.",
+        "hi": "पंक्ति एक चीज़ के मान रखती है।"
+       },
+       {
+        "en": "A column is a field.",
+        "hi": "स्तंभ फ़ील्ड है।"
+       },
+       {
+        "en": "The name labels the table.",
+        "hi": "नाम table पर लगता है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a field?",
+       "hi": "फ़ील्ड क्या है?"
+      },
+      "options": [
+       {
+        "en": "A whole table",
+        "hi": "पूरी table"
+       },
+       {
+        "en": "A number only",
+        "hi": "सिर्फ़ एक संख्या"
+       },
+       {
+        "en": "One column with one meaning",
+        "hi": "एक अर्थ वाला एक स्तंभ"
+       },
+       {
+        "en": "One row",
+        "hi": "एक पंक्ति"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The table holds all records.",
+        "hi": "table सारे दर्ज रखती है।"
+       },
+       {
+        "en": "A field can hold words too.",
+        "hi": "फ़ील्ड शब्द भी रख सकता है।"
+       },
+       {
+        "en": "Columns name one kind of value.",
+        "hi": "स्तंभ एक तरह के मान का नाम हैं।"
+       },
+       {
+        "en": "A row is a record.",
+        "hi": "पंक्ति दर्ज है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why keep one value in one place only?",
+       "hi": "एक मान एक ही जगह क्यों रखें?"
+      },
+      "options": [
+       {
+        "en": "So the table is small",
+        "hi": "ताकि table छोटी रहे"
+       },
+       {
+        "en": "So the chart is colourful",
+        "hi": "ताकि चार्ट रंगीन हो"
+       },
+       {
+        "en": "So the data is primary",
+        "hi": "ताकि डेटा प्राथमिक हो"
+       },
+       {
+        "en": "So two copies cannot disagree",
+        "hi": "ताकि दो नकलें आपस में न टकराएँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size is not the reason.",
+        "hi": "आकार वजह नहीं।"
+       },
+       {
+        "en": "Colour is not the reason.",
+        "hi": "रंग वजह नहीं।"
+       },
+       {
+        "en": "Storage does not decide the source.",
+        "hi": "भंडारण स्रोत तय नहीं करता।"
+       },
+       {
+        "en": "Two copies drift apart.",
+        "hi": "दो नकलें अलग हो जाती हैं।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A table lets a program count the rows that match a rule.",
+       "hi": "table प्रोग्राम को नियम से मेल खाती पंक्तियाँ गिनने देती है।"
+      },
+      "reason": {
+       "en": "Each field has one meaning, so the program knows which column to read.",
+       "hi": "हर फ़ील्ड का एक मतलब है, इसलिए प्रोग्राम जानता है कौन सा स्तंभ पढ़ना है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Keeping the same value in two columns is good practice.",
+       "hi": "एक ही मान दो स्तंभों में रखना अच्छा तरीका है।"
+      },
+      "reason": {
+       "en": "The two copies can be changed separately and then disagree, so one place is chosen for each value.",
+       "hi": "दोनों नकलें अलग-अलग बदली जा सकती हैं और फिर टकरा सकती हैं, इसलिए हर मान के लिए एक जगह चुनी जाती है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A table of students has the fields student, city and marks, and the rows Aman Pune 78, Bhavna Delhi 85, Chetan Pune 66.",
+       "hi": "विद्यार्थियों की table में फ़ील्ड student, city और marks हैं, और पंक्तियाँ Aman Pune 78, Bhavna Delhi 85, Chetan Pune 66।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "How many records does the table hold?",
+         "hi": "table में कितने दर्ज हैं?"
+        },
+        "options": [
+         {
+          "en": "Three",
+          "hi": "तीन"
+         },
+         {
+          "en": "Two",
+          "hi": "दो"
+         },
+         {
+          "en": "Nine",
+          "hi": "नौ"
+         },
+         {
+          "en": "One",
+          "hi": "एक"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "There are three rows.",
+          "hi": "तीन पंक्तियाँ हैं।"
+         },
+         {
+          "en": "Each student is a row.",
+          "hi": "हर विद्यार्थी एक पंक्ति है।"
+         },
+         {
+          "en": "Nine is the number of cells.",
+          "hi": "नौ कोठरियों की गिनती है।"
+         },
+         {
+          "en": "One row is one student.",
+          "hi": "एक पंक्ति एक विद्यार्थी है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which rows match the rule city is Pune?",
+         "hi": "कौन सी पंक्तियाँ नियम city Pune पर खरती हैं?"
+        },
+        "options": [
+         {
+          "en": "None",
+          "hi": "कोई नहीं"
+         },
+         {
+          "en": "Aman and Chetan",
+          "hi": "Aman और Chetan"
+         },
+         {
+          "en": "Bhavna only",
+          "hi": "सिर्फ़ Bhavna"
+         },
+         {
+          "en": "All three",
+          "hi": "तीनों"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Two rows match.",
+          "hi": "दो पंक्तियाँ खरती हैं।"
+         },
+         {
+          "en": "Their city field says Pune.",
+          "hi": "उनका city फ़ील्ड Pune कहता है।"
+         },
+         {
+          "en": "Bhavna's city is Delhi.",
+          "hi": "Bhavna का city Delhi है।"
+         },
+         {
+          "en": "One row differs.",
+          "hi": "एक पंक्ति अलग है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A library keeps one table with the fields book, member and date for every book lent.",
+       "hi": "एक पुस्तकालय हर दिए गए पुस्तक के लिए book, member और date फ़ील्ड वाली एक table रखता है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What does one row of this table describe?",
+         "hi": "इस table की एक पंक्ति क्या बताती है?"
+        },
+        "options": [
+         {
+          "en": "The whole library",
+          "hi": "पूरा पुस्तकालय"
+         },
+         {
+          "en": "One member's address",
+          "hi": "एक सदस्य का पता"
+         },
+         {
+          "en": "One loan of one book",
+          "hi": "एक किताब का एक बार दिया जाना"
+         },
+         {
+          "en": "One book's whole history",
+          "hi": "एक किताब का पूरा इतिहास"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "The table holds all loans.",
+          "hi": "table सारे loans रखती है।"
+         },
+         {
+          "en": "No address field is listed.",
+          "hi": "कोई address फ़ील्ड नहीं है।"
+         },
+         {
+          "en": "The row holds book, member and date of one loan.",
+          "hi": "पंक्ति एक बार के book, member और date रखती है।"
+         },
+         {
+          "en": "A history needs many rows.",
+          "hi": "इतिहास के लिए कई पंक्तियाँ चाहिए।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which question can the table answer at once?",
+         "hi": "table तुरंत कौन सा सवाल हल कर सकती है?"
+        },
+        "options": [
+         {
+          "en": "What is each member's phone number?",
+          "hi": "हर सदस्य का फ़ोन नंबर क्या है?"
+         },
+         {
+          "en": "Which book is the best written?",
+          "hi": "कौन सी किताब सबसे अच्छी लिखी है?"
+         },
+         {
+          "en": "Who reads fastest?",
+          "hi": "सबसे तेज़ कौन पढ़ता है?"
+         },
+         {
+          "en": "How many books did one member take?",
+          "hi": "एक सदस्य ने कितनी किताबें लीं?"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "There is no phone field.",
+          "hi": "कोई phone फ़ील्ड नहीं है।"
+         },
+         {
+          "en": "The table holds no opinion.",
+          "hi": "table में राय नहीं है।"
+         },
+         {
+          "en": "Speed of reading is not recorded.",
+          "hi": "पढ़ने की रफ़्तार दर्ज नहीं।"
+         },
+         {
+          "en": "Counting rows by member answers it.",
+          "hi": "सदस्य से पंक्तियाँ गिनकर उत्तर मिलता है।"
+         }
+        ]
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why store data in a fixed shape?",
+       "hi": "डेटा तय आकार में क्यों रखें?"
+      },
+      "options": [
+       {
+        "en": "So it can be found and used later",
+        "hi": "ताकि वह बाद में मिल सके और काम आए"
+       },
+       {
+        "en": "So it looks official",
+        "hi": "ताकि वह सरकारी लगे"
+       },
+       {
+        "en": "So it is shorter",
+        "hi": "ताकि वह छोटा हो"
+       },
+       {
+        "en": "So it needs no units",
+        "hi": "ताकि उसे इकाई न चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Finding and using need a known shape.",
+        "hi": "ढूँढ़ने और इस्तेमाल के लिए जाना आकार चाहिए।"
+       },
+       {
+        "en": "Looks are not the reason.",
+        "hi": "दिखावा वजह नहीं।"
+       },
+       {
+        "en": "The same values are stored.",
+        "hi": "वही मान रखे जाते हैं।"
+       },
+       {
+        "en": "Units are still needed.",
+        "hi": "इकाई फिर भी चाहिए।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Data processing",
+    "hi": "डेटा प्रसंस्करण"
+   },
+   "short": {
+    "en": "Turning records into answers",
+    "hi": "दर्ज को उत्तर बनाना"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what data processing does.",
+     "hi": "बताना कि डेटा प्रसंस्करण क्या करता है।"
+    },
+    {
+     "en": "Describe cleaning and one fixed step.",
+     "hi": "सफ़ाई और एक तय कदम बताना।"
+    }
+   ],
+   "ncert": [
+    "7.4"
+   ],
+   "terms": [
+    {
+     "en": "data processing",
+     "hi": "डेटा प्रसंस्करण",
+     "gloss": {
+      "en": "Turning stored records into an answer by fixed steps.",
+      "hi": "रखे दर्ज को तय कदमों से उत्तर में बदलना।"
+     }
+    },
+    {
+     "en": "cleaning",
+     "hi": "सफ़ाई",
+     "gloss": {
+      "en": "Finding and fixing wrong or missing entries before the steps run.",
+      "hi": "कदम चलने से पहले गलत या छूटी प्रविष्टियाँ ढूँढ़कर ठीक करना।"
+     }
+    },
+    {
+     "en": "step",
+     "hi": "कदम",
+     "gloss": {
+      "en": "One fixed rule applied to every record in the same way.",
+      "hi": "एक तय नियम जो हर दर्ज पर एक ही तरह लगे।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 7.3: a record is one row and a field is one column",
+      "hi": "इस चैप्टर का टॉपिक 7.3: दर्ज एक पंक्ति और फ़ील्ड एक स्तंभ है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a field?",
+       "hi": "फ़ील्ड क्या है?"
+      },
+      "options": [
+       {
+        "en": "A chart",
+        "hi": "एक चार्ट"
+       },
+       {
+        "en": "One column with one meaning",
+        "hi": "एक अर्थ वाला एक स्तंभ"
+       },
+       {
+        "en": "One row",
+        "hi": "एक पंक्ति"
+       },
+       {
+        "en": "A whole table",
+        "hi": "पूरी table"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A chart is a picture.",
+        "hi": "चार्ट तस्वीर है।"
+       },
+       {
+        "en": "Columns name one kind of value.",
+        "hi": "स्तंभ एक तरह के मान का नाम हैं।"
+       },
+       {
+        "en": "A row is a record.",
+        "hi": "पंक्ति दर्ज है।"
+       },
+       {
+        "en": "The table holds all records.",
+        "hi": "table सारे दर्ज रखती है।"
+       }
+      ],
+      "id": "t04-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A teacher wants the class average but one row has a mark of 780 instead of 78 and another row is blank. The average is wrong until both rows are fixed.",
+      "hi": "शिक्षक कक्षा का औसत चाहता है, पर एक पंक्ति में 78 की जगह 780 है और एक पंक्ति खाली है। दोनों ठीक होने तक औसत गलत रहता है।"
+     },
+     "question": {
+      "en": "Which work must come before the average is taken?",
+      "hi": "औसत निकालने से पहले कौन सा काम आना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Clean first, then apply the steps",
+      "hi": "पहले सफ़ाई, फिर कदम"
+     },
+     "plain": {
+      "en": "Data processing turns stored records into an answer by fixed steps. Cleaning comes first, because a wrong entry spoils every step after it.",
+      "hi": "डेटा प्रसंस्करण रखे दर्ज को तय कदमों से उत्तर में बदलता है। पहले सफ़ाई आती है, क्योंकि गलत प्रविष्टि उसके बाद का हर कदम बिगाड़ देती है।"
+     },
+     "body": [
+      {
+       "en": "Cleaning finds wrong values, missing values and duplicates, and decides what to do with each.",
+       "hi": "सफ़ाई गलत मान, छूटे मान और दोहराव ढूँढ़ती है और तय करती है कि हर एक का क्या करना है।"
+      },
+      {
+       "en": "A step is one fixed rule applied to every record in the same way, such as adding a column or keeping rows that match a rule.",
+       "hi": "कदम एक तय नियम है जो हर दर्ज पर एक ही तरह लगता है, जैसे स्तंभ जोड़ना या नियम से मेल खाती पंक्तियाँ रखना।"
+      },
+      {
+       "en": "Running the same steps on the same records gives the same answer again, which is what makes the result checkable.",
+       "hi": "वही कदम वही दर्ज पर चलाने से फिर वही उत्तर मिलता है, और इसी से नतीजा जाँचा जा सकता है।"
+      },
+      {
+       "en": "The answer should be written with the steps that made it, so another person can repeat them.",
+       "hi": "उत्तर के साथ वे कदम भी लिखे जाने चाहिए जिनसे वह बना, ताकि दूसरा व्यक्ति उन्हें दोहरा सके।"
+      }
+     ],
+     "board": {
+      "en": "Data processing cleans the records and then applies fixed steps to them, so the same records and steps give the same answer.",
+      "hi": "डेटा प्रसंस्करण दर्ज की सफ़ाई करके उन पर तय कदम लगाता है, इसलिए वही दर्ज और वही कदम वही उत्तर देते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From records to an answer",
+      "hi": "दर्ज से उत्तर तक"
+     },
+     "caption": {
+      "en": "Data processing turns records into an answer, a step is one fixed rule applied to all records, cleaning removes wrong entries first, and the same steps give the same answer again.",
+      "hi": "डेटा प्रसंस्करण दर्ज को उत्तर बनाता है, कदम एक तय नियम है जो सब दर्ज पर लगता है, सफ़ाई पहले गलत प्रविष्टियाँ हटाती है, और वही कदम फिर वही उत्तर देते हैं।"
+     },
+     "alt": {
+      "en": "Four rows: processing making an answer, a step as a fixed rule, cleaning wrong entries, and the same steps giving the same answer.",
+      "hi": "चार पंक्तियाँ: प्रसंस्करण का उत्तर बनाना, कदम का तय नियम होना, गलत प्रविष्टियों की सफ़ाई, और वही कदमों का वही उत्तर देना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From records to an answer",
+       "hi": "दर्ज से उत्तर तक"
+      },
+      "a0": {
+       "en": "data processing turns records into an answer",
+       "hi": "डेटा प्रसंस्करण दर्ज को उत्तर बनाता है"
+      },
+      "b0": {
+       "en": "a step is one fixed rule applied to all records",
+       "hi": "कदम एक तय नियम है जो सब पर लगता है"
+      },
+      "c0": {
+       "en": "cleaning removes wrong entries first",
+       "hi": "सफ़ाई पहले गलत प्रविष्टियाँ हटाती है"
+      },
+      "d0": {
+       "en": "the same steps give the same answer again",
+       "hi": "वही कदम फिर वही उत्तर देते हैं"
+      },
+      "n": {
+       "en": "Rules first, answer last.",
+       "hi": "पहले नियम, उत्तर बाद में।"
+      }
+     },
+     "notice": [
+      {
+       "en": "A wrong entry spoils every step.",
+       "hi": "गलत प्रविष्टि हर कदम बिगाड़ती है।"
+      },
+      {
+       "en": "Write the steps down.",
+       "hi": "कदम लिखकर रखो।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Five marks are 72, 780, 65, blank and 70. Say what cleaning does and what the average becomes.",
+      "hi": "पाँच अंक हैं 72, 780, 65, खाली और 70। बताओ सफ़ाई क्या करती है और औसत क्या बनता है।"
+     },
+     "steps": [
+      {
+       "en": "The 780 is too large for a test out of 100, so cleaning corrects it to 78 and notes the change.",
+       "hi": "780 सौ में से परीक्षा के लिए बहुत बड़ा है, इसलिए सफ़ाई उसे 78 कर देती है और बदलाव लिखती है।"
+      },
+      {
+       "en": "The blank mark is missing, so cleaning decides either to leave that record out or to ask for the mark.",
+       "hi": "खाली अंक छूटा है, इसलिए सफ़ाई तय करती है कि उस दर्ज को छोड़ें या अंक माँगें।"
+      },
+      {
+       "en": "With the blank left out, the marks are 72, 78, 65 and 70.",
+       "hi": "खाली छोड़ने पर अंक 72, 78, 65 और 70 रहते हैं।"
+      },
+      {
+       "en": "Their sum is 285 and four records remain, so the average is 71.25.",
+       "hi": "उनका जोड़ 285 है और चार दर्ज बचते हैं, इसलिए औसत 71.25 है।"
+      }
+     ],
+     "answer": {
+      "en": "Cleaning fixes the 780 and settles the blank, and the average is 71.25 over four records.",
+      "hi": "सफ़ाई 780 ठीक करती है और खाली तय करती है, और चार दर्ज पर औसत 71.25 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the blank is filled with 80 and nothing else changes.",
+       "hi": "अब खाली में 80 भर दिया जाता है और बाकी कुछ नहीं बदलता।"
+      },
+      "shown": [
+       {
+        "en": "The other marks are 72, 78, 65 and 70.",
+        "hi": "बाकी अंक 72, 78, 65 और 70 हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is the average now?",
+        "hi": "अब औसत क्या है?"
+       },
+       "options": [
+        {
+         "en": "75",
+         "hi": "संख्या 75"
+        },
+        {
+         "en": "78",
+         "hi": "संख्या 78"
+        },
+        {
+         "en": "73",
+         "hi": "संख्या 73"
+        },
+        {
+         "en": "71.25",
+         "hi": "संख्या 71.25"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Five records are averaged.",
+         "hi": "पाँच दर्ज का औसत बनता है।"
+        },
+        {
+         "en": "That is one mark, not the average.",
+         "hi": "वह एक अंक है, औसत नहीं।"
+        },
+        {
+         "en": "The sum is 365 over five records.",
+         "hi": "जोड़ 365 है और पाँच दर्ज हैं।"
+        },
+        {
+         "en": "That left the blank out.",
+         "hi": "उसमें खाली छूटा था।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch07-mean",
+     "before": {
+      "en": "Predict the mean before the lab shows it.",
+      "hi": "lab दिखाने से पहले औसत का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The mean came from adding every value and dividing by the count, one fixed step on every record.",
+      "hi": "औसत हर मान जोड़कर गिनती से बाँटने से आया, यानी हर दर्ज पर एक ही तय कदम।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Check whether a value could really belong to that field.",
+      "hi": "देखो कि मान उस फ़ील्ड का हो ही सकता है या नहीं।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A marks field holds 78, 65, 120 and 70, with the test out of 100. What must cleaning do?",
+       "hi": "marks फ़ील्ड में 78, 65, 120 और 70 हैं, परीक्षा सौ में से है। सफ़ाई को क्या करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "Delete all marks",
+        "hi": "सारे अंक हटा दे"
+       },
+       {
+        "en": "Add 100 to each",
+        "hi": "हर एक में 100 जोड़े"
+       },
+       {
+        "en": "Check the 120 as a possible error",
+        "hi": "120 को गलती हो सकती है, जाँचे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 120 is impossible.",
+        "hi": "120 असंभव है।"
+       },
+       {
+        "en": "Only one value is in doubt.",
+        "hi": "सिर्फ़ एक मान संदेह में है।"
+       },
+       {
+        "en": "Nothing asks for that.",
+        "hi": "ऐसा कुछ नहीं कहा गया।"
+       },
+       {
+        "en": "No mark can exceed 100.",
+        "hi": "कोई अंक 100 से ज़्यादा नहीं हो सकता।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Processing can start before the data is cleaned.",
+      "hi": "डेटा साफ़ होने से पहले प्रसंस्करण शुरू हो सकता है।"
+     },
+     "right": {
+      "en": "A wrong entry spoils every step after it, so cleaning comes first.",
+      "hi": "गलत प्रविष्टि उसके बाद का हर कदम बिगाड़ती है, इसलिए पहले सफ़ाई आती है।"
+     },
+     "why": {
+      "en": "An average, a count or a chart built on a wrong value carries the same error into the answer.",
+      "hi": "गलत मान पर बना औसत, गिनती या चार्ट वही गलती उत्तर तक ले जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Data processing turns records into an answer.",
+       "hi": "डेटा प्रसंस्करण दर्ज को उत्तर बनाता है।"
+      },
+      {
+       "en": "Cleaning fixes wrong and missing entries first.",
+       "hi": "सफ़ाई पहले गलत और छूटी प्रविष्टियाँ ठीक करती है।"
+      },
+      {
+       "en": "A step is one fixed rule applied to every record.",
+       "hi": "कदम एक तय नियम है जो हर दर्ज पर लगता है।"
+      },
+      {
+       "en": "The same steps give the same answer again.",
+       "hi": "वही कदम फिर वही उत्तर देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The 780 and the blank must be dealt with before any average, because both would change it. Cleaning corrects or sets aside those rows and records the change, and only then does the averaging step run.",
+      "hi": "780 और खाली को किसी भी औसत से पहले सँभालना पड़ता है, क्योंकि दोनों उसे बदल देंगे। सफ़ाई उन पंक्तियों को ठीक करती है या अलग रखती है और बदलाव लिखती है, और तभी औसत का कदम चलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does data processing do?",
+       "hi": "डेटा प्रसंस्करण क्या करता है?"
+      },
+      "options": [
+       {
+        "en": "Turns records into an answer",
+        "hi": "दर्ज को उत्तर बनाता है"
+       },
+       {
+        "en": "Stores the records",
+        "hi": "दर्ज रखता है"
+       },
+       {
+        "en": "Deletes the records",
+        "hi": "दर्ज हटाता है"
+       },
+       {
+        "en": "Prints the table",
+        "hi": "table छापता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Steps turn records into an answer.",
+        "hi": "कदम दर्ज को उत्तर बनाते हैं।"
+       },
+       {
+        "en": "Storing is a different job.",
+        "hi": "रखना अलग काम है।"
+       },
+       {
+        "en": "Nothing is deleted.",
+        "hi": "कुछ नहीं हटता।"
+       },
+       {
+        "en": "Printing is not processing.",
+        "hi": "छापना प्रसंस्करण नहीं।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does cleaning come first?",
+       "hi": "सफ़ाई पहले क्यों आती है?"
+      },
+      "options": [
+       {
+        "en": "It needs no data",
+        "hi": "उसे डेटा नहीं चाहिए"
+       },
+       {
+        "en": "A wrong entry spoils every later step",
+        "hi": "गलत प्रविष्टि हर अगला कदम बिगाड़ती है"
+       },
+       {
+        "en": "It is quick",
+        "hi": "वह जल्दी होती है"
+       },
+       {
+        "en": "It looks tidy",
+        "hi": "वह सुंदर लगती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It needs the records.",
+        "hi": "उसे दर्ज चाहिए।"
+       },
+       {
+        "en": "The error carries into the answer.",
+        "hi": "गलती उत्तर तक जाती है।"
+       },
+       {
+        "en": "Speed is not the reason.",
+        "hi": "रफ़्तार वजह नहीं।"
+       },
+       {
+        "en": "Tidiness is not the reason.",
+        "hi": "सुंदरता वजह नहीं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a step?",
+       "hi": "कदम क्या है?"
+      },
+      "options": [
+       {
+        "en": "One field",
+        "hi": "एक फ़ील्ड"
+       },
+       {
+        "en": "A new table",
+        "hi": "नई table"
+       },
+       {
+        "en": "One fixed rule applied to every record",
+        "hi": "हर दर्ज पर लगने वाला एक तय नियम"
+       },
+       {
+        "en": "One record",
+        "hi": "एक दर्ज"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A field is a column.",
+        "hi": "फ़ील्ड स्तंभ है।"
+       },
+       {
+        "en": "A step changes values, not the table.",
+        "hi": "कदम मान बदलता है, table नहीं।"
+       },
+       {
+        "en": "The same rule runs on all records.",
+        "hi": "वही नियम सब दर्ज पर चलता है।"
+       },
+       {
+        "en": "A record is a row.",
+        "hi": "दर्ज पंक्ति है।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The same steps on the same records give the same answer.",
+       "hi": "वही कदम वही दर्ज पर वही उत्तर देते हैं।"
+      },
+      "reason": {
+       "en": "Each step is a fixed rule, so nothing in the run depends on chance.",
+       "hi": "हर कदम तय नियम है, इसलिए चलन में कुछ संयोग पर नहीं टिकता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A missing value can be ignored without any decision.",
+       "hi": "छूटे मान को बिना किसी फ़ैसले के छोड़ा जा सकता है।"
+      },
+      "reason": {
+       "en": "Leaving it out and counting it as zero give different averages, so a decision is needed and must be written down.",
+       "hi": "उसे छोड़ना और शून्य गिनना अलग औसत देते हैं, इसलिए फ़ैसला चाहिए और लिखा जाना चाहिए।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A shop's table has one bill with a total of 12500 rupees where every other bill is near 250 rupees, and one bill with no amount at all.",
+       "hi": "एक दुकान की table में एक बिल का कुल 12500 रुपये है जबकि बाकी बिल 250 रुपये के आसपास हैं, और एक बिल में रकम ही नहीं है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What should cleaning do with the 12500?",
+         "hi": "12500 का सफ़ाई क्या करे?"
+        },
+        "options": [
+         {
+          "en": "Delete the whole table",
+          "hi": "पूरी table हटा दे"
+         },
+         {
+          "en": "Ignore it and average",
+          "hi": "उसे छोड़कर औसत निकाले"
+         },
+         {
+          "en": "Double it",
+          "hi": "उसे दुगुना करे"
+         },
+         {
+          "en": "Check it as a likely extra digit",
+          "hi": "संभावित अतिरिक्त अंक मानकर जाँचे"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "The rest of the table is fine.",
+          "hi": "बाकी table ठीक है।"
+         },
+         {
+          "en": "Ignoring it still spoils the average.",
+          "hi": "उसे छोड़ना भी औसत बिगाड़ता है।"
+         },
+         {
+          "en": "Nothing asks for doubling.",
+          "hi": "दुगुना करने को नहीं कहा।"
+         },
+         {
+          "en": "One digit too many explains the size.",
+          "hi": "एक अंक ज़्यादा इस आकार को समझाता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What must be decided about the bill with no amount?",
+         "hi": "बिना रकम वाले बिल के बारे में क्या तय करना होगा?"
+        },
+        "options": [
+         {
+          "en": "Whether to leave it out or find the amount",
+          "hi": "उसे छोड़ें या रकम ढूँढ़ें"
+         },
+         {
+          "en": "Nothing at all",
+          "hi": "कुछ नहीं"
+         },
+         {
+          "en": "That it is zero",
+          "hi": "कि वह शून्य है"
+         },
+         {
+          "en": "That it is the largest",
+          "hi": "कि वह सबसे बड़ा है"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "Either choice must be written down.",
+          "hi": "दोनों में से कोई भी चुनाव लिखा जाना चाहिए।"
+         },
+         {
+          "en": "It changes the count and the total.",
+          "hi": "वह गिनती और जोड़ बदलता है।"
+         },
+         {
+          "en": "Zero would drag the average down.",
+          "hi": "शून्य औसत नीचे खींचेगा।"
+         },
+         {
+          "en": "Nothing suggests that.",
+          "hi": "ऐसा कुछ नहीं दिखता।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A class average is computed twice: once with a wrong mark of 780 and once after it is corrected to 78.",
+       "hi": "एक कक्षा का औसत दो बार निकाला जाता है: एक बार 780 गलत अंक के साथ और एक बार उसे 78 ठीक करने के बाद।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which average is the real one?",
+         "hi": "असली औसत कौन सा है?"
+        },
+        "options": [
+         {
+          "en": "Neither",
+          "hi": "कोई नहीं"
+         },
+         {
+          "en": "The one after the correction",
+          "hi": "सुधार के बाद वाला"
+         },
+         {
+          "en": "The first one",
+          "hi": "पहला वाला"
+         },
+         {
+          "en": "Both are equal",
+          "hi": "दोनों बराबर हैं"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "One of them is right.",
+          "hi": "उनमें से एक सही है।"
+         },
+         {
+          "en": "The corrected mark is the real mark.",
+          "hi": "सुधरा अंक असली अंक है।"
+         },
+         {
+          "en": "It rests on a wrong value.",
+          "hi": "वह गलत मान पर टिका है।"
+         },
+         {
+          "en": "A wrong value changes the total.",
+          "hi": "गलत मान जोड़ बदलता है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What does this show about cleaning?",
+         "hi": "इससे सफ़ाई के बारे में क्या पता चलता है?"
+        },
+        "options": [
+         {
+          "en": "It is optional",
+          "hi": "वह वैकल्पिक है"
+         },
+         {
+          "en": "It changes the question",
+          "hi": "वह सवाल बदल देती है"
+         },
+         {
+          "en": "It must come before any averaging",
+          "hi": "वह किसी औसत से पहले आनी चाहिए"
+         },
+         {
+          "en": "It can wait",
+          "hi": "वह रुक सकती है"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "Without it the answer is wrong.",
+          "hi": "उसके बिना उत्तर गलत है।"
+         },
+         {
+          "en": "The question stays the same.",
+          "hi": "सवाल वही रहता है।"
+         },
+         {
+          "en": "The answer depends on clean values.",
+          "hi": "उत्तर साफ़ मानों पर टिका है।"
+         },
+         {
+          "en": "Later cleaning means a wrong answer first.",
+          "hi": "बाद की सफ़ाई मतलब पहले गलत उत्तर।"
+         }
+        ]
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why write down the steps with the answer?",
+       "hi": "उत्तर के साथ कदम क्यों लिखें?"
+      },
+      "options": [
+       {
+        "en": "So the page looks full",
+        "hi": "ताकि पन्ना भरा लगे"
+       },
+       {
+        "en": "So the table is smaller",
+        "hi": "ताकि table छोटी हो"
+       },
+       {
+        "en": "So no cleaning is needed",
+        "hi": "ताकि सफ़ाई न चाहिए"
+       },
+       {
+        "en": "So another person can repeat them",
+        "hi": "ताकि दूसरा व्यक्ति उन्हें दोहरा सके"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Filling space is not the reason.",
+        "hi": "जगह भरना वजह नहीं।"
+       },
+       {
+        "en": "The table size does not change.",
+        "hi": "table का आकार नहीं बदलता।"
+       },
+       {
+        "en": "Cleaning is still needed.",
+        "hi": "सफ़ाई फिर भी चाहिए।"
+       },
+       {
+        "en": "Repeatable steps make the result checkable.",
+        "hi": "दोहराए जा सकने वाले कदम नतीजे को जाँचने योग्य बनाते हैं।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Statistical techniques: central tendency and variability",
+    "hi": "सांख्यिकी: केंद्रीय प्रवृत्ति और फैलाव"
+   },
+   "short": {
+    "en": "Averages and spread",
+    "hi": "औसत और फैलाव"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Work out the mean and the median of a short list.",
+     "hi": "छोटी सूची का माध्य और माध्यिका निकालना।"
+    },
+    {
+     "en": "Say what the range tells you that an average does not.",
+     "hi": "बताना कि परास क्या बताता है जो औसत नहीं बताता।"
+    }
+   ],
+   "ncert": [
+    "7.5"
+   ],
+   "terms": [
+    {
+     "en": "mean",
+     "hi": "माध्य",
+     "gloss": {
+      "en": "The sum of the values divided by how many there are.",
+      "hi": "मानों का जोड़ उनकी गिनती से बाँटा हुआ।"
+     }
+    },
+    {
+     "en": "median",
+     "hi": "माध्यिका",
+     "gloss": {
+      "en": "The middle value when the list is put in order.",
+      "hi": "क्रम में लगी सूची का बीच वाला मान।"
+     }
+    },
+    {
+     "en": "range",
+     "hi": "परास",
+     "gloss": {
+      "en": "The biggest value minus the smallest, which shows the spread.",
+      "hi": "सबसे बड़ा मान घटा सबसे छोटा, जो फैलाव दिखाता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "This chapter, topic 7.4: cleaning comes before any step",
+      "hi": "इस चैप्टर का टॉपिक 7.4: कोई भी कदम चलने से पहले सफ़ाई आती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does cleaning come first?",
+       "hi": "सफ़ाई पहले क्यों आती है?"
+      },
+      "options": [
+       {
+        "en": "A wrong entry spoils every later step",
+        "hi": "गलत प्रविष्टि हर अगला कदम बिगाड़ती है"
+       },
+       {
+        "en": "It is quick",
+        "hi": "वह जल्दी होती है"
+       },
+       {
+        "en": "It looks tidy",
+        "hi": "वह सुंदर लगती है"
+       },
+       {
+        "en": "It needs no data",
+        "hi": "उसे डेटा नहीं चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The error carries into the answer.",
+        "hi": "गलती उत्तर तक जाती है।"
+       },
+       {
+        "en": "Speed is not the reason.",
+        "hi": "रफ़्तार वजह नहीं।"
+       },
+       {
+        "en": "Tidiness is not the reason.",
+        "hi": "सुंदरता वजह नहीं।"
+       },
+       {
+        "en": "It needs the records.",
+        "hi": "उसे दर्ज चाहिए।"
+       }
+      ],
+      "id": "t05-r0"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two classes both average 60 marks. In one every student is near 60, and in the other half are near 30 and half near 90.",
+      "hi": "दोनों कक्षाओं का औसत 60 अंक है। एक में हर विद्यार्थी 60 के आसपास है, और दूसरी में आधे 30 के और आधे 90 के आसपास।"
+     },
+     "question": {
+      "en": "Why is one average not enough to describe a class?",
+      "hi": "एक औसत एक कक्षा को बताने के लिए क्यों काफ़ी नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One number for the centre, one for the spread",
+      "hi": "केंद्र के लिए एक संख्या, फैलाव के लिए एक"
+     },
+     "plain": {
+      "en": "Central tendency gives one number for the middle of the data: the mean adds every value and divides by the count, and the median is the middle value once the list is in order.",
+      "hi": "केंद्रीय प्रवृत्ति डेटा के बीच के लिए एक संख्या देती है: माध्य हर मान जोड़कर गिनती से बाँटता है, और माध्यिका क्रम में लगी सूची का बीच वाला मान है।"
+     },
+     "body": [
+      {
+       "en": "Variability says how far the values sit from each other, and the range is the simplest measure: the biggest value minus the smallest.",
+       "hi": "फैलाव बताता है मान एक-दूसरे से कितने दूर हैं, और परास सबसे सादा माप है: सबसे बड़ा मान घटा सबसे छोटा।"
+      },
+      {
+       "en": "A wide range means the average hides very different cases, so a decision based on the average alone can be wrong.",
+       "hi": "चौड़ा परास मतलब औसत बहुत अलग हालतें छिपा देता है, इसलिए सिर्फ़ औसत पर टिका फ़ैसला गलत हो सकता है।"
+      },
+      {
+       "en": "The median ignores how far the extremes are, so one huge value moves the mean but not the median.",
+       "hi": "माध्यिका इस बात को छोड़ देती है कि सिरे कितने दूर हैं, इसलिए एक बहुत बड़ा मान माध्य को हिलाता है, माध्यिका को नहीं।"
+      },
+      {
+       "en": "The two numbers are read together: the centre says what is typical and the range says how much the cases differ.",
+       "hi": "दोनों संख्याएँ साथ पढ़ी जाती हैं: केंद्र बताता है क्या आम है और परास बताता है हालतें कितनी अलग हैं।"
+      }
+     ],
+     "board": {
+      "en": "The mean and the median describe the centre of the data, and the range describes the spread, so both are read together.",
+      "hi": "माध्य और माध्यिका डेटा के केंद्र को बताते हैं, और परास फैलाव बताता है, इसलिए दोनों साथ पढ़े जाते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "An average and a spread",
+      "hi": "औसत और फैलाव"
+     },
+     "caption": {
+      "en": "The mean adds every value and divides, the median is the middle value, the range is the biggest minus the smallest, and an average can hide a wide range.",
+      "hi": "माध्य हर मान जोड़कर बाँटता है, माध्यिका बीच का मान है, परास सबसे बड़े में से सबसे छोटा है, और औसत चौड़ा परास छिपा सकता है।"
+     },
+     "alt": {
+      "en": "Four rows: the mean, the median, the range, and an average hiding a wide range.",
+      "hi": "चार पंक्तियाँ: माध्य, माध्यिका, परास, और औसत का चौड़ा परास छिपाना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 386\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"386\" fill=\"#FFFDF9\" rx=\"14\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:26px;fill:#1C1B1A}.t{font-size:26px}.s{font-size:22px}.b{font-size:28px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"26\" y=\"46\"/><rect x=\"20\" y=\"70\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"a0\" x=\"40\" y=\"96\" text-anchor=\"start\"/><line x1=\"360\" y1=\"110\" x2=\"360\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"128\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"b0\" x=\"40\" y=\"154\" text-anchor=\"start\"/><line x1=\"360\" y1=\"168\" x2=\"360\" y2=\"180\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"186\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"c0\" x=\"40\" y=\"212\" text-anchor=\"start\"/><line x1=\"360\" y1=\"226\" x2=\"360\" y2=\"238\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" marker-end=\"url(#a)\"/><rect x=\"20\" y=\"244\" width=\"680\" height=\"40\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"d0\" x=\"40\" y=\"270\" text-anchor=\"start\"/><text data-t=\"n\" class=\"s\" x=\"26\" y=\"322\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "An average and a spread",
+       "hi": "औसत और फैलाव"
+      },
+      "a0": {
+       "en": "the mean adds every value and divides",
+       "hi": "माध्य हर मान जोड़कर बाँटता है"
+      },
+      "b0": {
+       "en": "the median is the middle value",
+       "hi": "माध्यिका बीच का मान है"
+      },
+      "c0": {
+       "en": "the range is the biggest minus the smallest",
+       "hi": "परास सबसे बड़े में से सबसे छोटा है"
+      },
+      "d0": {
+       "en": "an average hides a wide range",
+       "hi": "औसत चौड़ा परास छिपा देता है"
+      },
+      "n": {
+       "en": "Two lists can share one average.",
+       "hi": "दो सूचियों का औसत एक हो सकता है।"
+      }
+     },
+     "notice": [
+      {
+       "en": "Same average, different class.",
+       "hi": "एक औसत, अलग कक्षा।"
+      },
+      {
+       "en": "Read the spread too.",
+       "hi": "फैलाव भी देखो।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The heights 150, 152, 148, 155 and 160 are recorded. Find the mean, the median and the range.",
+      "hi": "ऊँचाइयाँ 150, 152, 148, 155 और 160 दर्ज हैं। माध्य, माध्यिका और परास निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The sum is 765 and there are five values, so the mean is 765 divided by 5, which is 153.",
+       "hi": "जोड़ 765 है और पाँच मान हैं, इसलिए माध्य 765 बटा 5, यानी 153।"
+      },
+      {
+       "en": "In order the heights are 148, 150, 152, 155, 160, so the middle value is 152 and that is the median.",
+       "hi": "क्रम में ऊँचाइयाँ 148, 150, 152, 155, 160 हैं, इसलिए बीच का मान 152 है और वही माध्यिका है।"
+      },
+      {
+       "en": "The biggest is 160 and the smallest is 148, so the range is 12.",
+       "hi": "सबसे बड़ा 160 और सबसे छोटा 148 है, इसलिए परास 12 है।"
+      },
+      {
+       "en": "The mean is above the median because the 160 pulls it up.",
+       "hi": "माध्य माध्यिका से ऊपर है क्योंकि 160 उसे ऊपर खींचता है।"
+      }
+     ],
+     "answer": {
+      "en": "Mean 153, median 152 and range 12 centimetres.",
+      "hi": "माध्य 153, माध्यिका 152 और परास 12 सेमी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now one height is recorded wrongly as 260 instead of 160.",
+       "hi": "अब एक ऊँचाई 160 की जगह 260 दर्ज हो जाती है।"
+      },
+      "shown": [
+       {
+        "en": "The other four heights are unchanged.",
+        "hi": "बाकी चार ऊँचाइयाँ वही हैं।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Which number changes most?",
+        "hi": "कौन सी संख्या सबसे ज़्यादा बदलती है?"
+       },
+       "options": [
+        {
+         "en": "Neither",
+         "hi": "कोई नहीं"
+        },
+        {
+         "en": "The mean",
+         "hi": "माध्य"
+        },
+        {
+         "en": "The median",
+         "hi": "माध्यिका"
+        },
+        {
+         "en": "Both equally",
+         "hi": "दोनों बराबर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The mean does move.",
+         "hi": "माध्य हिलता है।"
+        },
+        {
+         "en": "The 260 pulls the sum up.",
+         "hi": "260 जोड़ को ऊपर खींचता है।"
+        },
+        {
+         "en": "The middle value stays 152.",
+         "hi": "बीच का मान 152 ही रहता है।"
+        },
+        {
+         "en": "Only the mean moves.",
+         "hi": "सिर्फ़ माध्य हिलता है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-computer_science-lecs1-ch07-spread",
+     "before": {
+      "en": "Predict the mean and how far the biggest height sits from it.",
+      "hi": "माध्य और सबसे बड़ी ऊँचाई की उससे दूरी का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The mean came from the sum over the count, and the spread showed how far each height sat from it.",
+      "hi": "माध्य जोड़ को गिनती से बाँटने पर आया, और फैलाव ने दिखाया हर ऊँचाई उससे कितनी दूर है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Put the values in order before looking for the middle.",
+      "hi": "बीच ढूँढ़ने से पहले मान क्रम में लगाओ।"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The values are 7, 2, 9. What is the median?",
+       "hi": "मान 7, 2, 9 हैं। माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "संख्या 9"
+       },
+       {
+        "en": "6",
+        "hi": "संख्या 6"
+       },
+       {
+        "en": "7",
+        "hi": "संख्या 7"
+       },
+       {
+        "en": "2",
+        "hi": "संख्या 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 is the biggest.",
+        "hi": "9 सबसे बड़ा है।"
+       },
+       {
+        "en": "6 is the mean, not the median.",
+        "hi": "6 माध्य है, माध्यिका नहीं।"
+       },
+       {
+        "en": "In order 2, 7, 9 the middle is 7.",
+        "hi": "क्रम में 2, 7, 9 का बीच 7 है।"
+       },
+       {
+        "en": "2 is the smallest.",
+        "hi": "2 सबसे छोटा है।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two lists with the same mean have the same values.",
+      "hi": "एक ही माध्य वाली दो सूचियों के मान एक जैसे होते हैं।"
+     },
+     "right": {
+      "en": "Many different lists share one mean, so the spread is needed to tell them apart.",
+      "hi": "एक ही माध्य बहुत सी अलग सूचियों का होता है, इसलिए उन्हें अलग पहचानने के लिए फैलाव चाहिए।"
+     },
+     "why": {
+      "en": "The mean is one number for many values, so it cannot carry the differences between them.",
+      "hi": "माध्य कई मानों के लिए एक संख्या है, इसलिए वह उनके फ़र्क़ नहीं रख सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The mean is the sum divided by the count.",
+       "hi": "माध्य जोड़ बटा गिनती है।"
+      },
+      {
+       "en": "The median is the middle value in order.",
+       "hi": "माध्यिका क्रम में बीच का मान है।"
+      },
+      {
+       "en": "The range is the biggest minus the smallest.",
+       "hi": "परास सबसे बड़ा घटा सबसे छोटा है।"
+      },
+      {
+       "en": "An average alone can hide a wide spread.",
+       "hi": "अकेला औसत चौड़ा फैलाव छिपा सकता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Both classes average 60, so the mean cannot tell them apart. The range shows the difference: a few marks in the first class and about sixty in the second, and a teacher would plan differently for each.",
+      "hi": "दोनों कक्षाओं का औसत 60 है, इसलिए माध्य उन्हें अलग नहीं बता सकता। परास फ़र्क़ दिखाता है: पहली कक्षा में कुछ अंकों का और दूसरी में लगभग साठ का, और शिक्षक हर कक्षा के लिए अलग योजना बनाएगा।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Both classes share one mean, so the spread is what tells them apart. That also answers the chapter question: the median with the range is the pair to report, because one says what is typical and the other says how far the class reaches.",
+      "hi": "दोनों कक्षाओं का माध्य एक है, इसलिए फैलाव ही उन्हें अलग बताता है। इससे चैप्टर का सवाल भी हल होता है: माध्यिका के साथ परास बताना चाहिए, क्योंकि एक बताती है क्या आम है और दूसरा बताता है कक्षा कितनी दूर तक फैली है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How is the mean found?",
+       "hi": "माध्य कैसे निकाला जाता है?"
+      },
+      "options": [
+       {
+        "en": "Take the middle value",
+        "hi": "बीच का मान लो"
+       },
+       {
+        "en": "Take the biggest",
+        "hi": "सबसे बड़ा लो"
+       },
+       {
+        "en": "Subtract the smallest",
+        "hi": "सबसे छोटा घटाओ"
+       },
+       {
+        "en": "Add the values and divide by the count",
+        "hi": "मान जोड़कर गिनती से बाँटो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the median.",
+        "hi": "वह माध्यिका है।"
+       },
+       {
+        "en": "That is one value, not an average.",
+        "hi": "वह एक मान है, औसत नहीं।"
+       },
+       {
+        "en": "That gives the range.",
+        "hi": "वह परास देता है।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "यही माध्य है।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How is the median found?",
+       "hi": "माध्यिका कैसे निकाली जाती है?"
+      },
+      "options": [
+       {
+        "en": "The middle value once the list is in order",
+        "hi": "क्रम में लगी सूची का बीच का मान"
+       },
+       {
+        "en": "The sum over the count",
+        "hi": "जोड़ बटा गिनती"
+       },
+       {
+        "en": "The biggest minus the smallest",
+        "hi": "सबसे बड़ा घटा सबसे छोटा"
+       },
+       {
+        "en": "The most frequent value",
+        "hi": "सबसे ज़्यादा आने वाला मान"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The middle in order is the median.",
+        "hi": "क्रम में बीच वाला माध्यिका है।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "वह माध्य है।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "वह परास है।"
+       },
+       {
+        "en": "That is the mode.",
+        "hi": "वह बहुलक है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the range show?",
+       "hi": "परास क्या दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "The sum of the values",
+        "hi": "मानों का जोड़"
+       },
+       {
+        "en": "How far apart the values are",
+        "hi": "मान कितने दूर-दूर हैं"
+       },
+       {
+        "en": "Where the middle is",
+        "hi": "बीच कहाँ है"
+       },
+       {
+        "en": "How many values there are",
+        "hi": "कितने मान हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sum is not the spread.",
+        "hi": "जोड़ फैलाव नहीं।"
+       },
+       {
+        "en": "Biggest minus smallest is the spread.",
+        "hi": "सबसे बड़ा घटा सबसे छोटा फैलाव है।"
+       },
+       {
+        "en": "The centre is the mean or median.",
+        "hi": "केंद्र माध्य या माध्यिका है।"
+       },
+       {
+        "en": "The count is a separate number.",
+        "hi": "गिनती अलग संख्या है।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "One very large value moves the mean more than the median.",
+       "hi": "एक बहुत बड़ा मान माध्य को माध्यिका से ज़्यादा हिलाता है।"
+      },
+      "reason": {
+       "en": "The mean uses every value in its sum, while the median only looks at the middle place.",
+       "hi": "माध्य अपने जोड़ में हर मान लेता है, जबकि माध्यिका सिर्फ़ बीच की जगह देखती है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are true and the reason explains it.",
+        "hi": "दोनों सही हैं और कारण समझाता है।"
+       },
+       {
+        "en": "Both are true but the reason does not explain it.",
+        "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+       },
+       {
+        "en": "The statement is true, the reason is false.",
+        "hi": "कथन सही, कारण गलत।"
+       },
+       {
+        "en": "The statement is false, the reason is true.",
+        "hi": "कथन गलत, कारण सही।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The mean alone describes a class completely.",
+       "hi": "अकेला माध्य कक्षा को पूरी तरह बताता है।"
+      },
+      "reason": {
+       "en": "Two classes with the same mean can differ widely, and only the spread shows that.",
+       "hi": "एक ही माध्य वाली दो कक्षाएँ बहुत अलग हो सकती हैं, और यह सिर्फ़ फैलाव दिखाता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The reason is true but it contradicts the statement.",
+        "hi": "कारण सही है पर कथन के उलट है।"
+       },
+       {
+        "en": "The reason does not merely fail to explain; it denies the statement.",
+        "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+       },
+       {
+        "en": "The statement is not true.",
+        "hi": "कथन सही नहीं है।"
+       },
+       {
+        "en": "The statement is false and the reason is true.",
+        "hi": "कथन गलत है और कारण सही।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "One class's marks are 58, 60, 59, 61 and 62, and another class's are 30, 45, 60, 75 and 90.",
+       "hi": "एक कक्षा के अंक 58, 60, 59, 61 और 62 हैं, और दूसरी के 30, 45, 60, 75 और 90।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "What is the first class's mean?",
+         "hi": "पहली कक्षा का माध्य क्या है?"
+        },
+        "options": [
+         {
+          "en": "62",
+          "hi": "संख्या 62"
+         },
+         {
+          "en": "58",
+          "hi": "संख्या 58"
+         },
+         {
+          "en": "60",
+          "hi": "संख्या 60"
+         },
+         {
+          "en": "59",
+          "hi": "संख्या 59"
+         }
+        ],
+        "answer": 2,
+        "why": [
+         {
+          "en": "62 is the biggest.",
+          "hi": "62 सबसे बड़ा है।"
+         },
+         {
+          "en": "58 is the smallest.",
+          "hi": "58 सबसे छोटा है।"
+         },
+         {
+          "en": "The sum is 300 over five.",
+          "hi": "जोड़ 300 है और पाँच मान।"
+         },
+         {
+          "en": "The middle value is 60.",
+          "hi": "बीच का मान 60 है।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "Which class has the wider range?",
+         "hi": "किस कक्षा का परास चौड़ा है?"
+        },
+        "options": [
+         {
+          "en": "The first",
+          "hi": "पहली"
+         },
+         {
+          "en": "Both the same",
+          "hi": "दोनों बराबर"
+         },
+         {
+          "en": "Neither",
+          "hi": "कोई नहीं"
+         },
+         {
+          "en": "The second",
+          "hi": "दूसरी"
+         }
+        ],
+        "answer": 3,
+        "why": [
+         {
+          "en": "62 minus 58 is 4.",
+          "hi": "62 घटा 58 यानी 4।"
+         },
+         {
+          "en": "Their spreads differ.",
+          "hi": "उनके फैलाव अलग हैं।"
+         },
+         {
+          "en": "Both have a range.",
+          "hi": "दोनों का परास है।"
+         },
+         {
+          "en": "90 minus 30 is 60 against 4 in the first.",
+          "hi": "90 घटा 30 यानी 60, पहली में 4।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "case",
+      "bloom": "apply",
+      "stem": {
+       "en": "A shop's daily sales over five days are 200, 210, 190, 205 and 1200 rupees.",
+       "hi": "एक दुकान की पाँच दिन की बिक्री 200, 210, 190, 205 और 1200 रुपये है।"
+      },
+      "parts": [
+       {
+        "q": {
+         "en": "Which number describes a usual day better?",
+         "hi": "आम दिन को कौन सी संख्या बेहतर बताती है?"
+        },
+        "options": [
+         {
+          "en": "The median",
+          "hi": "माध्यिका"
+         },
+         {
+          "en": "The mean",
+          "hi": "माध्य"
+         },
+         {
+          "en": "The biggest value",
+          "hi": "सबसे बड़ा मान"
+         },
+         {
+          "en": "The range",
+          "hi": "परास"
+         }
+        ],
+        "answer": 0,
+        "why": [
+         {
+          "en": "In order the middle is 205.",
+          "hi": "क्रम में बीच 205 है।"
+         },
+         {
+          "en": "The 1200 pulls the mean up.",
+          "hi": "1200 माध्य को ऊपर खींचता है।"
+         },
+         {
+          "en": "One value is not typical.",
+          "hi": "एक मान आम नहीं।"
+         },
+         {
+          "en": "The range shows spread, not a usual day.",
+          "hi": "परास फैलाव दिखाता है, आम दिन नहीं।"
+         }
+        ]
+       },
+       {
+        "q": {
+         "en": "What does the range warn about?",
+         "hi": "परास किस बात की चेतावनी देता है?"
+        },
+        "options": [
+         {
+          "en": "The count is wrong",
+          "hi": "गिनती गलत है"
+         },
+         {
+          "en": "One day was very different",
+          "hi": "एक दिन बहुत अलग था"
+         },
+         {
+          "en": "The shop closed",
+          "hi": "दुकान बंद थी"
+         },
+         {
+          "en": "All days were equal",
+          "hi": "सब दिन बराबर थे"
+         }
+        ],
+        "answer": 1,
+        "why": [
+         {
+          "en": "Five days are recorded.",
+          "hi": "पाँच दिन दर्ज हैं।"
+         },
+         {
+          "en": "1200 against about 200 is a wide spread.",
+          "hi": "1200 बनाम लगभग 200 बहुत चौड़ा फैलाव है।"
+         },
+         {
+          "en": "Sales were made every day.",
+          "hi": "हर दिन बिक्री हुई।"
+         },
+         {
+          "en": "They were not equal.",
+          "hi": "वे बराबर नहीं थे।"
+         }
+        ]
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the range of 4, 9, 6, 15?",
+       "hi": "4, 9, 6, 15 का परास क्या है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "संख्या 4"
+       },
+       {
+        "en": "34",
+        "hi": "संख्या 34"
+       },
+       {
+        "en": "11",
+        "hi": "संख्या 11"
+       },
+       {
+        "en": "15",
+        "hi": "संख्या 15"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4 is only the smallest.",
+        "hi": "4 सिर्फ़ सबसे छोटा है।"
+       },
+       {
+        "en": "34 is the sum.",
+        "hi": "34 जोड़ है।"
+       },
+       {
+        "en": "15 minus 4 is 11.",
+        "hi": "15 घटा 4 यानी 11।"
+       },
+       {
+        "en": "15 is only the biggest.",
+        "hi": "15 सिर्फ़ सबसे बड़ा है।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which of these is continuous data?",
+     "hi": "इनमें से कौन सतत डेटा है?"
+    },
+    "options": [
+     {
+      "en": "Four fans running",
+      "hi": "चार पंखे चलना"
+     },
+     {
+      "en": "Twelve absent students",
+      "hi": "बारह विद्यार्थी अनुपस्थित"
+     },
+     {
+      "en": "Three bags of rice",
+      "hi": "चावल के तीन थैले"
+     },
+     {
+      "en": "A temperature of 31.2 degrees",
+      "hi": "तापमान 31.2 डिग्री"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Fans are counted.",
+      "hi": "पंखे गिने जाते हैं।"
+     },
+     {
+      "en": "Students are counted.",
+      "hi": "विद्यार्थी गिने जाते हैं।"
+     },
+     {
+      "en": "Bags are counted.",
+      "hi": "थैले गिने जाते हैं।"
+     },
+     {
+      "en": "Temperature is measured on a scale.",
+      "hi": "तापमान पैमाने पर मापा जाता है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is secondary data?",
+     "hi": "द्वितीयक डेटा क्या है?"
+    },
+    "options": [
+     {
+      "en": "Data gathered earlier by someone else",
+      "hi": "पहले किसी और का जुटाया डेटा"
+     },
+     {
+      "en": "Data you gather yourself",
+      "hi": "आपका ख़ुद जुटाया डेटा"
+     },
+     {
+      "en": "Data you invent",
+      "hi": "आपका बनाया डेटा"
+     },
+     {
+      "en": "Data with no units",
+      "hi": "बिना इकाई का डेटा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Someone else gathered it before.",
+      "hi": "उसे पहले किसी और ने जुटाया।"
+     },
+     {
+      "en": "That is primary data.",
+      "hi": "वह प्राथमिक डेटा है।"
+     },
+     {
+      "en": "Invented values are not data.",
+      "hi": "बनाए मान डेटा नहीं।"
+     },
+     {
+      "en": "Units do not decide the source.",
+      "hi": "इकाई स्रोत तय नहीं करती।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In a table, what is one row called?",
+     "hi": "table में एक पंक्ति को क्या कहते हैं?"
+    },
+    "options": [
+     {
+      "en": "A sample",
+      "hi": "नमूना"
+     },
+     {
+      "en": "A record",
+      "hi": "दर्ज"
+     },
+     {
+      "en": "A field",
+      "hi": "फ़ील्ड"
+     },
+     {
+      "en": "A chart",
+      "hi": "चार्ट"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A sample is a group.",
+      "hi": "नमूना समूह है।"
+     },
+     {
+      "en": "A row holds one thing's values.",
+      "hi": "पंक्ति एक चीज़ के मान रखती है।"
+     },
+     {
+      "en": "A field is a column.",
+      "hi": "फ़ील्ड स्तंभ है।"
+     },
+     {
+      "en": "A chart is a picture.",
+      "hi": "चार्ट तस्वीर है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does cleaning come before processing?",
+     "hi": "प्रसंस्करण से पहले सफ़ाई क्यों आती है?"
+    },
+    "options": [
+     {
+      "en": "It looks tidy",
+      "hi": "वह सुंदर लगती है"
+     },
+     {
+      "en": "It needs no records",
+      "hi": "उसे दर्ज नहीं चाहिए"
+     },
+     {
+      "en": "A wrong entry spoils every later step",
+      "hi": "गलत प्रविष्टि हर अगला कदम बिगाड़ती है"
+     },
+     {
+      "en": "It is quick",
+      "hi": "वह जल्दी होती है"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Tidiness is not the reason.",
+      "hi": "सुंदरता वजह नहीं।"
+     },
+     {
+      "en": "It needs the records.",
+      "hi": "उसे दर्ज चाहिए।"
+     },
+     {
+      "en": "The error carries into the answer.",
+      "hi": "गलती उत्तर तक जाती है।"
+     },
+     {
+      "en": "Speed is not the reason.",
+      "hi": "रफ़्तार वजह नहीं।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the range of 12, 7, 20, 15?",
+     "hi": "12, 7, 20, 15 का परास क्या है?"
+    },
+    "options": [
+     {
+      "en": "20",
+      "hi": "संख्या 20"
+     },
+     {
+      "en": "7",
+      "hi": "संख्या 7"
+     },
+     {
+      "en": "54",
+      "hi": "संख्या 54"
+     },
+     {
+      "en": "13",
+      "hi": "संख्या 13"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "20 is only the biggest.",
+      "hi": "20 सिर्फ़ सबसे बड़ा है।"
+     },
+     {
+      "en": "7 is only the smallest.",
+      "hi": "7 सिर्फ़ सबसे छोटा है।"
+     },
+     {
+      "en": "54 is the sum.",
+      "hi": "54 जोड़ है।"
+     },
+     {
+      "en": "20 minus 7 is 13.",
+      "hi": "20 घटा 7 यानी 13।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which average is pulled up by one very large value?",
+     "hi": "कौन सा औसत एक बहुत बड़े मान से ऊपर खिंचता है?"
+    },
+    "options": [
+     {
+      "en": "The mean",
+      "hi": "माध्य"
+     },
+     {
+      "en": "The median",
+      "hi": "माध्यिका"
+     },
+     {
+      "en": "Both equally",
+      "hi": "दोनों बराबर"
+     },
+     {
+      "en": "Neither",
+      "hi": "कोई नहीं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The mean uses every value in its sum.",
+      "hi": "माध्य जोड़ में हर मान लेता है।"
+     },
+     {
+      "en": "The median looks at the middle place.",
+      "hi": "माध्यिका बीच की जगह देखती है।"
+     },
+     {
+      "en": "Only the mean moves.",
+      "hi": "सिर्फ़ माध्य हिलता है।"
+     },
+     {
+      "en": "The mean does move.",
+      "hi": "माध्य हिलता है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A nurse records the heights of 30 students and finds a mean of 152 cm with a range of 12 cm. A second class has a mean of 152 cm with a range of 40 cm. What does the comparison show?",
+     "hi": "नर्स 30 विद्यार्थियों की ऊँचाई दर्ज करती है और माध्य 152 सेमी और परास 12 सेमी पाती है। दूसरी कक्षा का माध्य 152 सेमी और परास 40 सेमी है। यह तुलना क्या दिखाती है?"
+    },
+    "options": [
+     {
+      "en": "The ranges must be wrong",
+      "hi": "परास गलत होने ही चाहिए"
+     },
+     {
+      "en": "The same average with a wider spread in the second class",
+      "hi": "वही औसत, पर दूसरी कक्षा में चौड़ा फैलाव"
+     },
+     {
+      "en": "The second class is taller on average",
+      "hi": "दूसरी कक्षा औसतन लंबी है"
+     },
+     {
+      "en": "The first class has more students",
+      "hi": "पहली कक्षा में ज़्यादा विद्यार्थी हैं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A wide range is possible.",
+      "hi": "चौड़ा परास संभव है।"
+     },
+     {
+      "en": "Equal means with different ranges.",
+      "hi": "बराबर माध्य, अलग परास।"
+     },
+     {
+      "en": "The means are equal.",
+      "hi": "माध्य बराबर हैं।"
+     },
+     {
+      "en": "Both classes have 30 students.",
+      "hi": "दोनों कक्षाओं में 30 विद्यार्थी हैं।"
+     }
+    ],
+    "id": "test-q7",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A count is discrete even when it is written with a decimal point.",
+     "hi": "गिनती दशमलव के साथ लिखी जाने पर भी असंतत रहती है।"
+    },
+    "reason": {
+     "en": "The kind comes from how the value was obtained, and nothing lies between the third and the fourth item.",
+     "hi": "तरह इससे आती है कि मान कैसे मिला, और तीसरी और चौथी चीज़ के बीच कुछ नहीं होता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A table with fixed fields lets a program answer questions about the records.",
+     "hi": "तय फ़ील्ड वाली table प्रोग्राम को दर्ज के बारे में सवाल हल करने देती है।"
+    },
+    "reason": {
+     "en": "Each field has one meaning, so the program knows which column to read and which rows to keep.",
+     "hi": "हर फ़ील्ड का एक मतलब है, इसलिए प्रोग्राम जानता है कौन सा स्तंभ पढ़ना और कौन सी पंक्तियाँ रखनी हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains it.",
+      "hi": "दोनों सही हैं और कारण समझाता है।"
+     },
+     {
+      "en": "Both are true but the reason does not explain it.",
+      "hi": "दोनों सही हैं पर कारण नहीं समझाता।"
+     },
+     {
+      "en": "The statement is true, the reason is false.",
+      "hi": "कथन सही, कारण गलत।"
+     },
+     {
+      "en": "The statement is false, the reason is true.",
+      "hi": "कथन गलत, कारण सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Two lists with the same mean hold the same values.",
+     "hi": "एक ही माध्य वाली दो सूचियों में वही मान होते हैं।"
+    },
+    "reason": {
+     "en": "Many different lists share one mean, so the spread is needed to tell them apart.",
+     "hi": "एक ही माध्य बहुत सी अलग सूचियों का होता है, इसलिए उन्हें अलग पहचानने के लिए फैलाव चाहिए।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Asking the nearest ten classmates gives a fair sample of the school.",
+     "hi": "पास के दस सहपाठियों से पूछना स्कूल का ठीक नमूना देता है।"
+    },
+    "reason": {
+     "en": "A group chosen for convenience shares one view, so it can miss most of the school.",
+     "hi": "सुविधा से चुना समूह एक ही राय रखता है, इसलिए वह स्कूल का ज़्यादातर हिस्सा छोड़ सकता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The reason is true but it contradicts the statement.",
+      "hi": "कारण सही है पर कथन के उलट है।"
+     },
+     {
+      "en": "The reason does not merely fail to explain; it denies the statement.",
+      "hi": "कारण समझाता नहीं, कथन को नकारता है।"
+     },
+     {
+      "en": "The statement is not true.",
+      "hi": "कथन सही नहीं है।"
+     },
+     {
+      "en": "The statement is false and the reason is true.",
+      "hi": "कथन गलत है और कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A class records four values for each student: 12 visits to the library, a height of 148.5 cm, 5 books borrowed and a reading time of 35.5 minutes.",
+     "hi": "एक कक्षा हर विद्यार्थी के चार मान दर्ज करती है: पुस्तकालय के 12 दौरे, ऊँचाई 148.5 सेमी, 5 किताबें लीं और पढ़ने का समय 35.5 मिनट।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which values are discrete?",
+       "hi": "कौन से मान असंतत हैं?"
+      },
+      "options": [
+       {
+        "en": "All four",
+        "hi": "चारों"
+       },
+       {
+        "en": "None of them",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "The visits and the books",
+        "hi": "दौरे और किताबें"
+       },
+       {
+        "en": "The height and the time",
+        "hi": "ऊँचाई और समय"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two are measured.",
+        "hi": "दो मापे जाते हैं।"
+       },
+       {
+        "en": "Two are counts.",
+        "hi": "दो गिनतियाँ हैं।"
+       },
+       {
+        "en": "Both are counts of things.",
+        "hi": "दोनों चीज़ों की गिनती हैं।"
+       },
+       {
+        "en": "Both are measured.",
+        "hi": "दोनों मापे जाते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which values are continuous?",
+       "hi": "कौन से मान सतत हैं?"
+      },
+      "options": [
+       {
+        "en": "The visits and the books",
+        "hi": "दौरे और किताबें"
+       },
+       {
+        "en": "Only the height",
+        "hi": "सिर्फ़ ऊँचाई"
+       },
+       {
+        "en": "Only the visits",
+        "hi": "सिर्फ़ दौरे"
+       },
+       {
+        "en": "The height and the time",
+        "hi": "ऊँचाई और समय"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both are counts.",
+        "hi": "दोनों गिनतियाँ हैं।"
+       },
+       {
+        "en": "Time is measured too.",
+        "hi": "समय भी मापा जाता है।"
+       },
+       {
+        "en": "Visits are counted.",
+        "hi": "दौरे गिने जाते हैं।"
+       },
+       {
+        "en": "Both can take values in between.",
+        "hi": "दोनों बीच के मान ले सकते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What must each record also hold?",
+       "hi": "हर दर्ज में और क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "The unit of each measured value",
+        "hi": "हर मापे मान की इकाई"
+       },
+       {
+        "en": "The student's favourite colour",
+        "hi": "विद्यार्थी का पसंदीदा रंग"
+       },
+       {
+        "en": "Nothing more",
+        "hi": "और कुछ नहीं"
+       },
+       {
+        "en": "The library's address",
+        "hi": "पुस्तकालय का पता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Without units the values cannot be compared.",
+        "hi": "इकाई के बिना मानों की तुलना नहीं होती।"
+       },
+       {
+        "en": "Colour does not belong to this question.",
+        "hi": "रंग इस सवाल का हिस्सा नहीं।"
+       },
+       {
+        "en": "Units are needed.",
+        "hi": "इकाई चाहिए।"
+       },
+       {
+        "en": "The address is not part of the record.",
+        "hi": "पता दर्ज का हिस्सा नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which field would a program read to count students above 150 cm?",
+       "hi": "150 सेमी से लंबे विद्यार्थी गिनने के लिए प्रोग्राम कौन सा फ़ील्ड पढ़ेगा?"
+      },
+      "options": [
+       {
+        "en": "The time field",
+        "hi": "समय का फ़ील्ड"
+       },
+       {
+        "en": "The height field",
+        "hi": "ऊँचाई का फ़ील्ड"
+       },
+       {
+        "en": "The visits field",
+        "hi": "दौरों का फ़ील्ड"
+       },
+       {
+        "en": "The books field",
+        "hi": "किताबों का फ़ील्ड"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Time says nothing about height.",
+        "hi": "समय ऊँचाई नहीं बताता।"
+       },
+       {
+        "en": "That is where the heights are.",
+        "hi": "ऊँचाइयाँ वहीं हैं।"
+       },
+       {
+        "en": "Visits say nothing about height.",
+        "hi": "दौरे ऊँचाई नहीं बताते।"
+       },
+       {
+        "en": "Books say nothing about height.",
+        "hi": "किताबें ऊँचाई नहीं बताती।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A student gathers the number of hours each classmate sleeps, asking 20 names spread over the class list, and also reads last year's health report.",
+     "hi": "एक छात्र हर सहपाठी की नींद के घंटे जुटाता है, कक्षा-सूची में फैले 20 नामों से पूछकर, और पिछले साल की स्वास्थ्य रिपोर्ट भी पढ़ता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which part is primary data?",
+       "hi": "कौन सा हिस्सा प्राथमिक डेटा है?"
+      },
+      "options": [
+       {
+        "en": "Both parts",
+        "hi": "दोनों हिस्से"
+       },
+       {
+        "en": "Neither part",
+        "hi": "कोई हिस्सा नहीं"
+       },
+       {
+        "en": "The 20 answers",
+        "hi": "20 उत्तर"
+       },
+       {
+        "en": "The health report",
+        "hi": "स्वास्थ्य रिपोर्ट"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only one part is new.",
+        "hi": "सिर्फ़ एक हिस्सा नया है।"
+       },
+       {
+        "en": "One part is primary.",
+        "hi": "एक हिस्सा प्राथमिक है।"
+       },
+       {
+        "en": "The student gathered them now.",
+        "hi": "छात्र ने उन्हें अब जुटाया।"
+       },
+       {
+        "en": "The report was made earlier by others.",
+        "hi": "रिपोर्ट पहले किसी और ने बनाई।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why spread the 20 names over the class list?",
+       "hi": "20 नाम पूरी कक्षा-सूची में क्यों फैलाएँ?"
+      },
+      "options": [
+       {
+        "en": "So it takes longer",
+        "hi": "ताकि ज़्यादा समय लगे"
+       },
+       {
+        "en": "So fewer answers are needed",
+        "hi": "ताकि कम उत्तर चाहिए"
+       },
+       {
+        "en": "So the report is ignored",
+        "hi": "ताकि रिपोर्ट छूटे"
+       },
+       {
+        "en": "So the answer covers the class",
+        "hi": "ताकि उत्तर कक्षा को ढके"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Speed is not the aim.",
+        "hi": "रफ़्तार लक्ष्य नहीं।"
+       },
+       {
+        "en": "Twenty is the chosen count.",
+        "hi": "बीस चुनी गई गिनती है।"
+       },
+       {
+        "en": "The report still helps.",
+        "hi": "रिपोर्ट फिर भी काम आती है।"
+       },
+       {
+        "en": "A spread sample speaks for all.",
+        "hi": "फैला नमूना सबके लिए बोलता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What should each answer record carry?",
+       "hi": "हर उत्तर में क्या दर्ज होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "The hours and the unit",
+        "hi": "घंटे और इकाई"
+       },
+       {
+        "en": "Only the hours",
+        "hi": "सिर्फ़ घंटे"
+       },
+       {
+        "en": "The student's marks",
+        "hi": "विद्यार्थी के अंक"
+       },
+       {
+        "en": "The date of birth",
+        "hi": "जन्म तिथि"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A unit makes the number comparable.",
+        "hi": "इकाई संख्या की तुलना योग्य बनाती है।"
+       },
+       {
+        "en": "A bare number is hard to check.",
+        "hi": "अकेली संख्या जाँचना मुश्किल है।"
+       },
+       {
+        "en": "Marks are another question.",
+        "hi": "अंक दूसरा सवाल है।"
+       },
+       {
+        "en": "Birth date is not part of it.",
+        "hi": "जन्म तिथि इसका हिस्सा नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which chart suits hours of sleep?",
+       "hi": "नींद के घंटों के लिए कौन सा चार्ट ठीक है?"
+      },
+      "options": [
+       {
+        "en": "No chart",
+        "hi": "कोई चार्ट नहीं"
+       },
+       {
+        "en": "Bars on a measured scale",
+        "hi": "मापे पैमाने पर डंडे"
+       },
+       {
+        "en": "Separate whole-number bars only",
+        "hi": "सिर्फ़ पूरी संख्याओं के अलग डंडे"
+       },
+       {
+        "en": "A map",
+        "hi": "नक्शा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A chart helps the reader.",
+        "hi": "चार्ट पाठक की मदद करता है।"
+       },
+       {
+        "en": "Hours are measured values.",
+        "hi": "घंटे मापे मान हैं।"
+       },
+       {
+        "en": "They are not counts of things.",
+        "hi": "वे चीज़ों की गिनती नहीं।"
+       },
+       {
+        "en": "A map shows places.",
+        "hi": "नक्शा जगहें दिखाता है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A class's marks are 45, 52, 61, 61, 70 and 81.",
+     "hi": "एक कक्षा के अंक 45, 52, 61, 61, 70 और 81 हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the mean?",
+       "hi": "माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "About 55",
+        "hi": "लगभग 55"
+       },
+       {
+        "en": "81",
+        "hi": "संख्या 81"
+       },
+       {
+        "en": "About 61.7",
+        "hi": "लगभग 61.7"
+       },
+       {
+        "en": "61",
+        "hi": "संख्या 61"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is too low for these marks.",
+        "hi": "ये अंक देखते हुए वह बहुत कम है।"
+       },
+       {
+        "en": "81 is the biggest.",
+        "hi": "81 सबसे बड़ा है।"
+       },
+       {
+        "en": "The sum is 370 over six.",
+        "hi": "जोड़ 370 है और छह मान।"
+       },
+       {
+        "en": "61 is the median.",
+        "hi": "61 माध्यिका है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the median?",
+       "hi": "माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "60.5",
+        "hi": "संख्या 60.5"
+       },
+       {
+        "en": "70",
+        "hi": "संख्या 70"
+       },
+       {
+        "en": "52",
+        "hi": "संख्या 52"
+       },
+       {
+        "en": "61",
+        "hi": "संख्या 61"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is between 52 and 61.",
+        "hi": "वह 52 और 61 के बीच है।"
+       },
+       {
+        "en": "70 is the fifth value.",
+        "hi": "70 पाँचवाँ मान है।"
+       },
+       {
+        "en": "52 is the second value.",
+        "hi": "52 दूसरा मान है।"
+       },
+       {
+        "en": "The third and fourth values are both 61.",
+        "hi": "तीसरा और चौथा मान दोनों 61 हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the range?",
+       "hi": "परास क्या है?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "संख्या 36"
+       },
+       {
+        "en": "81",
+        "hi": "संख्या 81"
+       },
+       {
+        "en": "45",
+        "hi": "संख्या 45"
+       },
+       {
+        "en": "370",
+        "hi": "संख्या 370"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "81 minus 45 is 36.",
+        "hi": "81 घटा 45 यानी 36।"
+       },
+       {
+        "en": "81 is only the biggest.",
+        "hi": "81 सिर्फ़ सबसे बड़ा है।"
+       },
+       {
+        "en": "45 is only the smallest.",
+        "hi": "45 सिर्फ़ सबसे छोटा है।"
+       },
+       {
+        "en": "370 is the sum.",
+        "hi": "370 जोड़ है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which number shows the marks are tightly packed?",
+       "hi": "कौन सी संख्या बताती है कि अंक पास-पास हैं?"
+      },
+      "options": [
+       {
+        "en": "The sum",
+        "hi": "जोड़"
+       },
+       {
+        "en": "The small range",
+        "hi": "छोटा परास"
+       },
+       {
+        "en": "The big mean",
+        "hi": "बड़ा माध्य"
+       },
+       {
+        "en": "The count",
+        "hi": "गिनती"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sum says nothing about spread.",
+        "hi": "जोड़ फैलाव नहीं बताता।"
+       },
+       {
+        "en": "A range of 36 against marks up to 81 is narrow.",
+        "hi": "81 तक के अंकों में 36 का परास कम है।"
+       },
+       {
+        "en": "The mean says the centre, not the spread.",
+        "hi": "माध्य केंद्र बताता है, फैलाव नहीं।"
+       },
+       {
+        "en": "The count is six.",
+        "hi": "गिनती छह है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop's daily sales over five days are 480, 500, 470, 490 and 2600 rupees, and one day's bill is missing.",
+     "hi": "एक दुकान की पाँच दिन की बिक्री 480, 500, 470, 490 और 2600 रुपये है, और एक दिन का बिल छूटा है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What should cleaning check first?",
+       "hi": "सफ़ाई पहले क्या जाँचे?"
+      },
+      "options": [
+       {
+        "en": "The count of days",
+        "hi": "दिनों की गिनती"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "The 2600 as a likely error",
+        "hi": "2600 को संभावित गलती मानकर"
+       },
+       {
+        "en": "The 470",
+        "hi": "470 वाला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Five days are recorded.",
+        "hi": "पाँच दिन दर्ज हैं।"
+       },
+       {
+        "en": "One value stands out.",
+        "hi": "एक मान अलग दिखता है।"
+       },
+       {
+        "en": "It is far from the others.",
+        "hi": "वह बाकियों से बहुत दूर है।"
+       },
+       {
+        "en": "470 fits with the rest.",
+        "hi": "470 बाकियों के साथ बैठता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which average better describes a usual day?",
+       "hi": "आम दिन को कौन सा औसत बेहतर बताता है?"
+      },
+      "options": [
+       {
+        "en": "The mean",
+        "hi": "माध्य"
+       },
+       {
+        "en": "The biggest value",
+        "hi": "सबसे बड़ा मान"
+       },
+       {
+        "en": "The sum",
+        "hi": "जोड़"
+       },
+       {
+        "en": "The median",
+        "hi": "माध्यिका"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 2600 pulls the mean up.",
+        "hi": "2600 माध्य को ऊपर खींचता है।"
+       },
+       {
+        "en": "One value is not typical.",
+        "hi": "एक मान आम नहीं।"
+       },
+       {
+        "en": "The sum is not an average.",
+        "hi": "जोड़ औसत नहीं।"
+       },
+       {
+        "en": "The middle value is 490.",
+        "hi": "बीच का मान 490 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What must be decided about the missing bill?",
+       "hi": "छूटे बिल के बारे में क्या तय करना होगा?"
+      },
+      "options": [
+       {
+        "en": "Whether to leave it out or find it",
+        "hi": "उसे छोड़ें या ढूँढ़ें"
+       },
+       {
+        "en": "That it is zero",
+        "hi": "कि वह शून्य है"
+       },
+       {
+        "en": "That it is the largest",
+        "hi": "कि वह सबसे बड़ा है"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Either choice changes the averages.",
+        "hi": "दोनों चुनाव औसत बदलते हैं।"
+       },
+       {
+        "en": "Zero would drag the average down.",
+        "hi": "शून्य औसत नीचे खींचेगा।"
+       },
+       {
+        "en": "Nothing suggests that.",
+        "hi": "ऐसा कुछ नहीं दिखता।"
+       },
+       {
+        "en": "It changes the count.",
+        "hi": "वह गिनती बदलता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the range warn about?",
+       "hi": "परास किस बात की चेतावनी देता है?"
+      },
+      "options": [
+       {
+        "en": "The count is wrong",
+        "hi": "गिनती गलत है"
+       },
+       {
+        "en": "One day was very different",
+        "hi": "एक दिन बहुत अलग था"
+       },
+       {
+        "en": "The shop closed",
+        "hi": "दुकान बंद थी"
+       },
+       {
+        "en": "All days were equal",
+        "hi": "सब दिन बराबर थे"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Five days are recorded.",
+        "hi": "पाँच दिन दर्ज हैं।"
+       },
+       {
+        "en": "2600 against about 490 is a wide spread.",
+        "hi": "2600 बनाम लगभग 490 बहुत चौड़ा फैलाव है।"
+       },
+       {
+        "en": "Sales were made every day.",
+        "hi": "हर दिन बिक्री हुई।"
+       },
+       {
+        "en": "They were not equal.",
+        "hi": "वे बराबर नहीं थे।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two sentences how you tell discrete data from continuous data.",
+     "hi": "दो वाक्यों में बताओ कि असंतत और सतत डेटा में फ़र्क़ कैसे करें।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Discrete data is counted in whole steps, such as the number of students, so nothing lies between one value and the next. Continuous data is measured, such as a height or a time, and values between two readings are possible.",
+     "hi": "असंतत डेटा पूरे कदमों में गिना जाता है, जैसे विद्यार्थियों की गिनती, इसलिए एक मान और अगले के बीच कुछ नहीं होता। सतत डेटा मापा जाता है, जैसे ऊँचाई या समय, और दो पाठों के बीच के मान बन सकते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Says discrete data is counted in whole steps.",
+      "hi": "कहता है असंतत डेटा पूरे कदमों में गिना जाता है।"
+     },
+     {
+      "en": "Says continuous data is measured and has values in between.",
+      "hi": "कहता है सतत डेटा मापा जाता है और बीच के मान रखता है।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does a table need named fields? Answer in two sentences.",
+     "hi": "table में नाम वाले फ़ील्ड क्यों चाहिए? दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A named field gives every entry in a column one meaning, so a reader or a program knows what the number stands for. That is what lets a program add up a column or keep only the rows that match a rule.",
+     "hi": "नाम वाला फ़ील्ड स्तंभ की हर प्रविष्टि को एक मतलब देता है, इसलिए पाठक या प्रोग्राम जानता है संख्या किसकी है। इसी से प्रोग्राम स्तंभ जोड़ सकता है या नियम से मेल खाती पंक्तियाँ रख सकता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says a field gives a column one meaning.",
+      "hi": "कहता है फ़ील्ड स्तंभ को एक मतलब देता है।"
+     },
+     {
+      "en": "Says it lets a program use the column.",
+      "hi": "कहता है उससे प्रोग्राम स्तंभ काम में ले सकता है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is the range read together with the mean? Answer in one or two sentences.",
+     "hi": "परास माध्य के साथ क्यों पढ़ा जाता है? एक-दो वाक्यों में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The mean gives one number for the centre but says nothing about how far apart the values are. The range shows that spread, so two lists with the same mean can be told apart.",
+     "hi": "माध्य केंद्र के लिए एक संख्या देता है पर यह नहीं बताता कि मान कितने दूर-दूर हैं। परास वह फैलाव दिखाता है, इसलिए एक ही माध्य वाली दो सूचियाँ अलग पहचानी जा सकती हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Says the mean gives only the centre.",
+      "hi": "कहता है माध्य सिर्फ़ केंद्र देता है।"
+     },
+     {
+      "en": "Says the range shows the spread.",
+      "hi": "कहता है परास फैलाव दिखाता है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Give one reason a fair sample matters. Answer in one sentence.",
+     "hi": "ठीक नमूना क्यों ज़रूरी है, एक कारण बताओ। एक वाक्य में उत्तर दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A group chosen for convenience shares one view, so its answers can be wrong for the whole group it is meant to describe.",
+     "hi": "सुविधा से चुना समूह एक ही राय रखता है, इसलिए उसके उत्तर उस पूरे समूह के लिए गलत हो सकते हैं जिसे बताना है।"
+    },
+    "rubric": [
+     {
+      "en": "Names the bias of a convenient group.",
+      "hi": "सुविधा वाले समूह के एकतरफ़ेपन को बताता है।"
+     },
+     {
+      "en": "Connects it to a wrong answer for the whole group.",
+      "hi": "उसे पूरे समूह के गलत उत्तर से जोड़ता है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "A class of five students records the marks 40, 55, 60, 65 and 90. Work out the mean, the median and the range, and say which of the three numbers you would put in a report to the principal and why.",
+     "hi": "पाँच विद्यार्थियों की कक्षा के अंक 40, 55, 60, 65 और 90 हैं। माध्य, माध्यिका और परास निकालो, और बताओ कि प्रधानाचार्य को रिपोर्ट में इन तीन में से कौन सी संख्या देंगे और क्यों।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The sum is 310 and there are five marks, so the mean is 62. In order the marks are 40, 55, 60, 65, 90, so the median is the third value, 60. The biggest is 90 and the smallest is 40, so the range is 50. A report should give the median with the range, because the median says what a typical student scored while the range says the class is spread from 40 to 90. The mean of 62 sits above the median because the 90 pulls it up, so the mean alone would overstate a typical mark.",
+     "hi": "जोड़ 310 है और पाँच अंक हैं, इसलिए माध्य 62 है। क्रम में अंक 40, 55, 60, 65, 90 हैं, इसलिए माध्यिका तीसरा मान 60 है। सबसे बड़ा 90 और सबसे छोटा 40 है, इसलिए परास 50 है। रिपोर्ट में माध्यिका के साथ परास देना चाहिए, क्योंकि माध्यिका बताती है आम विद्यार्थी को कितने अंक मिले और परास बताता है कक्षा 40 से 90 तक फैली है। 62 का माध्य माध्यिका से ऊपर है क्योंकि 90 उसे ऊपर खींचता है, इसलिए अकेला माध्य आम अंक को बढ़ा-चढ़ाकर बताता।"
+    },
+    "rubric": [
+     {
+      "en": "Gives the mean as 62.",
+      "hi": "माध्य 62 बताता है।"
+     },
+     {
+      "en": "Gives the median as 60.",
+      "hi": "माध्यिका 60 बताता है।"
+     },
+     {
+      "en": "Gives the range as 50.",
+      "hi": "परास 50 बताता है।"
+     },
+     {
+      "en": "Chooses the median with the range and gives a reason.",
+      "hi": "माध्यिका के साथ परास चुनता है और कारण देता है।"
+     },
+     {
+      "en": "Explains that the 90 pulls the mean above the median.",
+      "hi": "बताता है कि 90 माध्य को माध्यिका से ऊपर खींचता है।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lecs107"
+ }
+}

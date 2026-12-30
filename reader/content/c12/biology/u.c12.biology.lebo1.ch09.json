@@ -1,0 +1,5982 @@
+{
+ "chapter_key": "u.c12.biology.lebo1.ch09",
+ "class": 12,
+ "subject_id": "biology",
+ "book": "lebo1",
+ "number": 9,
+ "title": {
+  "en": "Biotechnology: Principles and Processes",
+  "hi": "जैव प्रौद्योगिकी: सिद्धांत और प्रक्रियाएँ"
+ },
+ "big_idea": {
+  "en": "Biotechnology stands on two techniques, changing a gene and running a sterile vessel. This chapter follows one gene from a cell to a sealed vial: cutting it out, carrying it in a vector, checking it on a gel, copying it by PCR, growing the host in a bioreactor and cleaning the product up.",
+  "hi": "जैव प्रौद्योगिकी दो तकनीकों पर टिकी है, जीन बदलना और रोगाणुमुक्त बर्तन चलाना। यह अध्याय एक जीन को कोशिका से बंद शीशी तक ले जाता है: उसे काटकर निकालना, वाहक में ढोना, जेल पर जाँचना, PCR से बढ़ाना, पोषक को जैवक्रियक में पालना और उत्पाद साफ़ करना।"
+ },
+ "outcomes": [
+  {
+   "en": "Say what biotechnology is and name its two techniques.",
+   "hi": "जैव प्रौद्योगिकी क्या है बताना और उसकी दो तकनीकें नाम लेना।"
+  },
+  {
+   "en": "Explain what each tool does: the enzyme, the vector, the host.",
+   "hi": "हर औज़ार का काम समझाना: एंज़ाइम, वाहक, पोषक।"
+  },
+  {
+   "en": "Read a gel and explain what PCR multiplies.",
+   "hi": "जेल पढ़ना और PCR क्या बढ़ाता है, समझाना।"
+  },
+  {
+   "en": "Trace a product from the tank through downstream processing.",
+   "hi": "उत्पाद को टंकी से अनुप्रवाह प्रसंस्करण तक ले जाना।"
+  }
+ ],
+ "minutes": 130,
+ "hook": {
+  "scene": {
+   "en": "A gene is cut from human DNA, carried in a plasmid into a bacterium, checked on a gel, copied in a tube, grown in a thousand-litre tank and finally sold as a sealed vial of pure protein.",
+   "hi": "एक जीन मानव DNA से काटा जाता है, प्लास्मिड में जीवाणु तक ढोया जाता है, जेल पर जाँचा जाता है, ट्यूब में बढ़ाया जाता है, हज़ार लीटर की टंकी में पाला जाता है और अंत में शुद्ध प्रोटीन की बंद शीशी बनकर बिकता है।"
+  },
+  "question": {
+   "en": "At each stage, which tool is doing the work and what would fail without it?",
+   "hi": "हर चरण पर कौन सा औज़ार काम कर रहा है और वह बिना क्या फ़ेल होगा?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Principles of biotechnology",
+    "hi": "जैव प्रौद्योगिकी के सिद्धांत"
+   },
+   "short": {
+    "en": "Principles",
+    "hi": "सिद्धांत"
+   },
+   "minutes": 11,
+   "outcomes": [
+    {
+     "en": "Say what biotechnology means in one line.",
+     "hi": "जैव प्रौद्योगिकी का अर्थ एक पंक्ति में बताना।"
+    },
+    {
+     "en": "Name the two techniques it stands on and what each does.",
+     "hi": "इसकी दो तकनीकें और हर एक का काम बताना।"
+    },
+    {
+     "en": "Explain why neither technique alone gives a product.",
+     "hi": "अकेली कोई तकनीक उत्पाद क्यों नहीं देती, समझाना।"
+    }
+   ],
+   "ncert": [
+    "9.1"
+   ],
+   "terms": [
+    {
+     "en": "Biotechnology",
+     "hi": "जैव प्रौद्योगिकी",
+     "gloss": {
+      "en": "Using living organisms, or parts of them, to make a product or run a process for people.",
+      "hi": "जीवित जीवों या उनके भागों का उपयोग करके लोगों के लिए उत्पाद बनाना या प्रक्रिया चलाना।"
+     }
+    },
+    {
+     "en": "Genetic engineering",
+     "hi": "आनुवंशिक अभियांत्रिकी",
+     "gloss": {
+      "en": "Changing an organism's genetic material and carrying the new gene into a host.",
+      "hi": "किसी जीव की आनुवंशिक सामग्री बदलकर नया जीन पोषक में पहुँचाना।"
+     }
+    },
+    {
+     "en": "Bioprocess engineering",
+     "hi": "जैव प्रक्रिया अभियांत्रिकी",
+     "gloss": {
+      "en": "Running a sterile vessel so a chosen microbe can grow and make a product in bulk.",
+      "hi": "रोगाणुमुक्त बर्तन चलाना ताकि चुना हुआ सूक्ष्मजीव बढ़कर उत्पाद बड़ी मात्रा में बना सके।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 12: reproduction and inheritance",
+      "hi": "कक्षा 12: प्रजनन और आनुवंशिकता"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the inheritance chapter: the unit that carries information from parent to offspring is the",
+       "hi": "आनुवंशिकता अध्याय से: जो इकाई जनक से संतान तक सूचना ले जाती है वह है"
+      },
+      "options": [
+       {
+        "en": "gene",
+        "hi": "जीन"
+       },
+       {
+        "en": "enzyme",
+        "hi": "एंज़ाइम"
+       },
+       {
+        "en": "lipid",
+        "hi": "लिपिड"
+       },
+       {
+        "en": "protein",
+        "hi": "प्रोटीन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The gene carries the information.",
+        "hi": "जीन सूचना ढोता है।"
+       },
+       {
+        "en": "Enzymes are proteins.",
+        "hi": "एंज़ाइम प्रोटीन हैं।"
+       },
+       {
+        "en": "Lipids store energy.",
+        "hi": "लिपिड ऊर्जा जमा करते हैं।"
+       },
+       {
+        "en": "Proteins do the work the gene names.",
+        "hi": "प्रोटीन वह काम करते हैं जो जीन बताता है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A factory grows a bacterium that carries a human gene, and the bacterium makes human insulin. The tank has to be kept free of every other microbe.",
+      "hi": "एक कारखाना ऐसा जीवाणु पालता है जिसमें मानव जीन है, और वह जीवाणु मानव इंसुलिन बनाता है। टंकी को हर दूसरे सूक्ष्मजीव से मुक्त रखना पड़ता है।"
+     },
+     "question": {
+      "en": "Which part of this is genetics and which part is engineering?",
+      "hi": "इसमें कौन सा भाग आनुवंशिकी है और कौन सा अभियांत्रिकी?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two halves of one trade",
+      "hi": "एक काम के दो आधे"
+     },
+     "plain": {
+      "en": "Biotechnology is using a living organism, or a part of one, to make a product or run a process for people. It stands on two techniques. Genetic engineering changes the genetic material of an organism so that the new gene is carried into a host and the host makes what that gene says. Bioprocess engineering keeps the vessel sterile and the culture fed, so the chosen microbe can grow and make the product in bulk.",
+      "hi": "जैव प्रौद्योगिकी किसी जीवित जीव या उसके भाग से लोगों के लिए उत्पाद बनाना या प्रक्रिया चलाना है। यह दो तकनीकों पर टिकी है। आनुवंशिक अभियांत्रिकी जीव की आनुवंशिक सामग्री बदलती है ताकि नया जीन पोषक में पहुँचे और पोषक वह बनाए जो जीन कहता है। जैव प्रक्रिया अभियांत्रिकी बर्तन को रोगाणुमुक्त और संवर्धन को खुराक देती रखती है, ताकि चुना हुआ सूक्ष्मजीव बढ़कर उत्पाद बड़ी मात्रा में बना सके।"
+     },
+     "body": [
+      {
+       "en": "Either half alone fails: a host with the right gene but a dirty vessel grows contaminants instead, and a clean vessel with no useful gene grows the wrong thing well.",
+       "hi": "अकेला कोई आधा फ़ेल होता है: सही जीन वाला पोषक पर गंदा बर्तन हो तो उसमें संदूषक उगते हैं, और साफ़ बर्तन में काम का जीन न हो तो गलत चीज़ अच्छी तरह उगती है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The gene and the vessel",
+      "hi": "जीन और बर्तन"
+     },
+     "caption": {
+      "en": "The top card is the genetic half. The bottom card is the engineering half and what the two give together.",
+      "hi": "ऊपर वाला कार्ड आनुवंशिक आधा है। नीचे वाला कार्ड अभियांत्रिकी आधा और दोनों मिलकर क्या देते हैं।"
+     },
+     "alt": {
+      "en": "Two cards: the changed gene and the host above; the sterile vessel, the fed culture, bulk product and why one half alone fails below.",
+      "hi": "दो कार्ड: ऊपर बदला जीन और पोषक; नीचे रोगाणुमुक्त बर्तन, खुराक पाता संवर्धन, बड़ी मात्रा में उत्पाद और अकेले आधे का फ़ेल होना।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"120\" text-anchor=\"start\"/><rect x=\"10\" y=\"140\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"248\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Biotechnology: two techniques",
+       "hi": "जैव प्रौद्योगिकी: दो तकनीकें"
+      },
+      "c1": {
+       "en": "Genetic engineering",
+       "hi": "आनुवंशिक अभियांत्रिकी"
+      },
+      "k1": {
+       "en": "It changes the genetic material of an organism",
+       "hi": "यह किसी जीव की आनुवंशिक सामग्री बदलती है"
+      },
+      "k2": {
+       "en": "The new gene is carried into a host",
+       "hi": "नया जीन पोषक में पहुँचाया जाता है"
+      },
+      "k3": {
+       "en": "The host then makes what the gene says",
+       "hi": "फिर पोषक वह बनाता है जो जीन कहता है"
+      },
+      "c2": {
+       "en": "Bioprocess engineering",
+       "hi": "जैव प्रक्रिया अभियांत्रिकी"
+      },
+      "k4": {
+       "en": "It keeps the vessel free of unwanted microbes",
+       "hi": "बर्तन को अनचाहे जीवों से मुक्त रखती है"
+      },
+      "k5": {
+       "en": "It keeps the culture growing and fed",
+       "hi": "यह संवर्धन को बढ़ाती और खुराक देती है"
+      },
+      "k6": {
+       "en": "Together they give a product in bulk",
+       "hi": "दोनों मिलकर उत्पाद बड़ी मात्रा में देती हैं"
+      },
+      "k7": {
+       "en": "One without the other gives nothing useful",
+       "hi": "एक बिना दूसरे कुछ काम का नहीं देती"
+      }
+     },
+     "notice": [
+      {
+       "en": "Genes choose the product.",
+       "hi": "जीन उत्पाद चुनते हैं।"
+      },
+      {
+       "en": "The vessel decides how much.",
+       "hi": "बर्तन तय करता है कितना।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A lab puts the human insulin gene into a bacterium and grows it in a flask on the bench, open to the air. The flask turns cloudy with other microbes and no insulin is found.",
+      "hi": "एक लैब मानव इंसुलिन जीन जीवाणु में डालकर उसे बेंच पर खुले फ़्लास्क में पालती है। फ़्लास्क दूसरे सूक्ष्मजीवों से धुंधला हो जाता है और इंसुलिन नहीं मिलता।"
+     },
+     "steps": [
+      {
+       "en": "The gene was right but the vessel was not sterile.",
+       "hi": "जीन सही था पर बर्तन रोगाणुमुक्त नहीं था।"
+      },
+      {
+       "en": "Other microbes grew faster and took the food.",
+       "hi": "दूसरे सूक्ष्मजीव जल्दी बढ़कर खुराक ले गए।"
+      },
+      {
+       "en": "So the engineering half was missing.",
+       "hi": "इसलिए अभियांत्रिकी आधा छूट गया।"
+      }
+     ],
+     "answer": {
+      "en": "The sterile-vessel half was missing.",
+      "hi": "रोगाणुमुक्त बर्तन वाला आधा छूट गया।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same lab now grows the same bacterium in a sterile fermenter with controlled feed.",
+       "hi": "अब वही लैब उसी जीवाणु को रोगाणुमुक्त किण्वक में नियंत्रित खुराक के साथ पालती है।"
+      },
+      "shown": [
+       {
+        "en": "Predict what changes in the result.",
+        "hi": "अनुमान लगाओ नतीजे में क्या बदलेगा।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "With the sterile fermenter the culture will",
+        "hi": "रोगाणुमुक्त किण्वक के साथ संवर्धन"
+       },
+       "options": [
+        {
+         "en": "still be contaminated",
+         "hi": "फिर भी संदूषित रहेगा"
+        },
+        {
+         "en": "grow the chosen microbe and make insulin",
+         "hi": "चुना हुआ सूक्ष्मजीव बढ़ाएगा और इंसुलिन बनाएगा"
+        },
+        {
+         "en": "stop growing",
+         "hi": "बढ़ना रोक देगा"
+        },
+        {
+         "en": "make a different gene",
+         "hi": "दूसरा जीन बनाएगा"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Sterility is the point.",
+         "hi": "रोगाणुमुक्तता ही बात है।"
+        },
+        {
+         "en": "The chosen microbe now has the field.",
+         "hi": "अब मैदान चुने सूक्ष्मजीव का है।"
+        },
+        {
+         "en": "It grows well.",
+         "hi": "वह अच्छी तरह बढ़ता है।"
+        },
+        {
+         "en": "Genes do not change that way.",
+         "hi": "जीन ऐसे नहीं बदलते।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Why is the sterile vessel called engineering rather than biology?",
+      "hi": "रोगाणुमुक्त बर्तन को जीवविज्ञान के बजाय अभियांत्रिकी क्यों कहते हैं?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Keeping a vessel sterile and fed is engineering because",
+       "hi": "बर्तन को रोगाणुमुक्त और खुराक देता रखना अभियांत्रिकी है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it happens in the field",
+        "hi": "यह खेत में होता है"
+       },
+       {
+        "en": "it needs no microbes",
+        "hi": "इसमें सूक्ष्मजीव नहीं चाहिए"
+       },
+       {
+        "en": "it is about designing and running equipment and conditions",
+        "hi": "यह उपकरण और हालत बनाने और चलाने की बात है"
+       },
+       {
+        "en": "it changes the gene",
+        "hi": "यह जीन बदलता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It happens in a vessel.",
+        "hi": "यह बर्तन में होता है।"
+       },
+       {
+        "en": "Microbes are the whole point.",
+        "hi": "सूक्ष्मजीव ही पूरी बात हैं।"
+       },
+       {
+        "en": "Equipment and conditions are the work.",
+        "hi": "उपकरण और हालत ही काम हैं।"
+       },
+       {
+        "en": "The gene is the other half.",
+        "hi": "जीन दूसरा आधा है।"
+       }
+      ],
+      "id": "t01-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Biotechnology is another name for genetic engineering.",
+      "hi": "जैव प्रौद्योगिकी आनुवंशिक अभियांत्रिकी का दूसरा नाम है।"
+     },
+     "right": {
+      "en": "Genetic engineering is one of its two techniques. Biotechnology also covers bioprocess engineering and the older uses of microbes that involve no gene transfer at all.",
+      "hi": "आनुवंशिक अभियांत्रिकी उसकी दो तकनीकों में एक है। जैव प्रौद्योगिकी में जैव प्रक्रिया अभियांत्रिकी और सूक्ष्मजीवों के वे पुराने उपयोग भी आते हैं जिनमें जीन का स्थानांतरण नहीं होता।"
+     },
+     "why": {
+      "en": "Curd, bread and biogas are biotechnology too, and no gene is moved in any of them.",
+      "hi": "दही, रोटी और बायोगैस भी जैव प्रौद्योगिकी हैं, और उनमें कहीं जीन नहीं हिलाया जाता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Biotechnology uses living things or their parts to make products and processes.",
+       "hi": "जैव प्रौद्योगिकी जीवित चीज़ों या उनके भागों से उत्पाद और प्रक्रियाएँ बनाती है।"
+      },
+      {
+       "en": "Genetic engineering changes the genetic material and carries the gene into a host.",
+       "hi": "आनुवंशिक अभियांत्रिकी आनुवंशिक सामग्री बदलकर जीन पोषक में पहुँचाती है।"
+      },
+      {
+       "en": "Bioprocess engineering keeps the vessel sterile and the culture fed.",
+       "hi": "जैव प्रक्रिया अभियांत्रिकी बर्तन रोगाणुमुक्त और संवर्धन को खुराक देती रखती है।"
+      },
+      {
+       "en": "A product in bulk needs both halves.",
+       "hi": "बड़ी मात्रा में उत्पाद के लिए दोनों आधे चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "If asked to define biotechnology, give the one-line meaning first and then the two techniques by name.",
+      "hi": "जैव प्रौद्योगिकी की परिभाषा पूछे तो पहले एक पंक्ति का अर्थ दो, फिर दोनों तकनीकें नाम से।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The gene is genetics and the vessel is engineering. The gene decides what is made and the sterile, fed vessel decides how much of it is made, which is why the trade needs both halves.",
+      "hi": "जीन आनुवंशिकी है और बर्तन अभियांत्रिकी। जीन तय करता है क्या बनेगा और रोगाणुमुक्त, खुराक पाता बर्तन तय करता है कितना बनेगा, इसलिए इस काम को दोनों आधे चाहिए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Biotechnology means using",
+       "hi": "जैव प्रौद्योगिकी का अर्थ है उपयोग"
+      },
+      "options": [
+       {
+        "en": "only machines",
+        "hi": "सिर्फ़ मशीनों का"
+       },
+       {
+        "en": "only minerals",
+        "hi": "सिर्फ़ खनिजों का"
+       },
+       {
+        "en": "only chemicals",
+        "hi": "सिर्फ़ रसायनों का"
+       },
+       {
+        "en": "living organisms or their parts",
+        "hi": "जीवित जीवों या उनके भागों का"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Machines serve the process.",
+        "hi": "मशीनें प्रक्रिया की सेवा करती हैं।"
+       },
+       {
+        "en": "Minerals are not the tool.",
+        "hi": "खनिज औज़ार नहीं।"
+       },
+       {
+        "en": "Chemicals are not the tool.",
+        "hi": "रसायन औज़ार नहीं।"
+       },
+       {
+        "en": "Living things are the tool.",
+        "hi": "जीवित चीज़ें औज़ार हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Genetic engineering changes",
+       "hi": "आनुवंशिक अभियांत्रिकी बदलती है"
+      },
+      "options": [
+       {
+        "en": "the genetic material of an organism",
+        "hi": "जीव की आनुवंशिक सामग्री"
+       },
+       {
+        "en": "the temperature",
+        "hi": "तापमान"
+       },
+       {
+        "en": "the feed only",
+        "hi": "सिर्फ़ खुराक"
+       },
+       {
+        "en": "the vessel",
+        "hi": "बर्तन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Genetic material is its target.",
+        "hi": "आनुवंशिक सामग्री उसका लक्ष्य है।"
+       },
+       {
+        "en": "Temperature is a condition.",
+        "hi": "तापमान हालत है।"
+       },
+       {
+        "en": "Feed is a condition.",
+        "hi": "खुराक हालत है।"
+       },
+       {
+        "en": "The vessel is engineering.",
+        "hi": "बर्तन अभियांत्रिकी है।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Bioprocess engineering keeps the vessel",
+       "hi": "जैव प्रक्रिया अभियांत्रिकी बर्तन को रखती है"
+      },
+      "options": [
+       {
+        "en": "warm only",
+        "hi": "सिर्फ़ गर्म"
+       },
+       {
+        "en": "sterile and the culture fed",
+        "hi": "रोगाणुमुक्त और संवर्धन को खुराक देती"
+       },
+       {
+        "en": "open to air",
+        "hi": "हवा के लिए खुला"
+       },
+       {
+        "en": "dry",
+        "hi": "सूखा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Warmth alone is not enough.",
+        "hi": "अकेली गर्मी काफ़ी नहीं।"
+       },
+       {
+        "en": "Sterility and feed are its job.",
+        "hi": "रोगाणुमुक्तता और खुराक उसका काम है।"
+       },
+       {
+        "en": "Open air brings contaminants.",
+        "hi": "खुली हवा संदूषक लाती है।"
+       },
+       {
+        "en": "A dry vessel kills the culture.",
+        "hi": "सूखा बर्तन संवर्धन मार देता है।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A host with the right gene grown in a dirty vessel will",
+       "hi": "सही जीन वाला पोषक गंदे बर्तन में"
+      },
+      "options": [
+       {
+        "en": "stay unchanged",
+        "hi": "वैसा ही रहेगा"
+       },
+       {
+        "en": "make more product",
+        "hi": "ज़्यादा उत्पाद बनाएगा"
+       },
+       {
+        "en": "be overgrown by contaminants",
+        "hi": "संदूषकों से ढक जाएगा"
+       },
+       {
+        "en": "make no gene",
+        "hi": "कोई जीन नहीं बनाएगा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The culture does change.",
+        "hi": "संवर्धन बदलता है।"
+       },
+       {
+        "en": "Contaminants take the food.",
+        "hi": "संदूषक खुराक ले जाते हैं।"
+       },
+       {
+        "en": "Overgrowth is the outcome.",
+        "hi": "ढक जाना ही नतीजा है।"
+       },
+       {
+        "en": "The gene is already there.",
+        "hi": "जीन पहले से है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The product in bulk comes from",
+       "hi": "बड़ी मात्रा में उत्पाद आता है"
+      },
+      "options": [
+       {
+        "en": "the feed alone",
+        "hi": "अकेली खुराक से"
+       },
+       {
+        "en": "the gene alone",
+        "hi": "अकेले जीन से"
+       },
+       {
+        "en": "the vessel alone",
+        "hi": "अकेले बर्तन से"
+       },
+       {
+        "en": "the gene in a well-run vessel",
+        "hi": "ठीक चलते बर्तन में जीन से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Feed alone gives nothing.",
+        "hi": "अकेली खुराक कुछ नहीं देती।"
+       },
+       {
+        "en": "The gene alone makes too little.",
+        "hi": "अकेला जीन बहुत कम बनाता है।"
+       },
+       {
+        "en": "The vessel alone makes the wrong thing.",
+        "hi": "अकेला बर्तन गलत चीज़ बनाता है।"
+       },
+       {
+        "en": "Both together give the product.",
+        "hi": "दोनों मिलकर उत्पाद देते हैं।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Curd making is biotechnology because it",
+       "hi": "दही बनाना जैव प्रौद्योगिकी है क्योंकि वह"
+      },
+      "options": [
+       {
+        "en": "uses a living microbe to make a product",
+        "hi": "उत्पाद बनाने के लिए जीवित सूक्ष्मजीव लेता है"
+       },
+       {
+        "en": "uses a machine",
+        "hi": "मशीन लेता है"
+       },
+       {
+        "en": "moves a gene",
+        "hi": "जीन हिलाता है"
+       },
+       {
+        "en": "uses acid only",
+        "hi": "सिर्फ़ अम्ल लेता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A microbe makes the product.",
+        "hi": "उत्पाद सूक्ष्मजीव बनाता है।"
+       },
+       {
+        "en": "No machine is needed.",
+        "hi": "मशीन ज़रूरी नहीं।"
+       },
+       {
+        "en": "No gene is moved.",
+        "hi": "कोई जीन नहीं हिलता।"
+       },
+       {
+        "en": "The acid comes from the microbe.",
+        "hi": "अम्ल सूक्ष्मजीव से आता है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The host in recombinant work is",
+       "hi": "पुनर्योगज काम में पोषक है"
+      },
+      "options": [
+       {
+        "en": "the product",
+        "hi": "उत्पाद"
+       },
+       {
+        "en": "the organism that receives the new gene",
+        "hi": "वह जीव जो नया जीन पाता है"
+       },
+       {
+        "en": "the vessel",
+        "hi": "बर्तन"
+       },
+       {
+        "en": "the enzyme",
+        "hi": "एंज़ाइम"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The product is the result.",
+        "hi": "उत्पाद नतीजा है।"
+       },
+       {
+        "en": "Receiving the gene makes it the host.",
+        "hi": "जीन पाना ही उसे पोषक बनाता है।"
+       },
+       {
+        "en": "The vessel is equipment.",
+        "hi": "बर्तन उपकरण है।"
+       },
+       {
+        "en": "The enzyme is a tool.",
+        "hi": "एंज़ाइम औज़ार है।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A company wants human insulin in large amounts. The first thing it needs is",
+       "hi": "एक कंपनी बड़ी मात्रा में मानव इंसुलिन चाहती है। उसे सबसे पहले चाहिए"
+      },
+      "options": [
+       {
+        "en": "a colder room",
+        "hi": "ठंडा कमरा"
+       },
+       {
+        "en": "a bigger vessel",
+        "hi": "बड़ा बर्तन"
+       },
+       {
+        "en": "the human insulin gene in a host that can make it",
+        "hi": "ऐसा पोषक जिसमें मानव इंसुलिन जीन हो और वह उसे बना सके"
+       },
+       {
+        "en": "more feed",
+        "hi": "ज़्यादा खुराक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Cooling is a condition.",
+        "hi": "ठंडा करना हालत है।"
+       },
+       {
+        "en": "A vessel needs something worth growing.",
+        "hi": "बर्तन में पहले पालने लायक कुछ चाहिए।"
+       },
+       {
+        "en": "The gene in the right host comes first.",
+        "hi": "सही पोषक में जीन पहले आता है।"
+       },
+       {
+        "en": "Feed comes after the strain.",
+        "hi": "खुराक संवर्धन के बाद।"
+       }
+      ],
+      "comp": true,
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "Best told as the story of two halves; the process labs later act both halves out on the bench.",
+    "hi": "दो आधों की कहानी के रूप में सबसे अच्छा; आगे के लैब दोनों आधे बेंच पर करके दिखाते हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Tools of recombinant DNA technology",
+    "hi": "पुनर्योगज DNA तकनीक के औज़ार"
+   },
+   "short": {
+    "en": "The tools",
+    "hi": "औज़ार"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what a restriction enzyme does and where it cuts.",
+     "hi": "प्रतिबंध एंज़ाइम क्या करता और कहाँ काटता है, बताना।"
+    },
+    {
+     "en": "Name the three things a good vector must have.",
+     "hi": "अच्छे वाहक में ज़रूरी तीन चीज़ें बताना।"
+    },
+    {
+     "en": "Explain why sticky ends matter for joining two DNA pieces.",
+     "hi": "दो DNA टुकड़े जोड़ने में चिपचिपे सिरे क्यों मायने रखते हैं, समझाना।"
+    }
+   ],
+   "ncert": [
+    "9.2",
+    "9.2.1"
+   ],
+   "terms": [
+    {
+     "en": "Restriction enzyme",
+     "hi": "प्रतिबंध एंज़ाइम",
+     "gloss": {
+      "en": "An enzyme that cuts DNA at one specific sequence and leaves sticky ends.",
+      "hi": "वह एंज़ाइम जो DNA को एक ख़ास अनुक्रम पर काटता है और चिपचिपे सिरे छोड़ता है।"
+     }
+    },
+    {
+     "en": "Palindromic sequence",
+     "hi": "समलंब अनुक्रम",
+     "gloss": {
+      "en": "A DNA sequence that reads the same on the two strands in the same direction.",
+      "hi": "वह DNA अनुक्रम जो दोनों धागों पर एक ही दिशा में एक जैसा पढ़ा जाता है।"
+     }
+    },
+    {
+     "en": "Plasmid",
+     "hi": "प्लास्मिड",
+     "gloss": {
+      "en": "A small circular DNA that carries a new gene into a host and copies itself there.",
+      "hi": "छोटा गोल DNA जो नया जीन पोषक में ले जाता है और वहाँ अपनी नकल बनाता है।"
+     }
+    },
+    {
+     "en": "Selectable marker",
+     "hi": "चयन चिह्न",
+     "gloss": {
+      "en": "A gene on the vector that lets you pick out the hosts that took it up.",
+      "hi": "वाहक पर वह जीन जिससे उन पोषकों को चुना जाता है जिन्होंने उसे लिया।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 11: biomolecules",
+      "hi": "कक्षा 11: जैव अणु"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 11: the enzyme that cuts DNA is a",
+       "hi": "कक्षा 11 से: DNA काटने वाला एंज़ाइम है"
+      },
+      "options": [
+       {
+        "en": "lipid",
+        "hi": "लिपिड"
+       },
+       {
+        "en": "mineral",
+        "hi": "खनिज"
+       },
+       {
+        "en": "carbohydrate",
+        "hi": "कार्बोहाइड्रेट"
+       },
+       {
+        "en": "protein",
+        "hi": "प्रोटीन"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Lipids store energy.",
+        "hi": "लिपिड ऊर्जा जमा करते हैं।"
+       },
+       {
+        "en": "Minerals are not enzymes.",
+        "hi": "खनिज एंज़ाइम नहीं।"
+       },
+       {
+        "en": "Carbohydrates are fuel.",
+        "hi": "कार्बोहाइड्रेट ईंधन हैं।"
+       },
+       {
+        "en": "Enzymes are proteins.",
+        "hi": "एंज़ाइम प्रोटीन हैं।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A lab wants to put a human gene into a bacterium. The human DNA is huge and the plasmid is small, so something has to cut both at matching places.",
+      "hi": "एक लैब मानव जीन जीवाणु में डालना चाहती है। मानव DNA बहुत बड़ा है और प्लास्मिड छोटा, इसलिए किसी को दोनों को मिलती जगहों पर काटना पड़ता है।"
+     },
+     "question": {
+      "en": "What kind of cut would let two different DNA pieces join?",
+      "hi": "कैसा कट दो अलग DNA टुकड़ों को जुड़ने देगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Scissors, carrier, home",
+      "hi": "कैंची, वाहक, घर"
+     },
+     "plain": {
+      "en": "A restriction enzyme cuts DNA at one specific sequence, and that sequence is palindromic, so it reads the same on both strands in the same direction. The cut is usually staggered, which leaves short single-stranded sticky ends. A vector carries the new gene into a host: a plasmid has an origin of replication so it copies itself, a selectable marker so the hosts that took it can be picked out, and a site where the new gene can be inserted. The host then accepts the plasmid and multiplies it.",
+      "hi": "प्रतिबंध एंज़ाइम DNA को एक ख़ास अनुक्रम पर काटता है, और वह अनुक्रम समलंब है, इसलिए दोनों धागों पर एक ही दिशा में एक जैसा पढ़ा जाता है। कट अक्सर सीढ़ीनुमा होता है, जिससे छोटे एकल-धागे वाले चिपचिपे सिरे बनते हैं। वाहक नया जीन पोषक में ले जाता है: प्लास्मिड में प्रतिकृति की उत्पत्ति होती है इसलिए वह ख़ुद की नकल बनाता है, चयन चिह्न होता है जिससे उसे लेने वाले पोषक चुने जाते हैं, और एक जगह जहाँ नया जीन डाला जा सकता है। फिर पोषक प्लास्मिड स्वीकार करके उसे बढ़ाता है।"
+     },
+     "body": [
+      {
+       "en": "Sticky ends are the reason two pieces can join: each end is a short single strand that pairs only with a matching end, so the gene and the cut plasmid stick together before they are sealed.",
+       "hi": "चिपचिपे सिरे ही दो टुकड़ों को जोड़ते हैं: हर सिरा छोटा एकल धागा है जो सिर्फ़ मिलते सिरे से जुड़ता है, इसलिए जीन और कटा प्लास्मिड सील होने से पहले आपस में चिपक जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The three tools",
+      "hi": "तीन औज़ार"
+     },
+     "caption": {
+      "en": "The top card is the enzyme that cuts. The bottom card is the plasmid that carries and the host that keeps it.",
+      "hi": "ऊपर वाला कार्ड काटने वाला एंज़ाइम है। नीचे वाला कार्ड ढोने वाला प्लास्मिड और उसे रखने वाला पोषक है।"
+     },
+     "alt": {
+      "en": "Two cards: the cutting site, the palindrome and the sticky ends above; the plasmid origin, the selectable marker and the accepting host below.",
+      "hi": "दो कार्ड: ऊपर कटने की जगह, समलंब अनुक्रम और चिपचिपे सिरे; नीचे प्लास्मिड की उत्पत्ति, चयन चिह्न और स्वीकार करता पोषक।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"120\" text-anchor=\"start\"/><rect x=\"10\" y=\"140\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"248\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Cut, carry, keep",
+       "hi": "काटो, ढोओ, रखो"
+      },
+      "c1": {
+       "en": "The cutting tool",
+       "hi": "काटने का औज़ार"
+      },
+      "k1": {
+       "en": "A restriction enzyme cuts DNA at one site",
+       "hi": "प्रतिबंध एंज़ाइम DNA को एक जगह काटता है"
+      },
+      "k2": {
+       "en": "The palindromic sequence reads both ways",
+       "hi": "समलंब अनुक्रम दोनों ओर एक जैसा"
+      },
+      "k3": {
+       "en": "The cut leaves short sticky ends",
+       "hi": "कट से छोटे चिपचिपे सिरे बनते हैं"
+      },
+      "c2": {
+       "en": "The carrier and the host",
+       "hi": "वाहक और पोषक"
+      },
+      "k4": {
+       "en": "A plasmid carries the new gene in",
+       "hi": "प्लास्मिड नया जीन अंदर ले जाता है"
+      },
+      "k5": {
+       "en": "It has an origin so it copies itself",
+       "hi": "उत्पत्ति से वह ख़ुद की नकल बनाता है"
+      },
+      "k6": {
+       "en": "A selectable marker flags the host",
+       "hi": "चयन चिह्न पोषक को चिह्नित करता है"
+      },
+      "k7": {
+       "en": "The host must accept the plasmid",
+       "hi": "पोषक को प्लास्मिड स्वीकारना पड़ता है"
+      }
+     },
+     "notice": [
+      {
+       "en": "One enzyme, one site.",
+       "hi": "एक एंज़ाइम, एक जगह।"
+      },
+      {
+       "en": "The marker is how you find it.",
+       "hi": "चिह्न से ही वह मिलता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two DNA samples are cut with the same restriction enzyme, mixed and sealed. Some molecules join the gene to the plasmid and some do not.",
+      "hi": "दो DNA नमूने उसी प्रतिबंध एंज़ाइम से काटे जाते हैं, मिलाए और सील किए जाते हैं। कुछ अणु जीन को प्लास्मिड से जोड़ देते हैं और कुछ नहीं।"
+     },
+     "steps": [
+      {
+       "en": "Only matching sticky ends can pair.",
+       "hi": "सिर्फ़ मिलते चिपचिपे सिरे जुड़ सकते हैं।"
+      },
+      {
+       "en": "The others close on themselves or stay apart.",
+       "hi": "बाकी ख़ुद पर बंद हो जाते या अलग रह जाते हैं।"
+      },
+      {
+       "en": "So the marker is needed to find the ones that worked.",
+       "hi": "इसलिए जो बने उन्हें ढूँढने को चिह्न चाहिए।"
+      }
+     ],
+     "answer": {
+      "en": "Only matching ends join, so a marker is needed.",
+      "hi": "सिर्फ़ मिलते सिरे जुड़ते हैं, इसलिए चिह्न चाहिए।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The mixture is then grown on a medium that only the marked hosts survive.",
+       "hi": "फिर मिश्रण ऐसे माध्यम पर उगाया जाता है जहाँ सिर्फ़ चिह्न वाले पोषक बचते हैं।"
+      },
+      "shown": [
+       {
+        "en": "Predict what the plate shows.",
+        "hi": "अनुमान लगाओ प्लेट क्या दिखाएगी।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "On the selective medium",
+        "hi": "चयन माध्यम पर"
+       },
+       "options": [
+        {
+         "en": "only hosts carrying the marker grow",
+         "hi": "सिर्फ़ चिह्न वाले पोषक उगेंगे"
+        },
+        {
+         "en": "no host grows",
+         "hi": "कोई पोषक नहीं उगेगा"
+        },
+        {
+         "en": "only the gene grows",
+         "hi": "सिर्फ़ जीन उगेगा"
+        },
+        {
+         "en": "every host grows",
+         "hi": "हर पोषक उगेगा"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "The marker is the ticket.",
+         "hi": "चिह्न ही टिकट है।"
+        },
+        {
+         "en": "Marked hosts do grow.",
+         "hi": "चिह्न वाले उगते हैं।"
+        },
+        {
+         "en": "Genes do not grow alone.",
+         "hi": "जीन अकेले नहीं उगते।"
+        },
+        {
+         "en": "The medium selects.",
+         "hi": "माध्यम चुनता है।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch09-rdna-tools",
+     "before": {
+      "en": "Predict what the cut DNA will look like on the gel before you open the lab, then check the band pattern of the cut and uncut samples.",
+      "hi": "लैब खोलने से पहले अनुमान लगाओ कटा DNA जेल पर कैसा दिखेगा, फिर कटे और बिना कटे नमूनों की पट्टी देखो।"
+     },
+     "after": {
+      "en": "The lab cuts a DNA sample with a restriction enzyme and runs it beside the uncut sample, so the effect of one enzyme on one site can be seen as a change in the bands.",
+      "hi": "लैब एक DNA नमूना प्रतिबंध एंज़ाइम से काटकर बिना कटे नमूने के पास दौड़ाती है, इसलिए एक एंज़ाइम का एक जगह पर असर पट्टियों के बदलाव में दिखता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Why must the vector have an origin of replication and not just a cloning site?",
+      "hi": "वाहक में सिर्फ़ क्लोनिंग जगह नहीं, प्रतिकृति की उत्पत्ति क्यों ज़रूरी है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Without an origin of replication the plasmid could not",
+       "hi": "प्रतिकृति की उत्पत्ति बिना प्लास्मिड"
+      },
+      "options": [
+       {
+        "en": "be cut",
+        "hi": "कट सकता"
+       },
+       {
+        "en": "copy itself in the host",
+        "hi": "पोषक में अपनी नकल बना सकता"
+       },
+       {
+        "en": "carry a marker",
+        "hi": "चिह्न ढो सकता"
+       },
+       {
+        "en": "enter the host",
+        "hi": "पोषक में जा सकता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Cutting is the enzyme's job.",
+        "hi": "काटना एंज़ाइम का काम है।"
+       },
+       {
+        "en": "Copying needs an origin.",
+        "hi": "नकल के लिए उत्पत्ति चाहिए।"
+       },
+       {
+        "en": "The marker is separate.",
+        "hi": "चिह्न अलग है।"
+       },
+       {
+        "en": "Entry is separate.",
+        "hi": "प्रवेश अलग है।"
+       }
+      ],
+      "id": "t02-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A restriction enzyme cuts DNA wherever it finds any sequence.",
+      "hi": "प्रतिबंध एंज़ाइम DNA को जहाँ कोई अनुक्रम मिले वहाँ काटता है।"
+     },
+     "right": {
+      "en": "It cuts only at its own specific sequence, which is palindromic. That specificity is what makes the cut predictable and the ends matchable.",
+      "hi": "वह सिर्फ़ अपने ख़ास अनुक्रम पर काटता है, जो समलंब है। यही विशिष्टता कट को अनुमानित और सिरों को मिलाने लायक बनाती है।"
+     },
+     "why": {
+      "en": "A cutter that cut anywhere would shred the DNA into useless pieces and no two cuts would match.",
+      "hi": "कहीं भी काटने वाला DNA को बेकार टुकड़ों में बिखेर देता और कोई दो कट न मिलते।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A restriction enzyme cuts DNA at one palindromic site.",
+       "hi": "प्रतिबंध एंज़ाइम DNA को एक समलंब जगह पर काटता है।"
+      },
+      {
+       "en": "A staggered cut leaves sticky ends that pair with matching ends.",
+       "hi": "सीढ़ीनुमा कट चिपचिपे सिरे छोड़ता है जो मिलते सिरों से जुड़ते हैं।"
+      },
+      {
+       "en": "A plasmid needs an origin, a marker and a cloning site.",
+       "hi": "प्लास्मिड को उत्पत्ति, चिह्न और क्लोनिंग जगह चाहिए।"
+      },
+      {
+       "en": "The marker lets the right hosts be picked out.",
+       "hi": "चिह्न सही पोषक चुनने देता है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "If asked why the enzyme is called molecular scissors, say it cuts at one known site and leaves ends that can be joined.",
+      "hi": "एंज़ाइम को आणविक कैंची क्यों कहते हैं, इसका उत्तर दो कि वह एक ज्ञात जगह काटता और जुड़ने लायक सिरे छोड़ता है।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The enzyme makes the cut predictable and the ends matchable, the plasmid carries the gene and copies itself, and the marker shows which hosts took it. Each tool answers one question: where to cut, how to carry, and which one worked.",
+      "hi": "एंज़ाइम कट को अनुमानित और सिरों को मिलाने लायक बनाता है, प्लास्मिड जीन ढोता और अपनी नकल बनाता है, और चिह्न बताता है कौन पोषक उसे ले गया। हर औज़ार एक सवाल का उत्तर है: कहाँ काटना, कैसे ढोना, और कौन सफल हुआ।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A restriction enzyme cuts DNA at",
+       "hi": "प्रतिबंध एंज़ाइम DNA काटता है"
+      },
+      "options": [
+       {
+        "en": "every adenine",
+        "hi": "हर एडेनीन पर"
+       },
+       {
+        "en": "random places",
+        "hi": "बेतरतीब जगहों पर"
+       },
+       {
+        "en": "one specific palindromic sequence",
+        "hi": "एक ख़ास समलंब अनुक्रम पर"
+       },
+       {
+        "en": "the ends only",
+        "hi": "सिर्फ़ सिरों पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is not a single base.",
+        "hi": "वह एक क्षारक नहीं।"
+       },
+       {
+        "en": "Random cuts are useless here.",
+        "hi": "बेतरतीब कट यहाँ बेकार हैं।"
+       },
+       {
+        "en": "One known sequence is the point.",
+        "hi": "एक ज्ञात अनुक्रम ही बात है।"
+       },
+       {
+        "en": "It cuts inside too.",
+        "hi": "वह बीच में भी काटता है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Sticky ends are useful because they",
+       "hi": "चिपचिपे सिरे काम के हैं क्योंकि वे"
+      },
+      "options": [
+       {
+        "en": "stop all copying",
+        "hi": "हर नकल रोक देते हैं"
+       },
+       {
+        "en": "cut the plasmid",
+        "hi": "प्लास्मिड काटते हैं"
+       },
+       {
+        "en": "are longer",
+        "hi": "लंबे होते हैं"
+       },
+       {
+        "en": "pair with a matching end",
+        "hi": "मिलते सिरे से जुड़ते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Copying goes on.",
+        "hi": "नकल चलती रहती है।"
+       },
+       {
+        "en": "The enzyme cuts.",
+        "hi": "काटता एंज़ाइम है।"
+       },
+       {
+        "en": "Length is not the point.",
+        "hi": "लंबाई बात नहीं।"
+       },
+       {
+        "en": "Pairing is what joins the pieces.",
+        "hi": "जोड़ना ही काम है।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A palindromic sequence reads",
+       "hi": "समलंब अनुक्रम पढ़ा जाता है"
+      },
+      "options": [
+       {
+        "en": "the same on both strands in the same direction",
+        "hi": "दोनों धागों पर एक ही दिशा में एक जैसा"
+       },
+       {
+        "en": "only on one strand",
+        "hi": "सिर्फ़ एक धागे पर"
+       },
+       {
+        "en": "as protein",
+        "hi": "प्रोटीन की तरह"
+       },
+       {
+        "en": "differently on each strand",
+        "hi": "हर धागे पर अलग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both strands read the same.",
+        "hi": "दोनों धागे एक जैसा पढ़ते हैं।"
+       },
+       {
+        "en": "Both strands are read.",
+        "hi": "दोनों धागे पढ़े जाते हैं।"
+       },
+       {
+        "en": "It is DNA, not protein.",
+        "hi": "वह DNA है, प्रोटीन नहीं।"
+       },
+       {
+        "en": "Same reading is the definition.",
+        "hi": "एक जैसा पढ़ना ही परिभाषा है।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The selectable marker on a vector is used to",
+       "hi": "वाहक पर चयन चिह्न काम आता है"
+      },
+      "options": [
+       {
+        "en": "cut the DNA",
+        "hi": "DNA काटने के लिए"
+       },
+       {
+        "en": "find the hosts that took the vector",
+        "hi": "वे पोषक ढूँढने के लिए जिन्होंने वाहक लिया"
+       },
+       {
+        "en": "join the ends",
+        "hi": "सिरे जोड़ने के लिए"
+       },
+       {
+        "en": "feed the culture",
+        "hi": "संवर्धन को खुराक देने के लिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Cutting is the enzyme's work.",
+        "hi": "काटना एंज़ाइम का काम है।"
+       },
+       {
+        "en": "Finding the right hosts is its job.",
+        "hi": "सही पोषक ढूँढना उसका काम है।"
+       },
+       {
+        "en": "Joining is sealing.",
+        "hi": "जोड़ना सील करना है।"
+       },
+       {
+        "en": "Feed is separate.",
+        "hi": "खुराक अलग है।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An origin of replication on a plasmid allows it to",
+       "hi": "प्लास्मिड पर प्रतिकृति की उत्पत्ति उसे देती है"
+      },
+      "options": [
+       {
+        "en": "be cut",
+        "hi": "कटने की"
+       },
+       {
+        "en": "enter the host",
+        "hi": "पोषक में जाने की"
+       },
+       {
+        "en": "copy itself in the host",
+        "hi": "पोषक में अपनी नकल बनाने की"
+       },
+       {
+        "en": "be selected",
+        "hi": "चुने जाने की"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Cutting is the enzyme.",
+        "hi": "काटना एंज़ाइम का।"
+       },
+       {
+        "en": "Entry is separate.",
+        "hi": "प्रवेश अलग है।"
+       },
+       {
+        "en": "Copying needs the origin.",
+        "hi": "नकल के लिए उत्पत्ति चाहिए।"
+       },
+       {
+        "en": "Selection is the marker.",
+        "hi": "चयन चिह्न का काम है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The host in this work must",
+       "hi": "इस काम में पोषक को"
+      },
+      "options": [
+       {
+        "en": "be a plant only",
+        "hi": "सिर्फ़ पौधा होना होगा"
+       },
+       {
+        "en": "carry no DNA",
+        "hi": "कोई DNA न ढोना होगा"
+       },
+       {
+        "en": "refuse the plasmid",
+        "hi": "प्लास्मिड ठुकराना होगा"
+       },
+       {
+        "en": "accept the plasmid and grow",
+        "hi": "प्लास्मिड स्वीकारकर बढ़ना होगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Bacteria are used most.",
+        "hi": "सबसे ज़्यादा जीवाणु काम आते हैं।"
+       },
+       {
+        "en": "Every host carries DNA.",
+        "hi": "हर पोषक DNA ढोता है।"
+       },
+       {
+        "en": "Refusal ends the work.",
+        "hi": "ठुकराना काम ख़त्म करता है।"
+       },
+       {
+        "en": "Acceptance and growth are needed.",
+        "hi": "स्वीकार और वृद्धि चाहिए।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After a cut, two DNA pieces are joined by",
+       "hi": "कट के बाद दो DNA टुकड़े जोड़े जाते हैं"
+      },
+      "options": [
+       {
+        "en": "sealing the paired sticky ends",
+        "hi": "जुड़े चिपचिपे सिरों को सील करके"
+       },
+       {
+        "en": "boiling",
+        "hi": "उबालकर"
+       },
+       {
+        "en": "adding water",
+        "hi": "पानी डालकर"
+       },
+       {
+        "en": "a restriction enzyme",
+        "hi": "प्रतिबंध एंज़ाइम से"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Sealing makes the join permanent.",
+        "hi": "सील करना जोड़ पक्का करता है।"
+       },
+       {
+        "en": "Boiling would separate them.",
+        "hi": "उबालना उन्हें अलग करेगा।"
+       },
+       {
+        "en": "Water does not join DNA.",
+        "hi": "पानी DNA नहीं जोड़ता।"
+       },
+       {
+        "en": "The enzyme cuts, not joins.",
+        "hi": "एंज़ाइम काटता है, जोड़ता नहीं।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A plasmid carries a marker for ampicillin resistance. After the procedure the mixture is plated on ampicillin medium. The colonies that appear are",
+       "hi": "एक प्लास्मिड में एम्पिसिलिन प्रतिरोध का चिह्न है। प्रक्रिया के बाद मिश्रण एम्पिसिलिन माध्यम पर बिछाया जाता है। जो कॉलोनियाँ दिखती हैं वे"
+      },
+      "options": [
+       {
+        "en": "all the hosts in the tube",
+        "hi": "ट्यूब के सारे पोषक"
+       },
+       {
+        "en": "only hosts that took up a plasmid with the marker",
+        "hi": "सिर्फ़ वे पोषक जिन्होंने चिह्न वाला प्लास्मिड लिया"
+       },
+       {
+        "en": "only the plasmids",
+        "hi": "सिर्फ़ प्लास्मिड"
+       },
+       {
+        "en": "contaminants",
+        "hi": "संदूषक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Unmarked hosts die on it.",
+        "hi": "बिना चिह्न वाले उस पर मरते हैं।"
+       },
+       {
+        "en": "The marker is the ticket to grow.",
+        "hi": "चिह्न ही उगने का टिकट है।"
+       },
+       {
+        "en": "Plasmids do not form colonies.",
+        "hi": "प्लास्मिड कॉलोनी नहीं बनाते।"
+       },
+       {
+        "en": "The medium keeps contaminants out.",
+        "hi": "माध्यम संदूषक बाहर रखता है।"
+       }
+      ],
+      "comp": true,
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Processes of recombinant DNA technology",
+    "hi": "पुनर्योगज DNA तकनीक की प्रक्रियाएँ"
+   },
+   "short": {
+    "en": "The steps",
+    "hi": "चरण"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Put the steps from DNA to a clone in order.",
+     "hi": "DNA से क्लोन तक के चरण क्रम में रखना।"
+    },
+    {
+     "en": "Say why the wanted fragment must be separated from the rest.",
+     "hi": "चाहा टुकड़ा बाकी से अलग क्यों करना पड़ता है, बताना।"
+    },
+    {
+     "en": "Explain what the selection step is for.",
+     "hi": "चयन चरण किस लिए है, समझाना।"
+    }
+   ],
+   "ncert": [
+    "9.3"
+   ],
+   "terms": [
+    {
+     "en": "Recombinant DNA",
+     "hi": "पुनर्योगज DNA",
+     "gloss": {
+      "en": "DNA made by joining a gene to a vector so it can be carried into a host.",
+      "hi": "जीन को वाहक से जोड़कर बनाया गया DNA, ताकि उसे पोषक में ले जाया जा सके।"
+     }
+    },
+    {
+     "en": "Ligation",
+     "hi": "संलग्नन",
+     "gloss": {
+      "en": "Sealing the gene and the cut vector together into one molecule.",
+      "hi": "जीन और कटे वाहक को सीलकर एक अणु बनाना।"
+     }
+    },
+    {
+     "en": "Clone",
+     "hi": "क्लोन",
+     "gloss": {
+      "en": "The identical copies of the gene or of the host that all come from one original.",
+      "hi": "एक ही मूल से बनी जीन या पोषक की एक जैसी सारी नकलें।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 12: molecular basis of inheritance",
+      "hi": "कक्षा 12: आनुवंशिकता का आणविक आधार"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From that chapter: DNA is copied before a cell divides, in a process called",
+       "hi": "उस अध्याय से: कोशिका बँटने से पहले DNA की नकल बनती है, उसे कहते हैं"
+      },
+      "options": [
+       {
+        "en": "staining",
+        "hi": "रंजन"
+       },
+       {
+        "en": "translation",
+        "hi": "अनुवाद"
+       },
+       {
+        "en": "replication",
+        "hi": "प्रतिकृति"
+       },
+       {
+        "en": "digestion",
+        "hi": "पाचन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Staining colours cells.",
+        "hi": "रंजन रंग देता है।"
+       },
+       {
+        "en": "Translation makes protein.",
+        "hi": "अनुवाद प्रोटीन बनाता है।"
+       },
+       {
+        "en": "Replication copies DNA.",
+        "hi": "प्रतिकृति DNA की नकल बनाती है।"
+       },
+       {
+        "en": "Digestion breaks things down.",
+        "hi": "पाचन तोड़ता है।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A student cuts a plasmid and a gene, mixes them, seals them and puts the mix into bacteria. She then plates the bacteria and gets a few colonies that carry the gene.",
+      "hi": "एक विद्यार्थी प्लास्मिड और जीन काटकर मिलाती, सील करती और मिश्रण जीवाणुओं में डालती है। फिर वह जीवाणु बिछाकर कुछ कॉलोनियाँ पाती है जिनमें जीन है।"
+     },
+     "question": {
+      "en": "Between sealing and colonies, which step decided that only some bacteria carried it?",
+      "hi": "सील करने और कॉलोनियों के बीच किस चरण ने तय किया कि सिर्फ़ कुछ जीवाणुओं में जीन है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Six steps, one order",
+      "hi": "छह चरण, एक क्रम"
+     },
+     "plain": {
+      "en": "First the DNA is released from the cells and cut with a restriction enzyme at known sites, so the wanted fragment can be separated from the rest. That fragment is sealed into a cut vector by ligation, and the recombinant DNA is put into a host cell. Because only some hosts take it up, a selectable marker is used to pick out the ones that did. Each selected host multiplies, and the gene it carries is copied with it, so a clone of the gene is obtained.",
+      "hi": "पहले कोशिकाओं से DNA निकालकर प्रतिबंध एंज़ाइम से ज्ञात जगहों पर काटा जाता है, ताकि चाहा हुआ टुकड़ा बाकी से अलग किया जा सके। वह टुकड़ा संलग्नन से कटे वाहक में सील किया जाता है, और पुनर्योगज DNA पोषक कोशिका में डाला जाता है। क्योंकि सिर्फ़ कुछ पोषक उसे लेते हैं, चयन चिह्न से वे चुने जाते हैं जिन्होंने लिया। हर चुना पोषक बढ़ता है, और उसका जीन उसके साथ नकल होता है, इसलिए जीन का क्लोन मिल जाता है।"
+     },
+     "body": [
+      {
+       "en": "The order is fixed because each step depends on the one before: nothing can be ligated before it is cut, and nothing can be selected before it is put in.",
+       "hi": "क्रम इसलिए तय है कि हर चरण पिछले पर टिका है: कटे बिना जोड़ा नहीं जा सकता, और अंदर डाले बिना चुना नहीं जा सकता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Cut, seal, deliver, pick",
+      "hi": "काटो, सीलो, पहुँचाओ, चुनो"
+     },
+     "caption": {
+      "en": "The top card is what happens to the DNA. The bottom card is the journey into the host and the pick at the end.",
+      "hi": "ऊपर वाला कार्ड DNA के साथ होता है। नीचे वाला कार्ड पोषक तक सफ़र और अंत में चुनाव है।"
+     },
+     "alt": {
+      "en": "Two cards: release, cutting and keeping the fragment above; sealing into the vector, putting it in, picking marked hosts and the clone below.",
+      "hi": "दो कार्ड: ऊपर निकालना, काटना और टुकड़ा रखना; नीचे वाहक में सील करना, अंदर डालना, चिह्न वाले पोषक चुनना और क्लोन।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"120\" text-anchor=\"start\"/><rect x=\"10\" y=\"140\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"248\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From cells to a clone",
+       "hi": "कोशिकाओं से क्लोन तक"
+      },
+      "c1": {
+       "en": "Getting the gene out",
+       "hi": "जीन बाहर निकालना"
+      },
+      "k1": {
+       "en": "DNA is released from the cells",
+       "hi": "कोशिकाओं से DNA निकाला जाता है"
+      },
+      "k2": {
+       "en": "The enzyme cuts it at known sites",
+       "hi": "एंज़ाइम उसे ज्ञात जगहों पर काटता है"
+      },
+      "k3": {
+       "en": "The wanted fragment is kept",
+       "hi": "चाहा हुआ टुकड़ा रखा जाता है"
+      },
+      "c2": {
+       "en": "Getting it in and out",
+       "hi": "अंदर और बाहर"
+      },
+      "k4": {
+       "en": "Ligation seals the fragment in a vector",
+       "hi": "संलग्नन टुकड़े को वाहक में सील करता है"
+      },
+      "k5": {
+       "en": "The recombinant DNA goes into a host",
+       "hi": "पुनर्योगज DNA पोषक कोशिका में जाता है"
+      },
+      "k6": {
+       "en": "The marked hosts are picked out",
+       "hi": "चिह्न वाले पोषक चुने जाते हैं"
+      },
+      "k7": {
+       "en": "Each good host makes a clone of the gene",
+       "hi": "हर अच्छा पोषक जीन का क्लोन बनाता है"
+      }
+     },
+     "notice": [
+      {
+       "en": "No step can be skipped.",
+       "hi": "कोई चरण छूट नहीं सकता।"
+      },
+      {
+       "en": "Selection finds the winners.",
+       "hi": "चयन विजेता ढूँढता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "After ligation the tube holds three kinds of molecule: the recombinant plasmid, the plasmid closed without the gene, and the gene fragment alone.",
+      "hi": "संलग्नन के बाद ट्यूब में तीन तरह के अणु हैं: पुनर्योगज प्लास्मिड, बिना जीन बंद हुआ प्लास्मिड, और अकेला जीन टुकड़ा।"
+     },
+     "steps": [
+      {
+       "en": "Putting the mix into hosts does not tell them apart.",
+       "hi": "मिश्रण को पोषक में डालना उन्हें अलग नहीं करता।"
+      },
+      {
+       "en": "Only a selection step can pick the recombinant ones.",
+       "hi": "सिर्फ़ चयन चरण पुनर्योगज चुन सकता है।"
+      },
+      {
+       "en": "So the marker and the plate do the sorting.",
+       "hi": "इसलिए चिह्न और प्लेट छँटाई करते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "The selection step is what separates the three kinds.",
+      "hi": "चयन चरण ही तीनों को अलग करता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The plate is grown without the selection step at all.",
+       "hi": "प्लेट चयन चरण बिना ही उगाई जाती है।"
+      },
+      "shown": [
+       {
+        "en": "Predict what the result would show.",
+        "hi": "अनुमान लगाओ नतीजा क्या दिखाएगा।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Without selection the plate would show",
+        "hi": "चयन बिना प्लेट दिखाएगी"
+       },
+       "options": [
+        {
+         "en": "no hosts at all",
+         "hi": "कोई पोषक नहीं"
+        },
+        {
+         "en": "only the gene",
+         "hi": "सिर्फ़ जीन"
+        },
+        {
+         "en": "only recombinant hosts",
+         "hi": "सिर्फ़ पुनर्योगज पोषक"
+        },
+        {
+         "en": "a mixture of all kinds of host",
+         "hi": "हर तरह के पोषक का मिश्रण"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Hosts do grow.",
+         "hi": "पोषक उगते हैं।"
+        },
+        {
+         "en": "The gene does not grow alone.",
+         "hi": "जीन अकेला नहीं उगता।"
+        },
+        {
+         "en": "Selection is what isolates them.",
+         "hi": "चयन ही उन्हें अलग करता है।"
+        },
+        {
+         "en": "Every kind grows together.",
+         "hi": "हर तरह साथ उगती है।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch09-rdna-steps",
+     "before": {
+      "en": "Predict which tube will give colonies that carry the gene before you open the lab, then follow the four steps through and check.",
+      "hi": "लैब खोलने से पहले अनुमान लगाओ कौन सी ट्यूब जीन वाली कॉलोनियाँ देगी, फिर चारों चरण करके देखो।"
+     },
+     "after": {
+      "en": "The lab runs the same four steps in order on a plasmid and a gene, so a missing or swapped step shows up as a different result.",
+      "hi": "लैब एक प्लास्मिड और एक जीन पर वही चार चरण क्रम से करती है, इसलिए छूटा या बदला चरण अलग नतीजे में दिखता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Why is the gene fragment separated before ligation rather than after?",
+      "hi": "जीन टुकड़ा संलग्नन के बाद नहीं, पहले क्यों अलग किया जाता है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Separating first is better because",
+       "hi": "पहले अलग करना बेहतर है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "only the wanted fragment then competes for the vector",
+        "hi": "तब सिर्फ़ चाहा टुकड़ा वाहक के लिए होड़ करता है"
+       },
+       {
+        "en": "ligation needs no enzyme",
+        "hi": "संलग्नन को एंज़ाइम नहीं चाहिए"
+       },
+       {
+        "en": "the host cannot take a mixture",
+        "hi": "पोषक मिश्रण नहीं ले सकता"
+       },
+       {
+        "en": "it is cheaper",
+        "hi": "वह सस्ता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Fewer wrong joins are the gain.",
+        "hi": "गलत जोड़ कम होना लाभ है।"
+       },
+       {
+        "en": "Ligation needs an enzyme.",
+        "hi": "संलग्नन को एंज़ाइम चाहिए।"
+       },
+       {
+        "en": "Hosts can take a mixture.",
+        "hi": "पोषक मिश्रण ले सकते हैं।"
+       },
+       {
+        "en": "Cost is not the reason.",
+        "hi": "कीमत कारण नहीं।"
+       }
+      ],
+      "id": "t03-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A clone means the gene was copied without any host cell.",
+      "hi": "क्लोन का अर्थ है जीन बिना किसी पोषक कोशिका के नकल हुआ।"
+     },
+     "right": {
+      "en": "A clone is obtained through the host: the selected host multiplies and the gene is copied with it, so every copy comes from that one host.",
+      "hi": "क्लोन पोषक के ज़रिए मिलता है: चुना पोषक बढ़ता है और उसके साथ जीन नकल होता है, इसलिए हर नकल उसी एक पोषक से आती है।"
+     },
+     "why": {
+      "en": "The copying is done by the host's own machinery, which is why a host that grows well matters.",
+      "hi": "नकल पोषक की अपनी मशीनरी करती है, इसलिए अच्छी तरह बढ़ने वाला पोषक मायने रखता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "DNA is released, cut and the wanted fragment kept.",
+       "hi": "DNA निकाला, कटा और चाहा टुकड़ा रखा जाता है।"
+      },
+      {
+       "en": "Ligation seals the fragment into a cut vector.",
+       "hi": "संलग्नन टुकड़े को कटे वाहक में सील करता है।"
+      },
+      {
+       "en": "The recombinant DNA is put into a host cell.",
+       "hi": "पुनर्योगज DNA पोषक कोशिका में डाला जाता है।"
+      },
+      {
+       "en": "Selection picks the hosts that took it, and they make the clone.",
+       "hi": "चयन उन पोषकों को चुनता है जिन्होंने लिया, और वे क्लोन बनाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "If asked for the steps, number them and name the tool at each: enzyme for the cut, ligase for the seal, marker for the pick.",
+      "hi": "चरण पूछे तो उन्हें क्रमांक दो और हर चरण का औज़ार बताओ: कट के लिए एंज़ाइम, सील के लिए लाइगेज़, चुनाव के लिए चिह्न।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The steps run in a fixed order because each depends on the last, and the selection step is the one that turns a mixture into a clone.",
+      "hi": "चरण तय क्रम में चलते हैं क्योंकि हर एक पिछले पर टिका है, और चयन चरण ही मिश्रण को क्लोन बनाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Recombinant DNA is",
+       "hi": "पुनर्योगज DNA है"
+      },
+      "options": [
+       {
+        "en": "a protein",
+        "hi": "प्रोटीन"
+       },
+       {
+        "en": "a gene joined to a vector",
+        "hi": "वाहक से जुड़ा जीन"
+       },
+       {
+        "en": "a cut plasmid only",
+        "hi": "सिर्फ़ कटा प्लास्मिड"
+       },
+       {
+        "en": "host DNA only",
+        "hi": "सिर्फ़ पोषक का DNA"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is DNA, not protein.",
+        "hi": "वह DNA है, प्रोटीन नहीं।"
+       },
+       {
+        "en": "Gene plus vector is the definition.",
+        "hi": "जीन और वाहक ही परिभाषा है।"
+       },
+       {
+        "en": "A cut plasmid alone carries nothing new.",
+        "hi": "अकेला कटा प्लास्मिड नया कुछ नहीं ढोता।"
+       },
+       {
+        "en": "Host DNA is unchanged.",
+        "hi": "पोषक का DNA वैसा ही है।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Ligation means",
+       "hi": "संलग्नन का अर्थ है"
+      },
+      "options": [
+       {
+        "en": "staining DNA",
+        "hi": "DNA रंगना"
+       },
+       {
+        "en": "cutting DNA",
+        "hi": "DNA काटना"
+       },
+       {
+        "en": "sealing the gene and the vector together",
+        "hi": "जीन और वाहक को सीलकर जोड़ना"
+       },
+       {
+        "en": "copying DNA",
+        "hi": "DNA की नकल बनाना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Staining is for seeing.",
+        "hi": "रंगना देखने के लिए है।"
+       },
+       {
+        "en": "Cutting is the enzyme's work.",
+        "hi": "काटना एंज़ाइम का काम है।"
+       },
+       {
+        "en": "Sealing is ligation.",
+        "hi": "सील करना ही संलग्नन है।"
+       },
+       {
+        "en": "Copying is the host's work.",
+        "hi": "नकल पोषक का काम है।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The first step in the process is",
+       "hi": "प्रक्रिया का पहला चरण है"
+      },
+      "options": [
+       {
+        "en": "selecting the hosts",
+        "hi": "पोषक चुनना"
+       },
+       {
+        "en": "growing the culture",
+        "hi": "संवर्धन बढ़ाना"
+       },
+       {
+        "en": "putting DNA into a host",
+        "hi": "DNA को पोषक में डालना"
+       },
+       {
+        "en": "releasing and cutting the DNA",
+        "hi": "DNA निकालना और काटना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Selection comes later.",
+        "hi": "चयन बाद में आता है।"
+       },
+       {
+        "en": "Growing comes last.",
+        "hi": "बढ़ाना अंत में।"
+       },
+       {
+        "en": "The gene must be cut first.",
+        "hi": "पहले जीन कटना चाहिए।"
+       },
+       {
+        "en": "Release and cut come first.",
+        "hi": "निकालना और काटना पहले हैं।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Selection is needed because",
+       "hi": "चयन इसलिए चाहिए क्योंकि"
+      },
+      "options": [
+       {
+        "en": "only some hosts take it up",
+        "hi": "सिर्फ़ कुछ पोषक उसे लेते हैं"
+       },
+       {
+        "en": "the gene cuts itself",
+        "hi": "जीन ख़ुद कटता है"
+       },
+       {
+        "en": "ligation fails",
+        "hi": "संलग्नन फ़ेल होता है"
+       },
+       {
+        "en": "all hosts take the plasmid",
+        "hi": "सारे पोषक प्लास्मिड ले लेते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Uptake is partial, so a pick is needed.",
+        "hi": "ग्रहण आंशिक है, इसलिए चुनाव चाहिए।"
+       },
+       {
+        "en": "The enzyme cuts.",
+        "hi": "एंज़ाइम काटता है।"
+       },
+       {
+        "en": "Ligation works when done well.",
+        "hi": "ठीक से किया संलग्नन चलता है।"
+       },
+       {
+        "en": "Not all hosts take it.",
+        "hi": "सारे पोषक नहीं लेते।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A clone of the gene is obtained when",
+       "hi": "जीन का क्लोन तब मिलता है जब"
+      },
+      "options": [
+       {
+        "en": "the vector is cut",
+        "hi": "वाहक कटता है"
+       },
+       {
+        "en": "a selected host carrying it multiplies",
+        "hi": "उसे ढोने वाला चुना पोषक बढ़ता है"
+       },
+       {
+        "en": "the marker is added",
+        "hi": "चिह्न जोड़ा जाता है"
+       },
+       {
+        "en": "the gene is stained",
+        "hi": "जीन रंगा जाता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Cutting gives no copies.",
+        "hi": "काटने से नकल नहीं मिलती।"
+       },
+       {
+        "en": "Multiplication gives the copies.",
+        "hi": "बढ़ना ही नकल देता है।"
+       },
+       {
+        "en": "The marker only selects.",
+        "hi": "चिह्न सिर्फ़ चुनता है।"
+       },
+       {
+        "en": "Staining only shows it.",
+        "hi": "रंगना सिर्फ़ दिखाता है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The order of steps is",
+       "hi": "चरणों का क्रम है"
+      },
+      "options": [
+       {
+        "en": "select, cut, seal, put in",
+        "hi": "चुनना, काटना, सील, डालना"
+       },
+       {
+        "en": "seal, cut, put in, select",
+        "hi": "सील, काटना, डालना, चुनना"
+       },
+       {
+        "en": "cut, seal, put in, select",
+        "hi": "काटना, सील, डालना, चुनना"
+       },
+       {
+        "en": "put in, cut, seal, select",
+        "hi": "डालना, काटना, सील, चुनना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Selection comes at the end.",
+        "hi": "चयन अंत में आता है।"
+       },
+       {
+        "en": "Sealing needs a cut first.",
+        "hi": "सील के लिए पहले कट चाहिए।"
+       },
+       {
+        "en": "Each step follows the last.",
+        "hi": "हर चरण पिछले के बाद आता है।"
+       },
+       {
+        "en": "Putting in needs a sealed vector.",
+        "hi": "डालने के लिए सील वाहक चाहिए।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The wanted fragment is separated from the rest because",
+       "hi": "चाहा टुकड़ा बाकी से इसलिए अलग किया जाता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it is coloured",
+        "hi": "वह रंगा है"
+       },
+       {
+        "en": "it cannot be cut",
+        "hi": "वह कट नहीं सकता"
+       },
+       {
+        "en": "it is heavier",
+        "hi": "वह भारी है"
+       },
+       {
+        "en": "other fragments would compete for the vector",
+        "hi": "दूसरे टुकड़े वाहक के लिए होड़ करेंगे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Colour is not the reason.",
+        "hi": "रंग कारण नहीं।"
+       },
+       {
+        "en": "It can be cut.",
+        "hi": "वह कट सकता है।"
+       },
+       {
+        "en": "Weight is not the point.",
+        "hi": "भार बात नहीं।"
+       },
+       {
+        "en": "Competition is the problem.",
+        "hi": "होड़ ही समस्या है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A tube gives 200 colonies on the selective plate, and only 20 of them carry the gene itself. The best explanation is that",
+       "hi": "चयन प्लेट पर 200 कॉलोनियाँ मिलती हैं और उनमें सिर्फ़ 20 में जीन है। सबसे अच्छी व्याख्या है कि"
+      },
+      "options": [
+       {
+        "en": "the marker also selected empty vectors",
+        "hi": "चिह्न खाली वाहक भी चुन लेता है"
+       },
+       {
+        "en": "the gene made the hosts die",
+        "hi": "जीन से पोषक मर गए"
+       },
+       {
+        "en": "selection failed completely",
+        "hi": "चयन पूरी तरह फ़ेल हुआ"
+       },
+       {
+        "en": "contaminants grew on the plate",
+        "hi": "प्लेट पर संदूषक उग आए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The marker cannot tell the two kinds apart, so an empty vector passes too.",
+        "hi": "चिह्न दोनों तरह अलग नहीं कर पाता, इसलिए खाली वाहक भी पार हो जाता है।"
+       },
+       {
+        "en": "The hosts grew.",
+        "hi": "पोषक बढ़े।"
+       },
+       {
+        "en": "Selection did work.",
+        "hi": "चयन चला।"
+       },
+       {
+        "en": "The medium suppresses contaminants.",
+        "hi": "माध्यम संदूषक दबाता है।"
+       }
+      ],
+      "comp": true,
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Cutting of DNA and gel electrophoresis",
+    "hi": "DNA काटना और जेल वैद्युतकणसंचलन"
+   },
+   "short": {
+    "en": "Gel electrophoresis",
+    "hi": "जेल वैद्युतकणसंचलन"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say which way DNA moves in a gel and why.",
+     "hi": "जेल में DNA किस ओर चलता और क्यों, बताना।"
+    },
+    {
+     "en": "Explain why a small fragment ends up farther than a large one.",
+     "hi": "छोटा टुकड़ा बड़े से दूर क्यों पहुँचता है, समझाना।"
+    },
+    {
+     "en": "Say what a band on the gel tells you.",
+     "hi": "जेल की पट्टी क्या बताती है, बताना।"
+    }
+   ],
+   "ncert": [
+    "9.3.2"
+   ],
+   "terms": [
+    {
+     "en": "Gel electrophoresis",
+     "hi": "जेल वैद्युतकणसंचलन",
+     "gloss": {
+      "en": "A method that sorts DNA fragments by size in a gel under an electric field.",
+      "hi": "वह विधि जो विद्युत क्षेत्र में जेल के अंदर DNA टुकड़ों को आकार से छाँटती है।"
+     }
+    },
+    {
+     "en": "Agarose",
+     "hi": "ऐगैरोज़",
+     "gloss": {
+      "en": "The gel material used to separate DNA fragments.",
+      "hi": "DNA टुकड़ों को अलग करने के लिए काम आने वाला जेल पदार्थ।"
+     }
+    },
+    {
+     "en": "Band",
+     "hi": "पट्टी",
+     "gloss": {
+      "en": "The visible line on a gel where fragments of one size have collected.",
+      "hi": "जेल पर दिखने वाली वह रेखा जहाँ एक आकार के टुकड़े जमा होते हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 12: molecular basis of inheritance",
+      "hi": "कक्षा 12: आनुवंशिकता का आणविक आधार"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From that chapter: DNA is a chain of",
+       "hi": "उस अध्याय से: DNA एक शृंखला है"
+      },
+      "options": [
+       {
+        "en": "amino acids",
+        "hi": "अमीनो अम्लों की"
+       },
+       {
+        "en": "nucleotides",
+        "hi": "न्यूक्लियोटाइडों की"
+       },
+       {
+        "en": "fatty acids",
+        "hi": "वसीय अम्लों की"
+       },
+       {
+        "en": "sugars only",
+        "hi": "सिर्फ़ शर्कराओं की"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Amino acids make protein.",
+        "hi": "अमीनो अम्ल प्रोटीन बनाते हैं।"
+       },
+       {
+        "en": "Nucleotides make DNA.",
+        "hi": "न्यूक्लियोटाइड DNA बनाते हैं।"
+       },
+       {
+        "en": "Fatty acids are lipids.",
+        "hi": "वसीय अम्ल लिपिड हैं।"
+       },
+       {
+        "en": "Sugar is only a part.",
+        "hi": "शर्करा सिर्फ़ एक भाग है।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A cut sample is loaded at one end of a gel and a current is switched on. After an hour the lane shows three lines, all nearer the far end than the starting well.",
+      "hi": "कटा नमूना जेल के एक सिरे पर लादा जाता है और धारा चालू की जाती है। एक घंटे बाद लेन में तीन रेखाएँ दिखती हैं, सब शुरुआती गड्ढे से दूर वाले सिरे के पास।"
+     },
+     "question": {
+      "en": "Why did all the DNA leave the well, and why are there three lines?",
+      "hi": "सारा DNA गड्ढे से निकला क्यों, और तीन रेखाएँ क्यों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Charge moves it, size sorts it",
+      "hi": "आवेश चलाता, आकार छाँटता"
+     },
+     "plain": {
+      "en": "DNA carries a negative charge, so in an electric field it moves away from the negative electrode and towards the positive one. The gel is a mesh of agarose that slows every fragment, and it slows a large fragment more than a small one, so the small fragments travel farther in the same time. Fragments of one size collect in one place and, after staining and viewing under ultraviolet light, appear as a band. The pattern of bands shows what the enzyme cut produced.",
+      "hi": "DNA पर ऋण आवेश होता है, इसलिए विद्युत क्षेत्र में वह ऋण इलेक्ट्रोड से दूर धन की ओर चलता है। जेल ऐगैरोज़ की जाली है जो हर टुकड़े को धीमा करती है, और बड़े टुकड़े को छोटे से ज़्यादा धीमा करती है, इसलिए उतने ही समय में छोटे टुकड़े ज़्यादा दूर जाते हैं। एक आकार के टुकड़े एक जगह जमा होते हैं और रंजन के बाद पराबैंगनी प्रकाश में देखने पर पट्टी बनकर दिखते हैं। पट्टियों का पैटर्न बताता है कि एंज़ाइम के कट ने क्या बनाया।"
+     },
+     "body": [
+      {
+       "en": "The gel does the sorting and the current does the moving: without the field nothing moves, and without the mesh every fragment would travel the same distance.",
+       "hi": "जेल छाँटती है और धारा चलाती है: क्षेत्र बिना कुछ नहीं चलता, और जाली बिना हर टुकड़ा एक ही दूर जाता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Which way, and how far",
+      "hi": "किस ओर, और कितना दूर"
+     },
+     "caption": {
+      "en": "The top card is what makes the DNA move. The bottom card is what the gel does to different sizes and how the result is read.",
+      "hi": "ऊपर वाला कार्ड बताता है DNA को चलाता क्या है। नीचे वाला कार्ड बताता है जेल अलग आकारों के साथ क्या करती है और नतीजा कैसे पढ़ा जाता है।"
+     },
+     "alt": {
+      "en": "Two cards: the negative charge, the positive electrode and the slowing gel above; small fragments farther, one band per size, the stain and the pattern below.",
+      "hi": "दो कार्ड: ऊपर ऋण आवेश, धन इलेक्ट्रोड और धीमा करती जेल; नीचे छोटे टुकड़े दूर, हर आकार की एक पट्टी, रंजक और पैटर्न।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"120\" text-anchor=\"start\"/><rect x=\"10\" y=\"140\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"248\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Agarose gel sorting by size",
+       "hi": "ऐगैरोज़ जेल से आकार छाँटना"
+      },
+      "c1": {
+       "en": "The gel and the field",
+       "hi": "जेल और क्षेत्र"
+      },
+      "k1": {
+       "en": "DNA carries a negative charge",
+       "hi": "DNA पर ऋण आवेश होता है"
+      },
+      "k2": {
+       "en": "It moves towards the positive electrode",
+       "hi": "वह धन इलेक्ट्रोड की ओर चलता है"
+      },
+      "k3": {
+       "en": "Gel electrophoresis slows each fragment",
+       "hi": "जेल वैद्युतकणसंचलन हर टुकड़ा धीमा करता है"
+      },
+      "c2": {
+       "en": "Reading the result",
+       "hi": "नतीजा पढ़ना"
+      },
+      "k4": {
+       "en": "A small fragment travels farther",
+       "hi": "छोटा टुकड़ा ज़्यादा दूर जाता है"
+      },
+      "k5": {
+       "en": "Each size shows up as a band",
+       "hi": "हर आकार एक पट्टी बनकर दिखता है"
+      },
+      "k6": {
+       "en": "A stain makes the bands visible",
+       "hi": "रंजक पट्टियों को दिखा देता है"
+      },
+      "k7": {
+       "en": "The pattern tells what the cut made",
+       "hi": "पैटर्न बताता है कट ने क्या बनाया"
+      }
+     },
+     "notice": [
+      {
+       "en": "Negative DNA runs to the positive pole.",
+       "hi": "ऋण DNA धन ध्रुव की ओर दौड़ता है।"
+      },
+      {
+       "en": "Small gets farther.",
+       "hi": "छोटा ज़्यादा दूर जाता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two samples are run side by side. Sample A shows one band near the well. Sample B shows three bands spread down the lane.",
+      "hi": "दो नमूने साथ-साथ दौड़ाए जाते हैं। नमूना A में गड्ढे के पास एक पट्टी दिखती है। नमूना B में लेन में फैली तीन पट्टियाँ दिखती हैं।"
+     },
+     "steps": [
+      {
+       "en": "One band means one size, so that DNA was not cut into pieces.",
+       "hi": "एक पट्टी का अर्थ एक आकार, इसलिए वह DNA टुकड़ों में नहीं कटा।"
+      },
+      {
+       "en": "Three bands mean three sizes, so it was cut at two sites.",
+       "hi": "तीन पट्टियों का अर्थ तीन आकार, इसलिए वह दो जगहों पर कटा।"
+      },
+      {
+       "en": "So the pattern counts the cuts.",
+       "hi": "इसलिए पैटर्न कट गिनता है।"
+      }
+     ],
+     "answer": {
+      "en": "One band means uncut and three bands mean two cuts.",
+      "hi": "एक पट्टी अकटा और तीन पट्टियाँ दो कट बताती हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Sample A is loaded in a gel that has no agarose at all.",
+       "hi": "नमूना A ऐसी जेल में लादा जाता है जिसमें ऐगैरोज़ ही नहीं।"
+      },
+      "shown": [
+       {
+        "en": "Predict what that lane will show.",
+        "hi": "अनुमान लगाओ वह लेन क्या दिखाएगी।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Without agarose the lane will show",
+        "hi": "ऐगैरोज़ बिना लेन दिखाएगी"
+       },
+       "options": [
+        {
+         "en": "nothing at all",
+         "hi": "कुछ भी नहीं"
+        },
+        {
+         "en": "sharper bands",
+         "hi": "और तेज़ पट्टियाँ"
+        },
+        {
+         "en": "no separation of sizes",
+         "hi": "आकारों का अलगाव नहीं"
+        },
+        {
+         "en": "more bands",
+         "hi": "ज़्यादा पट्टियाँ"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The DNA is still there.",
+         "hi": "DNA वहाँ है।"
+        },
+        {
+         "en": "The mesh does the sorting.",
+         "hi": "जाली ही छाँटती है।"
+        },
+        {
+         "en": "No mesh means no sorting.",
+         "hi": "जाली बिना छँटाई नहीं।"
+        },
+        {
+         "en": "The cuts are unchanged.",
+         "hi": "कट वैसे ही हैं।"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch09-gel-electrophoresis",
+     "before": {
+      "en": "Predict the order of the bands from the largest to the smallest before you open the lab, then run the gel and read the lane.",
+      "hi": "लैब खोलने से पहले सबसे बड़े से सबसे छोटे तक पट्टियों का क्रम बताओ, फिर जेल दौड़ाकर लेन पढ़ो।"
+     },
+     "after": {
+      "en": "The lab loads a cut sample and a set of known sizes side by side, so each band can be matched to a size and the effect of the cut read off the gel.",
+      "hi": "लैब कटा नमूना और ज्ञात आकारों का सेट साथ लादती है, इसलिए हर पट्टी आकार से मिलाई जा सकती है और कट का असर जेल से पढ़ा जा सकता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Why does a large fragment move less than a small one in the same gel and the same field?",
+      "hi": "एक ही जेल और क्षेत्र में बड़ा टुकड़ा छोटे से कम क्यों चलता है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The large fragment moves less because",
+       "hi": "बड़ा टुकड़ा कम चलता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it is moving the other way",
+        "hi": "वह दूसरी ओर चल रहा है"
+       },
+       {
+        "en": "it is not stained",
+        "hi": "वह रंगा नहीं"
+       },
+       {
+        "en": "it has no charge",
+        "hi": "उस पर आवेश नहीं"
+       },
+       {
+        "en": "the gel mesh holds it back more",
+        "hi": "जेल की जाली उसे ज़्यादा रोकती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All move the same way.",
+        "hi": "सब एक ही ओर चलते हैं।"
+       },
+       {
+        "en": "Staining is separate.",
+        "hi": "रंजन अलग है।"
+       },
+       {
+        "en": "Every fragment carries charge.",
+        "hi": "हर टुकड़े पर आवेश है।"
+       },
+       {
+        "en": "The mesh resists the big one more.",
+        "hi": "जाली बड़े को ज़्यादा रोकती है।"
+       }
+      ],
+      "id": "t04-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A gel separates DNA by charge, so all fragments of the same charge travel equally far.",
+      "hi": "जेल DNA को आवेश से छाँटती है, इसलिए एक जैसे आवेश के सारे टुकड़े बराबर दूर जाते हैं।"
+     },
+     "right": {
+      "en": "All DNA fragments have nearly the same charge per unit length, so what separates them is size: the gel mesh slows a longer fragment more.",
+      "hi": "सारे DNA टुकड़ों पर लंबाई के हिसाब से लगभग एक जैसा आवेश होता है, इसलिए उन्हें अलग आकार करता है: जाली लंबे टुकड़े को ज़्यादा रोकती है।"
+     },
+     "why": {
+      "en": "If charge alone decided, the lane would show a single smear with no bands at all.",
+      "hi": "अगर सिर्फ़ आवेश तय करता तो लेन में एक ही धब्बा दिखता, कोई पट्टी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "DNA is negative and moves towards the positive electrode.",
+       "hi": "DNA ऋण है और धन इलेक्ट्रोड की ओर चलता है।"
+      },
+      {
+       "en": "The agarose mesh slows a large fragment more.",
+       "hi": "ऐगैरोज़ की जाली बड़े टुकड़े को ज़्यादा रोकती है।"
+      },
+      {
+       "en": "Each size collects as one band after staining.",
+       "hi": "हर आकार रंजन के बाद एक पट्टी बनकर जमा होता है।"
+      },
+      {
+       "en": "The band pattern shows what the cut produced.",
+       "hi": "पट्टियों का पैटर्न बताता है कट ने क्या बनाया।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "If asked why the well is at the negative end, say DNA is negative so it is repelled from that end and runs into the gel.",
+      "hi": "गड्ढा ऋण सिरे पर क्यों है, इसका उत्तर दो कि DNA ऋण है इसलिए वह उस सिरे से दूर जेल में दौड़ता है।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The field moves the DNA and the mesh sorts it. A band is one size in one place, so the whole pattern is a readout of how many pieces the cut made and how big they were.",
+      "hi": "क्षेत्र DNA चलाता है और जाली उसे छाँटती है। एक पट्टी एक जगह पर एक आकार है, इसलिए पूरा पैटर्न बताता है कि कट ने कितने टुकड़े बनाए और वे कितने बड़े थे।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In a gel, DNA moves towards",
+       "hi": "जेल में DNA चलता है"
+      },
+      "options": [
+       {
+        "en": "the positive electrode",
+        "hi": "धन इलेक्ट्रोड की ओर"
+       },
+       {
+        "en": "the well",
+        "hi": "गड्ढे की ओर"
+       },
+       {
+        "en": "no particular side",
+        "hi": "किसी ख़ास ओर नहीं"
+       },
+       {
+        "en": "the negative electrode",
+        "hi": "ऋण इलेक्ट्रोड की ओर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Opposite charge attracts it.",
+        "hi": "विपरीत आवेश खींचता है।"
+       },
+       {
+        "en": "It starts at the well.",
+        "hi": "वह गड्ढे से शुरू होता है।"
+       },
+       {
+        "en": "The field is directional.",
+        "hi": "क्षेत्र की दिशा होती है।"
+       },
+       {
+        "en": "Like charges repel it.",
+        "hi": "समान आवेश उसे दूर करते हैं।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A small fragment in a gel",
+       "hi": "जेल में छोटा टुकड़ा"
+      },
+      "options": [
+       {
+        "en": "stays near the well",
+        "hi": "गड्ढे के पास रहता है"
+       },
+       {
+        "en": "travels farther than a large one",
+        "hi": "बड़े से दूर जाता है"
+       },
+       {
+        "en": "does not move",
+        "hi": "नहीं चलता"
+       },
+       {
+        "en": "moves to the negative end",
+        "hi": "ऋण सिरे की ओर जाता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Large ones stay near.",
+        "hi": "बड़े पास रहते हैं।"
+       },
+       {
+        "en": "Small ones get farther.",
+        "hi": "छोटे दूर जाते हैं।"
+       },
+       {
+        "en": "All move.",
+        "hi": "सब चलते हैं।"
+       },
+       {
+        "en": "All move to the positive end.",
+        "hi": "सब धन सिरे की ओर जाते हैं।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The gel material used for DNA is",
+       "hi": "DNA के लिए काम आने वाला जेल पदार्थ है"
+      },
+      "options": [
+       {
+        "en": "starch",
+        "hi": "स्टार्च"
+       },
+       {
+        "en": "cellulose",
+        "hi": "सेलुलोज़"
+       },
+       {
+        "en": "agarose",
+        "hi": "ऐगैरोज़"
+       },
+       {
+        "en": "gelatin",
+        "hi": "जिलेटिन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Starch is for other work.",
+        "hi": "स्टार्च दूसरे काम का है।"
+       },
+       {
+        "en": "Cellulose is not the gel.",
+        "hi": "सेलुलोज़ जेल नहीं।"
+       },
+       {
+        "en": "Agarose is the standard mesh.",
+        "hi": "ऐगैरोज़ मानक जाली है।"
+       },
+       {
+        "en": "Gelatin is not used for DNA.",
+        "hi": "जिलेटिन DNA के लिए नहीं।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "One band in a lane means",
+       "hi": "लेन में एक पट्टी का अर्थ है"
+      },
+      "options": [
+       {
+        "en": "no DNA",
+        "hi": "DNA नहीं"
+       },
+       {
+        "en": "two cuts",
+        "hi": "दो कट"
+       },
+       {
+        "en": "three sizes",
+        "hi": "तीन आकार"
+       },
+       {
+        "en": "one size of fragment",
+        "hi": "एक आकार का टुकड़ा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A band means DNA is there.",
+        "hi": "पट्टी का अर्थ DNA है।"
+       },
+       {
+        "en": "Two cuts give three bands.",
+        "hi": "दो कट तीन पट्टियाँ देते हैं।"
+       },
+       {
+        "en": "Bands count sizes.",
+        "hi": "पट्टियाँ आकार गिनती हैं।"
+       },
+       {
+        "en": "One band, one size.",
+        "hi": "एक पट्टी, एक आकार।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The bands are made visible by",
+       "hi": "पट्टियाँ दिखाई जाती हैं"
+      },
+      "options": [
+       {
+        "en": "a stain seen under ultraviolet light",
+        "hi": "पराबैंगनी प्रकाश में दिखते रंजक से"
+       },
+       {
+        "en": "drying the gel",
+        "hi": "जेल सुखाकर"
+       },
+       {
+        "en": "adding water",
+        "hi": "पानी डालकर"
+       },
+       {
+        "en": "heating the gel",
+        "hi": "जेल गर्म करके"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Stain and ultraviolet light show them.",
+        "hi": "रंजक और पराबैंगनी प्रकाश उन्हें दिखाते हैं।"
+       },
+       {
+        "en": "Drying does not colour DNA.",
+        "hi": "सुखाना DNA को रंगता नहीं।"
+       },
+       {
+        "en": "Water does not stain.",
+        "hi": "पानी रंगता नहीं।"
+       },
+       {
+        "en": "Heat would melt it.",
+        "hi": "गर्मी उसे पिघला देगी।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Three bands from one sample mean the DNA was cut at",
+       "hi": "एक नमूने से तीन पट्टियों का अर्थ DNA कटा"
+      },
+      "options": [
+       {
+        "en": "one site",
+        "hi": "एक जगह"
+       },
+       {
+        "en": "two sites",
+        "hi": "दो जगहों"
+       },
+       {
+        "en": "three sites",
+        "hi": "तीन जगहों"
+       },
+       {
+        "en": "no site",
+        "hi": "किसी जगह नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One cut gives two bands.",
+        "hi": "एक कट दो पट्टियाँ देता है।"
+       },
+       {
+        "en": "Two cuts give three pieces.",
+        "hi": "दो कट तीन टुकड़े देते हैं।"
+       },
+       {
+        "en": "Three cuts would give four.",
+        "hi": "तीन कट चार देंगे।"
+       },
+       {
+        "en": "No cut gives one.",
+        "hi": "कट बिना एक मिलती है।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If the current were reversed, the DNA would",
+       "hi": "धारा उलटी करने पर DNA"
+      },
+      "options": [
+       {
+        "en": "break into pieces",
+        "hi": "टुकड़ों में टूट जाएगा"
+       },
+       {
+        "en": "run into the gel as before",
+        "hi": "पहले की तरह जेल में दौड़ेगा"
+       },
+       {
+        "en": "move back out of the gel at the well end",
+        "hi": "गड्ढे वाले सिरे से जेल से बाहर चला जाएगा"
+       },
+       {
+        "en": "stay in the well",
+        "hi": "गड्ढे में रह जाएगा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The field does not cut it.",
+        "hi": "क्षेत्र उसे काटता नहीं।"
+       },
+       {
+        "en": "Direction follows the field.",
+        "hi": "दिशा क्षेत्र के साथ बदलती है।"
+       },
+       {
+        "en": "Reversed field sends it the other way.",
+        "hi": "उलटा क्षेत्र उसे दूसरी ओर भेजता है।"
+       },
+       {
+        "en": "It does move.",
+        "hi": "वह चलता है।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A sample gives two bands, one close to the well and one far from it. Compared with the band near the well, the far band is",
+       "hi": "एक नमूना दो पट्टियाँ देता है, एक गड्ढे के पास और एक दूर। गड्ढे के पास वाली पट्टी की तुलना में दूर वाली पट्टी"
+      },
+      "options": [
+       {
+        "en": "the same size",
+        "hi": "उतनी ही बड़ी है"
+       },
+       {
+        "en": "not DNA",
+        "hi": "DNA नहीं है"
+       },
+       {
+        "en": "made of larger fragments",
+        "hi": "बड़े टुकड़ों की बनी है"
+       },
+       {
+        "en": "made of smaller fragments",
+        "hi": "छोटे टुकड़ों की बनी है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two bands mean two sizes.",
+        "hi": "दो पट्टियाँ दो आकार बताती हैं।"
+       },
+       {
+        "en": "Both are DNA.",
+        "hi": "दोनों DNA हैं।"
+       },
+       {
+        "en": "Large fragments stay near.",
+        "hi": "बड़े टुकड़े पास रहते हैं।"
+       },
+       {
+        "en": "Distance means small.",
+        "hi": "दूरी का अर्थ छोटा।"
+       }
+      ],
+      "comp": true,
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Amplification of the gene of interest using PCR",
+    "hi": "ब्याज के जीन को PCR से बढ़ाना"
+   },
+   "short": {
+    "en": "PCR",
+    "hi": "PCR"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Name the three steps of one PCR cycle in order.",
+     "hi": "एक PCR चक्र के तीन चरण क्रम से बताना।"
+    },
+    {
+     "en": "Say why the polymerase must be heat-stable.",
+     "hi": "पॉलिमरेज़ को गर्मी सहने वाला क्यों होना चाहिए, बताना।"
+    },
+    {
+     "en": "Explain why many cycles give so many copies.",
+     "hi": "कई चक्र इतनी नकलें क्यों देते हैं, समझाना।"
+    }
+   ],
+   "ncert": [
+    "9.3.3"
+   ],
+   "terms": [
+    {
+     "en": "PCR",
+     "hi": "पीसीआर",
+     "gloss": {
+      "en": "A method that copies one piece of DNA again and again in a tube, using primers and a polymerase.",
+      "hi": "वह विधि जो ट्यूब में एक DNA टुकड़े की बार-बार नकल बनाती है, प्राइमर और पॉलिमरेज़ से।"
+     }
+    },
+    {
+     "en": "Primer",
+     "hi": "प्राइमर",
+     "gloss": {
+      "en": "A short piece of DNA that marks where copying starts on each strand.",
+      "hi": "DNA का छोटा टुकड़ा जो बताता है हर धागे पर नकल कहाँ से शुरू हो।"
+     }
+    },
+    {
+     "en": "Taq polymerase",
+     "hi": "टैक पॉलिमरेज़",
+     "gloss": {
+      "en": "A heat-stable polymerase that keeps working through the high-temperature step.",
+      "hi": "गर्मी सहने वाला पॉलिमरेज़ जो ऊँचे तापमान वाले चरण में भी काम करता रहता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 12: molecular basis of inheritance",
+      "hi": "कक्षा 12: आनुवंशिकता का आणविक आधार"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From that chapter: the enzyme that builds a new DNA strand is",
+       "hi": "उस अध्याय से: नया DNA धागा बनाने वाला एंज़ाइम है"
+      },
+      "options": [
+       {
+        "en": "polymerase",
+        "hi": "पॉलिमरेज़"
+       },
+       {
+        "en": "protease",
+        "hi": "प्रोटीएज़"
+       },
+       {
+        "en": "amylase",
+        "hi": "एमाइलेज़"
+       },
+       {
+        "en": "ligase",
+        "hi": "लाइगेज़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Polymerase builds the strand.",
+        "hi": "पॉलिमरेज़ धागा बनाता है।"
+       },
+       {
+        "en": "Protease digests protein.",
+        "hi": "प्रोटीएज़ प्रोटीन पचाता है।"
+       },
+       {
+        "en": "Amylase digests starch.",
+        "hi": "एमाइलेज़ स्टार्च पचाता है।"
+       },
+       {
+        "en": "Ligase joins ends.",
+        "hi": "लाइगेज़ सिरे जोड़ता है।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A lab has a few molecules of a rare gene and needs millions of copies by evening. It puts the sample in a tube with primers and a polymerase and runs a machine through many cycles of heating and cooling.",
+      "hi": "एक लैब के पास किसी दुर्लभ जीन के कुछ ही अणु हैं और शाम तक लाखों नकलें चाहिए। वह नमूना प्राइमर और पॉलिमरेज़ के साथ ट्यूब में डालकर मशीन से कई बार गर्म-ठंडा करती है।"
+     },
+     "question": {
+      "en": "Why does repeating the same three steps multiply the DNA?",
+      "hi": "वही तीन चरण दोहराने से DNA कई गुना क्यों हो जाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Heat, cool, build, repeat",
+      "hi": "गर्म, ठंडा, बनाओ, दोहराओ"
+     },
+     "plain": {
+      "en": "One cycle has three steps. Heating separates the two strands of the DNA. Cooling lets the primers attach to the places that flank the wanted piece. A polymerase then builds a new strand from each primer. Because each cycle copies both strands, the number of copies doubles every cycle, so thirty cycles give an enormous number from a few starting molecules. The polymerase used is heat-stable, so it is not destroyed by the heating step of the next cycle.",
+      "hi": "एक चक्र में तीन चरण हैं। गर्म करने पर DNA के दोनों धागे अलग होते हैं। ठंडा होने पर प्राइमर चाहे टुकड़े के दोनों ओर की जगहों से जुड़ते हैं। फिर पॉलिमरेज़ हर प्राइमर से नया धागा बनाता है। क्योंकि हर चक्र दोनों धागों की नकल बनाता है, नकलों की संख्या हर चक्र में दोगुनी होती है, इसलिए तीस चक्र कुछ ही अणुओं से बहुत बड़ी संख्या देते हैं। काम में लिया पॉलिमरेज़ गर्मी सहता है, इसलिए अगले चक्र का गर्म चरण उसे नष्ट नहीं करता।"
+     },
+     "body": [
+      {
+       "en": "The doubling is the whole trick: two copies become four, four become eight, and the growth is exponential, not additive.",
+       "hi": "दोगुना होना ही पूरी चाल है: दो नकलें चार, चार आठ, और यह बढ़त गुणात्मक है, जोड़ने वाली नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One cycle and its doubling",
+      "hi": "एक चक्र और उसका दोगुना होना"
+     },
+     "caption": {
+      "en": "The top card is the three steps of a single cycle. The bottom card is why repeating them multiplies the DNA and what the reagents must be able to take.",
+      "hi": "ऊपर वाला कार्ड एक चक्र के तीन चरण हैं। नीचे वाला कार्ड बताता है दोहराने से DNA कई गुना क्यों होता है और अभिकर्मकों को क्या सहना पड़ता है।"
+     },
+     "alt": {
+      "en": "Two cards: separation, primer attachment and strand building above; doubling each cycle, thirty cycles, a heat-stable polymerase and primers that set the start below.",
+      "hi": "दो कार्ड: ऊपर अलग होना, प्राइमर जुड़ना और धागा बनना; नीचे हर चक्र दोगुना, तीस चक्र, गर्मी सहता पॉलिमरेज़ और शुरुआत तय करते प्राइमर।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"120\" text-anchor=\"start\"/><rect x=\"10\" y=\"140\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"248\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Three steps, repeated",
+       "hi": "तीन चरण, बार-बार"
+      },
+      "c1": {
+       "en": "One cycle",
+       "hi": "एक चक्र"
+      },
+      "k1": {
+       "en": "Heat separates the two strands",
+       "hi": "गर्मी दोनों धागे अलग करती है"
+      },
+      "k2": {
+       "en": "Cooling lets the primers attach",
+       "hi": "ठंडा होने पर प्राइमर जुड़ते हैं"
+      },
+      "k3": {
+       "en": "A polymerase builds the new strand",
+       "hi": "पॉलिमरेज़ नया धागा बनाता है"
+      },
+      "c2": {
+       "en": "Why it multiplies",
+       "hi": "यह कई गुना क्यों होता है"
+      },
+      "k4": {
+       "en": "Each PCR cycle doubles the copies",
+       "hi": "हर चक्र नकलें दोगुनी करता है"
+      },
+      "k5": {
+       "en": "Thirty cycles give a huge number",
+       "hi": "तीस चक्र बहुत बड़ी संख्या देते हैं"
+      },
+      "k6": {
+       "en": "Taq polymerase must survive the heat",
+       "hi": "टैक पॉलिमरेज़ को गर्मी सहनी पड़ती है"
+      },
+      "k7": {
+       "en": "Primers decide where copying starts",
+       "hi": "प्राइमर तय करते हैं नकल कहाँ से शुरू हो"
+      }
+     },
+     "notice": [
+      {
+       "en": "Each cycle doubles.",
+       "hi": "हर चक्र दोगुना करता है।"
+      },
+      {
+       "en": "The enzyme must survive the heat.",
+       "hi": "एंज़ाइम को गर्मी सहनी पड़ती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A PCR tube is set up with primers that match a different gene. After thirty cycles the tube holds many copies, but not of the wanted gene.",
+      "hi": "एक PCR ट्यूब में ऐसे प्राइमर डाले जाते हैं जो दूसरे जीन से मिलते हैं। तीस चक्र बाद ट्यूब में बहुत नकलें हैं, पर चाहे जीन की नहीं।"
+     },
+     "steps": [
+      {
+       "en": "Primers choose where copying starts.",
+       "hi": "प्राइमर तय करते हैं नकल कहाँ से शुरू हो।"
+      },
+      {
+       "en": "Wrong primers copy the wrong piece very well.",
+       "hi": "गलत प्राइमर गलत टुकड़े की बहुत अच्छी नकल बनाते हैं।"
+      },
+      {
+       "en": "So the primers, not the machine, decide the product.",
+       "hi": "इसलिए उत्पाद प्राइमर तय करते हैं, मशीन नहीं।"
+      }
+     ],
+     "answer": {
+      "en": "The primers decide which piece is copied.",
+      "hi": "प्राइमर तय करते हैं कौन टुकड़ा नकल होगा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same tube is run again with primers that match the wanted gene.",
+       "hi": "वही ट्यूब चाहे जीन से मिलते प्राइमर के साथ फिर चलाई जाती है।"
+      },
+      "shown": [
+       {
+        "en": "Predict what the tube will now hold.",
+        "hi": "अनुमान लगाओ अब ट्यूब में क्या होगा।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "With the right primers the tube will hold",
+        "hi": "सही प्राइमर के साथ ट्यूब में होगा"
+       },
+       "options": [
+        {
+         "en": "the same wrong piece",
+         "hi": "वही गलत टुकड़ा"
+        },
+        {
+         "en": "many copies of the wanted gene",
+         "hi": "चाहे जीन की बहुत नकलें"
+        },
+        {
+         "en": "no DNA",
+         "hi": "DNA नहीं"
+        },
+        {
+         "en": "protein",
+         "hi": "प्रोटीन"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The primers changed.",
+         "hi": "प्राइमर बदल गए।"
+        },
+        {
+         "en": "The right piece is copied.",
+         "hi": "सही टुकड़े की नकल बनती है।"
+        },
+        {
+         "en": "DNA is there.",
+         "hi": "DNA वहाँ है।"
+        },
+        {
+         "en": "PCR copies DNA, not protein.",
+         "hi": "PCR DNA की नकल बनाता है, प्रोटीन की नहीं।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch09-pcr-cycle",
+     "before": {
+      "en": "Predict how many copies thirty cycles will give from one molecule before you open the lab, then follow the cycles and count.",
+      "hi": "लैब खोलने से पहले अनुमान लगाओ एक अणु से तीस चक्र कितनी नकलें देंगे, फिर चक्र चलाकर गिनो।"
+     },
+     "after": {
+      "en": "The lab runs the three steps in order and counts the copies after each cycle, so the doubling can be seen rather than assumed.",
+      "hi": "लैब तीनों चरण क्रम से चलाकर हर चक्र के बाद नकलें गिनती है, इसलिए दोगुना होना माना नहीं, देखा जाता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Why does the polymerase have to come from a heat-loving bacterium?",
+      "hi": "पॉलिमरेज़ को गर्मी पसंद जीवाणु से ही क्यों लेना पड़ता है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A heat-stable polymerase is needed because",
+       "hi": "गर्मी सहने वाला पॉलिमरेज़ इसलिए चाहिए क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it works without DNA",
+        "hi": "वह DNA बिना काम करता है"
+       },
+       {
+        "en": "it copies faster",
+        "hi": "वह तेज़ नकल बनाता है"
+       },
+       {
+        "en": "the separation step would destroy an ordinary one",
+        "hi": "अलगाव का चरण साधारण एंज़ाइम को नष्ट कर देगा"
+       },
+       {
+        "en": "it needs no primers",
+        "hi": "उसे प्राइमर नहीं चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It copies DNA.",
+        "hi": "वह DNA की नकल बनाता है।"
+       },
+       {
+        "en": "Speed is not the reason.",
+        "hi": "गति कारण नहीं।"
+       },
+       {
+        "en": "Heat would denature an ordinary enzyme.",
+        "hi": "गर्मी साधारण एंज़ाइम को बिगाड़ देगी।"
+       },
+       {
+        "en": "Primers are always needed.",
+        "hi": "प्राइमर हमेशा चाहिए।"
+       }
+      ],
+      "id": "t05-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Thirty PCR cycles give about thirty times the starting DNA.",
+      "hi": "तीस PCR चक्र शुरुआती DNA का लगभग तीस गुना देते हैं।"
+     },
+     "right": {
+      "en": "Each cycle doubles the copies, so thirty cycles give about a thousand million times the starting amount, not thirty times.",
+      "hi": "हर चक्र नकलें दोगुनी करता है, इसलिए तीस चक्र शुरुआती मात्रा का लगभग अरब गुना देते हैं, तीस गुना नहीं।"
+     },
+     "why": {
+      "en": "Doubling thirty times is 2 multiplied by itself thirty times, which is why a few molecules are enough to start with.",
+      "hi": "तीस बार दोगुना करना 2 को तीस बार अपने से गुणा करना है, इसलिए कुछ ही अणु शुरू करने को काफ़ी हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Heating separates the strands.",
+       "hi": "गर्म करना धागे अलग करता है।"
+      },
+      {
+       "en": "Cooling lets the primers attach and set the start.",
+       "hi": "ठंडा होना प्राइमर जोड़ता और शुरुआत तय करता है।"
+      },
+      {
+       "en": "A heat-stable polymerase builds the new strands.",
+       "hi": "गर्मी सहता पॉलिमरेज़ नए धागे बनाता है।"
+      },
+      {
+       "en": "Every cycle doubles the copies, so many cycles give a huge number.",
+       "hi": "हर चक्र नकलें दोगुनी करता है, इसलिए कई चक्र बहुत बड़ी संख्या देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "If asked why PCR needs no host cell, say the copying is done in a tube by the polymerase and the primers, so the gene is amplified before it is ever put into a host.",
+      "hi": "PCR को पोषक कोशिका क्यों नहीं चाहिए, इसका उत्तर दो कि नकल ट्यूब में पॉलिमरेज़ और प्राइमर करते हैं, इसलिए जीन पोषक में डालने से पहले ही बढ़ जाता है।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The machine only changes the temperature; the primers decide the piece, the polymerase builds it, and the doubling does the rest.",
+      "hi": "मशीन सिर्फ़ तापमान बदलती है; प्राइमर टुकड़ा तय करते हैं, पॉलिमरेज़ उसे बनाता है, और बाकी दोगुना होना करता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The three steps of a PCR cycle in order are",
+       "hi": "PCR चक्र के तीन चरण क्रम से हैं"
+      },
+      "options": [
+       {
+        "en": "attach, build, separate",
+        "hi": "जोड़ना, बनाना, अलग करना"
+       },
+       {
+        "en": "separate, build, attach",
+        "hi": "अलग करना, बनाना, जोड़ना"
+       },
+       {
+        "en": "build, separate, attach",
+        "hi": "बनाना, अलग करना, जोड़ना"
+       },
+       {
+        "en": "separate, attach primers, build",
+        "hi": "अलग करना, प्राइमर जोड़ना, बनाना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Primers need single strands.",
+        "hi": "प्राइमर को अलग धागे चाहिए।"
+       },
+       {
+        "en": "Building needs primers in place.",
+        "hi": "बनाने के लिए प्राइमर जगह पर चाहिए।"
+       },
+       {
+        "en": "Separation comes first.",
+        "hi": "अलग होना पहले आता है।"
+       },
+       {
+        "en": "Heat, then primers, then build.",
+        "hi": "गर्मी, फिर प्राइमर, फिर निर्माण।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "PCR is used to",
+       "hi": "PCR काम आता है"
+      },
+      "options": [
+       {
+        "en": "make many copies of a DNA piece",
+        "hi": "DNA टुकड़े की बहुत नकलें बनाने के लिए"
+       },
+       {
+        "en": "join DNA ends",
+        "hi": "DNA सिरे जोड़ने के लिए"
+       },
+       {
+        "en": "stain DNA",
+        "hi": "DNA रंगने के लिए"
+       },
+       {
+        "en": "cut DNA",
+        "hi": "DNA काटने के लिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Copying is PCR's work.",
+        "hi": "नकल PCR का काम है।"
+       },
+       {
+        "en": "Joining is ligation.",
+        "hi": "जोड़ना संलग्नन है।"
+       },
+       {
+        "en": "Staining is for seeing.",
+        "hi": "रंजन देखने के लिए।"
+       },
+       {
+        "en": "Cutting is the enzyme's work.",
+        "hi": "काटना एंज़ाइम का काम है।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Primers are needed because they",
+       "hi": "प्राइमर चाहिए क्योंकि वे"
+      },
+      "options": [
+       {
+        "en": "build the strand",
+        "hi": "धागा बनाते हैं"
+       },
+       {
+        "en": "mark where copying starts",
+        "hi": "बताते हैं नकल कहाँ से शुरू हो"
+       },
+       {
+        "en": "separate the strands",
+        "hi": "धागे अलग करते हैं"
+       },
+       {
+        "en": "cool the tube",
+        "hi": "ट्यूब ठंडी करते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The polymerase builds.",
+        "hi": "पॉलिमरेज़ बनाता है।"
+       },
+       {
+        "en": "Primers set the start.",
+        "hi": "प्राइमर शुरुआत तय करते हैं।"
+       },
+       {
+        "en": "Heat separates the strands.",
+        "hi": "गर्मी धागे अलग करती है।"
+       },
+       {
+        "en": "The machine cools the tube.",
+        "hi": "मशीन ट्यूब ठंडी करती है।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Taq polymerase is used because it",
+       "hi": "टैक पॉलिमरेज़ इसलिए लिया जाता है क्योंकि वह"
+      },
+      "options": [
+       {
+        "en": "cuts DNA",
+        "hi": "DNA काटता है"
+       },
+       {
+        "en": "copies RNA",
+        "hi": "RNA की नकल बनाता है"
+       },
+       {
+        "en": "survives the heating step",
+        "hi": "गर्म चरण सह लेता है"
+       },
+       {
+        "en": "needs no primers",
+        "hi": "प्राइमर नहीं माँगता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It does not cut.",
+        "hi": "वह काटता नहीं।"
+       },
+       {
+        "en": "It copies DNA.",
+        "hi": "वह DNA की नकल बनाता है।"
+       },
+       {
+        "en": "Heat stability is its value.",
+        "hi": "गर्मी सहना ही उसका गुण है।"
+       },
+       {
+        "en": "It needs primers.",
+        "hi": "उसे प्राइमर चाहिए।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After four cycles, one starting molecule gives about",
+       "hi": "चार चक्र बाद एक शुरुआती अणु देता है लगभग"
+      },
+      "options": [
+       {
+        "en": "32 copies",
+        "hi": "32 नकलें"
+       },
+       {
+        "en": "4 copies",
+        "hi": "4 नकलें"
+       },
+       {
+        "en": "8 copies",
+        "hi": "8 नकलें"
+       },
+       {
+        "en": "16 copies",
+        "hi": "16 नकलें"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Thirty-two is one cycle too many.",
+        "hi": "बत्तीस एक चक्र ज़्यादा है।"
+       },
+       {
+        "en": "It doubles each time.",
+        "hi": "वह हर बार दोगुना होता है।"
+       },
+       {
+        "en": "Four doublings give sixteen.",
+        "hi": "चार दोगुने सोलह देते हैं।"
+       },
+       {
+        "en": "Sixteen is the answer.",
+        "hi": "सोलह उत्तर है।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "PCR needs no host cell because",
+       "hi": "PCR को पोषक कोशिका नहीं चाहिए क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the polymerase and primers copy DNA in a tube",
+        "hi": "पॉलिमरेज़ और प्राइमर ट्यूब में DNA की नकल बनाते हैं"
+       },
+       {
+        "en": "DNA copies itself",
+        "hi": "DNA ख़ुद की नकल बनाता है"
+       },
+       {
+        "en": "there is no DNA",
+        "hi": "DNA ही नहीं"
+       },
+       {
+        "en": "primers are cells",
+        "hi": "प्राइमर कोशिकाएँ हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The tube does the copying.",
+        "hi": "ट्यूब में नकल होती है।"
+       },
+       {
+        "en": "DNA does not copy itself alone.",
+        "hi": "DNA अकेला अपनी नकल नहीं बनाता।"
+       },
+       {
+        "en": "DNA is the starting material.",
+        "hi": "DNA शुरुआती सामग्री है।"
+       },
+       {
+        "en": "Primers are short DNA pieces.",
+        "hi": "प्राइमर DNA के छोटे टुकड़े हैं।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If the primer concentration is too low, PCR will",
+       "hi": "प्राइमर की मात्रा बहुत कम हो तो PCR"
+      },
+      "options": [
+       {
+        "en": "copy faster",
+        "hi": "तेज़ नकल बनाएगा"
+       },
+       {
+        "en": "stop early because new strands cannot start",
+        "hi": "जल्दी रुक जाएगा क्योंकि नए धागे शुरू नहीं होंगे"
+       },
+       {
+        "en": "cut the DNA",
+        "hi": "DNA काटेगा"
+       },
+       {
+        "en": "make protein",
+        "hi": "प्रोटीन बनाएगा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Primers are the limit.",
+        "hi": "प्राइमर ही सीमा हैं।"
+       },
+       {
+        "en": "No primer means no start.",
+        "hi": "प्राइमर बिना शुरुआत नहीं।"
+       },
+       {
+        "en": "PCR does not cut.",
+        "hi": "PCR काटता नहीं।"
+       },
+       {
+        "en": "It copies DNA only.",
+        "hi": "वह सिर्फ़ DNA की नकल बनाता है।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A sample gives a strong band after 30 cycles but none after 10. The best explanation is that",
+       "hi": "एक नमूना 30 चक्र बाद तेज़ पट्टी देता है पर 10 चक्र बाद कोई नहीं। सबसे अच्छी व्याख्या है कि"
+      },
+      "options": [
+       {
+        "en": "the DNA was destroyed in the first 10",
+        "hi": "पहले 10 में DNA नष्ट हो गया"
+       },
+       {
+        "en": "the gel was wrong",
+        "hi": "जेल गलत थी"
+       },
+       {
+        "en": "10 cycles are too few to give a visible amount",
+        "hi": "10 चक्र दिखने लायक मात्रा के लिए बहुत कम हैं"
+       },
+       {
+        "en": "the primers work only after 20 cycles",
+        "hi": "प्राइमर 20 चक्र बाद ही काम करते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The DNA is copied, not destroyed.",
+        "hi": "DNA की नकल बनती है, नष्ट नहीं होती।"
+       },
+       {
+        "en": "The same gel was used.",
+        "hi": "वही जेल काम में ली गई।"
+       },
+       {
+        "en": "Doubling needs many cycles to show.",
+        "hi": "दोगुना होने को दिखने में कई चक्र लगते हैं।"
+       },
+       {
+        "en": "Primers work from the first cycle.",
+        "hi": "प्राइमर पहले चक्र से काम करते हैं।"
+       }
+      ],
+      "comp": true,
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Obtaining the foreign gene product and downstream processing",
+    "hi": "विदेशी जीन उत्पाद पाना और अनुप्रवाह प्रसंस्करण"
+   },
+   "short": {
+    "en": "Bioreactor and downstream",
+    "hi": "जैवक्रियक और अनुप्रवाह"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what a bioreactor must control and why.",
+     "hi": "जैवक्रियक को क्या नियंत्रित करना पड़ता है और क्यों, बताना।"
+    },
+    {
+     "en": "List the stages between a full tank and a packed product.",
+     "hi": "भरी टंकी से पैक उत्पाद तक के चरण बताना।"
+    },
+    {
+     "en": "Explain why purification cannot be skipped.",
+     "hi": "शुद्धीकरण क्यों नहीं छोड़ा जा सकता, समझाना।"
+    }
+   ],
+   "ncert": [
+    "9.3.5"
+   ],
+   "terms": [
+    {
+     "en": "Bioreactor",
+     "hi": "जैवक्रियक",
+     "gloss": {
+      "en": "A large sterile vessel in which a culture is grown with stirring, air, and controlled temperature and pH.",
+      "hi": "बड़ा रोगाणुमुक्त बर्तन जिसमें संवर्धन हिलाकर, हवा देकर और तापमान व pH नियंत्रित करके पाला जाता है।"
+     }
+    },
+    {
+     "en": "Downstream processing",
+     "hi": "अनुप्रवाह प्रसंस्करण",
+     "gloss": {
+      "en": "All the steps after growth that separate, purify, formulate and test the product.",
+      "hi": "पालने के बाद के सारे चरण जो उत्पाद को अलग, शुद्ध, तैयार और जाँचा हुआ बनाते हैं।"
+     }
+    },
+    {
+     "en": "Quality control",
+     "hi": "गुणवत्ता नियंत्रण",
+     "gloss": {
+      "en": "The testing that shows a batch is pure, safe and the strength it claims.",
+      "hi": "वह जाँच जो बताती है कि बैच शुद्ध, सुरक्षित और दावे जितनी शक्ति का है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 8: microorganisms",
+      "hi": "कक्षा 8: सूक्ष्मजीव"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 8: microbes used to make a product on a large scale are grown in",
+       "hi": "कक्षा 8 से: बड़े पैमाने पर उत्पाद बनाने वाले सूक्ष्मजीव पाले जाते हैं"
+      },
+      "options": [
+       {
+        "en": "dry jars",
+        "hi": "सूखे जार में"
+       },
+       {
+        "en": "sealed bags of salt",
+        "hi": "नमक की बंद थैलियों में"
+       },
+       {
+        "en": "open ponds only",
+        "hi": "सिर्फ़ खुले तालाबों में"
+       },
+       {
+        "en": "large sterile vessels",
+        "hi": "बड़े रोगाणुमुक्त बर्तनों में"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Dry jars have no broth.",
+        "hi": "सूखे जार में शोरबा नहीं।"
+       },
+       {
+        "en": "Salt does not grow cultures.",
+        "hi": "नमक संवर्धन नहीं पालता।"
+       },
+       {
+        "en": "Open ponds get contaminated.",
+        "hi": "खुले तालाब संदूषित होते हैं।"
+       },
+       {
+        "en": "Sterile vessels keep the culture pure.",
+        "hi": "रोगाणुमुक्त बर्तन संवर्धन शुद्ध रखते हैं।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A factory's tank is full of bacteria making a human protein. The protein is inside and around the cells, mixed with everything else in the broth, and the customer needs a sealed vial of pure protein.",
+      "hi": "कारखाने की टंकी में जीवाणु मानव प्रोटीन बना रहे हैं। प्रोटीन कोशिकाओं के अंदर और आसपास, शोरबे की हर दूसरी चीज़ के साथ मिला है, और ग्राहक को शुद्ध प्रोटीन की बंद शीशी चाहिए।"
+     },
+     "question": {
+      "en": "What has to happen between the tank and the vial?",
+      "hi": "टंकी और शीशी के बीच क्या-क्या होना पड़ता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The tank and the cleanup",
+      "hi": "टंकी और सफ़ाई"
+     },
+     "plain": {
+      "en": "A bioreactor is a large sterile vessel in which the culture is stirred and aerated, and in which the temperature and pH are held at the values the microbe needs. Growing is only half the work. Downstream processing then separates the cells from the broth, purifies the product from the other substances, formulates it into a usable form and tests it for quality, and only after that is it packed. Each of these steps loses some product, so the yield of the whole chain is what the factory watches.",
+      "hi": "जैवक्रियक बड़ा रोगाणुमुक्त बर्तन है जिसमें संवर्धन हिलाया और हवा दी जाती है, और जिसमें तापमान और pH उन मानों पर रखे जाते हैं जो सूक्ष्मजीव को चाहिए। पालना आधा काम है। फिर अनुप्रवाह प्रसंस्करण कोशिकाएँ शोरबे से अलग करता है, उत्पाद को दूसरे पदार्थों से शुद्ध करता है, उसे काम लायक रूप में बनाता और गुणवत्ता के लिए जाँचता है, और उसके बाद ही पैकिंग होती है। हर चरण में कुछ उत्पाद छूटता है, इसलिए पूरी शृंखला की प्राप्ति पर कारखाने की नज़र रहती है।"
+     },
+     "body": [
+      {
+       "en": "A pure product is the point: a vial with the right protein and the wrong salts, or with bacterial debris, is not a medicine, so purification and testing are part of making it, not extras.",
+       "hi": "शुद्ध उत्पाद ही लक्ष्य है: सही प्रोटीन पर गलत लवण या जीवाणु मलबा वाली शीशी दवा नहीं होती, इसलिए शुद्धीकरण और जाँच बनाने का हिस्सा हैं, अतिरिक्त नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Growth, then cleanup",
+      "hi": "पहले पालना, फिर सफ़ाई"
+     },
+     "caption": {
+      "en": "The top card is the tank and what it controls. The bottom card is everything that turns a full tank into a packed product.",
+      "hi": "ऊपर वाला कार्ड टंकी और उसका नियंत्रण है। नीचे वाला कार्ड वह सब है जो भरी टंकी को पैक उत्पाद बनाता है।"
+     },
+     "alt": {
+      "en": "Two cards: the sterile vessel, stirring and air, temperature and pH above; separation, purification, formulation and testing below.",
+      "hi": "दो कार्ड: ऊपर रोगाणुमुक्त बर्तन, हिलाना और हवा, तापमान और pH; नीचे अलगाव, शुद्धीकरण, निर्माण और जाँच।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"34\" width=\"340\" height=\"106\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"c1\" class=\"b\" x=\"20\" y=\"54\" text-anchor=\"start\"/><text data-t=\"k1\" class=\"t\" x=\"26\" y=\"76\" text-anchor=\"start\"/><text data-t=\"k2\" class=\"t\" x=\"26\" y=\"98\" text-anchor=\"start\"/><text data-t=\"k3\" class=\"t\" x=\"26\" y=\"120\" text-anchor=\"start\"/><rect x=\"10\" y=\"140\" width=\"340\" height=\"128\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"c2\" class=\"b\" x=\"20\" y=\"160\" text-anchor=\"start\"/><text data-t=\"k4\" class=\"t\" x=\"26\" y=\"182\" text-anchor=\"start\"/><text data-t=\"k5\" class=\"t\" x=\"26\" y=\"204\" text-anchor=\"start\"/><text data-t=\"k6\" class=\"t\" x=\"26\" y=\"226\" text-anchor=\"start\"/><text data-t=\"k7\" class=\"t\" x=\"26\" y=\"248\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "From tank to bottle",
+       "hi": "टंकी से बोतल तक"
+      },
+      "c1": {
+       "en": "Growing at scale",
+       "hi": "बड़े पैमाने पर पालना"
+      },
+      "k1": {
+       "en": "A bioreactor holds a large sterile culture",
+       "hi": "जैवक्रियक बड़ा रोगाणुमुक्त संवर्धन रखता है"
+      },
+      "k2": {
+       "en": "It stirs and aerates the broth",
+       "hi": "वह शोरबा हिलाता और हवा देता है"
+      },
+      "k3": {
+       "en": "It holds the right temperature and pH",
+       "hi": "वह सही तापमान और pH रखता है"
+      },
+      "c2": {
+       "en": "Getting the product out",
+       "hi": "उत्पाद बाहर निकालना"
+      },
+      "k4": {
+       "en": "Downstream processing separates the cells",
+       "hi": "अनुप्रवाह प्रसंस्करण कोशिकाएँ अलग करता है"
+      },
+      "k5": {
+       "en": "The product is purified",
+       "hi": "उत्पाद शुद्ध किया जाता है"
+      },
+      "k6": {
+       "en": "Quality control tests the product",
+       "hi": "गुणवत्ता नियंत्रण उत्पाद जाँचता है"
+      },
+      "k7": {
+       "en": "Only then is it packed and sold",
+       "hi": "तभी उसे पैक कर बेचा जाता है"
+      }
+     },
+     "notice": [
+      {
+       "en": "The tank controls the conditions.",
+       "hi": "टंकी हालत नियंत्रित करती है।"
+      },
+      {
+       "en": "Purification makes it a product.",
+       "hi": "शुद्धीकरण ही उत्पाद बनाता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A batch is grown well and the broth holds a lot of product, but the purification step is run too roughly and most of it is lost.",
+      "hi": "एक बैच अच्छी तरह पलता है और शोरबे में बहुत उत्पाद है, पर शुद्धीकरण बहुत रूखा चलाया जाता है और उसका ज़्यादा भाग छूट जाता है।"
+     },
+     "steps": [
+      {
+       "en": "Growing well does not mean selling much.",
+       "hi": "अच्छी तरह पलना ज़्यादा बेचना नहीं।"
+      },
+      {
+       "en": "Each downstream step loses some product.",
+       "hi": "हर अनुप्रवाह चरण कुछ उत्पाद खोता है।"
+      },
+      {
+       "en": "So the chain, not the tank, sets the yield.",
+       "hi": "इसलिए प्राप्ति शृंखला तय करती है, टंकी नहीं।"
+      }
+     ],
+     "answer": {
+      "en": "The downstream steps set the final yield.",
+      "hi": "अनुप्रवाह चरण अंतिम प्राप्ति तय करते हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same broth is purified gently in the next batch.",
+       "hi": "अगले बैच में वही शोरबा नरमी से शुद्ध किया जाता है।"
+      },
+      "shown": [
+       {
+        "en": "Predict the change in the packed vials.",
+        "hi": "अनुमान लगाओ पैक शीशियों में बदलाव।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "With gentle purification the number of vials will",
+        "hi": "नरम शुद्धीकरण से शीशियों की संख्या"
+       },
+       "options": [
+        {
+         "en": "rise",
+         "hi": "बढ़ेगी"
+        },
+        {
+         "en": "stay the same",
+         "hi": "वही रहेगी"
+        },
+        {
+         "en": "become zero",
+         "hi": "शून्य हो जाएगी"
+        },
+        {
+         "en": "fall",
+         "hi": "घटेगी"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "More product reaches packing.",
+         "hi": "ज़्यादा उत्पाद पैकिंग तक पहुँचता है।"
+        },
+        {
+         "en": "The loss changed.",
+         "hi": "छूट बदली है।"
+        },
+        {
+         "en": "Product is still there.",
+         "hi": "उत्पाद वहाँ है।"
+        },
+        {
+         "en": "Less loss means more product.",
+         "hi": "कम छूट का अर्थ ज़्यादा उत्पाद।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-biology-lebo1-ch09-bioreactor-downstream",
+     "before": {
+      "en": "Predict which stage will lose the most product before you open the lab, then follow the broth through separation, purification and testing.",
+      "hi": "लैब खोलने से पहले अनुमान लगाओ कौन सा चरण सबसे ज़्यादा उत्पाद खोएगा, फिर शोरबे को अलगाव, शुद्धीकरण और जाँच से गुज़ारो।"
+     },
+     "after": {
+      "en": "The lab follows one batch through each downstream stage and measures what is left after each, so the loss at every step can be seen.",
+      "hi": "लैब एक बैच को हर अनुप्रवाह चरण से गुज़ारकर हर चरण के बाद बचा उत्पाद नापती है, इसलिए हर कदम की छूट दिखती है।"
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Why must the bioreactor be stirred and aerated, not just filled and closed?",
+      "hi": "जैवक्रियक को भरकर बंद करना ही क्यों नहीं, हिलाना और हवा देना क्यों ज़रूरी है?"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Stirring and aeration are needed because",
+       "hi": "हिलाना और हवा देना इसलिए चाहिए क्योंकि"
+      },
+      "options": [
+       {
+        "en": "they keep the vessel clean",
+        "hi": "वे बर्तन साफ़ रखते हैं"
+       },
+       {
+        "en": "the culture needs air and even mixing to grow",
+        "hi": "संवर्धन को बढ़ने के लिए हवा और बराबर मिलावट चाहिए"
+       },
+       {
+        "en": "they cool the broth",
+        "hi": "वे शोरबा ठंडा करते हैं"
+       },
+       {
+        "en": "they kill contaminants",
+        "hi": "वे संदूषक मारते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Cleaning is the sterilisation step.",
+        "hi": "सफ़ाई रोगाणुमुक्त करने का चरण है।"
+       },
+       {
+        "en": "Air and mixing are the culture's needs.",
+        "hi": "हवा और मिलावट संवर्धन की ज़रूरत है।"
+       },
+       {
+        "en": "Cooling is separate.",
+        "hi": "ठंडा करना अलग है।"
+       },
+       {
+        "en": "Sterility keeps contaminants out.",
+        "hi": "रोगाणुमुक्तता संदूषक बाहर रखती है।"
+       }
+      ],
+      "id": "t06-g1"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Downstream processing is only the packing of the finished product.",
+      "hi": "अनुप्रवाह प्रसंस्करण सिर्फ़ तैयार उत्पाद की पैकिंग है।"
+     },
+     "right": {
+      "en": "It covers every step after growth: separating the cells, purifying the product, formulating it and testing its quality, with packing last.",
+      "hi": "इसमें पालने के बाद का हर चरण आता है: कोशिकाएँ अलग करना, उत्पाद शुद्ध करना, उसे बनाना और गुणवत्ता जाँचना, और पैकिंग सबसे अंत में।"
+     },
+     "why": {
+      "en": "Packing is the smallest part of it, and none of the earlier steps can be dropped from a medicine.",
+      "hi": "पैकिंग उसका सबसे छोटा हिस्सा है, और दवा से पहले के कोई चरण छोड़े नहीं जा सकते।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A bioreactor holds a large sterile culture with stirring, air, temperature and pH control.",
+       "hi": "जैवक्रियक बड़ा रोगाणुमुक्त संवर्धन हिलाने, हवा, तापमान और pH नियंत्रण के साथ रखता है।"
+      },
+      {
+       "en": "Downstream processing separates the cells and purifies the product.",
+       "hi": "अनुप्रवाह प्रसंस्करण कोशिकाएँ अलग और उत्पाद शुद्ध करता है।"
+      },
+      {
+       "en": "Formulation and quality control come before packing.",
+       "hi": "निर्माण और गुणवत्ता नियंत्रण पैकिंग से पहले आते हैं।"
+      },
+      {
+       "en": "Every step loses some product, so the chain sets the yield.",
+       "hi": "हर चरण कुछ उत्पाद खोता है, इसलिए प्राप्ति शृंखला तय करती है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "If asked to list the downstream steps, go in order: separate, purify, formulate, test, pack.",
+      "hi": "अनुप्रवाह चरण पूछे तो क्रम से बताओ: अलग करो, शुद्ध करो, बनाओ, जाँचो, पैक करो।"
+     },
+     "marks": {
+      "en": "2 marks.",
+      "hi": "2 अंक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "What has to happen between the tank and the vial is the downstream chain: the cells are separated, the product is purified, formulated and tested, and only then packed.",
+      "hi": "टंकी और शीशी के बीच अनुप्रवाह शृंखला होती है: कोशिकाएँ अलग की जाती हैं, उत्पाद शुद्ध, बनाया और जाँचा जाता है, और तभी पैक किया जाता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The tank makes the product and the chain after it makes the product usable. A factory is judged on the packed vials that pass the test, not on the broth in the tank.",
+      "hi": "टंकी उत्पाद बनाती है और उसके बाद की शृंखला उसे काम लायक बनाती है। कारखाने का माप पैक शीशियाँ हैं जो जाँच पास करें, टंकी का शोरबा नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A bioreactor is",
+       "hi": "जैवक्रियक है"
+      },
+      "options": [
+       {
+        "en": "a centrifuge",
+        "hi": "अपकेंद्रक"
+       },
+       {
+        "en": "a small flask",
+        "hi": "छोटा फ़्लास्क"
+       },
+       {
+        "en": "a large sterile vessel with controlled conditions",
+        "hi": "नियंत्रित हालत वाला बड़ा रोगाणुमुक्त बर्तन"
+       },
+       {
+        "en": "a gel",
+        "hi": "जेल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A centrifuge is one tool.",
+        "hi": "अपकेंद्रक एक औज़ार है।"
+       },
+       {
+        "en": "A flask is lab scale.",
+        "hi": "फ़्लास्क लैब पैमाना है।"
+       },
+       {
+        "en": "Large, sterile and controlled is the definition.",
+        "hi": "बड़ा, रोगाणुमुक्त और नियंत्रित ही परिभाषा है।"
+       },
+       {
+        "en": "A gel separates DNA.",
+        "hi": "जेल DNA अलग करती है।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Downstream processing begins with",
+       "hi": "अनुप्रवाह प्रसंस्करण शुरू होता है"
+      },
+      "options": [
+       {
+        "en": "packing the vials",
+        "hi": "शीशियाँ पैक करने से"
+       },
+       {
+        "en": "buying the medium",
+        "hi": "माध्यम ख़रीदने से"
+       },
+       {
+        "en": "growing the culture",
+        "hi": "संवर्धन पालने से"
+       },
+       {
+        "en": "separating the cells from the broth",
+        "hi": "कोशिकाओं को शोरबे से अलग करने से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Packing is the last.",
+        "hi": "पैकिंग अंतिम है।"
+       },
+       {
+        "en": "Buying comes before all of it.",
+        "hi": "ख़रीदना सबसे पहले है।"
+       },
+       {
+        "en": "Growing is upstream.",
+        "hi": "पालना ऊर्ध्वप्रवाह है।"
+       },
+       {
+        "en": "Separation is the first downstream step.",
+        "hi": "अलगाव पहला अनुप्रवाह चरण है।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Quality control is done to show the batch is",
+       "hi": "गुणवत्ता नियंत्रण यह दिखाने के लिए होता है कि बैच"
+      },
+      "options": [
+       {
+        "en": "pure, safe and the strength it claims",
+        "hi": "शुद्ध, सुरक्षित और दावे जितनी शक्ति का है"
+       },
+       {
+        "en": "cheap",
+        "hi": "सस्ता है"
+       },
+       {
+        "en": "new",
+        "hi": "नया है"
+       },
+       {
+        "en": "large",
+        "hi": "बड़ा है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Purity, safety and strength are quality.",
+        "hi": "शुद्धता, सुरक्षा और शक्ति ही गुणवत्ता हैं।"
+       },
+       {
+        "en": "Cost is separate.",
+        "hi": "कीमत अलग है।"
+       },
+       {
+        "en": "Novelty is not quality.",
+        "hi": "नयापन गुणवत्ता नहीं।"
+       },
+       {
+        "en": "Size is not quality.",
+        "hi": "आकार गुणवत्ता नहीं।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A bioreactor controls temperature and pH because",
+       "hi": "जैवक्रियक तापमान और pH नियंत्रित करता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "they look tidy on a meter",
+        "hi": "वे मीटर पर अच्छे दिखते हैं"
+       },
+       {
+        "en": "the microbe grows best in a narrow range",
+        "hi": "सूक्ष्मजीव एक संकरे दायरे में सबसे अच्छा बढ़ता है"
+       },
+       {
+        "en": "they stop all growth",
+        "hi": "वे हर वृद्धि रोक देते हैं"
+       },
+       {
+        "en": "they purify the product",
+        "hi": "वे उत्पाद शुद्ध करते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Meters do not grow cultures.",
+        "hi": "मीटर संवर्धन नहीं पालते।"
+       },
+       {
+        "en": "The narrow range is the reason.",
+        "hi": "संकरा दायरा ही कारण है।"
+       },
+       {
+        "en": "Growth must go on.",
+        "hi": "वृद्धि चलनी चाहिए।"
+       },
+       {
+        "en": "Purification is downstream.",
+        "hi": "शुद्धीकरण अनुप्रवाह है।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The cells are usually separated from the broth by",
+       "hi": "कोशिकाएँ शोरबे से आम तौर पर अलग की जाती हैं"
+      },
+      "options": [
+       {
+        "en": "freezing only",
+        "hi": "सिर्फ़ जमाकर"
+       },
+       {
+        "en": "cutting",
+        "hi": "काटकर"
+       },
+       {
+        "en": "centrifugation or filtration",
+        "hi": "अपकेंद्रण या छनन से"
+       },
+       {
+        "en": "staining",
+        "hi": "रंगकर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Freezing alone does not separate.",
+        "hi": "अकेला जमाना अलग नहीं करता।"
+       },
+       {
+        "en": "Cutting is for DNA.",
+        "hi": "काटना DNA के लिए है।"
+       },
+       {
+        "en": "Spinning or filtering separates cells.",
+        "hi": "घुमाना या छानना कोशिकाएँ अलग करता है।"
+       },
+       {
+        "en": "Staining shows cells.",
+        "hi": "रंगना कोशिकाएँ दिखाता है।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The yield of a factory is decided by",
+       "hi": "कारखाने की प्राप्ति तय होती है"
+      },
+      "options": [
+       {
+        "en": "the label design",
+        "hi": "लेबल के डिज़ाइन से"
+       },
+       {
+        "en": "the number of workers",
+        "hi": "कामगारों की संख्या से"
+       },
+       {
+        "en": "the tank alone",
+        "hi": "अकेली टंकी से"
+       },
+       {
+        "en": "the whole chain from growth to packing",
+        "hi": "पालने से पैकिंग तक की पूरी शृंखला से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The label sells, not makes.",
+        "hi": "लेबल बेचता है, बनाता नहीं।"
+       },
+       {
+        "en": "Workers are not the yield.",
+        "hi": "कामगार प्राप्ति नहीं।"
+       },
+       {
+        "en": "The tank is one step.",
+        "hi": "टंकी एक चरण है।"
+       },
+       {
+        "en": "Every step loses some, so the chain decides.",
+        "hi": "हर चरण कुछ खोता है, इसलिए शृंखला तय करती है।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Formulation means",
+       "hi": "निर्माण का अर्थ है"
+      },
+      "options": [
+       {
+        "en": "turning the purified product into a usable form",
+        "hi": "शुद्ध उत्पाद को काम लायक रूप देना"
+       },
+       {
+        "en": "cutting the DNA",
+        "hi": "DNA काटना"
+       },
+       {
+        "en": "reading the gel",
+        "hi": "जेल पढ़ना"
+       },
+       {
+        "en": "growing the culture",
+        "hi": "संवर्धन पालना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A usable form is formulation.",
+        "hi": "काम लायक रूप ही निर्माण है।"
+       },
+       {
+        "en": "Cutting is earlier work.",
+        "hi": "काटना पहले का काम है।"
+       },
+       {
+        "en": "The gel is a check.",
+        "hi": "जेल जाँच है।"
+       },
+       {
+        "en": "Growing is upstream.",
+        "hi": "पालना ऊर्ध्वप्रवाह है।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A batch gives a good titre in the tank but a poor yield in the vials. The most useful next check is",
+       "hi": "एक बैच टंकी में अच्छा उत्पाद देता है पर शीशियों में कम। सबसे काम की अगली जाँच है"
+      },
+      "options": [
+       {
+        "en": "the tank temperature record",
+        "hi": "टंकी का तापमान रिकॉर्ड"
+       },
+       {
+        "en": "how much is lost at each downstream step",
+        "hi": "हर अनुप्रवाह चरण में कितना छूटता है"
+       },
+       {
+        "en": "the colour of the broth",
+        "hi": "शोरबे का रंग"
+       },
+       {
+        "en": "the age of the workers",
+        "hi": "कामगारों की उम्र"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The tank already did well.",
+        "hi": "टंकी पहले ही अच्छा कर चुकी।"
+       },
+       {
+        "en": "Loss between steps explains the gap.",
+        "hi": "चरणों के बीच छूट अंतर समझाती है।"
+       },
+       {
+        "en": "Colour is not a measure.",
+        "hi": "रंग माप नहीं।"
+       },
+       {
+        "en": "Age is irrelevant.",
+        "hi": "उम्र असंबंधित।"
+       }
+      ],
+      "comp": true,
+      "id": "t06-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A restriction enzyme is called a molecular scissors because it",
+     "hi": "प्रतिबंध एंज़ाइम को आणविक कैंची कहते हैं क्योंकि वह"
+    },
+    "options": [
+     {
+      "en": "copies DNA",
+      "hi": "DNA की नकल बनाता है"
+     },
+     {
+      "en": "cuts DNA at random",
+      "hi": "DNA बेतरतीब काटता है"
+     },
+     {
+      "en": "cuts DNA at one specific sequence",
+      "hi": "DNA एक ख़ास अनुक्रम पर काटता है"
+     },
+     {
+      "en": "joins DNA ends",
+      "hi": "DNA सिरे जोड़ता है"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Polymerase copies.",
+      "hi": "पॉलिमरेज़ नकल बनाता है।"
+     },
+     {
+      "en": "Random cuts are useless.",
+      "hi": "बेतरतीब कट बेकार हैं।"
+     },
+     {
+      "en": "One known site is the point.",
+      "hi": "एक ज्ञात जगह ही बात है।"
+     },
+     {
+      "en": "Ligase joins.",
+      "hi": "लाइगेज़ जोड़ता है।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The three things a good vector must carry are",
+     "hi": "अच्छे वाहक में ज़रूरी तीन चीज़ें हैं"
+    },
+    "options": [
+     {
+      "en": "two markers and a primer",
+      "hi": "दो चिह्न और एक प्राइमर"
+     },
+     {
+      "en": "a promoter and a ribosome",
+      "hi": "प्रवर्तक और राइबोसोम"
+     },
+     {
+      "en": "an enzyme and a stain",
+      "hi": "एंज़ाइम और रंजक"
+     },
+     {
+      "en": "origin, marker and a cloning site",
+      "hi": "उत्पत्ति, चिह्न और क्लोनिंग जगह"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "One marker is enough.",
+      "hi": "एक चिह्न काफ़ी है।"
+     },
+     {
+      "en": "Those are the host's own parts.",
+      "hi": "वे पोषक के अपने भाग हैं।"
+     },
+     {
+      "en": "Those are tools, not the vector.",
+      "hi": "वे औज़ार हैं, वाहक नहीं।"
+     },
+     {
+      "en": "All three are needed.",
+      "hi": "तीनों चाहिए।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Sticky ends help because they",
+     "hi": "चिपचिपे सिरे मदद करते हैं क्योंकि वे"
+    },
+    "options": [
+     {
+      "en": "pair only with a matching end",
+      "hi": "सिर्फ़ मिलते सिरे से जुड़ते हैं"
+     },
+     {
+      "en": "stop copying",
+      "hi": "नकल रोकते हैं"
+     },
+     {
+      "en": "carry the marker",
+      "hi": "चिह्न ढोते हैं"
+     },
+     {
+      "en": "cut the vector",
+      "hi": "वाहक काटते हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Matching is the join.",
+      "hi": "मिलना ही जोड़ है।"
+     },
+     {
+      "en": "Copying goes on.",
+      "hi": "नकल चलती है।"
+     },
+     {
+      "en": "The marker is a gene.",
+      "hi": "चिह्न एक जीन है।"
+     },
+     {
+      "en": "The enzyme cuts.",
+      "hi": "काटता एंज़ाइम है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In gel electrophoresis DNA moves towards",
+     "hi": "जेल वैद्युतकणसंचलन में DNA चलता है"
+    },
+    "options": [
+     {
+      "en": "the negative electrode",
+      "hi": "ऋण इलेक्ट्रोड की ओर"
+     },
+     {
+      "en": "the positive electrode",
+      "hi": "धन इलेक्ट्रोड की ओर"
+     },
+     {
+      "en": "the well",
+      "hi": "गड्ढे की ओर"
+     },
+     {
+      "en": "both sides equally",
+      "hi": "दोनों ओर बराबर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Like charges repel.",
+      "hi": "समान आवेश दूर करते हैं।"
+     },
+     {
+      "en": "DNA is negative and goes to the positive pole.",
+      "hi": "DNA ऋण है और धन ध्रुव जाता है।"
+     },
+     {
+      "en": "It starts at the well.",
+      "hi": "वह गड्ढे से शुरू होता है।"
+     },
+     {
+      "en": "The field has one direction.",
+      "hi": "क्षेत्र की एक दिशा है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "PCR copies DNA by",
+     "hi": "PCR DNA की नकल बनाता है"
+    },
+    "options": [
+     {
+      "en": "staining it",
+      "hi": "उसे रंगकर"
+     },
+     {
+      "en": "using a host cell",
+      "hi": "पोषक कोशिका से"
+     },
+     {
+      "en": "repeating cycles of separation, primer attachment and building",
+      "hi": "अलगाव, प्राइमर जुड़ने और निर्माण के चक्र दोहराकर"
+     },
+     {
+      "en": "cutting it into pieces",
+      "hi": "उसे टुकड़ों में काटकर"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Staining only shows DNA.",
+      "hi": "रंगना सिर्फ़ दिखाता है।"
+     },
+     {
+      "en": "No host is needed.",
+      "hi": "पोषक ज़रूरी नहीं।"
+     },
+     {
+      "en": "The three steps repeat.",
+      "hi": "तीन चरण दोहरते हैं।"
+     },
+     {
+      "en": "Cutting is separate.",
+      "hi": "काटना अलग है।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "After three PCR cycles one molecule gives",
+     "hi": "तीन PCR चक्र बाद एक अणु देता है"
+    },
+    "options": [
+     {
+      "en": "9 copies",
+      "hi": "9 नकलें"
+     },
+     {
+      "en": "3 copies",
+      "hi": "3 नकलें"
+     },
+     {
+      "en": "6 copies",
+      "hi": "6 नकलें"
+     },
+     {
+      "en": "8 copies",
+      "hi": "8 नकलें"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Nine is additive, not doubling.",
+      "hi": "नौ जोड़ने से आता है, दोगुने से नहीं।"
+     },
+     {
+      "en": "It doubles.",
+      "hi": "वह दोगुना होता है।"
+     },
+     {
+      "en": "Doubling three times gives eight.",
+      "hi": "तीन बार दोगुना आठ देता है।"
+     },
+     {
+      "en": "Eight is the answer.",
+      "hi": "आठ उत्तर है।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Downstream processing includes",
+     "hi": "अनुप्रवाह प्रसंस्करण में आता है"
+    },
+    "options": [
+     {
+      "en": "separation, purification, formulation and testing",
+      "hi": "अलगाव, शुद्धीकरण, निर्माण और जाँच"
+     },
+     {
+      "en": "cutting the DNA",
+      "hi": "DNA काटना"
+     },
+     {
+      "en": "running the gel",
+      "hi": "जेल दौड़ाना"
+     },
+     {
+      "en": "growing the culture",
+      "hi": "संवर्धन पालना"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Those four are downstream.",
+      "hi": "वे चारों अनुप्रवाह हैं।"
+     },
+     {
+      "en": "Cutting is earlier.",
+      "hi": "काटना पहले है।"
+     },
+     {
+      "en": "The gel is a check.",
+      "hi": "जेल जाँच है।"
+     },
+     {
+      "en": "Growing is upstream.",
+      "hi": "पालना ऊर्ध्वप्रवाह है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A sample gives a single band after digestion, while the same sample without enzyme gives a band nearer the well. The digested band is",
+     "hi": "पाचन के बाद एक नमूना एक पट्टी देता है, जबकि बिना एंज़ाइम वही नमूना गड्ढे के पास पट्टी देता है। पची पट्टी"
+    },
+    "options": [
+     {
+      "en": "larger than the undigested one",
+      "hi": "बिना पची से बड़ी है"
+     },
+     {
+      "en": "smaller than the undigested one",
+      "hi": "बिना पची से छोटी है"
+     },
+     {
+      "en": "the same size",
+      "hi": "उतनी ही है"
+     },
+     {
+      "en": "not DNA",
+      "hi": "DNA नहीं है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Digestion makes pieces, not bigger ones.",
+      "hi": "पाचन टुकड़े बनाता है, बड़ा नहीं।"
+     },
+     {
+      "en": "A cut product moves farther, so it is smaller.",
+      "hi": "कटा उत्पाद दूर जाता है, इसलिए छोटा है।"
+     },
+     {
+      "en": "The size changed.",
+      "hi": "आकार बदला है।"
+     },
+     {
+      "en": "Both bands are DNA.",
+      "hi": "दोनों पट्टियाँ DNA हैं।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A plasmid must carry an origin of replication.",
+     "hi": "प्लास्मिड में प्रतिकृति की उत्पत्ति होनी चाहिए।"
+    },
+    "reason": {
+     "en": "Without it the plasmid could not be copied in the host.",
+     "hi": "उसके बिना प्लास्मिड पोषक में नकल नहीं बन सकता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both statements are true and the reason explains the assertion.",
+      "hi": "दोनों सही हैं और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों सही हैं पर कारण अभिकथन नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true and the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false and the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-a1"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A restriction enzyme leaves sticky ends.",
+     "hi": "प्रतिबंध एंज़ाइम चिपचिपे सिरे छोड़ता है।"
+    },
+    "reason": {
+     "en": "The staggered cut leaves short single strands that can pair.",
+     "hi": "सीढ़ीनुमा कट छोटे एकल धागे छोड़ता है जो जुड़ सकते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both statements are true and the reason explains the assertion.",
+      "hi": "दोनों सही हैं और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों सही हैं पर कारण अभिकथन नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true and the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false and the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-a2"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A heat-stable polymerase is used in PCR.",
+     "hi": "PCR में गर्मी सहने वाला पॉलिमरेज़ काम आता है।"
+    },
+    "reason": {
+     "en": "The separation step is done at a temperature that would destroy an ordinary enzyme.",
+     "hi": "अलगाव का चरण ऐसे तापमान पर होता है जो साधारण एंज़ाइम को नष्ट कर देगा।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both statements are true and the reason explains the assertion.",
+      "hi": "दोनों सही हैं और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों सही हैं पर कारण अभिकथन नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true and the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false and the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-a3"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A bioreactor is stirred and aerated.",
+     "hi": "जैवक्रियक को हिलाया और हवा दी जाती है।"
+    },
+    "reason": {
+     "en": "The culture needs air and even mixing to grow well.",
+     "hi": "संवर्धन को अच्छी तरह बढ़ने के लिए हवा और बराबर मिलावट चाहिए।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both statements are true and the reason explains the assertion.",
+      "hi": "दोनों सही हैं और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों सही हैं पर कारण अभिकथन नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true and the reason is false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "The assertion is false and the reason is true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-a4"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A student cuts a plasmid and a gene with the same enzyme, seals them, puts the mix into bacteria and plates on a medium containing ampicillin. Many colonies appear, but only a few carry the gene.",
+     "hi": "एक विद्यार्थी प्लास्मिड और जीन को उसी एंज़ाइम से काटकर सील करता है, मिश्रण जीवाणुओं में डालता है और एम्पिसिलिन वाले माध्यम पर बिछाता है। बहुत कॉलोनियाँ आती हैं, पर कुछ ही में जीन है।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The colonies that appear are those that",
+       "hi": "जो कॉलोनियाँ आती हैं वे वे हैं जिन्होंने"
+      },
+      "options": [
+       {
+        "en": "took nothing",
+        "hi": "कुछ नहीं लिया"
+       },
+       {
+        "en": "took any DNA",
+        "hi": "कोई भी DNA लिया"
+       },
+       {
+        "en": "took a plasmid carrying the marker",
+        "hi": "चिह्न वाला प्लास्मिड लिया"
+       },
+       {
+        "en": "took only the gene",
+        "hi": "सिर्फ़ जीन लिया"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nothing means no growth.",
+        "hi": "कुछ नहीं का अर्थ वृद्धि नहीं।"
+       },
+       {
+        "en": "The marker is the ticket.",
+        "hi": "चिह्न ही टिकट है।"
+       },
+       {
+        "en": "The marker allows growth.",
+        "hi": "चिह्न उगने देता है।"
+       },
+       {
+        "en": "A bare gene gives no resistance.",
+        "hi": "अकेला जीन प्रतिरोध नहीं देता।"
+       }
+      ],
+      "id": "auto-1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Only a few carry the gene because",
+       "hi": "कुछ ही में जीन है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the marker was lost",
+        "hi": "चिह्न खो गया"
+       },
+       {
+        "en": "the bacteria died",
+        "hi": "जीवाणु मर गए"
+       },
+       {
+        "en": "the enzyme failed",
+        "hi": "एंज़ाइम फ़ेल हुआ"
+       },
+       {
+        "en": "many plasmids closed without the gene",
+        "hi": "कई प्लास्मिड जीन बिना बंद हो गए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The marker is on the plasmid.",
+        "hi": "चिह्न प्लास्मिड पर है।"
+       },
+       {
+        "en": "The bacteria grew.",
+        "hi": "जीवाणु बढ़े।"
+       },
+       {
+        "en": "The enzyme worked.",
+        "hi": "एंज़ाइम चला।"
+       },
+       {
+        "en": "Empty vectors also carry the marker.",
+        "hi": "खाली वाहक भी चिह्न ढोते हैं।"
+       }
+      ],
+      "id": "auto-2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To find the few that carry the gene, the student needs",
+       "hi": "जीन वाले कुछ को ढूँढने के लिए विद्यार्थी को चाहिए"
+      },
+      "options": [
+       {
+        "en": "a second marker or a probe for the gene",
+        "hi": "दूसरा चिह्न या जीन के लिए प्रोब"
+       },
+       {
+        "en": "a bigger plate",
+        "hi": "बड़ी प्लेट"
+       },
+       {
+        "en": "more ampicillin",
+        "hi": "ज़्यादा एम्पिसिलिन"
+       },
+       {
+        "en": "a longer incubation only",
+        "hi": "सिर्फ़ लंबा ऊष्मायन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A second signal identifies the gene.",
+        "hi": "दूसरा संकेत जीन पहचानता है।"
+       },
+       {
+        "en": "Plate size changes nothing.",
+        "hi": "प्लेट का आकार कुछ नहीं बदलता।"
+       },
+       {
+        "en": "More antibiotic kills more.",
+        "hi": "ज़्यादा प्रतिजैविक ज़्यादा मारता है।"
+       },
+       {
+        "en": "Time alone does not tell them apart.",
+        "hi": "अकेला समय उन्हें अलग नहीं करता।"
+       }
+      ],
+      "id": "auto-3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The step the student skipped is",
+       "hi": "विद्यार्थी ने जो चरण छोड़ा वह है"
+      },
+      "options": [
+       {
+        "en": "sealing",
+        "hi": "सील करना"
+       },
+       {
+        "en": "screening the colonies for the gene",
+        "hi": "कॉलोनियों में जीन की छानबीन"
+       },
+       {
+        "en": "plating",
+        "hi": "बिछाना"
+       },
+       {
+        "en": "cutting",
+        "hi": "काटना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Sealing was done.",
+        "hi": "सील करना हुआ।"
+       },
+       {
+        "en": "Screening is what was missing.",
+        "hi": "छानबीन ही छूटी।"
+       },
+       {
+        "en": "Plating was done.",
+        "hi": "बिछाना हुआ।"
+       },
+       {
+        "en": "Cutting was done.",
+        "hi": "काटना हुआ।"
+       }
+      ],
+      "id": "auto-4"
+     }
+    ],
+    "id": "test-c1"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A lab needs many copies of a gene from a few cells. It sets up PCR with primers that flank the gene, a heat-stable polymerase and the four nucleotides, and runs 30 cycles.",
+     "hi": "एक लैब को कुछ कोशिकाओं से एक जीन की बहुत नकलें चाहिए। वह जीन के दोनों ओर मिलते प्राइमर, गर्मी सहता पॉलिमरेज़ और चारों न्यूक्लियोटाइड डालकर 30 चक्र चलाती है।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The primers are needed to",
+       "hi": "प्राइमर चाहिए"
+      },
+      "options": [
+       {
+        "en": "cool the tube",
+        "hi": "ट्यूब ठंडी करने के लिए"
+       },
+       {
+        "en": "separate the strands",
+        "hi": "धागे अलग करने के लिए"
+       },
+       {
+        "en": "mark where copying starts",
+        "hi": "नकल कहाँ से शुरू हो, यह बताने के लिए"
+       },
+       {
+        "en": "build the new strand",
+        "hi": "नया धागा बनाने के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The machine cools.",
+        "hi": "मशीन ठंडी करती है।"
+       },
+       {
+        "en": "Heat separates the strands.",
+        "hi": "गर्मी धागे अलग करती है।"
+       },
+       {
+        "en": "Primers set the start.",
+        "hi": "प्राइमर शुरुआत तय करते हैं।"
+       },
+       {
+        "en": "The polymerase builds.",
+        "hi": "पॉलिमरेज़ बनाता है।"
+       }
+      ],
+      "id": "auto-5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The heat-stable polymerase is needed because",
+       "hi": "गर्मी सहता पॉलिमरेज़ इसलिए चाहिए क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it joins the ends",
+        "hi": "वह सिरे जोड़ता है"
+       },
+       {
+        "en": "it stains the DNA",
+        "hi": "वह DNA रंगता है"
+       },
+       {
+        "en": "it works faster",
+        "hi": "वह तेज़ काम करता है"
+       },
+       {
+        "en": "the separation step would destroy an ordinary one",
+        "hi": "अलगाव का चरण साधारण को नष्ट कर देगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Joining is ligase.",
+        "hi": "जोड़ना लाइगेज़ का काम है।"
+       },
+       {
+        "en": "Staining is separate.",
+        "hi": "रंजन अलग है।"
+       },
+       {
+        "en": "Speed is not the reason.",
+        "hi": "गति कारण नहीं।"
+       },
+       {
+        "en": "Heat would denature an ordinary enzyme.",
+        "hi": "गर्मी साधारण एंज़ाइम बिगाड़ देगी।"
+       }
+      ],
+      "id": "auto-6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Thirty cycles give about",
+       "hi": "तीस चक्र देते हैं लगभग"
+      },
+      "options": [
+       {
+        "en": "a thousand million times the starting DNA",
+        "hi": "शुरुआती DNA का अरब गुना"
+       },
+       {
+        "en": "the same amount",
+        "hi": "उतनी ही मात्रा"
+       },
+       {
+        "en": "half the starting DNA",
+        "hi": "शुरुआती DNA का आधा"
+       },
+       {
+        "en": "30 times the starting DNA",
+        "hi": "शुरुआती DNA का 30 गुना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Doubling thirty times is enormous.",
+        "hi": "तीस बार दोगुना बहुत बड़ा है।"
+       },
+       {
+        "en": "It multiplies.",
+        "hi": "वह कई गुना होता है।"
+       },
+       {
+        "en": "Nothing halves it.",
+        "hi": "कोई आधा नहीं करता।"
+       },
+       {
+        "en": "Doubling is not addition.",
+        "hi": "दोगुना होना जोड़ना नहीं।"
+       }
+      ],
+      "id": "auto-7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If the primers matched a different gene, the tube would hold",
+       "hi": "प्राइमर दूसरे जीन से मिलते तो ट्यूब में होता"
+      },
+      "options": [
+       {
+        "en": "the wanted gene",
+        "hi": "चाहा जीन"
+       },
+       {
+        "en": "copies of that other piece",
+        "hi": "उस दूसरे टुकड़े की नकलें"
+       },
+       {
+        "en": "no DNA",
+        "hi": "DNA नहीं"
+       },
+       {
+        "en": "protein",
+        "hi": "प्रोटीन"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The primers set the piece.",
+        "hi": "प्राइमर टुकड़ा तय करते हैं।"
+       },
+       {
+        "en": "The other piece would be copied.",
+        "hi": "दूसरे टुकड़े की नकल बनती।"
+       },
+       {
+        "en": "DNA is there.",
+        "hi": "DNA वहाँ है।"
+       },
+       {
+        "en": "PCR copies DNA only.",
+        "hi": "PCR सिर्फ़ DNA की नकल बनाता है।"
+       }
+      ],
+      "id": "auto-8"
+     }
+    ],
+    "id": "test-c2"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A company grows a bacterium that makes a human protein in a 1000-litre bioreactor, then separates the cells, purifies the protein, formulates it and fills vials. The vials are tested before sale.",
+     "hi": "एक कंपनी 1000 लीटर जैवक्रियक में मानव प्रोटीन बनाने वाला जीवाणु पालती है, फिर कोशिकाएँ अलग करती, प्रोटीन शुद्ध करती, उसे बनाकर शीशियों में भरती है। बेचने से पहले शीशियाँ जाँची जाती हैं।"
+    },
+    "parts": [
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The bioreactor is stirred and aerated so that",
+       "hi": "जैवक्रियक हिलाया और हवा दी जाती है ताकि"
+      },
+      "options": [
+       {
+        "en": "the cells are separated",
+        "hi": "कोशिकाएँ अलग हों"
+       },
+       {
+        "en": "the vessel stays clean",
+        "hi": "बर्तन साफ़ रहे"
+       },
+       {
+        "en": "the culture gets air and even mixing",
+        "hi": "संवर्धन को हवा और बराबर मिलावट मिले"
+       },
+       {
+        "en": "the product is purified",
+        "hi": "उत्पाद शुद्ध हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Separation is downstream.",
+        "hi": "अलगाव अनुप्रवाह है।"
+       },
+       {
+        "en": "Sterility is a separate step.",
+        "hi": "रोगाणुमुक्तता अलग चरण है।"
+       },
+       {
+        "en": "Air and mixing are the culture's needs.",
+        "hi": "हवा और मिलावट संवर्धन की ज़रूरत है।"
+       },
+       {
+        "en": "Purification is downstream.",
+        "hi": "शुद्धीकरण अनुप्रवाह है।"
+       }
+      ],
+      "id": "auto-9"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Separating the cells from the broth is done by",
+       "hi": "कोशिकाएँ शोरबे से अलग की जाती हैं"
+      },
+      "options": [
+       {
+        "en": "cutting with an enzyme",
+        "hi": "एंज़ाइम से काटकर"
+       },
+       {
+        "en": "running a gel",
+        "hi": "जेल दौड़ाकर"
+       },
+       {
+        "en": "adding primers",
+        "hi": "प्राइमर डालकर"
+       },
+       {
+        "en": "centrifugation or filtration",
+        "hi": "अपकेंद्रण या छनन से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Cutting DNA does not separate cells.",
+        "hi": "DNA काटना कोशिकाएँ अलग नहीं करता।"
+       },
+       {
+        "en": "A gel sorts DNA.",
+        "hi": "जेल DNA छाँटती है।"
+       },
+       {
+        "en": "Primers are for copying.",
+        "hi": "प्राइमर नकल के लिए हैं।"
+       },
+       {
+        "en": "Spinning or filtering separates cells.",
+        "hi": "घुमाना या छानना कोशिकाएँ अलग करता है।"
+       }
+      ],
+      "id": "auto-10"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Purification is done because the broth also contains",
+       "hi": "शुद्धीकरण इसलिए होता है क्योंकि शोरबे में और भी है"
+      },
+      "options": [
+       {
+        "en": "other substances from the cells and the medium",
+        "hi": "कोशिकाओं और माध्यम के दूसरे पदार्थ"
+       },
+       {
+        "en": "only water",
+        "hi": "सिर्फ़ पानी"
+       },
+       {
+        "en": "no protein",
+        "hi": "प्रोटीन नहीं"
+       },
+       {
+        "en": "only the product",
+        "hi": "सिर्फ़ उत्पाद"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Other substances must go.",
+        "hi": "दूसरे पदार्थ हटाने हैं।"
+       },
+       {
+        "en": "Water is not the only thing.",
+        "hi": "सिर्फ़ पानी नहीं है।"
+       },
+       {
+        "en": "The protein is there.",
+        "hi": "प्रोटीन वहाँ है।"
+       },
+       {
+        "en": "The product is mixed.",
+        "hi": "उत्पाद मिला हुआ है।"
+       }
+      ],
+      "id": "auto-11"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The vials are tested before sale so that",
+       "hi": "बेचने से पहले शीशियाँ इसलिए जाँची जाती हैं कि"
+      },
+      "options": [
+       {
+        "en": "the batch looks new",
+        "hi": "बैच नया दिखे"
+       },
+       {
+        "en": "purity, safety and strength are shown",
+        "hi": "शुद्धता, सुरक्षा और शक्ति दिखे"
+       },
+       {
+        "en": "the price can rise",
+        "hi": "कीमत बढ़े"
+       },
+       {
+        "en": "the cells can be reused",
+        "hi": "कोशिकाएँ दोबारा काम आएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Appearance is not quality.",
+        "hi": "दिखावट गुणवत्ता नहीं।"
+       },
+       {
+        "en": "Those three are what testing shows.",
+        "hi": "वे तीन जाँच दिखाती है।"
+       },
+       {
+        "en": "Price is not the reason.",
+        "hi": "कीमत कारण नहीं।"
+       },
+       {
+        "en": "The cells are gone by then.",
+        "hi": "तब तक कोशिकाएँ जा चुकी हैं।"
+       }
+      ],
+      "id": "auto-12"
+     }
+    ],
+    "id": "test-c3"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does the same restriction enzyme have to cut both the gene and the vector?",
+     "hi": "वही प्रतिबंध एंज़ाइम जीन और वाहक दोनों को क्यों काटता है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The enzyme leaves the same sticky ends on both molecules. Only matching ends can pair and be sealed, so cutting both with one enzyme is what lets the gene be joined to the vector at all.",
+     "hi": "एंज़ाइम दोनों अणुओं पर एक जैसे चिपचिपे सिरे छोड़ता है। सिर्फ़ मिलते सिरे जुड़कर सील हो सकते हैं, इसलिए एक ही एंज़ाइम से दोनों काटना ही जीन को वाहक से जोड़ने देता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the ends are the same.",
+      "hi": "सिरे एक जैसे बताए।"
+     },
+     {
+      "en": "Links matching ends to joining.",
+      "hi": "मिलते सिरों को जोड़ने से जोड़ा।"
+     }
+    ],
+    "id": "test-s1"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain in two sentences why a small DNA fragment travels farther than a large one in a gel.",
+     "hi": "दो वाक्यों में बताओ जेल में छोटा DNA टुकड़ा बड़े से दूर क्यों जाता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "All fragments carry nearly the same charge per unit length, so the field pushes them all with a force in proportion to size. The agarose mesh holds a longer fragment back more, so a small fragment slips through faster and ends farther from the well.",
+     "hi": "सारे टुकड़ों पर लंबाई के हिसाब से लगभग एक जैसा आवेश होता है, इसलिए क्षेत्र सबको आकार के अनुपात में धकेलता है। ऐगैरोज़ की जाली लंबे टुकड़े को ज़्यादा रोकती है, इसलिए छोटा टुकड़ा तेज़ी से निकलकर गड्ढे से दूर जाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the charge per length is similar.",
+      "hi": "लंबाई के हिसाब से आवेश एक जैसा बताया।"
+     },
+     {
+      "en": "Says the mesh resists the large one more.",
+      "hi": "जाली बड़े को ज़्यादा रोकती है बताया।"
+     }
+    ],
+    "id": "test-s2"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why must the polymerase in PCR be heat-stable, and what would happen with an ordinary one?",
+     "hi": "PCR में पॉलिमरेज़ को गर्मी सहना क्यों पड़ता है, और साधारण से क्या होता?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Each cycle begins by heating the DNA to separate the strands. An ordinary polymerase would be denatured at that temperature, so it would have to be added again every cycle and the process would be slow and costly. A heat-stable polymerase survives the step and works through many cycles.",
+     "hi": "हर चक्र DNA को गर्म करके धागे अलग करने से शुरू होता है। साधारण पॉलिमरेज़ उस तापमान पर बिगड़ जाएगा, इसलिए उसे हर चक्र में फिर डालना पड़ेगा और काम धीमा और महँगा होगा। गर्मी सहता पॉलिमरेज़ वह चरण सहकर कई चक्र चलता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the heat step denatures protein.",
+      "hi": "गर्म चरण प्रोटीन बिगाड़ता है बताया।"
+     },
+     {
+      "en": "Says a heat-stable one lasts many cycles.",
+      "hi": "गर्मी सहता कई चक्र चलता है बताया।"
+     }
+    ],
+    "id": "test-s3"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "A batch grows well in the tank but gives a poor yield of packed vials. Where would you look first, and why?",
+     "hi": "एक बैच टंकी में अच्छा पलता है पर पैक शीशियों की प्राप्ति कम है। पहले कहाँ देखोगे, और क्यों?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "At the downstream steps, because the tank already did its part. Each of separation, purification and formulation loses some product, and a rough step can lose most of it, so the loss at each step is what explains the gap between the tank and the vials.",
+     "hi": "अनुप्रवाह चरणों में, क्योंकि टंकी अपना काम कर चुकी। अलगाव, शुद्धीकरण और निर्माण में से हर एक कुछ उत्पाद खोता है, और रूखा चरण उसका ज़्यादा भाग खो सकता है, इसलिए हर चरण की छूट ही टंकी और शीशियों के बीच का अंतर समझाती है।"
+    },
+    "rubric": [
+     {
+      "en": "Names the downstream steps.",
+      "hi": "अनुप्रवाह चरण बताए।"
+     },
+     {
+      "en": "Says each step loses product.",
+      "hi": "हर चरण उत्पाद खोता है बताया।"
+     }
+    ],
+    "id": "test-s4"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Explain how a human gene is put into a bacterium and made into a product. Cover the cutting, the vector, the host, PCR and the bioreactor, and use the terms restriction enzyme, sticky ends, selectable marker, primer and downstream processing correctly.",
+     "hi": "समझाओ कि मानव जीन जीवाणु में कैसे डालकर उत्पाद बनाया जाता है। काटना, वाहक, पोषक, PCR और जैवक्रियक शामिल करो, और प्रतिबंध एंज़ाइम, चिपचिपे सिरे, चयन चिह्न, प्राइमर और अनुप्रवाह प्रसंस्करण शब्द सही जगह लो।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The gene is cut out of human DNA with a restriction enzyme that cuts at a known palindromic site, and the same enzyme cuts a plasmid vector, so both molecules carry matching sticky ends. The gene is sealed into the plasmid, and because the vector also carries a selectable marker, the bacteria that took it up can be picked out on a medium that kills the rest. If the gene is scarce it is first amplified by PCR: heating separates the strands, primers that flank the gene attach on cooling, and a heat-stable polymerase builds new strands, so each cycle doubles the copies. The recombinant plasmid is put into a bacterium that accepts it and grows well. The chosen strain is grown in a bioreactor, a large sterile vessel that is stirred and aerated with the temperature and pH held at the values the microbe needs, so the gene is expressed on a large scale. The product is then recovered by downstream processing: the cells are separated from the broth, the protein is purified from the other substances, formulated into a usable form, tested for quality and only then packed. Every stage loses some product, so the yield of the whole chain is what the process is judged on.",
+     "hi": "जीन को मानव DNA से उस प्रतिबंध एंज़ाइम से काटा जाता है जो ज्ञात समलंब जगह पर काटता है, और वही एंज़ाइम प्लास्मिड वाहक को काटता है, इसलिए दोनों अणुओं पर मिलते चिपचिपे सिरे होते हैं। जीन प्लास्मिड में सील किया जाता है, और चूँकि वाहक पर चयन चिह्न भी है, उसे लेने वाले जीवाणु ऐसे माध्यम पर चुने जा सकते हैं जो बाकी को मार देता है। जीन कम हो तो पहले PCR से बढ़ाया जाता है: गर्मी धागे अलग करती है, ठंडा होने पर जीन के दोनों ओर मिलते प्राइमर जुड़ते हैं, और गर्मी सहता पॉलिमरेज़ नए धागे बनाता है, इसलिए हर चक्र नकलें दोगुनी करता है। पुनर्योगज प्लास्मिड ऐसे जीवाणु में डाला जाता है जो उसे स्वीकार करता और अच्छी तरह बढ़ता है। चुना गया संवर्धन जैवक्रियक में पाला जाता है, जो बड़ा रोगाणुमुक्त बर्तन है, हिलाया और हवा दी जाता है और जिसमें तापमान व pH सूक्ष्मजीव की ज़रूरत पर रखे जाते हैं, इसलिए जीन बड़े पैमाने पर व्यक्त होता है। फिर उत्पाद अनुप्रवाह प्रसंस्करण से निकाला जाता है: कोशिकाएँ शोरबे से अलग की जाती हैं, प्रोटीन दूसरे पदार्थों से शुद्ध किया जाता है, काम लायक रूप में बनाया जाता है, गुणवत्ता के लिए जाँचा जाता है और तभी पैक किया जाता है। हर चरण में कुछ उत्पाद छूटता है, इसलिए पूरी शृंखला की प्राप्ति पर प्रक्रिया को परखा जाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Restriction enzyme and matching sticky ends in the cut step.",
+      "hi": "काटने के चरण में प्रतिबंध एंज़ाइम और मिलते चिपचिपे सिरे।"
+     },
+     {
+      "en": "Selectable marker used to pick the right hosts.",
+      "hi": "सही पोषक चुनने के लिए चयन चिह्न।"
+     },
+     {
+      "en": "PCR described with primers and a heat-stable polymerase.",
+      "hi": "प्राइमर और गर्मी सहते पॉलिमरेज़ के साथ PCR बताया।"
+     },
+     {
+      "en": "Bioreactor with stirring, air, temperature and pH.",
+      "hi": "हिलाने, हवा, तापमान और pH वाला जैवक्रियक।"
+     },
+     {
+      "en": "Downstream processing with separation, purification, formulation and testing.",
+      "hi": "अलगाव, शुद्धीकरण, निर्माण और जाँच वाला अनुप्रवाह प्रसंस्करण।"
+     }
+    ],
+    "id": "test-l1"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "lebo109"
+ }
+}

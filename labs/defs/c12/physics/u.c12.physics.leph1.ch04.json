@@ -61,8 +61,9 @@
   {
    "n": "4.8",
    "title": "Force between two parallel currents",
-   "labs": [],
-   "why_no_lab": "Best taught by a diagram of two wires and the worked examples; the force-on-wire lab already shows the push."
+   "labs": [
+    "c12-physics-leph1-ch04-parallel-force"
+   ]
   },
   {
    "n": "4.9",
@@ -931,6 +932,180 @@
      "say": {
       "en": "Raise the current. How does the speed of the coil change?",
       "hi": "धारा बढ़ाओ। कुंडली की चाल कैसे बदलती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12-physics-leph1-ch04-parallel-force",
+   "topic": "4.8",
+   "template": "grapher",
+   "title": {
+    "en": "Force per metre against current",
+    "hi": "धारा के साथ प्रति मीटर बल"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "line",
+    "expr": "a*x",
+    "params": {
+     "a": [
+      0.2,
+      1,
+      0.4
+     ]
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two parallel wires carry current in the same direction. If you double the current in one of them, the force per metre between them",
+      "hi": "दो समांतर तारों में एक ही दिशा में धारा बहती है। उनमें से एक की धारा दोगुनी करने पर उनके बीच प्रति मीटर बल"
+     },
+     "options": [
+      {
+       "id": "double",
+       "en": "doubles",
+       "hi": "दोगुना हो जाता है"
+      },
+      {
+       "id": "same",
+       "en": "stays the same",
+       "hi": "वही रहता है"
+      },
+      {
+       "id": "four",
+       "en": "becomes four times",
+       "hi": "चार गुना हो जाता है"
+      }
+     ],
+     "answer": "double"
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "changed",
+     "say": {
+      "en": "Slide a. It stands for the current in the second wire: the stronger the current, the steeper the line.",
+      "hi": "स्लाइडर a खिसकाओ। यह दूसरे तार की धारा है: धारा जितनी बड़ी, रेखा उतनी तेज़।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:x",
+     "expect": "changed",
+     "say": {
+      "en": "Now slide x along the current axis and read the force per metre at two different currents.",
+      "hi": "अब x को धारा वाली धुरी पर खिसकाओ और दो अलग धाराओं पर प्रति मीटर बल पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Two parallel currents attract each other, and the force per metre is F/L = μ0 I1 I2 / (2π d). It grows with both currents and falls as the separation grows. That is why the graph is a straight line through zero in the current: double the current and the force doubles. Bring the wires closer and the whole line tilts up, because the slope carries 1/d.",
+      "hi": "दो समांतर धाराएँ एक-दूसरे को खींचती हैं, और प्रति मीटर बल F/L = μ0 I1 I2 / (2π d) है। वह दोनों धाराओं से बढ़ता है और दूरी बढ़ने पर घटता है। इसीलिए धारा के साथ ग्राफ़ शून्य से जाती सीधी रेखा है: धारा दोगुनी तो बल दोगुना। तार पास लाओ तो पूरी रेखा ऊपर झुक जाती है, क्योंकि ढाल में 1/d है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Two wires 0.1 m apart carry 5 A each, in the same direction. The force per metre is",
+        "hi": "0.1 मीटर दूर दो तारों में हर एक में 5 ऐम्पियर, एक ही दिशा में बहती है। प्रति मीटर बल है"
+       },
+       "options": [
+        {
+         "en": "5 × 10⁻⁵ N m⁻¹",
+         "hi": "5 × 10⁻⁵ न्यूटन प्रति मीटर"
+        },
+        {
+         "en": "2.5 × 10⁻⁵ N m⁻¹",
+         "hi": "2.5 × 10⁻⁵ न्यूटन प्रति मीटर"
+        },
+        {
+         "en": "5 × 10⁻⁴ N m⁻¹",
+         "hi": "5 × 10⁻⁴ न्यूटन प्रति मीटर"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "F/L = 2 × 10⁻⁷ × 5 × 5 ÷ 0.1 = 5 × 10⁻⁵.",
+        "hi": "F/L = 2 × 10⁻⁷ × 5 × 5 ÷ 0.1 = 5 × 10⁻⁵।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That forgets one factor of the current.",
+         "hi": "वह धारा का एक गुणक भूल जाता है।"
+        },
+        {
+         "en": "A power of ten out.",
+         "hi": "एक घात बाहर।"
+        },
+        {
+         "en": "The currents are parallel, so the force is not zero.",
+         "hi": "धाराएँ समांतर हैं, इसलिए बल शून्य नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "If the two wires carry current in opposite directions, the force between them is",
+        "hi": "दो तारों में धारा उलटी दिशाओं में बहे तो उनके बीच बल"
+       },
+       "options": [
+        {
+         "en": "repulsive",
+         "hi": "धक्का देने वाला"
+        },
+        {
+         "en": "attractive",
+         "hi": "खींचने वाला"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "along the wires",
+         "hi": "तारों के साथ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Antiparallel currents repel.",
+        "hi": "उलटी धाराएँ धकेलती हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Attraction needs the currents to run the same way.",
+         "hi": "खिंचाव के लिए धाराएँ एक ही दिशा में चाहिए।"
+        },
+        {
+         "en": "The currents still cross the other's field.",
+         "hi": "धाराएँ फिर भी दूसरे का क्षेत्र काटती हैं।"
+        },
+        {
+         "en": "The force is sideways, not along the wires.",
+         "hi": "बल बग़ल में है, तारों के साथ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Halve the slider and look at the slope. Then try to find the slider value that would give the same force at twice the separation.",
+      "hi": "स्लाइडर आधा करो और ढाल देखो। फिर वह मान खोजो जो दोगुनी दूरी पर वही बल दे।"
      }
     }
    ]

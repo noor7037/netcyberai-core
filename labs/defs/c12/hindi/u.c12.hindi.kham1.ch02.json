@@ -1,0 +1,187 @@
+{
+ "chapter_key": "u.c12.hindi.kham1.ch02",
+ "class": 12,
+ "subject_id": "hindi",
+ "title": "पत्रकारीय लेखन के विविध रूप और लेखन प्रक्रिया",
+ "source": "https://ncert.nic.in/textbook/pdf/kham1ps.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "पत्रकारीय लेखन के विविध रूप",
+   "labs": [],
+   "why_no_lab": "यह खंड रूपों की पहचान कराता है; रिपोर्ट का ढाँचा अगले खंड के लैब में बनता है।"
+  },
+  {
+   "n": "2",
+   "title": "लेखन प्रक्रिया",
+   "labs": [
+    "c12-hindi-kham1-ch02-report-frame"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c12-hindi-kham1-ch02-report-frame",
+   "topic": "2",
+   "template": "lekhan",
+   "title": {
+    "en": "Build a news report",
+    "hi": "समाचार रिपोर्ट का ढाँचा बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "form": {
+     "en": "a news report",
+     "hi": "समाचार रिपोर्ट"
+    },
+    "mode": "order",
+    "parts": [
+     {
+      "id": "head",
+      "label": {
+       "en": "headline",
+       "hi": "शीर्षक"
+      },
+      "line": {
+       "en": "Burst pipe floods market lane",
+       "hi": "फटी पाइप से बाज़ार की गली डूबी"
+      }
+     },
+     {
+      "id": "lead",
+      "label": {
+       "en": "the five Ws",
+       "hi": "पाँच प्रश्न"
+      },
+      "line": {
+       "en": "Who, what, when, where, why in one paragraph",
+       "hi": "कौन, क्या, कब, कहाँ, क्यों: एक परिच्छेद"
+      }
+     },
+     {
+      "id": "detail",
+      "label": {
+       "en": "the details",
+       "hi": "विवरण"
+      },
+      "line": {
+       "en": "Shops shut for a day, water pumped out",
+       "hi": "दुकानें एक दिन बंद, पानी निकाला गया"
+      }
+     },
+     {
+      "id": "quote",
+      "label": {
+       "en": "a witness's words",
+       "hi": "गवाह का कथन"
+      },
+      "line": {
+       "en": "“Water reached my knees,” said a shopkeeper",
+       "hi": "“पानी घुटनों तक आ गया,” दुकानदार ने कहा"
+      }
+     },
+     {
+      "id": "close",
+      "label": {
+       "en": "the follow-up",
+       "hi": "आगे की खबर"
+      },
+      "line": {
+       "en": "Repair work begins on Tuesday",
+       "hi": "मरम्मत मंगलवार से शुरू"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does a reporter do before writing a report?",
+      "hi": "रिपोर्ट लिखने से पहले पत्रकार क्या करता है?"
+     },
+     "options": [
+      {
+       "id": "gather",
+       "en": "Gathers the facts",
+       "hi": "तथ्य इकट्ठा करता है"
+      },
+      {
+       "id": "print",
+       "en": "Prints it straight away",
+       "hi": "सीधे छाप देता है"
+      }
+     ],
+     "answer": "gather"
+    },
+    {
+     "kind": "do",
+     "target": "slot:lead",
+     "expect": "placed:right",
+     "say": {
+      "en": "Fill the second slot: the opening paragraph with the five questions.",
+      "hi": "दूसरा खाना भरो: पाँच प्रश्न वाला मुख्य परिच्छेद।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Journalistic writing is a process: gather the facts, check them, arrange them by importance, then write the report. The first paragraph gives the answers to the five questions, and the details and a witness's words come after it.",
+      "hi": "पत्रकारीय लेखन की प्रक्रिया है: तथ्य इकट्ठा करना, उन्हें जाँचना, महत्व के क्रम में रखना, फिर रिपोर्ट लिखना। रिपोर्ट का पहला परिच्छेद पाँच प्रश्नों के उत्तर देता है, और बाद में विवरण तथा प्रत्यक्षदर्शी का कथन आता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does a report's opening paragraph give?",
+        "hi": "रिपोर्ट का मुख्य परिच्छेद क्या देता है?"
+       },
+       "options": [
+        {
+         "en": "The answers to the five questions together",
+         "hi": "पाँच प्रश्नों के उत्तर एक साथ"
+        },
+        {
+         "en": "Only the writer's opinion",
+         "hi": "सिर्फ़ लेखक की राय"
+        },
+        {
+         "en": "An advertisement",
+         "hi": "विज्ञापन"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The opening paragraph tells the reader the whole news at once.",
+        "hi": "मुख्य परिच्छेद पाठक को पूरी खबर एक साथ बता देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A report carries facts, not opinion.",
+         "hi": "रिपोर्ट में राय नहीं, तथ्य चलते हैं।"
+        },
+        {
+         "en": "An advertisement is a different thing.",
+         "hi": "विज्ञापन अलग होता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the other slots and write the five questions for one piece of news from your lane.",
+      "hi": "बाकी खाने भरो और अपने मोहल्ले की एक खबर के पाँच प्रश्न लिखो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

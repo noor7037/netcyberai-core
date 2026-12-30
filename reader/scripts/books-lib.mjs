@@ -30,6 +30,20 @@ export function bookFolders(root = path.join(READER, 'content')) {
   return out;
 }
 
+// The lab defs of one chapter. A chapter defined only in sections (u…ch01.s1.json and .s2.json, two lessons of one
+// chapter) has no chNN.json of its own: its parts are read and merged, in section order. Throws when there is neither.
+export function readChapterDef(defsDir, file) {
+  const own = path.join(defsDir, file);
+  if (fs.existsSync(own)) return readJson(own);
+  const stem = file.replace(/\.json$/, '');
+  const parts = (fs.existsSync(defsDir) ? fs.readdirSync(defsDir) : [])
+    .filter((x) => x.startsWith(`${stem}.s`) && /^\d+\.json$/.test(x.slice(stem.length + 2)))
+    .sort((a, b) => parseInt(a.slice(stem.length + 2), 10) - parseInt(b.slice(stem.length + 2), 10));
+  if (!parts.length) throw new Error(`no lab defs for ${file}`);
+  const defs = parts.map((x) => readJson(path.join(defsDir, x)));
+  return { ...defs[0], chapter_key: stem, topics: defs.flatMap((d) => d.topics || []), labs: defs.flatMap((d) => d.labs || []) };
+}
+
 // One book's index from its folder, the lab defs (the syllabus: a planned chapter has no reader file yet) and book.json.
 // The book codes of a book: its own (from its id) and those of any later parts (book.json "parts").
 export const bookCodes = (meta) => [String(meta.id).split('.')[1], ...(Array.isArray(meta.parts) ? meta.parts : [])];
@@ -47,7 +61,15 @@ export function buildBook(folder, { labsRoot = path.join(ROOT, 'labs/defs') } = 
   const chapterDefs = [];
   let offset = 0;
   for (const code of bookCodes(meta)) {
-    const pick = (kind) => defsAll.filter((f) => new RegExp(`^u\\.${folder.cls}\\.${folder.subject}\\.${code}\\.${kind}\\d\\d\\.json$`).test(f)).sort();
+    // A chapter is a chapter even when its syllabus is defined in sections: u…ch07.s1.json and u…ch07.s2.json are two
+    // defs of one chapter, whose key is u…ch07. Matching only ch07.json made 19 Class 12 chapters invisible (main,
+    // 24 Dec 2026), the third time an instrument's blind spot read as missing data.
+    const pick = (kind) => {
+      const re = new RegExp(`^u\\.${folder.cls}\\.${folder.subject}\\.${code}\\.${kind}(\\d\\d)(?:\\.s\\d+)?\\.json$`);
+      const keys = new Set();
+      for (const f of defsAll) { const m = f.match(re); if (m) keys.add(`u.${folder.cls}.${folder.subject}.${code}.${kind}${m[1]}.json`); }
+      return [...keys].sort();
+    };
     const numbered = pick('ch');
     const nums = numbered.map((f) => +f.match(/\.ch(\d\d)\.json$/)[1]);
     const shift = nums.length && Math.min(...nums) > offset ? 0 : offset; // a part whose files already number on (Class 9 Maths iemh2.ch09) keeps its numbers
@@ -61,7 +83,7 @@ export function buildBook(folder, { labsRoot = path.join(ROOT, 'labs/defs') } = 
   // classes, where a "coming soon" row means nothing to the child); other books list the whole syllabus.
   const visibleDefs = meta.list === 'built' ? chapterDefs.filter((f) => fs.existsSync(path.join(folder.dir, f))) : chapterDefs;
   const chapters = visibleDefs.map((f) => {
-    const def = readJson(path.join(defsDir, f));
+    const def = readChapterDef(defsDir, f);
     const number = numberOf.get(f);
     const rel = `${folder.rel}/${f}`;
     const out = { key: def.chapter_key, number, title: { en: def.title, hi: def.title }, file: null, topics: 0, minutes: 0, image: null, topic_titles: [], catalog_key: catalog[number] ?? null };

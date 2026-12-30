@@ -9,7 +9,7 @@
     { "n": "1", "title": "Beginnings: how the Harappan story is dated", "labs": ["c12-history-lehs1-ch01-timeline"], "why_no_lab": null },
     { "n": "2", "title": "Subsistence strategies: what people grew and hunted", "labs": ["c12-history-lehs1-ch01-food"], "why_no_lab": null },
     { "n": "3", "title": "Mohenjodaro: a planned urban centre", "labs": ["c12-history-lehs1-ch01-city"], "why_no_lab": null },
-    { "n": "4", "title": "Tracking social differences through burials", "labs": [], "why_no_lab": "Burial evidence is read through photographs and careful reasoning; a lab would only guess at people's status." },
+    { "n": "4", "title": "Tracking social differences through burials", "labs": ["c12-history-lehs1-ch01-burials"], "why_no_lab": null },
     { "n": "5", "title": "Finding out about craft production: beads", "labs": ["c12-history-lehs1-ch01-beads"], "why_no_lab": null },
     { "n": "6", "title": "Procuring materials from the subcontinent and beyond", "labs": ["c12-history-lehs1-ch01-trade"], "why_no_lab": null },
     { "n": "7", "title": "Seals, script and weights", "labs": [], "why_no_lab": "The script is still not read, so no lab can teach a reading; seals are best seen as photographs." },
@@ -450,6 +450,208 @@
           ]
         },
         { "kind": "explore", "say": { "en": "Play the scenario again and choose the attack path. Which evidence would a historian still need to test that idea?", "hi": "परिदृश्य फिर से खेलो और हमले वाला रास्ता चुनो। इस विचार को परखने के लिए इतिहासकार को और कौन-सा सबूत चाहिए?" } }
+      ]
+    },
+    {
+      "id": "c12-history-lehs1-ch01-burials",
+      "topic": "4",
+      "template": "sort",
+      "title": { "en": "What does a grave tell us?", "hi": "कब्र हमें क्या बताती है?" },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "high",
+            "label": {
+              "en": "Suggests more resources",
+              "hi": "ज़्यादा संसाधन का संकेत"
+            }
+          },
+          {
+            "id": "plain",
+            "label": {
+              "en": "Looks like a common burial",
+              "hi": "आम कब्र जैसी"
+            }
+          },
+          {
+            "id": "unsure",
+            "label": {
+              "en": "Cannot say from this grave",
+              "hi": "इस कब्र से कुछ नहीं कह सकते"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "coffin",
+            "text": {
+              "en": "A grave with a wooden coffin",
+              "hi": "लकड़ी के ताबूत वाली कब्र"
+            },
+            "bin": "high",
+            "why": {
+              "en": "A coffin needs good wood and extra work, so it is read as a family with more resources than most.",
+              "hi": "ताबूत में अच्छी लकड़ी और ज़्यादा मेहनत लगती है, इसलिए इसे ज़्यादा संसाधन वाले परिवार का संकेत माना जाता है।"
+            }
+          },
+          {
+            "id": "mirror",
+            "text": {
+              "en": "A grave with a copper mirror and beads",
+              "hi": "ताँबे का दर्पण और मनके वाली कब्र"
+            },
+            "bin": "high",
+            "why": {
+              "en": "Copper and beads were valuables, some brought from far away, and burying them means giving them up.",
+              "hi": "ताँबा और मनके कीमती थे, कुछ तो दूर से आते थे, और उन्हें दफ़नाने का मतलब है उन्हें छोड़ देना।"
+            }
+          },
+          {
+            "id": "pot",
+            "text": {
+              "en": "A grave with one plain pot",
+              "hi": "एक सादे बर्तन वाली कब्र"
+            },
+            "bin": "plain",
+            "why": {
+              "en": "Most Harappan graves hold a few pots and little else, so this is the everyday burial of the town.",
+              "hi": "ज़्यादातर हड़प्पाई कब्रों में कुछ बर्तन ही मिलते हैं, इसलिए यह नगर की आम कब्र है।"
+            }
+          },
+          {
+            "id": "child",
+            "text": {
+              "en": "A child's grave with shell bangles",
+              "hi": "सीप की चूड़ियों वाली बच्चे की कब्र"
+            },
+            "bin": "high",
+            "why": {
+              "en": "A child has no rank of its own, so jewellery in the grave points to the family's wealth.",
+              "hi": "बच्चे का अपना कोई दर्जा नहीं होता, इसलिए कब्र में गहने परिवार की संपत्ति बताते हैं।"
+            }
+          },
+          {
+            "id": "disturbed",
+            "text": {
+              "en": "A grave whose bones were disturbed long ago",
+              "hi": "जिसकी हड्डियाँ बहुत पहले हिल गईं"
+            },
+            "bin": "unsure",
+            "why": {
+              "en": "Once a grave is disturbed we cannot tell what was placed in it, so it cannot be compared with the others.",
+              "hi": "कब्र एक बार बिगड़ जाए तो पता नहीं चलता कि उसमें क्या रखा गया था, इसलिए इसकी तुलना नहीं हो सकती।"
+            }
+          },
+          {
+            "id": "empty",
+            "text": {
+              "en": "A grave where no goods were found",
+              "hi": "जिसमें कोई सामान नहीं मिला"
+            },
+            "bin": "unsure",
+            "why": {
+              "en": "Nothing found may mean nothing was buried, or that it rotted or was missed. The absence proves neither wealth nor poverty.",
+              "hi": "कुछ न मिलने का मतलब हो सकता है कुछ रखा ही न गया हो, या वह सड़ गया या छूट गया। खाली होना न अमीरी साबित करता है, न गरीबी।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Do the grandest grave goods always mean the highest rank?",
+            "hi": "क्या सबसे शानदार कब्र का सामान हमेशा सबसे ऊँचा दर्जा बताता है?"
+          },
+          "options": [
+            {
+              "id": "yes",
+              "en": "Yes, always",
+              "hi": "हाँ, हमेशा"
+            },
+            {
+              "id": "no",
+              "en": "Not always",
+              "hi": "हमेशा नहीं"
+            }
+          ],
+          "answer": "no"
+        },
+        {
+          "kind": "do",
+          "target": "bin:high",
+          "expect": "correct:coffin",
+          "say": {
+            "en": "Pick the coffin grave, then tap 'Suggests more resources'.",
+            "hi": "ताबूत वाली कब्र उठाओ, फिर 'ज़्यादा संसाधन का संकेत' पर टैप करो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "bin:unsure",
+          "expect": "correct:disturbed",
+          "say": {
+            "en": "Now put the disturbed grave in 'Cannot say from this grave'.",
+            "hi": "अब बिगड़ी हुई कब्र को 'इस कब्र से कुछ नहीं कह सकते' में रखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Grave goods show what a family could afford to give up, and a coffin or a copper mirror suggests more than most. But a disturbed or empty grave tells us nothing, because the goods may be gone rather than never given. So archaeologists compare many graves, and say 'cannot say' when the evidence does not carry them further.",
+            "hi": "कब्र का सामान बताता है कि परिवार क्या छोड़ सकता था, और ताबूत या ताँबे का दर्पण ज़्यादातर से ज़्यादा बताता है। पर बिगड़ी या खाली कब्र कुछ नहीं बताती, क्योंकि सामान चला गया हो सकता है, कभी रखा ही न हो। इसलिए पुरातत्वविद् कई कब्रों की तुलना करते हैं, और जहाँ सबूत आगे न ले जाए वहाँ 'कुछ नहीं कह सकते' कहते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which grave is the weakest evidence that a family had high status?",
+                "hi": "कौन-सी कब्र परिवार के ऊँचे दर्जे का सबसे कमज़ोर सबूत है?"
+              },
+              "options": [
+                {
+                  "en": "A grave with a copper mirror",
+                  "hi": "ताँबे के दर्पण वाली कब्र"
+                },
+                {
+                  "en": "A grave where no goods were found",
+                  "hi": "जिसमें कोई सामान नहीं मिला"
+                },
+                {
+                  "en": "A grave with a wooden coffin",
+                  "hi": "लकड़ी के ताबूत वाली कब्र"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "A grave with nothing found cannot be read either way: the goods may have rotted or been missed.",
+                "hi": "जिसमें कुछ न मिला, उसे किसी तरह नहीं पढ़ा जा सकता: सामान सड़ गया हो या छूट गया हो।"
+              },
+              "wrong": [
+                {
+                  "en": "Copper came from far away, so a mirror is real evidence of valuables.",
+                  "hi": "ताँबा दूर से आता था, इसलिए दर्पण कीमती सामान का असली सबूत है।"
+                },
+                "",
+                {
+                  "en": "A coffin needs rare wood and extra labour, which is evidence of resources.",
+                  "hi": "ताबूत में दुर्लभ लकड़ी और ज़्यादा मेहनत लगती है, जो संसाधन का सबूत है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Sort the empty grave into 'Looks like a common burial' and read why it is not allowed there.",
+            "hi": "खाली कब्र को 'आम कब्र जैसी' में रखकर देखो और पढ़ो कि वहाँ क्यों नहीं जाने दिया।"
+          }
+        }
       ]
     }
   ],

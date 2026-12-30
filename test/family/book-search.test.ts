@@ -38,6 +38,32 @@ describe('the generated search index (C505)', () => {
   });
 });
 
+describe('a chapter whose labs are kept in section files (C677)', () => {
+  type Lab = { id: string; chapter_key: string; file: string };
+  const defs = path.join(ROOT, 'labs/defs/c12/english');
+  it('reads as one chapter with the labs of every section, and the lab list names the chapter the child reads', async () => {
+    // @ts-expect-error -- a plain .mjs script, no types
+    const lib = await import('../../reader/scripts/books-lib.mjs');
+    const part = (s: string) => JSON.parse(readFileSync(path.join(defs, `u.c12.english.lefl1.ch01.${s}.json`), 'utf8')) as { topics: unknown[]; labs: { id: string }[] };
+    const def = lib.readChapterDef(defs, 'u.c12.english.lefl1.ch01.json') as { chapter_key: string; topics: unknown[]; labs: { id: string }[] };
+    expect(def.chapter_key).toBe('u.c12.english.lefl1.ch01');
+    expect(def.topics).toEqual([...part('s1').topics, ...part('s2').topics]);
+    expect(def.labs.map((l) => l.id)).toEqual([...part('s1').labs, ...part('s2').labs].map((l) => l.id));
+    expect(() => lib.readChapterDef(defs, 'u.c12.english.lefl1.ch99.json')).toThrow();
+    const listed = (JSON.parse(readFileSync(path.join(ROOT, 'labs/index.json'), 'utf8')) as { labs: Lab[] }).labs;
+    expect(listed.filter((l) => l.chapter_key === def.chapter_key).map((l) => l.id).sort()).toEqual(def.labs.map((l) => l.id).sort());
+    expect(listed.filter((l) => /\.s\d+$/.test(l.chapter_key))).toEqual([]);
+  });
+
+  it('a Class 12 English chapter is linked to the CBSE lesson of the same name', () => {
+    const index = JSON.parse(readFileSync(path.join(ROOT, 'reader/content/c12/english/index.json'), 'utf8')) as { chapters: { title: { en: string }; catalog_key: string | null }[] };
+    const rows = readFileSync(path.join(ROOT, 'data/catalog/cbse-2026-27-classes-11-12-commerce-humanities-languages.csv'), 'utf8').split('\n').map((l) => l.split(','));
+    const linked = index.chapters.filter((c) => c.catalog_key);
+    expect(linked).toHaveLength(9);
+    for (const c of linked) expect(rows.find((r) => r[5] === c.catalog_key)?.[8].toLowerCase(), c.catalog_key!).toBe(c.title.en.toLowerCase());
+  });
+});
+
 describe('the words (C505)', () => {
   it('stems English plurals and endings the same way', () => {
     expect(stem('reflection')).toBe(stem('reflected'));

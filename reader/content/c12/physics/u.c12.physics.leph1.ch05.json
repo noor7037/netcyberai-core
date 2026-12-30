@@ -1,0 +1,6072 @@
+{
+ "chapter_key": "u.c12.physics.leph1.ch05",
+ "class": 12,
+ "subject_id": "physics",
+ "book": "leph1",
+ "number": 5,
+ "title": {
+  "en": "Magnetism and Matter",
+  "hi": "चुंबकत्व और पदार्थ"
+ },
+ "big_idea": {
+  "en": "A magnet is a field with no ends: its lines close on themselves, so there is no single pole anywhere. That one fact gives Gauss's law for magnetism, and the way materials answer the field sorts them into dia-, para- and ferromagnets.",
+  "hi": "चुंबक वह क्षेत्र है जिसके सिरे नहीं: उसकी रेखाएँ अपने आप में बंद होती हैं, इसलिए कहीं अकेला ध्रुव नहीं। यही एक बात चुंबकत्व के लिए गाउस का नियम देती है, और पदार्थ क्षेत्र को जो जवाब देते हैं उससे वे डाया-, पैरा- और फ़ेरोचुंबक में बँट जाते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Draw and read the field lines of a bar magnet.",
+   "hi": "दंड चुंबक की क्षेत्र रेखाएँ बनाना और पढ़ना।"
+  },
+  {
+   "en": "Find the torque and energy of a dipole in a field.",
+   "hi": "क्षेत्र में द्विध्रुव का बलाघूर्ण और ऊर्जा निकालना।"
+  },
+  {
+   "en": "State Gauss's law for magnetism and use it to rule out a single pole.",
+   "hi": "चुंबकत्व के लिए गाउस का नियम लिखना और उससे अकेला ध्रुव न होना बताना।"
+  },
+  {
+   "en": "Use M, H, χ and μr on a material.",
+   "hi": "किसी पदार्थ पर M, H, χ और μr लगाना।"
+  },
+  {
+   "en": "Sort materials into dia-, para- and ferromagnetic with the right sign of χ.",
+   "hi": "पदार्थों को सही χ चिह्न के साथ डाया-, पैरा- और फ़ेरोचुंबकीय में बाँटना।"
+  }
+ ],
+ "minutes": 135,
+ "hook": {
+  "scene": {
+   "en": "Noor's toolbox has a screwdriver whose tip lifts a screw and then drops it when he taps it, and a second screwdriver that never lifts anything.",
+   "hi": "नूर के औज़ार के डिब्बे में एक पेचकस है जिसकी नोक पेच उठा लेती है और थपकी देने पर गिरा देती है, और दूसरा पेचकस जो कभी कुछ नहीं उठाता।"
+  },
+  "question": {
+   "en": "Why does one tip become a magnet and the other not?",
+   "hi": "एक नोक चुंबक क्यों बन जाती है और दूसरी नहीं?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Introduction",
+    "hi": "परिचय"
+   },
+   "short": {
+    "en": "Magnets and their poles",
+    "hi": "चुंबक और उनके ध्रुव"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Say what a magnet does and how its poles behave.",
+     "hi": "चुंबक क्या करता है और उसके ध्रुव कैसे बरतते हैं, बताना।"
+    },
+    {
+     "en": "Say why a compass needle points north.",
+     "hi": "कंपास की सुई उत्तर क्यों दिखाती है, बताना।"
+    }
+   ],
+   "ncert": [
+    "5.1"
+   ],
+   "terms": [
+    {
+     "en": "Magnetic pole",
+     "hi": "चुंबकीय ध्रुव",
+     "gloss": {
+      "en": "The end of a magnet where its pull is strongest, north or south.",
+      "hi": "चुंबक का सिरा जहाँ खिंचाव सबसे तेज़ है, उत्तर या दक्षिण।"
+     }
+    },
+    {
+     "en": "Like poles",
+     "hi": "समान ध्रुव",
+     "gloss": {
+      "en": "Two norths or two souths, which push each other apart.",
+      "hi": "दो उत्तर या दो दक्षिण, जो एक-दूसरे को धकेलते हैं।"
+     }
+    },
+    {
+     "en": "Earth's magnetic field",
+     "hi": "पृथ्वी का चुंबकीय क्षेत्र",
+     "gloss": {
+      "en": "The field of the earth that turns a free compass needle to the north.",
+      "hi": "पृथ्वी का क्षेत्र जो खुली कंपास सुई को उत्तर की तरफ़ घुमाता है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 4.10: a coil in a field feels a torque",
+      "hi": "टॉपिक 4.10: क्षेत्र में कुंडली बलाघूर्ण महसूस करती है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A galvanometer's pointer turns because",
+       "hi": "गैल्वेनोमीटर की सुई घूमती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "a current in a field makes a torque",
+        "hi": "क्षेत्र में धारा बलाघूर्ण बनाती है"
+       },
+       {
+        "en": "the coil heats",
+        "hi": "कुंडली गरम होती है"
+       },
+       {
+        "en": "the magnet melts",
+        "hi": "चुंबक पिघलता है"
+       },
+       {
+        "en": "the spring carries current",
+        "hi": "कमानी धारा ढोती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is the working principle.",
+        "hi": "यही काम का सिद्धांत है।"
+       },
+       {
+        "en": "Heat is a side effect.",
+        "hi": "गरमी अलग असर है।"
+       },
+       {
+        "en": "Nothing melts.",
+        "hi": "कुछ नहीं पिघलता।"
+       },
+       {
+        "en": "The spring only restores.",
+        "hi": "कमानी सिर्फ़ लौटाती है।"
+       }
+      ],
+      "id": "t01-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A fridge magnet holds a shopping list through the steel door, yet the same magnet does nothing to the aluminium foil beside it.",
+      "hi": "फ़्रिज का चुंबक स्टील के दरवाज़े पर सूची टाँगे रखता है, पर वही चुंबक बगल की एल्युमिनियम फ़ॉइल से कुछ नहीं करता।"
+     },
+     "question": {
+      "en": "Why does a magnet pull some metals and ignore others?",
+      "hi": "चुंबक कुछ धातुओं को क्यों खींचता है और बाकी को अनदेखा करता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two poles, never one",
+      "hi": "दो ध्रुव, एक कभी नहीं"
+     },
+     "plain": {
+      "en": "Every magnet has a north end and a south end, and they cannot be separated: cut a magnet in half and each piece has both poles again.",
+      "hi": "हर चुंबक का उत्तर सिरा और दक्षिण सिरा होता है, और वे अलग नहीं हो सकते: चुंबक को आधा काटो तो हर टुकड़े में फिर दोनों ध्रुव होते हैं।"
+     },
+     "body": [
+      {
+       "en": "Like poles repel and unlike poles attract. A free needle lines up north-south because the earth itself is a huge magnet, with its magnetic south near the geographic north.",
+       "hi": "समान ध्रुव धकेलते हैं और असमान खींचते हैं। खुली सुई उत्तर-दक्षिण में बैठती है क्योंकि पृथ्वी ख़ुद एक बड़ा चुंबक है, जिसका चुंबकीय दक्षिण भौगोलिक उत्तर के पास है।"
+      },
+      {
+       "en": "A magnet pulls iron, cobalt and nickel strongly and most other metals hardly at all. That difference is what the last topics of this chapter explain with the tiny magnets inside the material.",
+       "hi": "चुंबक लोहा, कोबाल्ट और निकल को ज़ोर से खींचता है और बाकी धातुओं को लगभग नहीं। यही फ़र्क़ अध्याय के आख़िरी टॉपिक पदार्थ के अंदर के छोटे चुंबकों से समझाते हैं।"
+      },
+      {
+       "en": "The pull weakens quickly with distance and acts without touching, so a magnet is described by a field, just as a charge is.",
+       "hi": "खिंचाव दूरी से तेज़ी से कमज़ोर होता है और बिना छुए लगता है, इसलिए चुंबक को क्षेत्र से बताया जाता है, जैसे चार्ज को।"
+      }
+     ],
+     "board": {
+      "en": "Two poles always; like repel, unlike attract; the earth is a magnet.",
+      "hi": "दो ध्रुव हमेशा; समान धकेलते, असमान खींचते; पृथ्वी एक चुंबक है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Poles and the earth's field",
+      "hi": "ध्रुव और पृथ्वी का क्षेत्र"
+     },
+     "caption": {
+      "en": "The upper panel shows two magnets with like poles repelling and unlike poles attracting; the lower panel shows a compass needle lining up with the earth's field.",
+      "hi": "ऊपर वाला खाना दो चुंबक दिखाता है जिनमें समान ध्रुव धकेलते और असमान खींचते हैं; नीचे वाला खाना पृथ्वी के क्षेत्र में सीधी होती कंपास सुई दिखाता है।"
+     },
+     "alt": {
+      "en": "Two panels: like poles repelling and unlike poles attracting above, and a compass needle along the earth's field below.",
+      "hi": "दो खाने: ऊपर समान ध्रुव धकेलते और असमान खींचते, नीचे पृथ्वी के क्षेत्र के साथ कंपास सुई।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "What only a magnet does",
+       "hi": "जो सिर्फ़ चुंबक करता है"
+      },
+      "s1": {
+       "en": "a magnet pulls iron with no contact",
+       "hi": "चुंबक बिना छुए लोहा खींचता है"
+      },
+      "s2": {
+       "en": "it has two poles, never one",
+       "hi": "उसके दो ध्रुव, एक कभी नहीं"
+      },
+      "s3": {
+       "en": "like poles push, unlike pull",
+       "hi": "समान ध्रुव धकेलते, असमान खींचते"
+      },
+      "s4": {
+       "en": "a free needle lines up north-south",
+       "hi": "खुली सुई उत्तर-दक्षिण में बैठती है"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A magnet is cut into three pieces. How many poles do the pieces have together?",
+      "hi": "एक चुंबक तीन टुकड़ों में काटा जाता है। टुकड़ों में मिलाकर कितने ध्रुव हैं?"
+     },
+     "steps": [
+      {
+       "en": "Each piece has a north and a south.",
+       "hi": "हर टुकड़े में उत्तर और दक्षिण है।"
+      },
+      {
+       "en": "Three pieces give six poles.",
+       "hi": "तीन टुकड़े छह ध्रुव देते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Six poles, and no piece has only one.",
+      "hi": "छह ध्रुव, और किसी टुकड़े में सिर्फ़ एक नहीं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "How many north poles are there in the three pieces?",
+       "hi": "तीन टुकड़ों में कितने उत्तर ध्रुव हैं?"
+      },
+      "shown": [
+       {
+        "en": "Each piece has one of each.",
+        "hi": "हर टुकड़े में एक-एक है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The north poles number",
+        "hi": "उत्तर ध्रुव हैं"
+       },
+       "options": [
+        {
+         "en": "two",
+         "hi": "दो"
+        },
+        {
+         "en": "three",
+         "hi": "तीन"
+        },
+        {
+         "en": "one",
+         "hi": "एक"
+        },
+        {
+         "en": "six",
+         "hi": "छह"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Three pieces give three.",
+         "hi": "तीन टुकड़े तीन देते हैं।"
+        },
+        {
+         "en": "One per piece.",
+         "hi": "हर टुकड़े में एक।"
+        },
+        {
+         "en": "Cutting makes more, not fewer.",
+         "hi": "काटने से बढ़ते हैं, घटते नहीं।"
+        },
+        {
+         "en": "That counts both poles.",
+         "hi": "वह दोनों ध्रुव गिनता है।"
+        }
+       ],
+       "id": "t01-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A north pole brought near a north pole",
+       "hi": "उत्तर ध्रुव के पास उत्तर ध्रुव लाने पर"
+      },
+      "options": [
+       {
+        "en": "does nothing",
+        "hi": "कुछ नहीं करता"
+       },
+       {
+        "en": "makes it neutral",
+        "hi": "उसे उदासीन बनाता है"
+       },
+       {
+        "en": "repels it",
+        "hi": "उसे धकेलता है"
+       },
+       {
+        "en": "attracts it",
+        "hi": "उसे खींचता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There is a force.",
+        "hi": "बल लगता है।"
+       },
+       {
+        "en": "Poles do not cancel here.",
+        "hi": "यहाँ ध्रुव नहीं कटते।"
+       },
+       {
+        "en": "Like poles repel.",
+        "hi": "समान ध्रुव धकेलते हैं।"
+       },
+       {
+        "en": "Attraction needs unlike poles.",
+        "hi": "खिंचाव के लिए असमान ध्रुव चाहिए।"
+       }
+      ],
+      "id": "t01-g1"
+     },
+     "hint": {
+      "en": "Same or different?",
+      "hi": "एक जैसे या अलग?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A magnet can have only a north pole.",
+      "hi": "चुंबक में सिर्फ़ उत्तर ध्रुव हो सकता है।"
+     },
+     "right": {
+      "en": "Poles always come in pairs: cut a magnet and each piece has both poles again.",
+      "hi": "ध्रुव हमेशा जोड़ी में आते हैं: चुंबक काटो तो हर टुकड़े में फिर दोनों ध्रुव होते हैं।"
+     },
+     "why": {
+      "en": "No one has ever found a single magnetic pole, however finely a magnet is divided.",
+      "hi": "चुंबक को कितना भी बारीक काटो, अकेला चुंबकीय ध्रुव आज तक नहीं मिला।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Every magnet has both poles, and they cannot be separated.",
+       "hi": "हर चुंबक में दोनों ध्रुव हैं, और वे अलग नहीं हो सकते।"
+      },
+      {
+       "en": "Like poles repel, unlike poles attract.",
+       "hi": "समान ध्रुव धकेलते, असमान खींचते हैं।"
+      },
+      {
+       "en": "A compass lines up with the earth's magnetic field.",
+       "hi": "कंपास पृथ्वी के चुंबकीय क्षेत्र के साथ सीधा होता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"226\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"90\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t01kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t01kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><rect x=\"10\" y=\"130\" width=\"340\" height=\"90\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"150\" text-anchor=\"start\"/><text data-t=\"t01kg0\" class=\"t\" x=\"20\" y=\"174\" text-anchor=\"start\"/><text data-t=\"t01kg1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t01kt0": {
+       "en": "Magnetic pole",
+       "hi": "चुंबकीय ध्रुव"
+      },
+      "t01kt1": {
+       "en": "Earth's magnetic field",
+       "hi": "पृथ्वी का चुंबकीय क्षेत्र"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t01kg0": {
+       "en": "the end where the pull is strongest",
+       "hi": "सिरा जहाँ खिंचाव सबसे तेज़"
+      },
+      "t01kg1": {
+       "en": "turns a compass to the north",
+       "hi": "कंपास को उत्तर घुमाता है"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Steel is one of the few materials whose own tiny magnets can line up and be pulled; aluminium has almost none to line up, so the same magnet does nothing to it. This chapter is about why materials differ that way.",
+      "hi": "स्टील उन गिने-चुने पदार्थों में है जिनके छोटे चुंबक सीधे होकर खिंचे जा सकते हैं; एल्युमिनियम में सीधे होने लायक लगभग कुछ नहीं, इसलिए वही चुंबक उससे कुछ नहीं करता। यह अध्याय इसी फ़र्क़ के बारे में है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A magnet always has",
+       "hi": "चुंबक में हमेशा होते हैं"
+      },
+      "options": [
+       {
+        "en": "one pole",
+        "hi": "एक ध्रुव"
+       },
+       {
+        "en": "three poles",
+        "hi": "तीन ध्रुव"
+       },
+       {
+        "en": "no poles",
+        "hi": "कोई ध्रुव नहीं"
+       },
+       {
+        "en": "two poles",
+        "hi": "दो ध्रुव"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A single pole is never found.",
+        "hi": "अकेला ध्रुव कभी नहीं मिलता।"
+       },
+       {
+        "en": "Only two kinds exist.",
+        "hi": "दो ही तरह हैं।"
+       },
+       {
+        "en": "Every magnet has poles.",
+        "hi": "हर चुंबक में ध्रुव होते हैं।"
+       },
+       {
+        "en": "Poles come in pairs.",
+        "hi": "ध्रुव जोड़ी में आते हैं।"
+       }
+      ],
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Two north poles brought together",
+       "hi": "दो उत्तर ध्रुव पास लाने पर"
+      },
+      "options": [
+       {
+        "en": "repel",
+        "hi": "धकेलते हैं"
+       },
+       {
+        "en": "attract",
+        "hi": "खींचते हैं"
+       },
+       {
+        "en": "do nothing",
+        "hi": "कुछ नहीं करते"
+       },
+       {
+        "en": "become south",
+        "hi": "दक्षिण बन जाते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Like poles repel.",
+        "hi": "समान ध्रुव धकेलते हैं।"
+       },
+       {
+        "en": "Attraction needs unlike poles.",
+        "hi": "खिंचाव के लिए असमान ध्रुव चाहिए।"
+       },
+       {
+        "en": "There is a force.",
+        "hi": "बल लगता है।"
+       },
+       {
+        "en": "Poles do not change kind.",
+        "hi": "ध्रुव किस्म नहीं बदलते।"
+       }
+      ],
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A magnet cut in two gives",
+       "hi": "चुंबक दो टुकड़ों में काटने पर मिलते हैं"
+      },
+      "options": [
+       {
+        "en": "nothing magnetic",
+        "hi": "कुछ चुंबकीय नहीं"
+       },
+       {
+        "en": "two magnets, each with both poles",
+        "hi": "दो चुंबक, हर एक में दोनों ध्रुव"
+       },
+       {
+        "en": "a north and a south on their own",
+        "hi": "अलग उत्तर और अलग दक्षिण"
+       },
+       {
+        "en": "two north poles",
+        "hi": "दो उत्तर ध्रुव"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The pieces stay magnetic.",
+        "hi": "टुकड़े चुंबकीय रहते हैं।"
+       },
+       {
+        "en": "Each piece has both.",
+        "hi": "हर टुकड़े में दोनों हैं।"
+       },
+       {
+        "en": "Single poles do not exist.",
+        "hi": "अकेले ध्रुव नहीं होते।"
+       },
+       {
+        "en": "Both kinds remain.",
+        "hi": "दोनों किस्में रहती हैं।"
+       }
+      ],
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A compass needle points north because",
+       "hi": "कंपास सुई उत्तर दिखाती है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "gravity pulls it",
+        "hi": "गुरुत्व उसे खींचता है"
+       },
+       {
+        "en": "air pushes it",
+        "hi": "हवा उसे धकेलती है"
+       },
+       {
+        "en": "the earth has a magnetic field",
+        "hi": "पृथ्वी का चुंबकीय क्षेत्र है"
+       },
+       {
+        "en": "the needle is charged",
+        "hi": "सुई चार्जित है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Gravity acts downwards.",
+        "hi": "गुरुत्व नीचे लगता है।"
+       },
+       {
+        "en": "Air does not steer it.",
+        "hi": "हवा उसे नहीं मोड़ती।"
+       },
+       {
+        "en": "The earth is a magnet.",
+        "hi": "पृथ्वी एक चुंबक है।"
+       },
+       {
+        "en": "It is neutral overall.",
+        "hi": "वह कुल मिलाकर उदासीन है।"
+       }
+      ],
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A magnet pulls strongly at",
+       "hi": "चुंबक ज़ोर से खींचता है"
+      },
+      "options": [
+       {
+        "en": "copper",
+        "hi": "ताँबे को"
+       },
+       {
+        "en": "aluminium",
+        "hi": "एल्युमिनियम को"
+       },
+       {
+        "en": "wood",
+        "hi": "लकड़ी को"
+       },
+       {
+        "en": "iron",
+        "hi": "लोहे को"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Copper is diamagnetic.",
+        "hi": "ताँबा डायाचुंबकीय है।"
+       },
+       {
+        "en": "Aluminium is weakly paramagnetic.",
+        "hi": "एल्युमिनियम कमज़ोर पैराचुंबकीय है।"
+       },
+       {
+        "en": "Wood is not magnetic.",
+        "hi": "लकड़ी चुंबकीय नहीं।"
+       },
+       {
+        "en": "Iron is ferromagnetic.",
+        "hi": "लोहा फ़ेरोचुंबकीय है।"
+       }
+      ],
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A south pole near a north pole",
+       "hi": "उत्तर ध्रुव के पास दक्षिण ध्रुव"
+      },
+      "options": [
+       {
+        "en": "attracts it",
+        "hi": "उसे खींचता है"
+       },
+       {
+        "en": "repels it",
+        "hi": "उसे धकेलता है"
+       },
+       {
+        "en": "does nothing",
+        "hi": "कुछ नहीं करता"
+       },
+       {
+        "en": "turns it south",
+        "hi": "उसे दक्षिण बना देता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Unlike poles attract.",
+        "hi": "असमान ध्रुव खींचते हैं।"
+       },
+       {
+        "en": "Repulsion needs like poles.",
+        "hi": "धक्के के लिए समान ध्रुव चाहिए।"
+       },
+       {
+        "en": "There is a force.",
+        "hi": "बल लगता है।"
+       },
+       {
+        "en": "It stays north.",
+        "hi": "वह उत्तर ही रहता है।"
+       }
+      ],
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The pull of a magnet on a nail gets weaker when",
+       "hi": "कील पर चुंबक का खिंचाव कमज़ोर होता है जब"
+      },
+      "options": [
+       {
+        "en": "the nail gets heavier",
+        "hi": "कील भारी होती है"
+       },
+       {
+        "en": "the nail is moved further away",
+        "hi": "कील दूर की जाती है"
+       },
+       {
+        "en": "the nail is bigger",
+        "hi": "कील बड़ी होती है"
+       },
+       {
+        "en": "the magnet is turned",
+        "hi": "चुंबक घुमाया जाता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Weight resists, but distance is the cause here.",
+        "hi": "वज़न रोकता है, पर वजह दूरी है।"
+       },
+       {
+        "en": "The field falls with distance.",
+        "hi": "क्षेत्र दूरी से घटता है।"
+       },
+       {
+        "en": "A bigger nail has more to pull.",
+        "hi": "बड़ी कील में खींचने को ज़्यादा है।"
+       },
+       {
+        "en": "Turning changes direction, not size much.",
+        "hi": "घुमाने से दिशा बदलती है, मान ज़्यादा नहीं।"
+       }
+      ],
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A magnet's pull acts",
+       "hi": "चुंबक का खिंचाव लगता है"
+      },
+      "options": [
+       {
+        "en": "only under water",
+        "hi": "सिर्फ़ पानी में"
+       },
+       {
+        "en": "only in vacuum",
+        "hi": "सिर्फ़ निर्वात में"
+       },
+       {
+        "en": "without touching",
+        "hi": "बिना छुए"
+       },
+       {
+        "en": "only on contact",
+        "hi": "सिर्फ़ छूने पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Water does not stop it.",
+        "hi": "पानी उसे नहीं रोकता।"
+       },
+       {
+        "en": "Air is fine too.",
+        "hi": "हवा भी ठीक है।"
+       },
+       {
+        "en": "It acts through a field.",
+        "hi": "वह क्षेत्र से लगता है।"
+       },
+       {
+        "en": "A gap is fine.",
+        "hi": "दूरी ठीक है।"
+       }
+      ],
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "This topic opens the chapter with what a magnet does; the field-line labs start with the bar magnet in the next topic.",
+    "hi": "यह टॉपिक अध्याय को चुंबक के काम से खोलता है; क्षेत्र रेखाओं के प्रयोग अगले टॉपिक में दंड चुंबक से शुरू होती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "The bar magnet and its field lines",
+    "hi": "दंड चुंबक और उसकी क्षेत्र रेखाएँ"
+   },
+   "short": {
+    "en": "Field lines of a magnet",
+    "hi": "चुंबक की क्षेत्र रेखाएँ"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Draw the field lines of a bar magnet and say which way they run.",
+     "hi": "दंड चुंबक की क्षेत्र रेखाएँ बनाना और उनकी दिशा बताना।"
+    },
+    {
+     "en": "Say what the crowding of lines means.",
+     "hi": "रेखाओं के पास-पास होने का अर्थ बताना।"
+    },
+    {
+     "en": "Say why field lines never cross.",
+     "hi": "क्षेत्र रेखाएँ कभी क्यों नहीं काटतीं, बताना।"
+    }
+   ],
+   "ncert": [
+    "5.2"
+   ],
+   "terms": [
+    {
+     "en": "Magnetic field line",
+     "hi": "चुंबकीय क्षेत्र रेखा",
+     "gloss": {
+      "en": "A line drawn so its tangent gives the field direction at every point.",
+      "hi": "ऐसी रेखा जिसकी स्पर्शरेखा हर बिंदु पर क्षेत्र की दिशा देती है।"
+     }
+    },
+    {
+     "en": "Neutral point",
+     "hi": "उदासीन बिंदु",
+     "gloss": {
+      "en": "A point where two fields cancel and the compass shows nothing.",
+      "hi": "वह बिंदु जहाँ दो क्षेत्र कट जाते हैं और कंपास कुछ नहीं दिखाता।"
+     }
+    },
+    {
+     "en": "Magnetic field strength",
+     "hi": "चुंबकीय क्षेत्र की ताक़त",
+     "gloss": {
+      "en": "How closely the field lines are packed: more lines means a stronger field.",
+      "hi": "रेखाएँ जितनी पास, क्षेत्र उतना तेज़।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5.1: like poles repel",
+      "hi": "टॉपिक 5.1: समान ध्रुव धकेलते हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A north pole near a south pole",
+       "hi": "दक्षिण ध्रुव के पास उत्तर ध्रुव"
+      },
+      "options": [
+       {
+        "en": "repels it",
+        "hi": "उसे धकेलता है"
+       },
+       {
+        "en": "does nothing",
+        "hi": "कुछ नहीं करता"
+       },
+       {
+        "en": "makes it a north",
+        "hi": "उसे उत्तर बना देता है"
+       },
+       {
+        "en": "attracts it",
+        "hi": "उसे खींचता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Repulsion needs like poles.",
+        "hi": "धक्के के लिए समान ध्रुव चाहिए।"
+       },
+       {
+        "en": "There is a force.",
+        "hi": "बल लगता है।"
+       },
+       {
+        "en": "Poles do not flip like that.",
+        "hi": "ध्रुव ऐसे नहीं पलटते।"
+       },
+       {
+        "en": "Unlike poles attract.",
+        "hi": "असमान ध्रुव खींचते हैं।"
+       }
+      ],
+      "id": "t02-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Lines that close on themselves",
+      "hi": "रेखाएँ जो बंद होती हैं"
+     },
+     "plain": {
+      "en": "A field line shows the direction a compass would point at each place. Outside a magnet the lines run from north to south, and inside they run back from south to north, so each line is a closed loop.",
+      "hi": "क्षेत्र रेखा बताती है कि हर जगह कंपास किस तरफ़ होगा। चुंबक के बाहर रेखाएँ उत्तर से दक्षिण चलती हैं, और अंदर दक्षिण से उत्तर लौटती हैं, इसलिए हर रेखा बंद लूप है।"
+     },
+     "body": [
+      {
+       "en": "Where the lines crowd together the field is strong; where they spread out it is weak. That is why the pull of a magnet is strongest right at its poles.",
+       "hi": "जहाँ रेखाएँ पास-पास हैं वहाँ क्षेत्र तेज़ है; जहाँ दूर-दूर हैं वहाँ कमज़ोर। इसीलिए चुंबक का खिंचाव उसके ध्रुवों पर सबसे तेज़ होता है।"
+      },
+      {
+       "en": "Two lines can never cross, because at a crossing point the compass would have to point two ways at once.",
+       "hi": "दो रेखाएँ कभी नहीं काट सकतीं, क्योंकि कटान बिंदु पर कंपास को एक साथ दो दिशाएँ दिखानी पड़तीं।"
+      },
+      {
+       "en": "Because the lines never begin or end, the field that enters any closed surface must also leave it. That single fact becomes Gauss's law for magnetism in the next topic.",
+       "hi": "रेखाएँ कहीं शुरू या ख़त्म नहीं होतीं, इसलिए किसी बंद सतह में घुसने वाला क्षेत्र उससे निकलना भी चाहिए। यही बात अगले टॉपिक में चुंबकत्व के लिए गाउस का नियम बनती है।"
+      }
+     ],
+     "board": {
+      "en": "Outside: N to S. Inside: S to N. Lines close and never cross.",
+      "hi": "बाहर: उत्तर से दक्षिण। अंदर: दक्षिण से उत्तर। रेखाएँ बंद और कभी नहीं काटतीं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Lines round a bar magnet",
+      "hi": "दंड चुंबक के चारों ओर रेखाएँ"
+     },
+     "caption": {
+      "en": "The upper panel shows the lines leaving the north pole, curving round and entering the south pole; the lower panel shows them packed tightly near the poles and spread out far away.",
+      "hi": "ऊपर वाला खाना उत्तर ध्रुव से निकलकर घूमती और दक्षिण ध्रुव में घुसती रेखाएँ दिखाता है; नीचे वाला खाना उन्हें ध्रुवों के पास घना और दूर फैला दिखाता है।"
+     },
+     "alt": {
+      "en": "Two panels: field lines round a bar magnet from north to south above, and the same lines dense at the poles and sparse far away below.",
+      "hi": "दो खाने: ऊपर दंड चुंबक के चारों ओर उत्तर से दक्षिण जाती क्षेत्र रेखाएँ, नीचे वही रेखाएँ ध्रुवों पर घनी और दूर पतली।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"small\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"a1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"a2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"a3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"big\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"b1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"b2\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"b3\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "What the field lines of a magnet say",
+       "hi": "चुंबक की क्षेत्र रेखाएँ क्या कहती हैं"
+      },
+      "small": {
+       "en": "Outside the magnet",
+       "hi": "चुंबक के बाहर"
+      },
+      "a1": {
+       "en": "north to south",
+       "hi": "उत्तर से दक्षिण"
+      },
+      "a2": {
+       "en": "they crowd at the poles",
+       "hi": "ध्रुवों पर पास-पास"
+      },
+      "a3": {
+       "en": "they never cross",
+       "hi": "वे कभी नहीं काटतीं"
+      },
+      "big": {
+       "en": "Inside the magnet",
+       "hi": "चुंबक के अंदर"
+      },
+      "b1": {
+       "en": "south to north",
+       "hi": "दक्षिण से उत्तर"
+      },
+      "b2": {
+       "en": "the lines close on themselves",
+       "hi": "रेखाएँ बंद होती हैं"
+      },
+      "b3": {
+       "en": "no starting or ending point",
+       "hi": "न कोई शुरुआत न अंत"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch05-bar-magnet-lines",
+     "before": {
+      "en": "Predict which way the field lines leave a bar magnet's north pole.",
+      "hi": "दंड चुंबक के उत्तर ध्रुव से क्षेत्र रेखाएँ किस तरफ़ निकलेंगी, अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The lines leave the north pole, curve round outside and enter the south pole, crowded at the poles and spread out far away.",
+      "hi": "रेखाएँ उत्तर ध्रुव से निकलकर बाहर घूमती और दक्षिण ध्रुव में घुसती हैं, ध्रुवों पर घनी और दूर पतली।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch05-two-magnets",
+     "before": {
+      "en": "Predict the field when two north poles face each other.",
+      "hi": "जब दो उत्तर ध्रुव आमने-सामने हों तो क्षेत्र कैसा होगा, अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Between the two north poles the lines push away from each other and leave a neutral point in the middle, where a compass shows nothing.",
+      "hi": "दोनों उत्तर ध्रुवों के बीच रेखाएँ एक-दूसरे से दूर धकेलती हैं और बीच में उदासीन बिंदु छोड़ती हैं, जहाँ कंपास कुछ नहीं दिखाता।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A compass is placed at a point where the earth's field (40 µT) and a magnet's field (40 µT) point opposite ways. What does it show?",
+      "hi": "जहाँ पृथ्वी का क्षेत्र (40 माइक्रोटेस्ला) और चुंबक का क्षेत्र (40 माइक्रोटेस्ला) उलटी दिशाओं में हैं, वहाँ रखा कंपास क्या दिखाएगा?"
+     },
+     "steps": [
+      {
+       "en": "The two fields cancel: 40 − 40 = 0.",
+       "hi": "दोनों क्षेत्र कट जाते हैं: 40 − 40 = 0।"
+      },
+      {
+       "en": "The needle has no direction to point.",
+       "hi": "सुई को इशारा करने की दिशा नहीं बचती।"
+      }
+     ],
+     "answer": {
+      "en": "Nothing: that point is a neutral point.",
+      "hi": "कुछ नहीं: वह उदासीन बिंदु है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "What if the magnet's field there is 20 µT instead?",
+       "hi": "वहाँ चुंबक का क्षेत्र 20 माइक्रोटेस्ला हो तो?"
+      },
+      "shown": [
+       {
+        "en": "The bigger field wins.",
+        "hi": "बड़ा क्षेत्र जीतता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The needle points along",
+        "hi": "सुई इशारा करती है"
+       },
+       "options": [
+        {
+         "en": "the earth's field",
+         "hi": "पृथ्वी के क्षेत्र की तरफ़"
+        },
+        {
+         "en": "the magnet's field",
+         "hi": "चुंबक के क्षेत्र की तरफ़"
+        },
+        {
+         "en": "nothing",
+         "hi": "कुछ नहीं"
+        },
+        {
+         "en": "north and south at once",
+         "hi": "एक साथ उत्तर और दक्षिण"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "40 beats 20.",
+         "hi": "40, 20 से जीतता है।"
+        },
+        {
+         "en": "The smaller one loses.",
+         "hi": "छोटा हारता है।"
+        },
+        {
+         "en": "They do not cancel here.",
+         "hi": "यहाँ वे नहीं कटते।"
+        },
+        {
+         "en": "One direction at a time.",
+         "hi": "एक समय में एक दिशा।"
+        }
+       ],
+       "id": "t02-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two magnetic field lines",
+       "hi": "दो चुंबकीय क्षेत्र रेखाएँ"
+      },
+      "options": [
+       {
+        "en": "always cross once",
+        "hi": "हमेशा एक बार काटती हैं"
+       },
+       {
+        "en": "never cross",
+        "hi": "कभी नहीं काटतीं"
+       },
+       {
+        "en": "cross at the poles",
+        "hi": "ध्रुवों पर काटती हैं"
+       },
+       {
+        "en": "cross far away",
+        "hi": "दूर काटती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Crossing would need two directions.",
+        "hi": "कटान पर दो दिशाएँ चाहिए।"
+       },
+       {
+        "en": "One direction per point.",
+        "hi": "हर बिंदु पर एक दिशा।"
+       },
+       {
+        "en": "They crowd there, not cross.",
+        "hi": "वहाँ वे घनी होती हैं, काटती नहीं।"
+       },
+       {
+        "en": "Distance does not change it.",
+        "hi": "दूरी इसे नहीं बदलती।"
+       }
+      ],
+      "id": "t02-g1"
+     },
+     "hint": {
+      "en": "A compass shows one direction at a point.",
+      "hi": "कंपास एक बिंदु पर एक दिशा दिखाता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Field lines start at the north pole and end at the south pole.",
+      "hi": "क्षेत्र रेखाएँ उत्तर ध्रुव से शुरू और दक्षिण पर ख़त्म होती हैं।"
+     },
+     "right": {
+      "en": "They only appear to: inside the magnet each line continues from south back to north, so every line is a closed loop.",
+      "hi": "वे सिर्फ़ दिखती हैं: चुंबक के अंदर हर रेखा दक्षिण से उत्तर लौटती है, इसलिए हर रेखा बंद लूप है।"
+     },
+     "why": {
+      "en": "Magnetic field lines have no ends, which is exactly what Gauss's law for magnetism says.",
+      "hi": "चुंबकीय क्षेत्र रेखाओं के सिरे नहीं होते, यही चुंबकत्व के गाउस नियम का कथन है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Outside a magnet the lines run north to south; inside, south to north.",
+       "hi": "चुंबक के बाहर रेखाएँ उत्तर से दक्षिण; अंदर दक्षिण से उत्तर।"
+      },
+      {
+       "en": "Close lines mean a strong field; the poles are where they crowd.",
+       "hi": "पास रेखाएँ मतलब तेज़ क्षेत्र; ध्रुव जहाँ वे घनी हैं।"
+      },
+      {
+       "en": "Lines never cross and never end: each is a closed loop.",
+       "hi": "रेखाएँ कभी नहीं काटतीं और न ख़त्म होती हैं: हर एक बंद लूप है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t02kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t02kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t02kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"t02kg0\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"t02kg1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"t02kg2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t02kt0": {
+       "en": "Magnetic field line",
+       "hi": "चुंबकीय क्षेत्र रेखा"
+      },
+      "t02kt1": {
+       "en": "Neutral point",
+       "hi": "उदासीन बिंदु"
+      },
+      "t02kt2": {
+       "en": "Magnetic field strength",
+       "hi": "चुंबकीय क्षेत्र की ताक़त"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t02kg0": {
+       "en": "its tangent gives the field direction",
+       "hi": "उसकी स्पर्शरेखा क्षेत्र की दिशा देती है"
+      },
+      "t02kg1": {
+       "en": "two fields cancel there",
+       "hi": "वहाँ दो क्षेत्र कट जाते हैं"
+      },
+      "t02kg2": {
+       "en": "how closely the lines are packed",
+       "hi": "रेखाएँ कितनी पास-पास हैं"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The field-line picture carries everything about a magnet: which way a compass turns, where the pull is strongest, and where two magnets cancel to a neutral point. Its most important property, that no line ever ends, is the next topic.",
+      "hi": "क्षेत्र रेखाओं का चित्र चुंबक की हर बात बताता है: कंपास किस तरफ़ मुड़ेगा, खिंचाव कहाँ सबसे तेज़ है, और कहाँ दो चुंबक कटकर उदासीन बिंदु बनाते हैं। उसका सबसे ज़रूरी गुण, कि कोई रेखा ख़त्म नहीं होती, अगला टॉपिक है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Outside a bar magnet the field lines run",
+       "hi": "दंड चुंबक के बाहर क्षेत्र रेखाएँ चलती हैं"
+      },
+      "options": [
+       {
+        "en": "round the poles",
+        "hi": "ध्रुवों के चारों ओर"
+       },
+       {
+        "en": "along the axis only",
+        "hi": "सिर्फ़ अक्ष के साथ"
+       },
+       {
+        "en": "north to south",
+        "hi": "उत्तर से दक्षिण"
+       },
+       {
+        "en": "south to north",
+        "hi": "दक्षिण से उत्तर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They leave and enter at the poles.",
+        "hi": "वे ध्रुवों पर निकलती और घुसती हैं।"
+       },
+       {
+        "en": "They fill the space round it.",
+        "hi": "वे उसके चारों ओर भरती हैं।"
+       },
+       {
+        "en": "That is the rule outside.",
+        "hi": "बाहर यही नियम है।"
+       },
+       {
+        "en": "That is inside.",
+        "hi": "वह अंदर है।"
+       }
+      ],
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Two magnetic field lines",
+       "hi": "दो चुंबकीय क्षेत्र रेखाएँ"
+      },
+      "options": [
+       {
+        "en": "cross at the poles",
+        "hi": "ध्रुवों पर काटती हैं"
+       },
+       {
+        "en": "always cross once",
+        "hi": "हमेशा एक बार काटती हैं"
+       },
+       {
+        "en": "cross far away",
+        "hi": "दूर काटती हैं"
+       },
+       {
+        "en": "never cross",
+        "hi": "कभी नहीं काटतीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They crowd there.",
+        "hi": "वहाँ वे घनी होती हैं।"
+       },
+       {
+        "en": "Crossing needs two directions.",
+        "hi": "कटान पर दो दिशाएँ चाहिए।"
+       },
+       {
+        "en": "Distance does not matter.",
+        "hi": "दूरी से मतलब नहीं।"
+       },
+       {
+        "en": "One direction per point.",
+        "hi": "हर बिंदु पर एक दिशा।"
+       }
+      ],
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where the field lines are close together the field is",
+       "hi": "जहाँ क्षेत्र रेखाएँ पास-पास हैं वहाँ क्षेत्र है"
+      },
+      "options": [
+       {
+        "en": "strong",
+        "hi": "तेज़"
+       },
+       {
+        "en": "weak",
+        "hi": "कमज़ोर"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "along the wire",
+        "hi": "तार के साथ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Crowding means strength.",
+        "hi": "घनापन ताक़त है।"
+       },
+       {
+        "en": "Spreading means weak.",
+        "hi": "फैलाव कमज़ोरी है।"
+       },
+       {
+        "en": "Zero needs no lines.",
+        "hi": "शून्य के लिए रेखाएँ नहीं।"
+       },
+       {
+        "en": "There is no wire here.",
+        "hi": "यहाँ तार नहीं।"
+       }
+      ],
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Inside a bar magnet the field lines run",
+       "hi": "दंड चुंबक के अंदर क्षेत्र रेखाएँ चलती हैं"
+      },
+      "options": [
+       {
+        "en": "across the magnet",
+        "hi": "चुंबक के आर-पार"
+       },
+       {
+        "en": "south to north",
+        "hi": "दक्षिण से उत्तर"
+       },
+       {
+        "en": "north to south",
+        "hi": "उत्तर से दक्षिण"
+       },
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They run along the axis.",
+        "hi": "वे अक्ष के साथ चलती हैं।"
+       },
+       {
+        "en": "They close the loop inside.",
+        "hi": "वे अंदर लूप बंद करती हैं।"
+       },
+       {
+        "en": "That is outside.",
+        "hi": "वह बाहर है।"
+       },
+       {
+        "en": "The field is inside too.",
+        "hi": "क्षेत्र अंदर भी है।"
+       }
+      ],
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A neutral point is where",
+       "hi": "उदासीन बिंदु वह है जहाँ"
+      },
+      "options": [
+       {
+        "en": "no magnet is present",
+        "hi": "कोई चुंबक नहीं है"
+       },
+       {
+        "en": "lines cross",
+        "hi": "रेखाएँ काटती हैं"
+       },
+       {
+        "en": "two fields cancel",
+        "hi": "दो क्षेत्र कट जाते हैं"
+       },
+       {
+        "en": "the field is strongest",
+        "hi": "क्षेत्र सबसे तेज़ है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Magnet can be nearby.",
+        "hi": "चुंबक पास हो सकता है।"
+       },
+       {
+        "en": "Lines never cross.",
+        "hi": "रेखाएँ कभी नहीं काटतीं।"
+       },
+       {
+        "en": "They cancel there.",
+        "hi": "वहाँ वे कट जाते हैं।"
+       },
+       {
+        "en": "That is at the poles.",
+        "hi": "वह ध्रुवों पर है।"
+       }
+      ],
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Field lines are drawn closer together near the poles because",
+       "hi": "ध्रुवों के पास रेखाएँ पास-पास खींची जाती हैं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the magnet is thicker",
+        "hi": "चुंबक मोटा है"
+       },
+       {
+        "en": "lines are shorter there",
+        "hi": "वहाँ रेखाएँ छोटी हैं"
+       },
+       {
+        "en": "the poles are cold",
+        "hi": "ध्रुव ठंडे हैं"
+       },
+       {
+        "en": "the field is stronger there",
+        "hi": "वहाँ क्षेत्र तेज़ है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Thickness is not the reason.",
+        "hi": "मोटाई वजह नहीं।"
+       },
+       {
+        "en": "Length is not the reason.",
+        "hi": "लंबाई वजह नहीं।"
+       },
+       {
+        "en": "Temperature is not the reason.",
+        "hi": "तापमान वजह नहीं।"
+       },
+       {
+        "en": "Crowding shows strength.",
+        "hi": "घनापन ताक़त दिखाता है।"
+       }
+      ],
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A compass placed at a neutral point shows",
+       "hi": "उदासीन बिंदु पर रखा कंपास दिखाता है"
+      },
+      "options": [
+       {
+        "en": "no fixed direction",
+        "hi": "कोई तय दिशा नहीं"
+       },
+       {
+        "en": "north only",
+        "hi": "सिर्फ़ उत्तर"
+       },
+       {
+        "en": "south only",
+        "hi": "सिर्फ़ दक्षिण"
+       },
+       {
+        "en": "east only",
+        "hi": "सिर्फ़ पूर्व"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The fields cancel.",
+        "hi": "क्षेत्र कट जाते हैं।"
+       },
+       {
+        "en": "There is nothing to point along.",
+        "hi": "इशारा करने लायक कुछ नहीं।"
+       },
+       {
+        "en": "Not south either.",
+        "hi": "दक्षिण भी नहीं।"
+       },
+       {
+        "en": "Not east either.",
+        "hi": "पूर्व भी नहीं।"
+       }
+      ],
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A field line of a magnet",
+       "hi": "चुंबक की क्षेत्र रेखा"
+      },
+      "options": [
+       {
+        "en": "is a straight line",
+        "hi": "सीधी रेखा है"
+       },
+       {
+        "en": "closes on itself",
+        "hi": "अपने आप में बंद होती है"
+       },
+       {
+        "en": "has two ends",
+        "hi": "दो सिरे रखती है"
+       },
+       {
+        "en": "starts at a pole and stops",
+        "hi": "ध्रुव पर शुरू होकर रुक जाती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It curves.",
+        "hi": "वह मुड़ती है।"
+       },
+       {
+        "en": "Every line is a loop.",
+        "hi": "हर रेखा लूप है।"
+       },
+       {
+        "en": "No ends at all.",
+        "hi": "कोई सिरा नहीं।"
+       },
+       {
+        "en": "It continues inside.",
+        "hi": "वह अंदर चलती रहती है।"
+       }
+      ],
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "The dipole in a uniform magnetic field",
+    "hi": "एक-से चुंबकीय क्षेत्र में द्विध्रुव"
+   },
+   "short": {
+    "en": "Torque and energy of a dipole",
+    "hi": "द्विध्रुव का बलाघूर्ण और ऊर्जा"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Write the torque on a magnetic dipole and say where it is largest.",
+     "hi": "चुंबकीय द्विध्रुव पर बलाघूर्ण लिखना और बताना कहाँ सबसे ज़्यादा है।"
+    },
+    {
+     "en": "Write its potential energy and give the stable position.",
+     "hi": "उसकी स्थितिज ऊर्जा लिखना और स्थिर स्थिति बताना।"
+    },
+    {
+     "en": "Work out the work needed to turn a magnet through a given angle.",
+     "hi": "चुंबक को दिए कोण तक घुमाने का कार्य निकालना।"
+    }
+   ],
+   "ncert": [
+    "5.2.3"
+   ],
+   "terms": [
+    {
+     "en": "Magnetic dipole",
+     "hi": "चुंबकीय द्विध्रुव",
+     "gloss": {
+      "en": "A small magnet or current loop with a moment m, which behaves like a compass needle.",
+      "hi": "m आघूर्ण वाला छोटा चुंबक या धारा लूप, जो कंपास सुई जैसा बरतता है।"
+     }
+    },
+    {
+     "en": "Stable position",
+     "hi": "स्थिर स्थिति",
+     "gloss": {
+      "en": "The lined-up position, where the energy is lowest and a small nudge is undone.",
+      "hi": "सीध में होने की स्थिति, जहाँ ऊर्जा सबसे कम और छोटा धक्का लौट आता है।"
+     }
+    },
+    {
+     "en": "Unstable position",
+     "hi": "अस्थिर स्थिति",
+     "gloss": {
+      "en": "The against-the-field position, where the energy is highest.",
+      "hi": "क्षेत्र के उलट होने की स्थिति, जहाँ ऊर्जा सबसे ज़्यादा है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5.2: lines run north to south outside",
+      "hi": "टॉपिक 5.2: रेखाएँ बाहर उत्तर से दक्षिण चलती हैं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Outside a magnet the field lines run",
+       "hi": "चुंबक के बाहर क्षेत्र रेखाएँ चलती हैं"
+      },
+      "options": [
+       {
+        "en": "round the poles only",
+        "hi": "सिर्फ़ ध्रुवों के चारों ओर"
+       },
+       {
+        "en": "nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "north to south",
+        "hi": "उत्तर से दक्षिण"
+       },
+       {
+        "en": "south to north",
+        "hi": "दक्षिण से उत्तर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They run through space.",
+        "hi": "वे अंतरिक्ष से चलती हैं।"
+       },
+       {
+        "en": "The field is everywhere.",
+        "hi": "क्षेत्र हर जगह है।"
+       },
+       {
+        "en": "That is the rule outside.",
+        "hi": "बाहर यही नियम है।"
+       },
+       {
+        "en": "That is inside.",
+        "hi": "वह अंदर है।"
+       }
+      ],
+      "id": "t03-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Noor hangs a small bar magnet by a thread and turns it 90° from north. Let go and it swings back, overshoots, and settles north again.",
+      "hi": "नूर एक छोटा दंड चुंबक धागे से लटकाकर उत्तर से 90° घुमा देता है। छोड़ो तो वह लौटता, झूलता और फिर उत्तर पर बैठ जाता है।"
+     },
+     "question": {
+      "en": "Why does it settle north, and why does it swing past and come back?",
+      "hi": "वह उत्तर पर क्यों बैठता है, और झूलकर लौटता क्यों है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A torque now, an energy well",
+      "hi": "अभी बलाघूर्ण, और ऊर्जा का गड्ढा"
+     },
+     "plain": {
+      "en": "In a uniform field the two poles feel equal and opposite forces, so the magnet is not pushed anywhere, but it is turned. The torque is τ = m B sin θ.",
+      "hi": "एक-से क्षेत्र में दोनों ध्रुवों पर बराबर और उलटे बल लगते हैं, इसलिए चुंबक कहीं धकेला नहीं जाता, पर घुमाया जाता है। बलाघूर्ण τ = m B sin θ है।"
+     },
+     "body": [
+      {
+       "en": "The torque is largest with the magnet across the field and zero when it lines up. Lined up, a small nudge produces a torque that brings it back, so that position is stable.",
+       "hi": "बलाघूर्ण चुंबक के क्षेत्र के आर-पार सबसे ज़्यादा और सीध में शून्य होता है। सीध में छोटा धक्का ऐसा बलाघूर्ण देता है जो उसे लौटा लाता है, इसलिए वह स्थिति स्थिर है।"
+      },
+      {
+       "en": "The potential energy is U = −m B cos θ: lowest (−m B) lined up, highest (+m B) against the field, and zero across it.",
+       "hi": "स्थितिज ऊर्जा U = −m B cos θ है: सीध में सबसे कम (−m B), उलट होने पर सबसे ज़्यादा (+m B), और आर-पार शून्य।"
+      },
+      {
+       "en": "The work needed to turn the magnet from θ₁ to θ₂ is the change in that energy, m B(cos θ₁ − cos θ₂). That is why the needle swings past north and comes back: it has to lose the extra energy.",
+       "hi": "चुंबक को θ₁ से θ₂ तक घुमाने का कार्य उस ऊर्जा का बदलाव है, m B(cos θ₁ − cos θ₂)। इसीलिए सुई उत्तर से आगे झूलती है और लौटती है: उसे अतिरिक्त ऊर्जा ख़र्च करनी होती है।"
+      }
+     ],
+     "board": {
+      "en": "τ = m B sin θ; U = −m B cos θ; work = m B(cos θ₁ − cos θ₂).",
+      "hi": "τ = m B sin θ; U = −m B cos θ; कार्य = m B(cos θ₁ − cos θ₂)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Torque and energy against angle",
+      "hi": "कोण के साथ बलाघूर्ण और ऊर्जा"
+     },
+     "caption": {
+      "en": "The upper panel shows the torque as a sine curve: zero lined up, largest across, zero again when reversed. The lower panel shows the energy: lowest lined up, highest against the field.",
+      "hi": "ऊपर वाला खाना बलाघूर्ण को साइन वक्र की तरह दिखाता है: सीध में शून्य, आर-पार सबसे ज़्यादा, उलट होने पर फिर शून्य। नीचे वाला खाना ऊर्जा दिखाता है: सीध में सबसे कम, उलट होने पर सबसे ज़्यादा।"
+     },
+     "alt": {
+      "en": "Two panels: a sine curve for torque against angle above, and a cosine-shaped energy well against angle below.",
+      "hi": "दो खाने: ऊपर कोण के साथ बलाघूर्ण का साइन वक्र, नीचे कोण के साथ ऊर्जा का कुएँ जैसा वक्र।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"small\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"a1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"a2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"a3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"big\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"b1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"b2\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"b3\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "A magnet in a field feels two things",
+       "hi": "क्षेत्र में चुंबक दो चीज़ें महसूस करता है"
+      },
+      "small": {
+       "en": "Torque",
+       "hi": "बलाघूर्ण"
+      },
+      "a1": {
+       "en": "τ = m B sin θ",
+       "hi": "बलाघूर्ण τ = m B sin θ"
+      },
+      "a2": {
+       "en": "turns it into line",
+       "hi": "उसे सीध में घुमाता है"
+      },
+      "a3": {
+       "en": "largest across the field",
+       "hi": "आर-पार सबसे ज़्यादा"
+      },
+      "big": {
+       "en": "Energy",
+       "hi": "ऊर्जा"
+      },
+      "b1": {
+       "en": "U = −m B cos θ",
+       "hi": "ऊर्जा U = −m B cos θ"
+      },
+      "b2": {
+       "en": "lowest when lined up",
+       "hi": "सीध में सबसे कम"
+      },
+      "b3": {
+       "en": "highest when against",
+       "hi": "उलट होने पर सबसे ज़्यादा"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch05-dipole-torque-angle",
+     "before": {
+      "en": "Predict at which angle the torque on a magnet in a uniform field is largest.",
+      "hi": "एक-से क्षेत्र में चुंबक पर बलाघूर्ण किस कोण पर सबसे ज़्यादा होगा, अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The torque follows a sine curve: zero lined up, largest across the field, zero again when it points the other way.",
+      "hi": "बलाघूर्ण साइन वक्र जैसा है: सीध में शून्य, आर-पार सबसे ज़्यादा, उलट होने पर फिर शून्य।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A magnet of moment 0.5 A·m² is at 60° to a field of 0.1 T. Find the torque and the energy.",
+      "hi": "0.5 A·m² आघूर्ण का चुंबक 0.1 टेस्ला के क्षेत्र से 60° पर है। बलाघूर्ण और ऊर्जा निकालो।"
+     },
+     "steps": [
+      {
+       "en": "τ = m B sin 60° = 0.5 × 0.1 × 0.87 ≈ 0.043 N·m.",
+       "hi": "τ = m B sin 60° = 0.5 × 0.1 × 0.87 ≈ 0.043 न्यूटन·मीटर।"
+      },
+      {
+       "en": "U = −m B cos 60° = −0.5 × 0.1 × 0.5 = −0.025 J.",
+       "hi": "U = −m B cos 60° = −0.5 × 0.1 × 0.5 = −0.025 जूल।"
+      }
+     ],
+     "answer": {
+      "en": "About 0.043 N·m, and −0.025 J.",
+      "hi": "लगभग 0.043 न्यूटन·मीटर, और −0.025 जूल।"
+     },
+     "faded": {
+      "problem": {
+       "en": "What is the torque when the magnet lines up with the field?",
+       "hi": "चुंबक क्षेत्र की सीध में हो तो बलाघूर्ण क्या?"
+      },
+      "shown": [
+       {
+        "en": "sin 0° = 0.",
+        "hi": "sin 0° = 0।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The torque is",
+        "hi": "बलाघूर्ण है"
+       },
+       "options": [
+        {
+         "en": "0.05 N·m",
+         "hi": "0.05 न्यूटन·मीटर"
+        },
+        {
+         "en": "0.025 N·m",
+         "hi": "0.025 न्यूटन·मीटर"
+        },
+        {
+         "en": "maximum",
+         "hi": "सबसे ज़्यादा"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is the 90° value.",
+         "hi": "वह 90° का मान है।"
+        },
+        {
+         "en": "That is the energy's size.",
+         "hi": "वह ऊर्जा का मान है।"
+        },
+        {
+         "en": "It is the smallest here.",
+         "hi": "यहाँ वह सबसे कम है।"
+        },
+        {
+         "en": "The forces are in line.",
+         "hi": "बल एक रेखा में हैं।"
+        }
+       ],
+       "id": "t03-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A magnet in a uniform field has its lowest energy when it",
+       "hi": "एक-से क्षेत्र में चुंबक की ऊर्जा सबसे कम है जब वह"
+      },
+      "options": [
+       {
+        "en": "lines up with the field",
+        "hi": "क्षेत्र की सीध में हो"
+       },
+       {
+        "en": "is across the field",
+        "hi": "क्षेत्र के आर-पार हो"
+       },
+       {
+        "en": "is against the field",
+        "hi": "क्षेत्र के उलट हो"
+       },
+       {
+        "en": "is spinning",
+        "hi": "घूम रहा हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "U = −m B cos θ is least at 0°.",
+        "hi": "U = −m B cos θ, 0° पर सबसे कम।"
+       },
+       {
+        "en": "Across gives zero energy.",
+        "hi": "आर-पार शून्य ऊर्जा।"
+       },
+       {
+        "en": "Against gives the highest energy.",
+        "hi": "उलट सबसे ज़्यादा ऊर्जा देता है।"
+       },
+       {
+        "en": "Spinning adds energy.",
+        "hi": "घूमना ऊर्जा जोड़ता है।"
+       }
+      ],
+      "id": "t03-g1"
+     },
+     "hint": {
+      "en": "Look at the sign in U = −m B cos θ.",
+      "hi": "U = −m B cos θ में चिह्न देखो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A magnet in a uniform field is pulled towards the stronger side.",
+      "hi": "एक-से क्षेत्र में चुंबक तेज़ तरफ़ खिंचा जाता है।"
+     },
+     "right": {
+      "en": "A uniform field gives no net force at all, only a torque: the magnet turns but does not travel.",
+      "hi": "एक-सा क्षेत्र कोई कुल बल नहीं देता, सिर्फ़ बलाघूर्ण: चुंबक घूमता है पर जाता नहीं।"
+     },
+     "why": {
+      "en": "The two poles feel equal and opposite forces, so they cancel as a push.",
+      "hi": "दोनों ध्रुवों पर बराबर और उलटे बल लगते हैं, इसलिए धक्के के तौर पर वे कट जाते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "τ = m B sin θ, largest across the field and zero when lined up.",
+       "hi": "τ = m B sin θ, आर-पार सबसे ज़्यादा और सीध में शून्य।"
+      },
+      {
+       "en": "U = −m B cos θ: lowest lined up, highest against the field.",
+       "hi": "U = −m B cos θ: सीध में सबसे कम, उलट में सबसे ज़्यादा।"
+      },
+      {
+       "en": "The work to turn a magnet is the change in that energy.",
+       "hi": "चुंबक घुमाने का कार्य उसी ऊर्जा का बदलाव है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t03kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t03kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t03kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"t03kg0\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"t03kg1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"t03kg2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t03kt0": {
+       "en": "Magnetic dipole",
+       "hi": "चुंबकीय द्विध्रुव"
+      },
+      "t03kt1": {
+       "en": "Stable position",
+       "hi": "स्थिर स्थिति"
+      },
+      "t03kt2": {
+       "en": "Unstable position",
+       "hi": "अस्थिर स्थिति"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t03kg0": {
+       "en": "a small magnet with moment m",
+       "hi": "m आघूर्ण वाला छोटा चुंबक"
+      },
+      "t03kg1": {
+       "en": "lined up, lowest energy",
+       "hi": "सीध में, सबसे कम ऊर्जा"
+      },
+      "t03kg2": {
+       "en": "against the field, highest energy",
+       "hi": "क्षेत्र के उलट, सबसे ज़्यादा ऊर्जा"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The earth's field gives the hanging magnet a torque that pulls it back towards north, so it swings round the north position, overshoots because of its own motion, and settles where the energy is lowest. Every compass works on that one torque.",
+      "hi": "पृथ्वी का क्षेत्र लटके चुंबक पर बलाघूर्ण लगाता है जो उसे उत्तर की तरफ़ लौटाता है, इसलिए वह उत्तर के आसपास झूलता है, अपनी गति से आगे निकल जाता है, और वहाँ बैठ जाता है जहाँ ऊर्जा सबसे कम है। हर कंपास उसी एक बलाघूर्ण पर चलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The torque on a magnetic dipole is",
+       "hi": "चुंबकीय द्विध्रुव पर बलाघूर्ण है"
+      },
+      "options": [
+       {
+        "en": "B/m",
+        "hi": "B/m"
+       },
+       {
+        "en": "m B sin θ",
+        "hi": "m B sin θ"
+       },
+       {
+        "en": "m B cos θ",
+        "hi": "m B cos θ"
+       },
+       {
+        "en": "m/B",
+        "hi": "m/B"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is not a torque.",
+        "hi": "वह भी नहीं।"
+       },
+       {
+        "en": "That is the torque.",
+        "hi": "वह बलाघूर्ण है।"
+       },
+       {
+        "en": "Sine belongs to torque.",
+        "hi": "साइन बलाघूर्ण का है।"
+       },
+       {
+        "en": "That is not a torque.",
+        "hi": "वह बलाघूर्ण नहीं।"
+       }
+      ],
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The torque is largest when the magnet is",
+       "hi": "बलाघूर्ण सबसे ज़्यादा है जब चुंबक"
+      },
+      "options": [
+       {
+        "en": "against the field",
+        "hi": "क्षेत्र के उलट है"
+       },
+       {
+        "en": "at rest",
+        "hi": "रुका है"
+       },
+       {
+        "en": "across the field",
+        "hi": "क्षेत्र के आर-पार है"
+       },
+       {
+        "en": "along the field",
+        "hi": "क्षेत्र के साथ है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "sin 180° = 0 there.",
+        "hi": "वहाँ sin 180° = 0।"
+       },
+       {
+        "en": "Rest says nothing about angle.",
+        "hi": "रुकना कोण नहीं बताता।"
+       },
+       {
+        "en": "sin 90° = 1.",
+        "hi": "sin 90° = 1।"
+       },
+       {
+        "en": "sin 0° = 0 there.",
+        "hi": "वहाँ sin 0° = 0।"
+       }
+      ],
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The potential energy of a dipole is",
+       "hi": "द्विध्रुव की स्थितिज ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "m B sin θ",
+        "hi": "m B sin θ"
+       },
+       {
+        "en": "m B cos θ",
+        "hi": "m B cos θ"
+       },
+       {
+        "en": "−m B sin θ",
+        "hi": "−m B sin θ"
+       },
+       {
+        "en": "−m B cos θ",
+        "hi": "−m B cos θ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sine belongs to torque.",
+        "hi": "साइन बलाघूर्ण का है।"
+       },
+       {
+        "en": "The minus sign is needed.",
+        "hi": "ऋण चिह्न चाहिए।"
+       },
+       {
+        "en": "Both the sign and the function are wrong.",
+        "hi": "चिह्न और फलन दोनों ग़लत।"
+       },
+       {
+        "en": "That is the energy.",
+        "hi": "वह ऊर्जा है।"
+       }
+      ],
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A magnet of moment 0.2 A·m² is at 90° to a field of 0.5 T. The torque is",
+       "hi": "0.2 A·m² आघूर्ण का चुंबक 0.5 टेस्ला के क्षेत्र से 90° पर है। बलाघूर्ण है"
+      },
+      "options": [
+       {
+        "en": "0.1 N·m",
+        "hi": "0.1 न्यूटन·मीटर"
+       },
+       {
+        "en": "0.2 N·m",
+        "hi": "0.2 न्यूटन·मीटर"
+       },
+       {
+        "en": "0.05 N·m",
+        "hi": "0.05 न्यूटन·मीटर"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "0.2 × 0.5 × 1 = 0.1.",
+        "hi": "0.2 × 0.5 × 1 = 0.1।"
+       },
+       {
+        "en": "That uses m only.",
+        "hi": "वह सिर्फ़ m लेता है।"
+       },
+       {
+        "en": "That halves it again.",
+        "hi": "वह फिर आधा करता है।"
+       },
+       {
+        "en": "sin 90° is 1, not 0.",
+        "hi": "sin 90° = 1 है, 0 नहीं।"
+       }
+      ],
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The stable position of a magnet in a field is",
+       "hi": "क्षेत्र में चुंबक की स्थिर स्थिति है"
+      },
+      "options": [
+       {
+        "en": "spinning",
+        "hi": "घूमती हुई"
+       },
+       {
+        "en": "lined up with the field",
+        "hi": "क्षेत्र की सीध में"
+       },
+       {
+        "en": "across the field",
+        "hi": "क्षेत्र के आर-पार"
+       },
+       {
+        "en": "against the field",
+        "hi": "क्षेत्र के उलट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Spinning adds energy.",
+        "hi": "घूमना ऊर्जा जोड़ता है।"
+       },
+       {
+        "en": "Energy is lowest there.",
+        "hi": "वहाँ ऊर्जा सबसे कम है।"
+       },
+       {
+        "en": "Energy is zero there.",
+        "hi": "वहाँ ऊर्जा शून्य है।"
+       },
+       {
+        "en": "Energy is highest there.",
+        "hi": "वहाँ ऊर्जा सबसे ज़्यादा है।"
+       }
+      ],
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The energy of a magnet lined up with the field is",
+       "hi": "क्षेत्र की सीध में चुंबक की ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "−2m B",
+        "hi": "−2m B"
+       },
+       {
+        "en": "−m B",
+        "hi": "−m B"
+       },
+       {
+        "en": "+m B",
+        "hi": "+m B"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Zero is across the field.",
+        "hi": "शून्य आर-पार है।"
+       },
+       {
+        "en": "The factor is not 2.",
+        "hi": "गुणक 2 नहीं।"
+       },
+       {
+        "en": "cos 0° = 1 gives −m B.",
+        "hi": "cos 0° = 1 से −m B।"
+       },
+       {
+        "en": "That is the reversed case.",
+        "hi": "वह उलटा मामला है।"
+       }
+      ],
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The work needed to turn a magnet from lined-up to across the field is",
+       "hi": "चुंबक को सीध से आर-पार घुमाने का कार्य है"
+      },
+      "options": [
+       {
+        "en": "2 m B",
+        "hi": "2 m B"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "m B/2",
+        "hi": "m B/2"
+       },
+       {
+        "en": "m B",
+        "hi": "m B"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a full reversal.",
+        "hi": "वह पूरा उलटाव है।"
+       },
+       {
+        "en": "The energy changes.",
+        "hi": "ऊर्जा बदलती है।"
+       },
+       {
+        "en": "It is a full m B.",
+        "hi": "वह पूरा m B है।"
+       },
+       {
+        "en": "U goes from −m B to 0.",
+        "hi": "U, −m B से 0 तक जाती है।"
+       }
+      ],
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A uniform field exerts on a magnet",
+       "hi": "एक-सा क्षेत्र चुंबक पर लगाता है"
+      },
+      "options": [
+       {
+        "en": "a torque but no net force",
+        "hi": "बलाघूर्ण पर कोई कुल बल नहीं"
+       },
+       {
+        "en": "a net force but no torque",
+        "hi": "कुल बल पर बलाघूर्ण नहीं"
+       },
+       {
+        "en": "both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "neither",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The forces cancel but turn it.",
+        "hi": "बल कट जाते हैं पर घुमाते हैं।"
+       },
+       {
+        "en": "No net force.",
+        "hi": "कोई कुल बल नहीं।"
+       },
+       {
+        "en": "Only the torque.",
+        "hi": "सिर्फ़ बलाघूर्ण।"
+       },
+       {
+        "en": "It does feel a torque.",
+        "hi": "वह बलाघूर्ण महसूस करता है।"
+       }
+      ],
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Magnetism and Gauss's law",
+    "hi": "चुंबकत्व और गाउस का नियम"
+   },
+   "short": {
+    "en": "Gauss's law for magnetism",
+    "hi": "चुंबकत्व के लिए गाउस का नियम"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "State Gauss's law for magnetism and say what it forbids.",
+     "hi": "चुंबकत्व के लिए गाउस का नियम और वह किसे मना करता है, बताना।"
+    },
+    {
+     "en": "Explain why the net magnetic flux through any closed surface is zero.",
+     "hi": "किसी बंद सतह से कुल चुंबकीय फ़्लक्स शून्य क्यों है, समझाना।"
+    }
+   ],
+   "ncert": [
+    "5.3"
+   ],
+   "terms": [
+    {
+     "en": "Magnetic flux",
+     "hi": "चुंबकीय फ़्लक्स",
+     "gloss": {
+      "en": "The number of field lines crossing a surface, measured in weber.",
+      "hi": "सतह को पार करती क्षेत्र रेखाओं की संख्या, वेबर में नापी जाती है।"
+     }
+    },
+    {
+     "en": "Gauss's law for magnetism",
+     "hi": "चुंबकत्व के लिए गाउस का नियम",
+     "gloss": {
+      "en": "The net magnetic flux through any closed surface is zero.",
+      "hi": "किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स शून्य है।"
+     }
+    },
+    {
+     "en": "Magnetic monopole",
+     "hi": "चुंबकीय एकल ध्रुव",
+     "gloss": {
+      "en": "A single north or south pole on its own, which has never been found.",
+      "hi": "अकेला उत्तर या दक्षिण ध्रुव, जो आज तक नहीं मिला।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5.2: field lines never end",
+      "hi": "टॉपिक 5.2: क्षेत्र रेखाएँ कभी ख़त्म नहीं होतीं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Magnetic field lines",
+       "hi": "चुंबकीय क्षेत्र रेखाएँ"
+      },
+      "options": [
+       {
+        "en": "run only inside",
+        "hi": "सिर्फ़ अंदर चलती हैं"
+       },
+       {
+        "en": "close on themselves",
+        "hi": "अपने आप में बंद होती हैं"
+       },
+       {
+        "en": "start at a north pole and stop",
+        "hi": "उत्तर ध्रुव से शुरू होकर रुक जाती हैं"
+       },
+       {
+        "en": "cross at the poles",
+        "hi": "ध्रुवों पर काटती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They run outside too.",
+        "hi": "वे बाहर भी चलती हैं।"
+       },
+       {
+        "en": "Every line is a closed loop.",
+        "hi": "हर रेखा बंद लूप है।"
+       },
+       {
+        "en": "They continue inside the magnet.",
+        "hi": "वे चुंबक के अंदर चलती रहती हैं।"
+       },
+       {
+        "en": "They never cross.",
+        "hi": "वे कभी नहीं काटतीं।"
+       }
+      ],
+      "id": "t04-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What goes in must come out",
+      "hi": "जो अंदर जाता है वह निकलता है"
+     },
+     "plain": {
+      "en": "Take any closed surface, a balloon round a magnet or round nothing at all. Every field line that leaves it must have entered it, because no line ever begins or ends.",
+      "hi": "कोई भी बंद सतह लो, चुंबक के चारों ओर गुब्बारा या किसी चीज़ के बिना। उससे निकलती हर रेखा उसमें घुसी भी होती है, क्योंकि कोई रेखा कभी शुरू या ख़त्म नहीं होती।"
+     },
+     "body": [
+      {
+       "en": "So the flux out equals the flux in, and the net magnetic flux through any closed surface is exactly zero. That is Gauss's law for magnetism.",
+       "hi": "इसलिए बाहर जाता फ़्लक्स अंदर आते फ़्लक्स के बराबर है, और किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स ठीक शून्य है। यही चुंबकत्व के लिए गाउस का नियम है।"
+      },
+      {
+       "en": "Compare electricity: there the flux through a closed surface counts the charge inside, because electric field lines do begin on charge. For magnetism the count is always zero.",
+       "hi": "बिजली से तुलना करो: वहाँ बंद सतह से फ़्लक्स अंदर की चार्ज गिनता है, क्योंकि विद्युत क्षेत्र रेखाएँ चार्ज पर शुरू होती हैं। चुंबकत्व में गिनती हमेशा शून्य है।"
+      },
+      {
+       "en": "The zero says a single magnetic pole does not exist: however finely a magnet is cut, each piece still has a north and a south, so there is no isolated pole to act as a source.",
+       "hi": "यह शून्य कहता है कि अकेला चुंबकीय ध्रुव नहीं होता: चुंबक को कितना भी बारीक काटो, हर टुकड़े में उत्तर और दक्षिण दोनों हैं, इसलिए स्रोत बनने लायक अलग ध्रुव नहीं।"
+      }
+     ],
+     "board": {
+      "en": "Net magnetic flux through any closed surface = 0.",
+      "hi": "किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स = 0।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "In and out balance",
+      "hi": "अंदर और बाहर बराबर"
+     },
+     "caption": {
+      "en": "The upper panel shows a closed surface round a magnet with as many lines leaving as entering; the lower panel shows a surface that encloses no magnet, where the net flux is also zero.",
+      "hi": "ऊपर वाला खाना चुंबक के चारों ओर बंद सतह दिखाता है जहाँ जितनी रेखाएँ निकलती हैं उतनी घुसती भी हैं; नीचे वाला खाना वह सतह दिखाता है जिसमें कोई चुंबक नहीं, जहाँ कुल फ़्लक्स भी शून्य है।"
+     },
+     "alt": {
+      "en": "Two panels: a closed surface round a bar magnet with equal lines in and out above, and an empty closed surface below.",
+      "hi": "दो खाने: ऊपर दंड चुंबक के चारों ओर बंद सतह जहाँ अंदर और बाहर रेखाएँ बराबर, नीचे खाली बंद सतह।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"16\" y=\"34\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s1\" class=\"t\" x=\"26\" y=\"56\" text-anchor=\"start\"/><line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"82\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"84\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s2\" class=\"t\" x=\"26\" y=\"106\" text-anchor=\"start\"/><line x1=\"180\" y1=\"118\" x2=\"180\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"134\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s3\" class=\"t\" x=\"26\" y=\"156\" text-anchor=\"start\"/><line x1=\"180\" y1=\"168\" x2=\"180\" y2=\"182\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" marker-end=\"url(#a)\"/><rect x=\"16\" y=\"184\" width=\"328\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"s4\" class=\"t\" x=\"26\" y=\"206\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Field lines have no ends",
+       "hi": "क्षेत्र रेखाओं के सिरे नहीं होते"
+      },
+      "s1": {
+       "en": "every line leaving a box enters it too",
+       "hi": "डिब्बे से निकलती हर रेखा उसमें घुसती भी है"
+      },
+      "s2": {
+       "en": "so the net flux through any closed box is zero",
+       "hi": "इसलिए किसी बंद डिब्बे से कुल फ़्लक्स शून्य"
+      },
+      "s3": {
+       "en": "that means no single magnetic pole exists",
+       "hi": "मतलब कोई अकेला चुंबकीय ध्रुव नहीं"
+      },
+      "s4": {
+       "en": "Gauss's law for magnetism",
+       "hi": "चुंबकत्व के लिए गाउस का नियम"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch05-no-monopole",
+     "before": {
+      "en": "Predict what the flux through a closed surface round a magnet will add up to.",
+      "hi": "चुंबक के चारों ओर बंद सतह से फ़्लक्स जोड़कर कितना होगा, अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "However the surface is drawn, the lines out always equal the lines in, so the net flux is zero: no single pole acts as a source.",
+      "hi": "सतह चाहे जैसे बनाओ, बाहर जाती रेखाएँ अंदर आती के बराबर रहती हैं, इसलिए कुल फ़्लक्स शून्य है: कोई अकेला ध्रुव स्रोत नहीं बनता।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A closed surface round a small magnet has 60 field lines leaving it. How many enter it?",
+      "hi": "छोटे चुंबक के चारों ओर बंद सतह से 60 क्षेत्र रेखाएँ निकलती हैं। कितनी घुसती हैं?"
+     },
+     "steps": [
+      {
+       "en": "Lines never begin or end.",
+       "hi": "रेखाएँ कभी शुरू या ख़त्म नहीं होतीं।"
+      },
+      {
+       "en": "So the number in equals the number out.",
+       "hi": "इसलिए अंदर आती संख्या बाहर जाती के बराबर है।"
+      }
+     ],
+     "answer": {
+      "en": "60 lines, and the net flux is zero.",
+      "hi": "60 रेखाएँ, और कुल फ़्लक्स शून्य।"
+     },
+     "faded": {
+      "problem": {
+       "en": "What is the net flux through that surface?",
+       "hi": "उस सतह से कुल फ़्लक्स क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Net means out minus in.",
+        "hi": "कुल मतलब बाहर घटा अंदर।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "The net flux is",
+        "hi": "कुल फ़्लक्स है"
+       },
+       "options": [
+        {
+         "en": "120 units",
+         "hi": "120 इकाई"
+        },
+        {
+         "en": "30 units",
+         "hi": "30 इकाई"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        },
+        {
+         "en": "60 units",
+         "hi": "60 इकाई"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That adds them.",
+         "hi": "वह उन्हें जोड़ता है।"
+        },
+        {
+         "en": "That halves them.",
+         "hi": "वह उन्हें आधा करता है।"
+        },
+        {
+         "en": "60 − 60 = 0.",
+         "hi": "60 − 60 = 0।"
+        },
+        {
+         "en": "That counts only one way.",
+         "hi": "वह सिर्फ़ एक तरफ़ गिनता है。"
+        }
+       ],
+       "id": "t04-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Gauss's law for magnetism forbids",
+       "hi": "चुंबकत्व के लिए गाउस का नियम मना करता है"
+      },
+      "options": [
+       {
+        "en": "two poles together",
+        "hi": "दो ध्रुवों के साथ होने को"
+       },
+       {
+        "en": "a closed surface",
+        "hi": "बंद सतह को"
+       },
+       {
+        "en": "a bar magnet",
+        "hi": "दंड चुंबक को"
+       },
+       {
+        "en": "a single isolated pole",
+        "hi": "अकेले अलग ध्रुव को"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Every magnet has two.",
+        "hi": "हर चुंबक में दो हैं।"
+       },
+       {
+        "en": "Any closed surface works.",
+        "hi": "कोई भी बंद सतह चलती है।"
+       },
+       {
+        "en": "A bar magnet is allowed.",
+        "hi": "दंड चुंबक मना नहीं।"
+       },
+       {
+        "en": "A net flux of zero rules out a source.",
+        "hi": "शून्य कुल फ़्लक्स स्रोत को रोकता है।"
+       }
+      ],
+      "id": "t04-g1"
+     },
+     "hint": {
+      "en": "Ask what a source of field lines would do to the net flux.",
+      "hi": "सोचो रेखाओं का स्रोत कुल फ़्लक्स का क्या करेगा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Magnetic flux through a closed surface counts the magnet inside, like electric flux counts charge.",
+      "hi": "बंद सतह से चुंबकीय फ़्लक्स अंदर का चुंबक गिनता है, जैसे विद्युत फ़्लक्स चार्ज गिनता है।"
+     },
+     "right": {
+      "en": "It is always zero: there is no magnetic charge for the lines to start on.",
+      "hi": "वह हमेशा शून्य है: रेखाओं के शुरू होने लायक कोई चुंबकीय चार्ज नहीं।"
+     },
+     "why": {
+      "en": "Electric lines begin and end on charge; magnetic lines never begin or end.",
+      "hi": "विद्युत रेखाएँ चार्ज पर शुरू-ख़त्म होती हैं; चुंबकीय रेखाएँ कभी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The net magnetic flux through any closed surface is zero.",
+       "hi": "किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स शून्य है।"
+      },
+      {
+       "en": "It holds because field lines never begin or end.",
+       "hi": "यह इसलिए है क्योंकि क्षेत्र रेखाएँ कभी शुरू या ख़त्म नहीं होतीं।"
+      },
+      {
+       "en": "So an isolated magnetic pole does not exist.",
+       "hi": "इसलिए अकेला चुंबकीय ध्रुव नहीं होता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 226\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"226\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"90\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t04kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t04kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><rect x=\"10\" y=\"130\" width=\"340\" height=\"90\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"150\" text-anchor=\"start\"/><text data-t=\"t04kg0\" class=\"t\" x=\"20\" y=\"174\" text-anchor=\"start\"/><text data-t=\"t04kg1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t04kt0": {
+       "en": "Magnetic flux",
+       "hi": "चुंबकीय फ़्लक्स"
+      },
+      "t04kt1": {
+       "en": "Magnetic monopole",
+       "hi": "चुंबकीय एकल ध्रुव"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t04kg0": {
+       "en": "lines crossing a surface, in weber",
+       "hi": "सतह को पार करती रेखाएँ, वेबर में"
+      },
+      "t04kg1": {
+       "en": "a lone pole, never found",
+       "hi": "अकेला ध्रुव, कभी नहीं मिला"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Every line that leaves a magnet comes back into it, so a closed surface always has as much flux in as out. That zero is the sharp difference between magnetism and electricity, and it is why cutting a magnet never gives you a lone pole.",
+      "hi": "चुंबक से निकलती हर रेखा उसमें लौट आती है, इसलिए बंद सतह में जितना फ़्लक्स अंदर आता है उतना बाहर जाता है। यही शून्य चुंबकत्व और बिजली का साफ़ फ़र्क़ है, और इसीलिए चुंबक काटने पर अकेला ध्रुव कभी नहीं मिलता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The net magnetic flux through any closed surface is",
+       "hi": "किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स है"
+      },
+      "options": [
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "the magnet inside",
+        "hi": "अंदर का चुंबक"
+       },
+       {
+        "en": "always positive",
+        "hi": "हमेशा धनात्मक"
+       },
+       {
+        "en": "infinite",
+        "hi": "अनंत"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Lines never begin or end.",
+        "hi": "रेखाएँ कभी शुरू या ख़त्म नहीं होतीं।"
+       },
+       {
+        "en": "There is no magnetic charge to count.",
+        "hi": "गिनने लायक चुंबकीय चार्ज नहीं।"
+       },
+       {
+        "en": "It is zero, not positive.",
+        "hi": "वह शून्य है, धनात्मक नहीं।"
+       },
+       {
+        "en": "Nothing is infinite.",
+        "hi": "कुछ अनंत नहीं।"
+       }
+      ],
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Gauss's law for magnetism forbids",
+       "hi": "चुंबकत्व के लिए गाउस का नियम मना करता है"
+      },
+      "options": [
+       {
+        "en": "two poles together",
+        "hi": "दो ध्रुवों के साथ होना"
+       },
+       {
+        "en": "an isolated magnetic pole",
+        "hi": "अलग अकेला चुंबकीय ध्रुव"
+       },
+       {
+        "en": "a bar magnet",
+        "hi": "दंड चुंबक"
+       },
+       {
+        "en": "a closed surface",
+        "hi": "बंद सतह"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Every magnet has two.",
+        "hi": "हर चुंबक में दो हैं।"
+       },
+       {
+        "en": "A source would make the flux non-zero.",
+        "hi": "स्रोत फ़्लक्स शून्य न रहने देता।"
+       },
+       {
+        "en": "A bar magnet is fine.",
+        "hi": "दंड चुंबक ठीक है।"
+       },
+       {
+        "en": "Any closed surface works.",
+        "hi": "कोई भी बंद सतह चलती है।"
+       }
+      ],
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The number of field lines entering a closed surface round a magnet",
+       "hi": "चुंबक के चारों ओर बंद सतह में घुसती रेखाओं की संख्या"
+      },
+      "options": [
+       {
+        "en": "is double the leaving number",
+        "hi": "निकलती से दोगुनी है"
+       },
+       {
+        "en": "is half of it",
+        "hi": "उसकी आधी है"
+       },
+       {
+        "en": "equals the number leaving",
+        "hi": "बाहर निकलती के बराबर है"
+       },
+       {
+        "en": "is zero",
+        "hi": "शून्य है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They balance.",
+        "hi": "वे बराबर हैं।"
+       },
+       {
+        "en": "They balance.",
+        "hi": "वे बराबर हैं।"
+       },
+       {
+        "en": "Every line that leaves must enter.",
+        "hi": "निकलती हर रेखा घुसती भी है।"
+       },
+       {
+        "en": "Lines do cross the surface.",
+        "hi": "रेखाएँ सतह पार करती हैं।"
+       }
+      ],
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Electric flux through a closed surface counts the charge inside because",
+       "hi": "बंद सतह से विद्युत फ़्लक्स अंदर की चार्ज गिनता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "charge is always positive",
+        "hi": "चार्ज हमेशा धनात्मक है"
+       },
+       {
+        "en": "the field is stronger",
+        "hi": "क्षेत्र तेज़ है"
+       },
+       {
+        "en": "the surface is closed",
+        "hi": "सतह बंद है"
+       },
+       {
+        "en": "electric field lines begin and end on charge",
+        "hi": "विद्युत क्षेत्र रेखाएँ चार्ज पर शुरू और ख़त्म होती हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Charge can be negative.",
+        "hi": "चार्ज ऋणात्मक भी होती है।"
+       },
+       {
+        "en": "Strength is not the reason.",
+        "hi": "ताक़त वजह नहीं।"
+       },
+       {
+        "en": "Closedness alone is not the reason.",
+        "hi": "अकेला बंद होना वजह नहीं।"
+       },
+       {
+        "en": "Lines start on charge.",
+        "hi": "रेखाएँ चार्ज पर शुरू होती हैं।"
+       }
+      ],
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If a closed surface encloses a magnet, the magnetic flux through it is",
+       "hi": "बंद सतह के अंदर चुंबक हो तो उससे चुंबकीय फ़्लक्स है"
+      },
+      "options": [
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "proportional to m",
+        "hi": "m के समानुपाती"
+       },
+       {
+        "en": "negative",
+        "hi": "ऋणात्मक"
+       },
+       {
+        "en": "maximum",
+        "hi": "सबसे ज़्यादा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "In equals out.",
+        "hi": "अंदर बाहर के बराबर।"
+       },
+       {
+        "en": "m does not enter the flux.",
+        "hi": "m फ़्लक्स में नहीं आता।"
+       },
+       {
+        "en": "It is exactly zero.",
+        "hi": "वह ठीक शून्य है।"
+       },
+       {
+        "en": "It is zero, not maximum.",
+        "hi": "वह शून्य है, सबसे ज़्यादा नहीं।"
+       }
+      ],
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A magnetic monopole would make Gauss's law for magnetism",
+       "hi": "चुंबकीय एकल ध्रुव गाउस के नियम को बनाता"
+      },
+      "options": [
+       {
+        "en": "apply only to wires",
+        "hi": "सिर्फ़ तारों पर लगने वाला"
+       },
+       {
+        "en": "give a non-zero flux",
+        "hi": "गैर-शून्य फ़्लक्स देने वाला"
+       },
+       {
+        "en": "stay the same",
+        "hi": "वही रहने वाला"
+       },
+       {
+        "en": "useless",
+        "hi": "बेकार"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is not about wires.",
+        "hi": "वह तारों का नहीं।"
+       },
+       {
+        "en": "A source would add net flux.",
+        "hi": "स्रोत कुल फ़्लक्स जोड़ता।"
+       },
+       {
+        "en": "It would change it.",
+        "hi": "वह उसे बदल देता।"
+       },
+       {
+        "en": "It would still work.",
+        "hi": "वह फिर भी काम करता।"
+       }
+      ],
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Magnetic flux is measured in",
+       "hi": "चुंबकीय फ़्लक्स नापा जाता है"
+      },
+      "options": [
+       {
+        "en": "ampere",
+        "hi": "ऐम्पियर"
+       },
+       {
+        "en": "newton",
+        "hi": "न्यूटन"
+       },
+       {
+        "en": "weber",
+        "hi": "वेबर"
+       },
+       {
+        "en": "tesla",
+        "hi": "टेस्ला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Ampere is current.",
+        "hi": "ऐम्पियर धारा है।"
+       },
+       {
+        "en": "Newton is force.",
+        "hi": "न्यूटन बल है।"
+       },
+       {
+        "en": "The weber is the unit of flux.",
+        "hi": "वेबर फ़्लक्स की इकाई है।"
+       },
+       {
+        "en": "Tesla is the field.",
+        "hi": "टेस्ला क्षेत्र है।"
+       }
+      ],
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The field lines of a magnet never begin or end, so the field is said to be",
+       "hi": "चुंबक की क्षेत्र रेखाएँ कभी शुरू या ख़त्म नहीं होतीं, इसलिए क्षेत्र को कहा जाता है"
+      },
+      "options": [
+       {
+        "en": "uniform",
+        "hi": "एक-सा"
+       },
+       {
+        "en": "radial",
+        "hi": "केंद्रीय"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "solenoidal",
+        "hi": "परिनालिकीय"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Uniform means same everywhere.",
+        "hi": "एक-सा मतलब हर जगह वही।"
+       },
+       {
+        "en": "Radial means outward.",
+        "hi": "केंद्रीय मतलब बाहर की तरफ़।"
+       },
+       {
+        "en": "It is not zero.",
+        "hi": "वह शून्य नहीं।"
+       },
+       {
+        "en": "A field with no ends is solenoidal.",
+        "hi": "जिस क्षेत्र के सिरे न हों वह परिनालिकीय है।"
+       }
+      ],
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Magnetisation and magnetic intensity",
+    "hi": "चुंबकन और चुंबकीय तीव्रता"
+   },
+   "short": {
+    "en": "Magnetisation and H",
+    "hi": "चुंबकन और H"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Say what magnetisation M measures.",
+     "hi": "चुंबकन M क्या नापता है, बताना।"
+    },
+    {
+     "en": "Use B = μ0(H + M) and the susceptibility.",
+     "hi": "B = μ0(H + M) और चुंबकीय प्रवृत्ति लगाना।"
+    },
+    {
+     "en": "Say how μr relates to χ.",
+     "hi": "μr और χ का रिश्ता बताना।"
+    }
+   ],
+   "ncert": [
+    "5.4"
+   ],
+   "terms": [
+    {
+     "en": "Magnetisation",
+     "hi": "चुंबकन",
+     "gloss": {
+      "en": "The magnetic moment per unit volume of a material, M.",
+      "hi": "पदार्थ का प्रति इकाई आयतन चुंबकीय आघूर्ण, M।"
+     }
+    },
+    {
+     "en": "Magnetic intensity",
+     "hi": "चुंबकीय तीव्रता",
+     "gloss": {
+      "en": "H, the field the current sets up, which drives the material.",
+      "hi": "H, वह क्षेत्र जो धारा बनाती है और पदार्थ को चलाता है।"
+     }
+    },
+    {
+     "en": "Susceptibility",
+     "hi": "चुंबकीय प्रवृत्ति",
+     "gloss": {
+      "en": "χ = M/H, how strongly a material responds to H.",
+      "hi": "χ = M/H, पदार्थ H पर कितना जवाब देता है।"
+     }
+    },
+    {
+     "en": "Relative permeability",
+     "hi": "आपेक्षिक चुंबकशीलता",
+     "gloss": {
+      "en": "μr = 1 + χ, how many times stronger B is than in vacuum.",
+      "hi": "μr = 1 + χ, B निर्वात से कितने गुना तेज़ है।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5.3: no single magnetic pole",
+      "hi": "टॉपिक 5.3: कोई अकेला चुंबकीय ध्रुव नहीं"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The net magnetic flux through a closed surface is",
+       "hi": "बंद सतह से कुल चुंबकीय फ़्लक्स है"
+      },
+      "options": [
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "the magnet inside",
+        "hi": "अंदर का चुंबक"
+       },
+       {
+        "en": "μ0 times it",
+        "hi": "उसका μ0 गुना"
+       },
+       {
+        "en": "infinite",
+        "hi": "अनंत"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "No line begins or ends.",
+        "hi": "कोई रेखा शुरू या ख़त्म नहीं होती।"
+       },
+       {
+        "en": "There is no magnetic charge to count.",
+        "hi": "गिनने लायक चुंबकीय चार्ज नहीं।"
+       },
+       {
+        "en": "μ0 does not appear there.",
+        "hi": "वहाँ μ0 नहीं आता।"
+       },
+       {
+        "en": "It is zero, not infinite.",
+        "hi": "वह शून्य है, अनंत नहीं।"
+       }
+      ],
+      "id": "t05-r1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The material's own contribution",
+      "hi": "पदार्थ का अपना योगदान"
+     },
+     "plain": {
+      "en": "Inside a material the field B has two parts: the field the current would make in vacuum, μ0H, plus the field the material's own tiny magnets add, μ0M.",
+      "hi": "पदार्थ के अंदर क्षेत्र B के दो हिस्से हैं: वह क्षेत्र जो धारा निर्वात में बनाती, μ0H, और वह जो पदार्थ के छोटे चुंबक जोड़ते हैं, μ0M।"
+     },
+     "body": [
+      {
+       "en": "M is the magnetic moment per unit volume. It is zero in vacuum and grows as the material's own magnets line up with the field.",
+       "hi": "M प्रति इकाई आयतन चुंबकीय आघूर्ण है। निर्वात में वह शून्य है और पदार्थ के चुंबक क्षेत्र के साथ सीधे होते जाते हैं तो बढ़ता है।"
+      },
+      {
+       "en": "The susceptibility χ = M/H says how strongly the material responds: a big χ means it lines up easily. Then μr = 1 + χ, and B = μ0 μr H.",
+       "hi": "चुंबकीय प्रवृत्ति χ = M/H बताती है पदार्थ कितनी ज़ोर से जवाब देता है: बड़ी χ मतलब आसानी से सीधा होता है। फिर μr = 1 + χ, और B = μ0 μr H।"
+      },
+      {
+       "en": "M and H are measured in amperes per metre, and χ and μr are plain numbers. Those units are worth remembering: only B is in tesla.",
+       "hi": "M और H ऐम्पियर प्रति मीटर में नापे जाते हैं, और χ व μr सादे संख्याएँ हैं। यह याद रखने लायक है: टेस्ला में सिर्फ़ B है।"
+      }
+     ],
+     "board": {
+      "en": "B = μ0(H + M); χ = M/H; μr = 1 + χ.",
+      "hi": "B = μ0(H + M); χ = M/H; μr = 1 + χ।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two parts of the field inside",
+      "hi": "अंदर के क्षेत्र के दो हिस्से"
+     },
+     "caption": {
+      "en": "The upper panel shows the field the current alone would make; the lower panel shows the material's own aligned magnets adding to it, so B inside is bigger than in vacuum.",
+      "hi": "ऊपर वाला खाना वह क्षेत्र दिखाता है जो अकेली धारा बनाती; नीचे वाला खाना पदार्थ के सीधे हुए चुंबक उसमें जोड़ते दिखाता है, इसलिए अंदर B निर्वात से बड़ा है।"
+     },
+     "alt": {
+      "en": "Two panels: the field of the current alone above, and the same field plus the material's contribution below.",
+      "hi": "दो खाने: ऊपर अकेली धारा का क्षेत्र, नीचे वही क्षेत्र और पदार्थ का योगदान।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"small\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"a1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"a2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"a3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"big\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"b1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"b2\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"b3\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Three quantities, one material",
+       "hi": "तीन राशियाँ, एक पदार्थ"
+      },
+      "small": {
+       "en": "What the material adds",
+       "hi": "पदार्थ क्या जोड़ता है"
+      },
+      "a1": {
+       "en": "M: magnetisation per volume",
+       "hi": "M: प्रति आयतन चुंबकन"
+      },
+      "a2": {
+       "en": "H: the driving field",
+       "hi": "H: चलाने वाला क्षेत्र"
+      },
+      "a3": {
+       "en": "B: the total field inside",
+       "hi": "B: अंदर कुल क्षेत्र"
+      },
+      "big": {
+       "en": "How they fit",
+       "hi": "कैसे जुड़ते हैं"
+      },
+      "b1": {
+       "en": "B = μ0 (H + M)",
+       "hi": "B = μ0 (H + M)"
+      },
+      "b2": {
+       "en": "chi = M/H",
+       "hi": "काई = M/H"
+      },
+      "b3": {
+       "en": "mu_r = 1 + chi",
+       "hi": "म्यू_r = 1 + काई"
+      }
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A material has χ = 0.002 and sits in H = 1000 A/m. Find M, μr and B.",
+      "hi": "किसी पदार्थ की χ = 0.002 है और वह H = 1000 ऐम्पियर/मीटर में है। M, μr और B निकालो।"
+     },
+     "steps": [
+      {
+       "en": "M = χ H = 0.002 × 1000 = 2 A/m.",
+       "hi": "M = χ H = 0.002 × 1000 = 2 ऐम्पियर/मीटर।"
+      },
+      {
+       "en": "μr = 1 + χ = 1.002.",
+       "hi": "μr = 1 + χ = 1.002।"
+      },
+      {
+       "en": "B = μ0 μr H ≈ 4π × 10⁻⁷ × 1.002 × 1000 ≈ 1.26 × 10⁻³ T.",
+       "hi": "B = μ0 μr H ≈ 4π × 10⁻⁷ × 1.002 × 1000 ≈ 1.26 × 10⁻³ टेस्ला।"
+      }
+     ],
+     "answer": {
+      "en": "M = 2 A/m, μr = 1.002, B ≈ 1.26 × 10⁻³ T.",
+      "hi": "M = 2 ऐम्पियर/मीटर, μr = 1.002, B ≈ 1.26 × 10⁻³ टेस्ला।"
+     },
+     "faded": {
+      "problem": {
+       "en": "What is M if H is doubled to 2000 A/m?",
+       "hi": "H दोगुना कर 2000 ऐम्पियर/मीटर करने पर M क्या?"
+      },
+      "shown": [
+       {
+        "en": "M = χ H.",
+        "hi": "M = χ H।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "M becomes",
+        "hi": "M हो जाता है"
+       },
+       "options": [
+        {
+         "en": "8 A/m",
+         "hi": "8 ऐम्पियर/मीटर"
+        },
+        {
+         "en": "4 A/m",
+         "hi": "4 ऐम्पियर/मीटर"
+        },
+        {
+         "en": "2 A/m",
+         "hi": "2 ऐम्पियर/मीटर"
+        },
+        {
+         "en": "1 A/m",
+         "hi": "1 ऐम्पियर/मीटर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is four times.",
+         "hi": "वह चार गुना है।"
+        },
+        {
+         "en": "0.002 × 2000 = 4.",
+         "hi": "0.002 × 2000 = 4।"
+        },
+        {
+         "en": "That is the old value.",
+         "hi": "वह पुराना मान है।"
+        },
+        {
+         "en": "It rises.",
+         "hi": "वह बढ़ता है।"
+        }
+       ],
+       "id": "t05-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The unit of magnetisation M is",
+       "hi": "चुंबकन M की इकाई है"
+      },
+      "options": [
+       {
+        "en": "A·m²",
+        "hi": "ऐम्पियर·वर्ग मीटर"
+       },
+       {
+        "en": "no unit",
+        "hi": "कोई इकाई नहीं"
+       },
+       {
+        "en": "A/m",
+        "hi": "ऐम्पियर/मीटर"
+       },
+       {
+        "en": "T",
+        "hi": "टेस्ला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a moment.",
+        "hi": "वह आघूर्ण है।"
+       },
+       {
+        "en": "It has a unit.",
+        "hi": "उसकी इकाई है।"
+       },
+       {
+        "en": "It is moment per volume.",
+        "hi": "वह प्रति आयतन आघूर्ण है।"
+       },
+       {
+        "en": "Tesla is B.",
+        "hi": "टेस्ला B है।"
+       }
+      ],
+      "id": "t05-g1"
+     },
+     "hint": {
+      "en": "Moment is A·m², and M is per cubic metre.",
+      "hi": "आघूर्ण ऐम्पियर·वर्ग मीटर है, और M प्रति घन मीटर।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "B and H are the same field with different names.",
+      "hi": "B और H एक ही क्षेत्र के दो नाम हैं।"
+     },
+     "right": {
+      "en": "H is the field the current sets up; B is what is actually inside the material, including its own contribution.",
+      "hi": "H वह क्षेत्र है जो धारा बनाती है; B वह है जो पदार्थ के अंदर सचमुच है, उसके अपने योगदान के साथ।"
+     },
+     "why": {
+      "en": "B = μ0(H + M) shows the extra part, and only B is measured in tesla.",
+      "hi": "B = μ0(H + M) अतिरिक्त हिस्सा दिखाता है, और टेस्ला में सिर्फ़ B नापा जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "M is the magnetic moment per unit volume of the material.",
+       "hi": "M पदार्थ का प्रति इकाई आयतन चुंबकीय आघूर्ण है।"
+      },
+      {
+       "en": "B = μ0(H + M), and χ = M/H, μr = 1 + χ.",
+       "hi": "B = μ0(H + M), और χ = M/H, μr = 1 + χ।"
+      },
+      {
+       "en": "M and H are in A/m; only B is in tesla.",
+       "hi": "M और H ऐम्पियर/मीटर में; टेस्ला में सिर्फ़ B।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t05kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t05kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t05kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"t05kg0\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"t05kg1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"t05kg2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t05kt0": {
+       "en": "Magnetic intensity",
+       "hi": "चुंबकीय तीव्रता"
+      },
+      "t05kt1": {
+       "en": "Susceptibility",
+       "hi": "चुंबकीय प्रवृत्ति"
+      },
+      "t05kt2": {
+       "en": "Relative permeability",
+       "hi": "आपेक्षिक चुंबकशीलता"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t05kg0": {
+       "en": "H, the field the current sets up",
+       "hi": "H, वह क्षेत्र जो धारा बनाती है"
+      },
+      "t05kg1": {
+       "en": "χ = M/H, the response",
+       "hi": "χ = M/H, जवाब"
+      },
+      "t05kg2": {
+       "en": "μr = 1 + χ",
+       "hi": "μr = 1 + χ"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "These three numbers let you say exactly how much a material adds to a field. A material with a tiny χ barely changes anything; one with a large χ can multiply the field many times, which is what an iron core does in an electromagnet.",
+      "hi": "ये तीन संख्याएँ बताती हैं कि कोई पदार्थ क्षेत्र में कितना जोड़ता है। जिसकी χ बहुत छोटी है वह लगभग कुछ नहीं बदलता; बड़ी χ वाला क्षेत्र कई गुना बढ़ा सकता है, जैसे विद्युत चुंबक में लोहे की क्रोड करती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The relation between B, H and M is",
+       "hi": "B, H और M का संबंध है"
+      },
+      "options": [
+       {
+        "en": "B = μ0(H − M)",
+        "hi": "B = μ0(H − M)"
+       },
+       {
+        "en": "B = H + M",
+        "hi": "B = H + M"
+       },
+       {
+        "en": "H = μ0(B + M)",
+        "hi": "H = μ0(B + M)"
+       },
+       {
+        "en": "B = μ0(H + M)",
+        "hi": "B = μ0(H + M)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They add, not subtract.",
+        "hi": "वे जुड़ते हैं, घटते नहीं।"
+       },
+       {
+        "en": "μ0 is needed.",
+        "hi": "μ0 चाहिए।"
+       },
+       {
+        "en": "It is inverted.",
+        "hi": "वह उलटा है।"
+       },
+       {
+        "en": "The two parts add.",
+        "hi": "दोनों हिस्से जुड़ते हैं।"
+       }
+      ],
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Magnetisation M is",
+       "hi": "चुंबकन M है"
+      },
+      "options": [
+       {
+        "en": "moment per unit volume",
+        "hi": "प्रति इकाई आयतन आघूर्ण"
+       },
+       {
+        "en": "moment per unit area",
+        "hi": "प्रति इकाई क्षेत्रफल आघूर्ण"
+       },
+       {
+        "en": "field per unit volume",
+        "hi": "प्रति इकाई आयतन क्षेत्र"
+       },
+       {
+        "en": "charge per unit volume",
+        "hi": "प्रति इकाई आयतन चार्ज"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is M.",
+        "hi": "वह M है।"
+       },
+       {
+        "en": "It is per volume.",
+        "hi": "वह प्रति आयतन है।"
+       },
+       {
+        "en": "It is a moment, not a field.",
+        "hi": "वह आघूर्ण है, क्षेत्र नहीं।"
+       },
+       {
+        "en": "It is not charge.",
+        "hi": "वह चार्ज नहीं।"
+       }
+      ],
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The susceptibility is",
+       "hi": "चुंबकीय प्रवृत्ति है"
+      },
+      "options": [
+       {
+        "en": "χ = μr − 1",
+        "hi": "χ = μr − 1"
+       },
+       {
+        "en": "χ = M/H",
+        "hi": "χ = M/H"
+       },
+       {
+        "en": "χ = H/M",
+        "hi": "χ = H/M"
+       },
+       {
+        "en": "χ = μr",
+        "hi": "χ = μr"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a rearrangement, not the definition.",
+        "hi": "वह पुनर्व्यवस्था है, परिभाषा नहीं।"
+       },
+       {
+        "en": "That is χ.",
+        "hi": "वह χ है।"
+       },
+       {
+        "en": "It is inverted.",
+        "hi": "वह उलटा है।"
+       },
+       {
+        "en": "μr = 1 + χ, so they differ.",
+        "hi": "μr = 1 + χ, इसलिए वे अलग हैं।"
+       }
+      ],
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A material has χ = 0.001 and H = 2000 A/m. Its M is",
+       "hi": "किसी पदार्थ की χ = 0.001 और H = 2000 ऐम्पियर/मीटर है। उसका M है"
+      },
+      "options": [
+       {
+        "en": "2000 A/m",
+        "hi": "2000 ऐम्पियर/मीटर"
+       },
+       {
+        "en": "0.002 A/m",
+        "hi": "0.002 ऐम्पियर/मीटर"
+       },
+       {
+        "en": "2 A/m",
+        "hi": "2 ऐम्पियर/मीटर"
+       },
+       {
+        "en": "0.5 A/m",
+        "hi": "0.5 ऐम्पियर/मीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is H.",
+        "hi": "वह H है।"
+       },
+       {
+        "en": "A power of ten out.",
+        "hi": "एक घात बाहर।"
+       },
+       {
+        "en": "0.001 × 2000 = 2.",
+        "hi": "0.001 × 2000 = 2।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "वह भाग देता है।"
+       }
+      ],
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If μr = 1.004, then χ is",
+       "hi": "अगर μr = 1.004 है तो χ है"
+      },
+      "options": [
+       {
+        "en": "1.004",
+        "hi": "1.004"
+       },
+       {
+        "en": "0.4",
+        "hi": "0.4"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "0.004",
+        "hi": "0.004"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is μr.",
+        "hi": "वह μr है।"
+       },
+       {
+        "en": "A power of ten out.",
+        "hi": "एक घात बाहर।"
+       },
+       {
+        "en": "A power of ten out.",
+        "hi": "एक घात बाहर।"
+       },
+       {
+        "en": "χ = μr − 1.",
+        "hi": "χ = μr − 1।"
+       }
+      ],
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The unit of H is",
+       "hi": "H की इकाई है"
+      },
+      "options": [
+       {
+        "en": "A/m",
+        "hi": "ऐम्पियर/मीटर"
+       },
+       {
+        "en": "T",
+        "hi": "टेस्ला"
+       },
+       {
+        "en": "A·m²",
+        "hi": "ऐम्पियर·वर्ग मीटर"
+       },
+       {
+        "en": "no unit",
+        "hi": "कोई इकाई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "H is in A/m.",
+        "hi": "H ऐम्पियर/मीटर में है।"
+       },
+       {
+        "en": "Tesla is B.",
+        "hi": "टेस्ला B है।"
+       },
+       {
+        "en": "That is a moment.",
+        "hi": "वह आघूर्ण है।"
+       },
+       {
+        "en": "It has a unit.",
+        "hi": "उसकी इकाई है।"
+       }
+      ],
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In vacuum, M is",
+       "hi": "निर्वात में M है"
+      },
+      "options": [
+       {
+        "en": "infinite",
+        "hi": "अनंत"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "equal to H",
+        "hi": "H के बराबर"
+       },
+       {
+        "en": "equal to B",
+        "hi": "B के बराबर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nothing is infinite.",
+        "hi": "कुछ अनंत नहीं।"
+       },
+       {
+        "en": "There is no material to add.",
+        "hi": "जोड़ने वाला पदार्थ नहीं।"
+       },
+       {
+        "en": "Then B = μ0H only.",
+        "hi": "तब B = μ0H ही है।"
+       },
+       {
+        "en": "B is the field, M the material's part.",
+        "hi": "B क्षेत्र है, M पदार्थ का हिस्सा।"
+       }
+      ],
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A material with a large χ",
+       "hi": "बड़ी χ वाला पदार्थ"
+      },
+      "options": [
+       {
+        "en": "removes the field",
+        "hi": "क्षेत्र हटा देता है"
+       },
+       {
+        "en": "blocks the current",
+        "hi": "धारा रोक देता है"
+       },
+       {
+        "en": "adds a lot to the field",
+        "hi": "क्षेत्र में बहुत जोड़ता है"
+       },
+       {
+        "en": "adds nothing",
+        "hi": "कुछ नहीं जोड़ता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It adds, not removes.",
+        "hi": "वह जोड़ता है, हटाता नहीं।"
+       },
+       {
+        "en": "Current is separate.",
+        "hi": "धारा अलग है।"
+       },
+       {
+        "en": "Big χ means a big M.",
+        "hi": "बड़ी χ मतलब बड़ा M।"
+       },
+       {
+        "en": "Small χ means little.",
+        "hi": "छोटी χ मतलब कम।"
+       }
+      ],
+      "id": "t05-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "M, H and χ are definitions that are worked out from numbers; the material lab in the next topic is where the response is actually seen.",
+    "hi": "M, H और χ परिभाषाएँ हैं जो संख्याओं से निकलती हैं; अगले टॉपिक के प्रयोग में जवाब सचमुच दिखता है।"
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Magnetic properties of materials: dia-, para- and ferromagnetism",
+    "hi": "पदार्थों के चुंबकीय गुण: डाया-, पैरा- और फ़ेरोचुंबकत्व"
+   },
+   "short": {
+    "en": "Dia-, para- and ferro-magnetism",
+    "hi": "डाया-, पैरा- और फ़ेरोचुंबकत्व"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Sort materials into dia-, para- and ferromagnetic and say how each answers a magnet.",
+     "hi": "पदार्थों को डाया-, पैरा- और फ़ेरोचुंबकीय में बाँटना और हर एक का जवाब बताना।"
+    },
+    {
+     "en": "Say what a domain is and why iron keeps its magnetism.",
+     "hi": "डोमेन क्या है और लोहा अपनी चुंबकता क्यों रखता है, बताना।"
+    },
+    {
+     "en": "Give the sign and size of χ for each kind.",
+     "hi": "हर तरह के लिए χ का चिह्न और आकार बताना।"
+    }
+   ],
+   "ncert": [
+    "5.5"
+   ],
+   "terms": [
+    {
+     "en": "Diamagnetism",
+     "hi": "डायाचुंबकत्व",
+     "gloss": {
+      "en": "A weak push away from a magnet, with a small negative χ.",
+      "hi": "चुंबक से हल्का दूर धक्का, छोटी ऋणात्मक χ के साथ।"
+     }
+    },
+    {
+     "en": "Paramagnetism",
+     "hi": "पैराचुंबकत्व",
+     "gloss": {
+      "en": "A weak pull towards a magnet, with a small positive χ.",
+      "hi": "चुंबक की तरफ़ हल्का खिंचाव, छोटी धनात्मक χ के साथ।"
+     }
+    },
+    {
+     "en": "Ferromagnetism",
+     "hi": "फ़ेरोचुंबकत्व",
+     "gloss": {
+      "en": "A strong pull, with a very large positive χ, as in iron.",
+      "hi": "ज़ोर का खिंचाव, बहुत बड़ी धनात्मक χ के साथ, जैसे लोहे में।"
+     }
+    },
+    {
+     "en": "Domain",
+     "hi": "डोमेन",
+     "gloss": {
+      "en": "A small region of a ferromagnet where the moments already point one way.",
+      "hi": "फ़ेरोचुंबक का छोटा इलाक़ा जहाँ आघूर्ण पहले से एक दिशा में हैं।"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5.4: χ says how strongly a material answers",
+      "hi": "टॉपिक 5.4: χ बताती है पदार्थ कितना जवाब देता है"
+     },
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The susceptibility χ is",
+       "hi": "चुंबकीय प्रवृत्ति χ है"
+      },
+      "options": [
+       {
+        "en": "H/M",
+        "hi": "H/M"
+       },
+       {
+        "en": "B/H",
+        "hi": "B/H"
+       },
+       {
+        "en": "M B",
+        "hi": "M B"
+       },
+       {
+        "en": "M/H",
+        "hi": "M/H"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It is inverted.",
+        "hi": "वह उलटा है।"
+       },
+       {
+        "en": "That is μr times μ0.",
+        "hi": "वह μr गुणा μ0 है।"
+       },
+       {
+        "en": "It is a ratio, not a product.",
+        "hi": "वह अनुपात है, गुणनफल नहीं।"
+       },
+       {
+        "en": "That is χ.",
+        "hi": "वह χ है।"
+       }
+      ],
+      "id": "t06-r1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A strong magnet picks up an iron nail and holds it, and the nail in turn picks up a second nail. The same magnet cannot pick up a copper coin at all.",
+      "hi": "तेज़ चुंबक लोहे की कील उठा लेता है और पकड़े रखता है, और वह कील आगे दूसरी कील उठा लेती है। वही चुंबक ताँबे का सिक्का बिलकुल नहीं उठाता।"
+     },
+     "question": {
+      "en": "Why does the nail become a magnet itself, and why not the copper?",
+      "hi": "कील ख़ुद चुंबक क्यों बन जाती है, और ताँबा क्यों नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three answers, one reason",
+      "hi": "तीन जवाब, एक वजह"
+     },
+     "plain": {
+      "en": "Every material has tiny magnetic moments inside it. What it does near a magnet depends on whether those moments can line up, and how strongly.",
+      "hi": "हर पदार्थ के अंदर छोटे चुंबकीय आघूर्ण होते हैं। चुंबक के पास वह क्या करता है, इस पर टिका है कि वे आघूर्ण सीधे हो सकते हैं या नहीं, और कितनी ज़ोर से।"
+     },
+     "body": [
+      {
+       "en": "In a diamagnetic material the moments line up against the field, so it is pushed away weakly: χ is small and negative. Copper and water are like this.",
+       "hi": "डायाचुंबकीय पदार्थ में आघूर्ण क्षेत्र के उलट सीधे होते हैं, इसलिए वह हल्का दूर धकेला जाता है: χ छोटी और ऋणात्मक। ताँबा और पानी ऐसे हैं।"
+      },
+      {
+       "en": "In a paramagnetic material the moments line up with the field but heat keeps shaking them, so the pull is weak: χ is small and positive. Aluminium is like this.",
+       "hi": "पैराचुंबकीय पदार्थ में आघूर्ण क्षेत्र के साथ सीधे होते हैं पर गरमी उन्हें हिलाती रहती है, इसलिए खिंचाव कमज़ोर है: χ छोटी और धनात्मक। एल्युमिनियम ऐसा है।"
+      },
+      {
+       "en": "In a ferromagnetic material whole domains of moments already point together, so a small field swings them all and the pull is huge: χ can be thousands. Iron, cobalt and nickel are like this, and they stay magnetised after the field is removed.",
+       "hi": "फ़ेरोचुंबकीय पदार्थ में आघूर्ण के पूरे डोमेन पहले से साथ होते हैं, इसलिए छोटा क्षेत्र सबको घुमा देता है और खिंचाव बहुत बड़ा होता है: χ हज़ारों हो सकती है। लोहा, कोबाल्ट और निकल ऐसे हैं, और क्षेत्र हटने के बाद भी चुंबकित रहते हैं।"
+      }
+     ],
+     "board": {
+      "en": "Dia: χ small negative. Para: small positive. Ferro: large positive, domains.",
+      "hi": "डाया: χ छोटी ऋणात्मक। पैरा: छोटी धनात्मक। फ़ेरो: बड़ी धनात्मक, डोमेन।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "How the tiny moments answer",
+      "hi": "छोटे आघूर्ण कैसे जवाब देते हैं"
+     },
+     "caption": {
+      "en": "The upper panel shows a diamagnet's moments turning against the field; the lower panel shows a ferromagnet's domains already lined up and swinging together, which gives the strong pull.",
+      "hi": "ऊपर वाला खाना डायाचुंबक के आघूर्ण क्षेत्र के उलट मुड़ते दिखाता है; नीचे वाला खाना फ़ेरोचुंबक के डोमेन पहले से सीधे और साथ घूमते दिखाता है, जिससे ज़ोर का खिंचाव मिलता है।"
+     },
+     "alt": {
+      "en": "Two panels: moments opposing the field in a diamagnet above, and aligned domains in a ferromagnet below.",
+      "hi": "दो खाने: ऊपर डायाचुंबक में क्षेत्र का विरोध करते आघूर्ण, नीचे फ़ेरोचुंबक में सीधे डोमेन।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"small\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"a1\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"a2\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"a3\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"big\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"b1\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"b2\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"b3\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Three ways to answer a magnet",
+       "hi": "चुंबक को जवाब देने के तीन तरीके"
+      },
+      "small": {
+       "en": "Weak answers",
+       "hi": "कमज़ोर जवाब"
+      },
+      "a1": {
+       "en": "dia: pushed away a little",
+       "hi": "डाया: थोड़ा दूर धकेला"
+      },
+      "a2": {
+       "en": "para: pulled in a little",
+       "hi": "पैरा: थोड़ा अंदर खींचा"
+      },
+      "a3": {
+       "en": "both lose it when the field goes",
+       "hi": "क्षेत्र जाने पर दोनों भूल जाते हैं"
+      },
+      "big": {
+       "en": "The strong answer",
+       "hi": "तेज़ जवाब"
+      },
+      "b1": {
+       "en": "ferro: pulled in strongly",
+       "hi": "फ़ेरो: ज़ोर से अंदर खींचा"
+      },
+      "b2": {
+       "en": "stays magnetised afterwards",
+       "hi": "बाद में भी चुंबकित रहता है"
+      },
+      "b3": {
+       "en": "domains line up together",
+       "hi": "डोमेन साथ सीधे होते हैं"
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c12-physics-leph1-ch05-magnetic-materials",
+     "before": {
+      "en": "Predict which of iron, aluminium and copper a magnet will pull most strongly.",
+      "hi": "लोहा, एल्युमिनियम और ताँबे में चुंबक किसे सबसे ज़ोर से खींचेगा, अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Iron is pulled strongly and keeps some magnetism, aluminium is pulled very weakly, and copper is pushed away a little: ferro, para and dia.",
+      "hi": "लोहा ज़ोर से खिंचता है और कुछ चुंबकता रखता है, एल्युमिनियम बहुत कमज़ोर खिंचता है, और ताँबा थोड़ा दूर धकेला जाता है: फ़ेरो, पैरा और डाया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A material shows M = 400 A/m in H = 200 A/m. Find χ and μr and say what kind it is.",
+      "hi": "किसी पदार्थ में H = 200 ऐम्पियर/मीटर पर M = 400 ऐम्पियर/मीटर है। χ और μr निकालो और बताओ वह किस तरह का है।"
+     },
+     "steps": [
+      {
+       "en": "χ = M/H = 400 ÷ 200 = 2.",
+       "hi": "χ = M/H = 400 ÷ 200 = 2।"
+      },
+      {
+       "en": "μr = 1 + χ = 3.",
+       "hi": "μr = 1 + χ = 3।"
+      },
+      {
+       "en": "χ of 2 is far too big for dia or para, so it is ferromagnetic.",
+       "hi": "χ = 2 डाया या पैरा के लिए बहुत बड़ी है, इसलिए वह फ़ेरोचुंबकीय है।"
+      }
+     ],
+     "answer": {
+      "en": "χ = 2, μr = 3, ferromagnetic.",
+      "hi": "χ = 2, μr = 3, फ़ेरोचुंबकीय।"
+     },
+     "faded": {
+      "problem": {
+       "en": "What is M if H is 100 A/m with the same χ?",
+       "hi": "उसी χ पर H = 100 ऐम्पियर/मीटर हो तो M क्या?"
+      },
+      "shown": [
+       {
+        "en": "M = χ H.",
+        "hi": "M = χ H।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "M is",
+        "hi": "M है"
+       },
+       "options": [
+        {
+         "en": "200 A/m",
+         "hi": "200 ऐम्पियर/मीटर"
+        },
+        {
+         "en": "400 A/m",
+         "hi": "400 ऐम्पियर/मीटर"
+        },
+        {
+         "en": "100 A/m",
+         "hi": "100 ऐम्पियर/मीटर"
+        },
+        {
+         "en": "50 A/m",
+         "hi": "50 ऐम्पियर/मीटर"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "2 × 100 = 200.",
+         "hi": "2 × 100 = 200।"
+        },
+        {
+         "en": "That is the old value.",
+         "hi": "वह पुराना मान है।"
+        },
+        {
+         "en": "That is H.",
+         "hi": "वह H है।"
+        },
+        {
+         "en": "That halves it wrongly.",
+         "hi": "वह ग़लत तरीके से आधा करता है।"
+        }
+       ],
+       "id": "t06-f1"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A diamagnetic material is",
+       "hi": "डायाचुंबकीय पदार्थ"
+      },
+      "options": [
+       {
+        "en": "always magnetised",
+        "hi": "हमेशा चुंबकित रहता है"
+       },
+       {
+        "en": "pushed away weakly by a magnet",
+        "hi": "चुंबक से हल्का दूर धकेला जाता है"
+       },
+       {
+        "en": "pulled in strongly",
+        "hi": "ज़ोर से अंदर खींचा जाता है"
+       },
+       {
+        "en": "not affected",
+        "hi": "अछूता रहता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It loses it at once.",
+        "hi": "वह उसे तुरंत भूल जाता है।"
+       },
+       {
+        "en": "Its χ is small and negative.",
+        "hi": "उसकी χ छोटी और ऋणात्मक है।"
+       },
+       {
+        "en": "That is ferromagnetic.",
+        "hi": "वह फ़ेरोचुंबकीय है।"
+       },
+       {
+        "en": "There is a weak push.",
+        "hi": "हल्का धक्का है।"
+       }
+      ],
+      "id": "t06-g1"
+     },
+     "hint": {
+      "en": "Look at the sign of χ.",
+      "hi": "χ का चिह्न देखो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Only magnets are affected by magnets; other materials do not respond at all.",
+      "hi": "सिर्फ़ चुंबक चुंबक से प्रभावित होते हैं; बाकी पदार्थ बिलकुल जवाब नहीं देते।"
+     },
+     "right": {
+      "en": "Every material responds somehow: weakly one way or the other, and iron-like materials very strongly.",
+      "hi": "हर पदार्थ किसी न किसी तरह जवाब देता है: कुछ हल्का इधर या उधर, और लोहे जैसे पदार्थ बहुत ज़ोर से।"
+     },
+     "why": {
+      "en": "χ is never exactly zero: it is small for most materials and huge for a few.",
+      "hi": "χ कभी ठीक शून्य नहीं: ज़्यादातर पदार्थों में छोटी और कुछ में बहुत बड़ी।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Diamagnets are pushed away weakly, paramagnets pulled weakly, ferromagnets pulled strongly.",
+       "hi": "डाया हल्के धकेले जाते हैं, पैरा हल्के खिंचते हैं, फ़ेरो ज़ोर से खिंचते हैं।"
+      },
+      {
+       "en": "χ is small negative for dia, small positive for para, and large positive for ferro.",
+       "hi": "χ डाया में छोटी ऋणात्मक, पैरा में छोटी धनात्मक, फ़ेरो में बड़ी धनात्मक।"
+      },
+      {
+       "en": "Domains are why a ferromagnet answers strongly and keeps its magnetism.",
+       "hi": "डोमेन ही वजह हैं कि फ़ेरोचुंबक ज़ोर से जवाब देता है और चुंबकता रखता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Terms to hold on to",
+      "hi": "याद रखने वाले शब्द"
+     },
+     "caption": {
+      "en": "The other terms this topic needs, each with a one-line meaning.",
+      "hi": "इस टॉपिक के बाकी शब्द, हर एक के साथ एक पंक्ति का अर्थ।"
+     },
+     "alt": {
+      "en": "A two-column panel: the topic's remaining key terms on the left and a one-line meaning for each on the right.",
+      "hi": "दो खानों का पैनल: बाईं तरफ़ टॉपिक के बाकी मुख्य शब्द और दाईं तरफ़ हर एक का एक पंक्ति का अर्थ।"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"278\" fill=\"#FFFDF9\" rx=\"10\"/><style>text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;fill:#1C1B1A}.t{font-size:13px}.b{font-size:15px;font-weight:600}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1C1B1A\"/></marker></defs><text data-t=\"ttl\" class=\"b\" x=\"16\" y=\"20\" text-anchor=\"start\"/><rect x=\"10\" y=\"30\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"lh\" class=\"b\" x=\"20\" y=\"50\" text-anchor=\"start\"/><text data-t=\"t06kt0\" class=\"t\" x=\"20\" y=\"74\" text-anchor=\"start\"/><text data-t=\"t06kt1\" class=\"t\" x=\"20\" y=\"100\" text-anchor=\"start\"/><text data-t=\"t06kt2\" class=\"t\" x=\"20\" y=\"126\" text-anchor=\"start\"/><rect x=\"10\" y=\"156\" width=\"340\" height=\"116\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"rh\" class=\"b\" x=\"20\" y=\"176\" text-anchor=\"start\"/><text data-t=\"t06kg0\" class=\"t\" x=\"20\" y=\"200\" text-anchor=\"start\"/><text data-t=\"t06kg1\" class=\"t\" x=\"20\" y=\"226\" text-anchor=\"start\"/><text data-t=\"t06kg2\" class=\"t\" x=\"20\" y=\"252\" text-anchor=\"start\"/></svg>",
+     "texts": {
+      "ttl": {
+       "en": "Terms to hold on to",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "lh": {
+       "en": "Term",
+       "hi": "शब्द"
+      },
+      "t06kt0": {
+       "en": "Diamagnetism",
+       "hi": "डायाचुंबकत्व"
+      },
+      "t06kt1": {
+       "en": "Paramagnetism",
+       "hi": "पैराचुंबकत्व"
+      },
+      "t06kt2": {
+       "en": "Ferromagnetism",
+       "hi": "फ़ेरोचुंबकत्व"
+      },
+      "rh": {
+       "en": "What it means",
+       "hi": "इसका मतलब"
+      },
+      "t06kg0": {
+       "en": "weak push away, χ small negative",
+       "hi": "हल्का दूर धक्का, χ छोटी ऋणात्मक"
+      },
+      "t06kg1": {
+       "en": "weak pull in, χ small positive",
+       "hi": "हल्का अंदर खिंचाव, χ छोटी धनात्मक"
+      },
+      "t06kg2": {
+       "en": "strong pull, χ very large",
+       "hi": "ज़ोर का खिंचाव, χ बहुत बड़ी"
+      }
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The iron nail's domains swing round and line up with the magnet, so the nail becomes a magnet and can hold the second nail. Copper's moments only oppose the field a little, so nothing sticks. The three names for those answers are dia-, para- and ferromagnetism.",
+      "hi": "लोहे की कील के डोमेन घूमकर चुंबक के साथ सीधे हो जाते हैं, इसलिए कील ख़ुद चुंबक बन जाती है और दूसरी कील पकड़ लेती है। ताँबे के आघूर्ण सिर्फ़ थोड़ा विरोध करते हैं, इसलिए कुछ चिपकता नहीं। इन जवाबों के तीन नाम डाया-, पैरा- और फ़ेरोचुंबकत्व हैं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "That is the whole chapter: a magnet's lines never end, so no single pole exists, and materials answer the field according to whether their tiny moments can line up. The same domain idea explains the screwdriver tip, the fridge magnet and the electromagnet in a junkyard crane.",
+      "hi": "यह पूरा अध्याय है: चुंबक की रेखाएँ कभी ख़त्म नहीं होतीं, इसलिए अकेला ध्रुव नहीं होता, और पदार्थ क्षेत्र को इस हिसाब से जवाब देते हैं कि उनके छोटे आघूर्ण सीधे हो सकते हैं या नहीं। वही डोमेन की सोच पेचकस की नोक, फ़्रिज के चुंबक और कबाड़ी के क्रेन के विद्युत चुंबक को समझाती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A diamagnetic material is",
+       "hi": "डायाचुंबकीय पदार्थ"
+      },
+      "options": [
+       {
+        "en": "unaffected",
+        "hi": "अछूता रहता है"
+       },
+       {
+        "en": "always magnetised",
+        "hi": "हमेशा चुंबकित"
+       },
+       {
+        "en": "pushed away weakly",
+        "hi": "हल्का दूर धकेला जाता है"
+       },
+       {
+        "en": "pulled in strongly",
+        "hi": "ज़ोर से अंदर खिंचा जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There is a weak push.",
+        "hi": "हल्का धक्का है।"
+       },
+       {
+        "en": "It forgets at once.",
+        "hi": "वह तुरंत भूल जाता है।"
+       },
+       {
+        "en": "Its χ is small and negative.",
+        "hi": "उसकी χ छोटी और ऋणात्मक है।"
+       },
+       {
+        "en": "That is ferromagnetic.",
+        "hi": "वह फ़ेरोचुंबकीय है।"
+       }
+      ],
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A paramagnetic material has",
+       "hi": "पैराचुंबकीय पदार्थ की"
+      },
+      "options": [
+       {
+        "en": "small negative χ",
+        "hi": "छोटी ऋणात्मक χ"
+       },
+       {
+        "en": "very large positive χ",
+        "hi": "बहुत बड़ी धनात्मक χ"
+       },
+       {
+        "en": "χ = 0",
+        "hi": "χ = 0"
+       },
+       {
+        "en": "small positive χ",
+        "hi": "छोटी धनात्मक χ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is diamagnetic.",
+        "hi": "वह डायाचुंबकीय है।"
+       },
+       {
+        "en": "That is ferromagnetic.",
+        "hi": "वह फ़ेरोचुंबकीय है।"
+       },
+       {
+        "en": "χ is not zero.",
+        "hi": "χ शून्य नहीं।"
+       },
+       {
+        "en": "It is weakly attracted.",
+        "hi": "वह कमज़ोर खिंचता है।"
+       }
+      ],
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Iron is ferromagnetic because",
+       "hi": "लोहा फ़ेरोचुंबकीय है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "its domains line up together",
+        "hi": "उसके डोमेन साथ सीधे हो जाते हैं"
+       },
+       {
+        "en": "it has no magnetic moments",
+        "hi": "उसमें चुंबकीय आघूर्ण नहीं"
+       },
+       {
+        "en": "it is a metal",
+        "hi": "वह धातु है"
+       },
+       {
+        "en": "it is heavy",
+        "hi": "वह भारी है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Domains swing together.",
+        "hi": "डोमेन साथ घूमते हैं।"
+       },
+       {
+        "en": "It has plenty of moments.",
+        "hi": "उसमें आघूर्ण ख़ूब हैं।"
+       },
+       {
+        "en": "Many metals are not ferromagnetic.",
+        "hi": "कई धातुएँ फ़ेरोचुंबकीय नहीं।"
+       },
+       {
+        "en": "Weight is irrelevant.",
+        "hi": "वज़न से मतलब नहीं।"
+       }
+      ],
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A material has M = 600 A/m at H = 300 A/m. Its χ is",
+       "hi": "किसी पदार्थ में H = 300 ऐम्पियर/मीटर पर M = 600 ऐम्पियर/मीटर है। उसकी χ है"
+      },
+      "options": [
+       {
+        "en": "300",
+        "hi": "300"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "0.5",
+        "hi": "0.5"
+       },
+       {
+        "en": "180000",
+        "hi": "180000"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the difference.",
+        "hi": "वह अंतर है।"
+       },
+       {
+        "en": "600 ÷ 300 = 2.",
+        "hi": "600 ÷ 300 = 2।"
+       },
+       {
+        "en": "That divides the other way.",
+        "hi": "वह उलटा भाग देता है।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "वह गुणा करता है।"
+       }
+      ],
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A ferromagnet keeps its magnetism after the field is removed because",
+       "hi": "क्षेत्र हटने के बाद भी फ़ेरोचुंबक चुंबकता रखता है क्योंकि"
+      },
+      "options": [
+       {
+        "en": "it is a conductor",
+        "hi": "वह चालक है"
+       },
+       {
+        "en": "it is cold",
+        "hi": "वह ठंडा है"
+       },
+       {
+        "en": "its domains stay lined up",
+        "hi": "उसके डोमेन सीधे रह जाते हैं"
+       },
+       {
+        "en": "it has no domains",
+        "hi": "उसमें डोमेन नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Conduction is separate.",
+        "hi": "चालन अलग बात है।"
+       },
+       {
+        "en": "Temperature matters, but not this way.",
+        "hi": "ताप मायने रखता है, पर ऐसे नहीं।"
+       },
+       {
+        "en": "The lining up persists.",
+        "hi": "सीधापन बना रहता है।"
+       },
+       {
+        "en": "Domains are the reason.",
+        "hi": "डोमेन ही वजह हैं।"
+       }
+      ],
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Copper is",
+       "hi": "ताँबा है"
+      },
+      "options": [
+       {
+        "en": "paramagnetic",
+        "hi": "पैराचुंबकीय"
+       },
+       {
+        "en": "ferromagnetic",
+        "hi": "फ़ेरोचुंबकीय"
+       },
+       {
+        "en": "always magnetised",
+        "hi": "हमेशा चुंबकित"
+       },
+       {
+        "en": "diamagnetic",
+        "hi": "डायाचुंबकीय"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is aluminium.",
+        "hi": "वह एल्युमिनियम है।"
+       },
+       {
+        "en": "That is iron.",
+        "hi": "वह लोहा है।"
+       },
+       {
+        "en": "It is not.",
+        "hi": "वह नहीं है।"
+       },
+       {
+        "en": "It is pushed away weakly.",
+        "hi": "वह हल्का दूर धकेला जाता है।"
+       }
+      ],
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A magnet picks up an iron nail but not a copper coin because",
+       "hi": "चुंबक लोहे की कील उठाता है पर ताँबे का सिक्का नहीं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "iron's domains line up, copper's moments oppose weakly",
+        "hi": "लोहे के डोमेन सीधे होते हैं, ताँबे के आघूर्ण कमज़ोर विरोध करते हैं"
+       },
+       {
+        "en": "copper is heavier",
+        "hi": "ताँबा भारी है"
+       },
+       {
+        "en": "copper is a conductor",
+        "hi": "ताँबा चालक है"
+       },
+       {
+        "en": "iron is colder",
+        "hi": "लोहा ठंडा है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is the difference.",
+        "hi": "यही फ़र्क़ है।"
+       },
+       {
+        "en": "Weight is not the cause.",
+        "hi": "वज़न वजह नहीं।"
+       },
+       {
+        "en": "Conduction is not the cause.",
+        "hi": "चालन वजह नहीं।"
+       },
+       {
+        "en": "Temperature is not the cause.",
+        "hi": "ताप वजह नहीं।"
+       }
+      ],
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "χ for a ferromagnet is",
+       "hi": "फ़ेरोचुंबक की χ है"
+      },
+      "options": [
+       {
+        "en": "exactly zero",
+        "hi": "ठीक शून्य"
+       },
+       {
+        "en": "large and positive",
+        "hi": "बड़ी और धनात्मक"
+       },
+       {
+        "en": "small and positive",
+        "hi": "छोटी और धनात्मक"
+       },
+       {
+        "en": "small and negative",
+        "hi": "छोटी और ऋणात्मक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is never zero.",
+        "hi": "वह कभी शून्य नहीं।"
+       },
+       {
+        "en": "It can be thousands.",
+        "hi": "वह हज़ारों हो सकती है।"
+       },
+       {
+        "en": "That is paramagnetic.",
+        "hi": "वह पैराचुंबकीय है।"
+       },
+       {
+        "en": "That is diamagnetic.",
+        "hi": "वह डायाचुंबकीय है।"
+       }
+      ],
+      "id": "t06-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A magnet always has",
+     "hi": "चुंबक में हमेशा होते हैं"
+    },
+    "options": [
+     {
+      "en": "no poles",
+      "hi": "कोई ध्रुव नहीं"
+     },
+     {
+      "en": "three poles",
+      "hi": "तीन ध्रुव"
+     },
+     {
+      "en": "two poles",
+      "hi": "दो ध्रुव"
+     },
+     {
+      "en": "one pole",
+      "hi": "एक ध्रुव"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Every magnet has poles.",
+      "hi": "हर चुंबक में ध्रुव होते हैं।"
+     },
+     {
+      "en": "Only two kinds exist.",
+      "hi": "दो ही तरह हैं।"
+     },
+     {
+      "en": "Poles come in pairs.",
+      "hi": "ध्रुव जोड़ी में आते हैं।"
+     },
+     {
+      "en": "A single pole is never found.",
+      "hi": "अकेला ध्रुव कभी नहीं मिलता।"
+     }
+    ],
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Outside a bar magnet the field lines run",
+     "hi": "दंड चुंबक के बाहर क्षेत्र रेखाएँ चलती हैं"
+    },
+    "options": [
+     {
+      "en": "south to north",
+      "hi": "दक्षिण से उत्तर"
+     },
+     {
+      "en": "in circles round the axis",
+      "hi": "अक्ष के चारों ओर गोल"
+     },
+     {
+      "en": "nowhere",
+      "hi": "कहीं नहीं"
+     },
+     {
+      "en": "north to south",
+      "hi": "उत्तर से दक्षिण"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is inside.",
+      "hi": "वह अंदर है。"
+     },
+     {
+      "en": "They do not circle like a wire's field.",
+      "hi": "वे तार के क्षेत्र की तरह गोल नहीं घूमतीं।"
+     },
+     {
+      "en": "The field is everywhere.",
+      "hi": "क्षेत्र हर जगह है।"
+     },
+     {
+      "en": "That is the rule outside.",
+      "hi": "बाहर यही नियम है।"
+     }
+    ],
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Two magnetic field lines",
+     "hi": "दो चुंबकीय क्षेत्र रेखाएँ"
+    },
+    "options": [
+     {
+      "en": "never cross",
+      "hi": "कभी नहीं काटतीं"
+     },
+     {
+      "en": "cross at the poles",
+      "hi": "ध्रुवों पर काटती हैं"
+     },
+     {
+      "en": "always cross",
+      "hi": "हमेशा काटती हैं"
+     },
+     {
+      "en": "meet at neutral points",
+      "hi": "उदासीन बिंदुओं पर मिलती हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "One direction per point.",
+      "hi": "हर बिंदु पर एक दिशा।"
+     },
+     {
+      "en": "They crowd there.",
+      "hi": "वहाँ वे घनी होती हैं।"
+     },
+     {
+      "en": "Crossing needs two directions.",
+      "hi": "कटान पर दो दिशाएँ चाहिए।"
+     },
+     {
+      "en": "At a neutral point the field is zero.",
+      "hi": "उदासीन बिंदु पर क्षेत्र शून्य है।"
+     }
+    ],
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The torque on a magnetic dipole is",
+     "hi": "चुंबकीय द्विध्रुव पर बलाघूर्ण है"
+    },
+    "options": [
+     {
+      "en": "m B",
+      "hi": "m B"
+     },
+     {
+      "en": "m B sin θ",
+      "hi": "m B sin θ"
+     },
+     {
+      "en": "m B cos θ",
+      "hi": "m B cos θ"
+     },
+     {
+      "en": "−m B cos θ",
+      "hi": "−m B cos θ"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Only across the field is it m B.",
+      "hi": "सिर्फ़ आर-पार वह m B है।"
+     },
+     {
+      "en": "That is the torque.",
+      "hi": "वह बलाघूर्ण है।"
+     },
+     {
+      "en": "Sine belongs to torque.",
+      "hi": "साइन बलाघूर्ण का है。"
+     },
+     {
+      "en": "That is the energy.",
+      "hi": "वह ऊर्जा है।"
+     }
+    ],
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The net magnetic flux through any closed surface is",
+     "hi": "किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स है"
+    },
+    "options": [
+     {
+      "en": "always positive",
+      "hi": "हमेशा धनात्मक"
+     },
+     {
+      "en": "μ0 times it",
+      "hi": "उसका μ0 गुना"
+     },
+     {
+      "en": "zero",
+      "hi": "शून्य"
+     },
+     {
+      "en": "the moment inside",
+      "hi": "अंदर का आघूर्ण"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It is zero.",
+      "hi": "वह शून्य है।"
+     },
+     {
+      "en": "μ0 does not appear.",
+      "hi": "μ0 नहीं आता।"
+     },
+     {
+      "en": "No line begins or ends.",
+      "hi": "कोई रेखा शुरू या ख़त्म नहीं होती।"
+     },
+     {
+      "en": "Moment does not enter.",
+      "hi": "आघूर्ण नहीं आता।"
+     }
+    ],
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The relation between B, H and M is",
+     "hi": "B, H और M का संबंध है"
+    },
+    "options": [
+     {
+      "en": "B = μ0(H − M)",
+      "hi": "B = μ0(H − M)"
+     },
+     {
+      "en": "B = H + M",
+      "hi": "B = H + M"
+     },
+     {
+      "en": "B = μ0 M/H",
+      "hi": "B = μ0 M/H"
+     },
+     {
+      "en": "B = μ0(H + M)",
+      "hi": "B = μ0(H + M)"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "They add.",
+      "hi": "वे जुड़ते हैं。"
+     },
+     {
+      "en": "μ0 is needed.",
+      "hi": "μ0 चाहिए।"
+     },
+     {
+      "en": "That is not the relation.",
+      "hi": "वह संबंध नहीं।"
+     },
+     {
+      "en": "The parts add.",
+      "hi": "हिस्से जुड़ते हैं।"
+     }
+    ],
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A diamagnetic material is",
+     "hi": "डायाचुंबकीय पदार्थ"
+    },
+    "options": [
+     {
+      "en": "pushed away weakly",
+      "hi": "हल्का दूर धकेला जाता है"
+     },
+     {
+      "en": "pulled in strongly",
+      "hi": "ज़ोर से अंदर खिंचा जाता है"
+     },
+     {
+      "en": "unaffected",
+      "hi": "अछूता रहता है"
+     },
+     {
+      "en": "always magnetised",
+      "hi": "हमेशा चुंबकित"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "χ is small and negative.",
+      "hi": "χ छोटी और ऋणात्मक है।"
+     },
+     {
+      "en": "That is ferromagnetic.",
+      "hi": "वह फ़ेरोचुंबकीय है。"
+     },
+     {
+      "en": "There is a weak push.",
+      "hi": "हल्का धक्का है।"
+     },
+     {
+      "en": "It forgets at once.",
+      "hi": "वह तुरंत भूल जाता है।"
+     }
+    ],
+    "id": "test-q7"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A magnet of moment 0.4 A·m² is at 30° to a field of 0.5 T. The torque on it is about",
+     "hi": "0.4 A·m² आघूर्ण का चुंबक 0.5 टेस्ला के क्षेत्र से 30° पर है। उस पर बलाघूर्ण लगभग है"
+    },
+    "options": [
+     {
+      "en": "0.17 N·m",
+      "hi": "0.17 न्यूटन·मीटर"
+     },
+     {
+      "en": "0.1 N·m",
+      "hi": "0.1 न्यूटन·मीटर"
+     },
+     {
+      "en": "0.2 N·m",
+      "hi": "0.2 न्यूटन·मीटर"
+     },
+     {
+      "en": "0.05 N·m",
+      "hi": "0.05 न्यूटन·मीटर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That uses cos 30°.",
+      "hi": "वह cos 30° लेता है।"
+     },
+     {
+      "en": "0.4 × 0.5 × 0.5 = 0.1.",
+      "hi": "0.4 × 0.5 × 0.5 = 0.1।"
+     },
+     {
+      "en": "That is m B without the sine.",
+      "hi": "वह बिना साइन के m B है।"
+     },
+     {
+      "en": "That is a quarter of m B.",
+      "hi": "वह m B का चौथाई है।"
+     }
+    ],
+    "id": "test-q8",
+    "comp": true
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: A magnet cut into pieces never gives a single pole.",
+     "hi": "अभिकथन: चुंबक काटने पर कभी अकेला ध्रुव नहीं मिलता।"
+    },
+    "reason": {
+     "en": "Reason: Magnetic field lines have no ends, so there is no magnetic charge for them to start on.",
+     "hi": "कारण: चुंबकीय क्षेत्र रेखाओं के सिरे नहीं होते, इसलिए उनके शुरू होने लायक कोई चुंबकीय चार्ज नहीं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains the assertion.",
+      "hi": "दोनों सही और कारण अभिकथन समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: A magnet in a uniform field feels no net force.",
+     "hi": "अभिकथन: एक-से क्षेत्र में चुंबक पर कुल बल नहीं लगता।"
+    },
+    "reason": {
+     "en": "Reason: Its two poles feel equal and opposite forces.",
+     "hi": "कारण: उसके दोनों ध्रुवों पर बराबर और उलटे बल लगते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: Iron keeps its magnetism after the magnet is removed, but aluminium does not.",
+     "hi": "अभिकथन: चुंबक हटाने के बाद लोहा अपनी चुंबकता रखता है, एल्युमिनियम नहीं।"
+    },
+    "reason": {
+     "en": "Reason: Iron's domains stay lined up, while aluminium's moments are shaken apart by heat.",
+     "hi": "कारण: लोहे के डोमेन सीधे रह जाते हैं, जबकि एल्युमिनियम के आघूर्ण गरमी से बिखर जाते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false.",
+      "hi": "अभिकथन सही, कारण ग़लत।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion: The net magnetic flux through a closed surface round a bar magnet is zero.",
+     "hi": "अभिकथन: दंड चुंबक के चारों ओर बंद सतह से कुल चुंबकीय फ़्लक्स शून्य है।"
+    },
+    "reason": {
+     "en": "Reason: The surface encloses a magnet, so the flux must be non-zero.",
+     "hi": "कारण: सतह में चुंबक है, इसलिए फ़्लक्स शून्य नहीं हो सकता।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "Both true and the reason explains it.",
+      "hi": "दोनों सही और कारण समझाता है।"
+     },
+     {
+      "en": "Both true but unrelated.",
+      "hi": "दोनों सही पर असंबंधित।"
+     },
+     {
+      "en": "Assertion true, reason false: magnetic lines never end, so in equals out.",
+      "hi": "अभिकथन सही, कारण ग़लत: चुंबकीय रेखाएँ कभी ख़त्म नहीं होतीं, इसलिए अंदर बाहर के बराबर।"
+     },
+     {
+      "en": "Assertion false, reason true.",
+      "hi": "अभिकथन ग़लत, कारण सही।"
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A bar magnet is 0.1 m long and its pole strength is 5 A·m. Its magnetic moment is 0.5 A·m².",
+     "hi": "दंड चुंबक 0.1 मीटर लंबा है और उसकी ध्रुव ताक़त 5 ऐम्पियर·मीटर है। उसका चुंबकीय आघूर्ण 0.5 A·m² है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The magnet is placed at 60° to a field of 0.2 T. The torque on it is",
+       "hi": "चुंबक 0.2 टेस्ला के क्षेत्र से 60° पर रखा जाता है। उस पर बलाघूर्ण है"
+      },
+      "options": [
+       {
+        "en": "0.05 N·m",
+        "hi": "0.05 न्यूटन·मीटर"
+       },
+       {
+        "en": "0.17 N·m",
+        "hi": "0.17 न्यूटन·मीटर"
+       },
+       {
+        "en": "0.087 N·m",
+        "hi": "0.087 न्यूटन·मीटर"
+       },
+       {
+        "en": "0.1 N·m",
+        "hi": "0.1 न्यूटन·मीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a quarter.",
+        "hi": "वह चौथाई है।"
+       },
+       {
+        "en": "That uses cos 60°.",
+        "hi": "वह cos 60° लेता है।"
+       },
+       {
+        "en": "m B sin 60° = 0.5 × 0.2 × 0.87.",
+        "hi": "m B sin 60° = 0.5 × 0.2 × 0.87।"
+       },
+       {
+        "en": "That is m B.",
+        "hi": "वह m B है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Its potential energy at that angle is",
+       "hi": "उस कोण पर उसकी स्थितिज ऊर्जा है"
+      },
+      "options": [
+       {
+        "en": "+0.05 J",
+        "hi": "+0.05 जूल"
+       },
+       {
+        "en": "−0.1 J",
+        "hi": "−0.1 जूल"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "−0.05 J",
+        "hi": "−0.05 जूल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sign is wrong.",
+        "hi": "चिह्न ग़लत है।"
+       },
+       {
+        "en": "That is m B.",
+        "hi": "वह m B है।"
+       },
+       {
+        "en": "Zero is across the field.",
+        "hi": "शून्य आर-पार है।"
+       },
+       {
+        "en": "U = −m B cos 60° = −0.1 × 0.5.",
+        "hi": "U = −m B cos 60° = −0.1 × 0.5।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "To turn it from 60° to lined-up, the work needed is",
+       "hi": "60° से सीध में लाने का कार्य है"
+      },
+      "options": [
+       {
+        "en": "0.05 J",
+        "hi": "0.05 जूल"
+       },
+       {
+        "en": "0.1 J",
+        "hi": "0.1 जूल"
+       },
+       {
+        "en": "0.087 J",
+        "hi": "0.087 जूल"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "From −0.05 J to −0.1 J.",
+        "hi": "−0.05 से −0.1 जूल तक।"
+       },
+       {
+        "en": "That is a full swing.",
+        "hi": "वह पूरा झूला है।"
+       },
+       {
+        "en": "That is the torque.",
+        "hi": "वह बलाघूर्ण है।"
+       },
+       {
+        "en": "The energy changes.",
+        "hi": "ऊर्जा बदलती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the magnet is released at 60°, it will",
+       "hi": "60° पर छोड़ने पर चुंबक"
+      },
+      "options": [
+       {
+        "en": "turn to 90° and stop",
+        "hi": "90° पर मुड़कर रुक जाएगा"
+       },
+       {
+        "en": "swing round and settle lined up",
+        "hi": "घूमकर सीध में बैठ जाएगा"
+       },
+       {
+        "en": "stay at 60°",
+        "hi": "60° पर रुक जाएगा"
+       },
+       {
+        "en": "fly away",
+        "hi": "उड़ जाएगा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "90° is not the minimum.",
+        "hi": "90° सबसे कम नहीं।"
+       },
+       {
+        "en": "It falls to the lowest energy.",
+        "hi": "वह सबसे कम ऊर्जा पर जाता है।"
+       },
+       {
+        "en": "The torque acts.",
+        "hi": "बलाघूर्ण लगता है।"
+       },
+       {
+        "en": "The field gives no net force.",
+        "hi": "क्षेत्र कोई कुल बल नहीं देता।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A solenoid has H = 2000 A/m inside it. An iron core with χ = 500 is slipped in.",
+     "hi": "परिनालिका के अंदर H = 2000 ऐम्पियर/मीटर है। χ = 500 की लोहे की क्रोड डाली जाती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "With the core, the magnetisation M is",
+       "hi": "क्रोड के साथ चुंबकन M है"
+      },
+      "options": [
+       {
+        "en": "4 A/m",
+        "hi": "4 ऐम्पियर/मीटर"
+       },
+       {
+        "en": "1 × 10⁹ A/m",
+        "hi": "1 × 10⁹ ऐम्पियर/मीटर"
+       },
+       {
+        "en": "1 × 10⁶ A/m",
+        "hi": "1 × 10⁶ ऐम्पियर/मीटर"
+       },
+       {
+        "en": "1 × 10³ A/m",
+        "hi": "1 × 10³ ऐम्पियर/मीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That divides.",
+        "hi": "वह भाग देता है।"
+       },
+       {
+        "en": "Two powers out.",
+        "hi": "दो घात बाहर।"
+       },
+       {
+        "en": "M = χ H = 500 × 2000.",
+        "hi": "M = χ H = 500 × 2000।"
+       },
+       {
+        "en": "A power of ten out.",
+        "hi": "एक घात बाहर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The relative permeability of the core is",
+       "hi": "क्रोड की आपेक्षिक चुंबकशीलता है"
+      },
+      "options": [
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2000",
+        "hi": "2000"
+       },
+       {
+        "en": "501",
+        "hi": "501"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is χ.",
+        "hi": "वह χ है।"
+       },
+       {
+        "en": "That is vacuum.",
+        "hi": "वह निर्वात है।"
+       },
+       {
+        "en": "That is H.",
+        "hi": "वह H है।"
+       },
+       {
+        "en": "μr = 1 + χ.",
+        "hi": "μr = 1 + χ।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "With the core the field B inside is about",
+       "hi": "क्रोड के साथ अंदर क्षेत्र B लगभग है"
+      },
+      "options": [
+       {
+        "en": "1.26 T",
+        "hi": "1.26 टेस्ला"
+       },
+       {
+        "en": "2.5 × 10⁻³ T",
+        "hi": "2.5 × 10⁻³ टेस्ला"
+       },
+       {
+        "en": "0.5 T",
+        "hi": "0.5 टेस्ला"
+       },
+       {
+        "en": "126 T",
+        "hi": "126 टेस्ला"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "B = μ0 μr H = 4π × 10⁻⁷ × 501 × 2000.",
+        "hi": "B = μ0 μr H = 4π × 10⁻⁷ × 501 × 2000।"
+       },
+       {
+        "en": "That is without the core.",
+        "hi": "वह बिना क्रोड है।"
+       },
+       {
+        "en": "A factor of two out.",
+        "hi": "दो का गुणक बाहर।"
+       },
+       {
+        "en": "A factor of a hundred out.",
+        "hi": "सौ का गुणक बाहर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Without the core the field inside is about",
+       "hi": "बिना क्रोड के अंदर क्षेत्र लगभग है"
+      },
+      "options": [
+       {
+        "en": "2000 T",
+        "hi": "2000 टेस्ला"
+       },
+       {
+        "en": "2.5 × 10⁻³ T",
+        "hi": "2.5 × 10⁻³ टेस्ला"
+       },
+       {
+        "en": "1.26 T",
+        "hi": "1.26 टेस्ला"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Far too large.",
+        "hi": "बहुत ज़्यादा।"
+       },
+       {
+        "en": "B = μ0 H = 4π × 10⁻⁷ × 2000.",
+        "hi": "B = μ0 H = 4π × 10⁻⁷ × 2000।"
+       },
+       {
+        "en": "That is with the core.",
+        "hi": "वह क्रोड के साथ है।"
+       },
+       {
+        "en": "Air still has μ0.",
+        "hi": "हवा में भी μ0 है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A compass needle is placed at a point where the earth's horizontal field is 40 µT and a bar magnet adds 30 µT in the opposite direction.",
+     "hi": "कंपास सुई ऐसी जगह रखी जाती है जहाँ पृथ्वी का क्षैतिज क्षेत्र 40 माइक्रोटेस्ला है और दंड चुंबक उलटी दिशा में 30 माइक्रोटेस्ला जोड़ता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The needle will point along",
+       "hi": "सुई इशारा करेगी"
+      },
+      "options": [
+       {
+        "en": "nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "east",
+        "hi": "पूर्व"
+       },
+       {
+        "en": "the earth's field",
+        "hi": "पृथ्वी के क्षेत्र की तरफ़"
+       },
+       {
+        "en": "the magnet's field",
+        "hi": "चुंबक के क्षेत्र की तरफ़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They do not cancel here.",
+        "hi": "यहाँ वे नहीं कटते।"
+       },
+       {
+        "en": "No reason for east.",
+        "hi": "पूर्व की कोई वजह नहीं।"
+       },
+       {
+        "en": "40 beats 30, so the earth wins.",
+        "hi": "40, 30 से जीतता है, इसलिए पृथ्वी जीतती है।"
+       },
+       {
+        "en": "The smaller field loses.",
+        "hi": "छोटा क्षेत्र हारता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The net field at that point is",
+       "hi": "उस बिंदु पर कुल क्षेत्र है"
+      },
+      "options": [
+       {
+        "en": "70 µT",
+        "hi": "70 माइक्रोटेस्ला"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "1200 µT",
+        "hi": "1200 माइक्रोटेस्ला"
+       },
+       {
+        "en": "10 µT",
+        "hi": "10 माइक्रोटेस्ला"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They oppose, so they subtract.",
+        "hi": "वे विरोध करते हैं, इसलिए घटते हैं।"
+       },
+       {
+        "en": "Not equal, so not zero.",
+        "hi": "बराबर नहीं, इसलिए शून्य नहीं।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "वह गुणा करता है।"
+       },
+       {
+        "en": "40 − 30 = 10.",
+        "hi": "40 − 30 = 10।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "To make that point a neutral point, the magnet's field there must be",
+       "hi": "उस बिंदु को उदासीन बनाने के लिए वहाँ चुंबक का क्षेत्र होना चाहिए"
+      },
+      "options": [
+       {
+        "en": "40 µT, opposite the earth's",
+        "hi": "40 माइक्रोटेस्ला, पृथ्वी के उलट"
+       },
+       {
+        "en": "30 µT",
+        "hi": "30 माइक्रोटेस्ला"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "40 µT, along the earth's",
+        "hi": "40 माइक्रोटेस्ला, पृथ्वी के साथ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "They must cancel exactly.",
+        "hi": "उन्हें ठीक कटना चाहिए।"
+       },
+       {
+        "en": "30 leaves 10.",
+        "hi": "30 से 10 बचता है।"
+       },
+       {
+        "en": "Then the earth still acts.",
+        "hi": "तब पृथ्वी फिर भी लगती है।"
+       },
+       {
+        "en": "Then they add to 80.",
+        "hi": "तब वे 80 जोड़ते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the magnet is turned round so its field adds to the earth's, the net field becomes",
+       "hi": "चुंबक उलटकर क्षेत्र पृथ्वी के साथ जोड़े तो कुल क्षेत्र हो जाता है"
+      },
+      "options": [
+       {
+        "en": "30 µT",
+        "hi": "30 माइक्रोटेस्ला"
+       },
+       {
+        "en": "70 µT",
+        "hi": "70 माइक्रोटेस्ला"
+       },
+       {
+        "en": "10 µT",
+        "hi": "10 माइक्रोटेस्ला"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both fields count.",
+        "hi": "दोनों क्षेत्र गिने जाते हैं।"
+       },
+       {
+        "en": "40 + 30 = 70.",
+        "hi": "40 + 30 = 70।"
+       },
+       {
+        "en": "That is the opposing case.",
+        "hi": "वह विरोध वाला मामला है।"
+       },
+       {
+        "en": "They add, not cancel.",
+        "hi": "वे जुड़ते हैं, कटते नहीं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Define magnetic moment of a bar magnet and give its unit.",
+     "hi": "दंड चुंबक के चुंबकीय आघूर्ण की परिभाषा दो और उसकी इकाई बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The magnetic moment of a bar magnet is the product of its pole strength and the distance between its poles, m = qm × 2l, directed from the south pole to the north pole inside the magnet. Its unit is the ampere metre squared, A·m².",
+     "hi": "दंड चुंबक का चुंबकीय आघूर्ण उसकी ध्रुव ताक़त और दोनों ध्रुवों की दूरी का गुणनफल है, m = qm × 2l, जो चुंबक के अंदर दक्षिण ध्रुव से उत्तर ध्रुव की तरफ़ होता है। इसकी इकाई ऐम्पियर वर्ग मीटर, A·m² है।"
+    },
+    "rubric": [
+     {
+      "en": "Says m = qm × 2l with the direction.",
+      "hi": "m = qm × 2l दिशा के साथ बताया।"
+     },
+     {
+      "en": "Gives A·m².",
+      "hi": "A·m² दिया।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "State Gauss's law for magnetism and say what it tells us about magnetic poles.",
+     "hi": "चुंबकत्व के लिए गाउस का नियम लिखो और बताओ कि वह चुंबकीय ध्रुवों के बारे में क्या कहता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The net magnetic flux through any closed surface is zero. It holds because magnetic field lines are closed loops that never begin or end, so every line that leaves a surface also enters it. It follows that there is no isolated magnetic pole: poles always come in pairs.",
+     "hi": "किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स शून्य है। यह इसलिए है क्योंकि चुंबकीय क्षेत्र रेखाएँ बंद लूप हैं जो कभी शुरू या ख़त्म नहीं होतीं, इसलिए सतह से निकलती हर रेखा उसमें घुसती भी है। इससे यह निकलता है कि अकेला चुंबकीय ध्रुव नहीं होता: ध्रुव हमेशा जोड़ी में आते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "States the zero net flux.",
+      "hi": "शून्य कुल फ़्लक्स लिखा।"
+     },
+     {
+      "en": "Draws the no-single-pole conclusion.",
+      "hi": "अकेला ध्रुव न होने का नतीजा निकाला।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A magnet of moment 0.3 A·m² is held at 90° to a field of 0.4 T. Find the torque and the work needed to turn it to the lined-up position.",
+     "hi": "0.3 A·m² आघूर्ण का चुंबक 0.4 टेस्ला के क्षेत्र से 90° पर पकड़ा जाता है। बलाघूर्ण और सीध में लाने का कार्य निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "At 90°, τ = m B sin 90° = 0.3 × 0.4 = 0.12 N·m. The energy goes from 0 at 90° to −m B = −0.12 J lined up, so the work needed is 0.12 J.",
+     "hi": "90° पर τ = m B sin 90° = 0.3 × 0.4 = 0.12 न्यूटन·मीटर। ऊर्जा 90° पर 0 से सीध में −m B = −0.12 जूल जाती है, इसलिए कार्य 0.12 जूल है।"
+    },
+    "rubric": [
+     {
+      "en": "Finds 0.12 N·m.",
+      "hi": "0.12 न्यूटन·मीटर निकाला।"
+     },
+     {
+      "en": "Finds 0.12 J of work.",
+      "hi": "0.12 जूल कार्य निकाला।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Name the three kinds of magnetic material and give the sign and rough size of χ for each.",
+     "hi": "तीन तरह के चुंबकीय पदार्थ बताओ और हर एक के लिए χ का चिह्न और मोटा आकार लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Diamagnetic: χ is small and negative, around −10⁻⁵. Paramagnetic: χ is small and positive, around 10⁻⁵ to 10⁻³. Ferromagnetic: χ is large and positive, from hundreds to thousands. Copper is diamagnetic, aluminium paramagnetic, iron ferromagnetic.",
+     "hi": "डायाचुंबकीय: χ छोटी और ऋणात्मक, लगभग −10⁻⁵। पैराचुंबकीय: χ छोटी और धनात्मक, लगभग 10⁻⁵ से 10⁻³। फ़ेरोचुंबकीय: χ बड़ी और धनात्मक, सैकड़ों से हज़ारों तक। ताँबा डाया, एल्युमिनियम पैरा, लोहा फ़ेरो है।"
+    },
+    "rubric": [
+     {
+      "en": "Gives the three names with signs.",
+      "hi": "तीन नाम चिह्नों के साथ दिए।"
+     },
+     {
+      "en": "Gives the sizes and an example each.",
+      "hi": "आकार और एक-एक उदाहरण दिया।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "(a) Draw the field lines of a bar magnet and say which way they run outside and inside. (b) A magnet of moment 0.5 A·m² is at 30° to a field of 0.2 T; find the torque, the potential energy and the work needed to line it up. (c) Explain why a ferromagnet is attracted strongly while a diamagnet is pushed away weakly. (d) State Gauss's law for magnetism and say why it rules out a single pole.",
+     "hi": "(a) दंड चुंबक की क्षेत्र रेखाएँ बनाओ और बताओ वे बाहर और अंदर किस तरफ़ चलती हैं। (b) 0.5 A·m² आघूर्ण का चुंबक 0.2 टेस्ला के क्षेत्र से 30° पर है; बलाघूर्ण, स्थितिज ऊर्जा और सीध में लाने का कार्य निकालो। (c) समझाओ कि फ़ेरोचुंबक ज़ोर से क्यों खिंचता है जबकि डायाचुंबक हल्का दूर क्यों धकेला जाता है। (d) चुंबकत्व के लिए गाउस का नियम लिखो और बताओ वह अकेले ध्रुव को क्यों मना करता है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) Outside the lines run from the north pole to the south pole; inside they continue from south back to north, so each line is a closed loop, crowded at the poles and spread out far away. (b) τ = m B sin 30° = 0.5 × 0.2 × 0.5 = 0.05 N·m. U = −m B cos 30° = −0.1 × 0.87 ≈ −0.087 J. Lined up, U = −0.1 J, so the work needed is about 0.013 J. (c) In iron, whole domains already point one way, so a small field swings them all and the material adds a large μ0M to the field, giving a strong pull. In a diamagnet the induced moments oppose the field, so the material reduces B slightly and is pushed towards weaker field. (d) The net magnetic flux through any closed surface is zero, because field lines never begin or end. A single pole would be a place where lines start or stop, which would give a non-zero net flux, so it cannot exist.",
+     "hi": "(a) बाहर रेखाएँ उत्तर ध्रुव से दक्षिण ध्रुव चलती हैं; अंदर वे दक्षिण से उत्तर लौटती हैं, इसलिए हर रेखा बंद लूप है, ध्रुवों पर घनी और दूर पतली। (b) τ = m B sin 30° = 0.5 × 0.2 × 0.5 = 0.05 न्यूटन·मीटर। U = −m B cos 30° = −0.1 × 0.87 ≈ −0.087 जूल। सीध में U = −0.1 जूल, इसलिए कार्य लगभग 0.013 जूल। (c) लोहे में पूरे डोमेन पहले से एक दिशा में हैं, इसलिए छोटा क्षेत्र सबको घुमा देता है और पदार्थ क्षेत्र में बड़ा μ0M जोड़ता है, जिससे ज़ोर का खिंचाव मिलता है। डायाचुंबक में प्रेरित आघूर्ण क्षेत्र का विरोध करते हैं, इसलिए पदार्थ B थोड़ा घटा देता है और कमज़ोर क्षेत्र की तरफ़ धकेला जाता है। (d) किसी भी बंद सतह से कुल चुंबकीय फ़्लक्स शून्य है, क्योंकि क्षेत्र रेखाएँ कभी शुरू या ख़त्म नहीं होतीं। अकेला ध्रुव वह जगह होता जहाँ रेखाएँ शुरू या रुकें, जिससे कुल फ़्लक्स शून्य न रहता, इसलिए वह हो नहीं सकता।"
+    },
+    "rubric": [
+     {
+      "en": "Draws the lines with the right direction outside and inside.",
+      "hi": "रेखाएँ बाहर और अंदर सही दिशा के साथ बनाईं।"
+     },
+     {
+      "en": "Finds 0.05 N·m.",
+      "hi": "0.05 न्यूटन·मीटर निकाला।"
+     },
+     {
+      "en": "Finds about −0.087 J and about 0.013 J of work.",
+      "hi": "लगभग −0.087 जूल और 0.013 जूल कार्य निकाला।"
+     },
+     {
+      "en": "Explains domains for ferro and induced moments for dia.",
+      "hi": "फ़ेरो के लिए डोमेन और डाया के लिए प्रेरित आघूर्ण बताए।"
+     },
+     {
+      "en": "States the zero flux and the no-single-pole conclusion.",
+      "hi": "शून्य फ़्लक्स और अकेला ध्रुव न होने का नतीजा लिखा।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "leph105"
+ }
+}

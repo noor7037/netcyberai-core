@@ -16,16 +16,14 @@
       "title": "Part of history",
       "labs": [
         "c12-english-levt1-ch03-clues"
-      ],
-      "why_no_lab": null
+      ]
     },
     {
       "n": "3.3",
       "title": "Human impact",
       "labs": [
-        "c12-english-levt1-ch03-clues"
-      ],
-      "why_no_lab": null
+        "c12-english-levt1-ch03-human"
+      ]
     },
     {
       "n": "3.4",
@@ -210,6 +208,157 @@
           "say": {
             "en": "Make a poster idea for keeping a clean place clean. What would you write on it?",
             "hi": "किसी साफ़ जगह को साफ़ रखने के लिए पोस्टर का विचार बनाओ। उस पर क्या लिखोगे?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12-english-levt1-ch03-human",
+      "topic": "3.3",
+      "template": "match",
+      "minutes": 4,
+      "level": "core",
+      "title": {
+        "en": "A continent that feeds the world",
+        "hi": "वह महाद्वीप जो दुनिया का पेट भरता है"
+      },
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "Gondwana",
+              "hi": "गोंडवाना"
+            },
+            "right": {
+              "en": "the southern supercontinent Antarctica was part of",
+              "hi": "दक्षिणी महाद्वीप जिसका हिस्सा अंटार्कटिका था"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "phytoplankton",
+              "hi": "फ़ाइटोप्लैंक्टन"
+            },
+            "right": {
+              "en": "tiny sea plants that start the food chain",
+              "hi": "समुद्र के छोटे पौधे जो खाद्य श्रृंखला शुरू करते हैं"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "carbon sink",
+              "hi": "कार्बन सिंक"
+            },
+            "right": {
+              "en": "a place that takes carbon out of the air",
+              "hi": "वह जगह जो हवा से कार्बन ले लेती है"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "krill",
+              "hi": "क्रिल"
+            },
+            "right": {
+              "en": "the small shrimp-like animal many sea creatures eat",
+              "hi": "छोटा झींगा जैसा जीव जिसे कई समुद्री जीव खाते हैं"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Antarctica has no towns and no farms. Does it still matter to the rest of the world?",
+            "hi": "अंटार्कटिका में न कस्बे हैं न खेत। क्या वह फिर भी बाकी दुनिया के लिए मायने रखता है?"
+          },
+          "options": [
+            {
+              "id": "yes",
+              "en": "Yes, it decides sea and climate",
+              "hi": "हाँ, वह समुद्र और जलवायु तय करता है"
+            },
+            {
+              "id": "no",
+              "en": "No, it is empty",
+              "hi": "नहीं, वह ख़ाली है"
+            },
+            {
+              "id": "fish",
+              "en": "Only for fishing",
+              "hi": "सिर्फ़ मछली पकड़ने के लिए"
+            }
+          ],
+          "answer": "yes"
+        },
+        {
+          "kind": "do",
+          "target": "right:p2",
+          "expect": "matched:p2",
+          "say": {
+            "en": "Tap \"phytoplankton\", then the tiny sea plants that start the food chain.",
+            "hi": "\"फ़ाइटोप्लैंक्टन\" छुओ, फिर \"समुद्र के छोटे पौधे जो खाद्य श्रृंखला शुरू करते हैं\" छुओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The chapter's argument is that a place nobody lives in still sets the conditions for everyone else: the southern ocean's plankton feed the fish, and the ice and the sea hold carbon. That is why human impact there is human impact everywhere.",
+            "hi": "अध्याय की दलील यह है कि जहाँ कोई नहीं रहता वह जगह भी सबकी शर्तें तय करती है: दक्षिणी समुद्र का प्लैंक्टन मछलियों का खाना है, और बर्फ़ और समुद्र कार्बन रोकते हैं। इसीलिए वहाँ का इंसानी असर हर जगह का असर है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Phytoplankton matter because they",
+                "hi": "फ़ाइटोप्लैंक्टन मायने रखते हैं क्योंकि वे"
+              },
+              "options": [
+                {
+                  "en": "start the food chain of the southern ocean",
+                  "hi": "दक्षिणी समुद्र की खाद्य श्रृंखला शुरू करते हैं"
+                },
+                {
+                  "en": "make the ice colder",
+                  "hi": "बर्फ़ को ठंडा करते हैं"
+                },
+                {
+                  "en": "carry ships",
+                  "hi": "जहाज़ ढोते हैं"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "They are the first link, so everything above them depends on them.",
+                "hi": "वे पहली कड़ी हैं, इसलिए उनके ऊपर का सब उन पर टिका है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "The ice is not made by them.",
+                  "hi": "बर्फ़ उनसे नहीं बनती।"
+                },
+                {
+                  "en": "Ships are not their work.",
+                  "hi": "जहाज़ उनका काम नहीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Name one place far from you whose condition changes something in your own life.",
+            "hi": "ऐसी एक जगह बताओ जो तुमसे दूर है और जिसकी हालत तुम्हारे जीवन में कुछ बदलती है।"
           }
         }
       ]

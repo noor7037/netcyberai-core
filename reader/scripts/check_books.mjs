@@ -9,7 +9,7 @@
 // Usage: node reader/scripts/check_books.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, READER, bookFolders, buildAll, bookCodes } from './books-lib.mjs';
+import { ROOT, READER, bookFolders, buildAll, bookCodes, readChapterDef } from './books-lib.mjs';
 
 const P = [];
 const bad = (m) => P.push(m);
@@ -52,11 +52,11 @@ for (const f of folders) {
   const prefix = `u.${f.cls}.${f.subject}.${code}.ch`;
   const codes = bookCodes(meta).join('|');
   for (const file of chapterFiles) {
-    if (!new RegExp(`^u\\.${f.cls}\\.${f.subject}\\.(${codes})\\.(ch|x)\\d\\d\\.json$`).test(file)) { bad(`${where}/${file}: not a chapter of ${meta.id} (expected ${prefix}NN.json)`); continue; }
+    if (!new RegExp(`^u\\.${f.cls}\\.${f.subject}\\.(${codes})\\.(ch|x)\\d\\d(?:\\.s\\d+)?\\.json$`).test(file)) { bad(`${where}/${file}: not a chapter of ${meta.id} (expected ${prefix}NN.json)`); continue; }
     const key = file.replace(/\.json$/, '');
-    const defFile = path.join(ROOT, 'labs/defs', f.cls, f.subject, file);
+    const defsDir = path.join(ROOT, 'labs/defs', f.cls, f.subject);
     let labIds = null;
-    try { labIds = new Set(JSON.parse(fs.readFileSync(defFile, 'utf8')).labs.map((l) => l.id)); } catch (e) { bad(`${where}/${file}: no lab defs file at labs/defs/${f.cls}/${f.subject}/${file}`); }
+    try { labIds = new Set(readChapterDef(defsDir, file).labs.map((l) => l.id)); } catch (e) { bad(`${where}/${file}: no lab defs file at labs/defs/${f.cls}/${f.subject}/${file}`); }
     try {
       const ch = JSON.parse(fs.readFileSync(path.join(f.dir, file), 'utf8'));
       if (ch.chapter_key !== key) bad(`${where}/${file}: chapter_key is ${ch.chapter_key}, expected ${key}`);
