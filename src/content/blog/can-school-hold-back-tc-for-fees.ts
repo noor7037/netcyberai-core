@@ -19,7 +19,7 @@ export const post: GuidePost = {
   atAGlance: [
     { label: 'Courts that said no', value: 'Delhi (2019), Madras (2024), Telangana (2024 and 2025)[^1][^2][^3][^4]' },
     { label: 'The fees', value: 'Still owed by the parents. The school can go to a civil court[^5]' },
-    { label: 'CBSE’s rule', value: 'Says a student gets the TC on payment of all dues[^6]. It is older than these rulings' },
+    { label: 'CBSE’s rule', value: 'Says a student gets the TC on payment of all dues.[^6] It is older than these rulings' },
     { label: 'Haryana and Punjab', value: 'We found no High Court ruling on a TC held for fees' },
     { label: 'Until Class 8', value: 'The RTE Act tells the head teacher to issue the TC immediately[^7]' },
   ],
