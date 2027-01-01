@@ -130,6 +130,15 @@
     },
     {
      "kind": "do",
+     "target": "slider:tilt",
+     "expect": "tilt:0",
+     "say": {
+      "en": "Turn the axes back to the level grid, so the x-line lies along the floor again. Read the two parts now.",
+      "hi": "अक्ष वापस सीधे जाल पर लाओ, ताकि x-लाइन फिर फ़र्श के अनुदिश हो। अब दोनों हिस्से पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "drag:a",
      "expect": "yzero",
      "say": {
@@ -273,11 +282,11 @@
     },
     {
      "kind": "do",
-     "target": "surface:ice",
+     "target": "push",
      "expect": "measured",
      "say": {
-      "en": "Change the surface to ice and push again. Compare the sliding distance.",
-      "hi": "सतह बर्फ़ करो और फिर धकेलो। फिसलने की दूरी की तुलना करो।"
+      "en": "Pull slowly once more and watch the balance dip: the force that starts the block sliding is bigger than the force that keeps it sliding.",
+      "hi": "एक बार फिर धीरे खींचो और तुला को गिरते देखो: गुटके को खिसकाना शुरू करने वाला बल, उसे खिसकते रखने वाले बल से बड़ा है।"
      }
     },
     {
@@ -315,8 +324,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try the other surfaces and the mass slider. Which one changes the stopping distance the most?",
-      "hi": "बाक़ी सतहें और द्रव्यमान स्लाइडर आज़माओ। किससे रुकने की दूरी सबसे ज़्यादा बदलती है?"
+      "en": "Now choose ice, then carpet, and pull on each. On which surface does the block start more easily, and on which does it slide further? Try the mass slider too.",
+      "hi": "अब बर्फ़ चुनो, फिर कालीन, और हर एक पर खींचो। किस सतह पर गुटका जल्दी खिसकता है, और किस पर ज़्यादा दूर तक फिसलता है? द्रव्यमान स्लाइडर भी आज़माओ।"
      }
     }
    ]
@@ -498,11 +507,11 @@
     },
     {
      "kind": "do",
-     "target": "reset",
-     "expect": "stopped",
+     "target": "play",
+     "expect": "landed",
      "say": {
-      "en": "Reset and let it fall again from the start.",
-      "hi": "रीसेट करो और शुरू से फिर गिरने दो।"
+      "en": "Drop it again and follow the whole fall: the height store empties second by second, and the speed is largest just before it lands.",
+      "hi": "इसे फिर गिराओ और पूरा गिरना देखो: ऊँचाई का भंडार सेकंड-दर-सेकंड ख़ाली होता है, और ज़मीन पर गिरने से ठीक पहले चाल सबसे ज़्यादा होती है।"
      }
     },
     {

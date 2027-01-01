@@ -1185,53 +1185,53 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "release",
-     "expect": "moved",
-     "say": {
-      "en": "Release the block on the ramp and watch it.",
-      "hi": "ढाल पर गुटका छोड़ो और देखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "If the ramp is raised further, the block will",
-      "hi": "ढाल और ऊँची करने पर गुटका"
+      "en": "The block sits on glass at 30°. Glass has μs = 0.30, and tan 30° = 0.58. When you let go, the block will",
+      "hi": "गुटका 30° पर काँच पर रखा है। काँच का μs = 0.30 है, और tan 30° = 0.58। छोड़ने पर गुटका"
      },
      "options": [
       {
        "id": "a",
-       "en": "stay put",
-       "hi": "रुका रहेगा"
+       "en": "slide down the ramp",
+       "hi": "ढाल पर नीचे फिसलेगा"
       },
       {
        "id": "b",
-       "en": "climb up",
-       "hi": "ऊपर चढ़ेगा"
+       "en": "stay where it is",
+       "hi": "जहाँ है वहीं रुका रहेगा"
       },
       {
        "id": "c",
-       "en": "slide sooner",
-       "hi": "जल्दी फिसलेगा"
+       "en": "slide up the ramp",
+       "hi": "ढाल पर ऊपर चढ़ेगा"
       }
      ],
-     "answer": "c"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "slider:angle",
+     "target": "release",
      "expect": "moved",
      "say": {
-      "en": "Raise the angle and release again.",
-      "hi": "कोण बढ़ाओ और फिर छोड़ो।"
+      "en": "Press Let go and watch the block.",
+      "hi": "छोड़ो दबाओ और गुटका देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "push",
+     "expect": "moved",
+     "say": {
+      "en": "It is at the bottom now. Press Push it up to send it back to the top.",
+      "hi": "अब वह नीचे है। ऊपर धकेलो दबाकर उसे वापस ऊपर भेजो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The block slips when the part of the weight along the ramp, mg sin θ, passes the friction limit μs mg cos θ, that is when tan θ passes μs.",
-      "hi": "गुटका तब फिसलता है जब ढाल के साथ भार का हिस्सा mg sin θ घर्षण सीमा μs mg cos θ से आगे निकल जाए, यानी जब tan θ, μs से बड़ा हो।"
+      "en": "The block slips when the pull down the slope, mg sin θ, passes the friction limit μs mg cos θ, that is when tan θ passes μs. For glass tan θ passes 0.30 at about 17°, so 30° is well past it. Carpet has μs = 0.65, and the same 30° would hold the block still.",
+      "hi": "गुटका तब फिसलता है जब ढाल पर नीचे का खिंचाव mg sin θ घर्षण की सीमा μs mg cos θ से आगे निकल जाए, यानी जब tan θ, μs से बड़ा हो। काँच के लिए tan θ, 0.30 से करीब 17° पर आगे निकलता है, इसलिए 30° उससे काफ़ी आगे है। कालीन का μs = 0.65 है, और वही 30° गुटके को रोके रखेगा।"
      }
     },
     {
@@ -1314,8 +1314,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Find the angle at which this block just starts to slide, then change the mass and try again.",
-      "hi": "वह कोण ढूँढो जिस पर यह गुटका फिसलना शुरू करे, फिर द्रव्यमान बदलकर दोहराओ।"
+      "en": "Set the angle to 10°, then to 50°, and try each surface. Find the angle at which this block just starts to slide, then change the mass and try again.",
+      "hi": "कोण 10° करो, फिर 50°, और हर सतह आज़माओ। वह कोण ढूँढो जिस पर यह गुटका बस फिसलना शुरू करे, फिर द्रव्यमान बदलकर दोहराओ।"
      }
     }
    ]
