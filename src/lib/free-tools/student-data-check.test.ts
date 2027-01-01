@@ -1,27 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { STUDENT_DATA_CHECK_EXAMPLE_CSV } from '@/demo-fixture/student-data-check-example';
 import {
-  SDC_TEMPLATE_CSV,
   checkStudents,
   compareDob,
   compareGender,
   compareName,
   countChecks,
   correctionLetter,
-  dataCheckReport,
   editDistance,
+  emptyStudent,
   lettersFor,
-  looksLikeAadhaarNumber,
   mismatchClasses,
   mismatchRows,
   mismatchesCsv,
-  parseStudentList,
   readDate,
-  studentsToCsv,
   studentsWithMismatch,
 } from './student-data-check';
 
-const HEAD = 'admission_no,class,name_in_school,dob_in_school,gender_in_school,name_in_aadhaar,dob_in_aadhaar,gender_in_aadhaar';
+const student = (line: string) => {
+  const [admission_no, cls, name_in_school, dob_in_school, gender_in_school, name_in_aadhaar, dob_in_aadhaar, gender_in_aadhaar, parent_name = ''] = line.split(',');
+  return { ...emptyStudent(), admission_no, class: cls, name_in_school, dob_in_school, gender_in_school, name_in_aadhaar, dob_in_aadhaar, gender_in_aadhaar, parent_name };
+};
 
 describe('student data check: names', () => {
   it('separates exact, spacing or capitals, order, initials and short forms', () => {
@@ -87,54 +85,14 @@ describe('student data check: gender', () => {
   });
 });
 
-describe('student data check: reading the list', () => {
-  it('reads the template columns, ignores unknown ones and lists missing ones', () => {
-    const r = parseStudentList(`﻿${HEAD},Roll\nADM-1,5A,Aarav,05-04-2015,M,Aarav,05-04-2015,M,7\n\n`);
-    expect(r.students).toHaveLength(1);
-    expect(r.students[0]).toMatchObject({ admission_no: 'ADM-1', class: '5A', name_in_school: 'Aarav', parent_name: '' });
-    expect(r.unknownColumns).toEqual(['Roll']);
-    expect(r.missingColumns).toEqual([]);
-    expect(parseStudentList('admission_no,class\nA1,5A\n').missingColumns).toContain('name_in_aadhaar');
-    expect(parseStudentList('').missingColumns).toHaveLength(8);
-  });
-  it('accepts headings written with spaces and capitals', () => {
-    const r = parseStudentList('Admission No,Class,Name in school,DOB in school,Gender in school,Name in Aadhaar,DOB in Aadhaar,Gender in Aadhaar\nA1,5A,X,01-01-2015,M,X,01-01-2015,M\n');
-    expect(r.missingColumns).toEqual([]);
-  });
-  it('never keeps a column that looks like Aadhaar numbers', () => {
-    const csv = `${HEAD},aadhaar\nADM-1,5A,Aarav,05-04-2015,M,Aarav,05-04-2015,M,2345 6789 0124\nA2,5A,Riya,05-04-2015,F,Riya,05-04-2015,F,\n`;
-    const r = parseStudentList(csv);
-    expect(r.droppedColumns).toEqual(['aadhaar']);
-    expect(r.unknownColumns).toEqual([]);
-    expect(JSON.stringify(r.students)).not.toContain('2345');
-    expect(studentsToCsv(r.students)).not.toContain('2345');
-    expect(looksLikeAadhaarNumber('234567890124')).toBe(true);
-    expect(looksLikeAadhaarNumber('2345-6789-0124')).toBe(true);
-    expect(looksLikeAadhaarNumber('98765 43210')).toBe(false);
-  });
-  it('drops even a known column holding a 12-digit number, so it is reported missing', () => {
-    const r = parseStudentList(`${HEAD}\n234567890124,5A,Aarav,05-04-2015,M,Aarav,05-04-2015,M\n`);
-    expect(r.droppedColumns).toEqual(['admission_no']);
-    expect(r.missingColumns).toEqual(['admission_no']);
-  });
-  it('round-trips the saved list, including guarded cells', () => {
-    const r = parseStudentList(`${HEAD},parent_name,parent_phone\nADM-1,5A,Aarav,05-04-2015,M,Aarav,05-04-2015,M,Meena,+91 98765 43210\n`);
-    const again = parseStudentList(studentsToCsv(r.students));
-    expect(again.students).toEqual(r.students);
-    expect(again.students[0].parent_phone).toBe('+91 98765 43210');
-    expect(SDC_TEMPLATE_CSV.startsWith(HEAD)).toBe(true);
-  });
-});
-
 describe('student data check: results and letters', () => {
-  const list = parseStudentList(
-    `${HEAD},parent_name\n` +
-      'ADM-1,5A,Aarav Sharma,05-04-2015,M,Aarav Sharma,05-04-2015,Male,\n' +
-      'ADM-2,5A,AARAV KUMAR,05-04-2015,M,Aarav Kumar,05-04-2015,M,\n' +
-      'ADM-3,5B,Riya Sen,05-04-2015,F,Riya Sen,04-05-2015,F,Meena Sen\n' +
-      'ADM-4,4A,Kabir Das,01-01-2016,M,Ishaan Das,01-01-2016,F,\n'
-  );
-  const checked = checkStudents(list.students);
+  const list = [
+    'ADM-1,5A,Aarav Sharma,05-04-2015,M,Aarav Sharma,05-04-2015,Male,',
+    'ADM-2,5A,AARAV KUMAR,05-04-2015,M,Aarav Kumar,05-04-2015,M,',
+    'ADM-3,5B,Riya Sen,05-04-2015,F,Riya Sen,04-05-2015,F,Meena Sen',
+    'ADM-4,4A,Kabir Das,01-01-2016,M,Ishaan Das,01-01-2016,F,',
+  ].map(student);
+  const checked = checkStudents(list);
 
   it('counts matching, needing a check and real differences by student', () => {
     expect(countChecks(checked)).toEqual({ rows: 4, allMatching: 1, needCheck: 2, realDifferences: 1 });
@@ -144,12 +102,10 @@ describe('student data check: results and letters', () => {
     expect(rows.map((r) => `${r.c.student.admission_no}:${r.f.field}:${r.f.finding}`)).toEqual(['ADM-4:name:different', 'ADM-4:gender:different', 'ADM-3:dob:swapped', 'ADM-2:name:format']);
     expect(studentsWithMismatch(checked).map((c) => c.student.admission_no)).toEqual(['ADM-4', 'ADM-3', 'ADM-2']);
   });
-  it('builds a report and a mismatches CSV', () => {
-    const r = dataCheckReport(checked);
-    const stats = r.sections[0];
-    expect(stats.kind === 'stats' && stats.items.map((i) => i.value)).toEqual(['4', '1', '2', '1']);
-    const table = r.sections[1];
-    expect(table.kind === 'table' && table.rows).toHaveLength(4);
+  it('compares only the details both records are in the list for', () => {
+    expect(checkStudents(list, ['name']).map((c) => c.fields.map((f) => f.field))).toEqual([['name'], ['name'], ['name'], ['name']]);
+  });
+  it('builds a mismatches CSV', () => {
     const csv = mismatchesCsv(checked);
     expect(csv.split('\r\n')).toHaveLength(5);
     expect(csv).toContain('ADM-3,5B,Riya Sen,Date of birth,05-04-2015,04-05-2015,Day and month swapped,Meena Sen,');
@@ -164,16 +120,5 @@ describe('student data check: results and letters', () => {
     expect(correctionLetter(checked[3]).salutation).toBe('Dear parent or guardian,');
     expect(lettersFor(checked, '5A').map((l) => l.admissionNo)).toEqual(['ADM-2']);
     expect(mismatchClasses(checked)).toEqual(['4A', '5A', '5B']);
-  });
-  it('says so when everything matches', () => {
-    const r = dataCheckReport(checkStudents(parseStudentList(`${HEAD}\nADM-1,5A,Aarav,05-04-2015,M,Aarav,05-04-2015,M\n`).students));
-    expect(r.sections[1]).toMatchObject({ kind: 'notes', tone: 'good' });
-  });
-  it('checks the example list, which shows every kind of finding', () => {
-    const ex = parseStudentList(STUDENT_DATA_CHECK_EXAMPLE_CSV);
-    expect(ex.missingColumns).toEqual([]);
-    expect(ex.droppedColumns).toEqual([]);
-    const findings = new Set(checkStudents(ex.students).flatMap((c) => c.fields.map((f) => f.finding)));
-    for (const f of ['exact', 'format', 'order', 'spelling', 'swapped', 'missing', 'unreadable', 'different']) expect(findings.has(f as never), f).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import { Checker, bi, n, rn, rows, str, type ToolSpec } from '../engine';
-import { num, type ReportSection } from '../report';
+import { money, num, pct, type ReportSection } from '../report';
 import { EMPTY_REPORT, ceilSafe, floorSafe, picker } from './common';
 
 // Reference norms shown beside the result, never enforced as law.
@@ -26,11 +26,24 @@ const F = {
   periods: bi('Teaching periods per section per week', 'Har section ke hafte ke periods'),
   load: bi('Teaching periods per teacher per week', 'Har teacher ke hafte ke periods'),
   grades: bi('Enrollment by class', 'Class ke hisaab se enrollment'),
+  enquiries: bi('Enquiries this season', 'Is season ki enquiries'),
+  join: bi('Enquiries that take admission', 'Admission lene wali enquiries'),
+  annualFee: bi('Annual fee per student', 'Har student ki saalana fees'),
+  admissionFee: bi('One-time admission fee', 'Ek baar ki admission fees'),
+  days: bi('Days left in the season', 'Season ke bache din'),
+  calls: bi('Follow-up calls the team can make a day', 'Team roz kitne follow-up call kar sakti hai'),
 };
+
+// A season's admissions: never more than the seats open, and what is over them waits.
+export function season(enquiries: number, joinPercent: number, open: number, feeEach: number) {
+  const want = Math.round((enquiries * Math.min(100, joinPercent)) / 100);
+  const admitted = Math.min(want, Math.max(0, open));
+  return { want, admitted, waitlist: want - admitted, income: admitted * feeEach };
+}
 
 export const capacitySpec: ToolSpec = {
   slug: 'school-capacity-planner',
-  rulesUpdated: '27 September 2026',
+  rulesUpdated: '1 January 2027',
   groups: [
     {
       title: bi('Rooms', 'Kamre'),
@@ -75,8 +88,19 @@ export const capacitySpec: ToolSpec = {
         },
       ],
     },
+    {
+      title: bi('Admission season: fill these to see admissions and fee income', 'Admission season: ye bharein to admission aur fees ki aamdani dikhegi'),
+      fields: [
+        { kind: 'number', id: 'enquiries', label: F.enquiries, suffix: 'count', min: 0 },
+        { kind: 'number', id: 'join', label: F.join, suffix: 'percent', min: 0, max: 100, help: bi('From last year’s register: admissions out of every 100 enquiries.', 'Pichhle saal ke register se: har 100 enquiry mein kitne admission.') },
+        { kind: 'number', id: 'annualFee', label: F.annualFee, suffix: 'money', min: 0 },
+        { kind: 'number', id: 'admissionFee', label: F.admissionFee, suffix: 'money', min: 0 },
+        { kind: 'number', id: 'days', label: F.days, suffix: 'days', min: 1 },
+        { kind: 'number', id: 'calls', label: F.calls, suffix: 'count', min: 1 },
+      ],
+    },
   ],
-  defaults: { classrooms: '', unit: 'sqft', roomArea: '', usable: '85', perStudent: '', sectionSize: '40', periods: '48', load: '30', grades: [{ grade: '', current: '', incoming: '' }] },
+  defaults: { classrooms: '', unit: 'sqft', roomArea: '', usable: '85', perStudent: '', sectionSize: '40', periods: '48', load: '30', grades: [{ grade: '', current: '', incoming: '' }], enquiries: '', join: '', annualFee: '', admissionFee: '0', days: '30', calls: '20' },
 
   compute(v, lang) {
     const p = picker(lang);
@@ -98,6 +122,14 @@ export const capacitySpec: ToolSpec = {
       if (!Number.isFinite(g.current) || g.current < 0) c.add(`Row ${i + 1}: enter the students enrolled now.`, `Row ${i + 1}: abhi ke enrolled students bhariye.`);
       if (Number.isFinite(g.incoming) && g.incoming < 0) c.add(`Row ${i + 1}: new students cannot be negative.`, `Row ${i + 1}: naye students minus mein nahi ho sakte.`);
     });
+    // The season is worked out only when there are enquiries to work from.
+    const hasSeason = Number.isFinite(n(v, 'enquiries'));
+    const enquiries = hasSeason ? c.num(n(v, 'enquiries'), F.enquiries, { min: 0, int: true }) : 0;
+    const join = hasSeason ? c.num(n(v, 'join'), F.join, { min: 0, max: 100 }) : 0;
+    const annualFee = hasSeason ? c.num(n(v, 'annualFee'), F.annualFee, { min: 0 }) : 0;
+    const admissionFee = c.opt(n(v, 'admissionFee'), 0, F.admissionFee, { min: 0 });
+    const days = c.opt(n(v, 'days'), 30, F.days, { min: 1, int: true });
+    const calls = c.opt(n(v, 'calls'), 20, F.calls, { min: 1 });
     if (c.errors.length) return { errors: c.errors, report: EMPTY_REPORT };
 
     const areaSqft = unit === 'sqft' ? area : area * SQFT_PER_SQM;
@@ -147,6 +179,35 @@ export const capacitySpec: ToolSpec = {
         numeric: [false, true, true, true],
       },
     ];
+    if (hasSeason) {
+      const open = Math.max(0, capacity - grades.reduce((a, g) => a + g.current, 0));
+      const each = annualFee + admissionFee;
+      const now = season(enquiries, join, open, each);
+      const perDay = Math.max(0, enquiries - now.want) / days;
+      const line = (more: number) => {
+        const s = season(enquiries, join + more, open, each);
+        return [more ? p(`${more} more in every 100`, `har 100 mein ${more} aur`) : p('As now', 'Abhi jaisa'), pct(Math.min(100, join + more)), num(s.admitted), num(s.waitlist), money(s.income)];
+      };
+      sectionsOut.push(
+        {
+          kind: 'stats',
+          heading: p('This admission season', 'Is admission season mein'),
+          items: [
+            { label: p('Seats open for new students', 'Naye students ke liye seats'), value: num(open), note: p('safe seats less students enrolled now', 'surakshit seats mein se abhi ke students ghata kar') },
+            { label: p('Admissions you can expect', 'Anumanit admissions'), value: num(now.admitted), tone: now.admitted < open ? 'warn' : 'good', note: now.waitlist ? p(`${num(now.waitlist)} more would wait for a seat`, `${num(now.waitlist)} aur seat ka intezaar karenge`) : p(`${num(open - now.admitted)} seats may stay empty`, `${num(open - now.admitted)} seats khaali reh sakti hain`) },
+            { label: p('Fee income from them, first year', 'Unse pehle saal ki fees'), value: money(now.income), note: p(`${money(open * each)} if every open seat fills`, `sabhi seats bharne par ${money(open * each)}`) },
+            { label: p('Follow-up calls needed a day', 'Roz kitne follow-up call'), value: num(perDay, 1), tone: perDay > calls ? 'bad' : 'good', note: p(`the team can make ${num(calls)}`, `team ${num(calls)} kar sakti hai`) },
+          ],
+        },
+        {
+          kind: 'table',
+          heading: p('What better follow-up is worth', 'Behtar follow-up ka fayda'),
+          columns: [p('Enquiries that join', 'Admission lene wali enquiries'), p('Share', 'Hissa'), p('Admissions', 'Admissions'), p('Waiting', 'Intezaar'), p('Fee income', 'Fees')],
+          rows: [line(0), line(5), line(10)],
+          numeric: [false, true, true, true, true],
+        },
+      );
+    }
     if (warnings.length) sectionsOut.push({ kind: 'notes', heading: p('Capacity warnings', 'Capacity chetavni'), tone: 'warn', items: warnings });
     sectionsOut.push({
       kind: 'text',
@@ -166,6 +227,7 @@ export const capacitySpec: ToolSpec = {
         assumptions: [
           p('Each classroom holds one section at a time (no shifts).', 'Har classroom mein ek samay par ek section (koi shift nahi).'),
           p('Every classroom has about the average area entered.', 'Har classroom ka area lagbhag bhare gaye ausat jitna hai.'),
+          ...(hasSeason ? [p('Admissions never pass the open seats. Income counts the admission fee and one year’s fee for each new student.', 'Admissions khaali seats se zyada nahi hote. Aamdani mein har naye student ki admission fees aur ek saal ki fees hai.')] : []),
           p('Teachers needed = sections × weekly periods ÷ periods one teacher takes. Subject specialists may raise this.', 'Zaroori teachers = sections × hafte ke periods ÷ ek teacher ke periods. Subject specialists se ye badh sakta hai.'),
         ],
         disclaimer: p(

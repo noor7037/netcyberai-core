@@ -1,12 +1,9 @@
 import type { ToolSpec } from '../engine';
-import { admissionSpec } from './admission';
 import { attendanceRecoverySpec } from './attendance-recovery';
 import { capacitySpec } from './capacity';
 import { feeLeakageSpec } from './fee-leakage';
 import { feePlannerSpec } from './fee-planner';
 import { operationsCostSpec } from './operations-cost';
-import { payrollSpec } from './payroll';
-import { teacherWorkloadSpec } from './teacher-workload';
 import { timetableSpec } from './timetable';
 
 // Every calculator that runs through the shared ToolShell. The marks
@@ -16,10 +13,7 @@ export const toolSpecs: ToolSpec[] = [
   attendanceRecoverySpec,
   capacitySpec,
   timetableSpec,
-  payrollSpec,
   feeLeakageSpec,
-  admissionSpec,
-  teacherWorkloadSpec,
   operationsCostSpec,
 ];
 

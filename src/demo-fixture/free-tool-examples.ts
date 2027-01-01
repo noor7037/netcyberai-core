@@ -5,6 +5,27 @@ import type { MarksInput } from '@/lib/free-tools/marks';
 // tool. A fictional school ("Sunrise Public School"); no real people or
 // schools. Kept in the demo fixture because it is demonstration data.
 
+// Three classes for five days of six periods. Each teacher moves from class to class, with one mistake left in for the
+// checker to find: two classes want the same teacher on Wednesday in period 2.
+const TEACHERS: [string, string][] = [
+  ['Maths', 'Anita Verma'],
+  ['English', 'Rakesh Gupta'],
+  ['Science', 'Farah Khan'],
+  ['Hindi', 'Suresh Yadav'],
+  ['Social Science', 'Meena Rawat'],
+  ['Computers', 'Neha Joshi'],
+];
+const WEEK = ['5 A', '5 B', '6 A'].flatMap((cls, k) =>
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].flatMap((day, d) =>
+    [0, 1, 2, 3, 4, 5].map((n) => {
+      const clash = cls === '5 B' && day === 'Wed' && n === 1;
+      const games = n === 5 && d === 4 - k;
+      const [subject, teacher] = games ? ['Games', 'Imran Sheikh'] : TEACHERS[(n + d + (clash ? 0 : 2 * k)) % 6];
+      return { day, period: String(n + 1), class: cls, subject, teacher };
+    }),
+  ),
+);
+
 export const TOOL_EXAMPLES: Record<string, Values> = {
   'school-fee-planner': {
     annualFee: '48000',
@@ -42,85 +63,30 @@ export const TOOL_EXAMPLES: Record<string, Values> = {
       { grade: 'Class 7', current: '65', incoming: '4' },
       { grade: 'Class 8', current: '61', incoming: '3' },
     ],
+    enquiries: '540',
+    join: '30',
+    annualFee: '48000',
+    admissionFee: '5000',
+    days: '40',
+    calls: '25',
   },
   'timetable-clash-checker': {
-    days: '6',
-    perDay: '4',
-    entries: [
-      { day: 'Mon', period: '1', class: '5A', subject: 'Maths', teacher: 'Anita Verma' },
-      { day: 'Mon', period: '1', class: '5B', subject: 'English', teacher: 'Rakesh Gupta' },
-      { day: 'Mon', period: '2', class: '5A', subject: 'English', teacher: 'Rakesh Gupta' },
-      { day: 'Mon', period: '2', class: '5B', subject: 'Maths', teacher: 'Anita Verma' },
-      { day: 'Mon', period: '3', class: '5A', subject: 'Science', teacher: 'Farah Khan' },
-      { day: 'Mon', period: '3', class: '5B', subject: 'English', teacher: 'Rakesh Gupta' },
-      { day: 'Mon', period: '4', class: '5A', subject: 'Hindi', teacher: 'Suresh Yadav' },
-      { day: 'Mon', period: '4', class: '5B', subject: 'Computers', teacher: 'Neha Joshi' },
-      { day: 'Tue', period: '1', class: '5A', subject: 'Maths', teacher: 'Anita Verma' },
-      { day: 'Tue', period: '1', class: '5B', subject: 'Science', teacher: 'Farah Khan' },
-      { day: 'Tue', period: '2', class: '5A', subject: 'Science', teacher: 'Farah Khan' },
-      { day: 'Tue', period: '2', class: '5B', subject: 'Maths', teacher: 'Anita Verma' },
-      { day: 'Tue', period: '3', class: '5A', subject: 'English', teacher: 'Rakesh Gupta' },
-      { day: 'Tue', period: '3', class: '5B', subject: 'Hindi', teacher: 'Suresh Yadav' },
-      { day: 'Tue', period: '4', class: '5A', subject: 'Hindi', teacher: 'Suresh Yadav' },
-      { day: 'Tue', period: '4', class: '5B', subject: 'English', teacher: 'Rakesh Gupta' },
-      { day: 'Wed', period: '1', class: '5A', subject: 'Maths', teacher: 'Anita Verma' },
-      { day: 'Wed', period: '1', class: '5B', subject: 'Maths', teacher: 'Neha Joshi' },
-      { day: 'Wed', period: '2', class: '5A', subject: 'Computers', teacher: 'Neha Joshi' },
-      { day: 'Wed', period: '2', class: '5B', subject: 'Computers', teacher: 'Neha Joshi' },
-    ],
+    days: '5',
+    perDay: '6',
+    entries: WEEK,
     required: [
-      { class: '5A', subject: 'Maths', periods: '6' },
-      { class: '5A', subject: 'English', periods: '5' },
-      { class: '5B', subject: 'Maths', periods: '6' },
-      { class: '5B', subject: 'Science', periods: '4' },
+      { class: '5 A', subject: 'Maths', periods: '6' },
+      { class: '5 B', subject: 'Science', periods: '5' },
     ],
-    unavailable: [{ teacher: 'Farah Khan', day: 'Tue', periods: '1' }],
+    unavailable: [{ teacher: 'Farah Khan', day: 'Tue', periods: '2' }],
     absent: 'Anita Verma',
     absentDay: 'Tue',
-  },
-  'school-payroll-planner': {
-    staff: [
-      { role: 'Principal', teaching: 'N', count: '1', basic: '52000', allowances: '18000', deduction: '12', employer: '13' },
-      { role: 'PGT teacher', teaching: 'Y', count: '8', basic: '32000', allowances: '9000', deduction: '12', employer: '13' },
-      { role: 'TGT teacher', teaching: 'Y', count: '14', basic: '26000', allowances: '7000', deduction: '12', employer: '13' },
-      { role: 'PRT teacher', teaching: 'Y', count: '12', basic: '20000', allowances: '5000', deduction: '12', employer: '13' },
-      { role: 'Office and accounts', teaching: 'N', count: '4', basic: '16000', allowances: '4000', deduction: '12', employer: '13' },
-      { role: 'Support staff', teaching: 'N', count: '9', basic: '11000', allowances: '2000', deduction: '0', employer: '0' },
-    ],
-    students: '620',
-    months: '12',
-    incA: '5',
-    incB: '10',
+    maxPeriods: '',
+    duties: [],
+    minutes: '40',
+    maxHours: '',
   },
   'fee-leakage-calculator': { students: '620', fee: '48000', overdue: '11', online: '55', failed: '3', cash: '2', reminder: '60', retry: '70', months: '6' },
-  'admission-revenue-planner': {
-    seats: '960',
-    continuing: '712',
-    sectionSize: '40',
-    enquiries: '540',
-    toApp: '45',
-    toAdmit: '70',
-    improve: '5',
-    admissionFee: '15000',
-    annualFee: '48000',
-    days: '40',
-    capacity: '25',
-  },
-  'teacher-workload-planner': {
-    days: '6',
-    perDay: '8',
-    minutes: '40',
-    maxPeriods: '32',
-    maxHours: '42',
-    teachers: [
-      { name: 'Anita Verma', subject: 'Maths', periods: '34', prep: '6', correction: '8', meetings: '3', leave: '0' },
-      { name: 'Rakesh Gupta', subject: 'English', periods: '28', prep: '5', correction: '7', meetings: '2', leave: '0' },
-      { name: 'Farah Khan', subject: 'Science', periods: '30', prep: '6', correction: '5', meetings: '2', leave: '2' },
-      { name: 'Suresh Yadav', subject: 'Hindi', periods: '24', prep: '4', correction: '5', meetings: '2', leave: '0' },
-      { name: 'Neha Joshi', subject: 'Computers', periods: '18', prep: '3', correction: '2', meetings: '4', leave: '0' },
-      { name: 'Imran Sheikh', subject: 'Science', periods: '22', prep: '5', correction: '4', meetings: '2', leave: '0' },
-    ],
-  },
   'school-operations-cost-calculator': {
     payroll: '1210000',
     rent: '180000',
@@ -135,6 +101,14 @@ export const TOOL_EXAMPLES: Record<string, Values> = {
     fee: '48000',
     collection: '89',
     margin: '8',
+    staff: [
+      { role: 'Principal', teaching: 'N', people: '1', pay: '70000', extra: '0' },
+      { role: 'Senior teachers', teaching: 'Y', people: '8', pay: '41000', extra: '0' },
+      { role: 'Teachers', teaching: 'Y', people: '26', pay: '27000', extra: '0' },
+      { role: 'Office and support staff', teaching: 'N', people: '11', pay: '10000', extra: '0' },
+    ],
+    months: '12',
+    raise: '5',
   },
 };
 

@@ -105,24 +105,55 @@ describe('capacity planner', () => {
     expect(run({ unit: 'sqm', roomArea: '44', perStudent: '10.76' }).errors.join(' ')).toContain('square feet');
     expect(run({ roomArea: '5' }).errors.join(' ')).toContain('no seat');
   });
+  it('plans the admission season only when there are enquiries, and never past the open seats', () => {
+    const run = (over: Values) => findToolSpec('school-capacity-planner')!.compute({ ...TOOL_EXAMPLES['school-capacity-planner'], ...over }, 'en');
+    // 888 safe seats less 640 enrolled; 30 of every 100 of 540 is 162
+    expect(stat(run({}).report.sections, 'Seats open for new students')).toBe('248');
+    expect(stat(run({}).report.sections, 'Admissions you can expect')).toBe('162');
+    expect(stat(run({}).report.sections, 'Fee income from them, first year')).toBe(money(162 * 53000));
+    expect(stat(run({ enquiries: '2000' }).report.sections, 'Admissions you can expect')).toBe('248');
+    expect(JSON.stringify(run({ enquiries: '' }).report)).not.toContain('admission season');
+    expect(run({ join: '' }).errors.join()).toContain('Enquiries that take admission');
+  });
   it('keeps the reference norms as cited', () => {
     expect(CBSE_REFERENCE).toEqual({ classroomSqft: 500, sectionSize: 40, sqmPerStudent: 1 });
   });
 });
 
 describe('timetable checker', () => {
-  const r = findToolSpec('timetable-clash-checker')!.compute(TOOL_EXAMPLES['timetable-clash-checker'], 'en');
+  const spec = findToolSpec('timetable-clash-checker')!;
+  const ex = TOOL_EXAMPLES['timetable-clash-checker'];
+  const r = spec.compute(ex, 'en');
+  const table = (x: ReturnType<typeof spec.compute>, heading: string) => {
+    const s = x.report.sections.find((y) => y.kind === 'table' && y.heading.startsWith(heading));
+    return s && s.kind === 'table' ? s : null;
+  };
   it('finds the teacher clash, the unavailability break and short subjects', () => {
     expect(stat(r.report.sections, 'Teacher clashes')).toBe('1');
     expect(stat(r.report.sections, 'Unavailability breaks')).toBe('1');
-    expect(stat(r.report.sections, 'Subjects short of required periods')).toBe('4');
+    expect(stat(r.report.sections, 'Subjects short of required periods')).toBe('1');
   });
-  it('suggests only free, available substitutes', () => {
-    const subs = r.report.sections.find((s) => s.kind === 'table' && s.heading.startsWith('Substitutes'));
-    expect(subs && subs.kind === 'table' && subs.rows.length).toBe(2);
-    const p1 = subs && subs.kind === 'table' ? subs.rows[0][3] : '';
-    expect(p1).not.toContain('Farah Khan');
-    expect(p1).toContain('Neha Joshi');
+  it('suggests only free, available teachers, for one or for several away', () => {
+    const subs = table(r, 'Who can cover')!;
+    expect(subs.rows).toHaveLength(3);
+    expect(JSON.stringify(subs.rows)).not.toContain('Anita');
+    const two = table(spec.compute({ ...ex, absent: 'Anita Verma, Neha Joshi' }, 'en'), 'Who can cover')!;
+    expect(two.rows).toHaveLength(6);
+    for (const row of two.rows) expect(row[3]).not.toMatch(/Anita|Neha/);
+  });
+  it('holds each week to the school’s own limit, and never offers a teacher who is over it', () => {
+    const load = table(spec.compute({ ...ex, maxPeriods: '14' }, 'en'), 'Teacher workload')!;
+    const over = load.rows.filter((x) => x.at(-1) === 'Over your limit').map((x) => x[0]);
+    expect(over.length).toBeGreaterThan(0);
+    expect(load.rows.every((x) => (Number(x[1]) > 14) === (x.at(-1) === 'Over your limit'))).toBe(true);
+    const subs = table(spec.compute({ ...ex, maxPeriods: '14' }, 'en'), 'Who can cover')!;
+    for (const t of over) expect(JSON.stringify(subs.rows.map((x) => x[3]))).not.toContain(t);
+  });
+  it('adds the other work to the hours only when it is given', () => {
+    expect(table(r, 'Teacher workload')!.columns).not.toContain('Hours a week');
+    const t = table(spec.compute({ ...ex, duties: [{ teacher: 'imran sheikh', hours: '10' }] }, 'en'), 'Teacher workload')!;
+    // 3 periods of 40 minutes and 10 hours
+    expect(t.rows.find((x) => x[0] === 'Imran Sheikh')![4]).toBe('12');
   });
   it('parses days and period ranges', () => {
     expect(parseDay('Tuesday', 6)).toBe(1);
@@ -132,13 +163,7 @@ describe('timetable checker', () => {
   });
 });
 
-describe('payroll, leakage, admission, workload, operations', () => {
-  it('payroll annual budget includes employer contributions', () => {
-    const r = findToolSpec('school-payroll-planner')!.compute({ staff: [{ role: 'T', teaching: 'Y', count: '2', basic: '10000', allowances: '2000', deduction: '10', employer: '12' }], students: '40', months: '12', incA: '0', incB: '10' }, 'en');
-    // (10,000 + 2,000 + 1,200) x 2 x 12
-    expect(stat(r.report.sections, 'Annual staff budget')).toBe(money(316800));
-    expect(stat(r.report.sections, 'Students per teacher')).toBe('20');
-  });
+describe('leakage and operations cost', () => {
   it('fee leakage adds its three sources', () => {
     const r = findToolSpec('fee-leakage-calculator')!.compute({ students: '100', fee: '10000', overdue: '10', online: '50', failed: '10', cash: '10', reminder: '50', retry: '0', months: '5' }, 'en');
     // overdue 1,00,000; of the 9,00,000 that is paid, failed 45,000 + cash 45,000
@@ -149,21 +174,18 @@ describe('payroll, leakage, admission, workload, operations', () => {
     const r = findToolSpec('fee-leakage-calculator')!.compute({ students: '100', fee: '10000', overdue: '100', online: '50', failed: '100', cash: '100', reminder: '0', retry: '0', months: '5' }, 'en');
     expect(stat(r.report.sections, 'Annual fee leakage')).toBe(money(1000000));
   });
-  it('admissions never exceed open seats', () => {
-    const r = findToolSpec('admission-revenue-planner')!.compute({ ...TOOL_EXAMPLES['admission-revenue-planner'], seats: '800', continuing: '790' }, 'en');
-    expect(stat(r.report.sections, 'Expected admissions')).toBe('10');
-  });
-  it('workload flags overload and never suggests an overloaded substitute', () => {
-    const r = findToolSpec('teacher-workload-planner')!.compute(TOOL_EXAMPLES['teacher-workload-planner'], 'en');
-    expect(stat(r.report.sections, 'Over your limits')).toBe('1');
-    const subs = r.report.sections.find((s) => s.kind === 'table' && s.heading === 'Substitute suggestions');
-    expect(subs && subs.kind === 'table' ? subs.rows[0][2] : '').not.toContain('Anita Verma');
-    expect(subs && subs.kind === 'table' ? subs.rows[0][2] : '').toMatch(/^Imran Sheikh \(same subject\)/);
-  });
   it('operations break-even fee accounts for collection', () => {
     const r = findToolSpec('school-operations-cost-calculator')!.compute({ payroll: '100000', students: '100', fee: '15000', collection: '80', margin: '0' }, 'en');
     // 12,00,000 a year / (100 x 0.8)
     expect(stat(r.report.sections, 'Break-even annual fee')).toBe(money(15000));
+  });
+  it('works the salary bill out from the staff list, with the school’s own share and a bonus month', () => {
+    const run = (over: Values) => findToolSpec('school-operations-cost-calculator')!.compute({ payroll: '1', students: '40', fee: '15000', staff: [{ role: 'T', teaching: 'Y', people: '2', pay: '12000', extra: '10' }], ...over }, 'en');
+    expect(stat(run({}).report.sections, 'Annual budget')).toBe(money(2 * 12000 * 1.1 * 12));
+    expect(stat(run({ months: '13' }).report.sections, 'Annual budget')).toBe(money(2 * 12000 * 1.1 * 13));
+    expect(JSON.stringify(run({}).report)).toContain('20 students to a teacher');
+    expect(JSON.stringify(run({ raise: '10' }).report)).toContain(money(2 * 12000 * 1.1 * 12 * 0.1));
+    expect(run({ staff: [{ role: 'T', teaching: 'Y', people: '', pay: '12000', extra: '' }] }).errors.join()).toContain('Staff line 1');
   });
 });
 
