@@ -6,3 +6,4 @@ export { schoolAttendanceAlertsWithoutSpammingParents } from '../school-attendan
 export { post as cbseGradingScaleClass9ReportCard } from '../cbse-grading-scale-class-9-report-card';
 export { post as howToFillHolisticProgressCard } from '../how-to-fill-holistic-progress-card';
 export { post as reportCardTippaniHindi } from '../report-card-tippani-hindi';
+export { post as competencyBasedQuestionsBeforeAfter } from '../competency-based-questions-before-after';
