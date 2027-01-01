@@ -33,7 +33,7 @@ COLLECTIONS = {
     "products/[slug]": "src/content/catalog.ts",
     "solutions/[slug]": "src/content/catalog.ts",
     "help/[slug]": "src/content/help/articles.ts",
-    "free-tools/[slug]": "src/content/free-tools.ts",
+    "free-tools/[slug]": ["src/content/free-tools.ts", "src/content/free-tools/documents.ts"],
     # C533: the feature pages drawn from data, one file per audience.
     "features/[slug]": ["src/content/features/school.ts", "src/content/features/family-learn.ts", "src/content/features/family-life.ts"],
 }
