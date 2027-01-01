@@ -9,6 +9,7 @@ export { AREA_IDS, TOOL_WORD, toolWord, type AreaId } from './activity-words';
 // Catalogue modules that are not a school-app module of their own, and the module a principal knows them by.
 const ALIAS: Record<string, AreaId> = {
   syllabus: 'academics',
+  'today-class': 'academics',
   subjects: 'setup',
   classes: 'setup',
   school: 'setup',

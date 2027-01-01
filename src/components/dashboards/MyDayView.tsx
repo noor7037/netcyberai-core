@@ -103,7 +103,8 @@ function Band({ id, title, cards, lang, now, quiet = false, className = '' }: { 
   );
 }
 
-export function MyDayView({ day, lang, failed = 0, dashboardHref, now = new Date() }: { day: MyDay; lang: Lang; failed?: number; dashboardHref?: string; now?: Date }) {
+// `leaveHref` (C686): a person who asks the office for leave does it from here, in one tap, beside the count of the day.
+export function MyDayView({ day, lang, failed = 0, dashboardHref, leaveHref, now = new Date() }: { day: MyDay; lang: Lang; failed?: number; dashboardHref?: string; leaveHref?: string; now?: Date }) {
   const todo = day.cards.filter((c) => c.state === 'todo');
   const by = (place: MyDayPlace) => day.cards.filter((c) => placeOf(c) === place);
   const doneTitle = t(lang, todo.length === 0 ? 'myDay.allDone' : 'myDay.done');
@@ -123,7 +124,16 @@ export function MyDayView({ day, lang, failed = 0, dashboardHref, now = new Date
         </div>
       )}
 
-      {todo.length > 0 && <p className="text-base font-bold text-slate">{tCount(lang, 'myDay.waiting', day.waiting)}</p>}
+      {(todo.length > 0 || leaveHref) && (
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          {todo.length > 0 && <p className="text-base font-bold text-slate">{tCount(lang, 'myDay.waiting', day.waiting)}</p>}
+          {leaveHref && (
+            <Link href={leaveHref} data-ask-leave className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-slate/20 bg-white px-4 text-sm font-semibold text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire">
+              {t(lang, 'myDay.askLeave')}
+            </Link>
+          )}
+        </div>
+      )}
 
       {/* One column on a phone (Now, Waiting, Later, Done); on a laptop Later stands on the right beside the rest. */}
       <div className={`flex flex-col gap-5 ${by('later').length > 0 ? 'lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6' : 'lg:max-w-3xl'}`}>

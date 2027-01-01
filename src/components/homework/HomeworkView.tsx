@@ -32,11 +32,21 @@ type Assignment = { target_id: string; homework_id: string; class_id: string; cl
 type Choice = { classes: { class_id: string; name: string }[]; subjects: { subject_id: string; name: string }[] };
 type Row = { student_id: string; name: string; roll_no: string | null; done: boolean | null };
 type FileRow = { attachment_id: string; file_name: string };
-type Kept = { today: string; assignments: Assignment[] } & Choice;
+type Kept = { today: string; dueDate?: string; teaches?: string[]; assignments: Assignment[] } & Choice;
 type KeptRoster = { roster: Row[]; files: FileRow[] };
 
 const TAP = 'min-h-[48px] rounded-md border px-4 text-sm font-semibold';
 const PRIMARY = 'min-h-[48px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
+
+type Form = { subjectId: string; title: string; details: string; dueDate: string; classIds: string[] };
+// The form opens filled in with what the school already knows (C686): due on the next day the school is open, the subject
+// when this teacher teaches only one, and the class when there is only one. What the person has chosen is never changed.
+export const filledIn = (f: Form, d: Pick<Kept, 'dueDate' | 'teaches' | 'classes' | 'subjects'>): Form => ({
+  ...f,
+  dueDate: f.dueDate || (d.dueDate ?? ''),
+  subjectId: f.subjectId || (d.teaches?.length === 1 && d.subjects.some((s) => s.subject_id === d.teaches?.[0]) ? d.teaches[0] : ''),
+  classIds: f.classIds.length > 0 || d.classes.length !== 1 ? f.classIds : [d.classes[0].class_id],
+});
 
 export function HomeworkView({ shownAbove = false, setOpen = false }: { shownAbove?: boolean; setOpen?: boolean }) {
   const { t, tCount, lang } = useT();
@@ -45,7 +55,7 @@ export function HomeworkView({ shownAbove = false, setOpen = false }: { shownAbo
   const toast = useToast();
   const [data, setData] = useState<Kept | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'phone' | 'none' | 'failed'>('loading');
-  const [form, setForm] = useState({ subjectId: '', title: '', details: '', dueDate: '', classIds: [] as string[] });
+  const [form, setForm] = useState<Form>({ subjectId: '', title: '', details: '', dueDate: '', classIds: [] });
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -69,7 +79,7 @@ export function HomeworkView({ shownAbove = false, setOpen = false }: { shownAbo
       const body = await res.json().catch(() => ({}));
       if (!res.ok) from = 'failed';
       else {
-        kept = { today: body.today, assignments: body.assignments, classes: body.classes, subjects: body.subjects };
+        kept = { today: body.today, dueDate: body.dueDate, teaches: body.teaches, assignments: body.assignments, classes: body.classes, subjects: body.subjects };
         await store?.put(HOMEWORK_KEY, kept).catch(() => undefined);
       }
     } catch {
@@ -77,6 +87,8 @@ export function HomeworkView({ shownAbove = false, setOpen = false }: { shownAbo
       from = kept ? 'phone' : 'none';
     }
     setData(kept ?? null);
+    // Only from the school's own answer: the due date in the phone's copy was worked out on the day it was kept.
+    if (kept && from === 'ready') setForm((f) => filledIn(f, kept as Kept));
     await loadWaiting();
     setState(from);
   }, [store, loadWaiting]);

@@ -1411,6 +1411,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['check copies', 'copies', 'answer sheets', 'copy checking', 'mark with ai', 'ai marking', 'question paper', 'class test', 'photo', 'scan', 'approve', 'copy jaanch', 'copy check', 'कॉपी', 'कॉपियाँ', 'जाँच', 'उत्तर पुस्तिका', 'प्रश्नपत्र', 'टेस्ट'],
   },
   // c684 end
+  // c686 begin
+  {
+    slug: 'todays-class',
+    category: 'daily',
+    audience: 'office_and_teachers',
+    title: { en: 'Write today’s class in one place', hi: 'आज की कक्षा एक ही जगह लिखें' },
+    summary: {
+      en: 'After a class, one page takes what you taught, the homework and the message to parents.',
+      hi: 'कक्षा के बाद एक ही पेज पर लिखें कि क्या पढ़ाया, होमवर्क क्या है और अभिभावकों को क्या संदेश जाएगा।',
+    },
+    steps: [
+      { en: 'On My Day, tap the card “Today’s class”. It opens your first class that is not written yet.', hi: 'मेरा दिन पर “Today’s class” कार्ड पर टैप करें। आपकी पहली कक्षा खुलेगी जो अभी लिखी नहीं गई।' },
+      { en: 'Tap the next topic of the syllabus, or write what you taught. If it is not finished, tick “Not finished”.', hi: 'सिलेबस के अगले विषय पर टैप करें, या लिखें कि क्या पढ़ाया। पूरा न हुआ हो तो “Not finished” पर निशान लगाएँ।' },
+      { en: 'Write the homework, or leave it empty. The due date is filled in with the next school day, and you can change it.', hi: 'होमवर्क लिखें, या खाली छोड़ दें। तारीख़ में स्कूल का अगला दिन पहले से भरा है, आप उसे बदल सकते हैं।' },
+      { en: 'Press “Save”. The message to parents appears below, written from what you saved.', hi: '“Save” दबाएँ। आपने जो लिखा उसी से बना अभिभावकों का संदेश नीचे दिखेगा।' },
+      { en: 'Read the message and press “Send to parents”. Then go on with “Next class”.', hi: 'संदेश पढ़ें और “Send to parents” दबाएँ। फिर “Next class” पर जाएँ।' },
+    ],
+    tips: [
+      { en: 'Nothing goes to parents until you press “Send to parents”. To change the words first, tap “Change the words”.', hi: 'जब तक आप “Send to parents” न दबाएँ, कुछ नहीं जाता। पहले शब्द बदलने हों तो “Change the words” पर टैप करें।' },
+      { en: 'With no internet, what you taught is kept on the phone and sent later. Homework and the message need the internet.', hi: 'इंटरनेट न हो तो आपने जो पढ़ाया वह फ़ोन पर रहता है और बाद में भेजा जाता है। होमवर्क और संदेश के लिए इंटरनेट चाहिए।' },
+      { en: 'If the class did not happen, tap the last link on the page and choose “Not taught” or “Delayed”.', hi: 'कक्षा न हुई हो तो पेज के आख़िरी लिंक पर टैप करें और “Not taught” या “Delayed” चुनें।' },
+    ],
+    start: { href: '/app/today-class', label: { en: 'Today’s class', hi: 'आज की कक्षा' } },
+    related: ['taught-today', 'set-homework', 'use-my-day'],
+    keywords: ['today’s class', 'taught', 'homework', 'message', 'parents', 'lesson', 'after class', 'aaj ki class', 'आज की कक्षा', 'होमवर्क', 'संदेश'],
+  },
+  // c686 end
   // c668 begin
   {
     slug: 'run-an-improvement-group',

@@ -71,7 +71,7 @@ describe('the guides', () => {
       'set-up-grading-scheme',
       // p6-9a end
       // p6-9b begin
-      'enter-exam-marks', 'check-copies', 'run-an-improvement-group',
+      'enter-exam-marks', 'check-copies', 'todays-class', 'run-an-improvement-group',
       // p6-9b end
       // p6-9c begin
       'publish-report-cards',
