@@ -41,7 +41,7 @@ export const post: GuidePost = {
         ['A family is in difficulty', '9. Private message', 'Principal, never the office'],
       ],
     },
-    { type: 'paragraph', text: 'Write the child’s name and class in every one of them. Many families have two or three children in the school, and “your ward” makes them guess.' },
+    { type: 'paragraph', text: 'Write the child’s name and class in every one of them. A family may have two or three children in the school, and “your ward” makes them guess.' },
     { type: 'heading', text: 'What do you send before and on the due date?' },
     {
       type: 'message',
@@ -79,7 +79,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'What do you send when money comes in?' },
     {
       type: 'paragraph',
-      text: 'Schools write to parents when money is missing and go silent when it arrives. Reverse that. A receipt the same evening stops most “but I have paid” calls next month.',
+      text: 'Schools write to parents when money is missing and go silent when it arrives. Reverse that. A receipt the same evening saves many “but I have paid” calls next month.',
     },
     {
       type: 'message',
@@ -182,7 +182,7 @@ export const post: GuidePost = {
   faqs: [
     {
       question: 'What is the best time of day to send a fee reminder?',
-      answer: 'We found no reliable Indian study on this. Think of when your parents can act: many can pay by UPI in the evening, and daily earners may prefer the morning. Try both for a month and compare how many pay within a day.',
+      answer: 'We found no reliable Indian study on this. Think of when your parents can act: some can pay by UPI only in the evening, and others before work. Try both for a month and compare how many pay within a day.',
     },
     {
       question: 'Should the message go to the mother or the father?',

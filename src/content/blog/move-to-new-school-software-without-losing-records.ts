@@ -56,7 +56,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'limits',
       title: 'If they refuse or ask for money',
-      text: 'Read your agreement before you argue. Many say nothing about data, which is why it belongs in the next one. The Data Protection Act keeps the school responsible for this data, and says a processor’s copy must be erased once its purpose is over, unless a law needs it kept.[^2] How that applies to your contract is a question for a lawyer, not for a blog.',
+      text: 'Read your agreement before you argue. If it says nothing about data, make sure the next one does. The Data Protection Act keeps the school responsible for this data, and says a processor’s copy must be erased once its purpose is over, unless a law needs it kept.[^2] How that applies to your contract is a question for a lawyer, not for a blog.',
     },
     { type: 'heading', text: 'Which six totals must match?' },
     {

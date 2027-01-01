@@ -51,7 +51,7 @@ export const post: GuidePost = {
     },
     {
       type: 'paragraph',
-      text: 'Is “school management software” something else? One glossary draws the line at the back office. A school management system covers admissions, attendance, marks, fees and parents, and an ERP adds the general ledger, purchases, payroll and assets.[^2] In Indian shops and brochures the two names are used for the same product, so ask what is inside and ignore the name on the box.',
+      text: 'Is “school management software” something else? One glossary draws the line at the back office. A school management system covers admissions, attendance, marks, fees and parents, and an ERP adds the general ledger, purchases, payroll and assets.[^2] Sellers often use the two names for the same product, so ask what is inside and ignore the name on the box.',
     },
     { type: 'heading', text: 'And what makes something an ecosystem?' },
     {

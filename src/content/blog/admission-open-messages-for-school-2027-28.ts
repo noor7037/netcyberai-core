@@ -24,7 +24,7 @@ export const post: GuidePost = {
     { label: 'Class 1 age in Haryana', value: 'Six years, since the 2026-27 session[^3]' },
   ],
   body: [
-    { type: 'heading', text: 'Why do most admission messages get no reply?' },
+    { type: 'heading', text: 'Why do many admission messages get no reply?' },
     {
       type: 'table',
       caption: 'The usual message, line by line',

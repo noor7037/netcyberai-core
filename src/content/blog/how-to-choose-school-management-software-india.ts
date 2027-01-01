@@ -27,7 +27,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'What should you write down before you call anyone?' },
     {
       type: 'paragraph',
-      text: 'Most schools buy from the best demo. The demo is the vendor’s best day, with the vendor’s own tidy data. So begin with your worst day. Ask the office, two teachers and the fee counter one question each: **what did you do twice last week?** The answers are usually these.',
+      text: 'It is easy to buy from the best demo. The demo is the vendor’s best day, with the vendor’s own tidy data. So begin with your worst day. Ask the office, two teachers and the fee counter one question each: **what did you do twice last week?** Listen for answers like these.',
     },
     {
       type: 'list',

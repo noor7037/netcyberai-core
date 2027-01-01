@@ -15,7 +15,7 @@ export const post: GuidePost = {
   factsCheckedOn: '2027-01-01',
   cover: { figure: '₹120', label: 'on the quote, ₹287 in the end' },
   answerFirst:
-    'School software in India is mostly sold per student per year, and one 2026 price guide puts the usual range at ₹50 to ₹600. The price on the quote is rarely the full cost. Add setup, extra modules, training, messages, gateway charges and 18% GST, then compare three years together before you choose.',
+    'School software in India is often sold per student per year, and one 2026 price guide puts the usual range at ₹50 to ₹600. The price on the quote is rarely the full cost. Add setup, extra modules, training, messages, gateway charges and 18% GST, then compare three years together before you choose.',
   atAGlance: [
     { label: 'Usual yearly price', value: '₹50 to ₹600 a student, by one seller’s 2026 guide[^1]' },
     { label: 'Tax', value: 'Software subscriptions carry 18% GST, often left off the quote[^2]' },
@@ -27,7 +27,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'Why does a ₹120 quote become ₹287?' },
     {
       type: 'paragraph',
-      text: 'Here is a quote of the kind many owners receive. It prints one small price per student in large letters. The other lines are on page two, or come out in the third phone call.',
+      text: 'Here is an example of a quote. It prints one small price per student in large letters. The other lines are on page two, or come out in the third phone call.',
     },
     {
       type: 'example',
