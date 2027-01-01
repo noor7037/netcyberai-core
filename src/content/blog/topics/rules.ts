@@ -4,3 +4,4 @@ export { onboarding500StudentsWithoutDpdpProblem } from '../onboarding-500-stude
 export { udisePlusDataExportMadeSimple } from '../udise-plus-data-export-made-simple';
 export { post as cbseClass911RegistrationWhatToCheck } from '../cbse-class-9-11-registration-what-to-check';
 export { post as cbseMandatoryPublicDisclosure } from '../cbse-mandatory-public-disclosure-school-website';
+export { post as udisePlusNameDateOfBirthCorrection } from '../udise-plus-name-date-of-birth-correction';
