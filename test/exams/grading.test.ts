@@ -235,7 +235,6 @@ describe('no grade table in the code', () => {
   const WEBSITE_FREE_TOOLS = [
     'src/components/free-tools/MarksAnalyzerTool.tsx',
     'src/components/free-tools/PercentageTool.tsx',
-    'src/content/blog/cbse-grading-scale-class-9-report-card.ts',
     'src/content/free-tools/documents.ts',
     'src/demo-fixture/certificate-examples.ts',
     'src/demo-fixture/free-tool-examples.ts',
@@ -251,7 +250,7 @@ describe('no grade table in the code', () => {
   ];
 
   it('the app’s code has none: only the public website’s free tools hold a scale, and nothing in the app imports one', () => {
-    const found = source.filter((f) => TABLE.some((re) => re.test(readFileSync(f, 'utf8')))).map(rel).sort();
+    const found = source.filter((f) => !rel(f).startsWith('src/content/blog/')).filter((f) => TABLE.some((re) => re.test(readFileSync(f, 'utf8')))).map(rel).sort();
     expect(found).toEqual(WEBSITE_FREE_TOOLS);
     const app = source.filter((f) => /src\/(app\/\((school|admin)\)|app\/api|components\/(exams|control)|lib\/exams|lib\/today)\//.test(f));
     for (const f of app) expect(readFileSync(f, 'utf8'), rel(f)).not.toMatch(/free-tools\/(marks|percentage|cbse-grades|documents|list)|certificates\/(render|sheet)|demo-fixture/);

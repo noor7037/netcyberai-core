@@ -4,7 +4,8 @@ import { findSolution, solutions } from '@/content/catalog';
 import { breadcrumbListJsonLd, buildMetadata, serializeJsonLd } from '@/lib/seo';
 
 export function generateStaticParams() {
-  return solutions.map((s) => ({ slug: s.slug }));
+  // /solutions/families leads to /topperroot now (next.config.js), so no page is built for it.
+  return solutions.filter((s) => s.slug !== 'families').map((s) => ({ slug: s.slug }));
 }
 
 export const dynamicParams = false;
