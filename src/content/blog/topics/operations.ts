@@ -12,3 +12,4 @@ export { post as schoolManagementSoftwareKaiseChune } from '../school-management
 export { post as newAcademicSessionChecklistPrincipal } from '../new-academic-session-checklist-principal';
 export { post as isFreeSchoolSoftwareEnough } from '../is-free-school-software-enough';
 export { post as moveToNewSchoolSoftwareWithoutLosingRecords } from '../move-to-new-school-software-without-losing-records';
+export { post as howToMakeSchoolTimetableFromTeachersPeriods } from '../how-to-make-school-timetable-from-teachers-periods';
