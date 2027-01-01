@@ -5,7 +5,8 @@
 website. A fact check of the same day found three statements wrong and eight incomplete or outdated, and the guides were
 corrected after the lawyer's reading. Every claim, its source and its result are in `docs/website/LEGAL_FACT_CHECK.md`; the
 table below keeps the sentences as the lawyer saw them. Two questions of section 1 are now settled there: 1c row 2 (marks, fee
-and admission records are not exempt) and 1d row 1 (the TET ruling reaches a private school without aid). Two questions are
+and admission records are not exempt) and 1d row 1 (the TET ruling reaches a private school without aid).
+On TET the lawyer said no and named no source, the sources we read say yes, and the founder chose yes on 2 January 2027. Two questions are
 still worth a second look, listed at its end.
 **What we need:** for each row, "right", "wrong" or "say it this way".
 

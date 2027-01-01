@@ -35,8 +35,8 @@ monitoring". Part B, row 1, lifts it for a power, function or duty under a law i
 needed, so it may help where a law itself requires a record. The founder asked us to decide this; it is our firm reading. No court has
 ruled, and the PIB explainer sounds wider; the guide says both.
 
-**TET: does the ruling reach a private school without aid? Yes, unless it is a minority school.** The founder's lawyer said "no".
-The sources we read do not support that, so the guide keeps "yes" and gives the reasons:
+**TET: does the ruling reach a private school without aid? Yes, unless it is a minority school.** The lawyer said "no" and
+named no source. The sources we read say "yes", and the founder chose yes on 2 January 2027. The reasons:
 
 - 2025 INSC 1063, para 214 (as quoted by the Bombay High Court): all schools defined in section 2(n), except minority schools.
   Section 2(n)(iv) is the unaided school.
@@ -48,7 +48,7 @@ The sources we read do not support that, so the guide keeps "yes" and gives the 
   [NCTE guidelines, para 10(c)](https://banadh.yolasite.com/resources/TeacherEligibilityTest.pdf) (a copy) and
   [Telangana's bulletin, section 12](https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf) say "either".
 
-The lawyer has to show the paragraph or order the "no" rests on. We found none. If there is one, the guide changes.
+We found no order that says otherwise. If one turns up, the guide changes.
 
 ## A. Can a school hold back a TC over unpaid fees?
 
