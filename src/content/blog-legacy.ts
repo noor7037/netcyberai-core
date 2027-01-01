@@ -14,7 +14,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'school-fee-instalment-plan-and-collection-forecast': { figure: 'April', label: 'not February', line: 'Set instalments and see the shortfall early.' },
   'school-notices-paper-diary-to-whatsapp': { figure: 'Seen', label: 'not only sent', line: 'Where a paper diary loses a notice, and what to do.' },
   'school-payroll-budget-planning': { figure: 'Roles', label: 'before names', line: 'Build the staff budget and test an increment.' },
-  'teacher-impact-card-measuring-teaching-without-leaderboards': { figure: '2', label: 'people see it, no ranking', line: 'Why a private view is fairer than a public list.' },
   'timetable-clashes-and-substitution': { figure: '1', label: 'teacher, two rooms', line: 'Find double bookings and choose a fair substitute.' },
   'udise-plus-data-export-made-simple': { figure: 'UDISE+', label: 'from one record', line: 'Why the yearly entry hurts, and how to make it lighter.' },
   'weekly-confidence-brief-dinner-table-questions': { figure: '3', label: 'questions at dinner', line: 'What to ask instead of “how was school?”' },

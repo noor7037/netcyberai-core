@@ -1,90 +1,183 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const teacherImpactCardMeasuringTeachingWithoutLeaderboards: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'teacher-impact-card-measuring-teaching-without-leaderboards',
-  title: 'Teacher Impact Card: Measuring Teaching Without Leaderboards',
+  title: 'Teacher Appraisal in Schools: A Fair Form and Method',
   description:
-    'A public teacher ranking rewards easy classes and punishes hard ones. Here is why a private, principal-and-self-only view measures teaching quality better.',
+    'A fair teacher appraisal for a school: a filled form with six areas, what to count and what to leave out, two short visits, and a calm talk that helps teachers.',
+  line: 'A filled form, two short class visits and a twenty-minute talk.',
+  keyword: 'teacher appraisal form for school',
+  topic: 'operations',
+  audience: 'principals and school owners',
+  language: 'en',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '6', label: 'areas, each with its proof' },
   answerFirst:
-    'A public teacher leaderboard rewards whoever has the easiest class, not whoever is doing the hardest teaching well, and it invites gaming rather than genuine improvement. A private view, seen only by a teacher and their principal, shows the same signals without turning colleagues into competitors. SchoolingRoot is building one, called the Teacher Impact Card.',
+    'A fair teacher appraisal looks at 6 areas of work, asks for proof in each, and never rests on one test result or one visit. Agree on the form in April, let two different people see lessons, start with the teacher’s own view, and end with one promise from each side. Do not rank teachers.',
+  atAGlance: [
+    { label: 'How often to review', value: 'NCERT’s indicators ask teachers to assess themselves at least twice a year[^1]' },
+    { label: 'How many observers', value: 'Two. A second person adds more than a second visit by the same person[^2]' },
+    { label: 'How long a visit', value: 'Fifteen minutes can be enough, with one full lesson a year[^2]' },
+    { label: 'Who sees the result', value: 'The teacher, the principal and no other teacher' },
+    { label: 'What to leave out', value: 'Class average alone, popularity, and leave that was taken by right' },
+  ],
   body: [
+    { type: 'heading', text: 'Why is ranking teachers unfair?' },
     {
       type: 'paragraph',
-      text: 'Ranking teachers publicly is an easy thing to build and a satisfying thing to look at as an administrator — a sorted list feels like accountability. It is also, on reflection, measuring the wrong thing. A teacher with a strong, motivated class will tend to show strong numbers regardless of how they teach; a teacher who took on a struggling or difficult class, and is doing real work moving it forward, will often show worse numbers than a teacher doing far less. A leaderboard cannot tell these two situations apart, and treating them the same is not a minor flaw — it is the whole design being wrong.',
-    },
-    {
-      type: 'heading',
-      text: 'What a leaderboard actually incentivizes',
+      text: 'Give one teacher Class 9A, where most children have a desk and a tutor at home. Give another 9C, where half the children help in a shop after school. In March 9A has the better average. A ranked list will say that the first teacher is better. It has measured the children’s homes.',
     },
     {
       type: 'paragraph',
-      text: 'Once teaching quality is reduced to a public number, the incentive shifts from teaching well to making the number look good — which are not always the same action. That can mean avoiding a difficult student rather than working with them, inflating attendance records, or simply teaching to whatever the measured proxy happens to be rather than to the actual class. None of this requires bad intent from any individual teacher; it is what any measured, ranked, visible system does to the people inside it over time.',
+      text: 'Teachers see this at once, and they act on it. They ask for the easy section. They leave the weak child to the next teacher. Nobody offers a good worksheet to a colleague who is now a rival. You wanted better teaching, and you bought a quieter staff room.',
     },
-    {
-      type: 'heading',
-      text: 'The alternative: private, not absent',
-    },
+    { type: 'heading', text: 'What should the form look at?' },
     {
       type: 'paragraph',
-      text: 'The answer is not to stop measuring anything — a principal genuinely benefits from a real signal on teaching quality, beyond exam results and hallway impression. The [Teacher Impact Card](/features/teacher-impact-card-principal-only), which we are still building, will bring class attendance trend, syllabus completion and parent feedback into one view per teacher, per month. What changes is who can see it: the teacher themselves, and their principal. No other teacher, ever.',
+      text: 'You do not have to invent the areas. NCERT’s performance indicators for elementary teachers cover planning, subject knowledge, teaching, relationships, professional growth, school development and attendance, on a four-point scale.[^1] The national standards for teachers by NCTE look at values, practice and growth, and accept self-assessment, demonstrations, peers’ reports and a portfolio as proof.[^3] CBSE has a self-evaluation framework of its own, made of questions that begin “Do I…”.[^4] We have put these together in six lines that fit on one page.',
     },
     {
-      type: 'heading',
-      text: 'A conversation starter, not a verdict',
+      type: 'table',
+      caption: 'The form, filled for one teacher as an example',
+      columns: ['Area', 'Proof to look at', 'Teacher says', 'Principal says', 'What we agree'],
+      rows: [
+        ['1. Planning', 'Lesson plans of any two weeks', 'Good', 'Good', 'Share the Class 7 plans with the new teacher'],
+        ['2. Teaching', 'Two visits, by two people', 'Growing', 'Good', 'More questions to the back rows'],
+        ['3. Checking work', 'Six notebooks picked by roll number', 'Good', 'Growing', 'Comment on one thing, not a tick on ten'],
+        ['4. Children’s progress', 'Same children, last test and this test', 'Growing', 'Growing', 'List five children to lift by December'],
+        ['5. Parents and colleagues', 'PTM notes, replies given, help offered', 'Strong', 'Strong', 'Nothing. Thank you'],
+        ['6. Own growth', 'Training attended and one thing tried after it', 'Starting', 'Starting', 'School gives two free periods in October'],
+      ],
+      note: 'The scale is Starting, Growing, Good, Strong. Four words are easier to talk about than 6.5 out of 10. No total is added at the bottom, and that is on purpose.',
+      wide: true,
     },
+    { type: 'heading', text: 'How many class visits, and by whom?' },
     {
       type: 'paragraph',
-      text: 'The intended use of the card is to open an honest one-to-one conversation between a principal and a teacher — "your syllabus completion has slipped this month, what’s going on" is a very different, more useful exchange than a number on a wall. A private card supports that conversation; a public ranking replaces it with a number nobody discusses out loud. The same non-comparative instinct shapes [how we handle student recognition](/blog/personal-best-vs-top-3-recognition) too — a private signal that starts a conversation, not a public number that ends one.',
+      text: 'The best-known study on this, in American schools, compared ways of watching teachers. When one person watched two lessons, the reliability of the score was .58, on a scale where 1 is perfect. When two people watched one lesson each, it was .67.[^2] The same study found that the first fifteen minutes of a lesson gave much of what a whole lesson gives, for a third of the time. It also found that heads score their own teachers higher than outside observers do.[^2]',
     },
     {
-      type: 'list',
+      type: 'steps',
+      title: 'What to do with that in a school of thirty teachers',
       items: [
-        'Visible only to the teacher and their principal — never another teacher, under any role.',
-        'No salary or payroll data on it. Pay stays with the people who run payroll.',
-        'No percentile, no rank, no schoolwide leaderboard derived from it.',
-        'Meant to prompt a private conversation, not to stand alone as a judgment.',
+        { title: 'First visit, fifteen minutes, by the principal', text: 'In July or August. Tell the teacher the week, not the hour.' },
+        { title: 'Second visit, fifteen minutes, by someone else', text: 'The vice-principal, or a senior teacher of the same subject from another wing. In November.' },
+        { title: 'One full lesson a year', text: 'Some things, such as how a lesson closes, never show in the first fifteen minutes.' },
+        { title: 'Write what you saw, not what you felt', text: '“Eleven children spoke, all from the front three rows” can be worked on. “Class was passive” cannot.' },
+        { title: 'Give the note the same day', text: 'After two days it is a file. On the same day it is help.' },
       ],
     },
     {
-      type: 'heading',
-      text: 'Why "principal and self only" has to be enforced, not just designed',
+      type: 'notice',
+      title: 'Visit note, one page',
+      to: 'To [teacher’s name]',
+      subject: 'Class [class], [subject], [date], [time] to [time]',
+      body: [
+        'What I saw: [three things that anyone in the room could have seen or counted].',
+        'What worked: [one thing, with the moment when it happened].',
+        'One question for you: [a real question, such as “How do you choose who answers?”].',
+        'One thing to try before the next visit: [small, and possible this week].',
+      ],
+      signoff: ['[Observer’s name]', 'Read by the teacher: [signature and date]'],
     },
+    { type: 'heading', text: 'What should never decide an appraisal?' },
+    {
+      type: 'table',
+      caption: 'Common shortcuts, and a fairer way',
+      columns: ['Shortcut', 'Why it misleads', 'Use instead'],
+      rows: [
+        ['Class average in the board exam', 'It follows the section a teacher was given', 'The same children’s change since last year'],
+        ['Number of complaints', 'The strict and the unlucky collect them', 'How each complaint was answered'],
+        ['A form filled by parents', 'Most have never seen the lesson', 'Two questions: does my child understand? Does the teacher reply?'],
+        ['Days of leave', 'Illness and maternity are not poor teaching', 'Was work left for the class?'],
+        ['Staying late', 'It rewards those with no small child at home', 'Was the duty done?'],
+        ['The last month', 'We remember March and forget August', 'Notes with dates from the whole year'],
+      ],
+      note: 'This list is our view.',
+    },
+    {
+      type: 'callout',
+      kind: 'tip',
+      title: 'Look at the load before the lesson',
+      text: 'A teacher with 36 periods, two board classes and bus duty is not being lazy about notebooks. Put the weekly periods and duties at the top of the form. Our note on [fair workload](/blog/fair-teacher-workload-and-substitution) shows how to count them.',
+    },
+    {
+      type: 'tool',
+      slug: 'timetable-clash-checker',
+      text: 'Paste the timetable and see each teacher’s periods in the week, before you judge anyone’s work.',
+    },
+    { type: 'heading', text: 'How do you hold the conversation?' },
     {
       type: 'paragraph',
-      text: 'A design intention is not the same as a guarantee. Restricting access "in the interface" — simply not showing a button to other teachers — is not the same as restricting it at the database layer, where a query for another teacher’s card simply returns nothing regardless of how it was made. The difference matters because an interface restriction can be bypassed by a bug somewhere else in the application; a database-level restriction holds even then. This is the same principle behind [keeping every school’s data isolated from every other school’s](/security/data-ownership) — the enforcement has to live where a mistake elsewhere cannot undo it.',
+      text: 'Twenty minutes, door closed, phone away. The teacher fills in the form first and speaks first. You will hear most of what you planned to say, in kinder words, from the person who has to change it.',
     },
     {
-      type: 'heading',
-      text: 'What this does not solve',
+      type: 'table',
+      caption: 'Lines that open the talk, and lines that end it',
+      columns: ['Say', 'Not'],
+      rows: [
+        ['“Which lesson this term are you proud of?”', '“Let us start with the problem areas”'],
+        ['“You marked ‘Growing’ here. I had ‘Good’. Tell me why”', '“You are too modest”'],
+        ['“What would make the notebooks possible?”', '“Others manage”'],
+        ['“I will free two periods. What will you try?”', '“Please improve by next term”'],
+      ],
     },
     {
-      type: 'paragraph',
-      text: 'A private Impact Card does not remove the judgment involved in evaluating a teacher — it gives a principal a better starting signal for a conversation they still have to have well. It also does not replace classroom observation; a rolled-up number is a prompt to look closer, not a substitute for actually looking.',
+      type: 'timeline',
+      title: 'The year on one line',
+      points: [
+        { date: 'April', label: 'Show everyone the blank form', detail: 'Change a line if the staff room can say why.' },
+        { date: 'July and August', label: 'First visit and same-day note' },
+        { date: 'September', label: 'Self-review, and the first twenty-minute talk', highlight: true },
+        { date: 'November', label: 'Second visit, by a different person' },
+        { date: 'February', label: 'Second self-review, and the talk before the new session is planned' },
+      ],
+      note: 'Our suggestion. Two reviews a year match NCERT’s indicators.[^1]',
     },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'Keep discipline and salary rules separate',
+      text: 'This form is for getting better. If a matter is serious, such as a child’s safety, use your school’s proper procedure and do not wait for September. How an increment is decided is for your management, its service rules and the terms of appointment.',
+    },
+    {
+      type: 'product',
+      status: 'planned',
+      text: 'SchoolingRoot has no teacher score and no ranking of teachers, and we will not build one. A private page for each teacher, seen by the teacher and the principal, is planned. Today it shows syllabus taught, timetable and staff leave.',
+      href: '/products/school-management',
+      label: 'See school management',
+    },
+  ],
+  hindiSummary: [
+    'शिक्षक को एक परीक्षा के नतीजे या एक बार की कक्षा देखकर मत आँकिए। छह बातों पर देखिए और हर एक का सबूत देखिए।',
+    'साल में दो छोटी विज़िट रखिए, दो अलग लोग करें। नोट उसी दिन दीजिए।',
+    'बातचीत में पहले शिक्षक बोलें, फिर आप। अंत में एक वादा शिक्षक का, एक स्कूल का।',
+    'शिक्षकों की रैंक मत बनाइए। इससे सब आसान सेक्शन माँगते हैं और मदद करना बंद कर देते हैं।',
+    'छुट्टी, शिकायतों की गिनती या देर तक रुकने से काम का फ़ैसला मत कीजिए।',
   ],
   faqs: [
     {
-      question: 'Can a teacher see their own Impact Card?',
-      answer:
-        'Yes. The card is designed for the teacher and their principal. It is private from other teachers, not from the teacher it is about. It is still being built, and no school has it yet.',
+      question: 'Should students rate their teachers?',
+      answer: 'Older students can answer two or three plain questions without names, such as “When I do not understand, can I ask?”. Read them for the class as a whole, as one sign among several. Do not ask small children to score an adult.',
     },
     {
-      question: 'Does this ever get used to justify firing or disciplining a teacher?',
-      answer:
-        'The card is designed as a conversation tool, not an automated disciplinary trigger. Any consequence beyond a conversation is a school’s own human decision, not something the card itself determines.',
-    },
-    {
-      question: 'What if a school genuinely wants a public leaderboard?',
-      answer:
-        'This is one of the things we refuse to build regardless of a school’s request, for the reasons in this post — it is a standing design principle, not a feature waiting to be toggled on.',
-    },
-    {
-      question: 'Is class size or subject difficulty accounted for?',
-      answer:
-        'The card is planned to show real signals — attendance trend, syllabus completion, parent feedback — rather than a single ranked score, which leaves room for a principal to weigh context a raw number would flatten away.',
+      question: 'What if the teacher disagrees with what I wrote?',
+      answer: 'Let the teacher write their own line beside yours and keep both. Then ask a third person to visit. A form that can hold two views is trusted more than one that always agrees with the office.',
     },
   ],
-  sources: [],
-  caseStudy: null,
+  sources: [
+    { label: 'Performance indicators for elementary school teachers (PINDICS)', publisher: 'Vikaspedia, on NCERT’s indicators', url: 'https://en.vikaspedia.in/viewcontent/education/teachers-corner/performance-indicators-for-elementary-school-teachers?lgn=en', checkedOn: '2027-01-01' },
+    { label: 'Ensuring fair and reliable measures of effective teaching (practitioner brief)', publisher: 'Center for Education Policy Research, Harvard University', url: 'https://cepr.harvard.edu/resource/metensuringfairandreliablemeasurespractitionerbriefpdf', checkedOn: '2027-01-01' },
+    { label: 'National Professional Standards for Teachers (PDF)', publisher: 'National Council for Teacher Education', url: 'https://ncte.gov.in/website/PDF/NPST/NPST-Book.pdf', checkedOn: '2027-01-01' },
+    { label: 'Teachers’ competency self-evaluation framework (PDF)', publisher: 'CBSE', url: 'https://www.cbse.gov.in/cbsenew/documents//Teachers%20Competency%20Self%20Evaluation%20Final.pdf', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Begin with the load, not the marks',
+    text: 'See how to count a teacher’s real week, and how to share cover by a rule that everyone can read.',
+    href: '/blog/fair-teacher-workload-and-substitution',
+    label: 'Read the workload guide',
+  },
 };

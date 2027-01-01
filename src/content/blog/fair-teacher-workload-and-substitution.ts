@@ -22,7 +22,7 @@ export const fairTeacherWorkloadAndSubstitution: BlogPost = {
     { type: 'heading', text: 'Why no efficiency score' },
     {
       type: 'paragraph',
-      text: 'A single score invites comparison between teachers doing very different jobs, and hides the reason behind a number. Showing each component lets a principal see that one teacher is overloaded by correction in a board class, and another by duties, and fix each cause. The same principle guides the [Teacher Impact Card](/blog/teacher-impact-card-measuring-teaching-without-leaderboards).',
+      text: 'A single score invites comparison between teachers doing very different jobs, and hides the reason behind a number. Showing each component lets a principal see that one teacher is overloaded by correction in a board class, and another by duties, and fix each cause. The same idea runs through our guide to a [fair teacher appraisal](/blog/teacher-impact-card-measuring-teaching-without-leaderboards).',
     },
     { type: 'heading', text: 'A substitution rule everyone can see' },
     {

@@ -2,7 +2,7 @@
 export { timetableClashesAndSubstitution } from '../timetable-clashes-and-substitution';
 export { fairTeacherWorkloadAndSubstitution } from '../fair-teacher-workload-and-substitution';
 export { schoolPayrollBudgetPlanning } from '../school-payroll-budget-planning';
-export { teacherImpactCardMeasuringTeachingWithoutLeaderboards } from '../teacher-impact-card-measuring-teaching-without-leaderboards';
+export { post as teacherAppraisalForm } from '../teacher-impact-card-measuring-teaching-without-leaderboards';
 export { post as studentDataQuestionsForVendor } from '../school-erp-data-ownership-pre-contract-checklist';
 export { post as schoolManagementSoftwareCostIndia } from '../school-management-software-cost-india';
 export { post as howToChooseSchoolManagementSoftwareIndia } from '../how-to-choose-school-management-software-india';
