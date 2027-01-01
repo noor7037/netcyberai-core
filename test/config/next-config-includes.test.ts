@@ -44,6 +44,7 @@ describe('the files bundled with each route', () => {
       expect.arrayContaining(['./reader/content/**/*.json', './labs/*.json', './labs/defs/**/*.json']),
     );
     const pkg = JSON.parse(readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8')) as { scripts: Record<string, string> };
-    expect(pkg.scripts.build).toMatch(/^node scripts\/pack_content\.mjs && next build$/);
+    // The open chapters are copied in the same command (C711): their folder is not in git, so without it they are missing live.
+    expect(pkg.scripts.build).toMatch(/^node scripts\/pack_content\.mjs && node scripts\/open_chapters\.mjs && next build$/);
   });
 });
