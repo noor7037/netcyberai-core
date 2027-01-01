@@ -533,9 +533,9 @@ export const toolPicture = (slug: string) => `/tool-pictures/${slug}.webp`;
 export const REMOVED_TOOL_REDIRECTS = [
   { source: '/free-tools/attendance-calculator', destination: '/free-tools/attendance-recovery-planner' },
   { source: '/free-tools/daily-pulse-message', destination: '/features/daily-learning-pulse-hinglish' },
-  { source: '/free-tools/school-operations-cost-calculator', destination: '/free-tools/school-operations-cost-calculator' },
-  { source: '/free-tools/timetable-clash-checker', destination: '/free-tools/timetable-clash-checker' },
-  { source: '/free-tools/school-capacity-planner', destination: '/free-tools/school-capacity-planner' },
-  { source: '/free-tools/student-data-check', destination: '/free-tools/student-data-check' },
-  { source: '/free-tools/school-admission-form-maker', destination: '/free-tools/school-admission-form-maker' },
+  { source: '/free-tools/school-payroll-planner', destination: '/free-tools/school-operations-cost-calculator' },
+  { source: '/free-tools/teacher-workload-planner', destination: '/free-tools/timetable-clash-checker' },
+  { source: '/free-tools/admission-revenue-planner', destination: '/free-tools/school-capacity-planner' },
+  { source: '/free-tools/student-import-checker', destination: '/free-tools/student-data-check' },
+  { source: '/free-tools/admissions-enquiry-tracker', destination: '/free-tools/school-admission-form-maker' },
 ];
