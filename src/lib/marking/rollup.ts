@@ -45,6 +45,21 @@ function groupMax(qs: readonly Q[], count: number): number {
   return [...qs].map((q) => q.maxMarks).sort((a, b) => b - a).slice(0, count).reduce((s, m) => s + m, 0);
 }
 
+// What the questions come to in all, with internal choice: the total of a class test (C684), which follows its questions.
+export function questionsTotal(questions: readonly Q[], choiceCounts: Readonly<Record<string, number>>): number {
+  let sum = 0;
+  const groups = new Map<string, Q[]>();
+  for (const q of questions) {
+    if (!q.choiceGroup) sum += q.maxMarks;
+    else groups.set(q.choiceGroup, [...(groups.get(q.choiceGroup) ?? []), q]);
+  }
+  for (const [group, qs] of groups) {
+    const count = choiceCounts[group];
+    sum += groupMax(qs, typeof count === 'number' && count >= 1 ? Math.min(Math.floor(count), qs.length) : qs.length);
+  }
+  return round1(sum);
+}
+
 // The parts the script marks: those with at least one question. A part with none (an internal assessment, a
 // practical) is not on the script: its marks are typed as before, and approval leaves them as they are.
 export function markedParts<P extends Part>(parts: readonly P[], questions: readonly Q[]): P[] {

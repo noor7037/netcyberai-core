@@ -478,7 +478,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
       const cards = waiting('marks-to-enter', 'exams', n(rows[0]?.c), '/app/exams');
       if (!cards.length) return cards;
       // Scripts the AI has marked for those papers that wait for the teacher: the card says so and opens the review
-      // (the one paper's, or the exams list when there are several).
+      // (the one paper's, or "Check copies", which lists them, when there are several).
       const wait = await db.query(
         `select s.paper_id, count(*) as c from (${TO_ENTER_SQL}) w
            join marking_sheets s on s.school_id = $1 and s.paper_id = w.paper_id
@@ -487,12 +487,41 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
         [ctx.schoolId]
       );
       const approval = wait.rows.reduce((sum, r) => sum + n(r.c), 0);
-      if (approval > 0) return [{ ...cards[0], approval, href: wait.rows.length === 1 ? `/app/exams/papers/${String(wait.rows[0].paper_id)}/marking` : '/app/exams' }];
+      if (approval > 0) return [{ ...cards[0], approval, href: wait.rows.length === 1 ? `/app/exams/papers/${String(wait.rows[0].paper_id)}/marking` : '/app/exams/check' }];
       return cards;
     },
   },
   // p6-9b end
   // p6-9c begin
+  {
+    // Results that can go out (C684): a class whose every paper of an open exam is entered, and not published yet. One
+    // card: the class by name when it is the only one. Paper by paper, entered means the whole roll has its marks now
+    // (exam_paper_progress): a child who joined later holds the card back.
+    type: 'results-ready',
+    moduleId: 'exams',
+    roles: ['principal', 'school_admin', 'academic_coordinator'],
+    async load(db, ctx) {
+      const { rows } = await db.query(
+        `with full_papers as (
+           select p.exam_id, p.class_id, array_agg(p.paper_id) as papers, max(p.entered_at) as since
+             from exam_papers p
+             join exams e on e.school_id = p.school_id and e.exam_id = p.exam_id
+            where p.school_id = $1 and e.status = 'open'
+            group by p.exam_id, p.class_id
+           having bool_and(p.entered_by is not null)
+         )
+         select f.exam_id, f.class_id, f.since, c.name, c.section
+           from full_papers f
+           join classes c on c.school_id = $1 and c.class_id = f.class_id
+          where not public.exam_class_published(f.exam_id, f.class_id)
+            and not exists (select 1 from unnest(f.papers) as x(paper_id) cross join lateral public.exam_paper_progress(x.paper_id) g where g.roll = 0 or g.entered < g.roll)
+          order by f.since, f.exam_id, f.class_id`,
+        [ctx.schoolId]
+      );
+      const cards = waiting('results-ready', 'exams', rows.length, rows.length === 1 ? `/app/exams/${String(rows[0].exam_id)}/classes/${String(rows[0].class_id)}/report-cards` : '/app/exams?show=open', rows[0]?.since);
+      return cards.map((c) => ({ ...c, subject: classLabel(rows[0].name as string | null, rows[0].section as string | null) ?? '' }));
+    },
+  },
   // p6-9c end
   // p6-9d begin
   // p6-9d end

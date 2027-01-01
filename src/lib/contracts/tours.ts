@@ -37,6 +37,7 @@ export const TOURS = {
   'parent-ai': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   homework: { steps: [{ slot: 'body' }, { slot: 'body' }] },
   recovery: { steps: [{ slot: 'body' }, { slot: 'body' }] },
+  'check-copies': { steps: [{ slot: 'body' }] },
   improvement: { steps: [{ slot: 'body' }, { slot: 'body' }] },
   copilot: { steps: [{ slot: 'body' }, { slot: 'body' }] },
   ask: { steps: [{ slot: 'body' }, { slot: 'body' }] },

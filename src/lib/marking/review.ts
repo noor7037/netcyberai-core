@@ -111,6 +111,11 @@ export async function markingOverview(db: Sql, actor: Actor, paperId: string): P
         )
       ).rows.map((r) => r.student_id as string).filter((id) => withoutScript.some((c) => c.studentId === id))
     : [];
+  // The children with no copy whose marks are not in either (typed by hand, absent or exempt all count as in).
+  const entered = new Set(
+    (await db.query(`select m.student_id from marks m where m.school_id = $1 and m.paper_id = $2 and m.component = any ($3::text[]) group by m.student_id having count(*) = $4`, [actor.schoolId, paperId, parts, parts.length])).rows.map((r) => r.student_id as string)
+  );
+  const missing = withoutScript.filter((c) => !entered.has(c.studentId)).length;
   const settings = await markingSettings(db, actor.schoolId);
   const oddPages = (
     await db.query(
@@ -130,6 +135,7 @@ export async function markingOverview(db: Sql, actor: Actor, paperId: string): P
     candidates: roster,
     withoutScript,
     absent,
+    missing,
     reviewBelow: settings.reviewBelow,
     pictures: uploads.length ? await picturesUntil(db, paperId) : null,
     exceptions: exceptionsOf(sheets, readOf, oddPages.map((g) => ({ sheetId: g.sheet_id as string, pageId: g.page_id as string, position: Number(g.sheet_position), idDocument: g.id_document === true }))),

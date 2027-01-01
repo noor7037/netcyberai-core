@@ -90,9 +90,16 @@ export default async function ExamsPage({ searchParams = {} }: { searchParams?: 
       tour="exams"
       title={t(lang, 'ex.page.title')}
       purpose={t(lang, 'ex.page.purpose')}
-      primary={runs && tab === 'exams' ? <Link href={`/app/exams?make=1${keep}`} data-exam-make-open className={PRIMARY_ACTION}>{t(lang, 'ex2.make.button')}</Link> : undefined}
+      primary={
+        runs ? (
+          tab === 'exams' ? <Link href={`/app/exams?make=1${keep}`} data-exam-make-open className={PRIMARY_ACTION}>{t(lang, 'ex2.make.button')}</Link> : undefined
+        ) : (
+          <Link href="/app/exams/check" data-check-copies-open className={PRIMARY_ACTION}>{t(lang, 'chk.title')}</Link>
+        )
+      }
       more={
         <>
+          {runs && <Link href="/app/exams/check" data-check-copies-open className={QUIET_ACTION}>{t(lang, 'chk.title')}</Link>}
           <Link href="/app/exams/improvement" data-exams-improvement-link className={QUIET_ACTION}>{t(lang, 'imp.link')}</Link>
           {readsScheme && <a href="/app/exams/scheme" data-exams-scheme-link className={QUIET_ACTION}>{t(lang, 'ex.page.scheme')}</a>}
         </>

@@ -66,7 +66,8 @@ const fromForm = (s: SectionForm) => ({ section: s.section, kind: s.kind, count:
 
 // `refresh`: anything that changes when the paper's questions were saved elsewhere on the screen (the hub's setup), so
 // whether the paper is kept and prints is read again.
-export function PaperMaker({ paperId, refresh, onChanged }: { paperId: string; refresh?: unknown; onChanged: () => void }) {
+// `onMade`: a paper was made here (or is being made), so the screen around it can show it unasked.
+export function PaperMaker({ paperId, refresh, onChanged, onMade }: { paperId: string; refresh?: unknown; onChanged: () => void; onMade?: () => void }) {
   const { t, lang } = useT();
   const [screen, setScreen] = useState<MakeScreen | null>(null);
   const [applied, setApplied] = useState<{ sections?: ReturnType<typeof fromForm>[]; chapterMarks?: Record<string, number> }>({});
@@ -90,6 +91,10 @@ export function PaperMaker({ paperId, refresh, onChanged }: { paperId: string; r
     void load();
   }, [load, refresh]);
 
+  const made = !!screen?.generation;
+  useEffect(() => {
+    if (made) onMade?.();
+  }, [made, onMade]);
   const running = !!screen?.generation && (screen.generation.state === 'waiting' || screen.generation.state === 'working');
   useEffect(() => {
     if (running) wasRunning.current = true;

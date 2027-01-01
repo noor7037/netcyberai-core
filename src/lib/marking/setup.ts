@@ -4,7 +4,7 @@ import { isUuid } from '@/lib/frameworks/custom-fields';
 import type { Sql } from '@/lib/jobs/types';
 import { cleanCorrect, cleanOptions, cleanWrongMarks } from './answers';
 import { markingPaper, type Actor } from './context';
-import { structureProblems } from './rollup';
+import { questionsTotal, structureProblems } from './rollup';
 
 // A paper's questions for AI marking (C347): written once by whoever may enter the paper's marks, before its scripts
 // are marked. Saving sends the whole list; the server checks it, then keeps each question by its number (so a
@@ -204,6 +204,10 @@ export async function saveSetup(db: Sql, actor: Actor, paperId: string, raw: unk
       }
     }
     await db.query('set constraints marking_questions_school_id_paper_id_position_key immediate');
+    // C684: a class test's total is what its questions come to. The database sets it only for a class test with no mark
+    // entered yet (class_test_total); any other paper keeps the maximum the office gave it.
+    const total = questionsTotal(clean.map((q, i) => ({ ...q, questionId: String(i) })), choiceCounts);
+    if (paper.classTest && total > 0) await db.query(`select public.class_test_total($1, $2)`, [paperId, total]);
     await db.query('release savepoint marking_setup');
   } catch (err) {
     await db.query('rollback to savepoint marking_setup');

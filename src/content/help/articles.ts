@@ -1379,10 +1379,38 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'Children are never ranked: the class result is in roll order, and no one is compared with another child.', hi: 'बच्चों की कभी रैंक नहीं बनती: कक्षा का परिणाम रोल क्रम में है, और किसी की तुलना दूसरे बच्चे से नहीं होती।' },
     ],
     start: { href: '/app/exams', label: { en: 'Exams', hi: 'परीक्षाएँ (Exams)' } },
-    related: ['set-up-grading-scheme', 'use-my-day'],
+    related: ['check-copies', 'set-up-grading-scheme', 'use-my-day'],
     keywords: ['exam', 'exams', 'marks', 'marks entry', 'enter marks', 'paper', 'absent', 'exempt', 'result', 'class result', 'grade', 'percent', 'pariksha', 'ank', 'परीक्षा', 'अंक', 'पेपर', 'परिणाम', 'अनुपस्थित'],
   },
   // p6-9b end
+  // c684 begin
+  {
+    slug: 'check-copies',
+    category: 'daily',
+    audience: 'office_and_teachers',
+    title: { en: 'Check a class’s copies with the AI', hi: 'AI की मदद से क्लास की कॉपियाँ जाँचें' },
+    summary: {
+      en: 'Photograph the question paper, then each child’s copy. The AI suggests the marks. You look at the few it was not sure of and approve the rest in one tap.',
+      hi: 'पहले प्रश्नपत्र की फ़ोटो लें, फिर हर बच्चे की कॉपी की। AI अंक सुझाता है। जिन कॉपियों में वह पक्का नहीं था उन्हें आप देखें, बाक़ी एक टैप में मंज़ूर करें।',
+    },
+    steps: [
+      { en: 'On My Day press “Check copies”, then tap the class and subject. If the office has already made this exam, tap its name; otherwise press “A new class test”.', hi: '“मेरा दिन” में “Check copies” दबाएँ, फिर क्लास और विषय पर टैप करें। अगर ऑफ़िस ने यह परीक्षा पहले से बनाई है तो उसके नाम पर टैप करें; नहीं तो “A new class test” दबाएँ।' },
+      { en: 'Press “Photograph the question paper” and take one photo a page. On a computer, press “Choose photos or a PDF”. If you have the answers on paper, photograph them last. Then press “That is every page”.', hi: '“Photograph the question paper” दबाएँ और हर पन्ने की एक फ़ोटो लें। कंप्यूटर पर “Choose photos or a PDF” दबाएँ। उत्तर काग़ज़ पर हों तो उनकी फ़ोटो आख़िर में लें। फिर “That is every page” दबाएँ।' },
+      { en: 'Look through the questions and marks the AI filled in, and correct anything wrong. Press “Save and go to the copies”.', hi: 'AI के भरे प्रश्न और अंक देखें और जो ग़लत हो उसे ठीक करें। “Save and go to the copies” दबाएँ।' },
+      { en: 'Photograph the copies, one child after another. The app finds each child by the name or roll number on the copy.', hi: 'एक-एक करके हर बच्चे की कॉपी की फ़ोटो लें। ऐप कॉपी पर लिखे नाम या रोल नंबर से बच्चे को पहचानता है।' },
+      { en: 'When the marks are in, the page says how many are ready and how many need a look. Open those that need a look and decide the marks.', hi: 'अंक आ जाने पर पेज बताता है कि कितनी तैयार हैं और कितनी देखनी हैं। जो देखनी हैं उन्हें खोलें और अंक तय करें।' },
+      { en: 'Press “Approve all” for the ready ones. You can still change a mark afterwards, until the result is published.', hi: 'तैयार कॉपियों के लिए “Approve all” दबाएँ। परिणाम प्रकाशित होने तक आप बाद में भी अंक बदल सकते हैं।' },
+    ],
+    tips: [
+      { en: 'No mark counts until a teacher approves it.', hi: 'जब तक शिक्षक मंज़ूर न करे, कोई अंक नहीं गिना जाता।' },
+      { en: 'When every child of the class has a mark, the principal sees “Result ready” on My Day, with the button to publish.', hi: 'जब क्लास के हर बच्चे का अंक आ जाता है, प्रिंसिपल को “मेरा दिन” में “Result ready” और प्रकाशित करने का बटन दिखता है।' },
+      { en: 'Making a question paper, bubble sheets and online tests are on the same page, under “Other tools”.', hi: 'प्रश्नपत्र बनाना, बबल शीट और ऑनलाइन टेस्ट उसी पेज पर “Other tools” में हैं।' },
+    ],
+    start: { href: '/app/exams/check', label: { en: 'Check copies', hi: 'कॉपियाँ जाँचें (Check copies)' } },
+    related: ['enter-exam-marks', 'publish-report-cards'],
+    keywords: ['check copies', 'copies', 'answer sheets', 'copy checking', 'mark with ai', 'ai marking', 'question paper', 'class test', 'photo', 'scan', 'approve', 'copy jaanch', 'copy check', 'कॉपी', 'कॉपियाँ', 'जाँच', 'उत्तर पुस्तिका', 'प्रश्नपत्र', 'टेस्ट'],
+  },
+  // c684 end
   // c668 begin
   {
     slug: 'run-an-improvement-group',

@@ -172,3 +172,10 @@ answer key, and a question left without a key takes the book's. Every answer als
 (tick, cross, circle, underline, caret, strike, each with its correction and its place on the page), kept in
 `marking_marks.ai_pen` and drawn on the review screen, where the teacher can hide them. They never set a mark. Open:
 whether families' checked copy shows the red pen (today its margin marks have no red). Migration `c562_marking_pen`.
+
+**Built (C684, 2027-01-01):** "Check copies" (`/app/exams/check`, opened from a teacher's My Day): class and subject, then
+the question paper from a photo (`exams.read_question_paper`, one page a request, each told what the page before ended
+with; nothing stored), then the copies, then approval. A teacher's own class test is an exam with `quick = true` and one
+paper, made by `start_class_test`, its total kept by `class_test_total` and taken away by `remove_class_test` while it is
+empty; `exam_papers_rules` still refuses every other change a teacher makes to a paper. The marking page shows what is next
+first and keeps the paper maker, bubble sheets and online test under "Other tools". Migration `c684_check_copies`.

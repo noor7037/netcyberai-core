@@ -9,23 +9,25 @@ import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import type { MarkingOverview } from '@/lib/contracts/marking';
-import { bucketCounts, bucketOf, filterSheets, flagsInOrder, readyIds, type ReviewFilter } from '@/lib/marking/review-view';
+import { tCount } from '@/lib/i18n';
+import { allApproved, bucketCounts, bucketOf, filterSheets, flagsInOrder, readyIds, type ReviewFilter } from '@/lib/marking/review-view';
 import { ask, childLine, errorWords, FLAG_KEYS, sheetHref, STATE_KEYS } from './parts';
 
 // Step 4 of a paper's AI marking: the review list (C347). Every script in roll order, with what needs a look as plain
 // chips, the total out of the paper's marks, and its state. "Approve all N ready" takes only the marked scripts of a
-// child with no flag, and says how many before it is pressed. The candidates with no script can be marked absent,
+// child with no flag, in one tap (C684: the button says how many, and an approved script can still be changed and
+// approved again, so nothing asks a second time). The candidates with no script can be marked absent,
 // several at once. Nothing here ranks a child, puts one above another or compares two: the order is the roll's.
 
 export function ReviewList({ paperId, overview, mayChange, onChanged }: { paperId: string; overview: MarkingOverview; mayChange: boolean; onChanged: () => void }) {
   const { t, lang } = useT();
   const [filter, setFilter] = useState<ReviewFilter>('all');
-  const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const counts = bucketCounts(overview.sheets);
   const ready = readyIds(overview.sheets);
+  const allIn = allApproved(overview.sheets);
   const rows = filterSheets(overview.sheets, filter);
   const absent = new Set(overview.absent);
   const open = overview.withoutScript.filter((c) => !absent.has(c.studentId));
@@ -35,7 +37,6 @@ export function ReviewList({ paperId, overview, mayChange, onChanged }: { paperI
     setNote(null);
     const r = await ask('POST', `/api/app/marking/papers/${paperId}/approve`, { all: 'unflagged' });
     setBusy(false);
-    setConfirming(false);
     if (!r.ok) return setNote({ ok: false, text: errorWords(t, r) });
     setNote({ ok: true, text: t('mk.review.approvedMany', { n: Number(r.body?.approved ?? 0) }) });
     onChanged();
@@ -59,23 +60,14 @@ export function ReviewList({ paperId, overview, mayChange, onChanged }: { paperI
         <>
           <div className="flex flex-col gap-2 rounded-md bg-off-white p-3">
             <div className="flex flex-wrap items-center gap-2">
-              <p data-ready-count className="min-w-0 flex-1 basis-full sm:basis-0">{t(ready.length === 1 ? 'mk.review.readyOne' : 'mk.review.ready', { n: ready.length })}</p>
+              <p data-ready-count className="min-w-0 flex-1 basis-full text-base font-bold sm:basis-0">{allIn ? (overview.missing > 0 ? tCount(lang, 'chk.hub.left', overview.missing) : t('chk.hub.allIn')) : t('chk.count.look', { ready: ready.length, needs: counts.needs })}</p>
               <InfoTip>{t('mk.review.readyHow')}</InfoTip>
-              {mayChange && (
-                <button type="button" data-approve-all className={PRIMARY} disabled={busy || ready.length === 0 || !overview.ready} onClick={() => setConfirming(true)}>
+              {mayChange && !allIn && (
+                <button type="button" data-approve-all className={PRIMARY} disabled={busy || ready.length === 0 || !overview.ready} onClick={() => void approveAll()}>
                   {t('mk.review.approveAll', { n: ready.length })}
                 </button>
               )}
             </div>
-            {confirming && (
-              <div role="group" aria-label={t('mk.review.confirmTitle')} data-approve-confirm className="flex flex-col gap-2 border-t border-slate/10 pt-2">
-                <p className="font-semibold">{t('mk.review.confirm', { n: ready.length })}</p>
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" data-approve-yes className={PRIMARY} disabled={busy} onClick={() => void approveAll()}>{t('mk.review.confirmYes', { n: ready.length })}</button>
-                  <button type="button" className={TAP} onClick={() => setConfirming(false)}>{t('mk.review.confirmNo')}</button>
-                </div>
-              </div>
-            )}
           </div>
 
           <SegmentedControl

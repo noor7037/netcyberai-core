@@ -20,7 +20,7 @@ export default async function ScriptReviewPage({ params }: { params: { paperId: 
   const { lang } = getLang(session?.sub ?? '');
   const crumbs = paperCrumbs(session ? await paperNames(session, params.paperId) : null, params.paperId, true, [{ label: t(lang, 'mk.page.title'), href: `/app/exams/papers/${params.paperId}/marking` }]);
   return (
-    <ModulePage moduleId="exams" crumbs={crumbs} help="enter-exam-marks" tour="marking-review" title={t(lang, 'mk.sheet.title')} purpose={t(lang, 'mk.sheet.purpose')}>
+    <ModulePage moduleId="exams" crumbs={crumbs} help="check-copies" tour="marking-review" title={t(lang, 'mk.sheet.title')} purpose={t(lang, 'mk.sheet.purpose')}>
       <ScriptReviewView paperId={params.paperId} sheetId={params.sheetId} />
     </ModulePage>
   );

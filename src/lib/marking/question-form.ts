@@ -1,6 +1,6 @@
 import { MAX_QUESTIONS, QUESTION_KINDS, SECTION_PATTERN, type CorrectAnswer, type Difficulty, type MarkingQuestion, type QuestionKind, type QuestionOption, type SaveSetupInput, type StructureProblem } from '@/lib/contracts/marking';
 import { cleanCorrect, cleanOptions } from './answers';
-import { structureProblems } from './rollup';
+import { questionsTotal, structureProblems } from './rollup';
 
 // The questions editor's side (C347): a question as the teacher types it (every number is text until it is sent), the
 // same checks the server makes so a mistake is named at once, and the structure problems as the totals change. Pure
@@ -146,16 +146,23 @@ export function firstProblem(forms: readonly QuestionForm[], parts: readonly str
   return null;
 }
 
-// The numbers a screen shows while the teacher types: the structure of the paper as it would be saved. A mark not yet
-// typed counts as nothing.
-export function problemsOf(forms: readonly QuestionForm[], components: readonly { key: string; name: string; max: number }[], counts: Readonly<Record<string, string>>): StructureProblem[] {
-  const questions = forms.map((f) => ({ questionId: f.key, component: f.component, maxMarks: Number.isFinite(toNumber(f.maxMarks)) ? toNumber(f.maxMarks) : 0, choiceGroup: f.choiceGroup.trim().toUpperCase() || null }));
+const asQuestions = (forms: readonly QuestionForm[]) => forms.map((f) => ({ questionId: f.key, component: f.component, maxMarks: Number.isFinite(toNumber(f.maxMarks)) ? toNumber(f.maxMarks) : 0, choiceGroup: f.choiceGroup.trim().toUpperCase() || null }));
+const asCounts = (forms: readonly QuestionForm[], counts: Readonly<Record<string, string>>): Record<string, number> => {
   const numeric: Record<string, number> = {};
   for (const g of groupsOf(forms)) {
     const n = toNumber(counts[g] ?? '');
     if (Number.isFinite(n)) numeric[g] = n;
   }
-  return structureProblems(components, questions, numeric);
+  return numeric;
+};
+
+// What the questions come to as typed, with internal choice (C684).
+export const formsTotal = (forms: readonly QuestionForm[], counts: Readonly<Record<string, string>>): number => questionsTotal(asQuestions(forms), asCounts(forms, counts));
+
+// The numbers a screen shows while the teacher types: the structure of the paper as it would be saved. A mark not yet
+// typed counts as nothing.
+export function problemsOf(forms: readonly QuestionForm[], components: readonly { key: string; name: string; max: number }[], counts: Readonly<Record<string, string>>): StructureProblem[] {
+  return structureProblems(components, asQuestions(forms), asCounts(forms, counts));
 }
 
 // The parts of the paper that no question counts to: their marks are typed by hand.

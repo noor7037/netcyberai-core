@@ -22,7 +22,7 @@ export default async function PaperScanPage({ params }: { params: { paperId: str
   const { lang } = getLang(session.sub);
   const crumbs = paperCrumbs(await paperNames(session, params.paperId), params.paperId, true, [{ label: t(lang, 'mk.page.title'), href: `/app/exams/papers/${params.paperId}/marking` }]);
   return (
-    <ModulePage moduleId="exams" crumbs={crumbs} help="enter-exam-marks" tour="marking-scan" title={t(lang, 'mk.scan.title')} purpose={t(lang, 'mk.scan.purpose')}>
+    <ModulePage moduleId="exams" crumbs={crumbs} help="check-copies" tour="marking-scan" title={t(lang, 'mk.scan.title')} purpose={t(lang, 'mk.scan.purpose')}>
       <ScanScreen paperId={params.paperId} owner={`${session.schoolId}:${session.sub}`} />
     </ModulePage>
   );

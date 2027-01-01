@@ -63,5 +63,6 @@ export const TRY_INPUTS: Record<ProfileId, TrySample> = {
   'exams.write_questions': JSON_TEXT,
   'students.register_ocr': PHOTO_TEXT,
   'admissions.document_read': PHOTO_TEXT,
+  'exams.read_question_paper': PHOTO_TEXT,
   'school_agent.plan': plain('Plan the school app calls for a principal\'s request, as JSON.', 'Create section C of Class 6.'),
 };

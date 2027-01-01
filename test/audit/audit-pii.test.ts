@@ -54,6 +54,7 @@ const ALLOWED: Record<string, Record<string, string>> = {
   'src/lib/students/register-read.ts': { 'key:outcome': '“read” or the fixed reason code the reader gave, never a row’s words (W21-M5)' },
   'src/lib/attendance/chronic.ts': { 'key:reasons': 'the rule’s own reason lines, fixed wording with counts', 'key:byEmail': 'true or false: whether the email went' },
   'src/lib/payments/apply.ts': { 'opaque:e.audit': 'the provider and its payment id, or nothing', 'key:reason': 'a code the provider check returns (fetch_status_404, status_failed)' },
+  'src/lib/marking/question-paper-read.ts': { 'key:outcome': 'a code: what the page was read as (questions, answers, other), not_json or failed (C684)' },
   'src/lib/marking/report-links.ts': { 'key:why': 'one of END_REASONS (lost, forwarded, other), checked before the update; never typed text' },
   'src/lib/control/billing.ts': {
     'opaque:planState(plan)': 'a plan: its id, name (Growth), prices and modules',
