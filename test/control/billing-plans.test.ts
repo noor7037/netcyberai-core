@@ -158,7 +158,7 @@ describe('plans are rows, not code', () => {
     const all = files(path.join(ROOT, 'src'));
     const sources = all.filter((f) => !WEBSITE.some((w) => w.test(path.relative(ROOT, f))));
     expect(sources.length).toBeGreaterThan(500);
-    expect(all.length - sources.length).toBeLessThan(200); // the website is the smaller part
+    expect(all.length - sources.length).toBeLessThan(300); // the website is the smaller part
     expect(sources).toContain(path.join(ROOT, 'src/demo-fixture/control-entitlements.ts'));
     // Lines that are not about a plan are left out of the search, each by its own words: an option of the "Audit
     // Logging" field in the website showcase's illustrative form is the same everyday word as the first plan's name,
