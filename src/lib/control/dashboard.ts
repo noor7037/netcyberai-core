@@ -1,3 +1,4 @@
+import { entriesWithPaidSql } from '@/lib/fees/overdue';
 import type { Sql } from '@/lib/jobs/types';
 
 // The numbers on the founder's Control dashboard. Platform totals count
@@ -48,9 +49,11 @@ export async function loadControlDashboard(db: Sql): Promise<ControlDashboardDat
     db.query(`select count(*) as total from teachers where ${LIVE}`),
     db.query(`select status, count(*) from communication_log where ${LIVE} and created_at > now() - interval '30 days' group by status`),
     db.query(
-      `select coalesce(sum(amount_minor) filter (where status = 'paid'), 0) as collected_minor,
-              coalesce(sum(amount_minor) filter (where status in ('pending','overdue')), 0) as due_minor
-       from fees_ledger where ${LIVE}`
+      // The fee screens' own rule (src/lib/fees/overdue.ts, C714): a part payment counts as received, and only what is
+      // left of a fee counts as due.
+      `select coalesce(sum(x.paid), 0) as collected_minor,
+              coalesce(sum(x.amount_minor - x.paid) filter (where x.status::text <> 'waived'), 0) as due_minor
+       from (${entriesWithPaidSql(`where l.${LIVE}`)}) x`
     ),
     db.query(
       `select (created_at at time zone 'Asia/Kolkata')::date::text as day, count(*) as sent,

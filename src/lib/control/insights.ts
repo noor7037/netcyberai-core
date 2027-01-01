@@ -1,3 +1,4 @@
+import { COLLECTED_SHARE_SQL, entriesWithPaidSql, feeIsOverdueSql } from '@/lib/fees/overdue';
 import type { Sql } from '@/lib/jobs/types';
 
 // The founder's decision view (C576, docs/43): how children are attending and keeping up, how each school is doing,
@@ -81,10 +82,11 @@ export async function loadControlInsights(db: Sql): Promise<ControlInsights> {
     ),
     db.query(`select (${TODAY} - date) / 7 as w, count(*) as n from syllabus_progress where ${LIVE} and date > ${TODAY} - 56 group by 1`),
     db.query(
-      `select coalesce(sum(amount_minor) filter (where status = 'overdue'), 0) as overdue,
-              count(distinct student_id) filter (where status = 'overdue') as children,
-              round(100.0 * sum(amount_minor) filter (where status = 'paid') / nullif(sum(amount_minor) filter (where status in ('paid','pending','overdue')), 0)) as collected
-       from fees_ledger where ${LIVE}`
+      // The fee screens' own rule (C714): part payments count, and a fee is overdue by its date.
+      `select coalesce(sum(x.amount_minor - x.paid) filter (where ${feeIsOverdueSql('x.')}), 0) as overdue,
+              count(distinct x.student_id) filter (where ${feeIsOverdueSql('x.')} and x.amount_minor > x.paid) as children,
+              ${COLLECTED_SHARE_SQL} as collected
+       from (${entriesWithPaidSql(`where l.${LIVE}`)}) x`
     ),
     // Each class of a live school: its children, how many attend under the line, its attendance over the last 30 days
     // and the 30 before, and homework done over 14 days.
@@ -106,7 +108,7 @@ export async function loadControlInsights(db: Sql): Promise<ControlInsights> {
               (select round(100.0 * count(*) filter (where a.status in ('present','late')) / nullif(count(*), 0)) from attendance a where a.school_id = s.school_id and a.date > ${TODAY} - 30) as attendance,
               (select round(100.0 * count(*) filter (where hs.done) / nullif(count(*), 0)) from homework_status hs where hs.school_id = s.school_id and hs.checked_at > now() - interval '14 days') as homework,
               (select count(*) from syllabus_progress sp where sp.school_id = s.school_id and sp.date > ${TODAY} - 14) as lessons,
-              (select round(100.0 * sum(fl.amount_minor) filter (where fl.status = 'paid') / nullif(sum(fl.amount_minor) filter (where fl.status in ('paid','pending','overdue')), 0)) from fees_ledger fl where fl.school_id = s.school_id) as fees,
+              (select ${COLLECTED_SHARE_SQL} from (${entriesWithPaidSql('where l.school_id = s.school_id')}) x) as fees,
               (select count(*) from (select a.student_id from attendance a where a.school_id = s.school_id and a.date > ${TODAY} - 30
                  group by a.student_id having count(*) >= ${MIN_MARKS} and 100.0 * count(*) filter (where a.status in ('present','late')) / count(*) < ${LOW_ATTENDANCE}) x) as low,
               (select round(100.0 * count(*) filter (where st.status = 'active') / nullif(count(*) filter (where st.status in ('active','pending_consent')), 0)) from students st where st.school_id = s.school_id) as consent
