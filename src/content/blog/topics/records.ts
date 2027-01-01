@@ -2,3 +2,4 @@
 export { schoolCertificateFormatsGuide } from '../school-certificate-formats-guide';
 export { admissionSeasonCapacityAndRevenue } from '../admission-season-capacity-and-revenue';
 export { digitalTcCharacterCertificateWorkflow } from '../digital-tc-character-certificate-workflow';
+export { post as admissionOpenMessagesForSchool202728 } from '../admission-open-messages-for-school-2027-28';
