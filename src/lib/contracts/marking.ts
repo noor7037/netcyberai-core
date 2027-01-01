@@ -76,6 +76,14 @@ export type MatchedBy = (typeof MATCHED_BY)[number];
 // with the school's exams module.
 export const AI_MARKING_PAGES_LIMIT = 'ai_marking_pages';
 
+// The pages a month every school has when neither its own row nor its plan names a number (founder, C682): AI marking works
+// from the first day on every plan. A number set in Control, 0 included, is used instead; 0 means none.
+export const STANDARD_AI_MARKING_PAGES = 500;
+export const aiMarkingPagesOf = (limits: Record<string, number> | null | undefined): number => {
+  const own = limits?.[AI_MARKING_PAGES_LIMIT];
+  return typeof own === 'number' ? own : STANDARD_AI_MARKING_PAGES;
+};
+
 // Limits, shared by the browser (which makes the pictures) and the server (which checks them).
 export const PAGE_MAX_EDGE = 2000; // the longest side of a page picture, in pixels
 export const PAGE_MIN_EDGE = 200;

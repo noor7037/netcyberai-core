@@ -1,5 +1,5 @@
 import type { PoolClient } from 'pg';
-import { AI_MARKING_PAGES_LIMIT } from '@/lib/contracts/marking';
+import { AI_MARKING_PAGES_LIMIT, STANDARD_AI_MARKING_PAGES } from '@/lib/contracts/marking';
 import { BACKLOG_AFTER_MINUTES } from '@/lib/observability/health';
 import { cutContacts } from './monitoring';
 
@@ -68,7 +68,7 @@ export async function loadMarkingMonitor(db: Sql): Promise<MarkingMonitor> {
   const schools: MarkingSchoolRow[] = rows.slice(0, MARKING_SCHOOLS_LISTED).map((r) => ({
     schoolName: r.name as string,
     pagesThisMonth: num(r.pages_this_month),
-    limit: r.page_limit === null || r.page_limit === undefined ? null : Number(r.page_limit),
+    limit: r.page_limit === null || r.page_limit === undefined ? STANDARD_AI_MARKING_PAGES : Number(r.page_limit),
     waiting: num(r.waiting),
     marking: num(r.marking),
     marked: num(r.marked),

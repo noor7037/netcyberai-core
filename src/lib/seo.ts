@@ -488,7 +488,7 @@ export const pricingTiers = [
   },
   {
     name: 'Compass',
-    description: 'Growth, plus Early Warning, the School Health Auditor, Parent AI, Personal Best recognition and learning insights.',
+    description: 'Growth, plus Early Warning, the School Health Auditor, Personal Best recognition and learning insights.',
   },
 ] satisfies { name: string; description: string }[];
 

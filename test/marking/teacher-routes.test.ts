@@ -177,9 +177,9 @@ describe('the routes belong to Exams, and the questions are the subject teacher�
     expect((await owner(`select count(*)::int as n from marking_questions where paper_id = $1`, [paperA]))[0].n).toBe(4);
   });
 
-  it('the overview says AI marking is not in the plan, lists the candidates with no script, and is the teacher’s own class only', async () => {
+  it('the overview says no AI is chosen yet though the school has its standard 500 pages (C682), lists the candidates with no script, and is the teacher’s own class only', async () => {
     const o = await call(tMaths, () => getOverview(req('GET', `/api/app/marking/papers/${paperA}`), paramsOf(paperA)));
-    expect(o).toMatchObject({ status: 200, body: { ready: true, ai: { on: false, why: 'no_limit' }, sheets: [] } });
+    expect(o).toMatchObject({ status: 200, body: { ready: true, ai: { on: false, why: 'no_provider', limit: 500 }, sheets: [] } });
     expect(o.body.withoutScript.map((c: { name: string }) => c.name)).toEqual(['Meera Sharma', 'Zoya Khan', 'Dev Patel']);
     expect((await call(tOther, () => getOverview(req('GET', `/api/app/marking/papers/${paperA}`), paramsOf(paperA)))).status).toBe(404);
     expect((await call(accountant, () => getOverview(req('GET', `/api/app/marking/papers/${paperA}`), paramsOf(paperA)))).status).toBe(403);

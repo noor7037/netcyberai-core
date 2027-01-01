@@ -19,6 +19,7 @@ import { dateWords, summarySections } from './words';
 //   - A school that became read-only or suspended after the job was queued gets nothing. A school with nothing to say
 //     gets nothing. A principal who switched it off (users.evening_summary_email) gets nothing.
 //   - ONE EMAIL A PRINCIPAL A DAY: the email job's key says school, day and person; a second run queues nothing new.
+//   - A made-up address (example.com and the like, which demo schools use) gets nothing: no such mailbox exists (C682).
 //   - No student is named: counts, class labels and the school's own words (src/lib/summary/evening.ts).
 //   - WhatsApp: not yet (the template awaits Meta's approval). It would plug in here, beside the email, through the
 //     send-gate's outbox, for a principal with a verified number and consent.
@@ -47,6 +48,7 @@ export function eveningSummaryHandler(deps: Deps): JobHandler {
         `select u.user_id, u.email, u.ui_language, s.name as school_name
            from users u join schools s on s.school_id = u.school_id
           where u.school_id = $1 and u.role = 'principal' and u.is_active and u.email is not null and u.evening_summary_email
+            and u.email !~* '[@.]example[.](com|org|net)$'
           order by u.created_at, u.user_id`,
         [schoolId]
       );

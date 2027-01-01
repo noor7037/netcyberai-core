@@ -3,6 +3,7 @@ import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SchoolEntitlementsPanel, type EntitlementsApi, type EntitlementsData } from '@/components/control/SchoolEntitlementsPanel';
 import { MODULE_REGISTRY } from '@/lib/contracts/modules';
+import { withWords } from '../i18n/with-words';
 
 const api: EntitlementsApi = { load: async () => data, change: async () => undefined };
 const data: EntitlementsData = {
@@ -58,6 +59,11 @@ describe('Control: modules and access', () => {
     expect(html).toContain('id="ai-pages-input"');
     expect(html).toContain('id="ai-pages-reason"');
     expect(html.slice(html.indexOf('data-ai-pages-limit'))).toContain('min-h-[44px]');
+    // No number on the plan or the school: the standard, never "off" (C682).
+    const bare: EntitlementsData = { ...on, planLimits: {}, entitlements: { ...on.entitlements, modules: { ...on.entitlements.modules, exams: { enabled: true, source: 'plan' } } } };
+    const none = renderToStaticMarkup(withWords('en', '/control/schools/[schoolId]', h(SchoolEntitlementsPanel, { api, initial: bare })));
+    expect(none).toContain('This school: 500 (the standard)');
+    expect(none).toContain('the standard 500 pages a month');
   });
 
   it('shows who changed what and why, or says there is no history yet', () => {

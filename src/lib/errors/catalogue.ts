@@ -150,16 +150,16 @@ export const ERROR_RULES = {
     hi: () => 'यह हम तक ठीक से नहीं पहुँचा। पेज को दोबारा खोलें, फिर कोशिश करें।',
   },
   module_off: {
-    en: () => 'Your school does not have this part switched on. Ask your principal, or raise a ticket to SchoolingRoot.',
-    hi: () => 'आपके स्कूल में यह हिस्सा चालू नहीं है। अपने प्रिंसिपल से कहें, या SchoolingRoot को टिकट भेजें।',
+    en: () => 'This part is not switched on for your school. To ask for it, raise a ticket to SchoolingRoot.',
+    hi: () => 'आपके स्कूल में यह हिस्सा चालू नहीं है। इसे चालू करवाने के लिए SchoolingRoot को टिकट भेजें।',
   },
   account_paused: {
-    en: () => 'Your school’s account is paused, so nothing can be changed right now. Ask your principal, or raise a ticket to SchoolingRoot.',
-    hi: () => 'आपके स्कूल का खाता अभी रोका गया है, इसलिए अभी कुछ बदला नहीं जा सकता। अपने प्रिंसिपल से कहें, या SchoolingRoot को टिकट भेजें।',
+    en: () => 'Your school’s account is paused, so nothing can be changed right now. To sort it out, raise a ticket to SchoolingRoot.',
+    hi: () => 'आपके स्कूल का खाता अभी रोका गया है, इसलिए अभी कुछ बदला नहीं जा सकता। इसे ठीक करवाने के लिए SchoolingRoot को टिकट भेजें।',
   },
   read_only: {
-    en: () => 'Your school’s account can be read but not changed right now. Ask your principal, or raise a ticket to SchoolingRoot.',
-    hi: () => 'आपके स्कूल का खाता अभी सिर्फ़ देखा जा सकता है, बदला नहीं जा सकता। अपने प्रिंसिपल से कहें, या SchoolingRoot को टिकट भेजें।',
+    en: () => 'Your school’s account can be read but not changed right now. To sort it out, raise a ticket to SchoolingRoot.',
+    hi: () => 'आपके स्कूल का खाता अभी सिर्फ़ देखा जा सकता है, बदला नहीं जा सकता। इसे ठीक करवाने के लिए SchoolingRoot को टिकट भेजें।',
   },
   guardian_not_linked: {
     en: () => 'This guardian is not linked to this student. Link the guardian on the student’s page first.',

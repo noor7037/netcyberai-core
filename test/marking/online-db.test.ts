@@ -437,12 +437,21 @@ describe('the deadline (C365)', () => {
     const q = (label: string) => byLabel(sitting.questions, label).questionId;
     expect(await g.saveOnlineAnswer(claims(ACC2), L2, S2, { attemptId: attempt, questionId: q('1'), answer: { keys: ['C'] }, flagged: false, seq: 1 })).toBe('saved');
     expect(await g.saveOnlineAnswer(claims(ACC2), L2, S2, { attemptId: attempt, questionId: q('2'), answer: { keys: ['A', 'C'] }, flagged: false, seq: 1 })).toBe('saved');
+    // The sweep is queued only when there is something to sweep (C682): not while the child is still writing in time.
+    const sweepQueued = async () => {
+      await owner(`delete from jobs where type = 'online.sweep'`);
+      await owner(`select public.online_sweep_enqueue()`);
+      return (await owner(`select count(*)::int as n from jobs where type = 'online.sweep'`))[0].n;
+    };
+    expect(await sweepQueued()).toBe(0);
     // The clock runs out (the database's: the attempt's own times moved back an hour).
     await owner(`update online_attempts set started_at = started_at - interval '1 hour', deadline_at = deadline_at - interval '1 hour' where attempt_id = $1`, [attempt]);
+    expect(await sweepQueued()).toBe(1); // past its deadline
     expect(await g.saveOnlineAnswer(claims(ACC2), L2, S2, { attemptId: attempt, questionId: q('3'), answer: { value: 0.75 }, flagged: false, seq: 1 })).toBe('closed');
     expect(await g.noteOnlineLeave(claims(ACC2), L2, S2, attempt)).toBe('closed');
     // The questions are no longer given.
     expect((await g.startOnlineTest(claims(ACC2), L2, S2, testA)).questions).toEqual([]);
+    expect(await sweepQueued()).toBe(1); // ended, with no script yet
     await onlineSweepHandler({ platform })({ jobId: u(900), type: 'online.sweep', payload: {}, attempts: 1, maxAttempts: 2, schoolId: null, idempotencyKey: 'test-sweep' });
     expect((await owner(`select state, submitted_at = deadline_at as at_deadline from online_attempts where attempt_id = $1`, [attempt]))[0]).toEqual({ state: 'timed_out', at_deadline: true });
     const before = sent.length;

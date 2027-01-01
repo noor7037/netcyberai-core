@@ -140,7 +140,13 @@ describe('a school’s own AI-marking page limit', () => {
     expect(await state()).toMatchObject({ limit: 7000 });
     expect((await clear()).status).toBe(200);
     expect(await row()).toEqual({ enabled: true, source: 'plan', limits: {} });
+    // No number anywhere: the standard 500 pages every school has (C682).
+    expect(await state()).toMatchObject({ limit: 500 });
+    expect((await state()).why).not.toBe('no_limit');
+    // 0 is a number: the founder's way to give a school none.
+    expect((await setOwn(0)).status).toBe(200);
     expect(await state()).toMatchObject({ on: false, why: 'no_limit', limit: null });
+    expect((await clear()).status).toBe(200);
   });
 
   it('a clear that leaves another hand-made difference stays a founder override', async () => {

@@ -295,7 +295,7 @@ describe('review and approval (C347)', () => {
     expect(view?.sheets.map((s) => [s.student?.name ?? null, s.state])).toEqual([['Meera Sharma', 'marked'], ['Dev Patel', 'waiting'], [null, 'waiting'], [null, 'waiting']]);
     expect(view?.withoutScript.map((c) => c.name)).toEqual(['Zoya Khan']);
     expect(view?.pages).toMatchObject({ read: 5, blank: 1 });
-    expect(view?.ai).toMatchObject({ on: false, why: 'no_limit' });
+    expect(view?.ai).toMatchObject({ on: false, why: 'no_provider', limit: 500 });
     const meera = view!.sheets[0].sheetId;
     const detail = await as(tMaths, (c) => sheetDetail(c, actor(tMaths), meera));
     expect(detail?.pages.map((p) => p.url)).toEqual([`/api/app/marking/pages/${pages.m1}`, `/api/app/marking/pages/${pages.m2}`]);
@@ -407,9 +407,10 @@ describe('publishing, families and the report link (C351)', () => {
     expect((await run(guardian, `select count(*)::int as n from marking_sheets`)).rows[0].n).toBe(0);
   });
 
-  it('AI marking is off until the plan gives a monthly page limit and Control chooses a provider for both tasks', async () => {
-    expect(await as(principal, (c) => aiMarkingState(c, A))).toMatchObject({ on: false, why: 'no_limit' });
-    await owner(`update school_module_entitlements set limits = '{"ai_marking_pages": 500}' where school_id = $1 and module_id = 'exams'`, [A]);
+  it('a school has the standard 500 pages with no number set (C682), 0 gives it none, and AI marking is off until Control chooses a provider for both tasks', async () => {
+    await owner(`update school_module_entitlements set limits = '{"ai_marking_pages": 0}' where school_id = $1 and module_id = 'exams'`, [A]);
+    expect(await as(principal, (c) => aiMarkingState(c, A))).toMatchObject({ on: false, why: 'no_limit', limit: null });
+    await owner(`update school_module_entitlements set limits = '{}' where school_id = $1 and module_id = 'exams'`, [A]);
     expect(await as(principal, (c) => aiMarkingState(c, A))).toMatchObject({ on: false, why: 'no_provider', limit: 500, pagesThisMonth: 6 });
     expect((await run(principal, `select profile_id, carries_child_words, enabled from control.ai_profiles where profile_id like 'exams.%' order by profile_id`)).rows).toEqual([
       { profile_id: 'exams.mark', carries_child_words: true, enabled: false },

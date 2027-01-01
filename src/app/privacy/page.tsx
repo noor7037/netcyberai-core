@@ -1,9 +1,8 @@
 import { Container } from '@/components/ui/Container';
-import { Card } from '@/components/ui/Card';
 import { companyAddress, companyName, contactEmail, productName } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
-const LAST_UPDATED = '14 December 2026';
+const LAST_UPDATED = '1 January 2027';
 
 export const metadata = buildMetadata(pageMeta.privacy);
 
@@ -13,23 +12,12 @@ export default function PrivacyPage() {
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">Privacy Policy</h1>
         <p className="text-lg text-slate">
-          This policy explains what data {productName} collects today through this website (only
-          the details you type into an enquiry form, with no third-party tracking cookies), what a
-          live school deployment processes, and a parent&rsquo;s rights over their child&rsquo;s
-          data under India&rsquo;s DPDP Act.
+          This policy explains what {productName} collects on this website, what the school platform
+          and TopperRoot hold about a child, a parent and a member of staff, where AI is used, how
+          long things are kept, and a parent&rsquo;s rights under India&rsquo;s DPDP Act.
         </p>
         <p className="text-sm text-slate/70">Last updated {LAST_UPDATED}.</p>
       </div>
-
-      <Card className="border-amber/40 bg-amber/5">
-        <p className="text-sm font-semibold text-slate">Draft — pending legal review</p>
-        <p className="mt-2 text-base leading-relaxed text-slate">
-          This is a structurally complete draft, written to align with the Digital Personal Data
-          Protection Act, 2023 (DPDP Act) and its rules. It is not a substitute for review by a
-          qualified lawyer before this site or any school deployment goes live, and it will be
-          updated as that review happens.
-        </p>
-      </Card>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold text-slate">1. Who we are</h2>
@@ -60,43 +48,110 @@ export default function PrivacyPage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">
-          3. What a school deployment will process (once live)
-        </h2>
+        <h2 className="text-xl font-bold text-slate">3. What the school platform holds</h2>
         <p className="text-base leading-relaxed text-slate">
-          For a school that engages {companyName} for the {productName} platform itself, the categories of
-          personal data involved are expected to include: student name, class, roll number, date
-          of birth, attendance, academic marks, and fee records; parent/guardian name, phone
-          number, and relationship to the student; and staff name, role, and class assignments. No
-          such processing exists today — this section describes what will apply once a school is
-          actually onboarded, and this policy will be versioned when that happens.
+          A school that uses {productName} decides which parts it uses and what it records. Depending on
+          that, the platform holds:
+        </p>
+        <ul className="list-disc pl-5 text-base leading-relaxed text-slate">
+          <li>
+            About a student: name, class, roll number, date of birth, gender, RTE admission, attendance, homework, marks, pictures
+            of answer sheets, fee records, and documents the school uploads.
+          </li>
+          <li>
+            About a parent or guardian: name, phone number, email, relationship to the student, the
+            consents they gave, and their messages and replies to the school.
+          </li>
+          <li>
+            About staff: name, role, contact details, the classes they teach, attendance and leave.
+          </li>
+        </ul>
+        <p className="text-base leading-relaxed text-slate">
+          These are the school&rsquo;s records. We use them to run the service for that school, and one
+          school cannot see another&rsquo;s.
         </p>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">4. Children&rsquo;s personal data</h2>
+        <h2 className="text-xl font-bold text-slate">4. What TopperRoot holds</h2>
         <p className="text-base leading-relaxed text-slate">
-          Most data processed by the school platform concerns children. In line with the DPDP
-          Act&rsquo;s specific obligations for children&rsquo;s data, no student record becomes
-          active without a verifiable consent record tied to a parent or lawful guardian, and a
-          bulk import of student records does not itself constitute consent — it places records
-          in a pending state until consent is separately obtained. We do not carry out behavioural
-          monitoring or tracking of a child beyond what is strictly necessary for the school&rsquo;s
-          own legitimate educational purpose, and any feature that could constitute such monitoring
-          is scoped to school staff only until a specific legal basis for extending it further is
-          confirmed.
+          TopperRoot is our study app for families. A parent opens the account and agrees before a child
+          uses it. It holds:
+        </p>
+        <ul className="list-disc pl-5 text-base leading-relaxed text-slate">
+          <li>
+            The parent&rsquo;s email address and the consents they gave.
+          </li>
+          <li>
+            The child&rsquo;s first name, class, board, language and state.
+          </li>
+          <li>
+            The child&rsquo;s answers, the questions they ask the tutor, and their progress.
+          </li>
+          <li>
+            If the parent links the child&rsquo;s school: what the school shares for that child, such as
+            attendance, homework, results, fees and notices.
+          </li>
+        </ul>
+        <p className="text-base leading-relaxed text-slate">
+          TopperRoot does not ask for a child&rsquo;s surname, phone number, Aadhaar number or a picture of
+          the child.
         </p>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">5. Focus Lock (SchoolingRoot Focus app)</h2>
+        <h2 className="text-xl font-bold text-slate">5. Children&rsquo;s personal data</h2>
+        <p className="text-base leading-relaxed text-slate">
+          Most of the data on the school platform is about children. A student record becomes active only
+          when the consent of a parent or lawful guardian is recorded. Importing a list of students is not
+          consent: those records wait until it is recorded.
+        </p>
+        <p className="text-base leading-relaxed text-slate">
+          The platform can show school staff which children may need help. It works this out from
+          attendance, homework, marks and parents&rsquo; replies. Only staff of that school see it, and
+          a person decides what to do. We show children no advertising, we do not sell their data,
+          and we do not follow them on other websites or apps. Focus Lock, in section 7, is a separate app
+          that a parent chooses to install.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold text-slate">6. Where AI is used</h2>
+        <ul className="list-disc pl-5 text-base leading-relaxed text-slate">
+          <li>
+            In TopperRoot, AI explains lessons, answers the child&rsquo;s questions and checks practice. A
+            child&rsquo;s name, the parent&rsquo;s email and ID numbers are removed from typed words before
+            they are sent. A photo, a file or the child&rsquo;s voice is sent as it is.
+          </li>
+          <li>
+            In a school, AI can read answer sheets and draft the marks. The pictures of the pages are
+            sent, and these can show the name and roll number the child wrote. A teacher checks and approves
+            the marks before they count.
+          </li>
+          <li>
+            In a school, AI can also draft text for staff, such as a lesson plan or a reply to a parent.
+            A person reads it before it is used.
+          </li>
+        </ul>
+        <p className="text-base leading-relaxed text-slate">
+          AI is run for us by outside services, and some of them may process data outside India. TopperRoot
+          shows the ones behind its main features on its{' '}
+          <a href="/family/about-ai" className="underline">
+            How the AI works
+          </a>{' '}
+          page; to ask about any other, write to the address in section 1. AI can be wrong.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold text-slate">7. Focus Lock (SchoolingRoot Focus app)</h2>
         <p className="text-base leading-relaxed text-slate">
           SchoolingRoot Focus is a separate Android app for parents. A parent chooses entertainment
           apps and study times, and the app keeps those apps closed in those times until the
           child&rsquo;s study for the day is done. It is for a parent to use on a phone their own
           child uses. It runs with a visible &ldquo;Focus Lock is on&rdquo; notification and is
           not hidden. Its children&rsquo;s data is handled under the terms of this page, including
-          the DPDP Act terms in sections 4 and 7.
+          the DPDP Act terms in sections 5 and 9.
         </p>
         <h3 className="text-base font-semibold text-slate">What the app reads on the phone</h3>
         <p className="text-base leading-relaxed text-slate">
@@ -153,7 +208,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">6. Purpose limitation and consent</h2>
+        <h2 className="text-xl font-bold text-slate">8. Purpose limitation and consent</h2>
         <p className="text-base leading-relaxed text-slate">
           Each category of communication — daily updates, weekly summaries, recognition
           messages, fee reminders — is treated as a separately consentable purpose, defaulting
@@ -163,7 +218,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">7. Your rights as a data principal</h2>
+        <h2 className="text-xl font-bold text-slate">9. Your rights and complaints</h2>
         <p className="text-base leading-relaxed text-slate">
           Subject to the DPDP Act and its rules, you may request access to, correction of, or
           erasure of personal data we hold about you or your child, and you may withdraw consent
@@ -172,37 +227,56 @@ export default function PrivacyPage() {
           <a href={`mailto:${contactEmail}`} className="underline">
             {contactEmail}
           </a>
-          . We intend to publish a dedicated Grievance Officer contact once a school deployment is
-          live, as required under the Act.
+          .
+        </p>
+        <p className="text-base leading-relaxed text-slate">
+          For a record that a school keeps, you can also ask the school, which can correct it directly. To
+          complain about how personal data was handled, write to the same address with the word
+          &ldquo;Privacy&rdquo; in the subject. If our answer does not settle it, the Act lets you take
+          the complaint to the Data Protection Board of India.
         </p>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">8. Where data is stored</h2>
+        <h2 className="text-xl font-bold text-slate">10. Where data is stored</h2>
         <p className="text-base leading-relaxed text-slate">
-          For a live school deployment, operational data is intended to be stored in a database
-          hosted in India. See{' '}
+          Our database is in Mumbai, India. The outside services we use to run AI, send messages and serve
+          the site may process data in other countries. See{' '}
           <a href="/security/data-ownership" className="underline">
             Data Ownership &amp; Security
           </a>{' '}
-          for the specifics and current status of that commitment.
+          for how each school&rsquo;s data is kept apart and how a school downloads its records.
         </p>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">9. Retention</h2>
-        <p className="text-base leading-relaxed text-slate">
-          We retain personal data only for as long as necessary for the purpose it was collected
-          for, or as required by applicable law. A specific retention schedule for school data will
-          be published once a live deployment exists to define one against.
-        </p>
+        <h2 className="text-xl font-bold text-slate">11. How long we keep it</h2>
+        <ul className="list-disc pl-5 text-base leading-relaxed text-slate">
+          <li>
+            TopperRoot tutor chats, and the photos and files attached to them: 90 days. A parent can clear
+            them sooner. Short summaries and the child&rsquo;s progress stay until the account is deleted.
+          </li>
+          <li>
+            Voice recordings and homework photos in TopperRoot: read once and not kept.
+          </li>
+          <li>
+            Pictures of answer sheets: 45 days after the result, unless the school chooses between 30 and
+            365 days. The marks stay as the school&rsquo;s record.
+          </li>
+          <li>
+            Other school records: for as long as the school uses the platform, or as the law requires.
+          </li>
+          <li>
+            Enquiries from this website: until you ask us to delete them.
+          </li>
+        </ul>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">10. Changes to this policy</h2>
+        <h2 className="text-xl font-bold text-slate">12. Changes to this policy</h2>
         <p className="text-base leading-relaxed text-slate">
-          We will update this policy as the product and its legal review progress, and will update
-          the &ldquo;last updated&rdquo; date above whenever we do.
+          We update this page when the product changes, and change the &ldquo;last updated&rdquo; date
+          above when we do.
         </p>
       </section>
 
