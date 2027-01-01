@@ -162,7 +162,7 @@ export const post: GuidePost = {
     },
     {
       type: 'paragraph',
-      text: 'To decide the dates and who calls after the third message, read the [three-message plan](/blog/fee-recovery-sequence-d3-to-d7-playbook). To stop sending them by hand, see [how automatic reminders work](/blog/automate-school-fee-reminders-whatsapp-upi-india).',
+      text: 'To stop sending them by hand, and for what to say when you call after the third message, read [how to set up automatic reminders](/blog/automate-school-fee-reminders-whatsapp-upi-india).',
     },
     {
       type: 'product',

@@ -35,6 +35,8 @@ const FOLDED_PAGES = {
   '/resources/compliance': '/security/data-ownership',
   '/resources/api-docs': '/security/data-ownership',
   '/resources/release-notes': '/product-tour',
+  // Guides taken into a fuller one.
+  '/blog/fee-recovery-sequence-d3-to-d7-playbook': '/blog/automate-school-fee-reminders-whatsapp-upi-india',
 };
 
 const nextConfig = {
