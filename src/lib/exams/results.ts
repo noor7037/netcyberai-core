@@ -3,7 +3,7 @@ import type { Sql } from '@/lib/jobs/types';
 import { examTypesOf } from './exam-types';
 import { EXAM_READERS, papersOf, type Actor } from './exams';
 import { grade, percent, roundPercent, weightedPercent, type MarkPart, type NoGradeReason, type TypePercent } from './grading';
-import { markParts, ON_ROLL, ROLL_ORDER, type Mark, type MarkKind, type PaperComponent } from './papers';
+import { examRoll, markParts, type Mark, type MarkKind, type PaperComponent } from './papers';
 import { publicationInForce } from './publish';
 import type { ExamTypeWeight, GradingScheme } from './scheme';
 import { schemeInForce } from './schemes';
@@ -157,10 +157,7 @@ export async function classResult(db: Sql, actor: Actor, examId: string, classId
   if (!exam) return null;
   const papers = (await papersOf(db, actor.schoolId, [examId])).filter((p) => p.classId === classId);
   if (!papers.length) return null;
-  const roll = (await db.query(
-    `select s.student_id, s.name, s.roll_no from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL} order by ${ROLL_ORDER}`,
-    [actor.schoolId, classId]
-  )).rows;
+  const roll = await examRoll(db, examId, classId);
   const rows = (await db.query(
     `select paper_id, student_id, component, kind, score from marks where school_id = $1 and paper_id = any ($2::uuid[])`,
     [actor.schoolId, papers.map((p) => p.paperId)]

@@ -2,7 +2,7 @@ import { writeAuditLog } from '@/lib/audit/log';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import type { Sql } from '@/lib/jobs/types';
 import { EXAM_READERS, type Actor } from './exams';
-import { ON_ROLL } from './papers';
+import { examRoll } from './papers';
 import type { CoScholastic } from './scheme';
 import { schemeInForce } from './schemes';
 
@@ -52,7 +52,7 @@ export async function saveCoScholastic(db: Sql, actor: Actor, examId: string, cl
   const co = coAreasOf((await schemeInForce(db, actor.schoolId))?.scheme.coScholastic);
   if (!co) return { ok: false, reason: 'no_co_scholastic' };
   if (!Array.isArray(raw) || raw.length < 1 || raw.length > CO_ENTRIES_MAX) return { ok: false, reason: 'co_entries' };
-  const roll = new Set((await db.query(`select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL}`, [actor.schoolId, classId])).rows.map((r) => r.student_id as string));
+  const roll = new Set((await examRoll(db, examId, classId)).map((c) => c.student_id));
   const writes: { studentId: string; area: string; grade: string }[] = [];
   const clears: { studentId: string; area: string }[] = [];
   const seen = new Set<string>();

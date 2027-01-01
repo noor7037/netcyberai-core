@@ -78,9 +78,12 @@ async function checkChild(db: Sql, actor: Actor, examId: string, classId: string
   const exam = (await db.query(`select name from exams where school_id = $1 and exam_id = $2`, [actor.schoolId, examId])).rows[0] as { name: string } | undefined;
   const child = (
     await db.query(
-      `select s.name, s.roll_no, c.name as class_name from students s join classes c on c.school_id = s.school_id and c.class_id = s.class_id
-        where s.school_id = $1 and s.student_id = $2 and s.class_id = $3 and ${ON_ROLL}`,
-      [actor.schoolId, studentId, classId]
+      // One of the exam's children of the class (C698), still at the school, with the class and roll number of the exam.
+      `select s.name, x.roll_no, c.name as class_name from students s
+         join public.exam_class_roll($4, $3) x on x.student_id = s.student_id
+         join classes c on c.school_id = s.school_id and c.class_id = $3
+        where s.school_id = $1 and s.student_id = $2 and ${ON_ROLL}`,
+      [actor.schoolId, studentId, classId, examId]
     )
   ).rows[0] as { name: string; roll_no: string | null; class_name: string } | undefined;
   if (!exam || !child || !(await recordsConsented(db, actor.schoolId, studentId))) return 'not_found';
