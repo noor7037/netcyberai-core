@@ -36,6 +36,7 @@ const FOLDED_PAGES = {
   '/resources/api-docs': '/security/data-ownership',
   '/resources/release-notes': '/product-tour',
   // Guides taken into a fuller one.
+  '/blog/coaching-centre-vs-school-erp-same-engine-different-data-model': '/blog/school-erp-vs-app-vs-ecosystem',
   '/blog/fee-recovery-sequence-d3-to-d7-playbook': '/blog/automate-school-fee-reminders-whatsapp-upi-india',
 };
 
