@@ -39,7 +39,7 @@ export const documentTools: FreeTool[] = [
     ],
     keywords: ['transfer certificate format', 'school leaving certificate format', 'tc format for school', 'transfer certificate in hindi'],
     blogSlug: FORMATS,
-    product: { text: 'In SchoolingRoot a TC request moves through finance clearance, remarks and the principal’s signature, and the signed PDF reaches the family on WhatsApp.', ...PIPELINE },
+    product: { text: 'In SchoolingRoot a TC is filled from the student’s own record, numbered in sequence and kept in your register, with your seal and signature and a QR code the next school can scan.', ...PIPELINE },
   },
   {
     slug: 'bonafide-certificate-generator',
