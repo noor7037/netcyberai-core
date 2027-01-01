@@ -70,11 +70,10 @@ const when = (iso: string) => new Date(iso).toLocaleString('en-IN', { dateStyle:
 // The last day of a grace period, from the instant it ends: India's day, whatever zone the browser is in, and the
 // same day Billing & Plans and the school's own screen name (lastGraceDay).
 const graceDay = (endsAt: string) => new Date(`${lastGraceDay(endsAt)}T00:00:00Z`).toLocaleDateString('en-IN', { dateStyle: 'medium', timeZone: 'UTC' });
-const validReason = (r: string) => r.trim().length >= 3 && r.trim().length <= 500;
 const pages = (n: number) => n.toLocaleString('en-IN');
 
 function Reason({ value, onChange, id }: { value: string; onChange: (v: string) => void; id: string }) {
-  return <Input id={id} label="Reason (only you can read it; the school never sees it)" value={value} onChange={(e) => onChange(e.target.value)} maxLength={500} required />;
+  return <Input id={id} label="Reason (optional; the school never sees it)" value={value} onChange={(e) => onChange(e.target.value)} maxLength={500} />;
 }
 
 export function SchoolEntitlementsPanel({
@@ -195,12 +194,12 @@ export function SchoolEntitlementsPanel({
           <Reason id="ai-pages-reason" value={aiReason} onChange={setAiReason} />
           {error && aiBox && errorBox}
           <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={busy || !validPages || !validReason(aiReason)} className={button}>
+            <button type="submit" disabled={busy || !validPages} className={button}>
               {t('school.aiPages.set')}
             </button>
             <button
               type="button"
-              disabled={busy || !validReason(aiReason) || !e || (e.source === 'plan' && own === planValue)}
+              disabled={busy || !e || (e.source === 'plan' && own === planValue)}
               className="min-h-[44px] rounded-md border border-sapphire px-4 text-sm font-semibold text-sapphire disabled:opacity-60"
               onClick={() =>
                 change({ ...base, clearLimit: AI_MARKING_PAGES_LIMIT }, () => {
@@ -254,7 +253,7 @@ export function SchoolEntitlementsPanel({
             </div>
             {mode === 'grace' && <Input id="grace-date" type="date" label="Grace ends on (end of that day)" required min={tomorrow} value={graceDate} onChange={(e) => setGraceDate(e.target.value)} />}
             <Reason id="access-reason" value={accessReason} onChange={setAccessReason} />
-            <button type="submit" disabled={busy || !validReason(accessReason) || (mode === 'grace' && !graceDate)} className={`${button} self-start`}>
+            <button type="submit" disabled={busy || (mode === 'grace' && !graceDate)} className={`${button} self-start`}>
               Set access
             </button>
           </form>
@@ -277,7 +276,7 @@ export function SchoolEntitlementsPanel({
               </InfoTip>
             </div>
             <Reason id="plan-reason" value={planReason} onChange={setPlanReason} />
-            <button type="submit" disabled={busy || !planId || !validReason(planReason)} className={`${button} self-start`}>
+            <button type="submit" disabled={busy || !planId} className={`${button} self-start`}>
               Apply plan
             </button>
           </form>
@@ -343,7 +342,7 @@ export function SchoolEntitlementsPanel({
           columns={columns}
           rows={history}
           rowKey={(h) => h.id}
-          empty={{ title: 'No changes yet', whatToDo: 'Changes you make above appear here with your name, the time and the reason.' }}
+          empty={{ title: 'No changes yet', whatToDo: 'Changes you make above appear here with your name, the time and any reason you typed.' }}
         />
       </AppCard>
 
@@ -367,7 +366,7 @@ export function SchoolEntitlementsPanel({
             <Reason id="toggle-reason" value={toggleReason} onChange={setToggleReason} />
             {error && errorBox}
             <div className="flex flex-wrap gap-2">
-              <button type="submit" disabled={busy || !validReason(toggleReason)} className={button}>
+              <button type="submit" disabled={busy} className={button}>
                 {busy ? 'Saving…' : `Switch ${isOn(toggle) ? 'off' : 'on'}`}
               </button>
               <button type="button" onClick={closeToggle} className="min-h-[44px] px-4 text-sm font-semibold text-slate">

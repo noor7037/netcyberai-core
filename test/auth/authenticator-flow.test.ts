@@ -56,7 +56,7 @@ import { GET as devicesRoute, POST as forgetDeviceRoute } from '@/app/api/auth/d
 import { POST as logoutAllRoute } from '@/app/api/auth/logout-all/route';
 import { POST as stepUpRoute } from '@/app/api/auth/step-up/route';
 import { POST as impersonateStart } from '@/app/api/control/impersonate/start/route';
-import { STEP_UP_COOKIE, STEP_UP_TTL_SECONDS, requireStepUp } from '@/lib/auth/step-up';
+import { STEP_UP_COOKIE, STEP_UP_DAY_SECONDS, STEP_UP_FRESH_SECONDS, requireStepUp } from '@/lib/auth/step-up';
 import { signStepUpToken } from '@/lib/auth/jwt';
 import { POST as mfaVerifyRoute } from '@/app/api/auth/mfa/verify/route';
 import { POST as signInSetupStart } from '@/app/api/auth/mfa/setup/start/route';
@@ -371,7 +371,7 @@ describe('(5) founder tools: remove another platform admin’s authenticator, ne
     const founderFactor = fake.addVerifiedFactor(founder.id);
     fake.addVerifiedFactor(other.id);
     // The founder stepped up in the last 15 minutes (F1-1b).
-    const cookies = { ...(await accessCookie(founder)), [STEP_UP_COOKIE]: await signStepUpToken(founder.id, founder.token_version, STEP_UP_TTL_SECONDS) };
+    const cookies = { ...(await accessCookie(founder)), [STEP_UP_COOKIE]: await signStepUpToken(founder.id, founder.token_version, STEP_UP_DAY_SECONDS) };
     const act = (userId: string) =>
       founderAction(post(`/api/control/users/${userId}/account-action`, { action: 'remove_authenticator' }, cookies), { params: { userId } });
 
@@ -549,7 +549,7 @@ describe('F1-1b: step-up for sensitive actions', () => {
     expect((await wrongCode.json()).error).toBe('mfa_invalid_code');
     const ok = await stepUpRoute(post('/api/auth/step-up', { password: PASSWORD, code: fake.codeFor(factor) }, cookies));
     expect(await ok.json()).toEqual({ status: 'ok' });
-    expect(ok.cookies.get(STEP_UP_COOKIE)?.maxAge).toBe(15 * 60);
+    expect(ok.cookies.get(STEP_UP_COOKIE)?.maxAge).toBe(STEP_UP_DAY_SECONDS);
     expect(ok.headers.get('cache-control')).toBe('no-store');
   });
 
@@ -572,11 +572,11 @@ describe('F1-1b: step-up for sensitive actions', () => {
     expect(fake.sentCodes).toEqual([]);
   });
 
-  it('the proof is the person’s own, ends after 15 minutes or when the token version moves, and never in a support session', async () => {
+  it('the proof is the person’s own, is fresh for 15 minutes or good for a day as the action asks (C685), ends when the token version moves, and never counts in a support session', async () => {
     const user = fake.addUser({ email: 'a@test.invalid', password: PASSWORD, role: 'super_admin' });
     const other = fake.addUser({ email: 'b@test.invalid', password: PASSWORD, role: 'super_admin' });
-    const proof = await signStepUpToken(user.id, user.token_version, STEP_UP_TTL_SECONDS);
-    const ask = (claims: ReturnType<typeof claimsOf>, token?: string) => requireStepUp(post('/x', {}, token ? { [STEP_UP_COOKIE]: token } : {}), claims as never);
+    const proof = await signStepUpToken(user.id, user.token_version, STEP_UP_DAY_SECONDS);
+    const ask = (claims: ReturnType<typeof claimsOf>, token?: string, within?: number) => requireStepUp(post('/x', {}, token ? { [STEP_UP_COOKIE]: token } : {}), claims as never, within);
     expect(await ask(claimsOf(user), proof)).toBeNull();
     const none = await ask(claimsOf(user));
     expect(none?.status).toBe(403);
@@ -587,8 +587,12 @@ describe('F1-1b: step-up for sensitive actions', () => {
     expect(await ask(claimsOf(user, { impersonation: { impersonationId: 'i', actorUserId: other.id } }), proof)).not.toBeNull();
     vi.useFakeTimers();
     try {
-      vi.setSystemTime(Date.now() + 15 * 60 * 1000 + 5000);
+      const given = Date.now();
+      vi.setSystemTime(given + STEP_UP_FRESH_SECONDS * 1000 + 5000);
       expect(await ask(claimsOf(user), proof)).not.toBeNull();
+      expect(await ask(claimsOf(user), proof, STEP_UP_DAY_SECONDS)).toBeNull();
+      vi.setSystemTime(given + STEP_UP_DAY_SECONDS * 1000 + 5000);
+      expect(await ask(claimsOf(user), proof, STEP_UP_DAY_SECONDS)).not.toBeNull();
     } finally {
       vi.useRealTimers();
     }
@@ -599,8 +603,24 @@ describe('F1-1b: step-up for sensitive actions', () => {
     const body = { targetUserId: '00000000-0000-4000-8000-0000000000e1', reason: 'checking the fee screen with the principal' };
     const refused = await impersonateStart(post('/api/control/impersonate/start', body, await accessCookie(user)));
     expect(await refused.json()).toEqual({ error: 'step_up_required', method: 'authenticator' });
-    const given = await impersonateStart(post('/api/control/impersonate/start', body, { ...(await accessCookie(user)), [STEP_UP_COOKIE]: await signStepUpToken(user.id, user.token_version, STEP_UP_TTL_SECONDS) }));
+    const given = await impersonateStart(post('/api/control/impersonate/start', body, { ...(await accessCookie(user)), [STEP_UP_COOKIE]: await signStepUpToken(user.id, user.token_version, STEP_UP_DAY_SECONDS) }));
     expect(given.status).not.toBe(403);
+  });
+
+  it('a proof from 20 minutes ago still opens a school and helps with a sign-in, but not taking away an authenticator (C685)', async () => {
+    const admin = fake.addUser({ email: 'day@test.invalid', password: PASSWORD, role: 'super_admin' });
+    const target = fake.addUser({ email: 'helped@test.invalid', password: PASSWORD, role: 'teacher' });
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.now() - 20 * 60 * 1000);
+    const proof = await signStepUpToken(admin.id, admin.token_version, STEP_UP_DAY_SECONDS);
+    vi.useRealTimers();
+    const cookies = { ...(await accessCookie(admin)), [STEP_UP_COOKIE]: proof };
+    const act = async (action: string) =>
+      (await (await founderAction(post(`/api/control/users/${target.id}/account-action`, { action }, cookies), { params: { userId: target.id } })).json()).error;
+    expect(await act('temp_password')).not.toBe('step_up_required');
+    expect(await act('remove_authenticator')).toBe('step_up_required');
+    const view = await impersonateStart(post('/api/control/impersonate/start', { targetUserId: '00000000-0000-4000-8000-0000000000e1', reason: 'Founder review' }, cookies));
+    expect(view.status).not.toBe(403);
   });
 
   it('the founder’s actions on another person’s sign-in ask for it; signing them out does not', async () => {

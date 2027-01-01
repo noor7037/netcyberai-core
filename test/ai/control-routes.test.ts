@@ -25,7 +25,7 @@ vi.mock('@/lib/auth/db', async (importOriginal) => {
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { signAccessToken } from '@/lib/auth/jwt';
 import { ACCESS_COOKIE } from '@/lib/auth/cookies';
-import { STEP_UP_COOKIE, STEP_UP_TTL_SECONDS } from '@/lib/auth/step-up';
+import { STEP_UP_COOKIE, STEP_UP_FRESH_SECONDS } from '@/lib/auth/step-up';
 import { signStepUpToken } from '@/lib/auth/jwt';
 import { GET, POST } from '@/app/api/control/ai/route';
 
@@ -63,7 +63,7 @@ beforeAll(async () => {
   await q(`insert into users (user_id, school_id, role, display_name) values ($1, null, 'super_admin', 'Farid Founder'), ($2, $3, 'principal', 'Priya Principal')`, [FOUNDER, PRINCIPAL, SCHOOL]);
   founderNoStepUp = await cookieFor(FOUNDER, 'super_admin', null, 'aal2');
   // The founder stepped up in the last 15 minutes (F1-1b): saving a key needs it.
-  founder = `${founderNoStepUp}; ${STEP_UP_COOKIE}=${await signStepUpToken(FOUNDER, 0, STEP_UP_TTL_SECONDS)}`;
+  founder = `${founderNoStepUp}; ${STEP_UP_COOKIE}=${await signStepUpToken(FOUNDER, 0, STEP_UP_FRESH_SECONDS)}`;
   founderAal1 = await cookieFor(FOUNDER, 'super_admin', null, 'aal1');
   principal = await cookieFor(PRINCIPAL, 'principal', SCHOOL, 'aal1');
 }, 90_000);

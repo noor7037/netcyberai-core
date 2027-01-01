@@ -27,6 +27,7 @@ import { LearningMemorySection, type MemoryChild } from '@/components/family/Lea
 import { listLearningMemory } from '@/lib/family/learning-memory';
 import { LEARNING_MEMORY_KEYS } from '@/lib/family/learning-memory-words';
 import { PinGate } from '@/components/family/PinGate';
+import { LinkRow } from '@/components/family/ui/LinkRow';
 import { TutorToday, type TutorTodayRow } from '@/components/family/TutorToday';
 import { tutorDay } from '@/lib/family/tutor-meter';
 import { UNCAPPED_LEFT } from '@/lib/ai/daily-cap';
@@ -55,7 +56,8 @@ import { ASSISTANTS } from '@/lib/mcp/assistant-names';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
 
-// The parent area (feature P2; docs/34 §9.1 rule 1; M1-2, C248): behind the parent PIN, always.
+// The parent area (feature P2; docs/34 §9.1 rule 1; M1-2, C248): behind the parent PIN, always. What a parent reads
+// from school every day is also at /family/school, without it (C685).
 const GATE_KEYS: MessageKey[] = [
   'fam.app.name',
   'fam.pin.enterTitle', 'fam.pin.enterLead', 'fam.pin.enter', 'fam.pin.open', 'fam.pin.forgot', 'fam.pin.resetLead', 'fam.pin.resetSend', 'fam.pin.resetSent',
@@ -162,9 +164,19 @@ export default async function FamilyParentPage() {
     );
   }
   if (!page.parentMode) {
+    const school = (await familyPageRead(page, (db) => activeLinks(db, page.session.accountId))).length > 0;
     return (
       <div lang={lang}>
-        <PinGate w={familyWords(lang, GATE_KEYS)} />
+        <PinGate
+          w={familyWords(lang, GATE_KEYS)}
+          school={
+            school && (
+              <LinkRow href="/family/school" icon="sheet" data-pin-school="">
+                {t(lang, 'fam.pin.schoolOpen')}
+              </LinkRow>
+            )
+          }
+        />
       </div>
     );
   }

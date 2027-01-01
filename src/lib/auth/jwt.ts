@@ -129,7 +129,7 @@ export async function verifyDeviceToken(token: string): Promise<{ userId: string
 }
 
 // Step-up for sensitive actions (F1-1b, C260): proof that the person passed their password and authenticator (or an
-// emailed code) again in the last 15 minutes. Bound to the person and users.token_version; never accepted where any
+// emailed code) again, and when (`issuedAt`): each action decides how fresh it must be (C685). Bound to the person and users.token_version; never accepted where any
 // other token is expected (`typ` is checked). Checked by src/lib/auth/step-up.ts.
 export async function signStepUpToken(userId: string, tokenVersion: number, ttlSeconds: number): Promise<string> {
   return new SignJWT({ typ: 'step_up', tv: tokenVersion })
@@ -140,11 +140,11 @@ export async function signStepUpToken(userId: string, tokenVersion: number, ttlS
     .sign(secretKey());
 }
 
-export async function verifyStepUpToken(token: string): Promise<{ userId: string; tokenVersion: number } | null> {
+export async function verifyStepUpToken(token: string): Promise<{ userId: string; tokenVersion: number; issuedAt: number } | null> {
   try {
     const { payload } = await jwtVerify(token, secretKey(), { algorithms: ['HS256'] });
-    if (payload.typ !== 'step_up' || typeof payload.sub !== 'string') return null;
-    return { userId: payload.sub, tokenVersion: Number(payload.tv) };
+    if (payload.typ !== 'step_up' || typeof payload.sub !== 'string' || typeof payload.iat !== 'number') return null;
+    return { userId: payload.sub, tokenVersion: Number(payload.tv), issuedAt: payload.iat };
   } catch {
     return null;
   }

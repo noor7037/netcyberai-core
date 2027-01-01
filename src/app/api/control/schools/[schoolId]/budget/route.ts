@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: { schoolId: s
   if ('error' in guard) return guard.error;
   const b = await req.json().catch(() => null);
   const amount = b?.budgetRupees === null ? null : typeof b?.budgetRupees === 'number' && Number.isFinite(b.budgetRupees) ? Math.round(b.budgetRupees * 100) : NaN;
-  if (!isUuid(params.schoolId) || typeof b?.reason !== 'string' || b.reason.length > 400) return NextResponse.json({ error: 'not sent properly' }, { status: 400 });
-  const r = await withPlatformService((db) => setSchoolBudget(db, { userId: guard.claims.sub }, params.schoolId, amount, b.reason));
+  if (!isUuid(params.schoolId) || (b?.reason !== undefined && typeof b.reason !== 'string') || (b?.reason?.length ?? 0) > 400) return NextResponse.json({ error: 'not sent properly' }, { status: 400 });
+  const r = await withPlatformService((db) => setSchoolBudget(db, { userId: guard.claims.sub }, params.schoolId, amount, b?.reason ?? ''));
   return r.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'the budget was not set', code: r.reason }, { status: r.reason === 'not_found' ? 404 : 400 });
 }

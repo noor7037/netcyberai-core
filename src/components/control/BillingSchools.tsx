@@ -234,9 +234,9 @@ export function BillingSchools({ data, busy, send }: { data: BillingOverview; bu
                           </option>
                         ))}
                     </Select>
-                    <Input id={`change-why-${s.schoolId}`} required maxLength={500} label={t('billing.change.reason')} value={plan.reason} onChange={(e) => setPlan({ ...plan, reason: e.target.value })} />
+                    <Input id={`change-why-${s.schoolId}`} maxLength={500} label={t('billing.change.reason')} value={plan.reason} onChange={(e) => setPlan({ ...plan, reason: e.target.value })} />
                   </div>
-                  <button type="submit" data-billing-change-save disabled={busy || !plan.planId || plan.reason.trim().length < 3} className={`${PRIMARY} self-start`}>
+                  <button type="submit" data-billing-change-save disabled={busy || !plan.planId} className={`${PRIMARY} self-start`}>
                     {t('billing.change.save')}
                   </button>
                 </form>

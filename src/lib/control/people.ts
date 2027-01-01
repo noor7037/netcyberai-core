@@ -1,3 +1,4 @@
+import { NO_REASON, optionalReason } from '@/lib/audit/optional-reason';
 import type { PoolClient } from 'pg';
 import { hasAadhaarNumber } from '@/lib/privacy/aadhaar';
 import { usernameOf } from '@/lib/auth/usernames';
@@ -39,6 +40,10 @@ export function viewAsReason(raw: unknown): { ok: true; reason: string } | { ok:
   if (hasAadhaarNumber(reason)) return { ok: false, code: 'aadhaar' };
   return { ok: true, reason };
 }
+
+// The reason for switching a person off or on, or removing them (W14-B): only the founder reads it, so it is optional
+// (C685); a typed one follows the same rule, never an Aadhaar number.
+export const membershipReason = (raw: unknown): ReturnType<typeof viewAsReason> => (optionalReason(raw, VIEW_REASON_MAX) === NO_REASON ? { ok: true, reason: NO_REASON } : viewAsReason(raw));
 
 // Why a "View as" did not start, from the start route's answer, so the dialog names the real reason (W11-B) and never
 // says "no longer active" for a sign-in that ran out or an authenticator check left unfinished.

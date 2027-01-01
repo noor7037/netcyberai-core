@@ -1,3 +1,4 @@
+import { NO_REASON, optionalReason } from '@/lib/audit/optional-reason';
 import { createCipheriv, createDecipheriv, randomBytes } from 'crypto';
 import { writeAuditLog, writeEntitlementAudit } from '@/lib/audit/log';
 import type { Sql } from '@/lib/jobs/types';
@@ -80,8 +81,8 @@ export async function saveCredentials(db: Sql, by: Saver, input: { provider: str
   const mode = MODES.find((m) => m === input.mode);
   if (!provider) return { ok: false, reason: 'provider' };
   if (!mode) return { ok: false, reason: 'mode' };
-  const reason = (by.reason ?? '').trim();
-  if (by.from === 'control' && (reason.length < 1 || reason.length > 300)) return { ok: false, reason: 'reason' };
+  const reason = optionalReason(by.reason, 300);
+  if (!reason) return { ok: false, reason: 'reason' };
   const problem = keysProblem(provider, mode, input.keys);
   if (problem) return { ok: false, reason: problem };
   const k = encryptionKey(env);
@@ -101,7 +102,7 @@ export async function saveCredentials(db: Sql, by: Saver, input: { provider: str
   // the audit row (C224); a school saving its own keys gives none.
   const configId = saved.rows[0].config_id as string;
   if (by.from === 'control') {
-    await writeEntitlementAudit(db, { schoolId: by.schoolId, actorUserId: by.userId, actorRole: null, eventAction: 'payments.credentials_saved', targetType: 'payment_credentials', targetId: configId, afterState: { provider, mode, keyLast4: last4, from: by.from, reasoned: true } }, reason);
+    await writeEntitlementAudit(db, { schoolId: by.schoolId, actorUserId: by.userId, actorRole: null, eventAction: 'payments.credentials_saved', targetType: 'payment_credentials', targetId: configId, afterState: { provider, mode, keyLast4: last4, from: by.from, reasoned: reason !== NO_REASON } }, reason);
   } else {
     await writeAuditLog(db, { schoolId: by.schoolId, actorUserId: by.userId, actorRole: null, eventAction: 'payments.credentials_saved', targetType: 'payment_credentials', targetId: configId, afterState: { provider, mode, keyLast4: last4, from: by.from } });
   }
@@ -133,18 +134,18 @@ export async function recordTest(db: Sql, configId: string, ok: boolean, message
   await db.query(`update payment_credentials set tested_at = now(), test_ok = $2, test_message = $3 where config_id = $1`, [configId, ok, message.slice(0, 200)]);
 }
 
-// Whether NetCyberAI has allowed this school a gateway (Control), and setting it, with a reason.
+// Whether NetCyberAI has allowed this school a gateway (Control), and setting it, with a reason or none (C685).
 export async function gatewayAllowed(db: Sql, schoolId: string, provider: string): Promise<boolean> {
   return (await db.query(`select allowed from payment_gateway_access where school_id = $1 and provider = $2`, [schoolId, provider])).rows[0]?.allowed === true;
 }
 export async function setGatewayAccess(db: Sql, by: { userId: string }, schoolId: string, provider: string, allowed: boolean, reason: string): Promise<boolean> {
-  const why = reason.trim();
-  if (!GATEWAYS.some((g) => g === provider) || why.length < 1 || why.length > 300) return false;
+  const why = optionalReason(reason, 300);
+  if (!GATEWAYS.some((g) => g === provider) || !why) return false;
   await db.query(
     `insert into payment_gateway_access (school_id, provider, allowed, reason, changed_by) values ($1, $2, $3, $4, $5)
      on conflict (school_id, provider) do update set allowed = excluded.allowed, reason = excluded.reason, changed_by = excluded.changed_by, changed_at = now()`,
     [schoolId, provider, allowed, why, by.userId]
   );
-  await writeAuditLog(db, { schoolId, actorUserId: by.userId, actorRole: 'super_admin', eventAction: 'payments.gateway_access_changed', targetType: 'payment_gateway_access', targetId: provider, beforeState: undefined, afterState: { provider, allowed, reasoned: true } }); // the reason is on payment_gateway_access (C224)
+  await writeAuditLog(db, { schoolId, actorUserId: by.userId, actorRole: 'super_admin', eventAction: 'payments.gateway_access_changed', targetType: 'payment_gateway_access', targetId: provider, beforeState: undefined, afterState: { provider, allowed, reasoned: why !== NO_REASON } }); // the reason is on payment_gateway_access (C224)
   return true;
 }

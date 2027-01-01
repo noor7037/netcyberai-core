@@ -24,7 +24,7 @@ import { viewAsRefusal, type ViewAsRefusal } from '@/lib/control/people';
 //
 // W14-B: "New password" for seeded staff (a users row and no sign-in) makes their sign-in first and says so; a login
 // can be given to a person the school already has ("Existing staff"), and a typed name that matches one is warned
-// about, so no second teacher is made; a person can be deactivated, reactivated or removed, with a reason, behind
+// about, so no second teacher is made; a person can be deactivated, reactivated or removed, with a reason or none (C685), behind
 // the same authenticator check.
 
 type Person = { userId: string; membershipId: string; name: string; role: string; status: 'active' | 'inactive'; signIn: string | null };
@@ -119,7 +119,7 @@ export function SchoolPeoplePanel({ schoolId }: { schoolId: string }) {
 
   async function act(e: FormEvent) {
     e.preventDefault();
-    if (!acting || !actReason.trim()) return;
+    if (!acting) return;
     setActBusy(true);
     const { person, action } = acting;
     const res = await stepUpFetch(`/api/control/users/${person.userId}/account-action`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, membershipId: person.membershipId, reason: actReason.trim() }) }).catch(() => null);
@@ -362,10 +362,10 @@ export function SchoolPeoplePanel({ schoolId }: { schoolId: string }) {
         {acting && (
           <form onSubmit={act} data-person-act={acting.action} className="flex flex-col gap-3">
             <p className="text-sm text-slate">{t(`login.act.${acting.action}.how` as MessageKey)}</p>
-            <Input id="person-act-reason" label={t('login.act.reason')} maxLength={300} value={actReason} onChange={(e) => setActReason(e.target.value)} required />
+            <Input id="person-act-reason" label={t('login.act.reason')} maxLength={300} value={actReason} onChange={(e) => setActReason(e.target.value)} />
             {actError && <p role="alert" className="text-sm font-semibold text-red-800">{actError}</p>}
             <div className="flex flex-wrap gap-2">
-              <button type="submit" data-person-act-confirm disabled={actBusy || !actReason.trim()} className={acting.action === 'reactivate' ? PRIMARY : DANGER}>
+              <button type="submit" data-person-act-confirm disabled={actBusy} className={acting.action === 'reactivate' ? PRIMARY : DANGER}>
                 {t(`login.act.${acting.action}` as MessageKey)}
               </button>
               <button type="button" className={TAP} onClick={() => setActing(null)}>

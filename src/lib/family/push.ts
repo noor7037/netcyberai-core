@@ -24,8 +24,8 @@ export const MAX_SUBSCRIPTIONS = 10;
 export const DROP_AFTER_FAILURES = 5;
 const TONIGHT_FROM_MINUTES = 18 * 60 + 30; // 18:30 in India
 
-// The page each kind opens: the school's part is in the parent area (behind the PIN); tonight's is the child's home.
-export const PUSH_PAGE: Record<NotifyKind, string> = { homework: '/family/parent', notices: '/family/parent', results: '/family/parent', tonight: '/family', future_deadline: FUTURE_PAGE, future_new: FUTURE_PAGE };
+// The page each kind opens: the school's everyday part, which needs no PIN (C685); tonight's is the child's home.
+export const PUSH_PAGE: Record<NotifyKind, string> = { homework: '/family/school', notices: '/family/school', results: '/family/school', tonight: '/family', future_deadline: FUTURE_PAGE, future_new: FUTURE_PAGE };
 
 export type SubscribeResult = { ok: true } | { ok: false; reason: 'bad_subscription' };
 

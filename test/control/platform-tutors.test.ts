@@ -22,9 +22,9 @@ afterAll(async () => {
 });
 
 describe('the platform tutors in Control', () => {
-  it('needs a reason and whole words; nothing is written or audited before that', async () => {
+  it('needs whole words and a reason that fits; nothing is written or audited before that', async () => {
     const before = (await readPlatformTutors(db.pg)).length;
-    expect(await savePlatformTutor(db.pg, by, { ...words, reason: '' })).toEqual({ ok: false, code: 'reason_required' });
+    expect(await savePlatformTutor(db.pg, by, { ...words, reason: 'x'.repeat(201) })).toEqual({ ok: false, code: 'reason_required' });
     expect(await savePlatformTutor(db.pg, by, { ...words, nameHi: '', reason: 'New subject' })).toEqual({ ok: false, code: 'bad_value' });
     expect(await savePlatformTutor(db.pg, by, { ...words, subject: 'astrology', reason: 'New subject' })).toEqual({ ok: false, code: 'bad_value' });
     expect(await savePlatformTutor(db.pg, by, { ...words, language: 'fr', reason: 'New subject' })).toEqual({ ok: false, code: 'bad_value' });

@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { writeEntitlementAudit } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
 import { isModuleId, type ModuleId } from '@/lib/contracts/modules';
@@ -31,7 +32,6 @@ export const TRIAL_READERS = ['principal', 'school_admin'] as const;
 
 export const addDays = (isoDay: string, n: number) => new Date(Date.parse(`${isoDay}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 export const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
-const cleanReason = (v: unknown) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '');
 // The same lock as the payment check and a recorded payment: a free month, a payment and the check never cross.
 const lockSchool = (db: Sql, schoolId: string) => db.query(`select pg_advisory_xact_lock(hashtext($1))`, [`billing:${schoolId}`]);
 
@@ -150,8 +150,8 @@ export type ExtendTrialResult = { ok: true; endsOn: string } | { ok: false; reas
 // ever, and only before it has paid (a school that pays gets complimentary modules instead, C212).
 export async function startTrial(db: Sql, by: By, schoolId: string, input: { endsOn?: unknown; planId?: unknown; reason: unknown }, today: string = indiaDate()): Promise<StartTrialResult> {
   if (!isUuid(schoolId)) return { ok: false, reason: 'not_found' };
-  const reason = cleanReason(input.reason);
-  if (reason.length < 3 || reason.length > 500) return { ok: false, reason: 'reason' };
+  const reason = optionalReason(input.reason, 500);
+  if (!reason) return { ok: false, reason: 'reason' };
   const endsOn = input.endsOn === undefined || input.endsOn === null || input.endsOn === '' ? addDays(today, TRIAL_DAYS) : input.endsOn;
   if (!isIsoDate(endsOn) || endsOn <= today || daysBetween(today, endsOn) > MAX_TRIAL_DAYS) return { ok: false, reason: 'ends_on' };
   const chosen = input.planId === undefined || input.planId === null || input.planId === '' ? null : input.planId;
@@ -184,12 +184,12 @@ export async function startTrial(db: Sql, by: By, schoolId: string, input: { end
   return { ok: true, endsOn, planId, modules };
 }
 
-// Moves the last day later: today or later, at most MAX_TRIAL_DAYS after day 0, with a reason. Until the nightly job
+// Moves the last day later: today or later, at most MAX_TRIAL_DAYS after day 0, with a reason or none (C685). Until the nightly job
 // has moved the school (so also on day 31 before it runs); after that the free month is over for good.
 export async function extendTrial(db: Sql, by: By, schoolId: string, input: { endsOn: unknown; reason: unknown }, today: string = indiaDate()): Promise<ExtendTrialResult> {
   if (!isUuid(schoolId)) return { ok: false, reason: 'not_found' };
-  const reason = cleanReason(input.reason);
-  if (reason.length < 3 || reason.length > 500) return { ok: false, reason: 'reason' };
+  const reason = optionalReason(input.reason, 500);
+  if (!reason) return { ok: false, reason: 'reason' };
   await lockSchool(db, schoolId);
   const row = (await db.query(`select starts_on::text as starts_on, ends_on::text as ends_on, ended_at from school_trials where school_id = $1 for update`, [schoolId])).rows[0];
   if (!row) return { ok: false, reason: (await db.query(`select 1 from schools where school_id = $1`, [schoolId])).rows[0] ? 'no_trial' : 'not_found' };

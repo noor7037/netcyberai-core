@@ -24,7 +24,6 @@ export function TutorsPanel({ initial, lang }: { initial: readonly ControlTutor[
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
-  const reasonOk = reason.trim().length >= 3;
   const words = (d: Draft) => [d.nameEn, d.nameHi].every((s) => s.trim().length >= 1 && s.trim().length <= 40) && [d.styleEn, d.styleHi].every((s) => s.trim().length >= 1 && s.trim().length <= 140);
 
   const send = async (body: Record<string, unknown>) => {
@@ -43,11 +42,10 @@ export function TutorsPanel({ initial, lang }: { initial: readonly ControlTutor[
   };
   const save = async () => {
     if (!draft) return;
-    if (!words(draft) || !reasonOk) return setNote({ ok: false, text: t('control.family.tutors.need') });
+    if (!words(draft)) return setNote({ ok: false, text: t('control.family.tutors.need') });
     await send({ key: draft.key, nameEn: draft.nameEn.trim(), nameHi: draft.nameHi.trim(), styleEn: draft.styleEn.trim(), styleHi: draft.styleHi.trim(), subject: draft.subject || null, language: draft.language, enabled: draft.enabled });
   };
   const toggle = async (x: ControlTutor) => {
-    if (!reasonOk) return setNote({ ok: false, text: t('control.family.tutors.need') });
     await send({ key: x.key, nameEn: x.nameEn, nameHi: x.nameHi, styleEn: x.styleEn, styleHi: x.styleHi, subject: x.subject, language: x.language, enabled: !x.enabled });
   };
 

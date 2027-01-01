@@ -11,7 +11,7 @@ import { familyApi } from './client';
 import { ExamTimetable } from './ExamTimetable';
 import { SchoolText } from './SchoolText';
 import { OwnBest } from './SchoolProgress';
-import { SchoolPtm } from './SchoolPtm';
+import { SchoolPtm } from './parent/LazyLearning';
 import { SchoolCertificates } from './SchoolCertificates';
 import { SchoolFees } from './SchoolFees';
 import { sameInkOnBothSides } from '@/lib/family/day-text';
@@ -20,7 +20,8 @@ import { sameInkOnBothSides } from '@/lib/family/day-text';
 // is on NetCyberAI, the school's office gives the parent a Family app code and the parent connects here. Then each of
 // the guardian's children at the school can be matched to a child in this app (the parent chooses; nothing is merged
 // by guess), and the school's part shows. Disconnecting takes the school's part away at once; the app's own learning
-// stays.
+// stays. C685: the everyday part of it (homework, notices, the daily message, fees, meetings) also opens without the PIN,
+// at /family/school (SchoolOpen.tsx), from the lists exported here.
 
 export type SchoolLinkView = { linkId: string; schoolId?: string; school: LinkedSchool; pairs: { studentId: string; childId: string }[] };
 
@@ -29,7 +30,7 @@ const rupees = (minor: number) => new Intl.NumberFormat('en-IN', { style: 'curre
 const day = (iso: string, lang: 'en' | 'hi') => sameInkOnBothSides(new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)));
 
 // The homework the school set for a matched child's class and section (C329), read only.
-function HomeworkList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolHomework[] }) {
+export function HomeworkList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolHomework[] }) {
   return (
     <div className="flex flex-col gap-1" data-school-homework>
       <p className="text-sm font-semibold text-slate">{w['fam.school.homework']}</p>
@@ -62,7 +63,7 @@ function HomeworkList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: 
 // The school's Daily Pulse for a matched child's class (C336, R9), newest first. With the school's consent for messages
 // the parent answers it here, as they would by WhatsApp ("1" understood, "2" needs help), and the teacher sees it;
 // without it, read only (C230-AD).
-function PulseList({ w, lang, linkId, studentId, pulse }: { w: Words; lang: 'en' | 'hi'; linkId: string; studentId: string; pulse: { items: SchoolPulse[]; canAnswer: boolean } }) {
+export function PulseList({ w, lang, linkId, studentId, pulse }: { w: Words; lang: 'en' | 'hi'; linkId: string; studentId: string; pulse: { items: SchoolPulse[]; canAnswer: boolean } }) {
   const router = useRouter();
   const [busy, setBusy] = useState('');
   const [error, setError] = useState<Record<string, string>>({});
@@ -152,7 +153,7 @@ function ConnectForm({ w, again }: { w: Words; again: boolean }) {
 }
 
 // The notices the school sent for a matched child's class or the whole school (C331), read only.
-function NoticeList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolNotice[] }) {
+export function NoticeList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolNotice[] }) {
   return (
     <div className="flex flex-col gap-1" data-school-notices>
       <p className="text-sm font-semibold text-slate">{w['fam.school.notices']}</p>
@@ -175,7 +176,7 @@ function NoticeList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: Sc
 }
 
 // The events the school invited the family to (C331), soonest first; a cancelled one says so.
-function EventList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolEvent[] }) {
+export function EventList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolEvent[] }) {
   return (
     <div className="flex flex-col gap-1" data-school-events>
       <p className="text-sm font-semibold text-slate">{w['fam.school.events']}</p>
@@ -205,7 +206,7 @@ function EventList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: Sch
 const weekdayName = (iso: number, lang: 'en' | 'hi') => sameInkOnBothSides(new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, iso))));
 
 // The class's published timetable (C332), one line a day, read only.
-function Timetable({ w, lang, periods }: { w: Words; lang: 'en' | 'hi'; periods: SchoolPeriod[] }) {
+export function Timetable({ w, lang, periods }: { w: Words; lang: 'en' | 'hi'; periods: SchoolPeriod[] }) {
   const days = Array.from(new Set(periods.map((p) => p.weekday)));
   return (
     <div className="flex flex-col gap-1" data-school-timetable>

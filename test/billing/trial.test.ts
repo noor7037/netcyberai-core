@@ -125,12 +125,12 @@ describe('Control starts the free month', () => {
     expect(await platform((c) => trialHistory(c, A))).toMatchObject([{ kind: 'started', endsOn: day(30), endsOnBefore: null, planId: 'starter', actorName: 'Farid Founder', reason: 'made-up: agreed at the demo' }]);
   });
 
-  it('refuses a second free month, a school that already pays, a last day out of range, no reason, an unknown, retired or test schools’ plan', async () => {
+  it('refuses a second free month, a school that already pays, a last day out of range, a reason too long to keep (C685: none is fine), an unknown, retired or test schools’ plan', async () => {
     expect(await start(A)).toEqual({ ok: false, reason: 'trial_used' });
     await platform((c) => recordPayment(c, { userId: FOUNDER }, P, { amountMinor: 1500, paidOn: TODAY, coversUntil: day(60), reference: 'made-up UPI 1' }));
     expect(await start(P)).toEqual({ ok: false, reason: 'billed' });
     for (const endsOn of [TODAY, day(-1), day(91), 'tomorrow', '2026-02-30x']) expect(await start(B, { endsOn }), String(endsOn)).toEqual({ ok: false, reason: 'ends_on' });
-    expect(await start(B, { reason: '  a ' })).toEqual({ ok: false, reason: 'reason' });
+    expect(await start(B, { reason: 'a'.repeat(501) })).toEqual({ ok: false, reason: 'reason' });
     expect(await start(B, { planId: 'a-plan-that-does-not-exist' })).toEqual({ ok: false, reason: 'plan' });
     expect(await start(B, { planId: 7 })).toEqual({ ok: false, reason: 'plan' });
     await db.pg.query(`insert into plans (plan_id, name, grace_days, all_working_modules, retired_at, retired_by) values ('made-up-retired', 'Made-up Retired', 5, true, now(), $1)`, [FOUNDER]);
@@ -281,7 +281,7 @@ describe('the nightly move to the school’s plan', () => {
     const extend = (school: string, endsOn: unknown, today = TODAY, reason = 'made-up: the trust meets next week') => platform((c) => extendTrial(c, founder, school, { endsOn, reason }, today));
     // B's last day is day 45.
     for (const endsOn of [day(45), day(44), day(91), 'later']) expect(await extend(B, endsOn), String(endsOn)).toEqual({ ok: false, reason: 'ends_on' });
-    expect(await extend(B, day(55), TODAY, 'no')).toEqual({ ok: false, reason: 'reason' });
+    expect(await extend(B, day(55), TODAY, 'a'.repeat(501))).toEqual({ ok: false, reason: 'reason' });
     expect(await extend(N, day(55))).toEqual({ ok: false, reason: 'no_trial' });
     expect(await extend('c2260000-0000-4000-8000-000000000099', day(55))).toEqual({ ok: false, reason: 'not_found' });
     expect(await extend(B, day(55))).toEqual({ ok: true, endsOn: day(55) });

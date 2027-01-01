@@ -164,7 +164,7 @@ describe('a school’s own AI-marking page limit', () => {
     expect((await put({ moduleId: 'fees', enabled: true, clearLimit: 'ai_marking_pages' })).status).toBe(400); // Fees has no such limit
     expect((await put({ moduleId: 'exams', clearLimit: 'ai_marking_pages' })).status).toBe(400); // would otherwise switch the module off
     expect((await clear({ limits: { ai_marking_pages: 1 } })).status).toBe(400);
-    expect((await clear({ reason: 'x' })).status).toBe(400); // a reason is required
+    expect((await clear({ reason: 'x'.repeat(501) })).status).toBe(400); // optional (C685), but never longer than its record
     expect((await row()).limits).toEqual({ ai_marking_pages: 2000 });
   });
 

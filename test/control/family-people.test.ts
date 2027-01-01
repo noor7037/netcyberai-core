@@ -173,7 +173,7 @@ describe('staff preview from the people list', () => {
     expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: 'x' }))).status).toBe(401);
     expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: 'x' }, principal))).status).toBe(403);
     expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: 'x' }, founderAal1))).status).toBe(403);
-    expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: '' }, founder))).status).toBe(400);
+    expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: 'x'.repeat(301) }, founder))).status).toBe(400);
     expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: 'My own test account' }, founder))).status).toBe(200);
     expect((await previewAddPost(req('/api/control/apps/preview/add', { accountId: ASHA, reason: 'again' }, founder))).status).toBe(409);
     expect((await people('asha')).rows[0].preview).toBe(true);

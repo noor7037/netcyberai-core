@@ -151,6 +151,26 @@ export async function linkedSchool(claims: Claims, linkId: string, matched: read
   }
 }
 
+// C685: what /family/school shows without the parent PIN: the school's part for the one child using the app now, as the
+// guardian. A child may be holding this phone, so results never come with it: `results` only says where they open,
+// 'open' while the school lets children see their own (the child's results page, as before), 'pin' while it does not (the
+// parent area), null with none published. The child's fees, meetings and daily message each have their own route.
+export type OpenSchool = { linkId: string; schoolName: string; child: Omit<LinkedSchool['children'][number], 'results'>; results: 'open' | 'pin' | null };
+export async function schoolWithoutPin(claims: Claims, links: readonly FamilySchoolLink[], childId: string): Promise<OpenSchool[]> {
+  const out: OpenSchool[] = [];
+  for (const l of links) {
+    const studentId = l.children.find((c) => c.childId === childId)?.studentId;
+    if (!studentId) continue;
+    const school = await linkedSchool(claims, l.linkId, [studentId]);
+    const own = school?.children.find((c) => c.studentId === studentId);
+    if (!school || !own) continue;
+    const { results, ...child } = own;
+    const today = results && results.length > 0 ? await schoolTodayFor(claims, [l], childId, { withResults: true }) : null;
+    out.push({ linkId: l.linkId, schoolName: school.schoolName, child, results: !results || results.length === 0 ? null : today?.myResults ? 'open' : 'pin' });
+  }
+  return out;
+}
+
 // W14-G: the school's numbers for the parent area's Overview, from the same read the School tab uses (linkedSchool), so
 // nothing new is stored or asked of the school. Only the guardian's own children appear (the read decides), and a
 // family with no school link gets an empty list. Homework and results come only for a child this app has matched.
@@ -384,11 +404,12 @@ export async function readSeen(db: Sql, accountId: string): Promise<SeenRow[]> {
   return (rows as { link_id: string; kind: SchoolNewsKind; seen_at: Date }[]).map((r) => ({ linkId: r.link_id, kind: r.kind, seenAt: new Date(r.seen_at).toISOString() }));
 }
 
-// The parent has looked at the school's part: everything up to now is seen, for the account's own open link only.
-export async function markSchoolSeen(db: Sql, accountId: string, linkId: string): Promise<boolean> {
+// The parent has looked at the school's part: everything up to now is seen, for the account's own open link only. `kinds`:
+// only what the screen showed (C685: the page without the PIN shows no results).
+export async function markSchoolSeen(db: Sql, accountId: string, linkId: string, kinds: readonly SchoolNewsKind[] = NEWS_KINDS): Promise<boolean> {
   const own = (await db.query(`select 1 from family.school_links where link_id = $1 and account_id = $2 and revoked_at is null`, [linkId, accountId])).rows[0];
   if (!own) return false;
-  for (const kind of NEWS_KINDS) {
+  for (const kind of kinds) {
     await db.query(
       `insert into family.school_seen (account_id, link_id, kind, seen_at) values ($1, $2, $3, now()) on conflict (account_id, link_id, kind) do update set seen_at = excluded.seen_at`,
       [accountId, linkId, kind]

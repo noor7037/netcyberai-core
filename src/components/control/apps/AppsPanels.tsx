@@ -14,7 +14,7 @@ import { ErrorLine, Reason, ReasonButton, useChange } from './ChangeForm';
 export { ReasonButton };
 
 // The forms of Control → Apps (M1-7). Each posts to /api/control/apps/** and then reads the page again. Every change
-// asks for its reason; the server refuses one without. The whole-app switch asks twice, on the page (no browser
+// takes a reason if one is typed (C685). The whole-app switch asks twice, on the page (no browser
 // dialog). Words come from the message files.
 
 const toIso = (local: string): string | null => {
@@ -46,7 +46,7 @@ export function VersionForm({ app, current }: { app: AppId; current: number }) {
       <Reason id={`ver-reason-${app}`} value={reason} onChange={setReason} />
       <ErrorLine error={error} />
       <div>
-        <Button type="submit" variant="outline" disabled={busy || reason.trim() === ''}>
+        <Button type="submit" variant="outline" disabled={busy}>
           {busy ? t('control.apps.saving') : t('control.apps.save')}
         </Button>
       </div>
@@ -97,7 +97,7 @@ export function KillSwitch({ app, flag, live }: { app: AppId; flag: FlagRow | nu
           <Reason id={`kill-reason-${app}`} value={reason} onChange={setReason} />
           <ErrorLine error={error} />
           <div className="flex flex-wrap gap-2">
-            <Button type="submit" disabled={busy || reason.trim() === ''}>
+            <Button type="submit" disabled={busy}>
               {busy ? t('control.apps.saving') : turningOff ? t('control.apps.kill.yesOff') : t('control.apps.kill.yesOn')}
             </Button>
             <Button type="button" variant="outline" onClick={() => setConfirming(false)}>
@@ -186,7 +186,7 @@ export function FlagEditor({ flag, label, live, schools, summary }: { flag: Flag
           <Reason id={`${id}-reason`} value={reason} onChange={setReason} />
           <ErrorLine error={error} />
           <div className="flex flex-wrap gap-2">
-            <Button type="submit" disabled={busy || reason.trim() === ''}>
+            <Button type="submit" disabled={busy}>
               {busy ? t('control.apps.saving') : t('control.apps.save')}
             </Button>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
@@ -235,7 +235,7 @@ export function BannerForm({ app }: { app: AppId }) {
       <Reason id={`${id}-reason`} value={reason} onChange={setReason} />
       <ErrorLine error={error} />
       <div>
-        <Button type="submit" variant="outline" disabled={busy || reason.trim() === '' || textEn.trim() === '' || textHi.trim() === '' || endsAt === ''}>
+        <Button type="submit" variant="outline" disabled={busy || textEn.trim() === '' || textHi.trim() === '' || endsAt === ''}>
           {busy ? t('control.apps.saving') : t('control.apps.banner.create')}
         </Button>
       </div>

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { requireStepUp } from '@/lib/auth/step-up';
+import { requireStepUp, STEP_UP_DAY_SECONDS } from '@/lib/auth/step-up';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireSuperAdmin } from '@/lib/auth/require-super-admin';
 import { withTenantContext } from '@/lib/auth/db';
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   const guard = await requireSuperAdmin(req);
   if ('error' in guard) return guard.error;
   // Viewing as a school asks for the authenticator again (F1-1b, C260).
-  const stepUp = await requireStepUp(req, guard.claims);
+  const stepUp = await requireStepUp(req, guard.claims, STEP_UP_DAY_SECONDS);
   if (stepUp) return stepUp;
 
   const body = await req.json().catch(() => null);

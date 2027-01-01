@@ -112,8 +112,8 @@ describe('on the real schema', () => {
     expect(all.map((s) => [s.schoolName, s.budgetPaise, s.spentPaise, s.delivered])).toEqual([['School A', null, 2596, 2], ['School B', 50000, 1298, 1]]);
   });
 
-  it('a school’s monthly limit is set by NetCyberAI staff with a reason, and the school reads it', async () => {
-    expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, 250000, '  '))).toEqual({ ok: false, reason: 'reason' });
+  it('a school’s monthly limit is set by NetCyberAI staff, with a reason or none (C685), and the school reads it', async () => {
+    expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, 250000, 'x'.repeat(301)))).toEqual({ ok: false, reason: 'reason' });
     expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, -5, 'x'))).toEqual({ ok: false, reason: 'amount' });
     expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, FOUNDER, 100, 'x'))).toEqual({ ok: false, reason: 'not_found' });
     expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, 250000, 'Agreed with the principal on the phone.'))).toEqual({ ok: true });
@@ -124,5 +124,11 @@ describe('on the real schema', () => {
     // Taken away again: nothing sends for the school.
     expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, null, 'The school asked to pause.'))).toEqual({ ok: true });
     expect((await asPrincipal((c) => schoolSpend(c, A))).budgetPaise).toBeNull();
+    // With no reason typed the limit is set, and the record says none was given (C685).
+    expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, 1000, '  '))).toEqual({ ok: true });
+    expect((await db.pg.query(`select a.after_state, r.reason from entitlement_change_reasons r join audit_log a on a.audit_id = r.audit_id where a.event_action = 'whatsapp.budget_set' and a.after_state ->> 'budgetPaise' = '1000'`)).rows).toEqual([
+      { after_state: { budgetPaise: 1000, reasoned: false }, reason: 'No reason given' },
+    ]);
+    expect(await platform((c) => setSchoolBudget(c, { userId: FOUNDER }, A, null, ''))).toEqual({ ok: true });
   });
 });

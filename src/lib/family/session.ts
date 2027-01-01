@@ -9,7 +9,8 @@ import { signFamilyToken, verifyFamilyToken } from '@/lib/auth/jwt';
 //                "Keep me signed in" (F1-1, C257; on by default, always in the Android app): it renews itself while
 //                used and ends after 180 days without use; switched off, the cookie ends when the browser closes and the
 //                session after 12 hours without use. Sign-out, a PIN change and "sign out everywhere" end it at once.
-//   ncf_parent   parent mode, after the parent PIN (docs/34 §9.1 rule 1): 10 minutes, bound to the same session.
+//   ncf_parent   parent mode, after the parent PIN (docs/34 §9.1 rule 1): 30 minutes (C685; ten cut a parent off in the
+//                middle of a form), bound to the same session.
 //   ncf_code     the email-code step: which email the code went to (10 minutes).
 //   ncf_child    which child is using the app now (one tap to switch); checked against the account's own children.
 //   ncf_lang     the parent's language choice, before and after sign-in.
@@ -28,7 +29,7 @@ export const FAMILY_SESSION_SHORT_TTL_SECONDS = 12 * 60 * 60;
 export function familyRenewAfterSeconds(keep: boolean | undefined): number {
   return keep === false ? 60 * 60 : 24 * 60 * 60;
 }
-export const FAMILY_PARENT_TTL_SECONDS = 10 * 60;
+export const FAMILY_PARENT_TTL_SECONDS = 30 * 60;
 export const FAMILY_CODE_TTL_SECONDS = 10 * 60;
 
 // `keep`: "Keep me signed in" (absent on tokens from before F1-1: kept). `issuedAt`: when this token was signed (seconds).

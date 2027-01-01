@@ -11,8 +11,8 @@ import { STEP_UP_KEYS } from './step-up-keys';
 // Step-up for sensitive actions (F1-1b, C260). A screen that saves a credential, opens a school as someone, or acts
 // on another person's sign-in sends its request with stepUpFetch instead of fetch. When the server answers
 // `step_up_required`, a dialog asks for the password and the authenticator's code (an emailed code for an account
-// without one), and the request is sent once more. The proof lasts 15 minutes, so the next sensitive action in that
-// time goes straight through. The dialog draws itself over the page; nothing on the screen changes shape. It is a
+// without one), and the request is sent once more. The proof lasts a day for viewing as a school and helping
+// with sign-ins, 15 minutes for keys and payment accounts (C685), and in that time the next one goes straight through. The dialog draws itself over the page; nothing on the screen changes shape. It is a
 // native dialog (Modal, showModal) so it sits above another dialog already open, such as "View as" (W14-B): a plain
 // fixed layer sat under that one's top layer, out of reach, and Escape closed both.
 

@@ -11,7 +11,7 @@ import { Table, type TableColumn } from '@/components/ui/Table';
 import type { MessageKey } from '@/lib/i18n';
 
 // Control → System Settings: the platform's own settings, each with its plain meaning and the screen that owns it.
-// W21-M6: a plain setting (a switch or a number) is changed here, inside the range its code accepts, with a reason;
+// W21-M6: a plain setting (a switch or a number) is changed here, inside the range its code accepts, with a reason or none (C685);
 // each save is audited. A list setting is changed on its own screen. A secret-looking setting shows "hidden".
 
 type Edit = { kind: 'switch'; current: boolean | null } | { kind: 'number'; min: number; max: number; whole: boolean; current: number | null };
@@ -187,7 +187,7 @@ export function SystemSettingsPanel({ tab }: { tab: 'here' | 'elsewhere' | 'chan
                 onChange={(e) => setValue(e.target.value)}
               />
             )}
-            <Input id="setting-reason" label={t('control.m6.reason')} helperText={t('control.m6.reasonHelp')} minLength={3} maxLength={200} required value={reason} onChange={(e) => setReason(e.target.value)} />
+            <Input id="setting-reason" label={t('control.m6.reason')} helperText={t('control.m6.reasonHelp')} maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
             {error && (
               <p role="alert" className="text-sm font-semibold text-red-800">
                 {error}

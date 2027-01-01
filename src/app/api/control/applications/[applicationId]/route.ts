@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireSuperAdmin } from '@/lib/auth/require-super-admin';
 import { withTenantContext } from '@/lib/auth/db';
@@ -28,8 +29,9 @@ export async function POST(req: NextRequest, { params }: { params: { application
   const body = await req.json().catch(() => null);
   const action = body?.action as Action;
   if (!ACTIONS.includes(action)) return NextResponse.json({ error: 'unknown_action' }, { status: 400 });
-  const reason = typeof body?.reason === 'string' ? body.reason.trim() : '';
-  if (action === 'reject' && (reason.length < 3 || reason.length > 1000)) {
+  // Kept with the application, never sent to the school: optional (C685).
+  const reason = optionalReason(body?.reason, 1000);
+  if (!reason) {
     return NextResponse.json({ error: 'reason_required' }, { status: 400 });
   }
   const actor: Actor = { userId: guard.claims.sub, role: guard.claims.role };

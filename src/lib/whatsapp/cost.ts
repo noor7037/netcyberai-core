@@ -1,3 +1,4 @@
+import { NO_REASON, optionalReason } from '@/lib/audit/optional-reason';
 import type { PoolClient } from 'pg';
 import { writeAuditLog, writeEntitlementAudit } from '@/lib/audit/log';
 import { indiaDate, isIsoDate } from '@/lib/time/india';
@@ -179,12 +180,12 @@ export type BudgetResult = { ok: true } | { ok: false; reason: 'amount' | 'reaso
 // As the platform role: NetCyberAI staff set a school's monthly limit, with why. null takes it away (nothing sends).
 export async function setSchoolBudget(db: PoolClient, by: { userId: string }, schoolId: string, budgetPaise: number | null, why: string): Promise<BudgetResult> {
   if (budgetPaise !== null && (!Number.isInteger(budgetPaise) || budgetPaise < 0 || budgetPaise > MAX_BUDGET_PAISE)) return { ok: false, reason: 'amount' };
-  const reason = why.trim().replace(/\s+/g, ' ').slice(0, 300);
+  const reason = optionalReason(why, 300);
   if (!reason) return { ok: false, reason: 'reason' };
   const before = (await db.query(`select monthly_budget_paise from schools where school_id = $1 for update`, [schoolId])).rows[0];
   if (!before) return { ok: false, reason: 'not_found' };
   await db.query(`update schools set monthly_budget_paise = $2 where school_id = $1`, [schoolId, budgetPaise]);
   // The reason is kept where only the founder reads it (entitlement_change_reasons, C124), never in the audit row (C224).
-  await writeEntitlementAudit(db, { schoolId, actorUserId: by.userId, actorRole: 'super_admin', eventAction: 'whatsapp.budget_set', targetType: 'schools', targetId: schoolId, beforeState: { budgetPaise: before.monthly_budget_paise === null ? null : Number(before.monthly_budget_paise) }, afterState: { budgetPaise, reasoned: true } }, reason);
+  await writeEntitlementAudit(db, { schoolId, actorUserId: by.userId, actorRole: 'super_admin', eventAction: 'whatsapp.budget_set', targetType: 'schools', targetId: schoolId, beforeState: { budgetPaise: before.monthly_budget_paise === null ? null : Number(before.monthly_budget_paise) }, afterState: { budgetPaise, reasoned: reason !== NO_REASON } }, reason);
   return { ok: true };
 }
