@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { writeEntitlementAudit } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
 import { canWrite, isAlwaysOn, isModuleEnabled, type AccessMode, type EntitlementChange, type EntitlementHistoryEntry, type ModuleEntitlement, type SchoolEntitlements } from '@/lib/contracts/entitlements';
@@ -114,8 +115,8 @@ export async function changeModuleEntitlement(
     if (change.limits !== undefined) return { ok: false, error: 'set a limit or clear one, not both' };
     if (typeof clearKey !== 'string' || !CLEARABLE_LIMITS[change.moduleId]?.includes(clearKey)) return { ok: false, error: 'unknown limit' };
   }
-  const reason = typeof change.reason === 'string' ? change.reason.trim() : '';
-  if (reason.length < 3 || reason.length > 500) return { ok: false, error: 'a reason of 3 to 500 characters is required' };
+  const reason = optionalReason(change.reason, 500);
+  if (!reason) return { ok: false, error: 'a reason is at most 500 characters' };
 
   const { rows: before } = await db.query(
     `select enabled, source, limits from school_module_entitlements where school_id = $1 and module_id = $2`,
@@ -165,8 +166,8 @@ export async function changeSchoolAccess(db: Sql, change: AccessChange, actor: {
   if (change.plan !== undefined && !/^[a-z0-9_-]{1,40}$/.test(change.plan)) return { ok: false, error: 'plan must be a short id' };
   const grace = change.accessMode === 'grace' ? change.graceEndsAt : null;
   if (change.accessMode === 'grace' && (!grace || Number.isNaN(Date.parse(grace)))) return { ok: false, error: 'grace needs an end date' };
-  const reason = typeof change.reason === 'string' ? change.reason.trim() : '';
-  if (reason.length < 3 || reason.length > 500) return { ok: false, error: 'a reason of 3 to 500 characters is required' };
+  const reason = optionalReason(change.reason, 500);
+  if (!reason) return { ok: false, error: 'a reason is at most 500 characters' };
 
   const { rows: before } = await db.query(`select plan, access_mode, grace_ends_at from school_entitlements where school_id = $1`, [change.schoolId]);
   const { rows } = await db.query(

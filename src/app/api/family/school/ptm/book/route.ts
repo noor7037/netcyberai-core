@@ -1,16 +1,16 @@
 import { familyClaims } from '@/lib/family/db';
 import { NextRequest, NextResponse } from 'next/server';
-import { familyRead, jsonBody, requireParent } from '@/lib/family/request';
+import { familyRead, jsonBody, requireParentPhone } from '@/lib/family/request';
 import { activeLinks, bookSchoolPtm, ptmNotifyFor } from '@/lib/family/school';
 
-// The parent books a time with a teacher of their child (W20-E, H5). Body: { linkId, studentId, slotId }. As the link's
-// guardian: the school's parent rules and the unique slot decide. taken (someone else has it), already_booked (this
+// The parent books a time with a teacher of their child (W20-E, H5), without the PIN (C685); cancelling asks for it.
+// Body: { linkId, studentId, slotId }. As the link's guardian: the school's parent rules and the unique slot decide. taken (someone else has it), already_booked (this
 // guardian has a time with that teacher), not_open (the meeting is over), not_found (anything not theirs to book).
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const uuid = (v: unknown) => (typeof v === 'string' && UUID.test(v) ? v : null);
 
 export async function POST(req: NextRequest) {
-  const g = await requireParent(req);
+  const g = await requireParentPhone(req);
   if (g.error) return g.error;
   const body = await jsonBody(req);
   const linkId = uuid(body.linkId);

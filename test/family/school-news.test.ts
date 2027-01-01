@@ -141,6 +141,14 @@ describe('what is new from the school (C338)', () => {
     expect(await post('/api/family/notify', { kind: 'marks', on: false })).toEqual({ status: 400, body: { error: 'bad_request' } });
   });
 
+  it('the page without the PIN marks only what it shows: results stay new until they are opened (C685)', async () => {
+    const before = await news();
+    expect(before.results).toBeGreaterThan(0);
+    expect((await post('/api/family/school/seen', { linkId: link, kinds: ['homework', 'notices'] }, { parent: false })).status).toBe(200);
+    expect(await news()).toEqual({ homework: 0, notices: 0, results: before.results, total: before.results });
+    for (const kinds of [[], ['marks'], 'results']) expect((await post('/api/family/school/seen', { linkId: link, kinds })).status).toBe(400);
+  });
+
   it('the parent looking at the school’s part makes it seen; what comes after is new again', async () => {
     expect(await post('/api/family/school/seen', { linkId: link })).toEqual({ status: 200, body: { ok: true } });
     expect(await news()).toEqual({ homework: 0, notices: 0, results: 0, total: 0 });
@@ -160,8 +168,8 @@ describe('what is new from the school (C338)', () => {
     await q(`delete from family.school_links where link_id = $1`, [other]);
   });
 
-  it('only the parent marks seen or turns kinds off, and only for the account’s own link', async () => {
-    expect((await post('/api/family/school/seen', { linkId: link }, { parent: false })).status).toBe(403);
+  it('marking seen needs no PIN, turning a kind off does, and only for the account’s own link', async () => {
+    expect((await post('/api/family/school/seen', { linkId: link }, { parent: false })).status).toBe(200);
     expect((await post('/api/family/notify', { kind: 'homework', on: false }, { parent: false })).status).toBe(403);
     expect(await post('/api/family/school/seen', { linkId: link }, { account: OTHER })).toEqual({ status: 404, body: { error: 'not_found' } });
     expect(await fam(async (c: { query: (s: string) => Promise<{ rows: unknown[] }> }) => (await c.query(`select * from family.school_seen`)).rows, OTHER)).toEqual([]);

@@ -15,7 +15,8 @@ import {
 // The guard of every /api/family/** route (M1-2, C248). It reads the family's own cookie and nothing else: a staff
 // session (nca_access) is never looked at, so it is refused here, and staff routes never read ncf_session, so a family
 // session is refused there. Parent-only actions (settings, consents, children, answers, deleting the account) also need
-// parent mode, which only the parent PIN opens (docs/34 §9.1 rule 1).
+// parent mode, which only the parent PIN opens (docs/34 §9.1 rule 1). The school's everyday part (homework, notices, the
+// daily message, fees, booking a meeting) needs the parent's phone but no PIN (C685, requireParentPhone).
 
 export type FamilyGuard = { session: FamilySession; error?: undefined } | { session?: undefined; error: NextResponse };
 
@@ -25,11 +26,17 @@ export async function requireFamily(req: NextRequest): Promise<FamilyGuard> {
   return { session };
 }
 
-export async function requireParent(req: NextRequest): Promise<FamilyGuard> {
+// The parent's own phone, with or without the PIN. A child's own phone never opens the parent's things (C342).
+export async function requireParentPhone(req: NextRequest): Promise<FamilyGuard> {
   const g = await requireFamily(req);
   if (g.error) return g;
-  // A child's own phone never opens the parent's things (C342): they are on the parent's phone.
   if (g.session.device) return { error: NextResponse.json({ error: 'child_phone' }, { status: 403 }) };
+  return g;
+}
+
+export async function requireParent(req: NextRequest): Promise<FamilyGuard> {
+  const g = await requireParentPhone(req);
+  if (g.error) return g;
   if (!(await verifyParentMode(req.cookies.get(FAMILY_PARENT_COOKIE)?.value, g.session))) {
     return { error: NextResponse.json({ error: 'parent_pin_required' }, { status: 403 }) };
   }

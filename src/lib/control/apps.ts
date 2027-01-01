@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import { APP_IDS, FLAG_AUDIENCES, WHOLE_APP, type AppFlag, type AppId, type BannerTone, type FlagAudience } from '@/lib/contracts/app-flags';
@@ -211,7 +212,7 @@ export function parseFlagInput(body: unknown, now: Date = new Date()): Done<{ va
   const module = text(b.module);
   if (module !== WHOLE_APP && !MODULE.test(module)) return { ok: false, code: 'module' };
   if (typeof b.enabled !== 'boolean') return { ok: false, code: 'enabled' };
-  const reason = parseReason(b.reason);
+  const reason = optionalReason(b.reason, REASON_MAX);
   if (!reason) return { ok: false, code: 'reason' };
   const audience = (b.audience ?? 'everyone') as FlagAudience;
   if (!(FLAG_AUDIENCES as readonly string[]).includes(audience)) return { ok: false, code: 'audience' };
@@ -267,7 +268,7 @@ export function parseMinShell(body: unknown): Done<{ app: AppId; minShell: numbe
   if (!isApp(b.app)) return { ok: false, code: 'app' };
   const v = b.minShellVersion;
   if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > 1_000_000) return { ok: false, code: 'version' };
-  const reason = parseReason(b.reason);
+  const reason = optionalReason(b.reason, REASON_MAX);
   if (!reason) return { ok: false, code: 'reason' };
   return { ok: true, app: b.app, minShell: v, reason };
 }
@@ -294,7 +295,7 @@ export function parseBannerInput(body: unknown): Done<{ app: AppId; tone: Banner
   const starts = b.startsAt === undefined || b.startsAt === null || b.startsAt === '' ? new Date() : new Date(String(b.startsAt));
   const ends = new Date(String(b.endsAt));
   if (Number.isNaN(starts.getTime()) || Number.isNaN(ends.getTime()) || ends.getTime() <= starts.getTime()) return { ok: false, code: 'dates' };
-  const reason = parseReason(b.reason);
+  const reason = optionalReason(b.reason, REASON_MAX);
   if (!reason) return { ok: false, code: 'reason' };
   return { ok: true, app: b.app, tone, textEn, textHi, startsAt: starts.toISOString(), endsAt: ends.toISOString(), reason };
 }
@@ -311,7 +312,7 @@ export function parseWithReason(body: unknown, idKey: string): Done<{ id: string
   const b = (body ?? {}) as Record<string, unknown>;
   const id = text(b[idKey]);
   if (!UUID.test(id)) return { ok: false, code: 'id' };
-  const reason = parseReason(b.reason);
+  const reason = optionalReason(b.reason, REASON_MAX);
   if (!reason) return { ok: false, code: 'reason' };
   return { ok: true, id: id.toLowerCase(), reason };
 }

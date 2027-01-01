@@ -178,9 +178,9 @@ describe('plans through Control', () => {
 describe('a school’s subscription through Control', () => {
   const post = (schoolId: string, body: unknown) => subscriptionPost(req(`/api/control/schools/${schoolId}/subscription`, body, founder), at(schoolId));
 
-  it('“Change plan” needs a reason and a plan that exists, and puts the school in the address on it', async () => {
-    const noReason = await post(SCHOOL, { action: 'plan', planId: 'made-up-yearly', reason: ' ' });
-    expect([noReason.status, (await noReason.json()).code]).toEqual([400, 'reason']);
+  it('“Change plan” needs a plan that exists, and puts the school in the address on it', async () => {
+    const longReason = await post(SCHOOL, { action: 'plan', planId: 'made-up-yearly', reason: 'x'.repeat(501) });
+    expect([longReason.status, (await longReason.json()).code]).toEqual([400, 'reason']);
     const noPlan = await post(SCHOOL, { action: 'plan', planId: 'no-such-plan', reason: 'a made-up reason' });
     expect([noPlan.status, (await noPlan.json()).code]).toEqual([400, 'plan']);
     expect((await post(randomUUID(), { action: 'plan', planId: 'made-up-yearly', reason: 'a made-up reason' })).status).toBe(404);
@@ -279,10 +279,10 @@ describe('a school’s terms and the amount due through Control (C212)', () => {
     expect((await read()).amount).toMatchObject({ period: 'month', pricePerStudentMinor: 2500, grossMinor: 25000, discountMinor: 3125, amountMinor: 21875 });
   });
 
-  it('ending a term needs a reason and a day not past; the amount follows', async () => {
+  it('ending a term needs a day not past; the amount follows', async () => {
     const discount = (await read()).terms.find((t: { kind: string }) => t.kind === 'discount');
-    const noReason = await post(SCHOOL, { action: 'end_term', termId: discount.termId, endsOn: day(-1), reason: '' });
-    expect([noReason.status, (await noReason.json()).code]).toEqual([400, 'reason']);
+    const longReason = await post(SCHOOL, { action: 'end_term', termId: discount.termId, endsOn: day(-1), reason: 'x'.repeat(501) });
+    expect([longReason.status, (await longReason.json()).code]).toEqual([400, 'reason']);
     const past = await post(SCHOOL, { action: 'end_term', termId: discount.termId, endsOn: day(-2), reason: 'into the past' });
     expect([past.status, (await past.json()).code]).toEqual([400, 'ends_on']);
     expect((await post(OTHER, { action: 'end_term', termId: discount.termId, endsOn: day(-1), reason: 'another school’s term' })).status).toBe(404);

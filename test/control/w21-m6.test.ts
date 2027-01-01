@@ -231,7 +231,7 @@ describe('Compliance: the desk and a request marked done', () => {
 });
 
 describe('System settings: saved inside the range, refused outside it', () => {
-  it('saves a number and a switch with a reason, audited; refuses a bad value, an unlisted key and no reason', async () => {
+  it('saves a number and a switch with a reason, audited; refuses a bad value, an unlisted key and a reason too long', async () => {
     const save = (body: unknown) => call(settingsRoute.POST, '/api/control/system-settings', { body });
     expect((await save({ key: 'family.tutor.text_turns_per_day', value: 25, reason: 'Pilot families asked for more' })).status).toBe(200);
     expect((await save({ key: 'leads.auto_reply', value: false, reason: 'Founder replies by hand this week' })).status).toBe(200);
@@ -241,13 +241,17 @@ describe('System settings: saved inside the range, refused outside it', () => {
     expect(audit).toHaveLength(2);
     expect(audit[0]).toMatchObject({ school_id: null, actor_user_id: FOUNDER, target_id: 'family.tutor.text_turns_per_day', after_state: { key: 'family.tutor.text_turns_per_day', value: 25, change_reason: 'Pilot families asked for more' } });
 
+    // C685: with nothing typed the change is saved, and the record says so.
+    expect((await save({ key: 'family.tutor.text_turns_per_day', value: 25 })).status).toBe(200);
+    expect((await auditRows('control.setting_changed')).at(-1)?.after_state).toMatchObject({ value: 25, change_reason: 'No reason given' });
+
     expect((await save({ key: 'family.tutor.text_turns_per_day', value: 10_001, reason: 'too many' })).body.code).toBe('bad_value');
     expect((await save({ key: 'family.tutor.text_turns_per_day', value: 2.5, reason: 'not whole' })).body.code).toBe('bad_value');
     expect((await save({ key: 'control.alert.ai_failure_share', value: 1.5, reason: 'over one' })).body.code).toBe('bad_value');
     expect((await save({ key: 'family.tutor.text_turns_per_day', value: '25', reason: 'a string' })).body.code).toBe('bad_value');
     expect((await save({ key: 'content.pilot_scope', value: 1, reason: 'a list setting' })).status).toBe(404);
-    expect((await save({ key: 'family.tutor.text_turns_per_day', value: 30, reason: ' ' })).body.code).toBe('reason_required');
-    expect(await auditRows('control.setting_changed')).toHaveLength(2);
+    expect((await save({ key: 'family.tutor.text_turns_per_day', value: 30, reason: 'x'.repeat(201) })).body.code).toBe('reason_required');
+    expect(await auditRows('control.setting_changed')).toHaveLength(3);
     expect((await q(`select value from control.settings where key = 'family.tutor.text_turns_per_day'`))[0].value).toBe(25);
 
     const list = await call(settingsRoute.GET, '/api/control/system-settings');
@@ -267,7 +271,7 @@ describe('Templates: an email template edited, previewed and used', () => {
     expect(preview.body.preview.html).toContain('We have your request for [schoolName].');
     expect((await post({ action: 'save', ...words, body: 'Hi {parentPhone}', reason: 'unknown value' })).body.code).toBe('unknown_value');
     expect((await post({ action: 'save', ...words, template: 'application_code', reason: 'not editable' })).status).toBe(404);
-    expect((await post({ action: 'save', ...words })).body.code).toBe('reason_required');
+    expect((await post({ action: 'save', ...words, reason: 'x'.repeat(201) })).body.code).toBe('reason_required');
     expect((await post({ action: 'save', ...words, reason: 'Warmer first words' })).status).toBe(200);
 
     const audit = await auditRows('email.template_changed');
@@ -313,7 +317,7 @@ describe('WhatsApp: per school, the held queue and a release', () => {
     expect(held(PILOT)).toMatchObject({ releasable: false, heldBy: 'pilot' });
 
     const release = (logId: string, reason = 'The job stopped after a network fault') => call(waRoute.POST, '/api/control/whatsapp/schools', { body: { action: 'release', logId, reason } });
-    expect((await release(READY, '')).status).toBe(400);
+    expect((await release(READY, 'x'.repeat(201))).status).toBe(400);
     expect((await release(QUIET)).body.code).toBe('quiet_hours');
     expect((await release(PILOT)).body.code).toBe('pilot');
     expect((await release(randomUUID())).status).toBe(404);

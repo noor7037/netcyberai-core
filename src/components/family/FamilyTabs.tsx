@@ -29,7 +29,7 @@ const ICON: Record<DockTab, string> = {
 };
 // The screens each tab holds besides its own: the tab stays lit on them.
 const UNDER: Record<DockTab, readonly string[]> = {
-  home: ['/family/progress', '/family/results'],
+  home: ['/family/progress', '/family/results', '/family/school'],
   study: ['/family/study', '/family/understand', '/family/english', '/family/tech', '/family/draw', '/family/future'],
   ask: ['/family/ask', '/family/tutors'],
 };

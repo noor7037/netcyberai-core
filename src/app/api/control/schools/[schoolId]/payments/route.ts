@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: { schoolId: s
   const reason = text(body?.reason, 300);
   if (body?.action === 'access' && typeof body.allowed === 'boolean') {
     const done = await paymentsPlatform((p) => setGatewayAccess(p, { userId: guard.claims.sub }, params.schoolId, 'razorpay', body.allowed as boolean, reason));
-    return done ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'a reason is needed', code: 'reason' }, { status: 400 });
+    return done ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'the gateway was not changed', code: 'reason' }, { status: 400 });
   }
   if (body?.action === 'test' && (body.mode === 'test' || body.mode === 'live')) {
     const result = await testGateway(params.schoolId, body.mode);

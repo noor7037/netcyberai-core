@@ -262,6 +262,11 @@ export class FakeSupabase {
     return {
       auth: {
         admin: {
+          // No sign-in account behind the id: what a founder's help then answers is its own ("no email"), past the guards.
+          async getUserById() {
+            await tick();
+            return { data: { user: null }, error: { message: 'User not found', status: 404 } };
+          },
           mfa: {
             async listFactors({ userId }: { userId: string }) {
               await tick();

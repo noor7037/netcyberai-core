@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import type { Sql } from '@/lib/jobs/types';
 import { writeAuditLog } from '@/lib/audit/log';
 import { SPEND_ALERT_MAX_USD } from '@/lib/ai/gateway/upkeep';
@@ -65,7 +66,6 @@ const editableByKey = new Map(EDITABLE_SETTINGS.map((s) => [s.key, s]));
 const HIDDEN_WORDS = /key|secret|token|password/i;
 export const looksSecret = (key: string) => HIDDEN_WORDS.test(key);
 const VALUE_CHARS = 300;
-export const SETTING_REASON_MIN = 3;
 export const SETTING_REASON_MAX = 200;
 
 export type SettingRow = {
@@ -108,13 +108,13 @@ export async function listSystemSettings(db: Sql): Promise<SettingRow[]> {
 
 export type SaveSettingResult = { ok: true } | { ok: false; code: 'unknown_key' | 'bad_value' | 'reason_required' };
 
-// One setting saved, with a reason: refused when the key is not editable here or the value is outside its range.
+// One setting saved, with a reason or none (C685): refused when the key is not editable here or the value is outside its range.
 // One platform audit row, the value before and after, the founder's reason beside them (as Control → Apps does).
 export async function saveSystemSetting(db: Sql, by: { userId: string }, raw: { key?: unknown; value?: unknown; reason?: unknown }): Promise<SaveSettingResult> {
   const spec = typeof raw.key === 'string' ? editableByKey.get(raw.key) : undefined;
   if (!spec || looksSecret(spec.key)) return { ok: false, code: 'unknown_key' };
-  const reason = typeof raw.reason === 'string' ? raw.reason.trim() : '';
-  if (reason.length < SETTING_REASON_MIN || reason.length > SETTING_REASON_MAX) return { ok: false, code: 'reason_required' };
+  const reason = optionalReason(raw.reason, SETTING_REASON_MAX);
+  if (!reason) return { ok: false, code: 'reason_required' };
   let value: unknown;
   if (spec.kind === 'switch') {
     if (typeof raw.value !== 'boolean') return { ok: false, code: 'bad_value' };

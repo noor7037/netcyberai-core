@@ -88,7 +88,10 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [remember, setRemember] = useState(false);
+  // "Don't ask for a code on this device": on for the emailed code (C685: a teacher signs in on the same phone or laptop
+  // every day, and the password is still asked), off for the authenticator, which guards the most.
+  const [rememberCode, setRememberCode] = useState(true);
+  const [rememberAuth, setRememberAuth] = useState(false);
   // F1-1 (C257): "Keep me signed in" (on unless switched off), "Remember my email or mobile number on this device"
   // (only the identifier, in this browser's storage), and "Show password".
   const [keep, setKeep] = useState(true);
@@ -246,7 +249,7 @@ export default function LoginPage() {
   const submitEmailStep = (e: React.FormEvent) => {
     e.preventDefault();
     return run(async () => {
-      const { ok, data } = await post('/api/auth/email-step', { code: emailCode, rememberDevice: remember });
+      const { ok, data } = await post('/api/auth/email-step', { code: emailCode, rememberDevice: rememberCode });
       if (!ok) return setError(humanError(data.error, 'That code did not work. Please try again.'));
       signedIn(data);
     });
@@ -319,7 +322,7 @@ export default function LoginPage() {
       return;
     }
     return run(async () => {
-      const { ok, data } = await post('/api/auth/password/reset', { continue: true, newPassword: password, rememberDevice: remember });
+      const { ok, data } = await post('/api/auth/password/reset', { continue: true, newPassword: password, rememberDevice: rememberCode });
       if (!ok) {
         if (data.error === 'mfa_required') {
           setCode('');
@@ -336,7 +339,7 @@ export default function LoginPage() {
     e.preventDefault();
     return run(async () => {
       saveRememberedIdentifier(rememberId ? email : null);
-      const { ok, data } = await post('/api/auth/code/verify', { identifier: email, code: emailCode, rememberDevice: remember, keepSignedIn: keep });
+      const { ok, data } = await post('/api/auth/code/verify', { identifier: email, code: emailCode, rememberDevice: rememberCode, keepSignedIn: keep });
       if (!ok) return setError(humanError(data.error, 'That code did not work. Please try again.'));
       signedIn(data);
     });
@@ -353,7 +356,7 @@ export default function LoginPage() {
         identifier: email,
         code: emailCode,
         newPassword: password,
-        rememberDevice: remember,
+        rememberDevice: rememberCode,
       });
       if (!ok) return setError(humanError(data.error, 'We could not save that password. Please try again.'));
       if (data.status === 'mfa_required') {
@@ -372,7 +375,7 @@ export default function LoginPage() {
         continue: true,
         newPassword: password,
         mfaCode: code,
-        rememberDevice: remember,
+        rememberDevice: rememberAuth,
       });
       if (!ok) return setError(humanError(data.error, 'That code did not work. Please try again.'));
       signedIn(data);
@@ -382,7 +385,7 @@ export default function LoginPage() {
   const submitMfa = (e: React.FormEvent) => {
     e.preventDefault();
     return run(async () => {
-      const { ok, data } = await post('/api/auth/mfa/verify', { code, rememberDevice: remember });
+      const { ok, data } = await post('/api/auth/mfa/verify', { code, rememberDevice: rememberAuth });
       if (!ok) return setError(humanError(data.error, 'That code did not work. Check your authenticator app and try again.'));
       signedIn(data);
     });
@@ -483,7 +486,13 @@ export default function LoginPage() {
   );
   // F1-1: on the emailed-code step and the authenticator step. Trusted after the authenticator, this browser skips the
   // authenticator and the emailed code for 30 days; after an emailed code, the emailed code only.
-  const rememberBox = tick('trust-browser', remember, setRemember, 'Trust this browser for 30 days (no code asked here)');
+  const rememberBox = (
+    <div>
+      {tick('trust-browser', rememberCode, setRememberCode, 'Don’t ask for a code on this device for 30 days')}
+      <p className="pl-8 text-sm text-slate/70">On a shared computer, untick this.</p>
+    </div>
+  );
+  const rememberAuthBox = tick('trust-browser', rememberAuth, setRememberAuth, 'Don’t ask for a code on this device for 30 days');
   const keepBox = tick('keep-signed-in', keep, setKeep, 'Keep me signed in');
   const rememberIdBox = (
     <div className="flex flex-col gap-1">
@@ -675,6 +684,7 @@ export default function LoginPage() {
           {step.kind === 'reset_mfa' && (
             <form onSubmit={submitResetMfa} className="mt-5 flex flex-col gap-4">
               {authenticatorInput}
+              {rememberAuthBox}
               <Button type="submit" disabled={submitting} className="w-full">
                 {submitting ? 'Saving…' : 'Save password and sign in'}
               </Button>
@@ -717,7 +727,7 @@ export default function LoginPage() {
           {step.kind === 'mfa' && (
             <form onSubmit={submitMfa} className="mt-5 flex flex-col gap-4">
               {authenticatorInput}
-              {rememberBox}
+              {rememberAuthBox}
               <Button type="submit" disabled={submitting} className="w-full">
                 {submitting ? 'Verifying…' : 'Verify and sign in'}
               </Button>

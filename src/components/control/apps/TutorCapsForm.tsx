@@ -25,7 +25,7 @@ export function TutorCapsForm({ initial }: { initial: Caps }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const num = (k: keyof Caps) => (/^\d+$/.test(value[k].trim()) ? Number(value[k].trim()) : NaN);
-  const valid = FIELDS.every((f) => Number.isInteger(num(f.id)) && num(f.id) <= f.max && (f.id !== 'plusMultiplier' || num(f.id) >= 1)) && reason.trim().length >= 3;
+  const valid = FIELDS.every((f) => Number.isInteger(num(f.id)) && num(f.id) <= f.max && (f.id !== 'plusMultiplier' || num(f.id) >= 1));
 
   const save = async () => {
     if (!valid) return;

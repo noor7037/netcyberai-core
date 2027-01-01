@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import { PermanentJobError } from '@/lib/jobs/types';
@@ -20,7 +21,6 @@ export const EDITABLE_EMAILS: Readonly<Record<string, readonly string[]>> = {
 };
 export const SUBJECT_MAX = 150;
 export const WORDS_MAX = 3000;
-const REASON_MIN = 3;
 const REASON_MAX = 200;
 const settingKey = (template: string) => `email.template.${template}`;
 const isLink = (name: string) => /url$/i.test(name);
@@ -88,17 +88,13 @@ export async function listEmailTemplates(db: Sql): Promise<EmailTemplateRow[]> {
 }
 
 export type SaveEmailResult = { ok: true } | { ok: false; code: 'not_editable' | 'bad_words' | 'unknown_value' | 'reason_required' };
-const reasonOf = (v: unknown) => {
-  const r = typeof v === 'string' ? v.trim() : '';
-  return r.length >= REASON_MIN && r.length <= REASON_MAX ? r : null;
-};
 const shape = (o: EmailOverride | null) => (o ? { subject: o.subject, body_chars: o.body.length } : null);
 
-// Save the founder's words (or, with reset, go back to the code's own), with a reason; one platform audit row.
+// Save the founder's words (or, with reset, go back to the code's own), with a reason or none (C685); one platform audit row.
 export async function saveEmailTemplate(db: Sql, by: { userId: string }, raw: { template?: unknown; subject?: unknown; body?: unknown; reset?: unknown; reason?: unknown }): Promise<SaveEmailResult> {
   const template = typeof raw.template === 'string' ? raw.template : '';
   if (!EDITABLE_EMAILS[template]) return { ok: false, code: 'not_editable' };
-  const reason = reasonOf(raw.reason);
+  const reason = optionalReason(raw.reason, REASON_MAX);
   if (!reason) return { ok: false, code: 'reason_required' };
   const before = await readOverride(db, template);
   if (raw.reset === true) {

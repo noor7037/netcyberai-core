@@ -1,17 +1,17 @@
 import { familyClaims } from '@/lib/family/db';
 import { NextRequest, NextResponse } from 'next/server';
-import { familyRead, requireParent } from '@/lib/family/request';
+import { familyRead, requireParentPhone } from '@/lib/family/request';
 import { activeLinks, schoolPtmFor } from '@/lib/family/school';
 
-// The parent-teacher meetings a school child's class holds, for the parent area (W20-E, H5). GET ?linkId&studentId.
-// In parent mode, for one of the account's own open links; read as that link's guardian, so the school's parent rules
-// decide (the guardian's own child, an invited meeting, the teachers they may meet, taken times without names).
+// The parent-teacher meetings a school child's class holds (W20-E, H5). GET ?linkId&studentId. On the parent's phone,
+// without the PIN (C685), for one of the account's own open links; read as that link's guardian, so the school's parent
+// rules decide (the guardian's own child, an invited meeting, the teachers they may meet, taken times without names).
 export const dynamic = 'force-dynamic';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function GET(req: NextRequest) {
-  const g = await requireParent(req);
+  const g = await requireParentPhone(req);
   if (g.error) return g.error;
   const linkId = req.nextUrl.searchParams.get('linkId') ?? '';
   const studentId = req.nextUrl.searchParams.get('studentId') ?? '';

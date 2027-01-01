@@ -1,3 +1,4 @@
+import { NO_REASON, optionalReason } from '@/lib/audit/optional-reason';
 import { writeAuditLog, writeEntitlementAudit } from '@/lib/audit/log';
 import { isAlwaysOn } from '@/lib/contracts/entitlements';
 import { isModuleId, type ModuleId } from '@/lib/contracts/modules';
@@ -36,7 +37,6 @@ type By = { userId: string };
 const lockTerms = (db: Sql, schoolId: string) => db.query(`select pg_advisory_xact_lock(hashtext($1))`, [`billing-terms:${schoolId}`]);
 const addDays = (isoDay: string, n: number) => new Date(Date.parse(`${isoDay}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
-const cleanReason = (v: unknown) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '');
 
 // in_force: today is one of its days. later: it begins after today. ended: its last day is past. never: replaced
 // or ended before its first day.
@@ -143,8 +143,9 @@ function cleanTerm(input: TermInput, today: string): CleanTerm | TermProblem {
   // A complimentary module always has a last day.
   if ((endsOn === null && kind === 'complimentary') || (endsOn !== null && (!isIsoDate(endsOn) || endsOn < t.startsOn || daysBetween(t.startsOn, endsOn) > MAX_DAYS_AHEAD))) return 'ends_on';
   t.endsOn = endsOn as string | null;
-  t.reason = cleanReason(input.reason);
-  if (t.reason.length < 3 || t.reason.length > 500) return 'reason';
+  const reason = optionalReason(input.reason, 500);
+  if (!reason) return 'reason';
+  t.reason = reason;
   return t;
 }
 
@@ -192,7 +193,7 @@ export async function addTerm(db: Sql, by: By, schoolId: string, input: TermInpu
     eventAction: 'billing.terms.added',
     targetType: 'school_billing_terms',
     targetId: termId,
-    afterState: { ...termValues(t), starts_on: t.startsOn, ends_on: t.endsOn, reasoned: true, replaced: replaced.map((r) => ({ term_id: r.term_id, ends_on: { from: r.was ?? null, to: r.now } })) },
+    afterState: { ...termValues(t), starts_on: t.startsOn, ends_on: t.endsOn, reasoned: t.reason !== NO_REASON, replaced: replaced.map((r) => ({ term_id: r.term_id, ends_on: { from: r.was ?? null, to: r.now } })) },
   });
   const synced = t.kind === 'complimentary' ? await syncComplimentaryModules(db, schoolId, today, by.userId) : { on: [], off: [] };
   return { ok: true, termId, replaced: replaced.map((r) => r.term_id as string), switchedOn: synced.on, switchedOff: synced.off };
@@ -203,8 +204,8 @@ export async function addTerm(db: Sql, by: By, schoolId: string, input: TermInpu
 // first day (that day means "never in force"). Audited with the reason.
 export async function endTerm(db: Sql, by: By, schoolId: string, input: { termId: unknown; endsOn: unknown; reason: unknown }, today: string = indiaDate()): Promise<TermResult> {
   if (!isUuid(schoolId) || !isUuid(input.termId)) return { ok: false, reason: 'not_found' };
-  const reason = cleanReason(input.reason);
-  if (reason.length < 3 || reason.length > 500) return { ok: false, reason: 'reason' };
+  const reason = optionalReason(input.reason, 500);
+  if (!reason) return { ok: false, reason: 'reason' };
   await lockTerms(db, schoolId);
   const row = (await db.query(`select kind, module_id, starts_on::text as starts_on, ends_on::text as ends_on from school_billing_terms where school_id = $1 and term_id = $2 for update`, [schoolId, input.termId])).rows[0];
   if (!row) return { ok: false, reason: 'not_found' };
@@ -221,7 +222,7 @@ export async function endTerm(db: Sql, by: By, schoolId: string, input: { termId
     targetType: 'school_billing_terms',
     targetId: input.termId as string,
     beforeState: { ends_on: row.ends_on },
-    afterState: { kind: row.kind, ends_on: endsOn, reasoned: true },
+    afterState: { kind: row.kind, ends_on: endsOn, reasoned: reason !== NO_REASON },
   });
   const synced = row.kind === 'complimentary' ? await syncComplimentaryModules(db, schoolId, today, by.userId) : { on: [], off: [] };
   return { ok: true, termId: input.termId as string, replaced: [], switchedOn: synced.on, switchedOff: synced.off };
@@ -234,8 +235,8 @@ export type PeriodResult = { ok: true; period: BillingPeriod } | { ok: false; re
 export async function setBillingPeriod(db: Sql, by: By, schoolId: string, input: { period: unknown; reason: unknown }): Promise<PeriodResult> {
   if (!isUuid(schoolId)) return { ok: false, reason: 'not_found' };
   if (!isBillingPeriod(input.period)) return { ok: false, reason: 'billing_period' };
-  const reason = cleanReason(input.reason);
-  if (reason.length < 3 || reason.length > 500) return { ok: false, reason: 'reason' };
+  const reason = optionalReason(input.reason, 500);
+  if (!reason) return { ok: false, reason: 'reason' };
   if (!(await db.query(`select 1 from schools where school_id = $1`, [schoolId])).rows[0]) return { ok: false, reason: 'not_found' };
   // A school put on a plan before subscriptions existed gets its row now (as recordPayment does, by the same rule).
   await addLegacySubscription(db, schoolId, by.userId);
@@ -251,7 +252,7 @@ export async function setBillingPeriod(db: Sql, by: By, schoolId: string, input:
       targetType: 'school_subscriptions',
       targetId: schoolId,
       beforeState: { billing_period: sub.billing_period ?? null },
-      afterState: { billing_period: input.period, reasoned: true },
+      afterState: { billing_period: input.period, reasoned: reason !== NO_REASON },
     }, reason);
   }
   return { ok: true, period: input.period };

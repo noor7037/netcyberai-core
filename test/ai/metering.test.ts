@@ -199,10 +199,10 @@ describe('the caps by plan', () => {
 });
 
 describe('Control and the parent area', () => {
-  it('saving the caps needs a reason, is audited with the numbers before and after, and is what then applies', async () => {
+  it('saving the caps is audited with the numbers before and after, and is what then applies', async () => {
     const by = { userId: FOUNDER };
     const input = { textTurns: 60, voiceMinutes: 25, photoDoubts: 6, plusMultiplier: 4 };
-    expect(await setTutorCaps(db.pg, by, { ...input, reason: '' })).toEqual({ ok: false, code: 'reason_required' });
+    expect(await setTutorCaps(db.pg, by, { ...input, reason: 'x'.repeat(201) })).toEqual({ ok: false, code: 'reason_required' });
     expect(await setTutorCaps(db.pg, by, { ...input, textTurns: -1, reason: 'Pilot week' })).toEqual({ ok: false, code: 'bad_value' });
     expect(await setTutorCaps(db.pg, by, { ...input, plusMultiplier: 0.5, reason: 'Pilot week' })).toEqual({ ok: false, code: 'bad_value' });
     expect(await q(`select count(*)::int as n from audit_log where event_action = 'family.tutor_caps_set'`)).toEqual([{ n: 0 }]);

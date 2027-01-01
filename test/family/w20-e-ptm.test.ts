@@ -110,7 +110,7 @@ describe('W20-E: a parent books a meeting time in the Family app', () => {
     expect((await asRole(A, 'parent', P1, (c) => c.query(`select distinct teacher_id from ptm_slots`))).rows.map((r: { teacher_id: string }) => r.teacher_id).sort()).toEqual([TARA, SAM].sort());
   });
 
-  it('a draft meeting shows nothing; the route needs parent mode and the account’s own link', async () => {
+  it('a draft meeting shows nothing; the route needs the account’s own link, and no PIN (C685); cancelling needs the PIN', async () => {
     const { signFamilySession, signParentMode } = await import('@/lib/family/session');
     const s = { accountId: ACC1, tokenVersion: 0, sessionId: 's1' };
     const cookie = `ncf_session=${await signFamilySession(s)}; ncf_parent=${await signParentMode(s)}`;
@@ -123,7 +123,11 @@ describe('W20-E: a parent books a meeting time in the Family app', () => {
     expect(ok.status).toBe(200);
     expect(ok.body.meetings).toHaveLength(1);
     expect((await get(L2, S2)).status).toBe(404); // another account's link
-    expect((await get(L1, S1, cookie.replace(/; ncf_parent=[^;]+/, ''))).status).toBe(403);
+    const noPin = cookie.replace(/; ncf_parent=[^;]+/, '');
+    expect((await get(L1, S1, noPin)).status).toBe(200);
+    const { POST: cancel } = await import('@/app/api/family/school/ptm/cancel/route');
+    const refused = await cancel(new NextRequest('http://localhost/api/family/school/ptm/cancel', { method: 'POST', headers: { cookie: noPin, 'content-type': 'application/json' }, body: '{}' }));
+    expect([refused.status, await refused.json()]).toEqual([403, { error: 'parent_pin_required' }]);
   });
 
   it('booking takes the slot: the others see it taken (never by whom), the parent gets the confirmation and the reminder is set', async () => {

@@ -556,6 +556,10 @@ export const FAMILY_SCREENS = [
   ['linked', 'family-parent-school-certificates', '/family/parent#school', { parent: true, child: LINKED_CHILD, settle: '[data-school-certificates] [data-cert-download]' }],
   // W20-A: the matched child's school fees and "Pay by UPI" (the school's UPI ID, the family link's amount and the QR).
   ['linked', 'family-parent-school-fees', '/family/parent#school', { parent: true, child: LINKED_CHILD, settle: '[data-fees-pay]' }],
+  // C685: the school's part without the PIN: its row on the child's home, its page, and the way there from the PIN screen.
+  ['linked', 'family-home-school', '/family', { child: LINKED_CHILD, settle: '[data-open-school]' }],
+  ['linked', 'family-school-open', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-open]' }],
+  ['linked', 'family-pin-school', '/family/parent', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-pin-school]' }],
   ['linked', 'family-my-results', '/family/results', { child: LINKED_CHILD, settle: '[data-exam-timetable]', pictures: true }],
   ['linked', 'family-my-checked-paper', `/family/results/${MK.paper}`, { child: LINKED_CHILD, settle: '[data-marked-script] img', pictures: true }],
   // AJ-5 (C230-AJ part 5): a child's progress report by exam type, in the parent area and the child's own view.

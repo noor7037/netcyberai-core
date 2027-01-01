@@ -27,9 +27,9 @@ export type NotificationItem =
   | { id: string; kind: 'report'; weekStart: string; href: string }
   // W20-E: a parent-teacher meeting the parent booked (the confirmation), and from the day before, the reminder.
   | { id: string; kind: 'ptm'; remind: boolean; teacher: string; heldOn: string; time: string; href: string }
-  // W21-M7: a certificate the school made ready for this child (the PDF is in the parent area, School).
+  // W21-M7: a certificate the school made ready for this child (the PDF is in the parent area, behind the PIN).
   | { id: string; kind: 'certificate'; certKind: string; number: string | null; href: string }
-  // W20-A: a fee reminder the school sent; what is still owed of it and by when. Opens the parent area's school part.
+  // W20-A: a fee reminder the school sent; what is still owed of it and by when. Opens the school's page (C685).
   // Future tab: a form of the child's class and state closing within 30 days, or a listing approved in the last week.
   | { id: string; kind: 'future'; future: 'deadline' | 'new'; titleEn: string; titleHi: string | null; left: number | null; href: string }
   | { id: string; kind: 'fee'; school: string; amountMinor: number; dueDate: string; href: string };
@@ -64,15 +64,15 @@ export function buildNotifications(input: NotificationInput): NotificationItem[]
   const out: NotificationItem[] = [];
   if (input.news) {
     for (const k of ['homework', 'notices', 'results'] as const) {
-      if (input.news[k] > 0) out.push({ id: `news.${k}`, kind: 'news', news: k, count: input.news[k], href: '/family/parent' });
+      if (input.news[k] > 0) out.push({ id: `news.${k}`, kind: 'news', news: k, count: input.news[k], href: '/family/school' });
     }
   }
-  for (const p of input.ptm ?? []) out.push({ id: `ptm.${p.bookingId}.${p.remind ? 'remind' : 'booked'}`, kind: 'ptm', remind: p.remind, teacher: p.teacher, heldOn: p.heldOn, time: p.time, href: '/family/parent' });
+  for (const p of input.ptm ?? []) out.push({ id: `ptm.${p.bookingId}.${p.remind ? 'remind' : 'booked'}`, kind: 'ptm', remind: p.remind, teacher: p.teacher, heldOn: p.heldOn, time: p.time, href: '/family/school' });
   for (const c of input.certificates ?? []) out.push({ id: `certificate.${c.requestId}`, kind: 'certificate', certKind: c.kind, number: c.number, href: '/family/parent' });
-  for (const f of input.fees ?? []) out.push({ id: `fee.${f.id}`, kind: 'fee', school: f.schoolName, amountMinor: f.amountMinor, dueDate: f.dueDate, href: '/family/parent' });
+  for (const f of input.fees ?? []) out.push({ id: `fee.${f.id}`, kind: 'fee', school: f.schoolName, amountMinor: f.amountMinor, dueDate: f.dueDate, href: '/family/school' });
   if (input.report) out.push({ id: `report.${input.report.weekStart}`, kind: 'report', weekStart: input.report.weekStart, href: `/family/parent/progress/${encodeURIComponent(input.report.childId)}` });
   for (const f of input.future ?? []) out.push({ id: `future.${f.id}`, kind: 'future', future: f.future, titleEn: f.titleEn, titleHi: f.titleHi, left: f.left, href: FUTURE_PAGE });
-  for (const n of input.notices ?? []) out.push({ id: `notice.${n.noticeId}`, kind: 'notice', school: n.schoolName, body: n.body, href: '/family/parent' });
+  for (const n of input.notices ?? []) out.push({ id: `notice.${n.noticeId}`, kind: 'notice', school: n.schoolName, body: n.body, href: '/family/school' });
   for (const s of input.tonight) out.push({ id: `tonight.${s}`, kind: 'tonight', subject: s, href: `/family/study?subject=${encodeURIComponent(s)}` });
   for (const r of input.requests) {
     out.push({ id: `request.${r.requestId}`, kind: 'request', status: r.status, title: r.title, href: `/family/study?subject=${encodeURIComponent(r.subject)}` });

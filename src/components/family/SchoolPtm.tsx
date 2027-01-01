@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Button } from '@/components/family/ui/Button';
 import type { GuardianPtm } from '@/lib/family/school';
 import { fill, type Words } from '@/lib/family/fill';
@@ -10,12 +10,13 @@ import { SchoolText } from './SchoolText';
 
 // The parent-teacher meeting of a school child's class (W20-E, H5), in the parent area's "Your school": the meeting, each
 // teacher the parent may meet with their times as chips (free or taken, never by whom), Book and Cancel each with a
-// confirm, the confirmation line and the reminder noted. Read and written as the link's guardian; nothing shows when the
+// confirm, the confirmation line and the reminder noted. `instead` (C685, the page without the PIN): what stands where
+// Cancel would, since cancelling is in the parent area and a child never does it. Read and written as the link's guardian; nothing shows when the
 // class has no meeting to come.
 
 type Pending = { kind: 'book'; slotId: string; time: string; teacher: string } | { kind: 'cancel'; bookingId: string; time: string };
 
-export function SchoolPtm({ w, lang, linkId, studentId }: { w: Words; lang: 'en' | 'hi'; linkId: string; studentId: string }) {
+export function SchoolPtm({ w, lang, linkId, studentId, instead }: { w: Words; lang: 'en' | 'hi'; linkId: string; studentId: string; instead?: ReactNode }) {
   const [meetings, setMeetings] = useState<GuardianPtm[]>([]);
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState(false);
@@ -60,9 +61,11 @@ export function SchoolPtm({ w, lang, linkId, studentId }: { w: Words; lang: 'en'
                     {fill(w['fam.w20.ptm.booked'], { time: ptmTime(t.booking.time, lang), teacher: t.teacher })}
                   </p>
                   <p>{w['fam.w20.ptm.remindNote']}</p>
-                  <Button type="button" variant="outline" disabled={busy} onClick={() => setPending({ kind: 'cancel', bookingId: t.booking!.bookingId, time: t.booking!.time })}>
-                    {w['fam.w20.ptm.cancel']}
-                  </Button>
+                  {instead ?? (
+                    <Button type="button" variant="outline" disabled={busy} onClick={() => setPending({ kind: 'cancel', bookingId: t.booking!.bookingId, time: t.booking!.time })}>
+                      {w['fam.w20.ptm.cancel']}
+                    </Button>
+                  )}
                 </div>
               ) : t.slots.some((s) => s.free) ? (
                 <>

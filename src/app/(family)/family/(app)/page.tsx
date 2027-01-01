@@ -92,6 +92,12 @@ export default async function FamilyHomePage() {
   const mine = links.map((l) => ({ ...l, children: l.children.filter((c) => c.childId === child.childId) })).filter((l) => l.children.length > 0);
   const news = mine.length ? await schoolNewsFor(familyClaims(page.session), mine, seen, off) : null;
   const mastered = progress.filter((p) => p.mastered).length;
+  // C685: homework, notices and fees from a connected school open in one tap, without the parent PIN (on the parent's phone).
+  const openSchool = mine.length > 0 && !page.session.device && (
+    <LinkRow href="/family/school" icon="sheet" card={!atSchool} data-open-school="">
+      {t(lang, 'fam.school.openRow')}
+    </LinkRow>
+  );
   const tiles = subjects.map((s) => {
     const mine = progress.filter((p) => p.subject === s);
     return { subject: s, name: t(lang, `fam.subject.${s}` as MessageKey), open: subjectAccess(child, s, openToAll).open, free: child.freeSubject === s, checked: mine.length, mastered: mine.filter((p) => p.mastered).length };
@@ -159,8 +165,10 @@ export default async function FamilyHomePage() {
                 </div>
               </div>
             )}
+            {openSchool}
           </section>
         )}
+        {!atSchool && openSchool}
         {/* C351: the child's own results, when the school lets children see them. */}
         {atSchool?.myResults && (
           <section data-my-results-home className="fam-card fam-section fam-rise bg-white">
@@ -179,7 +187,7 @@ export default async function FamilyHomePage() {
                 .map((k) => t(lang, `fam.news.${k}` as MessageKey, { n: news[k] }))
                 .join(' · ')}
             </p>
-            <LinkRow href="/family/parent" icon="bell">
+            <LinkRow href="/family/school" icon="bell">
               {t(lang, 'fam.news.open')}
             </LinkRow>
           </section>

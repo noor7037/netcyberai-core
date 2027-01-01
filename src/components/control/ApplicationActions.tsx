@@ -66,8 +66,8 @@ export function ApplicationActions({ applicationId, actions, canResend }: { appl
       </div>
       {rejecting && (
         <div className="flex flex-col gap-2 rounded-md border border-slate/15 p-3">
-          <Textarea id="reject-reason" label="Reason (kept with the application; not emailed)" rows={3} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} />
-          <Button type="button" variant="outline" disabled={busy || reason.trim().length < 3} onClick={() => act('reject')}>
+          <Textarea id="reject-reason" label="Reason (optional; kept with the application, not emailed)" rows={3} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <Button type="button" variant="outline" disabled={busy} onClick={() => act('reject')}>
             Reject application
           </Button>
         </div>

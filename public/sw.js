@@ -78,7 +78,7 @@ const PUSH_WORDS = {
     body: 'देखने के लिए SchoolingRoot Family खोलें।',
   },
 };
-const PUSH_PAGES = ['/family', '/family/parent', '/family/future'];
+const PUSH_PAGES = ['/family', '/family/school', '/family/parent', '/family/future'];
 
 // A push message, as shown: the kind's fixed words in the parent's language, and an app page to open (only the
 // Family app's own pages; anything else opens its home). Nothing from the message is shown as it came.

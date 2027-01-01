@@ -256,7 +256,7 @@ describe('the three plans are data: per-student prices a month and a year, and t
 describe('a school’s subscription records its period', () => {
   it('a month or a year, with a reason, audited where only Control reads it; nothing else is a period', async () => {
     expect(await platform((c) => setBillingPeriod(c, by, G, { period: 'quarter', reason: 'a made-up reason' }))).toEqual({ ok: false, reason: 'billing_period' });
-    expect(await platform((c) => setBillingPeriod(c, by, G, { period: 'month', reason: ' ' }))).toEqual({ ok: false, reason: 'reason' });
+    expect(await platform((c) => setBillingPeriod(c, by, G, { period: 'month', reason: 'x'.repeat(501) }))).toEqual({ ok: false, reason: 'reason' });
     expect(await platform((c) => setBillingPeriod(c, by, N, { period: 'month', reason: 'no plan yet' }))).toEqual({ ok: false, reason: 'no_plan' });
     expect(await platform((c) => setBillingPeriod(c, by, G, { period: 'month', reason: 'the school pays each month' }))).toEqual({ ok: true, period: 'month' });
     expect(await rows(`select billing_period from school_subscriptions where school_id = $1`, [G])).toEqual([{ billing_period: 'month' }]);
@@ -376,7 +376,7 @@ describe('each term carries a reason, dates and an audit row, is never edited, a
     const end = (input: { endsOn: string; reason?: string }) => platform((c) => endTerm(c, by, G, { termId: id, reason: 'the school asked to stop early', ...input }));
     expect(await end({ endsOn: day(-2) })).toEqual({ ok: false, reason: 'ends_on' }); // a day already past
     expect(await end({ endsOn: day(41) })).toEqual({ ok: false, reason: 'term' }); // later than it already ends
-    expect(await end({ endsOn: day(20), reason: '' })).toEqual({ ok: false, reason: 'reason' });
+    expect(await end({ endsOn: day(20), reason: 'x'.repeat(501) })).toEqual({ ok: false, reason: 'reason' });
     expect(await platform((c) => endTerm(c, by, G, { termId: s(66), endsOn: day(20), reason: 'no such term' }))).toEqual({ ok: false, reason: 'not_found' });
     expect(await platform((c) => endTerm(c, by, P, { termId: id, endsOn: day(20), reason: 'another school’s term' }))).toEqual({ ok: false, reason: 'not_found' });
     expect(await end({ endsOn: day(20) })).toMatchObject({ ok: true });
@@ -396,7 +396,7 @@ describe('each term carries a reason, dates and an audit row, is never edited, a
     expect(await term(G, { kind: 'complimentary', moduleId: 'events' })).toEqual({ ok: false, reason: 'ends_on' }); // always has a last day
     expect(await term(G, { kind: 'minimum', minimumStudents: 5, startsOn: day(-1) })).toEqual({ ok: false, reason: 'starts_on' });
     expect(await term(G, { kind: 'minimum', minimumStudents: 5, startsOn: day(5), endsOn: day(4) })).toEqual({ ok: false, reason: 'ends_on' });
-    expect(await term(G, { kind: 'minimum', minimumStudents: 5, reason: 'no' })).toEqual({ ok: false, reason: 'reason' });
+    expect(await term(G, { kind: 'minimum', minimumStudents: 5, reason: 'x'.repeat(501) })).toEqual({ ok: false, reason: 'reason' });
     expect(await term(s(77), { kind: 'minimum', minimumStudents: 5 })).toEqual({ ok: false, reason: 'not_found' });
     expect(await term('not-a-school', { kind: 'minimum', minimumStudents: 5 })).toEqual({ ok: false, reason: 'not_found' });
     expect((await rows(`select count(*)::int as n from school_billing_terms`))[0].n).toBe(before);

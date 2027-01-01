@@ -3,8 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { familyRead, jsonBody, requireParent } from '@/lib/family/request';
 import { activeLinks, cancelSchoolPtm } from '@/lib/family/school';
 
-// The parent cancels their own booking before the meeting (W20-E, H5): the time is free again and the teacher is told by
-// email. Body: { linkId, bookingId }. As the link's guardian: only their own booking, not yet marked, still to come.
+// The parent cancels their own booking before the meeting (W20-E, H5), behind the PIN, so a child never cancels it:
+// the time is free again and the teacher is told by email. Body: { linkId, bookingId }. As the link's guardian: only their own booking, not yet marked, still to come.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const uuid = (v: unknown) => (typeof v === 'string' && UUID.test(v) ? v : null);
 

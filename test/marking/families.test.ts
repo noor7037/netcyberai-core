@@ -244,7 +244,10 @@ describe('School Link: a checked paper, read as the guardian (C351)', () => {
   });
 
   it('the child’s own view follows “children see their own results”; the child on the phone sees only their own', async () => {
-    const { childResultsFor, schoolPaperFor, schoolTodayFor } = await import('@/lib/family/school');
+    const { childResultsFor, schoolPaperFor, schoolTodayFor, schoolWithoutPin } = await import('@/lib/family/school');
+    // The page without the PIN (C685): this child only, never a result on it, and where the results open.
+    const open = await schoolWithoutPin(claims, await links(), CHILD);
+    expect(open.map((o) => [o.linkId, o.child.studentId, o.results, 'results' in o.child])).toEqual([[LINK, S1, 'open', false]]);
     expect((await childResultsFor(claims, await links(), CHILD))?.results[0].subjects[0]).toMatchObject({ paperId: PP1, checked: true });
     expect(await schoolPaperFor(claims, await links(), CHILD, PP1, { childView: true })).not.toBeNull();
     expect((await schoolTodayFor(claims, await links(), CHILD, { withResults: true }))?.myResults).toBe(true);
@@ -252,6 +255,7 @@ describe('School Link: a checked paper, read as the guardian (C351)', () => {
     // The brother on the same phone reaches nothing of Aarav's.
     expect((await pageRoute(G1A, `${childCookie.replace(CHILD, SIBLING)}`)).status).toBe(404);
     await setting({ children_see_results: false });
+    expect((await schoolWithoutPin(claims, await links(), CHILD)).map((o) => [o.results, 'results' in o.child])).toEqual([['pin', false]]);
     expect(await childResultsFor(claims, await links(), CHILD)).toBeNull();
     expect(await schoolPaperFor(claims, await links(), CHILD, PP1, { childView: true })).toBeNull();
     expect((await schoolTodayFor(claims, await links(), CHILD, { withResults: true }))?.myResults).toBe(false);

@@ -4,7 +4,7 @@ import { familyRun, jsonBody, requireFamily } from '@/lib/family/request';
 import { FAMILY_PARENT_COOKIE, FAMILY_PARENT_TTL_SECONDS, familyCookieOptions, signParentMode } from '@/lib/family/session';
 
 // Open the parent area with the PIN. A wrong PIN says only that it is wrong; after 5 the waits grow (1, 5, 15, 60
-// minutes). Parent mode lasts 10 minutes and ends sooner with "Back to child mode".
+// minutes). Parent mode lasts 30 minutes and ends sooner with "Back to child mode".
 export async function POST(req: NextRequest) {
   const pin = (await jsonBody(req)).pin;
   if (typeof pin !== 'string' || !/^[0-9]{6}$/.test(pin)) return NextResponse.json({ error: 'wrong' }, { status: 400 });

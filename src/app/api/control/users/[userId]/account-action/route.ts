@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { requireStepUp } from '@/lib/auth/step-up';
+import { requireStepUp, STEP_UP_DAY_SECONDS, STEP_UP_FRESH_SECONDS } from '@/lib/auth/step-up';
 import { requireSuperAdmin } from '@/lib/auth/require-super-admin';
 import { withTenantContext } from '@/lib/auth/db';
 import { sessionErrorResponse } from '@/lib/auth/session-error-response';
@@ -12,7 +12,8 @@ import { makePassword } from '@/lib/auth/usernames';
 import { findAnyAccount, isUserId } from '@/lib/auth/staff-accounts';
 import { writeAuditLog, writeEntitlementAudit } from '@/lib/audit/log';
 import { canRemoveAuthenticatorOf } from '@/lib/auth/authenticator-rules';
-import { viewAsReason } from '@/lib/control/people';
+import { membershipReason } from '@/lib/control/people';
+import { NO_REASON } from '@/lib/audit/optional-reason';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 
 // Founder console account tools (C91). Works without email delivery.
@@ -20,7 +21,7 @@ import { isUuid } from '@/lib/frameworks/custom-fields';
 //
 // W14-B: a person seeded straight into the database has a users row and no sign-in account; a password or a link for
 // them makes the account first, with the same id and email. `deactivate`, `reactivate` and `remove` act on one of the
-// person's memberships (`membershipId`) with a reason, which is kept where only the founder reads it
+// person's memberships (`membershipId`), with a reason or none (C685), which is kept where only the founder reads it
 // (entitlement_change_reasons, C124), never in the audit row (C224). Deactivating or removing signs the person out
 // everywhere at once.
 const ACTIONS = ['signin_link', 'reset_link', 'temp_password', 'remove_authenticator', 'sign_out_all', 'deactivate', 'reactivate', 'remove'] as const;
@@ -36,9 +37,10 @@ export async function POST(req: NextRequest, { params }: { params: { userId: str
   const action = body?.action as Action;
   if (!ACTIONS.includes(action)) return NextResponse.json({ error: 'unknown action' }, { status: 400 });
   // A sign-in link, a temporary password, removing an authenticator or switching a person off or on hands over or
-  // changes another person's access: the authenticator is asked again (F1-1b, C260). Signing out only protects.
+  // changes another person's access: the authenticator is asked again (F1-1b, C260), once a day; taking away
+  // someone's authenticator asks each time 15 minutes have passed (C685). Signing out only protects.
   if (action !== 'sign_out_all') {
-    const stepUp = await requireStepUp(req, guard.claims);
+    const stepUp = await requireStepUp(req, guard.claims, action === 'remove_authenticator' ? STEP_UP_FRESH_SECONDS : STEP_UP_DAY_SECONDS);
     if (stepUp) return stepUp;
   }
 
@@ -117,8 +119,9 @@ async function membershipAction(
 ): Promise<NextResponse> {
   const membershipId = body?.membershipId;
   if (!isUuid(membershipId)) return NextResponse.json({ error: 'not_found' }, { status: 404 });
-  const why = viewAsReason(body?.reason);
+  const why = membershipReason(body?.reason);
   if (!why.ok) return NextResponse.json({ error: 'reason', code: why.code }, { status: 400 });
+  const reasoned = why.reason !== NO_REASON;
   if (userId === claims.sub) return NextResponse.json({ error: 'own_account' }, { status: 409 });
 
   const done = await withTenantContext(claims, async (client) => {
@@ -130,11 +133,11 @@ async function membershipAction(
     let after: Record<string, unknown>;
     if (action === 'deactivate') {
       await client.query(`update memberships set is_active = false where membership_id = $1`, [membershipId]);
-      after = { membershipId, reasoned: true };
+      after = { membershipId, reasoned };
     } else if (action === 'reactivate') {
       await client.query(`update memberships set is_active = true where membership_id = $1`, [membershipId]);
       await client.query(`update users set is_active = true, updated_at = now() where user_id = $1 and not is_active`, [userId]);
-      after = { membershipId, reasoned: true };
+      after = { membershipId, reasoned };
     } else if (others > 0) {
       // Another school keeps the person: this membership goes, unless this school's records (a past "View as") still
       // point at it; then it stays, switched off.
@@ -147,11 +150,11 @@ async function membershipAction(
           return false;
         }
       );
-      after = { membershipId, membershipDeleted: deleted, accountDeleted: false, reasoned: true };
+      after = { membershipId, membershipDeleted: deleted, accountDeleted: false, reasoned };
     } else {
       await client.query(`update memberships set is_active = false where membership_id = $1`, [membershipId]);
       await client.query(`update users set is_active = false, updated_at = now() where user_id = $1`, [userId]);
-      after = { membershipId, membershipDeleted: false, accountDeleted: true, reasoned: true };
+      after = { membershipId, membershipDeleted: false, accountDeleted: true, reasoned };
     }
     await writeEntitlementAudit(
       client,
@@ -164,7 +167,7 @@ async function membershipAction(
         targetId: userId,
         beforeState: { membershipActive: m.is_active },
         // Spelt out for the audit-PII rule (C224): ids and flags only; the reason lives with the founder's reasons.
-        afterState: { membershipId: after.membershipId, membershipDeleted: after.membershipDeleted ?? false, accountDeleted: after.accountDeleted ?? false, reasoned: true },
+        afterState: { membershipId: after.membershipId, membershipDeleted: after.membershipDeleted ?? false, accountDeleted: after.accountDeleted ?? false, reasoned },
       },
       why.reason
     );
