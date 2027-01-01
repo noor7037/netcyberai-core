@@ -10,3 +10,4 @@ export { post as keepGamesLockedUntilStudyIsDone } from '../keep-games-locked-un
 export { post as scholarshipsForSchoolStudentsWhenToApply } from '../scholarships-for-school-students-when-to-apply';
 export { post as dasviKeBaadKyaKarenStream } from '../10vi-ke-baad-kya-karen-stream';
 export { post as spokenEnglishAtHomeWhenParentsDontSpeakIt } from '../spoken-english-at-home-when-parents-dont-speak-it';
+export { post as schoolWhatsappGroupRulesForParents } from '../school-whatsapp-group-rules-for-parents';
