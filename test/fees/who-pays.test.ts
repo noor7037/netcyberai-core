@@ -153,7 +153,7 @@ describe('optional heads', () => {
     const never = await child(k, 'Never');
     await db.pg.query(`insert into fees_ledger (school_id, student_id, head_id, period_key, gross_minor, concession_minor, amount_minor, due_date) values ($1, $2, $3, '2026-04', 800, 0, 800, '2026-04-10')`, [A, charged, head.Transport]);
     await db.pg.query(`insert into fees_ledger (school_id, student_id, head_id, period_key, gross_minor, concession_minor, amount_minor, due_date) values ($1, $2, $3, '2026-04', 800, 800, 0, '2026-04-10')`, [A, covered, head.Transport]);
-    const sql = readFileSync('supabase/migrations/20270102110000_c696_who_pays_what.sql', 'utf8');
+    const sql = readFileSync('supabase/migrations/20270101224034_c696_who_pays_what.sql', 'utf8');
     const backfill = sql.slice(sql.indexOf('insert into fee_head_students'), sql.indexOf(';', sql.indexOf('insert into fee_head_students')));
     // Only these children's rows: the other tests' children are on their lists already.
     await db.pg.query(backfill.replace('l.gross_minor > 0', `l.gross_minor > 0 and l.student_id in ('${charged}', '${covered}')`));
