@@ -114,7 +114,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'date',
       title: 'Check the age for Class 1',
-      text: 'Haryana has asked for six completed years since the 2026-27 session, and has ended the six-month relaxation.[^7] The report we read gives no cut-off date, so confirm it in the department’s notice before you print it on the form.',
+      text: 'Haryana has asked for six completed years since the 2026-27 session, and has ended the six-month relaxation.[^7] The State’s notice of April 2026 for free RTE seats counted the age on 31 March.[^8] Confirm the date for your other seats, and for 2027-28, before you print it on the form.',
     },
     { type: 'heading', text: 'What should the form tell parents about their data?' },
     {
@@ -190,6 +190,7 @@ export const post: GuidePost = {
     { label: 'Entry-level admission circular with the list of barred criteria (PDF)', publisher: 'Directorate of Education, Delhi, December 2017', url: 'https://www.edudel.nic.in/upload/upload_2017_18/21112_dt_19122017.pdf', checkedOn: '2027-01-01' },
     { label: 'Admission of students to a school: conditions and register', publisher: 'CBSE', url: 'https://www.cbse.gov.in/cbsenew/admission.html', checkedOn: '2027-01-01' },
     { label: 'Haryana: child must be six for Class 1 (in Hindi)', publisher: 'Amar Ujala, 18 January 2026', url: 'https://www.amarujala.com/haryana/chandigarh-haryana/child-must-be-six-years-old-to-be-eligible-for-admission-to-first-class-in-haryana-2026-01-18', checkedOn: '2027-01-01' },
+    { label: 'Notice on RTE admissions, 9 April 2026 (PDF)', publisher: 'School Education Department, Haryana', url: 'https://cdnbbsr.s3waas.gov.in/s3b2ab001909a8a6f04b51920306046ce5/uploads/2026/04/202604091201133702.pdf', checkedOn: '2027-01-01' },
   ],
   nextStep: {
     title: 'Print your own form today',

@@ -160,8 +160,8 @@ describe('plans are rows, not code', () => {
     expect(sources.length).toBeGreaterThan(500);
     expect(all.length - sources.length).toBeLessThan(300); // the website is the smaller part
     expect(sources).toContain(path.join(ROOT, 'src/demo-fixture/control-entitlements.ts'));
-    // A line that is not about a plan is left out of the search by its own words: an option of the "Audit Logging" field
-    // in the website showcase's illustrative form is the same everyday word as the first plan's name. It matches one line.
+    // Lines that are not about a plan are left out of the search, each by its own words: an option of the "Audit
+    // Logging" field in the website showcase's illustrative form is the same everyday word as the first plan's name.
     const NOT_A_PLAN: Record<string, RegExp> = {
       'src/demo-fixture/principal-dashboard.ts': /^.*s\('Audit Logging', \[.*$/gm,
     };

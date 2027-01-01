@@ -18,7 +18,7 @@ export function PriceLine() {
   ];
   return (
     <section aria-labelledby="price-title" className="bg-white">
-      <Container className="grid grid-cols-1 items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
+      <Container className="grid grid-cols-1 items-center gap-10 py-10 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <div className="flex flex-col gap-5">
           <h2 id="price-title" className="text-4xl font-extrabold tracking-tight text-sapphire sm:text-5xl">
             From {rupees(price.monthly)} a student a month
@@ -37,9 +37,9 @@ export function PriceLine() {
           </h3>
           <dl className="mt-4 flex flex-col divide-y divide-slate/10">
             {rows.map((r) => (
-              <div key={r.label} className="flex items-baseline justify-between gap-4 py-4">
-                <dt className="text-slate/80">{r.label}</dt>
-                <dd className="whitespace-nowrap text-lg font-extrabold text-slate sm:text-xl">{r.value}</dd>
+              <div key={r.label} className="flex items-baseline justify-between gap-4 py-3 sm:py-4">
+                <dt className="min-w-0 text-slate/80">{r.label}</dt>
+                <dd className="shrink-0 whitespace-nowrap text-base font-extrabold text-slate sm:text-xl">{r.value}</dd>
               </div>
             ))}
           </dl>

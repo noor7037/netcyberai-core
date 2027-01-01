@@ -122,8 +122,7 @@ describe('the website form route', () => {
     expect((await q(`select count(*)::int as n from leads`))[0].n).toBe(before);
   });
 
-  it('a school sends three fields and no email: the lead is stored, and nothing is emailed or queued', async () => {
-    const kicked = h.kicked.length;
+  it('a school sends three fields and no email: the lead is stored, nothing goes to the visitor, and only the founder is told', async () => {
     for (const [i, contactEmail] of [undefined, null, '', '   '].entries()) {
       const res = await post({ source: 'book_demo', schoolName: 'Made-up Valley School, Palwal', contactName: 'Asha Example', contactPhone: `90000 1000${i}`, contactEmail });
       expect(res.status).toBe(201);
@@ -132,9 +131,8 @@ describe('the website form route', () => {
       expect(isDuplicate).toBe(false);
       const [row] = await q(`select source, school_name, city, contact_email, org_type, phone_e164, status from leads where lead_id = $1`, [leadId]);
       expect(row).toEqual({ source: 'book_demo', school_name: 'Made-up Valley School, Palwal', city: null, contact_email: null, org_type: null, phone_e164: `+91900001000${i}`, status: 'new' });
-      expect(await q(`select 1 from jobs where idempotency_key like $1`, [`%${leadId}`])).toHaveLength(0);
+      expect(await q(`select idempotency_key from jobs where idempotency_key like $1`, [`%${leadId}`])).toEqual([{ idempotency_key: `email.send:new_enquiry:${leadId}` }]);
     }
-    expect(h.kicked).toHaveLength(kicked);
   });
 
   it('a repeat by the same number is still marked when neither request has an email', async () => {
@@ -160,7 +158,7 @@ describe('the website form route', () => {
     const [row] = await q(`select org_type, school_name, requirements from leads where lead_id = $1`, [leadId]);
     expect(row).toEqual({ org_type: 'Parent', school_name: 'Parent enquiry', requirements: 'How do I install TopperRoot?' });
     // The receipt goes; the first reply, which speaks to a school, does not.
-    expect(await q(`select idempotency_key from jobs where idempotency_key like $1`, [`%${leadId}`])).toEqual([{ idempotency_key: `email.send:lead_received:${leadId}` }]);
+    expect(await q(`select idempotency_key from jobs where idempotency_key like $1 order by 1`, [`%${leadId}`])).toEqual([{ idempotency_key: `email.send:lead_received:${leadId}` }, { idempotency_key: `email.send:new_enquiry:${leadId}` }]);
 
     const other = await (await post({ source: 'contact', orgType: 'Other', contactName: 'Ravi Example', contactPhone: '9000040002', requirements: 'Hello' })).json();
     expect((await q(`select org_type, school_name from leads where lead_id = $1`, [other.leadId]))[0]).toEqual({ org_type: 'Other', school_name: 'General enquiry' });
@@ -193,6 +191,22 @@ describe('the website form route', () => {
     const india = await post(lead({ schoolName: 'Indian Made-up School', contactEmail: 'office@indian-school.test' }));
     const [r2] = await q(`select phone_e164 from leads where lead_id = $1`, [(await india.json()).leadId]);
     expect(r2.phone_e164).toBe('+919876543210');
+  });
+
+  it('C693: the founder hears about every new enquiry, a phone-only one most of all, with no name or number in the email', async () => {
+    const quiet = await (await post(lead({ schoolName: 'Quiet Made-up School', contactPhone: '9000060001', contactEmail: '' }))).json();
+    const key = `email.send:new_enquiry:${quiet.leadId}`;
+    const [job] = await q(`select payload from jobs where idempotency_key = $1`, [key]);
+    expect(job.payload).toEqual({ to: 'founders', template: 'new_enquiry', data: { schoolName: 'Quiet Made-up School', phoneOnly: true, leadUrl: 'https://www.netcyberai.com/control/leads' } });
+    expect(h.kicked).toContain(key);
+    expect(await q(`select 1 from jobs where idempotency_key = $1`, [`email.send:lead_received:${quiet.leadId}`])).toHaveLength(0);
+    const again = await (await post(lead({ schoolName: 'Quiet Made-up School', contactPhone: '9000060001', contactEmail: '' }))).json();
+    expect(await q(`select 1 from jobs where idempotency_key = $1`, [`email.send:new_enquiry:${again.leadId}`])).toHaveLength(0);
+
+    const call = renderEmail('new_enquiry', { schoolName: 'A <b> School', phoneOnly: true, leadUrl: 'https://x.test/control/leads' });
+    expect(call.html).toContain('A &lt;b&gt; School');
+    expect(call.text).toContain('Please call them.');
+    expect(renderEmail('new_enquiry', { schoolName: 'S', phoneOnly: false, leadUrl: 'https://x.test/control/leads' }).text).not.toContain('Please call them.');
   });
 
   it('marks a repeat request by the same email (another phone) as a duplicate, and sends it no second email', async () => {

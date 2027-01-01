@@ -30,7 +30,7 @@ export default function HomePage() {
       <HowItWorks />
 
       <section aria-labelledby="faq-title" className="bg-off-white">
-        <Container reading className="flex flex-col gap-8 py-16 lg:py-24">
+        <Container reading className="flex flex-col gap-8 py-10 sm:py-16 lg:py-24">
           <SectionHeading id="faq-title" eyebrow="Questions" tone="product" title="Questions schools ask first" />
           <FaqBlock items={HOME_FAQS} />
         </Container>

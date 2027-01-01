@@ -24,6 +24,9 @@ function boxes(c: Ctx, x: number, y: number, n: number, size: number, marks: str
   }
 }
 
+// The least height of a line that asks for a date: the label, then the boxes clear of it.
+const DATE_LINE = 10.8;
+
 // One answer: its label, then a line to write on, date boxes, or boxes to tick.
 function answer(c: Ctx, f: FormField, x: number, y: number, w: number, h: number) {
   const { p } = c;
@@ -82,13 +85,17 @@ export function admissionFormSheet(d: FormDoc): Sheet[] {
   const tail = papersH + 39;
   const groups = new Set(lines.map((l) => l[0].group)).size;
   const units = lines.reduce((a, l) => a + (l.some((f) => f.tall) ? 1.7 : 1), 0);
-  const one = (FOOT - tail - y - groups * HEAD) / units;
-  const pitch = one >= 9 ? Math.min(11.4, one) : 11.4;
+  const room = FOOT - tail - y - groups * HEAD;
+  const dates = lines.filter((l) => l.some((f) => f.kind === 'date')).length;
+  const even = room / units;
+  const one = even < DATE_LINE ? (room - dates * DATE_LINE) / (units - dates) : even;
+  const fits = one >= 8.9;
+  const pitch = fits ? Math.min(11.4, one) : 11.4;
   let group = '';
   for (const line of lines) {
-    const h = line.some((f) => f.tall) ? pitch * 1.7 : pitch;
+    const h = line.some((f) => f.tall) ? pitch * 1.7 : line.some((f) => f.kind === 'date') ? Math.max(pitch, DATE_LINE) : pitch;
     const starts = line[0].group !== group;
-    if (one < 9 && (y + h + (starts ? HEAD + pitch : 0) > FOOT - 4 || (starts && !out.length && y > 190))) {
+    if (!fits && (y + h + (starts ? HEAD + pitch : 0) > FOOT - 4 || (starts && !out.length && y > 190))) {
       c.p.text(R, FOOT, 'Please turn over', { size: 8, fill: SOFT, anchor: 'end' });
       close();
       c.p = new Pen();
@@ -116,7 +123,7 @@ export function admissionFormSheet(d: FormDoc): Sheet[] {
     });
     y += h;
   }
-  if (one < 9 && y + tail > FOOT) {
+  if (!fits && y + tail > FOOT) {
     c.p.text(R, FOOT, 'Please turn over', { size: 8, fill: SOFT, anchor: 'end' });
     close();
     c.p = new Pen();
@@ -124,7 +131,7 @@ export function admissionFormSheet(d: FormDoc): Sheet[] {
   }
 
   const { p } = c;
-  y = one < 9 ? y + 4 : Math.max(y + 1.5, FOOT - tail);
+  y = !fits ? y + 4 : Math.max(y + 1.5, FOOT - tail);
   if (papers.length) {
     y += 4.4;
     p.runs(L, y, [{ t: 'Papers to bring, photocopies only', font: 'sansB' }, ...(c.both ? [{ t: '   साथ लाने वाले कागज़, केवल फ़ोटोकॉपी', font: 'devaB' as const }] : [])], { size: 9, fill: c.accent });

@@ -15,7 +15,7 @@ const ITEMS: { title: string; body: string; icon: IconName }[] = [
 export function TrustSecurity() {
   return (
     <section aria-labelledby="trust-title" className="bg-off-white">
-      <Container className="flex flex-col gap-10 py-16 lg:py-24">
+      <Container className="flex flex-col gap-10 py-10 sm:py-16 lg:py-24">
         <SectionHeading id="trust-title" eyebrow="Trust and security" tone="trust" title="Children’s records, kept with care" />
         <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
           {ITEMS.map((it) => (

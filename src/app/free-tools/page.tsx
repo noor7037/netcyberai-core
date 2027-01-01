@@ -91,7 +91,7 @@ export default function FreeToolsPage() {
         </Container>
       </section>
       <section className="bg-white">
-        <Container className="py-14">
+        <Container className="py-10 sm:py-14">
           <TrialCta />
         </Container>
       </section>

@@ -18,11 +18,11 @@ export const post: GuidePost = {
   answerFirst:
     'CBSE needs at least 75% attendance to sit the Class 10 and 12 board exams. For 2027 it is counted up to 1 January 2027, and the school must send every shortage case to its regional office by 7 January. Relaxation of up to 25% is only for genuine reasons, with papers, and is never automatic.',
   atAGlance: [
-    { label: 'Attendance counted up to', value: '1 January 2027[^1][^2]' },
-    { label: 'Last day to send shortage cases', value: '7 January 2027. Later cases are not accepted[^1][^2]' },
-    { label: 'CBSE tells the school what is missing', value: 'By 21 January[^1][^2]' },
-    { label: 'School answers', value: 'Within 7 days, and by 28 January at the latest[^1]' },
-    { label: 'CBSE finishes its decisions', value: '7 February 2027[^1][^2]' },
+    { label: 'Attendance counted up to', value: '1 January 2027[^4]' },
+    { label: 'Last day to send shortage cases', value: '7 January 2027. Later cases are not accepted[^4]' },
+    { label: 'CBSE tells the school what is missing', value: 'By 21 January[^4]' },
+    { label: 'School answers', value: 'Within 7 days, and by 28 January at the latest[^4]' },
+    { label: 'CBSE finishes its decisions', value: '7 February 2027[^4]' },
     { label: 'Who this is for', value: 'CBSE schools with students short in Class 10 or 12' },
   ],
   body: [
@@ -46,7 +46,7 @@ export const post: GuidePost = {
     },
     {
       type: 'paragraph',
-      text: 'One caution. CBSE’s own circular is a scanned picture that our tools could not read, so the dates here come from two reports that agree with each other.[^1][^2] Open the original once and match the five dates before you act.[^4]',
+      text: 'The dates here are from CBSE’s own circular of 9 December 2026,[^4] and two news reports give the same ones.[^1][^2] The circular also asks the school to send it to every student and parent, by email or another way, and to keep proof that it did.',
     },
     { type: 'heading', text: 'Is the child short, and by how many days?' },
     {
@@ -88,13 +88,13 @@ export const post: GuidePost = {
       caption: 'Reasons CBSE accepts, and what to attach',
       columns: ['Reason', 'From the family', 'From someone else'],
       rows: [
-        ['Long illness', 'Written request', 'Government doctor’s certificate covering the days missed, with the reports and X-rays[^1]'],
-        ['Death of a parent, or something as serious', 'Written request from the parent or guardian', 'Death certificate from the proper authority[^1]'],
-        ['Another reason as serious', 'Written request', 'Certificate from the government authority concerned[^1]'],
-        ['National sports run by CBSE or SGFI', 'Written request', 'Certificate of authorised participation[^3]'],
-        ['National or international sports run by a recognised federation', 'Written request', 'Letter from the Sports Authority of India[^3]'],
+        ['Long illness', 'Written request', 'Government doctor’s certificate covering the days missed, with the reports and X-rays[^4]'],
+        ['Death of a parent, or something as serious', 'Written request from the parent or guardian', 'Death certificate from the proper authority[^4]'],
+        ['Another reason as serious', 'Written request', 'Certificate from the government authority concerned[^4]'],
+        ['National sports run by CBSE or SGFI', 'Written request', 'Certificate from the competent authority[^4]'],
+        ['Other national or international sports, as CBSE’s procedure for them allows', 'Written request', 'Letter from the Sports Authority of India, where that procedure needs one[^4]'],
       ],
-      note: 'Every case also needs the school’s recommendation in CBSE’s form.[^1] The two sports rows come from the procedure CBSE attached last session; the reports on this year’s circular do not repeat them, so ask your regional office before you rely on them.[^3]',
+      note: 'Every case also needs the school’s recommendation in CBSE’s form.[^4] The sports cases keep to the same last date as the others.',
     },
     {
       type: 'paragraph',

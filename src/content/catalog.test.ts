@@ -49,3 +49,10 @@ it('nothing marked "in development" on the pricing page is presented as working'
   const building = moduleRows.filter((r) => r.status === 'building').flatMap((r) => r.module.split(/ and |, /));
   for (const p of pages) for (const b of building) expect(p.today.join(' '), `${p.slug}: ${b}`).not.toContain(b);
 });
+
+it('only the two pages that have a Hindi page link to one (C659)', () => {
+  expect(Object.fromEntries(pages.filter((p) => p.hindiPage).map((p) => [p.slug, p.hindiPage]))).toEqual({
+    'school-management': '/hi/school-management-software',
+    'fees-billing': '/hi/school-fee-software',
+  });
+});

@@ -58,7 +58,7 @@ function List({ items, mark }: { items: readonly string[]; mark: 'check' | 'dash
 export function TodayAndLater({ title = 'What works today', today, whatsapp = [], notYet = [] }: { title?: string; today: readonly string[]; whatsapp?: readonly string[]; notYet?: readonly string[] }) {
   return (
     <section aria-labelledby="today-title" className="bg-white">
-      <Container className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-5 lg:gap-16">
+      <Container className="grid grid-cols-1 gap-12 py-10 sm:py-16 lg:grid-cols-5 lg:gap-16">
         <div className="lg:col-span-3">
           <h2 id="today-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
             {title}

@@ -175,7 +175,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
       </section>
 
       <section aria-labelledby="tool-more-title" className="bg-white print:hidden">
-        <Container className="flex flex-col gap-6 py-14">
+        <Container className="flex flex-col gap-6 py-10 sm:py-14">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex max-w-2xl flex-col gap-2">
               <h2 id="tool-more-title" className="text-2xl font-extrabold text-slate">

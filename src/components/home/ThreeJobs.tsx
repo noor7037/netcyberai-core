@@ -13,7 +13,7 @@ const link =
 export function ThreeJobs() {
   return (
     <section aria-labelledby="jobs-title" className="bg-white">
-      <Container className="flex flex-col gap-10 py-16 lg:py-24">
+      <Container className="flex flex-col gap-6 py-10 sm:gap-10 sm:py-16 lg:py-24">
         <SectionHeading
           id="jobs-title"
           eyebrow="In the school app"
@@ -21,11 +21,11 @@ export function ThreeJobs() {
           title="Three jobs it takes off your desk"
           lead="Keeping the record is the start. This is the follow-up work that most offices still do by hand."
         />
-        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
           {differentiators.map((d) => {
             const tool = findFreeTool(d.freeTool);
             return (
-              <li key={d.id} className="flex flex-col gap-5 rounded-3xl border border-slate/10 bg-off-white p-6 sm:p-8">
+              <li key={d.id} className="flex flex-col gap-3 rounded-3xl border border-slate/10 bg-off-white p-5 sm:gap-5 sm:p-8">
                 <div className="flex items-center justify-between gap-3">
                   <Icon name={d.icon} className="h-8 w-8 text-royal" />
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-emerald">
@@ -37,7 +37,7 @@ export function ThreeJobs() {
                   <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-slate">{d.title}</h3>
                   <p className="text-slate/80">{d.body}</p>
                 </div>
-                <ul className="flex flex-col gap-2">
+                <ul className="hidden flex-col gap-2 sm:flex">
                   {d.points.map((p) => (
                     <li key={p} className="flex items-start gap-2.5 text-slate">
                       <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-emerald" />

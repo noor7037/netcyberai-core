@@ -86,14 +86,14 @@ export default function TopperRootPage() {
       </section>
 
       <section aria-labelledby="day-title" className="bg-white">
-        <Container className="flex flex-col gap-10 py-16 lg:py-24">
+        <Container className="flex flex-col gap-10 py-10 sm:py-16 lg:py-24">
           <h2 id="day-title" className={h2}>
             What a child does in a day
           </h2>
-          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4">
             {DAY.map((d, i) => (
-              <li key={d.title} className="flex flex-col gap-3 border-t-2 border-emerald pt-5">
-                <span className="text-4xl font-extrabold text-emerald">{i + 1}</span>
+              <li key={d.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-t-2 border-emerald pt-4 sm:flex sm:flex-col sm:gap-3 sm:pt-5">
+                <span className="row-span-2 text-3xl font-extrabold text-emerald sm:text-4xl">{i + 1}</span>
                 <h3 className="text-xl font-extrabold text-slate">{d.title}</h3>
                 <p className="text-slate/80">{d.text}</p>
               </li>
@@ -114,7 +114,7 @@ export default function TopperRootPage() {
       </section>
 
       <section aria-labelledby="classes-title" className="bg-off-white">
-        <Container className="grid grid-cols-1 gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-24">
+        <Container className="grid grid-cols-1 gap-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-24">
           <div className="flex flex-col gap-4">
             <h2 id="classes-title" className={h2}>
               Chapters for {STUDY_CLASSES_TEXT}
@@ -140,7 +140,7 @@ export default function TopperRootPage() {
             <caption className="sr-only">Chapters in {studentAppName} by class, with the subjects that have them</caption>
             <thead>
               <tr className="border-b-2 border-slate/20 text-sm text-slate/80">
-                <th scope="col" className="w-24 py-3 pr-4 font-semibold">
+                <th scope="col" className="w-[4.5rem] py-3 pr-2 font-semibold sm:w-24 sm:pr-4">
                   Class
                 </th>
                 <th scope="col" className="py-3 pr-4 font-semibold">
@@ -154,11 +154,11 @@ export default function TopperRootPage() {
             <tbody>
               {shelves.map((s) => (
                 <tr key={s.classLevel} className="border-b border-slate/10 align-baseline">
-                  <th scope="row" className="whitespace-nowrap py-3.5 pr-4 font-extrabold text-slate">
+                  <th scope="row" className="whitespace-nowrap py-2.5 pr-2 font-extrabold sm:py-3.5 sm:pr-4 text-slate">
                     Class {s.classLevel}
                   </th>
-                  <td className="py-3.5 pr-4 text-slate/80">{s.subjects.join(', ')}</td>
-                  <td className="py-3.5 text-right text-lg font-extrabold text-emerald">{s.chapters}</td>
+                  <td className="py-2.5 pr-2 text-sm text-slate/80 sm:py-3.5 sm:pr-4 sm:text-base">{s.subjects.join(', ')}</td>
+                  <td className="py-2.5 text-right sm:py-3.5 text-lg font-extrabold text-emerald">{s.chapters}</td>
                 </tr>
               ))}
             </tbody>
@@ -167,7 +167,7 @@ export default function TopperRootPage() {
       </section>
 
       <section aria-labelledby="parent-title" className="bg-white">
-        <Container className="grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-24">
+        <Container className="grid grid-cols-1 items-center gap-12 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-24">
           <ParentAreaPicture />
           <div className="flex flex-col gap-8">
             <h2 id="parent-title" className={h2}>
@@ -192,7 +192,7 @@ export default function TopperRootPage() {
       </section>
 
       <section aria-labelledby="safe-title" className="bg-paper">
-        <Container className="grid grid-cols-1 gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-24">
+        <Container className="grid grid-cols-1 gap-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-24">
           <div className="flex flex-col gap-3">
             <h2 id="safe-title" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               Safe, in plain words
@@ -213,7 +213,7 @@ export default function TopperRootPage() {
       </section>
 
       <section aria-labelledby="school-title" className="bg-white">
-        <Container className="grid grid-cols-1 gap-10 py-16 md:grid-cols-2 lg:gap-16 lg:py-24">
+        <Container className="grid grid-cols-1 gap-10 py-10 sm:py-16 md:grid-cols-2 lg:gap-16 lg:py-24">
           <div className="flex flex-col gap-4">
             <h2 id="school-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
               With your child’s school, or without it
@@ -244,7 +244,7 @@ export default function TopperRootPage() {
       </section>
 
       <section id="price" aria-labelledby="price-title" className="scroll-mt-20 bg-off-white">
-        <Container className="grid grid-cols-1 gap-12 py-16 md:grid-cols-2 lg:gap-16 lg:py-24">
+        <Container className="grid grid-cols-1 gap-12 py-10 sm:py-16 md:grid-cols-2 lg:gap-16 lg:py-24">
           <div className="flex flex-col gap-4">
             <h2 id="price-title" className={h2}>
               What it costs today
@@ -275,7 +275,7 @@ export default function TopperRootPage() {
       </section>
 
       <section aria-labelledby="faq-title" className="bg-white">
-        <Container reading className="flex flex-col gap-8 py-16 lg:py-24">
+        <Container reading className="flex flex-col gap-8 py-10 sm:py-16 lg:py-24">
           <h2 id="faq-title" className={h2}>
             Questions parents ask
           </h2>
