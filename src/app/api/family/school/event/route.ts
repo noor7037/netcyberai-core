@@ -1,0 +1,25 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { familyClaims } from '@/lib/family/db';
+import { familyRead, jsonBody, requireParentPhone } from '@/lib/family/request';
+import { activeLinks, answerSchoolEvent } from '@/lib/family/school';
+
+// Coming or not to a school event (C689), without the PIN: { linkId, studentId, eventId, answer: yes | no }. The newest
+// answer is kept, as a WhatsApp reply is; an event past, cancelled or not this child's is not_found.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const uuid = (v: unknown) => (typeof v === 'string' && UUID.test(v) ? v : null);
+
+export async function POST(req: NextRequest) {
+  const g = await requireParentPhone(req);
+  if (g.error) return g.error;
+  const body = await jsonBody(req);
+  const linkId = uuid(body.linkId);
+  const studentId = uuid(body.studentId);
+  const eventId = uuid(body.eventId);
+  const answer = body.answer === 'yes' || body.answer === 'no' ? body.answer : null;
+  if (!linkId || !studentId || !eventId || !answer) return NextResponse.json({ error: 'bad_request' }, { status: 400 });
+  const links = await familyRead(g.session, (db) => activeLinks(db, g.session.accountId));
+  if (!links) return NextResponse.json({ error: 'not_signed_in' }, { status: 401 });
+  if (!links.some((l) => l.linkId === linkId)) return NextResponse.json({ error: 'not_found' }, { status: 404 });
+  const r = await answerSchoolEvent(familyClaims(g.session), linkId, { studentId, eventId, answer });
+  return r === 'recorded' ? NextResponse.json({ ok: true }) : NextResponse.json({ error: r }, { status: 404 });
+}

@@ -21,7 +21,7 @@ import { complaintFrom } from './complaint-words';
 type Step = { kind: string; note: string | null; by: string | null; parent_told: boolean; at: string };
 // `guardian` is null when the reader's own session may not read that guardian (a teacher, for a complaint she
 // owns about a child of another class): the complaint is still listed, and says so in plain words.
-type Complaint = { complaint_id: string; ref: string; guardian: string | null; child: string | null; about: string | null; owner_id: string; owner: string; source: 'thread' | 'office'; summary: string; status: 'open' | 'closed'; due_at: string; overdue: boolean; escalated: boolean; created_at: string; closing_note: string | null; mayChange: boolean; aboutYou: boolean; events: Step[] };
+type Complaint = { complaint_id: string; ref: string; guardian: string | null; child: string | null; about: string | null; owner_id: string; owner: string; source: 'thread' | 'office' | 'family'; summary: string; status: 'open' | 'closed'; due_at: string; overdue: boolean; escalated: boolean; created_at: string; closing_note: string | null; mayChange: boolean; aboutYou: boolean; events: Step[] };
 type Data = { complaints: Complaint[]; staff: { user_id: string; name: string; role: string }[]; me: string; office: boolean };
 type Guardian = { parent_id: string; name: string; children: { student_id: string; name: string; class_name: string | null }[] };
 const ERRORS = ['summary', 'due', 'guardian', 'child', 'owner', 'about', 'owner_is_about', 'for_the_office', 'closed', 'note'];
@@ -197,8 +197,8 @@ export function ComplaintsView({ shownAbove = false, tab }: { shownAbove?: boole
                 <ul className="flex flex-col gap-1 border-l-2 border-slate/10 pl-3">
                   {c.events.map((e, i) => (
                     <li key={i} data-complaint-step={e.kind}>
-                      <span className="font-semibold">{t((e.kind === 'escalated' && e.note ? 'cmp.step.escalatedTo' : `cmp.step.${e.kind}`) as MessageKey, { by: e.by ?? '', note: e.note ?? '' })}</span>{' '}
-                      <span className="text-slate/70">{when.format(new Date(e.at))}{e.kind === 'opened' || e.kind === 'escalated' || e.kind === 'closed' ? ` · ${t(e.parent_told ? 'cmp.parentTold' : 'cmp.parentNotTold')}` : ''}</span>
+                      <span className="font-semibold">{t((e.kind === 'opened' && c.source === 'family' ? 'c689.cmp.opened' : e.kind === 'escalated' && e.note ? 'cmp.step.escalatedTo' : `cmp.step.${e.kind}`) as MessageKey, { by: e.by ?? '', note: e.note ?? '' })}</span>{' '}
+                      <span className="text-slate/70">{when.format(new Date(e.at))}{(e.kind === 'opened' && c.source !== 'family') || e.kind === 'escalated' || e.kind === 'closed' ? ` · ${t(e.parent_told ? 'cmp.parentTold' : 'cmp.parentNotTold')}` : ''}</span>
                     </li>
                   ))}
                 </ul>

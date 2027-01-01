@@ -5,7 +5,7 @@ import type { PoolClient } from 'pg';
 import { SUBJECT_IDS, type Subject } from '@/lib/contracts/subjects';
 import type { SchoolProgress } from '@/lib/contracts/progress-report';
 import type { SchoolFeeClaimResult, SchoolFeePay, SchoolFeeReminder, SchoolFees, SchoolTutors } from '@/lib/contracts/school-link';
-import type { LinkedSchool, PulseAnswer, SchoolCheckedPaper, SchoolDayMark, SchoolExamPaper, SchoolResult, SchoolStudyBrain, SchoolSyllabus, SchoolTaught } from '@/lib/contracts/school-link';
+import type { EventAnswer, LeaveReason, LinkedSchool, PulseAnswer, SchoolCheckedPaper, SchoolDayMark, SchoolExamPaper, SchoolResult, SchoolStudyBrain, SchoolSyllabus, SchoolTaught, TellSchool } from '@/lib/contracts/school-link';
 import {
   answerPulse,
   readStudyBrain,
@@ -17,6 +17,13 @@ import {
   familyPtmFeed,
   familyPtmFor,
   openFamilyCertificate,
+  answerEvent,
+  raiseComplaint,
+  readTold,
+  takeBackLeave,
+  tellLeave,
+  type ComplaintResult,
+  type LeaveResult,
   requestFamilyCertificate,
   type FamilyCertificateResult,
   type GuardianRequest,
@@ -753,3 +760,18 @@ export async function schoolCertificateFeedFor(claims: Claims, links: readonly F
   return out;
 }
 // W21-M7 end
+
+// What a parent tells the school (C689), for a link still open; one the school or the family has closed is "not found".
+async function whileLinked<T>(fn: () => Promise<T>): Promise<T | 'not_found'> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof SchoolLinkGoneError) return 'not_found';
+    throw e;
+  }
+}
+export const toldSchool = (claims: Claims, linkId: string, studentId: string): Promise<TellSchool | 'not_found'> => whileLinked(() => readTold(claims, linkId, studentId));
+export const tellSchoolLeave = (claims: Claims, linkId: string, input: { studentId: string; from: string; to: string; reason: LeaveReason }): Promise<LeaveResult> => whileLinked(() => tellLeave(claims, linkId, input));
+export const takeBackSchoolLeave = (claims: Claims, linkId: string, leaveId: string): Promise<'withdrawn' | 'not_found'> => whileLinked(() => takeBackLeave(claims, linkId, leaveId));
+export const raiseSchoolComplaint = (claims: Claims, linkId: string, input: { studentId: string; text: string }): Promise<ComplaintResult> => whileLinked(() => raiseComplaint(claims, linkId, input));
+export const answerSchoolEvent = (claims: Claims, linkId: string, input: { studentId: string; eventId: string; answer: EventAnswer }): Promise<'recorded' | 'not_found'> => whileLinked(() => answerEvent(claims, linkId, input));

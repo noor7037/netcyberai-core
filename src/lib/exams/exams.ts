@@ -9,6 +9,7 @@ import { schemeInForce } from './schemes';
 import { classOrderSql } from '@/lib/classes/class-order';
 import { OTHER_EXAM_TYPE, type ExamTypeRow } from '@/lib/contracts/exam-types';
 import { examTypesOf, offeredExamTypes } from './exam-types';
+import { MAX_PAPERS } from './fill';
 
 // Exams of a session and their papers (docs/27 row 9b, C214). The principal, the school admin and the academic
 // coordinator make an exam for a term, with a paper for each class and subject (its date, the chapters it assesses,
@@ -55,6 +56,9 @@ export type ExamsScreen = {
   toEnter: PaperSummary[];
   classes: { classId: string; name: string }[];
   subjects: { subjectId: string; name: string }[];
+  // For "Make an exam" in one go (C691): who teaches what (subjects in use only), and the days the school works.
+  taught: { classId: string; subjectId: string }[];
+  calendar: { weekdays: number[]; holidays: string[] };
   scheme: { version: number; parts: { key: string; name: string; share: number | null }[]; terms: string[] } | null;
   // The school's exam types, hidden ones included (an exam keeps a type that was hidden afterwards); the screen offers
   // the shown ones and an exam's own.
@@ -154,6 +158,16 @@ export async function examsScreen(db: Sql, actor: Actor, sessionParam: string | 
   const waitingIds = new Set(waiting.map((w) => w.paper_id));
   const toEnter = (await papersOf(db, actor.schoolId, [...new Set(waiting.map((w) => w.exam_id))])).filter((p) => waitingIds.has(p.paperId));
   const current = await schemeInForce(db, actor.schoolId);
+  const taught = mayRun
+    ? (await db.query(
+        `select distinct ts.class_id, ts.subject_id from teacher_subjects ts
+           join subjects s on s.school_id = ts.school_id and s.subject_id = ts.subject_id and s.retired_at is null
+          where ts.school_id = $1`,
+        [actor.schoolId]
+      )).rows.map((r) => ({ classId: r.class_id as string, subjectId: r.subject_id as string }))
+    : [];
+  // Loaded when asked: upi's own imports lead back to this file (the settings' exam types and report cards).
+  const calendar = mayRun ? await (await import('@/lib/payments/upi')).schoolCalendar(db, actor.schoolId) : null;
   return {
     role: actor.role,
     mayRun,
@@ -164,6 +178,8 @@ export async function examsScreen(db: Sql, actor: Actor, sessionParam: string | 
     toEnter,
     classes: mayRun ? (await db.query(`select class_id, name, grade, section from classes where school_id = $1 order by ${classOrderSql('')}, class_id`, [actor.schoolId])).rows.map((r) => ({ classId: r.class_id as string, name: classLabel(r.name, r.section) ?? '' })) : [],
     subjects: mayRun ? (await db.query(`select subject_id, name from subjects where school_id = $1 order by name, subject_id`, [actor.schoolId])).rows.map((r) => ({ subjectId: r.subject_id as string, name: r.name as string })) : [],
+    taught,
+    calendar: { weekdays: calendar ? [...calendar.weekdays] : [], holidays: calendar ? [...calendar.holidays] : [] },
     scheme: current ? { version: current.version, parts: schemeParts(current.scheme), terms: current.scheme.terms.map((x) => x.name) } : null,
     examTypes: await examTypesOf(db, actor.schoolId),
   };
@@ -222,7 +238,7 @@ export async function makeExam(db: Sql, actor: Actor, input: Record<string, unkn
   // The type is one the school shows (C230-AJ part 2); none given is "other".
   const examType = input.examType === null || input.examType === undefined || input.examType === '' ? OTHER_EXAM_TYPE : input.examType;
   if (typeof examType !== 'string' || !offeredExamTypes(await examTypesOf(db, actor.schoolId)).some((x) => x.key === examType)) return { ok: false, reason: 'exam_type' };
-  if (!Array.isArray(input.papers) || input.papers.length < 1 || input.papers.length > 120) return { ok: false, reason: 'papers' };
+  if (!Array.isArray(input.papers) || input.papers.length < 1 || input.papers.length > MAX_PAPERS) return { ok: false, reason: 'papers' };
   const papers: PaperInput[] = [];
   for (let i = 0; i < input.papers.length; i++) {
     const checked = await checkPaper(db, actor.schoolId, input.papers[i], scheme);

@@ -119,7 +119,10 @@ export type SchoolNotice = { body: string; sentOn: string; wholeSchool: boolean 
 
 // An event the school invited the family to: the day (yyyy-mm-dd), its start (HH:MM) when set, and whether the school
 // has since cancelled it.
-export type SchoolEvent = { title: string; details: string; heldOn: string; startsAt: string | null; cancelled: boolean; wholeSchool: boolean };
+export type EventAnswer = 'yes' | 'no';
+// A guardian's own answer to the invitation (C689), from the app or from WhatsApp; null while there is none. `canAnswer`: the
+// school takes answers now.
+export type SchoolEvent = { eventId: string; answer: EventAnswer | null; canAnswer: boolean; title: string; details: string; heldOn: string; startsAt: string | null; cancelled: boolean; wholeSchool: boolean };
 
 // One piece of homework as a linked family reads it: the subject in the school's words, the due day (yyyy-mm-dd), and
 // the teacher's done mark for this child when there is one.
@@ -181,3 +184,11 @@ export type SchoolFees = { studentName: string; dues: SchoolFeeDue[]; totalMinor
 export type SchoolFeeReminder = { id: string; schoolName: string; amountMinor: number; dueDate: string; sentOn: string };
 // The parent's "I have paid" with the UPI reference (the 12-digit UTR): recorded as a claim the school checks in its bank.
 export type SchoolFeeClaimResult = 'recorded' | 'utr' | 'not_open' | 'not_offered' | 'already_reported' | 'utr_used' | 'too_many' | 'not_found';
+
+// What a parent tells the school from the app (C689). A part the school has switched off is null and not drawn.
+export const LEAVE_REASONS = ['sick', 'family', 'other'] as const;
+export type LeaveReason = (typeof LEAVE_REASONS)[number];
+export type LeaveNote = { leaveId: string; from: string; to: string; reason: LeaveReason };
+export type ToldComplaint = { complaintId: string; text: string; status: 'open' | 'closed'; openedOn: string; closedOn: string | null; answer: string | null };
+export type TellSchool = { leave: LeaveNote[] | null; complaints: ToldComplaint[] | null };
+export const COMPLAINT_MAX = 600;

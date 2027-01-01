@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { ConsoleTabs, Panel, StatStrip, StatusChip, type Stat, type Tone } from '@/components/control/console/Console';
+import { Fold } from '@/components/control/console/Fold';
+import { notSetUp } from '@/components/control/console/folds';
 import { Table, type TableColumn } from '@/components/ui/Table';
 import type { MessageKey } from '@/lib/i18n';
 
@@ -51,23 +53,33 @@ export function IntegrationsPanel({ tab }: { tab: 'all' | 'attention' }) {
   };
   const when = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
   const columns: TableColumn<Row>[] = [
-    { key: 'kind', header: t('control.m6.int.col.kind'), render: (r) => word('control.m6.int.kind.', r.kind) },
     {
       key: 'name',
       header: t('control.m6.int.col.name'),
       render: (r) => (
         <span className="flex flex-col gap-0.5">
           <span className="font-medium text-slate">{serviceName(r.name)}</span>
-          {serviceName(r.name) !== r.name && <span className="break-all font-mono text-xs text-slate/70">{r.name}</span>}
+          <span className="text-xs font-normal text-slate/70">{word('control.m6.int.kind.', r.kind)}</span>
         </span>
       ),
     },
     { key: 'state', header: t('control.m6.int.col.state'), render: (r) => <StatusChip tone={STATE_TONE[r.state] ?? 'off'}>{word('control.m6.int.state.', r.state)}</StatusChip> },
-    { key: 'key', header: t('control.m6.int.col.key'), render: (r) => (r.keyLast4 ? <code className="text-xs">{t('control.m6.int.last4', { last4: r.keyLast4 })}</code> : '') },
     {
       key: 'tested',
       header: t('control.m6.int.col.tested'),
-      render: (r) => (r.testedAt ? <span className="flex flex-wrap items-center gap-1"><StatusChip tone={r.testOk ? 'ok' : 'fault'}>{t(r.testOk ? 'control.m6.int.passed' : 'control.m6.int.failed')}</StatusChip><time dateTime={r.testedAt}>{when.format(new Date(r.testedAt))}</time></span> : r.test ? t('control.m6.never') : t('control.m6.int.noTest')),
+      render: (r) => (
+        <span className="flex flex-wrap items-center justify-end gap-1 md:justify-start">
+          {r.testedAt ? (
+            <>
+              <StatusChip tone={r.testOk ? 'ok' : 'fault'}>{t(r.testOk ? 'control.m6.int.passed' : 'control.m6.int.failed')}</StatusChip>
+              <time dateTime={r.testedAt}>{when.format(new Date(r.testedAt))}</time>
+            </>
+          ) : (
+            <span>{r.test ? t('control.m6.never') : t('control.m6.int.noTest')}</span>
+          )}
+          {r.keyLast4 && <code className="text-xs">{t('control.m6.int.last4', { last4: r.keyLast4 })}</code>}
+        </span>
+      ),
     },
     {
       key: 'act',
@@ -111,6 +123,24 @@ export function IntegrationsPanel({ tab }: { tab: 'all' | 'attention' }) {
     { id: 'attention', label: t('control.m6.int.tab.attention'), count: needs.length, tone: 'watch' as const },
   ];
 
+  const ready = shown.filter((r) => !notSetUp(r));
+  const unset = shown.filter(notSetUp);
+  const list = (part: Row[]) => (
+          <Table
+            columns={columns}
+            rows={part}
+            getRowId={(r) => r.id}
+            state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
+            errorMessage={t('control.m6.loadError')}
+            retryAction={
+              <button type="button" className={TAP} onClick={() => void load()}>
+                {t('control.m6.retry')}
+              </button>
+            }
+            emptyTitle={t(tab === 'attention' ? 'control.m6.int.nothingToDo' : 'control.m6.int.empty')}
+          />
+  );
+
   return (
     <section lang={lang} data-integrations className="flex flex-col gap-4">
       {rows && <StatStrip stats={stats} label={t('control.m6.int.stat.aria')} />}
@@ -121,19 +151,20 @@ export function IntegrationsPanel({ tab }: { tab: 'all' | 'attention' }) {
         </p>
       )}
       <Panel id="int-list" title={t(tab === 'attention' ? 'control.m6.int.tab.attention' : 'control.m6.int.title')} meta={t('control.m6.int.stat.services.note')} flush>
-        <Table
-          columns={columns}
-          rows={shown}
-          getRowId={(r) => r.id}
-          state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
-          errorMessage={t('control.m6.loadError')}
-          retryAction={
-            <button type="button" className={TAP} onClick={() => void load()}>
-              {t('control.m6.retry')}
-            </button>
-          }
-          emptyTitle={t(tab === 'attention' ? 'control.m6.int.nothingToDo' : 'control.m6.int.empty')}
-        />
+        {/* “Needs a look” is itself the short list, so nothing in it is closed. */}
+        {tab === 'attention' || rows === null || failed || shown.length === 0 ? (
+          list(shown)
+        ) : (
+          // What is set up first; what has no key waits closed, with its number showing (C692).
+          <div className="flex flex-col gap-3 p-3">
+            {ready.length > 0 && list(ready)}
+            {unset.length > 0 && (
+              <Fold data-int-unset="" title={t('c692.int.unset', { n: unset.length })}>
+                {list(unset)}
+              </Fold>
+            )}
+          </div>
+        )}
       </Panel>
     </section>
   );

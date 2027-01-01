@@ -22,9 +22,13 @@ const blank = (q: Qualification | null): Form => Object.fromEntries(Object.entri
 const EMPTY: Form = { stage: '', subjects: '', degree: '', postgraduate_degree: '', professional_qualification: '', tet_type: '', tet_paper: '', tet_certificate_date: '', tet_valid_until: '', other_approval: '', other_valid_until: '' };
 type Preview = { rows: { line: number; name: string; status: ImportStatus; replaces: boolean }[]; unreadableDates: number; unknownStages: number; saved: number | null };
 
-export function QualificationsPanel({ register, reload, say }: { register: Register; reload: () => Promise<void>; say: Say }) {
+// `only`: one person's own form, opened from the desk's list (C691); saved or cancelled, `onDone` goes back to it.
+export function QualificationsPanel({ register, reload, say, only, onDone }: { register: Register; reload: () => Promise<void>; say: Say; only?: string; onDone?: () => void }) {
   const { t, tCount, lang } = useT();
-  const [editing, setEditing] = useState<{ userId: string; form: Form } | null>(null);
+  const [editing, setEditing] = useState<{ userId: string; form: Form } | null>(() => {
+    const one = register.staff.find((s) => s.user_id === only);
+    return one ? { userId: one.user_id, form: one.qualification ? blank(one.qualification) : { ...EMPTY } } : null;
+  });
   const [busy, setBusy] = useState(false);
   const [csv, setCsv] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -47,6 +51,7 @@ export function QualificationsPanel({ register, reload, say }: { register: Regis
     setEditing(null);
     say(true, t('cdk.q.saved'));
     await reload();
+    onDone?.();
   };
 
   // A person who has left: their row is erased for good, by the database's own function (C232 part B).
@@ -156,7 +161,7 @@ export function QualificationsPanel({ register, reload, say }: { register: Regis
             <p className="text-slate/70">{t('cdk.f.noAadhaar')}</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" data-cdk-save disabled={busy} className={PRIMARY} onClick={() => void save()}>{t('cdk.q.save')}</button>
-              <button type="button" className={TAP} onClick={() => setEditing(null)}>{t('cdk.cancel')}</button>
+              <button type="button" className={TAP} onClick={() => (onDone ? onDone() : setEditing(null))}>{t('cdk.cancel')}</button>
             </div>
           </div>
         )}
@@ -164,6 +169,13 @@ export function QualificationsPanel({ register, reload, say }: { register: Regis
     );
   };
 
+  if (only) {
+    return (
+      <section data-cdk-register="one" className={CARD}>
+        <ul className="flex flex-col gap-3">{register.staff.filter((s) => s.user_id === only).map(staffCard)}</ul>
+      </section>
+    );
+  }
   return (
     <section data-cdk-register className={CARD}>
       <div className="flex flex-wrap items-center gap-x-1">

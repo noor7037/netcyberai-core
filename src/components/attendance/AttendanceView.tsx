@@ -25,6 +25,8 @@ export const LEAVE_CODES_DISPLAY = ['sick', 'family', 'school_activity', 'other'
 
 type ClassOption = { class_id: string; name: string };
 type Draft = Record<string, { status: MarkStatus; leaveCode: string | null }>;
+// Where an unmarked child starts, and where “Present all” puts them: present, or on leave when a parent told so (C689).
+const startMark = (row: KeptRosterRow): Draft[string] => (row.leave_told ? { status: 'leave', leaveCode: row.leave_told } : { status: 'present', leaveCode: null });
 type Request = { request_id: string; class_name: string; for_date: string; requested_by_name: string; students: number; in_window: boolean };
 
 const STATUS_VARIANT: Record<MarkStatus, 'success' | 'danger' | 'warning' | 'neutral'> = {
@@ -163,7 +165,7 @@ export function AttendanceView({ canManage, initialClassId, office = false, show
       setRoster(rows);
       setRosterDate(date);
       const next: Draft = {};
-      for (const row of rows) if (!row.status) next[row.student_id] = { status: 'present', leaveCode: null };
+      for (const row of rows) if (!row.status) next[row.student_id] = startMark(row);
       setDraft(next);
       await loadPhoneState(id, date);
       openedAt.current = Date.now();
@@ -447,7 +449,7 @@ export function AttendanceView({ canManage, initialClassId, office = false, show
                 type="button"
                 data-present-all
                 className={`${TAP} border-sapphire bg-white text-sapphire`}
-                onClick={() => setDraft(Object.fromEntries(toMark.map((r) => [r.student_id, { status: 'present' as MarkStatus, leaveCode: null }])))}
+                onClick={() => setDraft(Object.fromEntries(toMark.map((r) => [r.student_id, startMark(r)])))}
               >
                 {t('att.presentAll')}
               </button>
@@ -467,6 +469,9 @@ export function AttendanceView({ canManage, initialClassId, office = false, show
                   <div className="min-w-0">
                     <p className="font-semibold text-slate">{row.roll_no ? `${row.roll_no}. ${row.name}` : row.name}</p>
                     {row.admission_no && <p className="text-xs text-slate/70">{row.admission_no}</p>}
+                    {row.leave_told && (
+                      <p data-leave-told className="text-sm font-semibold text-slate">{t('c689.att.told', { why: t(`att.leave.${row.leave_told}`) })}</p>
+                    )}
                     {row.consent_pending && (
                       <Badge variant="warning" data-consent-pending>
                         {t('att.consentPending')}
