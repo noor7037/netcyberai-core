@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { useT } from '@/components/app-shell/LangContext';
 import { useFeesPart } from './FeesFirstLoad';
+import { HeadStudents } from './HeadStudents';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
@@ -21,13 +22,13 @@ import { FREQUENCIES, minorToRupees, rupeesToMinor, yearlyTotalMinor, type Frequ
 type Head = { head_id: string; name: string; is_mandatory: boolean; rte_covered: boolean; is_active: boolean };
 type Item = { head_id: string; head_name: string; amount_minor: number; frequency: Frequency };
 type Structure = { structure_id: string; class_id: string; session_id: string | null; academic_year: string; effective_from: string; items: Item[] };
-type Data = { today: string; heads: Head[]; structures: Structure[]; classes: { class_id: string; name: string }[]; sessions: { session_id: string; label: string; start_date: string; end_date: string; is_current: boolean }[] };
+type Data = { today: string; heads: Head[]; headUse: Record<string, number>; structures: Structure[]; classes: { class_id: string; name: string }[]; sessions: { session_id: string; label: string; start_date: string; end_date: string; is_current: boolean }[] };
 type Row = { amount: string; frequency: Frequency };
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 
 export function FeesSetupView() {
-  const { t, lang } = useT();
+  const { t, tCount, lang } = useT();
   const toast = useToast();
   const getSetup = useFeesPart('setup', '/api/app/fees/setup');
   const [data, setData] = useState<Data | null>(null);
@@ -38,6 +39,7 @@ export function FeesSetupView() {
   const [from, setFrom] = useState('');
   const [rows, setRows] = useState<Record<string, Row>>({});
   const [busy, setBusy] = useState(false);
+  const [usedBy, setUsedBy] = useState<Head | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -55,12 +57,12 @@ export function FeesSetupView() {
     void load();
   }, [load]);
 
-  async function send(url: string, method: string, body: unknown): Promise<{ ok: boolean; code?: string }> {
+  async function send(url: string, method: string, body: unknown): Promise<{ ok: boolean; code?: string; monthsRaised?: boolean }> {
     setBusy(true);
     const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     const answer = (await res?.json().catch(() => null)) ?? {};
     setBusy(false);
-    return { ok: !!res?.ok, code: answer.code };
+    return { ok: !!res?.ok, code: answer.code, monthsRaised: answer.monthsRaised === true };
   }
 
   async function addHead() {
@@ -118,10 +120,10 @@ export function FeesSetupView() {
     }
     const r = await send('/api/app/fees/structures', 'POST', { classId, sessionId, effectiveFrom: from, items: newItems });
     if (!r.ok) {
-      toast.show(t(r.code === 'version_exists' ? 'fee.version.exists' : r.code === 'outside_session' ? 'fee.version.outside' : 'fee.failed'), 'danger');
+      toast.show(t(r.code === 'outside_session' ? 'fee.version.outside' : 'fee.failed'), 'danger');
       return;
     }
-    toast.show(t('fee.version.saved'), 'success');
+    toast.show(t(r.monthsRaised ? 'fee.version.monthsKept' : 'fee.version.saved'), 'success');
     setRows({});
     setFrom('');
     void load();
@@ -146,6 +148,14 @@ export function FeesSetupView() {
                 {!h.is_active && <Badge variant="neutral">{t('fee.head.retired')}</Badge>}
               </span>
               <span className="flex flex-wrap items-center gap-2">
+                {!h.is_mandatory && h.is_active && (
+                  <>
+                    <span data-used-by>{tCount('fee.use.count', data.headUse[h.head_id] ?? 0)}</span>
+                    <button type="button" data-choose-children disabled={busy} className={TAP} onClick={() => setUsedBy(h)}>
+                      {t('fee.use.choose')}
+                    </button>
+                  </>
+                )}
                 <label className="flex min-h-[44px] cursor-pointer items-center gap-2 font-normal">
                   <input type="checkbox" data-mandatory className="h-5 w-5" checked={h.is_mandatory} disabled={busy} onChange={(e) => void setMandatory(h, e.target.checked)} />
                   {t('fee.head.mandatory')}
@@ -198,12 +208,16 @@ export function FeesSetupView() {
 
             {classId && versions.length === 0 && <TeachEmpty id="fee-structure" compact />}
             {classId &&
-              versions.map((v) => (
+              versions.map((v, n) => {
+                // Saved again from the same date: the newer one above is what counts.
+                const replaced = n > 0 && versions[n - 1].effective_from === v.effective_from;
+                return (
                 <div key={v.structure_id} data-version={v.effective_from} className="flex flex-col gap-2 rounded-md border border-slate/10 p-3 text-sm text-slate">
                   <p className="flex flex-wrap items-center gap-2 font-semibold">
                     {t('fee.version.from', { date: v.effective_from })}
                     {v === inForce && <Badge variant="success">{t('fee.version.inForce')}</Badge>}
-                    {v.effective_from > data.today && <Badge variant="warning">{t('fee.version.future')}</Badge>}
+                    {replaced && <Badge variant="neutral">{t('fee.version.replaced')}</Badge>}
+                    {!replaced && v.effective_from > data.today && <Badge variant="warning">{t('fee.version.future')}</Badge>}
                   </p>
                   <ul className="flex flex-col gap-1">
                     {v.items.map((i) => (
@@ -222,7 +236,8 @@ export function FeesSetupView() {
                     </button>
                   )}
                 </div>
-              ))}
+                );
+              })}
 
             {classId && active.length > 0 && (
               <div data-new-version className="flex flex-col gap-3 border-t border-slate/10 pt-3">
@@ -247,6 +262,7 @@ export function FeesSetupView() {
                   </div>
                 ))}
                 {newItems.length > 0 && !invalid && <p className="text-sm font-semibold text-slate">{t('fee.yearly', { amount: minorToRupees(yearlyTotalMinor(newItems.map((i) => ({ amount_minor: i.amountMinor, frequency: i.frequency })))) })}</p>}
+                <p className="text-sm text-slate/70">{t('fee.version.midway')}</p>
                 <button type="button" data-save-version disabled={busy} className={`${PRIMARY} self-start`} onClick={() => void saveVersion()}>
                   {t('fee.version.save')}
                 </button>
@@ -255,6 +271,7 @@ export function FeesSetupView() {
           </>
         )}
       </div>
+      {usedBy && <HeadStudents head={usedBy} classes={data.classes} thisMonth={data.today.slice(0, 7)} onClose={() => setUsedBy(null)} onSaved={() => void load()} />}
     </section>
   );
 }

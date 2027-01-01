@@ -177,6 +177,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'Open “Students”. If the class does not exist yet, press “Manage classes”, type its name (for example 8-A) and press “Add”.', hi: '“Students” खोलें। अगर कक्षा अभी नहीं बनी है, तो “Manage classes” दबाएँ, उसका नाम लिखें (जैसे 8-A) और “Add” दबाएँ।' },
       { en: 'Press “Add student”.', hi: '“Add student” दबाएँ।' },
       { en: 'Fill in “Full name”, and if you have them “Admission number”, “Class”, “Roll number” and “Date of birth”.', hi: '“Full name” भरें, और उपलब्ध हों तो “Admission number”, “Class”, “Roll number” और “Date of birth” भी।' },
+      { en: 'Under “Is this child new?”, keep “New admission” or choose “Already studying here”. Fees start from the day a new child joins.', hi: '“Is this child new?” में “New admission” रहने दें या “Already studying here” चुनें। नए बच्चे की फ़ीस उसके आने के महीने से लगती है।' },
       { en: 'Press “Save”. The student starts as “pending consent”: in the attendance list with a “Consent pending” tag, and no message goes to the family yet.', hi: '“Save” दबाएँ। विद्यार्थी “pending consent” स्थिति से शुरू होता है: हाज़िरी सूची में “Consent pending” के निशान के साथ दिखता है, और परिवार को अभी कोई संदेश नहीं जाता।' },
       { en: 'Open the student and press “Add guardian”: name, “Phone (WhatsApp)”, email and relation.', hi: 'विद्यार्थी को खोलें और “Add guardian” दबाएँ: नाम, “Phone (WhatsApp)”, ईमेल और संबंध।' },
       { en: 'Under “Consent”, press “Verify” beside the guardian, then “Grant” for the two purposes marked “required for service”. The student becomes active.', hi: '“Consent” के नीचे अभिभावक के पास “Verify” दबाएँ, फिर “required for service” वाले दोनों उद्देश्यों के लिए “Grant” दबाएँ। विद्यार्थी सक्रिय हो जाता है।' },
@@ -540,6 +541,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     },
     steps: [
       { en: 'Open “Fees” and choose “Fee plans”. Under “Fee heads”, type a name such as Tuition and press “Add head”.', hi: '“Fees” खोलें और “Fee plans” चुनें। “Fee heads” के नीचे ट्यूशन जैसा नाम लिखें और “Add head” दबाएँ।' },
+      { en: 'For a fee only some children pay, such as transport, untick “Every child pays it”, press “Choose children”, tick them and press “Save”. Only they are charged.', hi: 'जो फ़ीस कुछ ही बच्चे देते हैं, जैसे ट्रांसपोर्ट, उस पर से “Every child pays it” हटाएँ, “Choose children” दबाएँ, बच्चे चुनें और “Save” दबाएँ। फ़ीस सिर्फ़ उन्हीं की लगती है।' },
       { en: 'Under “Fee structure by class”, choose the “Class” and the “Session”.', hi: '“Fee structure by class” के नीचे “Class” और “Session” चुनें।' },
       { en: 'Choose the date under “Applies from”, type the “Amount in rupees” for each head and choose “How often”.', hi: '“Applies from” के नीचे तारीख़ चुनें, हर मद की “Amount in rupees” लिखें और “How often” चुनें।' },
       { en: 'Press “Save as a new version”. The page shows “In force now” on the version that applies today.', hi: '“Save as a new version” दबाएँ। जो रूप आज लागू है उस पर “In force now” दिखता है।' },

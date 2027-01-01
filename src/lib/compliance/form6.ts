@@ -71,6 +71,9 @@ async function annualTotalForYear(client: PoolClient, schoolId: string, academic
      from fee_structures fs
      join fee_structure_items fsi on fsi.structure_id = fs.structure_id
      where fs.school_id = $1 and fs.academic_year = $2 and fsi.frequency <> 'one_time'
+       -- A version saved again from the same date replaced this one (C695): its fees were never charged twice.
+       and not exists (select 1 from fee_structures newer where newer.school_id = fs.school_id and newer.class_id = fs.class_id and newer.academic_year = fs.academic_year
+                          and newer.effective_from = fs.effective_from and newer.created_at > fs.created_at)
      group by fsi.frequency`,
     [schoolId, academicYear]
   );

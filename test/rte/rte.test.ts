@@ -178,6 +178,8 @@ describe('on the real schema', () => {
     const admission = await head('Admission', true);
     const activity = await head('Activity', false);
     if (!(await as(accountant, (c) => setHeadRteCovered(c, actor(accountant), activity, true))).ok) throw new Error('activity');
+    // Asha uses the activity head (C696): an optional head counts only for the children on it.
+    await db.pg.query(`insert into fee_head_students (school_id, head_id, student_id, from_month) values ($1, $2, $3, $4)`, [A, activity, S.asha, `${THIS.start.slice(0, 7)}-01`]);
     const structure = async (classId: string, sessionId: string, effectiveFrom: string, items: { headId: string; amountMinor: number; frequency: 'monthly' | 'one_time' }[]) => {
       const r = await as(accountant, (c) => addStructureVersion(c, actor(accountant), { classId, sessionId, effectiveFrom, items }));
       if (!r.ok) throw new Error(`structure: ${r.reason}`);
@@ -520,6 +522,7 @@ describe('on the real schema', () => {
   it('review of C225: a head retired since still counts in the months a year’s structure charged it, and is no longer named', async () => {
     const NEW = u(79);
     await db.pg.query(`insert into students (student_id, school_id, admission_no, name, class_id, status, rte_admission, rte_entry_class, rte_admitted_on) values ($1, $2, 'A-9', 'Hema', $3, 'pending_consent', true, '5-A', '2026-04-02')`, [NEW, A, C5]);
+    await db.pg.query(`insert into fee_head_students (school_id, head_id, student_id, from_month) select school_id, head_id, $2, $3 from fee_heads where school_id = $1 and lower(name) = 'activity'`, [A, NEW, `${THIS.start.slice(0, 7)}-01`]);
     const fee = async () => child(await desk(accountant, Y_THIS), NEW).proposed?.fee_minor;
     const was = await fee();
     // Tuition 3 x 1,500.50 + 9 x 1,650 and activity 12 x 100, as for Asha (the default: every recurring head an RTE child does not pay).
@@ -532,5 +535,8 @@ describe('on the real schema', () => {
     } finally {
       await db.pg.query(`update fee_heads set is_active = true where head_id = $1`, [activity]);
     }
+    // A child who joins on 15 September owes, and is claimed for, September to March (C696): 7 x 1,650 and 7 x 100.
+    await db.pg.exec(`alter table students disable trigger user; update students set joined_on = '${CY}-09-15' where student_id = '${NEW}'; alter table students enable trigger user;`);
+    expect(await fee()).toBe(1225000);
   });
 });

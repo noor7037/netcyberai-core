@@ -7,6 +7,7 @@ import { runUpiAlerts } from '@/lib/payments/upi-alerts';
 import { runFeeReminders } from './reminders';
 import { indiaDate, isIsoDate } from '@/lib/time/india';
 import { rupeesToMinor } from './money';
+import { beingCheckedSql } from './overdue';
 import { reconcile } from './payments';
 
 // The nightly fee job (docs/23 6d, C163). Just after midnight in India, for
@@ -15,6 +16,8 @@ import { reconcile } from './payments';
 //      part paid or not;
 //   2. if the school has switched the late fee on (off unless it has), each
 //      overdue due past the grace days gets one late-fee line, a new due;
+//      none while the school has still to check a UPI payment the family
+//      reported for that due (C695);
 //   3. the reconciliation check runs, and its result is recorded.
 // One row in fee_status_runs per school and night. Running the same night
 // again changes nothing: the row is already there.
@@ -58,6 +61,7 @@ export async function runFeesNightlyForSchool(db: Sql, schoolId: string, today: 
         where l.school_id = $1 and l.status::text = 'overdue' and l.late_fee_for is null
           and l.due_date >= $5::date and l.due_date + $4::int < $2::date
           and l.amount_minor > (select coalesce(sum(p.amount_minor), 0) from payments p where p.fee_id = l.fee_id)
+          and not ${beingCheckedSql('l')}
        on conflict (school_id, late_fee_for) where late_fee_for is not null do nothing`,
       [schoolId, today, rule.feeMinor, rule.graceDays, rule.since]
     );

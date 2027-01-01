@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     const amountOffMinor = num(body?.amountOffMinor);
     if (!kind || !isUuid(body?.studentId) || (body?.headId != null && !isUuid(body.headId)) || Number.isNaN(percentOff) || Number.isNaN(amountOffMinor) || typeof body?.reason !== 'string' || body.reason.length > 1000 || typeof body?.validFrom !== 'string') return ruleError(400, 'not_sent_properly');
     const result = await proposeConcession(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, { studentId: body.studentId as string, headId: (body.headId as string | null | undefined) ?? null, kind, percentOff, amountOffMinor, reason: body.reason, validFrom: body.validFrom, validTo: typeof body.validTo === 'string' && body.validTo ? body.validTo : null });
-    if (result.ok) return NextResponse.json({ concessionId: result.concessionId }, { status: 201 });
+    if (result.ok) return NextResponse.json({ concessionId: result.concessionId, monthRaised: result.monthRaised }, { status: 201 });
     if (result.reason === 'not_allowed') return ruleError(403, 'not_allowed');
     return jsonError(400, 'the concession was not proposed', { code: result.reason });
   });

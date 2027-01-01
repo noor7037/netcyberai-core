@@ -19,8 +19,8 @@ export async function POST(req: NextRequest) {
       items.push({ headId: i.headId as string, amountMinor: i.amountMinor, frequency });
     }
     const result = await addStructureVersion(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, { classId: body.classId as string, sessionId: body.sessionId as string, effectiveFrom: body.effectiveFrom as string, items });
-    if (result.ok) return NextResponse.json({ structureId: result.structureId }, { status: 201 });
+    if (result.ok) return NextResponse.json({ structureId: result.structureId, monthsRaised: result.monthsRaised }, { status: 201 });
     if (result.reason === 'not_allowed') return ruleError(403, 'not_allowed');
-    return jsonError(result.reason === 'version_exists' ? 409 : 400, 'the fee structure was not saved', { code: result.reason });
+    return jsonError(400, 'the fee structure was not saved', { code: result.reason });
   });
 }

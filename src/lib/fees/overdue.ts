@@ -15,6 +15,10 @@ export const INDIA_TODAY_SQL = `(now() at time zone 'Asia/Kolkata')::date`;
 export const feeIsOverdueSql = (alias = ''): string => `(${alias}status::text = 'overdue' or (${alias}status::text in ('pending', 'partial') and ${alias}due_date < ${INDIA_TODAY_SQL}))`;
 // Something still owed and not yet past its date.
 export const feeIsPendingSql = (alias = ''): string => `(${alias}status::text in ('pending', 'partial') and ${alias}due_date >= ${INDIA_TODAY_SQL})`;
+// A UPI payment the family has reported and the school has not decided yet covers this due (C695): no late fee, no
+// reminder and no correction until the school has looked in its bank.
+export const beingCheckedSql = (alias: string): string =>
+  `exists (select 1 from payment_link_lines bn join payment_reports br on br.school_id = bn.school_id and br.link_id = bn.link_id where bn.school_id = ${alias}.school_id and bn.fee_id = ${alias}.fee_id and br.status in ('reported', 'awaiting_principal'))`;
 
 export type FeesSummary = {
   collectedMinor: number; // money received, on fully and partly paid entries alike

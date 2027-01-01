@@ -412,6 +412,89 @@ const feesDuesDone = async () => {
   const r = rows[0];
   if (r.n !== duesStudents || r.students !== duesStudents || Number(r.net) !== duesStudents * 150050 || r.wrong !== 0) throw new Error(`expected ${duesStudents} lines, one per active student, 1,500.50 each, all adding up: ${JSON.stringify(r)}`);
 };
+// Fee corrections (C695): a month raised from a wrong structure, the structure saved again from the same date, then
+// the check on the Dues tab, one due's "Correct", the list waiting for approval (as the principal and as the
+// accountant) and the replaced version on the Structures tab. Everything made here is taken away again.
+const C695 = '00000000-0000-4000-8000-0000000c695';
+const clearCorrections = async () => {
+  await db.pg.query(`delete from fee_corrections where school_id = $1`, [SCHOOL]);
+  await clearDues();
+  await db.pg.query(`delete from memberships where user_id = $1`, [`${C695}1`]);
+  await db.pg.query(`update users set is_active = false where user_id = $1`, [`${C695}1`]);
+};
+const feesPost = async (page, url, body) => {
+  const answer = await page.evaluate(async ({ url, body }) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async (r) => ({ status: r.status, body: await r.json() })), { url, body });
+  if (answer.status >= 300) throw new Error(`${url} answered ${answer.status} ${JSON.stringify(answer.body)}`);
+  return answer.body;
+};
+const wrongMonth = async (page) => {
+  await clearCorrections();
+  await feesDues(page);
+  const made = (await db.pg.query(`select f.structure_id, f.class_id, f.session_id, f.effective_from::text as from_date, i.head_id from fee_structures f join fee_structure_items i on i.structure_id = f.structure_id where f.school_id = $1 and f.created_by = $2`, [SCHOOL, PEOPLE.principal.sub])).rows[0];
+  await feesPost(page, '/api/app/fees/structures', { classId: made.class_id, sessionId: made.session_id, effectiveFrom: made.from_date, items: [{ headId: made.head_id, amountMinor: 120000, frequency: 'monthly' }] });
+};
+const duesPanel = async (page) => {
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
+  await page.selectOption('#due-class', { label: '5-A' });
+  await page.selectOption('#due-session', { label: 'Harness session' });
+  await page.locator('[data-due-line]').first().waitFor({ timeout: 15000 });
+};
+const feeCheckAgain = async (page) => {
+  await wrongMonth(page);
+  await duesPanel(page);
+  await page.locator('[data-check]').click();
+  await page.locator('[data-difference]').first().waitFor({ timeout: 15000 });
+  await page.locator('#fcr-reason').fill('The fee was typed wrong');
+};
+const feeCorrectOne = async (page) => {
+  await wrongMonth(page);
+  await duesPanel(page);
+  await page.locator('[data-correct]').first().click();
+  await page.locator('[data-correct-form] label', { hasText: 'New amount' }).click();
+  await page.locator('[data-correct-form] input[inputmode="decimal"]').fill('1200');
+  await page.locator('[data-correct-form] input[maxlength="300"]').fill('This child joined late');
+};
+let feeWaitingCookies = [];
+const asFeeAccountant = async (page) => {
+  await db.pg.query(`insert into users (user_id, school_id, email, role, display_name) values ($1, $2, 'accounts.c695@example.invalid', 'accountant', 'Anil Example') on conflict (user_id) do update set is_active = true`, [`${C695}1`, SCHOOL]);
+  await db.pg.query(`insert into memberships (membership_id, user_id, school_id, role) values ($1, $2, $3, 'accountant')`, [`${C695}2`, `${C695}1`, SCHOOL]);
+  feeWaitingCookies = (await page.context().cookies()).filter((c) => c.name === 'nca_access' || c.name === 'nca_tours');
+  const cookie = await cookieFor({ sub: `${C695}1`, role: 'accountant', schoolId: SCHOOL, membershipId: `${C695}2` }, secret);
+  await page.context().addCookies([
+    { name: 'nca_access', value: cookie, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' },
+    { name: 'nca_tours', value: `${C695}1.${TOUR_IDS.join(',')}`, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' },
+  ]);
+};
+const asPrincipalAgain = (page) => page.context().addCookies(feeWaitingCookies.map((c) => ({ name: c.name, value: c.value, domain: c.domain, path: c.path, httpOnly: c.httpOnly, sameSite: c.sameSite })));
+const feeWaiting = (keepAccountant) => async (page) => {
+  await wrongMonth(page);
+  await asFeeAccountant(page);
+  await duesPanel(page);
+  await page.locator('[data-check]').click();
+  await page.locator('#fcr-reason').fill('The fee was typed wrong');
+  await page.locator('[data-correct-these]').click();
+  await page.locator('[data-corrections-waiting]').waitFor({ timeout: 15000 });
+  if (!keepAccountant) await asPrincipalAgain(page);
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
+  await page.locator('[data-corrections-waiting]').waitFor({ timeout: 15000 });
+  if (!keepAccountant) await page.locator('[data-approve-correction]').waitFor({ timeout: 15000 });
+  await page.waitForTimeout(3500); // the toast goes
+};
+const feeWaitingDone = (keepAccountant) => async (page) => {
+  if (keepAccountant) await asPrincipalAgain(page);
+  const { rows } = await db.pg.query(`select count(*) filter (where status = 'proposed')::int as waiting, count(*)::int as n from fee_corrections where school_id = $1`, [SCHOOL]);
+  await clearCorrections();
+  if (rows[0].waiting !== duesStudents || rows[0].n !== duesStudents) throw new Error(`expected ${duesStudents} corrections waiting: ${JSON.stringify(rows[0])}`);
+};
+const feeReplaced = async (page) => {
+  await wrongMonth(page);
+  await page.goto(new URL('/app/fees?tab=plans', page.url()).href, { waitUntil: 'networkidle' });
+  await page.selectOption('#fee-class', { label: '5-A' });
+  await page.selectOption('#fee-session', { label: 'Harness session' });
+  await page.locator('[data-version]').nth(1).waitFor({ timeout: 15000 });
+};
 // A payment at the counter (C160): dues are raised as above, the office takes
 // a part payment for the first student, pressing the button twice, and opens
 // the receipt. One receipt, one credit, and the school's figures reconcile.
@@ -8087,7 +8170,61 @@ const c690Menu = async (page) => {
 const c690Open = async (page) => {
   await page.locator('[data-settings-more] summary').click();
 };
+// A fee is charged only to the children who owe it (C696): transport chosen for two children of 5-A, a raise with a
+// hostel nobody is on, the add-child choice and a child's joining date. Each puts things back.
+const c696Names = ['Harness transport', 'Harness hostel', 'Harness tuition'];
+const c696Clear = async () => {
+  await clearDues();
+  await db.pg.query(`delete from fee_head_students where school_id = $1 and head_id in (select head_id from fee_heads where school_id = $1 and name = any($2::text[]))`, [SCHOOL, c696Names]);
+  await db.pg.query(`delete from fee_heads where school_id = $1 and name = any($2::text[])`, [SCHOOL, c696Names]);
+};
+const c696Seed = async (page) => {
+  await c696Clear();
+  await db.pg.query(`insert into academic_sessions (school_id, label, start_date, end_date, is_current) select $1, 'Harness session', ${TODAY_SQL} - 30, ${TODAY_SQL} + 300, not exists (select 1 from academic_sessions where school_id = $1 and is_current) where not exists (select 1 from academic_sessions where school_id = $1 and label = 'Harness session')`, [SCHOOL]);
+  const session = (await db.pg.query(`select session_id, start_date::text as start_date from academic_sessions where school_id = $1 and label = 'Harness session'`, [SCHOOL])).rows[0];
+  await page.evaluate(async ({ session, classId }) => {
+    const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+    const items = [];
+    for (const [name, isMandatory, amountMinor] of [['Harness tuition', true, 150000], ['Harness transport', false, 80000], ['Harness hostel', false, 500000]]) {
+      const made = await post('/api/app/fees/heads', { name, isMandatory });
+      items.push({ headId: made.head.head_id, amountMinor, frequency: 'monthly' });
+    }
+    await post('/api/app/fees/structures', { classId, sessionId: session.session_id, effectiveFrom: session.start_date, items });
+    const { students } = await fetch(`/api/app/fees/heads/${items[1].headId}/students?classId=${classId}`).then((r) => r.json());
+    const month = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).slice(0, 7);
+    await post(`/api/app/fees/heads/${items[1].headId}/students`, { classId, studentIds: students.slice(0, 2).map((s) => s.student_id), fromMonth: month });
+  }, { session, classId: CLASS_5A });
+  await page.reload({ waitUntil: 'networkidle' });
+};
+const c696WhoUses = async (page) => {
+  await c696Seed(page);
+  await page.locator('li', { hasText: 'Harness transport' }).locator('[data-choose-children]').click();
+  await page.selectOption('#use-class', { label: '5-A' });
+  await page.locator('[data-use-row]').first().waitFor({ timeout: 15000 });
+};
+const c696Raise = async (page) => {
+  await c696Seed(page);
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
+  await page.selectOption('#due-class', { label: '5-A' });
+  await page.selectOption('#due-session', { label: 'Harness session' });
+  await page.waitForFunction(() => document.querySelector('#due-date')?.value !== '', null, { timeout: 15000 });
+  await page.locator('[data-raise]').click();
+  await page.locator('[data-nobody]').waitFor({ timeout: 15000 });
+  await page.waitForTimeout(4000);
+};
+const c696AddChild = async (page) => {
+  await page.goto(new URL('/app/students?new=1', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('#student-joined').waitFor({ timeout: 15000 });
+};
+const c696Joined = async (page) => {
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.locator('[data-student-joined]').waitFor({ timeout: 15000 });
+};
 const SCREENS = [
+  ['principal', 'c696-who-uses', '/app/fees?tab=plans', c696WhoUses, c696Clear],
+  ['principal', 'c696-raise', '/app/fees?tab=dues', c696Raise, c696Clear],
+  ['principal', 'c696-add-child', '/app/students', c696AddChild],
+  ['principal', 'c696-joined', `/app/students/${STUDENT}`, c696Joined],
   ['principal', 'c690-menu', '/app/my-day', c690Menu],
   ['principal', 'c690-who', '/app/early-warning'],
   ['principal', 'c690-one', '/app/learning-genome'],
@@ -8134,6 +8271,11 @@ const SCREENS = [
   ['principal', 'app-fees', '/app/fees?tab=plans', feesSetup, feesSetupDone],
   ['principal', 'app-fees-dues', '/app/fees?tab=dues', feesDues, feesDuesDone],
   ['principal', 'app-fees-receipt', '/app/fees?tab=collect', feesPay, feesPayDone],
+  ['principal', 'c695-check-again', '/app/fees?tab=dues', feeCheckAgain, clearCorrections],
+  ['principal', 'c695-correct-one', '/app/fees?tab=dues', feeCorrectOne, clearCorrections],
+  ['principal', 'c695-waiting-principal', '/app/fees?tab=dues', feeWaiting(false), feeWaitingDone(false)],
+  ['principal', 'c695-waiting-accountant', '/app/fees?tab=dues', feeWaiting(true), feeWaitingDone(true)],
+  ['principal', 'c695-replaced', '/app/fees?tab=plans', feeReplaced, clearCorrections],
   ['principal', 'c688-fee-find', '/app/fees', feeFind, feeFindDone],
   ['principal', 'app-fees-overdue', '/app/fees', feesOverdue, feesOverdueDone],
   ['principal', 'app-fees-sibling', '/app/fees?tab=dues', siblingRule, siblingRuleDone],
