@@ -51,8 +51,8 @@ export const post: GuidePost = {
       title: 'Five months of changes',
       points: [
         { date: '29 June 2026', label: 'CBSE eases the change for Classes 7 to 9', detail: 'A child who already studies two non-Indian languages may keep both and add one Indian language.[^4]' },
-        { date: '2 July 2026', label: 'CBSE prints the 100-mark plan for the third language in Class 9[^5]' },
-        { date: '10 July 2026', label: 'CBSE’s circular for all classes, number 49[^1]' },
+        { date: '2 July 2026', label: 'CBSE prints the marks plan for Class 9', detail: '100 marks, all given by the school.[^5]' },
+        { date: '10 July 2026', label: 'CBSE’s circular for all classes', detail: 'Number 49. The table above follows it.[^1]' },
         { date: '28 September 2026', label: 'Supreme Court: Class 6 gets the same exemption as Class 7', detail: 'An interim order. The court suggested starting from April 2027.[^3]', highlight: true },
         { date: '25 November 2026', label: 'Supreme Court: nobody has to go back', detail: 'Children who have already taken three languages can continue. Those with two can stay with two this session.[^2]' },
       ],

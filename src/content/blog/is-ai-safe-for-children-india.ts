@@ -12,7 +12,7 @@ export const post: GuidePost = {
     'Is AI safe for children? The age each app allows, what India’s rules say today, five questions to type in before your child does, and a family rule to sign.',
   line: 'Age limits as written, and five questions to type in before your child does.',
   keyword: 'is AI safe for children',
-  topic: 'ai',
+  topic: 'parents',
   audience: 'parents of school children in India',
   language: 'en',
   publishedOn: '2027-01-01',

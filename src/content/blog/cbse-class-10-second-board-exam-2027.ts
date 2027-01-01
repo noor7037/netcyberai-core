@@ -98,8 +98,8 @@ export const post: GuidePost = {
       points: [
         { date: '16 to 20 April 2026', label: 'Schools sent the names and paid', detail: 'Only five days. ₹320 for each subject in India.[^4]', highlight: true },
         { date: '21 and 22 April 2026', label: 'Late days', detail: 'An extra ₹2,000 for each student.[^4]' },
-        { date: '15 to 21 May 2026', label: 'Second exam, on the same syllabus[^2][^4]' },
-        { date: '18 July 2026', label: 'Result, with the better marks[^2]' },
+        { date: '15 to 21 May 2026', label: 'Second exam', detail: 'On the same syllabus as the first.[^2][^4]' },
+        { date: '18 July 2026', label: 'Result', detail: 'With the better marks.[^2]' },
         { date: '2027', label: 'Not published yet', detail: 'Other websites say May 2027. CBSE had not said so when we checked.' },
       ],
     },
