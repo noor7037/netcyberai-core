@@ -176,6 +176,8 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // What is recorded about a guardian sits with Parents (17 §3: guardians,
   // verification, consent, data requests), wherever its button is drawn.
   ['students/*/consent', 'parents'],
+  // C687: the same, for the children of one class whose signed forms the office holds.
+  ['classes/*/consent', 'parents'],
   ['students/*/guardians', 'parents'],
   ['students/*/dsr', 'parents'],
   ['guardians/**', 'parents'],

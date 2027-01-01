@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 import type { StaffRole } from '@/lib/auth/types';
-import { writeAuditLog } from '@/lib/audit/log';
+import { writeAuditLog, writeAuditLogs } from '@/lib/audit/log';
 import { REQUIRED_CONSENT_PURPOSES } from '@/lib/onboarding/stages';
 
 // A student's status follows the consent ledger (C142).
@@ -87,4 +87,33 @@ export async function syncStudentStatusWithConsent(
     },
   });
   return { from, to };
+}
+
+// The same rule for many students at once (C687), after their consents are written: each one still waiting whose required
+// consents are now all granted becomes active, with its own audit row. Grants only, so nobody is moved back here.
+export async function activateConsentedStudents(
+  client: Pick<PoolClient, 'query'>,
+  params: { schoolId: string; studentIds: readonly string[]; actorUserId: string; actorRole: StaffRole }
+): Promise<string[]> {
+  const { rows } = await client.query(
+    `update students set status = 'active', updated_at = now()
+      where school_id = $1 and student_id = any($2::uuid[]) and status = 'pending_consent' and public.student_required_consents_granted(school_id, student_id)
+      returning student_id`,
+    [params.schoolId, params.studentIds]
+  );
+  const ids = (rows as { student_id: string }[]).map((r) => r.student_id);
+  await writeAuditLogs(
+    client,
+    ids.map((id) => ({
+      schoolId: params.schoolId,
+      actorUserId: params.actorUserId,
+      actorRole: params.actorRole,
+      eventAction: 'student.activated',
+      targetType: 'students',
+      targetId: id,
+      beforeState: { status: 'pending_consent' },
+      afterState: { status: 'active', reason: 'required_consents_granted' },
+    }))
+  );
+  return ids;
 }

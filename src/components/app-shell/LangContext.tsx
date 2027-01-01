@@ -13,6 +13,6 @@ export function useT() {
   return {
     lang,
     t: (key: MessageKey, params?: Record<string, string | number>) => translate(lang, key, params),
-    tCount: (base: string, count: number) => tCount(lang, base, count),
+    tCount: (base: string, count: number, params?: Record<string, string | number>) => tCount(lang, base, count, params),
   };
 }
