@@ -505,13 +505,13 @@ export function AppShell({
         </>
       )}
 
-      <main className={`${sidebarHidden ? '' : rail.pl} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>
+      <main className={`${sidebarHidden ? '' : rail.pl} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''} print:p-0`}>
         {phoneHome && home?.[0]?.href === pathname && <div data-phone-home className="px-4 pt-3 empty:hidden md:hidden">{phoneHome}</div>}
         {children}
       </main>
 
       {bottomItems && bottomItems.length > 0 && (
-        <nav lang={lang} aria-label={t('shell.nav.quick')} className="fixed inset-x-0 bottom-0 z-30 grid border-t border-white/10 bg-midnight md:hidden" style={{ gridTemplateColumns: `repeat(${bottomItems.length + 1}, minmax(0, 1fr))` }}>
+        <nav lang={lang} aria-label={t('shell.nav.quick')} className="fixed inset-x-0 bottom-0 z-30 grid border-t border-white/10 bg-midnight md:hidden print:hidden" style={{ gridTemplateColumns: `repeat(${bottomItems.length + 1}, minmax(0, 1fr))` }}>
           {bottomItems.map((i) => (
             <Link
               key={i.href}

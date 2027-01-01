@@ -327,7 +327,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'Consent is never edited: a change is recorded as a new line, and the old one stays in the history.', hi: 'सहमति कभी बदली नहीं जाती: बदलाव नई पंक्ति में दर्ज होता है, और पुरानी पंक्ति इतिहास में रहती है।' },
     ],
     start: { href: '/app/students', label: { en: 'Students', hi: 'Students' } },
-    related: ['add-a-student', 'link-siblings', 'student-id-cards'],
+    related: ['class-consent', 'add-a-student', 'link-siblings', 'student-id-cards'],
     keywords: ['guardian', 'parent', 'consent', 'verify', 'pending consent', 'profile', 'data request', 'अभिभावक', 'सहमति', 'पुष्टि', 'consent kaise le', 'parent kaise jode'],
   },
   {
@@ -1438,6 +1438,32 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['today’s class', 'taught', 'homework', 'message', 'parents', 'lesson', 'after class', 'aaj ki class', 'आज की कक्षा', 'होमवर्क', 'संदेश'],
   },
   // c686 end
+  // c687 begin
+  {
+    slug: 'class-consent',
+    category: 'students',
+    audience: 'office',
+    title: { en: 'Record consent for a whole class', hi: 'पूरी कक्षा की सहमति दर्ज करें' },
+    summary: {
+      en: 'Print a form for each child, send it home, and when the signed forms come back tick those children and save once.',
+      hi: 'हर बच्चे का फ़ॉर्म छापें, घर भेजें, और हस्ताक्षर वाले फ़ॉर्म लौटने पर उन बच्चों पर निशान लगाकर एक बार सेव करें।',
+    },
+    steps: [
+      { en: 'Open Students and press “Consent for a class”, or tap the consent card on My Day.', hi: 'विद्यार्थी खोलें और “Consent for a class” दबाएँ, या मेरा दिन पर सहमति वाले कार्ड पर टैप करें।' },
+      { en: 'Choose the class and press “Print the forms”. Each form has the child’s, the class’s and the parent’s names, in English and Hindi.', hi: 'कक्षा चुनें और “Print the forms” दबाएँ। हर फ़ॉर्म पर बच्चे, कक्षा और अभिभावक का नाम अंग्रेज़ी और हिन्दी के साथ छपता है।' },
+      { en: 'When a signed form comes back, tick “Form signed” for that child. Tick “Daily update too” only if the parent ticked it on the form.', hi: 'हस्ताक्षर वाला फ़ॉर्म लौटे तो उस बच्चे के लिए “Form signed” पर निशान लगाएँ। “Daily update too” पर तभी, जब अभिभावक ने फ़ॉर्म पर उसे चुना हो।' },
+      { en: 'Press “Save”. Those children become active, and school messages can reach their families.', hi: '“Save” दबाएँ। वे बच्चे सक्रिय हो जाते हैं, और स्कूल के संदेश उनके परिवार तक पहुँच सकते हैं।' },
+    ],
+    tips: [
+      { en: 'Tick only a child whose signed form you have. Each one is recorded under your name, and nothing is ticked for you.', hi: 'निशान उसी बच्चे पर लगाएँ जिसका हस्ताक्षर वाला फ़ॉर्म आपके पास है। हर एक आपके नाम से दर्ज होता है, और अपने आप कोई निशान नहीं लगता।' },
+      { en: 'If a child has no parent yet, tap “Add a parent” first.', hi: 'बच्चे का कोई अभिभावक न जुड़ा हो तो पहले “Add a parent” पर टैप करें।' },
+      { en: 'If a parent changes their mind, open the child’s page and switch that consent off there. A family that said no is marked here, and no new form is printed for it.', hi: 'अभिभावक का मन बदले तो बच्चे का पेज खोलें और वहीं वह सहमति बंद करें। जिस परिवार ने मना किया हो उस पर यहाँ निशान दिखता है, और उसका नया फ़ॉर्म नहीं छपता।' },
+    ],
+    start: { href: '/app/students/consent', label: { en: 'Consent for a class', hi: 'पूरी कक्षा की सहमति' } },
+    related: ['student-page', 'add-a-student', 'use-my-day'],
+    keywords: ['consent', 'permission', 'form', 'signed', 'whole class', 'pending consent', 'सहमति', 'फ़ॉर्म', 'अनुमति', 'sahmati', 'consent form'],
+  },
+  // c687 end
   // c668 begin
   {
     slug: 'run-an-improvement-group',

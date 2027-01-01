@@ -87,6 +87,26 @@ export async function verifyDirect(
   );
 }
 
+// The same step for many guardians at once (C687): the office holds each one's signed form, so it attests to who signed
+// (school_attested). Only links that still need it: an active one keeps how it was verified. A link the office itself
+// withdrew is never brought back here (that is decided on the child's own page), and a tombstoned one never is.
+export async function verifyFromSignedForms(
+  client: Pick<PoolClient, 'query'>,
+  params: { schoolId: string; links: readonly { parentId: string; studentId: string }[]; actorUserId: string }
+): Promise<{ parentId: string; studentId: string }[]> {
+  const { rows } = await client.query(
+    `update parent_student_map m
+        set verification_status = 'active', verification_method = 'school_attested', verification_evidence_ref = 'signed_form',
+            verified_at = now(), verified_by = $4, updated_at = now()
+       from unnest($2::uuid[], $3::uuid[]) as want(parent_id, student_id)
+      where m.school_id = $1 and m.parent_id = want.parent_id and m.student_id = want.student_id
+        and m.verification_status not in ('active', 'withdrawn', 'tombstoned')
+      returning m.parent_id, m.student_id`,
+    [params.schoolId, params.links.map((l) => l.parentId), params.links.map((l) => l.studentId), params.actorUserId]
+  );
+  return (rows as { parent_id: string; student_id: string }[]).map((r) => ({ parentId: r.parent_id, studentId: r.student_id }));
+}
+
 // otp_plus_attestation, step 1: a system-generated code, NOT sent over
 // WhatsApp/SMS (no real delivery channel exists until Prompt H/L) --
 // staff reads it out loud or displays it on screen, the guardian

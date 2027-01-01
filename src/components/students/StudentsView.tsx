@@ -397,7 +397,7 @@ export function StudentsView({ title, description, statusFilter, openNew = false
     ...(gaps
       ? [
           { id: 'noGuardian', label: t('c578g.sr.noGuardian'), value: gaps.noGuardian, attention: gaps.noGuardian > 0 },
-          { id: 'noConsent', label: t('c578g.sr.noConsent'), value: gaps.noConsent, attention: gaps.noConsent > 0 },
+          { id: 'noConsent', label: t('c578g.sr.noConsent'), value: gaps.noConsent, href: office ? '/app/students/consent' : undefined, attention: gaps.noConsent > 0 },
         ]
       : []),
   ];
@@ -422,6 +422,11 @@ export function StudentsView({ title, description, statusFilter, openNew = false
           <button type="button" data-students-import onClick={() => setImportModalOpen(true)} className={QUIET_ACTION}>
             {t('students.import.open')}
           </button>
+          {office && (
+            <Link href="/app/students/consent" data-students-consent className={QUIET_ACTION}>
+              {t('cc.open')}
+            </Link>
+          )}
           {office && (
             <Link href="/app/students/data-check" data-students-data-check title={t('students.dataCheck.how')} className={QUIET_ACTION}>
               {t('students.dataCheck.link')}
