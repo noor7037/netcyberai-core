@@ -1,0 +1,176 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'cbse-class-10-second-board-exam-2027',
+  title: 'CBSE Class 10 Second Board Exam 2027: Who Can Sit It?',
+  description:
+    'Who can sit the CBSE Class 10 second board exam, who cannot, how the better marks count, what happened in 2026, and what is not yet announced for 2027.',
+  line: 'Who can, who cannot, and why you should decide before the result comes.',
+  keyword: 'CBSE class 10 second board exam 2027',
+  topic: 'exams',
+  audience: 'Class 10 students, parents and schools',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '3', label: 'subjects at most, to improve' },
+  answerFirst:
+    'You can sit the second exam if you appeared in the first one and either passed and want better marks in up to 3 subjects, or were placed in compartment. You cannot if you missed three or more subjects in the first exam. The better marks count. CBSE has not yet published the 2027 dates.',
+  atAGlance: [
+    { label: 'First exam', value: 'Compulsory for everyone[^1]' },
+    { label: 'To improve', value: 'Up to 3 subjects from Science, Maths, Social Science and languages[^1]' },
+    { label: 'Which marks count', value: 'The better of the two[^2]' },
+    { label: 'First exam in 2027', value: 'Class 10: 16 February to 9 March[^3]' },
+    { label: 'Second exam in 2027', value: 'Dates, fee and last day not published when we checked on 1 January 2027' },
+  ],
+  body: [
+    { type: 'heading', text: 'Can you sit it?' },
+    {
+      type: 'table',
+      caption: 'Find your line',
+      columns: ['After the first exam', 'Second exam?', 'For what'],
+      rows: [
+        ['Passed, and happy', 'Not needed', 'Your result is already final'],
+        ['Passed, and want better marks', 'Yes', 'Up to three main subjects'],
+        ['Passed because another subject replaced a failed one', 'Yes', 'To improve'],
+        ['Compartment', 'Yes', 'To clear it, and you can also improve in other subjects'],
+        ['Did not appear in three or more subjects, or the result says Essential Repeat', 'No', 'You sit the main exam again next February'],
+        ['Skipped the first exam to sit only the second', 'No', 'The first exam is compulsory'],
+        ['Want to add a new subject', 'No', 'Additional subjects are not allowed after passing'],
+      ],
+      note: 'From CBSE’s notification of 14 February 2026.[^1] It was issued for the 2026 exam. We found no new rule for 2027, so check again when CBSE writes to schools.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'The second exam is not a spare date',
+      text: 'CBSE says that a student who misses three or more subjects in the first exam, for any reason, will not be allowed in the second, and that it will not answer requests about this.[^1] If your child falls ill in February, speak to the school the same day, before a third paper is missed.',
+    },
+    { type: 'heading', text: 'What if the second marks are lower?' },
+    {
+      type: 'example',
+      title: 'Example: a student who tries two subjects again',
+      given: [
+        { label: 'Maths, first exam', value: '61' },
+        { label: 'Science, first exam', value: '70' },
+        { label: 'Maths, second exam', value: '74' },
+        { label: 'Science, second exam', value: '66' },
+      ],
+      lines: [
+        { text: 'Maths: the better of 61 and 74', sum: '74' },
+        { text: 'Science: the better of 70 and 66', sum: '70' },
+      ],
+      result: 'Maths goes up by 13. Science stays at 70.',
+      note: 'The marks are an example. CBSE said in July 2026 that the better performance is used for the final result.[^2] If a name is sent and the fee paid, but the student does not appear, the first result stands.[^4]',
+    },
+    { type: 'heading', text: 'Is it worth sitting?' },
+    {
+      type: 'bars',
+      title: 'What happened in the second exam of 2026',
+      points: [
+        { label: 'Came to improve, and did', value: 59.95, display: '59.95%', highlight: true },
+        { label: 'Came to improve, and did not', value: 40.05, display: '40.05%' },
+        { label: 'Compartment, and passed', value: 52.4, display: '52.40%' },
+      ],
+      note: 'CBSE, 18 July 2026: 3,08,095 of 5,13,955 students improved, and 78,503 of 1,49,822 cleared compartment.[^2]',
+    },
+    {
+      type: 'paragraph',
+      text: 'So six in ten gained something, and the other four lost no marks, only weeks of summer. Those weeks are the real price. Use this table honestly, with the marks in front of you.',
+    },
+    {
+      type: 'table',
+      caption: 'Sit it, or start Class 11 in peace?',
+      columns: ['Your case', 'Our advice'],
+      rows: [
+        ['You need a few marks for a stream or a school, and you know which topics went wrong', 'Sit it, in one or two subjects'],
+        ['You were ill or upset on the day of one paper', 'Sit that paper'],
+        ['You want 91 to become 94', 'Ask what the three marks will change. Often nothing'],
+        ['You want to try three subjects because friends are doing so', 'Choose one. Three subjects divide the same few weeks'],
+        ['You are in compartment', 'Sit it. Put every hour into that subject first'],
+      ],
+      note: 'This is our view and not a CBSE rule.',
+    },
+    { type: 'heading', text: 'When must you decide?' },
+    {
+      type: 'timeline',
+      title: 'Last year’s dates, as a guide',
+      points: [
+        { date: '16 to 20 April 2026', label: 'Schools sent the names and paid', detail: 'Only five days. ₹320 for each subject in India.[^4]', highlight: true },
+        { date: '21 and 22 April 2026', label: 'Late days', detail: 'An extra ₹2,000 for each student.[^4]' },
+        { date: '15 to 21 May 2026', label: 'Second exam, on the same syllabus[^2][^4]' },
+        { date: '18 July 2026', label: 'Result, with the better marks[^2]' },
+        { date: '2027', label: 'Not published yet', detail: 'Other websites say May 2027. CBSE had not said so when we checked.' },
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Five days is too short to think. Decide in March, while you still remember each paper. Write down the marks you expect, and the mark below which you will try again. When the result comes, compare and tell the school the same day. You cannot apply by yourself: the school sends the names.[^4]',
+    },
+    { type: 'heading', text: 'What should you keep ready?' },
+    {
+      type: 'checklist',
+      title: 'For the family',
+      items: [
+        'Your question papers from February, with the questions you could not do marked in red.',
+        'A written line: “I will sit again in [subject] if I get below [marks].”',
+        'The fee for that many subjects, and the phone number of the exam in-charge.',
+        'For Maths: whether you want Standard or Basic. Last year a student could change between the two for the second exam.[^4]',
+        'A plan for Class 11 classes in April and May, so that one does not spoil the other.',
+      ],
+    },
+    {
+      type: 'message',
+      title: 'School to parents, on result day',
+      when: 'Send it within an hour of the result. Fill in the date from CBSE’s letter.',
+      en: 'Dear parents,\nThe Class 10 result is out. If [child’s name] wishes to sit CBSE’s second exam, please tell us by [time and date]:\n\n1. To improve: up to three subjects from Science, Maths, Social Science and languages. Which ones?\n2. Compartment: we will send the name for that subject. Do you also want to improve in another?\n3. Maths: Standard or Basic?\n\nThe better marks count, so nothing is lost by trying. CBSE gives us only a few days, and we cannot add a name after that.\n[School name]',
+      hi: 'प्रिय अभिभावक,\nकक्षा 10 का रिज़ल्ट आ गया है। [बच्चे का नाम] को CBSE की दूसरी परीक्षा देनी हो तो [समय और तारीख] तक बताएँ:\n\n1. अंक सुधारने के लिए: विज्ञान, गणित, सामाजिक विज्ञान और भाषाओं में से ज़्यादा से ज़्यादा तीन विषय। कौन से?\n2. कंपार्टमेंट: उस विषय में नाम हम भेज देंगे। क्या किसी और विषय में भी सुधार करना है?\n3. गणित: स्टैंडर्ड या बेसिक?\n\nदोनों में से बेहतर अंक माने जाते हैं, इसलिए कोशिश से नुकसान नहीं है। CBSE हमें कुछ ही दिन देता है, उसके बाद नाम नहीं जुड़ेगा।\n[स्कूल का नाम]',
+    },
+    { type: 'heading', text: 'How do you use the weeks in between?' },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Days 1 and 2: find the leak', text: 'Go through February’s paper. Sort every lost mark: did not know, knew but made a slip, ran out of time.' },
+        { title: 'Next ten days: only “did not know”', text: 'Two chapters a day at most. Learn, close the book, solve five questions.' },
+        { title: 'Next week: three full papers', text: 'With a clock. This cures slips and time, which no reading cures.' },
+        { title: 'Last days: your red questions', text: 'Do again every question you got wrong in those papers. Then sleep.' },
+      ],
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'TopperRoot has Class 10 chapters with questions and labs, and a tutor who explains a stuck step in Hindi or English. At present one subject is open for each child, the first one they study, so begin with the one to improve.',
+      href: '/topperroot',
+      label: 'See TopperRoot for Class 10',
+    },
+  ],
+  hindiSummary: [
+    'पहली बोर्ड परीक्षा सबके लिए ज़रूरी है। सिर्फ़ दूसरी परीक्षा नहीं दे सकते।',
+    'पास छात्र विज्ञान, गणित, सामाजिक विज्ञान और भाषाओं में से तीन विषयों तक सुधार कर सकते हैं।',
+    'पहली परीक्षा में तीन या ज़्यादा विषय छूट गए तो दूसरी परीक्षा नहीं मिलेगी, अगले साल बैठना होगा।',
+    'दोनों में से बेहतर अंक माने जाते हैं। 2026 में सुधार के लिए बैठे दस में से छह छात्रों के अंक बढ़े।',
+    '2027 की दूसरी परीक्षा की तारीखें CBSE ने 1 जनवरी 2027 तक नहीं बताई थीं। पिछले साल नाम भेजने के लिए सिर्फ़ पाँच दिन मिले थे।',
+  ],
+  faqs: [
+    {
+      question: 'Is the syllabus shorter for the second exam?',
+      answer: 'No. In 2026 CBSE kept the same syllabus as for the main exam. Nothing for 2027 says otherwise so far.',
+    },
+    {
+      question: 'Can my child join Class 11 while waiting?',
+      answer: 'Ask the new school before the result, because each school has its own admission dates. We did not find a CBSE letter for 2027 on this, so get the answer in writing.',
+    },
+  ],
+  sources: [
+    { label: 'Two board examinations in Class X (notification, PDF)', publisher: 'CBSE, 14 February 2026', url: 'https://www.cbse.gov.in/cbsenew/documents/Notification_Two_Board_Examinations_Class_X_14022026.pdf', checkedOn: '2027-01-01' },
+    { label: 'Result of the Class X second board exam 2026 (press release, PDF)', publisher: 'CBSE, 18 July 2026', url: 'https://www.cbse.gov.in/cbsenew/documents/Press_Release_18072026.pdf', checkedOn: '2027-01-01' },
+    { label: 'CBSE releases the 2027 board exam date sheet', publisher: 'All India Radio News, 7 November 2026', url: 'https://newsonair.gov.in/cbse-releases-2027-board-exam-date-sheet-exams-begin-16th-february/', checkedOn: '2027-01-01' },
+    { label: 'List of candidates for the second exam, 2026 (circular in Hindi, PDF)', publisher: 'CBSE, 15 April 2026', url: 'https://www.cbse.gov.in/cbsenew/documents/Submission_LOC_X_Second_Board_15042026_HINDI.pdf', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Revise the chapter that cost you marks',
+    text: 'See what is inside a study chapter: short lessons, labs you can move, and questions that come back until they stick.',
+    href: '/features/study-chapters-labs',
+    label: 'See study chapters',
+  },
+};

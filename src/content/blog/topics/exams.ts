@@ -8,3 +8,4 @@ export { post as howToFillHolisticProgressCard } from '../how-to-fill-holistic-p
 export { post as reportCardTippaniHindi } from '../report-card-tippani-hindi';
 export { post as competencyBasedQuestionsBeforeAfter } from '../competency-based-questions-before-after';
 export { post as lessonPlanFormatCbseOnePage } from '../lesson-plan-format-cbse-one-page';
+export { post as cbseClass10SecondBoardExam2027 } from '../cbse-class-10-second-board-exam-2027';
