@@ -2,16 +2,16 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { AppCard } from '@/components/app-ui/Card';
 import { t, type Lang, type MessageKey } from '@/lib/i18n';
-import { say, sayNumber, sayPeriod, sayValue, type DashboardModel } from '@/lib/insights/dashboard';
+import { say, sayNumber, sayPeriod, sayValue } from '@/lib/insights/dashboard';
 import { comparedFacts } from '@/lib/insights/office-model';
 import type { OfficeInsights } from '@/lib/insights/office';
-import { biggestMoves, changeOf, dashboardHref, DASHBOARD_TABS, type Change, type ChosenRangeId, type DashboardTab, type RangeProblem } from '@/lib/insights/range';
+import { biggestMoves, changeOf, dashboardHref, DASHBOARD_TABS, NUMBERS_ID, type Change, type ChosenRangeId, type DashboardTab, type RangeProblem } from '@/lib/insights/range';
 import { screenFor } from '@/lib/insights/screens';
 import { RANGE_IDS, type FactRange, type FactResult } from '@/lib/insights/types';
 import { Why } from './InsightPanels';
 import { sayAmount, sayChange, sayDays, sayWas } from './words';
 
-// The parts of the dashboard that are new in C578 school b: the days (presets and a calendar), the six numbers
+// The parts of the dashboard that are new in C578 school b: the days (presets and a calendar), the five numbers
 // that matter most, the tabs, and "What changed". Server components: no script, the days and the tab are in the address.
 
 const PILL = 'inline-flex min-h-[44px] items-center rounded-lg px-4 text-sm font-semibold';
@@ -31,7 +31,7 @@ export function RangeBar({ lang, rangeId, range, tab, today, problem, previous }
       </nav>
       <details data-custom-range open={custom || problem !== null} className="min-w-0 [&[open]]:basis-full">
         <summary className={`${PILL} cursor-pointer list-none border border-slate/10 bg-white shadow-sm [&::-webkit-details-marker]:hidden ${custom ? 'ring-2 ring-inset ring-sapphire' : 'text-slate'}`}>{t(lang, 'c578b.range.custom')}</summary>
-        <form method="get" action="/app/dashboard" className="mt-2 flex flex-wrap items-end gap-3 rounded-xl border border-slate/10 bg-white p-3">
+        <form method="get" action={`/app/my-day#${NUMBERS_ID}`} className="mt-2 flex flex-wrap items-end gap-3 rounded-xl border border-slate/10 bg-white p-3">
           {tab !== 'today' && <input type="hidden" name="tab" value={tab} />}
           <label className="flex min-w-0 flex-col gap-1 text-sm font-semibold text-slate">
             {t(lang, 'c578b.range.from')}
@@ -103,11 +103,12 @@ export const factChange = (fact: FactResult, before: readonly FactResult[] | und
   return fact.period === 'range' && fact.state === 'ok' && was?.state === 'ok' ? changeOf(fact.value, was.value, fact.unit) : null;
 };
 
-// ---- The six numbers that matter most ---------------------------------------------------------------------------------
+// ---- The five numbers that matter most --------------------------------------------------------------------------------
+// How much is waiting is not one of them: My Day says it, above (C688).
 
 type Measure = { id: string; label: string; value: string; detail: string | null; change: Change | null; href: string | null; muted: boolean };
 
-export function KeyMeasures({ lang, facts, before, insights, model, range, previous, rangeId }: { lang: Lang; facts: readonly FactResult[]; before: readonly FactResult[] | undefined; insights: OfficeInsights | undefined; model: DashboardModel; range: FactRange; previous: FactRange; rangeId: ChosenRangeId }) {
+export function KeyMeasures({ lang, facts, before, insights, range, previous }: { lang: Lang; facts: readonly FactResult[]; before: readonly FactResult[] | undefined; insights: OfficeInsights | undefined; range: FactRange; previous: FactRange }) {
   const fact = (id: string) => facts.find((f) => f.id === id);
   const fromFact = (id: string): Measure | null => {
     const f = fact(id);
@@ -119,11 +120,10 @@ export function KeyMeasures({ lang, facts, before, insights, model, range, previ
   const homework: Measure | null = hw
     ? { id: 'homework.done', label: t(lang, 'c578b.kpi.homework'), value: hw.rate === null ? t(lang, 'dash.noData') : sayNumber(hw.rate, 'percent'), detail: hw.rate === null ? null : t(lang, 'c578b.kpi.homework.detail', { done: sayNumber(hw.done, 'count'), checked: sayNumber(hw.checked, 'count') }), change: changeOf(hw.rate, hwBefore?.rate ?? null, 'percent'), href: screenFor.homework('due', range), muted: hw.rate === null }
     : null;
-  const open: Measure = { id: 'open', label: t(lang, 'c578b.kpi.open'), value: sayNumber(model.attention.length, 'count'), detail: t(lang, 'c578b.kpi.open.detail'), change: null, href: `${dashboardHref({ rangeId, range, tab: 'today' })}#needs-attention`, muted: false };
-  const measures = [fromFact('attendance.present_rate'), fromFact('fees.collected'), fromFact('fees.overdue'), homework, fromFact('syllabus.coverage'), open].filter((m): m is Measure => m !== null);
+  const measures = [fromFact('attendance.present_rate'), fromFact('fees.collected'), fromFact('fees.overdue'), homework, fromFact('syllabus.coverage')].filter((m): m is Measure => m !== null);
   return (
     <section aria-label={t(lang, 'c578b.kpi.title')} data-key-measures>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {measures.map((m) => {
           const body: ReactNode = (
             <>

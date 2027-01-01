@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { SessionRevokedError, withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
 import type { SchoolRole } from '@/lib/contracts/modules';
+import type { TodayCardType } from '@/lib/contracts/today-cards';
 import { loadEntitlements } from '@/lib/frameworks/entitlements';
 import type { Lang } from '@/lib/i18n';
 import { FACTS } from '@/lib/insights/facts';
@@ -17,12 +18,12 @@ import { indiaDate } from '@/lib/time/india';
 // are drawn, not compared).
 const COMPARED: readonly FactId[] = FACTS.filter((f) => f.period === 'range' && f.id !== 'fees.collected_daily').map((f) => f.id);
 
-// The office's dashboard (docs/26 slice 8d, C203): the school facts for the chosen days, loaded in ONE transaction that is the signed-in person's own
+// The school's numbers on the office's My Day (docs/26 slice 8d, C203; C688): the school facts for the chosen days, loaded in ONE transaction that is the signed-in person's own
 // (withTenantContext: their school, role and user are set, so row level security decides every number). Nothing here reads as the platform, and
 // nothing reads illustrative data. If the facts cannot be loaded at all the page still opens and says so; it never shows a made-up number.
 // C578 school b: the days may be any range (`range`), the same number of days before them are loaded for the
 // change beside each number, and the insights of the chosen tab are read in the same transaction.
-export async function OfficeDashboard({ session, rangeId, range: given, problem = null, tab = DEFAULT_TAB, lang }: { session: SessionClaims; rangeId: ChosenRangeId; range?: FactRange; problem?: RangeProblem | null; tab?: DashboardTab; lang: Lang }) {
+export async function OfficeDashboard({ session, rangeId, range: given, problem = null, tab = DEFAULT_TAB, saidAbove, lang }: { session: SessionClaims; rangeId: ChosenRangeId; range?: FactRange; problem?: RangeProblem | null; tab?: DashboardTab; saidAbove?: readonly TodayCardType[]; lang: Lang }) {
   const schoolId = session.schoolId as string;
   const today = indiaDate();
   const range = given ?? rangeFor(today, rangeId as never);
@@ -43,5 +44,5 @@ export async function OfficeDashboard({ session, rangeId, range: given, problem 
     if (err instanceof SessionRevokedError) redirect('/login');
     console.error('[dashboard] could not load', err instanceof Error ? err.name : 'error');
   }
-  return <OfficeDashboardView data={data} lang={lang} tour="dashboard" help="read-the-dashboard" />;
+  return <OfficeDashboardView data={data} lang={lang} help="read-the-dashboard" saidAbove={saidAbove} />;
 }

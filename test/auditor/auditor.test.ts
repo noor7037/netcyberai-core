@@ -386,7 +386,7 @@ describe('on the whole schema', () => {
       const version = (classId: string, from: string) => as(accountant, (c) => addStructureVersion(c, actor(accountant), { classId, sessionId: SESSION, effectiveFrom: from, items: [{ headId: head.head.head_id, amountMinor: 150000, frequency: 'monthly' }] }));
       for (const [cls, from] of [[C5A, day(30)], [C6B, D], [C7C, day(-5)]] as const) expect((await version(cls, from)).ok).toBe(true);
       // 7-C's only structure begins in five days: not in force today.
-      expect(await check('fee_structure')).toEqual({ id: 'fee_structure', state: 'needs_attention', count: 1, href: '/app/fees' });
+      expect(await check('fee_structure')).toEqual({ id: 'fee_structure', state: 'needs_attention', count: 1, href: '/app/fees?tab=plans' });
       expect((await version(C7C, day(1))).ok).toBe(true);
       expect((await check('fee_structure')).state).toBe('passes');
     });

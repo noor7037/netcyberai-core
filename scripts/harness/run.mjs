@@ -39,6 +39,7 @@ import { markingScreens } from './marking-screens.mjs';
 import { bubbleScreens } from './bubble-screens.mjs';
 import { checkScreens } from './check-screens.mjs';
 import { todayClassScreens } from './today-class-screens.mjs';
+import { classConsentScreens } from './class-consent-screens.mjs';
 import { onlineScreens } from './online-screens.mjs';
 import { paperScreens } from './paper-screens.mjs';
 import { clearOutputs, seedOutputs } from './outputs-seed.mjs';
@@ -444,6 +445,38 @@ const feesPay = async (page) => {
   await page.locator('[data-last-receipt] a').waitFor({ timeout: 15000 });
   await page.locator('[data-last-receipt] a').click();
   await page.locator('[data-receipt]').waitFor({ timeout: 20000 });
+};
+// C688: the child by name. Two children are chosen one after the other, and the first child's answer is made to come
+// late, with an amount no child owes: it must never stand under the second child's name. The picture shows the list.
+let feeFindSeen = null;
+const feeFind = async (page) => {
+  const find = async (q) => {
+    await page.locator('#pay-find').fill(q);
+    await page.locator('[data-find-child]').first().waitFor({ timeout: 15000 });
+  };
+  await find('Example');
+  const ids = await page.locator('[data-find-child]').evaluateAll((els) => els.slice(0, 2).map((e) => e.getAttribute('data-find-child')));
+  await page.route(`**/api/app/fees/payments?studentId=${ids[0]}*`, async (route) => {
+    await new Promise((done) => setTimeout(done, 3000));
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ dues: [{ fee_id: 'late', student_id: ids[0], student_name: 'Late', head_name: 'Late', period_key: null, is_late_fee: false, overdue: false, due_date: '2026-01-01', balance_minor: 98765400 }], student: { in_family: false } }) });
+  });
+  await page.locator(`[data-find-child="${ids[0]}"]`).click();
+  await find('Example');
+  await page.locator(`[data-find-child="${ids[1]}"]`).click();
+  await page.waitForTimeout(4500);
+  feeFindSeen = { student: (await page.locator('#pay-student').inputValue()) === ids[1], late: (await page.locator('[data-collect]').innerText()).includes('9,87,654') || (await page.locator('#pay-amount').count() ? (await page.locator('#pay-amount').inputValue()).includes('987654') : false) };
+  await page.route('**/api/app/fees/students?q=*', (route) => route.abort());
+  await page.locator('#pay-find').fill('Aarav');
+  await page.locator('[data-find-failed]').waitFor({ timeout: 15000 });
+  feeFindSeen.none = await page.locator('[data-find-none]').count();
+  await page.unroute('**/api/app/fees/students?q=*');
+  await find('Aar');
+  await page.evaluate(() => window.scrollTo(0, 0));
+};
+const feeFindDone = async () => {
+  const seen = feeFindSeen;
+  feeFindSeen = null;
+  if (!sameJson(seen, { student: true, late: false, none: 0 })) throw new Error(`finding a child by name at the counter: ${JSON.stringify(seen)}`);
 };
 const feesPayDone = async () => {
   const { rows } = await db.pg.query(`select (select count(*)::int from receipts where school_id = $1 and issued_by = $2) as receipts, (select coalesce(sum(total_minor), 0)::int from receipts where school_id = $1 and issued_by = $2) as received, (select coalesce(sum(p.amount_minor), 0)::int from payments p join receipts r on r.receipt_id = p.receipt_id where r.school_id = $1 and r.issued_by = $2) as credited`, [SCHOOL, PEOPLE.principal.sub]);
@@ -1661,7 +1694,7 @@ const dashboardRows = async (page) => {
   dashboardBudget = (await db.pg.query(`select monthly_budget_paise from schools where school_id = $1`, [SCHOOL])).rows[0].monthly_budget_paise;
   await db.pg.query(`update schools set monthly_budget_paise = 500000 where school_id = $1`, [SCHOOL]);
   const open = async () => {
-    await page.goto(`${base}/app/dashboard?range=30d`, { waitUntil: 'networkidle', timeout: 90000 });
+    await page.goto(`${base}/app/my-day?range=30d`, { waitUntil: 'networkidle', timeout: 90000 });
     await page.locator('[data-dashboard="30d"] [data-fact]').first().waitFor({ timeout: 30000 });
   };
   await open();
@@ -1669,7 +1702,8 @@ const dashboardRows = async (page) => {
   const attention = await page.locator('[data-attention]').evaluateAll((els) => els.map((e) => e.getAttribute('data-attention')));
   // Where each attention item's one button goes (some numbers are an attention item and not a tile).
   const attentionLinks = Object.fromEntries(await page.locator('[data-attention]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-attention'), e.querySelector('a')?.getAttribute('href')])));
-  const needsYou = Number(await page.locator('[data-needs-you]').getAttribute('data-needs-you'));
+  // The numbers stand under My Day's cards (C688): what a card asks for is not asked again in the numbers' own list.
+  const todayCards = await page.locator('[data-today-card][data-state="todo"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-today-card')));
   const why = await page.locator('[data-why]').count();
   const charts = await page.locator('[data-chart]').evaluateAll((els) => els.map((e) => e.getAttribute('data-chart')));
   const exportHref = await page.locator('[data-dashboard-export]').getAttribute('href');
@@ -1722,7 +1756,7 @@ const dashboardRows = async (page) => {
   await page.locator('[data-chart-view="table"]').first().click();
   await page.evaluate(() => window.scrollTo(0, 0));
   const tableLinks = await page.locator('[data-chart="attendance-today"] tbody a').count();
-  dashboardSeen = { tiles, attention, attentionLinks, needsYou, why, charts, exportHref, rows, tableLinks, feeBars, feesTitle };
+  dashboardSeen = { tiles, attention, attentionLinks, todayCards, why, charts, exportHref, rows, tableLinks, feeBars, feesTitle };
 };
 // What each row of a list carries, for the tiles that are a sum of it; and the tiles that say a rate.
 const SUM_IN_ROWS = { 'pulse.understood': /Answers: (\d+) understood/, 'pulse.needs_help': /understood, (\d+) needs help/, 'homework.not_done': /not done (\d+)\./ };
@@ -1780,10 +1814,8 @@ const dashboardRowsDone = async () => {
   if ((s.rows['tickets.open']?.listed ?? 0) < 1) problems.push(`tickets.open: its screen lists ${s.rows['tickets.open']?.listed}`);
   // Slice 8d-2, the rows this run wrote. The complaint is open and past its time: it is the one row of the open
   // list, badged "Overdue"; its words are read in the list below, not in this one. (The list of the ones past
-  // their time is the "app-complaints-rows" screen; on the dashboard that number is an attention item, whose
-  // button must go to that list.) The meeting in five days is the one meeting to come.
+  // their time is the "app-complaints-rows" screen; on My Day that number is a card.) The meeting in five days is the one meeting to come.
   if (s.rows['complaints.open']?.listed !== 1 || !/Overdue/.test(s.rows['complaints.open'].text) || s.rows['complaints.open'].text.includes('Harness 8d')) problems.push(`complaints.open: its screen lists ${s.rows['complaints.open']?.listed}: "${String(s.rows['complaints.open']?.text).slice(0, 120)}"`);
-  for (const [id, href] of Object.entries({ 'complaints.overdue': '/app/complaints?show=overdue', 'staff.leave_waiting': '/app/staff?show=leave-waiting', ...(sunday ? {} : { 'proxy.uncovered_today': '/app/proxy?show=needs-cover' }) })) if (s.attentionLinks[id] !== href) problems.push(`${id}: its attention button opens ${s.attentionLinks[id]}`);
   if (s.rows['ptm.coming']?.listed !== 1 || !s.rows['ptm.coming'].text.includes('Harness 8d term meeting')) problems.push(`ptm.coming: its screen lists ${s.rows['ptm.coming']?.listed}: "${String(s.rows['ptm.coming']?.text).slice(0, 120)}"`);
   // One leave request waits (its reason is not repeated in the list); one teacher is on leave today.
   if (s.rows['staff.leave_waiting']?.listed !== 1 || !s.rows['staff.leave_waiting'].text.includes('Tanvi Example') || s.rows['staff.leave_waiting'].text.includes('Harness 8d')) problems.push(`staff.leave_waiting: its screen lists ${s.rows['staff.leave_waiting']?.listed}: "${String(s.rows['staff.leave_waiting']?.text).slice(0, 120)}"`);
@@ -1794,7 +1826,10 @@ const dashboardRowsDone = async () => {
   const cover = s.rows['proxy.uncovered_today'];
   const coverSays = sunday ? '0' : '1 of 1';
   if (tile('proxy.uncovered_today')?.href !== '/app/proxy?show=needs-cover' || tile('proxy.uncovered_today')?.value !== coverSays || cover?.listed !== (sunday ? 0 : 1) || cover?.title !== `Periods that still need cover: ${coverSays}`) problems.push(`proxy.uncovered_today: the tile says ${tile('proxy.uncovered_today')?.value} and opens ${tile('proxy.uncovered_today')?.href}, its screen says "${cover?.title}" and lists ${cover?.listed}`);
-  for (const id of ['staff.leave_waiting', ...(sunday ? [] : ['proxy.uncovered_today'])]) if (!s.attention.includes(id)) problems.push(`not on the attention list: ${id}`);
+  for (const [id, card] of Object.entries({ 'complaints.overdue': 'complaints-overdue', 'staff.leave_waiting': 'leave-waiting', ...(sunday ? {} : { 'proxy.uncovered_today': 'periods-uncovered' }) })) {
+    if (!s.todayCards.includes(card)) problems.push(`not a card on My Day: ${card}`);
+    if (s.attention.includes(id)) problems.push(`asked for twice, by a card and under the numbers: ${id}`);
+  }
   if (s.feeBars.join() !== '/app/fees?show=owed,/app/fees?show=overdue') problems.push(`the fees chart's bars open: ${s.feeBars.join() || 'nothing'}`);
   if (s.feesTitle.plain < 1 || s.feesTitle.withTotal > 0) problems.push(`the fees chart's title: ${JSON.stringify(s.feesTitle)}`);
   // And the tiles are the database's own counts.
@@ -1806,7 +1841,6 @@ const dashboardRowsDone = async () => {
   if (tile('homework.checked')?.value !== '0 of 1' || tile('homework.not_done')?.value !== '1') problems.push(`homework: ${tile('homework.checked')?.value}, not done ${tile('homework.not_done')?.value}`);
   if (tile('whatsapp.spend')?.state !== 'ok') problems.push(`the budget tile is ${tile('whatsapp.spend')?.state}`);
   for (const id of ['attendance.classes_unmarked', 'complaints.overdue', 'fees.overdue', 'students.waiting_consent', 'messages.held']) if (!s.attention.includes(id)) problems.push(`not on the attention list: ${id}`);
-  if (s.needsYou !== s.attention.length) problems.push(`the band says ${s.needsYou} things, the list has ${s.attention.length}`);
   if (s.why !== s.tiles.length + s.attention.length + s.charts.length) problems.push(`"Why this?" ${s.why} times for ${s.tiles.length} tiles, ${s.attention.length} attention items and ${s.charts.length} charts`);
   if (s.charts.join() !== 'attendance-today,present-rate,fees-owed,messages-by-state,homework-checked') problems.push(`charts: ${s.charts.join()}`);
   if (s.exportHref !== '/api/app/dashboard/export?range=30d') problems.push(`export link: ${s.exportHref}`);
@@ -3287,9 +3321,7 @@ const settingsExams = async (page) => {
 // will get the private link and why the others will not. Nothing is sent (the list is only opened), and all of it is
 // put back after.
 let tellBefore = null;
-const tellParents = async (page, more) => {
-  await examsOn();
-  await seedMarking(db, { school: SCHOOL, principal: PEOPLE.principal.sub, teacher: PEOPLE.teacher.sub, publish: true });
+const tellWhatsAppOn = async () => {
   tellBefore = (await db.pg.query(`select is_pilot, pilot_allow_outbound, monthly_budget_paise from schools where school_id = $1`, [SCHOOL])).rows[0];
   await db.pg.query(`update schools set is_pilot = false, pilot_allow_outbound = true, monthly_budget_paise = coalesce(monthly_budget_paise, 100000) where school_id = $1`, [SCHOOL]);
   await db.pg.query(
@@ -3297,6 +3329,11 @@ const tellParents = async (page, more) => {
      values (null, 'exam_result_ready', 1, 'en', 'From {{school}}: {{child}}’s result for {{exam}} is ready. See it here: {{link}} The link is private to your family and works for 30 days.', '{school,child,exam,link}', 'utility', 2880, 'approved', 'harness-am5')`
   );
   await db.pg.query(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version) values ($1, '00000000-0000-4000-8000-000000500001', 'operational_communication', true, 'school_attested', 'harness-am5')`, [SCHOOL]);
+};
+const tellParents = async (page, more) => {
+  await examsOn();
+  await seedMarking(db, { school: SCHOOL, principal: PEOPLE.principal.sub, teacher: PEOPLE.teacher.sub, publish: true });
+  await tellWhatsAppOn();
   if (more) await more();
   await page.goto(`${page.url().split('/app/')[0]}/app/exams/${MK.exam}/classes/00000000-0000-4000-8000-0000000c0051`, { waitUntil: 'networkidle' });
   await page.locator('[data-tell-preview]').click();
@@ -3324,13 +3361,16 @@ const tellParentsEndDone = async () => {
   if (live !== 1 || !tellEndSeen || tellEndSeen.ended !== 'Links ended before: 1' || tellEndSeen.yes !== true) throw new Error(`End this link: ${JSON.stringify({ live, tellEndSeen })}`);
   tellEndSeen = null;
 };
-const tellParentsDone = async () => {
-  const queued = (await db.pg.query(`select count(*)::int as n from communication_log where dedupe_key like 'exam-result:%'`)).rows[0].n;
+const tellWhatsAppOff = async () => {
   await db.pg.query(`delete from consent_ledger where school_id = $1 and notice_version = 'harness-am5'`, [SCHOOL]);
   await db.pg.query(`delete from whatsapp_templates where meta_template_id = 'harness-am5'`);
   // Put back even when the set-up stopped part way (then the school row was never changed).
   if (tellBefore) await db.pg.query(`update schools set is_pilot = $2, pilot_allow_outbound = $3, monthly_budget_paise = $4 where school_id = $1`, [SCHOOL, tellBefore.is_pilot, tellBefore.pilot_allow_outbound, tellBefore.monthly_budget_paise]);
   tellBefore = null;
+};
+const tellParentsDone = async () => {
+  const queued = (await db.pg.query(`select count(*)::int as n from communication_log where dedupe_key like 'exam-result:%'`)).rows[0].n;
+  await tellWhatsAppOff();
   await clearMarking(db, SCHOOL);
   await examsPutBackOnly();
   if (queued !== 0) throw new Error(`the preview queued ${queued} messages`);
@@ -4129,6 +4169,8 @@ const rcPublish = async (page) => {
   await page.locator('[data-rc-publish-confirm]').waitFor({ state: 'hidden', timeout: 5000 });
   if ((await page.locator('[data-report-cards][data-published="1"]').count()) !== 0) throw new Error('cancel published the result');
   await page.locator('[data-rc-publish-button]').click();
+  // C688: the box says who will be told before anything is pressed.
+  await page.locator('[data-rc-publish-confirm] [data-rc-tell="ready"]').waitFor({ timeout: 20000 });
   await page.locator('[data-rc-publish-confirm-button]').click();
   await page.locator('[data-report-cards][data-published="1"]').waitFor({ timeout: 20000 });
   const downloadAll = await page.locator('[data-rc-download-all]').count();
@@ -4152,6 +4194,50 @@ const rcPublishDone = async () => {
   const want = [{ version: 1, scheme_version: 1, published_by: p, reopened_by: p, reopen_reason: RC_REASON, reopened: true, published_audits: 1, reopened_audits: 1 }];
   if (JSON.stringify(rows) !== JSON.stringify(want)) throw new Error(`the publication in the database: ${JSON.stringify(rows)}`);
   if (JSON.stringify(rcPublishSeen) !== JSON.stringify({ downloadAll: 1, frozen: true, publishReady: true, history: 1 })) throw new Error(`the publish screen: ${JSON.stringify(rcPublishSeen)}`);
+};
+// C688: "Publish and tell parents" in one press. The box first says how many guardians will get a WhatsApp message and why
+// the others will not; then one press publishes, makes the reports and queues the messages. The database is asked what
+// was kept: one publication in force, its reports made once, and as many messages queued as the box said. No message leaves.
+let publishTellSeen = null;
+const publishTell = ({ press, hindi = false }) => async (page) => {
+  await rcFixture({ earlier: false });
+  await tellWhatsAppOn();
+  await page.reload({ waitUntil: 'networkidle' });
+  if (hindi) await speak('हिन्दी')(page);
+  await page.locator('[data-rc-publish-button]').click();
+  const box = page.locator('[data-rc-tell="ready"]');
+  await box.waitFor({ timeout: 20000 });
+  publishTellSeen = { will: Number(await box.getAttribute('data-rc-will')), wont: Number(await box.getAttribute('data-rc-wont')), only: await page.locator('[data-rc-publish-only]').count(), note: null };
+  if (!press) return;
+  await page.locator('[data-rc-publish-confirm-button]').click();
+  const note = page.getByRole('status').filter({ hasText: /queued/ });
+  await note.waitFor({ timeout: 60000 });
+  publishTellSeen.note = (await note.innerText()).trim();
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => window.scrollTo(0, 0));
+};
+const publishTellDone = ({ press, hindi = false }) => async (page) => {
+  const seen = publishTellSeen;
+  publishTellSeen = null;
+  if (hindi) await backToEnglish(page);
+  const kept = (
+    await db.pg.query(
+      `select (select count(*)::int from exam_publications where school_id = $1 and exam_id = $2 and reopened_at is null) as published,
+              (select count(*)::int from exam_outputs where school_id = $1) as made,
+              (select count(*)::int from jobs where type = 'whatsapp.send') as queued`,
+      [SCHOOL, X_EXAM]
+    )
+  ).rows[0];
+  await db.pg.exec(`set session_replication_role = replica;
+    delete from exam_outputs where school_id = '${SCHOOL}';
+    delete from jobs where type = 'whatsapp.send';
+    delete from communication_log where school_id = '${SCHOOL}' and dedupe_key like 'exam-result:%';
+    delete from marking_report_links where school_id = '${SCHOOL}';
+    set session_replication_role = origin;`);
+  await tellWhatsAppOff();
+  await rcPutBack();
+  const want = press ? { published: 1, made: 1, queued: seen?.will } : { published: 0, made: 0, queued: 0 };
+  if (!seen || seen.will < 1 || seen.only !== 1 || !sameJson(kept, want) || (press && !seen.note.startsWith(`Published as version 1. ${seen.will} WhatsApp message`))) throw new Error(`publish and tell parents: ${JSON.stringify({ seen, kept, want })}`);
 };
 // Tara, the class teacher, writes roll 1's remark and the principal publishes, both through the app (so each child's
 // own progress is kept). The school admin shows roll 1's card and downloads it as a PDF: Unit test 0 had Mathematics
@@ -5623,7 +5709,7 @@ const setupPage = async (page) => {
 const setupPageDone = async () => {
   const want = await setupExpected();
   if (!sameJson(setupSeen.shown, want.done) || setupSeen.counts.done !== want.count || setupSeen.counts.total !== want.total) throw new Error(`the checklist on the screen: ${JSON.stringify({ seen: setupSeen, want })}`);
-  const hrefs = ['/app/setup/sessions', '/app/students?classes=1', '/app/setup/subjects', '/app/staff', '/app/staff', '/app/students', '/app/fees', '/app/timetable', '/app/settings'];
+  const hrefs = ['/app/setup/sessions', '/app/students?classes=1', '/app/setup/subjects', '/app/staff', '/app/staff', '/app/students', '/app/fees?tab=plans', '/app/timetable', '/app/settings'];
   if (!sameJson(setupSeen.links, hrefs) || !sameJson(setupSeen.keep, ['/app/setup/sessions', '/app/setup/subjects', '/app/setup/promotion'])) throw new Error(`the links of the checklist: ${JSON.stringify(setupSeen)}`);
 };
 
@@ -6021,18 +6107,25 @@ let xStudentsSeen = null;
 const clearC224Students = async () => {
   await db.pg.exec(`set session_replication_role = replica; delete from students where school_id = '${SCHOOL}' and name = '${X_GENDER_CHILD}'; set session_replication_role = origin;`);
 };
+// On a phone one button opens the quieter actions of Students (C688).
+const moreStudentActions = async (page) => {
+  const more = page.locator('[data-students-more]');
+  if ((await more.isVisible()) && (await more.getAttribute('aria-expanded')) === 'false') await more.click();
+};
 const studentsOffice = async (page) => {
   await clearC224Students();
   await db.pg.query(`update users set tours_seen = array_append(tours_seen, 'students') where user_id = $1 and not ('students' = any (tours_seen))`, [PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
   const link = page.locator('[data-students-data-check]');
+  await link.waitFor({ state: 'attached', timeout: 20000 });
+  await moreStudentActions(page);
   await link.waitFor({ timeout: 20000 });
   await page.locator('[data-slot="primary"] button, button', { hasText: '+ Add student' }).first().click();
   await page.locator('#name').fill(X_GENDER_CHILD);
   await page.selectOption('#classId', { label: '5-A' });
   await page.selectOption('#gender', 'female');
   await page.locator('form button[type="submit"]', { hasText: 'Save' }).first().click();
-  await page.locator('tbody tr', { hasText: X_GENDER_CHILD }).waitFor({ state: 'attached', timeout: 20000 }); // the table is drawn as cards on a phone
+  await page.locator('#name').waitFor({ state: 'hidden', timeout: 20000 }); // saved: the child waits for admission, so is not among those on roll
   // The form again, open for the picture, with the gender the office records.
   await page.locator('[data-slot="primary"] button, button', { hasText: '+ Add student' }).first().click();
   await page.locator('#gender').waitFor({ timeout: 20000 });
@@ -6427,6 +6520,10 @@ const directTooLargeDone = async (page) => {
   if (JSON.stringify(c235d2Seen) !== JSON.stringify({ said: 'The file is larger than 10 MB. Choose a smaller one.', asked: 0 })) throw new Error(`the refusal on the screen: ${JSON.stringify(c235d2Seen)}`);
 };
 const listExportOpen = (list) => async (page) => {
+  if (list === 'students') {
+    await page.locator('[data-students-more]').waitFor({ state: 'attached', timeout: 20000 });
+    await moreStudentActions(page);
+  }
   await page.locator('[data-list-export] summary').click();
   const asked = {};
   for (const format of ['xlsx', 'csv']) {
@@ -6552,8 +6649,8 @@ const payByUpi = async (page) => {
   const initiated = await pay.locator('[data-upi-initiated]').textContent();
   const stateWhileWaiting = await pay.locator('[data-pay-state]').getAttribute('data-pay-state');
   const creditedWhileWaiting = (await db.pg.query(`select count(*)::int as n from payments where school_id = $1 and method = 'upi' and receipt_id in (select receipt_id from receipts where payment_link_id is not null)`, [SCHOOL])).rows[0].n;
-  // The school: the waiting payment is on the Fees page; the principal finds it in the bank and confirms.
-  await page.reload({ waitUntil: 'networkidle' });
+  // The school: the waiting payment is on the Payments tab; the principal finds it in the bank and confirms.
+  await page.goto(new URL('/app/fees?tab=payments', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-verify] [data-found]').first().click();
   await page.locator('[data-verify] [data-checked]').check();
   await page.locator('[data-verify] [data-found-confirm]').click();
@@ -7897,7 +7994,7 @@ const SCREENS = [
   ['founder', 'control-messaging-cost', '/control/messaging-cost', messagingCost, messagingCostDone],
   ['founder', 'control-whatsapp', '/control/whatsapp', whatsappAccount, whatsappAccountDone],
   ['founder', 'control-templates', '/control/templates', messageTemplates, messageTemplatesDone],
-  ['principal', 'app-dashboard', '/app/dashboard'],
+  ['principal', 'app-dashboard', '/app/my-day'],
   ['principal', 'app-students', '/app/students'],
   ['principal', 'app-students-read-register', '/app/students/read-register', registerPage],
   ['principal', 'app-student-profile', `/app/students/${STUDENT}`],
@@ -7912,6 +8009,7 @@ const SCREENS = [
   ['principal', 'app-fees', '/app/fees?tab=plans', feesSetup, feesSetupDone],
   ['principal', 'app-fees-dues', '/app/fees?tab=dues', feesDues, feesDuesDone],
   ['principal', 'app-fees-receipt', '/app/fees?tab=collect', feesPay, feesPayDone],
+  ['principal', 'c688-fee-find', '/app/fees', feeFind, feeFindDone],
   ['principal', 'app-fees-overdue', '/app/fees', feesOverdue, feesOverdueDone],
   ['principal', 'app-fees-sibling', '/app/fees?tab=dues', siblingRule, siblingRuleDone],
   ['principal', 'app-fees-pay-online', '/app/fees?tab=collect', payOnline, payOnlineDone],
@@ -7954,9 +8052,9 @@ const SCREENS = [
   ['principal', 'app-ticket-new', '/app/help/ticket/new'],
   ['principal', 'app-ticket', `/app/help/ticket/${TICKET}`],
   ['principal', 'app-search', '/app/students', typeInSearch('aar')],
-  ['principal', 'app-new-menu', '/app/dashboard', openNew],
+  ['principal', 'app-new-menu', '/app/my-day', openNew],
   ['principal', 'app-new-student', '/app/students?new=1'],
-  ['principal', 'app-hindi', '/app/dashboard', hindiWithMenu, backToEnglish],
+  ['principal', 'app-hindi', '/app/my-day', hindiWithMenu, backToEnglish],
   ['principal', 'app-hindi-search', '/app/students', hindiThenSearch, backToEnglish],
   ['teacher', 'teacher-new-menu', '/app/attendance', openNew],
   ['teacher', 'teacher-search', '/app/attendance', typeInSearch('aar')],
@@ -8015,10 +8113,10 @@ const SCREENS = [
   // p5-8d begin
   // The principal's dashboard on school facts (C203): 30 days with every tile's link followed and its rows counted;
   // the CSV; Hindi; the first-visit tour; and the screens a dashboard number opens, each on that number's filter.
-  ['principal', 'app-dashboard-30-days', '/app/dashboard?range=30d', dashboardRows, dashboardRowsDone],
-  ['principal', 'app-dashboard-export', '/app/dashboard?range=7d', dashboardExport],
-  ['principal', 'app-dashboard-hindi', '/app/dashboard?range=7d', speak('हिन्दी'), backToEnglish],
-  ['principal', 'app-dashboard-first-visit', '/app/dashboard', firstVisit, skipAndCheck('principal')],
+  ['principal', 'app-dashboard-30-days', '/app/my-day?range=30d', dashboardRows, dashboardRowsDone],
+  ['principal', 'app-dashboard-export', '/app/my-day?range=7d', dashboardExport],
+  ['principal', 'app-dashboard-hindi', '/app/my-day?range=7d', speak('हिन्दी'), backToEnglish],
+  ['principal', 'app-my-day-first-visit', '/app/my-day', firstVisit, skipAndCheck('principal')],
   ['principal', 'app-attendance-rows', '/app/attendance?show=unmarked', shownRows],
   ['principal', 'app-attendance-days', `/app/attendance?show=days&from=${indiaDay(29)}&to=${indiaDay(0)}`, attendanceDays],
   ['principal', 'app-fees-rows', '/app/fees?show=overdue', shownRows],
@@ -8140,6 +8238,9 @@ const SCREENS = [
   // p6-9b end
   // p6-9c begin
   ['principal', 'app-exams-publish', `/app/exams/${X_EXAM}/classes/${X_5A}/report-cards`, rcPublish, rcPublishDone],
+  ['principal', 'c688-publish-box', `/app/exams/${X_EXAM}/classes/${X_5A}/report-cards`, publishTell({ press: false }), publishTellDone({ press: false })],
+  ['principal', 'c688-publish-box-hindi', `/app/exams/${X_EXAM}/classes/${X_5A}/report-cards`, publishTell({ press: false, hindi: true }), publishTellDone({ press: false, hindi: true })],
+  ['principal', 'c688-published-told', `/app/exams/${X_EXAM}/classes/${X_5A}/report-cards`, publishTell({ press: true }), publishTellDone({ press: true })],
   // w21-m4 begin
   ['principal', 'w21m4-class-recognition', `/app/exams/${X_EXAM}/classes/${X_5A}`, w21Setup('class'), w21Done('class')],
   ['principal', 'w21m4-hpc', `/app/exams/hpc/${X_5A}`, w21Setup('hpc'), w21Done('hpc')],
@@ -8242,7 +8343,7 @@ const SCREENS = [
   // c226 begin
   ['founder', 'control-billing-trial', '/control/billing-plans', trialControl, trialControlDone],
   ['principal', 'app-trial-days-left', '/app/my-day', trialLine(20), trialLineDone({ kind: 'days_left', text: /^Free month: 20 days left, to the end of \d{1,2} \w+ \d{4}\.$/ })],
-  ['principal', 'app-trial-ending', '/app/dashboard', trialLine(5), trialLineDone({ kind: 'ending', text: /^Your free month ends with \d{1,2} \w+ \d{4}: 5 days left\. From \d{1,2} \w+ \d{4} the school is on the Growth plan, and modules that plan does not include switch off\. To talk about your plan, raise a ticket\.$/ })],
+  ['principal', 'app-trial-ending', '/app/my-day', trialLine(5), trialLineDone({ kind: 'ending', text: /^Your free month ends with \d{1,2} \w+ \d{4}: 5 days left\. From \d{1,2} \w+ \d{4} the school is on the Growth plan, and modules that plan does not include switch off\. To talk about your plan, raise a ticket\.$/ })],
   ['teacher', 'teacher-trial-no-line', '/app/my-day', trialLine(5), trialLineDone({ kind: null })],
   // c226 end
   // c219 begin
@@ -8338,6 +8439,8 @@ const SCREENS = [
   ...checkScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, speak, backToEnglish }),
   // C686: "Today's class", the teacher's one card after a lesson.
   ...todayClassScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, speak, backToEnglish }),
+  // C687: consent for a class, from signed forms.
+  ...classConsentScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, speak, backToEnglish }),
   ...bubbleScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, base: () => base, secret: () => secret, cookieFor, speak, backToEnglish }),
   // am-3 end
   // aq-2 begin

@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
-import { t as tIn, type MessageKey } from '@/lib/i18n';
-import { makeFittedCheckedPdf, pageFrom, type CheckedPdfInput } from '@/lib/marking/checked-pdf';
+import type { MessageKey } from '@/lib/i18n';
 import type { TellParents } from '@/lib/marking/result-send';
 import { momentWords } from './exam-format';
 import { SECTION, TAP } from './SchemeParts';
+import { sendResult } from './send-result';
 
 // "Tell parents on WhatsApp" on the class result (C351): once the class is published, the office sees who will get a
 // private link to their own child's result, child by child in roll order, and who will not and why; then sends. Each
@@ -21,12 +21,9 @@ import { SECTION, TAP } from './SchemeParts';
 // messages, the preview and the guardians' rules are exactly these. Nothing here changes who approves or publishes.
 //
 // The checked answer sheets as a PDF (C366): at Send, before the messages are queued, this browser makes the PDF of
-// each child the preview marks 'make' (src/lib/marking/checked-pdf.ts, from the child's checked papers and page pictures
+// each child the preview marks 'make' (./send-result.ts and src/lib/marking/checked-pdf.ts, from the child's checked papers and page pictures
 // read through the app's own routes, in the family's language) and hands it in to be kept until it is sent. The
 // progress is said as it goes. A child whose PDF could not be made gets the link only, and the note says how many.
-
-// The pictures of the checked pages, through the office's own route, which checks who asks every time.
-const officePage = pageFrom((pageId) => `/api/app/marking/pages/${pageId}`);
 
 const END_REASONS = ['lost', 'forwarded', 'other'] as const;
 type EndReason = (typeof END_REASONS)[number];
@@ -49,17 +46,6 @@ export function TellParentsWhatsApp({ examId, classId, mode = 'tell' }: { examId
   const [making, setMaking] = useState<{ done: number; total: number } | null>(null);
   const [pdfFailed, setPdfFailed] = useState(0);
   const url = `/api/app/exams/${examId}/classes/${classId}/tell-parents`;
-
-  // One child's PDF: read, drawn here, handed in. False when any step did not work (the child gets the link only).
-  const keepPdf = async (studentId: string): Promise<boolean> => {
-    const res = await fetch(`${url}/pdf?studentId=${encodeURIComponent(studentId)}`, { cache: 'no-store' }).catch(() => null);
-    const input = res?.ok ? ((await res.json().catch(() => null)) as CheckedPdfInput | null) : null;
-    if (!input) return false;
-    const made = await makeFittedCheckedPdf(input, (key, params) => tIn(input.lang, key, params), officePage).catch(() => null);
-    if (!made) return false;
-    const kept = await fetch(`${url}/pdf?studentId=${encodeURIComponent(studentId)}`, { method: 'POST', headers: { 'content-type': 'application/pdf' }, body: made.blob }).catch(() => null);
-    return Boolean(kept?.ok);
-  };
 
   const load = useCallback(async () => {
     setState('loading');
@@ -88,17 +74,8 @@ export function TellParentsWhatsApp({ examId, classId, mode = 'tell' }: { examId
     setBusy(true);
     setNote(null);
     setPdfFailed(0);
-    // First the PDFs of the children who will get one, one child at a time.
-    const toMake = data?.pdf.on ? data.children.filter((c) => !c.sent && c.pdf === 'make' && c.guardians.some((g) => g.will)) : [];
-    let failed = 0;
-    for (let i = 0; i < toMake.length; i++) {
-      setMaking({ done: i, total: toMake.length });
-      if (!(await keepPdf(toMake[i].studentId))) failed += 1;
-    }
-    setMaking(null);
+    const { sent: body, pdfFailed: failed } = await sendResult({ examId, classId, data, to: outputs ? 'outputs' : 'tell-parents', onPdf: setMaking });
     setPdfFailed(failed);
-    const res = await fetch(outputs ? outputsUrl : url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(() => null);
-    const body = res?.ok ? ((await res.json().catch(() => null)) as { queued: number; first?: boolean } | null) : null;
     setBusy(false);
     if (outputs) setNote(body ? { kind: 'ok', text: t(body.first ? 'ex.out.done' : 'ex.out.again', { n: body.queued }) } : { kind: 'error', text: t('ex.out.failed') });
     else setNote(body ? { kind: 'ok', text: t('ex.tell.sent', { n: body.queued }) } : { kind: 'error', text: t('ex.tell.failed') });

@@ -19,7 +19,7 @@ export const [C5A, C6B, C7C] = [u(51), u(52), u(53)];
 const MATHS = u(60);
 // 5-A: Asha, Bela, Chirag, Dev (active), Esha (waiting for consent), Ishan (inactive). 6-B: Farah, Gopal, Hina. Jaya: no class.
 const [ASHA, BELA, CHIRAG, DEV, ESHA, FARAH, GOPAL, HINA, ISHAN, JAYA] = [u(101), u(102), u(103), u(104), u(105), u(106), u(107), u(108), u(109), u(110)];
-export { FARAH };
+export { ASHA, FARAH };
 export const [G_ASHA, G_FARAH] = [u(201), u(206)];
 // A complaint the office gives Tara to look into about Farah of 6-B, a class that is not hers (put in by one test).
 export const FARAH_COMPLAINT = u(805);
