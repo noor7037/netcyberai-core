@@ -40,7 +40,7 @@ export default async function MyDayPage() {
   }
 
   return (
-    <ModulePage moduleId="dashboard" help="use-my-day" tour={myDayTour(role)} title={t(lang, 'myDay.title')} purpose={t(lang, 'myDay.purpose')} eyebrow={greeting(lang, new Date())} headerLang={lang}>
+    <ModulePage moduleId="dashboard" help="use-my-day" tour={myDayTour(role)} title={t(lang, 'myDay.title')} purpose={t(lang, 'myDay.purpose')} eyebrow={greeting(lang, new Date())} phoneLine={greeting(lang, new Date())} headerLang={lang}>
       <MyDayView day={day} lang={lang} failed={day.failed} dashboardHref={shellForRole(role) === 'office' ? '/app/dashboard' : undefined} />
     </ModulePage>
   );

@@ -7,7 +7,7 @@ import { useOffline } from './OfflineContext';
 // truth about what was done on this phone: saved, waiting to send (with a
 // count), sending, or not saved (with a way to see why and try again).
 // While everything is saved and the network is there it stays out of the
-// way; a screen reader is told each change.
+// way (on a phone it is not drawn at all, C683); a screen reader is told each change.
 export function SyncLine() {
   const { t, tCount, lang } = useWords();
   const { ready, sync, sendNow, online } = useOffline();
@@ -27,7 +27,7 @@ export function SyncLine() {
   const canSend = online && (sync.state === 'waiting' || sync.state === 'failed');
 
   return (
-    <div lang={lang} data-sync={sync.state} className={`flex min-h-[44px] items-center gap-2 rounded-md border px-3 text-sm font-semibold ${tone}`}>
+    <div lang={lang} data-sync={sync.state} className={`flex min-h-[44px] items-center gap-2 rounded-md border px-3 text-sm font-semibold ${sync.state === 'saved' ? 'max-md:sr-only' : ''} ${tone}`}>
       <span role="status">{words}</span>
       {canSend && (
         <button type="button" onClick={() => void sendNow()} className="min-h-[44px] px-1 text-sm font-semibold text-sapphire underline">

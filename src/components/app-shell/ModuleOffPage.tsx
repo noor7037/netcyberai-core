@@ -21,7 +21,7 @@ export async function ModuleOffPage({ moduleId, reason }: { moduleId: ModuleId; 
   const m = moduleById(moduleId);
   if (reason === 'role_not_allowed') {
     return (
-      <ModulePage moduleId={moduleId} title={tOr(lang, `module.${moduleId}`, m.label)} purpose={t(lang, 'modules.roleOff')} headerLang={lang}>
+      <ModulePage moduleId={moduleId} title={tOr(lang, `module.${moduleId}`, m.label)} purpose={t(lang, 'modules.roleOff')} phoneLine={t(lang, 'modules.roleOff')} headerLang={lang}>
         <div lang={lang} data-module-off-page={moduleId} data-reason={reason} className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-slate/20 bg-white p-5">
           <p className="max-w-prose text-sm text-slate">{t(lang, 'modules.roleOffHint')}</p>
           <Link href="/app/my-day" className={QUIET_ACTION}>
@@ -32,7 +32,7 @@ export async function ModuleOffPage({ moduleId, reason }: { moduleId: ModuleId; 
     );
   }
   return (
-    <ModulePage moduleId={moduleId} title={tOr(lang, `module.${moduleId}`, m.label)} purpose={errorMessage(reason, {}, lang)} headerLang={lang}>
+    <ModulePage moduleId={moduleId} title={tOr(lang, `module.${moduleId}`, m.label)} purpose={errorMessage(reason, {}, lang)} phoneLine={errorMessage(reason, {}, lang)} headerLang={lang}>
       <div lang={lang} data-module-off-page={moduleId} data-reason={reason} className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-slate/20 bg-white p-5">
         {reason === 'module_off' && (
           <p className="max-w-prose text-sm text-slate">

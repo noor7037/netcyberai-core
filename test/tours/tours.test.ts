@@ -245,6 +245,13 @@ describe('on the screen', () => {
     expect(html).toContain('<p>body</p>');
   });
 
+  it('on a phone the tips are one line until they are asked for (C683)', () => {
+    const html = page('en', []);
+    expect(html).toMatch(/data-tour-line[^>]*md:hidden[^>]*><button[^>]*>New here\? See how it works<\/button><button[^>]*>Skip<\/button>/);
+    expect(html).toMatch(/<div tabindex="-1" class="p-4 outline-none hidden md:block"><p[^>]*>Step 1 of 3</);
+    expect(page('hi', [])).toContain('नए हैं? देखें यह कैसे चलता है');
+  });
+
   it('in Hindi the tour is in Hindi', () => {
     const html = page('hi', []);
     expect(html).toContain('चरण 1 / 3');

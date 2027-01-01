@@ -12,7 +12,7 @@
 export function visibleWords() {
   const main = document.querySelector('main') ?? document.body;
   const shell = (el) => {
-    if (el.closest('aside, [data-shell-lang], [data-shell-alert]')) return true;
+    if (el.closest('aside, [data-shell-header], [data-shell-alert]')) return true;
     const bar = el.closest('header, nav');
     if (!bar) return false;
     const p = getComputedStyle(bar).position;

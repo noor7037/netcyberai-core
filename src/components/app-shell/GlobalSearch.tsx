@@ -45,7 +45,9 @@ function describe(r: GlobalSearchResult, words: Words, t: (k: MessageKey, p?: Re
 
 type State = { phase: 'idle' } | { phase: 'short' } | { phase: 'loading' } | { phase: 'done'; results: readonly GlobalSearchResult[]; query: string } | { phase: 'failed'; message: string };
 
-export function GlobalSearch({ scope }: { scope: 'school' | 'control' }) {
+// On a phone the box is behind the bar's search button (C683): the shell says when it is shown, `onWanted` asks for it
+// ("/" on a keyboard) and `onDone` puts it away.
+export function GlobalSearch({ scope, shownOnPhone = true, onWanted, onDone }: { scope: 'school' | 'control'; shownOnPhone?: boolean; onWanted?: () => void; onDone?: () => void }) {
   const { lang, words, t, tCount } = useWords();
   const router = useRouter();
   const [q, setQ] = useState('');
@@ -54,6 +56,8 @@ export function GlobalSearch({ scope }: { scope: 'school' | 'control' }) {
   const [at, setAt] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const wanted = useRef(onWanted);
+  wanted.current = onWanted;
   const listId = useId();
   const endpoint = scope === 'control' ? '/api/control/search' : '/api/app/search';
 
@@ -93,7 +97,9 @@ export function GlobalSearch({ scope }: { scope: 'school' | 'control' }) {
       const typing = el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
       if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        input.current?.focus();
+        // Not shown on this phone-sized window yet: ask for it; the shell focuses it once it is there.
+        if (input.current?.offsetParent === null) wanted.current?.();
+        else input.current?.focus();
       }
     };
     const away = (e: MouseEvent) => {
@@ -113,13 +119,17 @@ export function GlobalSearch({ scope }: { scope: 'school' | 'control' }) {
   function go(r: GlobalSearchResult) {
     setOpen(false);
     setQ('');
+    onDone?.();
     router.push(r.href);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Escape') {
       if (q) setQ('');
-      else input.current?.blur();
+      else {
+        input.current?.blur();
+        onDone?.();
+      }
       setOpen(false);
       return;
     }
@@ -152,7 +162,7 @@ export function GlobalSearch({ scope }: { scope: 'school' | 'control' }) {
   return (
     <div
       ref={wrap}
-      className="relative w-full min-w-0 md:w-auto md:flex-1"
+      className={`relative w-full min-w-0 md:block md:w-auto md:flex-1 ${shownOnPhone ? '' : 'hidden'}`}
       role="search"
       onBlur={(e) => {
         // Focus left the box by keyboard: the results do not stay over the page.

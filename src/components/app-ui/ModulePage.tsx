@@ -17,7 +17,9 @@ import type { Crumb } from '@/lib/nav/breadcrumbs';
 //            the module's icon, its title, ONE short line on what the screen
 //            is for and, when there is more to say, an ⓘ "About this page"
 //            (`about`); "Show me how" (the guide for this screen's task) and
-//            ONE primary button on the banner's white tray
+//            ONE primary button on the banner's white tray. On a phone (C683)
+//            there is no banner: the title, Help (which opens the line, the
+//            longer explanation and "Show me how") and the primary button
 //   more     quieter actions, when a screen has them
 //   notice   a message about the whole screen
 //   search   the search box
@@ -52,6 +54,7 @@ export function ModulePage({
   tour,
   crumbs,
   compact = false,
+  phoneLine,
   children,
 }: {
   moduleId?: ModuleId;
@@ -74,6 +77,8 @@ export function ModulePage({
   crumbs?: Crumb[]; // the named levels between the module and this page; a last one with no href is this page
   // The Control console's header (C576): one compact row on the page instead of the gradient banner, so the work starts higher up.
   compact?: boolean;
+  // Information a phone must still show under the title (the date, why a part is off); `purpose` alone is behind Help there.
+  phoneLine?: string;
   children: ReactNode;
 }) {
   const mod = moduleId ? moduleById(moduleId) : null;
@@ -82,7 +87,7 @@ export function ModulePage({
   const glyph = icon ?? mod?.icon;
   const over = eyebrow ?? group?.label;
   return (
-    <div data-module-page={moduleId ?? 'page'} className="flex flex-col gap-4 p-4 md:p-6">
+    <div data-module-page={moduleId ?? 'page'} className="flex flex-col gap-3 px-4 pb-4 pt-3 md:gap-4 md:p-6">
       <Breadcrumbs current={title} crumbs={crumbs} />
       {compact ? (
         <header lang={headerLang} data-page-banner={colour} data-console-header className={`flex flex-wrap items-start justify-between gap-3 ${hideHeaderInPrint ? 'print:hidden' : ''}`}>
@@ -107,14 +112,9 @@ export function ModulePage({
         title={title}
         subtitle={purpose}
         about={about}
-        actions={
-          (help || primary) && (
-            <>
-              {help && <ShowMeHow slug={help} />}
-              {primary && <div data-slot="primary">{primary}</div>}
-            </>
-          )
-        }
+        help={help && <ShowMeHow slug={help} />}
+        primary={primary}
+        phoneLine={phoneLine}
       />
       )}
       {tour && <FirstVisitTour id={tour} />}

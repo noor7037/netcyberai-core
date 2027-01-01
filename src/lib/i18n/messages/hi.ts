@@ -197,6 +197,7 @@ export const hi: Record<keyof typeof en, string> = {
   'tour.next': 'आगे',
   'tour.back': 'पीछे',
   'tour.skip': 'छोड़ें',
+  'tour.start': 'नए हैं? देखें यह कैसे चलता है',
   'tour.done': 'ठीक है',
   'help.showMeHow': 'करके दिखाएँ',
   'tour.my-day-teacher.1.title': 'आज का काम यहाँ है',
@@ -204,7 +205,7 @@ export const hi: Record<keyof typeof en, string> = {
   'tour.my-day-teacher.2.title': 'सबसे पहले हाज़िरी',
   'tour.my-day-teacher.2.text': 'आपकी कक्षा का कार्ड हाज़िरी खोलता है और कक्षा पहले से चुनी होती है। शुरू में सब उपस्थित होते हैं।',
   'tour.my-day-teacher.3.title': 'कुछ भी खोजें या जोड़ें',
-  'tour.my-day-teacher.3.text': 'खोज और “नया” हर स्क्रीन के ऊपर हैं: विद्यार्थी खोजें, या मदद के लिए टिकट भेजें।',
+  'tour.my-day-teacher.3.text': 'खोज और “नया” (+) हर स्क्रीन के ऊपर हैं: विद्यार्थी खोजें, या मदद के लिए टिकट भेजें।',
   'tour.my-day-office.1.title': 'आज का काम यहाँ है',
   'tour.my-day-office.1.text': 'हर कार्ड आज का एक काम है। कार्ड पर टैप करें और आप सही जगह पहुँच जाएँगे।',
   'tour.my-day-office.2.title': 'दफ़्तर के काम',
@@ -220,7 +221,7 @@ export const hi: Record<keyof typeof en, string> = {
   'tour.my-day.1.title': 'आज का काम यहाँ है',
   'tour.my-day.1.text': 'हर कार्ड आज का एक काम है। जब कुछ बाकी न हो, तो यह पेज वही बताता है।',
   'tour.my-day.2.title': 'कुछ भी खोजें, मदद माँगें',
-  'tour.my-day.2.text': 'खोज हर स्क्रीन के ऊपर है। “नया” से SchoolingRoot को टिकट भेज सकते हैं।',
+  'tour.my-day.2.text': 'खोज और “नया” (+) हर स्क्रीन के ऊपर हैं। “नया” से SchoolingRoot को टिकट भेज सकते हैं।',
   'tour.students.1.title': 'आपके स्कूल के सभी विद्यार्थी',
   'tour.students.1.text': 'विद्यार्थी खोजने के लिए नाम या दाख़िला नंबर लिखें। पेज खोलने के लिए नाम पर टैप करें।',
   'tour.students.2.title': 'विद्यार्थी जोड़ें',
@@ -7454,6 +7455,7 @@ export const hi: Record<keyof typeof en, string> = {
   'branding.err.failed': 'सेव नहीं हुआ। इंटरनेट कनेक्शन देखकर फिर से कोशिश करें।',
   // C235-C design system v5
   'page.about': 'इस पेज के बारे में',
+  'page.help': 'मदद',
   'info.more': 'इसके बारे में और',
   'fee.about': 'बदलाव एक तारीख़ से शुरू होता है; पहले का कुछ दोबारा नहीं लिखा जाता।',
   'staff.page.about': 'छुट्टी तय करें, देखें कौन छुट्टी पर है, स्टाफ़ को आमंत्रित करें, बताएँ कौन क्या पढ़ाता है, और जो साइन इन न कर पाए उसे रीसेट कोड ईमेल करें।',
@@ -12830,7 +12832,7 @@ export const hi: Record<keyof typeof en, string> = {
   // w14-e start
   'crumbs.nav': 'आप यहाँ हैं',
   'crumbs.back': 'पीछे',
-  'crumbs.backTo': '{name} पर वापस',
+  'crumbs.backTo': 'पीछे: {name}',
   // w14-e end
   // w14-d start
   'ex.entry.ai.have.one': '{n} बच्चे के AI अंक मंज़ूर हो चुके हैं',

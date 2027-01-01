@@ -166,6 +166,23 @@ describe('the branded bar and the menu (C235-B)', () => {
     expect(html).toContain('aria-label="Quick menu"');
   });
 
+  it('a phone has one slim bar: search behind a button, New as a +, and no open search box, tools or language in it (C683)', () => {
+    const html = shell('principal', { action: h('button', null, 'Ask'), quickAdd: [{ id: 'student', href: '/app/students?new=1', icon: 'student', tone: 'sapphire' }] });
+    expect(html).toMatch(/<button[^>]*data-shell-search-button[^>]*aria-label="Search"[^>]*aria-expanded="false"/);
+    // The one search box is there for wide screens, and not drawn on a phone until it is asked for.
+    expect((html.match(/role="search"/g) ?? []).length).toBe(1);
+    expect(/<div class="([^"]*)" role="search"/.exec(html)?.[1]).toMatch(/md:block.*\bhidden\b/);
+    // The tools once sat in a second phone row; now they are only in the sidebar here, and in the phone's menu when it opens.
+    expect((html.match(/>Ask</g) ?? []).length).toBe(1);
+    expect(html).toMatch(/<div class="ml-auto hidden md:block">/); // the language
+  });
+
+  it('the staff check-in is above My Day on a phone, and on no other page (C683)', () => {
+    const button = h('button', null, 'Check in');
+    expect(shell('teacher', { phoneHome: button })).not.toContain('data-phone-home'); // the page here is /app/attendance
+    expect(shell('teacher', { phoneHome: button, home: [{ href: '/app/attendance', label: 'My Day' }] })).toMatch(/data-phone-home[^>]*md:hidden[^>]*><button>Check in</);
+  });
+
   it('the teacher keeps the phone bottom bar and has no Settings or Dashboard in the menu', () => {
     const html = shell('teacher');
     expect(html).toContain('aria-label="Quick menu"');

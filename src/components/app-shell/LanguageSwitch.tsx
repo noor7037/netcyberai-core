@@ -28,7 +28,8 @@ async function save(lang: Lang): Promise<Response> {
 }
 
 // `saved`: "Saved: <language>" in each language, picked on the server (C401), so it is said in the language chosen.
-export function LanguageSwitch({ known = true, saved }: { known?: boolean; saved: Record<Lang, string> }) {
+// `inMenu`: in the phone's menu (C683), where a problem is said under the switch instead of over the page.
+export function LanguageSwitch({ known = true, saved, inMenu = false }: { known?: boolean; saved: Record<Lang, string>; inMenu?: boolean }) {
   const lang = useLang();
   const { t } = useWords();
   const router = useRouter();
@@ -77,7 +78,7 @@ export function LanguageSwitch({ known = true, saved }: { known?: boolean; saved
   }
 
   return (
-    <div className="relative flex items-center">
+    <div className={inMenu ? 'flex flex-col items-start gap-2' : 'relative flex items-center'}>
       <div role="group" aria-label={t('lang.label')} className="flex rounded-md border border-slate/20 bg-white">
         {LANGS.map((l) => (
           <button
@@ -97,7 +98,7 @@ export function LanguageSwitch({ known = true, saved }: { known?: boolean; saved
         {said}
       </span>
       {problem && (
-        <p role="alert" className="absolute right-0 top-full z-20 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-red-800/30 bg-white p-3 text-sm text-red-800 shadow-lg">
+        <p role="alert" className={`${inMenu ? 'w-60' : 'absolute right-0 top-full z-20 mt-1 w-72 max-w-[calc(100vw-2rem)] shadow-lg'} rounded-md border border-red-800/30 bg-white p-3 text-sm text-red-800`}>
           {problem}
         </p>
       )}
