@@ -80,7 +80,7 @@ export const post: GuidePost = {
     },
     {
       type: 'paragraph',
-      text: 'A school must search for the child in the whole of UDISE+ before it makes a new record, because two PENs for one child cause trouble for years.[^2] If the office asks you for the old school’s name, that is the reason.',
+      text: 'A school must search for the child in the whole of UDISE+ before it asks for a new record, so that no child is entered twice.[^2] If the office asks you for the old school’s name, that is the reason.',
     },
     { type: 'heading', text: 'For the school office: how do you stop the daily question?' },
     {
