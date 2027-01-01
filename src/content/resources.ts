@@ -1,3 +1,4 @@
+import { PAID_PLAN_NAMES } from '@/content/pricing';
 import type { Tone } from '@/lib/semantic';
 import type { IconName } from '@/components/visual/Icons';
 import type { Faq } from './catalog';
@@ -79,7 +80,7 @@ export const resourceSections: ResourceSection[] = [
       { question: 'Who owns the data?', answer: 'The school. The principal and the school admin can download the main records as CSV files today, on every paid plan; one file holding everything is planned but not live yet.' },
       { question: 'How does a pilot work?', answer: 'Your school is set up with outbound messaging switched off until you are ready, so nothing reaches parents early.' },
       { question: 'Are teachers ranked?', answer: 'No. Each teacher has a private Impact Card, visible only to them and their principal.' },
-      { question: 'What does it cost?', answer: 'Starter, Growth and Compass are each priced per enrolled student, monthly or yearly with two months free. Today’s prices are on the Pricing page. Your first month is free and there is no setup fee. Larger schools and groups can agree their own price.' },
+      { question: 'What does it cost?', answer: `${PAID_PLAN_NAMES} are each priced per enrolled student, monthly or yearly with two months free. Today’s prices are on the Pricing page. Your first month is free and there is no setup fee. Larger schools and groups can agree their own price.` },
       { question: 'Which modules are live today?', answer: 'Availability is confirmed with you during the demo; nothing is sold as live until it is.' },
     ],
   },

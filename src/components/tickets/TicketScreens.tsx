@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { RaiseTicketForm } from './RaiseTicketForm';
 import { TicketDetail } from './TicketDetail';
 import { TicketList } from './TicketList';
+import type { ModuleId } from '@/lib/contracts/modules';
 import { httpTicketsApi, type TicketRoutes } from './tickets-api';
 import type { TicketStatus } from '@/lib/contracts/tickets';
 
@@ -18,9 +19,9 @@ export function SchoolTicketList() {
   return <TicketList api={api} routes={SCHOOL_TICKET_ROUTES} raiseInHeader />;
 }
 
-export function SchoolRaiseTicket({ steps }: { steps?: readonly [string, string, string, string] }) {
+export function SchoolRaiseTicket({ steps, hidden }: { steps?: readonly [string, string, string, string]; hidden?: readonly ModuleId[] }) {
   const api = useMemo(() => httpTicketsApi('school'), []);
-  return <RaiseTicketForm api={api} routes={SCHOOL_TICKET_ROUTES} steps={steps} />;
+  return <RaiseTicketForm api={api} routes={SCHOOL_TICKET_ROUTES} steps={steps} hidden={hidden} />;
 }
 
 // After a change to the ticket the router reads this page again, which also drops what it kept of the pages opened

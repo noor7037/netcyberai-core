@@ -1,7 +1,8 @@
+import { schoolNameKey } from '@/components/children-help/school-name';
 import Link from 'next/link';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { ModuleIcon } from '@/components/app-ui/ModuleIcon';
-import { isAlwaysOn, isModuleEnabled, type SchoolEntitlements } from '@/lib/contracts/entitlements';
+import { isAlwaysOn, isModuleEnabled, isParkedFor, type SchoolEntitlements } from '@/lib/contracts/entitlements';
 import { MODULE_GROUPS, MODULE_REGISTRY, type ModuleDefinition } from '@/lib/contracts/modules';
 import { isMessageKey, t, tOr, type Lang } from '@/lib/i18n';
 import { moduleOffSentence, needsOwnSentence } from '@/lib/i18n/module-off';
@@ -18,21 +19,23 @@ export function ModuleSwitchList({ entitlements, lang }: { entitlements: SchoolE
   // What exists today comes first; what is not built yet is one tap away, so the page stays short.
   // A module with a sentence of its own has a working part today, whatever its status says.
   const hasOwn = (m: ModuleDefinition) => needsOwnSentence(m) || isMessageKey(`moduleOff.${m.id}`);
-  const built = MODULE_REGISTRY.filter(hasOwn);
-  const later = MODULE_REGISTRY.filter((m) => !hasOwn(m));
+  const listed = MODULE_REGISTRY.filter((m) => !isParkedFor(entitlements, m.id));
+  const built = listed.filter(hasOwn);
+  const later = listed.filter((m) => !hasOwn(m));
 
   const row = (m: ModuleDefinition) => {
     const g = groups.find((x) => x.id === m.group)!;
     const always = isAlwaysOn(m.id);
     const on = isModuleEnabled(entitlements, m.id);
+    const label = tOr(lang, schoolNameKey(m.id), m.label);
     return (
       <li key={m.id} data-module={m.id} data-on={on} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
         <ModuleIcon name={m.icon} tone={g.tone[0]} size="sm" />
-        <p className="min-w-0 flex-1 text-sm font-semibold text-slate">{tOr(lang, `module.${m.id}`, m.label)}</p>
+        <p className="min-w-0 flex-1 text-sm font-semibold text-slate">{label}</p>
         <span role="img" aria-label={t(lang, always ? 'modules.always' : on ? 'modules.on' : 'modules.off')} title={t(lang, always ? 'modules.always' : on ? 'modules.on' : 'modules.off')} className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${on ? 'bg-emerald/10 text-slate' : 'bg-slate/10 text-slate'}`}>
           <span aria-hidden="true">{on ? '✓' : '–'}</span>
         </span>
-        <InfoTip label={tOr(lang, `module.${m.id}`, m.label)}>
+        <InfoTip label={label}>
           {!always && <span className="font-semibold">{t(lang, 'modules.whenOff')} </span>}
           {moduleOffSentence(lang, m)}
         </InfoTip>

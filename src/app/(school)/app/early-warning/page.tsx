@@ -1,5 +1,6 @@
 import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { childHelpStrip } from '@/components/children-help/ChildHelpTabs';
 import { EarlyWarningView } from '@/components/early-warning/EarlyWarningView';
 import { getServerSession } from '@/lib/auth/server-session';
 import { moduleOffReason } from '@/lib/frameworks/page-access';
@@ -13,7 +14,7 @@ export default async function EarlyWarningPage() {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   return (
-    <ModulePage moduleId="early-warning" help="early-warning-flags" tour="early-warning" title={t(lang, 'ew.page.title')} purpose={t(lang, 'ew.page.purpose')} about={t(lang, 'ew.page.about')}>
+    <ModulePage moduleId="early-warning" notice={await childHelpStrip('early-warning')} help="early-warning-flags" tour="early-warning" title={t(lang, 'c690.tab.early-warning')} purpose={t(lang, 'ew.page.purpose')} about={t(lang, 'ew.page.about')}>
       <EarlyWarningView />
     </ModulePage>
   );

@@ -27,11 +27,12 @@ export default async function ProvisionPage() {
   return (
     <ModulePage title={t(lang, 'control.provision.title')} purpose={t(lang, 'control.provision.purpose')} {...controlHeader('/control/onboarding', lang)}>
       <WordsProvider words={pageWords(lang, '/control/onboarding/provision')}>
-      {/* The master sheet (C568): the same provisioning from one uploaded workbook, beside the form. */}
-      <div className="mb-6">
-        <MasterSheetUpload scope="control" />
-      </div>
       <ProvisionSchool boards={boards} states={[...INDIAN_STATES]} initialSession={defaultSession(indiaDate())} />
+      {/* The master sheet (C568): the same provisioning from one uploaded workbook, closed under the four boxes (C692). */}
+      <details className="mt-4 rounded-2xl border border-slate/15 bg-white" data-provision-sheet>
+        <summary className="flex min-h-[44px] cursor-pointer items-center px-4 py-2 text-sm font-semibold text-sapphire">{t(lang, 'c692.sheet')}</summary>
+        <MasterSheetUpload scope="control" />
+      </details>
       </WordsProvider>
     </ModulePage>
   );

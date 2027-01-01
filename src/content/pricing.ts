@@ -1,5 +1,6 @@
 import type { IconName } from '@/components/visual/Icons';
 import type { Tone } from '@/lib/semantic';
+import { STANDARD_AI_MARKING_PAGES } from '@/lib/contracts/marking';
 
 // Pricing, as data. Every commercial statement carries a status:
 //
@@ -303,6 +304,13 @@ export const plans: Plan[] = [
   },
 ];
 
+// The paid plans as one phrase, for every sentence that names them (C692).
+export const PAID_PLAN_NAMES = plans
+  .filter((p) => p.price)
+  .map((p) => p.name)
+  .join(', ')
+  .replace(/, (?=[^,]*$)/, ' and ');
+
 // Module comparison, with where each one stands today. Mirrors
 // src/content/module-status.ts and docs/12_CAPABILITY_MATRIX.md:
 //   now        a school can use it today
@@ -344,7 +352,7 @@ export const moduleRows: ModuleRow[] = [
   row('Class notices with the principal’s approval', 'whatsapp', false, true, true, true),
   row('Daily Learning Pulse and parent replies', 'whatsapp', false, true, true, true),
   row('Exams and report cards', 'now', false, true, true, true),
-  row('AI answer-sheet marking, approved by a teacher: 500 pages a month', 'now', false, true, true, true),
+  row(`AI answer-sheet marking, approved by a teacher: ${STANDARD_AI_MARKING_PAGES} pages a month`, 'now', false, true, true, true),
   row('Reports, Growth so far and CSV downloads', 'now', false, true, true, true),
   row('Principal dashboard', 'now', false, false, true, true),
   row('Staff leave and automatic cover', 'now', false, false, true, true),

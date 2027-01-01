@@ -78,4 +78,4 @@ export function when(iso: string, lang: string): string {
 
 // Where the most periods in a row for one teacher is set: the timetable's card on the Settings page, at that field
 // (C231). The field's own id, as the settings screen gives it.
-export const CONSECUTIVE_SETTING_HREF = '/app/settings#set-timetable-max_consecutive';
+export const CONSECUTIVE_SETTING_HREF = '/app/settings?tab=rules&module=timetable&setting=max_consecutive';
