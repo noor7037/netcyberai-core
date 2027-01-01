@@ -1,0 +1,196 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'tet-private-school-teachers-deadline',
+  title: 'Who Needs TET in a Private School? The 2028 Deadline',
+  description:
+    'Teachers of Classes 1 to 8 must pass TET, and those already working have until 31 August 2028. Who is outside the rule, a register to keep and a staff letter.',
+  line: 'Who must pass by 31 August 2028, who is outside, and what to record.',
+  keyword: 'TET mandatory for private school teachers',
+  topic: 'rules',
+  audience: 'owners, principals and teachers of private schools',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '31 Aug', label: '2028, last day to qualify' },
+  answerFirst:
+    'Teachers of Classes 1 to 8 need TET, and the Supreme Court’s ruling speaks of all schools the RTE Act defines, which includes recognised unaided private schools. Teachers already in service with more than five years left must qualify by 31 August 2028. Minority schools are outside it for now, until a larger bench decides.',
+  atAGlance: [
+    { label: 'Which classes', value: '1 to 8, the classes the RTE Act covers' },
+    { label: 'Already working, more than 5 years left', value: 'Qualify by 31 August 2028[^1]' },
+    { label: 'Fewer than 5 years left', value: 'May work till retirement without TET, but no promotion without it[^2]' },
+    { label: 'Minority schools', value: 'Not covered until the larger bench decides[^3]' },
+    { label: 'More time after 2028?', value: 'The Court said it will not consider another extension[^1]' },
+  ],
+  body: [
+    { type: 'heading', text: 'Does the ruling really reach a private school?' },
+    {
+      type: 'paragraph',
+      text: 'On its words, yes. The judgment of 1 September 2025 says that the provisions of the RTE Act “have to be complied with by all schools as defined in Section 2(n)”, except minority schools till the reference is decided.[^3] Section 2(n) lists four kinds of recognised school, and the fourth is an unaided school that receives no grant from the government.[^4] We did not find a paragraph that names unaided private schools, so a lawyer may still argue the point. Ask yours. But a school that plans as if it is covered loses nothing.',
+    },
+    {
+      type: 'table',
+      caption: 'Find your teacher',
+      columns: ['Teacher', 'TET needed?', 'By when'],
+      rows: [
+        ['Newly appointed for Classes 1 to 8', 'Yes', 'Before you appoint. TET is a condition of eligibility[^1]'],
+        ['In service, more than 5 years to retirement', 'Yes', '31 August 2028[^1]'],
+        ['In service, fewer than 5 years to retirement', 'Not to continue. Yes for promotion[^2]', 'Before the promotion'],
+        ['Minority school, aided or unaided', 'Not for now[^3]', 'Watch the larger bench'],
+        ['Special educator with an RCI qualification', 'General TET is not needed, the Court said in December 2026[^5]', 'Keep the RCI certificate on file'],
+        ['Teaches only Classes 9 to 12', 'This ruling is about Classes 1 to 8', 'Check your board’s own qualifications'],
+        ['Teaches both Class 8 and Class 9', 'Treat as yes', '31 August 2028'],
+        ['Nursery, LKG or UKG only', 'Not decided in what we read', 'Ask your state and your board'],
+      ],
+      note: 'Counting of the five years begins from the judgment, 1 September 2025, as we read the reports. The last three rows are our reading. Confirm each name with your lawyer or education office before you act on it.',
+    },
+    { type: 'heading', text: 'How do you count the five years?' },
+    {
+      type: 'example',
+      title: 'Example: three teachers, retiring at the school’s own age limit',
+      given: [
+        { label: 'Teacher A retires', value: '31 March 2030' },
+        { label: 'Teacher B retires', value: '30 June 2032' },
+        { label: 'Teacher C', value: 'Joined in July 2024 for Class 6, no TET' },
+      ],
+      lines: [
+        { text: 'A: 1 September 2025 to 31 March 2030', sum: '4 years 7 months, so under 5' },
+        { text: 'B: 1 September 2025 to 30 June 2032', sum: '6 years 10 months, so over 5' },
+        { text: 'C: many years left', sum: 'Over 5, and appointed after TET began' },
+      ],
+      result: 'A may continue but not be promoted. B must qualify by 31 August 2028. Ask a lawyer about C now.',
+      note: 'Teacher C is the hard case. The relief was framed for teachers appointed before the RTE Act,[^2] and someone appointed later without TET may have no protection at all. A private school’s retirement age comes from its service rules or contract, so check that paper first.',
+    },
+    { type: 'heading', text: 'What happened, in order?' },
+    {
+      type: 'timeline',
+      title: 'From the first ruling to the last day',
+      points: [
+        { date: '1 September 2025', label: 'The Supreme Court makes TET a condition to continue', detail: 'Two years to qualify.[^2]' },
+        { date: '29 May 2026', label: 'Review refused, one more year given', detail: 'States asked to hold TET twice a year if they can.[^1]' },
+        { date: '30 September 2026', label: 'Three judges send the minority question to the Chief Justice', detail: 'To set up a bench that can reconsider the 2014 ruling.[^6]' },
+        { date: '16 December 2026', label: 'Special educators', detail: 'RCI qualification is enough for their appointment.[^5]' },
+        { date: '31 August 2028', label: 'Last day to qualify', highlight: true },
+      ],
+    },
+    { type: 'heading', text: 'What should the school write down now?' },
+    {
+      type: 'table',
+      caption: 'Example: a TET register for four teachers',
+      wide: true,
+      columns: ['Staff no.', 'Classes', 'Joined', 'Retires', 'TET', 'Proof on file', 'Next step'],
+      rows: [
+        ['T-04', '1 to 5', '2011', '2030', 'None', 'Not needed to continue', 'Tell in writing: no promotion without TET'],
+        ['T-11', '6 to 8', '2009', '2032', 'None', 'None', 'Exam plan for 2027, letter given'],
+        ['T-19', '6 to 8', '2022', '2051', 'CTET Paper II', 'Copy checked on the official site', 'None'],
+        ['T-23', '9 to 12', '2018', '2045', 'Not needed', 'Degree and B.Ed', 'Do not give Class 8 periods'],
+      ],
+      note: 'Paper I is for Classes 1 to 5 and Paper II for Classes 6 to 8, so match the paper with the class. The deadline is from the Supreme Court’s order.[^1]',
+    },
+    {
+      type: 'tool',
+      slug: 'teacher-qualification-register',
+      text: 'Type one line for each teacher, mark TET as needed for Classes 1 to 8, and print the gaps first. The list stays on your computer.',
+    },
+    { type: 'heading', text: 'How can you help teachers pass?' },
+    {
+      type: 'paragraph',
+      text: 'There is time, but fewer chances than it seems. The last CTET of 2026 was set for 12 December,[^7] and the dates for 2027 were not announced when we looked. If there are two exams a year, a teacher has about three or four tries before August 2028. Someone who has taught for 18 years and not sat an exam since college needs the first one only to lose the fear.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Give study leave: two days before each exam, for everyone who applies.',
+        'Pair a teacher who has passed with one who has not. Forty minutes on Saturday is enough.',
+        'Pay the form fee for the first try. It costs little beside hiring and training a new teacher.',
+        'Keep it private. A staff-room list of who failed helps no one.',
+      ],
+    },
+    {
+      type: 'notice',
+      title: 'Letter to a teacher who needs TET',
+      to: 'To [teacher’s name], [post]',
+      subject: 'Subject: TET qualification by 31 August 2028',
+      body: [
+        'You teach Classes [classes] in our school. The Supreme Court has ruled that teachers of Classes 1 to 8 must hold a TET qualification, and has given teachers in service time until 31 August 2028.',
+        'Our record does not show a TET or CTET certificate for you. If you have one, please give us a copy by [date]. If you do not, please tell us which exam you plan to take. The school will give you [number] days of study leave and will pay the form fee for your first attempt.',
+        'This letter is to help you plan. It is not a notice of termination, and nothing changes in your service today. Please meet [name] if you have any question.',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and date]'],
+    },
+    {
+      type: 'callout',
+      kind: 'legal',
+      title: 'General information, not legal advice',
+      text: 'Do not remove a teacher on the strength of this page or any other. Dismissal has its own rules in each state, and a wrong one is costly for both sides. Ask a service-law lawyer and your district education office first. Teachers can ask their association or a lawyer about their own case.',
+    },
+  ],
+  hindiSummary: [
+    'कक्षा 1 से 8 पढ़ाने वाले शिक्षकों को TET चाहिए। सुप्रीम कोर्ट का फ़ैसला शिक्षा अधिकार कानून में बताए सभी स्कूलों की बात करता है।',
+    'जिनकी नौकरी के पाँच साल से ज़्यादा बाकी हैं, उन्हें 31 अगस्त 2028 तक पास करना है।',
+    'पाँच साल से कम बाकी हों तो बिना TET काम कर सकते हैं, पर प्रमोशन नहीं मिलेगा।',
+    'अल्पसंख्यक स्कूल अभी इससे बाहर हैं, जब तक बड़ी पीठ फ़ैसला न दे।',
+    'किसी शिक्षक को हटाने से पहले वकील और ज़िला शिक्षा कार्यालय से पूछें।',
+  ],
+  faqs: [
+    {
+      question: 'Is CTET enough for a private school in any state?',
+      answer: 'States decide which tests they accept, and many private CBSE schools accept CTET. Ask your state’s education department or your board in writing, and keep the reply in the register.',
+    },
+    {
+      question: 'Does an old TET certificate expire?',
+      answer: 'In June 2021 the education ministry announced that TET certificates are valid for life, with effect from 2011. If yours shows an end date, ask the body that issued it for a fresh copy or a letter.',
+    },
+  ],
+  sources: [
+    {
+      label: 'State of U.P. v. Anjuman Ishaat-e-Taleem Trust, 2026 LiveLaw (SC) 568 (judgment, PDF)',
+      publisher: 'Supreme Court of India, 29 May 2026, copy at LiveLaw',
+      url: 'https://www.livelaw.in/pdf_upload/2026/06/27/2026-livelaw-sc-568-state-of-up-v-anjuman-ishaat-e-taleem-trust-29-may-2026-682664.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Supreme Court mandates TET for teachers; those appointed before the RTE Act to clear it',
+      publisher: 'LiveLaw, 1 September 2025',
+      url: 'https://www.livelaw.in/amp/top-stories/supreme-court-mandates-tet-qualification-for-teachers-allows-in-service-teachers-appointed-before-rte-act-to-clear-test-in-2-yrs-302597',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Khan Mohammad Kaif Masud v. State of Maharashtra, W.P. 3339 of 2026: quotes the Supreme Court on section 2(n)',
+      publisher: 'Bombay High Court, 8 April 2026, copy at Indian Kanoon',
+      url: 'https://future.indiankanoon.org/doc/92544503/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Right of Children to Free and Compulsory Education Act, 2009, sections 2(n) and 23',
+      publisher: 'Casemine, text of the Act',
+      url: 'https://www.casemine.com/act/in/5a979df44a93263ca60b76e4',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Supreme Court: special educators recognised by RCI need not clear the general TET',
+      publisher: 'News On AIR, 16 December 2026',
+      url: 'https://newsonair.gov.in/supreme-court-rules-rci-recognised-special-educators-need-not-clear-general-tet-for-appointment/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Anjuman Ishaat-e-Taleem Trust v. State of Maharashtra, Civil Appeal 1385/2025 (order, PDF)',
+      publisher: 'Supreme Court of India, 30 September 2026',
+      url: 'https://api.sci.gov.in/supremecourt/2018/36466/36466_2018_2_123_74925_Order_30-Sep-2026.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'CTET 2027: dates and status',
+      publisher: 'Careers360, read on 1 January 2027',
+      url: 'https://competition.careers360.com/articles/ctet-2027',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'See who needs a letter',
+    text: 'Make the register once. The gaps come first, and the same page serves an inspection.',
+    href: '/free-tools/teacher-qualification-register',
+    label: 'Open the teacher register',
+  },
+};
