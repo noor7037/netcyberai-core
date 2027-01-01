@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ClipboardEvent } from 'react';
 import { Icon } from '@/components/visual/Icons';
 import { parseCsv } from '@/lib/import/csv';
 import { UI, decodeShare, encodeShare, type FieldDef, type Lang, type Row, type ToolSpec, type Values } from '@/lib/free-tools/engine';
 import { findToolSpec } from '@/lib/free-tools/specs';
+import { leaveExample, splitSpec } from '@/lib/free-tools/specs/ask';
 import { withSchool } from '@/lib/free-tools/report';
-import { ReportActions, btnQuiet, useToday } from './ReportActions';
+import { btnQuiet, useToday } from './ReportActions';
+import { ReportTool } from './ReportTool';
 import { ReportView } from './ReportView';
-import { SchoolProfilePanel } from './SchoolProfilePanel';
+import { MoreDetails, inputCls, panelCls } from './ToolFrame';
 import { useSchoolProfile } from './useSchoolProfile';
 
 const SUFFIX: Record<string, { en: string; hi: string }> = {
@@ -23,9 +25,6 @@ const SUFFIX: Record<string, { en: string; hi: string }> = {
   months: { en: 'months', hi: 'mahine' },
   count: { en: '', hi: '' },
 };
-
-const inputCls =
-  'min-h-[44px] w-full rounded-md border border-slate/20 bg-white px-3 text-base text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire';
 
 const storageKey = (slug: string) => `nca-free-tool:${slug}`;
 
@@ -43,7 +42,10 @@ export function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) =
     <fieldset className="flex items-center gap-1 rounded-full border border-slate/20 bg-white p-1">
       <legend className="sr-only">{UI.language[lang]}</legend>
       {(['en', 'hi'] as const).map((l) => (
-        <label key={l} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-bold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-royal ${lang === l ? 'bg-sapphire text-white' : 'text-slate'}`}>
+        <label
+          key={l}
+          className={`cursor-pointer inline-flex min-h-[36px] items-center rounded-full px-3 text-sm font-bold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-royal ${lang === l ? 'bg-sapphire text-white' : 'text-slate'}`}
+        >
           <input type="radio" name="tool-lang" value={l} checked={lang === l} onChange={() => setLang(l)} className="sr-only" />
           {l === 'en' ? 'English' : 'Hinglish'}
         </label>
@@ -69,6 +71,28 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
     setMsg(lang === 'en' ? `Imported ${next.length} rows.` : `${next.length} rows import hui.`);
   }
 
+  // Cells copied from Excel land where they are pasted, across and down.
+  function pasteCells(e: ClipboardEvent<HTMLInputElement>, ri: number, ci: number) {
+    const text = e.clipboardData.getData('text/plain');
+    if (!/[\t\n]/.test(text.trim())) return;
+    e.preventDefault();
+    const cells = text
+      .replace(/\r/g, '')
+      .replace(/\n$/, '')
+      .split('\n')
+      .map((l) => l.split('\t'));
+    const next = value.map((r) => ({ ...r }));
+    cells.slice(0, f.maxRows - ri).forEach((line, i) => {
+      const row = (next[ri + i] ??= blank());
+      line.forEach((cell, j) => {
+        const c = f.columns[ci + j];
+        if (c) row[c.id] = (c.kind === 'number' ? cell.replace(/[₹,\s]/g, '') : cell.trim()).slice(0, 60);
+      });
+    });
+    onChange(next);
+    setMsg(lang === 'en' ? `Pasted ${cells.length} rows.` : `${cells.length} rows paste hui.`);
+  }
+
   function exportCsv() {
     const lines = [f.columns.map((c) => c.label.en), ...value.map((r) => f.columns.map((c) => r[c.id] ?? ''))];
     const csv = lines.map((l) => l.map((c) => (/[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(',')).join('\r\n');
@@ -85,7 +109,7 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
       <legend className="mb-1 text-sm font-bold text-slate">{f.label[lang]}</legend>
       {f.help && <p className="text-sm text-slate/70">{f.help[lang]}</p>}
       <div className="nca-scroll relative overflow-x-auto" role="region" aria-label={f.label[lang]} tabIndex={0}>
-        <table className="w-full min-w-[36rem] border-collapse text-sm">
+        <table className="w-full border-collapse text-sm" style={{ minWidth: `${f.columns.length * 5 + 3}rem` }}>
           <thead>
             <tr>
               {f.columns.map((c) => (
@@ -102,17 +126,18 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
           <tbody>
             {value.map((r, ri) => (
               <tr key={ri}>
-                {f.columns.map((c) => (
+                {f.columns.map((c, ci) => (
                   <td key={c.id} className="p-1">
                     <input
                       aria-label={`${c.label[lang]}, row ${ri + 1}`}
-                      className={`${inputCls} min-w-[5.5rem]`}
+                      className={`${inputCls} !px-2 ${c.kind === 'text' ? 'min-w-[5.5rem]' : 'min-w-[4rem] text-right tabular-nums'}`}
                       type={c.kind === 'number' ? 'number' : 'text'}
                       inputMode={c.kind === 'number' ? 'decimal' : undefined}
                       min={c.min}
                       step={c.step ?? 'any'}
                       maxLength={60}
                       value={r[c.id] ?? ''}
+                      onPaste={(e) => pasteCells(e, ri, ci)}
                       onChange={(e) => onChange(value.map((x, i) => (i === ri ? { ...x, [c.id]: e.target.value } : x)))}
                     />
                   </td>
@@ -207,10 +232,9 @@ function Field({ f, values, lang, set }: { f: FieldDef; values: Values; lang: La
   );
 }
 
-// The generic calculator: fields on the left, the live report on the
-// right. The spec is looked up by slug inside this client component, so
-// the compute() function never has to cross the server/client boundary.
-export function ToolShell({ slug, example, name, path, children }: { slug: string; example: Values; name: string; path: string; children?: ReactNode }) {
+// The planner frame: the boxes that matter on the left, the live report beside them. The spec is looked up by slug
+// inside this client component, so the compute() function never has to cross the server/client boundary.
+export function ToolShell({ slug, example, name, path }: { slug: string; example: Values; name: string; path: string }) {
   const spec = findToolSpec(slug) as ToolSpec;
   const [lang, setLang] = useState<Lang>('en');
   const [values, setValues] = useState<Values>(example);
@@ -220,8 +244,8 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
   // A link made for families opens the parent card alone; the school can also preview that card beside its own report.
   const [familyLink, setFamilyLink] = useState(false);
   const [view, setView] = useState<'school' | 'parents'>('school');
-  const formId = useId();
   const today = useToday();
+  const { profile } = useSchoolProfile();
 
   // A share link (#s=) wins, then values saved on this device, then the
   // example. Read after mount so server and client HTML match.
@@ -241,14 +265,16 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
   }, [spec]);
 
   const set = (id: string, v: string | Row[]) => {
-    setValues((prev) => ({ ...prev, [id]: v }));
+    setValues((prev) => ({ ...(isExample ? leaveExample(spec, prev) : prev), [id]: v }));
     setIsExample(false);
   };
 
   const parents = Boolean(spec.parentCard) && (familyLink || view === 'parents');
-  const result = useMemo(() => (parents && spec.parentCard ? spec.parentCard.compute(values, lang) : spec.compute(values, lang)), [spec, values, lang, parents]);
-  const { profile } = useSchoolProfile();
-  const report = useMemo(() => withSchool(result.report, profile), [result.report, profile]);
+  const compute = useMemo(() => (parents && spec.parentCard ? spec.parentCard.compute : spec.compute), [spec, parents]);
+  const result = useMemo(() => compute(values, lang), [compute, values, lang]);
+  const fallback = useMemo(() => compute(example, lang).report, [compute, example, lang]);
+  const { ask, more } = useMemo(() => splitSpec(spec), [spec]);
+  const table = ask.some((f) => f.kind === 'rows');
 
   function save() {
     try {
@@ -272,105 +298,104 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
 
   const shareUrl = () => `${window.location.origin}${path}#s=${encodeShare(spec, values)}`;
 
-  const reportMeta = { generatedOn: today, rulesUpdated: spec.rulesUpdated, rulesLabel: UI.lastUpdated[lang], assumptionsLabel: UI.assumptions[lang] };
-  const errorBox = (
-    <div role="alert" className="rounded-3xl border-2 border-red-600 bg-white p-6">
-      <p className="font-bold text-red-800">{UI.fixFirst[lang]}</p>
-      <ul className="mt-2 list-disc pl-5 text-red-800">
-        {result.errors.map((e) => (
-          <li key={e}>{e}</li>
-        ))}
-      </ul>
-    </div>
-  );
-
   if (familyLink) {
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
           <LangToggle lang={lang} setLang={setLang} />
           <button type="button" className={btnQuiet} onClick={() => (window.history.replaceState(null, '', path), setFamilyLink(false), setValues(example), setIsExample(true))}>
             {UI.openPlanner[lang]}
           </button>
         </div>
-        {result.errors.length > 0 ? errorBox : <ReportView report={result.report} meta={reportMeta} />}
+        {result.errors.length > 0 ? (
+          <ul role="alert" className="rounded-xl border border-red-600 bg-white p-4 text-red-800">
+            {result.errors.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        ) : (
+          <ReportView
+            report={withSchool(result.report, profile)}
+            meta={{ generatedOn: today, rulesUpdated: spec.rulesUpdated, rulesLabel: UI.lastUpdated[lang], assumptionsLabel: UI.assumptions[lang] }}
+          />
+        )}
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <SchoolProfilePanel compact />
-      <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <LangToggle lang={lang} setLang={setLang} />
-            <button type="button" className={btnQuiet} onClick={() => (setValues(example), setIsExample(true))}>
-              <Icon name="sparkle" className="h-4 w-4" /> {UI.example[lang]}
-            </button>
-            <button type="button" className={btnQuiet} onClick={() => (setValues(spec.defaults), setIsExample(false))}>
-              {UI.reset[lang]}
-            </button>
+    <ReportTool
+      // The two readers' pages never stand in for each other while boxes are empty.
+      key={parents ? 'parents' : 'school'}
+      report={result.report}
+      errors={result.errors}
+      example={isExample}
+      fallback={fallback}
+      lang={lang}
+      fileBase={name}
+      rulesUpdated={spec.rulesUpdated}
+      sourcePath={path}
+      shareUrl={spec.parentCard && !parents ? undefined : shareUrl}
+      shareLabel={parents ? UI.shareParents[lang] : undefined}
+      privateReport={Boolean(spec.parentCard) && !parents}
+      wide={table}
+      above={
+        spec.parentCard && (
+          <div className="flex flex-col gap-2 print:hidden">
+            <div role="group" aria-label={`${UI.forSchool[lang]}, ${UI.forParents[lang]}`} className="flex w-fit gap-1 rounded-full border border-slate/20 bg-white p-1">
+              {(['school', 'parents'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={view === k}
+                  onClick={() => setView(k)}
+                  className={`min-h-[44px] rounded-full px-4 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal ${view === k ? 'bg-sapphire text-white' : 'text-slate'}`}
+                >
+                  {k === 'school' ? UI.forSchool[lang] : UI.forParents[lang]}
+                </button>
+              ))}
+            </div>
+            {parents && <p className="text-sm text-slate/70">{UI.parentsNote[lang]}</p>}
           </div>
-          {isExample && <p className="rounded-xl border border-amber bg-white p-3 text-sm font-semibold text-amber-text">{UI.exampleBanner[lang]}</p>}
-          <form id={formId} className="flex flex-col gap-6 rounded-3xl border border-slate/10 bg-white p-5" onSubmit={(e) => e.preventDefault()} noValidate>
-            {spec.groups.map((g) => (
+        )
+      }
+    >
+      <form className={panelCls} onSubmit={(e) => e.preventDefault()} noValidate>
+        {ask.map((f) => (
+          <Field key={f.id} f={f} values={values} lang={lang} set={set} />
+        ))}
+        {more.length > 0 && (
+          <MoreDetails label={UI.more[lang]} count={more.reduce((a, g) => a + g.fields.length, 0)}>
+            {more.map((g) => (
               <fieldset key={g.title.en} className="flex flex-col gap-4">
-                <legend className="mb-2 text-base font-extrabold text-sapphire">{g.title[lang]}</legend>
+                <legend className="mb-2 text-sm font-bold text-sapphire">{g.title[lang]}</legend>
                 {g.fields.map((f) => (
                   <Field key={f.id} f={f} values={values} lang={lang} set={set} />
                 ))}
               </fieldset>
             ))}
-          </form>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className={btnQuiet} onClick={save}>
-              <Icon name="check" className="h-4 w-4" /> {UI.save[lang]}
-            </button>
-            {hasSaved && (
-              <button type="button" className={btnQuiet} onClick={forget}>
-                {UI.clearSaved[lang]}
-              </button>
-            )}
-            <span role="status" className="text-sm font-semibold text-emerald-text">
-              {savedNote}
-            </span>
-          </div>
-          <p className="flex items-start gap-2 text-sm text-slate/70">
-            <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> {UI.privacy[lang]}
-          </p>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-4" aria-live="polite">
-          {spec.parentCard && (
-            <div className="flex flex-col gap-2 print:hidden">
-              <div role="group" className="flex w-fit gap-1 rounded-full border border-slate/20 bg-white p-1">
-                {(['school', 'parents'] as const).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    aria-pressed={view === k}
-                    onClick={() => setView(k)}
-                    className={`min-h-[44px] rounded-full px-4 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal ${view === k ? 'bg-sapphire text-white' : 'text-slate'}`}
-                  >
-                    {k === 'school' ? UI.forSchool[lang] : UI.forParents[lang]}
-                  </button>
-                ))}
-              </div>
-              {parents && <p className="text-sm text-slate/70">{UI.parentsNote[lang]}</p>}
-            </div>
-          )}
-          {result.errors.length > 0 ? (
-            errorBox
-          ) : (
-            <>
-              <ReportActions report={report} lang={lang} fileBase={name} rulesUpdated={spec.rulesUpdated} sourcePath={path} shareUrl={spec.parentCard && !parents ? undefined : shareUrl} shareLabel={parents ? UI.shareParents[lang] : undefined} privateReport={Boolean(spec.parentCard) && !parents} />
-              <ReportView report={report} meta={reportMeta} />
-            </>
-          )}
-          {children}
-        </div>
+          </MoreDetails>
+        )}
+      </form>
+      <div className="flex flex-wrap items-center gap-2">
+        <LangToggle lang={lang} setLang={setLang} />
+        <button type="button" className={btnQuiet} onClick={() => (setValues(spec.defaults), setIsExample(false))}>
+          {UI.clear[lang]}
+        </button>
+        {!isExample && (
+          <button type="button" className={btnQuiet} onClick={save}>
+            {UI.save[lang]}
+          </button>
+        )}
+        {hasSaved && (
+          <button type="button" className={btnQuiet} onClick={forget}>
+            {UI.clearSaved[lang]}
+          </button>
+        )}
+        <span role="status" className="text-sm font-semibold text-emerald-text">
+          {savedNote}
+        </span>
       </div>
-    </div>
+    </ReportTool>
   );
 }

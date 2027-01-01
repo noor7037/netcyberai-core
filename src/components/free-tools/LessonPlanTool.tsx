@@ -32,10 +32,9 @@ import {
 import { withSchool, type ReportSchool } from '@/lib/free-tools/report';
 import { downloadBlob, safeFilename, shareFile } from '@/lib/pdf/browser';
 import { usePrint } from './PrintPortal';
-import { UI } from '@/lib/free-tools/engine';
-import { ReportActions, btn, btnLine, btnQuiet, btnSolid, useToday } from './ReportActions';
-import { ReportView } from './ReportView';
-import { SchoolProfilePanel } from './SchoolProfilePanel';
+import { btn, btnQuiet, btnSolid } from './ReportActions';
+import { ReportTool } from './ReportTool';
+import { ExampleNote, MoreDetails, inputCls, panelCls } from './ToolFrame';
 import { useSchoolProfile } from './useSchoolProfile';
 
 // The lesson plan and worksheet maker. It lays out what the teacher types
@@ -47,16 +46,11 @@ import { useSchoolProfile } from './useSchoolProfile';
 const KEY = 'nca-free-tool:lesson-plan-worksheet-maker';
 const RULES_UPDATED = '14 October 2026';
 const PATH = '/free-tools/lesson-plan-worksheet-maker';
-const inputCls =
-  'min-h-[44px] w-full rounded-md border border-slate/20 bg-white px-3 text-base text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire';
 const areaCls = `${inputCls} py-2`;
 const removeCls =
   'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-red-800 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal disabled:cursor-not-allowed disabled:opacity-40';
 const btnRemove = `${btn} border border-slate/20 bg-white text-red-800 hover:bg-red-50`;
-const panel = 'flex flex-col gap-4 rounded-3xl border border-slate/10 bg-white p-5';
 const sectionTitle = 'text-lg font-extrabold text-sapphire';
-
-const clone = (l: Lesson): Lesson => JSON.parse(JSON.stringify(l));
 
 // The teacher's balance between the phases, used when the period changes.
 function partsOf(l: Lesson): Record<PhaseId, number> {
@@ -193,11 +187,23 @@ function QuestionEditor({ q, i, onChange, onRemove }: { q: LessonQuestion; i: nu
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {q.options.map((o, oi) => (
             <Field key={oi} id={`${id}-o${oi}`} label={`Option ${oi + 1}`}>
-              <input id={`${id}-o${oi}`} className={inputCls} maxLength={MAX.option} value={o} onChange={(e) => onChange({ ...q, options: q.options.map((x, j) => (j === oi ? e.target.value : x)) })} />
+              <input
+                id={`${id}-o${oi}`}
+                className={inputCls}
+                maxLength={MAX.option}
+                value={o}
+                onChange={(e) => onChange({ ...q, options: q.options.map((x, j) => (j === oi ? e.target.value : x)) })}
+              />
             </Field>
           ))}
           <Field id={`${id}-answer`} label="Correct option (for the key)" help="Filled options are lettered (a) to (d) in order on the worksheet.">
-            <select id={`${id}-answer`} className={inputCls} aria-describedby={`${id}-answer-help`} value={choices.some((c) => c.slot === q.answer) ? q.answer : ''} onChange={(e) => onChange({ ...q, answer: e.target.value })}>
+            <select
+              id={`${id}-answer`}
+              className={inputCls}
+              aria-describedby={`${id}-answer-help`}
+              value={choices.some((c) => c.slot === q.answer) ? q.answer : ''}
+              onChange={(e) => onChange({ ...q, answer: e.target.value })}
+            >
               <option value="">Choose…</option>
               {choices.map((c) => (
                 <option key={c.slot} value={c.slot}>
@@ -234,11 +240,9 @@ function QuestionEditor({ q, i, onChange, onRemove }: { q: LessonQuestion; i: nu
 export function LessonPlanTool() {
   const [lesson, setLesson] = useState<Lesson>(blankLesson);
   const [parts, setParts] = useState<Record<PhaseId, number>>({ ...PHASE_PARTS });
-  const [isExample, setIsExample] = useState(false);
   const [msg, setMsg] = useState('');
   const [wsBusy, setWsBusy] = useState(false);
   const [wsMsg, setWsMsg] = useState('');
-  const today = useToday();
   const { profile } = useSchoolProfile();
   const { print, portal } = usePrint();
 
@@ -256,14 +260,13 @@ export function LessonPlanTool() {
     }
   }, []);
 
-  const load = (l: Lesson, example: boolean) => {
-    setLesson(l);
-    setParts(partsOf(l));
-    setIsExample(example);
+  const startNew = () => {
+    setLesson(blankLesson());
+    setParts(partsOf(blankLesson()));
+    setMsg('');
   };
   const update = (patch: Partial<Lesson>) => {
     setLesson((l) => ({ ...l, ...patch }));
-    setIsExample(false);
   };
 
   function setPeriod(v: string) {
@@ -306,12 +309,14 @@ export function LessonPlanTool() {
   }
 
   const errors = useMemo(() => lessonErrors(lesson), [lesson]);
-  const report = useMemo(() => (errors.length ? null : withSchool(lessonReport(lesson), profile)), [errors, lesson, profile]);
+  const own = Boolean(lesson.topic.trim() || lesson.subject.trim() || lesson.className.trim() || lesson.objectives.some((o) => o.trim()));
+  const report = useMemo(() => (errors.length ? null : lessonReport(lesson)), [errors, lesson]);
+  const fallback = useMemo(() => lessonReport(LESSON_EXAMPLE), []);
   const wsErrors = useMemo(() => worksheetErrors(lesson), [lesson]);
-  const ws = useMemo(() => worksheetOf(lesson), [lesson]);
+  const ws = useMemo(() => worksheetOf(own ? lesson : LESSON_EXAMPLE), [lesson, own]);
   // The same school header as the plan, for the worksheet.
   const school = useMemo(() => withSchool({ title: '', sections: [], assumptions: [], disclaimer: '' }, profile).school, [profile]);
-  const worksheetReady = wsErrors.length === 0 && lesson.topic.trim().length > 0;
+  const worksheetReady = !own || (wsErrors.length === 0 && lesson.topic.trim().length > 0);
   const total = phaseTotal(lesson.phases);
   const period = periodMinutes(lesson);
 
@@ -320,8 +325,8 @@ export function LessonPlanTool() {
     setWsMsg('');
     try {
       const { worksheetPdf } = await import('@/lib/pdf/worksheet-canvas');
-      const blob = await worksheetPdf(ws, school);
-      const name = safeFilename(`Worksheet ${lesson.topic}`, 'pdf');
+      const blob = await worksheetPdf(own ? ws : { ...ws, title: `Example: ${ws.title}` }, school);
+      const name = safeFilename(own ? `Worksheet ${lesson.topic}` : 'Worksheet example', 'pdf');
       const shared = window.matchMedia('(pointer: coarse)').matches && (await shareFile(blob, name, ws.title));
       if (!shared) downloadBlob(blob, name);
       setWsMsg('Worksheet PDF ready: the questions, then the answer key on its own page.');
@@ -333,94 +338,133 @@ export function LessonPlanTool() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <SchoolProfilePanel compact />
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={btnQuiet} onClick={() => load(clone(LESSON_EXAMPLE), true)}>
-          <Icon name="sparkle" className="h-4 w-4" /> Try an example
-        </button>
-        <button type="button" className={btnQuiet} onClick={() => load(blankLesson(), false)}>
-          New lesson
-        </button>
-        <button type="button" className={btnQuiet} onClick={save}>
-          <Icon name="check" className="h-4 w-4" /> Save lesson in this browser
-        </button>
-        <button type="button" className={btnQuiet} onClick={forget}>
-          Clear saved lesson
-        </button>
-        <span role="status" className="text-sm font-semibold text-emerald-text">
-          {msg}
-        </span>
-      </div>
-      {isExample && <p className="rounded-xl border border-amber bg-white p-3 text-sm font-semibold text-amber-text">Example lesson. Change anything to make it your own.</p>}
-
-      <form className="flex min-w-0 flex-col gap-6" onSubmit={(e) => e.preventDefault()} noValidate aria-label="Lesson details">
-        <section className={panel} aria-labelledby="lp-step-1">
-          <h2 id="lp-step-1" className={sectionTitle}>
-            1. The lesson
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Field id="lp-class" label="Class">
-              <input id="lp-class" className={inputCls} maxLength={MAX.className} value={lesson.className} onChange={(e) => update({ className: e.target.value })} />
-            </Field>
-            <Field id="lp-subject" label="Subject">
-              <input id="lp-subject" className={inputCls} maxLength={MAX.subject} value={lesson.subject} onChange={(e) => update({ subject: e.target.value })} />
-            </Field>
-            <Field id="lp-date" label="Date (optional)">
-              <input id="lp-date" type="date" className={inputCls} value={lesson.date} onChange={(e) => update({ date: e.target.value })} />
-            </Field>
-            <div className="sm:col-span-2">
-              <Field id="lp-topic" label="Topic">
-                <input id="lp-topic" className={inputCls} maxLength={MAX.topic} value={lesson.topic} onChange={(e) => update({ topic: e.target.value })} />
-              </Field>
+    <ReportTool
+      report={own ? report : null}
+      errors={own ? errors : undefined}
+      example={!own}
+      fallback={fallback}
+      fileBase={own ? `Lesson plan ${lesson.topic}` : 'Lesson plan example'}
+      rulesUpdated={RULES_UPDATED}
+      sourcePath={PATH}
+      headingLevel={2}
+      wide
+      privacy="Nothing you type is sent to SchoolingRoot. The lesson is kept in this browser only if you save it."
+      below={
+        <div className="pt-6">
+          <section className="flex min-w-0 flex-col gap-4" aria-labelledby="lp-ws">
+            <h2 id="lp-ws" className="text-xl font-extrabold text-slate">
+              Worksheet
+            </h2>
+            <div aria-live="polite">
+              {worksheetReady ? (
+                own ? (
+                  <p className="text-sm font-semibold text-emerald-text">The worksheet is ready, with the answer key on a page of its own.</p>
+                ) : (
+                  <ExampleNote>An example worksheet, with its answer key.</ExampleNote>
+                )
+              ) : (
+                <div className="rounded-xl border border-slate/10 bg-white p-4 text-sm">
+                  <p className="font-bold text-slate">To see the worksheet, fill in:</p>
+                  <ul className="mt-2 list-disc pl-5 text-slate">
+                    {[...(lesson.topic.trim() ? [] : ['Type the topic.']), ...wsErrors].map((e) => (
+                      <li key={e}>{e}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-            <Field id="lp-period" label="Period length (minutes)">
-              <input
-                id="lp-period"
-                type="number"
-                inputMode="numeric"
-                min={LIMITS.minPeriod}
-                max={LIMITS.maxPeriod}
-                className={inputCls}
-                value={lesson.period}
-                onChange={(e) => setPeriod(e.target.value)}
-              />
+            {worksheetReady && (
+              <>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className={btnSolid} disabled={wsBusy} onClick={() => void worksheetPdfDownload()}>
+                    <Icon name="download" className="h-4 w-4" /> {wsBusy ? 'Making PDF…' : 'Download worksheet PDF'}
+                  </button>
+                  <button type="button" className={btnQuiet} onClick={() => print(<WorksheetView ws={ws} school={school} forPrint />)}>
+                    <Icon name="reports" className="h-4 w-4" /> Print worksheet
+                  </button>
+                </div>
+                <p role="status" className="text-sm font-semibold text-emerald-text empty:hidden">
+                  {wsMsg}
+                </p>
+                <WorksheetView ws={ws} school={school} />
+              </>
+            )}
+          </section>
+        </div>
+      }
+    >
+      <form className={panelCls} onSubmit={(e) => e.preventDefault()} noValidate aria-label="Lesson details">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 ">
+          <Field id="lp-class" label="Class">
+            <input id="lp-class" className={inputCls} maxLength={MAX.className} value={lesson.className} onChange={(e) => update({ className: e.target.value })} />
+          </Field>
+          <Field id="lp-subject" label="Subject">
+            <input id="lp-subject" className={inputCls} maxLength={MAX.subject} value={lesson.subject} onChange={(e) => update({ subject: e.target.value })} />
+          </Field>
+          <div className="sm:col-span-2">
+            <Field id="lp-topic" label="Topic">
+              <input id="lp-topic" className={inputCls} maxLength={MAX.topic} value={lesson.topic} onChange={(e) => update({ topic: e.target.value })} />
             </Field>
           </div>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 text-sm font-bold text-slate">Learning objectives: by the end of the lesson, students can…</legend>
-            {lesson.objectives.map((o, i) => (
-              <div key={i} className="grid grid-cols-[minmax(0,1fr)_44px] items-end gap-2">
-                <Field id={`lp-obj${i}`} label={`Objective ${i + 1}`}>
-                  <input id={`lp-obj${i}`} className={inputCls} maxLength={MAX.objective} value={o} onChange={(e) => update({ objectives: lesson.objectives.map((x, j) => (j === i ? e.target.value : x)) })} />
-                </Field>
-                <button type="button" aria-label={`Remove objective ${i + 1}`} className={removeCls} disabled={lesson.objectives.length <= 1} onClick={() => update({ objectives: lesson.objectives.filter((_, j) => j !== i) })}>
-                  ✕
-                </button>
-              </div>
-            ))}
-            <button type="button" className={`${btnQuiet} w-fit`} disabled={lesson.objectives.length >= LIMITS.objectives} onClick={() => update({ objectives: [...lesson.objectives, ''] })}>
-              + Add objective
-            </button>
-            <p className="text-xs text-slate/70">One to {LIMITS.objectives} objectives.</p>
-          </fieldset>
-          <Field id="lp-materials" label="Materials (optional)">
-            <textarea id="lp-materials" className={areaCls} rows={2} maxLength={MAX.materials} value={lesson.materials} onChange={(e) => update({ materials: e.target.value })} />
+          <Field id="lp-period" label="Period length (minutes)">
+            <input
+              id="lp-period"
+              type="number"
+              inputMode="numeric"
+              min={LIMITS.minPeriod}
+              max={LIMITS.maxPeriod}
+              className={inputCls}
+              value={lesson.period}
+              onChange={(e) => setPeriod(e.target.value)}
+            />
           </Field>
-        </section>
-
-        <section className={panel} aria-labelledby="lp-step-2">
-          <h2 id="lp-step-2" className={sectionTitle}>
-            2. Timings
-          </h2>
+        </div>
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-1 text-sm font-bold text-slate">Learning objectives: by the end of the lesson, students can…</legend>
+          {lesson.objectives.map((o, i) => (
+            <div key={i} className="grid grid-cols-[minmax(0,1fr)_44px] items-end gap-2">
+              <Field id={`lp-obj${i}`} label={`Objective ${i + 1}`}>
+                <input
+                  id={`lp-obj${i}`}
+                  className={inputCls}
+                  maxLength={MAX.objective}
+                  value={o}
+                  onChange={(e) => update({ objectives: lesson.objectives.map((x, j) => (j === i ? e.target.value : x)) })}
+                />
+              </Field>
+              <button
+                type="button"
+                aria-label={`Remove objective ${i + 1}`}
+                className={removeCls}
+                disabled={lesson.objectives.length <= 1}
+                onClick={() => update({ objectives: lesson.objectives.filter((_, j) => j !== i) })}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+          <button type="button" className={`${btnQuiet} w-fit`} disabled={lesson.objectives.length >= LIMITS.objectives} onClick={() => update({ objectives: [...lesson.objectives, ''] })}>
+            + Add objective
+          </button>
+          <p className="text-xs text-slate/70">One to {LIMITS.objectives} objectives.</p>
+        </fieldset>
+        <MoreDetails label="Activities and timings">
           <p className="text-sm text-slate/70">Change any phase and the review takes up the difference, so the minutes always add up to the period.</p>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 ">
             {PHASES.map((p) => (
               <fieldset key={p.id} className="flex flex-col gap-3 rounded-2xl border border-slate/10 p-4">
                 <legend className="px-1 text-sm font-bold text-slate">{p.label}</legend>
                 <div className="max-w-[10rem]">
                   <Field id={`lp-${p.id}-min`} label="Minutes">
-                    <input id={`lp-${p.id}-min`} type="number" inputMode="numeric" min={0} className={inputCls} value={lesson.phases[p.id].minutes} onChange={(e) => setMinutes(p.id, e.target.value)} />
+                    <input
+                      id={`lp-${p.id}-min`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      className={inputCls}
+                      value={lesson.phases[p.id].minutes}
+                      onChange={(e) => setMinutes(p.id, e.target.value)}
+                    />
                   </Field>
                 </div>
                 <Field id={`lp-${p.id}-act`} label="Activity" help={p.hint}>
@@ -445,15 +489,11 @@ export function LessonPlanTool() {
               Split the period again
             </button>
           </div>
-        </section>
-
-        <section className={panel} aria-labelledby="lp-step-3">
-          <h2 id="lp-step-3" className={sectionTitle}>
-            3. Questions and homework
-          </h2>
+        </MoreDetails>
+        <MoreDetails label="Worksheet questions and homework" count={lesson.questions.length || undefined}>
           <p className="text-sm text-slate/70">
-            Short answer, fill in the blank, multiple choice with up to four options, or true or false, each with its answer for the key. They become the worksheet
-            and the checks for understanding in the plan.
+            Short answer, fill in the blank, multiple choice with up to four options, or true or false, each with its answer for the key. They become the worksheet and the checks for
+            understanding in the plan.
           </p>
           {lesson.questions.map((q, i) => (
             <QuestionEditor
@@ -464,83 +504,46 @@ export function LessonPlanTool() {
               onRemove={() => update({ questions: lesson.questions.filter((_, j) => j !== i) })}
             />
           ))}
-          <button type="button" className={`${btnQuiet} w-fit`} disabled={lesson.questions.length >= LIMITS.questions} onClick={() => update({ questions: [...lesson.questions, blankQuestion()] })}>
+          <button
+            type="button"
+            className={`${btnQuiet} w-fit`}
+            disabled={lesson.questions.length >= LIMITS.questions}
+            onClick={() => update({ questions: [...lesson.questions, blankQuestion()] })}
+          >
             + Add question
           </button>
           <Field id="lp-homework" label="Homework (optional)">
             <textarea id="lp-homework" className={areaCls} rows={2} maxLength={MAX.homework} value={lesson.homework} onChange={(e) => update({ homework: e.target.value })} />
           </Field>
-        </section>
+        </MoreDetails>
+        <MoreDetails label="Date and materials">
+          <Field id="lp-date" label="Date (optional)">
+            <input id="lp-date" type="date" className={inputCls} value={lesson.date} onChange={(e) => update({ date: e.target.value })} />
+          </Field>
+          <Field id="lp-materials" label="Materials (optional)">
+            <textarea id="lp-materials" className={areaCls} rows={2} maxLength={MAX.materials} value={lesson.materials} onChange={(e) => update({ materials: e.target.value })} />
+          </Field>
+        </MoreDetails>
       </form>
-      <p className="flex items-start gap-2 text-sm text-slate/70">
-        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. Nothing you type is sent to SchoolingRoot. The lesson is kept in this browser only
-        if you save it.
-      </p>
-
-      {/* Only the short status above each output is live, so screen readers
-          hear "ready" or what is missing, not the whole plan on every key. */}
-      <section className="flex min-w-0 flex-col gap-4" aria-labelledby="lp-plan">
-        <h2 id="lp-plan" className="text-2xl font-extrabold text-slate">
-          Lesson plan
-        </h2>
-        <div aria-live="polite">
-          {report ? (
-            <p className="text-sm font-semibold text-emerald-text">The plan is ready. Download it as a PDF or CSV, or print it.</p>
-          ) : (
-            <div className="rounded-3xl border border-slate/10 bg-white p-6">
-              <p className="font-bold text-slate">To see the plan, fill in:</p>
-              <ul className="mt-2 list-disc pl-5 text-slate">
-                {errors.map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-        {report && (
+      <div className="flex flex-wrap items-center gap-2">
+        {own && (
           <>
-            <ReportActions report={report} lang="en" fileBase={`Lesson plan ${lesson.topic}`} rulesUpdated={RULES_UPDATED} sourcePath={PATH} />
-            <ReportView report={report} headingLevel={3} meta={{ generatedOn: today, rulesUpdated: RULES_UPDATED, rulesLabel: UI.lastUpdated.en, assumptionsLabel: UI.assumptions.en }} />
+            <button type="button" className={btnQuiet} onClick={save}>
+              Save lesson in this browser
+            </button>
+            <button type="button" className={btnQuiet} onClick={startNew}>
+              New lesson
+            </button>
           </>
         )}
-      </section>
-
-      <section className="flex min-w-0 flex-col gap-4" aria-labelledby="lp-ws">
-        <h2 id="lp-ws" className="text-2xl font-extrabold text-slate">
-          Worksheet
-        </h2>
-        <div aria-live="polite">
-          {worksheetReady ? (
-            <p className="text-sm font-semibold text-emerald-text">The worksheet is ready, with the answer key on a page of its own.</p>
-          ) : (
-            <div className="rounded-3xl border border-slate/10 bg-white p-6">
-              <p className="font-bold text-slate">To see the worksheet, fill in:</p>
-              <ul className="mt-2 list-disc pl-5 text-slate">
-                {[...(lesson.topic.trim() ? [] : ['Type the topic.']), ...wsErrors].map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-        {worksheetReady && (
-          <>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" className={btnSolid} disabled={wsBusy} onClick={() => void worksheetPdfDownload()}>
-                <Icon name="download" className="h-4 w-4" /> {wsBusy ? 'Making PDF…' : 'Download worksheet PDF'}
-              </button>
-              <button type="button" className={btnLine} onClick={() => print(<WorksheetView ws={ws} school={school} forPrint />)}>
-                <Icon name="reports" className="h-4 w-4" /> Print worksheet
-              </button>
-            </div>
-            <p role="status" className="text-sm font-semibold text-emerald-text empty:hidden">
-              {wsMsg}
-            </p>
-            <WorksheetView ws={ws} school={school} />
-          </>
-        )}
-      </section>
+        <button type="button" className={btnQuiet} onClick={forget}>
+          Clear saved lesson
+        </button>
+        <span role="status" className="text-sm font-semibold text-emerald-text">
+          {msg}
+        </span>
+      </div>
       {portal}
-    </div>
+    </ReportTool>
   );
 }
