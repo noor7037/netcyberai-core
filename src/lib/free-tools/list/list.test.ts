@@ -109,4 +109,8 @@ describe('the student list check', () => {
     const csv = importReadyCsv(readStudentList([['Roll', 'Student Name', 'Class', 'Sec', 'DOB'], ['1', 'Mehta, Aarav', '5', 'A', '23-Apr-2015']]));
     expect(csv).toBe('name,admission_no,class_name,roll_no,dob\r\n"Mehta, Aarav",,5 A,1,2015-04-23');
   });
+  it('carries a parent only with a mobile number the import can use', () => {
+    const csv = importReadyCsv(readStudentList([['Name', 'Class', 'Father’s name', 'Mobile'], ['Diya Nair', '5', 'Suresh Nair', '+91 98111 22233'], ['Kabir Singh', '5', 'Arjun Singh', '12345']]));
+    expect(csv.split('\r\n')).toEqual(['name,admission_no,class_name,roll_no,dob,guardian_name,guardian_relation,guardian_phone', 'Diya Nair,,5,,,Suresh Nair,father,9811122233', 'Kabir Singh,,5,,,,,']);
+  });
 });

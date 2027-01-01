@@ -5,18 +5,22 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/visual/Icons';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { CertificateStudio } from '@/components/free-tools/CertificateStudio';
-import { ImportCheckerTool } from '@/components/free-tools/ImportCheckerTool';
+import { AdmissionFormTool } from '@/components/free-tools/AdmissionFormTool';
+import { FeeReminderTool } from '@/components/free-tools/FeeReminderTool';
+import { FeeStructureTool } from '@/components/free-tools/FeeStructureTool';
+import { IdCardTool } from '@/components/free-tools/IdCardTool';
 import { MarksAnalyzerTool } from '@/components/free-tools/MarksAnalyzerTool';
 import { StudentDataCheckTool } from '@/components/free-tools/StudentDataCheckTool';
 import { RteClaimTool } from '@/components/free-tools/RteClaimTool';
 import { TeacherRegisterTool } from '@/components/free-tools/TeacherRegisterTool';
-import { AdmissionsTrackerTool } from '@/components/free-tools/AdmissionsTrackerTool';
+import { PercentageTool } from '@/components/free-tools/PercentageTool';
 import { FeePromiseTool } from '@/components/free-tools/FeePromiseTool';
 import { RemarksBuilderTool } from '@/components/free-tools/RemarksBuilderTool';
 import { LessonPlanTool } from '@/components/free-tools/LessonPlanTool';
+import { ToolCard } from '@/components/free-tools/ToolCard';
 import { ToolShell } from '@/components/free-tools/ToolShell';
 import { ToolNext } from '@/components/free-tools/ToolFrame';
-import { FREE_TOOLS_UPDATED, KIND_LABELS, findFreeTool, freeTools, toolsOfKind, type FreeTool } from '@/content/free-tools';
+import { FREE_TOOLS_UPDATED, FREE_TOOLS_UPDATED_ISO, TOOL_GROUPS, findFreeTool, freeTools, type FreeTool } from '@/content/free-tools';
 import { getBlogPost } from '@/content/blog';
 import { findCertDef } from '@/lib/certificates/definitions';
 import { MARKS_EXAMPLE, TOOL_EXAMPLES } from '@/demo-fixture/free-tool-examples';
@@ -37,11 +41,14 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 
 // Tools with their own screen; every other calculator runs in ToolShell.
 const OWN_SCREEN: Record<string, () => JSX.Element> = {
-  'student-import-checker': ImportCheckerTool,
   'student-data-check': StudentDataCheckTool,
   'rte-claim-sheet-builder': RteClaimTool,
   'teacher-qualification-register': TeacherRegisterTool,
-  'admissions-enquiry-tracker': AdmissionsTrackerTool,
+  'student-id-card-maker': IdCardTool,
+  'percentage-cgpa-calculator': PercentageTool,
+  'fee-reminder-message': FeeReminderTool,
+  'school-fee-structure-maker': FeeStructureTool,
+  'school-admission-form-maker': AdmissionFormTool,
   'fee-promise-tracker': FeePromiseTool,
   'report-card-remarks-builder': RemarksBuilderTool,
   'lesson-plan-worksheet-maker': LessonPlanTool,
@@ -49,10 +56,8 @@ const OWN_SCREEN: Record<string, () => JSX.Element> = {
 
 function Tool({ t }: { t: FreeTool }) {
   const path = `/free-tools/${t.slug}`;
-  if (t.kind === 'certificate') {
-    const def = findCertDef(t.slug);
-    return def ? <CertificateStudio initialType={def.type} /> : null;
-  }
+  const def = findCertDef(t.slug);
+  if (def) return <CertificateStudio initialType={def.type} />;
   if (t.slug === 'exam-marks-analyzer') return <MarksAnalyzerTool example={MARKS_EXAMPLE} />;
   const Own = OWN_SCREEN[t.slug];
   if (Own) return <Own />;
@@ -71,8 +76,8 @@ function appJsonLd(t: FreeTool) {
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Any (runs in a web browser)',
     isAccessibleForFree: true,
-    inLanguage: ['en-IN', 'hi-Latn'],
-    dateModified: '2026-10-14',
+    inLanguage: ['en-IN', 'hi-IN'],
+    dateModified: FREE_TOOLS_UPDATED_ISO,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     publisher: { '@type': 'Organization', name: companyName },
   };
@@ -82,8 +87,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
   const t = findFreeTool(params.slug);
   if (!t) notFound();
   const post = t.blogSlug ? getBlogPost(t.blogSlug) : undefined;
-  const siblings = toolsOfKind(t.kind).filter((o) => o.slug !== t.slug);
-  const others = freeTools.filter((o) => o.kind !== t.kind);
+  const related = t.related.map(findFreeTool).filter((o): o is FreeTool => Boolean(o));
 
   return (
     <>
@@ -98,7 +102,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
                   Free tools
                 </Link>{' '}
                 <span className="hidden sm:inline">
-                  <span aria-hidden="true">/</span> {KIND_LABELS[t.kind].title}
+                  <span aria-hidden="true">/</span> {TOOL_GROUPS.find((g) => g.id === t.group)?.title}
                 </span>
               </nav>
               <span className="inline-flex items-center gap-1.5">
@@ -187,19 +191,19 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
       </section>
 
       <section aria-labelledby="other-tools-title" className="bg-off-white print:hidden">
-        <Container className="flex flex-col gap-4 py-12">
-          <h2 id="other-tools-title" className="text-lg font-extrabold text-slate">
-            More free tools
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {[...siblings, ...others].map((o) => (
+        <Container className="flex flex-col gap-5 py-12">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <h2 id="other-tools-title" className="text-2xl font-extrabold text-slate">
+              Useful with this
+            </h2>
+            <Link href="/free-tools" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-royal-deep underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal">
+              All free tools <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {related.map((o) => (
               <li key={o.slug}>
-                <Link
-                  href={`/free-tools/${o.slug}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
-                >
-                  <Icon name={o.icon} className="h-4 w-4" /> {o.name}
-                </Link>
+                <ToolCard t={o} row />
               </li>
             ))}
           </ul>

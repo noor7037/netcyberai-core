@@ -286,8 +286,13 @@ const nextConfig = {
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },
       { source: '/free-tools/attendance-calculator', destination: '/free-tools/attendance-recovery-planner', permanent: true },
-      { source: '/free-tools/fee-reminder-message', destination: '/free-tools/fee-leakage-calculator', permanent: true },
       { source: '/free-tools/daily-pulse-message', destination: '/features/daily-learning-pulse-hinglish', permanent: true },
+      // Tools that did the same job are one tool now.
+      { source: '/free-tools/school-payroll-planner', destination: '/free-tools/school-operations-cost-calculator', permanent: true },
+      { source: '/free-tools/teacher-workload-planner', destination: '/free-tools/timetable-clash-checker', permanent: true },
+      { source: '/free-tools/admission-revenue-planner', destination: '/free-tools/school-capacity-planner', permanent: true },
+      { source: '/free-tools/student-import-checker', destination: '/free-tools/student-data-check', permanent: true },
+      { source: '/free-tools/admissions-enquiry-tracker', destination: '/free-tools/school-admission-form-maker', permanent: true },
       // W14-D: the AI marking screens are one address a paper's own (the review list and the scripts are that page); the old
       // paths a person types land there, or on the exams list when no paper is named.
       { source: '/app/exams/papers/:paperId/marking/review', destination: '/app/exams/papers/:paperId/marking', permanent: false },

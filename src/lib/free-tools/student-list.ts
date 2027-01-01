@@ -2,6 +2,7 @@ import { checkPhone } from '@/lib/errors/catalogue';
 import { classOf, spellMonth, type ListRow, type StudentList } from './list/columns';
 import { csvCell, toCsv, type ReportSection, type ToolReport } from './report';
 import { ALL_FIELDS, FINDING_LABEL, FINDING_TONE, FIELD_LABEL, checkStudents, countChecks, emptyStudent, isoDate, mismatchRows, readDate, type CheckedStudent, type FieldId } from './student-data-check';
+import { waNumber } from './whatsapp-draft';
 
 // The one check of a school's student list: wrong dates, doubles, boxes left empty and, when the list also holds the
 // details printed on Aadhaar, where the two records differ (what stops an APAAR ID). Pure: it runs in the browser,
@@ -190,5 +191,12 @@ export function importReadyCsv(list: StudentList): string {
     ['roll_no', (v) => v.rollNo ?? ''],
     ['dob', (v) => iso(v.dob)],
   ];
+  // A parent goes in only with a mobile number the import can use; a name alone would stop the row.
+  const parent = (v: ListRow['v']): string[] => {
+    const phone = waNumber(v.phone ?? '')?.slice(2);
+    const [name, relation] = v.father ? [v.father, 'father'] : v.mother ? [v.mother, 'mother'] : [v.parent ?? '', v.parent ? 'guardian' : ''];
+    return phone ? [name, relation, phone] : ['', '', ''];
+  };
+  if (list.rows.some(({ v }) => parent(v)[0])) cols.push(['guardian_name', (v) => parent(v)[0]], ['guardian_relation', (v) => parent(v)[1]], ['guardian_phone', (v) => parent(v)[2]]);
   return [cols.map(([h]) => h).join(','), ...list.rows.map(({ v }) => cols.map(([, get]) => csvCell(get(v))).join(','))].join('\r\n');
 }
