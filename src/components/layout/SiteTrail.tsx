@@ -22,19 +22,13 @@ const HINDI_PAGES: Readonly<Record<string, string>> = {
   'school-fee-software': 'स्कूल फीस सॉफ्टवेयर',
 };
 
-// Pages about something still being built: reachable and honest about it, but not in the menus.
-const BEING_BUILT: Readonly<Record<string, string>> = {
-  'teacher-impact-card-principal-only': 'Teacher Impact Card',
-  'parent-weekly-confidence-brief': 'Weekly Confidence Brief',
-};
-
 // A page below a section, by its name in the site's own catalog.
 function nameOf(path: string): string | undefined {
   const [, section, slug] = path.split('/');
   if (section === 'products') return findProduct(slug)?.name;
   if (section === 'solutions') return findSolution(slug)?.name;
   if (section === 'hi') return slug ? HINDI_PAGES[slug] : 'हिन्दी';
-  if (section === 'features') return featurePages.find((f) => f.href === path)?.name ?? FEATURE_NAMES.find(([p]) => p === path)?.[1] ?? BEING_BUILT[slug];
+  if (section === 'features') return featurePages.find((f) => f.href === path)?.name ?? FEATURE_NAMES.find(([p]) => p === path)?.[1];
   return undefined;
 }
 

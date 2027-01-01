@@ -12,6 +12,3 @@ export const supportQuestions: Faq[] = [
   { question: 'What can a school use today?', answer: 'Each product page lists what works today, what waits for your WhatsApp number and what is not built yet. The pricing page has the whole list, plan by plan.' },
   { question: 'Are teachers or children ranked?', answer: 'No. There is no teacher score and no class rank. A child is compared only with their own past.' },
 ];
-
-// The old section list. Nothing is listed under /resources any more; kept empty for the footer, which still maps over it.
-export const resourceSections: { slug: string; name: string }[] = [];

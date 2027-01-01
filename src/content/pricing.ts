@@ -249,7 +249,7 @@ export const plans: Plan[] = [
     id: 'free',
     name: 'Free',
     forWhom: 'Any school, today, with no account',
-    highlights: ['Student Import Checker', 'Attendance Calculator', 'Fee reminder and parent update builders', 'Certificate studio'],
+    highlights: ['TC, bonafide, report card and fee receipt makers', 'Student data check for UDISE+ and APAAR', 'Attendance, fee and timetable planners', 'No login, for any school'],
     support: 'Self-serve',
     cta: { label: 'Open the free tools', href: '/free-tools' },
   },
