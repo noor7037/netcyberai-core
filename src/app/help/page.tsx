@@ -29,7 +29,7 @@ export default function HelpPage() {
         }
       />
       <section aria-label="Guides" className="bg-white">
-        <Container className="py-14">
+        <Container className="py-10 sm:py-14">
           <PublicHelpIndex groups={groups} />
         </Container>
       </section>

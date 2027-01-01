@@ -12,7 +12,7 @@ export function CTASection({ audience = 'school' }: { audience?: 'school' | 'fam
   const family = audience === 'family';
   return (
     <section aria-labelledby="cta-title" className="bg-sapphire text-white">
-      <Container className="flex flex-col gap-8 py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+      <Container className="flex flex-col gap-8 py-10 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
         <div className="flex max-w-2xl flex-col gap-3">
           <h2 id="cta-title" className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             {family ? `Try ${studentAppName} with your child tonight` : 'See it with your own classes'}

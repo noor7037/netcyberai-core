@@ -15,13 +15,13 @@ const LINES = [
 export function TopperRootBand() {
   return (
     <section aria-labelledby="topper-title" className="bg-paper">
-      <Container className="grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:py-24">
+      <Container className="grid grid-cols-1 items-center gap-12 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:py-24">
         <div className="flex flex-col gap-6">
           <h2 id="topper-title" className="max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {studentAppName} helps with homework, in your child’s own language
           </h2>
           <p className="max-w-2xl text-lg text-ink">For any family, whether or not your child’s school uses SchoolingRoot.</p>
-          <ul className="flex max-w-2xl flex-col gap-4">
+          <ul className="flex max-w-2xl flex-col gap-3 sm:gap-4">
             {LINES.map((l) => (
               <li key={l} className="flex items-start gap-3 text-lg text-ink">
                 <Icon name="check" className="mt-1.5 h-5 w-5 shrink-0 text-emerald" />
@@ -35,7 +35,10 @@ export function TopperRootBand() {
             </Button>
           </div>
         </div>
-        <FamilyApp />
+        {/* On a phone the picture stands on the TopperRoot page itself, one tap away. */}
+        <div className="hidden md:block">
+          <FamilyApp />
+        </div>
       </Container>
     </section>
   );

@@ -14,7 +14,7 @@ const STEPS = [
 export function SchoolLink() {
   return (
     <section aria-labelledby="link-title" className="bg-midnight text-white">
-      <Container className="flex flex-col gap-12 py-16 lg:py-24">
+      <Container className="flex flex-col gap-8 py-10 sm:gap-12 sm:py-16 lg:py-24">
         <div className="flex max-w-3xl flex-col gap-5">
           <p className="flex items-center gap-3" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- fixed vector marks */}
@@ -32,10 +32,10 @@ export function SchoolLink() {
             {productName} and {studentAppName} each work on their own. School Link connects them, so what happens in class reaches the child’s study table the same day.
           </p>
         </div>
-        <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+        <ol className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-10">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="flex flex-col gap-3 border-t border-white/25 pt-5">
-              <span className="text-4xl font-extrabold text-cyan">{i + 1}</span>
+            <li key={s.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-t border-white/25 pt-4 md:flex md:flex-col md:gap-3 md:pt-5">
+              <span className="row-span-2 text-3xl font-extrabold text-cyan md:text-4xl">{i + 1}</span>
               <h3 className="text-xl font-extrabold">{s.title}</h3>
               <p className="opacity-90">{s.text}</p>
             </li>

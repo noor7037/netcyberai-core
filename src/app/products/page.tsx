@@ -35,7 +35,7 @@ export default function ProductsPage() {
       />
       {GROUPS.map((g, i) => (
         <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className={`scroll-mt-20 ${i % 2 === 0 ? 'bg-white' : 'bg-off-white'}`}>
-          <Container className="py-14">
+          <Container className="py-10 sm:py-14">
             <h2 id={`${g.id}-title`} className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
               {g.title}
             </h2>

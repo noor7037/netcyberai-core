@@ -7,7 +7,7 @@ import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '
 import { chapterOutline } from '@/lib/open-chapters/outline';
 import { studentAppName } from '@/lib/site-config';
 
-// One full chapter of each class, open to anyone (Noor, 1 Jan 2027: one sample chapter a class without sign-in; C711).
+// One full chapter of each class, open to anyone (Noor, 1 Jan 2027: one chapter a class without sign-in; C711).
 export const metadata = buildMetadata(pageMeta.openChapters);
 
 export default function OpenChaptersPage() {

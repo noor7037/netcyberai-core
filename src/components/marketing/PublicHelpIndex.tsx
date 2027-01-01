@@ -41,7 +41,7 @@ export function PublicHelpIndex({ groups }: { groups: { id: string; title: strin
           {words.length ? (count ? `${count} ${count === 1 ? 'guide' : 'guides'} found` : 'No guide matches. Try a shorter word.') : ''}
         </p>
       </form>
-      <div className="mt-6 space-y-12">
+      <div className="mt-6 space-y-8 sm:space-y-12">
         {shown.map((g) => (
           <section key={g.id} aria-labelledby={`help-${g.id}`}>
             <h2 id={`help-${g.id}`} className="text-2xl font-extrabold tracking-tight text-slate">
@@ -50,9 +50,9 @@ export function PublicHelpIndex({ groups }: { groups: { id: string; title: strin
             <ul className="mt-4 grid grid-cols-1 gap-x-10 md:grid-cols-2">
               {g.items.map((i) => (
                 <li key={i.slug} className="border-t border-slate/10">
-                  <Link href={`/help/${i.slug}`} className="block min-h-[44px] py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal">
+                  <Link href={`/help/${i.slug}`} className="block min-h-[44px] py-2.5 sm:py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal">
                     <span className="block font-bold text-royal">{i.title}</span>
-                    <span className="mt-1 block text-sm text-slate/70">{i.summary}</span>
+                    <span className="mt-1 hidden text-sm text-slate/70 sm:block">{i.summary}</span>
                   </Link>
                 </li>
               ))}

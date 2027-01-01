@@ -32,7 +32,7 @@ export default function SolutionsPage() {
         { id: 'schools', title: 'The kind of school you run', hrefs: SCHOOLS },
       ].map((g, i) => (
         <section key={g.id} aria-labelledby={`${g.id}-title`} className={i % 2 === 0 ? 'bg-white' : 'bg-off-white'}>
-          <Container className="py-14">
+          <Container className="py-10 sm:py-14">
             <h2 id={`${g.id}-title`} className="mb-6 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
               {g.title}
             </h2>
