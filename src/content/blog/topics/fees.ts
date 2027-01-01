@@ -6,3 +6,4 @@ export { automateSchoolFeeRemindersWhatsappUpiIndia } from '../automate-school-f
 export { feeRecoverySequenceD3ToD7Playbook } from '../fee-recovery-sequence-d3-to-d7-playbook';
 export { post as schoolFeeReminderMessagesHindiEnglish } from '../school-fee-reminder-messages-hindi-english';
 export { post as haryanaForm6FeesHindi } from '../haryana-form-6-fees-hindi';
+export { post as schoolFeesRasidMeinKyaLikhen } from '../school-fees-rasid-mein-kya-likhen';
