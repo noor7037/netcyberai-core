@@ -7,3 +7,4 @@ export { post as cbseGradingScaleClass9ReportCard } from '../cbse-grading-scale-
 export { post as howToFillHolisticProgressCard } from '../how-to-fill-holistic-progress-card';
 export { post as reportCardTippaniHindi } from '../report-card-tippani-hindi';
 export { post as competencyBasedQuestionsBeforeAfter } from '../competency-based-questions-before-after';
+export { post as lessonPlanFormatCbseOnePage } from '../lesson-plan-format-cbse-one-page';
