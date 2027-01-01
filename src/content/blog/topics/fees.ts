@@ -9,3 +9,4 @@ export { post as haryanaForm6FeesHindi } from '../haryana-form-6-fees-hindi';
 export { post as schoolFeesRasidMeinKyaLikhen } from '../school-fees-rasid-mein-kya-likhen';
 export { post as collectSchoolFeesUpiBankMatching } from '../collect-school-fees-upi-bank-matching';
 export { post as whatsappMessageCostSchoolIndia } from '../whatsapp-message-cost-school-india';
+export { post as schoolLateFeeRulesIndia } from '../school-late-fee-rules-india';
