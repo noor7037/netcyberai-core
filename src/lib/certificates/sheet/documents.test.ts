@@ -68,6 +68,18 @@ describe('the admission form and the enquiry slip', () => {
     pages.forEach(inside);
     expect(pages.map(textOf).join('\n')).toContain('School bus needed');
   });
+  it('keeps the date boxes clear of their own label, however tight the page', () => {
+    for (const lang of ['en', 'both'] as const)
+      for (const all of [false, true])
+        for (const s of [...admissionFormSheet(doc(lang, all)), ...enquirySheet(doc(lang, all))]) {
+          const labels = s.ops.flatMap((o) => (o.k === 'text' && o.runs[0].t.startsWith('Date of birth') ? [o] : []));
+          for (const l of labels) {
+            // The first box's own letter stands 0.72 of the way down a 5.2 mm box.
+            const day = s.ops.flatMap((o) => (o.k === 'text' && o.runs[0].t === 'D' && o.x > l.x && o.x < l.x + 6 && o.y > l.y && o.y < l.y + 14 ? [o.y - 5.2 * 0.72] : []))[0];
+            expect(day, `${lang}, every question: ${all}`).toBeGreaterThan(l.y + 1);
+          }
+        }
+  });
   it('puts two enquiry slips on a page', () => {
     const pages = enquirySheet(doc('both', false));
     expect(pages).toHaveLength(1);
