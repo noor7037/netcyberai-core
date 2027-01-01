@@ -9,7 +9,8 @@ const APP_BY_SLUG: Readonly<Record<string, AppKey>> = {
 };
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  // /products/family-app leads to /topperroot now (next.config.js), so no page is built for it.
+  return products.filter((p) => p.slug !== 'family-app').map((p) => ({ slug: p.slug }));
 }
 
 export const dynamicParams = false;
