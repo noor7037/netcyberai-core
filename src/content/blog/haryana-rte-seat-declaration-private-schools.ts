@@ -1,0 +1,206 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'haryana-rte-seat-declaration-private-schools',
+  title: 'Haryana RTE Seats: When to Declare, What to Upload',
+  description:
+    'Haryana’s 2027-28 RTE seat dates are not out yet. See how 2026 went, which recognition papers were accepted, how 25% is counted and what to get ready by March.',
+  line: 'Last year’s dates, the papers accepted, and what to get ready now.',
+  keyword: 'Haryana RTE seat declaration private school',
+  topic: 'rules',
+  audience: 'owners and principals of recognised private schools in Haryana',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: 'March', label: 'when it opened in 2026' },
+  answerFirst:
+    'The dates for 2027-28 were not out on 1 January 2027. In 2026 Haryana’s seat declaration portal opened on 11 March and the first round closed on 17 March, only seven days. Every recognised private school had to log in, declare its entry class seats and upload its recognition certificate. So get that certificate renewed and scanned now.',
+  atAGlance: [
+    { label: 'Dates for 2027-28', value: 'We could not find any on 1 January 2027' },
+    { label: 'In 2026', value: '11 to 17 March, then a second round to 13 May[^1][^2]' },
+    { label: 'Who must declare', value: 'Every recognised private school, minority schools too[^1]' },
+    { label: 'How many seats', value: '25% of the entry class. The portal works it out[^1]' },
+    { label: 'Not accepted as proof', value: 'A board’s affiliation certificate[^1]' },
+    { label: 'If you miss it', value: 'MIS access stopped, and action on recognition[^2]' },
+  ],
+  body: [
+    { type: 'heading', text: 'How did it go in 2026?' },
+    {
+      type: 'paragraph',
+      text: 'Read this line of dates once with your office. The school’s own part came first and was the shortest. Everything after it waited for schools.',
+    },
+    {
+      type: 'timeline',
+      title: 'Haryana RTE admissions, session 2026-27',
+      points: [
+        { date: '6 March 2026', label: 'The schedule is published', detail: 'Five days before the portal opens.[^3]' },
+        { date: '11 to 17 March', label: 'Schools declare seats and upload papers[^1]', highlight: true },
+        { date: '18 to 24 March', label: 'District officers check the papers', detail: 'As planned in the schedule.[^3]' },
+        { date: '9 to 16 April', label: 'Parents apply', detail: 'The schedule had said 31 March to 7 April.[^3][^4]' },
+        { date: '30 April', label: '21,752 children get a school', detail: 'From 31,009 applications.[^5]' },
+        { date: '13 May', label: 'Last date in the second round', detail: 'The notice was for 1,537 schools.[^2]' },
+        { date: 'July', label: 'New online admissions stopped at 1,107 schools', detail: 'For gaps in RTE and recognition records.[^6]' },
+      ],
+    },
+    { type: 'heading', text: 'Which papers does the portal accept?' },
+    {
+      type: 'table',
+      caption: 'Recognition proof, as in the 2026 notice',
+      columns: ['Paper', 'Accepted?', 'Check this'],
+      rows: [
+        ['Permanent recognition certificate from the Department', 'Yes', 'The classes on it cover your entry class'],
+        ['NOC, deemed or temporary recognition from the Department', 'Yes, if valid', 'It is renewed every year, and this year’s is in hand'],
+        ['CBSE or Haryana board affiliation or permission', '**No**', 'It is a different thing. Do not upload it here'],
+        ['Minority status certificate', 'Needed if you are a minority school', 'Select minority status and upload it'],
+      ],
+      note: 'From the notice of 11 March 2026.[^1] The file must be a clear, readable PDF. In July, 145 schools that the district had approved were still blocked because their temporary recognition had not been extended.[^6]',
+    },
+    { type: 'heading', text: 'How are the 25% seats counted?' },
+    {
+      type: 'example',
+      title: 'Example: a school that starts at LKG',
+      given: [
+        { label: 'Entry class', value: 'LKG' },
+        { label: 'Sections of LKG', value: '2' },
+        { label: 'Seats in each section', value: '30' },
+      ],
+      lines: [
+        { text: 'Total entry class seats', sum: '2 × 30 = 60' },
+        { text: 'Seats for RTE children', sum: '25% of 60 = 15' },
+        { text: 'If you open a third section in April', sum: '25% of 90 = 22.5' },
+      ],
+      result: 'Declare 60. The portal then shows 15.',
+      note: 'The sections are an example; the 25% is in the notice.[^1] Declare only one entry class: Nursery, LKG, UKG or Class 1, whichever is the first in your school. The notice does not say how a half seat is rounded, so see what the portal shows.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'Two kinds of school that often get this wrong',
+      text: '**Schools with no primary classes** must still log in and say so. If they say nothing, the record looks incomplete. **Minority schools** choose their status and upload the certificate. If such a school declares any seats, 25% of them go to the lottery. If it declares zero in every class, none do.[^1]',
+    },
+    { type: 'heading', text: 'What should you do between now and March?' },
+    {
+      type: 'steps',
+      items: [
+        { title: 'This week: read your recognition letter', text: 'Is it permanent or for one year? Which classes does it name? If it ends on 31 March, ask the district office now what you need for the next one.' },
+        { title: 'By the end of January: test the MIS login', text: 'The seat form opens from the same school login. Check that the phone number for OTPs is still with the school.' },
+        { title: 'In February: decide sections and seats', text: 'The owner and the principal fix the number of entry class sections on paper, and sign it. Do not decide it at the computer on the last day.' },
+        { title: 'Scan the papers', text: 'PDF, straight, every corner seen, every word readable. Open the file on another computer to check.' },
+        { title: 'From 1 March: look every day', text: 'Open harprathmik.gov.in once each morning. In 2026 schools got five days’ notice.[^3]' },
+        { title: 'On the day: press Final Submit', text: 'A form that is only saved is not counted.[^1] Print the page that says it is submitted, and file it with the date.' },
+      ],
+    },
+    { type: 'heading', text: 'What happens if a school does not declare?' },
+    {
+      type: 'paragraph',
+      text: 'The 2026 notices speak of disciplinary action, closing MIS access and starting to withdraw recognition.[^2] The year before, 2,808 schools were fined between ₹5,000 and ₹1 lakh: 1,680 for not declaring, and 1,128 because their papers were incomplete or missing.[^7] So a careless upload cost almost as many schools as silence did.',
+    },
+    { type: 'heading', text: 'What can you tell parents who ask now?' },
+    {
+      type: 'message',
+      title: 'Reply to a parent asking about a free RTE seat',
+      when: 'In January and February, before the portal opens.',
+      en: 'Dear parent,\nRTE seats are given by the Education Department through an online lottery, not by the school. The dates for 2027-28 are not out yet. Last year parents applied from 9 to 16 April.\n\nPlease keep ready: Parivar Pehchan Patra, your child’s Aadhaar, birth proof, address proof and income or category proof.\n\nWatch harprathmik.gov.in from March. No one can promise you a seat, and the form is filled only on the government portal.\n[School name]',
+      hi: 'प्रिय अभिभावक,\nRTE की सीट शिक्षा विभाग ऑनलाइन लॉटरी से देता है, स्कूल नहीं। 2027-28 की तारीखें अभी नहीं आई हैं। पिछले साल आवेदन 9 से 16 अप्रैल तक हुए थे।\n\nये कागज़ तैयार रखें: परिवार पहचान पत्र, बच्चे का आधार, जन्म का प्रमाण, पते का प्रमाण और आय या श्रेणी का प्रमाण।\n\nमार्च से harprathmik.gov.in देखते रहें। सीट का वादा कोई नहीं कर सकता, और फॉर्म सिर्फ़ सरकारी पोर्टल पर भरता है।\n[स्कूल का नाम]',
+    },
+    { type: 'heading', text: 'Can you refuse a child the lottery sends?' },
+    {
+      type: 'paragraph',
+      text: 'Only for a reason the Department lists, and you must write the reason. In 2026 these were: no valid proof of address, age or category; yearly income above ₹1,80,000 for an EWS seat; a home outside the 3 km area; or a family that did not come for checking or admission.[^4] A home between 1 and 3 km away is **not** a reason. In 2025 schools that refused children for it were told to admit them.[^8]',
+    },
+    {
+      type: 'checklist',
+      title: 'When the lottery list arrives',
+      items: [
+        'Call every family on the list the same day. In 2026 a child had to join within five days.[^4]',
+        'Check originals against the portal, and note what you saw and the date.',
+        'Update each child on the portal as admitted, or refused with the reason and the paper behind it.',
+        'Give the child the same section, books list and ID card as everyone else. Nobody in the classroom needs to know who came through RTE.',
+        'Start the claim file on day one: admission date, allotment page and attendance.',
+      ],
+    },
+    {
+      type: 'tool',
+      slug: 'rte-claim-sheet-builder',
+      text: 'Once the children join, list them here. It works out the claim for each child at the lower of the state’s rate and your fee, and shows which papers are missing. Haryana’s rate is not filled in, so take it from the Department’s order.',
+    },
+  ],
+  hindiSummary: [
+    '2027-28 की RTE सीट घोषित करने की तारीख 1 जनवरी 2027 तक नहीं आई थी। 2026 में पोर्टल 11 मार्च को खुला और पहला दौर 17 मार्च को बंद हुआ।',
+    'हर मान्यता प्राप्त निजी स्कूल को शुरुआती कक्षा की कुल सीटें भरनी होती हैं। 25% सीटें पोर्टल खुद निकालता है।',
+    'विभाग का मान्यता प्रमाण पत्र चाहिए। CBSE या बोर्ड की संबद्धता का कागज़ नहीं चलता।',
+    'अस्थायी मान्यता हर साल बढ़वानी होती है। अभी जाँच लें कि इस साल वाली आपके पास है।',
+    'फॉर्म सिर्फ़ सेव करने से नहीं गिना जाता। “Final Submit” दबाएँ और प्रिंट रखें।',
+  ],
+  faqs: [
+    {
+      question: 'Who do we call if the portal does not work?',
+      answer: 'The 2026 notice gave the MIS helpdesk, 0172-5049801, on working days from 9 am to 5 pm, and the email rte.admission.hryedu@gmail.com. Keep your MIS school code ready and attach a screenshot of the error. Check the new notice in case these have changed.',
+    },
+    {
+      question: 'We had no RTE applicants last year. Must we declare again?',
+      answer: 'Yes. The declaration is for each session and for every recognised private school. Whether families apply is decided later, by the portal.',
+    },
+    {
+      question: 'Is a school with only Classes 6 to 12 free of this?',
+      answer: 'It has no entry class to declare, but the 2026 notice still asked such schools to log in and say that they have no primary classes.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Seat Declaration Portal for recognised private schools, memo of 11 March 2026 (PDF)',
+      publisher: 'Directorate of Elementary Education, Haryana',
+      url: 'https://cdnbbsr.s3waas.gov.in/s3b2ab001909a8a6f04b51920306046ce5/uploads/2026/03/202603111874856450.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Seat declaration by 13 May 2026, memo of 6 May 2026 (PDF)',
+      publisher: 'Directorate of Elementary Education, Haryana',
+      url: 'https://cdnbbsr.s3waas.gov.in/s3b2ab001909a8a6f04b51920306046ce5/uploads/2026/05/202605061133607581.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'RTE admission schedule for 2026-27, memo of 6 March 2026 (PDF)',
+      publisher: 'Directorate of Elementary Education, Haryana',
+      url: 'https://cdnbbsr.s3waas.gov.in/s3b2ab001909a8a6f04b51920306046ce5/uploads/2026/03/20260306390325226.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Applications under section 12(1)(c), memo of 9 April 2026 (PDF)',
+      publisher: 'Directorate of Elementary Education, Haryana',
+      url: 'https://cdnbbsr.s3waas.gov.in/s3b2ab001909a8a6f04b51920306046ce5/uploads/2026/04/202604091201133702.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Haryana RTE 2026 allotment results out; 21,752 get free seats',
+      publisher: 'Careers360, 30 April 2026',
+      url: 'https://news.careers360.com/haryana-rte-2026-admissions-allotment-results-out-harprathmik-gov-21752-get-free-seats-in-private-schools-lottery-nursery-grade-1',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Haryana blocks admissions at 1,107 private schools',
+      publisher: 'GKToday, 12 July 2026',
+      url: 'https://www.gktoday.in/haryana-blocks-admissions-at-1107-private-schools/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: '2,808 schools fined for failing to declare seats under RTE Act',
+      publisher: 'The Tribune, 2 December 2025',
+      url: 'https://www.tribuneindia.com/news/haryana/2808-schools-fined-for-failing-to-declare-seats-under-rte-act',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Private schools face action for denying RTE admissions without valid reason',
+      publisher: 'The Tribune, 16 July 2025',
+      url: 'https://www.tribuneindia.com/news/haryana/private-schools-face-action-for-denying-rte-admissions-without-valid-reason',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'Keep the claim file from day one',
+    text: 'The money for these children comes later, and only with papers. See how the claim is worked out.',
+    href: '/blog/rte-reimbursement-private-school-how-much',
+    label: 'Read the reimbursement guide',
+  },
+};
