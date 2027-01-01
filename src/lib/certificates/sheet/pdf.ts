@@ -17,6 +17,25 @@ export function fontsUsed(pages: readonly Sheet[]): FontId[] {
   return [...used];
 }
 
+// Writes one run with its plain spelling (ActualText) around the drawn letters. The marks go just inside the text
+// object's own coordinates: placed around the whole call, readers look for the words at the wrong end of the page.
+function spelled(doc: PDFKit.PDFDocument, text: string, write: () => void) {
+  const d = doc as unknown as { addContent?: (s: string) => unknown };
+  const add = d.addContent!;
+  const hex = Array.from(text, (ch) => Array.from({ length: ch.length }, (_, i) => ch.charCodeAt(i).toString(16).padStart(4, '0')).join('')).join('');
+  d.addContent = function (s: string) {
+    if (s === 'BT') add.call(this, `/Span <</ActualText <feff${hex}>>> BDC`);
+    const out = add.call(this, s);
+    if (s === 'ET') add.call(this, 'EMC');
+    return out;
+  };
+  try {
+    write();
+  } finally {
+    delete d.addContent; // back to the library's own
+  }
+}
+
 function draw(doc: PDFKit.PDFDocument, o: Op) {
   if (o.k === 'path') {
     doc.save().scale(MM).path(o.d);
@@ -43,9 +62,9 @@ function draw(doc: PDFKit.PDFDocument, o: Op) {
   if (o.rotate) doc.save().rotate(o.rotate, { origin: [o.x * MM, o.y * MM] });
   o.runs.forEach((r, i) => {
     const hindi = r.font.startsWith('deva');
-    if (hindi) doc.markContent('Span', { actual: r.t });
-    doc.font(r.font).fontSize(o.size * (r.z ?? 1)).fillColor(r.fill ?? o.fill).text(r.t, x, o.y * MM, { lineBreak: false, baseline: 'alphabetic', characterSpacing: track(r) });
-    if (hindi) doc.endMarkedContent();
+    const write = () => doc.font(r.font).fontSize(o.size * (r.z ?? 1)).fillColor(r.fill ?? o.fill).text(r.t, x, o.y * MM, { lineBreak: false, baseline: 'alphabetic', characterSpacing: track(r) });
+    if (hindi) spelled(doc, r.t, write);
+    else write();
     x += widths[i];
   });
   if (o.rotate) doc.restore();

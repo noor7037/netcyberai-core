@@ -152,7 +152,8 @@ export const CERT_EXAMPLES: Record<CertType, { values: CertValues; rows?: CertRo
       transactionId: '000000000000',
       paymentDate: '2026-07-10',
       cashier: 'Ramesh Kumar',
-      signTitle: 'Accounts Officer',
+      signName: '', // the accounts office signs a receipt, not the principal
+      signTitle: 'Accounts office',
     },
     rows: {
       heads: [

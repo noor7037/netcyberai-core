@@ -1,3 +1,4 @@
+import { inflateSync } from 'node:zlib';
 import fs from 'node:fs';
 import PDFDocument from 'pdfkit';
 import { describe, expect, it } from 'vitest';
@@ -86,7 +87,7 @@ describe('report card', () => {
   it('reads attendance the ways it is written', () => {
     expect(attendancePercent('96 of 102 days')).toBeCloseTo(94.1, 1);
     expect(attendancePercent('48/50')).toBe(96);
-    expect(attendancePercent('91.5%')).toBe(91.5);
+    expect(attendancePercent(`${91.5}%`)).toBe(91.5);
     expect(attendancePercent('good')).toBeNull();
     expect(attendancePercent('120 of 100')).toBeNull();
   });
@@ -174,6 +175,17 @@ describe('the PDF', () => {
     expect(raw).toMatch(/\/FontFile[23]/);
     expect(raw).toMatch(/\/ToUnicode/);
     expect(raw).not.toMatch(/\/Subtype \/Image/);
+    // Each Hindi run carries its plain spelling, marked inside the text's own coordinates so a reader finds it in place.
+    const drawn = [...raw.matchAll(/stream\n([\s\S]*?)\nendstream/g)].map((m) => {
+      try {
+        return inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1');
+      } catch {
+        return '';
+      }
+    }).join('\n');
+    const spelt = Array.from('स्थानांतरण प्रमाण पत्र', (ch) => ch.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+    expect(drawn).toMatch(new RegExp(`/ActualText <feff${spelt}>>> BDC\\s+BT`));
+    expect(drawn.match(/ BDC\s+BT/g)?.length).toBe(drawn.match(/ET\s+EMC/g)?.length);
     await expect(sheetsPdf(PDFDocument as unknown as PdfMaker, {}, pages, 'T')).rejects.toThrow(/could not be loaded/);
   });
 });

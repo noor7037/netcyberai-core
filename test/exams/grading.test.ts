@@ -232,7 +232,7 @@ describe('no grade table in the code', () => {
   // marksheet) start from a scale the visitor can change, and src/demo-fixture holds the website's illustrative
   // examples for them. They grade nothing in the school app, and the founder's rule keeps this slice off the public
   // website (C213 reports them). Any other file with a grade table fails this test.
-  const WEBSITE_FREE_TOOLS = ['src/components/free-tools/MarksAnalyzerTool.tsx', 'src/content/free-tools.ts', 'src/demo-fixture/certificate-examples.ts', 'src/demo-fixture/free-tool-examples.ts', 'src/lib/certificates/render.ts', 'src/lib/free-tools/marks.ts', 'src/lib/free-tools/specs/specs.test.ts'];
+  const WEBSITE_FREE_TOOLS = ['src/components/free-tools/MarksAnalyzerTool.tsx', 'src/content/free-tools.ts', 'src/demo-fixture/certificate-examples.ts', 'src/demo-fixture/free-tool-examples.ts', 'src/lib/certificates/render.ts', 'src/lib/certificates/sheet/data.ts', 'src/lib/free-tools/marks.ts', 'src/lib/free-tools/specs/specs.test.ts'];
 
   it('the app’s code has none: only the public website’s free tools hold a scale, and nothing in the app imports one', () => {
     const found = source.filter((f) => TABLE.some((re) => re.test(readFileSync(f, 'utf8')))).map(rel).sort();

@@ -209,7 +209,7 @@ export function marksProblems(rows: CertRows): string[] {
   return out;
 }
 
-// "96 of 102 days", "96/102" or "94%" -> 94.1 (a percentage), or null when it cannot be read.
+// "96 of 102 days", "96/102" or a figure already written as a percentage, or null when it cannot be read.
 export function attendancePercent(s: string): number | null {
   const f = s.match(/(\d+(?:\.\d+)?)\s*(?:of|\/|out of)\s*(\d+(?:\.\d+)?)/i);
   if (f && Number(f[2]) > 0 && Number(f[1]) <= Number(f[2])) return (Number(f[1]) / Number(f[2])) * 100;

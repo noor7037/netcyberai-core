@@ -37,13 +37,6 @@ export interface CertDef {
   templates: TemplateId[];
 }
 
-export const TEMPLATE_NAMES: Record<TemplateId, { name: string; note: string }> = {
-  classic: { name: 'Classic', note: 'Black and white, double border' },
-  formal: { name: 'Formal', note: 'Black and white, centred crest' },
-  modern: { name: 'Modern', note: 'Navy and blue accents' },
-  celebration: { name: 'Celebration', note: 'Full brand colours' },
-};
-
 // School details shared by every document.
 export const SCHOOL_FIELDS: CertField[] = [
   { id: 'schoolName', label: 'School name', kind: 'text', required: true, max: 90 },

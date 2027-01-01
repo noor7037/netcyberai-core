@@ -19,7 +19,7 @@ export const BULK_LIMIT = { desktop: 200, phone: 50 } as const;
 export const SCHOOL_IDS = new Set([...SCHOOL_FIELDS.map((f) => f.id), 'signName', 'signTitle', 'board', 'udise', 'schoolNameHi']);
 
 // Fields that are usually the same for every certificate in a batch. When
-// the file has no column for one of them, the value typed in step 3 is
+// the file has no column for one of them, the value typed in the form is
 // used for every row (and the studio lists which). A column that is in
 // the file always wins, even when a cell is blank, so a blank award on a
 // participation certificate is never filled from someone else's.
@@ -46,7 +46,7 @@ export const BATCH_FIELDS = new Set([
   'sign2Title',
   'cashier',
 ]);
-// Tables that may come from step 3 for the whole batch (the same fee heads
+// Tables that may come from the form for the whole batch (the same fee heads
 // for a class). Marks never do: each student's marks must be in the file.
 export const BATCH_TABLES = new Set(['heads']);
 
@@ -190,7 +190,7 @@ export interface BulkBatch {
   batchProblems: string[]; // problems with the studio's own steps; fix those first
   rows: BulkRow[]; // every non-blank row, numbered when ready
   ready: BulkRow[]; // rows without problems, numbered in sequence
-  fromForm: string[]; // field ids taken from step 3 for every row
+  fromForm: string[]; // field ids taken from the form for every row
   unknown: string[]; // header names that match no field
   total: number;
 }
@@ -214,7 +214,7 @@ function columnTargets(def: CertDef): { fields: Map<string, CertField>; cells: M
 }
 
 // Reads the parsed CSV into one certificate per row. `base` is the
-// studio's current certificate: its school details, step 3 values, images,
+// studio's current certificate: its school details, form values, images,
 // options and template apply to every row. `issuedNos` are numbers already
 // issued in this session, which the batch must not repeat.
 export function buildBatch(table: string[][], base: CertDoc, limit: number, issuedNos: string[] = []): BulkBatch {
@@ -255,16 +255,16 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
   // Problems with the studio's own steps are listed once, not on every row.
   const batchProblems: string[] = [];
   const schoolMissing = SCHOOL_FIELDS.filter((f) => f.required && !(base.values[f.id] ?? '').trim());
-  for (const f of schoolMissing) batchProblems.push(`${f.label}: type it in step 2.`);
+  for (const f of schoolMissing) batchProblems.push(`${f.label}: add it once in your school details, above.`);
   const sequence = numbersInSequence(def);
   const numberField = def.fields.find((f) => f.id === def.numberField);
   const first = sequence ? (base.values[def.numberField] ?? '').trim() : '';
   if (sequence && numberField?.required && !first) batchProblems.push(`${numberField.label}: type the first number of the batch.`);
   else if (sequence && first && !/\d/.test(first) && lines.length > 1) batchProblems.push(`${numberField?.label ?? 'Number'}: the first number needs digits to count up from, such as …/041.`);
-  // A required batch-wide field with no column and nothing in step 3 would
+  // A required batch-wide field with no column and nothing in the form would
   // be missing on every row: say so once instead.
   const batchMissing = rowFields(def).filter((f) => f.required && BATCH_FIELDS.has(f.id) && !fieldCol.has(f.id) && !(base.values[f.id] ?? '').trim());
-  for (const f of batchMissing) batchProblems.push(`${f.label}: type it in step 3, or add a column named ${f.id} to the file.`);
+  for (const f of batchMissing) batchProblems.push(`${f.label}: type it in the boxes above, or add a column named ${f.id} to the file.`);
   const skip = new Set([...schoolMissing.map((f) => f.label), ...batchMissing.map((f) => f.label), ...(sequence && numberField ? [numberField.label] : [])]);
 
   const rows: BulkRow[] = lines.map(({ r, line }) => {
@@ -274,11 +274,11 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
       const key = fieldCol.get(f.id);
       const raw = key === undefined ? '' : (r[key] ?? '').trim();
       let v = cleanCell(f, raw, problems);
-      // Not in the file at all: a batch field takes step 3's value.
+      // Not in the file at all: a batch field takes the form's value.
       if (!v && key === undefined && BATCH_FIELDS.has(f.id)) v = (base.values[f.id] ?? '').trim();
       // A choice the single form always makes (son, daughter or ward; the
       // payment mode) is never guessed for a row. A batch-wide choice left
-      // blank takes step 3's, as the single form would.
+      // blank takes the form's, as the single form would.
       if (!v && !raw && f.kind === 'select' && !(f.options ?? []).includes('')) {
         if (BATCH_FIELDS.has(f.id)) v = (base.values[f.id] ?? '').trim() || (f.options ?? [])[0] || '';
         else problems.push(`${f.label}: use one of ${(f.options ?? []).join(', ')}`);
