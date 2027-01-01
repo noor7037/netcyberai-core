@@ -1,4 +1,4 @@
-// Example data for the Family app phone mock on the public home page. It is
+// Example data for the Family app phone picture on the home page and /topperroot. It is
 // an illustration of how the tutor answers, not a real child's chat.
 
 export const familyShowcase = {
@@ -16,5 +16,7 @@ export const familyShowcase = {
   ],
   followUp: 'Samajh aaya? Ya dobara alag tareeke se samjhaun?',
   replies: ['Samajh aaya', 'Dobara samjhao'],
-  tabs: ['Tutor', 'Study', 'English', 'Draw', 'Future'],
+  // The app's own bottom menu (C651), open on Ask.
+  tabs: ['Home', 'Study', 'Ask'],
+  openTab: 'Ask',
 } as const;

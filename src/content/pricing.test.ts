@@ -29,8 +29,8 @@ describe('pricing claims discipline', () => {
   });
 });
 
-describe('homepage promise row (founder, C80)', () => {
-  it('shows the four promises and the guarantee from confirmed claims', async () => {
+describe('the promises other pages print', () => {
+  it('shows the four promises from confirmed claims, and no guarantee until a lawyer clears it', async () => {
     const { heroChips, heroGuarantee } = await import('./pricing');
     expect(heroChips()).toEqual([
       'No setup fees',
@@ -38,22 +38,14 @@ describe('homepage promise row (founder, C80)', () => {
       'Free first month with full capabilities',
       'Seamless move from registers & ledgers to digital',
     ]);
-    // Source: founder commitment, Decision Log C80 (claim money-back-6m); its two measures: C664.
-    expect(heroGuarantee()).toBe('Six-month 100% money-back guarantee if, after six months of daily use, neither attendance nor the same students’ average exam marks have improved.');
+    // Noor, 1 Jan 2027 (website audit): the six-month guarantee stays on file and off every page.
+    expect(commercialClaims.find((c) => c.id === 'money-back-6m')?.status).toBe('proposed');
+    expect(heroGuarantee()).toBeNull();
+    expect(publishedClaims.some((c) => /money.?back/i.test(`${c.title} ${c.body}`))).toBe(false);
   });
   it('no page shows the old demo label', () => {
     const { execSync } = require('node:child_process') as typeof import('node:child_process');
     const hits = execSync("grep -rln 'DemoLabel\\|Demo school · fictional numbers' src/app src/components || true").toString().trim();
     expect(hits).toBe('');
-  });
-  it('hero headline is the brand tagline above the slogan (C604, C609), both from site-config', () => {
-    const hero = readFileSync('src/components/home/Hero.tsx', 'utf8');
-    const config = readFileSync('src/lib/site-config.ts', 'utf8');
-    expect(config).toContain("brandSlogan = 'Smarter Schooling. Brighter Futures.'");
-    expect(config).toContain("brandTagline = 'A Truly AI-Powered Schooling Ecosystem'");
-    expect(hero).toContain('{brandTagline}');
-    expect(hero).toContain('{sloganLead} <span className="nca-brighter">{sloganTail}</span>');
-    expect(hero).not.toMatch(/complete school management platform/i);
-    expect(hero).not.toContain('Simpler School Operations');
   });
 });

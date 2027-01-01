@@ -159,8 +159,8 @@ export const commercialClaims: CommercialClaim[] = [
     body: 'Six-month 100% money-back guarantee if, after six months of daily use, neither attendance nor the same students’ average exam marks have improved.',
     icon: 'shield',
     tone: 'success',
-    status: 'confirmed',
-    evidence: 'Source: founder commitment (Noor), 2026-09-28, Decision Log C80; measured by two numbers since 2026-12-28 (founder, C664), both read from Growth so far (/app/reports/growth). What counts as daily use, and the refund steps, go in the school agreement before the first paid term (docs/growth/guarantee-clause.md, a draft for the lawyer).',
+    status: 'proposed',
+    evidence: 'Not published since 2027-01-01 (Noor, website audit): a lawyer has to clear the clause first. Source: founder commitment (Noor), 2026-09-28, Decision Log C80; measured by two numbers since 2026-12-28 (founder, C664), both read from Growth so far (/app/reports/growth). What counts as daily use, and the refund steps, go in the school agreement before the first paid term (docs/growth/guarantee-clause.md, a draft for the lawyer).',
   },
   {
     id: 'migration-24h',
@@ -202,7 +202,7 @@ export const commercialClaims: CommercialClaim[] = [
 
 export const publishedClaims = commercialClaims.filter((c) => c.status === 'confirmed');
 
-// The promise chips under the homepage headline (founder, C76). Each shows
+// The promise chips of the brochure (founder, C76). Each shows
 // only while its claim is confirmed above; a confirmed fact fills in if one
 // is ever withdrawn.
 const HERO_PREFERRED: { claim: string; label: string }[] = [
@@ -217,7 +217,7 @@ const HERO_FALLBACK: { claim: string; label: string }[] = [
   { claim: 'whatsapp-at-cost', label: 'WhatsApp costs shown openly' },
 ];
 
-// The guarantee line shown under the hero chips (founder, C80), only while
+// The guarantee line of the tour and the brochure (founder, C80), only while
 // the claim is confirmed.
 export function heroGuarantee(): string | null {
   const c = commercialClaims.find((x) => x.id === 'money-back-6m');
@@ -249,7 +249,7 @@ export const plans: Plan[] = [
     id: 'free',
     name: 'Free',
     forWhom: 'Any school, today, with no account',
-    highlights: ['Student Import Checker', 'Attendance Calculator', 'Fee reminder and parent update builders', 'Certificate studio'],
+    highlights: ['TC, bonafide, report card and fee receipt makers', 'Student data check for UDISE+ and APAAR', 'Attendance, fee and timetable planners', 'No login, for any school'],
     support: 'Self-serve',
     cta: { label: 'Open the free tools', href: '/free-tools' },
   },
@@ -268,7 +268,7 @@ export const plans: Plan[] = [
       'Guardians and DPDP consent, and your data as CSV files',
     ],
     support: 'Email and WhatsApp',
-    cta: { label: 'Start your free month', href: '/start-pilot' },
+    cta: { label: 'Start your free month', href: '/book-demo' },
   },
   {
     id: 'growth',
@@ -284,7 +284,7 @@ export const plans: Plan[] = [
       'Admissions, certificates and the timetable generator',
     ],
     support: 'Email and WhatsApp',
-    cta: { label: 'Start your free month', href: '/start-pilot' },
+    cta: { label: 'Start your free month', href: '/book-demo' },
     recommended: true,
   },
   {
@@ -299,7 +299,7 @@ export const plans: Plan[] = [
       'Personal Best recognition, Learning Genome and Curriculum Gap',
     ],
     support: 'Priority',
-    cta: { label: 'Start your free month', href: '/start-pilot' },
+    cta: { label: 'Start your free month', href: '/book-demo' },
   },
 ];
 

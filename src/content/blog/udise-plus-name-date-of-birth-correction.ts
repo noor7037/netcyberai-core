@@ -1,0 +1,190 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'udise-plus-name-date-of-birth-correction',
+  title: 'UDISE+ Name or Date of Birth Wrong? How to Correct It',
+  description:
+    'How a school corrects a student’s name, date of birth or gender in UDISE+ with Form S03: the proof to collect, the letter to the block office and who signs it.',
+  line: 'Form S03, the proof to attach and a letter to the block office.',
+  keyword: 'udise plus student data correction',
+  topic: 'rules',
+  audience: 'school office staff and class teachers',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: 'S03', label: 'one form, two signatures' },
+  answerFirst:
+    'Only the school can start a correction in UDISE+. Collect the family’s written request and proof, fill Form S03 with the old and new details, have the head of school sign and seal it, and give it to the Block Education Office. The block officer verifies it and signs too. Parents cannot log in and change it.',
+  atAGlance: [
+    { label: 'The form', value: 'S03, for name, date of birth, gender, Aadhaar, and class or section[^1]' },
+    { label: 'Who signs', value: 'Head of school, then the Block Education Officer or equivalent[^1]' },
+    { label: 'Proof', value: 'Aadhaar or birth certificate[^2]' },
+    { label: 'Can parents do it?', value: 'No, they ask the school in writing[^2]' },
+    { label: 'If the block does not act', value: 'District MIS coordinator[^2]' },
+  ],
+  body: [
+    { type: 'heading', text: 'First, which record is really wrong?' },
+    {
+      type: 'paragraph',
+      text: 'Most errors are made twice: once by the person who typed it, and again by the person who “corrected” the right record to match the wrong one. Put three papers side by side before you write anything: the birth certificate, Aadhaar and your admission register.',
+    },
+    {
+      type: 'table',
+      caption: 'Where the mistake is, and whose job it is',
+      columns: ['What you find', 'Record to correct', 'Who does it'],
+      rows: [
+        ['Birth certificate and Aadhaar agree, UDISE+ differs', 'UDISE+, and the admission register if it has the same mistake', 'School, with Form S03'],
+        ['Birth certificate and UDISE+ agree, Aadhaar differs', 'Aadhaar', 'The family, at an Aadhaar centre'],
+        ['UDISE+ and Aadhaar agree, birth certificate differs', 'Nothing yet. Ask the family which is true', 'The family may need the Registrar of Births first'],
+        ['05-04-2015 in one, 04-05-2015 in the other', 'The one that disagrees with the birth certificate', 'Usually a day and month exchanged while typing'],
+        ['The child uses a new name', 'Every record, after the legal papers', 'The family. The ministry’s advisory asks for an affidavit and a gazette notification[^3]'],
+      ],
+      note: 'The birth certificate decides the date of birth. For an Aadhaar date of birth change under 18, it is compulsory.[^4]',
+    },
+    { type: 'heading', text: 'What does Form S03 ask for?' },
+    {
+      type: 'paragraph',
+      text: 'It is one page. You tick only the details that change and write the old and the new value beside each.[^1] Copy names letter by letter from the proof, not from memory.',
+    },
+    {
+      type: 'table',
+      caption: 'Form S03, line by line',
+      columns: ['On the form', 'What to write'],
+      rows: [
+        ['UDISE code, school name, block, district', 'As on your UDISE+ login'],
+        ['Student’s 11-digit national ID', 'The PEN shown beside the child in the student module'],
+        ['Current name and class', 'As UDISE+ shows it today, with the mistake'],
+        ['Tick what changes', 'Name, date of birth, gender, Aadhaar, name as per Aadhaar, or class and section'],
+        ['Old particulars, new particulars', 'For example: old 05-04-2015, new 04-05-2015'],
+        ['Head of school', 'Signature, name, designation and seal'],
+        ['Block Education Officer or equivalent', 'Left blank for the block office'],
+      ],
+      note: 'Rows are from the S03 format of 2024, the latest copy we could open.[^1] Your block may use its own newer print, so ask before you fill forty of them.',
+    },
+    { type: 'heading', text: 'What should go with the form?' },
+    {
+      type: 'paragraph',
+      text: 'The form itself lists no attachments. This set is our suggestion, so ask your block office if it wants anything more.',
+    },
+    {
+      type: 'checklist',
+      title: 'One set for each child',
+      items: [
+        'The parent’s written request, signed, with the correct details.',
+        'A copy of Aadhaar or the birth certificate.[^2] For a date of birth, attach the birth certificate.',
+        'A copy of the child’s line in the admission register, attested by the head of school.',
+        'Form S03, filled, signed and sealed.[^1]',
+        'If an APAAR ID is stuck because of this, one line that says so, so that the block can take it up sooner.[^2]',
+        'A second set for your own file, on which the block office puts its receiving stamp and date.',
+      ],
+    },
+    {
+      type: 'notice',
+      title: 'Covering letter to the block office',
+      to: 'To the Block Education Officer, [Block, District]',
+      subject: 'Subject: Correction of student details in UDISE+ (Form S03), UDISE code [school’s code]',
+      body: [
+        'We request correction of the details of [number] students of this school in the UDISE+ student module. For each child we attach Form S03, the parent’s written request and a copy of the proof.',
+        'The school has checked each correction against its admission register and the birth certificate or Aadhaar. The list is attached with class, PEN, present entry and correct entry.',
+        'Of these, [number] children could not get an APAAR ID because of the mismatch. We request that these be taken up first.',
+        'The contact person in our office is [name], phone [number].',
+      ],
+      signoff: ['[Name]', 'Principal, with seal', '[School name and date]'],
+    },
+    { type: 'heading', text: 'How do you ask the family?' },
+    {
+      type: 'message',
+      title: 'Message to one family',
+      when: 'Send to one family at a time. Never post a child’s details in a class group.',
+      en: 'Dear parent,\nIn the government’s UDISE+ record, [child’s name], Class [class], is entered as:\n\nName: [as in UDISE+]\nDate of birth: [as in UDISE+]\n\nOur register or Aadhaar shows: [other value]\n\nPlease tell us which one is right and bring the birth certificate and Aadhaar to the office by [date]. We will send the correction to the block office. There is no need to go there yourself.\n[School name]',
+      hi: 'प्रिय अभिभावक,\nसरकारी UDISE+ रिकॉर्ड में [बच्चे का नाम], कक्षा [कक्षा], की जानकारी इस तरह लिखी है:\n\nनाम: [UDISE+ में जैसा है]\nजन्म तिथि: [UDISE+ में जैसी है]\n\nहमारे रजिस्टर या आधार में है: [दूसरी जानकारी]\n\nकृपया बताएँ कि कौन सी सही है, और [तारीख] तक जन्म प्रमाण पत्र और आधार लेकर ऑफ़िस आएँ। सुधार हम ब्लॉक ऑफ़िस भेजेंगे। आपको वहाँ जाने की ज़रूरत नहीं है।\n[स्कूल का नाम]',
+    },
+    { type: 'heading', text: 'What happens after you submit it?' },
+    {
+      type: 'flow',
+      title: 'From the family to a corrected record',
+      steps: [
+        { title: 'Family', text: 'Signs the request and gives proof.' },
+        { title: 'School', text: 'Fills, signs and seals Form S03.' },
+        { title: 'Block office', text: 'Verifies the proof and approves.' },
+        { title: 'School again', text: 'Opens the record and checks every letter.' },
+      ],
+      note: 'In some places the district MIS coordinator approves instead of the block.[^2] We found no official number of days for it, so write the date you submitted on your copy and ask after two weeks.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'Data entry for 2026-27 closed on 30 September 2026',
+      text: 'That was the ministry’s date for the year’s entry.[^2] We found no order that says whether S03 corrections stop with it. Ask your block MIS person now, and keep the signed sets ready for the day the 2027-28 entry opens.',
+    },
+    { type: 'heading', text: 'Which children should you correct first?' },
+    {
+      type: 'list',
+      items: [
+        '**Classes 8 and 10**, before CBSE registration for Class 9 and 11 is filled from these details. Our [registration guide](/blog/cbse-class-9-11-registration-what-to-check) has the checks.',
+        '**Children leaving this year**, because the new school will import your mistake with the record.',
+        '**Children whose APAAR ID failed.**',
+        'Everyone else, one class a week.',
+      ],
+    },
+    {
+      type: 'tool',
+      slug: 'student-data-check',
+      text: 'Paste your register and the Aadhaar details as a list. It shows each name, date of birth and gender that differs and prints a letter for each family to sign. Nothing is uploaded, and it is not connected to UDISE+.',
+    },
+  ],
+  hindiSummary: [
+    'UDISE+ में सुधार सिर्फ़ स्कूल शुरू कर सकता है। अभिभावक खुद लॉगिन करके नहीं बदल सकते।',
+    'फ़ॉर्म S03 भरें: पुरानी जानकारी, सही जानकारी, स्कूल प्रमुख के हस्ताक्षर और मुहर।',
+    'साथ में अभिभावक का लिखित अनुरोध और जन्म प्रमाण पत्र या आधार की कॉपी लगाएँ।',
+    'ब्लॉक शिक्षा अधिकारी जाँच करके हस्ताक्षर करते हैं। देर हो तो ज़िला MIS कोऑर्डिनेटर से मिलें।',
+    'पहले देखें कि गलती किस रिकॉर्ड में है। सही रिकॉर्ड को गलत से मिलाने के लिए कभी न बदलें।',
+  ],
+  faqs: [
+    {
+      question: 'Will the child get a new PEN after the correction?',
+      answer: 'No. The PEN stays with the child for life. Form S03 uses it to find the record, and only the details beside it change.',
+    },
+    {
+      question: 'Can the new school correct a mistake made by the old one?',
+      answer: 'The school where the child studies now files the form. If the child has not yet been moved to it in UDISE+, the transfer has to be finished first.',
+    },
+    {
+      question: 'Does this also correct a board certificate?',
+      answer: 'No. Board records are separate, and the board has its own rules and time limit. Ask the board’s regional office.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Form S03/UDISE: change of student name, class and other basic details (PDF)',
+      publisher: 'UDISE+ format, hosted by Education for All in India',
+      url: 'https://educationforallinindia.com/wp-content/uploads/2024/01/Format-for-STUDENT-Name-Change-Class-Change-and-other-Basic-Details-Change-in.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'UDISE+ 2026-27: answers to the questions parents, teachers and school heads are asking',
+      publisher: 'Education for All in India, 2026',
+      url: 'https://educationforallinindia.com/udise-2026-27-answers-to-the-questions-parents-teachers-and-school-heads-are-actually-asking/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Advisory on changing a student’s name and date of birth in APAAR records',
+      publisher: 'Education for All in India, on the Ministry of Education’s letter of February 2025',
+      url: 'https://educationforallinindia.com/advisory-on-changing-student-name-date-of-birth-in-aapar-records-2025/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'List of supporting documents for Aadhaar enrolment and update (PDF)',
+      publisher: 'UIDAI list, hosted by the Government of Goa',
+      url: 'https://www.dpse.goa.gov.in/list-of-Supporting-Document-for-Aadhaar-Enrolment-and-Update.pdf',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'Find every mismatch before the block asks',
+    text: 'Compare one class list in a few minutes and print the letters for the families.',
+    href: '/free-tools/student-data-check',
+    label: 'Open the student data check',
+  },
+};

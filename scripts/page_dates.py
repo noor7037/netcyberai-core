@@ -32,10 +32,12 @@ IMPORT = re.compile(r"""from\s+['"]@/content/([^'"]+)['"]""")
 COLLECTIONS = {
     "products/[slug]": "src/content/catalog.ts",
     "solutions/[slug]": "src/content/catalog.ts",
-    "resources/[slug]": "src/content/resources.ts",
-    "free-tools/[slug]": "src/content/free-tools.ts",
+    "help/[slug]": "src/content/help/articles.ts",
+    "free-tools/[slug]": ["src/content/free-tools.ts", "src/content/free-tools/documents.ts"],
     # C533: the feature pages drawn from data, one file per audience.
     "features/[slug]": ["src/content/features/school.ts", "src/content/features/family-learn.ts", "src/content/features/family-life.ts"],
+    # C711: the chapter of each class anyone may open.
+    "topperroot/chapters/[slug]": "src/content/open-chapters.ts",
 }
 
 
@@ -106,8 +108,15 @@ def static_routes(folder: Path, route: str) -> list[tuple[str, Path]]:
     return found
 
 
+# The help guides anyone can read, by name (src/content/help/public.ts). The others have no public page to date.
+def public_help() -> set[str]:
+    listed = (ROOT / "src/content/help/public.ts").read_text().split("const PUBLIC:", 1)[1].split("]);", 1)[0]
+    return set(re.findall(r"'([a-z0-9-]+)'", listed))
+
+
 def collection_slugs(file: str) -> list[str]:
-    return re.findall(r"^\s+slug: '([a-z0-9-]+)'", (ROOT / file).read_text(), re.M)
+    slugs = re.findall(r"^\s+slug: '([a-z0-9-]+)'", (ROOT / file).read_text(), re.M)
+    return [s for s in slugs if s in public_help()] if file.endswith("help/articles.ts") else slugs
 
 
 def compute() -> dict[str, str]:
@@ -117,7 +126,7 @@ def compute() -> dict[str, str]:
         if day:
             dates[route] = day
     for segment, source in COLLECTIONS.items():
-        base = segment.split("/")[0]
+        base = segment.rsplit("/", 1)[0]
         files = source if isinstance(source, list) else [source]
         # The template page and the collection both make each entry's page.
         day = last_change([*files, *page_sources(APP / base / "[slug]")])

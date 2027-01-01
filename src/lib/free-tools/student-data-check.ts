@@ -1,14 +1,13 @@
-import { parseCsv } from '@/lib/import/csv';
 import { hasAadhaarNumber } from '@/lib/privacy/aadhaar';
-import { toCsv, type ReportStat, type ReportTone, type ToolReport } from './report';
+import { toCsv, type ReportTone } from './report';
 
 // Student Data Check for UDISE+ and APAAR: the school's record of each
 // student's name, date of birth and gender against the same details as
 // printed on Aadhaar. Runs in the browser only; nothing is kept.
 //
-// The Aadhaar NUMBER is never asked for, read or kept. A column whose
-// values look like 12-digit numbers is dropped before anything else is
-// done with the file, and the school is told to remove it.
+// The Aadhaar NUMBER is never asked for, read or kept. The list is read by
+// list/columns.ts, which drops a column that holds one before anything else
+// is done with it.
 
 export type StudentKey =
   | 'admission_no'
@@ -24,26 +23,7 @@ export type StudentKey =
 
 export type StudentRecord = Record<StudentKey, string>;
 
-export const SDC_COLUMNS: { key: StudentKey; required: boolean; hint: string }[] = [
-  { key: 'admission_no', required: true, hint: 'The school’s admission number.' },
-  { key: 'class', required: true, hint: 'Class and section, as printed on the letter.' },
-  { key: 'name_in_school', required: true, hint: 'Name as in the school record (UDISE+).' },
-  { key: 'dob_in_school', required: true, hint: 'dd-mm-yyyy, dd/mm/yyyy, dd.mm.yyyy or yyyy-mm-dd.' },
-  { key: 'gender_in_school', required: true, hint: 'M, F, Male, Female, Boy, Girl, T, Transgender or Other.' },
-  { key: 'name_in_aadhaar', required: true, hint: 'Name exactly as printed on Aadhaar.' },
-  { key: 'dob_in_aadhaar', required: true, hint: 'Date of birth as printed on Aadhaar.' },
-  { key: 'gender_in_aadhaar', required: true, hint: 'Gender as printed on Aadhaar.' },
-  { key: 'parent_name', required: false, hint: 'Optional. Printed on the letter.' },
-  { key: 'parent_phone', required: false, hint: 'Optional. A 10-digit mobile number, kept in the mismatches CSV for the office.' },
-];
-
-const KEYS = SDC_COLUMNS.map((c) => c.key);
-export const SDC_TEMPLATE_CSV = `${KEYS.join(',')}\r\n`;
-export const MAX_STUDENTS = 5000;
-const MAX_CELL = 120;
-
-export const AADHAAR_NOTICE = 'Aadhaar numbers are not needed for this check. Remove that column before sharing the file.';
-
+const KEYS: StudentKey[] = ['admission_no', 'class', 'name_in_school', 'dob_in_school', 'gender_in_school', 'name_in_aadhaar', 'dob_in_aadhaar', 'gender_in_aadhaar', 'parent_name', 'parent_phone'];
 export const emptyStudent = (): StudentRecord => Object.fromEntries(KEYS.map((k) => [k, ''])) as StudentRecord;
 
 // ---- dates -------------------------------------------------------------------
@@ -233,63 +213,10 @@ export function compareGender(school: string, aadhaar: string): Finding {
   return a === b ? 'exact' : 'different';
 }
 
-// ---- reading the list ------------------------------------------------------------
-
-export interface ParsedList {
-  students: StudentRecord[];
-  missingColumns: StudentKey[];
-  // Columns left out because their values look like Aadhaar numbers.
-  droppedColumns: string[];
-  unknownColumns: string[];
-  truncated: boolean;
-}
-
 // The app's one Aadhaar-number rule (src/lib/privacy/aadhaar.ts): twelve digits, with or without spaces or dashes
 // between groups, standing alone.
 export function looksLikeAadhaarNumber(v: string): boolean {
   return hasAadhaarNumber(v);
-}
-
-// Our own saved CSV guards formula-looking cells with an apostrophe
-// (report.ts csvCell); take it off again when the file comes back.
-const unguard = (v: string) => v.trim().replace(/^'(?=[=+\-@])/, '').slice(0, MAX_CELL);
-
-const REQUIRED = SDC_COLUMNS.filter((c) => c.required).map((c) => c.key);
-
-export function parseStudentList(text: string): ParsedList {
-  const table = parseCsv(text.replace(/^﻿/, ''));
-  if (table.length === 0) return { students: [], missingColumns: [...REQUIRED], droppedColumns: [], unknownColumns: [], truncated: false };
-  const head = table[0].map((h) => h.trim());
-  const keys = head.map((h) => h.toLowerCase().replace(/[\s-]+/g, '_'));
-  const body = table.slice(1).filter((r) => r.some((c) => c.trim() !== ''));
-  const dropped = new Set<number>();
-  head.forEach((_, i) => {
-    if (body.some((r) => looksLikeAadhaarNumber(r[i] ?? ''))) dropped.add(i);
-  });
-  const at = new Map<StudentKey, number>();
-  const unknownColumns: string[] = [];
-  keys.forEach((k, i) => {
-    if (dropped.has(i) || !k) return;
-    if ((KEYS as string[]).includes(k) && !at.has(k as StudentKey)) at.set(k as StudentKey, i);
-    else unknownColumns.push(head[i]);
-  });
-  const missingColumns = REQUIRED.filter((k) => !at.has(k));
-  const students = body.slice(0, MAX_STUDENTS).map((r) => {
-    const s = emptyStudent();
-    for (const [k, i] of at) s[k] = unguard(r[i] ?? '');
-    return s;
-  });
-  return {
-    students,
-    missingColumns,
-    droppedColumns: [...dropped].map((i) => head[i] || `column ${i + 1}`),
-    unknownColumns,
-    truncated: body.length > MAX_STUDENTS,
-  };
-}
-
-export function studentsToCsv(students: StudentRecord[]): string {
-  return toCsv([KEYS, ...students.map((s) => KEYS.map((k) => s[k]))]);
 }
 
 // ---- checking -------------------------------------------------------------------
@@ -309,16 +236,20 @@ export interface CheckedStudent {
   severity: number;
 }
 
-export function checkStudent(s: StudentRecord, row: number): CheckedStudent {
-  const fields: FieldCheck[] = [
+export const ALL_FIELDS: FieldId[] = ['name', 'dob', 'gender'];
+
+// `only`: the details both records are in the list for. A list with no column for gender on Aadhaar says nothing on it.
+export function checkStudent(s: StudentRecord, row: number, only: readonly FieldId[] = ALL_FIELDS): CheckedStudent {
+  const all: FieldCheck[] = [
     { field: 'name', school: s.name_in_school, aadhaar: s.name_in_aadhaar, finding: compareName(s.name_in_school, s.name_in_aadhaar) },
     { field: 'dob', school: s.dob_in_school, aadhaar: s.dob_in_aadhaar, finding: compareDob(s.dob_in_school, s.dob_in_aadhaar) },
     { field: 'gender', school: s.gender_in_school, aadhaar: s.gender_in_aadhaar, finding: compareGender(s.gender_in_school, s.gender_in_aadhaar) },
   ];
-  return { row, student: s, fields, severity: Math.max(...fields.map((f) => SEVERITY[f.finding])) };
+  const fields = all.filter((f) => only.includes(f.field));
+  return { row, student: s, fields, severity: Math.max(0, ...fields.map((f) => SEVERITY[f.finding])) };
 }
 
-export const checkStudents = (students: StudentRecord[]) => students.map((s, i) => checkStudent(s, i + 1));
+export const checkStudents = (students: StudentRecord[], only?: readonly FieldId[]) => students.map((s, i) => checkStudent(s, i + 1, only));
 
 export const studentName = (s: StudentRecord) => s.name_in_school.trim() || s.name_in_aadhaar.trim() || 'Name missing';
 
@@ -372,47 +303,6 @@ export function countChecks(checked: CheckedStudent[]): CheckCounts {
   };
 }
 
-export const MAX_REPORT_ROWS = 1000;
-
-export function dataCheckReport(checked: CheckedStudent[]): ToolReport {
-  const k = countChecks(checked);
-  const rows = mismatchRows(checked);
-  const shown = rows.slice(0, MAX_REPORT_ROWS);
-  const stats: ReportStat[] = [
-    { label: 'Students checked', value: String(k.rows) },
-    { label: 'All three details match', value: String(k.allMatching), tone: k.allMatching === k.rows ? 'good' : 'neutral' },
-    { label: 'Needing a check', value: String(k.needCheck), tone: k.needCheck ? 'warn' : 'neutral', note: 'Spacing, order, a likely slip, or a value missing' },
-    { label: 'Real differences', value: String(k.realDifferences), tone: k.realDifferences ? 'bad' : 'good', note: 'Students with at least one real difference' },
-  ];
-  return {
-    title: 'Student data check: school record against Aadhaar',
-    subtitle: 'Name, date of birth and gender, for UDISE+ and APAAR',
-    sections: [
-      { kind: 'stats', items: stats },
-      rows.length
-        ? {
-            kind: 'table',
-            heading: 'Differences, most serious first',
-            columns: ['Finding', 'Adm. no.', 'Class', 'Student', 'Detail', 'School record', 'Aadhaar'],
-            rows: shown.map(({ c, f }) => [FINDING_LABEL[f.finding], c.student.admission_no, c.student.class, studentName(c.student), FIELD_LABEL[f.field], f.school || '—', f.aadhaar || '—']),
-            rowTones: shown.map(({ f }) => FINDING_TONE[f.finding]),
-          }
-        : { kind: 'notes', heading: 'Differences', items: ['Every student’s name, date of birth and gender match exactly.'], tone: 'good' },
-      ...(rows.length > shown.length
-        ? [{ kind: 'notes' as const, heading: 'More differences', items: [`The first ${shown.length} of ${rows.length} differences are shown. Save the mismatches CSV for the full list.`] }]
-        : []),
-    ],
-    assumptions: [
-      'Names are compared after ignoring capitals, spaces and full stops. Md, Mohd, Mohammad and Mohammed are read as the same word, and so are Kr and Kumar.',
-      'A likely spelling slip is a name of more than three letters that differs by one or two letters. A person should still decide each one.',
-      'Dates are read as dd-mm-yyyy, dd/mm/yyyy, dd.mm.yyyy or yyyy-mm-dd. A date written any other way is listed as not readable.',
-      'Gender is read from M, F, Male, Female, Boy, Girl, T, Transgender or Other. T, Transgender and Other are read as the same.',
-      'Aadhaar numbers are never read or kept. A column that looks like one is left out.',
-    ],
-    disclaimer: 'This check compares the two versions you entered. It does not connect to UDISE+, APAAR or UIDAI. Check each difference against the documents before any record is corrected.',
-  };
-}
-
 // ---- correction letters ------------------------------------------------------------
 
 export interface CorrectionLetter {
@@ -429,7 +319,7 @@ export interface CorrectionLetter {
 }
 
 export const LETTER_TITLE = 'Request to confirm your child’s details';
-export const LETTER_CHOICES = ['School record is correct', 'Aadhaar is correct', 'Neither — the correct details are:'];
+export const LETTER_CHOICES = ['School record is correct', 'Aadhaar is correct', 'Neither. The correct details are:'];
 
 export function correctionLetter(c: CheckedStudent): CorrectionLetter {
   const s = c.student;

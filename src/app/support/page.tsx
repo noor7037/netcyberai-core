@@ -1,133 +1,96 @@
-import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
-import { PageHero } from '@/components/marketing/PageHero';
-import { SectionHeading } from '@/components/visual/Primitives';
-import { Icon, type IconName } from '@/components/visual/Icons';
-import { tones, type Tone } from '@/lib/semantic';
+import { CatalogGrid } from '@/components/catalog/CatalogGrid';
+import { PageTop, QuietLink } from '@/components/catalog/parts';
+import { FaqBlock } from '@/components/content/FaqBlock';
+import { Icon } from '@/components/visual/Icons';
+import { supportQuestions } from '@/content/resources';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
-import { contactEmail, whatsappLink } from '@/lib/site-config';
+import { contactEmail, displayPhone, studentAppName, telLink, whatsappLink } from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.support);
 
 const CHECKLIST = [
   'Your school’s name and your role',
-  'The page or screen you were on',
-  'What you expected, and what happened instead',
-  'A screenshot, if you can take one',
+  'The page you were on',
+  'What you were trying to do, and what happened instead',
+  'A screenshot, with any child’s details covered',
 ];
 
-// Only links to pages that exist and are marked available.
-const SELF_HELP: { title: string; body: string; href: string; icon: IconName; tone: Tone }[] = [
-  { title: 'Help Center', body: 'How onboarding, imports and attendance work.', href: '/resources/help-center', icon: 'support', tone: 'communication' },
-  { title: 'FAQs', body: 'Short answers to the questions schools ask most.', href: '/resources/faqs', icon: 'chat', tone: 'product' },
-  { title: 'Data ownership & security', body: 'What runs today and what is still planned.', href: '/security/data-ownership', icon: 'shield', tone: 'trust' },
-  { title: 'Release notes', body: 'What has changed on the platform.', href: '/resources/release-notes', icon: 'sparkle', tone: 'intelligence' },
+const READ = [
+  { href: '/help', name: 'Step-by-step guides', blurb: 'How to do each job in the app, in English and Hindi.', icon: 'support' as const },
+  { href: '/blog', name: 'Guides for schools', blurb: 'Rules, deadlines and ready formats, with their sources.', icon: 'academics' as const },
+  { href: '/security/data-ownership', name: 'Who owns your data', blurb: 'What is kept, where, and how you take it out.', icon: 'lock' as const },
 ];
 
 export default function SupportPage() {
   return (
     <>
-      <PageHero
-        id="support-title"
-        eyebrow="Support"
-        tone="communication"
-        title="Help from a real person"
-        lead={
+      <PageTop
+        label="Support"
+        title="Talk to a person"
+        lead="Tell us what you were trying to do and what happened. The people who build SchoolingRoot answer, on WhatsApp, by phone or by email."
+        actions={
           <>
-            SchoolingRoot support is run by the same team that builds the platform. Schools on a pilot or a full rollout
-            can reach a real person by WhatsApp or email, and nobody is routed through a chatbot. Tell us what you
-            were trying to do and what happened, and we will work through it with you.
+            <Button href={whatsappLink('Hi, I need help with SchoolingRoot.')} variant="secondary">
+              WhatsApp us
+            </Button>
+            <a href={telLink()} className="inline-flex min-h-[44px] items-center gap-2 font-bold text-royal underline-offset-4 hover:underline">
+              <Icon name="phone" className="h-4 w-4" /> {displayPhone()}
+            </a>
           </>
         }
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href={whatsappLink('Hi, I need help with SchoolingRoot.')} variant="secondary">
-            WhatsApp support
-          </Button>
-          <Button href={`mailto:${contactEmail}?subject=${encodeURIComponent('Support request')}`} variant="outlineLight">
-            Email support
-          </Button>
-          <Button href="/login" variant="outlineLight">
-            Log in
-          </Button>
-        </div>
-      </PageHero>
+        note={
+          <>
+            Or write to{' '}
+            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('Support request')}`} className="font-semibold text-royal underline">
+              {contactEmail}
+            </a>
+            . Already using the app? Raise a ticket from Help, so the answer stays with your school.
+          </>
+        }
+      />
 
-      <section aria-labelledby="support-channels-title" className="bg-off-white">
+      <section aria-labelledby="tell-title" className="bg-white">
         <Container className="grid grid-cols-1 gap-10 py-16 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <SectionHeading id="support-channels-title" eyebrow="Reach us" tone="success" title="Two ways to get help" />
-            <ul className="flex flex-col gap-4">
-              <li className="flex gap-4 rounded-3xl border border-slate/10 bg-white p-5">
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${tones.success.solid}`}>
-                  <Icon name="chat" className="h-5 w-5" />
-                </span>
-                <span className="flex flex-col gap-1">
-                  <span className="font-extrabold text-slate">WhatsApp</span>
-                  <span className="text-sm text-slate/70">Best for anything time-sensitive during the school day.</span>
-                </span>
-              </li>
-              <li className="flex gap-4 rounded-3xl border border-slate/10 bg-white p-5">
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${tones.product.solid}`}>
-                  <Icon name="mail" className="h-5 w-5" />
-                </span>
-                <span className="flex min-w-0 flex-col gap-1">
-                  <span className="font-extrabold text-slate">Email</span>
-                  <span className="break-all text-sm text-slate/70">{contactEmail}</span>
-                  <span className="text-sm text-slate/70">Best when you need to attach files, such as a CSV that will not import.</span>
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div className="flex flex-col gap-4 rounded-3xl border border-slate/10 bg-white p-6">
-            <h2 className="text-xl font-extrabold text-slate">What to include</h2>
-            <ul className="flex flex-col gap-2">
+          <div>
+            <h2 id="tell-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+              What helps us answer fast
+            </h2>
+            <ul className="mt-5 space-y-3">
               {CHECKLIST.map((c) => (
-                <li key={c} className="flex items-start gap-2 text-slate">
-                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-emerald" />
-                  {c}
+                <li key={c} className="flex gap-3 text-slate">
+                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-emerald" /> {c}
                 </li>
               ))}
             </ul>
-            <p className="rounded-2xl bg-off-white p-4 text-sm text-slate/70">
-              Please never send a parent&apos;s or student&apos;s full details in a support message unless we ask for
-              them. A student ID or class name is usually enough for us to find the record.
-            </p>
+          </div>
+          <div className="self-start border-l-4 border-gold pl-5 text-slate">
+            <p className="font-bold">Please do not send a child’s full details</p>
+            <p className="mt-2">A class and an admission number are enough for us to find the record. Never send a password, a code or an Aadhaar number, to us or to anyone.</p>
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="self-help-title" className="bg-white">
-        <Container className="flex flex-col gap-8 py-16">
-          <SectionHeading id="self-help-title" eyebrow="Self-help" tone="product" title="Answers you can read now" />
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SELF_HELP.map((s) => (
-              <li key={s.href}>
-                <Link
-                  href={s.href}
-                  className="flex h-full flex-col gap-3 rounded-3xl border border-slate/10 bg-off-white p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
-                >
-                  <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${tones[s.tone].solid}`}>
-                    <Icon name={s.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="font-extrabold text-slate">{s.title}</span>
-                  <span className="text-sm text-slate/70">{s.body}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm text-slate/70">
-            Not a SchoolingRoot school yet?{' '}
-            <Link href="/contact" className="font-semibold text-royal underline">
-              Contact sales
-            </Link>{' '}
-            or{' '}
-            <Link href="/contact#callback" className="font-semibold text-royal underline">
-              request a callback
-            </Link>
-            .
-          </p>
+      <section aria-labelledby="read-title" className="bg-off-white">
+        <Container className="py-16">
+          <h2 id="read-title" className="mb-6 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            Read it yourself
+          </h2>
+          <CatalogGrid links={READ} />
+        </Container>
+      </section>
+
+      <section id="questions" aria-labelledby="questions-title" className="scroll-mt-20 bg-white">
+        <Container reading className="py-16">
+          <h2 id="questions-title" className="mb-6 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            Common questions
+          </h2>
+          <FaqBlock items={supportQuestions} />
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+            <QuietLink href="/book-demo">New here? Book a demo</QuietLink>
+            <QuietLink href="/topperroot">A parent? Go to {studentAppName}</QuietLink>
+          </div>
         </Container>
       </section>
 

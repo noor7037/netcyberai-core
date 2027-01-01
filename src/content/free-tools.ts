@@ -1,27 +1,36 @@
 import type { IconName } from '@/components/visual/Icons';
 import type { Tone } from '@/lib/semantic';
+import { documentTools } from './free-tools/documents';
 
-// Free tools on the public website (Decision Log C78). Each one settles a
-// decision or produces a document a school office repeats every term,
-// runs entirely in the visitor's browser, and ends in something printable
-// or shareable. Nothing typed or uploaded is sent to NetCyberAI.
-//
-// Audit of the earlier set (C78): the Student Import Checker stays (a real
-// data-quality decision before every admission cycle). The Attendance
-// Calculator was folded into the Attendance Recovery Planner, the Fee
-// Reminder Message into the Fee Leakage and Recovery Calculator's action
-// plan, and the Daily Pulse Message was removed (a message template, not a
-// decision; the feature page explains the real thing). next.config.js
-// redirects each old address.
+// Free tools on the public website (Decision Log C78). Each one settles a decision or produces a document a school
+// office repeats every term, runs entirely in the visitor's browser, and ends in something printable or shareable.
+// Nothing typed or uploaded is sent to SchoolingRoot. Tools that did the same job are one tool now; every old address
+// redirects to the tool that does its work (REMOVED_TOOL_REDIRECTS, next.config.js).
 
 export type FreeToolKind = 'decision' | 'certificate' | 'data' | 'compliance' | 'office' | 'teaching';
 
-// The order the groups appear in on /free-tools and in the menu.
+// The order the groups appear in in the menu.
 export const KIND_ORDER: FreeToolKind[] = ['decision', 'certificate', 'data', 'compliance', 'office', 'teaching'];
+
+// The office's own way of looking for a tool: by the job in hand.
+export type ToolGroup = 'documents' | 'exams' | 'fees' | 'students' | 'staff';
+export const TOOL_GROUPS: { id: ToolGroup; title: string; blurb: string }[] = [
+  { id: 'documents', title: 'Certificates and documents', blurb: 'What a family asks for at the office window.' },
+  { id: 'exams', title: 'Exams and marks', blurb: 'From the mark sheet to the report card.' },
+  { id: 'fees', title: 'Fees and money', blurb: 'The fee page, the receipt and the follow-up in between.' },
+  { id: 'students', title: 'Students and admissions', blurb: 'Seats, forms, attendance and clean records.' },
+  { id: 'staff', title: 'Staff and timetable', blurb: 'Who teaches when, and what it costs.' },
+];
 
 export interface FreeTool {
   slug: string;
   kind: FreeToolKind;
+  group: ToolGroup;
+  // A page of its own that is one choice inside another tool, and is listed there.
+  partOf?: string;
+  // How much there is to fill before the result is the visitor's own.
+  needs: string;
+  related: [string, string];
   name: string;
   menuBlurb: string;
   icon: IconName;
@@ -39,7 +48,8 @@ export interface FreeTool {
   product: { text: string; href: string; cta: string };
 }
 
-export const FREE_TOOLS_UPDATED = '14 October 2026';
+export const FREE_TOOLS_UPDATED = '1 January 2027';
+export const FREE_TOOLS_UPDATED_ISO = '2027-01-01';
 
 export const TRIAL_CTA = {
   text: 'SchoolingRoot can automate all these types of requests. Book your free 1-month trial session instantly to streamline your workflows.',
@@ -48,50 +58,36 @@ export const TRIAL_CTA = {
 };
 
 export const KIND_LABELS: Record<FreeToolKind, { title: string; blurb: string }> = {
-  decision: { title: 'Planning and decision tools', blurb: 'Fees, attendance, capacity, timetables, marks, payroll and budgets.' },
-  certificate: { title: 'Certificates and receipts', blurb: 'Print-ready A4 documents with your logo. Nothing is uploaded.' },
+  decision: { title: 'Planning and decision tools', blurb: 'Fees, attendance, seats, timetables, marks and budgets.' },
+  certificate: { title: 'Certificates, cards and receipts', blurb: 'Print-ready A4 documents with your logo. Nothing is uploaded.' },
   data: { title: 'Student data checks', blurb: 'Find the errors in a student list before they reach an import, UDISE+ or APAAR.' },
   compliance: { title: 'Compliance and claims', blurb: 'RTE reimbursement claims and the teacher qualification register.' },
-  office: { title: 'Follow-up trackers', blurb: 'Admission enquiries and fee promises, followed up on the right day.' },
-  teaching: { title: 'Teacher help', blurb: 'Report card remarks, lesson plans and worksheets, ready for the teacher to edit.' },
+  office: { title: 'Fees and admissions', blurb: 'The fee page, kind reminders, promises to pay and the admission form.' },
+  teaching: { title: 'Teacher help', blurb: 'Report card remarks, lesson plans, worksheets and percentages.' },
 };
 
-const certSteps = (doc: string, first: string): FreeTool['steps'] => [
-  { name: 'Look at the example', text: `The page opens on a finished ${doc}. It turns into yours as you type.` },
-  { name: 'Add your school once', text: 'The name, the address and a logo. They stay in this browser and every free tool uses them. With no logo, your school’s initials are drawn as a crest.' },
-  { name: 'Fill in a few boxes', text: `${first} Everything else waits under More details.` },
-  { name: 'Download, print or share', text: 'Press Download PDF. The number moves on by one for the next student. For a whole class, paste the rows from Excel and get one PDF with a page for each.' },
-];
+// What schools open most often in a year, first on the page.
+export const POPULAR_TOOLS = [
+  'transfer-certificate-generator',
+  'fee-receipt-generator',
+  'report-card-generator',
+  'bonafide-certificate-generator',
+  'student-id-card-maker',
+  'fee-reminder-message',
+] as const;
 
-const certFaqs = (doc: string): FreeTool['faqs'] => [
-  {
-    question: `Is my ${doc} data uploaded or stored anywhere?`,
-    answer: 'No. The PDF is made on your device and nothing is sent to SchoolingRoot. Only your school’s own details, the layout and the next number are kept, in this browser. Student details stay in the tab and are gone when you close it.',
-  },
-  {
-    question: 'How many can I make for free?',
-    answer: 'As many as you need. There is no login, no limit and no watermark.',
-  },
-  {
-    question: 'Is the PDF good enough to print?',
-    answer: 'Yes. It is an A4 page of sharp lines and real text, so it prints cleanly at any size, in colour or black and white. You can also search it and copy from it.',
-  },
-  {
-    question: 'Does the QR code verify the certificate online?',
-    answer: 'No. Because nothing is stored, the optional QR code holds the main details as text, so anyone can compare it with the printed page. Online verification needs a school system that keeps records, such as SchoolingRoot.',
-  },
-];
-
-export const freeTools: FreeTool[] = [
-  // ---- planning and decision tools -------------------------------------------
+const planningTools: FreeTool[] = [
   {
     slug: 'school-fee-planner',
     kind: 'decision',
-    name: 'School Fee Planner',
+    group: 'fees',
+    needs: '4 boxes',
+    related: ['school-fee-structure-maker', 'fee-leakage-calculator'],
+    name: 'School fee planner',
     menuBlurb: 'Instalments, discounts and a collection forecast.',
     icon: 'fees',
     tone: 'action',
-    title: 'Free School Fee Planner and Forecast',
+    title: 'School fee instalment planner and forecast',
     description:
       'Plan monthly, quarterly or term-wise fee instalments with sibling discounts, scholarships and late fees, and forecast collection and shortfall for the year.',
     heroLead:
@@ -99,10 +95,10 @@ export const freeTools: FreeTool[] = [
     problem:
       'Every session the office rebuilds the same fee schedule by hand, works out sibling and scholarship amounts separately, and only discovers the shortfall in the last quarter when it is too late to act.',
     steps: [
-      { name: 'Enter the fee structure', text: 'Annual fee, number of students, instalment plan, first month and due day, down payment and late fee.' },
-      { name: 'Add discounts', text: 'How many students get a sibling discount or a scholarship or concession, and how much each gets.' },
-      { name: 'Add your collection pattern', text: 'From last year’s register: the share of instalments paid on time and the share paid late.' },
-      { name: 'Print or share', text: 'Download the PDF, print the schedule, or switch to “For parents” and send the card with the fee, the instalments and the due dates.' },
+      { name: 'Type four things', text: 'The annual fee, the number of students, how often parents pay, and how many usually pay on time.' },
+      { name: 'Add discounts if you give them', text: 'How many students get a sibling discount or a concession, and how much. They wait under More details.' },
+      { name: 'Read the shortfall', text: 'The year’s collection, what comes in late, and what never comes unless someone follows up.' },
+      { name: 'Give parents their part', text: 'Switch to “For parents” for a card with only the fee, the instalments and the due dates.' },
     ],
     faqs: [
       { question: 'How is the instalment amount worked out?', answer: 'The annual fee, after any discount, minus the down payment, divided by the number of instalments in whole rupees. The last instalment absorbs the rounding so the schedule adds up exactly.' },
@@ -115,13 +111,116 @@ export const freeTools: FreeTool[] = [
     product: { text: 'In SchoolingRoot the fee plan becomes each family’s schedule, reminders go to one family at a time on WhatsApp, and collection is tracked against the forecast every week.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
   },
   {
+    slug: 'fee-leakage-calculator',
+    kind: 'decision',
+    group: 'fees',
+    needs: '5 boxes',
+    related: ['fee-reminder-message', 'fee-promise-tracker'],
+    name: 'Fee leakage calculator',
+    menuBlurb: 'Where fee money leaks and how much you can recover.',
+    icon: 'alert',
+    tone: 'action',
+    title: 'Fee leakage and recovery calculator',
+    description:
+      'Estimate yearly fee leakage from overdue fees, failed online payments and unreceipted cash, what timely reminders can recover, and a monthly recovery target.',
+    heroLead:
+      'Enter students, the average fee and your honest estimates of overdue fees, failed online payments and cash taken without a receipt. The calculator shows the yearly leakage, where it comes from, what reminders and retry links can recover under three scenarios, a monthly recovery target and a practical action checklist.',
+    problem:
+      'Most schools know fees are slipping but not how much, or from where, so recovery becomes a year-end scramble rather than a weekly habit.',
+    steps: [
+      { name: 'Enter the basics', text: 'Students enrolled and the average annual fee.' },
+      { name: 'Estimate the leaks', text: 'Overdue share, online share, failed payments and unreceipted cash.' },
+      { name: 'Set a recovery scenario', text: 'How much overdue fee timely reminders recover, how many failed payments a retry link recovers, and over how many months.' },
+      { name: 'Act on the checklist', text: 'Print the report and work through the actions with the accounts team.' },
+    ],
+    faqs: [
+      { question: 'Is unreceipted cash really leakage?', answer: 'Yes. Cash without a numbered receipt cannot be matched to a family or a bank deposit. Receipting every payment the same day closes the leak.' },
+      { question: 'Where do the recovery rates come from?', answer: 'From you. They are your estimates, and the three scenarios show how much the answer depends on them.' },
+      { question: 'Which leak should a school close first?', answer: 'The biggest line on the report, unless it is cash without receipts. Close that one first whatever its size, because nobody can measure what was never written down.' },
+      { question: 'Are concessions and RTE seats counted as leakage?', answer: 'No. A concession you agreed to is not a leak. Leave those students out of the count, or lower the average fee to what you really expect.' },
+    ],
+    keywords: ['school fee collection problems', 'fee recovery strategy for schools', 'how to reduce fee defaulters', 'fee leakage in schools'],
+    blogSlug: 'automate-school-fee-reminders-whatsapp-upi-india',
+    product: { text: 'SchoolingRoot is built so each family gets its own reminder and payment link on WhatsApp, receipts follow the payment, and the overdue list updates itself. Ask us which parts are live for your school today.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
+  },
+  {
+    slug: 'fee-promise-tracker',
+    kind: 'office',
+    group: 'fees',
+    needs: '1 line a family',
+    related: ['fee-reminder-message', 'fee-leakage-calculator'],
+    name: 'Fee promise tracker',
+    menuBlurb: 'Promises to pay, kept and broken, and hardship cases.',
+    icon: 'fees',
+    tone: 'alert',
+    title: 'Fee follow-up register and promise tracker',
+    description:
+      'Record each family’s promise to pay overdue fees, see the promises due today and the broken ones, keep hardship requests with a named person and print the list.',
+    heroLead:
+      'Note each family that owes fees, the amount, the date they promised to pay and who is following up. The tracker shows promises due today, kept and broken, and the amount promised against the amount received, and keeps families who ask for help apart with a named staff member, never a reminder.',
+    problem:
+      'Promises made at the fee counter live in someone’s memory or on loose paper, so nobody follows up on the day, and families in genuine difficulty get the same reminders as everyone else.',
+    steps: [
+      { name: 'Add each promise', text: 'The student, class, amount due, the amount and date promised, and who is following up.' },
+      { name: 'Work today’s list', text: 'Promises due today and broken ones come first. Record a payment, a new date or a request for help.' },
+      { name: 'Handle hardship with care', text: 'Mark a family as needing help and name the person who will speak to them. They are kept off every reminder list.' },
+      { name: 'Print the follow-up list', text: 'Download the list as a PDF or CSV with your school’s details, for the fee desk or the principal.' },
+    ],
+    faqs: [
+      { question: 'When is a promise kept or broken?', answer: 'Kept when the amount promised is recorded as paid by the promised date. Broken when the date passes without it. A part payment shows as partly kept, with the balance still due.' },
+      { question: 'How are hardship cases handled?', answer: 'They are kept apart, with a named staff member, and never appear in the reminder list. A person decides on extra time, instalments or a concession, as your school’s policy allows.' },
+      { question: 'Does the tracker send messages to parents?', answer: 'No. It opens WhatsApp on your own phone with a short, polite message you can edit before sending, and never for a family marked as needing help.' },
+      { question: 'Can two people work on the same follow-up list?', answer: 'One at a time. The list stays in this tab, or on this computer if you tick Keep on this device. To hand it over, save it as a CSV and let the other person open that file.' },
+    ],
+    keywords: ['school fee follow up register', 'fee defaulter list format', 'promise to pay tracker', 'school fee recovery follow up'],
+    blogSlug: 'automate-school-fee-reminders-whatsapp-upi-india',
+    product: { text: 'In SchoolingRoot a promise to pay is matched to the payment when it reaches the school’s bank, reminders go one family at a time, and hardship requests go to a named person.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
+  },
+  {
+    slug: 'student-data-check',
+    kind: 'data',
+    group: 'students',
+    needs: 'Your class list, pasted',
+    related: ['student-id-card-maker', 'school-admission-form-maker'],
+    name: 'Student data check',
+    menuBlurb: 'Errors in a student list, and Aadhaar mismatches.',
+    icon: 'search',
+    tone: 'success',
+    title: 'UDISE+ and APAAR student data checker',
+    description:
+      'Paste your student list and find missing details, repeated admission numbers, wrong dates and the name mismatches that stop APAAR IDs, with letters to parents.',
+    heroLead:
+      'Paste your student list from Excel, or open the file. The check finds missing names, impossible dates, repeated admission numbers and wrong phone numbers, row by row. If the list also has the details as printed on Aadhaar, it lists every mismatch that can stop an APAAR ID and prints a correction letter for each family.',
+    problem:
+      'One wrong date or a spelling that differs from Aadhaar leaves a child without an APAAR ID, and one repeated admission number stops a whole import, usually in the last week before the deadline.',
+    steps: [
+      { name: 'Paste the list', text: 'With its heading row. Common headings in English and Hindi are understood, in any order, so there is no template to fill first.' },
+      { name: 'Fix the red rows first', text: 'Each row says what is wrong with it: a missing name, a date that cannot be right, a number used twice.' },
+      { name: 'Read the Aadhaar differences', text: 'Only when your list has both versions. Spacing, a likely spelling slip, names in another order and a real difference are told apart.' },
+      { name: 'Print the letters, then save a clean file', text: 'A letter for each family to sign, a list to fix for the office, and a file ready to import once every row is right.' },
+    ],
+    faqs: [
+      { question: 'Why do mismatches stop APAAR IDs?', answer: 'APAAR ID creation checks the name, date of birth and gender in the school’s UDISE+ record against Aadhaar. When they differ, the ID is not created until one of the two records is corrected.' },
+      { question: 'Which record should be corrected?', answer: 'The one that is wrong. A school record error is corrected in UDISE+, which may need approval from the block or district office. An Aadhaar error is corrected by the family with UIDAI.' },
+      { question: 'Should my list have Aadhaar numbers in it?', answer: 'No. The check needs only the name, date of birth and gender as printed on the card. If a column of Aadhaar numbers is found it is ignored and you are told to remove it.' },
+      { question: 'Can it read my Excel file as it is?', answer: 'Usually. It reads .xlsx and .csv files and understands headings such as Student Name, DOB or Adm No. A very old .xls file needs to be saved again as .xlsx first.' },
+      { question: 'What does the parent letter say?', answer: 'It names the student and class, shows the school’s and Aadhaar’s versions side by side, and asks the family to confirm the right one and bring proof. You print or share each letter yourself.' },
+    ],
+    keywords: ['apaar id name mismatch', 'udise plus student data correction', 'aadhaar name mismatch in school records', 'student data checker'],
+    blogSlug: 'udise-plus-data-export-made-simple',
+    product: { text: 'SchoolingRoot is built to check each student record as it is entered, list mismatches for the office with an owner, and ask families on WhatsApp to confirm corrections. Ask us which parts are live for your school today.', href: '/products/school-management', cta: 'See School Management' },
+  },
+  {
     slug: 'attendance-recovery-planner',
     kind: 'decision',
-    name: 'Attendance Recovery Planner',
+    group: 'students',
+    needs: '4 boxes',
+    related: ['report-card-generator', 'student-data-check'],
+    name: 'Attendance recovery planner',
     menuBlurb: 'Days needed to reach the target, and what can still be missed.',
     icon: 'attendance',
     tone: 'product',
-    title: 'Free Attendance Recovery Planner',
+    title: 'Attendance calculator for exam eligibility',
     description:
       'Find how many of the remaining school days a student must attend to reach your attendance target, how many can still be missed, and when to warn about exams.',
     heroLead:
@@ -147,471 +246,48 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'school-capacity-planner',
     kind: 'decision',
-    name: 'Capacity and Section Planner',
-    menuBlurb: 'Safe seats, sections and teachers from your rooms.',
+    group: 'students',
+    needs: '3 boxes and your classes',
+    related: ['school-admission-form-maker', 'timetable-clash-checker'],
+    name: 'Seats and sections planner',
+    menuBlurb: 'Safe seats, sections, teachers and admission targets.',
     icon: 'school',
     tone: 'trust',
-    title: 'Free School Capacity and Section Planner',
+    title: 'Classroom capacity and section calculator',
     description:
-      'Work out safe seats per classroom from floor area, maximum capacity, available seats, sections and teachers needed, with CBSE reference norms shown alongside.',
+      'Work out safe seats from your classrooms, the sections and teachers each class needs, how many admissions to aim for, and what the new seats bring in fees.',
     heroLead:
-      'Enter your classrooms, their average area, the usable share of floor and the area you allow per student, then the enrollment for each class. The planner shows safe seats per room, total capacity, seats left, sections and teachers required, and warns where rooms or enrollment cross your limits.',
+      'Enter how many classrooms you have, their size and the students in each class. The planner shows the safe seats in a room, the sections and teachers you need, and the seats left to fill. Add your enquiries and it tells you how many admissions to expect, and what those seats bring in.',
     problem:
       'Admissions are often promised before anyone checks whether there is a room and a teacher for another section. Overcrowded classrooms then become an inspection finding and a parent complaint.',
     steps: [
-      { name: 'Describe the rooms', text: 'Number of classrooms, average area, usable share and floor area per student.' },
-      { name: 'Set section and teaching limits', text: 'Most students per section, weekly periods per section and per teacher.' },
-      { name: 'Add enrollment by class', text: 'Students enrolled now and new admissions expected, class by class, or import a CSV.' },
-      { name: 'Read the warnings', text: 'Room shortfall, over-capacity and any figure below the reference norms, then print the plan.' },
+      { name: 'Measure one ordinary classroom', text: 'Multiply its length by its width, in feet or metres, and say how many rooms like it you use.' },
+      { name: 'Add the students in each class', text: 'Those with you now and the new ones you expect. Paste the two columns from Excel if you have them.' },
+      { name: 'Add the admission season, if it is on', text: 'Enquiries so far, how many in a hundred usually join, and the fees. They wait under More details.' },
+      { name: 'Read the warnings before you promise a seat', text: 'Rooms short, classes too full and any figure below the norms shown beside it.' },
     ],
     faqs: [
       { question: 'What are the CBSE reference norms shown?', answer: 'The CBSE Affiliation Bye-Laws 2018 describe classrooms of at least 8 m by 6 m (about 500 sq ft), an optimum of 40 students per section and 1 sq m of floor area per student. They are shown for reference, not as legal advice.' },
       { question: 'Why are my seats per room lower than the section size?', answer: 'Because the room’s usable area, divided by the area per student, allows fewer students than the section limit. The smaller of the two decides.' },
       { question: 'How are teachers required worked out?', answer: 'Sections multiplied by weekly periods per section, divided by the periods one teacher takes a week, rounded up. Subject specialists can raise the real number.' },
+      { question: 'How does it work out the admissions to expect?', answer: 'Enquiries multiplied by the share that usually join, from your own register last year. It is never more than the seats you have.' },
       { question: 'Does it replace a building or fire safety check?', answer: 'No. State and local building rules decide what is allowed. Use this to plan and to spot problems early.' },
     ],
-    keywords: ['school classroom capacity calculator', 'cbse classroom size norms', 'how many sections does my school need', 'students per classroom calculation'],
+    keywords: ['school classroom capacity calculator', 'cbse classroom size norms', 'how many sections does my school need', 'admission target for school'],
     blogSlug: 'school-capacity-and-section-planning',
     product: { text: 'SchoolingRoot keeps classes, sections and enrollment in one record, so the admissions team sees seats left per class before confirming a family.', href: '/solutions/admissions', cta: 'See Admissions' },
   },
   {
-    slug: 'timetable-clash-checker',
-    kind: 'decision',
-    name: 'Timetable Clash Checker',
-    menuBlurb: 'Clashes, free periods, workload and substitutes.',
-    icon: 'academics',
-    tone: 'intelligence',
-    title: 'Free Timetable Clash and Workload Checker',
-    description:
-      'Check a school timetable for teacher clashes, double-booked classes and unavailability, see free periods and workload balance, and get substitute suggestions.',
-    heroLead:
-      'Import or type the week’s timetable, one row per class per period, with the weekly periods each subject needs and when teachers are unavailable. The checker lists every clash and double booking, compares required with scheduled periods, shows each teacher’s load and free periods, and suggests substitutes for an absent teacher.',
-    problem:
-      'A timetable built in a spreadsheet hides clashes until the first week of term, and on the morning a teacher is absent nobody can see quickly who is free to cover.',
-    steps: [
-      { name: 'Set the week', text: 'School days and periods per day.' },
-      { name: 'Add the timetable', text: 'One row per class per period: day, period, class, subject and teacher. Import a CSV for a full week.' },
-      { name: 'Add rules', text: 'Weekly periods each class needs per subject, and when teachers are unavailable.' },
-      { name: 'Fix and export', text: 'Work through the problems list, check workload balance, print each class timetable, and name an absent teacher to see substitutes.' },
-    ],
-    faqs: [
-      { question: 'What counts as a clash?', answer: 'The same teacher in two different classes in the same period, or one class with two lessons in the same period. Teaching while marked unavailable is listed separately.' },
-      { question: 'How are substitutes chosen?', answer: 'Only teachers with no class and no unavailability in that period. Teachers of the same subject come first, then whoever has the lightest day.' },
-      { question: 'Can I share the timetable?', answer: 'Yes. The share link replaces every teacher’s name with a stand-in such as Teacher 2, so clashes still show but names never leave your device.' },
-      { question: 'Does it build the timetable for me?', answer: 'No. It checks a timetable you have made. The timetable in-charge keeps the final say.' },
-    ],
-    keywords: ['school timetable clash checker', 'teacher timetable workload', 'substitute teacher arrangement', 'school timetable in excel checker'],
-    blogSlug: 'timetable-clashes-and-substitution',
-    product: { text: 'SchoolingRoot keeps teachers, classes and subjects in one place, so the principal sees the day’s substitutions from the attendance of staff, not a phone round.', href: '/solutions/principal', cta: 'See the principal’s view' },
-  },
-  {
-    slug: 'exam-marks-analyzer',
-    kind: 'decision',
-    name: 'Exam Marks Analyzer',
-    menuBlurb: 'Averages, grades, pass or fail and at-risk students.',
-    icon: 'exams',
-    tone: 'alert',
-    title: 'Free Exam Marks and Result Analyzer',
-    description:
-      'Enter or import a class’s marks to get subject averages, percentages, grades on your own scale, pass or fail, missing marks, improvement and at-risk students.',
-    heroLead:
-      'Type marks into the grid or import a CSV, set maximum and pass marks for each subject, and choose your grade scale. The analyzer gives each student’s total, percentage, grade and result, the class distribution, subject averages, missing marks, improvement since the last exam and a list of students who need support first.',
-    problem:
-      'Result day means hours of spreadsheet formulas, and the students who most need help are found by memory rather than by the numbers.',
-    steps: [
-      { name: 'Set up subjects', text: 'Subject names with maximum and pass marks.' },
-      { name: 'Enter marks', text: 'Type into the grid or import a CSV with a Student column and one column per subject. Write AB for absent.' },
-      { name: 'Choose rules', text: 'Your grade scale and the overall percentage that marks a student as at risk.' },
-      { name: 'Print the analysis', text: 'Download the class report as PDF or CSV, and start with the students listed as needing support.' },
-    ],
-    faqs: [
-      { question: 'Which grade scale does it use?', answer: 'The one you enter. A common eight-band scale is filled in to start; change it to match your board or school.' },
-      { question: 'How are absent or missing marks treated?', answer: 'They make the result incomplete, never zero, and are counted separately so you can chase them before results go out.' },
-      { question: 'Who is marked at risk?', answer: 'Students below your at-risk percentage, below the pass mark in any subject, or down ten or more points since the previous exam.' },
-      { question: 'Are the marks sent anywhere?', answer: 'No. They stay in your browser. Saving on this device is optional and share links never include marks.' },
-    ],
-    keywords: ['marks analysis excel for teachers', 'result analysis of class', 'grade calculator cbse', 'exam result analysis format'],
-    blogSlug: 'exam-result-analysis-for-teachers',
-    product: { text: 'In SchoolingRoot marks are entered once, report cards and parent updates come from the same record, and at-risk students reach the class teacher’s list automatically.', href: '/products/academics', cta: 'See Academics' },
-  },
-  {
-    slug: 'school-payroll-planner',
-    kind: 'decision',
-    name: 'Payroll and Staff Cost Planner',
-    menuBlurb: 'Monthly payroll, annual budget and increment scenarios.',
-    icon: 'finance',
-    tone: 'trust',
-    title: 'Free School Payroll and Staff Cost Planner',
-    description:
-      'Estimate monthly school payroll, employer cost, annual staff budget, cost per student and student-teacher ratio, and compare increment scenarios side by side.',
-    heroLead:
-      'List each staff role with head count, basic pay, allowances and the deduction and employer rates you use. The planner totals monthly payroll and cost to the school, the annual staff budget, cost per student and students per teacher, and compares two increment scenarios, all clearly marked as estimates.',
-    problem:
-      'Increments and new posts are agreed in meetings without a clear view of what they add to the annual budget or to the cost per student.',
-    steps: [
-      { name: 'Add each role', text: 'Role, whether it is teaching, head count, basic pay and allowances.' },
-      { name: 'Add your rates', text: 'Employee deduction and employer contribution as a share of basic, as your school applies them.' },
-      { name: 'Add students and scenarios', text: 'Students enrolled, salary months and two increment levels to compare.' },
-      { name: 'Export', text: 'Download the PDF or CSV for the management meeting.' },
-    ],
-    faqs: [
-      { question: 'Does it calculate PF, ESI or TDS?', answer: 'No. Statutory amounts depend on thresholds and current rules. Enter the rates you apply; the planner treats them as your estimate.' },
-      { question: 'What is the cost to school?', answer: 'Gross pay plus the employer contribution you entered, for every person in every role.' },
-      { question: 'How is the student-teacher ratio worked out?', answer: 'Students enrolled divided by the head count of roles you marked as teaching.' },
-      { question: 'Can I import my staff list?', answer: 'Yes. Import a CSV with the same column names as the table; export first to see the headings.' },
-    ],
-    keywords: ['school salary budget calculator', 'teacher salary cost per student', 'school payroll excel', 'staff cost planning school'],
-    blogSlug: 'school-payroll-budget-planning',
-    product: { text: 'SchoolingRoot brings staff, fees and expenses into one view so the principal and owner see cost per student move as decisions are made.', href: '/solutions/finance', cta: 'See Finance' },
-  },
-  {
-    slug: 'fee-leakage-calculator',
-    kind: 'decision',
-    name: 'Fee Leakage and Recovery Calculator',
-    menuBlurb: 'Where fee money leaks and how much you can recover.',
-    icon: 'alert',
-    tone: 'action',
-    title: 'Free Fee Leakage and Recovery Calculator',
-    description:
-      'Estimate yearly fee leakage from overdue fees, failed online payments and unreceipted cash, what timely reminders can recover, and a monthly recovery target.',
-    heroLead:
-      'Enter students, the average fee and your honest estimates of overdue fees, failed online payments and cash taken without a receipt. The calculator shows the yearly leakage, where it comes from, what reminders and retry links can recover under three scenarios, a monthly recovery target and a practical action checklist.',
-    problem:
-      'Most schools know fees are slipping but not how much, or from where, so recovery becomes a year-end scramble rather than a weekly habit.',
-    steps: [
-      { name: 'Enter the basics', text: 'Students enrolled and the average annual fee.' },
-      { name: 'Estimate the leaks', text: 'Overdue share, online share, failed payments and unreceipted cash.' },
-      { name: 'Set a recovery scenario', text: 'How much overdue fee timely reminders recover, how many failed payments a retry link recovers, and over how many months.' },
-      { name: 'Act on the checklist', text: 'Print the report and work through the actions with the accounts team.' },
-    ],
-    faqs: [
-      { question: 'Is unreceipted cash really leakage?', answer: 'Yes. Cash without a numbered receipt cannot be matched to a family or a bank deposit. Receipting every payment the same day closes the leak.' },
-      { question: 'What is a good reminder sequence?', answer: 'A private reminder to each family three days before the due date, on the date and seven days after. Never name a family in a group or on a notice board.' },
-      { question: 'Where do the recovery rates come from?', answer: 'From you. They are your estimates, and the three scenarios show how much the answer depends on them.' },
-      { question: 'Can I write a reminder message here?', answer: 'The action checklist gives the sequence. SchoolingRoot sends the reminders itself, one family at a time, in each family’s chosen language.' },
-    ],
-    keywords: ['school fee collection problems', 'fee recovery strategy for schools', 'how to reduce fee defaulters', 'school fee reminder'],
-    blogSlug: 'fee-recovery-sequence-d3-to-d7-playbook',
-    product: { text: 'SchoolingRoot is built so each family gets its own reminder and payment link on WhatsApp, receipts follow the payment, and the overdue list updates itself. Ask us which parts are live for your school today.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
-  },
-  {
-    slug: 'admission-revenue-planner',
-    kind: 'decision',
-    name: 'Admission Capacity and Revenue Planner',
-    menuBlurb: 'Seats, conversion, new sections and revenue.',
-    icon: 'admissions',
-    tone: 'success',
-    title: 'Free Admission Capacity and Revenue Planner',
-    description:
-      'Plan an admission season: open seats, enquiry to admission conversion, expected admissions, new sections, first-year revenue, follow-up load and scenarios.',
-    heroLead:
-      'Enter total seats and continuing students, this season’s enquiries and your conversion rates, the admission and annual fees, and your team’s follow-up capacity. The planner forecasts admissions, unfilled seats or a waitlist, new sections, first-year revenue and daily follow-ups, and compares better-conversion scenarios.',
-    problem:
-      'Admission targets are set from last year’s feeling, and enquiries go cold because nobody can see how many follow-ups a day the season really needs.',
-    steps: [
-      { name: 'Enter seats', text: 'Total seats, continuing students and section size.' },
-      { name: 'Enter the funnel', text: 'Enquiries so far, the share that apply and the share of applications that take admission.' },
-      { name: 'Add fees and follow-up', text: 'Admission and annual fee, days left and calls your team can make a day.' },
-      { name: 'Compare scenarios', text: 'See what a few points of better conversion is worth, then print the plan.' },
-    ],
-    faqs: [
-      { question: 'Why can admissions not exceed open seats?', answer: 'Because every extra student needs a seat. Demand above the open seats is shown as a waitlist instead.' },
-      { question: 'What is the follow-up queue?', answer: 'Enquiries that have not applied yet. Divided by the days left, it gives the calls needed each day.' },
-      { question: 'What revenue is counted?', answer: 'The one-time admission fee plus one year of annual fee for each new student.' },
-      { question: 'Where do conversion rates come from?', answer: 'Your admission register from past seasons. The scenarios show what better follow-up would change.' },
-    ],
-    keywords: ['school admission enquiry conversion', 'school admission planning', 'school revenue forecast', 'admission follow up tracker'],
-    blogSlug: 'admission-season-capacity-and-revenue',
-    product: { text: 'SchoolingRoot tracks every enquiry to admission with an owner and a next step, so follow-ups happen on time and seats are never promised twice.', href: '/solutions/admissions', cta: 'See Admissions' },
-  },
-  {
-    slug: 'teacher-workload-planner',
-    kind: 'decision',
-    name: 'Teacher Workload and Substitution Planner',
-    menuBlurb: 'Hours, free periods, overload and substitutes.',
-    icon: 'teacher',
-    tone: 'communication',
-    title: 'Free Teacher Workload and Substitute Planner',
-    description:
-      'Compare each teacher’s weekly teaching, preparation, correction and meeting hours, flag overload against your limits, and list fair substitutes for leave.',
-    heroLead:
-      'List each teacher with weekly teaching periods and the hours spent on preparation, correction and meetings, plus any leave this week. Set your school’s limits. The planner shows total hours, free periods and overload flags, lists substitutes for teachers on leave, and prints a weekly plan with every figure visible.',
-    problem:
-      'The same willing teachers absorb every substitution and extra duty until they burn out, because nobody can see the whole week’s load at once.',
-    steps: [
-      { name: 'Set the week', text: 'Working days, periods per day and minutes per period.' },
-      { name: 'Set your limits', text: 'Most teaching periods and most working hours a week, from your policy.' },
-      { name: 'Add teachers', text: 'Periods, preparation, correction, meeting hours and leave days, or import a CSV.' },
-      { name: 'Share the plan', text: 'Print the weekly plan. Share links replace names with stand-ins.' },
-    ],
-    faqs: [
-      { question: 'Is there an efficiency score?', answer: 'No. A single score hides the reasons. Every number shown comes straight from the hours and periods you entered.' },
-      { question: 'How are substitutes suggested?', answer: 'From teachers not on leave and within both limits: same subject first, then the most free periods, then the lightest week.' },
-      { question: 'How are periods on leave counted?', answer: 'A teacher’s periods are assumed to be spread evenly across the week, so each day of leave removes the same share.' },
-      { question: 'Who sees the names?', answer: 'Only you. Names stay in your browser and are never placed in a share link.' },
-    ],
-    keywords: ['teacher workload calculator', 'substitute teacher allocation', 'teacher periods per week', 'teacher arrangement register'],
-    blogSlug: 'fair-teacher-workload-and-substitution',
-    product: { text: 'SchoolingRoot gives teachers a Today screen and gives the principal a fair view of load, built from what is actually scheduled and taught.', href: '/solutions/teacher', cta: 'See the teacher’s view' },
-  },
-  {
-    slug: 'school-operations-cost-calculator',
-    kind: 'decision',
-    name: 'School Operations Cost Calculator',
-    menuBlurb: 'Cost per student, break-even fee and surplus.',
-    icon: 'operations',
-    tone: 'achievement',
-    title: 'Free School Operations Cost Calculator',
-    description:
-      'Add up monthly school running costs to get the annual budget, cost per student, break-even fee at your real collection rate, and the surplus or deficit.',
-    heroLead:
-      'Enter monthly costs for payroll, rent, utilities, materials, maintenance, communication, software and transport, with students, average fee and the share of fees actually collected. The calculator gives the annual budget by category, cost per student, the break-even fee, the fee needed for your surplus and this year’s surplus or deficit.',
-    problem:
-      'Fee decisions are made against last year’s fee rather than this year’s cost per student, so a school can run a deficit for months without seeing it.',
-    steps: [
-      { name: 'Enter monthly costs', text: 'Every category the school pays each month. Leave any that do not apply at zero.' },
-      { name: 'Enter students and fees', text: 'Students enrolled, the average annual fee and the share you really collect.' },
-      { name: 'Choose a surplus', text: 'The margin to keep for buildings, repairs and emergencies.' },
-      { name: 'Export the budget', text: 'Download the category budget as PDF or CSV.' },
-    ],
-    faqs: [
-      { question: 'What is the break-even fee?', answer: 'The average annual fee each student must pay for fee income to cover the year’s costs, allowing for the share of fees that is never collected.' },
-      { question: 'Why does collection change the answer so much?', answer: 'Because uncollected fees still leave the costs to pay. Improving collection is often faster than raising fees.' },
-      { question: 'Are grants and donations included?', answer: 'No. Fee income is the only income counted; add other income by lowering the relevant costs if you prefer.' },
-      { question: 'Is one-time spending included?', answer: 'No. New buildings or buses are capital spending and are left out of running cost.' },
-    ],
-    keywords: ['school running cost calculator', 'cost per student calculation', 'school budget template', 'break even fee for private school'],
-    blogSlug: 'school-cost-per-student-and-break-even-fee',
-    product: { text: 'SchoolingRoot puts fees, collections and expenses side by side for the owner, so cost per student and the surplus are visible every month.', href: '/solutions/budget-private-schools', cta: 'See SchoolingRoot for budget private schools' },
-  },
-
-  // ---- certificates and receipts ----------------------------------------------
-  {
-    slug: 'transfer-certificate-generator',
-    kind: 'certificate',
-    name: 'Transfer Certificate Generator',
-    menuBlurb: 'One printed page, in English or in Hindi and English.',
-    icon: 'certificate',
-    tone: 'trust',
-    title: 'Free Transfer Certificate (TC) Generator',
-    description:
-      'Make a school transfer certificate in a simple or CBSE-style layout, in English or with Hindi, with the date of birth in words, as a print-ready A4 PDF.',
-    heroLead:
-      'Fill in eight boxes, from the admission number to the reason for leaving, and a finished transfer certificate is ready to sign. Choose a simple layout or a CBSE-style one, in English or in Hindi and English. The date of birth is written in words for you, and nothing about fees is printed unless you add it.',
-    problem:
-      'Transfer certificates are still typed into old Word files, with dates of birth written in words by hand and fields forgotten, so errors reach the next school.',
-    steps: certSteps('transfer certificate', 'The student, the parent, the dates, the class, the result and the reason for leaving.'),
-    faqs: certFaqs('transfer certificate'),
-    keywords: ['transfer certificate format', 'school leaving certificate format', 'tc format for school', 'transfer certificate generator'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In SchoolingRoot a TC request moves through finance clearance, remarks and the principal’s signature, and the signed PDF reaches the family on WhatsApp.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
-  },
-  {
-    slug: 'bonafide-certificate-generator',
-    kind: 'certificate',
-    name: 'Bonafide Certificate Generator',
-    menuBlurb: 'For bank accounts, scholarships and concessions.',
-    icon: 'certificate',
-    tone: 'product',
-    title: 'Free Bonafide Certificate Generator',
-    description:
-      'Create a bonafide certificate with the class, year, purpose, your logo and signature. Two copies on one A4, one for the family and one for the school file.',
-    heroLead:
-      'Enter the student, the parent, the class, the admission number and the purpose, such as a bank account or a scholarship. The bonafide certificate is written in plain, correct wording and printed twice on one A4 page, a copy for the family and a copy for the school file. Some offices have their own form, so ask first.',
-    problem:
-      'Bonafide requests arrive every week, each one retyped from a template with a slightly different wording and a new chance of a spelling mistake in a name.',
-    steps: certSteps('bonafide certificate', 'The student, the parent, the class, the admission number and the purpose.'),
-    faqs: certFaqs('bonafide certificate'),
-    keywords: ['bonafide certificate format', 'bonafide certificate for bank account', 'student bonafide certificate', 'bonafide certificate generator'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In SchoolingRoot bonafide and study certificates are made from the student’s record, so names and dates are never retyped.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
-  },
-  {
-    slug: 'character-certificate-generator',
-    kind: 'certificate',
-    name: 'Character Certificate Generator',
-    menuBlurb: 'Fair, standard wording that says only what you typed.',
-    icon: 'certificate',
-    tone: 'trust',
-    title: 'Free Character Certificate Generator',
-    description:
-      'Write a school character and conduct certificate with the period of study, conduct and activities, on your own letterhead, as an A4 PDF ready to be signed.',
-    heroLead:
-      'Enter the student, the period at the school, conduct, activities and any disciplinary remarks. The character certificate uses standard, fair wording on your own letterhead, with a place for the signature and the seal, and downloads as an A4 PDF. Leave the remarks blank and it says nothing about discipline.',
-    problem:
-      'Character certificates are needed in a rush at admission time, and wording varies from one clerk to the next, which colleges notice.',
-    steps: certSteps('character certificate', 'The student, the parent, the class, the years at the school and the conduct.'),
-    faqs: certFaqs('character certificate'),
-    keywords: ['character certificate format for school', 'school character certificate', 'conduct certificate format', 'character certificate generator'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In SchoolingRoot character certificates follow one school-approved wording and carry the principal’s sign-off, with every issue recorded.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
-  },
-  {
-    slug: 'report-card-generator',
-    kind: 'certificate',
-    name: 'Report Card Generator',
-    menuBlurb: 'Marks, grades, result and remarks on one A4 page.',
-    icon: 'exams',
-    tone: 'alert',
-    title: 'Free Report Card and Marksheet Generator',
-    description:
-      'Make a school report card with marks, totals, percentage, grades on your own scale, a bar for every subject, attendance and remarks, on one A4 PDF page.',
-    heroLead:
-      'Enter the exam, the student and one mark for each subject. The totals, percentage and grades are worked out for you on your own scale, and a bar on every subject shows a parent the strong ones at a glance. This is a report card for school exams, not a board mark sheet.',
-    problem:
-      'Report cards take teachers evenings of copying marks into templates, and one wrong total is enough to cost a school a parent’s trust.',
-    steps: certSteps('report card', 'The exam, the class, the student and one mark for each subject. Write AB for absent.'),
-    faqs: [
-      ...certFaqs('report card').slice(0, 2),
-      { question: 'Can I change the grading scale?', answer: 'Yes. Under More details, type your school’s scale as grades with their lowest percentage, such as A1:91, A2:81, and the pass mark in each subject.' },
-      certFaqs('report card')[2],
-    ],
-    keywords: ['report card format', 'marksheet format for school', 'report card generator', 'progress report card format'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In SchoolingRoot marks entered once produce the report card, the parent update and the class analysis together.', href: '/products/academics', cta: 'See Academics' },
-  },
-  {
-    slug: 'study-certificate-generator',
-    kind: 'certificate',
-    name: 'Study and Enrollment Certificate Generator',
-    menuBlurb: 'Proof that a student studies or studied at the school.',
-    icon: 'certificate',
-    tone: 'success',
-    title: 'Free Study Certificate Generator',
-    description:
-      'Create a study or enrollment certificate with the student’s class, academic year and purpose, on your letterhead. Two copies on one A4 page, ready to sign.',
-    heroLead:
-      'Enter the student, parent, class, academic year, admission date and purpose. The study certificate states clearly whether the student is studying or has studied at the school, with your letterhead and a place for the signature and seal, printed twice on one A4 page.',
-    problem:
-      'Study certificates for scholarships, concessions and transfers of parents’ jobs are requested all year, and each one is typed afresh.',
-    steps: certSteps('study certificate', 'The student, the parent, the class, the admission number and the purpose.'),
-    faqs: certFaqs('study certificate'),
-    keywords: ['study certificate format', 'enrollment certificate for school', 'study certificate for scholarship', 'student study certificate'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In SchoolingRoot study certificates come from the enrollment record, with the right class and year every time.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
-  },
-  {
-    slug: 'fee-receipt-generator',
-    kind: 'certificate',
-    name: 'Fee Receipt Generator',
-    menuBlurb: 'Parent copy and office copy on one page, amount in words.',
-    icon: 'fees',
-    tone: 'action',
-    title: 'Free School Fee Receipt Generator',
-    description:
-      'Make a school fee receipt with fee heads, the amount in words, the balance and the payment mode. Parent copy and office copy on one A4, as a PDF to print.',
-    heroLead:
-      'Enter the student, the class and the fee. The receipt adds up every fee head, writes the amount in words with lakh and crore, and shows a balance only when there is one. The parent copy and the office copy print on one A4 page, with tuition fee on its own line for the parent’s tax papers.',
-    problem:
-      'Hand-written receipt books go missing, totals are added wrongly, and a family with a paid receipt and a school with no record is a dispute nobody wins.',
-    steps: certSteps('fee receipt', 'The student, the class, the fee and how it was paid. The amount is typed once.'),
-    faqs: [
-      certFaqs('fee receipt')[0],
-      { question: 'Is the amount in words written for me?', answer: 'Yes, in Indian numbering with lakh and crore, for example Rupees One Lakh Twenty Thousand Only.' },
-      certFaqs('fee receipt')[1],
-      certFaqs('fee receipt')[2],
-    ],
-    keywords: ['school fee receipt format', 'fee receipt generator', 'fee receipt in word format', 'tuition fee receipt'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'SchoolingRoot is built so the receipt follows the payment itself and the fee record updates at the same moment. Ask us which parts are live for your school today.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
-  },
-  {
-    slug: 'achievement-certificate-generator',
-    kind: 'certificate',
-    name: 'Achievement Certificate Generator',
-    menuBlurb: 'One elegant page for prizes, merit and participation.',
-    icon: 'trophy',
-    tone: 'achievement',
-    title: 'Free Achievement & Participation Certificate',
-    description:
-      'Make achievement, merit, improvement and participation certificates for students or teachers in your school’s colour, for one name or for the whole class.',
-    heroLead:
-      'Choose achievement, merit, improvement or participation, then enter the name, the award and the event. The certificate prints on A4 on its side, in your school’s own colour, with the child’s name largest on the page and up to two signatures. Paste a list of names and every child gets one.',
-    problem:
-      'Annual day and competition certificates are made in a hurry in design apps, with names misspelled and no record of what was issued.',
-    steps: certSteps('certificate', 'The kind of certificate, the name, the award and the event.'),
-    faqs: [
-      certFaqs('achievement certificate')[0],
-      { question: 'Can I make certificates for a whole class at once?', answer: 'Yes. Paste up to 200 rows from Excel, or open a CSV, and the tool makes one PDF with a page for each, numbered in order.' },
-      certFaqs('achievement certificate')[1],
-      certFaqs('achievement certificate')[3],
-    ],
-    keywords: ['certificate of achievement for students', 'participation certificate format', 'merit certificate template', 'school certificate maker'],
-    blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'SchoolingRoot celebrates each child’s personal best with parents on WhatsApp, not only the top three.', href: '/products/ai-insights', cta: 'See Personal Best' },
-  },
-
-  // ---- data checks ----------------------------------------------------------------
-  {
-    slug: 'student-import-checker',
-    kind: 'data',
-    name: 'Student Import Checker',
-    menuBlurb: 'Check a student list for errors before you move it.',
-    icon: 'check',
-    tone: 'success',
-    title: 'Free Student Import Checker',
-    description:
-      'Check your student list CSV for missing names, wrong dates and duplicate admission numbers before any import. It runs in your browser; nothing is uploaded.',
-    heroLead:
-      'Moving student records from a register or spreadsheet is where most school data problems start. Paste or open your CSV here and see every missing name, badly written date and duplicate admission number, row by row. The check runs in your browser, so your students’ details never leave your computer.',
-    problem:
-      'A student list with duplicate admission numbers or impossible dates, once imported, spreads its errors into fees, attendance and certificates for years.',
-    steps: [
-      { name: 'Open your CSV', text: 'Paste it or choose the file. It is read in your browser only.' },
-      { name: 'Read the summary', text: 'Rows found, rows ready, missing columns and unknown columns.' },
-      { name: 'Fix row by row', text: 'Every problem row is listed with the reason, including duplicate admission numbers.' },
-      { name: 'Check again', text: 'Fix the spreadsheet, export again and re-check until every row is ready.' },
-    ],
-    faqs: [
-      { question: 'Is the student list uploaded?', answer: 'No. The file is read in your browser and nothing is sent anywhere.' },
-      { question: 'Which date formats are accepted?', answer: 'Dates written as year, month and day, such as 2015-04-23. Other formats are listed so you can fix them before import.' },
-      { question: 'What columns does it expect?', answer: 'At least a name column. Admission number, class and date of birth are checked when present.' },
-      { question: 'Why check before importing?', answer: 'Because a wrong row copied into a school system is much harder to find later than in a spreadsheet today.' },
-    ],
-    keywords: ['student data import template', 'check duplicate admission numbers', 'student list excel format', 'school data migration'],
-    blogSlug: 'onboarding-500-students-without-dpdp-problem',
-    product: { text: 'In SchoolingRoot the same checks run when a school imports its list: every valid row is saved in one step, and every problem row is reported back instead of silently dropped.', href: '/products/school-management', cta: 'See School Management' },
-  },
-  {
-    slug: 'student-data-check',
-    kind: 'data',
-    name: 'Student Data Check for UDISE+ and APAAR',
-    menuBlurb: 'Find name and date of birth mismatches before APAAR.',
-    icon: 'search',
-    tone: 'success',
-    title: 'Free Student Data Check for UDISE+ and APAAR',
-    description:
-      'Compare your school register with Aadhaar details to find the name, date of birth and gender mismatches that stop APAAR IDs and print parent correction letters.',
-    heroLead:
-      'Open your student list with each name, date of birth and gender as the school records them and as printed on Aadhaar. The check lists every mismatch that can stop an APAAR ID being created, sorts them by what to fix first, and prints a correction request for each family to sign.',
-    problem:
-      'APAAR IDs are created only when the school’s UDISE+ record matches Aadhaar, so one spelling or date difference leaves a child without an ID and the office chasing families at the last minute.',
-    steps: [
-      { name: 'Open your list', text: 'Paste a CSV or open the file, with the school’s and Aadhaar’s name, date of birth and gender for each student. Download the template to start.' },
-      { name: 'Read the mismatches', text: 'Every difference is listed by type: exact match, spacing or capitals only, a likely spelling slip, names in another order, or a real difference.' },
-      { name: 'Print the correction letters', text: 'One letter per family shows both versions side by side and asks which is right, with space to sign. Your school’s details fill the letterhead.' },
-      { name: 'Correct and check again', text: 'Fix the school record or ask the family to correct Aadhaar, then run the check again until every row matches.' },
-    ],
-    faqs: [
-      { question: 'Is the student list uploaded?', answer: 'No. The file is read in your browser and nothing is sent to SchoolingRoot. Closing the tab clears it. Save your corrected list as a CSV on your own computer.' },
-      { question: 'Why do mismatches stop APAAR IDs?', answer: 'APAAR ID creation checks the name, date of birth and gender in the school’s UDISE+ record against Aadhaar. When they differ, the ID is not created until one of the two records is corrected.' },
-      { question: 'Which record should be corrected?', answer: 'The one that is wrong. A school record error is corrected in UDISE+, which may need approval from the block or district office. An Aadhaar error is corrected by the family with UIDAI.' },
-      { question: 'Does it catch small spelling differences?', answer: 'Yes. It separates differences of spacing or capitals, a single changed letter, and names written in another order from real differences, so a person can decide each one quickly.' },
-      { question: 'What does the parent letter say?', answer: 'It names the student and class, shows the school’s and Aadhaar’s versions side by side, and asks the family to confirm the right one and bring proof. You print or share each letter yourself.' },
-    ],
-    keywords: ['apaar id name mismatch', 'udise plus student data correction', 'aadhaar name mismatch in school records', 'apaar id not generated'],
-    product: { text: 'SchoolingRoot is built to check each student record as it is entered, list mismatches for the office with an owner, and ask families on WhatsApp to confirm corrections. Ask us which parts are live for your school today.', href: '/products/school-management', cta: 'See School Management' },
-  },
-
-  // ---- compliance and claims ------------------------------------------------------
-  {
     slug: 'rte-claim-sheet-builder',
     kind: 'compliance',
-    name: 'RTE Reimbursement Claim Sheet Builder',
+    group: 'students',
+    needs: '2 boxes and the children',
+    related: ['student-data-check', 'fee-receipt-generator'],
+    name: 'RTE claim sheet maker',
     menuBlurb: 'Claim per child, a document checklist and unpaid dues.',
     icon: 'compliance',
     tone: 'trust',
-    title: 'Free RTE Reimbursement Claim Sheet Builder',
+    title: 'RTE reimbursement claim format and sheet',
     description:
       'Build an RTE section 12(1)(c) reimbursement claim per child at the lower of the state rate and your fee, check each child’s documents, and track unpaid dues.',
     heroLead:
@@ -636,104 +312,49 @@ export const freeTools: FreeTool[] = [
     product: { text: 'SchoolingRoot is built to keep each RTE child’s documents on the student record, fill the claim from enrolment and fee records, and track every unpaid claim by age. Ask us which parts are live for your school today.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
   },
   {
-    slug: 'teacher-qualification-register',
-    kind: 'compliance',
-    name: 'Teacher Qualification and TET Register',
-    menuBlurb: 'Degrees, training, TET status and expiry dates, in one list.',
-    icon: 'staff',
-    tone: 'product',
-    title: 'Free Teacher Qualification and TET Register',
-    description:
-      'Keep every teacher’s degree, B.Ed or D.El.Ed, TET or CTET status and certificate dates in one register, see gaps and expiries early and print it for inspection.',
-    heroLead:
-      'Add each teacher with the stage they teach, their degree, professional training and TET or CTET result. The register flags anything missing against the rules you set for each stage, lists certificates and approvals running out soon, and prints a clean register for inspections and affiliation visits.',
-    problem:
-      'Qualification records sit in personal files, so a missing TET result or an expired approval is found by the inspector instead of by the school.',
-    steps: [
-      { name: 'Set the rules for each stage', text: 'Choose what each stage needs, from a degree and professional training to a TET. TET starts marked as needed for classes I to VIII.' },
-      { name: 'Add your teachers', text: 'Type each teacher or open a CSV. Download the template to see the columns.' },
-      { name: 'Read the gaps and expiries', text: 'Missing qualifications and certificates ending within the window you choose are listed first, teacher by teacher.' },
-      { name: 'Print the register', text: 'Download the register as a PDF or CSV with your school’s details at the top, ready for an inspection.' },
-    ],
-    faqs: [
-      { question: 'Does the register know the official rules?', answer: 'It starts with TET marked as needed for classes I to VIII, as the NCTE requires under the RTE Act, and lets you set what else each stage needs. Rules differ by board and state, so check them against your affiliation bye-laws.' },
-      { question: 'How are TET certificate dates handled?', answer: 'In 2021 the NCTE made TET qualifying certificates valid for life. If a certificate or approval still shows an end date, enter it and the register warns you before it passes.' },
-      { question: 'Is teacher data stored?', answer: 'Not unless you choose. The list stays in this tab, and you can save it as a CSV file. On a school computer used only by staff, tick Keep on this device to find it here next time.' },
-      { question: 'Can I print it for an inspection?', answer: 'Yes. The register prints on A4 with your school’s name and codes at the top, one row per teacher, with gaps and expiry dates shown clearly.' },
-    ],
-    keywords: ['teacher qualification register format', 'tet and ctet status of teachers', 'staff qualification record for school', 'teacher eligibility test record'],
-    product: { text: 'SchoolingRoot is built to keep each teacher’s qualifications on the staff record and tell the principal before a certificate or approval runs out. Ask us which parts are live for your school today.', href: '/solutions/principal', cta: 'See SchoolingRoot for principals' },
-  },
-
-  // ---- follow-up trackers -----------------------------------------------------------
-  {
-    slug: 'admissions-enquiry-tracker',
-    kind: 'office',
-    name: 'Admissions Enquiry Tracker',
-    menuBlurb: 'Every enquiry with a next step and a follow-up date.',
-    icon: 'admissions',
-    tone: 'action',
-    title: 'Free Admissions Enquiry Tracker for Schools',
-    description:
-      'Track every admission enquiry from first call to confirmed seat, with a next step and follow-up date for each family, conversion by stage and source, and a CSV.',
-    heroLead:
-      'Add each enquiry with the class wanted, where the family heard of you and the next step. The tracker lists who to call today, who is overdue and who has gone quiet, shows how many enquiries reach a visit, a form and a confirmed seat, and opens a ready WhatsApp follow-up on your own phone.',
-    problem:
-      'Enquiries arrive by phone, WhatsApp and walk-in, are noted on paper or in one person’s phone, and the families nobody called back join another school.',
-    steps: [
-      { name: 'Add each enquiry', text: 'The parent’s name and phone, the class wanted, the source and the next step with a date. Open a CSV to bring in an existing list.' },
-      { name: 'Work today’s list', text: 'Follow-ups due today and overdue ones come first. Record what happened and set the next date in one step.' },
-      { name: 'Move each family on', text: 'From enquiry to visit, form, admission or not joining, with the reason kept for later.' },
-      { name: 'Read the numbers', text: 'Enquiries by stage and by source, and how many became admissions, as a PDF or CSV.' },
-    ],
-    faqs: [
-      { question: 'Where is the enquiry list kept?', answer: 'In this tab, and only on this device if you tick Keep on this device, which suits a computer used only by school staff. Nothing is sent to SchoolingRoot. Save the list as a CSV at any time.' },
-      { question: 'Which stages does it use?', answer: 'Enquiry, visit booked, visited, form taken, form submitted, admitted and not joining. The not joining reason is kept so you can see why families chose elsewhere.' },
-      { question: 'Does it send messages to parents?', answer: 'No. It opens WhatsApp on your own phone or computer with a short follow-up message you can edit before sending. Nothing is sent automatically.' },
-      { question: 'How is conversion worked out?', answer: 'Admitted families divided by all enquiries in the list, and the same for each source, so you can see which sources bring families who actually join.' },
-    ],
-    keywords: ['school admission enquiry register', 'admission enquiry follow up format', 'school admission tracker', 'admission conversion rate for schools'],
-    product: { text: 'SchoolingRoot is built to turn each WhatsApp enquiry into a record with an owner and a follow-up date, and a confirmed admission into a student and a fee plan. Ask us which parts are live for your school today.', href: '/solutions/admissions', cta: 'See SchoolingRoot for admissions' },
-  },
-  {
-    slug: 'fee-promise-tracker',
-    kind: 'office',
-    name: 'Fee Promise-to-Pay Tracker',
-    menuBlurb: 'Promises to pay, kept and broken, and hardship cases.',
-    icon: 'fees',
+    slug: 'exam-marks-analyzer',
+    kind: 'decision',
+    group: 'exams',
+    needs: 'Your mark sheet, pasted',
+    related: ['report-card-generator', 'report-card-remarks-builder'],
+    name: 'Exam marks analyser',
+    menuBlurb: 'Averages, grades, pass or fail and at-risk students.',
+    icon: 'exams',
     tone: 'alert',
-    title: 'Free Fee Promise-to-Pay Tracker for Schools',
+    title: 'Class result analysis format and tool',
     description:
-      'Record each family’s promise to pay overdue fees, see the promises due today and the broken ones, keep hardship requests with a named person and print the list.',
+      'Enter or import a class’s marks to get subject averages, percentages, grades on your own scale, pass or fail, missing marks, improvement and at-risk students.',
     heroLead:
-      'Note each family that owes fees, the amount, the date they promised to pay and who is following up. The tracker shows promises due today, kept and broken, and the amount promised against the amount received, and keeps families who ask for help apart with a named staff member, never a reminder.',
+      'Type marks into the grid or import a CSV, set maximum and pass marks for each subject, and choose your grade scale. The analyzer gives each student’s total, percentage, grade and result, the class distribution, subject averages, missing marks, improvement since the last exam and a list of students who need support first.',
     problem:
-      'Promises made at the fee counter live in someone’s memory or on loose paper, so nobody follows up on the day, and families in genuine difficulty get the same reminders as everyone else.',
+      'Result day means hours of spreadsheet formulas, and the students who most need help are found by memory rather than by the numbers.',
     steps: [
-      { name: 'Add each promise', text: 'The student, class, amount due, the amount and date promised, and who is following up.' },
-      { name: 'Work today’s list', text: 'Promises due today and broken ones come first. Record a payment, a new date or a request for help.' },
-      { name: 'Handle hardship with care', text: 'Mark a family as needing help and name the person who will speak to them. They are kept off every reminder list.' },
-      { name: 'Print the follow-up list', text: 'Download the list as a PDF or CSV with your school’s details, for the fee desk or the principal.' },
+      { name: 'Paste the mark sheet', text: 'Straight from Excel: one row for each student, one column for each subject. Write AB for absent.' },
+      { name: 'Set the maximum and pass marks', text: 'Once for each subject. A scale of eight grades is filled in and you can change it.' },
+      { name: 'Start with the names at the bottom', text: 'The students who need support come first in the list, with the reason beside each.' },
+      { name: 'Take the page to the staff meeting', text: 'Print the class report, or save it as a sheet for next term’s comparison.' },
     ],
     faqs: [
-      { question: 'When is a promise kept or broken?', answer: 'Kept when the amount promised is recorded as paid by the promised date. Broken when the date passes without it. A part payment shows as partly kept, with the balance still due.' },
-      { question: 'How are hardship cases handled?', answer: 'They are kept apart, with a named staff member, and never appear in the reminder list. A person decides on extra time, instalments or a concession, as your school’s policy allows.' },
-      { question: 'Does it send fee reminders?', answer: 'No. It opens WhatsApp on your own phone with a short, polite message you can edit before sending, and never for a family marked as needing help.' },
-      { question: 'Is the list stored anywhere?', answer: 'Only in this tab, or on this device if you tick Keep on this device on a computer used only by staff. Nothing is sent to SchoolingRoot. Save the list as a CSV at any time.' },
+      { question: 'Which grade scale does it use?', answer: 'The one you enter. A common eight-band scale is filled in to start; change it to match your board or school.' },
+      { question: 'How are absent or missing marks treated?', answer: 'They make the result incomplete, never zero, and are counted separately so you can chase them before results go out.' },
+      { question: 'Who is marked at risk?', answer: 'Students below your at-risk percentage, below the pass mark in any subject, or down ten or more points since the previous exam.' },
+      { question: 'Can I compare two exams?', answer: 'Yes. Add a Previous % column with each student’s last result, and the report shows who rose, who fell and by how much.' },
     ],
-    keywords: ['school fee follow up register', 'fee defaulter list format', 'promise to pay tracker', 'school fee recovery follow up'],
-    product: { text: 'In SchoolingRoot a promise to pay is matched to the payment when it reaches the school’s bank, reminders go one family at a time, and hardship requests go to a named person.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
+    keywords: ['marks analysis excel for teachers', 'result analysis of class', 'grade calculator cbse', 'exam result analysis format'],
+    blogSlug: 'exam-result-analysis-for-teachers',
+    product: { text: 'In SchoolingRoot marks are entered once, report cards and parent updates come from the same record, and at-risk students reach the class teacher’s list automatically.', href: '/products/academics', cta: 'See Academics' },
   },
-
-  // ---- teacher help -------------------------------------------------------------------
   {
     slug: 'report-card-remarks-builder',
     kind: 'teaching',
-    name: 'Report Card Remarks Builder',
+    group: 'exams',
+    needs: '4 boxes a child',
+    related: ['report-card-generator', 'achievement-certificate-generator'],
+    name: 'Report card remarks maker',
     menuBlurb: 'Specific, kind remarks drafted for the teacher to edit.',
     icon: 'academics',
     tone: 'achievement',
-    title: 'Free Report Card Remarks Builder',
+    title: 'Report card remarks for students',
     description:
       'Draft specific, kind report card remarks for a whole class from marks, attendance and one strength and one next step per child, then edit each before you print.',
     heroLead:
@@ -758,11 +379,14 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'lesson-plan-worksheet-maker',
     kind: 'teaching',
-    name: 'Lesson Plan and Worksheet Maker',
+    group: 'exams',
+    needs: '1 topic and its questions',
+    related: ['exam-marks-analyzer', 'timetable-clash-checker'],
+    name: 'Lesson plan and worksheet maker',
     menuBlurb: 'A timed lesson plan and a printable worksheet, together.',
     icon: 'homework',
     tone: 'intelligence',
-    title: 'Free Lesson Plan and Worksheet Maker',
+    title: 'Lesson plan format and worksheet maker',
     description:
       'Lay out a timed lesson plan with objectives, activities and checks for understanding and turn your questions into a printable worksheet with your school header.',
     heroLead:
@@ -779,24 +403,139 @@ export const freeTools: FreeTool[] = [
       { question: 'Does it write the lesson for me?', answer: 'No. It lays out what you type into a clear, timed plan and a clean worksheet. Drafting plans and worksheets from your syllabus is what SchoolingRoot’s teacher tools are built for.' },
       { question: 'Which question types can I use?', answer: 'Short answer, fill in the blank, multiple choice with up to four options, and true or false. Each question carries its answer for the key.' },
       { question: 'Is the answer key printed with the worksheet?', answer: 'It prints on its own page after the worksheet, so you can hand out the questions and keep the answers.' },
-      { question: 'Is my lesson saved?', answer: 'Yes, if you choose. A lesson plan holds no student’s details, so you can keep it in this browser and open it again. Nothing is sent to SchoolingRoot.' },
+      { question: 'Can I open last week’s lesson plan again?', answer: 'Yes, if you chose to keep it. A lesson plan holds no student’s details, so it can stay in this browser until you need it.' },
     ],
     keywords: ['lesson plan format for teachers', 'worksheet maker for school', 'daily lesson plan template', 'printable worksheet generator'],
     product: { text: 'SchoolingRoot is built to lay lesson plans out across the term against your syllabus and draft worksheets for the teacher to review. Ask us which parts are live for your school today.', href: '/solutions/teacher', cta: 'See SchoolingRoot for teachers' },
   },
+  {
+    slug: 'timetable-clash-checker',
+    kind: 'decision',
+    group: 'staff',
+    needs: '1 list, pasted',
+    related: ['school-capacity-planner', 'teacher-qualification-register'],
+    name: 'Timetable and substitute checker',
+    menuBlurb: 'Clashes, free periods, workload and substitutes.',
+    icon: 'academics',
+    tone: 'intelligence',
+    title: 'Timetable clash and teacher workload check',
+    description:
+      'Paste your school timetable to find teacher clashes and double-booked classes, see each teacher’s workload and free periods, and get substitutes for today.',
+    heroLead:
+      'Paste the week’s timetable from Excel, or type a few rows. The checker lists every clash, every class booked twice and every teacher over your limit, and shows who is free in each period. Name the teachers absent today and it suggests who should take each class, sharing the extra work fairly.',
+    problem:
+      'A timetable built in a spreadsheet hides clashes until the first week of term, and on the morning two teachers are absent nobody can see quickly who is free and who covered yesterday.',
+    steps: [
+      { name: 'Paste the timetable', text: 'The grid as you have it, with periods across the top, or a plain list of day, period, class, subject and teacher.' },
+      { name: 'Name who is absent today', text: 'One teacher or several. Each of their periods gets a name beside it, same subject first, then the lightest day.' },
+      { name: 'Set a fair limit', text: 'The most periods and hours a week, with duties such as buses or exams, under More details.' },
+      { name: 'Fix what is listed first', text: 'Clashes, then double bookings, then overload. Print the substitution list for the staff room.' },
+    ],
+    faqs: [
+      { question: 'What counts as a clash?', answer: 'The same teacher in two different classes in the same period, or one class with two lessons in the same period. Teaching while marked unavailable is listed separately.' },
+      { question: 'How are substitutes chosen?', answer: 'Only teachers with no class and no unavailability in that period. Teachers of the same subject come first, then whoever has the lightest day.' },
+      { question: 'How many periods a week is fair for a teacher?', answer: 'Set the limit your school or board uses; the tool does not assume one. Count duties, correction and meetings too, because two teachers with equal periods can have very different weeks.' },
+      { question: 'Can I share the timetable without teachers’ names?', answer: 'Yes. The share link replaces every teacher’s name with a stand-in such as Teacher 2, so clashes still show but names never leave your device.' },
+      { question: 'Does it build the timetable for me?', answer: 'No. It checks a timetable you have made. The timetable in-charge keeps the final say.' },
+    ],
+    keywords: ['school timetable clash checker', 'teacher workload calculator', 'substitute teacher arrangement', 'school timetable in excel checker'],
+    blogSlug: 'timetable-clashes-and-substitution',
+    product: { text: 'SchoolingRoot keeps teachers, classes and subjects in one place, so the principal sees the day’s substitutions from the attendance of staff, not a phone round.', href: '/solutions/principal', cta: 'See the principal’s view' },
+  },
+  {
+    slug: 'school-operations-cost-calculator',
+    kind: 'decision',
+    group: 'staff',
+    needs: '5 boxes',
+    related: ['salary-slip-generator', 'school-fee-planner'],
+    name: 'School budget and salary calculator',
+    menuBlurb: 'Running cost, staff pay, break-even fee and surplus.',
+    icon: 'operations',
+    tone: 'achievement',
+    title: 'School budget and staff salary calculator',
+    description:
+      'Add up school running costs and staff salaries to get the yearly budget, the cost per student, the break-even fee and what a salary raise would do to it.',
+    heroLead:
+      'Enter the students, the average fee, the monthly salaries, the rent and the bills. The calculator gives the year’s budget, the cost of each student, the fee that only just covers it, and the surplus or deficit. Open the staff table to work from real posts and see what a raise would cost.',
+    problem:
+      'Fee decisions are made against last year’s fee rather than this year’s cost per student, so a school can run a deficit for months without seeing it.',
+    steps: [
+      { name: 'Type five figures', text: 'Students, average yearly fee, monthly salaries, rent and bills. That is enough for a first answer.' },
+      { name: 'Open the staff table for a better one', text: 'Each post, how many people hold it and their pay. It replaces the single salary figure, with provident fund and other costs if you add them.' },
+      { name: 'Try a raise', text: 'Type a percentage and read the new cost per student and the new break-even fee beside the old ones.' },
+      { name: 'Take it to the management meeting', text: 'One page with the year’s budget by head and the staff cost by post.' },
+    ],
+    faqs: [
+      { question: 'What is the break-even fee?', answer: 'The average annual fee each student must pay for fee income to cover the year’s costs, allowing for the share of fees that is never collected.' },
+      { question: 'Why does collection change the answer so much?', answer: 'Because uncollected fees still leave the costs to pay. Improving collection is often faster than raising fees.' },
+      { question: 'How do I work out the cost of a salary raise?', answer: 'Fill the staff table and type the raise. It shows the extra cost for the year, and how much more each student would have to pay if fees covered all of it.' },
+      { question: 'Should the salary figure include the school’s share of PF?', answer: 'Yes, count what the school pays in all, not what the teacher takes home. In the staff table you can add the school’s share as a percentage and leave the pay as it is.' },
+      { question: 'Is one-time spending included?', answer: 'No. New buildings or buses are capital spending and are left out of running cost.' },
+    ],
+    keywords: ['school budget format', 'school running cost calculator', 'cost per student calculation', 'school staff salary budget'],
+    blogSlug: 'school-cost-per-student-and-break-even-fee',
+    product: { text: 'SchoolingRoot puts fees, collections and expenses side by side for the owner, so cost per student and the surplus are visible every month.', href: '/solutions/budget-private-schools', cta: 'See SchoolingRoot for budget private schools' },
+  },
+  {
+    slug: 'teacher-qualification-register',
+    kind: 'compliance',
+    group: 'staff',
+    needs: '1 line a teacher',
+    related: ['salary-slip-generator', 'timetable-clash-checker'],
+    name: 'Teacher qualification register',
+    menuBlurb: 'Degrees, training, TET status and expiry dates, in one list.',
+    icon: 'staff',
+    tone: 'product',
+    title: 'Teacher qualification and TET register',
+    description:
+      'Keep every teacher’s degree, B.Ed or D.El.Ed, TET or CTET status and certificate dates in one register, see gaps and expiries early and print it for inspection.',
+    heroLead:
+      'Add each teacher with the stage they teach, their degree, professional training and TET or CTET result. The register flags anything missing against the rules you set for each stage, lists certificates and approvals running out soon, and prints a clean register for inspections and affiliation visits.',
+    problem:
+      'Qualification records sit in personal files, so a missing TET result or an expired approval is found by the inspector instead of by the school.',
+    steps: [
+      { name: 'Set the rules for each stage', text: 'Choose what each stage needs, from a degree and professional training to a TET. TET starts marked as needed for classes I to VIII.' },
+      { name: 'Add your teachers', text: 'Type each teacher or open a CSV. Download the template to see the columns.' },
+      { name: 'Read the gaps and expiries', text: 'Missing qualifications and certificates ending within the window you choose are listed first, teacher by teacher.' },
+      { name: 'Print the register', text: 'Download the register as a PDF or CSV with your school’s details at the top, ready for an inspection.' },
+    ],
+    faqs: [
+      { question: 'Does the register know the official rules?', answer: 'It starts with TET marked as needed for classes I to VIII, as the NCTE requires under the RTE Act, and lets you set what else each stage needs. Rules differ by board and state, so check them against your affiliation bye-laws.' },
+      { question: 'How are TET certificate dates handled?', answer: 'In 2021 the NCTE made TET qualifying certificates valid for life. If a certificate or approval still shows an end date, enter it and the register warns you before it passes.' },
+      { question: 'Where is the staff list kept?', answer: 'In this tab only, unless you choose otherwise. You can save it as a CSV file, or on a school computer used only by staff tick Keep on this device to find it here next time.' },
+      { question: 'What will an inspector want to see?', answer: 'Usually the list of teachers with qualifications and proof of each. Print the register for the front of the file, with the certificates behind it in the same order.' },
+    ],
+    keywords: ['teacher qualification register format', 'tet and ctet status of teachers', 'staff qualification record for school', 'teacher eligibility test record'],
+    product: { text: 'SchoolingRoot is built to keep each teacher’s qualifications on the staff record and tell the principal before a certificate or approval runs out. Ask us which parts are live for your school today.', href: '/solutions/principal', cta: 'See SchoolingRoot for principals' },
+  },
 ];
+
+export const freeTools: FreeTool[] = [...documentTools, ...planningTools];
+// Every tool once: a page that is a choice inside another tool is found there.
+export const listedTools: FreeTool[] = freeTools.filter((t) => !t.partOf);
 
 export function findFreeTool(slug: string): FreeTool | undefined {
   return freeTools.find((t) => t.slug === slug);
 }
 
 export function toolsOfKind(kind: FreeToolKind): FreeTool[] {
-  return freeTools.filter((t) => t.kind === kind);
+  return listedTools.filter((t) => t.kind === kind);
 }
 
-// Old addresses of tools removed in the C78 audit, kept alive as redirects.
+export function toolsOfGroup(group: ToolGroup): FreeTool[] {
+  return listedTools.filter((t) => t.group === group);
+}
+
+// A small still picture of what each tool makes, drawn by the tool itself from its example.
+export const toolPicture = (slug: string) => `/tool-pictures/${slug}.webp`;
+
+// Old addresses of tools that were removed or joined another tool, kept alive as redirects.
 export const REMOVED_TOOL_REDIRECTS = [
   { source: '/free-tools/attendance-calculator', destination: '/free-tools/attendance-recovery-planner' },
-  { source: '/free-tools/fee-reminder-message', destination: '/free-tools/fee-leakage-calculator' },
   { source: '/free-tools/daily-pulse-message', destination: '/features/daily-learning-pulse-hinglish' },
+  { source: '/free-tools/school-payroll-planner', destination: '/free-tools/school-operations-cost-calculator' },
+  { source: '/free-tools/teacher-workload-planner', destination: '/free-tools/timetable-clash-checker' },
+  { source: '/free-tools/admission-revenue-planner', destination: '/free-tools/school-capacity-planner' },
+  { source: '/free-tools/student-import-checker', destination: '/free-tools/student-data-check' },
+  { source: '/free-tools/admissions-enquiry-tracker', destination: '/free-tools/school-admission-form-maker' },
 ];

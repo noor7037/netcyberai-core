@@ -15,17 +15,13 @@ import { siteTrail } from '@/lib/nav/breadcrumbs';
 // column. The home page has none, and neither has anything the site header is not drawn on (the app, Control, the
 // Family app) or a free tool's page, which draws its own. The site speaks English, as its header does.
 const LABELS = { nav: 'Where you are', back: 'Back', backTo: 'Back to {name}' };
+// A top page's parent is the home page, which the trail does not name: the button says Back, not “Back to” nothing.
+const TOP_LABELS = { ...LABELS, backTo: 'Back' };
 
 // The Hindi landing pages (C663), named in Hindi in the trail.
 const HINDI_PAGES: Readonly<Record<string, string>> = {
   'school-management-software': 'स्कूल मैनेजमेंट सॉफ्टवेयर',
   'school-fee-software': 'स्कूल फीस सॉफ्टवेयर',
-};
-
-// Pages about something still being built: reachable and honest about it, but not in the menus.
-const BEING_BUILT: Readonly<Record<string, string>> = {
-  'teacher-impact-card-principal-only': 'Teacher Impact Card',
-  'parent-weekly-confidence-brief': 'Weekly Confidence Brief',
 };
 
 // A page below a section, by its name in the site's own catalog.
@@ -34,7 +30,7 @@ function nameOf(path: string): string | undefined {
   if (section === 'products') return findProduct(slug)?.name;
   if (section === 'solutions') return findSolution(slug)?.name;
   if (section === 'hi') return slug ? HINDI_PAGES[slug] : 'हिन्दी';
-  if (section === 'features') return featurePages.find((f) => f.href === path)?.name ?? FEATURE_NAMES.find(([p]) => p === path)?.[1] ?? BEING_BUILT[slug];
+  if (section === 'features') return featurePages.find((f) => f.href === path)?.name ?? FEATURE_NAMES.find(([p]) => p === path)?.[1];
   return undefined;
 }
 
@@ -52,9 +48,10 @@ export function SiteTrail() {
   if (pathname.startsWith('/free-tools/')) return null;
   const trail = siteTrail(pathname, (p) => nameOf(p) ?? (p === pathname && heading?.path === pathname ? heading.text : undefined));
   if (!trail) return null;
+  const named = trail.items.some((c) => c.href === trail.parent && c.label);
   return (
     <Container className="py-2">
-      <TrailView trail={trail} labels={LABELS} />
+      <TrailView trail={trail} labels={named ? LABELS : TOP_LABELS} />
     </Container>
   );
 }

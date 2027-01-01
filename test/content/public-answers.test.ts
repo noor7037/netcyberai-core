@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plans } from '@/content/pricing';
-import { resourceSections } from '@/content/resources';
+import { supportQuestions as faqs } from '@/content/resources';
 
 // The site's own answers agree with the product and with each other (C664).
-const faqs = resourceSections.find((s) => s.slug === 'faqs')!.faqs!;
 const answer = (q: RegExp) => faqs.find((f) => q.test(f.question))!.answer;
 
 describe('public answers', () => {

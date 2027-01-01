@@ -144,7 +144,7 @@ export function reportCardSheet(doc: SheetDoc): Sheet {
     p.line(x, y + 1.7, x + w, y + 1.7, c.accent, 0.25);
   };
   if (co.length) {
-    heading(L, leftW, 'Beyond the classroom', 'सह शैक्षिक क्षेत्र');
+    heading(L, leftW, 'Beyond the classroom', 'सह-शैक्षिक गतिविधियाँ');
     const step = Math.min(6.6, (bottom - y - 4) / co.length);
     co.forEach((r, i) => {
       const yy = y + 6.4 + i * step;

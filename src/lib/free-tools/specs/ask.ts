@@ -7,10 +7,7 @@ export const ASK: Record<string, readonly string[]> = {
   'attendance-recovery-planner': ['present', 'absent', 'remaining', 'target'],
   'school-capacity-planner': ['classrooms', 'unit', 'roomArea', 'grades'],
   'timetable-clash-checker': ['entries', 'absent', 'absentDay'],
-  'school-payroll-planner': ['staff', 'students'],
   'fee-leakage-calculator': ['students', 'fee', 'overdue', 'online', 'reminder'],
-  'admission-revenue-planner': ['seats', 'continuing', 'enquiries', 'toApp', 'toAdmit', 'annualFee'],
-  'teacher-workload-planner': ['teachers'],
   'school-operations-cost-calculator': ['students', 'fee', 'payroll', 'rent', 'utilities'],
 };
 

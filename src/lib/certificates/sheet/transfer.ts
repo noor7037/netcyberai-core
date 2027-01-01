@@ -73,7 +73,7 @@ export function transferSheet(doc: SheetDoc): Sheet {
   }
 
   p.text(105, 249, 'Certified that the details above agree with the records of the school.', { font: 'serifI', size: 11.5, anchor: 'middle' });
-  if (c.both) p.text(105, 253.5, 'प्रमाणित किया जाता है कि उपरोक्त विवरण विद्यालय के अभिलेख के अनुसार है।', { font: 'deva', size: 8.2, anchor: 'middle', fill: SOFT });
+  if (c.both) p.text(105, 253.5, 'प्रमाणित किया जाता है कि उपर्युक्त विवरण विद्यालय के अभिलेख के अनुसार है।', { font: 'deva', size: 8.2, anchor: 'middle', fill: SOFT });
 
   const base = 276;
   signature(c, L, L + 36, base, { en: 'Prepared by', hi: 'तैयारकर्ता', name: v('preparedBy') }, 8.2);

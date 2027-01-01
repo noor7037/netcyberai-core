@@ -1,241 +1,155 @@
 'use client';
 
-import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/visual/Icons';
-import { featurePages, products, solutions } from '@/content/catalog';
-import { KIND_LABELS, freeTools, toolsOfKind, type FreeToolKind } from '@/content/free-tools';
-import { tones } from '@/lib/semantic';
+import { NAV_APPS, NAV_JOBS, NAV_PLAIN, NAV_TOOLS, type NavLink } from '@/content/nav';
 import { useFinePointer } from '@/lib/hooks';
-import { productName } from '@/lib/site-config';
+import { productName, studentAppName } from '@/lib/site-config';
+import { hidesSiteChrome } from './chrome';
 
-type MenuKey = 'products' | 'solutions' | 'features' | 'tools';
+// The public header (Noor, 1 Jan 2027, website audit): five items, two of them with a panel, one orange button that
+// stays on a phone, and a menu a thumb can read in one look.
 
-// `xlOnly` links drop out of the desktop bar between 1024 and 1279px so
-// the bar never wraps; they stay in the mobile menu and the footer. The three app links (`wide`) wait for 1536px,
-// so the larger logo (C604) never crowds the bar.
-const PLAIN_LINKS = [
-  { href: '/pricing', label: 'Pricing', xlOnly: false },
-  { href: '/resources', label: 'Resources', xlOnly: false },
-  { href: '/about', label: 'About', xlOnly: true },
-  { href: '/contact', label: 'Contact', xlOnly: true },
-  { href: '/family/install', label: 'TopperRoot', xlOnly: true, wide: true },
-  { href: '/school-app', label: 'School app', xlOnly: true, wide: true },
-  { href: '/teacher-app', label: 'TeacherRoot', xlOnly: true, wide: true },
+type MenuKey = 'products' | 'tools';
+const MENUS: { key: MenuKey; label: string }[] = [
+  { key: 'products', label: 'Products' },
+  { key: 'tools', label: 'Free tools' },
 ];
 
-const ROLE_SLUGS = ['principal', 'school-admin', 'teacher', 'finance', 'admissions', 'families'];
+const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal';
+const barItem = `inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-md px-3 text-base font-semibold text-slate hover:text-royal ${focus}`;
+const allLink = `inline-flex min-h-[44px] w-fit items-center gap-2 whitespace-nowrap font-bold text-royal underline-offset-4 hover:underline ${focus}`;
 
-function Wordmark() {
-  return <BrandWordmark />;
+function PanelLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
+  return (
+    <Link href={link.href} onClick={onNavigate} className={`flex min-h-[44px] items-center gap-3 rounded-xl p-3 hover:bg-off-white ${focus}`}>
+      {link.mark ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a fixed vector mark
+        <img src={link.mark} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl" />
+      ) : null}
+      <span className="block">
+        <span className="block text-base font-bold text-slate">{link.label}</span>
+        {link.note ? <span className="block text-sm text-slate/70">{link.note}</span> : null}
+      </span>
+    </Link>
+  );
 }
 
 function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
-  const [hovered, setHovered] = useState(0);
-  const p = products[hovered];
   return (
-    <div className="grid grid-cols-[1fr_18rem] gap-6">
+    <div className="grid grid-cols-[1.4fr_1fr] gap-10">
       <div>
-        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate/70">Products</p>
-        <ul className="grid grid-cols-3 gap-2">
-          {products.map((item, i) => (
-            <li key={item.slug}>
-              <Link
-                href={`/products/${item.slug}`}
-                onClick={onNavigate}
-                onMouseEnter={() => setHovered(i)}
-                onFocus={() => setHovered(i)}
-                className="flex h-full gap-3 rounded-xl p-3 hover:bg-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal"
-              >
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tones[item.tone].solid}`}>
-                  <Icon name={item.icon} className="h-4 w-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold text-slate">{item.name}</span>
-                  <span className="block text-xs leading-snug text-slate/70">{item.menuBlurb}</span>
-                </span>
+        <p className="px-3 text-sm font-semibold text-slate/70">The apps</p>
+        <ul className="mt-1 grid grid-cols-2 gap-1">
+          {NAV_APPS.map((l) => (
+            <li key={l.href}>
+              <PanelLink link={l} onNavigate={onNavigate} />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-2 flex gap-8 px-3">
+          <Link href="/products" onClick={onNavigate} className={allLink}>
+            All products <Icon name="arrow" className="h-4 w-4" />
+          </Link>
+          <Link href="/product-tour" onClick={onNavigate} className={allLink}>
+            Product tour <Icon name="arrow" className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+      <div className="border-l border-slate/10 pl-8">
+        <p className="px-3 text-sm font-semibold text-slate/70">What schools use it for</p>
+        <ul className="mt-1 flex flex-col">
+          {NAV_JOBS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} onClick={onNavigate} className={`flex min-h-[44px] items-center rounded-xl px-3 font-bold text-slate hover:bg-off-white ${focus}`}>
+                {l.label}
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex flex-wrap gap-x-5">
-          <Link href="/products" onClick={onNavigate} className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-royal hover:underline">
-            All products <Icon name="arrow" className="h-4 w-4" />
-          </Link>
-          <Link href="/product-tour" onClick={onNavigate} className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-royal hover:underline">
-            <Icon name="play" className="h-4 w-4" /> Explore the product tour
-          </Link>
-        </div>
       </div>
-      <div className="flex flex-col gap-3 rounded-2xl bg-off-white p-4" aria-hidden="true">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate/70">Preview</p>
-        <div key={p.slug} className="nca-pop flex flex-col gap-3">
-          <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tones[p.tone].solid}`}>
-            <Icon name={p.icon} className="h-6 w-6" />
-          </span>
-          <p className="text-lg font-extrabold text-slate">{p.name}</p>
-          <ul className="flex flex-col gap-1.5">
-            {p.workflow.slice(0, 4).map((w, i) => (
-              <li key={w.title} className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold ${tones[p.tone].soft}`}>
-                {`${i + 1}. ${w.title}`}
-              </li>
-            ))}
-          </ul>
-          <p className="text-xs text-slate/70">{`Used by: ${p.users.map((u) => u.role).join(', ')}`}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SolutionsPanel({ onNavigate }: { onNavigate: () => void }) {
-  const byRole = solutions.filter((s) => ROLE_SLUGS.includes(s.slug));
-  const byType = solutions.filter((s) => !ROLE_SLUGS.includes(s.slug));
-  const group = (title: string, items: typeof solutions) => (
-    <div>
-      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate/70">{title}</p>
-      <ul className="flex flex-col gap-1">
-        {items.map((s) => (
-          <li key={s.slug}>
-            <Link
-              href={`/solutions/${s.slug}`}
-              onClick={onNavigate}
-              className="flex gap-3 rounded-xl p-2.5 hover:bg-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal"
-            >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tones[s.tone].solid}`}>
-                <Icon name={s.icon} className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-bold text-slate">{s.name}</span>
-                <span className="block text-xs leading-snug text-slate/70">{s.menuBlurb}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-  return (
-    <div className="grid grid-cols-3 gap-6">
-      {group('By role', byRole)}
-      {group('By school type', byType)}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-sapphire p-5 text-white">
-        <div>
-          <p className="text-lg font-extrabold">Not sure where to start?</p>
-          <p className="mt-1 text-sm opacity-90">Tell us about your school and we will show you the parts that matter to you.</p>
-        </div>
-        <Button href="/book-demo" variant="secondary" onClick={onNavigate}>
-          Book a demo
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-// The Features menu's items, built on the server (src/app/layout.tsx, src/content/features/menu.ts) and handed in: this
-// header runs in every page's browser bundle, the Family app's too, so the feature pages' full text must not be imported here.
-export type FeatureItem = { href: string; name: string; blurb: string; tone: (typeof featurePages)[number]['tone']; icon: (typeof featurePages)[number]['icon'] };
-export type FeatureMenu = { school: FeatureItem[]; family: FeatureItem[] };
-
-const groupOf = (it: object): string | undefined => (it as { group?: string }).group;
-
-function FeaturesPanel({ onNavigate, menu: { school: SCHOOL_FEATURE_ITEMS, family: FAMILY_FEATURE_ITEMS } }: { onNavigate: () => void; menu: FeatureMenu }) {
-  const column = (title: string, items: FeatureItem[], cols: string) => (
-    <div>
-      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate/70">{title}</p>
-      <ul className={`grid gap-2 ${cols}`}>
-        {items.map((f) => (
-          <li key={f.href}>
-            <Link
-              href={f.href}
-              onClick={onNavigate}
-              className="flex h-full gap-3 rounded-xl p-3 hover:bg-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal"
-            >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tones[f.tone].solid}`}>
-                <Icon name={f.icon} className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-bold text-slate">{f.name}</span>
-                <span className="block text-xs leading-snug text-slate/70">{f.blurb}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-  return (
-    <div>
-      <div className={`grid gap-8 ${FAMILY_FEATURE_ITEMS.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-        {column('For schools', SCHOOL_FEATURE_ITEMS, FAMILY_FEATURE_ITEMS.length > 0 ? 'grid-cols-1' : 'grid-cols-3')}
-        {FAMILY_FEATURE_ITEMS.length > 0 ? column('For families', FAMILY_FEATURE_ITEMS, 'grid-cols-1') : null}
-      </div>
-      <Link href="/features" onClick={onNavigate} className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-royal hover:underline">
-        Explore all features <Icon name="arrow" className="h-4 w-4" />
-      </Link>
     </div>
   );
 }
 
 function ToolsPanel({ onNavigate }: { onNavigate: () => void }) {
-  // Four columns: the two large groups on their own, the four small ones
-  // stacked in pairs.
-  const columns: FreeToolKind[][] = [['decision'], ['certificate'], ['data', 'compliance'], ['office', 'teaching']];
   return (
     <div>
-      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate/70">Free tools · no login, runs in your browser</p>
-      <div className="grid grid-cols-4 gap-5">
-        {columns.map((kinds) => (
-          <div key={kinds.join('-')} className="flex flex-col gap-4">
-            {kinds.map((kind) => (
-              <div key={kind}>
-                <p className="mb-2 text-sm font-extrabold text-sapphire">{KIND_LABELS[kind].title}</p>
-                <ul className="grid grid-cols-1 gap-0.5">
-                  {toolsOfKind(kind).map((t) => (
-                    <li key={t.slug}>
-                      <Link
-                        href={`/free-tools/${t.slug}`}
-                        onClick={onNavigate}
-                        className="flex min-h-[40px] items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate hover:bg-off-white hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal"
-                      >
-                        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${tones[t.tone].solid}`}>
-                          <Icon name={t.icon} className="h-3.5 w-3.5" />
-                        </span>
-                        {t.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+      <p className="px-3 text-sm font-semibold text-slate/70">Free, with no login. What you type stays in your browser.</p>
+      <ul className="mt-1 grid grid-cols-3 gap-1">
+        {NAV_TOOLS.map((l) => (
+          <li key={l.href}>
+            <PanelLink link={l} onNavigate={onNavigate} />
+          </li>
         ))}
-      </div>
-      <Link href="/free-tools" onClick={onNavigate} className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-royal hover:underline">
+      </ul>
+      <Link href="/free-tools" onClick={onNavigate} className={`${allLink} ml-3 mt-2`}>
         All free tools <Icon name="arrow" className="h-4 w-4" />
       </Link>
     </div>
   );
 }
 
-export function Header({ features }: { features: FeatureMenu }) {
-  const { school: SCHOOL_FEATURE_ITEMS, family: FAMILY_FEATURE_ITEMS } = features;
+// The phone menu: three groups that open one at a time, then the plain links.
+const MOBILE_GROUPS = [
+  { key: 'apps', label: 'Products', links: NAV_APPS, all: { href: '/products', label: 'All products' } },
+  { key: 'jobs', label: 'For your school', links: NAV_JOBS, all: { href: '/features', label: 'All features' } },
+  { key: 'tools', label: 'Free tools', links: NAV_TOOLS, all: { href: '/free-tools', label: 'All free tools' } },
+] as const;
+type MobileKey = (typeof MOBILE_GROUPS)[number]['key'];
+
+function MobileMenu({ open, onToggle, onNavigate }: { open: MobileKey | null; onToggle: (key: MobileKey) => void; onNavigate: () => void }) {
+  const row = `flex min-h-[56px] w-full items-center justify-between px-5 text-left text-lg font-bold text-slate ${focus}`;
+  return (
+    <nav aria-label="Menu" className="flex flex-col divide-y divide-slate/10">
+      {MOBILE_GROUPS.map((g) => (
+        <div key={g.key}>
+          <button type="button" aria-expanded={open === g.key} onClick={() => onToggle(g.key)} className={row}>
+            {g.label}
+            <Icon name="chevronDown" className={`h-5 w-5 transition-transform ${open === g.key ? 'rotate-180' : ''}`} />
+          </button>
+          {open === g.key ? (
+            <ul className="flex flex-col px-2 pb-4">
+              {g.links.map((l: NavLink) => (
+                <li key={l.href}>
+                  <PanelLink link={l} onNavigate={onNavigate} />
+                </li>
+              ))}
+              <li>
+                <Link href={g.all.href} onClick={onNavigate} className={`${allLink} ml-3`}>
+                  {g.all.label} <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              </li>
+            </ul>
+          ) : null}
+        </div>
+      ))}
+      {[...NAV_PLAIN, { href: '/login', label: 'Log in' }].map((l) => (
+        <Link key={l.href} href={l.href} onClick={onNavigate} className={row}>
+          {l.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function Header() {
   const pathname = usePathname();
   const [menu, setMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<MobileKey | null>(null);
   const fine = useFinePointer();
   const openTimer = useRef<number | null>(null);
   const closeTimer = useRef<number | null>(null);
-  const triggerRefs = useRef<Record<MenuKey, HTMLButtonElement | null>>({ products: null, solutions: null, features: null, tools: null });
-  // Set when a menu is opened from the keyboard. The panels render after
-  // the whole nav in the DOM, so without moving focus a keyboard user
-  // would have to tab past every other header link to reach the menu
-  // they just opened.
+  const triggerRefs = useRef<Record<MenuKey, HTMLButtonElement | null>>({ products: null, tools: null });
+  const mobileButton = useRef<HTMLButtonElement>(null);
+  // Set when a menu is opened from the keyboard. The panels come after the whole bar in the page, so without moving
+  // focus a keyboard user would have to tab past every other link to reach the menu they just opened.
   const focusPanelOnOpen = useRef(false);
   const panelId = useId();
   const mobileId = useId();
@@ -248,7 +162,7 @@ export function Header({ features }: { features: FeatureMenu }) {
   useEffect(() => {
     if (!menu || !focusPanelOnOpen.current) return;
     focusPanelOnOpen.current = false;
-    document.getElementById(`${panelId}-${menu}`)?.querySelector<HTMLElement>('a[href], button')?.focus();
+    document.getElementById(`${panelId}-${menu}`)?.querySelector<HTMLElement>('a[href]')?.focus();
   }, [menu, panelId]);
 
   useEffect(() => {
@@ -258,19 +172,19 @@ export function Header({ features }: { features: FeatureMenu }) {
         triggerRefs.current[menu]?.focus();
         setMenu(null);
       }
-      setMobileOpen(false);
+      if (mobileOpen) {
+        mobileButton.current?.focus();
+        setMobileOpen(false);
+      }
     }
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [menu]);
+  }, [menu, mobileOpen]);
 
-  // Found by Playwright verification in an earlier prompt: the marketing
-  // chrome doesn't belong above the internal /control and /app shells
-  // (nor the development-only shell preview, C121), nor above the parent's /family app (C230-D).
-  // nor above a family's private result link (C351), which stays one child's page with nothing else on it.
-  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/') || pathname === '/company') {
-    return null;
-  }
+  if (hidesSiteChrome(pathname)) return null;
+
+  // A parent's page offers the app, never the school's form.
+  const main = pathname === '/topperroot' ? { href: '/family', label: `Open ${studentAppName}`, short: 'Open app' } : { href: '/book-demo', label: 'Book a demo', short: 'Book a demo' };
 
   function clearTimers() {
     if (openTimer.current) window.clearTimeout(openTimer.current);
@@ -291,22 +205,15 @@ export function Header({ features }: { features: FeatureMenu }) {
     setMenu(null);
   };
 
-  const menus: { key: MenuKey; label: string }[] = [
-    { key: 'products', label: 'Products' },
-    { key: 'solutions', label: 'Solutions' },
-    { key: 'features', label: 'Features' },
-    { key: 'tools', label: 'Free Tools' },
-  ];
-
   return (
-    <header className="nca-site-header sticky top-0 z-50 border-b border-slate/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 print:hidden" onMouseLeave={hoverClose}>
-      <Container className="flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${productName} home`}>
-          <Wordmark />
+    <header className="nca-site-header sticky top-0 z-50 border-b border-slate/10 bg-white print:hidden" onMouseLeave={hoverClose}>
+      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className={`flex min-h-[44px] shrink-0 items-center ${focus}`} aria-label={`${productName} home`}>
+          <BrandWordmark compact className="h-7 sm:h-11" />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-          {menus.map((m) => (
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {MENUS.map((m) => (
             <button
               key={m.key}
               ref={(el) => {
@@ -325,147 +232,65 @@ export function Header({ features }: { features: FeatureMenu }) {
                 if (e.key !== 'ArrowDown') return;
                 e.preventDefault();
                 if (menu === m.key) {
-                  document.getElementById(`${panelId}-${m.key}`)?.querySelector<HTMLElement>('a[href], button')?.focus();
+                  document.getElementById(`${panelId}-${m.key}`)?.querySelector<HTMLElement>('a[href]')?.focus();
                 } else {
                   focusPanelOnOpen.current = true;
                   setMenu(m.key);
                 }
               }}
-              className="inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-md px-2 text-sm font-semibold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal xl:px-3"
+              className={barItem}
             >
               {m.label}
               <Icon name="chevronDown" className={`h-3.5 w-3.5 transition-transform ${menu === m.key ? 'rotate-180' : ''}`} />
             </button>
           ))}
-          {PLAIN_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onMouseEnter={hoverClose}
-              className={`${'wide' in l ? 'hidden 2xl:inline-flex' : l.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'} min-h-[44px] items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal xl:px-3`}
-            >
+          {NAV_PLAIN.map((l) => (
+            <Link key={l.href} href={l.href} onMouseEnter={hoverClose} aria-current={pathname === l.href ? 'page' : undefined} className={barItem}>
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <Link
-            href="/login"
-            className="hidden min-h-[44px] items-center px-2 text-sm font-semibold text-slate hover:text-royal lg:flex"
-          >
-            Login
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Link href="/login" className={`hidden lg:inline-flex ${barItem.replace('inline-flex ', '')}`}>
+            Log in
           </Link>
-          <Button href="/book-demo" variant="secondary" className="hidden !px-4 !py-2 !text-sm sm:inline-flex">
-            Book a demo
-          </Button>
-          <Button href="/get-started" className="hidden !px-4 !py-2 !text-sm lg:inline-flex">
-            Get started
+          <Button href={main.href} variant="secondary" className="whitespace-nowrap !px-3 !py-2 !text-sm !shadow-none sm:!px-5 sm:!text-base">
+            <span className="sm:hidden">{main.short}</span>
+            <span className="hidden sm:inline">{main.label}</span>
           </Button>
           <button
+            ref={mobileButton}
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-md text-slate hover:bg-slate/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal lg:hidden"
+            className={`flex h-11 w-11 items-center justify-center rounded-md text-slate hover:bg-slate/10 lg:hidden ${focus}`}
             aria-expanded={mobileOpen}
             aria-controls={mobileId}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen((v) => !v)}
           >
-            {mobileOpen ? (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            )}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d={mobileOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
       </Container>
-      <div aria-hidden="true" className="nca-spectrum-bar h-0.5" />
 
-      {/* Desktop mega-menus */}
-      {menus.map((m) =>
+      {MENUS.map((m) =>
         menu === m.key ? (
           <div
             key={m.key}
             id={`${panelId}-${m.key}`}
             onMouseEnter={clearTimers}
-            className="nca-pop absolute inset-x-0 top-full hidden border-b border-slate/10 bg-white shadow-2xl shadow-sapphire/10 lg:block"
+            className="nca-pop absolute inset-x-0 top-full hidden border-b border-slate/10 bg-white shadow-[0_24px_40px_-24px_rgba(0,35,87,0.3)] lg:block"
           >
-            <Container className="py-6">
-              {m.key === 'products' && <ProductsPanel onNavigate={close} />}
-              {m.key === 'solutions' && <SolutionsPanel onNavigate={close} />}
-              {m.key === 'features' && <FeaturesPanel onNavigate={close} menu={features} />}
-              {m.key === 'tools' && <ToolsPanel onNavigate={close} />}
-            </Container>
+            <Container className="py-6">{m.key === 'products' ? <ProductsPanel onNavigate={close} /> : <ToolsPanel onNavigate={close} />}</Container>
           </div>
         ) : null
       )}
 
-      {/* Mobile menu */}
       {mobileOpen && (
-        <div id={mobileId} className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate/10 bg-white shadow-2xl lg:hidden">
-          <nav aria-label="Primary" className="flex flex-col">
-            {menus.map((m) => {
-              const open = mobileSection === m.key;
-              const items =
-                m.key === 'products'
-                  ? products.map((p) => ({ href: `/products/${p.slug}`, name: p.name, blurb: p.menuBlurb, tone: p.tone, icon: p.icon }))
-                  : m.key === 'solutions'
-                    ? solutions.map((s) => ({ href: `/solutions/${s.slug}`, name: s.name, blurb: s.menuBlurb, tone: s.tone, icon: s.icon }))
-                    : m.key === 'features'
-                      ? [...SCHOOL_FEATURE_ITEMS.map((f) => ({ ...f, group: 'For schools' })), ...FAMILY_FEATURE_ITEMS.map((f) => ({ ...f, group: 'For families' }))]
-                      : freeTools.map((t) => ({ href: `/free-tools/${t.slug}`, name: t.name, blurb: t.menuBlurb, tone: t.tone, icon: t.icon }));
-              return (
-                <div key={m.key} className="border-b border-slate/10">
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setMobileSection(open ? null : m.key)}
-                    className="flex min-h-[52px] w-full items-center justify-between px-4 text-left text-base font-bold text-slate"
-                  >
-                    {m.label}
-                    <Icon name="chevronDown" className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
-                  </button>
-                  {open && (
-                    <ul className="flex flex-col gap-1 px-3 pb-3">
-                      {items.map((it, i) => (
-                        <li key={it.href}>
-                          {groupOf(it) && (i === 0 || groupOf(items[i - 1]) !== groupOf(it)) ? (
-                            <p className="px-2.5 pb-1 pt-2 text-xs font-bold uppercase tracking-wider text-slate/70">{groupOf(it)}</p>
-                          ) : null}
-                          <Link href={it.href} className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-off-white">
-                            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tones[it.tone].solid}`}>
-                              <Icon name={it.icon} className="h-4 w-4" />
-                            </span>
-                            <span className="min-w-0">
-                              <span className="block text-sm font-bold text-slate">{it.name}</span>
-                              <span className="block text-xs text-slate/70">{it.blurb}</span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
-            {PLAIN_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="flex min-h-[52px] items-center border-b border-slate/10 px-4 text-base font-bold text-slate">
-                {l.label}
-              </Link>
-            ))}
-            <Link href="/login" className="flex min-h-[52px] items-center border-b border-slate/10 px-4 text-base font-bold text-slate">
-              Login
-            </Link>
-            <div className="flex flex-col gap-2 p-4">
-              <Button href="/book-demo" variant="secondary">
-                Book a demo
-              </Button>
-              <Button href="/get-started">Get started</Button>
-            </div>
-          </nav>
+        <div id={mobileId} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate/10 bg-white shadow-2xl lg:hidden">
+          <MobileMenu open={mobileGroup} onToggle={(k) => setMobileGroup((cur) => (cur === k ? null : k))} onNavigate={() => setMobileOpen(false)} />
         </div>
       )}
     </header>

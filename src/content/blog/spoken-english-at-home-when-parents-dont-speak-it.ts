@@ -1,0 +1,176 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'spoken-english-at-home-when-parents-dont-speak-it',
+  title: 'Spoken English at Home When Parents Don’t Speak It',
+  description:
+    'A 15 minute daily routine for spoken English at home, even if you do not speak it: what to say in the kitchen and at bedtime, a week plan and free stories.',
+  line: 'Fifteen minutes a day, twelve small talks and a plan for the week.',
+  keyword: 'spoken English for kids at home',
+  topic: 'parents',
+  audience: 'parents of children in Classes 1 to 8',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '15 min', label: 'a day, at the same time' },
+  answerFirst:
+    'You do not need good English to help your child speak it. Fix one 15 minute slot a day, use the same few sentences at the same moments, let your child teach you, and let free audio stories supply the pronunciation. Praise every attempt, and never stop a sentence halfway to correct it.',
+  atAGlance: [
+    { label: 'How long', value: 'About 15 minutes for young children, short and often[^1]' },
+    { label: 'Your own English', value: 'Need not be perfect[^1]' },
+    { label: 'When', value: 'Same place, same time, every day' },
+    { label: 'Your job', value: 'Listen, ask, clap. Not correct' },
+    { label: 'Pronunciation', value: 'Comes from free audio stories, not from you' },
+  ],
+  body: [
+    { type: 'heading', text: 'Can you really help if your own English is weak?' },
+    {
+      type: 'paragraph',
+      text: 'Think of how your child learnt Hindi. Nobody taught “ने” and “को”. There was a kitchen, a grandmother, and people who were delighted by every wrong word. The British Council, which teaches English around the world, tells parents the same two things: your English does not have to be perfect, and children pick up your attitude to the language along with the words.[^1]',
+    },
+    {
+      type: 'paragraph',
+      text: 'So if you say “I am bad in English” every day, that is the lesson your child takes. Say this instead: “I am learning too. You be my teacher.” It is true, and it puts the child in the chair where people speak the most.',
+    },
+    { type: 'heading', text: 'What do you say, and when?' },
+    {
+      type: 'paragraph',
+      text: 'Pick one row this week. Say the same words at the same moment every day. By the fourth day the child will say them before you do.',
+    },
+    {
+      type: 'table',
+      caption: 'Twelve small talks for six moments of the day',
+      columns: ['Moment', 'You say', 'Your child can say', 'In Hindi, for you'],
+      rows: [
+        ['Waking up', 'Good morning. Did you sleep well?', 'Yes, I did. I had a dream.', 'नींद अच्छी आई? मैंने सपना देखा।'],
+        ['Waking up', 'It is time to brush.', 'Two more minutes, please.', 'ब्रश का समय है। दो मिनट और।'],
+        ['Kitchen', 'What would you like to eat?', 'I would like a paratha with curd.', 'क्या खाओगे? दही के साथ पराठा।'],
+        ['Kitchen', 'Is it too hot?', 'It is a little spicy.', 'ज़्यादा गरम है? थोड़ा तीखा है।'],
+        ['After school', 'Who did you sit with today?', 'I sat with my best friend.', 'आज किसके साथ बैठे? अपने दोस्त के साथ।'],
+        ['After school', 'What made you laugh?', 'Our teacher told a joke.', 'किस बात पर हँसी आई?'],
+        ['Market', 'How many tomatoes do we need?', 'We need half a kilo.', 'कितने टमाटर चाहिए? आधा किलो।'],
+        ['Market', 'Which one is cheaper?', 'This one is cheaper.', 'कौन सा सस्ता है? यह वाला।'],
+        ['Homework', 'Can you show me?', 'I am stuck here.', 'दिखाओगे? मैं यहाँ अटका हूँ।'],
+        ['Homework', 'Shall we take a break?', 'Let me finish this first.', 'थोड़ा रुकें? पहले यह पूरा कर लूँ।'],
+        ['Bedtime', 'What was the best part of today?', 'The best part was the cricket match.', 'आज सबसे अच्छा क्या था?'],
+        ['Bedtime', 'What will you do tomorrow?', 'I will play with my cousin.', 'कल क्या करोगे?'],
+      ],
+    },
+    { type: 'heading', text: 'How do you use the 15 minutes?' },
+    {
+      type: 'steps',
+      title: 'The same four parts every evening',
+      items: [
+        { title: 'A signal, 1 minute', text: 'Sit in one fixed spot, or say a rhyme together. The British Council suggests a clear cue, so that the child knows English time has started.[^2]' },
+        { title: 'Listen, 5 minutes', text: 'One short audio story. Play it, then play it again. The child points at the picture while listening.' },
+        { title: 'Say, 5 minutes', text: 'Ask two easy questions about the story. Wait. Count to seven in your head before you help.' },
+        { title: 'Play, 4 minutes', text: 'I spy, Simon says, or “guess what I am thinking of”. Laughing is allowed, and so is Hindi in between.' },
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'A plan for one week',
+      columns: ['Day', 'Topic', 'Game'],
+      rows: [
+        ['Monday', 'Things in the kitchen', 'I spy something that starts with S'],
+        ['Tuesday', 'My family', 'Show a photo and say three things about one person'],
+        ['Wednesday', 'The story again', 'The child is the teacher, you answer'],
+        ['Thursday', 'Shopping', 'One sells, one buys, with real vegetables'],
+        ['Friday', 'Feelings', 'Make a face, the other says “You look tired”'],
+        ['Saturday', 'Phone a cousin', 'Two minutes in English, then talk freely'],
+        ['Sunday', 'No lesson', 'Watch one cartoon in English together'],
+      ],
+    },
+    { type: 'heading', text: 'What do you do when the sentence is wrong?' },
+    {
+      type: 'paragraph',
+      text: 'Nothing that looks like marking. Say the right sentence back, as if you were only agreeing, and add a word or two. The child hears the correct form and keeps talking.[^2]',
+    },
+    {
+      type: 'table',
+      caption: 'Say it back, do not correct it',
+      columns: ['Child says', 'Not this', 'This'],
+      rows: [
+        ['“He go to market.”', '“Wrong! He GOES.”', '“Oh, he goes to the market? What does he buy?”'],
+        ['“I am having two pencil.”', '“Two pencilS. How many times!”', '“You have two pencils! Can I borrow one?”'],
+        ['“I want वो red wala.”', '“Speak full English.”', '“You want the red one. Here, take the red one.”'],
+        ['Silence', '“Say something. Say!”', '“Take your time.” Then ask something easier, with a yes or a no'],
+      ],
+    },
+    {
+      type: 'callout',
+      kind: 'tip',
+      title: 'If you do not know the right sentence either',
+      text: 'Say “Good question. Let us find out.” Look it up together, or let the child ask the English teacher next day. A parent who looks things up teaches more than one who pretends.',
+    },
+    { type: 'heading', text: 'Where do you get good pronunciation for free?' },
+    {
+      type: 'list',
+      items: [
+        '**StoryWeaver, by Pratham Books:** free storybooks to read, download and print, with Readalongs whose subtitles follow the voice. There are reading lists in English and in Hindi, and books can be saved for reading without internet.[^3]',
+        '**Read Along, by Google:** the child reads aloud to a reading buddy on the phone and gets feedback. After the first download it works without internet.[^4]',
+        '**The textbook your child already has:** ask the English teacher to read one poem into a WhatsApp voice note. Thirty seconds, and it can be played twenty times.',
+      ],
+    },
+    {
+      type: 'message',
+      title: 'Ask the English teacher for one voice note',
+      when: 'Once a fortnight is enough. Teachers are busy.',
+      en: 'Good evening Ma’am/Sir,\nWe have started 15 minutes of English at home with [child’s name], Class [class]. My own English is not strong. Could you please send one voice note reading [poem or paragraph], so that [child’s name] can listen and repeat?\nThank you,\n[Parent’s name]',
+      hi: 'नमस्ते मैम/सर,\nहमने घर पर [बच्चे का नाम], कक्षा [कक्षा], के साथ रोज़ 15 मिनट अंग्रेज़ी शुरू की है। मेरी अंग्रेज़ी ज़्यादा अच्छी नहीं है। क्या आप [कविता या पैराग्राफ़] पढ़कर एक वॉइस नोट भेज सकते हैं, ताकि बच्चा सुनकर दोहराए?\nधन्यवाद,\n[अभिभावक का नाम]',
+    },
+    { type: 'heading', text: 'How will you know it is working?' },
+    {
+      type: 'checklist',
+      title: 'Record one minute today, and one minute after 30 days',
+      items: [
+        'Ask the same question both times: “Tell me about your school.”',
+        'Listen for **longer answers**, not for fewer mistakes.',
+        'Count how many times the child stops to ask “what is this called?” It should fall.',
+        'Notice whether the child starts an English sentence without being asked. Once a week is a big step.',
+        'Never play the recording to guests.',
+      ],
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'TopperRoot has a spoken English course: one short lesson a day with pictures and a Hindi line where needed, then a talk about school, the market or the day. It gives no marks and does not score pronunciation. A parent switches it on, and voice needs its own permission.',
+      href: '/features/english-speaking-practice',
+      label: 'See the English course',
+    },
+  ],
+  hindiSummary: [
+    'आपकी अंग्रेज़ी अच्छी न हो तो भी बच्चा घर पर बोलना सीख सकता है। रोज़ 15 मिनट, एक ही समय, एक ही जगह।',
+    'हर दिन के काम से जुड़े वही वाक्य दोहराइए: उठना, खाना, बाज़ार, सोना।',
+    'गलती पर टोकिए मत। सही वाक्य अपनी बात में बोल दीजिए, बच्चा पकड़ लेगा।',
+    'उच्चारण के लिए मुफ़्त ऑडियो कहानियाँ चलाइए: StoryWeaver और Read Along।',
+    'आज एक मिनट रिकॉर्ड कीजिए और 30 दिन बाद फिर। लंबे जवाब आना ही तरक्की है।',
+  ],
+  faqs: [
+    {
+      question: 'Should we stop speaking Hindi at home?',
+      answer: 'No. A child who tells a story well in Hindi has more to say in English. Keep Hindi, Haryanvi or Punjabi as the language of the house, and give English its own 15 minutes and its own corner.',
+    },
+    {
+      question: 'My child understands but does not answer in English. Is that a problem?',
+      answer: 'It is a normal stage. Children often listen for a good while before they speak. Accept an answer in Hindi, say it back in English once, and go on. Try questions that need only one word.',
+    },
+    {
+      question: 'Do we need to teach grammar?',
+      answer: 'Not to a young child. Hearing the same pattern many times does the work. From about Class 6, a little grammar helps with school papers, but keep it out of the 15 minutes of talking.',
+    },
+  ],
+  sources: [
+    { label: 'How to start teaching kids English at home', publisher: 'British Council, LearnEnglish Kids', url: 'https://learnenglishkids.britishcouncil.org/comment/73406', checkedOn: '2027-01-01' },
+    { label: 'Speaking English at home', publisher: 'British Council, LearnEnglish Kids', url: 'https://learnenglishkids.britishcouncil.org/parents/helping-your-child/speaking-english-home', checkedOn: '2027-01-01' },
+    { label: 'Read at home with StoryWeaver', publisher: 'Pratham Books', url: 'https://storyweaver.org.in/en/v0/read_at_home_with_storyweaver', checkedOn: '2027-01-01' },
+    { label: 'Learn about Read Along', publisher: 'Google, Read Along Help', url: 'https://support.google.com/readalong/answer/12279465', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Want a lesson ready for each day?',
+    text: 'The TopperRoot course picks the level after a short check, and brings old words back on later days.',
+    href: '/features/english-speaking-practice',
+    label: 'See how a lesson works',
+  },
+};

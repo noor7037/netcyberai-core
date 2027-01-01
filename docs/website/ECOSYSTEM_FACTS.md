@@ -42,13 +42,14 @@ from module-status.ts, never as live).
 
 - **No invented numbers.** No counts of schools, students, users, results, percentages or time saved. Numbers on a mock
   screen are example data and live only in `src/demo-fixture/**` (`scripts/check_claims.py` fails otherwise). Prices
-  only from the pricing source; the Family app has **no published price** (say "Ask us about Family plans").
+  only from the pricing source; TopperRoot has **no published price**: say what `src/lib/family/modules.ts` does today (one subject free for
+  each child, the rest with Family Plus, which is not ready) and link /topperroot. Never "Ask us about Family plans".
 - **No names of other companies** (no competitor, no "Canva", no "Aqua", no app store).
-- **Never mention** QR/NFC labels or hardware, Focus Lock, Digital Twin, Automation OS, Payroll, Career Graph as
+- **Never mention** QR/NFC labels or hardware, Digital Twin, Automation OS, Payroll, Career Graph as
   products (spec only).
-- **Mock screens mirror the real product.** The principal dashboard mock (`src/components/showcase/principal/`) shows
-  the real dashboard's sections (`src/components/dashboards/OfficeDashboardView.tsx`) with demo-fixture data. The Family
-  app mock uses the Family app's own colours (warm paper, teal, saffron, plum; no dark blue).
+- **Pictures mirror the real product.** The tour's one school home screen (`src/components/catalog/SchoolHomeExample.tsx`)
+  follows the real dashboard (`src/components/dashboards/OfficeDashboardView.tsx`) with example data. The TopperRoot phone
+  uses the app's own colours (warm paper, teal, saffron, plum; no dark blue). No class rank is ever shown.
 - **Design and access:** tokens from `src/lib/design-tokens.ts` only; AA contrast (`scripts/check_contrast.py`); 44 px
   targets; works at 360, 390, 768, 1024, 1440 with no sideways scroll; motion off under prefers-reduced-motion.
 - **SEO:** each new page has metadata through `buildMetadata`/`pageMeta` (`src/lib/seo`), is in `src/app/sitemap.ts` with

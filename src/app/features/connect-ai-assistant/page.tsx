@@ -1,14 +1,12 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
-import { AnswerFirst } from '@/components/content/AnswerFirst';
-import { StepDiagram } from '@/components/content/StepDiagram';
 import { FaqBlock } from '@/components/content/FaqBlock';
+import { Facts, PageTop } from '@/components/catalog/parts';
+import { CTASection } from '@/components/home/CTASection';
 import { AssistantLogo } from '@/components/mcp/AssistantLogo';
 import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
+import { assistantChat } from '@/demo-fixture/product-pictures';
 import capabilities from '@/content/assistant-capabilities.json';
-import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
-import { en } from '@/lib/i18n/messages/en';
-import { whatsappLink } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.aiAssistants);
@@ -18,31 +16,19 @@ export const metadata = buildMetadata(pageMeta.aiAssistants);
 // panel) and docs/45–47. It is built and running on test schools, not yet switched on for real schools, and the page
 // says so. No "first" claim: other school systems already connect assistants (docs/49 §3).
 
-// What an assistant can look up and prepare, by part of the school: built from src/lib/mcp/tools.ts and held in step by
-// test/mcp/capabilities.test.ts (C622).
-const label = (id: string) => en[`module.${id}` as keyof typeof en] ?? id;
-const names = (areas: Record<string, number>) => Object.keys(areas).map(label).sort((a, b) => a.localeCompare(b));
-// A whole form ('timetable') or one field of it ('students:id_card_template', said as the field's own label).
-const settingLabel = (entry: string) => {
-  const [mod, field] = entry.split(':');
-  if (!field) return label(mod);
-  return SETTINGS_SCHEMAS.find((x) => x.moduleId === mod)?.fields.find((f) => f.key === field)?.label ?? label(mod);
-};
-const reach = [
-  { who: 'Principal and office', reads: names(capabilities.office.reads), drafts: names(capabilities.office.drafts) },
-  { who: 'Teachers, their own classes only', reads: names(capabilities.teacher.reads), drafts: names(capabilities.teacher.drafts) },
+// What an assistant can look up, by part of the school: built from src/lib/mcp/tools.ts and held in step by
+// test/mcp/capabilities.test.ts (C622). Five plain groups; a part is named only while the code really answers for it.
+const GROUPS: { title: string; parts: Record<string, string> }[] = [
+  { title: 'Children and families', parts: { students: 'student records', parents: 'guardians', admissions: 'admission enquiries' } },
+  { title: 'Every day', parts: { attendance: 'attendance', homework: 'homework', timetable: 'the timetable', proxy: 'cover for absent teachers', staff: 'staff leave' } },
+  { title: 'Learning', parts: { academics: 'what was taught', exams: 'exams and results', 'early-warning': 'children who need a look', 'learning-genome': 'a child’s own progress', 'curriculum-gap': 'chapters skipped or not tested', recovery: 'missed homework' } },
+  { title: 'Money and papers', parts: { fees: 'fees, dues and promises', reports: 'reports', compliance: 'the compliance desk' } },
+  { title: 'Parents', parts: { communication: 'notices and replies', pulse: 'the daily class update', ptm: 'parent meetings', events: 'events', complaints: 'complaints' } },
 ];
+const reads = (parts: Record<string, string>) => Object.entries(parts).filter(([id]) => id in capabilities.office.reads).map(([, name]) => name);
 
 const CLAUDE = ASSISTANT_NAMES.claude;
 const GPT = ASSISTANT_NAMES.openai;
-
-const asks = [
-  'What needs my attention today?',
-  'Which families have fees overdue, oldest first?',
-  'Which classes had low attendance this week?',
-  'Which children may be falling behind, and why?',
-  'Prepare a timetable change and show me exactly what changes.',
-];
 
 const steps = [
   {
@@ -65,14 +51,6 @@ const faqs = [
     answer: `${CLAUDE} and ${GPT}, through their custom connector settings. Gemini and others are listed as coming soon until their apps can add a school connector. Which of each assistant’s plans allow custom connectors is decided by its maker, so check your own plan.`,
   },
   {
-    question: 'Do children’s names go to the AI company?',
-    answer: 'No. A student appears to the assistant as a short code such as [SK7Q2MX], never by name, and phone numbers, Aadhaar, APAAR and admission numbers are left out. Your screen in SchoolingRoot still shows the real names.',
-  },
-  {
-    question: 'Can the assistant change our records on its own?',
-    answer: 'No. It can only prepare a change, which SchoolingRoot first tries out and rolls back. The change goes live only when a person with the right role approves it in the school app, and SchoolingRoot checks again that nothing has changed since it was prepared.',
-  },
-  {
     question: 'Can teachers connect too?',
     answer: 'Only if the principal switches teachers on. Each teacher then connects with their own sign-in and sees only their own classes. Switching teachers off ends their connections at once.',
   },
@@ -86,98 +64,104 @@ const faqs = [
   },
 ];
 
+const STAYS = [
+  { title: 'Children appear as codes', detail: 'A student reaches the assistant as a short code such as [SK7Q2MX], never by name. Phone numbers, Aadhaar, APAAR and admission numbers are left out.' },
+  { title: 'A change waits for a person', detail: 'The assistant can prepare a change. SchoolingRoot tries it, rolls it back, shows what would be different, and waits for someone with the right role.' },
+  { title: 'Some doors stay shut', detail: 'Salaries, payments, the day’s attendance, logins, consent, files, and anything that sends a message to a parent are closed to every assistant.' },
+  { title: 'The school can see it', detail: 'An activity list shows what kind of lookup was made, how many rows and when, for 30 days. It never keeps the question or the answer.' },
+];
+
 export default function ConnectAiAssistantPage() {
   return (
-    <Container reading className="flex flex-col gap-12 py-12">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">Ask your AI assistant about your school</h1>
-        <AnswerFirst>
-          A principal can connect {CLAUDE} or {GPT} to SchoolingRoot in three steps and ask about attendance, fees and
-          children who need help in plain words. The assistant sees only what the person’s role allows, never a
-          child’s name, and any change it prepares waits for a person to approve it inside SchoolingRoot.
-        </AnswerFirst>
-        <div className="flex flex-wrap items-center gap-4 pt-2 text-sm text-slate" aria-label="Assistants that can connect">
-          <span className="inline-flex items-center gap-2">
-            <AssistantLogo id="claude" className="h-6 w-6" />
-            {CLAUDE}
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <AssistantLogo id="openai" className="h-6 w-6" />
-            {GPT}
-          </span>
-          <span className="text-slate/80">Gemini and others when their apps allow it</span>
-        </div>
-      </div>
-
-      <div>
-        <h2 className="text-xl font-bold text-slate">What a principal can ask</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
-          {asks.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
-        <h2 className="text-xl font-bold text-slate">How connecting works</h2>
-        <div className="mt-6">
-          <StepDiagram steps={steps} />
-        </div>
-      </div>
-
-      <div data-assistant-reach>
-        <h2 className="text-xl font-bold text-slate">What an assistant can look up and prepare</h2>
-        <p className="mt-2 text-base leading-relaxed text-slate">
-          This list is built from the code that answers the assistant, so it changes only when the product does. Every change it prepares waits for a
-          person to approve it in SchoolingRoot.
-        </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {reach.map((r) => (
-            <div key={r.who} className="rounded-lg border border-slate/15 bg-white p-5">
-              <h3 className="text-base font-bold text-slate">{r.who}</h3>
-              <p className="mt-3 text-sm font-semibold text-slate">Looks up</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate">{r.reads.join(', ')}</p>
-              <p className="mt-3 text-sm font-semibold text-slate">Prepares changes in</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate">{r.drafts.join(', ')}</p>
+    <>
+      <PageTop
+        label="For schools"
+        badge={<span className="rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold-deep">Runs on test schools</span>}
+        title="Ask about your school in plain words"
+        lead={`Connect ${CLAUDE} or ${GPT}, ask “Which fees are overdue?”, and get an answer from your own records. No child’s name leaves the school. It is not switched on for real schools yet.`}
+        actions={
+          <>
+            <Button href="/book-demo" variant="secondary">
+              Book a demo
+            </Button>
+            <span className="flex items-center gap-4 text-sm text-slate">
+              <span className="inline-flex items-center gap-2">
+                <AssistantLogo id="claude" className="h-6 w-6" /> {CLAUDE}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <AssistantLogo id="openai" className="h-6 w-6" /> {GPT}
+              </span>
+            </span>
+          </>
+        }
+        picture={
+          <figure className="min-w-0">
+            <div className="space-y-4 rounded-3xl border border-slate/10 bg-white p-5 shadow-xl shadow-sapphire/5">
+              <p className="ml-10 rounded-2xl rounded-tr-none bg-royal/10 px-4 py-3 text-slate">{assistantChat.ask}</p>
+              <div className="mr-4 rounded-2xl rounded-tl-none bg-off-white px-4 py-3 text-slate">
+                <p>{assistantChat.answer}</p>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {assistantChat.rows.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              </div>
+              <p className="ml-10 rounded-2xl rounded-tr-none bg-royal/10 px-4 py-3 text-slate">{assistantChat.then}</p>
+              <p className="mr-4 rounded-2xl rounded-tl-none bg-off-white px-4 py-3 text-slate">{assistantChat.prepared}</p>
             </div>
-          ))}
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-slate">
-          Module settings a principal’s assistant may prepare: {capabilities.settings.map(settingLabel).join(', ')}. Closed to every assistant: payroll and
-          salaries, files and downloads, logins and passwords, consent, payments, and anything that sends a message to parents.
-        </p>
-      </div>
+            <figcaption className="mt-4 text-center text-sm text-slate/70">
+              <span className="font-semibold text-slate">Example.</span> The codes stand for children, whose names stay in the school.
+            </figcaption>
+          </figure>
+        }
+      />
 
-      <div>
-        <h2 className="text-xl font-bold text-slate">Built so the school stays in charge</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
-          <li>Each person connects with their own sign-in; there is no shared school key.</li>
-          <li>Every question is checked live against the person’s current role, the school’s switch and the connection itself.</li>
-          <li>Children appear as short codes, never by name; contact details and ID numbers are left out.</li>
-          <li>Answers are kept short: at most 25 rows a list, so a whole register never leaves in one answer.</li>
-          <li>Changes are prepared, tried and rolled back, then approved by a person inside SchoolingRoot.</li>
-          <li>The school sees each assistant’s activity: what kind of lookup, which part of the school, how many rows, and when. Never the question or the answer.</li>
-        </ul>
-      </div>
+      <section aria-labelledby="steps-title" className="bg-white">
+        <Container className="py-16">
+          <h2 id="steps-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            Three steps to connect
+          </h2>
+          <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="border-t border-slate/15 pt-5">
+                <span aria-hidden="true" className="text-sm font-bold text-royal">{i + 1}</span>
+                <h3 className="mt-1 text-lg font-bold text-slate">{s.title}</h3>
+                <p className="mt-2 text-slate">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
 
-      <div>
-        <h2 className="text-xl font-bold text-slate">Frequently asked questions</h2>
-        <div className="mt-6">
+      <section aria-labelledby="reach-title" data-assistant-reach className="bg-off-white">
+        <Container className="py-16">
+          <h2 id="reach-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            What you can ask about
+          </h2>
+          <dl className="mt-6 divide-y divide-slate/10 border-y border-slate/10">
+            {GROUPS.map((g) => (
+              <div key={g.title} className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-6">
+                <dt className="font-bold text-slate">{g.title}</dt>
+                <dd className="text-slate sm:col-span-2">{reads(g.parts).join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 max-w-3xl text-sm text-slate/70">Each person connects with their own sign-in and sees only what their role allows. A teacher, once the principal allows teachers, sees only their own classes.</p>
+        </Container>
+      </section>
+
+      <Facts title="The school stays in charge" items={STAYS} />
+
+      <section aria-labelledby="faq-title" className="bg-white">
+        <Container reading className="py-16">
+          <h2 id="faq-title" className="mb-6 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            Questions
+          </h2>
           <FaqBlock items={faqs} />
-        </div>
-      </div>
-
-      <div className="rounded-lg bg-sapphire p-8 text-off-white">
-        <h2 className="text-xl font-bold">See it with your own assistant</h2>
-        <p className="mt-2 text-off-white/90">Message us on WhatsApp and we will connect an assistant to a test school with you.</p>
-        <div className="mt-4">
-          <Button href={whatsappLink('Hi, I would like to see an AI assistant connected to SchoolingRoot.')} variant="secondary">
-            Book a demo
-          </Button>
-        </div>
-      </div>
-
+        </Container>
+      </section>
+      <CTASection />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.aiAssistants)) }} />
-    </Container>
+    </>
   );
 }

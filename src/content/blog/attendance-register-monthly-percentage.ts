@@ -1,0 +1,188 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'attendance-register-monthly-percentage',
+  title: 'Attendance Register: How to Work Out the Monthly Percentage',
+  description:
+    'The attendance percentage formula for a class register, worked out for a class of 40 with one late joiner and one TC, half days, Excel formulas and a check.',
+  line: 'One formula, a class of 40 worked out, and the Excel version.',
+  keyword: 'attendance register format percentage formula',
+  topic: 'exams',
+  audience: 'class teachers and the school office',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '40', label: 'children, one month worked out' },
+  answerFirst:
+    'Add up the days each child was present. Add up the days each child could have been present. Divide the first total by the second and multiply by 100. For a full class that second total is children × working days, but a child who joined or left in the month counts only for the days on the roll.',
+  atAGlance: [
+    { label: 'Formula', value: 'Total days present ÷ total days possible × 100' },
+    { label: 'Leave with an application', value: 'Still not present. It explains the absence, it does not erase it' },
+    { label: 'Holidays and Sundays', value: 'Not counted at all' },
+    { label: 'CBSE board classes', value: 'At least 75%, counted on classes held from the day teaching begins[^1]' },
+    { label: 'Working days in a year', value: '200 for Classes 1 to 5, 220 for Classes 6 to 8[^2]' },
+  ],
+  body: [
+    { type: 'heading', text: 'What does one week look like in the register?' },
+    {
+      type: 'table',
+      caption: 'Example: five children, six working days',
+      wide: true,
+      columns: ['Roll', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Present', 'Possible', 'Percentage'],
+      rows: [
+        ['1', 'P', 'P', 'P', 'P', 'P', 'P', '6', '6', '100%'],
+        ['2', 'P', 'A', 'P', 'P', 'P', 'P', '5', '6', '83.3%'],
+        ['3', 'P', 'P', 'HD', 'P', 'P', 'P', '5.5', '6', '91.7%'],
+        ['4', 'A', 'A', 'L', 'L', 'P', 'P', '2', '6', '33.3%'],
+        ['5', '', '', '', 'P', 'P', 'P', '3', '3', '100%'],
+        ['**Class**', '', '', '', '', '', '', '**21.5**', '**27**', '**79.6%**'],
+      ],
+      note: 'P present, A absent, L leave, HD half day. Roll 5 joined on Thursday, so the boxes before that stay empty. The marks are an example. For Classes 10 and 12 CBSE’s minimum is 75%.[^1]',
+    },
+    {
+      type: 'paragraph',
+      text: 'Look at the last row. It is not the average of the five percentages above it, which would come to 81.7. It is 21.5 divided by 27. This is where many registers go wrong.',
+    },
+    { type: 'heading', text: 'How do you work it out for a class of 40?' },
+    {
+      type: 'example',
+      title: 'Example: Class 6-B, a month of 24 working days',
+      given: [
+        { label: 'On the roll all month', value: '38 children, present 826 days in all' },
+        { label: 'Roll 39, joined on the 11th working day', value: '14 days possible, 13 present' },
+        { label: 'Roll 40, took a TC after the 6th day', value: '6 days possible, 5 present' },
+      ],
+      lines: [
+        { text: 'Days possible, full-month children', sum: '38 × 24 = 912' },
+        { text: 'Days possible, all', sum: '912 + 14 + 6 = 932' },
+        { text: 'Days present, all', sum: '826 + 13 + 5 = 844' },
+        { text: 'The class’s percentage', sum: '844 ÷ 932 × 100 = 90.6%' },
+        { text: 'Average children present each day', sum: '844 ÷ 24 = 35.2' },
+      ],
+      result: 'Class 6-B’s attendance for the month is 90.6%.',
+      note: 'Example figures. If you use 40 × 24 = 960 by habit, you get 87.9%, almost three points too low. CBSE works on the same idea for board classes: classes held, from the day teaching began.[^1]',
+    },
+    { type: 'heading', text: 'What is the formula in Excel?' },
+    {
+      type: 'paragraph',
+      text: 'Put roll numbers in column A, names in B and the working days in columns C to AA, which holds 25 days. Children are in rows 5 to 44. Do not make a column for a holiday, and leave a box empty for a day the child was not on the roll.',
+    },
+    {
+      type: 'table',
+      caption: 'Four formulas, then drag down',
+      columns: ['Cell', 'What it gives', 'Type this'],
+      rows: [
+        ['AB5', 'Days present', '=COUNTIF(C5:AA5,"P")+COUNTIF(C5:AA5,"HD")/2'],
+        ['AC5', 'Days possible', '=COUNTA(C5:AA5)'],
+        ['AD5', 'The child’s percentage', '=AB5/AC5'],
+        ['AD45', 'The class’s percentage', '=SUM(AB5:AB44)/SUM(AC5:AC44)'],
+      ],
+      note: 'Set column AD to the Percentage format with one decimal. If a box holds a space instead of nothing, COUNTA counts it, so press Delete and not the space bar.',
+    },
+    { type: 'heading', text: 'Which days and marks cause the trouble?' },
+    {
+      type: 'table',
+      caption: 'How to treat each one',
+      columns: ['Case', 'Counts as', 'Note'],
+      rows: [
+        ['Leave with an application', 'Not present', 'Write L, so that you know the reason is on file. CBSE wants every absence in board classes backed by a written request[^3]'],
+        ['Half day', 'Half', 'Only if your school has a written rule for it. Otherwise choose P or A'],
+        ['Came late', 'Present', 'Keep late marks in a separate column'],
+        ['Away for an authorised tournament, NCC or NSS', 'Present, in CBSE board classes', 'CBSE counts these days, with the travel, as full attendance.[^1] Keep the letter'],
+        ['Rain holiday declared that morning', 'Not a working day', 'Cut the whole column, even if ten children came'],
+        ['Exam day', 'Working day', 'Mark it from the exam hall sheet'],
+        ['Joined from another recognised school', 'From the day of joining, for your month', 'For the CBSE year figure, attendance at the old school is added.[^1] Ask for it with the TC'],
+      ],
+    },
+    { type: 'heading', text: 'Can you average the months to get the year?' },
+    {
+      type: 'example',
+      title: 'Example: a child with a bad June and a good July',
+      given: [
+        { label: 'June', value: '4 present out of 8' },
+        { label: 'July', value: '24 present out of 25' },
+      ],
+      lines: [
+        { text: 'Averaging the two percentages (wrong)', sum: '(50 + 96) ÷ 2 = 73%' },
+        { text: 'Adding the days (right)', sum: '(4 + 24) ÷ (8 + 25) = 28 ÷ 33 = 84.8%' },
+      ],
+      result: 'The child is at 84.8%, not 73%.',
+      note: 'Example figures. A short month and a long month do not weigh the same. With CBSE’s line at 75%,[^1] this mistake would send a worrying letter to the wrong home.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: '74.7 is not 75',
+      text: 'A child present on 165 of 221 days is at 74.7%. One more day, 166, makes 75.1%. CBSE’s minimum is 75%,[^1] so near the line count days and never round up. For a child who is short, our guide to the [CBSE 75% rule](/blog/attendance-recovery-plan-for-exam-eligibility) has the dates and papers.',
+    },
+    { type: 'heading', text: 'How do you close the month in ten minutes?' },
+    {
+      type: 'checklist',
+      title: 'Last working day, before you go home',
+      items: [
+        'No empty box for a child who was on the roll.',
+        'Working days agree with the office. All sections of a class must show the same number.',
+        'The sum of the daily totals at the foot equals the sum of the children’s totals at the side. If these two agree, the register is right.',
+        'Corrections are one line through the old mark, with initials. No whitener.',
+        'Children below 80% are on a short list, with the reason if you know it.',
+        'Signed by you, then by the principal or the person named for it. CBSE asks for daily entries and both signatures in its schools, and may check by surprise.[^3]',
+      ],
+    },
+    {
+      type: 'tool',
+      slug: 'attendance-recovery-planner',
+      text: 'For one child near the line: type the days present, absent and left, and see how many more days are needed and how many can still be missed.',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot the class teacher marks attendance on a phone or computer, and the office sees each class and each child without adding up a page.',
+      href: '/products/attendance-safety',
+      label: 'See attendance',
+    },
+  ],
+  hindiSummary: [
+    'महीने का प्रतिशत = सब बच्चों की कुल हाज़िरी ÷ कुल संभव दिन × 100।',
+    'जो बच्चा बीच महीने में आया या टीसी लेकर गया, उसके सिर्फ़ उतने दिन गिनें जितने दिन उसका नाम रजिस्टर में था।',
+    'छुट्टी की अर्ज़ी से गैरहाज़िरी की वजह पता चलती है, पर वह हाज़िरी नहीं बनती।',
+    'साल का प्रतिशत निकालने के लिए महीनों का औसत न लें। सारे दिन जोड़कर भाग दें।',
+    '74.7% को 75% न मानें। दिन गिनें।',
+  ],
+  faqs: [
+    {
+      question: 'Should boys and girls be totalled separately?',
+      answer: 'If your department’s register has separate lines, yes, because its returns ask for them. Work out present and possible days for each group in the same way, then add the days, not the percentages, for the class.',
+    },
+    {
+      question: 'What if the teacher forgot to mark one day?',
+      answer: 'Do not fill it from memory a week later. Ask the subject teachers of that day and the bus or diary record, fill it with the principal’s initials, and write the reason in the remarks.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Examination bye-laws: regular candidates and attendance (rules 13 and 14)',
+      publisher: 'CBSE',
+      url: 'https://www.cbse.gov.in/examin~1/regularc.htm',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'RTE Act 2009, Schedule: working days and hours',
+      publisher: 'AdvocateKhoj, text of the Act',
+      url: 'https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/schedule.php',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Strict compliance with attendance rules, August 2025 (PDF)',
+      publisher: 'CBSE',
+      url: 'https://www.cbse.gov.in/cbsenew/documents/Strict_Compliance_attendance_Eligibility_05082025.pdf',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'One child is close to the line?',
+    text: 'See how many days they must attend from today, and print the plan for the family.',
+    href: '/free-tools/attendance-recovery-planner',
+    label: 'Open the attendance planner',
+  },
+};

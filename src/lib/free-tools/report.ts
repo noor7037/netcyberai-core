@@ -1,8 +1,8 @@
 import { hasProfile, schoolHeaderLines, type SchoolProfile } from './school-profile';
 
 // The one report shape every free tool produces. The same object renders
-// on screen (ReportView), in the print view, into the 300 DPI PDF
-// (src/lib/pdf/report-canvas.ts) and into CSV, so the four can never
+// on screen (ReportView), in the print view, into the PDF
+// (src/lib/pdf/report-sheet.ts) and into CSV, so the four can never
 // disagree with each other.
 
 export type ReportTone = 'good' | 'warn' | 'bad' | 'neutral';
@@ -27,6 +27,7 @@ export interface ReportSchool {
   lines: string[];
   logo?: string;
   logoAspect?: number;
+  accent?: string; // the school's own colour
 }
 
 export interface ToolReport {
@@ -46,7 +47,7 @@ export function withSchool(report: ToolReport, p: SchoolProfile): ToolReport {
   if (!hasProfile(p)) return report;
   return {
     ...report,
-    school: { name: p.schoolName.trim(), lines: schoolHeaderLines(p), ...(p.logo ? { logo: p.logo, logoAspect: p.logoAspect } : {}) },
+    school: { name: p.schoolName.trim(), lines: schoolHeaderLines(p), ...(p.colour ? { accent: p.colour } : {}), ...(p.logo ? { logo: p.logo, logoAspect: p.logoAspect } : {}) },
   };
 }
 

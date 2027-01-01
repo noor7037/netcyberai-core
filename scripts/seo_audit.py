@@ -634,7 +634,8 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
         faq_blocks = [b for b in parsed_blocks if b.get("@type") == "FAQPage"]
         if faq_blocks:
             n = len(faq_blocks[0].get("mainEntity", []))
-            fewest = 2 if "standard: 2," in blog_source(route) else 4
+            # Three true questions beat four with one made up to fill the row; a guide in the new form may hold two.
+            fewest = 2 if "standard: 2," in blog_source(route) else 3
             if not (fewest <= n <= 6):
                 problems.append(Problem(route, "FAQPage question count", f"{fewest}-6", str(n)))
 
@@ -696,12 +697,13 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
     # 8. Answer-block length (PROXY -- see report) -----------------------
     if p.first_p_text:
         word_count = len(p.first_p_text.split())
-        if not (40 <= word_count <= 60):
+        # 15 words is one useful sentence; the old floor of 40 made every page open with a dense block (website audit, 1 Jan 2027).
+        if not (15 <= word_count <= 60):
             problems.append(
                 Problem(
                     route,
                     "answer-block word count (proxy: first <p>, NOT a self-containment check)",
-                    "40-60 words",
+                    "15-60 words",
                     f"{word_count} words",
                 )
             )

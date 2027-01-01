@@ -47,8 +47,11 @@ export function useReportPdf({ report, lang, fileBase, rulesUpdated, sourcePath 
     setBusy(true);
     setProblem('');
     try {
-      const { reportPdf } = await import('@/lib/pdf/report-canvas');
-      const blob = await reportPdf(report, { generatedOn: today, rulesUpdated, sourceLine: `${siteHost}${sourcePath}` });
+      const meta = { generatedOn: today, rulesUpdated, sourceLine: `${siteHost}${sourcePath}`, accent: report.school?.accent };
+      const { canDraw, reportSheets } = await import('@/lib/pdf/report-sheet');
+      const blob = canDraw(report)
+        ? await (await import('@/lib/certificates/sheet/browser')).sheetsToPdf(reportSheets(report, meta), report.title)
+        : await (await import('@/lib/pdf/report-canvas')).reportPdf(report, meta);
       const name = safeFilename(fileBase, 'pdf');
       const shared = window.matchMedia('(pointer: coarse)').matches && (await shareFile(blob, name, report.title));
       if (!shared) downloadBlob(blob, name);

@@ -14,14 +14,14 @@ import {
 // Emails the app sends itself (C97). Every value that came from a form is
 // HTML-escaped: a school name is data, never markup.
 
-export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'ai_paid_limit' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
-export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'ai_paid_limit', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
+export type EmailTemplate = 'application_code' | 'lead_received' | 'new_enquiry' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'ai_paid_limit' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
+export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'new_enquiry', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'ai_paid_limit', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
-// What NetCyberAI does for a school, in one sentence, word for word from the catalogue's School Record module
+// What NetCyberAI does for a school, in one sentence, word for word from the catalogue's School records page
 // (src/content/catalog.ts; test/control/lead-reply.test.ts checks it is still there). No numbers, no claims.
-export const WHAT_WE_DO = 'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record.';
+export const WHAT_WE_DO = 'In SchoolingRoot, attendance, fees, report cards, ID cards and the transfer certificate all read the same student record, so your office never copies a name from one register to another.';
 // Devanagari anywhere in the text: the lead wrote in Hindi (or Marathi, Nepali), so the reply offers Hindi.
 export const hasDevanagari = (text: string) => /[\u0900-\u097F]/.test(text);
 
@@ -121,6 +121,23 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
             `<p>To add anything, reply to this email.</p>`
         ),
         text: `Hello ${name},\n${none ? 'We received your message.' : `We received your request for ${school}.`}\nA person from our team will reply by phone or email within one working day.\nTo add anything, reply to this email.`,
+      };
+    }
+    // To the founder when an enquiry arrives (C693). No phone number and no name of the person: those stay in Control.
+    case 'new_enquiry': {
+      const school = str(data, 'schoolName');
+      const link = str(data, 'leadUrl');
+      const call = data.phoneOnly === true;
+      const next = call ? 'They left a phone number and no email, so they have had no reply yet. Please call them.' : 'They have been sent a short email that we received it.';
+      return {
+        subject: `New enquiry: ${school}`,
+        html: wrap(
+          `<p>An enquiry arrived from the website:</p>` +
+            `<p><strong>${escapeHtml(school)}</strong></p>` +
+            `<p>${next}</p>` +
+            `<p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open it in the Control Plane</a></p>`
+        ),
+        text: `New enquiry from the website: ${school}\n${next}\nOpen: ${link}`,
       };
     }
     // The first reply to a new lead (W12-F), two minutes after lead_received, signed by the founder: thanks, what we

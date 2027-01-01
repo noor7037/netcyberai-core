@@ -125,3 +125,23 @@ export function processImage(img: HTMLImageElement, adj: ImageAdjust, maxSide = 
   }
   return { src: out.toDataURL('image/png'), aspect: out.width / out.height };
 }
+
+// A child's photo for an identity card: cut to the card's 4 by 5 shape from the middle, a little above centre where the
+// face is, and small enough that a whole class fits in one file.
+export async function photoForCard(file: File): Promise<string> {
+  const bad = await validateImageFile(file);
+  if (bad) throw new Error(bad);
+  const img = await decodeImage(file);
+  const [W, H] = [img.naturalWidth, img.naturalHeight];
+  const w = Math.min(W, (H * 4) / 5);
+  const h = (w * 5) / 4;
+  const c = document.createElement('canvas');
+  c.width = 260;
+  c.height = 325;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, (W - w) / 2, (H - h) * 0.35, w, h, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.86);
+}

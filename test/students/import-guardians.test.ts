@@ -4,7 +4,8 @@ import { createTestDb, type TestDb } from '../db/pglite-harness';
 import type { Sql } from '@/lib/jobs/types';
 import { importStudentRecords, readStudentCsv } from '@/lib/import/run-import';
 import { basicRowErrors, readRowGuardian } from '@/lib/import/rules';
-import { checkImportCsv } from '@/lib/free-tools/import-check';
+import { readStudentList } from '@/lib/free-tools/list/columns';
+import { importReadyCsv } from '@/lib/free-tools/student-list';
 
 // The student import adds and links guardians from the file's own guardian columns, on real Postgres (PGlite) with
 // every migration: one guardian a phone number (siblings share one), linked to each student; consent is never
@@ -55,11 +56,11 @@ describe('guardian columns: the shared row rules (importer and free checker)', (
     expect(readRowGuardian({ guardian_phone: '9811122233' })).toEqual({ errors: [], guardian: null });
     expect(readRowGuardian({ guardian_email: 'x@example.in' })).toEqual({ errors: [], guardian: null });
   });
-  it('the free checker knows and checks the same columns', () => {
-    const r = checkImportCsv('name,guardian_name,guardian_relation,guardian_phone,guardian_email\nAarav,Sunita,mother,9811122233,\nRiya,Ravi,uncle,123,\n', '2026-11-21');
-    expect(r.unknownColumns).toEqual([]);
-    expect(r.okRows).toBe(1);
-    expect(r.rowIssues[0].errors).toEqual(['guardian_phone must be a 10-digit Indian mobile number starting 6, 7, 8 or 9', 'guardian_relation must be mother, father, guardian or other']);
+  it('the free check’s clean file is one this import takes, guardians included', () => {
+    const csv = importReadyCsv(readStudentList([['Student Name', 'Class', 'Father', 'Mobile No', 'DOB'], ['Aarav', '5-A', 'Ravi', '98111 22233', '23/04/2015'], ['Riya', '5-A', 'Sunil', '123', '']]));
+    const { records } = readStudentCsv(csv);
+    expect(records.map((r) => basicRowErrors(r))).toEqual([[], []]);
+    expect(readRowGuardian(records[0]).guardian).toEqual({ name: 'Ravi', relation: 'father', phone: '9811122233', email: null });
   });
 });
 

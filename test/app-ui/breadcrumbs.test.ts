@@ -54,10 +54,10 @@ describe('siteTrail', () => {
     expect(t!.items[0].href).toBe('/products');
     expect(t!.parent).toBe('/products');
   });
-  it('Resources › Blog › a post', () => {
+  it('Blog › a post', () => {
     const t = siteTrail('/blog/why-parents-dont-check-school-apps');
-    expect(labels(t!.items)).toEqual(['Resources', 'Blog', 'Why parents dont check school apps']);
-    expect(t!.items.map((c) => c.href)).toEqual(['/resources', '/blog', undefined]);
+    expect(labels(t!.items)).toEqual(['Blog', 'Why parents dont check school apps']);
+    expect(t!.items.map((c) => c.href)).toEqual(['/blog', undefined]);
     expect(t!.parent).toBe('/blog');
   });
   it('a page that is a section of its own goes up to the home page', () => {

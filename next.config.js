@@ -15,6 +15,34 @@ const FAMILY_FRAME_HOSTS = [
   'demonstrations.wolfram.com',
 ];
 
+// A page that was removed or merged, and the page that answers the same need now.
+const FOLDED_PAGES = {
+  '/products/communication': '/products/parent-engagement',
+  '/solutions/finance': '/products/fees-billing',
+  '/features/teacher-impact-card-principal-only': '/products/ai-insights',
+  '/features/parent-weekly-confidence-brief': '/features/daily-learning-pulse-hinglish',
+  '/features/haryana-form-6-fee-advisory': '/blog/haryana-form-6-fee-hike-compliance-guide',
+  '/features/your-own-syllabus': '/features/study-chapters-labs',
+  '/features/draw-studio': '/topperroot',
+  '/features/family-app-getting-started': '/topperroot',
+  '/blog/fair-teacher-workload-and-substitution': '/blog/timetable-clashes-and-substitution',
+  '/resources': '/support',
+  '/resources/guides': '/blog',
+  '/resources/help-center': '/help',
+  '/resources/faqs': '/support',
+  '/resources/case-studies': '/product-tour',
+  '/resources/webinars': '/book-demo',
+  '/resources/videos': '/product-tour',
+  '/resources/compliance': '/security/data-ownership',
+  '/resources/api-docs': '/security/data-ownership',
+  '/resources/release-notes': '/product-tour',
+  // Guides taken into a fuller one.
+  '/blog/school-notices-paper-diary-to-whatsapp': '/blog/school-notice-to-parents-format',
+  '/blog/how-to-measure-what-parents-actually-open': '/blog/why-parents-dont-check-school-apps',
+  '/blog/coaching-centre-vs-school-erp-same-engine-different-data-model': '/blog/school-erp-vs-app-vs-ecosystem',
+  '/blog/fee-recovery-sequence-d3-to-d7-playbook': '/blog/automate-school-fee-reminders-whatsapp-upi-india',
+};
+
 const nextConfig = {
   // tesseract.js (src/lib/capture/ocr.ts, Prompt F Task 3) spawns its
   // Node worker via `new Worker(workerPath)` with a path computed at
@@ -168,6 +196,10 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
         ],
       },
+      // The open chapters' own files (C711): the page about each chapter is the one to find in a search.
+      { source: '/open-chapters/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      // The founder's presentation decks: example numbers, and some slides of things not built yet. Served, never indexed.
+      { source: '/showcase/:deck(schoolingroot-.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       {
         source: '/results/:path*',
         headers: [
@@ -210,8 +242,8 @@ const nextConfig = {
       '/free-tools/:path*',
       '/blog',
       '/blog/:path*',
-      '/resources',
-      '/resources/:path*',
+      '/help',
+      '/help/:path*',
       '/about',
       '/brochure',
       '/product-tour',
@@ -220,6 +252,8 @@ const nextConfig = {
       '/compare/:path*',
       '/hi',
       '/hi/:path*',
+      '/topperroot',
+      '/topperroot/:path*',
       '/school-app',
       '/teacher-app',
       '/register-school',
@@ -235,24 +269,39 @@ const nextConfig = {
     }));
 
     return [
+      ...Object.entries(FOLDED_PAGES).map(([source, destination]) => ({ source, has: netcyberaiHost, destination: `https://www.schoolingroot.com${destination}`, permanent: true })),
       // NetCyberAI's own home (C602): on netcyberai.com the front page is the company's page, which leads to
       // SchoolingRoot; every other app path on that host (sign-in, /family, /app, links already sent) is unchanged.
       { source: '/', has: netcyberaiHost, destination: '/company', permanent: false },
       { source: '/demo', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/product-tour', permanent: true },
       { source: '/security', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/data-ownership', permanent: true },
       { source: '/security/:path*', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/:path*', permanent: true },
+      // TopperRoot has one page of its own (website audit, 1 Jan 2027). Before the list below, so an old link on
+      // netcyberai.com still takes one hop.
+      ...['/products/family-app', '/solutions/families'].flatMap((source) => [
+        { source, has: netcyberaiHost, destination: 'https://www.schoolingroot.com/topperroot', permanent: true },
+        { source, destination: '/topperroot', permanent: true },
+      ]),
       ...schoolingRootMarketingRedirects,
       // One page for a school that wants to talk to us: Get started and Start a pilot are part of Book a demo now.
       ...['/get-started', '/start-pilot'].flatMap((source) => [
         { source, has: netcyberaiHost, destination: 'https://www.schoolingroot.com/book-demo', permanent: true },
         { source, destination: '/book-demo', permanent: true },
       ]),
+      // Pages folded into a truer one (the website audit, 1 Jan 2027). Each goes straight to where its subject lives now, on
+      // both hosts in one hop; /products/family-app and /solutions/families go to /topperroot beside that page's own rules.
+      ...Object.entries(FOLDED_PAGES).map(([source, destination]) => ({ source, destination, permanent: true })),
       { source: '/demo', destination: '/product-tour', permanent: true },
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },
       { source: '/free-tools/attendance-calculator', destination: '/free-tools/attendance-recovery-planner', permanent: true },
-      { source: '/free-tools/fee-reminder-message', destination: '/free-tools/fee-leakage-calculator', permanent: true },
       { source: '/free-tools/daily-pulse-message', destination: '/features/daily-learning-pulse-hinglish', permanent: true },
+      // Tools that did the same job are one tool now.
+      { source: '/free-tools/school-payroll-planner', destination: '/free-tools/school-operations-cost-calculator', permanent: true },
+      { source: '/free-tools/teacher-workload-planner', destination: '/free-tools/timetable-clash-checker', permanent: true },
+      { source: '/free-tools/admission-revenue-planner', destination: '/free-tools/school-capacity-planner', permanent: true },
+      { source: '/free-tools/student-import-checker', destination: '/free-tools/student-data-check', permanent: true },
+      { source: '/free-tools/admissions-enquiry-tracker', destination: '/free-tools/school-admission-form-maker', permanent: true },
       // W14-D: the AI marking screens are one address a paper's own (the review list and the scripts are that page); the old
       // paths a person types land there, or on the exams list when no paper is named.
       { source: '/app/exams/papers/:paperId/marking/review', destination: '/app/exams/papers/:paperId/marking', permanent: false },

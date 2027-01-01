@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/visual/Icons';
 import { CERT_EXAMPLES, CERT_SCHOOL_EXAMPLE } from '@/demo-fixture/certificate-examples';
 import { issuedFrom, nextNumber, numbersInSequence, registerRows, selectDefaults, type Issued } from '@/lib/certificates/bulk';
@@ -11,7 +11,7 @@ import { academicYear, unrecorded } from '@/lib/certificates/sheet/data';
 import { sheetSvg } from '@/lib/certificates/sheet/svg';
 import { AREAS, SUBJECTS, firstNumber, problemsOf, readCells, readSentence, splitFields } from '@/lib/certificates/studio-form';
 import { EMPTY_SETTINGS, profileLogo, profileSignature, readSettings, schoolValues, writeSettings, type StudioSettings } from '@/lib/certificates/studio-settings';
-import { formatDate } from '@/lib/certificates/words';
+import { MONTH_NAMES, formatDate } from '@/lib/certificates/words';
 import { hasProfile } from '@/lib/free-tools/school-profile';
 import { downloadBlob, safeFilename, shareFile } from '@/lib/pdf/browser';
 import { indiaDate } from '@/lib/time/india';
@@ -25,7 +25,7 @@ import { SheetFonts, SheetThumb, SheetView } from './SheetView';
 import { AfterDownload, ExampleNote, MoreDetails, ToolFrame, inputCls, panelCls } from './ToolFrame';
 import { useSchoolProfile } from './useSchoolProfile';
 
-// The seven school documents. The page opens on a finished example; the first letter typed turns it into the school's
+// The nine school documents. The page opens on a finished example; the first letter typed turns it into the school's
 // own. Student details, photos and stamps live only in this component's memory: no upload, nothing stored. The school's
 // details (school-profile.ts) and the next number, layout and language (studio-settings.ts) stay in this browser.
 
@@ -34,6 +34,8 @@ const BEFORE = {
   bonafide: 'bonafide certificate',
   character: 'character certificate',
   study: 'study certificate',
+  birth: 'date of birth certificate',
+  salary: 'salary slip',
   marksheet: 'report card',
   'fee-receipt': 'fee receipt',
   achievement: 'certificate',
@@ -43,7 +45,16 @@ const SENTENCE: Partial<Record<CertType, string>> = {
   bonafide: 'Diya Nair daughter of Suresh Nair, class 7 B, adm 54, to open a bank account',
   study: 'Rohan Das son of Amit Das, class 6 C, adm 140, for a scholarship application',
   character: 'Kabir Singh ward of Harpreet Singh, class 12',
+  birth: 'Ananya Iyer daughter of Suresh Iyer and Lakshmi Iyer, adm 131, DOB 14/9/2013',
 };
+
+// Bonafide and study certificates are one tool with one choice: the same boxes, two names offices ask for. Each has
+// its own page, because people search for both, and each page opens on its own.
+const LETTERS: { type: CertType; name: string }[] = [
+  { type: 'bonafide', name: 'Bonafide certificate' },
+  { type: 'study', name: 'Study certificate' },
+];
+const SHARED = ['studentName', 'relation', 'parentName', 'className', 'section', 'admissionNo', 'dob', 'purpose'];
 
 function startRows(def: CertDef, subjects: string[]): CertRows {
   if (def.type === 'marksheet')
@@ -52,18 +63,40 @@ function startRows(def: CertDef, subjects: string[]): CertRows {
       coscholastic: AREAS.map((area) => ({ area, coGrade: '' })),
     };
   if (def.type === 'fee-receipt') return { heads: [{ head: 'Tuition fee', amount: '' }] };
+  if (def.type === 'salary') return { earnings: ['Basic pay', 'House rent allowance'].map((earning) => ({ earning, earningAmount: '' })), deductions: [{ deduction: 'Provident fund', deductionAmount: '' }] };
   return {};
 }
 
-export function CertificateStudio({ initialType: type }: { initialType: CertType }) {
+export function CertificateStudio({ initialType }: { initialType: CertType }) {
+  const [type, setType] = useState(initialType);
+  const [carried, setCarried] = useState<CertValues>({});
+  const choice = LETTERS.some((l) => l.type === type)
+    ? (values: CertValues) => (
+        <Choices
+          legend="Which certificate"
+          name="letter"
+          options={LETTERS.map((l) => l.type)}
+          labels={Object.fromEntries(LETTERS.map((l) => [l.type, l.name]))}
+          value={type}
+          onChange={(t) => {
+            setCarried(Object.fromEntries(SHARED.filter((id) => values[id]?.trim()).map((id) => [id, values[id]])));
+            setType(t as CertType);
+          }}
+        />
+      )
+    : undefined;
+  return <Studio key={type} type={type} carried={carried} choice={choice} />;
+}
+
+function Studio({ type, carried, choice }: { type: CertType; carried: CertValues; choice?: (values: CertValues) => ReactNode }) {
   const def = findCertDef(type) as CertDef;
   const layouts = LAYOUTS[type];
   const [layout, setLayout] = useState(layouts[0].id);
   const [lang, setLang] = useState<SheetLang>(defaultLang(type));
   const [colour, setColour] = useState('');
-  const [values, setValues] = useState<CertValues>(() => selectDefaults(def));
+  const [values, setValues] = useState<CertValues>(() => ({ ...selectDefaults(def), ...carried }));
   const [rows, setRows] = useState<CertRows>(() => startRows(def, []));
-  const [typed, setTyped] = useState(false);
+  const [typed, setTyped] = useState(Boolean(carried.studentName));
   const [split, setSplit] = useState(false);
   const [photoBox, setPhotoBox] = useState(type === 'marksheet');
   const [pictures, setPictures] = useState<{ photo?: CertImage; stamp?: CertImage }>({});
@@ -98,6 +131,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
     if (numbersInSequence(def)) out[def.numberField] = s.next[type] || firstNumber(type, today);
     if (has('year')) out.year = s.year || academicYear(today);
     for (const id of ['issueDate', 'paymentDate']) if (has(id)) out[id] = today;
+    if (has('month')) out.month = `${MONTH_NAMES[Number(today.slice(5, 7)) - 1]} ${today.slice(0, 4)}`;
     return out;
   }
 
@@ -117,23 +151,24 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
   }, [loaded, profile.colour]);
 
   // ---- the document on screen ------------------------------------------------------
+  const accounts = type === 'fee-receipt' || type === 'salary';
   const own: SheetDoc = useMemo(() => {
     const school = hasSchool ? schoolValues(profile) : {};
-    // A receipt is signed by the accounts office, not by the principal saved for certificates.
-    if (type === 'fee-receipt') {
+    // A receipt and a salary slip are signed by the accounts office, not by the principal saved for certificates.
+    if (accounts) {
       delete school.signName;
       delete school.signTitle;
     }
     return {
       def,
-      template: def.templates[0],
+      template: def.templates[0] ?? 'classic',
       values: { ...values, ...school },
       rows,
-      images: { logo: profileLogo(profile), signature: type === 'fee-receipt' ? undefined : profileSignature(profile), ...pictures },
+      images: { logo: profileLogo(profile), signature: accounts ? undefined : profileSignature(profile), ...pictures },
       options,
       sheet: { layout, lang, accent: colour, photoBox },
     };
-  }, [def, type, values, rows, profile, hasSchool, pictures, options, layout, lang, colour, photoBox]);
+  }, [def, accounts, values, rows, profile, hasSchool, pictures, options, layout, lang, colour, photoBox]);
 
   const shown: SheetDoc = useMemo(() => {
     if (typed) return own;
@@ -141,20 +176,20 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
     const school = hasSchool ? schoolValues(profile) : CERT_SCHOOL_EXAMPLE;
     return {
       ...own,
-      values: { ...ex.values, ...school, ...(type === 'fee-receipt' ? { signName: '', signTitle: ex.values.signTitle } : {}) },
+      values: { ...ex.values, ...school, ...(accounts ? { signName: '', signTitle: ex.values.signTitle } : {}) },
       rows: ex.rows ?? {},
       sheet: { ...own.sheet, example: true },
     };
-  }, [own, typed, type, hasSchool, profile]);
+  }, [own, typed, type, accounts, hasSchool, profile]);
   const deferred = useDeferredValue(shown);
   const sheet = useMemo(() => drawSheet(deferred), [deferred]);
   const svg = useMemo(() => sheetSvg(sheet), [sheet]);
 
   const { ask, more } = splitFields(def, layout, values);
-  const mainTable = (def.tables ?? []).find((t) => !t.optional);
-  const extraTable = (def.tables ?? []).find((t) => t.optional);
+  const mainTables = (def.tables ?? []).filter((t) => !t.optional || type === 'salary');
+  const extraTable = type === 'marksheet' ? (def.tables ?? []).find((t) => t.optional) : undefined;
   const number = (values[def.numberField] ?? '').trim();
-  const dateId = type === 'fee-receipt' ? 'paymentDate' : 'issueDate';
+  const dateId = accounts ? 'paymentDate' : 'issueDate';
   const notRecorded = type === 'transfer' && typed ? unrecorded(own.values, layout) : [];
 
   // ---- typing -----------------------------------------------------------------------
@@ -166,7 +201,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
     setValues((s) => ({ ...s, [id]: v }));
     setProblems(({ [id]: _, ...rest }) => rest);
     // The number, the date and the layout are the tool's own: changing them does not end the example.
-    if (!['number', 'issueDate', 'paymentDate', 'year'].includes(id)) changed();
+    if (!['number', 'issueDate', 'paymentDate', 'year', 'month'].includes(id)) changed();
     if (id === def.numberField && numbersInSequence(def)) remember({ next: { ...settings.current.next, [type]: v.trim() } });
     if (id === 'year') remember({ year: v.trim() });
   }
@@ -180,7 +215,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
     if (cells && cells.length > 2) {
       setPasted(cells);
       setBulkOpen(true);
-      setQuickNote(`That is ${cells.length - 1} rows. They are in “Whole class from Excel” below.`);
+      setQuickNote(`That is ${cells.length - 1} rows. They are in “${type === 'salary' ? 'All staff' : 'Whole class'} from Excel” below.`);
       return;
     }
     let got: CertValues = {};
@@ -235,13 +270,16 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
       'sign2Name',
       'sign2Title',
       'kind',
+      'month',
+      'proof',
+      'mode',
     ].filter((id) => values[id]);
     const kept = Object.fromEntries(keep.map((id) => [id, values[id]]));
     setValues({
       ...startValues(),
-      ...(type === 'transfer' || type === 'bonafide' || type === 'study' || type === 'character' || type === 'fee-receipt' ? { ...kept, className: '' } : kept),
+      ...(type === 'transfer' || type === 'bonafide' || type === 'study' || type === 'birth' || type === 'character' || type === 'fee-receipt' ? { ...kept, className: '' } : kept),
     });
-    setRows((r) => ({ ...r, ...(r.subjects ? { subjects: r.subjects.map((x) => ({ ...x, theory: '', practical: '' })), coscholastic: AREAS.map((area) => ({ area, coGrade: '' })) } : {}) }));
+    setRows((r) => ({ ...r, ...(r.earnings ? { earnings: r.earnings.map((x) => ({ ...x, earningAmount: '' })), deductions: (r.deductions ?? []).map((x) => ({ ...x, deductionAmount: '' })) } : {}), ...(r.subjects ? { subjects: r.subjects.map((x) => ({ ...x, theory: '', practical: '' })), coscholastic: AREAS.map((area) => ({ area, coGrade: '' })) } : {}) }));
     setPictures((p) => ({ stamp: p.stamp }));
     setDone(false);
     setMessage({ text: '' });
@@ -315,7 +353,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
       <Icon name="download" className="h-5 w-5" /> {busy ? 'Making the PDF…' : 'Download PDF'}
     </button>
   );
-  const moreCount = more.length + (type === 'marksheet' ? 2 : 1);
+  const moreCount = more.length + (type === 'marksheet' ? 2 : type === 'salary' ? 0 : 1);
 
   return (
     <>
@@ -345,6 +383,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
       >
         <SchoolProfilePanel ask={askSchool} />
         <form className={panelCls} onSubmit={(e) => (e.preventDefault(), void make('save'))} noValidate aria-label={`${def.name} details`}>
+          {choice?.(values)}
           {SENTENCE[type] && (
             <div className="flex flex-col gap-1.5">
               <label htmlFor="quick" className="text-sm font-medium text-slate">
@@ -399,7 +438,9 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
               onChange={(v) => setField(f.id, v)}
             />
           ))}
-          {mainTable && <RowsInput type={type} table={mainTable} rows={rows[mainTable.id] ?? []} split={split} error={problems.rows} onChange={(r) => setTable(mainTable.id, r)} />}
+          {mainTables.map((t, i) => (
+            <RowsInput key={t.id} type={type} table={t} rows={rows[t.id] ?? []} split={split} error={i ? undefined : problems.rows} onChange={(r) => setTable(t.id, r)} />
+          ))}
 
           <MoreDetails count={moreCount} open={moreOpen} onToggle={setMoreOpen}>
             {type === 'marksheet' && (
@@ -434,7 +475,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
                 ))}
               </fieldset>
             )}
-            {(type === 'bonafide' || type === 'study' || type === 'character' || type === 'marksheet') && (
+            {(type === 'bonafide' || type === 'study' || type === 'birth' || type === 'character' || type === 'marksheet') && (
               <>
                 <ImagePicker label="Student photo" help="Stays in this tab only." value={pictures.photo} onChange={(photo) => (setPictures((p) => ({ ...p, photo })), changed())} />
                 <label className="flex min-h-[44px] items-center gap-3 text-sm font-medium text-slate">
@@ -442,6 +483,8 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
                 </label>
               </>
             )}
+            {type !== 'salary' && (
+              <>
             <ImagePicker
               label="School stamp"
               help="Stays in this tab only. Without it the page has a space for the rubber stamp."
@@ -459,6 +502,8 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
                 <b className="font-medium">Add a QR code with the main details.</b> It holds them as text to compare with the page. It is not an online check, because nothing is stored.
               </span>
             </label>
+              </>
+            )}
           </MoreDetails>
 
           {numbersInSequence(def) && number && (
@@ -535,7 +580,7 @@ export function CertificateStudio({ initialType: type }: { initialType: CertType
           </button>
         </AfterDownload>
 
-        <MoreDetails label="Whole class from Excel" open={bulkOpen} onToggle={setBulkOpen}>
+        <MoreDetails label={type === 'salary' ? 'All staff from Excel' : 'Whole class from Excel'} open={bulkOpen} onToggle={setBulkOpen}>
           <CertificateBulk
             doc={{ ...own, images: { ...own.images, photo: undefined } }}
             coarse={coarse}

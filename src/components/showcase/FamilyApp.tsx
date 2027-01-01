@@ -2,8 +2,8 @@ import { lessonColors as c } from '@/lib/design-tokens';
 import { familyShowcase as f } from '@/demo-fixture/family-showcase';
 import { PhoneShell } from './PhoneShell';
 
-// The Family app's tutor screen as a phone preview: a concept card, then a
-// numbered solution, then the check-in question. Colours are the Family
+// TopperRoot's tutor screen as a phone preview: a concept card, then a
+// numbered solution, then the check-in question. Colours are the
 // app's own (warm paper, teal, saffron, plum), from design-tokens.
 
 export function FamilyApp() {
@@ -25,8 +25,8 @@ export function FamilyApp() {
       }
       footer={
         <ul className="flex items-center justify-between gap-1 px-2 py-1 text-[11px] font-bold" style={{ background: c.card, borderTop: `1px solid ${c.line}`, color: c.muted }}>
-          {f.tabs.map((t, i) => (
-            <li key={t} className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg" style={i === 0 ? { background: c.teal, color: c.card } : undefined}>
+          {f.tabs.map((t) => (
+            <li key={t} className="flex min-h-[44px] flex-1 items-center justify-center rounded-lg" style={t === f.openTab ? { background: c.teal, color: c.card } : undefined}>
               {t}
             </li>
           ))}

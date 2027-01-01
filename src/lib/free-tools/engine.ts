@@ -31,7 +31,18 @@ export type FieldDef =
   | { kind: 'number'; id: string; label: Bi; help?: Bi; min?: number; max?: number; step?: number; suffix?: Suffix }
   | { kind: 'select'; id: string; label: Bi; help?: Bi; options: { value: string; label: Bi }[] }
   | { kind: 'text'; id: string; label: Bi; help?: Bi; personal?: boolean }
-  | { kind: 'rows'; id: string; label: Bi; help?: Bi; columns: RowColumn[]; addLabel: Bi; maxRows: number };
+  | {
+      kind: 'rows';
+      id: string;
+      label: Bi;
+      help?: Bi;
+      columns: RowColumn[];
+      addLabel: Bi;
+      maxRows: number;
+      // One box that takes the whole thing as it stands in Excel; the rows then wait, folded, to be checked. `read`
+      // gives the rows, and a sentence when something could not be read.
+      paste?: { label: Bi; help: Bi; example: string; read: (table: string[][], lang: Lang) => { rows: Row[]; note?: string } };
+    };
 
 export interface FieldGroup {
   title: Bi;
@@ -246,7 +257,7 @@ export const UI = {
   pdf: bi('Download PDF', 'PDF download karein'),
   pdfBusy: bi('Preparing PDF…', 'PDF ban raha hai…'),
   csv: bi('Export CSV', 'CSV export karein'),
-  importCsv: bi('Import CSV', 'CSV import karein'),
+  importCsv: bi('Open a file', 'File kholein'),
   email: bi('Email', 'Email'),
   whatsapp: bi('WhatsApp', 'WhatsApp'),
   fixFirst: bi('Please fix these first:', 'Pehle ye theek karein:'),

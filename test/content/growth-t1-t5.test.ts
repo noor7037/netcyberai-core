@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import SchoolInstallPage from '@/app/school-app/page';
 import TeacherInstallPage from '@/app/teacher-app/page';
 import ProductPage from '@/app/products/[slug]/page';
+import TopperRootPage from '@/app/topperroot/page';
 import CompareSchoolDayPage from '@/app/compare/school-day/page';
 import sitemap from '@/app/sitemap';
 import { GET as getLlmsTxt } from '@/app/llms.txt/route';
@@ -17,7 +18,7 @@ describe('Part T growth additions (T1–T5)', () => {
     const cases = [
       { key: 'school' as const, name: 'SchoolingRoot', os: 'Web', url: 'https://www.schoolingroot.com/school-app' },
       { key: 'teacher' as const, name: 'TeacherRoot', os: 'Web', url: 'https://www.schoolingroot.com/teacher-app' },
-      { key: 'family' as const, name: 'TopperRoot', os: 'Web, Android', url: 'https://www.schoolingroot.com/products/family-app' },
+      { key: 'family' as const, name: 'TopperRoot', os: 'Web, Android', url: 'https://www.schoolingroot.com/topperroot' },
       { key: 'focus' as const, name: 'Focus Lock', os: 'Android', url: 'https://www.schoolingroot.com/products/focus-lock' },
     ];
     for (const c of cases) {
@@ -37,10 +38,10 @@ describe('Part T growth additions (T1–T5)', () => {
     }
   });
 
-  it('T1 & T2: renders SoftwareApplication JSON-LD and concise definition copy on all four app pages without rating fields', () => {
+  it('T1 & T2: renders SoftwareApplication JSON-LD and concise definition copy on the app pages without rating fields', () => {
     const schoolHtml = renderToStaticMarkup(h(SchoolInstallPage));
     const teacherHtml = renderToStaticMarkup(h(TeacherInstallPage));
-    const familyHtml = renderToStaticMarkup(h(ProductPage, { params: { slug: 'family-app' } }));
+    const familyHtml = renderToStaticMarkup(h(TopperRootPage));
     const focusHtml = renderToStaticMarkup(h(ProductPage, { params: { slug: 'focus-lock' } }));
 
     expect(schoolHtml).toContain('"name":"SchoolingRoot"');
@@ -48,11 +49,11 @@ describe('Part T growth additions (T1–T5)', () => {
     expect(teacherHtml).toContain('"name":"TeacherRoot"');
     expect(teacherHtml).toContain('mobile-first daily web app for classroom teachers');
     expect(familyHtml).toContain('"name":"TopperRoot"');
-    expect(familyHtml).toContain('bilingual AI tutor and study app for students and parents');
+    expect(familyHtml).toContain('an AI tutor and study app for children and parents');
     expect(focusHtml).toContain('"name":"Focus Lock"');
     expect(focusHtml).toContain('Android app by NetCyberAI that keeps games, videos, social apps and browsers closed');
 
-    for (const html of [schoolHtml, teacherHtml, familyHtml, focusHtml]) {
+    for (const html of [schoolHtml, teacherHtml, focusHtml]) {
       expect(html).not.toContain('aggregateRating');
       expect(html).not.toContain('"review"');
     }

@@ -1,6 +1,7 @@
 import { blogPosts } from '@/content/blog';
 import { products, solutions } from '@/content/catalog';
 import { familyFeatureDetails, schoolFeatureDetails } from '@/content/features';
+import { publicHelp } from '@/content/help/public';
 import { freeTools } from '@/content/free-tools';
 import { plans, YEARLY_MONTHS_CHARGED } from '@/content/pricing';
 import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
@@ -59,29 +60,24 @@ export function GET() {
     '## Apps and ecosystem',
     `- [${productName} (School & Principal Platform)](${absoluteUrl('/school-app')}): one validated school record for principals and office staff — admissions, attendance, fees with UPI collection, exams, certificates and WhatsApp parent engagement.`,
     `- [${teacherAppName} (Teacher App)](${absoluteUrl('/teacher-app')}): mobile-first daily workspace for teachers — attendance, taught today, homework and copy checking.`,
-    `- [${studentAppName} (Student & Parent App)](${absoluteUrl('/products/family-app')}): AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link on the web and Android.`,
+    `- [${studentAppName} (Student & Parent App)](${absoluteUrl('/topperroot')}): AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link on the web and Android.`,
+    `- [One open chapter for each class](${absoluteUrl('/topperroot/chapters')}): a full ${studentAppName} chapter for Classes 1 to 10 and Class 12, with its labs and questions, in English and Hindi, without signing in.`,
     `- [${focusAppName} (by ${companyName})](${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android app that keeps games and distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- [Product Tour](${absoluteUrl('/product-tour')}): interactive walkthrough of the school platform, ${teacherAppName}, ${studentAppName} and parent WhatsApp flows.`,
-    link('compareSchoolDay'),
     link('hiSchoolManagement'),
     link('hiSchoolFees'),
     '',
     '## Products',
-    `- [All Products](${absoluteUrl('/products')}): overview of the connected ${productName} suite.`,
+    `- [All Products](${absoluteUrl('/products')}): the products for schools, teachers and families.`,
     ...products.map((p) => `- [${p.name}](${absoluteUrl(`/products/${p.slug}`)}): ${p.description}`),
     '',
     '## Solutions by role and school type',
-    `- [All Solutions](${absoluteUrl('/solutions')}): tailored views for CBSE schools, budget private schools, multi-school groups, principals, admins, teachers and families.`,
+    `- [All Solutions](${absoluteUrl('/solutions')}): pages written for a principal, a school office, a teacher, an admissions desk, a CBSE school, a small school and a school group.`,
     ...solutions.map((s) => `- [${s.name}](${absoluteUrl(`/solutions/${s.slug}`)}): ${s.description}`),
     '',
     '## Features',
     link('aiAssistants'),
-    link('feeRecovery'),
-    link('dailyPulse'),
-    link('weeklyBrief'),
-    link('certificates'),
-    link('teacherImpact'),
-    link('form6'),
+    link('compareSchoolDay'),
     '',
     '## Features for schools',
     ...schoolFeatureDetails.map((f) => `- [${f.name}](${absoluteUrl(`/features/${f.slug}`)}): ${f.metaDescription}`),
@@ -97,6 +93,10 @@ export function GET() {
     link('dataOwnership'),
     link('privacy'),
     link('terms'),
+    '',
+    '## Help guides (public; step by step, English with Hindi)',
+    link('help'),
+    ...publicHelp.map((a) => `- [${a.title.en}](${absoluteUrl(`/help/${a.slug}`)}): ${a.summary.en}`),
     '',
     '## Free tools (run in the browser; nothing typed is sent to SchoolingRoot)',
     link('freeTools'),

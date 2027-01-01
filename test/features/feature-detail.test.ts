@@ -14,12 +14,12 @@ const base = {
     { title: 'Second step', detail: 'Do the second thing.' },
   ],
   whatYouGet: ['A thing you get'],
-  whoUsesIt: [{ role: 'Teacher', text: 'Uses it daily.' }],
+  job: 'examine',
   faqs: [{ question: 'Is it a question?', answer: 'Yes.' }],
   related: [],
 } as const;
 
-const school = { ...base, slug: 'school-sample', audience: 'school', module: 'exams', name: 'School sample', title: 'School sample title' } as unknown as FeatureDetail;
+const school = { ...base, slug: 'school-sample', audience: 'school', module: 'exams', stage: 'now', name: 'School sample', title: 'School sample title' } as unknown as FeatureDetail;
 const family = { ...base, slug: 'family-sample', audience: 'family', name: 'Family sample', title: 'Family sample title' } as unknown as FeatureDetail;
 
 vi.mock('@/content/features', () => ({
@@ -30,26 +30,21 @@ vi.mock('@/content/features', () => ({
 }));
 
 describe('FeatureDetailView', () => {
-  it('renders a school feature with steps and the module status label', async () => {
+  const link = { href: '/features/family-sample', name: 'Family sample', blurb: 'A short line.', icon: 'check' as const };
+
+  it('renders a school feature with its steps, whether it can be used now, and the school’s next step', async () => {
     const { FeatureDetailView } = await import('@/components/features/FeatureDetailView');
-    const { STATUS_LABEL, moduleStatus } = await import('@/content/module-status');
-    const html = renderToStaticMarkup(createElement(FeatureDetailView, { feature: school, related: [family] }));
-    expect(html).toContain('School sample title');
-    expect(html).toContain('For schools');
-    expect(html).toContain('First step');
-    expect(html).toContain('Second step');
-    expect(html).toContain(STATUS_LABEL[moduleStatus.exams.status]);
-    expect(html).toContain('/features/family-sample');
-    expect(html).not.toContain('Ask us about Family plans');
+    const { AVAILABILITY_LABEL } = await import('@/content/pricing');
+    const html = renderToStaticMarkup(createElement(FeatureDetailView, { feature: school, related: [link] }));
+    for (const t of ['School sample title', 'For schools', 'First step', 'Second step', AVAILABILITY_LABEL.now, '/features/family-sample', 'href="/book-demo"']) expect(html).toContain(t);
   });
 
-  it('renders a family feature with the Family CTA and no status', async () => {
+  it('a family feature leads to TopperRoot and never to a school form', async () => {
     const { FeatureDetailView } = await import('@/components/features/FeatureDetailView');
     const html = renderToStaticMarkup(createElement(FeatureDetailView, { feature: family, related: [] }));
-    expect(html).toContain('For families');
-    expect(html).toContain('Ask us about Family plans');
-    expect(html).toContain('See the Family app');
-    expect(html).toContain('/products/family-app');
+    expect(html).toContain('href="/topperroot"');
+    expect(html).not.toMatch(/href="\/(contact|book-demo|get-started|start-pilot)/);
+    expect(html).not.toContain('Family app');
   });
 });
 

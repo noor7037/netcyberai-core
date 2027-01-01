@@ -1,8 +1,8 @@
 import { formatDate, rupeesInWords } from '../words';
 import { STAMP_ABOVE, academicYear, classLabel, receiptFigures } from './data';
-import { INK, Pen, SOFT, textWidth, tint, type Sheet } from './ops';
+import { INK, Pen, SOFT, moved, textWidth, tint, type Sheet } from './ops';
 import { codesLine, contactLine, crest, ctxOf, exampleTag, label, qr, seal, signature, strip, type SheetDoc } from './parts';
-import { cutLine, shiftPath } from './letter';
+import { cutLine } from './letter';
 
 // The fee receipt: the same receipt two or three times on one A4, for the parent, the office and the accounts file.
 
@@ -54,7 +54,7 @@ function receipt(doc: SheetDoc, H: number, copy: string[]): Pen['ops'] {
   ], { size: small ? 8.8 : 9.4, fill: tint(c.accent, 0.05) });
   y += small ? 3.6 : 5.2;
 
-  label(c, L, y, small && v('parentName') ? `Received from (parent: ${v('parentName')})` : 'Received from', small && v('parentName') ? undefined : 'प्राप्तकर्ता विद्यार्थी');
+  label(c, L, y, small && v('parentName') ? `Received from (parent: ${v('parentName')})` : 'Received from', small && v('parentName') ? undefined : 'विद्यार्थी का नाम');
   const side: [string, string, string][] = [['Class', 'कक्षा', classLabel(v('className')).replace(/^Class\s+/i, '')], ['Admission no.', 'प्रवेश संख्या', v('admissionNo')]].filter((x) => x[2]) as [string, string, string][];
   side.forEach(([en, hi, value], i) => {
     const x = R - (side.length - i) * 38;
@@ -130,8 +130,7 @@ export function receiptSheet(doc: SheetDoc): Sheet {
   const H = n === 1 ? 148.5 : 297 / n;
   const p = new Pen();
   for (let i = 0; i < n; i++) {
-    const dy = i * H;
-    p.ops.push(...receipt(doc, H, COPIES[i]).map((o) => (o.k === 'path' ? { ...o, d: shiftPath(o.d, dy) } : { ...o, y: o.y + dy })));
+    p.ops.push(...moved(receipt(doc, H, COPIES[i]), i * H));
   }
   for (let i = 1; i < n; i++) cutLine(p, i * H);
   return { w: 210, h: n === 1 ? 148.5 : 297, label: `Fee receipt${doc.values.schoolName ? `, ${doc.values.schoolName}` : ''}`, ops: p.ops };

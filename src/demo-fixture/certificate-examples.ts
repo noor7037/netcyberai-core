@@ -138,6 +138,50 @@ export const CERT_EXAMPLES: Record<CertType, { values: CertValues; rows?: CertRo
       issueDate: '2026-09-27',
     },
   },
+  birth: {
+    values: {
+      number: 'SPS/DOB/2026/023',
+      studentName: 'Ananya Iyer',
+      parentName: 'Suresh Iyer',
+      motherName: 'Lakshmi Iyer',
+      dob: '2013-09-14',
+      admissionNo: 'SPS-2019-131',
+      proof: 'Birth certificate from the municipal corporation',
+      relation: 'daughter',
+      className: '7 B',
+      status: 'studies here now',
+      purpose: 'for a scholarship application',
+      issueDate: '2026-09-27',
+    },
+  },
+  salary: {
+    values: {
+      number: '',
+      employeeName: 'Neha Joshi',
+      post: 'Computer teacher',
+      month: 'December 2026',
+      employeeNo: 'SPS-T-027',
+      workingDays: '26',
+      daysPaid: '26',
+      pfNo: '',
+      mode: 'Bank transfer',
+      paymentDate: '2026-12-31',
+      note: '',
+      signName: '', // the accounts office signs a slip, not the principal
+      signTitle: 'Accounts office',
+    },
+    rows: {
+      earnings: [
+        { earning: 'Basic pay', earningAmount: '22000' },
+        { earning: 'House rent allowance', earningAmount: '6600' },
+        { earning: 'Conveyance', earningAmount: '1600' },
+      ],
+      deductions: [
+        { deduction: 'Provident fund', deductionAmount: '1800' },
+        { deduction: 'Salary advance', deductionAmount: '1000' },
+      ],
+    },
+  },
   'fee-receipt': {
     values: {
       number: 'SPS/FR/2026/3318',

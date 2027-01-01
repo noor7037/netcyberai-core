@@ -47,7 +47,12 @@ const isDeva = (ch: string) => ch >= '\u0900' && ch <= '\u097f';
 // joiner stays with the Hindi around it.
 export function splitScripts(t: string, font: FontId): Run[] {
   const out: Run[] = [];
-  for (const part of t.match(/[\u0900-\u097f\u200c\u200d]+(?:[ .,()/:-]+[\u0900-\u097f\u200c\u200d]+)*|[^\u0900-\u097f\u200c\u200d]+/g) ?? []) out.push({ t: part, font: isDeva(part[0]) || part[0] === '\u200d' ? HINDI_OF[font] : font });
+  for (const part of t.match(/[\u0900-\u097f\u200c\u200d]+(?:[ .,()/:-]+[\u0900-\u097f\u200c\u200d]+)*|[^\u0900-\u097f\u200c\u200d]+/g) ?? []) {
+    const hindi = isDeva(part[0]) || part[0] === '\u200d';
+    // The Hindi face has no question mark or plus sign; they come from the sans beside it.
+    const lacks = !hindi && font.startsWith('deva') && Array.from(part).some((ch) => ch > ' ' && !table.get(font)?.has(ch.charCodeAt(0)));
+    out.push({ t: part, font: hindi ? HINDI_OF[font] : lacks ? (font === 'devaB' ? 'sansB' : 'sans') : font });
+  }
   return out;
 }
 
@@ -57,6 +62,9 @@ for (const [f, runs] of Object.entries(WIDTHS as unknown as Record<FontId, [numb
   for (const [start, ws] of runs) ws.forEach((w, i) => m.set(start + i, w));
   table.set(f as FontId, m);
 }
+
+// Whether the font (and the Hindi face beside it) has every letter of a text.
+export const hasGlyphs = (t: string, font: FontId): boolean => splitScripts(t, font).every((r) => Array.from(r.t).every((ch) => ch <= ' ' || (table.get(r.font) as Map<number, number>).has(ch.codePointAt(0) as number)));
 
 // Width in millimetres from the fonts' own advance tables, so a line breaks in the same place on the server, in the
 // preview and in the PDF. Kerning is left out: the real line is never wider than this.
@@ -155,6 +163,20 @@ export class Pen {
     if (src && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) this.ops.push({ k: 'image', x, y, w, h, src, opacity });
   }
 }
+
+// Moves a path. Paths made by Pen use M, L, C, V, H and Z in absolute form, and h, v, z inside a QR code.
+export function shiftPath(d: string, dy: number, dx = 0): string {
+  const f3 = (n: number) => Number(n.toFixed(3));
+  return d.replace(/([MLCVHhvz]|Z)([^MLCVHhvzZ]*)/g, (_, cmd: string, args: string) => {
+    if (cmd === 'V') return `V${f3(Number(args) + dy)}`;
+    if (cmd === 'H') return `H${f3(Number(args) + dx)}`;
+    if (!'MLC'.includes(cmd)) return cmd + args;
+    const n = args.trim().split(/[\s,]+/).map(Number);
+    return cmd + n.map((x, i) => f3(x + (i % 2 ? dy : dx))).join(' ');
+  });
+}
+// A drawing set down somewhere else on the page.
+export const moved = (ops: readonly Op[], dy: number, dx = 0): Op[] => ops.map((o) => (o.k === 'path' ? { ...o, d: shiftPath(o.d, dy, dx) } : { ...o, x: o.x + dx, y: o.y + dy }));
 
 // Part of a circle from the top, clockwise, as curves (share 1 is the whole circle).
 export function arc(cx: number, cy: number, r: number, from: number, to: number): string {

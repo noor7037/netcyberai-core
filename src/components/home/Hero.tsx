@@ -1,95 +1,69 @@
-import { Button } from '@/components/ui/Button';
+import Link from 'next/link';
 import { Icon } from '@/components/visual/Icons';
-import { heroChips } from '@/content/pricing';
-import { WhatsAppPhone } from '@/components/showcase/WhatsAppPhone';
-import { Brain, Ecosystem } from './Ecosystem';
-import { ScaledStage } from './ScaledStage';
-import { HeroBackdrop } from './HeroBackdrop';
-import { brandSlogan, brandTagline } from '@/lib/site-config';
+import { brandSlogan, studentAppName } from '@/lib/site-config';
+import { RecordPicture } from './RecordPicture';
 
-// "Smarter Schooling." and "Brighter Futures." from the one slogan, so the gradient falls on the second half.
-const [sloganLead, sloganTail] = (() => {
-  const cut = brandSlogan.indexOf('. ') + 1;
-  return cut > 0 ? [brandSlogan.slice(0, cut), brandSlogan.slice(cut + 1)] : [brandSlogan, ''];
-})();
+// The home page's first screen (Noor, 1 Jan 2027): what it is in plain words, two doors of the same size, one picture.
 
-// Homepage hero (founder, 2026-09-28, Decision Log C79, C81): the
-// NetCyberAI ecosystem, animated and in live text, on top with the
-// parent's WhatsApp beside it on wide screens; then the headline, one
-// short paragraph that names the problem and the answer, and the calls to
-// action, with no eyebrow line above the headline. Below 1280px the phone
-// follows the text. On phones the whole block above the phone is the
-// desktop layout scaled to the screen (ScaledStage, C82); the phone itself
-// stays at real phone size. C543: the block uses the site's page shell
-// (.nca-shell, full width on phones as before), and HeroBackdrop draws the
-// glows that follow the mouse behind it.
+const DOORS = [
+  {
+    href: '/book-demo',
+    icon: '/brand/schoolingroot-icon.svg',
+    title: 'For schools',
+    text: 'Book a free demo with your own classes.',
+    look: 'bg-sapphire text-white hover:bg-sapphire/90',
+  },
+  {
+    href: '/topperroot',
+    icon: '/brand/topperroot-icon.svg',
+    title: `For families: ${studentAppName}`,
+    text: 'An AI tutor and chapters for your child.',
+    look: 'border-2 border-sapphire bg-white text-sapphire hover:bg-off-white',
+  },
+];
 
 export function Hero() {
-  const chips = heroChips();
   return (
-    <section aria-labelledby="hero-title" className="nca-hero-sky relative overflow-hidden pb-12">
-      <HeroBackdrop />
-
-      {/* One container: the ecosystem with the text below it (scaled
-          down whole on phones), then the phone; from 1280px the phone
-          stands beside the ecosystem. */}
-      <div className="nca-shell relative flex flex-col gap-6 max-md:px-0 md:gap-10 md:pt-6 xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-center xl:gap-8 xl:pt-8">
-        <ScaledStage width={980} className="nca-hero-stage md:contents" innerClassName="flex flex-col gap-10 max-md:px-6 max-md:pt-6 md:contents">
-          <Ecosystem />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 xl:col-span-2 xl:row-start-2">
-            {/* The founder's two-line tagline (C600, C609): the descriptor, then the slogan, as one heading. */}
-            <h1 id="hero-title" className="flex flex-col gap-4 tracking-tight text-slate">
-              <span className="inline-flex items-center gap-3 self-start rounded-[2rem] border border-royal/20 bg-white/90 py-2 pl-2 pr-6 text-[1.6rem] font-extrabold leading-tight whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap text-royal shadow-md shadow-royal/10">
-                <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-midnight p-2 shadow-inner ring-2 ring-grape/40">
-                  <Brain idPrefix="hero-brain" />
-                </span>
-                {brandTagline}
-              </span>
-              <span className="text-6xl font-extrabold leading-[1.04]">
-                {sloganLead} <span className="nca-brighter">{sloganTail}</span>
-              </span>
-            </h1>
-            <div className="flex flex-col gap-4">
-              <p className="text-xl text-slate">
-                One connected ecosystem for every school, teacher, student and parent. The School app brings your principal, office and teachers onto
-                one validated record, and parents get honest updates on WhatsApp. TopperRoot gives every child an AI
-                tutor, study, English, drawing and a look at their future. School Link joins the two.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Button href="/book-demo" variant="secondary">
-                  Book a free demo <Icon name="arrow" className="ml-1 h-4 w-4" />
-                </Button>
-                <Button href="/get-started" variant="outline">
-                  Get started
-                </Button>
-                <Button href="#family-app" variant="outline">
-                  Meet TopperRoot
-                </Button>
-                <Button href="/product-tour" variant="accent">
-                  <Icon name="play" className="mr-1.5 h-4 w-4" /> Take the product tour
-                </Button>
-              </div>
-              <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="What every school gets">
-                {chips.map((c) => (
-                  <li key={c} className="flex items-center gap-2 text-base font-semibold text-slate">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-leaf text-slate">
-                      <Icon name="check" className="h-3 w-3" />
-                    </span>
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <section aria-labelledby="hero-title" className="bg-white">
+      <div className="nca-shell grid grid-cols-1 items-center gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:py-20">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-1 text-sm font-semibold sm:flex-row sm:flex-wrap sm:gap-x-3 sm:text-base">
+            <span className="text-royal">A truly AI-powered schooling ecosystem</span>
+            <span className="text-slate/70">{brandSlogan}</span>
           </div>
-        </ScaledStage>
-
-        <div className="hidden flex-col gap-3 xl:col-start-2 xl:row-start-1 xl:flex">
-          <WhatsAppPhone controls={false} />
+          <h1 id="hero-title" className="text-[2.6rem] font-extrabold leading-[1.06] tracking-tight text-sapphire sm:text-6xl xl:text-7xl">
+            <span className="block">One school record.</span> <span className="block">Everyone on the same page.</span>
+          </h1>
+          <p className="max-w-xl text-lg leading-relaxed text-slate sm:text-xl">
+            SchoolingRoot keeps each child’s attendance, fees, homework and marks in one record, shows the office, teachers and parents their own part of it, and
+            gives the child an AI tutor at home.
+          </p>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {DOORS.map((d) => (
+              <li key={d.href}>
+                <Link
+                  href={d.href}
+                  className={`group flex h-full min-h-[104px] items-center gap-4 rounded-2xl p-5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal ${d.look}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a fixed vector mark */}
+                  <img src={d.icon} alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
+                  <span className="block flex-1">
+                    <span className="block text-lg font-extrabold leading-tight">{d.title}</span>
+                    <span className="mt-1 block text-sm leading-snug">{d.text}</span>
+                  </span>
+                  <Icon name="arrow" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/product-tour"
+            className="inline-flex min-h-[44px] w-fit items-center gap-2 font-semibold text-royal underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+          >
+            Or look around the school app first <Icon name="arrow" className="h-4 w-4" />
+          </Link>
         </div>
-
-        <div className="mx-auto flex w-full max-w-[22rem] flex-col gap-3 px-4 md:px-0 xl:hidden">
-          <WhatsAppPhone />
-        </div>
+        <RecordPicture />
       </div>
     </section>
   );

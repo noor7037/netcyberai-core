@@ -1,3 +1,4 @@
+import { headingKey, type ListKey } from '@/lib/free-tools/list/columns';
 import { parseCsv, rowsToRecords } from '@/lib/import/csv';
 import { SCHOOL_FIELDS, missingRequired, type CertDef, type CertDoc, type CertField, type CertRows, type CertTable, type CertValues } from './definitions';
 import { isAbsent } from './sheet/data';
@@ -213,6 +214,29 @@ function columnTargets(def: CertDef): { fields: Map<string, CertField>; cells: M
   return { fields, cells };
 }
 
+// A heading the school wrote in its own words ("Adm. No.", "पिता का नाम") finds its field by meaning.
+const BY_MEANING: Partial<Record<ListKey, string[]>> = {
+  admissionNo: ['admissionNo'],
+  className: ['className', 'lastClass'],
+  section: ['section'],
+  rollNo: ['rollNo'],
+  dob: ['dob'],
+  gender: ['gender'],
+  father: ['fatherName', 'parentName'],
+  parent: ['parentName', 'fatherName'],
+  mother: ['motherName'],
+};
+function fieldByMeaning(def: CertDef, heading: string): CertField | undefined {
+  const key = headingKey(heading);
+  if (!key || key === 'aadhaar-number') return undefined;
+  const ids = key === 'name' ? [def.personField] : (BY_MEANING[key] ?? []);
+  return ids.map((id) => rowFields(def).find((f) => f.id === id)).find(Boolean);
+}
+
+// The whole staff is paid for one month, on one day, in one way.
+const SALARY_BATCH = new Set(['month', 'paymentDate', 'mode', 'workingDays']);
+const isShared = (def: CertDef, id: string) => BATCH_FIELDS.has(id) || (def.type === 'salary' && SALARY_BATCH.has(id));
+
 // Reads the parsed CSV into one certificate per row. `base` is the
 // studio's current certificate: its school details, form values, images,
 // options and template apply to every row. `issuedNos` are numbers already
@@ -231,7 +255,7 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
   const unknown: string[] = [];
   for (const h of head) {
     if (!h) continue;
-    const f = targets.fields.get(norm(h));
+    const f = targets.fields.get(norm(h) || '-') ?? (targets.cells.has(norm(h)) ? undefined : fieldByMeaning(def, h));
     const c = targets.cells.get(norm(h));
     if (f && !fieldCol.has(f.id)) fieldCol.set(f.id, recordKey(h));
     else if (c) cellCols.push([recordKey(h), c]);
@@ -247,7 +271,7 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
 
   const tablesInFile = new Set(cellCols.map(([, c]) => c.table.id));
   const fromForm = rowFields(def)
-    .filter((f) => BATCH_FIELDS.has(f.id) && !fieldCol.has(f.id) && (base.values[f.id] ?? '').trim())
+    .filter((f) => isShared(def, f.id) && !fieldCol.has(f.id) && (base.values[f.id] ?? '').trim())
     .map((f) => f.id);
   const shared: CertValues = {};
   for (const id of SCHOOL_IDS) if (base.values[id] !== undefined) shared[id] = base.values[id];
@@ -263,7 +287,7 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
   else if (sequence && first && !/\d/.test(first) && lines.length > 1) batchProblems.push(`${numberField?.label ?? 'Number'}: the first number needs digits to count up from, such as …/041.`);
   // A required batch-wide field with no column and nothing in the form would
   // be missing on every row: say so once instead.
-  const batchMissing = rowFields(def).filter((f) => f.required && BATCH_FIELDS.has(f.id) && !fieldCol.has(f.id) && !(base.values[f.id] ?? '').trim());
+  const batchMissing = rowFields(def).filter((f) => f.required && isShared(def, f.id) && !fieldCol.has(f.id) && !(base.values[f.id] ?? '').trim());
   for (const f of batchMissing) batchProblems.push(`${f.label}: type it in the boxes above, or add a column named ${f.id} to the file.`);
   const skip = new Set([...schoolMissing.map((f) => f.label), ...batchMissing.map((f) => f.label), ...(sequence && numberField ? [numberField.label] : [])]);
 
@@ -275,12 +299,14 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
       const raw = key === undefined ? '' : (r[key] ?? '').trim();
       let v = cleanCell(f, raw, problems);
       // Not in the file at all: a batch field takes the form's value.
-      if (!v && key === undefined && BATCH_FIELDS.has(f.id)) v = (base.values[f.id] ?? '').trim();
+      if (!v && key === undefined && isShared(def, f.id)) v = (base.values[f.id] ?? '').trim();
       // A choice the single form always makes (son, daughter or ward; the
       // payment mode) is never guessed for a row. A batch-wide choice left
       // blank takes the form's, as the single form would.
       if (!v && !raw && f.kind === 'select' && !(f.options ?? []).includes('')) {
-        if (BATCH_FIELDS.has(f.id)) v = (base.values[f.id] ?? '').trim() || (f.options ?? [])[0] || '';
+        // No column for it: "ward" is true of every child, and says nothing that was not typed.
+        if (f.id === 'relation' && key === undefined) v = 'ward';
+        else if (isShared(def, f.id)) v = (base.values[f.id] ?? '').trim() || (f.options ?? [])[0] || '';
         else problems.push(`${f.label}: use one of ${(f.options ?? []).join(', ')}`);
       }
       values[f.id] = v;

@@ -1,8 +1,8 @@
-// The seven school documents the free certificate studio makes, with the
+// The nine school documents the free certificate studio makes, with the
 // fields each needs. Every value lives only in the page's memory while
 // the visitor works (see CertificateStudio): nothing here is stored.
 
-export type CertType = 'transfer' | 'bonafide' | 'character' | 'marksheet' | 'study' | 'fee-receipt' | 'achievement';
+export type CertType = 'transfer' | 'bonafide' | 'character' | 'marksheet' | 'study' | 'birth' | 'fee-receipt' | 'salary' | 'achievement';
 export type TemplateId = 'classic' | 'formal' | 'modern' | 'celebration';
 
 export interface CertField {
@@ -34,7 +34,7 @@ export interface CertDef {
   personField: string; // the field holding the student's or recipient's name
   fields: CertField[];
   tables?: CertTable[];
-  templates: TemplateId[];
+  templates: TemplateId[]; // the school app's own drawings (render.ts); none for a document only the free tools print
 }
 
 // School details shared by every document.
@@ -228,6 +228,30 @@ export const CERT_DEFS: CertDef[] = [
     ],
   },
   {
+    type: 'birth',
+    slug: 'date-of-birth-certificate-generator',
+    name: 'Date of Birth Certificate (school record)',
+    docTitle: 'Date of Birth Certificate',
+    numberField: 'number',
+    personField: 'studentName',
+    templates: [],
+    fields: [
+      { id: 'number', label: 'Certificate number', kind: 'text', required: true, max: 30 },
+      { id: 'studentName', label: 'Student name', kind: 'text', required: true, max: 80 },
+      { id: 'parentName', label: 'Father’s or guardian’s name', kind: 'text', required: true, max: 80 },
+      { id: 'motherName', label: 'Mother’s name', kind: 'text', max: 80 },
+      { id: 'dob', label: 'Date of birth in the admission register', kind: 'date', required: true },
+      { id: 'admissionNo', label: 'Admission number', kind: 'text', required: true, max: 30 },
+      { id: 'proof', label: 'Paper the school saw at admission', kind: 'text', max: 60, help: 'Printed on the certificate. Leave it blank if the register does not say.' },
+      { id: 'relation', label: 'Student is the', kind: 'select', options: ['ward', 'son', 'daughter'] },
+      { id: 'className', label: 'Class', kind: 'text', max: 20 },
+      { id: 'status', label: 'The student', kind: 'select', options: ['studies here now', 'studied here earlier'] },
+      { id: 'purpose', label: 'Purpose', kind: 'text', max: 90 },
+      { id: 'issueDate', label: 'Date of issue', kind: 'date', required: true },
+      ...SIGN,
+    ],
+  },
+  {
     type: 'fee-receipt',
     slug: 'fee-receipt-generator',
     name: 'Fee Payment Receipt',
@@ -260,6 +284,50 @@ export const CERT_DEFS: CertDef[] = [
         columns: [
           { id: 'head', label: 'Fee head', kind: 'text' },
           { id: 'amount', label: 'Amount', kind: 'number' },
+        ],
+      },
+    ],
+  },
+  {
+    type: 'salary',
+    slug: 'salary-slip-generator',
+    name: 'Salary Slip',
+    docTitle: 'Salary Slip',
+    numberField: 'number',
+    personField: 'employeeName',
+    templates: [],
+    fields: [
+      { id: 'employeeName', label: 'Name', kind: 'text', required: true, max: 80 },
+      { id: 'post', label: 'Post', kind: 'text', required: true, max: 50 },
+      { id: 'month', label: 'Month', kind: 'text', required: true, max: 30 },
+      { id: 'employeeNo', label: 'Employee number', kind: 'text', max: 30 },
+      { id: 'workingDays', label: 'Working days in the month', kind: 'number' },
+      { id: 'daysPaid', label: 'Days paid', kind: 'number' },
+      { id: 'pfNo', label: 'UAN or PF number', kind: 'text', max: 30 },
+      { id: 'mode', label: 'Paid by', kind: 'select', options: ['Bank transfer', 'Cheque', 'Cash', 'UPI'] },
+      { id: 'paymentDate', label: 'Date paid', kind: 'date', required: true },
+      { id: 'number', label: 'Slip number', kind: 'text', max: 30 },
+      { id: 'note', label: 'Note on the slip', kind: 'text', max: 100 },
+      ...SIGN,
+    ],
+    tables: [
+      {
+        id: 'earnings',
+        label: 'Earnings',
+        maxRows: 10,
+        columns: [
+          { id: 'earning', label: 'Earning', kind: 'text' },
+          { id: 'earningAmount', label: 'Amount', kind: 'number' },
+        ],
+      },
+      {
+        id: 'deductions',
+        label: 'Deductions',
+        maxRows: 10,
+        optional: true,
+        columns: [
+          { id: 'deduction', label: 'Deduction', kind: 'text' },
+          { id: 'deductionAmount', label: 'Amount', kind: 'number' },
         ],
       },
     ],

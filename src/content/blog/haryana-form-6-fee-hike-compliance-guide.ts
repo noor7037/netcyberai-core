@@ -1,151 +1,231 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const haryanaForm6FeeHikeComplianceGuide: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'haryana-form-6-fee-hike-compliance-guide',
-  title: 'Haryana Form 6: The Fee Hike Compliance Guide',
+  title: 'Haryana Form 6: Fee Hike Rules After December 2026',
   description:
-    'What Haryana’s Form 6 actually requires, how the fee-hike cap is calculated, and what happens if a school misses the filing — with dated, cited sources.',
+    'Haryana changed its fee rule on 24 December 2026. See the new ceiling for existing students with a worked sum, what Form 6 asks for and what to tell parents.',
+  line: 'The new ceiling, a worked sum and the papers Form 6 needs.',
+  keyword: 'haryana form 6 private school fee hike',
+  topic: 'fees',
+  audience: 'owners, principals and accountants of private schools in Haryana',
+  language: 'en',
+  counterpart: 'haryana-form-6-fees-hindi',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: 'CPI + 5', label: 'the ceiling for most schools' },
   answerFirst:
-    'Haryana requires recognised private schools to file Form 6 annually, and caps most fee increases at the per-capita rise in teaching staff salary, subject to a ceiling of the latest Consumer Price Index increase plus five percent. Schools that miss the filing cannot raise fees that session. This guide explains the rule and the filing requirement, without giving legal advice.',
+    'A recognised private school in Haryana files Form 6 online before it raises fees. Under rules notified on 24 December 2026, the yearly rise for existing students cannot be more than the latest CPI increase plus 5%. In a year when the school implements a new pay commission, it is CPI plus 10%. Miss the form, and no rise.',
+  atAGlance: [
+    { label: 'Ceiling, existing students', value: 'Latest yearly CPI increase plus 5%[^1]' },
+    { label: 'Year of a new pay commission', value: 'CPI increase plus 10%[^1]' },
+    { label: 'How often', value: 'Once a year[^1]' },
+    { label: 'Last year’s final date', value: '31 March 2026[^2]' },
+    { label: 'This year’s date', value: 'We could not find it on 1 January 2027' },
+    { label: 'Missed it last year', value: 'No fee rise, and the school’s MIS account could be closed[^2]' },
+  ],
   body: [
+    { type: 'heading', text: 'What changed on 24 December 2026?' },
     {
       type: 'paragraph',
-      text: 'Every recognised private school in Haryana is required to file Form 6 with the Director of Education each year, and the fee increase a school can apply is capped by a published formula. Coverage of school fee disputes in the state makes clear this is not a paperwork formality schools can skip — non-filing has a direct, stated consequence: a school that has not filed cannot raise its fees for that academic session.',
+      text: 'The State replaced sub-rule (9) of rule 158, the one that decides how much a school may raise fees for children already studying there.[^1] If your file still has the formula from 2021, it is out of date. The ceiling is on the fee named in rule 158(4)(i), so ask your district office which of your charges that covers.',
     },
     {
-      type: 'heading',
-      text: 'What the fee-hike formula actually says',
+      type: 'table',
+      caption: 'Before and after',
+      columns: ['Point', 'Rules of December 2021', 'Rules of December 2026'],
+      rows: [
+        ['Ceiling for existing students', 'Average rise in teachers’ monthly pay, and never above CPI plus 5%[^3]', 'CPI plus 5%. The new sentence does not mention teachers’ pay[^1]'],
+        ['Year of a new pay commission', 'No separate ceiling reported', 'CPI plus 10%[^1]'],
+        ['Admissions', 'Once a year[^1]', 'A private recognised school may admit throughout the year[^1]'],
+        ['Orders on fee complaints', 'Not compared', 'In writing, and sent within one month[^1]'],
+        ['Appeal', 'Not compared', 'Within 30 days, decided within 60 days, after paying the penalty. It comes back if you win[^1]'],
+      ],
+      note: 'The new notification does not mention Form 6 at all.[^1] So we read it as changing the ceiling, not the duty to file. Ask your District Education Officer to confirm before you print a fee card.',
     },
+    { type: 'heading', text: 'How do you work out your ceiling?' },
+    {
+      type: 'example',
+      title: 'Example: a monthly fee of ₹2,000, with CPI up 4%',
+      given: [
+        { label: 'Monthly fee this year', value: '₹2,000' },
+        { label: 'Latest yearly CPI increase', value: '4%, only for this example' },
+        { label: 'Added by the rule', value: '5%' },
+      ],
+      lines: [
+        { text: 'Ceiling', sum: '4% + 5% = 9%' },
+        { text: 'Most you can add', sum: '₹2,000 × 9% = ₹180' },
+        { text: 'Highest monthly fee next year', sum: '₹2,000 + ₹180 = ₹2,180' },
+        { text: 'In a year of a new pay commission', sum: '4% + 10% = 14%, so ₹2,280' },
+      ],
+      result: 'At 4% CPI, an existing student’s ₹2,000 fee can go up to ₹2,180.',
+      note: 'The 4% is made up to show the sum. The rule says the latest available yearly increase in the consumer price index.[^1] Take the real figure from the government’s release, and write its month and link on your working sheet.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'A ceiling is not a right to the full amount',
+      text: 'In March 2026 the Panchkula education officer put that year’s limit for enrolled students at 7% and sent notices to 40 schools.[^4] Ask your own district office which CPI month it will use. A gap of two points can mean printing every fee card again.',
+    },
+    { type: 'heading', text: 'Which papers does Form 6 need?' },
+    {
+      type: 'checklist',
+      title: 'Keep these ready before the portal opens',
+      items: [
+        'Number of students, class by class.[^5]',
+        'Staff strength, teaching and other.[^5]',
+        'Salary figures for last year and this year.[^5] This is where schools said they got stuck.',
+        'Fee structure of last year and this year, and the rise you propose for next year.[^5]',
+        'Facilities and infrastructure of the school.[^2][^5]',
+        'Name of the head, phone, official email, school code, and the name of the managing committee or trust.[^6]',
+        'Your MIS login, tested before the last week.',
+        'The CPI working sheet from the sum above, signed by the manager.',
+      ],
+    },
+    { type: 'heading', text: 'When is the last date for 2027-28?' },
     {
       type: 'paragraph',
-      text: 'The rule ties a school’s permissible fee increase to the per-capita rise in its teaching staff’s salary from the previous year, capped by the latest available Consumer Price Index increase plus five percent. In effect, the CPI-plus-five-percent figure acts as a ceiling on the calculation, not a separate formula a school can simply choose instead. We are deliberately not publishing a worked numeric example here, because the current year’s CPI figure is not something we invent — it has to come from an official source, checked at the time you need it, which is exactly the design used on our [Form 6 advisory feature page](/features/haryana-form-6-fee-advisory).',
+      text: 'We looked on 1 January 2027 and found no date for the new session. The regular date is 1 February,[^7] but it has moved almost every year. Plan for 1 February and treat anything later as extra time.',
     },
     {
-      type: 'heading',
-      text: 'What Form 6 requires',
+      type: 'timeline',
+      title: 'What happened in earlier years',
+      points: [
+        { date: '2022', label: 'Extended at least four times', detail: 'Even so, only 56% of schools had filed by early April.[^5]' },
+        { date: '2024', label: 'Extended to 30 April', detail: 'It was the fourth extension of that year.[^7]' },
+        { date: '2025', label: 'Form released in the third week of April', detail: 'Many schools had already told parents their fees.[^8]' },
+        { date: '31 March 2026', label: 'Last date for over 9,200 schools', detail: 'The form had come out only in March.[^2]', highlight: true },
+        { date: '1 February 2027', label: 'The regular date', detail: 'No order for this year found yet.' },
+      ],
     },
-    {
-      type: 'paragraph',
-      text: 'Form 6 covers student and staff strength, staff salary figures for the current and prior year, the current and proposed fee structure, and the facilities the school provides. It must be filed online to the Director of Education, and it must also be displayed publicly — on the school’s notice board and on its website. A school cannot charge any mandatory fee component beyond what it declared in its own filed Form 6. If you are weighing how any of this data should be stored and who can access it, see our page on [data ownership and security](/security/data-ownership).',
-    },
-    {
-      type: 'heading',
-      text: 'Filing Form 6: the steps',
-    },
+    { type: 'heading', text: 'Who is outside the ceiling?' },
     {
       type: 'list',
       items: [
-        'Gather the required data — enrollment and staff strength, last year’s and this year’s fee structure, staff salary figures for both years, and details of the facilities the school provides.',
-        'Calculate the permissible increase — work out the per-capita rise in teaching staff salary, and check the result does not exceed the latest Consumer Price Index increase plus five percent.',
-        'File Form 6 online — submit the completed form to the Director of Education before the deadline confirmed by the Department for that year.',
-        'Display Form 6 publicly — post it on the school’s notice board and its own website; public display is a required part of compliance, not optional.',
+        '**New admissions.** The ceiling is for existing students. The 2021 rules left schools free to set the fee for new ones.[^3]',
+        '**Low-fee schools.** The 2021 rules kept the ceiling away from primary schools with compulsory fees up to ₹12,000 a year, and from other schools up to ₹15,000 a year.[^3] We did not see this changed in the new notification, but confirm it.',
       ],
     },
-    {
-      type: 'heading',
-      text: 'The deadline is not a fixed date every year',
-    },
+    { type: 'heading', text: 'What must parents be able to see?' },
     {
       type: 'paragraph',
-      text: 'The standing rule sets 1 February as the annual filing deadline. In practice, Haryana has extended this deadline differently in different years — reporting on one year’s cycle describes an extension to 31 March after being pushed back multiple times, while a more recent cycle describes an extension to 30 April. Treating any single date as fixed year over year is the kind of assumption that causes a school to miss a real deadline. Confirm the current year’s actual cutoff with the Department directly rather than reusing last year’s date, including from this guide.',
+      text: 'The filed Form 6, except clause 10, has to be on the notice board and on the school’s website.[^7] Charging more than the fee shown in it can bring action.[^6] Under the 2021 rules fees may be taken monthly, every two months or quarterly, but not for the half year or the full year in one go.[^3]',
     },
     {
-      type: 'heading',
-      text: 'The compliance gap is real and well documented',
+      type: 'notice',
+      title: 'Notice to parents about next session’s fee',
+      to: 'To the parents of all students',
+      subject: 'Subject: Fee for the session 2027-28',
+      body: [
+        'The school has filed Form 6 with the Education Department on [date]. A copy is on the notice board and on our website.',
+        'The monthly fee for Class [class] is [present fee] now. From [month] it will be [new fee]. The increase is [number] per cent. The limit for this year is [number] per cent, worked out from the consumer price index of [month and year].',
+        'No other compulsory charge will be added during the session. If you have a question, or your family is facing difficulty, please meet [name] in the office between [time] and [time].',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and date]'],
+    },
+    { type: 'heading', text: 'What happens if a school breaks the rule?' },
+    {
+      type: 'table',
+      caption: 'Penalties reported from the 2021 rules',
+      columns: ['Violation', 'What can follow'],
+      rows: [
+        ['First', '₹30,000 for a primary school, ₹50,000 for middle, ₹1 lakh for secondary and senior secondary'],
+        ['Second', 'A higher fine, up to ₹2 lakh'],
+        ['Third', 'The committee can recommend withdrawing recognition'],
+      ],
+      note: 'Complaints go to the Fee and Fund Regulatory Committee of your division, headed by the Divisional Commissioner.[^3] Check the amounts with your district office, as rules have been amended since.',
     },
     {
-      type: 'paragraph',
-      text: 'Reporting on one filing cycle found that even after the deadline was extended multiple times, only around 56 percent of the more than 10,000 schools required to file had actually submitted Form 6. Schools cited the form’s complexity and the difficulty of comparing the previous year’s and the current year’s staff salary figures as the main obstacles — not unwillingness to comply, but a genuinely hard annual paperwork exercise. That is the specific, verifiable gap a compliance tool needs to close: making the salary comparison and the filing itself easier to get right, not policing whether a school wants to raise fees.',
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot you enter the CPI figure and the last date with their source, and the compliance desk shows whether your proposed rise is within CPI plus 5. It does not file Form 6, and it does not work out the pay commission year yet.',
+      href: '/products/compliance-security',
+      label: 'See compliance and security',
     },
     {
-      type: 'heading',
-      text: 'What an advisory tool should and should not do',
+      type: 'callout',
+      kind: 'legal',
+      title: 'This is not legal advice',
+      text: 'The Education Department decides, not a website. For your own case, ask the District Education Officer in writing or speak to a lawyer.',
     },
-    {
-      type: 'paragraph',
-      text: 'A fee cap is enforced by the Education Department, not by software. Our own [Form 6 advisory](/features/haryana-form-6-fee-advisory) shows a school where its proposed increase sits against the published formula, and nothing more — it never states that a fee structure is legal or illegal, and it never blocks a school from proceeding. A principal can mute the advisory, and doing so is itself a recorded action rather than a silent setting, precisely because the point of the tool is transparency, not gatekeeping. If your school is also automating fee collection itself, see our guide on [automating WhatsApp fee reminders with UPI](/blog/automate-school-fee-reminders-whatsapp-upi-india), which covers the collection side of the same fee cycle.',
-    },
-    {
-      type: 'heading',
-      text: 'This is not legal advice',
-    },
-    {
-      type: 'paragraph',
-      text: 'This guide explains publicly reported rules and cites its sources with dates. It is not a substitute for confirming your school’s specific position with your own legal counsel or directly with the Haryana Department of School Education, particularly given how often reported deadlines and figures have changed year to year.',
-    },
+  ],
+  hindiSummary: [
+    'हरियाणा में 24 दिसंबर 2026 से फीस बढ़ाने की सीमा का नियम बदल गया है।',
+    'पुराने छात्रों की फीस साल में एक बार, महँगाई दर (CPI) की बढ़ोतरी में 5% जोड़कर जो बने, उससे ज़्यादा नहीं बढ़ सकती।',
+    'जिस साल स्कूल नया वेतन आयोग लागू करे, उस साल सीमा CPI में 10% जोड़कर बनेगी।',
+    'फीस बढ़ाने से पहले फॉर्म 6 ऑनलाइन भरना ज़रूरी है। 2027-28 की आखिरी तारीख हमें अभी नहीं मिली।',
+    'फॉर्म 6 नोटिस बोर्ड और वेबसाइट पर लगाना होता है।',
   ],
   faqs: [
     {
-      question: 'Is the fee cap simply "5% every year"?',
-      answer:
-        'No. The cap is tied to the per-capita rise in teaching staff salary, subject to a ceiling of the latest CPI increase plus five percent — not a flat five percent applied automatically every year regardless of CPI.',
+      question: 'Can we raise fees in the middle of the session?',
+      answer: 'The 2021 rules did not allow a rise during the academic year, and the new rule speaks of a rise once every year. Plan it before the session starts.',
     },
     {
-      question: 'What happens if our school does not file Form 6 on time?',
-      answer:
-        'Reported coverage of the rule states that a school which has not submitted Form 6 is not permitted to raise its fees for that academic session.',
+      question: 'We are not raising fees. Do we still file Form 6?',
+      answer: 'Yes. In March 2026 the directorate asked all recognised private schools to fill it in, and a school that did not could lose its MIS access.',
     },
     {
-      question: 'Is the filing deadline always 1 February?',
-      answer:
-        'That is the standing rule, but Haryana has granted extensions in practice in multiple past years, to different dates in different years. Confirm the current year’s actual cutoff with the Department rather than assuming a fixed date.',
-    },
-    {
-      question: 'Does Form 6 need to be shown to anyone outside the school?',
-      answer:
-        'Yes — schools are required to display Form 6 publicly, on the notice board and on the school’s own website, not only file it internally.',
-    },
-    {
-      question: 'Can a compliance tool tell us definitively whether our fee hike is legal?',
-      answer:
-        'No, and any tool that claims to is overstating what it can determine. An advisory position against a published formula is not the same as a legal determination — confirm specifics with legal counsel or the Department directly.',
+      question: 'Is the limit simply 5% every year?',
+      answer: 'No. It is the latest yearly increase in the consumer price index with five points added, so the limit is a different number each year.',
     },
   ],
   sources: [
     {
-      label: 'Haryana Government Sets Mandatory Cap on School Fee Hike (formula, quoted directly)',
-      url: 'https://exam.buddy4study.com/haryana-government-sets-mandatory-cap-on-school-fee-hike',
-      checkedOn: '2026-09-16',
+      label: 'Haryana School Education (Amendment) Rules, 2026: Gazette notification (PDF)',
+      publisher: 'Government of Haryana, 24 December 2026',
+      url: 'https://cdnbbsr.s3waas.gov.in/s3cf2226ddd41b1a2d0ae51dab54d32c36/uploads/2026/12/202612282122635514.pdf',
+      checkedOn: '2027-01-01',
     },
     {
-      label: 'The Tribune — Form 6 public-display rule and fee restriction',
-      url: 'https://www.tribuneindia.com/news/haryana/private-schools-violating-form-6-rules-allege-parents-612662',
-      checkedOn: '2026-09-16',
+      label: '9,200 private schools told to file Form VI by March 31 or face action',
+      publisher: 'The Tribune, 23 March 2026',
+      url: 'https://www.tribuneindia.com/news/haryana/9200-private-schools-told-to-file-form-vi-by-mar-31-or-face-action/',
+      checkedOn: '2027-01-01',
     },
     {
-      label: 'The Tribune — Form 6 filing compliance rate (56%, 10,000+ schools)',
+      label: 'School fee hike in Haryana linked to the consumer price index (in Hindi)',
+      publisher: 'Drishti IAS, December 2021',
+      url: 'https://www.drishtiias.com/hindi/state-pcs-current-affairs/school-fee-hike-in-haryana-linked-to-consumer-price-index',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Private schools in Panchkula must submit Form 6 by 31 March (in Hindi)',
+      publisher: 'Amar Ujala, 30 March 2026',
+      url: 'https://www.amarujala.com/haryana/panchkula/private-schools-in-the-city-must-submit-form-6-documents-by-march-31-panchkula-news-c-290-1-pkl1067-22615-2026-03-30',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Only 56% private schools in Haryana apply for hiking fee',
+      publisher: 'The Tribune, 4 April 2022',
       url: 'https://www.tribuneindia.com/news/haryana/only-56-private-schools-in-haryana-apply-for-hiking-fee-383422',
-      checkedOn: '2026-09-16',
+      checkedOn: '2027-01-01',
     },
     {
-      label: 'Haryana Department of School Education — official Form 6 fee-increase notification (8 April 2022)',
-      url: 'https://schooleducationharyana.gov.in/increase-in-school-fee-as-per-form-vi-of-haryana-school-education-08-04-2022/',
-      checkedOn: '2026-09-16',
+      label: 'All schools should fill Form 6 by 31 March: Jhajjar education officer (in Hindi)',
+      publisher: 'Amar Ujala, 27 March 2026',
+      url: 'https://www.amarujala.com/city-and-states/all-schools-should-fill-form-6-by-march-31-deo-jhajjar-news-c-195-1-nnl1001-133198-2026-03-27',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Private schools violating Form 6 rules, allege parents',
+      publisher: 'The Tribune, April 2024',
+      url: 'https://www.tribuneindia.com/news/haryana/private-schools-violating-form-6-rules-allege-parents-612662',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Delayed release of Form VI irks private schools',
+      publisher: 'The Tribune, 21 April 2025',
+      url: 'https://www.tribuneindia.com/news/haryana/delayed-release-of-form-vi-irks-pvt-schools',
+      checkedOn: '2027-01-01',
     },
   ],
-  howTo: {
-    name: 'How to file Haryana Form 6',
-    description:
-      'The four-step process a recognised Haryana private school follows to file its annual Form 6 fee-hike filing, matching the "Filing Form 6: the steps" section above.',
-    steps: [
-      {
-        name: 'Gather the required data',
-        text: 'Collect enrollment and staff strength, last year’s and this year’s fee structure, staff salary figures for both years, and details of the facilities the school provides.',
-      },
-      {
-        name: 'Calculate the permissible increase',
-        text: 'Work out the per-capita rise in teaching staff salary, and confirm the result does not exceed the latest Consumer Price Index increase plus five percent.',
-      },
-      {
-        name: 'File Form 6 online',
-        text: 'Submit the completed form to the Director of Education before the deadline confirmed by the Department for that year.',
-      },
-      {
-        name: 'Display Form 6 publicly',
-        text: 'Post the filed form on the school’s notice board and its own website, since public display is a required part of compliance.',
-      },
-    ],
+  nextStep: {
+    title: 'Check that the new fee also covers your costs',
+    text: 'The rule sets the most you can charge. This free sheet shows the least you need per student to break even.',
+    href: '/free-tools/school-operations-cost-calculator',
+    label: 'Open the cost calculator',
   },
-  caseStudy: null,
 };

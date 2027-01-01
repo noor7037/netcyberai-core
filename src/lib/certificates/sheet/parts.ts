@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import type { CertDoc, CertImage } from '../definitions';
+import type { CertDef, CertDoc, CertImage } from '../definitions';
 import { formatDate } from '../words';
 import { val } from './data';
 import { INK, Pen, SOFT, arc, safeAccent, textWidth, tint, type Run } from './ops';
@@ -26,6 +26,12 @@ export interface Ctx {
 }
 export function ctxOf(doc: SheetDoc): Ctx {
   return { p: new Pen(), doc, v: (id) => val(doc.values, id), accent: safeAccent(doc.sheet.accent), both: doc.sheet.lang === 'both' };
+}
+
+// A page that is not one of the certificates (a form, a fee card) uses the same letterhead, seal and signature.
+export function schoolCtx(values: Record<string, string>, images: SheetDoc['images'], sheet: SheetOptions, docTitle: string): Ctx {
+  const def: CertDef = { type: 'bonafide', slug: '', name: docTitle, docTitle, numberField: '', personField: '', fields: [], templates: [] };
+  return ctxOf({ def, template: 'classic', values, rows: {}, images, options: { stampBox: true, qr: false }, sheet });
 }
 
 // ---- engraved lines ----------------------------------------------------------------
@@ -278,7 +284,7 @@ export function photo(c: Ctx, x: number, y: number, w: number, h: number) {
   const img = c.doc.images.photo;
   if (img) c.p.image(x, y, w, h, img.src);
   c.p.rect(x, y, w, h, { stroke: tint(c.accent, 0.5), w: 0.2, dash: img ? undefined : [0.9, 0.9] });
-  if (!img) c.p.text(x + w / 2, y + h / 2 + 1, c.both ? 'Photo  फोटो' : 'Photo', { size: 7, fill: SOFT, anchor: 'middle' });
+  if (!img) c.p.text(x + w / 2, y + h / 2 + 1, c.both ? 'Photo  फ़ोटो' : 'Photo', { size: 7, fill: SOFT, anchor: 'middle' });
 }
 
 // A ring filled to a share, as a pie-free gauge: the number beside it is always printed too.

@@ -1758,8 +1758,8 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     audience: 'office',
     title: { en: 'Issue certificates from the student record', hi: 'विद्यार्थी के रिकॉर्ड से प्रमाणपत्र जारी करें' },
     summary: {
-      en: 'Transfer, bonafide, character and study certificates are filled from the student record, for one child or a whole class. For the certificates the school asks the fee clearance for (bonafide, character and study, unless your school changes it), a child who owes fees is held unless the principal waives it with a reason. Every certificate goes into the issue register with its own number and a QR code anyone can scan to check it. For the principal and the school admin.',
-      hi: 'स्थानांतरण, बोनाफ़ाइड, चरित्र और अध्ययन प्रमाणपत्र विद्यार्थी के रिकॉर्ड से भरे जाते हैं, एक बच्चे या पूरी कक्षा के लिए। जिन प्रमाणपत्रों के लिए स्कूल फ़ीस क्लियरेंस माँगता है (बोनाफ़ाइड, चरित्र और अध्ययन, जब तक आपका स्कूल इसे न बदले), उनमें जिस बच्चे की फ़ीस बाक़ी है वह रुका रहता है, जब तक प्रिंसिपल कारण के साथ छूट न दें। हर प्रमाणपत्र अपने नंबर और QR कोड के साथ रजिस्टर में जाता है, जिसे कोई भी स्कैन करके जाँच सकता है। प्रिंसिपल और स्कूल एडमिन के लिए।',
+      en: 'Transfer, bonafide, character and study certificates are filled from the student record, for one child or a whole class. Every certificate goes into the issue register with its own number and a QR code anyone can scan to check it.',
+      hi: 'स्थानांतरण, बोनाफ़ाइड, चरित्र और अध्ययन प्रमाणपत्र विद्यार्थी के रिकॉर्ड से भरे जाते हैं, एक बच्चे या पूरी कक्षा के लिए। हर प्रमाणपत्र अपने नंबर और QR कोड के साथ रजिस्टर में जाता है, जिसे कोई भी स्कैन करके जाँच सकता है।',
     },
     steps: [
       { en: 'Open “Documents & Certificates”. Under “Issue certificates”, choose the “Certificate” and the “Class”.', hi: '“Documents & Certificates” खोलें। “Issue certificates” में “Certificate” और “Class” चुनें।' },

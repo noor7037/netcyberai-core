@@ -42,9 +42,9 @@ describe('certificates', () => {
   it('never guesses whose son or daughter a student is', () => {
     for (const t of ['bonafide', 'study']) expect(CERT_DEFS.find((d) => d.type === t)!.fields.find((f) => f.id === 'relation')!.options![0]).toBe('ward');
   });
-  it('defines all seven documents with unique slugs and allowed templates', () => {
-    expect(CERT_DEFS.map((d) => d.type).sort()).toEqual(['achievement', 'bonafide', 'character', 'fee-receipt', 'marksheet', 'study', 'transfer']);
-    expect(new Set(CERT_DEFS.map((d) => d.slug)).size).toBe(7);
+  it('defines all nine documents with unique slugs and allowed templates', () => {
+    expect(CERT_DEFS.map((d) => d.type).sort()).toEqual(['achievement', 'birth', 'bonafide', 'character', 'fee-receipt', 'marksheet', 'salary', 'study', 'transfer']);
+    expect(new Set(CERT_DEFS.map((d) => d.slug)).size).toBe(9);
     // Transfer and character certificates stay black and white.
     for (const t of ['transfer', 'character']) expect(CERT_DEFS.find((d) => d.type === t)!.templates.every((x) => x === 'classic' || x === 'formal')).toBe(true);
   });

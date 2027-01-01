@@ -1,6 +1,6 @@
 // The student-import row rules, shared by the real importer
 // (run-import.ts, server) and the public Student Import Checker
-// (/free-tools/student-import-checker, browser). One definition, so the
+// (/free-tools/student-data-check, browser). One definition, so the
 // free checker can never pass a file the real import would reject for
 // these reasons. Pure functions only: no database, no Node APIs.
 

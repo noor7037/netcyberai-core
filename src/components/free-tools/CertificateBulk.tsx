@@ -3,11 +3,11 @@
 import { useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/visual/Icons';
 import { CERT_EXAMPLES } from '@/demo-fixture/certificate-examples';
-import { BATCH_TABLES, BULK_LIMIT, BULK_MAX_BYTES, buildBatch, issuedFrom, nextNumber, numbersInSequence, readCsv, registerRows, templateCsv, type Issued } from '@/lib/certificates/bulk';
-import { drawSheet, type Sheet, type SheetDoc } from '@/lib/certificates/sheet';
+import { BATCH_TABLES, BULK_LIMIT, BULK_MAX_BYTES, buildBatch, issuedFrom, nextNumber, numbersInSequence, registerRows, templateCsv, type Issued } from '@/lib/certificates/bulk';
+import { drawSheets, type SheetDoc } from '@/lib/certificates/sheet';
 import { sheetsToPdf } from '@/lib/certificates/sheet/browser';
-import { readCells } from '@/lib/certificates/studio-form';
 import { formatDate } from '@/lib/certificates/words';
+import { LIST_FILES, fileToTable, textToTable } from '@/lib/free-tools/list/table';
 import { toCsv } from '@/lib/free-tools/report';
 import { downloadBlob, safeFilename, shareFile } from '@/lib/pdf/browser';
 import { btnQuiet, btnSolid } from './ReportActions';
@@ -54,12 +54,11 @@ export function CertificateBulk({
   async function open(f: File) {
     setOut(null);
     setFile(null);
-    if (f.size > BULK_MAX_BYTES) return setMsg('That file is over 1 MB. Split it into smaller files and open each in turn.');
     try {
-      setFile({ name: f.name, table: readCsv(await f.text()) });
+      setFile({ name: f.name, table: await fileToTable(f, BULK_MAX_BYTES * 2) });
       setMsg('');
-    } catch {
-      setMsg('That file could not be read. Save it from Excel as CSV and open it again, or paste the rows.');
+    } catch (e) {
+      setMsg((e as Error).message);
     }
   }
 
@@ -70,17 +69,17 @@ export function CertificateBulk({
     setOut(null);
     setMsg('');
     try {
-      const pages: Sheet[] = [];
+      const docs: SheetDoc[] = [];
       for (let i = 0; i < ready.length; i++) {
         if (stop.current) return setMsg('Stopped. No PDF was made and no numbers were used.');
-        pages.push(drawSheet({ ...doc, ...ready[i].doc, sheet: doc.sheet } as SheetDoc));
-        if (i % 4 === 0) {
+        docs.push({ ...doc, ...ready[i].doc, sheet: doc.sheet } as SheetDoc);
+        if (i % 20 === 0) {
           setProgress({ done: i + 1, total: ready.length });
           await rest();
         }
       }
       const title = `${def.docTitle}s`;
-      const blob = await sheetsToPdf(pages, title);
+      const blob = await sheetsToPdf(drawSheets(docs), title);
       const list = ready.map((r) => issuedFrom(r.doc));
       const last = list[list.length - 1].no;
       setOut({ blob, filename: safeFilename(`${title} ${list.length}`, 'pdf'), title, list });
@@ -108,7 +107,7 @@ export function CertificateBulk({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-slate">
-        Up to {limit} students in one PDF, a page for each{sequence ? ', numbered in order' : ''}. Your school details and the layout above go on every page.
+        Up to {limit} {def.type === 'salary' ? 'people in one PDF, two slips to a page' : `students in one PDF, a page for each${sequence ? ', numbered in order' : ''}`}. Your school details and the layout above go on every page.
       </p>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="bulk-paste" className="text-sm font-medium text-slate">
@@ -124,14 +123,14 @@ export function CertificateBulk({
             const t = e.target.value;
             setText(t);
             setOut(null);
-            const cells = readCells(t) ?? (t.trim() ? readCsv(t) : null);
-            setFile(cells && cells.length > 1 ? { name: 'Pasted rows', table: cells } : null);
+            const cells = textToTable(t);
+            setFile(cells.length > 1 ? { name: 'Pasted rows', table: cells } : null);
           }}
         />
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnQuiet} disabled={Boolean(progress)} onClick={() => fileRef.current?.click()}>
-          <Icon name="download" className="h-4 w-4 rotate-180" /> Open a CSV file
+          <Icon name="download" className="h-4 w-4 rotate-180" /> Open an Excel or CSV file
         </button>
         <button type="button" className={btnQuiet} onClick={() => downloadCsv(templateCsv(def, CERT_EXAMPLES[def.type]), safeFilename(`${def.docTitle} list template`, 'csv'))}>
           <Icon name="download" className="h-4 w-4" /> Download the list template
@@ -139,7 +138,7 @@ export function CertificateBulk({
         <input
           ref={fileRef}
           type="file"
-          accept=".csv,text/csv"
+          accept={LIST_FILES}
           className="sr-only"
           tabIndex={-1}
           aria-hidden="true"

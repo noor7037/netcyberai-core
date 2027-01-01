@@ -1,0 +1,211 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'whatsapp-message-cost-school-india',
+  title: 'What WhatsApp Messages Cost a School After October 2026',
+  description:
+    'Indian WhatsApp rates since 1 October 2026 in rupees, one school month added up, which school messages count as marketing, and six questions for your provider.',
+  line: 'The rates in rupees, one school month added up, and how to pay less.',
+  keyword: 'whatsapp business api pricing India school',
+  topic: 'fees',
+  audience: 'school owners and accountants',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '₹0.115', label: 'for one school alert, before tax' },
+  answerFirst:
+    'On WhatsApp’s paid platform a school in India pays ₹0.115, before tax, for each delivered alert such as an absence or a fee reminder, and ₹0.8631 for a promotional one such as an admission offer. Replies to parents are free up to 1,000 a month. The free WhatsApp Business app on a phone has no such charge.',
+  atAGlance: [
+    { label: 'Alert, fee reminder, receipt', value: '₹0.115 for each one delivered[^1]' },
+    { label: 'Admission offer or any promotion', value: '₹0.8631 for each one delivered[^1]' },
+    { label: 'Replying to a parent', value: 'First 1,000 a month free, then ₹0.115[^1]' },
+    { label: 'Message from a parent to you', value: 'Free[^2]' },
+    { label: 'WhatsApp Business app on a phone', value: 'Not affected by these charges[^3]' },
+    { label: 'Next change', value: 'No change for India on 1 January 2027.[^2] Look again each quarter' },
+  ],
+  body: [
+    { type: 'heading', text: 'Where do these figures come from?' },
+    {
+      type: 'paragraph',
+      text: 'Meta owns WhatsApp and sets the price. Its public rules page explains what is charged, but shows the rupee figures only in a rate card we could not open. So the amounts here are those Business Standard printed on 1 October 2026 from Meta’s pricing information.[^1] We read both on 1 January 2027. Ask your provider for the rate card itself before you budget.',
+    },
+    { type: 'heading', text: 'What does one school month add up to?' },
+    {
+      type: 'example',
+      title: 'Example: 500 families, 24 school days',
+      given: [
+        { label: 'Absence alerts', value: '30 a day' },
+        { label: 'Fee messages', value: '1,280: three reminders and a receipt' },
+        { label: 'Notices', value: '4 to every family' },
+        { label: 'Admission offer', value: '1, to 300 old enquiries' },
+      ],
+      lines: [
+        { text: 'Absence alerts', sum: '30 × 24 × ₹0.115 = ₹82.80' },
+        { text: 'Fee reminders and receipts', sum: '1,280 × ₹0.115 = ₹147.20' },
+        { text: 'Notices', sum: '500 × 4 × ₹0.115 = ₹230.00' },
+        { text: 'Admission offer', sum: '300 × ₹0.8631 = ₹258.93' },
+        { text: 'Together', sum: '₹718.93' },
+        { text: 'With 18% GST', sum: '₹718.93 + ₹129.41 = ₹848.34' },
+      ],
+      result: 'About ₹850 for the month, before your provider’s own fee.',
+      note: 'The school is an example; the two rates are from Business Standard.[^1] One messaging provider says 18% GST applies to Meta’s charge and to the provider’s fee.[^4] Ask your accountant how it applies to you.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Look at the last two lines before tax. One offer to 300 enquiries cost more than four notices to 500 families. The type of message matters more than the number.',
+    },
+    {
+      type: 'bars',
+      title: 'What the same school pays in a month, before tax',
+      points: [
+        { label: 'Absence alerts', value: 82.8, display: '₹83' },
+        { label: 'Fee messages', value: 147.2, display: '₹147' },
+        { label: 'Four notices', value: 230, display: '₹230' },
+        { label: 'One admission offer to 300', value: 258.93, display: '₹259' },
+        { label: 'A class message every day', value: 1380, display: '₹1,380', highlight: true },
+      ],
+      note: 'The last bar is one message a day to 500 families: 500 × 24 × ₹0.115 = ₹1,380. Rates from Business Standard.[^1]',
+    },
+    { type: 'heading', text: 'Which school messages count as marketing?' },
+    {
+      type: 'paragraph',
+      text: 'Meta reads the words and decides the type when your provider sends in the message format. It calls a message utility when it is not promotional and is about something the person asked for or needs. If a message mixes the two, the whole of it is marketing.[^5]',
+    },
+    {
+      type: 'table',
+      caption: 'How common school messages are likely to be read',
+      columns: ['Message', 'Likely type', 'Why'],
+      rows: [
+        ['“Your child was absent today”', 'Utility', 'About this child, today'],
+        ['Fee due, fee received, receipt', 'Utility', 'About this family’s own bill'],
+        ['School closed tomorrow, heavy rain', 'Utility', 'Needed for safety'],
+        ['“Pay by Friday and get 5% off next year”', 'Marketing', 'An offer inside a reminder'],
+        ['Annual day invitation', 'May be marketing', 'Meta lists “join us to celebrate” as marketing'],
+        ['Admissions open for 2027-28', 'Marketing', 'It sells'],
+        ['Your answer to a parent’s question', 'Service', 'Sent within 24 hours of their message'],
+      ],
+      note: 'This is our reading of Meta’s guidelines,[^5] and Meta has the last word. At today’s rates, one line of offer makes a message cost seven and a half times as much.[^1]',
+    },
+    { type: 'heading', text: 'What changed on 1 October 2026?' },
+    {
+      type: 'timeline',
+      title: 'Two years of changes',
+      points: [
+        { date: '1 July 2025', label: 'Alerts became free inside an open chat', detail: 'If a parent had written in the last 24 hours, an alert to them cost nothing.[^1]' },
+        { date: '1 January 2026', label: 'Billing in rupees begins, marketing rate rises', detail: 'Accounts of Indian businesses had to move to rupees by 31 December 2026.[^2]' },
+        { date: '1 October 2026', label: 'Alerts inside a chat are charged again', detail: 'Replies are charged too, after the first 1,000 in a month for each number.[^1][^2]', highlight: true },
+        { date: '1 January 2027', label: 'No new rate for India', detail: 'Accounts that should have moved to rupees and did not can stop delivering.[^2]' },
+      ],
+      note: 'Any guide that says alerts are free inside 24 hours was written before October.',
+    },
+    { type: 'heading', text: 'How can a school pay less?' },
+    {
+      type: 'list',
+      items: [
+        '**Send to families, not to children.** Two children in the school, one holiday notice.',
+        '**Put three small notices in one.** You pay for each message, not for its length.',
+        '**Keep offers out of fee messages.** One discount line changes the type of the whole message. Clean wording to copy is in our [fee reminder messages](/blog/school-fee-reminder-messages-hindi-english).',
+        '**Clean the number list each April.** You pay only for delivered messages,[^2] but an old number that now belongs to a stranger is delivered, and charged, every time.',
+        '**Ask whether a daily message is read.** It is the largest bar above. Weekly may do the same job.',
+      ],
+    },
+    { type: 'heading', text: 'What should you ask a provider before you sign?' },
+    {
+      type: 'checklist',
+      title: 'Six questions, answers in writing',
+      items: [
+        'Is Meta’s charge passed on as it is, or do you add something to each message?',
+        'What is your own fee each month, and what does it include?',
+        'Is GST on top of both?',
+        'Is our account in rupees, with a payment method saved? Without one, Meta stops delivering replies.[^1]',
+        'In whose name is the WhatsApp number registered, and does it stay ours if we leave?',
+        'Can we see delivered, read and failed messages, and download that list each month to check your bill?',
+      ],
+    },
+    {
+      type: 'comparison',
+      title: 'Free app or paid platform?',
+      options: [
+        {
+          name: 'The free app on the office phone',
+          bestFor: 'A small school where one person sends everything',
+          good: ['No charge for each message[^3]', 'You can start today'],
+          watch: ['One phone holds every parent’s number', 'No record of who was told what, unless someone keeps it'],
+        },
+        {
+          name: 'The paid platform',
+          bestFor: 'Schools that send alerts every day from their records',
+          good: ['The right message goes to the right family by itself', 'You can see what was delivered'],
+          watch: ['Meta must approve your number and each message format', 'A bill every month'],
+        },
+      ],
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'SchoolingRoot keeps Meta’s charge separate from its own price, so you see both. WhatsApp messages start once Meta approves the school’s own number. Until then fee reminders go by email and everything else is seen in the app.',
+      href: '/pricing',
+      label: 'See our prices',
+    },
+  ],
+  hindiSummary: [
+    'हाज़िरी, फीस या छुट्टी के एक मैसेज का चार्ज ₹0.115 है, टैक्स अलग। यह WhatsApp के पेड प्लेटफ़ॉर्म की दर है।',
+    'एडमिशन के ऑफ़र जैसे प्रचार वाले मैसेज का चार्ज ₹0.8631 है, यानी करीब साढ़े सात गुना।',
+    'अभिभावकों को जवाब देने के पहले 1,000 मैसेज हर महीने मुफ़्त हैं।',
+    'फीस के रिमाइंडर में छूट या ऑफ़र की लाइन न जोड़ें। पूरा मैसेज प्रचार गिना जाता है।',
+    'फ़ोन वाले मुफ़्त WhatsApp Business ऐप पर यह चार्ज नहीं लगता।',
+  ],
+  faqs: [
+    {
+      question: 'Do parents pay anything to read or reply?',
+      answer: 'No. Meta charges the business that sends, and does not charge for messages that a parent sends to the school.',
+    },
+    {
+      question: 'Are we charged if the message does not reach the parent?',
+      answer: 'No. Meta charges only when a message is delivered. A wrong number with no WhatsApp on it costs nothing, but the family has not been told either, so read the failed list.',
+    },
+    {
+      question: 'Will the price change again?',
+      answer: 'It may. The rules changed in July 2025, January 2026 and October 2026. The date at the top of this page says when we last read the sources, so look at it before you use a figure.',
+    },
+  ],
+  sources: [
+    {
+      label: 'WhatsApp Business pricing changes from today: what Indian firms should know',
+      publisher: 'Business Standard, 1 October 2026',
+      url: 'https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Pricing on the WhatsApp Business Platform',
+      publisher: 'Meta',
+      url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'WhatsApp to charge businesses for service messages from October 1',
+      publisher: 'BestMediaInfo, 2026',
+      url: 'https://bestmediainfo.com/mediainfo/mediainfo-digital/whatsapp-to-charge-businesses-for-service-messages-from-october-1-india-rate-set-at-rs-0115-per-message-12593709',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'WhatsApp Business API pricing in India: INR rates, GST and the currency deadline',
+      publisher: 'Monty Mobile, a messaging provider, 2026',
+      url: 'https://montymobile.com/blogs/whatsapp-business-api-pricing-in-india-inr-rates-gst-and-the-2026-currency-migration-deadline',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Template categorization: utility and marketing',
+      publisher: 'Meta',
+      url: 'https://developers.facebook.com/docs/whatsapp/updates-to-pricing/new-template-guidelines/',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'Write the reminder before you pay to send it',
+    text: 'Make a clear fee message in Hindi or English, with no offer inside, and copy it into WhatsApp. It is free.',
+    href: '/free-tools/fee-reminder-message',
+    label: 'Open the fee reminder maker',
+  },
+};

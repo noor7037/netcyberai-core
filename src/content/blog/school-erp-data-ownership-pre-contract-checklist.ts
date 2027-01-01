@@ -1,107 +1,176 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const schoolErpDataOwnershipPreContractChecklist: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'school-erp-data-ownership-pre-contract-checklist',
-  title: 'School ERP Data Ownership: A Pre-Contract Checklist',
+  title: '12 Questions on Student Data for a School Software Vendor',
   description:
-    'Questions a principal should ask any school software vendor before signing — about data export, residency, children’s consent, and what happens if you leave.',
+    'Twelve questions to ask a school software vendor about student data, with a good and a worrying answer for each, a one-child test and a letter you can send.',
+  line: 'What a good answer sounds like, and a test with one child’s record.',
+  keyword: 'questions to ask school software vendor about student data privacy',
+  topic: 'operations',
+  audience: 'principals, owners and whoever signs the contract',
+  language: 'en',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '12', label: 'questions before you sign' },
   answerFirst:
-    'Before signing with any school software vendor, ask four things: can you export your data in a standard format, where is it physically stored, how is children’s consent actually recorded, and what happens to your data if you leave. A vendor unable to answer plainly is telling you something, whether or not they mean to.',
+    'Before you sign, ask the vendor 12 questions in four groups: can we take our data out, who can see it, what happens if it leaks, and what happens to children’s data and after we leave. Ask for the answers in writing, then test one child’s record in front of them. A clear “not yet” beats a vague yes.',
+  atAGlance: [
+    { label: 'Who is responsible in law', value: 'The school, even for what a vendor does on its behalf[^1]' },
+    { label: 'What must exist', value: 'A valid contract with the vendor[^1]' },
+    { label: 'From when', value: 'May 2027 for most duties under the DPDP Rules[^2]' },
+    { label: 'Time to ask', value: 'One email, and fifteen minutes of the demo' },
+    { label: 'Use it on', value: 'Any vendor, us included. Our own answers are at the end' },
+  ],
   body: [
+    { type: 'heading', text: 'Why ask about data before price?' },
     {
       type: 'paragraph',
-      text: 'This checklist is meant to be used against any vendor a school is considering — not only us. A principal evaluating school software is usually not a data protection lawyer, and should not need to be one to ask the questions that actually matter before signing a multi-year contract with a system that will hold years of student records.',
-    },
-    {
-      type: 'heading',
-      text: '1. Can you actually export your own data?',
+      text: 'A slow screen can be endured and a high price can be bargained down. Data is different. By the third year the system holds every receipt, mark and phone number in the school, and the vendor knows that leaving is painful. The day before you sign is the last day on which you hold the stronger hand.',
     },
     {
       type: 'paragraph',
-      text: 'Ask specifically what format an export comes in. "We can export your data" said about a proprietary format only that vendor’s own tools can read is a much weaker promise than a real CSV or SQL export you could open in a spreadsheet or hand to a different vendor. If a vendor cannot describe the export format concretely, that is itself an answer.',
+      text: 'Our guide on [how to choose school software](/blog/how-to-choose-school-management-software-india) tests whether a product can do your work. This one asks only about the data, and it is meant for the meeting after the demo.',
     },
+    { type: 'heading', text: 'Can you take your own records out?' },
     {
-      type: 'heading',
-      text: '2. Where is the data physically stored?',
+      type: 'table',
+      caption: 'Questions 1 to 3',
+      columns: ['Ask', 'A good answer', 'A worrying answer'],
+      rows: [
+        ['1. Which records can we download ourselves, today?', 'A list by name: students, guardians, fees, receipts, attendance, marks', '“Everything.” Ask to see one file'],
+        ['2. In what kind of file?', 'Excel or CSV, which any other system can read', 'PDF only, or a backup that opens only in their software'],
+        ['3. Can we do it when the fee is late, or after we give notice?', '“Yes, until the last day.” It is in the contract', '“That has never come up”'],
+      ],
     },
+    { type: 'heading', text: 'Who can see it, and where does it live?' },
+    {
+      type: 'table',
+      caption: 'Questions 4 to 6',
+      columns: ['Ask', 'A good answer', 'A worrying answer'],
+      rows: [
+        ['4. In which country and city is the data kept, and by which hosting company?', 'A city and a company name', '“On the cloud, fully secure”'],
+        ['5. Who in your company can open our records, and do you keep a log of it?', 'A few named roles, a reason each time, a log we can ask for', '“Our support team can help you with anything”'],
+        ['6. Can one school ever see another school’s data? What stops it?', 'They explain the barrier, and say that they test it', '“Each school has a separate login”'],
+      ],
+      note: 'On question 5: from May 2027 the Rules ask for logs of who reached personal data, kept for one year, and for suitable lines on security in the contract with a vendor.[^3]',
+    },
+    { type: 'heading', text: 'What happens if it leaks?' },
+    {
+      type: 'table',
+      caption: 'Questions 7 and 8',
+      columns: ['Ask', 'A good answer', 'A worrying answer'],
+      rows: [
+        ['7. How soon will you tell us, and who calls whom?', 'Hours, not days. A name and a number on each side', '“Our systems have never been hacked”'],
+        ['8. What will you give us to tell parents?', 'What was taken, whose, since when, and what parents should do', '“Our legal team will look into it”'],
+      ],
+      note: 'The Rules ask for affected people and the Data Protection Board to be told without delay, with a fuller report to the Board within 72 hours.[^4] You cannot do that if the vendor tells you on the fifth day.',
+    },
+    { type: 'heading', text: 'What about children’s data, and leaving?' },
+    {
+      type: 'table',
+      caption: 'Questions 9 to 12',
+      columns: ['Ask', 'A good answer', 'A worrying answer'],
+      rows: [
+        ['9. How do you record a parent’s consent, and a later “no”?', 'For each child and each purpose, with a date. A “no” stops the message', 'A tick box for the whole school'],
+        ['10. Do you use our students’ data for anything else: adverts, other products, training AI?', '“No”, and the contract says so', '“Only anonymous data.” Ask for what, and who checks'],
+        ['11. Which other companies get our data from you?', 'A short list: hosting, messages, payments, AI', '“Only trusted partners”'],
+        ['12. When we leave, when is our data deleted, and will you confirm it in writing?', 'A number of days after the last download, backups included', 'Silence, or “We keep it in case you return”'],
+      ],
+      note: 'On question 12: the Act says that data must be erased when its purpose is over, unless a law needs it kept, and that the school must make its vendor erase it too.[^1]',
+    },
+    { type: 'heading', text: 'How do you test the answers in fifteen minutes?' },
     {
       type: 'paragraph',
-      text: 'For a school handling Indian students’ data, ask which country and which specific region the database lives in, not just "cloud-hosted" as a vague answer. A vendor should be able to name the actual hosting region.',
+      text: 'Do not test with reports. Test with one child. Ask the vendor to make a made-up student in the demo, and then follow that child through the system.',
     },
     {
-      type: 'heading',
-      text: '3. How is children’s consent actually recorded?',
-    },
-    {
-      type: 'paragraph',
-      text: 'Most of the data in a school system concerns children. Ask whether a bulk student import creates active records immediately, or whether records sit in a pending state until consent is specifically recorded. Ask whether daily updates, recognition messages, and other communication types are separately consentable, or bundled into one blanket agreement. We cover why this distinction matters in more depth in [our guide to onboarding students without a DPDP problem](/blog/onboarding-500-students-without-dpdp-problem).',
-    },
-    {
-      type: 'heading',
-      text: '4. What happens if you leave?',
-    },
-    {
-      type: 'paragraph',
-      text: 'Ask what happens to your data on offboarding — do you get a full export before deletion, and is there a defined retention timeline, or does the vendor simply not say. A vague answer here is a real signal, since this is one of the easiest commitments for a vendor to state plainly if it actually intends to honour it.',
-    },
-    {
-      type: 'heading',
-      text: '5. Who inside the school can actually see what?',
-    },
-    {
-      type: 'paragraph',
-      text: 'Ask how access is restricted between roles — can a teacher see another teacher’s private performance notes, can a parent see another family’s fee balance, can front-desk staff see salary data mixed in with student records. The important follow-up question is not whether the answer is "no," but where that "no" is enforced. A restriction enforced only in the app’s screens can be bypassed by a bug or a direct database query; a restriction enforced at the database layer itself, so a query simply cannot return another school’s or another family’s row, holds even if the application code has a mistake somewhere else.',
-    },
-    {
-      type: 'list',
+      type: 'steps',
+      title: 'The one-child test',
       items: [
-        'Export format: named and concrete, not "we can export it" as a vague promise.',
-        'Data residency: a specific country and region, not just "the cloud."',
-        'Consent: purpose-specific and recorded, not one blanket checkbox at enrollment.',
-        'Offboarding: a stated export-then-delete process, not silence on the question.',
-        'Access control: enforced at the database layer, not only hidden in the interface.',
+        { title: 'Add the child with one parent, and say no to messages', text: 'Then mark the child absent. Nothing should go to the parent’s phone.' },
+        { title: 'Sign in as a teacher of another class', text: 'Look for the child. Then look for the parent’s number. What appears is what any teacher can see.' },
+        { title: 'Correct the child’s date of birth', text: 'Ask who changed it, when, and what it said before. If nobody can tell, there is no log.' },
+        { title: 'Download the student list', text: 'Open the file on your own laptop, not on theirs. Is the child in it, with the new date?' },
+        { title: 'Ask them to remove the child', text: 'What is kept, and why? A receipt number may stay. A photo should not.' },
       ],
     },
     {
-      type: 'heading',
-      text: 'Why we answer this about ourselves in public',
+      type: 'callout',
+      kind: 'tip',
+      title: 'Ask the person who will support you, not only the one who sells',
+      text: 'Put question 3 and question 7 to the support person in the same meeting. If the two answers differ, believe the worse one and have the better one written down.',
+    },
+    { type: 'heading', text: 'How do you get it in writing?' },
+    {
+      type: 'notice',
+      title: 'Letter to the vendor',
+      to: 'To [name], [company]',
+      subject: 'Subject: Student data, before we sign',
+      body: [
+        'Before we sign the agreement for [school name], please answer the twelve questions attached, each in one or two lines. Where something is planned and not ready, please write “planned” and the month.',
+        'We would like these five to be in the agreement itself: our right to download our records at any time up to the last day, the place where data is stored, the time within which you will inform us of a leak, a promise not to use our students’ data for any other purpose, and the date of deletion after we leave.',
+        'Please also name the person who answers for data protection in your company, with a phone number. We will share your reply with our management committee and our lawyer.',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and date]'],
     },
     {
-      type: 'paragraph',
-      text: 'We publish our own answers to exactly these questions on [our data ownership page](/security/data-ownership), including being explicit about which commitments are already locked into our design today and which are planned for our first live school deployment rather than already running. A vendor that marks the difference between "built" and "planned" is giving you more useful information than one that describes everything in the present tense regardless of what actually exists yet.',
+      type: 'callout',
+      kind: 'legal',
+      title: 'This is a list of questions, not legal advice',
+      text: 'We sell school software and we are not lawyers. The Act speaks of a valid contract and does not give you its words.[^1] Ask a lawyer to read the agreement before you sign for more than a year.',
+    },
+    { type: 'heading', text: 'What are our own answers?' },
+    {
+      type: 'table',
+      caption: 'SchoolingRoot on 1 January 2027',
+      columns: ['Question', 'Our answer'],
+      rows: [
+        ['Downloads', 'Works today: students, guardians, staff, attendance, marks, fees, payments and more, as CSV files for any dates. One file with everything, documents included, is planned'],
+        ['Place', 'India, in the Mumbai region of our database host, Supabase'],
+        ['Between schools', 'The database itself blocks one school from another’s rows, and we test this with two schools'],
+        ['Consent', 'Each child starts as waiting for consent, and each kind of message has its own yes or no'],
+        ['Deletion after you leave', 'Planned. We have not published a number of days yet, so ask us to write one into your agreement'],
+      ],
+      note: 'Kept up to date on our [data ownership page](/security/data-ownership).',
     },
     {
-      type: 'heading',
-      text: 'What this checklist does not cover',
+      type: 'product',
+      status: 'works today',
+      text: 'Put the same twelve questions to us and do the one-child test on our screen. Where the answer is “planned”, we will say so.',
+      href: '/security/data-ownership',
+      label: 'Read our data page',
     },
-    {
-      type: 'paragraph',
-      text: 'This is about data ownership and consent specifically, not a full vendor evaluation — things like pricing, feature fit, and support quality matter too, and are separate questions. See [our pricing page](/pricing) for how we handle the commercial side of that conversation honestly as well.',
-    },
+  ],
+  hindiSummary: [
+    'सॉफ्टवेयर किसी का भी हो, बच्चों के डेटा की ज़िम्मेदारी स्कूल की रहती है। इसलिए पैसे देने से पहले पूछिए।',
+    'पूछिए: हम अपना रिकॉर्ड खुद Excel या CSV में निकाल सकते हैं? डेटा किस शहर में रहता है? आपके यहाँ कौन देख सकता है?',
+    'पूछिए: डेटा लीक हुआ तो कितने घंटे में बताएँगे? छोड़ने के बाद कब मिटाएँगे?',
+    'डेमो में एक बनावटी बच्चे का नाम डलवाकर देखिए: कौन देख पाता है, बदलाव किसने किया, फ़ाइल में आता है या नहीं।',
+    'जवाब लिखित में लीजिए। साफ़ “अभी नहीं है”, गोलमोल “हाँ” से बेहतर है।',
   ],
   faqs: [
     {
-      question: 'Should I ask these questions even if I trust the vendor?',
-      answer:
-        'Yes — a concrete answer costs a good vendor nothing to give, and the exercise of asking is what actually surfaces the difference between a vendor with a real answer and one without.',
+      question: 'The vendor is a small company. Should that stop us?',
+      answer: 'No. A small company can give clear answers, and a big one can hide behind a form. Ask the small one more about what happens to your data if it closes, and download your records every month.',
     },
     {
-      question: 'What if a vendor says data export "will be available soon"?',
-      answer:
-        'That is a reasonable answer if it is honest — ask for a specific format and timeline rather than accepting it as settled. The problem is not a feature being planned; the problem is a planned feature being described as already available.',
-    },
-    {
-      question: 'Does data residency in India matter if the vendor is an Indian company?',
-      answer:
-        'Not automatically — an Indian company can still host data on infrastructure located outside India. Ask about the actual server region, not the vendor’s registered address.',
-    },
-    {
-      question: 'Is a signed contract enough, or should this be verified technically?',
-      answer:
-        'A contract sets expectations, but where it is practical, ask how a claim is technically enforced — for example, whether data isolation between schools is enforced at the database level or only in application code that could contain a bug.',
+      question: 'We have already signed. Is it too late?',
+      answer: 'Send the letter anyway, and ask for the answers to be added at renewal. Meanwhile download your main records now and after every term, and keep the files where only two people can open them.',
     },
   ],
-  sources: [],
-  caseStudy: null,
+  sources: [
+    { label: 'Section 8, Digital Personal Data Protection Act, 2023: general obligations', publisher: 'dpdpa.com, text of the Act', url: 'https://dpdpa.com/dpdpa2023/chapter-2/section8.html', checkedOn: '2027-01-01' },
+    { label: 'DPDP Rules, 2025 notified', publisher: 'Press Information Bureau, November 2025', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2190655', checkedOn: '2027-01-01' },
+    { label: 'Digital Personal Data Protection Rules, 2025 (English, PDF)', publisher: 'dpdpa.com, text of the Gazette', url: 'https://dpdpa.com/DPDP_Rules_2025_English_only.pdf', checkedOn: '2027-01-01' },
+    { label: 'Rule 7: intimation of personal data breach', publisher: 'dpdpa.com, text of the Rules', url: 'https://dpdpa.com/dpdparules/rule7.html', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Already using something else?',
+    text: 'See how to bring your records across without losing a receipt or a child, in an order that lets you go back.',
+    href: '/blog/move-to-new-school-software-without-losing-records',
+    label: 'Read the moving guide',
+  },
 };

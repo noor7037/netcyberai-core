@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent } from 'react';
 import { Icon } from '@/components/visual/Icons';
-import { parseCsv } from '@/lib/import/csv';
+import { LIST_FILES, fileToTable } from '@/lib/free-tools/list/table';
 import { UI, decodeShare, encodeShare, type FieldDef, type Lang, type Row, type ToolSpec, type Values } from '@/lib/free-tools/engine';
 import { findToolSpec } from '@/lib/free-tools/specs';
 import { leaveExample, splitSpec } from '@/lib/free-tools/specs/ask';
 import { withSchool } from '@/lib/free-tools/report';
+import { ListInput } from './ListInput';
 import { btnQuiet, useToday } from './ReportActions';
 import { ReportTool } from './ReportTool';
 import { ReportView } from './ReportView';
@@ -59,9 +60,13 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
   const [msg, setMsg] = useState('');
   const blank = () => Object.fromEntries(f.columns.map((c) => [c.id, ''])) as Row;
 
-  async function importCsv(file: File) {
-    if (file.size > 1_000_000) return setMsg(lang === 'en' ? 'That file is over 1 MB.' : 'File 1 MB se badi hai.');
-    const table = parseCsv(await file.text());
+  async function importFile(file: File) {
+    let table: string[][];
+    try {
+      table = await fileToTable(file, 1024 * 1024);
+    } catch (e) {
+      return setMsg((e as Error).message);
+    }
     if (table.length < 2) return setMsg(lang === 'en' ? 'The file has no data rows.' : 'File mein data rows nahi hain.');
     const head = table[0].map((h) => h.trim().toLowerCase());
     const idx = f.columns.map((c) => head.findIndex((h) => h === c.id.toLowerCase() || h === c.label.en.toLowerCase() || h === c.label.hi.toLowerCase()));
@@ -104,9 +109,9 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return (
+  const table = (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-sm font-bold text-slate">{f.label[lang]}</legend>
+      <legend className={f.paste ? 'sr-only' : 'mb-1 text-sm font-bold text-slate'}>{f.label[lang]}</legend>
       {f.help && <p className="text-sm text-slate/70">{f.help[lang]}</p>}
       <div className="nca-scroll relative overflow-x-auto" role="region" aria-label={f.label[lang]} tabIndex={0}>
         <table className="w-full border-collapse text-sm" style={{ minWidth: `${f.columns.length * 5 + 3}rem` }}>
@@ -170,13 +175,13 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
         <input
           ref={fileRef}
           type="file"
-          accept=".csv,text/csv"
+          accept={LIST_FILES}
           className="sr-only"
           tabIndex={-1}
           aria-hidden="true"
           onChange={(e) => {
             const file = e.target.files?.[0];
-            if (file) void importCsv(file);
+            if (file) void importFile(file);
             e.target.value = '';
           }}
         />
@@ -185,6 +190,27 @@ function RowsField({ f, value, lang, onChange }: { f: Extract<FieldDef, { kind: 
         </span>
       </div>
     </fieldset>
+  );
+  if (!f.paste) return table;
+  const read = f.paste.read;
+  const filled = value.filter((r) => Object.values(r).some((x) => x.trim())).length;
+  return (
+    <div className="flex flex-col gap-4">
+      <ListInput
+        label={f.paste.label[lang]}
+        hint={f.paste.help[lang]}
+        example={f.paste.example}
+        onTable={(t) => {
+          const got = t ? read(t, lang) : null;
+          setMsg(got?.note ?? '');
+          onChange(got ? got.rows.slice(0, f.maxRows) : []);
+        }}
+      />
+      {msg && <p className="text-sm font-semibold text-slate">{msg}</p>}
+      <MoreDetails label={lang === 'en' ? 'Check or change the rows' : 'Rows dekhein ya badlein'} count={filled}>
+        {table}
+      </MoreDetails>
+    </div>
   );
 }
 
@@ -274,7 +300,7 @@ export function ToolShell({ slug, example, name, path }: { slug: string; example
   const result = useMemo(() => compute(values, lang), [compute, values, lang]);
   const fallback = useMemo(() => compute(example, lang).report, [compute, example, lang]);
   const { ask, more } = useMemo(() => splitSpec(spec), [spec]);
-  const table = ask.some((f) => f.kind === 'rows');
+  const table = ask.some((f) => f.kind === 'rows' && !f.paste);
 
   function save() {
     try {

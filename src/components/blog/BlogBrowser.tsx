@@ -15,8 +15,8 @@ export interface BrowserTopic {
 // How many of a topic's posts stand open before "Show all". The rest stay on the page, so a search engine and a reader
 // without scripts' "Find in page" still meet every link.
 const OPEN = 6;
-// On a phone, where each card fills the width, three.
-const OPEN_PHONE = 3;
+// On a phone, where each card fills the width, two.
+const OPEN_PHONE = 2;
 
 const chip = (on: boolean) =>
   `inline-flex min-h-[44px] items-center rounded-full border px-4 text-base font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal ${on ? 'border-sapphire bg-sapphire text-white' : 'border-slate/20 bg-white text-slate hover:border-sapphire/50'}`;

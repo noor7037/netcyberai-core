@@ -26,7 +26,7 @@ const faqs = [
   {
     question: 'How is children’s data handled under the DPDP Act?',
     answer:
-      'No student record becomes active without a verifiable consent record from a parent or guardian. A bulk import creates records in a pending-consent state rather than an active one, and each communication type — Daily Pulse, recognition, Weekly Brief — is separately consentable and defaults to off until specifically granted.',
+      'No student record becomes active without a verifiable consent record from a parent or guardian. A bulk import creates records in a pending-consent state rather than an active one, and each communication type — Daily Pulse, recognition — is separately consentable and defaults to off until specifically granted.',
   },
   {
     question: 'What happens to our data if we leave?',
@@ -71,7 +71,7 @@ export default function DataOwnershipPage() {
           <strong>Enforced in the database schema today:</strong> every student
           record is created in a quarantined <code>pending_consent</code> state, including bulk
           CSV imports of hundreds of students at once. No outbound message and no recognition
-          scoring reaches a student until consent is recorded. Daily Pulse, Weekly Brief, and
+          scoring reaches a student until consent is recorded. Daily Pulse and
           Recognition are each a separately consentable purpose, defaulting to off, independently
           withdrawable at any time — turning one off does not require turning the others off.
         </p>
