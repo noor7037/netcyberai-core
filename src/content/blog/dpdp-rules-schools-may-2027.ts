@@ -16,14 +16,14 @@ export const post: GuidePost = {
   factsCheckedOn: '2027-01-02',
   cover: { figure: '13 May', label: 'most duties begin, in 2027' },
   answerFirst:
-    'From 13 May 2027 a school must give parents a clear notice, get a parent’s verifiable consent where no exemption applies, keep the data safe, and tell parents and the Data Protection Board about a leak. The school exemption is narrow. It names only tracking and monitoring, for teaching or for safety, so plan consent for ordinary records too.',
+    'From 13 May 2027 a school must give parents a clear notice, get a parent’s verifiable consent where no exemption applies, keep the data safe, and tell parents and the Data Protection Board about a leak. The school exemption is narrow. It names only tracking and monitoring, so take consent for marks, fee and admission records.',
   atAGlance: [
     { label: 'Start of most duties', value: '13 May 2027, eighteen months after the Gazette of 13 November 2025.[^8] One industry guide prints 12 May[^3]' },
     { label: 'Who is a child', value: 'Anyone under 18[^4]' },
     { label: 'Exemption for schools', value: 'Only tracking and monitoring, for teaching or for the safety of enrolled children[^5]' },
+    { label: 'Marks, fee and admission records', value: 'Not exempt, as we read the Rules. Take a parent’s verifiable consent at admission' },
     { label: 'Data leak', value: 'Tell parents without delay, and give the Board details within 72 hours[^6]' },
     { label: 'Highest penalty on children’s data', value: 'Up to ₹200 crore[^4]' },
-    { label: 'Could the date move?', value: 'A shorter period was discussed in January 2026. None was notified by 18 November 2026[^2]' },
   ],
   body: [
     { type: 'heading', text: 'What begins, and when?' },
@@ -44,18 +44,22 @@ export const post: GuidePost = {
     },
     {
       type: 'paragraph',
-      text: 'So what about ordinary records, such as the admission form, marks and fees? This is the open question, and it matters more than any other on this page. The words of the Schedule do not name them. A lawyer writing for schools says that a parent’s verifiable consent is needed for them, and that attendance can be argued either way.[^9] The government’s own summary sounds wider: it says consent is not needed for essential services such as education.[^10] The Rules are the law and a summary is not, so the safer plan is to take consent for these records at admission.',
+      text: '**Marks, fee and admission records are not exempt. That is our firm reading.** The Act asks for a parent’s verifiable consent before any personal data of a child is used.[^4] The school’s line in the Schedule lifts this only for tracking and monitoring, and keeping a marks register or a fee ledger is neither. A lawyer who writes on schools reads it the same way, and says that attendance can be argued either way.[^9] So take one consent for the school record at admission.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Two things may be said against this. The government’s own summary says that consent is not needed for essential services such as education.[^10] But a summary does not change the words of the Rules. Also, a second part of the Schedule frees work that a law itself requires in the child’s interest, and only as much data as that duty needs.[^5] It may cover a register or a return that a law tells you to keep. It does not cover everything a school likes to hold. No court has ruled on any of this yet.',
     },
     {
       type: 'table',
       caption: 'How we read it for everyday school work',
       columns: ['What the school does', 'Our reading', 'Do this'],
       rows: [
-        ['Admission form, marks, report cards, fee record', '**Not clearly exempt.** The Schedule does not name them', 'Take the parent’s consent at admission, and list them in your notice'],
-        ['Attendance and homework tracking', 'Probably exempt, as tracking for teaching. Some lawyers doubt it', 'Put it in the same consent, and in your notice'],
+        ['Admission form, marks, report cards, fee record', '**Not exempt.** The Schedule frees only tracking and monitoring', 'Take the parent’s verifiable consent at admission, and list them in your notice'],
+        ['Attendance and homework tracking', 'Can be argued either way[^9]', 'Put it in the same consent, and in your notice'],
         ['CCTV at gates and corridors', 'Within safety, if used for that', 'Board at the gate, a limit on how long you keep it, two people with access'],
         ['Bus location while children travel', 'Within the transport exemption', 'Switch off the tracking outside the journey'],
-        ['Returns to UDISE+ and the board', 'A legal duty has its own ground in the Act', 'Send only what is asked'],
+        ['A return or register that a law requires', 'Freed, but only for what that duty needs[^5]', 'Write down which law asks for it, and send only what is asked'],
         ['Photos of children on Facebook or a hoarding', '**Outside.** Publicity is not education', 'Ask separately. A “no” must cost the child nothing'],
         ['Giving parents’ numbers to a tuition centre or a shop', '**Outside**', 'Do not do it'],
         ['Messages about admission offers', '**Outside** for data collected as a student’s parent', 'Ask separately, and stop when told'],
@@ -67,7 +71,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'legal',
       title: 'General information, not legal advice',
-      text: 'This page is what we read on 2 January 2027. These rules are new and no court has yet explained the school exemption, as far as we could find. Ask a lawyer who knows data protection to read your notice and your contracts before April. Look at the ministry’s website in the first week of May, in case the date has moved.',
+      text: 'This page is what we read on 2 January 2027. These rules are new and no court has yet explained the school exemption, as far as we could find. Ask a lawyer who knows data protection to read your notice and your contracts before April. A shorter period was discussed in January 2026, and none was notified by 18 November 2026.[^2] Look at the ministry’s website in the first week of May, in case the date has moved.',
     },
     { type: 'heading', text: 'What should you do each month till May?' },
     {
@@ -77,7 +81,7 @@ export const post: GuidePost = {
         { title: 'January: list what you hold', text: 'Walk through the office, staff room, bus desk and every WhatsApp group. Use the table below.' },
         { title: 'February: throw away and lock', text: 'Shred old forms you have no reason to keep. Give each computer user a separate login. Take parents’ numbers off personal phones where you can.' },
         { title: 'March: write the notice', text: 'The Rules want it to stand by itself, in plain words, with a list of the data, each purpose, and how to withdraw or complain.[^7] Put it in Hindi too.' },
-        { title: 'April: collect consent with admissions', text: 'New families sign at admission, for the school record and then for each extra use. Existing families get the notice. Ask your lawyer whether they should sign for the school record too. The Act asks for a notice to people who agreed before it began.[^4]' },
+        { title: 'April: collect consent with admissions', text: 'New families sign at admission, for the school record and then for each extra use. Existing families get the notice, and sign too if you hold no clear consent from them. The Act asks for a notice to people who agreed before it began.[^4]' },
         { title: 'First week of May: practise a leak', text: 'One hour. Pretend that the fee list was sent to a class group. Who stops it, who writes to parents, who informs the Board?' },
       ],
     },
@@ -148,13 +152,17 @@ export const post: GuidePost = {
   ],
   hindiSummary: [
     'डेटा सुरक्षा के ज़्यादातर नियम स्कूलों पर 13 मई 2027 से लागू होंगे।',
-    'स्कूल की छूट छोटी है। नियम सिर्फ़ पढ़ाई या सुरक्षा के लिए ट्रैकिंग और निगरानी की बात करते हैं। दाखिला फॉर्म, अंक और फीस के रिकॉर्ड के लिए भी दाखिले के समय सहमति लेना सुरक्षित है।',
+    'स्कूल की छूट छोटी है। नियम सिर्फ़ पढ़ाई या सुरक्षा के लिए ट्रैकिंग और निगरानी की बात करते हैं। दाखिला फॉर्म, अंक और फीस के रिकॉर्ड पर छूट नहीं है, ऐसा हम नियम को पढ़ते हैं। दाखिले के समय अभिभावक की सहमति लें।',
     'फ़ोटो, प्रचार और बाहर की कंपनियों के लिए अलग सहमति लें।',
     '18 साल से कम उम्र का हर छात्र कानून में बच्चा है। सहमति माता-पिता या अभिभावक की चाहिए।',
     'डेटा लीक हो तो अभिभावकों को तुरंत बताएँ और 72 घंटे में बोर्ड को पूरी जानकारी दें।',
     'जनवरी में सूची बनाएँ कि कौन सी जानकारी कहाँ है। नोटिस और फॉर्म वकील को दिखाएँ।',
   ],
   faqs: [
+    {
+      question: 'Are marks and fee records exempt from consent?',
+      answer: 'No, as we read the Rules. The exemption for schools names only tracking and behavioural monitoring. Take a parent’s verifiable consent for the school record at admission. No court has ruled on the point yet, so show your form to a lawyer.',
+    },
     {
       question: 'Is a small school with 200 students covered too?',
       answer: 'We found no exemption by size for schools. The Act lets the government exempt some classes of organisations by a notification, so ask your lawyer to check whether one covers you.',

@@ -9,9 +9,9 @@ open. A search result, or the lawyer's word alone, does not count as confirmatio
 | A. TC and unpaid fees | 21 | 11 | 2 | 4 | 4 |
 | B. APAAR consent | 14 | 12 | 0 | 1 | 1 |
 | C. DPDP Rules | 20 | 17 | 1 | 0 | 2 |
-| D. TET | 17 | 14 | 0 | 2 | 1 |
+| D. TET | 17 | 15 | 0 | 2 | 0 |
 | E. Late fee | 17 | 14 | 0 | 1 | 2 |
-| **All** | **89** | **68** | **3** | **8** | **10** |
+| **All** | **89** | **69** | **3** | **8** | **9** |
 
 **Should a guide come off the site meanwhile?** No. The corrections should go live soon, guides A and C first.
 
@@ -22,9 +22,33 @@ open. A search result, or the lawyer's word alone, does not count as confirmatio
    right is clear only for a move to a government or aided school.
 2. **C, the school exemption.** The short answer, the Hindi summary and the first row of the table said that educational
    activities are exempt. The Gazette text exempts only "tracking and behavioural monitoring" for them. Marks, admission
-   forms and fee records are not named. The guide now says to plan for a parent's consent, and the sample form has a Part A.
+   forms and fee records are not named. The guide now says plainly that
+   they are not exempt and need a parent's verifiable consent at admission, and the sample form has a Part A.
 3. **A, the Delhi order of 2019.** The certificates were ordered within two weeks, not one. The order itself is printed in a
    Directorate of Education circular.
+
+## Two questions settled on 2 January 2027
+
+**DPDP: are marks, fee and admission records exempt? No.** Section 9(1) of the Act covers any personal data of a child. Row 3
+of Part A of the Fourth Schedule lifts it for a school only where the processing is "restricted to tracking and behavioural
+monitoring". Part B, row 1, lifts it for a power, function or duty under a law in the child's interest, only to the extent
+needed, so it may help where a law itself requires a record. The founder asked us to decide this; it is our firm reading. No court has
+ruled, and the PIB explainer sounds wider; the guide says both.
+
+**TET: does the ruling reach a private school without aid? Yes, unless it is a minority school.** The founder's lawyer said "no".
+The sources we read do not support that, so the guide keeps "yes" and gives the reasons:
+
+- 2025 INSC 1063, para 214 (as quoted by the Bombay High Court): all schools defined in section 2(n), except minority schools.
+  Section 2(n)(iv) is the unaided school.
+- [The same judgment](https://www.scobserver.in/wp-content/uploads/2025/09/SCOLR_Judgement_Anjuman-Ishaat-E-Taleem-Trust-v-The-State-of-Maharashtra.pdf):
+  para 58, the NCTE Act's "school" includes schools without aid; para 62, the notification of 23 August 2010 is for section
+  2(n) schools; para 56, Pramati dismissed the petitions of non-minority private unaided schools.
+- CBSE's bulletin, section 10(iv): TET or CTET for teachers appointed to Classes 1 to 8 from 6 March 2012.
+- The bulletin's "option" line for unaided schools is a choice between two tests. The
+  [NCTE guidelines, para 10(c)](https://banadh.yolasite.com/resources/TeacherEligibilityTest.pdf) (a copy) and
+  [Telangana's bulletin, section 12](https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf) say "either".
+
+The lawyer has to show the paragraph or order the "no" rests on. We found none. If there is one, the guide changes.
 
 ## A. Can a school hold back a TC over unpaid fees?
 
@@ -106,7 +130,7 @@ and [W.P.(C) 584/2023, 17 January 2023](https://www.casemine.com/judgement/in/63
 | 1 | TET is a condition to continue, ruling of 1 September 2025 | Confirmed | [LiveLaw](https://www.livelaw.in/amp/top-stories/supreme-court-mandates-tet-qualification-for-teachers-allows-in-service-teachers-appointed-before-rte-act-to-clear-test-in-2-yrs-302597) |
 | 2 | "All schools as defined in Section 2(n)", except minority schools | Confirmed, para 214 as quoted | [Bombay High Court, 8 April 2026](https://future.indiankanoon.org/doc/92544503/) |
 | 3 | Section 2(n) includes an unaided school | Confirmed | [RTE Act](https://www.casemine.com/act/in/5a979df44a93263ca60b76e4) |
-| 4 | It binds unaided private schools in so many words | Could not confirm. The words cover them; no paragraph we could open names them. Plain wording kept | [CBSE's CTET bulletin](https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf) speaks of an "option" |
+| 4 | It reaches a private school without aid | Confirmed by the Act, the notification and the ruling read together, see above. No judgment found that orders one named school | [2025 INSC 1063](https://www.scobserver.in/wp-content/uploads/2025/09/SCOLR_Judgement_Anjuman-Ishaat-E-Taleem-Trust-v-The-State-of-Maharashtra.pdf), paras 56, 58, 62; [CBSE's CTET bulletin](https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf), section 10 |
 | 5 | 31 August 2028 | Confirmed, para 33 | [Order of 29 May 2026](https://www.livelaw.in/pdf_upload/2026/06/27/2026-livelaw-sc-568-state-of-up-v-anjuman-ishaat-e-taleem-trust-29-may-2026-682664.pdf) |
 | 6 | Under five years: may continue, no promotion | Confirmed | Row 1 |
 | 7 | Five years counted from the judgment | Confirmed ("as on date") | Row 1 |
@@ -145,6 +169,5 @@ and [W.P.(C) 584/2023, 17 January 2023](https://www.casemine.com/judgement/in/63
 
 ## Still for the lawyer
 
-1. Does the school exemption in the DPDP Rules cover marks, fees and admission records? (C8)
-2. Does the TET ruling bind an unaided private school that is not a minority school? (D4)
-3. May a Haryana school hold a TC for dues, and was any ruling in guide A appealed? (A7, A17, A21)
+1. If you read the TET ruling as not reaching a private school without aid, on which paragraph or order? (D4)
+2. May a Haryana school hold a TC for dues, and was any ruling in guide A appealed? (A7, A17, A21)

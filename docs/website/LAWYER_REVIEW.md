@@ -4,7 +4,9 @@
 **Status, 2 January 2027:** the founder says his lawyer has read the five guides and found them right. They are on the public
 website. A fact check of the same day found three statements wrong and eight incomplete or outdated, and the guides were
 corrected after the lawyer's reading. Every claim, its source and its result are in `docs/website/LEGAL_FACT_CHECK.md`; the
-table below keeps the sentences as the lawyer saw them. Three questions are still worth a second look, listed at its end.
+table below keeps the sentences as the lawyer saw them. Two questions of section 1 are now settled there: 1c row 2 (marks, fee
+and admission records are not exempt) and 1d row 1 (the TET ruling reaches a private school without aid). Two questions are
+still worth a second look, listed at its end.
 **What we need:** for each row, "right", "wrong" or "say it this way".
 
 How to use it: section 1 lists every sentence in the guides that states the law, with the source we read and our question.
