@@ -760,8 +760,8 @@ export default function LoginPage() {
                 Set your password
               </button>
               . New to SchoolingRoot?{' '}
-              <Link href="/get-started" className="font-semibold text-royal underline">
-                Get started
+              <Link href="/book-demo" className="font-semibold text-royal underline">
+                Book a free demo
               </Link>
               .
             </p>

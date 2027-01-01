@@ -19,7 +19,7 @@ describe('Hindi landing pages (C663)', () => {
     expect(html.startsWith('<div lang="hi">')).toBe(true);
     expect(html).toContain(`href="${english}"`);
     expect(html).toContain('Meta से मंज़ूर होते ही');
-    expect(html).toContain('href="/start-pilot"');
+    expect(html).toContain('href="/book-demo"');
     const url = `https://www.schoolingroot.com${path}`;
     expect(meta.alternates?.canonical).toBe(url);
     expect(meta.alternates?.languages).toEqual({ 'hi-IN': url });

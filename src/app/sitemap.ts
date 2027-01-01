@@ -25,6 +25,9 @@ export const dynamic = 'force-static';
 // (PR-3a), which answer 404 in production and are never public.
 const INTERNAL_ROOTS = new Set(['(admin)', '(school)', '(family)', '(parent)', '(dev)', '(company)', 'login', 'oauth']); // oauth: the assistant consent page (docs/45), never indexed
 
+// Public but noindex: sent to a school after its demo, never found by search.
+const UNLISTED = new Set(['/register-school']);
+
 function staticRoutes(dir: string, route: string): string[] {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   const found = entries.some((e) => e.isFile() && e.name === 'page.tsx') ? [route || '/'] : [];
@@ -45,6 +48,7 @@ const entry = (route: string): MetadataRoute.Sitemap[number] => (DATES[route] ? 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = staticRoutes(path.join(process.cwd(), 'src/app'), '')
+    .filter((route) => !UNLISTED.has(route))
     .sort()
     .map(entry);
 

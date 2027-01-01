@@ -56,6 +56,9 @@ export function displayPhone(n: string = whatsappNumber): string {
   return d.length === 12 && d.startsWith('91') ? `+91 ${d.slice(2, 7)} ${d.slice(7)}` : `+${d}`;
 }
 
+// The same number for a phone call.
+export const telLink = (): string => `tel:+${whatsappNumber.replace(/\D/g, '')}`;
+
 export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${whatsappNumber}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;

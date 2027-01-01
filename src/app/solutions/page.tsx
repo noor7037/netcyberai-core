@@ -31,8 +31,8 @@ export default function SolutionsPage() {
             <Button href="/book-demo" variant="secondary">
               Book a demo
             </Button>
-            <Button href="/start-pilot" variant="outlineLight">
-              Start a pilot
+            <Button href="/book-demo#pilot" variant="outlineLight">
+              Start with a few classes
             </Button>
           </div>
         </Container>

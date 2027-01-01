@@ -5,7 +5,7 @@
 // showing success.
 const SUBMIT_TIMEOUT_MS = 20_000;
 
-export async function submitLead(payload: Record<string, unknown>): Promise<{ isDuplicate: boolean }> {
+export async function submitLead(payload: Record<string, unknown>): Promise<void> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
   try {
@@ -17,7 +17,6 @@ export async function submitLead(payload: Record<string, unknown>): Promise<{ is
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body?.error || 'Something went wrong. Please try again.');
-    return { isDuplicate: Boolean(body?.isDuplicate) };
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error('Our server did not answer in time, so your request may not have been saved. Please try again.');

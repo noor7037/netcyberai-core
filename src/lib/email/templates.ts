@@ -1,6 +1,7 @@
 import { t, type Lang, type MessageKey } from '@/lib/i18n';
 import { ptmDay, ptmTime } from '@/lib/time/ptm-words';
 import { PermanentJobError } from '@/lib/jobs/types';
+import { isNoSchoolName } from '@/lib/leads/enquiry';
 import {
   companyAddress,
   contactEmail,
@@ -109,15 +110,17 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
     case 'lead_received': {
       const school = str(data, 'schoolName');
       const name = str(data, 'contactName');
+      // A parent or anyone else gave no school (src/lib/leads/enquiry.ts), so none is named.
+      const none = isNoSchoolName(school);
       return {
         subject: 'We received your request',
         html: wrap(
           `<p>Hello ${escapeHtml(name)},</p>` +
-            `<p>We received your request for <strong>${escapeHtml(school)}</strong>.</p>` +
+            (none ? `<p>We received your message.</p>` : `<p>We received your request for <strong>${escapeHtml(school)}</strong>.</p>`) +
             `<p>A person from our team will reply by phone or email within one working day.</p>` +
             `<p>To add anything, reply to this email.</p>`
         ),
-        text: `Hello ${name},\nWe received your request for ${school}.\nA person from our team will reply by phone or email within one working day.\nTo add anything, reply to this email.`,
+        text: `Hello ${name},\n${none ? 'We received your message.' : `We received your request for ${school}.`}\nA person from our team will reply by phone or email within one working day.\nTo add anything, reply to this email.`,
       };
     }
     // The first reply to a new lead (W12-F), two minutes after lead_received, signed by the founder: thanks, what we
@@ -158,7 +161,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const school = str(data, 'schoolName');
       const body = str(data, 'body');
       return {
-        subject: `Re: your request for ${school}`,
+        subject: isNoSchoolName(school) ? `Re: your message to ${productName}` : `Re: your request for ${school}`,
         html: wrap(body.split(/\n{2,}/).map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')),
         text: body,
       };

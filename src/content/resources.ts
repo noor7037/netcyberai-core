@@ -181,7 +181,7 @@ export const resourceSections: ResourceSection[] = [
       'These notes record what has actually been built into the SchoolingRoot platform, newest first. They describe the foundations schools rely on, such as records, attendance, messaging safety and data isolation, rather than marketing features. Modules shown elsewhere on this site with example data are listed here only once they have genuinely shipped.',
     items: [
       { title: 'Public website with interactive product tour', body: 'The visual site you are reading, with role explorer, live ecosystem and product previews.' },
-      { title: 'Lead capture for demos and onboarding', body: 'Get Started and Book a Demo requests reach the onboarding pipeline.' },
+      { title: 'Lead capture for demos and onboarding', body: 'Demo, callback and price requests reach the onboarding pipeline.' },
       { title: 'Academic sessions', body: 'Classes and exams scoped to an academic session.' },
       { title: 'WhatsApp send gate', body: 'One gate for every message: consent, quiet hours and pilot whitelist enforced.' },
       { title: 'Attendance data model', body: 'Attendance with corrections kept on the record.' },

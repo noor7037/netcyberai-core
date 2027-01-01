@@ -3,8 +3,8 @@ import { Container } from '@/components/ui/Container';
 import { EyebrowOnDark } from '@/components/visual/Primitives';
 import type { Tone } from '@/lib/semantic';
 
-// Dark v4 hero shared by the website's flow pages (Contact, Start a
-// Pilot, Support, Get Started, Book a Demo). The lead paragraph is the
+// Dark v4 hero shared by the website's flow pages (Contact, Support,
+// Register your school). The lead paragraph is the
 // page's first <p>, which scripts/seo_audit.py requires to be 40-60
 // words, so each page writes its own rather than a shared default.
 export function PageHero({

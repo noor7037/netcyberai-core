@@ -29,7 +29,7 @@ if ! curl -s -o /dev/null --max-time 10 "$BASE/"; then
 fi
 
 echo "Public pages (expect 200):"
-for path in / /login /pricing /contact /get-started /book-demo /free-tools /privacy /terms /sitemap.xml /robots.txt; do
+for path in / /login /pricing /contact /book-demo /free-tools /privacy /terms /sitemap.xml /robots.txt; do
   # `|| true`: a timeout or refused connection must be reported as a FAIL
   # line (curl still prints 000), not end the script under `set -e`.
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$BASE$path" || true)"

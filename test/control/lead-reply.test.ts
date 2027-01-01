@@ -211,6 +211,28 @@ describe('the automatic first reply', () => {
   });
 });
 
+describe('a lead with no email address', () => {
+  it('gets no receipt and no first reply, and a reply by email from Control is refused plainly', async () => {
+    const leadId = await newLead({ contactEmail: '' });
+    expect(await firstReplyJobs(leadId)).toHaveLength(0);
+    expect(await q(`select 1 from jobs where idempotency_key = $1`, [`email.send:lead_received:${leadId}`])).toHaveLength(0);
+    const res = await replyRoute(req('/api/control/leads/reply', { body: JSON.stringify({ leadId, body: 'Hello' }), cookie: founder }));
+    expect(res.ok).toBe(false);
+    expect((await res.json()).error).toBe('no_email');
+    expect((await q(`select status from leads where lead_id = $1`, [leadId]))[0].status).toBe('new');
+  });
+
+  it('a parent’s message gets no first reply, and a typed reply names no school', async () => {
+    const leadId = await newLead({ source: 'contact', orgType: 'Parent', schoolName: undefined });
+    expect(await firstReplyJobs(leadId)).toHaveLength(0);
+    expect((await replyRoute(req('/api/control/leads/reply', { body: JSON.stringify({ leadId, body: 'Hello Asha' }), cookie: founder }))).status).toBe(202);
+    const [job] = await q(`select job_id, type, payload, idempotency_key from jobs where payload->>'kind' = 'manual' and payload->>'leadId' = $1`, [leadId]);
+    const sent: EmailMessage[] = [];
+    await runJob(job, sent);
+    expect(sent[0].subject).toBe('Re: your message to SchoolingRoot');
+  });
+});
+
 describe('a reply by email from Control', () => {
   it('is refused for a principal, and queued, sent and recorded as manual for NetCyberAI staff', async () => {
     const leadId = await newLead();

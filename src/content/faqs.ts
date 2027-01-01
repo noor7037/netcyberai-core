@@ -27,7 +27,12 @@ const dataSafe: FaqItem = {
     'Your data is stored in India, each school is kept separate by row-level security in the database, and nothing is sent to parents until you switch WhatsApp on. You own your data.',
 };
 
-export const DEMO_FAQS: FaqItem[] = [
+// /book-demo, the one page for a school that wants to talk to us: what Get started and Start a pilot answered is here too.
+export const BOOK_DEMO_FAQS: FaqItem[] = [
+  {
+    question: 'What happens after I send this form?',
+    answer: 'A person on our team reads it and calls or messages you on the number you shared, to understand your school before suggesting anything.',
+  },
   {
     question: 'Is the demo really free?',
     answer: 'Yes. The demo is free, with no obligation and no payment details asked. We show SchoolingRoot using your own classes and questions.',
@@ -36,45 +41,21 @@ export const DEMO_FAQS: FaqItem[] = [
     question: 'How long does a demo take, and who should join?',
     answer: 'Usually under an hour, on a video call or in person. The principal and whoever handles fees or admissions get the most from it.',
   },
-  goLive,
-  noExcel,
-  training,
-  dataSafe,
-];
-
-export const GET_STARTED_FAQS: FaqItem[] = [
-  {
-    question: 'What happens after I send this form?',
-    answer: 'A person on our team reads it and calls or messages you on the number you shared, to understand your school before suggesting anything.',
-  },
   {
     question: 'Are there setup fees or a contract lock-in?',
     answer: 'No setup fees, and you can cancel anytime with no questions asked. Your first month is free, with full capabilities.',
   },
-  {
-    question: 'How does the money-back guarantee work?',
-    answer:
-      'We compare two numbers from your school’s own records after six months of daily use. One is attendance: your first 30 days beside your latest 30. The other is learning: the same students’ first and latest published exams, in the same subject. If neither has improved, you get your money back. You see both numbers yourself, on the “Growth so far” page, on every paid plan. What counts as daily use, and the refund steps, are written into your school’s agreement.',
-  },
   goLive,
   noExcel,
   training,
-];
-
-export const PILOT_FAQS: FaqItem[] = [
   {
-    question: 'What is a pilot?',
-    answer: 'A few classes use SchoolingRoot first, so you can see results with your own staff and parents before rolling it out to the whole school.',
-  },
-  {
-    question: 'Will parents get messages during the pilot without our approval?',
+    question: 'If we start with a few classes, will parents get messages without our approval?',
     answer: 'No. Outbound WhatsApp starts switched off for every new school. It is turned on only when you decide you are ready.',
   },
   {
     question: 'Do we have to roll out to the whole school afterwards?',
-    answer: 'No. A pilot is not a contract to expand. You review the results with us and decide what comes next.',
+    answer: 'No. Starting with a few classes is not a contract to expand. You review the results with us and decide what comes next.',
   },
-  noExcel,
   dataSafe,
 ];
 

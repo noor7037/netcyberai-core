@@ -44,7 +44,7 @@ export function HindiLanding({ meta, h1, lead, sections, note, englishHref, engl
           </h1>
           <p className="max-w-3xl text-lg leading-relaxed text-off-white/90">{lead}</p>
           <div className="flex flex-wrap gap-3">
-            <Button href="/start-pilot" variant="secondary">
+            <Button href="/book-demo" variant="secondary">
               पहला महीना मुफ़्त शुरू करें
             </Button>
             <Button href="/product-tour" variant="outlineLight">
