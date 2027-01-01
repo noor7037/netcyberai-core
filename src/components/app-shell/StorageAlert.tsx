@@ -12,7 +12,7 @@ export const showsStorageAlert = (role: string) => role === 'principal' || role 
 
 export function StorageAlert({ state, scope, lang }: { state: Exclude<StorageHealth, 'ok'>; scope: 'control' | 'school'; lang: Lang }) {
   return (
-    <p role="alert" lang={lang} data-shell-alert="storage" data-storage-state={state} className="bg-coral-deep px-4 py-2 text-sm font-semibold text-white">
+    <p role="alert" lang={lang} data-shell-alert="storage" data-storage-state={state} className="bg-coral-deep px-4 py-2 text-sm font-semibold text-white print:hidden">
       {scope === 'control'
         ? t(lang, 'shell.storage.control', { setting: SERVICE_ROLE_SETTING_NAME, reason: t(lang, `shell.storage.reason.${state}`) })
         : t(lang, 'shell.storage.school')}

@@ -71,7 +71,7 @@ describe('the guides', () => {
       'set-up-grading-scheme',
       // p6-9a end
       // p6-9b begin
-      'enter-exam-marks', 'check-copies', 'todays-class', 'run-an-improvement-group',
+      'enter-exam-marks', 'check-copies', 'todays-class', 'class-consent', 'run-an-improvement-group',
       // p6-9b end
       // p6-9c begin
       'publish-report-cards',
@@ -178,7 +178,7 @@ describe('the guides', () => {
 
   it('link only to pages that exist', () => {
     const exists = (href: string) => {
-      const p = href.replace(/^\//, '');
+      const p = href.replace(/^\//, '').split(/[?#]/)[0]; // a guide may open on a tab of its page
       const roots = [`src/app/${p}/page.tsx`, `src/app/(school)/${p}/page.tsx`];
       return roots.some((r) => {
         try {

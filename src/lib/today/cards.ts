@@ -168,7 +168,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: OFFICE,
     async load(db, ctx) {
       const { rows } = await db.query(`select count(*) as c from students where school_id = $1 and status = 'pending_consent'`, [ctx.schoolId]);
-      return waiting('consent-waiting', 'students', n(rows[0]?.c), '/app/students');
+      return waiting('consent-waiting', 'students', n(rows[0]?.c), '/app/students/consent');
     },
   },
   {
@@ -178,7 +178,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: ['school_admin', 'accountant'],
     async load(db, ctx) {
       const { rows } = await db.query(`select count(*) as c from fees_ledger where school_id = $1 and due_date = ${TODAY} and status::text in ('pending', 'partial')`, [ctx.schoolId]);
-      return waiting('fees-due-today', 'fees', n(rows[0]?.c), '/app/fees');
+      return waiting('fees-due-today', 'fees', n(rows[0]?.c), '/app/fees?tab=dues');
     },
   },
   {
@@ -189,7 +189,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: ['principal', 'accountant'],
     async load(db, ctx) {
       const { rows } = await db.query(`select count(*) as c from fees_ledger l where l.school_id = $1 and ${feeIsOverdueSql('l.')} and l.amount_minor > coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0)`, [ctx.schoolId]);
-      return waiting('fees-overdue', 'fees', n(rows[0]?.c), '/app/fees');
+      return waiting('fees-overdue', 'fees', n(rows[0]?.c), '/app/fees?show=overdue');
     },
   },
   {
@@ -200,7 +200,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: ['principal', 'accountant', 'school_admin'],
     async load(db, ctx) {
       const { rows } = await db.query(`select count(*) as c, min(reported_at) as since from payment_reports where school_id = $1 and status in ('reported', 'awaiting_principal')`, [ctx.schoolId]);
-      return waiting('payments-to-verify', 'fees', n(rows[0]?.c), '/app/fees', rows[0]?.since);
+      return waiting('payments-to-verify', 'fees', n(rows[0]?.c), '/app/fees?tab=payments', rows[0]?.since);
     },
   },
   {
@@ -211,7 +211,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: ['principal', 'accountant', 'school_admin'],
     async load(db, ctx) {
       const { rows } = await db.query(`select count(*) as c from fee_followups where school_id = $1 and kind = 'promise' and status = 'open' and promise_date <= ${TODAY}`, [ctx.schoolId]);
-      return waiting('promises-due', 'fees', n(rows[0]?.c), '/app/fees');
+      return waiting('promises-due', 'fees', n(rows[0]?.c), '/app/fees?show=promises');
     },
   },
   {
@@ -522,6 +522,28 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
       return cards.map((c) => ({ ...c, subject: classLabel(rows[0].name as string | null, rows[0].section as string | null) ?? '' }));
     },
   },
+  {
+    // Results published this week whose parents have not been told (C688): published by the coordinator, or "publish
+    // only". Told means the class's reports were made and told (exam_outputs), or a private link was sent to a child.
+    // The people who may tell parents (TELL_ROLES); the card opens the class that has waited longest.
+    type: 'results-untold',
+    moduleId: 'exams',
+    roles: ['principal', 'school_admin'],
+    async load(db, ctx) {
+      const { rows } = await db.query(
+        `select p.exam_id, p.class_id, p.published_at, c.name, c.section
+           from exam_publications p
+           join classes c on c.school_id = p.school_id and c.class_id = p.class_id
+          where p.school_id = $1 and p.reopened_at is null and p.published_at > now() - interval '7 days'
+            and not exists (select 1 from exam_outputs o where o.school_id = p.school_id and o.publication_id = p.publication_id)
+            and not exists (select 1 from marking_report_links l where l.school_id = p.school_id and l.exam_id = p.exam_id and l.class_id = p.class_id and l.publication_version = p.version)
+          order by p.published_at, p.exam_id, p.class_id`,
+        [ctx.schoolId]
+      );
+      const cards = waiting('results-untold', 'exams', rows.length, `/app/exams/${String(rows[0]?.exam_id)}/classes/${String(rows[0]?.class_id)}`, rows[0]?.published_at);
+      return cards.map((c) => ({ ...c, subject: classLabel(rows[0].name as string | null, rows[0].section as string | null) ?? '' }));
+    },
+  },
   // p6-9c end
   // p6-9d begin
   // p6-9d end
@@ -677,7 +699,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
       const { rows } = await db.query(`select count(*) as c, coalesce(sum(total_minor), 0) as total from receipts where school_id = $1 and reversed_at is null and ${DURING_TODAY('issued_at')}`, [ctx.schoolId]);
       const count = n(rows[0]?.c);
       if (count === 0) return [];
-      return [{ id: 'money-in-today', type: 'money-in-today', moduleId: 'fees', state: 'done', count, subject: rupees(n(rows[0]?.total) / 100), href: '/app/fees' }];
+      return [{ id: 'money-in-today', type: 'money-in-today', moduleId: 'fees', state: 'done', count, subject: rupees(n(rows[0]?.total) / 100), href: '/app/fees?tab=payments' }];
     },
   },
   {

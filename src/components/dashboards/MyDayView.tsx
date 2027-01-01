@@ -104,7 +104,8 @@ function Band({ id, title, cards, lang, now, quiet = false, className = '' }: { 
 }
 
 // `leaveHref` (C686): a person who asks the office for leave does it from here, in one tap, beside the count of the day.
-export function MyDayView({ day, lang, failed = 0, dashboardHref, leaveHref, now = new Date() }: { day: MyDay; lang: Lang; failed?: number; dashboardHref?: string; leaveHref?: string; now?: Date }) {
+// `summaryHref` (C688): the office reads the whole day on one page, the same words the evening email carries.
+export function MyDayView({ day, lang, failed = 0, summaryHref, leaveHref, now = new Date() }: { day: MyDay; lang: Lang; failed?: number; summaryHref?: string; leaveHref?: string; now?: Date }) {
   const todo = day.cards.filter((c) => c.state === 'todo');
   const by = (place: MyDayPlace) => day.cards.filter((c) => placeOf(c) === place);
   const doneTitle = t(lang, todo.length === 0 ? 'myDay.allDone' : 'myDay.done');
@@ -143,10 +144,10 @@ export function MyDayView({ day, lang, failed = 0, dashboardHref, leaveHref, now
         <Band id="done" title={doneTitle} cards={by('done')} lang={lang} now={now} quiet className="lg:col-start-1" />
       </div>
 
-      {dashboardHref && (
+      {summaryHref && (
         <p>
-          <Link href={dashboardHref} className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-sapphire underline">
-            {t(lang, 'myDay.dashboard')}
+          <Link href={summaryHref} data-day-summary className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-sapphire underline">
+            {t(lang, 'c688.summary.open')}
             <Icon name="arrow" className="h-4 w-4" aria-hidden="true" />
           </Link>
         </p>

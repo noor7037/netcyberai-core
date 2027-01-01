@@ -106,15 +106,15 @@ def static_routes(folder: Path, route: str) -> list[tuple[str, Path]]:
     return found
 
 
-# Help guides that stay inside the app (src/content/help/public.ts) have no public page to date.
-def hidden_help() -> set[str]:
-    listed = (ROOT / "src/content/help/public.ts").read_text().split("NOT_PUBLIC", 1)[1].split("};", 1)[0]
-    return set(re.findall(r"^\s+'([a-z0-9-]+)':", listed, re.M))
+# The help guides anyone can read, by name (src/content/help/public.ts). The others have no public page to date.
+def public_help() -> set[str]:
+    listed = (ROOT / "src/content/help/public.ts").read_text().split("const PUBLIC:", 1)[1].split("]);", 1)[0]
+    return set(re.findall(r"'([a-z0-9-]+)'", listed))
 
 
 def collection_slugs(file: str) -> list[str]:
     slugs = re.findall(r"^\s+slug: '([a-z0-9-]+)'", (ROOT / file).read_text(), re.M)
-    return [s for s in slugs if s not in hidden_help()] if file.endswith("help/articles.ts") else slugs
+    return [s for s in slugs if s in public_help()] if file.endswith("help/articles.ts") else slugs
 
 
 def compute() -> dict[str, str]:

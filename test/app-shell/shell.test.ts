@@ -125,7 +125,7 @@ describe('the branded bar and the menu (C235-B)', () => {
     expect(at('data-nav-part="home"')).toBeGreaterThan(-1);
     expect(at('data-nav-part="home"')).toBeLessThan(at('Frequent work'));
     expect(at('Frequent work')).toBeLessThan(at('All modules'));
-    for (const label of ['My Day', 'Dashboard', 'Settings', 'Leave approval']) expect(html, label).toContain(label);
+    for (const label of ['My Day', 'Settings', 'Leave approval']) expect(html, label).toContain(label);
     // The page is /app/attendance: Teaching & Learning is open, the other groups are closed.
     expect(html).toMatch(/aria-expanded="true"[^>]*>.*?Teaching &amp; Learning/);
     expect((html.match(/aria-expanded="true"/g) ?? []).length).toBe(1);

@@ -165,31 +165,26 @@ export function FactTile({ fact, tone, lang, todayShown = false, change }: { fac
 }
 
 // What needs a person, most urgent first: the sentence with its count, one button to the place, and "Why this?".
-// `incomplete`: a number could not be worked out, so an empty list does not say that nothing needs attention.
-export function FactAttention({ facts, lang, incomplete = false }: { facts: readonly FactResult[]; lang: Lang; incomplete?: boolean }) {
+export function FactAttention({ facts, lang }: { facts: readonly FactResult[]; lang: Lang }) {
   return (
     <AppCard title={t(lang, 'dash.attention.title')} tone="coral">
-      {facts.length === 0 ? (
-        <p data-attention-none className="text-sm text-slate">{t(lang, incomplete ? 'dash.incomplete' : 'dash.attention.none')}</p>
-      ) : (
-        <ul className="-mx-1 flex flex-col divide-y divide-slate/10">
-          {facts.map((f) => {
-            const mod = moduleById(f.moduleId);
-            return (
-              <AttentionRow
-                key={f.id}
-                id={f.id}
-                icon={mod.icon}
-                tone={mod.tone[0]}
-                href={f.href ?? mod.href}
-                action={say(lang, `fact.${f.id}.action`)}
-                text={tCount(lang, `fact.${f.id}.todo`, attentionNumber(f))}
-                why={<WhyThis fact={f} lang={lang} className="sm:w-auto [&[open]]:w-full" />}
-              />
-            );
-          })}
-        </ul>
-      )}
+      <ul className="-mx-1 flex flex-col divide-y divide-slate/10">
+        {facts.map((f) => {
+          const mod = moduleById(f.moduleId);
+          return (
+            <AttentionRow
+              key={f.id}
+              id={f.id}
+              icon={mod.icon}
+              tone={mod.tone[0]}
+              href={f.href ?? mod.href}
+              action={say(lang, `fact.${f.id}.action`)}
+              text={tCount(lang, `fact.${f.id}.todo`, attentionNumber(f))}
+              why={<WhyThis fact={f} lang={lang} className="sm:w-auto [&[open]]:w-full" />}
+            />
+          );
+        })}
+      </ul>
     </AppCard>
   );
 }
