@@ -43,6 +43,9 @@ insert into family.english_live_turns (session_id, account_id, child_id, positio
   ('f0000000-0000-4000-8000-0000000fe101', 'f0000000-0000-4000-8000-0000000f0005', 'f0000000-0000-4000-8000-0000000fc005', 2, 'I want three mango.', 'You can say: I want three mangoes. Here they are! Do you want bananas too?'),
   ('f0000000-0000-4000-8000-0000000fe101', 'f0000000-0000-4000-8000-0000000f0005', 'f0000000-0000-4000-8000-0000000fc005', 3, 'Yes, I want three mangoes and two bananas.', 'Very good! That is twenty rupees. Do you have a bag?');`;
 const LIVE_TALK_GONE = `delete from family.english_live_sessions where session_id = 'f0000000-0000-4000-8000-0000000fe101'`;
+// C689: after its picture, leave told is taken back and the complaint is answered, so the next picture can send its own.
+const TOLD_BACK = `update student_leave_notes set withdrawn_at = now() where withdrawn_at is null;
+  update complaints set status = 'closed', closed_at = now(), closed_by = owner_id, closing_note = 'The driver now starts ten minutes earlier.' where source = 'family' and status = 'open'`;
 const LIVE_PROFILES = [
   ['family.voice_input', '@cf/openai/whisper-large-v3-turbo'],
   ['family.english_conversation', '@cf/meta/llama-4-scout-17b-16e-instruct'],
@@ -559,6 +562,13 @@ export const FAMILY_SCREENS = [
   // C685: the school's part without the PIN: its row on the child's home, its page, and the way there from the PIN screen.
   ['linked', 'family-home-school', '/family', { child: LINKED_CHILD, settle: '[data-open-school]' }],
   ['linked', 'family-school-open', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-open]' }],
+  // C689: what a parent tells the school (leave, a complaint, coming or not), and the school's link.
+  ['linked', 'c689-leave-form', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', steps: [{ tap: '[data-leave-open]', wait: '[data-leave-form]' }] }],
+  ['linked', 'c689-leave-told', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', reset: TOLD_BACK, steps: [{ tap: '[data-leave-open]', wait: '[data-leave-form]' }, { tap: '[data-leave-send]', wait: '[data-leave-note]' }] }],
+  ['linked', 'c689-complaint-sent', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', reset: TOLD_BACK, steps: [{ tap: '[data-say-open]', wait: '[data-say-form]' }, { fill: { field: '#fam-say', value: 'The school bus came late three days this week.' } }, { tap: '[data-say-send]', wait: '[data-told-complaint="open"]' }] }],
+  ['linked', 'c689-join-connect', '/family/join#ABCD-2345', { parent: true, child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-join-school="ready"]' }],
+  [null, 'c689-join-new', '/family/join#ABCD-2345', { settle: '[data-join-school="ready"]' }],
+  [null, 'c689-join-no-code', '/family/join', { settle: '[data-join-school="none"]' }],
   ['linked', 'family-pin-school', '/family/parent', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-pin-school]' }],
   ['linked', 'family-my-results', '/family/results', { child: LINKED_CHILD, settle: '[data-exam-timetable]', pictures: true }],
   ['linked', 'family-my-checked-paper', `/family/results/${MK.paper}`, { child: LINKED_CHILD, settle: '[data-marked-script] img', pictures: true }],

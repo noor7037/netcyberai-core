@@ -1,4 +1,5 @@
-import { isModuleEnabled, isParkedFor, type SchoolEntitlements } from '@/lib/contracts/entitlements';
+import { isModuleEnabled, type SchoolEntitlements } from '@/lib/contracts/entitlements';
+import { isParkedFor } from '@/lib/contracts/parked';
 import { MODULE_REGISTRY, type ModuleId } from '@/lib/contracts/modules';
 import type { MessageKey } from '@/lib/i18n';
 

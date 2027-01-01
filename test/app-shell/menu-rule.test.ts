@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { activeHref, schoolShellMenu } from '@/components/app-shell/shell-nav';
 import { splitSettings } from '@/components/settings/split';
-import { isParkedFor, type SchoolEntitlements } from '@/lib/contracts/entitlements';
+import type { SchoolEntitlements } from '@/lib/contracts/entitlements';
 import { MODULE_IDS, PARKED_MODULES, type ModuleId } from '@/lib/contracts/modules';
 import { buildNavigation, childHelpTabs } from '@/lib/contracts/navigation';
+import { isParkedFor } from '@/lib/contracts/parked';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 
 const school = (over: Partial<SchoolEntitlements['modules']> = {}): SchoolEntitlements => ({

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
-import { moduleRows, PAID_PLAN_NAMES, plans, YEARLY_MONTHS_CHARGED, type Plan as SitePlan } from '@/content/pricing';
+import { moduleRows, plans, YEARLY_MONTHS_CHARGED, type Plan as SitePlan } from '@/content/pricing';
 import { pricingTiers } from '@/lib/seo';
 import { MODULE_REGISTRY, type ModuleId } from '@/lib/contracts/modules';
 import { STANDARD_AI_MARKING_PAGES } from '@/lib/contracts/marking';
@@ -81,8 +81,6 @@ describe('the website’s plans are the plans the code gives (C692)', () => {
       expect(planOf(id).priceYearMinor).toBe(sitePlan(id).price!.yearly * 100);
       expect(sitePlan(id).price!.yearly).toBe(sitePlan(id).price!.monthly * YEARLY_MONTHS_CHARGED);
     }
-    const names = PAID.map((id) => planOf(id).name);
-    expect(PAID_PLAN_NAMES).toBe(`${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
     expect(pricingTiers.map((t) => t.name)).toEqual(plans.map((p) => p.name));
   });
 
@@ -113,7 +111,7 @@ describe('the website’s plans are the plans the code gives (C692)', () => {
     }
   });
 
-  it('every marking limit written on the website or in search text is the one the code gives', () => {
+  it('every marking limit and list of priced plans written on the website or in search text is the one the code gives', () => {
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -126,7 +124,11 @@ describe('the website’s plans are the plans the code gives (C692)', () => {
     walk('src/app');
     files.push('src/lib/seo.ts');
     const said: string[] = [];
+    const names = PAID.map((id) => planOf(id).name);
+    const phrase = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
     for (const f of files) {
+      // A sentence that lists the priced plans lists all of them, by the names the code gives.
+      for (const m of readFileSync(f, 'utf8').matchAll(/((?:[A-Z]\w+, )+[A-Z]\w+ and [A-Z]\w+|[A-Z]\w+ and [A-Z]\w+) are (?:each )?priced/g)) if (m[1] !== phrase) said.push(`${f}: ${m[0]}`);
       for (const m of readFileSync(f, 'utf8').matchAll(/(\d[\d,]*) (?:AI )?(?:marked )?pages (?:a|per|every) month/gi)) {
         if (Number(m[1].replace(/,/g, '')) !== STANDARD_AI_MARKING_PAGES) said.push(`${f}: ${m[0]}`);
       }

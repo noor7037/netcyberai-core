@@ -131,7 +131,7 @@ export async function closeComplaint(db: PoolClient, queue: Queue, actor: Actor,
 // `guardian` and `child` are null when this session may not read that guardian or child: a teacher is given a
 // complaint she owns whatever class the child is in, and the guardians and children of her own classes only.
 export type ComplaintRow = {
-  complaint_id: string; ref: string; guardian: string | null; child: string | null; about: string | null; owner_id: string; owner: string; source: 'thread' | 'office'; summary: string; status: 'open' | 'closed';
+  complaint_id: string; ref: string; guardian: string | null; child: string | null; about: string | null; owner_id: string; owner: string; source: 'thread' | 'office' | 'family'; summary: string; status: 'open' | 'closed';
   due_at: string; overdue: boolean; escalated: boolean; created_at: string; closing_note: string | null; mayChange: boolean; aboutYou: boolean;
   events: { kind: string; note: string | null; by: string | null; parent_told: boolean; at: string }[];
 };

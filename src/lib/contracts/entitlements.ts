@@ -1,4 +1,4 @@
-import { PARKED_MODULES, type ModuleId } from './modules';
+import type { ModuleId } from './modules';
 
 // Per-school entitlements (Decision Log C110; built in P1-b). A school's
 // plan switches modules on, the founder can override any module in Control,
@@ -49,14 +49,6 @@ export function isModuleEnabled(entitlements: SchoolEntitlements, moduleId: Modu
   if (isAlwaysOn(moduleId)) return true;
   if (entitlements.accessMode === 'suspended') return false;
   return entitlements.modules[moduleId]?.enabled === true;
-}
-
-// A parked module (C690) is left out of a school's menu and lists unless the founder switched it on by hand for that
-// school. A plan, a free month or a complimentary term does not bring it back.
-export function isParkedFor(entitlements: SchoolEntitlements, moduleId: ModuleId): boolean {
-  if (!PARKED_MODULES.includes(moduleId)) return false;
-  const own = entitlements.modules[moduleId];
-  return !(own?.enabled === true && own.source === 'founder_override');
 }
 
 export function canWrite(entitlements: SchoolEntitlements): boolean {

@@ -233,6 +233,21 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     },
   },
   {
+    // Complaints a parent sent from TopperRoot that nobody has taken a step on yet (C689), for the one each was given
+    // to: nobody at the school wrote them down, so without this line they would be seen only once they were overdue.
+    type: 'complaints-new',
+    moduleId: 'complaints',
+    roles: ['principal', 'school_admin'],
+    async load(db, ctx) {
+      const { rows } = await db.query(
+        `select count(*) as c from complaints c where c.school_id = $1 and c.source = 'family' and c.status = 'open' and c.due_at > now() and c.owner_id = $2::uuid
+            and not exists (select 1 from complaint_events e where e.complaint_id = c.complaint_id and e.kind <> 'opened')`,
+        [ctx.schoolId, ctx.userId]
+      );
+      return waiting('complaints-new', 'complaints', n(rows[0]?.c), '/app/complaints');
+    },
+  },
+  {
     // Conversations with a message from a parent nobody has opened yet (C187). Row level security shows the
     // office every conversation and a teacher those of their own classes' guardians.
     type: 'replies-waiting',

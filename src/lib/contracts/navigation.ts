@@ -1,5 +1,6 @@
 import type { IconName } from '@/components/visual/Icons';
-import { isModuleEnabled, isParkedFor, type SchoolEntitlements } from './entitlements';
+import { isModuleEnabled, type SchoolEntitlements } from './entitlements';
+import { isParkedFor } from './parked';
 import { CHILD_HELP_MODULES, FREQUENT_TASKS, FREQUENT_WORK, OFF_MENU_MODULES, MODULE_GROUPS, MODULE_REGISTRY, moduleById, type ColorToken, type FrequentTask, type ModuleDefinition, type ModuleGroupId, type ModuleId, type ModuleStatus, type Phase, type SchoolRole } from './modules';
 
 // Navigation (Decision Log C110): the school app's sidebar is computed from

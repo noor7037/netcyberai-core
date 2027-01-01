@@ -1019,6 +1019,46 @@ const parentsScreenDone = async () => {
   await db.pg.query(`update parents set preferred_language = $2 where parent_id = $1`, [parentTouched.parent_id, parentTouched.preferred_language]);
   if (now !== 'hi' || parentsSeen.purposes !== 6 || parentsSeen.requests !== 1) throw new Error(`the Parents screen: language ${now}, ${JSON.stringify(parentsSeen)}`);
 };
+// C689: the school's link for TopperRoot, made and ready to share; a complaint a parent sent from the app; leave a
+// parent told, already chosen for the teacher. Each puts back what it changed in the throwaway database.
+const shareLink = async (page) => {
+  await page.locator('[data-guardian]').first().click();
+  await page.locator('[data-tab="familyApp"]').click();
+  await page.locator('[data-guardian-family-app] button').first().click();
+  await page.locator('[data-family-link-share]').waitFor({ timeout: 20000 });
+  const href = decodeURIComponent(await page.locator('[data-family-link-share]').getAttribute('href'));
+  const code = (await page.locator('[data-family-code] span').textContent()).trim();
+  if (!href.includes(`/family/join#${code}`)) throw new Error('the link to share does not carry the code');
+};
+const shareLinkDone = () => db.pg.query(`update family_connect_codes set expires_at = now() where used_at is null and expires_at > now()`);
+const TOLD_COMPLAINT = '00000000-0000-4000-8000-0000000c6891';
+const complaintFromParent = async (page) => {
+  const guardian = (await db.pg.query(`select parent_id from parent_student_map where school_id = $1 and student_id = $2 limit 1`, [SCHOOL, STUDENT])).rows[0].parent_id;
+  await db.pg.query(
+    `insert into complaints (complaint_id, school_id, parent_id, student_id, source, summary, owner_id, due_at, created_by) values ($1, $2, $3, $4, 'family', 'The school bus came late three days this week.', $5, now() + interval '2 days', null) on conflict do nothing`,
+    [TOLD_COMPLAINT, SCHOOL, guardian, STUDENT, PEOPLE.principal.sub]
+  );
+  await db.pg.query(`insert into complaint_events (school_id, complaint_id, kind) select $1, $2, 'opened' where not exists (select 1 from complaint_events where complaint_id = $2)`, [SCHOOL, TOLD_COMPLAINT]);
+  await page.reload();
+  await page.getByText('The school bus came late three days this week.').first().waitFor({ timeout: 20000 });
+};
+const leaveTold = async (page) => {
+  seededMarks = (await db.pg.query(`select student_id, status, marked_by from attendance where school_id = $1 and class_id = $2 and date = ${TODAY_SQL}`, [SCHOOL, CLASS_5A])).rows;
+  await clearMarksToday();
+  await db.pg.query(
+    `insert into student_leave_notes (school_id, student_id, parent_id, from_day, to_day, reason) select school_id, student_id, parent_id, ${TODAY_SQL}, ${TODAY_SQL} + 1, 'sick' from parent_student_map where school_id = $1 and student_id = $2 limit 1`,
+    [SCHOOL, STUDENT]
+  );
+  await page.reload({ waitUntil: 'networkidle' });
+  await chooseClass(page);
+  await page.locator('[data-leave-told]').waitFor({ timeout: 20000 });
+  const on = await page.locator('[data-student-row]', { has: page.locator('[data-leave-told]') }).locator('button[aria-pressed="true"]').textContent();
+  if (!on?.includes('On leave')) throw new Error(`leave told by a parent is not chosen already: ${on}`);
+};
+const leaveToldDone = async () => {
+  await db.pg.query(`update student_leave_notes set withdrawn_at = now() where withdrawn_at is null`);
+  for (const m of seededMarks) await db.pg.query(`insert into attendance (school_id, class_id, date, student_id, status, marked_by) values ($1, $2, ${TODAY_SQL}, $3, $4, $5)`, [SCHOOL, CLASS_5A, m.student_id, m.status, m.marked_by]);
+};
 let parentsTeacherSeen = null;
 const parentsTeacher = async (page) => {
   await page.locator('[data-guardian]').first().waitFor({ timeout: 20000 });
@@ -8113,6 +8153,9 @@ const SCREENS = [
   ['principal', 'app-communication-replies', '/app/communication', parentReplies, parentRepliesDone],
   ['principal', 'app-communication-notices', '/app/communication?tab=notices', classNotice, classNoticeDone],
   ['principal', 'app-parents', '/app/parents', parentsScreen, parentsScreenDone],
+  ['principal', 'c689-share-link', '/app/parents', shareLink, shareLinkDone],
+  ['principal', 'c689-complaint-from-parent', '/app/complaints', complaintFromParent],
+  ['teacher', 'c689-teacher-leave-told', '/app/attendance', leaveTold, leaveToldDone],
   ['principal', 'app-ptm', '/app/ptm', ptmScreen, ptmScreenDone],
   ['principal', 'app-events', '/app/events', eventsScreen, eventsScreenDone],
   ['principal', 'app-complaints', '/app/complaints', complaintsScreen, complaintsScreenDone],
