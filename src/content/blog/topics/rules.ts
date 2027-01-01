@@ -11,3 +11,6 @@ export { post as udisePlusNameDateOfBirthCorrection } from '../udise-plus-name-d
 export { post as apaarIdNotGeneratedWhatToFix } from '../apaar-id-not-generated-what-to-fix';
 export { post as udisePlusStudentProgressionSteps } from '../udise-plus-student-progression-steps';
 export { post as cbseThirdLanguageRuleClassWise } from '../cbse-third-language-rule-class-wise';
+export { post as rteReimbursementPrivateSchoolHowMuch } from '../rte-reimbursement-private-school-how-much';
+export { post as haryanaRteSeatDeclarationPrivateSchools } from '../haryana-rte-seat-declaration-private-schools';
+export { post as sqaafEvidenceThroughTheYear } from '../sqaaf-evidence-through-the-year';

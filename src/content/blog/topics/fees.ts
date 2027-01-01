@@ -5,3 +5,6 @@ export { post as haryanaForm6FeeHikeComplianceGuide } from '../haryana-form-6-fe
 export { post as automaticFeeReminders } from '../automate-school-fee-reminders-whatsapp-upi-india';
 export { post as schoolFeeReminderMessagesHindiEnglish } from '../school-fee-reminder-messages-hindi-english';
 export { post as haryanaForm6FeesHindi } from '../haryana-form-6-fees-hindi';
+export { post as schoolFeesRasidMeinKyaLikhen } from '../school-fees-rasid-mein-kya-likhen';
+export { post as collectSchoolFeesUpiBankMatching } from '../collect-school-fees-upi-bank-matching';
+export { post as whatsappMessageCostSchoolIndia } from '../whatsapp-message-cost-school-india';
