@@ -6,3 +6,4 @@ export { schoolNoticesPaperDiaryToWhatsapp } from '../school-notices-paper-diary
 export { post as ptmInvitationMessageToParents } from '../ptm-invitation-message-to-parents';
 export { post as whatIsPenNumberStudent } from '../what-is-pen-number-student';
 export { post as bachchonKiMobileKiLatPehlePadhai } from '../bachchon-ki-mobile-ki-lat-pehle-padhai';
+export { post as keepGamesLockedUntilStudyIsDone } from '../keep-games-locked-until-study-is-done';
