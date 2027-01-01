@@ -16,7 +16,8 @@ import { CARD, dayFormat, PRIMARY, refusal, send, TAP, type Say } from './desk-c
 type Form = { itemId: string | null; heading: string; value: string; source: string };
 const EMPTY: Form = { itemId: null, heading: '', value: '', source: '' };
 
-export function DisclosurePanel({ items, reload, say }: { items: DisclosureItem[]; reload: () => Promise<void>; say: Say }) {
+// `addOnly`: just the form for a new item, opened from the desk's list (C691).
+export function DisclosurePanel({ items, reload, say, addOnly = false, onDone }: { items: DisclosureItem[]; reload: () => Promise<void>; say: Say; addOnly?: boolean; onDone?: () => void }) {
   const { t, lang } = useT();
   const [form, setForm] = useState<Form>(EMPTY);
   const [removing, setRemoving] = useState<string | null>(null);
@@ -31,6 +32,7 @@ export function DisclosurePanel({ items, reload, say }: { items: DisclosureItem[
     say(true, t(form.itemId ? 'cdk.dis.changed' : 'cdk.dis.added'));
     setForm(EMPTY);
     await reload();
+    onDone?.();
   };
   const remove = async (itemId: string) => {
     setBusy(true);
@@ -48,6 +50,8 @@ export function DisclosurePanel({ items, reload, say }: { items: DisclosureItem[
         <h2 className="text-base font-bold">{t('cdk.dis.title')}</h2>
         <InfoTip>{t('cdk.dis.how')}</InfoTip>
       </div>
+      {!addOnly && (
+      <>
       <div className="flex flex-wrap gap-2">
         <a href="/app/compliance/desk/disclosure" data-cdk-print className={TAP}>{t('cdk.dis.print')}</a>
         <a href="/api/app/compliance/disclosure/export" data-cdk-csv className={TAP}>{t('cdk.dis.csv')}</a>
@@ -91,6 +95,8 @@ export function DisclosurePanel({ items, reload, say }: { items: DisclosureItem[
             </li>
           ))}
         </ol>
+      )}
+      </>
       )}
       <div data-cdk-dis-form className="flex flex-col gap-3 rounded-md bg-off-white p-3">
         <div className="flex flex-wrap items-center gap-x-1">

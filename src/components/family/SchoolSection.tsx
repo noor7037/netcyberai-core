@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Button, familyButtonClass } from '@/components/family/ui/Button';
 import { Input } from '@/components/ui/Input';
 import type { LinkedSchool, PulseAnswer, SchoolEvent, SchoolHomework, SchoolNotice, SchoolPeriod, SchoolPulse, SchoolResult } from '@/lib/contracts/school-link';
@@ -176,7 +176,8 @@ export function NoticeList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; it
 }
 
 // The events the school invited the family to (C331), soonest first; a cancelled one says so.
-export function EventList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolEvent[] }) {
+// `answer`: what stands under an invitation still to come (C689).
+export function EventList({ w, lang, items, answer }: { w: Words; lang: 'en' | 'hi'; items: SchoolEvent[]; answer?: (e: SchoolEvent) => ReactNode }) {
   return (
     <div className="flex flex-col gap-1" data-school-events>
       <p className="text-sm font-semibold text-slate">{w['fam.school.events']}</p>
@@ -194,6 +195,7 @@ export function EventList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; ite
               <p className="whitespace-pre-line">
                 <SchoolText text={e.details} />
               </p>
+              {!e.cancelled && answer?.(e)}
             </li>
           ))}
         </ul>

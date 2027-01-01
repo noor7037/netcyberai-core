@@ -1100,7 +1100,7 @@ describe('on the real schema', () => {
         state.claims = claims(who);
         const page = await EarlyWarningPage();
         expect(page.type, who.role).toBe(ModulePage);
-        expect(page.props, who.role).toMatchObject({ moduleId: 'early-warning', help: 'early-warning-flags', tour: 'early-warning', title: 'Early Warning' });
+        expect(page.props, who.role).toMatchObject({ moduleId: 'early-warning', help: 'early-warning-flags', tour: 'early-warning', title: 'Who needs help' });
       }
     });
 

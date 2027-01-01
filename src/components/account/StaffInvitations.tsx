@@ -4,14 +4,18 @@ import { InfoTip } from '@/components/app-ui/InfoTip';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { explainError } from '@/lib/errors/catalogue';
 import { useWords } from '@/components/app-shell/Words';
-import { DANGER } from './StaffAccounts';
+import type { MessageKey } from '@/lib/i18n';
+import { DANGER, STAFF_LOGINS_CHANGED } from './StaffAccounts';
+import { createLogin, newPassword, NoEmailFields, SharedLoginBox, type SharedLogin } from './StaffCreateLogin';
 
-// Invite staff (C98): the principal or school admin picks the role; the
-// invitee gets an email to set a password. No parent or student accounts.
+// Add staff, one form (C691): name, role, email. With an email it is the invitation of C98: the invitee gets an email
+// to set a password. "They have no email" makes the login on the spot instead (C564, StaffCreateLogin). No parent or
+// student accounts. The invitations sent are listed below.
 // C564: an invitation not sent yet (or stopped for support) can be withdrawn, after a plain in-page "are you sure".
 type Invitation = {
   invitation_id: string;
@@ -37,19 +41,21 @@ const STATUS_LABELS: Record<Invitation['status'], string> = {
   revoked: 'Withdrawn',
   needs_founder: 'This email already has a SchoolingRoot account. Contact SchoolingRoot support to add it to your school.',
 };
-const ERRORS: Record<string, string> = {
-  already_invited: 'This email already has an invitation for this school.',
-  role_not_allowed: 'You cannot invite that role.',
+const ERRORS: Record<string, MessageKey> = {
+  already_invited: 'c691.staff.err.invited',
+  role_not_allowed: 'c691.staff.err.role',
 };
 
-export function StaffInvitations() {
-  const { t } = useWords();
+export function StaffInvitations({ roles }: { roles: string[] }) {
+  const { t, lang } = useWords();
   const [withdrawing, setWithdrawing] = useState<string | null>(null);
   const [invitations, setInvitations] = useState<Invitation[] | null>(null);
-  const [roles, setRoles] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [role, setRole] = useState('');
+  const [role, setRole] = useState(() => (roles.includes('teacher') ? 'teacher' : (roles[0] ?? '')));
+  const [noEmail, setNoEmail] = useState(false);
+  const [login, setLogin] = useState(() => ({ signIn: '', password: newPassword() }));
+  const [shared, setShared] = useState<SharedLogin | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -58,32 +64,41 @@ export function StaffInvitations() {
     if (!res?.ok) return;
     const data = await res.json();
     setInvitations(data.invitations);
-    setRoles(data.roles);
   }, []);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  async function invite(e: FormEvent) {
+  async function add(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     setMessage(null);
+    setShared(null);
     try {
-      const res = await fetch('/api/app/staff/invitations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ displayName: name, email, role }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) return setMessage({ ok: false, text: ERRORS[data.error] ?? explainError(data, 'That did not work. Please try again.', 'en', res.status) });
-      setMessage({ ok: true, text: `Invitation on its way to ${email}.` });
-      setName('');
-      setEmail('');
-      setRole('');
+      if (noEmail) {
+        const made = await createLogin({ role, name, ...login });
+        if (!made.ok) return setMessage({ ok: false, text: t(made.key) });
+        setShared(made.shared);
+        setName('');
+        setLogin({ signIn: '', password: newPassword() });
+        window.dispatchEvent(new Event(STAFF_LOGINS_CHANGED));
+      } else {
+        const res = await fetch('/api/app/staff/invitations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ displayName: name, email, role }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return setMessage({ ok: false, text: ERRORS[data.error] ? t(ERRORS[data.error]) : explainError(data, t('staff.logins.bad'), lang, res.status) });
+        setMessage({ ok: true, text: t('c691.staff.sent', { email }) });
+        setName('');
+        setEmail('');
+      }
+      // An invitation waiting for the same email is withdrawn by a login made for it, so the list is read again.
       await load();
     } catch {
-      setMessage({ ok: false, text: 'We could not reach the server.' });
+      setMessage({ ok: false, text: t('c691.staff.err.reach') });
     } finally {
       setBusy(false);
     }
@@ -106,37 +121,42 @@ export function StaffInvitations() {
     await load();
   }
 
-  if (invitations === null) return null;
+  if (!roles.length) return null;
 
   return (
-    <Card className="flex w-full max-w-2xl flex-col gap-4">
+    <Card className="flex w-full max-w-2xl flex-col gap-4" data-staff-add>
       <div className="flex flex-wrap items-center gap-x-1">
-        <h2 className="text-base font-bold text-slate">Invite staff</h2>
-        <InfoTip>They get an email to set a password, then sign in to this school with the role you choose.</InfoTip>
+        <h2 id="staff-add-h" className="text-base font-bold text-slate">{t('c691.staff.title')}</h2>
+        <InfoTip>{t(noEmail ? 'staff.logins.hint' : 'c691.staff.how')}</InfoTip>
       </div>
-      <form onSubmit={invite} className="flex flex-col gap-3">
+      <form onSubmit={add} className="flex flex-col gap-3" aria-labelledby="staff-add-h">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Input id="invite-name" label="Full name" required value={name} onChange={(e) => setName(e.target.value)} />
-          <Input id="invite-email" label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input id="invite-name" label={t('login.field.name')} autoComplete="off" required maxLength={noEmail ? 80 : 200} value={name} onChange={(e) => setName(e.target.value)} />
+          <Select id="invite-role" label={t('login.field.role')} required value={role} onChange={(e) => setRole(e.target.value)}>
+            {roles.map((r) => (
+              <option key={r} value={r}>
+                {t(`role.${r}` as MessageKey)}
+              </option>
+            ))}
+          </Select>
         </div>
-        <Select id="invite-role" label="Role" required value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="">Choose…</option>
-          {roles.map((r) => (
-            <option key={r} value={r}>
-              {ROLE_LABELS[r] ?? r}
-            </option>
-          ))}
-        </Select>
-        <Button type="submit" disabled={busy || !role} className="w-full sm:w-auto">
-          {busy ? 'Sending…' : 'Send invitation'}
+        {noEmail ? (
+          <NoEmailFields signIn={login.signIn} password={login.password} onChange={(patch) => setLogin({ ...login, ...patch })} />
+        ) : (
+          <Input id="invite-email" label={t('c691.staff.email')} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        )}
+        <Checkbox id="staff-no-email" label={t('c691.staff.noEmail')} checked={noEmail} onChange={(e) => { setNoEmail(e.target.checked); setMessage(null); }} />
+        <Button type="submit" data-staff-add-submit disabled={busy || !role} className="w-full sm:w-auto sm:self-start">
+          {t('c691.staff.add')}
         </Button>
       </form>
+      {shared && <SharedLoginBox shared={shared} />}
       {message && (
         <p role={message.ok ? 'status' : 'alert'} className={`text-sm font-medium ${message.ok ? 'text-emerald-text' : 'text-red-800'}`}>
           {message.text}
         </p>
       )}
-      {invitations.length > 0 && (
+      {invitations !== null && invitations.length > 0 && (
         <ul className="flex flex-col gap-2">
           {invitations.map((i) => (
             <li key={i.invitation_id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate/10 p-3 text-sm">

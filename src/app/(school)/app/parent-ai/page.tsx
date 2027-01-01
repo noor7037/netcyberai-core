@@ -1,5 +1,6 @@
 import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { childHelpStrip } from '@/components/children-help/ChildHelpTabs';
 import { ParentAiShown } from '@/components/parent-ai/ParentAiShown';
 import { ParentAiTutor } from '@/components/parent-ai/ParentAiTutor';
 import { ParentAiView } from '@/components/parent-ai/ParentAiView';
@@ -19,7 +20,7 @@ export default async function ParentAiPage({ searchParams = {} }: { searchParams
   const { lang } = getLang(session?.sub ?? '');
   const shown = searchParams.show === ANSWERS_SHOW;
   return (
-    <ModulePage moduleId="parent-ai" help="what-to-do-at-home" tour="parent-ai" title={t(lang, 'pai.page.title')} purpose={t(lang, 'pai.page.purpose')}>
+    <ModulePage moduleId="parent-ai" notice={await childHelpStrip('parent-ai')} help="what-to-do-at-home" tour="parent-ai" title={t(lang, 'c690.tab.parent-ai')} purpose={t(lang, 'pai.page.purpose')}>
       {shown && <ParentAiShown />}
       {/* W16-B3: the Family app's tutor as counts: recent doubts, and the week's class summaries (its own tab). */}
       <ParentAiView shownAbove={shown} tutor={<ParentAiTutor />} />

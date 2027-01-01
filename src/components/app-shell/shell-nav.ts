@@ -19,8 +19,9 @@ const NOT_BUILT: readonly ModuleStatus[] = ['planned', 'foundation', 'spec-v0'];
 export function toShellItem(i: NavItem, lang: Lang = 'en'): ShellItem {
   return {
     href: i.href,
-    label: i.task ? tOr(lang, `nav.task.${i.task}`, i.label) : tOr(lang, `module.${i.moduleId}`, i.label),
+    label: i.childHelp ? t(lang, 'c690.menu.children') : i.task ? tOr(lang, `nav.task.${i.task}`, i.label) : tOr(lang, `module.${i.moduleId}`, i.label),
     icon: i.icon,
+    ...(i.also?.length ? { also: i.also } : {}),
     ...(i.badge ? { badge: i.badge } : {}),
     ...(NOT_BUILT.includes(i.status) ? { comingIn: i.phase } : {}),
   };

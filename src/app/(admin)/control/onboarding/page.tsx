@@ -79,10 +79,13 @@ export default async function OnboardingPage({ searchParams }: { searchParams?: 
       title={t(lang, 'control.onboarding.title')}
       purpose={t(lang, 'control.onboarding.purpose')}
       {...controlHeader('/control/onboarding', lang)}
+      // The "Make a school" tab holds the same button, so the bar does not say it twice there (C692).
       primary={
-        <Link href="/control/onboarding/provision" data-provision-link className={PRIMARY_ACTION} title={t(lang, 'control.provision.link.lead')}>
-          {t(lang, 'control.provision.link.title')}
-        </Link>
+        tab === 'new' ? undefined : (
+          <Link href="/control/onboarding/provision" data-provision-link className={PRIMARY_ACTION} title={t(lang, 'control.provision.link.lead')}>
+            {t(lang, 'control.provision.link.title')}
+          </Link>
+        )
       }
     >
       <StatStrip stats={stats} label={t(lang, 'control.cc.onb.stat.aria')} />
@@ -157,7 +160,21 @@ export default async function OnboardingPage({ searchParams }: { searchParams?: 
         </>
       )}
 
-      {tab === 'new' && <CreateSchoolForm />}
+      {/* One way to make a school (C692): the four-box form. The bare school record stays, closed, for a coaching centre
+          or a college, which the form does not make. */}
+      {tab === 'new' && (
+        <>
+          <Link href="/control/onboarding/provision" className={`${PRIMARY_ACTION} self-start`}>
+            {t(lang, 'control.provision.link.title')}
+          </Link>
+          <details className="rounded-xl border border-slate/15 bg-white">
+            <summary className="flex min-h-[44px] cursor-pointer items-center px-4 py-2 text-sm font-semibold text-royal">{t(lang, 'c692.recordOnly')}</summary>
+            <div className="border-t border-slate/10 p-2">
+              <CreateSchoolForm />
+            </div>
+          </details>
+        </>
+      )}
 
       {tab === 'leads' && (
         <Panel
