@@ -1,9 +1,6 @@
 // The records posts, one line each. Add yours at the end (docs/website/BLOG_WRITING.md); the order does not matter.
 export { post as schoolCertificateFormatsGuide } from '../school-certificate-formats-guide';
 export { post as admissionSeasonCapacityAndRevenue } from '../admission-season-capacity-and-revenue';
-export { digitalTcCharacterCertificateWorkflow } from '../digital-tc-character-certificate-workflow';
-export { schoolCertificateFormatsGuide } from '../school-certificate-formats-guide';
-export { admissionSeasonCapacityAndRevenue } from '../admission-season-capacity-and-revenue';
 export { post as tcProcessInSchoolOffice } from '../digital-tc-character-certificate-workflow';
 export { post as admissionOpenMessagesForSchool202728 } from '../admission-open-messages-for-school-2027-28';
 export { post as schoolAdmissionFormFormat } from '../school-admission-form-format';

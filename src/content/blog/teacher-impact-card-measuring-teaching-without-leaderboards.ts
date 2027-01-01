@@ -101,7 +101,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'tip',
       title: 'Look at the load before the lesson',
-      text: 'A teacher with 36 periods, two board classes and bus duty is not being lazy about notebooks. Put the weekly periods and duties at the top of the form. Our note on [fair workload](/blog/fair-teacher-workload-and-substitution) shows how to count them.',
+      text: 'A teacher with 36 periods, two board classes and bus duty is not being lazy about notebooks. Put the weekly periods and duties at the top of the form. Our note on [fair workload](/blog/timetable-clashes-and-substitution) shows how to count them.',
     },
     {
       type: 'tool',
@@ -176,7 +176,7 @@ export const post: GuidePost = {
   nextStep: {
     title: 'Begin with the load, not the marks',
     text: 'See how to count a teacher’s real week, and how to share cover by a rule that everyone can read.',
-    href: '/blog/fair-teacher-workload-and-substitution',
+    href: '/blog/timetable-clashes-and-substitution',
     label: 'Read the workload guide',
   },
 };
