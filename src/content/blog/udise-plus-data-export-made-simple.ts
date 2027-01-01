@@ -1,95 +1,181 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const udisePlusDataExportMadeSimple: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'udise-plus-data-export-made-simple',
-  title: 'UDISE+ Data Export Made Simple',
+  title: 'UDISE+ Data Entry: Who Fills Which Part, and When',
   description:
-    'Why UDISE+ reporting is hard for most schools, and how keeping one canonical database instead of scattered registers makes the annual filing far less painful.',
+    'The UDISE+ year in order: what opens when, who in the school should collect each part of the form, which fields are locked and five totals that must agree.',
+  line: 'The form split among five people, and five totals that must agree.',
+  keyword: 'udise plus data entry form who fills',
+  topic: 'rules',
+  audience: 'principals and the person who fills UDISE+',
+  language: 'en',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '5', label: 'people share the UDISE+ form' },
   answerFirst:
-    'UDISE+ reporting is difficult mainly because the data it asks for — enrollment, staff details, infrastructure — usually lives scattered across separate registers and spreadsheets. The fix is not a smarter export tool bolted on afterward; it is keeping that data in one canonical place all year, so the annual filing becomes a query against data that already exists.',
+    'UDISE+ has three parts: school profile and facilities, teachers, and students. One person should type it, but 5 people should collect it: the office clerk, staff in-charge, class teachers, accountant and building in-charge. Begin when the portal opens after results. Entry for 2026-27 closed on 30 September 2026, so use these months to collect.',
+  atAGlance: [
+    { label: 'Last date for 2026-27 entry', value: '30 September 2026, in the ministry’s letter of July 2026[^1]' },
+    { label: 'Same date the year before', value: '30 September 2025, with the portal open from 1 May[^2]' },
+    { label: 'Dates for 2027-28', value: 'We did not find them on 1 January 2027' },
+    { label: 'Modules', value: 'School profile and facilities, teachers, students[^2]' },
+    { label: 'Fields the school cannot edit', value: 'Items 1.1 to 1.31, such as name, management and classes[^3]' },
+    { label: 'Who signs', value: 'The head of the school, after reading every page[^4]' },
+  ],
   body: [
+    { type: 'heading', text: 'What happens when in the UDISE+ year?' },
     {
-      type: 'paragraph',
-      text: 'UDISE+ — the Unified District Information System for Education Plus — is the Ministry of Education’s official school data collection platform, in use nationally since it moved fully online in the 2018–19 academic session. Every recognised school reports enrollment, staff, and infrastructure data into it annually. The filing itself is not conceptually hard — it is mostly asking for facts a school already knows. What makes it hard in practice is that those facts often live in different places: an admission register here, a staff file there, an infrastructure list that has not been updated since the last inspection.',
-    },
-    {
-      type: 'heading',
-      text: 'Where the actual difficulty comes from',
-    },
-    {
-      type: 'paragraph',
-      text: 'A UDISE+ filing pulls together categories of information that, in most schools, are not maintained by the same person or in the same system: student enrollment by class and gender, teacher qualifications and subject assignments, and physical infrastructure like classroom count and toilet facilities. Reconstructing all of this accurately, once a year, from several disconnected sources is where the real effort goes — not in understanding what the form is asking for.',
-    },
-    {
-      type: 'heading',
-      text: 'A familiar pattern for anyone who has done this before',
+      type: 'timeline',
+      title: 'One cycle, from dates already published',
+      points: [
+        { date: 'January to March', label: 'Nothing to type. Collect', detail: 'Attendance totals, missing PENs, teacher papers, a count of rooms and toilets.', highlight: true },
+        { date: 'April', label: 'Results, TCs and progression', detail: 'Our [progression guide](/blog/udise-plus-student-progression-steps) has the steps and their order.' },
+        { date: '1 May 2025', label: 'Portal opened for 2025-26', detail: 'In Delhi’s circular. Expect something close to it, and wait for your own district’s letter.[^2]' },
+        { date: '15 May 2025', label: 'Certificate for the finished year', detail: 'Delhi asked every head of school to certify 2024-25 online by this day.[^2]' },
+        { date: '30 September', label: 'Last date for entry', detail: 'The same in 2025 and 2026.[^1][^2] The block and district then check.' },
+      ],
     },
     {
       type: 'paragraph',
-      text: 'Ask any school administrator who has handled a UDISE+ cycle, and the complaint is rarely about the form’s design — it is about the week beforehand, cross-checking an enrollment register against a class list that was updated separately, or discovering a teacher’s qualification record was never entered anywhere digital at all. The filing surfaces gaps that existed all year; it does not create them. That is precisely why a better export tool alone cannot fix the underlying problem — it can only format data that was already accurate to begin with.',
+      text: 'Look at the gap between May and September. It is five months, and it is easy to use only the last two weeks of it. The typing is not hard. The form asks for things that five different people know, and in late September one of them is sure to be on leave.',
     },
-    {
-      type: 'heading',
-      text: 'The fix is upstream of the export button',
-    },
+    { type: 'heading', text: 'Who in the school should collect which part?' },
     {
       type: 'paragraph',
-      text: 'A software feature that promises to "export to UDISE+ format" only genuinely helps if the underlying data was accurate and current throughout the year, not assembled in a rush just before filing. This is the same principle behind [treating fee status as a computed value rather than a manually set one](/blog/automate-school-fee-reminders-whatsapp-upi-india): if enrollment, staff, and class data live in one canonical database that stays current as normal day-to-day activity happens — a new admission recorded, a teacher assignment updated — the annual filing becomes a matter of formatting an export, not reconstructing a year’s worth of changes from memory.',
+      text: 'These are the sections of the 2025-26 form, as Delhi sent it to its schools.[^3] The middle column is our suggestion. Write a name in place of each job title, and put the sheet in the principal’s diary.',
     },
     {
-      type: 'heading',
-      text: 'What we are not claiming',
+      type: 'table',
+      caption: 'The form, shared among five people',
+      columns: ['Section of the form', 'Who collects', 'What to keep as proof'],
+      rows: [
+        ['1A. School profile: recognition, classes, medium, session dates', 'Office clerk', 'Recognition and affiliation letters'],
+        ['1B. Safety and other indicators: disaster plan, audits, CCTV, fire extinguishers, counsellor, clubs', 'Building in-charge', 'Plan, audit report, dated photos'],
+        ['1C. Receipts and expenditure', 'Accountant', 'Audited figures for the year asked'],
+        ['1D. Vocational education, if you offer it', 'Vocational teacher', 'Sector and lab list'],
+        ['2. Rooms, toilets, water, library, labs, computers', 'Building in-charge', 'A count made on foot, signed and dated'],
+        ['3. Teaching and other staff', 'Staff in-charge', 'Appointment letter, degrees, TET, training certificates'],
+        ['4. Students: admission, enrolment, results, attendance, screening', 'Class teachers, through the clerk', 'Admission register, result and attendance registers'],
+      ],
+      note: 'Section 5 of that form is for the block office, not for the school.[^3] Your State’s form for the new year may differ, so compare the numbers before you begin.',
     },
-    {
-      type: 'paragraph',
-      text: 'We are not publishing a specific UDISE+ field-by-field mapping in this post, because the official field list and format can change between filing cycles, and repeating a stale mapping would be worse than not publishing one. Confirm the current year’s exact requirements against the Ministry of Education’s own UDISE+ portal rather than relying on any third party’s summary, including this one.',
-    },
-    {
-      type: 'heading',
-      text: 'A pattern that shows up more than once',
-    },
-    {
-      type: 'paragraph',
-      text: 'This is the same underlying idea behind [the Haryana Form 6 compliance requirement](/blog/haryana-form-6-fee-hike-compliance-guide): a statutory filing that is genuinely hard mainly because the source data is scattered, not because the filing logic itself is complicated. In both cases, the actual product opportunity is keeping the canonical data clean all year, not building a cleverer form-filler for the one day a year it is needed.',
-    },
-    {
-      type: 'heading',
-      text: 'What good record-keeping actually requires',
-    },
+    { type: 'heading', text: 'Which details do schools not have ready?' },
     {
       type: 'paragraph',
-      text: 'Practically, this means every student, staff, and class record living in one place with a single source of truth — not a spreadsheet copy that drifts out of sync with the register, and not a paper file that only gets updated when someone remembers to. That discipline is unglamorous compared to a one-click export button, but it is the actual reason the export becomes simple rather than the button itself. It is the same discipline behind [our commitment to let a school export its own data in a standard format](/security/data-ownership) rather than only for one statutory filing a year.',
+      text: 'Names and classes come from the register. These do not, and each one can take days to find in September. All of them are in the 2025-26 form.[^3]',
     },
+    {
+      type: 'checklist',
+      title: 'Ask for these before the summer break',
+      items: [
+        '**From teachers:** date of joining this school, highest degree and professional degree, classes and main subjects taught, training days, TET and the year of passing.',
+        '**From teachers, again:** the level up to which each studied maths, science, English and social science. Nobody remembers that the form asks for this.',
+        '**From the building in-charge:** rooms by condition, toilet seats for boys and for girls that work and have running water, and ramps.',
+        '**From the library and the lab:** total books, computers that work, and how many of them are used for teaching.',
+        '**From class teachers:** days attended and marks in per cent for last year, height and weight, and distance from home to school.',
+        '**From the office:** the number of teaching days last year, and each teacher’s days on duties other than teaching.',
+      ],
+    },
+    {
+      type: 'message',
+      title: 'Message to staff, in February',
+      when: 'To the staff group. It asks for facts, not for private papers.',
+      en: 'Dear all,\nUDISE+ will open again after the results. This year we want to finish before the summer heat, not on 29 September.\n\nPlease give [name] these by [date]:\n1. Your joining date here, degrees, and TET year.\n2. Classes and subjects you teach now.\n3. Training attended since April, with days.\n\nBring the originals once. We will check them and return them the same day.\n[Principal’s name]',
+      hi: 'सभी साथियों को नमस्ते,\nनतीजों के बाद UDISE+ फिर खुलेगा। इस बार हम इसे 29 सितंबर को नहीं, गर्मियों से पहले पूरा करना चाहते हैं।\n\nकृपया [तारीख] तक [नाम] जी को ये बातें दे दें:\n1. यहाँ जॉइन करने की तारीख, आपकी डिग्रियाँ और TET का साल।\n2. अभी आप कौन-सी कक्षाएँ और विषय पढ़ाते हैं।\n3. अप्रैल से अब तक की ट्रेनिंग, कितने दिन की।\n\nमूल कागज़ एक बार साथ लाएँ। देखकर उसी दिन लौटा देंगे।\n[प्रिंसिपल का नाम]',
+    },
+    { type: 'heading', text: 'Which totals must agree before you finalise?' },
+    {
+      type: 'example',
+      title: 'Example: a school up to Class 8 checks its student count',
+      given: [
+        { label: 'Children in last year’s UDISE+', value: '412' },
+        { label: 'Left with or without a TC', value: '58' },
+        { label: 'New admissions', value: '71' },
+        { label: 'Names in this year’s attendance registers', value: '426' },
+      ],
+      lines: [
+        { text: 'What the count should be', sum: '412 − 58 + 71 = 425' },
+        { text: 'What the registers show', sum: '426' },
+        { text: 'Difference to explain', sum: '426 − 425 = 1' },
+      ],
+      result: 'One child is sitting in class and is not in the portal. Find the child before the block office does.',
+      note: 'Made-up numbers. Do the same sum for each class.',
+    },
+    {
+      type: 'table',
+      caption: 'Five agreements to check on paper',
+      columns: ['This', 'must agree with this'],
+      rows: [
+        ['Children in the portal, class by class', 'Names in the attendance register on the same day'],
+        ['Sections you created', 'Sections in your timetable, named A, B, C as the form asks[^3]'],
+        ['Teachers in the portal', 'Staff in the salary register. Each is entered in one school only[^3]'],
+        ['Rooms, toilets and computers', 'What a person counts on a walk with the printout in hand'],
+        ['Birth dates and names', 'The admission register. Use [the correction form](/blog/udise-plus-name-date-of-birth-correction) where they differ'],
+      ],
+    },
+    {
+      type: 'tool',
+      slug: 'student-data-check',
+      text: 'Finds missing dates, repeated admission numbers and names that differ from Aadhaar in your class list, before they stop an entry. Your list stays on your computer.',
+    },
+    { type: 'heading', text: 'What if a locked field is wrong?' },
+    {
+      type: 'paragraph',
+      text: 'Items 1.1 to 1.31 hold the school’s identity: name, location, management, category, lowest and highest class, recognition. The form’s own instructions say that a school user cannot edit them, and that the block, district or State MIS office updates them on a request in the prescribed format.[^3] So look at them first, in May. If your school grew from Class 8 to Class 10 and the field still says 8, you cannot enter Class 9 children until someone else acts.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'After you finalise, it is hard to go back',
+      text: 'Once data is submitted and verified it is locked, and a change needs the district or State office.[^1] Print the filled form, give it to someone who did not type it, and let them read it with the registers open. Then the head signs. The official booklet asks the head to check the data and sign the last page with the school’s stamp.[^4]',
+    },
+    { type: 'heading', text: 'Can software fill UDISE+ for you?' },
+    {
+      type: 'paragraph',
+      text: 'We know of no open way for a private school’s software to send its data to UDISE+, and we do not claim one. What software can do is keep the same facts correct through the year, so that the person at the portal copies from one screen and not from seven registers. If a seller promises “one-click UDISE+”, ask to see it work on the real portal.',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'SchoolingRoot keeps students, guardians, attendance, results and TCs on one record, and lists names that do not match Aadhaar. It does not connect to UDISE+ and makes no UDISE+ file. Your office still types in the portal.',
+      href: '/products/school-management',
+      label: 'See school management',
+    },
+  ],
+  hindiSummary: [
+    'UDISE+ में तीन हिस्से हैं: स्कूल और भवन, शिक्षक, और विद्यार्थी। टाइप एक व्यक्ति करे, जानकारी पाँच लोग जुटाएँ।',
+    '2026-27 की एंट्री 30 सितंबर 2026 को बंद हो गई। 2027-28 की तारीखें हमें अभी नहीं मिलीं।',
+    'जनवरी से मार्च में शिक्षकों के कागज़, कमरों और टॉयलेट की गिनती, और हाज़िरी का जोड़ तैयार कर लीजिए।',
+    'स्कूल का नाम, कक्षाएँ और मैनेजमेंट स्कूल खुद नहीं बदल सकता। गलत हो तो मई में ही ब्लॉक या ज़िला MIS को लिखिए।',
+    'फाइनल करने से पहले पोर्टल की संख्या हाज़िरी रजिस्टर से मिलाइए।',
   ],
   faqs: [
     {
-      question: 'Does SchoolingRoot currently generate a UDISE+ export?',
-      answer:
-        'Not yet. SchoolingRoot does not generate a UDISE+ export today. This post explains the underlying problem and our intended approach, not a feature you can use today.',
+      question: 'Do private unaided schools fill the whole form?',
+      answer: 'They fill the same modules, but some items are only for government and aided schools. In the 2025-26 form, items 1.40 to 1.55 are marked that way. The portal shows what applies to you.',
     },
     {
-      question: 'Is UDISE+ the same as a state-specific filing like Haryana’s Form 6?',
-      answer:
-        'No — they are separate, unrelated filings. UDISE+ is a national Ministry of Education system; Form 6 is a Haryana-specific fee regulation filing. A school may need to handle both.',
+      question: 'A teacher works in two schools. Who enters the name?',
+      answer: 'The 2025-26 form says that a teacher is not entered in more than one school, and that a guest or contract teacher is entered where they teach on most days. Agree with the other school in writing.',
     },
     {
-      question: 'How often does UDISE+ data need to be submitted?',
-      answer:
-        'It is an annual reporting cycle. Confirm the current year’s exact window with the official UDISE+ portal rather than assuming a fixed date from any third-party source.',
-    },
-    {
-      question: 'What is the single biggest cause of a difficult UDISE+ filing?',
-      answer:
-        'In most cases, it is not the form itself — it is data scattered across registers, spreadsheets, and memory that has to be reconstructed once a year instead of being accurate continuously.',
+      question: 'What if we missed the last date?',
+      answer: 'Write to your Block MIS Coordinator the same day, with your UDISE code and what is pending. We did not find a published rule for private schools that miss it, so ask for the answer in writing.',
     },
   ],
   sources: [
-    {
-      label: 'UDISE+ — Unified District Information System for Education, Ministry of Education, Government of India (overview)',
-      url: 'https://educationforallinindia.com/downloading-udise-data-on-school-education-samagra-shiksha-in-india/',
-      checkedOn: '2026-09-16',
-    },
+    { label: 'UDISE+ 2026-27: answers to the questions parents, teachers and school heads are asking', publisher: 'Education for All in India, 2026', url: 'https://educationforallinindia.com/udise-2026-27-answers-to-the-questions-parents-teachers-and-school-heads-are-actually-asking/', checkedOn: '2027-01-01' },
+    { label: 'UDISE+ 2024-25 certification and opening of the 2025-26 portal (circular, PDF)', publisher: 'Samagra Shiksha, Delhi, May 2025', url: 'https://www.edudel.nic.in/upload/upload_2025_26/437_46_dt_13052025/437_46_dt_13052025.pdf', checkedOn: '2027-01-01' },
+    { label: 'UDISE+ Data Capture Format 2025-26 (annexure, PDF)', publisher: 'Ministry of Education, sent out by Samagra Shiksha, Delhi', url: 'https://edudel.nic.in/upload/upload_2025_26/437_46_dt_13052025/AnnexureA.pdf', checkedOn: '2027-01-01' },
+    { label: 'UDISE+ booklet: instructions for the data capture format (PDF)', publisher: 'Ministry of Education', url: 'https://www.udiseplus.gov.in/assets/img/pdfFiles/UDISEBookletFinal.pdf', checkedOn: '2027-01-01' },
   ],
-  caseStudy: null,
+  nextStep: {
+    title: 'Use the quiet months',
+    text: 'Check your class lists today. A wrong date of birth found in January is a five-minute job, and in September it is a visit to the block office.',
+    href: '/free-tools/student-data-check',
+    label: 'Open the student data check',
+  },
 };
