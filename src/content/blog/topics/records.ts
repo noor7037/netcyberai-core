@@ -8,3 +8,4 @@ export { post as duplicateTransferCertificateLostTc } from '../duplicate-transfe
 export { post as tcKeLiyeAavedanPatra } from '../tc-ke-liye-aavedan-patra';
 export { post as bonafideCertificateHindiAavedan } from '../bonafide-certificate-hindi-aavedan';
 export { post as cbseSchoolChangeDocumentsRequired } from '../cbse-school-change-documents-required';
+export { post as schoolDateOfBirthCertificateFormat } from '../school-date-of-birth-certificate-format';
