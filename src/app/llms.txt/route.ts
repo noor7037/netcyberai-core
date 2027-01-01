@@ -61,6 +61,7 @@ export function GET() {
     `- [${productName} (School & Principal Platform)](${absoluteUrl('/school-app')}): one validated school record for principals and office staff — admissions, attendance, fees with UPI collection, exams, certificates and WhatsApp parent engagement.`,
     `- [${teacherAppName} (Teacher App)](${absoluteUrl('/teacher-app')}): mobile-first daily workspace for teachers — attendance, taught today, homework and copy checking.`,
     `- [${studentAppName} (Student & Parent App)](${absoluteUrl('/topperroot')}): AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link on the web and Android.`,
+    `- [One open chapter for each class](${absoluteUrl('/topperroot/chapters')}): a full ${studentAppName} chapter for Classes 1 to 10 and Class 12, with its labs and questions, in English and Hindi, without signing in.`,
     `- [${focusAppName} (by ${companyName})](${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android app that keeps games and distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- [Product Tour](${absoluteUrl('/product-tour')}): interactive walkthrough of the school platform, ${teacherAppName}, ${studentAppName} and parent WhatsApp flows.`,
     link('hiSchoolManagement'),
