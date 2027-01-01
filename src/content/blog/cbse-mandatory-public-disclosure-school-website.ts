@@ -1,0 +1,216 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'cbse-mandatory-public-disclosure-school-website',
+  title: 'CBSE Mandatory Public Disclosure: What to Put Online',
+  description:
+    'Every item CBSE’s Appendix IX asks a school to show on its website, who in the office has it, how to sign the documents, and the page text you can copy today.',
+  line: 'Every item of Appendix IX, and who in your office has it.',
+  keyword: 'CBSE mandatory public disclosure format',
+  topic: 'rules',
+  audience: 'CBSE principals, managers and the person who runs the website',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '5 parts', label: 'on one page of your website' },
+  answerFirst:
+    'Every CBSE school must run a website with a Mandatory Public Disclosure page in the Appendix IX format. It has 5 parts: general details, documents, results and academics, teaching staff, and buildings. The documents are self-attested copies. The last reported deadline was 15 February 2026, and we found no newer one, so check yours now.',
+  atAGlance: [
+    { label: 'Who must do it', value: 'Schools already affiliated to CBSE, and schools applying[^1][^4]' },
+    { label: 'Format', value: 'Appendix IX, parts A to E[^1]' },
+    { label: 'Documents', value: '8 kinds, each a self-attested copy[^1]' },
+    { label: 'Last reported deadline', value: '15 February 2026[^2]' },
+    { label: 'Annual report', value: 'On the website before 15 September every year[^3]' },
+    { label: 'If you do not', value: 'From a written warning up to a fine of ₹5 lakh, or loss of affiliation[^3]' },
+  ],
+  body: [
+    { type: 'heading', text: 'Is there a new deadline for 2027?' },
+    {
+      type: 'paragraph',
+      text: 'Not that we could find. We read the list of circulars on CBSE’s SARAS portal on 1 January 2027. It ran up to 8 December 2026, and the only one about school websites was the reminder of 12 January 2026.[^5] News reports gave its last date as 15 February 2026.[^2]',
+    },
+    {
+      type: 'callout',
+      kind: 'date',
+      title: 'January is when the reminder comes',
+      text: 'The 2025 reminder came in the second week of January with 7 February 2025 as the last date.[^6] The 2026 reminder was dated 12 January.[^5] If there is one this year, a school that finishes the page this week has nothing to rush.',
+    },
+    { type: 'heading', text: 'Which 8 documents does CBSE want to see?' },
+    {
+      type: 'paragraph',
+      text: 'These are part B of the form. Scan the current paper, not the one from the year you were affiliated. An expired fire certificate on your own website tells a parent, and an inspector, that nobody is looking.',
+    },
+    {
+      type: 'checklist',
+      title: 'Part B: scan, sign and upload',
+      items: [
+        '**Affiliation or upgradation letter**, and the latest extension of affiliation.[^1]',
+        '**Registration or renewal certificate** of the society, trust or company.',
+        '**No Objection Certificate** from the State or UT, if it applies to you.',
+        '**Recognition certificate under the RTE Act**, and its renewal, if it applies.',
+        '**Building safety certificate**, valid today, under the National Building Code.',
+        '**Fire safety certificate**, valid today, from the competent authority.',
+        '**DEO certificate** given for affiliation, or the school’s own self-certification.',
+        '**Drinking water, health and sanitation certificates**, with the water testing report.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Self-attested has a fixed meaning here. The form asks for the signature of the Chairman, Manager or Secretary **and** of the Principal, and warns that the school is liable for action if a document turns out not to be genuine.[^1]',
+    },
+    { type: 'heading', text: 'What goes in the other parts of the page?' },
+    {
+      type: 'table',
+      caption: 'Appendix IX, apart from the documents',
+      columns: ['Part', 'What it shows', 'Who usually has it', 'When it goes out of date'],
+      rows: [
+        ['A. General information', 'School name, affiliation number, school code, full address with PIN code, principal’s name and qualification, email, phone', 'Office', 'When the principal or phone number changes'],
+        ['C. Result and academics', 'Fee structure, annual academic calendar, School Management Committee list, PTA list, and the last three years of Class 10 and 12 board results', 'Accounts and exam in-charge', 'Every April, and when board results come'],
+        ['D. Teaching staff', 'Principal, vice principal, headmistress or headmaster, number of teachers, and linked lists of PGTs, TGTs and PRTs with qualifications; teachers-to-section ratio; special educator; counsellor and wellness teacher', 'Whoever keeps staff files', 'Every time a teacher joins or leaves'],
+        ['E. School infrastructure', 'Campus area, number and size of classrooms, laboratories and library, internet, toilets for girls, boys and children with special needs, and a YouTube link to the inspection video', 'Manager or estate in-charge', 'After any building work'],
+      ],
+      note: 'Rows are from the form sent with the January 2026 reminder.[^1] The last two columns are our suggestion. The results table asks for registered students, passed students, pass percentage and remarks for each year.',
+    },
+    {
+      type: 'callout',
+      kind: 'tip',
+      title: 'Made your page in 2021? Compare it again',
+      text: 'The form that came in March 2021 had no rows for the vice principal, the headmistress or headmaster, the library, toilets for children with special needs or the water testing report.[^4] The one sent in January 2026 has them all.[^1]',
+    },
+    { type: 'heading', text: 'What mistakes does CBSE complain about?' },
+    {
+      type: 'list',
+      items: [
+        'The website does not open, or has no disclosure page at all.[^6]',
+        'Only part of the form is filled. Teachers’ qualifications are the usual gap.[^6][^7]',
+        'Links to the documents are broken.[^6]',
+        'The page is there, but nothing on the home page leads to it.[^6] The bye-laws ask for a prominent place.[^4]',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'All four can be checked in ten minutes. Open your site on a phone that is not on the school’s Wi-Fi, find the page the way a parent would, and press every link once.',
+    },
+    { type: 'heading', text: 'How do you get it done in one week?' },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Monday: name one person', text: 'One owner for the page, and one person for each part in the table above. Send the message below.' },
+        { title: 'Tuesday: pull the papers', text: 'Put the eight documents on one table. Write the expiry date of each on a list. Anything expired goes to the manager that day.' },
+        { title: 'Wednesday: sign and scan', text: 'Both signatures, the date and the seal on every copy. Scan as PDF, and name the files clearly, such as fire-safety-2027.pdf.' },
+        { title: 'Thursday: fill the form', text: 'Type parts A, C, D and E as text on the page. A photo of a typed sheet cannot be searched or read aloud.' },
+        { title: 'Friday: link it and test it', text: 'A button on the home page that says Mandatory Public Disclosure. Then press every link from a phone.' },
+        { title: 'After that: first Monday of each month', text: 'Ten minutes for new teachers, renewed certificates and a changed phone number. Change the date at the top of the page.' },
+      ],
+    },
+    {
+      type: 'message',
+      title: 'Message to the staff who hold the papers',
+      when: 'Send to the office, accounts, exam in-charge and manager together.',
+      en: 'Dear all,\nWe are updating the CBSE Mandatory Public Disclosure page on our website.\n\n[Name]: affiliation letter, recognition, NOC\n[Name]: building, fire and water certificates, with expiry dates\n[Name]: fee structure, calendar, SMC and PTA lists\n[Name]: last three years’ board results\n[Name]: list of teachers with qualifications\n\nPlease give your papers to [name] by [day]. If something has expired, say so today.\n[Principal’s name]',
+      hi: 'सभी को नमस्ते,\nहम स्कूल की वेबसाइट पर CBSE का Mandatory Public Disclosure पेज अपडेट कर रहे हैं।\n\n[नाम]: एफिलिएशन लेटर, मान्यता, NOC\n[नाम]: बिल्डिंग, फायर और पानी के सर्टिफिकेट, वैधता की तारीख के साथ\n[नाम]: फीस, कैलेंडर, SMC और PTA की सूची\n[नाम]: पिछले तीन साल के बोर्ड रिज़ल्ट\n[नाम]: शिक्षकों की सूची, योग्यता के साथ\n\nकागज़ [दिन] तक [नाम] को दे दें। कोई सर्टिफिकेट पुराना हो गया हो तो आज ही बताएँ।\n[प्रिंसिपल का नाम]',
+    },
+    { type: 'heading', text: 'What should the top of the page say?' },
+    {
+      type: 'notice',
+      title: 'Opening text for the disclosure page',
+      subject: 'Mandatory Public Disclosure (Appendix IX)',
+      body: [
+        '[School name], affiliated to CBSE, affiliation number [number], school code [code].',
+        'The details and documents on this page are given under the CBSE Affiliation Bye-laws. All documents are copies attested by the [Chairman, Manager or Secretary] and the Principal.',
+        'This page was last checked on [date]. If you find a mistake or a link that does not open, write to [school email].',
+      ],
+      signoff: ['[Name]', 'Principal'],
+    },
+    { type: 'heading', text: 'Is the annual report a separate job?' },
+    {
+      type: 'paragraph',
+      text: 'Yes. Clause 14.5 of the bye-laws asks each school to publish an annual report on its website before 15 September. It covers the academic calendar, results, sports, environment work, PTA activities and the main decisions of the management committee.[^3] Most of it can be written from notices you have already sent, if someone saves them in one folder from April.',
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'Take care with children’s details',
+      text: 'Clause 2.4.9 also lists copies of the transfer certificates a school has issued.[^3] A TC carries a child’s date of birth and parents’ names. Before you put up full copies, ask your CBSE Regional Office how much should be visible, and never show an Aadhaar number.',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'SchoolingRoot’s compliance desk keeps each disclosure item with its source and every earlier version, and prints the list. It does not publish to your website: your web person still does that.',
+      href: '/products/compliance-security',
+      label: 'See compliance and security',
+    },
+  ],
+  hindiSummary: [
+    'हर CBSE स्कूल की चालू वेबसाइट होनी चाहिए, जिस पर Appendix IX के फ़ॉर्मेट में Mandatory Public Disclosure पेज हो।',
+    'इसमें 5 हिस्से हैं: सामान्य जानकारी, दस्तावेज़, रिज़ल्ट और पढ़ाई, शिक्षक, और भवन।',
+    'दस्तावेज़ों पर चेयरमैन, मैनेजर या सेक्रेटरी और प्रिंसिपल, दोनों के हस्ताक्षर चाहिए।',
+    'पिछली बार आखिरी तारीख 15 फरवरी 2026 बताई गई थी। 1 जनवरी 2027 तक हमें कोई नई तारीख नहीं मिली।',
+    'सालाना रिपोर्ट अलग से, हर साल 15 सितंबर से पहले वेबसाइट पर डालनी होती है।',
+  ],
+  faqs: [
+    {
+      question: 'Is uploading documents on SARAS enough?',
+      answer: 'No. The bye-laws ask for the disclosure on the school’s own website, at a prominent place. SARAS is where a school applies for affiliation.',
+    },
+    {
+      question: 'Do we have to show the fee structure?',
+      answer: 'Yes. The fee structure is the first row of part C, and clause 2.4.9 also asks for information about fees on the website.',
+    },
+    {
+      question: 'Who attests the copies?',
+      answer: 'The Chairman, Manager or Secretary, together with the Principal. The form does not ask for a notary.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Circular 01/2026: reminder to upload mandatory teachers’ detail, with Appendix IX (PDF)',
+      publisher: 'CBSE, 12 January 2026',
+      url: 'https://saras.cbse.gov.in/SARAS/Circulars/Circular01_2026639038229508601060.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'CBSE to schools: upload pupil-teacher ratio, results, fee data online or face action',
+      publisher: 'Careers360, 13 January 2026',
+      url: 'https://news.careers360.com/cbse-schools-class-10-12-results-fees-student-teacher-details-online-by-february-15-2026-affiliation-rules-public-disclosures',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Affiliation Bye-Laws (in Hindi): clauses 2.4.9 and 14.5, and chapter 12 (PDF)',
+      publisher: 'CBSE',
+      url: 'https://saras.cbse.gov.in/SARAS/Affiliation%20Bye-Laws/Affiliation-Bye-Laws_Hindi.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Circular 03/2021: amendments to the Affiliation Bye-Laws, clauses 2.3.8 and 2.4.9 (PDF)',
+      publisher: 'CBSE, 5 March 2021',
+      url: 'https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'List of affiliation circulars, 2026',
+      publisher: 'CBSE, SARAS portal',
+      url: 'https://saras.cbse.gov.in/saras/Home/Circulars',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'CBSE warns schools: final deadline issued for mandatory website compliance',
+      publisher: 'Punekar News, January 2025',
+      url: 'https://www.punekarnews.in/?p=194355',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'CBSE’s notice to affiliated schools on mandatory public disclosure (in Hindi)',
+      publisher: 'Careers360 Hindi, 13 January 2026',
+      url: 'https://hindinews.careers360.com/cbse-issues-notice-to-affiliated-schools-directing-comply-with-mandatory-public-disclosure-rules/amp',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'Keep the lists the page needs in one place',
+    text: 'Staff, students and compliance records that the office updates once, so the page never starts from a blank sheet.',
+    href: '/solutions/cbse',
+    label: 'See SchoolingRoot for CBSE schools',
+  },
+};
