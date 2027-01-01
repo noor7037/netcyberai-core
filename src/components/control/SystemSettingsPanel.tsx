@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { ConsoleTabs, Panel, StatStrip, type Stat } from '@/components/control/console/Console';
+import { Fold } from '@/components/control/console/Fold';
+import { SETTING_GROUPS, settingGroup } from '@/components/control/console/folds';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
@@ -129,6 +131,22 @@ export function SystemSettingsPanel({ tab }: { tab: 'here' | 'elsewhere' | 'chan
     { id: 'elsewhere', label: t('control.sys.c576.tab.elsewhere'), count: elsewhere.length },
     { id: 'changed', label: t('control.sys.c576.tab.changed'), count: changed.length, tone: 'watch' as const },
   ];
+  const list = (part: Row[]) => (
+          <Table
+            columns={columns}
+            rows={part}
+            getRowId={(r) => r.key}
+            state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
+            errorMessage={t('control.sys.error')}
+            retryAction={
+              <button type="button" className={TAP} onClick={() => void load()}>
+                {t('control.sys.retry')}
+              </button>
+            }
+            emptyTitle={t('control.sys.empty')}
+          />
+  );
+
   return (
     <section lang={lang} data-system-settings className="flex flex-col gap-4">
       {rows && <StatStrip stats={stats} label={t('control.sys.c576.stat.aria')} />}
@@ -139,19 +157,26 @@ export function SystemSettingsPanel({ tab }: { tab: 'here' | 'elsewhere' | 'chan
         </p>
       )}
       <Panel id="sys-list" title={t(tab === 'here' ? 'control.sys.c576.tab.here' : tab === 'elsewhere' ? 'control.sys.c576.tab.elsewhere' : 'control.sys.c576.tab.changed')} meta={t(tab === 'here' ? 'control.sys.c576.here.about' : tab === 'elsewhere' ? 'control.sys.c576.elsewhere.about' : 'control.sys.c576.changed.about')} flush>
-        <Table
-          columns={columns}
-          rows={shown}
-          getRowId={(r) => r.key}
-          state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
-          errorMessage={t('control.sys.error')}
-          retryAction={
-            <button type="button" className={TAP} onClick={() => void load()}>
-              {t('control.sys.retry')}
-            </button>
-          }
-          emptyTitle={t('control.sys.empty')}
-        />
+        {tab !== 'here' || rows === null || failed ? (
+          list(shown)
+        ) : (
+          // "Change here" is long on a phone (C692): the switches first, the numbers closed under what they limit.
+          <div className="flex flex-col gap-3 p-3">
+            {SETTING_GROUPS.map((group) => {
+              const part = here.filter((r) => settingGroup(r) === group);
+              if (part.length === 0) return null;
+              return group === 'switches' ? (
+                <div key={group} data-setting-group={group}>
+                  {list(part)}
+                </div>
+              ) : (
+                <Fold key={group} data-setting-group={group} title={t(`c692.sys.${group}` as MessageKey, { n: part.length })}>
+                  {list(part)}
+                </Fold>
+              );
+            })}
+          </div>
+        )}
       </Panel>
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing ? t('control.m6.sys.changeFor', { key: editing.key }) : ''}>
         {editing && edit && (

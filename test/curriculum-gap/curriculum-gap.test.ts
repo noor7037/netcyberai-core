@@ -436,7 +436,7 @@ describe('the module', () => {
       state.claims = claims(who);
       const page = await CurriculumGapPage();
       expect(page.type, who.role).toBe(ModulePage);
-      expect(page.props, who.role).toMatchObject({ moduleId: 'curriculum-gap', help: 'find-curriculum-gaps', tour: 'curriculum-gap', title: 'Curriculum Gap Detector' });
+      expect(page.props, who.role).toMatchObject({ moduleId: 'curriculum-gap', help: 'find-curriculum-gaps', tour: 'curriculum-gap', title: 'Not taught yet' });
     }
   });
 
