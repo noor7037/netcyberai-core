@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { useT } from '@/components/app-shell/LangContext';
 import { useFeesPart } from './FeesFirstLoad';
+import { HeadStudents } from './HeadStudents';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
@@ -21,13 +22,13 @@ import { FREQUENCIES, minorToRupees, rupeesToMinor, yearlyTotalMinor, type Frequ
 type Head = { head_id: string; name: string; is_mandatory: boolean; rte_covered: boolean; is_active: boolean };
 type Item = { head_id: string; head_name: string; amount_minor: number; frequency: Frequency };
 type Structure = { structure_id: string; class_id: string; session_id: string | null; academic_year: string; effective_from: string; items: Item[] };
-type Data = { today: string; heads: Head[]; structures: Structure[]; classes: { class_id: string; name: string }[]; sessions: { session_id: string; label: string; start_date: string; end_date: string; is_current: boolean }[] };
+type Data = { today: string; heads: Head[]; headUse: Record<string, number>; structures: Structure[]; classes: { class_id: string; name: string }[]; sessions: { session_id: string; label: string; start_date: string; end_date: string; is_current: boolean }[] };
 type Row = { amount: string; frequency: Frequency };
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 
 export function FeesSetupView() {
-  const { t, lang } = useT();
+  const { t, tCount, lang } = useT();
   const toast = useToast();
   const getSetup = useFeesPart('setup', '/api/app/fees/setup');
   const [data, setData] = useState<Data | null>(null);
@@ -38,6 +39,7 @@ export function FeesSetupView() {
   const [from, setFrom] = useState('');
   const [rows, setRows] = useState<Record<string, Row>>({});
   const [busy, setBusy] = useState(false);
+  const [usedBy, setUsedBy] = useState<Head | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -146,6 +148,14 @@ export function FeesSetupView() {
                 {!h.is_active && <Badge variant="neutral">{t('fee.head.retired')}</Badge>}
               </span>
               <span className="flex flex-wrap items-center gap-2">
+                {!h.is_mandatory && h.is_active && (
+                  <>
+                    <span data-used-by>{tCount('fee.use.count', data.headUse[h.head_id] ?? 0)}</span>
+                    <button type="button" data-choose-children disabled={busy} className={TAP} onClick={() => setUsedBy(h)}>
+                      {t('fee.use.choose')}
+                    </button>
+                  </>
+                )}
                 <label className="flex min-h-[44px] cursor-pointer items-center gap-2 font-normal">
                   <input type="checkbox" data-mandatory className="h-5 w-5" checked={h.is_mandatory} disabled={busy} onChange={(e) => void setMandatory(h, e.target.checked)} />
                   {t('fee.head.mandatory')}
@@ -252,6 +262,7 @@ export function FeesSetupView() {
                   </div>
                 ))}
                 {newItems.length > 0 && !invalid && <p className="text-sm font-semibold text-slate">{t('fee.yearly', { amount: minorToRupees(yearlyTotalMinor(newItems.map((i) => ({ amount_minor: i.amountMinor, frequency: i.frequency })))) })}</p>}
+                <p className="text-sm text-slate/70">{t('fee.version.midway')}</p>
                 <button type="button" data-save-version disabled={busy} className={`${PRIMARY} self-start`} onClick={() => void saveVersion()}>
                   {t('fee.version.save')}
                 </button>
@@ -260,6 +271,7 @@ export function FeesSetupView() {
           </>
         )}
       </div>
+      {usedBy && <HeadStudents head={usedBy} classes={data.classes} thisMonth={data.today.slice(0, 7)} onClose={() => setUsedBy(null)} onSaved={() => void load()} />}
     </section>
   );
 }

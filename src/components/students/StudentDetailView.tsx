@@ -37,6 +37,8 @@ type Student = {
   dob: string | null;
   // The school record's gender (C222): Aadhaar's set or not_given. Recorded by the office only (C224).
   gender?: string;
+  // The day the child joined (C696); empty means they were here before the school started using this.
+  joined_on?: string | null;
   status: 'pending_consent' | 'active' | 'inactive' | 'transferred';
 };
 const GENDERS = ['not_given', 'female', 'male', 'transgender'] as const;
@@ -139,7 +141,7 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
       rollNo: String(form.get('rollNo') ?? ''),
       dob: String(form.get('dob') ?? '') || null,
       // Only the office edits a record at all; gender is sent only from its form (C224).
-      ...(canEdit ? { gender: String(form.get('gender') ?? '') || null } : {}),
+      ...(canEdit ? { gender: String(form.get('gender') ?? '') || null, joinedOn: String(form.get('joinedOn') ?? '') || null } : {}),
     };
     const res = await fetch(`/api/app/students/${student.student_id}`, {
       method: 'PATCH',
@@ -281,6 +283,7 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
             <Input id="admissionNo" name="admissionNo" label="Admission number" defaultValue={student.admission_no ?? ''} />
             <Input id="rollNo" name="rollNo" label="Roll number" defaultValue={student.roll_no ?? ''} />
             <Input id="dob" name="dob" label="Date of birth" type="date" defaultValue={student.dob ?? ''} />
+            {canEdit && <Input id="joinedOn" name="joinedOn" label={t('students.joinedOn')} type="date" defaultValue={student.joined_on ?? ''} helperText={t('students.joinedOn.help')} data-student-joined />}
             {canEdit && (
               <Select id="gender" name="gender" label={t('students.gender.label')} defaultValue={student.gender ?? 'not_given'} data-student-gender>
                 {GENDERS.map((g) => (
@@ -311,6 +314,12 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
             <dd className="text-slate">{student.dob ?? '—'}</dd>
             <dt className="text-slate/70">{t('students.gender.label')}</dt>
             <dd data-student-gender-shown className="text-slate">{genderWord(student.gender)}</dd>
+            {canEdit && (
+              <>
+                <dt className="text-slate/70">{t('students.joinedOn')}</dt>
+                <dd data-student-joined-shown className="text-slate">{student.joined_on ?? t('students.joinedOn.before')}</dd>
+              </>
+            )}
           </dl>
         )}
       </section>

@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { saveSettings } from '@/lib/frameworks/settings-store';
+import { setHeadStudents } from '@/lib/fees/head-students';
 import { decideConcession, listConcessions } from '@/lib/fees/concessions';
 import { lineAmounts, percentOfMinor, raiseDues } from '@/lib/fees/dues';
 import { byChild, cancelPaymentLink, createPaymentLink, familyDues, openLink, splitAcrossChildren } from '@/lib/fees/family';
@@ -131,6 +132,8 @@ describe('on the real schema', () => {
     };
     const tuition = await head('Tuition', true);
     const transport = await head('Transport', false);
+    // All six use the bus (C696).
+    await as(accountant, (c) => setHeadStudents(c, actor(accountant), { headId: transport, classId: C5, studentIds: Object.values(S), fromMonth: '2026-04' }));
     // Tuition 1,500.50 a month (so 12.5% does not land on a whole paisa), transport 800 a month.
     await as(accountant, (c) => addStructureVersion(c, actor(accountant), { classId: C5, sessionId: SESSION, effectiveFrom: '2026-04-01', items: [{ headId: tuition, amountMinor: 150050, frequency: 'monthly' }, { headId: transport, amountMinor: 80000, frequency: 'monthly' }] }));
   }, 120_000);

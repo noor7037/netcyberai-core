@@ -1,6 +1,7 @@
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
+import { monthRaisedFor } from './dues';
 import { MAX_MINOR } from './money';
 import { FINANCE } from './structures';
 
@@ -32,7 +33,7 @@ export async function listConcessions(db: PoolClient, schoolId: string): Promise
 }
 
 export type ProposeInput = { studentId: string; headId: string | null; kind: ConcessionKind; percentOff: number | null; amountOffMinor: number | null; reason: string; validFrom: string; validTo: string | null };
-export type ConcessionResult = { ok: true; concessionId: string } | { ok: false; reason: 'not_allowed' | 'unknown_student' | 'unknown_head' | 'measure' | 'reason' | 'dates' | 'not_found' | 'not_proposed' | 'own_proposal' };
+export type ConcessionResult = { ok: true; concessionId: string; monthRaised?: boolean } | { ok: false; reason: 'not_allowed' | 'unknown_student' | 'unknown_head' | 'measure' | 'reason' | 'dates' | 'not_found' | 'not_proposed' | 'own_proposal' };
 
 const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
 
@@ -56,7 +57,7 @@ export async function proposeConcession(db: PoolClient, actor: Actor, input: Pro
   );
   const id = made.rows[0].concession_id as string;
   await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'fees.concession_proposed', targetType: 'fee_concessions', targetId: id, beforeState: undefined, afterState: { studentId: input.studentId, kind: input.kind, percentOff: percent, amountOffMinor: amount, validFrom: input.validFrom } });
-  return { ok: true, concessionId: id };
+  return { ok: true, concessionId: id, monthRaised: await monthRaisedFor(db, actor.schoolId, [input.studentId], input.validFrom.slice(0, 7)) };
 }
 
 // Approve (the principal or the school admin, and never the person who

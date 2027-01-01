@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
-import { dueLinesFor, periodKeyFor, periodKeysIn, type LineAmounts, type SessionDates } from './dues';
+import { dueLinesFor, lateKeysIn, periodKeyFor, periodKeysIn, startedInSql, type LineAmounts, type SessionDates } from './dues';
 import { cancelPaymentLink } from './family';
 import { MAX_MINOR } from './money';
 import { beingCheckedSql } from './overdue';
@@ -33,7 +33,7 @@ type Line = {
   gross: number; concession: number; net: number; detail: LineAmounts['detail']; paid: number; open: boolean; byHand: boolean; checking: boolean;
 };
 
-const LINE = `select l.fee_id, l.student_id, st.name as student_name, h.name as head_name, l.head_id, l.period_key, l.late_fee_for, l.gross_minor, l.concession_minor, l.amount_minor, l.concession_detail,
+const LINE = `select l.fee_id, l.student_id, st.name as student_name, h.name as head_name, h.is_mandatory, l.head_id, l.period_key, l.late_fee_for, l.gross_minor, l.concession_minor, l.amount_minor, l.concession_detail,
        coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0) as paid,
        exists (select 1 from fee_corrections c where c.school_id = l.school_id and c.fee_id = l.fee_id and (c.status = 'proposed' or (c.status = 'approved' and c.applied_at is null))) as open,
        exists (select 1 from fee_corrections c where c.school_id = l.school_id and c.fee_id = l.fee_id and c.applied_at is not null and c.kind in ('cancel', 'amount')) as by_hand,
@@ -47,6 +47,8 @@ const asLine = (r: Record<string, unknown>): Line => ({
 });
 const blockedBy = (l: Line, netAfter: number): Blocked | null => (l.paid > netAfter ? 'paid_more' : l.checking ? 'being_checked' : null);
 const NOTHING: LineAmounts = { grossMinor: 0, concessionMinor: 0, netMinor: 0, detail: [] };
+
+const nextMonth = (m: string) => (m.endsWith('-12') ? `${Number(m.slice(0, 4)) + 1}-01` : `${m.slice(0, 5)}${String(Number(m.slice(5)) + 1).padStart(2, '0')}`);
 
 type Compared = { ok: true; differences: (Difference & { after: After })[]; leftAlone: number; missing: number } | Extract<MonthCheck, { ok: false }>;
 
@@ -62,25 +64,47 @@ async function compare(db: PoolClient, actor: Actor, input: MonthInput): Promise
   if (!wanted.ok && wanted.reason === 'no_structure') return { ok: false, reason: 'no_structure' };
   const should = new Map((wanted.ok ? wanted.lines : []).map((w) => [`${w.studentId}|${w.headId}|${w.periodKey}`, { ...w.a, structureId: wanted.ok ? wanted.structureId : null }]));
   const keys = periodKeysIn(input.month, session);
+  // A child who starts in the middle of a period owes the running one, raised in the month they start (C696).
+  const lateKeys = lateKeysIn(input.month, session);
   const roll = new Set(((await db.query(`select student_id from fee_billing_students() where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent')`, [schoolId, input.classId])).rows as { student_id: string }[]).map((r) => r.student_id));
   // The lines raised for this class: by the structure they were raised from, so a child who has moved class keeps theirs here.
   const rows = (await db.query(
     `${LINE}
-      where l.school_id = $1 and l.late_fee_for is null and l.head_id is not null and l.period_key = any($2::text[])
+      where l.school_id = $1 and l.late_fee_for is null and l.head_id is not null and (l.period_key = any($2::text[]) or (l.period_key = any($5::text[]) and ${startedInSql('$6')}))
         and (exists (select 1 from fee_structures f where f.school_id = l.school_id and f.structure_id = l.structure_id and f.class_id = $3 and f.session_id = $4) or (l.structure_id is null and st.class_id = $3))
       order by lower(h.name), st.name`,
-    [schoolId, keys, input.classId, input.sessionId]
+    [schoolId, keys, input.classId, input.sessionId, lateKeys, `${input.month}-01`]
   )).rows as Record<string, unknown>[];
   // A concession that held on the first of the month and was ended later stays on the dues it was raised with.
-  const held = new Set(((await db.query(`select concession_id from fee_concessions where school_id = $1 and status = 'ended' and approved_by is not null and valid_from <= $2::date and valid_to >= $2::date and valid_to > valid_from`, [schoolId, `${input.month}-01`])).rows as { concession_id: string }[]).map((r) => r.concession_id));
+  const held = new Set(((await db.query(`select concession_id from fee_concessions where school_id = $1 and status = 'ended' and approved_by is not null and valid_from < ($2::date + interval '1 month') and valid_to >= $2::date and valid_to > valid_from`, [schoolId, `${input.month}-01`])).rows as { concession_id: string }[]).map((r) => r.concession_id));
+  // What falls due in another month of the session: the quarter of a child who joined, or began to use the bus, inside it.
+  let other: Set<string> | null = null;
+  const dueInAnother = async (key: string): Promise<boolean> => {
+    if (!other) {
+      other = new Set();
+      for (let m = session.start_date.slice(0, 7); periodKeyFor('monthly', m, session) !== null; m = nextMonth(m)) {
+        if (m === input.month) continue;
+        const w = await dueLinesFor(db, schoolId, { classId: input.classId, sessionId: input.sessionId, session, month: m });
+        if (w.ok) for (const x of w.lines) other.add(`${x.studentId}|${x.headId}|${x.periodKey}`);
+      }
+    }
+    return other.has(key);
+  };
+  const joined = new Set(((await db.query(`select student_id from fee_student_joined() where student_id = any($1::uuid[])`, [[...roll]])).rows as { student_id: string }[]).map((r) => r.student_id));
   const differences: (Difference & { after: After })[] = [];
   let leftAlone = 0;
   for (const r of rows) {
     const l = asLine(r);
     if (l.open) continue;
-    const after: After = should.get(`${l.studentId}|${r.head_id}|${r.period_key}`) ?? { ...NOTHING, structureId: null };
+    const key = `${l.studentId}|${r.head_id}|${r.period_key}`;
+    const rule = should.get(key);
+    // Right, but another month's: the child started inside the period, or a start was moved since.
+    if (!rule && r.period_key !== input.month && (await dueInAnother(key))) continue;
+    const after: After = rule ?? { ...NOTHING, structureId: null };
     if (after.grossMinor === l.gross && after.concessionMinor === l.concession && after.netMinor === l.net) continue;
-    if (l.byHand || !roll.has(l.studentId) || l.detail.some((d) => d.concessionId !== null && held.has(d.concessionId))) {
+    // A "once" fee every new child pays, of a child with no joining date on record: nothing says it is wrong.
+    const unknownJoining = !rule && r.period_key === 'once' && r.is_mandatory === true && !joined.has(l.studentId);
+    if (l.byHand || unknownJoining || !roll.has(l.studentId) || l.detail.some((d) => d.concessionId !== null && held.has(d.concessionId))) {
       leftAlone += 1;
       continue;
     }
@@ -89,7 +113,7 @@ async function compare(db: PoolClient, actor: Actor, input: MonthInput): Promise
   // Only once the month has been raised: before that, everything is "missing" and raising is the answer.
   let missing = 0;
   if (rows.length > 0 && should.size > 0) {
-    const there = new Set(((await db.query(`select student_id, head_id, period_key from fees_ledger where school_id = $1 and student_id = any($2::uuid[]) and period_key = any($3::text[])`, [schoolId, [...roll], keys])).rows as { student_id: string; head_id: string; period_key: string }[]).map((r) => `${r.student_id}|${r.head_id}|${r.period_key}`));
+    const there = new Set(((await db.query(`select student_id, head_id, period_key from fees_ledger where school_id = $1 and student_id = any($2::uuid[]) and period_key = any($3::text[])`, [schoolId, [...roll], [...keys, ...lateKeys]])).rows as { student_id: string; head_id: string; period_key: string }[]).map((r) => `${r.student_id}|${r.head_id}|${r.period_key}`));
     missing = [...should.keys()].filter((k) => !there.has(k)).length;
   }
   return { ok: true, differences, leftAlone, missing };

@@ -8,6 +8,7 @@ import { isForeignKeyViolation } from '@/lib/db/pg-errors';
 import { findRollClash, isRollClashViolation, ROLL_RACE_TEXT } from '@/lib/students/roll-clash';
 import { checkDate, checkText, validationError } from '@/lib/errors/catalogue';
 import { ruleError } from '@/lib/frameworks/route';
+import { indiaDate } from '@/lib/time/india';
 import { mayRecordGender, readGender } from '@/lib/students/gender';
 
 const STUDENT_STATUSES = ['pending_consent', 'active', 'inactive', 'transferred'] as const;
@@ -114,6 +115,9 @@ export async function POST(req: NextRequest) {
   // Gender: the office only, Aadhaar's set or "not given" (C222, C224).
   const gender = readGender(body?.gender, guard.claims.role);
   if (!gender.ok) return gender.reason === 'not_allowed' ? ruleError(403, 'not_allowed') : ruleError(400, 'not_sent_properly');
+  // A new admission joins today; a child already studying here has no joining date (C696). Fees read it: nothing is
+  // owed before the month joined, and an admission fee only by a child who has just joined.
+  const joinedOn = body?.joined === 'new' ? indiaDate() : null;
 
   try {
     const student = await withTenantContext(guard.claims, async (client) => {
@@ -127,10 +131,10 @@ export async function POST(req: NextRequest) {
       const givenAdmissionNo = admissionNo ?? (await nextAdmissionNumbers(client, guard.claims.schoolId))[0];
       const givenRollNo = rollNo ?? (classId ? (await nextRollNumbers(client, guard.claims.schoolId, classId))[0] : null);
       const { rows } = await client.query(
-        `insert into students (school_id, admission_no, name, class_id, roll_no, dob, gender, status)
-         values ($1, $2, $3, $4, $5, $6, $7, 'pending_consent')
-         returning student_id, admission_no, name, class_id, roll_no, dob::text as dob, gender, status, created_at`,
-        [guard.claims.schoolId, givenAdmissionNo, name, classId, givenRollNo, dob, gender.value ?? 'not_given']
+        `insert into students (school_id, admission_no, name, class_id, roll_no, dob, gender, joined_on, status)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, 'pending_consent')
+         returning student_id, admission_no, name, class_id, roll_no, dob::text as dob, gender, joined_on::text as joined_on, status, created_at`,
+        [guard.claims.schoolId, givenAdmissionNo, name, classId, givenRollNo, dob, gender.value ?? 'not_given', joinedOn]
       );
       const row = rows[0];
       // The record made, never the child's name, date of birth or gender (C224): its class and state, and which

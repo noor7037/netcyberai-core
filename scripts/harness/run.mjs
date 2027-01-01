@@ -8170,7 +8170,61 @@ const c690Menu = async (page) => {
 const c690Open = async (page) => {
   await page.locator('[data-settings-more] summary').click();
 };
+// A fee is charged only to the children who owe it (C696): transport chosen for two children of 5-A, a raise with a
+// hostel nobody is on, the add-child choice and a child's joining date. Each puts things back.
+const c696Names = ['Harness transport', 'Harness hostel', 'Harness tuition'];
+const c696Clear = async () => {
+  await clearDues();
+  await db.pg.query(`delete from fee_head_students where school_id = $1 and head_id in (select head_id from fee_heads where school_id = $1 and name = any($2::text[]))`, [SCHOOL, c696Names]);
+  await db.pg.query(`delete from fee_heads where school_id = $1 and name = any($2::text[])`, [SCHOOL, c696Names]);
+};
+const c696Seed = async (page) => {
+  await c696Clear();
+  await db.pg.query(`insert into academic_sessions (school_id, label, start_date, end_date, is_current) select $1, 'Harness session', ${TODAY_SQL} - 30, ${TODAY_SQL} + 300, not exists (select 1 from academic_sessions where school_id = $1 and is_current) where not exists (select 1 from academic_sessions where school_id = $1 and label = 'Harness session')`, [SCHOOL]);
+  const session = (await db.pg.query(`select session_id, start_date::text as start_date from academic_sessions where school_id = $1 and label = 'Harness session'`, [SCHOOL])).rows[0];
+  await page.evaluate(async ({ session, classId }) => {
+    const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+    const items = [];
+    for (const [name, isMandatory, amountMinor] of [['Harness tuition', true, 150000], ['Harness transport', false, 80000], ['Harness hostel', false, 500000]]) {
+      const made = await post('/api/app/fees/heads', { name, isMandatory });
+      items.push({ headId: made.head.head_id, amountMinor, frequency: 'monthly' });
+    }
+    await post('/api/app/fees/structures', { classId, sessionId: session.session_id, effectiveFrom: session.start_date, items });
+    const { students } = await fetch(`/api/app/fees/heads/${items[1].headId}/students?classId=${classId}`).then((r) => r.json());
+    const month = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).slice(0, 7);
+    await post(`/api/app/fees/heads/${items[1].headId}/students`, { classId, studentIds: students.slice(0, 2).map((s) => s.student_id), fromMonth: month });
+  }, { session, classId: CLASS_5A });
+  await page.reload({ waitUntil: 'networkidle' });
+};
+const c696WhoUses = async (page) => {
+  await c696Seed(page);
+  await page.locator('li', { hasText: 'Harness transport' }).locator('[data-choose-children]').click();
+  await page.selectOption('#use-class', { label: '5-A' });
+  await page.locator('[data-use-row]').first().waitFor({ timeout: 15000 });
+};
+const c696Raise = async (page) => {
+  await c696Seed(page);
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
+  await page.selectOption('#due-class', { label: '5-A' });
+  await page.selectOption('#due-session', { label: 'Harness session' });
+  await page.waitForFunction(() => document.querySelector('#due-date')?.value !== '', null, { timeout: 15000 });
+  await page.locator('[data-raise]').click();
+  await page.locator('[data-nobody]').waitFor({ timeout: 15000 });
+  await page.waitForTimeout(4000);
+};
+const c696AddChild = async (page) => {
+  await page.goto(new URL('/app/students?new=1', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('#student-joined').waitFor({ timeout: 15000 });
+};
+const c696Joined = async (page) => {
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.locator('[data-student-joined]').waitFor({ timeout: 15000 });
+};
 const SCREENS = [
+  ['principal', 'c696-who-uses', '/app/fees?tab=plans', c696WhoUses, c696Clear],
+  ['principal', 'c696-raise', '/app/fees?tab=dues', c696Raise, c696Clear],
+  ['principal', 'c696-add-child', '/app/students', c696AddChild],
+  ['principal', 'c696-joined', `/app/students/${STUDENT}`, c696Joined],
   ['principal', 'c690-menu', '/app/my-day', c690Menu],
   ['principal', 'c690-who', '/app/early-warning'],
   ['principal', 'c690-one', '/app/learning-genome'],
