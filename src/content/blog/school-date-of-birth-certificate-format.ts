@@ -76,8 +76,8 @@ export const post: GuidePost = {
     },
     {
       type: 'tool',
-      slug: 'bonafide-certificate-generator',
-      text: 'If the office will take a bonafide, it can show the date of birth too. The tool prints it with the class, year and purpose, in two copies on one page.',
+      slug: 'date-of-birth-certificate-generator',
+      text: 'Type the date once and the words are written for you. It prints one A4 page with your school’s name, the admission number and a place for the seal. If an office will take a bonafide instead, the bonafide tool can show the date too.',
     },
     { type: 'heading', text: 'What must the office check before signing?' },
     {

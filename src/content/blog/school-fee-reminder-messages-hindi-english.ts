@@ -198,9 +198,9 @@ export const post: GuidePost = {
     { label: 'How to use broadcast lists', publisher: 'WhatsApp Help Center', url: 'https://faq.whatsapp.com/861663048350950/?cms_platform=android', checkedOn: '2027-01-01' },
   ],
   nextStep: {
-    title: 'Plan the year’s due dates',
-    text: 'Set the instalments first, and the reminder dates follow. The planner shows what should come in each month.',
-    href: '/free-tools/school-fee-planner',
-    label: 'Open the fee planner',
+    title: 'Fill one in for each family',
+    text: 'Type the name, amount and date, or paste your list. The message is written in Hindi or English, ready for WhatsApp.',
+    href: '/free-tools/fee-reminder-message',
+    label: 'Open the reminder maker',
   },
 };

@@ -192,9 +192,9 @@ export const post: GuidePost = {
     { label: 'Haryana: child must be six for Class 1 (in Hindi)', publisher: 'Amar Ujala, 18 January 2026', url: 'https://www.amarujala.com/haryana/chandigarh-haryana/child-must-be-six-years-old-to-be-eligible-for-admission-to-first-class-in-haryana-2026-01-18', checkedOn: '2027-01-01' },
   ],
   nextStep: {
-    title: 'Now write the message that brings them in',
-    text: 'Seven admission messages in Hindi and English, with a ten-day follow-up plan.',
-    href: '/blog/admission-open-messages-for-school-2027-28',
-    label: 'Read the admission messages',
+    title: 'Print your own form today',
+    text: 'Choose the fields, add your school’s name and download a clean A4 form in English, or in Hindi and English.',
+    href: '/free-tools/school-admission-form-maker',
+    label: 'Make the admission form',
   },
 };

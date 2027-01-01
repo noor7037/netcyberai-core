@@ -114,7 +114,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'Where does SchoolingRoot stand?' },
     {
       type: 'paragraph',
-      text: 'We are an ecosystem in the sense above, and not a complete one. SchoolingRoot is for the school, TeacherRoot for teachers, and [TopperRoot](/features/study-chapters-labs) for children and parents. A family can use TopperRoot without the school, and [School Link](/features/school-link) joins the two when both agree.',
+      text: 'We are an ecosystem in the sense above, and not a complete one. SchoolingRoot is for the school, TeacherRoot for teachers, and [TopperRoot](/topperroot) for children and parents. A family can use TopperRoot without the school, and [School Link](/features/school-link) joins the two when both agree.',
     },
     {
       type: 'table',
