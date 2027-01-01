@@ -306,6 +306,7 @@ ALLOWED_PERMISSIVE = (
         ("ptm_bookings", "ptm_bookings_tenant_isolation"),
         ("school_events", "school_events_tenant_isolation"),  # C194: narrowed by the RESTRICTIVE policies below
         ("event_replies", "event_replies_tenant_isolation"),
+        ("student_leave_notes", "student_leave_notes_tenant_isolation"),  # C689: narrowed by the RESTRICTIVE policies below
         ("complaints", "complaints_tenant_isolation"),  # C195: narrowed by the RESTRICTIVE policies below
         ("complaint_events", "complaint_events_tenant_isolation"),
         ("parent_ai_answers", "parent_ai_answers_tenant_isolation"),  # C196: narrowed by the RESTRICTIVE policies below  # C191: narrowed by the RESTRICTIVE policies below
@@ -851,6 +852,8 @@ REQUIRED_RESTRICTIVE = {
     ("school_events", "school_events_office_makes"),
     ("school_events", "school_events_office_changes"),
     ("event_replies", "event_replies_staff"),
+    ("student_leave_notes", "student_leave_notes_staff"),
+    ("student_leave_notes", "student_leave_notes_no_parent"),
     ("complaints", "complaints_staff"),
     ("complaints", "complaints_as_self"),
     ("complaint_events", "complaint_events_with_complaint"),

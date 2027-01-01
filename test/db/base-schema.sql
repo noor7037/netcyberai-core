@@ -262,6 +262,7 @@ grant select, insert, update on message_threads to app_user, nca_super;
 -- Complaints, as My Day counts the overdue ones (C195).
 create table complaints (
   complaint_id uuid primary key default gen_random_uuid(),
+  source text not null default 'office',
   school_id uuid not null references schools(school_id),
   status text not null default 'open',
   due_at timestamptz not null default now(),
@@ -271,6 +272,15 @@ create table complaints (
 alter table complaints enable row level security;
 create policy complaints_tenant_isolation on complaints using (school_id = (current_setting('app.current_tenant_id', true))::uuid);
 grant select, insert, update on complaints to app_user, nca_super;
+-- C689: what a guardian told about leave, read beside each child's name in the attendance list; a complaint's steps.
+create table student_leave_notes (school_id uuid not null, student_id uuid not null, from_day date not null, to_day date not null, reason text not null, withdrawn_at timestamptz);
+alter table student_leave_notes enable row level security;
+create policy student_leave_notes_tenant_isolation on student_leave_notes using (school_id = (current_setting('app.current_tenant_id', true))::uuid);
+grant select on student_leave_notes to app_user;
+create table complaint_events (school_id uuid not null, complaint_id uuid not null, kind text not null);
+alter table complaint_events enable row level security;
+create policy complaint_events_tenant_isolation on complaint_events using (school_id = (current_setting('app.current_tenant_id', true))::uuid);
+grant select on complaint_events to app_user, nca_super;
 -- Staff leave, as My Day counts the requests waiting for the office (C201).
 create table staff_leave (
   leave_id uuid primary key default gen_random_uuid(),

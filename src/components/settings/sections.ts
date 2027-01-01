@@ -1,4 +1,5 @@
 import { isModuleEnabled, type SchoolEntitlements } from '@/lib/contracts/entitlements';
+import { isParkedFor } from '@/lib/contracts/parked';
 import { MODULE_REGISTRY, type ModuleId } from '@/lib/contracts/modules';
 import type { MessageKey } from '@/lib/i18n';
 
@@ -42,8 +43,9 @@ export function sectionStatuses(i: HomeInput): SectionStatus[] {
       case 'modules': {
         const e = i.entitlements as SchoolEntitlements;
         if (e.accessMode === 'suspended') return { id, state: 'off', detail: { key: 'sethome.d.modules.paused' }, gap: 'sethome.gap.paused' };
-        const on = MODULE_REGISTRY.filter((m) => isModuleEnabled(e, m.id)).length;
-        return { id, state: 'ok', detail: { key: 'sethome.d.modules.on', params: { on, all: MODULE_REGISTRY.length } } };
+        const listed = MODULE_REGISTRY.filter((m) => !isParkedFor(e, m.id));
+        const on = listed.filter((m) => isModuleEnabled(e, m.id)).length;
+        return { id, state: 'ok', detail: { key: 'sethome.d.modules.on', params: { on, all: listed.length } } };
       }
       case 'calendar':
         if (i.holidays === null) return { id, state: 'ok', detail: { key: 'sethome.d.calendar.unknown' } };

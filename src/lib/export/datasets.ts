@@ -315,7 +315,7 @@ export const DATASETS: readonly DatasetDef[] = [
       { key: 'closed_on', label: 'dx.col.closedOn', sql: istDayText('k.closed_at') },
       { key: 'closing_note', label: 'dx.col.closingNote', sql: 'k.closing_note' },
     ],
-    filters: [enumFilter('status', 'xport.col.status', 'k.status', ['open', 'closed']), enumFilter('source', 'dx.col.source', 'k.source', ['thread', 'office'])],
+    filters: [enumFilter('status', 'xport.col.status', 'k.status', ['open', 'closed']), enumFilter('source', 'dx.col.source', 'k.source', ['thread', 'office', 'family'])],
     orderBy: 'k.created_at, k.complaint_id',
   },
   {
