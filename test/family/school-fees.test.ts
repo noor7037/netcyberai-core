@@ -153,11 +153,15 @@ describe('1-2. what a linked parent reads', () => {
     expect(seen.receipts).toEqual([S1]);
   });
 
-  it('a child not matched, another account, or no parent mode: nothing', async () => {
+  it('a child not matched, another account, or a child’s own phone: nothing; the parent’s phone needs no PIN (C685)', async () => {
     expect((await fees(OTHER_CHILD)).status).toBe(404);
     expect((await fees(OTHER_CHILD, otherCookie)).status).toBe(404);
     expect((await fees(CHILD, otherCookie)).status).toBe(404);
-    expect((await fees(CHILD, cookie.replace(/; ncf_parent=[^;]+/, ''))).status).toBe(403);
+    expect((await fees(CHILD, cookie.replace(/; ncf_parent=[^;]+/, ''))).body).toEqual((await fees(CHILD)).body);
+    const { signFamilySession } = await import('@/lib/family/session');
+    const childs = `ncf_session=${await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1', device: { deviceId: OTHER_CHILD, childId: CHILD } })}`;
+    expect(await fees(CHILD, childs)).toEqual({ status: 403, body: { error: 'child_phone' } });
+    expect((await call('POST', 'fees/claim', { childId: CHILD }, childs)).status).toBe(403);
     expect((await fees('not-a-uuid')).status).toBe(400);
   });
 });

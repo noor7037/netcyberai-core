@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { NextRequest, NextResponse } from 'next/server';
 import { withTenantContext } from '@/lib/auth/db';
 import { requireSuperAdmin } from '@/lib/auth/require-super-admin';
@@ -17,7 +18,7 @@ import type { ModuleId } from '@/lib/contracts/modules';
 // modules (C114, C204). The plans are rows of the plans table; a retired one
 // is offered only to a school already on it, and one for test schools only
 // only to a test school (C219).
-// Every change is audited with its reason.
+// Every change is audited, with its reason when one is typed (C685).
 export async function GET(req: NextRequest, { params }: { params: { schoolId: string } }) {
   const guard = await requireSuperAdmin(req);
   if ('error' in guard) return guard.error;
@@ -53,9 +54,9 @@ export async function PUT(req: NextRequest, { params }: { params: { schoolId: st
     const result = await withTenantContext(guard.claims, async (db) => {
       const { rows } = await db.query(`select 1 from schools where school_id = $1`, [params.schoolId]);
       if (!rows[0]) return { ok: false as const, status: 404, error: 'school not found' };
-      const reason = typeof body.reason === 'string' ? body.reason.trim() : '';
       if (typeof body.applyPlan === 'string') {
-        if (reason.length < 3 || reason.length > 500) return { ok: false as const, status: 400, error: 'a reason of 3 to 500 characters is required' };
+        const reason = optionalReason(body.reason, 500);
+        if (!reason) return { ok: false as const, status: 400, error: 'a reason is at most 500 characters' };
         const applied = await applyPlan(db, params.schoolId, body.applyPlan, actor, reason);
         return applied.ok ? { ok: true as const, entitlements: await loadEntitlements(db, params.schoolId) } : { ok: false as const, status: 400, error: applied.error };
       }

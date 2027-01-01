@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { writeAuditLog } from '@/lib/audit/log';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import type { QueueLike } from '@/lib/whatsapp/gate';
@@ -89,8 +90,8 @@ export type ReleaseResult = { ok: true } | { ok: false; code: 'not_found' | 'rea
 
 // One held message's send job, put back now, where the gate allows it (see the top of this file).
 export async function releaseHeld(db: Sql, queue: QueueLike, by: { userId: string }, raw: { logId?: unknown; reason?: unknown }, now: Date = new Date()): Promise<ReleaseResult> {
-  const reason = typeof raw.reason === 'string' ? raw.reason.trim() : '';
-  if (reason.length < 3 || reason.length > 200) return { ok: false, code: 'reason_required' };
+  const reason = optionalReason(raw.reason, 200);
+  if (!reason) return { ok: false, code: 'reason_required' };
   if (!isUuid(raw.logId)) return { ok: false, code: 'not_found' };
   const logId = raw.logId as string;
   const r = (

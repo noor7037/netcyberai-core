@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { Sql } from '@/lib/jobs/types';
 import { VOICE_CHARS_SETTING, voiceCharLimit } from '@/lib/ai/daily-cap';
@@ -164,8 +165,8 @@ export async function readTutorCaps(db: Sql): Promise<TutorCapsView> {
 const capOk = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= CAP_MAX;
 
 export async function setTutorCaps(db: Sql, by: { userId: string }, raw: TutorCapsInput): Promise<{ ok: true; caps: TutorCapsView } | { ok: false; code: 'bad_value' | 'reason_required' }> {
-  const reason = typeof raw.reason === 'string' ? raw.reason.trim() : '';
-  if (reason.length < 3 || reason.length > TUTOR_CAPS_REASON_MAX) return { ok: false, code: 'reason_required' };
+  const reason = optionalReason(raw.reason, TUTOR_CAPS_REASON_MAX);
+  if (!reason) return { ok: false, code: 'reason_required' };
   const m = raw.plusMultiplier;
   if (!capOk(raw.textTurns) || !capOk(raw.voiceMinutes) || !capOk(raw.photoDoubts) || typeof m !== 'number' || !Number.isFinite(m) || m < 1 || m > MULTIPLIER_MAX) return { ok: false, code: 'bad_value' };
   const before = await readTutorCaps(db);
@@ -197,7 +198,7 @@ export async function setTutorCaps(db: Sql, by: { userId: string }, raw: TutorCa
 // w16-b4 end
 
 // ---- the platform's tutors (2 Nov 2026: Control could read them but not add or change one) ---------------------------
-// The founder adds a tutor every family sees in the Tutor Hall, changes its words or switches it off, with a reason; each
+// The founder adds a tutor every family sees in the Tutor Hall, changes its words or switches it off, with a reason or none (C685); each
 // change is one audit row with the tutor's name, subject, language and switch before and after (never its style, the
 // typed line, which stays on the row). The key is made from the English name once and never changes.
 
@@ -216,8 +217,8 @@ const keyFrom = (nameEn: string): string => {
 };
 
 export async function savePlatformTutor(db: Sql, by: { userId: string }, raw: PlatformTutorInput): Promise<PlatformTutorResult> {
-  const reason = typeof raw.reason === 'string' ? raw.reason.trim() : '';
-  if (reason.length < 3 || reason.length > TUTOR_REASON_MAX) return { ok: false, code: 'reason_required' };
+  const reason = optionalReason(raw.reason, TUTOR_REASON_MAX);
+  if (!reason) return { ok: false, code: 'reason_required' };
   const nameEn = line(raw.nameEn, 40);
   const nameHi = line(raw.nameHi, 40);
   const styleEn = line(raw.styleEn, 140);

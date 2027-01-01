@@ -107,7 +107,7 @@ describe('on the real schema', () => {
     const saved = await save();
     expect(saved).toMatchObject({ ok: true, meta: { provider: 'razorpay', mode: 'test', keyLast4: '0001', savedByName: 'Principal A', savedFrom: 'school', testOk: null } });
     expect(await save(LIVE_KEYS, 'live', ENV, { from: 'control', reason: 'Entered for the school at its request', userId: FOUNDER })).toMatchObject({ ok: true, meta: { mode: 'live', keyLast4: '0002', savedByName: null, savedFrom: 'control' } });
-    expect(await save(LIVE_KEYS, 'live', ENV, { from: 'control', reason: ' ' })).toEqual({ ok: false, reason: 'reason' });
+    expect(await save(LIVE_KEYS, 'live', ENV, { from: 'control', reason: 'x'.repeat(301) })).toEqual({ ok: false, reason: 'reason' });
     expect(await save(LIVE_KEYS, 'test')).toEqual({ ok: false, reason: 'wrong_mode' });
     const meta = await platform((c) => credentialsMeta(c, A));
     expect(meta.map((m: { mode: string; keyLast4: string }) => [m.mode, m.keyLast4])).toEqual([['live', '0002'], ['test', '0001']]);
@@ -161,9 +161,9 @@ describe('on the real schema', () => {
     expect((await platform((c) => c.query(`select count(*)::int as n from payment_credentials`))).rows[0].n).toBe(2);
   });
 
-  it('a gateway is NetCyberAI’s to allow, with a reason; the school reads it and cannot change it', async () => {
+  it('a gateway is NetCyberAI’s to allow; the school reads it and cannot change it', async () => {
     expect(await platform((c) => gatewayAllowed(c, A, 'razorpay'))).toBe(false);
-    expect(await platform((c) => setGatewayAccess(c, { userId: FOUNDER }, A, 'razorpay', true, '  '))).toBe(false);
+    expect(await platform((c) => setGatewayAccess(c, { userId: FOUNDER }, A, 'razorpay', true, 'x'.repeat(301)))).toBe(false);
     expect(await platform((c) => setGatewayAccess(c, { userId: FOUNDER }, A, 'razorpay', true, 'The school asked for cards and net banking'))).toBe(true);
     expect(await platform((c) => gatewayAllowed(c, A, 'razorpay'))).toBe(true);
     expect((await as(principal, (c) => c.query(`select allowed from payment_gateway_access`))).rows).toEqual([{ allowed: true }]);

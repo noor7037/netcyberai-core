@@ -23,7 +23,6 @@ type School = BillingOverview['schools'][number];
 type Loaded = { trial: Trial | null; history: TrialEvent[] };
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const shiftDay = (isoDay: string, n: number) => new Date(Date.parse(`${isoDay}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
-const validReason = (r: string) => r.trim().length >= 3 && r.trim().length <= 500;
 
 export function BillingTrial({ school, data, busy, send }: { school: School; data: BillingOverview; busy: boolean; send: Send }) {
   const { t, tCount, lang } = useWords();
@@ -115,9 +114,9 @@ export function BillingTrial({ school, data, busy, send }: { school: School; dat
                 </option>
               ))}
             </Select>
-            <Input id={`trial-why-${school.schoolId}`} required maxLength={500} label={t('billing.trial.reason')} value={start.reason} onChange={(e) => setStart({ ...start, reason: e.target.value })} />
+            <Input id={`trial-why-${school.schoolId}`} maxLength={500} label={t('billing.trial.reason')} value={start.reason} onChange={(e) => setStart({ ...start, reason: e.target.value })} />
           </div>
-          <button type="submit" data-billing-trial-start-save disabled={busy || !start.endsOn || !start.planId || !validReason(start.reason)} className={`${PRIMARY} self-start`}>
+          <button type="submit" data-billing-trial-start-save disabled={busy || !start.endsOn || !start.planId} className={`${PRIMARY} self-start`}>
             {t('billing.trial.start.save')}
           </button>
         </form>
@@ -144,9 +143,9 @@ export function BillingTrial({ school, data, busy, send }: { school: School; dat
               value={extend.endsOn}
               onChange={(e) => setExtend({ ...extend, endsOn: e.target.value })}
             />
-            <Input id={`trial-extend-why-${school.schoolId}`} required maxLength={500} label={t('billing.trial.reason')} value={extend.reason} onChange={(e) => setExtend({ ...extend, reason: e.target.value })} />
+            <Input id={`trial-extend-why-${school.schoolId}`} maxLength={500} label={t('billing.trial.reason')} value={extend.reason} onChange={(e) => setExtend({ ...extend, reason: e.target.value })} />
           </div>
-          <button type="submit" data-billing-trial-extend-save disabled={busy || !extend.endsOn || !validReason(extend.reason)} className={`${PRIMARY} self-start`}>
+          <button type="submit" data-billing-trial-extend-save disabled={busy || !extend.endsOn} className={`${PRIMARY} self-start`}>
             {t('billing.trial.extend.save')}
           </button>
         </form>

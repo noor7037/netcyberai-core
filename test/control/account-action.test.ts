@@ -134,8 +134,8 @@ describe('a person seeded with no sign-in account (W14-B a)', () => {
 });
 
 describe('deactivate and reactivate (W14-B b)', () => {
-  it('a reason is required, and an Aadhaar number in it is refused', async () => {
-    expect((await act(ASHA, { action: 'deactivate', membershipId: membership.ashaA })).status).toBe(400);
+  it('an Aadhaar number in the reason is refused, and one too long', async () => {
+    expect((await act(ASHA, { action: 'deactivate', membershipId: membership.ashaA, reason: 'x'.repeat(301) })).status).toBe(400);
     const aadhaar = await act(ASHA, { action: 'deactivate', membershipId: membership.ashaA, reason: 'Card 2345 6789 0124' });
     expect(await aadhaar.json()).toMatchObject({ error: 'reason', code: 'aadhaar' });
     expect((await q(`select is_active from memberships where membership_id = $1`, [membership.ashaA]))[0].is_active).toBe(true);
@@ -162,10 +162,13 @@ describe('deactivate and reactivate (W14-B b)', () => {
   });
 
   it('reactivate switches it back on, with its own audit row', async () => {
-    const res = await act(MEERA, { action: 'reactivate', membershipId: membership.meera, reason: 'Came back' });
+    const res = await act(MEERA, { action: 'reactivate', membershipId: membership.meera });
     expect(res.status).toBe(200);
     expect((await q(`select is_active from memberships where membership_id = $1`, [membership.meera]))[0].is_active).toBe(true);
-    expect(await audits(MEERA, 'user.reactivated')).toHaveLength(1);
+    // No reason was typed: it goes through, and the record says none was given (C685).
+    const undone = await audits(MEERA, 'user.reactivated');
+    expect(undone).toHaveLength(1);
+    expect(JSON.parse(undone[0].after)).toMatchObject({ reasoned: false });
   });
 
   it('a membership that is not this person’s is not found; the founder’s own account is refused', async () => {

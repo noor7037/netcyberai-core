@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import type { MessageKey } from '@/lib/i18n';
 
-// What every Control → Apps change shares (M1-7): the request, its busy state and error, the reason it asks for, and
+// What every Control → Apps change shares (M1-7): the request, its busy state and error, the optional reason (C685), and
 // the one-reason button the People page uses too. Its words are picked on the server (the `control.apps.` messages,
 // C401), so a page that shows it does not carry the whole message table.
 
@@ -54,7 +54,7 @@ export function ErrorLine({ error }: { error: string | null }) {
 
 export function Reason({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
   const { t } = useWords();
-  return <Input id={id} label={t('control.apps.reason')} value={value} onChange={(e) => onChange(e.target.value)} maxLength={300} required helperText={t('control.apps.reason.help')} />;
+  return <Input id={id} label={t('control.apps.reason')} value={value} onChange={(e) => onChange(e.target.value)} maxLength={300} helperText={t('control.apps.reason.help')} />;
 }
 
 
@@ -71,7 +71,7 @@ export function ReasonButton({ url, field, id, label }: { url: string; field: st
       <Reason id={`${field}-${id}`} value={reason} onChange={setReason} />
       <ErrorLine error={error} />
       <div>
-        <Button type="submit" variant="outline" disabled={busy || reason.trim() === ''}>
+        <Button type="submit" variant="outline" disabled={busy}>
           {busy ? t('control.apps.saving') : label}
         </Button>
       </div>

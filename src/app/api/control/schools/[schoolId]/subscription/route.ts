@@ -1,3 +1,4 @@
+import { optionalReason } from '@/lib/audit/optional-reason';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireSuperAdmin } from '@/lib/auth/require-super-admin';
 import { recordPayment, schoolBilling, schoolPayments } from '@/lib/control/billing';
@@ -66,8 +67,8 @@ export async function POST(req: NextRequest, { params }: { params: { schoolId: s
   }
 
   if (b.action === 'plan') {
-    const reason = typeof b.reason === 'string' ? b.reason.trim() : '';
-    if (reason.length < 3 || reason.length > 500) return NextResponse.json({ error: 'the plan was not changed', code: 'reason' }, { status: 400 });
+    const reason = optionalReason(b.reason, 500);
+    if (!reason) return NextResponse.json({ error: 'the plan was not changed', code: 'reason' }, { status: 400 });
     if (typeof b.planId !== 'string') return NextResponse.json({ error: 'the plan was not changed', code: 'plan' }, { status: 400 });
     const run = await asLiveStaff(guard.claims, async (db) => {
       if (!(await db.query(`select 1 from schools where school_id = $1`, [params.schoolId])).rows[0]) return { ok: false as const, error: 'not_found' as const };

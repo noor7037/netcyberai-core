@@ -147,7 +147,7 @@ export function EmailTemplatesPanel() {
             <p className="text-sm text-slate">{t('control.m6.tpl.values', { names: editing.placeholders.map((n) => `{${n}}`).join(', ') })}</p>
             <Input id="email-subject" label={t('control.m6.tpl.subject')} maxLength={150} required value={subject} onChange={(e) => setSubject(e.target.value)} />
             <Textarea id="email-body" label={t('control.m6.tpl.body')} helperText={t('control.m6.tpl.bodyHelp')} rows={8} maxLength={3000} required value={body} onChange={(e) => setBody(e.target.value)} />
-            <Input id="email-reason" label={t('control.m6.reason')} helperText={t('control.m6.reasonHelp')} minLength={3} maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <Input id="email-reason" label={t('control.m6.reason')} helperText={t('control.m6.reasonHelp')} maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
             {error && (
               <p role="alert" className="text-sm font-semibold text-red-800">
                 {error}

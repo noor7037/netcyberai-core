@@ -147,7 +147,7 @@ export function WhatsAppSchoolsPanel({ section }: { section: 'schools' | 'held' 
             }}
           >
             <p className="text-sm text-slate">{t('control.m6.wa.releaseHelp')}</p>
-            <Input id="release-reason" data-autofocus label={t('control.m6.reason')} helperText={t('control.m6.reasonHelp')} minLength={3} maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <Input id="release-reason" data-autofocus label={t('control.m6.reason')} helperText={t('control.m6.reasonHelp')} maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
             {error && (
               <p role="alert" className="text-sm font-semibold text-red-800">
                 {error}

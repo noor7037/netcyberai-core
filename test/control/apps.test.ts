@@ -250,9 +250,9 @@ describe('a change is audited with its before and after, and can be undone', () 
     expect(row.before_state).toMatchObject({ module: 'practice', enabled: true, audience: 'everyone', reason: 'M1' });
     expect(row.after_state).toMatchObject({ module: 'practice', enabled: false, change_reason: 'Practice answers look wrong' });
   });
-  it('a change without a reason, with a bad audience, share or school list, or a reason over 300 characters is refused and writes nothing', async () => {
+  it('a change with a bad audience, share or school list, or a reason over 300 characters is refused and writes nothing', async () => {
     const before = (await auditRows('app_flag.set')).length;
-    for (const bad of [{ reason: '' }, { reason: '  ' }, { reason: 'x'.repeat(301) }, { audience: 'nobody' }, { audience: 'percent', audiencePercent: 101 }, { audience: 'percent' }, { audience: 'schools', audienceSchools: [] }, { audience: 'schools', audienceSchools: ['not-an-id'] }, { module: 'Bad Module' }, { app: 'control' }, { endsAt: 'tomorrow-ish' }, { endsAt: '2020-01-01T00:00:00Z' }, { offMessageEn: 'x'.repeat(301) }]) {
+    for (const bad of [{ reason: 'x'.repeat(301) }, { audience: 'nobody' }, { audience: 'percent', audiencePercent: 101 }, { audience: 'percent' }, { audience: 'schools', audienceSchools: [] }, { audience: 'schools', audienceSchools: ['not-an-id'] }, { module: 'Bad Module' }, { app: 'control' }, { endsAt: 'tomorrow-ish' }, { endsAt: '2020-01-01T00:00:00Z' }, { offMessageEn: 'x'.repeat(301) }]) {
       const res = await flagsPost(req('/api/control/apps/flags', flagBody(bad), founder));
       expect(res.status, JSON.stringify(bad)).toBe(400);
     }
@@ -300,7 +300,7 @@ describe('a change is audited with its before and after, and can be undone', () 
   it('the oldest accepted version: changed with a reason, audited, undone', async () => {
     expect((await versionPost(req('/api/control/apps/version', { app: 'family', minShellVersion: 4, reason: 'Old shell breaks sign-in' }, founder))).status).toBe(200);
     expect((await q(`select min_shell_version from control.app_versions where app = 'family'`))[0].min_shell_version).toBe(4);
-    for (const bad of [{ minShellVersion: -1 }, { minShellVersion: 1.5 }, { minShellVersion: '3' }, { reason: '' }]) {
+    for (const bad of [{ minShellVersion: -1 }, { minShellVersion: 1.5 }, { minShellVersion: '3' }, { reason: 'x'.repeat(301) }]) {
       expect((await versionPost(req('/api/control/apps/version', { app: 'family', minShellVersion: 4, reason: 'x', ...bad }, founder))).status).toBe(400);
     }
     const [row] = await auditRows('app_version.set');
@@ -331,7 +331,7 @@ describe('a change is audited with its before and after, and can be undone', () 
     expect((await q(`select ended_at from control.app_banners where banner_id = $1`, [bannerId]))[0].ended_at).not.toBeNull();
   });
   it('a preview account: removed with a reason, audited, put back by Undo', async () => {
-    expect((await previewRemovePost(req('/api/control/apps/preview/remove', { accountId: PREVIEW, reason: '' }, founder))).status).toBe(400);
+    expect((await previewRemovePost(req('/api/control/apps/preview/remove', { accountId: PREVIEW, reason: 'x'.repeat(301) }, founder))).status).toBe(400);
     expect((await previewRemovePost(req('/api/control/apps/preview/remove', { accountId: PREVIEW, reason: 'Left the team' }, founder))).status).toBe(200);
     expect(await q(`select 1 from control.preview_accounts`)).toHaveLength(0);
     const [row] = await auditRows('preview_account.remove');

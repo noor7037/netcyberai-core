@@ -177,7 +177,7 @@ and completion that our server has verified.
 
 | # | Rule | How it works |
 |---|---|---|
-| 1 | Only the parent sets the PIN | A 6-digit **parent PIN**, set when the family signs up (M1). It also guards the parent area (settings, consents, children, plan, deleting the account), so on a shared phone the child never reaches parent controls. It is stored only as a salted hash. Only the parent can reset it, with a code sent to the parent's email |
+| 1 | Only the parent sets the PIN | A 6-digit **parent PIN**, set when the family signs up (M1). It also guards the parent area (settings, consents, children, plan, deleting the account), so on a shared phone the child never reaches parent controls. What a school sends every day (homework, notices, fees, booking a meeting) opens on the parent's phone without it (C685). It is stored only as a salted hash. Only the parent can reset it, with a code sent to the parent's email |
 | 2 | Apps unlock only when today's study is done | The server says "today's plan is complete" only from checked answers (`family-app/02` §4), never from pages opened. Locked apps then open for the rest of that day's lock window, up to a limit the parent may set. Work done offline counts once it syncs |
 | 3, 6 | Blocked with the pending list | Opening a locked app too early shows our screen instead. It lists the chapters, topics and checks still pending, with a button straight to the next one |
 | 4 | Calls always work | The phone dialler, contacts, messages and emergency calls are never locked. Android always allows emergency calls. The parent chooses at set-up whether WhatsApp stays open: on a shared phone it is often the family's main calling line |

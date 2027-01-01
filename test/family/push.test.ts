@@ -94,7 +94,7 @@ describe('the standard parts (C339)', () => {
   });
 
   it('the service worker says only fixed words, and opens only the app’s own pages', () => {
-    expect(sw.pushNotice({ k: 'homework', u: '/family/parent', l: 'en' })).toEqual({ title: 'New homework from school', body: 'Open SchoolingRoot Family to see it.', url: '/family/parent', tag: 'nca-homework' });
+    expect(sw.pushNotice({ k: 'homework', u: '/family/school', l: 'en' })).toEqual({ title: 'New homework from school', body: 'Open SchoolingRoot Family to see it.', url: '/family/school', tag: 'nca-homework' });
     expect(sw.pushNotice({ k: 'tonight', u: '/family', l: 'hi' }).title).toBe('आज रात का अभ्यास तैयार है');
     // The Future tab's two kinds: fixed words in both languages, and its page is one a push may open.
     expect(sw.pushNotice({ k: 'future_deadline', u: '/family/future', l: 'en' })).toMatchObject({ title: 'A form is about to close', url: '/family/future' });
@@ -228,8 +228,8 @@ describe('a family’s browsers (C339)', () => {
     const r = await scan(new Date());
     expect(r).toEqual({ kinds: ['homework'], sent: 2, gone: 0, failed: 0 });
     expect(sent.map((s) => [s.to.endpoint, s.payload])).toEqual([
-      ['https://fcm.googleapis.com/fcm/send/one', { k: 'homework', u: '/family/parent', l: 'en' }],
-      ['https://updates.push.services.mozilla.com/wpush/v2/two', { k: 'homework', u: '/family/parent', l: 'en' }],
+      ['https://fcm.googleapis.com/fcm/send/one', { k: 'homework', u: '/family/school', l: 'en' }],
+      ['https://updates.push.services.mozilla.com/wpush/v2/two', { k: 'homework', u: '/family/school', l: 'en' }],
     ]);
     sent.length = 0;
     expect((await scan(new Date())).kinds).toEqual([]);

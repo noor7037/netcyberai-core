@@ -18,7 +18,7 @@ import type { Send } from './BillingSchools';
 //   - The amount due for the period the school pays for, with its working: students counted, the minimum, the
 //     price per student and where it comes from, the discount, and any complimentary module (never charged). The
 //     numbers come from the server's one rule (src/lib/control/billing-amount.ts); this screen only shows them.
-//   - The period the school pays for: a month or a year, with a reason.
+//   - The period the school pays for: a month or a year, with a reason or none (C685).
 //   - The school's terms, newest first, each with its dates, reason, who added it and its state; "End this term".
 //   - "Add a term": a negotiated price (the yearly one is filled in as ten months, and can be changed), a
 //     complimentary module with its last day, a discount in percent, or a minimum number of students billed.
@@ -37,7 +37,6 @@ const proposedYear = (month: string) => {
   const minor = rupeesToMinor(month);
   return minor === null ? '' : minorToRupees(proposeYearMinor(minor));
 };
-const validReason = (r: string) => r.trim().length >= 3 && r.trim().length <= 500;
 
 export function BillingTerms({ school, data, busy, send }: { school: School; data: BillingOverview; busy: boolean; send: Send }) {
   const { t, lang } = useWords();
@@ -146,9 +145,9 @@ export function BillingTerms({ school, data, busy, send }: { school: School; dat
             <option value="month">{t('billing.period.month')}</option>
             <option value="year">{t('billing.period.year')}</option>
           </Select>
-          <Input id={`period-why-${school.schoolId}`} required maxLength={500} label={t('billing.change.reason')} value={period.reason} onChange={(e) => setPeriod({ ...period, reason: e.target.value })} />
+          <Input id={`period-why-${school.schoolId}`} maxLength={500} label={t('billing.change.reason')} value={period.reason} onChange={(e) => setPeriod({ ...period, reason: e.target.value })} />
         </div>
-        <button type="submit" data-billing-period-save disabled={busy || !period.period || !validReason(period.reason)} className={`${PRIMARY} self-start`}>
+        <button type="submit" data-billing-period-save disabled={busy || !period.period} className={`${PRIMARY} self-start`}>
           {t('billing.period.save')}
         </button>
       </form>
@@ -187,10 +186,10 @@ export function BillingTerms({ school, data, busy, send }: { school: School; dat
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Input id={`end-on-${term.termId}`} type="date" required min={earliestEnd(term)} label={t('billing.term.endsOnRequired')} value={ending.endsOn} onChange={(e) => setEnding({ ...ending, endsOn: e.target.value })} />
-                    <Input id={`end-why-${term.termId}`} required maxLength={500} label={t('billing.change.reason')} value={ending.reason} onChange={(e) => setEnding({ ...ending, reason: e.target.value })} />
+                    <Input id={`end-why-${term.termId}`} maxLength={500} label={t('billing.change.reason')} value={ending.reason} onChange={(e) => setEnding({ ...ending, reason: e.target.value })} />
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <button type="submit" data-billing-term-end-save disabled={busy || !ending.endsOn || !validReason(ending.reason)} className={PRIMARY}>
+                    <button type="submit" data-billing-term-end-save disabled={busy || !ending.endsOn} className={PRIMARY}>
                       {t('billing.term.endSave')}
                     </button>
                     <button type="button" disabled={busy} className={TAP} onClick={() => setEnding(null)}>
@@ -279,9 +278,9 @@ export function BillingTerms({ school, data, busy, send }: { school: School; dat
               onChange={(e) => setDraft({ ...draft, endsOn: e.target.value })}
             />
           </div>
-          <Input id={`term-why-${school.schoolId}`} required maxLength={500} label={t('billing.change.reason')} value={draft.reason} onChange={(e) => setDraft({ ...draft, reason: e.target.value })} />
+          <Input id={`term-why-${school.schoolId}`} maxLength={500} label={t('billing.change.reason')} value={draft.reason} onChange={(e) => setDraft({ ...draft, reason: e.target.value })} />
           <div className="flex flex-wrap gap-2">
-            <button type="submit" data-billing-term-save disabled={busy || !draft.startsOn || !validReason(draft.reason) || (draft.kind === 'complimentary' && (!draft.moduleId || !draft.endsOn))} className={PRIMARY}>
+            <button type="submit" data-billing-term-save disabled={busy || !draft.startsOn || (draft.kind === 'complimentary' && (!draft.moduleId || !draft.endsOn))} className={PRIMARY}>
               {t('billing.term.save')}
             </button>
             <button type="button" disabled={busy} className={TAP} onClick={() => setDraft(null)}>

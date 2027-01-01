@@ -105,7 +105,7 @@ export function CostControls({ section }: { section: 'rate' | 'budgets' }) {
                 <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end">
                   <Input id={`budget-${s.schoolId}`} inputMode="decimal" label={t('cost.budget.amount')} value={draft.rupees} onChange={(e) => setBudget({ ...budget, [s.schoolId]: { ...draft, rupees: e.target.value } })} />
                   <Input id={`budget-why-${s.schoolId}`} label={t('cost.budget.reason')} maxLength={300} value={draft.reason} onChange={(e) => setBudget({ ...budget, [s.schoolId]: { ...draft, reason: e.target.value } })} />
-                  <button type="button" data-cost-budget-save disabled={busy || refreshing || draft.rupees.trim() === '' || !draft.reason.trim()} className={TAP} onClick={() => void send({ budgetRupees: Number(draft.rupees), reason: draft.reason }, 'cost.budget.done', `/api/control/schools/${s.schoolId}/budget`)}>
+                  <button type="button" data-cost-budget-save disabled={busy || refreshing || draft.rupees.trim() === ''} className={TAP} onClick={() => void send({ budgetRupees: Number(draft.rupees), reason: draft.reason }, 'cost.budget.done', `/api/control/schools/${s.schoolId}/budget`)}>
                     {t('cost.budget.save')}
                   </button>
                 </div>
