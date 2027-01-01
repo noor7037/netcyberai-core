@@ -18,8 +18,9 @@ One ecosystem, three connected apps on one validated record:
      language (English, Hindi, Hinglish). A concept is explained with pictures, simulations and short videos chosen for
      that topic. A sum is explained first, then solved step by step, ending with "Samajh aaya?". The tutor remembers the
      chat, so "samajh nahi aaya" re-explains the same problem another way. A child can also talk to the tutor on a call.
-   - **Study:** interactive chapters with animated diagrams, labs and checks. Today: Classes 1, 2 and 3, and Class 10
-     Science and Mathematics. More classes are being added. Never claim "every class" or "all subjects".
+   - **Study:** interactive chapters with animated diagrams, labs and checks. Which classes comes ONLY from
+     `src/content/study-coverage.ts` (checked against the chapters themselves). Never claim "every class" or "all
+     subjects".
    - **English:** a spoken-English course in short daily lessons.
    - **Draw:** a drawing studio with guided templates tied to what the child studies; drawings stay on the phone.
    - **Future:** careers (step-by-step roadmaps), entrance exams, and scholarships and government schemes, each entry

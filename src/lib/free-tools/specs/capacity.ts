@@ -11,6 +11,10 @@ import { EMPTY_REPORT, ceilSafe, floorSafe, picker } from './common';
 // current version.
 export const CBSE_REFERENCE = { classroomSqft: 500, sectionSize: 40, sqmPerStudent: 1 } as const;
 const SQFT_PER_SQM = 10.7639;
+// Below the 1 sq m norm only when it is clearly below: 10.76 sq ft is the norm itself, rounded.
+const NORM_TOLERANCE = 0.005;
+// No child needs more floor than this; a bigger number in square metres is a square-feet figure.
+const MAX_SQM_PER_STUDENT = 5;
 
 const F = {
   classrooms: bi('Classrooms available', 'Uplabdh classrooms'),
@@ -43,7 +47,7 @@ export const capacitySpec: ToolSpec = {
         },
         { kind: 'number', id: 'roomArea', label: F.roomArea, min: 1, help: bi('Reference norm: about 500 sq ft (8 m x 6 m) per classroom.', 'Reference norm: lagbhag 500 sq ft (8 m x 6 m) har classroom.') },
         { kind: 'number', id: 'usable', label: F.usable, suffix: 'percent', min: 1, max: 100, help: bi('The floor left after furniture, walls and walkways.', 'Furniture, deewar aur raaste ke baad bacha floor.') },
-        { kind: 'number', id: 'perStudent', label: F.perStudent, min: 0.1, step: 0.1, help: bi('In the unit chosen above. Reference norm: 1 sq m (10.76 sq ft).', 'Upar chuni unit mein. Reference norm: 1 sq m (10.76 sq ft).') },
+        { kind: 'number', id: 'perStudent', label: F.perStudent, min: 0.1, step: 0.1, help: bi('In the unit chosen above. Leave it blank to use the reference norm: 1 sq m (10.76 sq ft).', 'Upar chuni unit mein. Khaali chhodein to reference norm lagega: 1 sq m (10.76 sq ft).') },
         { kind: 'number', id: 'sectionSize', label: F.sectionSize, suffix: 'students', min: 1, help: bi('Reference norm: 40.', 'Reference norm: 40.') },
       ],
     },
@@ -72,7 +76,7 @@ export const capacitySpec: ToolSpec = {
       ],
     },
   ],
-  defaults: { classrooms: '', unit: 'sqft', roomArea: '', usable: '85', perStudent: '10.76', sectionSize: '40', periods: '48', load: '30', grades: [{ grade: '', current: '', incoming: '' }] },
+  defaults: { classrooms: '', unit: 'sqft', roomArea: '', usable: '85', perStudent: '', sectionSize: '40', periods: '48', load: '30', grades: [{ grade: '', current: '', incoming: '' }] },
 
   compute(v, lang) {
     const p = picker(lang);
@@ -81,7 +85,8 @@ export const capacitySpec: ToolSpec = {
     const unit = str(v, 'unit') === 'sqm' ? 'sqm' : 'sqft';
     const area = c.num(n(v, 'roomArea'), F.roomArea, { min: 1 });
     const usable = c.num(n(v, 'usable'), F.usable, { min: 1, max: 100 });
-    const per = c.num(n(v, 'perStudent'), F.perStudent, { min: 0.1 });
+    const per = c.opt(n(v, 'perStudent'), unit === 'sqm' ? CBSE_REFERENCE.sqmPerStudent : SQFT_PER_SQM * CBSE_REFERENCE.sqmPerStudent, F.perStudent, { min: 0.1 });
+    if (unit === 'sqm' && per > MAX_SQM_PER_STUDENT) c.add(`Floor area per student is in square metres now: ${num(per, 2)} sq m for one child looks like a square feet figure. Leave it blank for 1 sq m.`, `Har student ka floor area ab square metre mein hai: ek bachche ke liye ${num(per, 2)} sq m square feet ka number lagta hai. 1 sq m ke liye khaali chhodein.`);
     const size = c.num(n(v, 'sectionSize'), F.sectionSize, { min: 1, int: true });
     const periods = c.num(n(v, 'periods'), F.periods, { min: 1 });
     const load = c.num(n(v, 'load'), F.load, { min: 1 });
@@ -98,6 +103,10 @@ export const capacitySpec: ToolSpec = {
     const areaSqft = unit === 'sqft' ? area : area * SQFT_PER_SQM;
     const perSqm = unit === 'sqm' ? per : per / SQFT_PER_SQM;
     const byArea = floorSafe((area * (usable / 100)) / per);
+    if (byArea < 1) {
+      c.add('A room of this area has no seat for even one student. Check the area, its unit and the floor area per student.', 'Itne area ke kamre mein ek bhi student ki seat nahi banti. Area, uski unit aur har student ka floor area jaanchein.');
+      return { errors: c.errors, report: EMPTY_REPORT };
+    }
     const seatsPerRoom = Math.min(byArea, size);
     const capacity = seatsPerRoom * rooms;
     const data = grades.map((g, i) => {
@@ -115,7 +124,7 @@ export const capacitySpec: ToolSpec = {
     if (roomGap > 0) warnings.push(p(`${roomGap} more section${roomGap > 1 ? 's' : ''} than classrooms. Plan a shift, more rooms or fewer admissions.`, `Classrooms se ${roomGap} section zyada hain. Shift, naye kamre ya kam admission ki yojana banayein.`));
     if (available < 0) warnings.push(p(`Enrollment is ${num(-available)} over the safe seating capacity.`, `Enrollment surakshit seats se ${num(-available)} zyada hai.`));
     if (areaSqft < CBSE_REFERENCE.classroomSqft) warnings.push(p(`The average classroom (${num(areaSqft)} sq ft) is below the ${CBSE_REFERENCE.classroomSqft} sq ft reference norm.`, `Ausat classroom (${num(areaSqft)} sq ft) ${CBSE_REFERENCE.classroomSqft} sq ft reference norm se chhota hai.`));
-    if (perSqm < CBSE_REFERENCE.sqmPerStudent) warnings.push(p('The floor area per student is below the 1 sq m reference norm.', 'Har student ka floor area 1 sq m reference norm se kam hai.'));
+    if (perSqm < CBSE_REFERENCE.sqmPerStudent - NORM_TOLERANCE) warnings.push(p('The floor area per student is below the 1 sq m reference norm.', 'Har student ka floor area 1 sq m reference norm se kam hai.'));
     if (byArea < size) warnings.push(p(`Room area, not section size, is the limit: each room seats ${byArea}.`, `Section size nahi, kamre ka area seema hai: har kamre mein ${byArea} seats.`));
 
     const sectionsOut: ReportSection[] = [

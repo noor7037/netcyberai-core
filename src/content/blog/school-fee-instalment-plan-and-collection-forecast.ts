@@ -32,7 +32,7 @@ export const schoolFeeInstalmentPlanAndCollectionForecast: BlogPost = {
     { type: 'heading', text: 'Act on the shortfall early' },
     {
       type: 'paragraph',
-      text: 'A shortfall seen in the first term can still be closed: a polite private reminder three days before each due date, a smaller instalment plan for families who ask, and a weekly look at the overdue list with one named owner. The same actions taken in the last quarter recover far less, because the money has already been spent elsewhere. The [D-3 to D+7 recovery playbook](/blog/fee-recovery-sequence-d3-to-d7-playbook) describes the reminder sequence in detail.',
+      text: 'A shortfall seen in the first term can still be closed: a polite private reminder three days before each due date, a smaller instalment plan for families who ask, and a weekly look at the overdue list with one named owner. The same actions taken in the last quarter recover far less, because the money has already been spent elsewhere. The [three-message fee reminder plan](/blog/fee-recovery-sequence-d3-to-d7-playbook) has the timing and the wording.',
     },
     { type: 'heading', text: 'What a plan cannot do' },
     {

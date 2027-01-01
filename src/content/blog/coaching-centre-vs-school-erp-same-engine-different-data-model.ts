@@ -2,7 +2,7 @@ import type { BlogPost } from '../contract';
 
 export const coachingCentreVsSchoolErpSameEngineDifferentDataModel: BlogPost = {
   slug: 'coaching-centre-vs-school-erp-same-engine-different-data-model',
-  title: 'Coaching vs School ERP: Same Engine, Different Data Model',
+  title: 'Coaching Centre vs School Software: What Differs',
   description:
     'A coaching centre and a full-time school need different data — batches instead of classes, no attendance-linked recognition — but the same underlying engine.',
   publishedOn: '2026-09-16',
@@ -55,7 +55,7 @@ export const coachingCentreVsSchoolErpSameEngineDifferentDataModel: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'A coaching centre’s fee structure — per-course, per-batch, sometimes per-module — looks different from a school’s per-term fee heads, but the underlying rule is identical: a fee is paid when a real payment is recorded against it, never because a reminder went out or a page was opened. [The same D-3 to D+7 reminder sequence](/blog/fee-recovery-sequence-d3-to-d7-playbook) applies whether the fee is for a school term or a coaching batch.',
+      text: 'A coaching centre’s fee structure — per-course, per-batch, sometimes per-module — looks different from a school’s per-term fee heads, but the underlying rule is identical: a fee is paid when a real payment is recorded against it, never because a reminder went out or a page was opened. [The same three-message reminder plan](/blog/fee-recovery-sequence-d3-to-d7-playbook) applies whether the fee is for a school term or a coaching batch.',
     },
     {
       type: 'heading',

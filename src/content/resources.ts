@@ -50,10 +50,10 @@ export const resourceSections: ResourceSection[] = [
     status: 'available',
     title: 'Help Center',
     description:
-      'SchoolingRoot help center: how onboarding works, where common tasks live, and how to reach a real person for support by email or WhatsApp during a rollout.',
-    heroTitle: 'Help from real people, while the articles are written',
+      'SchoolingRoot help center: guides in English and Hindi inside the school app, how onboarding works, and how to reach a real person by email or WhatsApp.',
+    heroTitle: 'Step-by-step guides, and real people when you need them',
     heroLead:
-      'Detailed step-by-step help articles are still being written. Until they are published, every school on a pilot or rollout gets direct help from our team by email or WhatsApp. This page explains how onboarding works, where the most common tasks live in the portal, and how to reach us when something is unclear.',
+      'Every screen of the school app has a step-by-step guide in English and Hindi, opened from Help or from “Show me how” on the page itself. This page explains how onboarding works, where the most common tasks live, and how to reach our team by email or WhatsApp when something is unclear.',
     items: [
       { title: 'How onboarding works', body: 'Your school is set up, staff are invited, records are imported and checked, and messaging stays off until you switch it on.' },
       { title: 'Importing students', body: 'Upload a CSV; every row is validated first, only valid rows are saved, and you get a report of exactly which rows need fixing.' },
@@ -78,7 +78,7 @@ export const resourceSections: ResourceSection[] = [
       { question: 'Do parents need to install an app?', answer: 'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home can use TopperRoot.' },
       { question: 'Who owns the data?', answer: 'The school. The principal and the school admin can download the main records as CSV files today, on every paid plan; one file holding everything is planned but not live yet.' },
       { question: 'How does a pilot work?', answer: 'Your school is set up with outbound messaging switched off until you are ready, so nothing reaches parents early.' },
-      { question: 'Are teachers ranked?', answer: 'No. Each teacher has a private Impact Card, visible only to them and their principal.' },
+      { question: 'Are teachers ranked?', answer: 'No. There is no teacher score, no leaderboard and no public comparison.' },
       { question: 'What does it cost?', answer: 'Starter, Growth and Compass are each priced per enrolled student, monthly or yearly with two months free. Today’s prices are on the Pricing page. Your first month is free and there is no setup fee. Larger schools and groups can agree their own price.' },
       { question: 'Which modules are live today?', answer: 'Availability is confirmed with you during the demo; nothing is sold as live until it is.' },
     ],
@@ -127,7 +127,7 @@ export const resourceSections: ResourceSection[] = [
     heroLead:
       'Recorded product videos are still being prepared. In the meantime there are two ways to see SchoolingRoot working today: the principal’s dashboard on our homepage, where every module opens with a click, and the product tour, which adds the teacher’s staff app, the parent’s WhatsApp and the honest status of every module.',
     items: [
-      { title: 'Principal dashboard', body: 'Every module of the principal’s dashboard, with example data.', href: '/#principal-dashboard' },
+      { title: 'Principal dashboard', body: 'Every module of the principal’s dashboard, with example data.', href: '/product-tour#principal-dashboard' },
       { title: 'Product tour', body: 'Principal, teacher and parent views, plus which modules are live.', href: '/product-tour' },
     ],
   },

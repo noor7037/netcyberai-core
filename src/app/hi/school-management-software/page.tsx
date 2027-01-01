@@ -9,7 +9,7 @@ export default function HindiSchoolManagementPage() {
     <HindiLanding
       meta={pageMeta.hiSchoolManagement}
       h1="स्कूल मैनेजमेंट सॉफ्टवेयर: पूरा स्कूल, एक ही रिकॉर्ड पर"
-      lead={`${productName} एक सच में AI-पावर्ड स्कूलिंग इकोसिस्टम है: स्कूल मैनेजमेंट (ERP), शिक्षकों के लिए ${teacherAppName}, और छात्रों व अभिभावकों के लिए ${focusAppName} के साथ ${studentAppName}। रजिस्टर, अलग-अलग Excel शीट और क्लास के WhatsApp ग्रुप की जगह, स्कूल का हर काम एक ही रिकॉर्ड पर चलता है।`}
+      lead={`${productName} एक सच में AI-पावर्ड स्कूलिंग इकोसिस्टम है: स्कूल मैनेजमेंट, शिक्षकों के लिए ${teacherAppName}, और छात्रों व अभिभावकों के लिए ${focusAppName} के साथ ${studentAppName}। रजिस्टर, अलग-अलग Excel शीट और क्लास के WhatsApp ग्रुप की जगह, स्कूल का हर काम एक ही रिकॉर्ड पर चलता है।`}
       sections={[
         {
           heading: 'ऑफ़िस और प्रिंसिपल के लिए',

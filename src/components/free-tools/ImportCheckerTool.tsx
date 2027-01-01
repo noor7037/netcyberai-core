@@ -47,7 +47,7 @@ export function ImportCheckerTool() {
     const url = URL.createObjectURL(new Blob([IMPORT_TEMPLATE_CSV], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'netcyberai-student-import-template.csv';
+    a.download = 'schoolingroot-student-import-template.csv';
     a.click();
     URL.revokeObjectURL(url);
   }

@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { AnswerFirst } from '@/components/content/AnswerFirst';
 import { StepDiagram } from '@/components/content/StepDiagram';
+import { BuildingNote } from '@/components/content/BuildingNote';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { whatsappLink } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
@@ -12,7 +14,7 @@ export const metadata = buildMetadata(pageMeta.weeklyBrief);
 const steps = [
   {
     title: 'The week’s topics are gathered',
-    body: 'Every subject’s syllabus progress for the week rolls up automatically from daily teacher entries.',
+    body: 'Every subject’s syllabus progress for the week will be collected from what teachers record each day.',
   },
   {
     title: 'Three questions are chosen',
@@ -20,7 +22,7 @@ const steps = [
   },
   {
     title: 'One message, once a week',
-    body: 'Sent as a single WhatsApp message so a parent gets a real weekly picture, not a daily flood.',
+    body: 'A single WhatsApp message, so a parent gets a weekly picture and not a daily flood.',
   },
 ];
 
@@ -28,22 +30,22 @@ const faqs = [
   {
     question: 'How is this different from the Daily Learning Pulse?',
     answer:
-      'The Daily Pulse is a same-day, single-topic update. The Weekly Confidence Brief looks back across the whole week and turns it into a small set of conversation starters, so a busy parent gets one useful message instead of reconstructing five days of updates themselves.',
+      'The Daily Pulse is a same-day, single-topic update. The Weekly Confidence Brief will look back across the whole week and turn it into three conversation starters.',
   },
   {
     question: 'Is the example message on this page from a real school?',
     answer:
-      'No — it is clearly labelled as an illustrative example. We do not publish outcome claims or data from any real school until a real, consented pilot exists.',
+      'No. It is an example we wrote ourselves. We do not publish any real school’s data.',
   },
   {
     question: 'What if a parent cannot read English well?',
     answer:
-      'The brief is written in Hinglish by default — Hindi in Roman script — which is how the intended audience already reads WhatsApp messages day to day.',
+      'The brief will be written in Hinglish by default, which is Hindi in Roman letters, the way many parents already write on WhatsApp.',
   },
   {
     question: 'Does a parent have to respond every week?',
     answer:
-      'No. The brief is informational. It does not track or score whether a parent replies, and no consequence for the child depends on a reply.',
+      'No. Nobody will be tracked or scored on replies, and nothing for the child depends on one.',
   },
 ];
 
@@ -55,11 +57,18 @@ export default function WeeklyConfidenceBriefPage() {
           The Weekly Confidence Brief: Three Dinner-Table Questions a Week
         </h1>
         <AnswerFirst>
-          Once a week, parents get a single WhatsApp message with three simple questions to ask
-          their child at home, based on what was actually covered in class that week. It turns
-          five days of lessons into a real dinner-table conversation, without requiring a parent
-          to read a report card or log into anything.
+          We are building a weekly WhatsApp message with three simple questions a parent can ask
+          their child at home, based on what was actually covered in class that week. It will turn
+          five days of lessons into a dinner-table conversation, without a report card to read or
+          anything to log into.
         </AnswerFirst>
+        <BuildingNote>
+          The Weekly Confidence Brief is being built, and no school has it yet. The same-day message, the{' '}
+          <Link href="/features/daily-learning-pulse-hinglish" className="font-semibold text-royal underline">
+            Daily Learning Pulse
+          </Link>
+          , is ready and starts once a school’s own WhatsApp number is approved.
+        </BuildingNote>
       </div>
 
       <div>
@@ -78,18 +87,18 @@ export default function WeeklyConfidenceBriefPage() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold text-slate">How it works</h2>
+        <h2 className="text-xl font-bold text-slate">How it will work</h2>
         <div className="mt-6">
           <StepDiagram steps={steps} />
         </div>
       </div>
 
       <div>
-        <h2 className="text-xl font-bold text-slate">What it does not do</h2>
+        <h2 className="text-xl font-bold text-slate">What it will never do</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
-          <li>It does not publish or imply any real school’s or student’s data — the example above is illustrative only.</li>
-          <li>It does not score or penalise a parent for not replying to the brief.</li>
-          <li>It does not replace a report card or a parent-teacher meeting — it is a conversation prompt, not an assessment.</li>
+          <li>It will not show any other child’s data.</li>
+          <li>It will not score or penalise a parent for not replying to the brief.</li>
+          <li>It will not replace a report card or a parent-teacher meeting.</li>
         </ul>
       </div>
 
@@ -101,16 +110,16 @@ export default function WeeklyConfidenceBriefPage() {
       </div>
 
       <div className="rounded-lg bg-sapphire p-8 text-off-white">
-        <h2 className="text-xl font-bold">See an example brief on your own phone</h2>
+        <h2 className="text-xl font-bold">Want this for your parents?</h2>
         <p className="mt-2 text-off-white/90">
-          Message us on WhatsApp for a walkthrough of the Weekly Confidence Brief.
+          Message us, and we will show you what is ready today and tell you when this one is.
         </p>
         <div className="mt-4">
           <Button
-            href={whatsappLink('Hi, I would like to see the Weekly Confidence Brief for my school.')}
+            href={whatsappLink('Hi, I would like to know when the Weekly Confidence Brief is ready.')}
             variant="secondary"
           >
-            Book a demo
+            Message us on WhatsApp
           </Button>
         </div>
       </div>

@@ -102,7 +102,8 @@ export const attendanceRecoverySpec: ToolSpec = {
           { label: p('Most days that can still be missed', 'Zyada se zyada kitne din chhoot sakte hain'), value: num(r.maxMisses), tone: eligible ? (r.maxMisses > 3 ? 'good' : 'warn') : 'bad' },
           { label: p('Best possible by term end', 'Term ke ant tak sabse achha'), value: pct(r.bestFinalPercent), note: p('if every remaining day is attended', 'agar har bacha din aaye') },
           { label: p('With your planned absences', 'Aapki sochi chhuttiyon ke saath'), value: pct(finalWith(planned)), tone: okWith(planned) ? 'good' : 'bad' },
-          ...(now.ok && !now.meetsTarget
+          // Only when the run fits in the days left: a longer one would contradict "Not reachable" above.
+          ...(now.ok && !now.meetsTarget && now.daysNeeded <= remaining
             ? [{ label: p('Days in a row to be back on target', 'Target par lautne ke liye lagatar din'), value: num(now.daysNeeded), note: p('counting from today', 'aaj se ginti') }]
             : []),
         ],

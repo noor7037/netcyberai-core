@@ -16,9 +16,9 @@ export default function BlogIndexPage() {
         <p className="text-lg text-slate">
           The SchoolingRoot blog publishes practical guides for Indian school principals and staff
           on WhatsApp fee automation, Haryana Form 6 compliance, digital certificate workflows,
-          and parent engagement that does not rely on ranking or comparing students. Every
-          numeric claim on this blog traces to a cited, dated source — nothing here is an
-          invented statistic.
+          and parent engagement that does not rely on ranking or comparing students. Rules,
+          dates and figures from a board or a government link to where we read them, with the day
+          we checked.
         </p>
       </div>
 

@@ -1,5 +1,5 @@
 import { Hero } from '@/components/home/Hero';
-import { PrincipalSection, AppsSection } from '@/components/showcase/Sections';
+import { AppsSection } from '@/components/showcase/Sections';
 import { WhyChoose } from '@/components/home/WhyChoose';
 import { BeyondErp } from '@/components/home/BeyondErp';
 import { TrustSecurity } from '@/components/home/TrustSecurity';
@@ -49,7 +49,6 @@ export default function HomePage() {
       <Hero />
       <WhyChoose />
       <BeyondErp />
-      <PrincipalSection />
       <FamilySection />
       <AppsSection withParent={false} />
       <TrustSecurity />

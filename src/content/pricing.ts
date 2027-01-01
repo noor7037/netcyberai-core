@@ -38,8 +38,8 @@ export const commercialClaims: CommercialClaim[] = [
   },
   {
     id: 'data-in-india',
-    title: 'Your data stays in India',
-    body: 'The school database runs in the Mumbai region, and every school’s records are isolated from every other school’s.',
+    title: 'Our database is in Mumbai, India',
+    body: 'Every school’s records are kept apart from every other school’s. The outside services that run AI and send messages may process data in other countries.',
     icon: 'shield',
     tone: 'success',
     status: 'confirmed',
@@ -187,7 +187,7 @@ export const commercialClaims: CommercialClaim[] = [
     icon: 'lock',
     tone: 'trust',
     status: 'gap',
-    evidence: 'Unverifiable marketing phrase. Replaced by the specific, verified facts in "Your data stays in India".',
+    evidence: 'Unverifiable marketing phrase. Replaced by the specific, verified facts in "Our database is in Mumbai, India".',
   },
   {
     id: 'sla',
@@ -213,7 +213,7 @@ const HERO_PREFERRED: { claim: string; label: string }[] = [
 ];
 const HERO_FALLBACK: { claim: string; label: string }[] = [
   { claim: 'pilot-first', label: 'Pilot mode first' },
-  { claim: 'data-in-india', label: 'Data stays in India' },
+  { claim: 'data-in-india', label: 'Database in Mumbai, India' },
   { claim: 'whatsapp-at-cost', label: 'WhatsApp costs shown openly' },
 ];
 

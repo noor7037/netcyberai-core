@@ -146,7 +146,7 @@ export function QuoteForm() {
           ))}
         </div>
       </fieldset>
-      <Input id="quote-currentErp" label="Software you use today" helperText="e.g. registers and spreadsheets, another ERP, none" value={v.currentErp} onChange={(e) => set('currentErp', e.target.value)} />
+      <Input id="quote-currentErp" label="Software you use today" helperText="e.g. registers and spreadsheets, other school software, none" value={v.currentErp} onChange={(e) => set('currentErp', e.target.value)} />
       <div className="flex flex-col gap-1.5">
         <label htmlFor="quote-requirements" className="text-sm font-medium text-slate">
           Anything we should know

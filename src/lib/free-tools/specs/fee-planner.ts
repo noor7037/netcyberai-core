@@ -1,4 +1,4 @@
-import { Checker, bi, n, str, type ToolSpec } from '../engine';
+import { Checker, bi, n, str, type ComputeResult, type Lang, type ToolSpec, type Values } from '../engine';
 import { money, pct, type ReportSection } from '../report';
 import { EMPTY_REPORT, ESTIMATE, MONTHS, ordinal, picker } from './common';
 
@@ -30,9 +30,57 @@ export function splitInstalments(amount: number, count: number): number[] {
   return out;
 }
 
+// What a family may see: the fee, the instalments, the due dates and the late fee. Nothing about the school's
+// student numbers, discounts or expected collection is read here, and none of it travels in the link.
+const PARENT_FIELDS = ['annualFee', 'plan', 'startMonth', 'dueDay', 'downPayment', 'lateFee'] as const;
+
+function parentFeeCard(v: Values, lang: Lang): ComputeResult {
+  const p = picker(lang);
+  const c = new Checker(lang);
+  const fee = c.num(n(v, 'annualFee'), F.annualFee, { min: 1 });
+  const plan = (str(v, 'plan') in PLANS ? str(v, 'plan') : 'quarterly') as Plan;
+  const count = PLANS[plan];
+  const start = Math.min(11, Math.max(0, Math.round(n(v, 'startMonth')) || 0));
+  const dueDay = c.opt(n(v, 'dueDay'), 10, F.dueDay, { min: 1, max: 28, int: true });
+  const down = c.opt(n(v, 'downPayment'), 0, F.downPayment, { min: 0 });
+  const lateFee = c.opt(n(v, 'lateFee'), 0, F.lateFee, { min: 0 });
+  if (down > fee) c.add('The down payment is larger than the annual fee.', 'Pehli payment saalana fees se zyada hai.');
+  if (c.errors.length) return { errors: c.errors, report: EMPTY_REPORT };
+  const parts = splitInstalments(fee - down, count);
+  const step = 12 / count;
+  return {
+    errors: [],
+    report: {
+      title: p('School Fee Schedule', 'School Fees ka Schedule'),
+      subtitle: p(`${count} instalment${count > 1 ? 's' : ''} a year`, `Saal mein ${count} kisht`),
+      sections: [
+        {
+          kind: 'stats',
+          items: [
+            { label: p('Annual fee', 'Saalana fees'), value: money(fee) },
+            { label: p('Each instalment', 'Har kisht'), value: money(parts[0]), note: p(`due on the ${ordinal(dueDay)}`, `${dueDay} tareekh tak`) },
+            ...(down > 0 ? [{ label: p('At admission', 'Admission par'), value: money(down) }] : []),
+            ...(lateFee > 0 ? [{ label: p('Late fee', 'Late fee'), value: money(lateFee), note: p('for each late instalment', 'har late kisht par') }] : []),
+          ],
+        },
+        {
+          kind: 'table',
+          heading: p('When to pay', 'Kab bharna hai'),
+          columns: [p('Instalment', 'Kisht'), p('Due date', 'Due date'), p('Amount', 'Rakam')],
+          rows: parts.map((amt, i) => [String(i + 1), `${dueDay} ${MONTHS[(start + i * step) % 12]}`, money(amt)]),
+          numeric: [false, false, true],
+        },
+      ],
+      assumptions: [p('This is the full fee. If the school has given your child a discount, ask the office for your own amount.', 'Ye poori fees hai. Agar school ne aapke bachche ko chhoot di hai to apni rakam office se poochhein.')],
+      disclaimer: p('Please confirm the amount and dates with the school office before you pay.', 'Bharne se pehle rakam aur tareekh school office se pakki kar lein.'),
+    },
+  };
+}
+
 export const feePlannerSpec: ToolSpec = {
   slug: 'school-fee-planner',
   rulesUpdated: '27 September 2026',
+  parentCard: { fields: PARENT_FIELDS, compute: parentFeeCard },
   groups: [
     {
       title: bi('Fee structure', 'Fee structure'),
@@ -142,14 +190,6 @@ export const feePlannerSpec: ToolSpec = {
         columns: [p('No.', 'No.'), p('Due date', 'Due date'), p('Full fee', 'Poori fees'), p('Sibling', 'Sibling'), p('Concession', 'Concession'), p('School bills', 'School ka bill'), p('Expected on time', 'Samay par anumaan')],
         rows: schedule,
         numeric: [false, false, true, true, true, true, true],
-      },
-      {
-        kind: 'text',
-        heading: p('For parents', 'Parents ke liye'),
-        text: p(
-          `Annual fee ${money(fee)}. ${down > 0 ? `Pay ${money(down)} at admission, then ` : 'Pay '}${count} instalment${count > 1 ? 's' : ''} of about ${money(full[0])}, due on the ${ordinal(dueDay)}. ${lateFee > 0 ? `A late fee of ${money(lateFee)} applies to each late instalment.` : ''}`,
-          `Saalana fees ${money(fee)}. ${down > 0 ? `Admission par ${money(down)}, phir ` : ''}${count} kisht, har ek lagbhag ${money(full[0])}, har baar ${dueDay} tareekh tak. ${lateFee > 0 ? `Har late kisht par ${money(lateFee)} late fee lagegi.` : ''}`
-        ).trim(),
       },
     ];
     if (shortfall > 0) {

@@ -447,7 +447,8 @@ function paragraphBody(s: Svg, doc: CertDoc, y0: number, scale: number): number 
     paras = [
       [T('This is to certify that'), B(v(doc, 'studentName')), ...(parent ? [T(', ward of'), B(parent)] : []), ...(v(doc, 'admissionNo') ? [T(', Admission No.'), B(v(doc, 'admissionNo'))] : []), T(', was a student of this school'), ...(v(doc, 'className') ? [T('up to Class'), B(v(doc, 'className'))] : []), T('during'), B(`${v(doc, 'period')}.`)],
       [T('During this period the student’s conduct and character were'), B(`${v(doc, 'conduct')}.`), ...(v(doc, 'participation') ? [T(`The student took part in ${v(doc, 'participation')}.`)] : [])],
-      [T(v(doc, 'discipline') || 'No disciplinary action is on record.')],
+      // Only what the school typed: a blank box says nothing, never that a record was checked.
+      v(doc, 'discipline') ? [T(v(doc, 'discipline'))] : [],
       [T('We wish the student every success in life.'), ...(v(doc, 'purpose') ? [T('This certificate is issued for the purpose of'), B(`${v(doc, 'purpose')}.`)] : [])],
     ];
   }

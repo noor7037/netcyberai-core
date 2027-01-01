@@ -54,6 +54,10 @@ export interface ToolSpec {
   groups: FieldGroup[];
   defaults: Values;
   compute: (v: Values, lang: Lang) => ComputeResult;
+  // A tool whose full report is the school's own business (a collection forecast) names here the card a family may
+  // see and the only fields that card needs. Its link, WhatsApp and email carry those fields and nothing else, and a
+  // link opens the card, never the school's report.
+  parentCard?: { fields: readonly string[]; compute: (v: Values, lang: Lang) => ComputeResult };
 }
 
 // ---- reading raw values --------------------------------------------------
@@ -116,6 +120,8 @@ export class Checker {
 
 const MAX_VALUE_LENGTH = 60;
 
+const mayShare = (spec: ToolSpec, id: string) => !spec.parentCard || spec.parentCard.fields.includes(id);
+
 // Only numbers, choices and non-personal row columns go into a share
 // link; free text and personal columns never do. The result lives in the
 // URL fragment (#s=...), which browsers do not send to any server.
@@ -138,7 +144,7 @@ export function shareableValues(spec: ToolSpec, v: Values): Values {
   };
   for (const g of spec.groups) {
     for (const f of g.fields) {
-      if (f.kind === 'text') continue;
+      if (f.kind === 'text' || !mayShare(spec, f.id)) continue;
       if (f.kind === 'rows') {
         out[f.id] = rows(v, f.id)
           .slice(0, f.maxRows)
@@ -184,7 +190,7 @@ export function decodeShare(spec: ToolSpec, encoded: string): Values | null {
   for (const g of spec.groups) {
     for (const f of g.fields) {
       const x = obj[f.id];
-      if (f.kind === 'text') continue;
+      if (f.kind === 'text' || !mayShare(spec, f.id)) continue;
       if (f.kind === 'rows') {
         if (!Array.isArray(x)) continue;
         out[f.id] = x.slice(0, f.maxRows).map((r) => {
@@ -218,6 +224,14 @@ export const UI = {
   saved: bi('Saved in this browser only.', 'Sirf is browser mein save hua.'),
   clearSaved: bi('Forget saved values', 'Saved values hatayein'),
   share: bi('Copy share link', 'Share link copy karein'),
+  shareParents: bi('Copy link for parents', 'Parents ke liye link copy karein'),
+  forSchool: bi('For the school', 'School ke liye'),
+  forParents: bi('For parents', 'Parents ke liye'),
+  parentsNote: bi(
+    'This is all a parent sees. The link and the message leave out student numbers, discounts and the forecast.',
+    'Parent ko bas itna dikhta hai. Link aur message mein students ki sankhya, chhoot aur anumaan nahi jate.'
+  ),
+  openPlanner: bi('Plan fees for your own school', 'Apne school ki fees plan karein'),
   shareDone: bi('Link copied. It carries only numbers, never names.', 'Link copy ho gaya. Ismein sirf numbers hain, naam nahi.'),
   print: bi('Print report', 'Report print karein'),
   pdf: bi('Download PDF', 'PDF download karein'),

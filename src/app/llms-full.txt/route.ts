@@ -46,7 +46,7 @@ export function GET() {
     '',
     '## Ecosystem Apps',
     `- **${productName}** (${absoluteUrl('/school-app')}): School management platform for principals, office staff and administrators — attendance, fees with direct UPI collection, exams, certificates and WhatsApp parent engagement.`,
-    `- **${teacherAppName}** (${absoluteUrl('/teacher-app')}): Teacher daily workspace — attendance, taught today, homework, copy checking and private Teacher Impact Card.`,
+    `- **${teacherAppName}** (${absoluteUrl('/teacher-app')}): Teacher daily workspace — attendance, taught today, homework and copy checking.`,
     `- **${studentAppName}** (${absoluteUrl('/products/family-app')}): Student and parent app (web and Android) — AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link.`,
     `- **${focusAppName}** (${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android companion app by ${companyName} that keeps distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- **A School Day vs. ${productName}** (${absoluteUrl('/compare/school-day')}): Side-by-side comparison of paper registers, class chat groups, Excel marks and manual fee books against ${productName}.`,

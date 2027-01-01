@@ -173,13 +173,13 @@ export const freeTools: FreeTool[] = [
       { name: 'Enter the fee structure', text: 'Annual fee, number of students, instalment plan, first month and due day, down payment and late fee.' },
       { name: 'Add discounts', text: 'How many students get a sibling discount or a scholarship or concession, and how much each gets.' },
       { name: 'Add your collection pattern', text: 'From last year’s register: the share of instalments paid on time and the share paid late.' },
-      { name: 'Print or share', text: 'Download the PDF, print the schedule, or copy a parent link that carries only the fee numbers.' },
+      { name: 'Print or share', text: 'Download the PDF, print the schedule, or switch to “For parents” and send the card with the fee, the instalments and the due dates.' },
     ],
     faqs: [
       { question: 'How is the instalment amount worked out?', answer: 'The annual fee, after any discount, minus the down payment, divided by the number of instalments in whole rupees. The last instalment absorbs the rounding so the schedule adds up exactly.' },
       { question: 'What is the projected shortfall?', answer: 'The net fee billable after discounts, minus the down payments and the instalments you expect to be paid on time or late within the year.' },
       { question: 'Can a student get both a sibling discount and a scholarship?', answer: 'Not in this planner. The two groups are kept separate so each student gets one discount. If your policy stacks them, enter the combined discount as a concession.' },
-      { question: 'Does the parent link show any family’s details?', answer: 'No. It carries only the fee numbers you entered, in the part of the address browsers never send to a server.' },
+      { question: 'What does the parent link show?', answer: 'Only the annual fee, the instalments, the due dates and the late fee. Your student numbers, discounts and collection forecast are never in the link, and no family’s details are asked for.' },
     ],
     keywords: ['school fee structure calculator', 'fee instalment plan for school', 'school fee collection forecast', 'sibling discount school fees'],
     blogSlug: 'school-fee-instalment-plan-and-collection-forecast',
@@ -508,7 +508,7 @@ export const freeTools: FreeTool[] = [
     description:
       'Write a school character and conduct certificate with period of study, conduct, activities and disciplinary remarks, as a black-and-white A4 PDF to print.',
     heroLead:
-      'Enter the student, the period at the school, conduct, activities and any disciplinary remarks. The character certificate uses standard, fair wording, prints in black and white with your logo and signature, and downloads as an A4 PDF at 300 DPI. If there is nothing on record, it says so clearly.',
+      'Enter the student, the period at the school, conduct, activities and any disciplinary remarks. The character certificate uses standard, fair wording, prints in black and white with your logo and signature, and downloads as an A4 PDF at 300 DPI. Leave the remarks blank and it says nothing about discipline.',
     problem:
       'Character certificates are needed in a rush at admission time, and wording varies from one clerk to the next, which colleges notice.',
     steps: certSteps('the Character Certificate'),
@@ -609,7 +609,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['certificate of achievement for students', 'participation certificate format', 'merit certificate template', 'school certificate maker'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'SchoolingRoot celebrates each child’s personal best with parents on WhatsApp, not only the top three.', href: '/features/parent-weekly-confidence-brief', cta: 'See the weekly confidence brief' },
+    product: { text: 'SchoolingRoot celebrates each child’s personal best with parents on WhatsApp, not only the top three.', href: '/products/ai-insights', cta: 'See Personal Best' },
   },
 
   // ---- data checks ----------------------------------------------------------------

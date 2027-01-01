@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/visual/Icons';
 import { parseCsv } from '@/lib/import/csv';
 import { UI, type Lang } from '@/lib/free-tools/engine';
-import { analyseMarks, type MarksInput, type StudentMarks, type Subject } from '@/lib/free-tools/marks';
+import { analyseMarks, renameSubject, type MarksInput, type StudentMarks, type Subject } from '@/lib/free-tools/marks';
 import { withSchool } from '@/lib/free-tools/report';
 import { LangToggle } from './ToolShell';
 import { ReportActions, btnQuiet, useToday } from './ReportActions';
@@ -42,6 +42,10 @@ const T = {
     en: 'Change this to your board’s or school’s scale. Example shown is the common eight-band scale.',
     hi: 'Apne board ya school ka scale likhein. Dikhaya gaya aam aath-band scale hai.',
   },
+  taken: {
+    en: 'Another subject already has that name, so the old name is back. No marks were changed.',
+    hi: 'Ye naam doosre subject ka hai, isliye purana naam wapas aa gaya. Koi marks nahi badle.',
+  },
   risk: { en: 'At-risk below (overall %)', hi: 'At-risk seema (kul %)' },
   csvHelp: {
     en: 'CSV columns: Student, Roll, one column per subject (same names as above), Previous %. Write AB for absent.',
@@ -49,11 +53,32 @@ const T = {
   },
 };
 
+// The name is saved when the box loses focus or Enter is pressed, never letter by letter: a half-typed name can
+// match another subject, and the marks are stored under the name.
+function SubjectName({ label, placeholder, value, onCommit }: { label: string; placeholder: string; value: string; onCommit: (name: string) => boolean }) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+  const commit = () => setDraft(onCommit(draft) ? draft.trim() : value);
+  return (
+    <input
+      aria-label={label}
+      placeholder={placeholder}
+      className={inputCls}
+      maxLength={30}
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={commit}
+      onKeyDown={(e) => e.key === 'Enter' && commit()}
+    />
+  );
+}
+
 export function MarksAnalyzerTool({ example }: { example: MarksInput }) {
   const [lang, setLang] = useState<Lang>('en');
   const [data, setData] = useState<MarksInput>(example);
   const [isExample, setIsExample] = useState(true);
   const [msg, setMsg] = useState('');
+  const [taken, setTaken] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const today = useToday();
   const L = (k: keyof typeof T) => T[k][lang];
@@ -74,19 +99,13 @@ export function MarksAnalyzerTool({ example }: { example: MarksInput }) {
     setData(next);
     setIsExample(false);
   };
-  const setSubject = (i: number, patch: Partial<Subject>) => {
-    const old = data.subjects[i].name;
-    const subjects = data.subjects.map((s, j) => (j === i ? { ...s, ...patch } : s));
-    // Renaming a subject carries its marks over to the new name.
-    const students =
-      patch.name !== undefined && patch.name !== old
-        ? data.students.map((st) => {
-            const marks = { ...st.marks, [patch.name as string]: st.marks[old] ?? '' };
-            delete marks[old];
-            return { ...st, marks };
-          })
-        : data.students;
-    update({ ...data, subjects, students });
+  const setSubject = (i: number, patch: Partial<Omit<Subject, 'name'>>) => update({ ...data, subjects: data.subjects.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
+  // False when another subject already has the name, so the box goes back to the old one.
+  const rename = (i: number, name: string): boolean => {
+    const next = renameSubject(data, i, name);
+    if (next && next !== data) update(next);
+    setTaken(next === null);
+    return next !== null;
   };
   const setStudent = (i: number, patch: Partial<StudentMarks>) => update({ ...data, students: data.students.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
 
@@ -200,7 +219,7 @@ export function MarksAnalyzerTool({ example }: { example: MarksInput }) {
           <legend className="mb-1 text-base font-extrabold text-sapphire">{L('subjects')}</legend>
           {data.subjects.map((s, i) => (
             <div key={i} className="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_44px] items-end gap-2">
-              <input aria-label={`${L('subject')} ${i + 1}`} placeholder={L('subject')} className={inputCls} maxLength={30} value={s.name} onChange={(e) => setSubject(i, { name: e.target.value })} />
+              <SubjectName label={`${L('subject')} ${i + 1}`} placeholder={L('subject')} value={s.name} onCommit={(name) => rename(i, name)} />
               <input aria-label={`${L('max')}, ${s.name || i + 1}`} title={L('max')} type="number" inputMode="decimal" min={1} className={inputCls} value={s.max} onChange={(e) => setSubject(i, { max: e.target.value })} />
               <input aria-label={`${L('pass')}, ${s.name || i + 1}`} title={L('pass')} type="number" inputMode="decimal" min={0} className={inputCls} value={s.pass} onChange={(e) => setSubject(i, { pass: e.target.value })} />
               <button
@@ -215,6 +234,9 @@ export function MarksAnalyzerTool({ example }: { example: MarksInput }) {
           ))}
           <p className="text-xs text-slate/70">
             {L('subject')} · {L('max')} · {L('pass')}
+          </p>
+          <p role="status" className={taken ? 'text-sm font-semibold text-red-800' : 'sr-only'}>
+            {taken ? L('taken') : ''}
           </p>
           <button type="button" className={`${btnQuiet} w-fit`} disabled={data.subjects.length >= 15} onClick={() => update({ ...data, subjects: [...data.subjects, { name: '', max: '100', pass: '33' }] })}>
             + {L('addSubject')}

@@ -33,6 +33,7 @@ import {
   templateCsv,
   type Issued,
 } from '@/lib/certificates/bulk';
+import { indiaDate } from '@/lib/time/india';
 import { EMPTY_SETTINGS, fillFromProfile, mergeIntoProfile, profileLogo, readSettings, writeSettings, type StudioSettings } from '@/lib/certificates/studio-settings';
 import { FONTS, renderCertificateSvg, type Measure } from '@/lib/certificates/render';
 import { formatDate } from '@/lib/certificates/words';
@@ -215,6 +216,8 @@ export function CertificateStudio({ initialType }: { initialType: CertType }) {
     const s = settings.current;
     if (numbersInSequence(d) && s.next[d.type]) out[d.numberField] = s.next[d.type] as string;
     if (s.year && d.fields.some((f) => f.id === 'year')) out.year = s.year;
+    // A certificate is almost always issued the day it is made; the date can still be changed.
+    if (d.fields.some((f) => f.id === 'issueDate')) out.issueDate = indiaDate();
     return out;
   }
 
@@ -269,6 +272,14 @@ export function CertificateStudio({ initialType }: { initialType: CertType }) {
   function switchType(next: CertType) {
     const d = findCertDef(next) as CertDef;
     setType(next);
+    // A fee receipt is signed by accounts, a certificate by the principal: neither name follows to the other, and an
+    // example's signatory never follows at all.
+    const crossing = (next === 'fee-receipt') !== (type === 'fee-receipt');
+    if (crossing || !(edited.current.has('signName') || edited.current.has('signTitle'))) {
+      edited.current.delete('signName');
+      edited.current.delete('signTitle');
+      setSchool((s) => ({ ...s, signName: profile.signName ?? '', signTitle: profile.signTitle ?? '' }));
+    }
     setTemplate(settings.current.templates[next] ?? d.templates[0]);
     setValues(startValues(d));
     setRows(blankRows(d));

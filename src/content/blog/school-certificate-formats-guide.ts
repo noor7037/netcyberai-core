@@ -22,7 +22,7 @@ export const schoolCertificateFormatsGuide: BlogPost = {
     { type: 'heading', text: 'Character certificate' },
     {
       type: 'paragraph',
-      text: 'A character certificate states the period of study, conduct and participation, and whether any disciplinary action is on record. Keep the wording factual and fair; colleges read many of these. Black and white suits it. [Make one free](/free-tools/character-certificate-generator).',
+      text: 'A character certificate states the period of study, conduct and participation. Say something about discipline only after you have checked the student’s record. Keep the wording factual and fair; colleges read many of these. Black and white suits it. [Make one free](/free-tools/character-certificate-generator).',
     },
     { type: 'heading', text: 'Report card and marksheet' },
     {

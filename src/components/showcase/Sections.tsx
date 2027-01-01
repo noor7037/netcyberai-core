@@ -10,7 +10,7 @@ import { TeacherApp } from './TeacherApp';
 import { WhatsAppPhone } from './WhatsAppPhone';
 import { LinkedApps } from './LinkedApps';
 
-// The one demo system, shared by the homepage and /product-tour:
+// The one demo system on /product-tour (the homepage shows the two phones only):
 // the principal's desktop dashboard, the teacher's staff app and the
 // parent's WhatsApp. Each section says plainly that it is a demo.
 

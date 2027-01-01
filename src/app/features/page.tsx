@@ -60,8 +60,8 @@ export default function FeaturesPage() {
           </h1>
           <p className="max-w-3xl text-lg opacity-90">
             These are the SchoolingRoot features schools ask about most: a Daily Learning Pulse parents actually read,
-            WhatsApp fee reminders with a UPI link, Personal Best recognition every student can earn, a private Teacher
-            Impact Card, and certificates issued only after clearance. Each one runs on the same validated school record.
+            WhatsApp fee reminders with a UPI link, Personal Best recognition every student can earn,
+            and certificates issued only after clearance. Each one runs on the same validated school record.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/book-demo" variant="secondary">

@@ -1,6 +1,7 @@
 import type { Tone } from '@/lib/semantic';
 import type { IconName } from '@/components/visual/Icons';
 import { companyName } from '@/lib/site-config';
+import { STUDY_CLASSES_TEXT, STUDY_COVERAGE_ANSWER } from './study-coverage';
 
 // Single source for the product and solution catalogue: the mega-menus,
 // the /products and /solutions hubs, and every detail page read from
@@ -122,22 +123,22 @@ export const products: CatalogPage[] = [
     name: 'AI Insights',
     tone: 'intelligence',
     icon: 'sparkle',
-    menuBlurb: 'Personal Best detection, learning gaps and private teacher signals.',
+    menuBlurb: 'Personal Best detection and learning gaps, decided by people.',
     title: 'AI Insights',
     description:
-      'Private, useful AI insights for schools: Personal Best detection, early learning-gap signals and a teacher Impact Card, proposed by AI and decided by people.',
+      'Private, useful AI insights for schools: Personal Best detection and early learning-gap signals, proposed by AI from the school’s own record, decided by people.',
     heroTitle: 'Signals that help people act, never rankings',
     heroLead:
       'SchoolingRoot reads the validated school record to surface what deserves attention: a student who just beat their own best, a group slipping in fractions, a class whose homework went quiet. It proposes and flags. Teachers and principals decide what happens next, inside their permissions, and every step is recorded in the audit trail.',
     problem: [
       'Recognition goes only to the top three, so most children never hear they improved.',
       'Learning gaps show up at the term exam, when it is too late to help.',
-      'Teacher feedback is either missing or turned into a public leaderboard.',
+      'A class whose homework goes quiet is noticed weeks later, if at all.',
     ],
     solution: [
       'Personal Best compares each student with their own past, first and foremost.',
       'Unit-level trends flag gaps while there is still time to reteach.',
-      'A private Impact Card for each teacher, seen only by them and their principal.',
+      'Every signal shows the evidence behind it, and a teacher decides what to do.',
     ],
     workflow: [
       { title: 'Validated data', detail: 'Marks, attendance and activity from the portal' },
@@ -146,22 +147,22 @@ export const products: CatalogPage[] = [
       { title: 'Human decision', detail: 'Approved, edited or dismissed' },
       { title: 'Recorded', detail: 'The outcome is kept in the audit trail' },
     ],
-    benefits: ['Recognition every student can earn', 'Earlier help for learning gaps', 'Teacher feedback without public ranking', 'AI that never writes to records on its own'],
+    benefits: ['Recognition every student can earn', 'Earlier help for learning gaps', 'No ranking of children or teachers', 'AI that never writes to records on its own'],
     users: [
       { role: 'Teacher', value: 'Sees Personal Bests and gaps in their classes' },
-      { role: 'Principal', value: 'Sees a private signal on teaching support needs' },
+      { role: 'Principal', value: 'Sees which classes need support, with the reason' },
       { role: 'Student and parent', value: 'Receive recognition for real progress' },
     ],
-    screen: 'impact',
-    secondaryScreen: 'recognition',
+    screen: 'recognition',
+    secondaryScreen: 'profile',
     chart: 'personalBest',
     automation: ['Personal Bests detected after each assessment', 'Gap signals raised at unit level, not term level', 'Certificates drafted for teacher approval'],
-    outcomes: ['More students recognised for progress', 'Gaps noticed while they can still be closed', 'Teachers supported, not ranked'],
+    outcomes: ['More students recognised for progress', 'Gaps noticed while they can still be closed', 'Teachers and children never ranked'],
     related: ['academics', 'reports-analytics', 'parent-engagement'],
     faqs: [
       { question: 'Does the AI change marks or records?', answer: 'No. It reads validated records and proposes. People with the right permissions decide, and every decision is audited.' },
       { question: 'Is there a class ranking?', answer: 'No. Personal Best is the main recognition and Most Improved the second. Class results are listed in roll order and never ranked.' },
-      { question: 'Who sees a teacher’s Impact Card?', answer: 'Only the teacher and their principal. It is never public and never a leaderboard.' },
+      { question: 'Are teachers scored or ranked?', answer: 'No. The signals are about children’s learning. There is no teacher score and no leaderboard.' },
       { question: 'What data does it use?', answer: 'Only data entered and validated in the SchoolingRoot portal for that school, isolated from every other school.' },
     ],
   },
@@ -253,7 +254,7 @@ export const products: CatalogPage[] = [
     chart: 'growth',
     automation: [
       'The tutor remembers the chat, so a follow-up continues the same problem',
-      'Study: interactive chapters for Classes 1, 2 and 3, and Class 10 Science and Mathematics, with more classes being added',
+      `Study: interactive chapters for ${STUDY_CLASSES_TEXT}, with more being added`,
       'Draw, a studio with guided templates tied to what the child studies; drawings stay on the phone',
       'Future: careers, entrance exams, and scholarships and government schemes, each entry reviewed before families see it',
       'School Link shows that child’s attendance, homework, notices, marks and timetable, read under the school’s own rules',
@@ -264,7 +265,7 @@ export const products: CatalogPage[] = [
     faqs: [
       { question: 'Does a family need a SchoolingRoot school to use it?', answer: 'No. TopperRoot works for any family. If the school uses SchoolingRoot, School Link adds that child’s school information.' },
       { question: 'How does a family connect to the school?', answer: 'The school gives a one-time code. Once connected, the family sees the child’s attendance, homework, notices, marks and timetable, read under the school’s own rules.' },
-      { question: 'Which classes does Study cover today?', answer: 'Classes 1, 2 and 3, and Class 10 Science and Mathematics. More classes are being added.' },
+      { question: 'Which classes does Study cover today?', answer: STUDY_COVERAGE_ANSWER },
       { question: 'Where does it run?', answer: 'On the web at /family and as an Android app.' },
       { question: 'What does it cost?', answer: 'There is no published price yet. Ask us about Family plans through the enquiry page and we will reply.' },
     ],
@@ -344,7 +345,7 @@ export const products: CatalogPage[] = [
     ],
     solution: [
       'Dues generated from the fee structure, with concessions, a sibling rule and RTE admissions.',
-      'Reminders on a fixed D-3 to D+7 sequence, each with a UPI link, and one link for the whole family.',
+      'Three reminders, from three days before to seven days after, each with a UPI link, and one link for the whole family.',
       'UPI payments go straight to the school’s own account and are confirmed against its bank before the receipt.',
     ],
     workflow: [
@@ -625,30 +626,30 @@ export const solutions: CatalogPage[] = [
       'For principals: school health, attendance, Pulse coverage, fee status and open exceptions in one private dashboard, without asking around or waiting on it.',
     heroTitle: 'Know how your school is doing today, not next month',
     heroLead:
-      'As a principal you should not have to ask five people to find out how the school is doing. SchoolingRoot shows attendance, Pulse coverage, fee status and open exceptions in one private dashboard, updated through the day, with each exception assigned to a named owner and a private signal on where teachers may need support.',
-    problem: ['Status arrives late and secondhand.', 'Exceptions are noticed by nobody in particular.', 'Teacher support needs are invisible until complaints arrive.'],
-    solution: ['One live dashboard from the validated record.', 'Every exception gets an owner and a due date.', 'A private Impact Card per teacher, never a public ranking.'],
+      'As a principal you should not have to ask five people to find out how the school is doing. SchoolingRoot shows attendance, Pulse coverage, fee status and open exceptions in one private dashboard, updated through the day, with each exception assigned to a named owner who has to close it with a note.',
+    problem: ['Status arrives late and secondhand.', 'Exceptions are noticed by nobody in particular.', 'Problems reach you only once a parent complains.'],
+    solution: ['One live dashboard from the validated record.', 'Every exception gets an owner and a due date.', 'Complaints that go overdue come to you.'],
     workflow: [
       { title: 'Open dashboard', detail: 'School health at a glance' },
       { title: 'Review exceptions', detail: 'What needs attention today' },
       { title: 'Assign owner', detail: 'Inside each person’s permissions' },
       { title: 'Track to closed', detail: 'Verified, with an audit trail' },
-      { title: 'Support teachers', detail: 'From a private signal' },
+      { title: 'Review the week', detail: 'What closed and what is still open' },
     ],
-    benefits: ['Visibility without chasing', 'Nothing silently missed', 'Private, fair teacher feedback', 'Certificates you can trust'],
+    benefits: ['Visibility without chasing', 'Nothing silently missed', 'No public ranking of teachers', 'Certificates you can trust'],
     users: [
       { role: 'Principal', value: 'Sees and assigns' },
       { role: 'Vice principal', value: 'Owns academic exceptions' },
       { role: 'Office', value: 'Owns operational follow-ups' },
     ],
     screen: 'principal',
-    secondaryScreen: 'impact',
+    secondaryScreen: 'certificates',
     chart: 'health',
     automation: ['Exceptions raised automatically', 'Daily summary prepared', 'Certificate requests wait for clearance'],
-    outcomes: ['Faster decisions', 'Clear ownership', 'Better-supported teachers'],
+    outcomes: ['Faster decisions', 'Clear ownership', 'Fewer surprises'],
     related: ['school-admin', 'teacher', 'multi-school'],
     faqs: [
-      { question: 'Can I see individual teacher signals?', answer: 'Yes, privately. Each teacher’s Impact Card is visible only to them and to you.' },
+      { question: 'Does it rank teachers?', answer: 'No. You see classes and open work, never a public list of teachers.' },
       { question: 'Is the dashboard live?', answer: 'It updates as records are entered through the day.' },
       { question: 'Can I approve certificates here?', answer: 'Yes, once financial clearance or a formal waiver is recorded.' },
       { question: 'Do I need to install anything?', answer: 'No. It runs in the browser on a laptop or phone.' },
@@ -702,12 +703,12 @@ export const solutions: CatalogPage[] = [
     menuBlurb: 'One Today screen: attendance, classes, homework, the Pulse.',
     title: 'For Teachers',
     description:
-      'For teachers: one Today screen for attendance, classes, homework, marks and the Daily Learning Pulse, built for a budget phone, plus a private Impact Card.',
+      'For teachers: one Today screen for attendance, classes, homework, marks and the Daily Learning Pulse, built for a budget phone and for busy classroom teachers.',
     heroTitle: 'Everything for today, on the phone in your pocket',
     heroLead:
-      'Teachers open one Today screen: mark attendance, see the day’s classes, set homework, enter marks and approve the Daily Learning Pulse before it goes to parents. It is built for a budget Android phone. Each teacher also gets a private Impact Card with feedback on their own work, visible only to them and their principal.',
-    problem: ['Registers, diaries and group messages every day.', 'Parents ask the same questions repeatedly.', 'Feedback is either missing or public.'],
-    solution: ['One screen for the whole day’s tasks.', 'The Pulse answers “what happened today?” for parents.', 'A private Impact Card, never a leaderboard.'],
+      'Teachers open one Today screen: mark attendance, see the day’s classes, set homework, enter marks and approve the Daily Learning Pulse before it goes to parents. It is built for a budget Android phone. Teachers see the classes they teach, and no teacher is ever ranked against another.',
+    problem: ['Registers, diaries and group messages every day.', 'Parents ask the same questions repeatedly.', 'Cover for an absent teacher is arranged by phone calls.'],
+    solution: ['One screen for the whole day’s tasks.', 'The Pulse answers “what happened today?” for parents.', 'Cover periods show up in the app, with no phone calls.'],
     workflow: [
       { title: 'Mark attendance', detail: 'In under a minute' },
       { title: 'Log the lesson', detail: 'Against the plan' },
@@ -715,20 +716,20 @@ export const solutions: CatalogPage[] = [
       { title: 'Approve the Pulse', detail: 'Edit or send' },
       { title: 'See replies', detail: 'Who may need help' },
     ],
-    benefits: ['Less paperwork', 'Fewer repeated parent questions', 'Private, useful feedback', 'Works on any phone'],
+    benefits: ['Less paperwork', 'Fewer repeated parent questions', 'No ranking of teachers', 'Works on any phone'],
     users: [
       { role: 'Class teacher', value: 'Attendance and the Pulse' },
       { role: 'Subject teacher', value: 'Homework and marks' },
       { role: 'Principal', value: 'Sees coverage, supports privately' },
     ],
     screen: 'teacher',
-    secondaryScreen: 'impact',
+    secondaryScreen: 'homework',
     chart: 'homework',
     automation: ['Pulse drafted from the day’s records', 'Personal Bests detected after tests', 'Reminders when homework is missing'],
-    outcomes: ['Time back each day', 'Parents who are informed', 'Feedback that helps'],
+    outcomes: ['Less writing at the end of the day', 'Parents who are informed', 'A day that is easier to plan'],
     related: ['principal', 'school-admin', 'cbse'],
     faqs: [
-      { question: 'Is there a teacher ranking?', answer: 'No. Impact Cards are private to each teacher and their principal.' },
+      { question: 'Is there a teacher ranking?', answer: 'No. There is no teacher score, no leaderboard and no public comparison.' },
       { question: 'Does it work offline?', answer: 'The screen is built for patchy connections on budget Android phones.' },
       { question: 'Do I have to write the Pulse?', answer: 'No. It is drafted from what you recorded; you review and approve it.' },
       { question: 'Can I see parent replies?', answer: 'Yes. Replies to your class’s Pulse come back to you.' },
@@ -751,7 +752,7 @@ export const solutions: CatalogPage[] = [
     workflow: [
       { title: 'Structure', detail: 'Heads, frequency, concessions' },
       { title: 'Dues', detail: 'Generated per student' },
-      { title: 'Reminders', detail: 'D-3 to D+7' },
+      { title: 'Reminders', detail: '3 days before, due day, 7 days after' },
       { title: 'Payments', detail: 'Confirmed against your bank' },
       { title: 'Receipts', detail: 'PDF on WhatsApp' },
     ],
@@ -995,8 +996,6 @@ export const featurePages: { href: string; name: string; blurb: string; tone: To
   { href: '/features/connect-ai-assistant', name: 'Connect an AI assistant', blurb: 'Ask your school in plain words', tone: 'intelligence', icon: 'link' },
   { href: '/features/daily-learning-pulse-hinglish', name: 'Daily Learning Pulse', blurb: 'What was taught today, on WhatsApp', tone: 'intelligence', icon: 'pulse' },
   { href: '/features/whatsapp-fee-recovery-upi', name: 'WhatsApp Fee Recovery', blurb: 'Reminders with a UPI link', tone: 'action', icon: 'fees' },
-  { href: '/features/parent-weekly-confidence-brief', name: 'Weekly Confidence Brief', blurb: 'Questions to ask at home', tone: 'communication', icon: 'chat' },
-  { href: '/features/teacher-impact-card-principal-only', name: 'Teacher Impact Card', blurb: 'Private feedback, no leaderboard', tone: 'success', icon: 'sparkle' },
   { href: '/features/digital-tc-character-bonafide-pipeline', name: 'Digital Certificates', blurb: 'Clearance, PDF, WhatsApp, audit', tone: 'trust', icon: 'certificate' },
   { href: '/features/haryana-form-6-fee-advisory', name: 'Form 6 Fee Advisory', blurb: 'Fee-change guidance for Haryana', tone: 'achievement', icon: 'reports' },
 ];

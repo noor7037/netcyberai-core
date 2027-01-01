@@ -74,7 +74,7 @@ export default function ContactPage() {
             </div>
             <Channel icon="mail" tone="product" title="Email us" value={contactEmail} note="For demos, quotes and support" href={`mailto:${contactEmail}`} />
             <Channel icon="phone" tone="success" title="Call or WhatsApp" value={phone} note="Chat directly with our team" href={whatsappLink('Hi, I would like to talk to the SchoolingRoot team.')} />
-            <Channel icon="school" tone="trust" title="Office" value={companyAddress} note="Working with schools across India" />
+            <Channel icon="school" tone="trust" title="Office" value={companyAddress} note="Where our team works from" />
             <div className="rounded-2xl border border-slate/10 p-4">
               <p className="font-extrabold text-slate">Already a SchoolingRoot school?</p>
               <p className="mt-1 text-sm text-slate/70">
@@ -91,7 +91,7 @@ export default function ContactPage() {
             </div>
             <ul className="mt-auto grid grid-cols-1 gap-2 sm:grid-cols-2">
               <li className="flex items-center gap-2 rounded-xl border border-slate/10 p-3 text-xs font-semibold text-slate">
-                <Icon name="shield" className="h-4 w-4 shrink-0 text-emerald-text" /> Your data stays in India
+                <Icon name="shield" className="h-4 w-4 shrink-0 text-emerald-text" /> Our database is in Mumbai, India
               </li>
               <li className="flex items-center gap-2 rounded-xl border border-slate/10 p-3 text-xs font-semibold text-slate">
                 <Icon name="lock" className="h-4 w-4 shrink-0 text-emerald-text" /> Nothing sent to parents until you say so

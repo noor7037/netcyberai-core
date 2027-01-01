@@ -7,7 +7,7 @@ export const teacherImpactCardMeasuringTeachingWithoutLeaderboards: BlogPost = {
     'A public teacher ranking rewards easy classes and punishes hard ones. Here is why a private, principal-and-self-only view measures teaching quality better.',
   publishedOn: '2026-09-16',
   answerFirst:
-    'A public teacher leaderboard rewards whoever has the easiest class, not whoever is doing the hardest teaching well, and it invites gaming rather than genuine improvement. A private Teacher Impact Card, visible only to a teacher and their principal, can show the same underlying signals without turning colleagues into competitors or punishing anyone for taking on a difficult class.',
+    'A public teacher leaderboard rewards whoever has the easiest class, not whoever is doing the hardest teaching well, and it invites gaming rather than genuine improvement. A private view, seen only by a teacher and their principal, shows the same signals without turning colleagues into competitors. SchoolingRoot is building one, called the Teacher Impact Card.',
   body: [
     {
       type: 'paragraph',
@@ -27,7 +27,7 @@ export const teacherImpactCardMeasuringTeachingWithoutLeaderboards: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'The answer is not to stop measuring anything — a principal genuinely benefits from a real signal on teaching quality, beyond exam results and hallway impression. The [Teacher Impact Card](/features/teacher-impact-card-principal-only) rolls up class attendance trend, syllabus completion, and parent feedback into one view per teacher, per month. What changes is who can see it: the teacher themselves, and their principal. No other teacher, ever — enforced by the database’s own access rules, not only hidden in the app’s screens, which could be bypassed by a bug elsewhere.',
+      text: 'The answer is not to stop measuring anything — a principal genuinely benefits from a real signal on teaching quality, beyond exam results and hallway impression. The [Teacher Impact Card](/features/teacher-impact-card-principal-only), which we are still building, will bring class attendance trend, syllabus completion and parent feedback into one view per teacher, per month. What changes is who can see it: the teacher themselves, and their principal. No other teacher, ever.',
     },
     {
       type: 'heading',
@@ -41,7 +41,7 @@ export const teacherImpactCardMeasuringTeachingWithoutLeaderboards: BlogPost = {
       type: 'list',
       items: [
         'Visible only to the teacher and their principal — never another teacher, under any role.',
-        'No salary or payroll data anywhere near it — the schema has no salary column at all.',
+        'No salary or payroll data on it. Pay stays with the people who run payroll.',
         'No percentile, no rank, no schoolwide leaderboard derived from it.',
         'Meant to prompt a private conversation, not to stand alone as a judgment.',
       ],
@@ -67,7 +67,7 @@ export const teacherImpactCardMeasuringTeachingWithoutLeaderboards: BlogPost = {
     {
       question: 'Can a teacher see their own Impact Card?',
       answer:
-        'Yes — the card is visible to the teacher themselves and to their principal or school admin. It is private from other teachers, not from the teacher it is about.',
+        'Yes. The card is designed for the teacher and their principal. It is private from other teachers, not from the teacher it is about. It is still being built, and no school has it yet.',
     },
     {
       question: 'Does this ever get used to justify firing or disciplining a teacher?',
@@ -82,7 +82,7 @@ export const teacherImpactCardMeasuringTeachingWithoutLeaderboards: BlogPost = {
     {
       question: 'Is class size or subject difficulty accounted for?',
       answer:
-        'The card surfaces real signals — attendance trend, syllabus completion, parent feedback — rather than a single ranked score, which leaves room for a principal to weigh context a raw number would flatten away.',
+        'The card is planned to show real signals — attendance trend, syllabus completion, parent feedback — rather than a single ranked score, which leaves room for a principal to weigh context a raw number would flatten away.',
     },
   ],
   sources: [],

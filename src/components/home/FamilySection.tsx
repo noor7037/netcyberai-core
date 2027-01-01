@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/visual/Primitives';
 import { Icon } from '@/components/visual/Icons';
+import { STUDY_CLASSES_TEXT } from '@/content/study-coverage';
 import { FamilyApp } from '@/components/showcase/FamilyApp';
 
 // "For families": the NetCyberAI Family app, from docs/website/ECOSYSTEM_FACTS.md §1.
 const THINGS: { title: string; body: string; href: string }[] = [
   { title: 'AI tutor', body: 'Type, speak or photograph a page; answers come in your child’s own language, step by step.', href: '/features/family-ai-tutor' },
-  { title: 'Study', body: 'Interactive chapters with animated diagrams, labs and checks, starting with Classes 1 to 3 and Class 10.', href: '/features/study-chapters-labs' },
+  { title: 'Study', body: `Interactive chapters with animated diagrams, labs and checks, for ${STUDY_CLASSES_TEXT}.`, href: '/features/study-chapters-labs' },
   { title: 'English', body: 'A spoken-English course in short daily lessons.', href: '/features/english-speaking-practice' },
   { title: 'Draw', body: 'A drawing studio with guided templates; drawings stay on the phone.', href: '/features/draw-studio' },
   { title: 'Future', body: 'Careers, entrance exams, and scholarships and government schemes, each reviewed first.', href: '/features/future-careers-exams-schemes' },

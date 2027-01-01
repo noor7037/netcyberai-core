@@ -7,7 +7,7 @@ export const weeklyConfidenceBriefDinnerTableQuestions: BlogPost = {
     'Why three simple weekly questions, sent on WhatsApp, do more for a parent-child conversation about school than a report card or a daily flood of updates.',
   publishedOn: '2026-09-16',
   answerFirst:
-    'A parent who wants to ask their child about school often does not know what to ask beyond "how was school today" — a question almost any child answers with "fine." The Weekly Confidence Brief turns a week of lessons into three specific questions a parent can ask instead, based on what was genuinely covered that week.',
+    'A parent who wants to ask their child about school often does not know what to ask beyond "how was school today" — a question almost any child answers with "fine." Three specific questions, based on what the class really covered that week, work far better. SchoolingRoot is building a weekly message that does this, called the Weekly Confidence Brief.',
   body: [
     {
       type: 'paragraph',
@@ -19,7 +19,7 @@ export const weeklyConfidenceBriefDinnerTableQuestions: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'Every subject’s syllabus progress for the week already exists as data, from daily teacher entries. The [Weekly Confidence Brief](/features/parent-weekly-confidence-brief) rolls that up into three questions — typically one per major subject area — phrased the way an actual parent would ask them at dinner, not the way a syllabus document would phrase them.',
+      text: 'Every subject’s syllabus progress for the week already exists as data, from daily teacher entries. The [Weekly Confidence Brief](/features/parent-weekly-confidence-brief), which we are still building, will turn that into three questions — typically one per major subject area — phrased the way an actual parent would ask them at dinner, not the way a syllabus document would phrase them.',
     },
     {
       type: 'heading',
@@ -67,14 +67,14 @@ export const weeklyConfidenceBriefDinnerTableQuestions: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'Like every other parent-facing message in the product, the brief arrives on WhatsApp rather than requiring a separate app login — a busy parent is far more likely to actually read a message that arrives where they already are, at a time they are already checking their phone, than one waiting in an app they have to remember to open.',
+      text: 'The brief will arrive on WhatsApp rather than needing a separate app login — a busy parent is far more likely to actually read a message that arrives where they already are, at a time they are already checking their phone, than one waiting in an app they have to remember to open.',
     },
   ],
   faqs: [
     {
       question: 'Is the brief sent to every parent automatically?',
       answer:
-        'It is one of several separately consentable communication types, defaulting to off until a parent has specifically agreed to it — like every other message category in the product.',
+        'Not yet: it is still being built. When it is ready, it will be off until a parent has agreed to it, like every other kind of message.',
     },
     {
       question: 'What happens if a subject had no lessons recorded that week?',
