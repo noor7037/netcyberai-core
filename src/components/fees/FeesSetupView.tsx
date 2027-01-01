@@ -55,12 +55,12 @@ export function FeesSetupView() {
     void load();
   }, [load]);
 
-  async function send(url: string, method: string, body: unknown): Promise<{ ok: boolean; code?: string }> {
+  async function send(url: string, method: string, body: unknown): Promise<{ ok: boolean; code?: string; monthsRaised?: boolean }> {
     setBusy(true);
     const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     const answer = (await res?.json().catch(() => null)) ?? {};
     setBusy(false);
-    return { ok: !!res?.ok, code: answer.code };
+    return { ok: !!res?.ok, code: answer.code, monthsRaised: answer.monthsRaised === true };
   }
 
   async function addHead() {
@@ -118,10 +118,10 @@ export function FeesSetupView() {
     }
     const r = await send('/api/app/fees/structures', 'POST', { classId, sessionId, effectiveFrom: from, items: newItems });
     if (!r.ok) {
-      toast.show(t(r.code === 'version_exists' ? 'fee.version.exists' : r.code === 'outside_session' ? 'fee.version.outside' : 'fee.failed'), 'danger');
+      toast.show(t(r.code === 'outside_session' ? 'fee.version.outside' : 'fee.failed'), 'danger');
       return;
     }
-    toast.show(t('fee.version.saved'), 'success');
+    toast.show(t(r.monthsRaised ? 'fee.version.monthsKept' : 'fee.version.saved'), 'success');
     setRows({});
     setFrom('');
     void load();
@@ -198,12 +198,16 @@ export function FeesSetupView() {
 
             {classId && versions.length === 0 && <TeachEmpty id="fee-structure" compact />}
             {classId &&
-              versions.map((v) => (
+              versions.map((v, n) => {
+                // Saved again from the same date: the newer one above is what counts.
+                const replaced = n > 0 && versions[n - 1].effective_from === v.effective_from;
+                return (
                 <div key={v.structure_id} data-version={v.effective_from} className="flex flex-col gap-2 rounded-md border border-slate/10 p-3 text-sm text-slate">
                   <p className="flex flex-wrap items-center gap-2 font-semibold">
                     {t('fee.version.from', { date: v.effective_from })}
                     {v === inForce && <Badge variant="success">{t('fee.version.inForce')}</Badge>}
-                    {v.effective_from > data.today && <Badge variant="warning">{t('fee.version.future')}</Badge>}
+                    {replaced && <Badge variant="neutral">{t('fee.version.replaced')}</Badge>}
+                    {!replaced && v.effective_from > data.today && <Badge variant="warning">{t('fee.version.future')}</Badge>}
                   </p>
                   <ul className="flex flex-col gap-1">
                     {v.items.map((i) => (
@@ -222,7 +226,8 @@ export function FeesSetupView() {
                     </button>
                   )}
                 </div>
-              ))}
+                );
+              })}
 
             {classId && active.length > 0 && (
               <div data-new-version className="flex flex-col gap-3 border-t border-slate/10 pt-3">

@@ -6,6 +6,7 @@ import { listMethods } from '@/lib/payments/methods';
 import { readUpiSettings, recentNotFound, waitingReports } from '@/lib/payments/upi';
 import { indiaDate } from '@/lib/time/india';
 import { listConcessions } from './concessions';
+import { correctionsList } from './corrections';
 import { lastNightlyRun } from './nightly';
 import { loadFeesSummary } from './overdue';
 import { recentReceipts, reconcile } from './payments';
@@ -38,6 +39,9 @@ export const FEES_PARTS = {
   },
   async concessions(db: PoolClient, who: Who) {
     return { concessions: await listConcessions(db, who.schoolId), mayApprove: office(who.role) };
+  },
+  async corrections(db: PoolClient, who: Who) {
+    return { ...(await correctionsList(db, who.schoolId)), mayApprove: office(who.role) };
   },
   async bank(db: PoolClient, who: Who) {
     return { accounts: await listAccounts(db, who.schoolId), imports: await listImports(db, who.schoolId), lists: await bankLists(db, who.schoolId, who.role), mayAddAccount: office(who.role) };

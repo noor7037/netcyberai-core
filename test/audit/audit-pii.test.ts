@@ -48,6 +48,11 @@ const ALLOWED: Record<string, Record<string, string>> = {
   'src/lib/automation/engine.ts': { 'key:outcome': 'a code: done, nothing or failed (C570)' },
   'src/lib/automation/approval.ts': { 'value:gate': 'the send-gate status codes only, never a reason’s words or a number (C570)' },
   'src/lib/bank/match.ts': { 'key:outcome': 'a code: credited, seen_not_credited or needs_person' },
+  'src/lib/fees/corrections.ts': {
+    'opaque:totals(rows.map((r) => ({ netBefore: r.before.net, netAfter: r.after.netMinor })))': 'a count of dues and their totals in paise, before and after (C695)',
+    'opaque:money(waiting)': 'a count of dues, their totals in paise and how many of each kind (C695)',
+    'opaque:money(good)': 'a count of dues, their totals in paise and how many of each kind (C695)',
+  },
   'src/lib/payments/upi.ts': { 'key:outcome': 'a code: credited or seen_not_credited' },
   // W20-B (C474): the chronic-absence tell: the rule's own words ("absent 4 of the last 10 school days") and whether an
   // email went; never a name, a phone or free text anyone typed.
