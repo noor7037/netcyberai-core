@@ -1,4 +1,5 @@
 import { CALL_TIMEOUT_MS, type AdapterResult, type TextAdapter } from '../adapters/types';
+import { gradeMarking } from './answer-marking';
 import type { LabCase } from './cases';
 import { RULES_PASS, gradeByRules } from './class8-science';
 
@@ -97,6 +98,7 @@ export async function runLabCall(adapter: TextAdapter, apiKey: string, model: st
         maxTokens: c.maxTokens ?? LAB_DEFAULT_MAX_TOKENS,
         ...(c.expect === 'json' ? { responseFormat: 'json' as const } : {}),
         ...(c.timeoutMs ? { timeoutMs: c.timeoutMs } : {}),
+        ...(c.temperature !== undefined ? { temperature: c.temperature } : {}),
         ...(baseUrl ? { baseUrl } : {}),
       },
       () => {
@@ -111,9 +113,14 @@ export async function runLabCall(adapter: TextAdapter, apiKey: string, model: st
   if (!r.ok) {
     return { outputText: '', latencyMs, firstTokenMs: first, tokensIn: 0, tokensOut: 0, jsonValid: null, checkPassed: null, errorClass: errorClassOf(r, latencyMs, limitMs) };
   }
-  const jsonValid = c.expect === 'json' ? jsonValidFor(r.text, c.jsonKeys) : null;
+  // A marking case is read as the live code reads it (words around the object are allowed), and graded by its stars.
+  // First words later than the live call waits for are not fair marking: the child would have got another service's.
+  const late = c.firstTextMs !== undefined && adapter.capabilities.stream && (first ?? latencyMs) > c.firstTextMs;
+  const read = c.marking ? gradeMarking(c.marking, r.text) : null;
+  const marked = read && late ? { ...read, score: 0, problems: ['marking_slow'] } : read;
+  const jsonValid = marked ? marked.read : c.expect === 'json' ? jsonValidFor(r.text, c.jsonKeys) : null;
   // A case graded by rules (the Class 8 Science set) is scored here, with no second model: the check passes at RULES_PASS.
-  const graded = c.grade ? gradeByRules(c.grade, r.text) : null;
+  const graded = marked ?? (c.grade ? gradeByRules(c.grade, r.text) : null);
   return {
     outputText: r.text.slice(0, LAB_OUTPUT_MAX),
     latencyMs,
@@ -122,7 +129,7 @@ export async function runLabCall(adapter: TextAdapter, apiKey: string, model: st
     tokensOut: Math.max(0, Math.round(r.tokensOut)),
     jsonValid,
     checkPassed: graded ? graded.score >= RULES_PASS : checkPassedFor(r.text, c.mustContain),
-    errorClass: jsonValid === false ? 'output_schema_invalid' : null,
+    errorClass: late ? 'upstream_timeout' : jsonValid === false ? 'output_schema_invalid' : null,
     rulesScore: graded ? graded.score : null,
     rulesProblems: graded ? graded.problems : null,
   };
