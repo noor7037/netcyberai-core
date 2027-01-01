@@ -1,6 +1,6 @@
 // The operations posts, one line each. Add yours at the end (docs/website/BLOG_WRITING.md); the order does not matter.
 export { post as timetableClashesAndSubstitution } from '../timetable-clashes-and-substitution';
-export { schoolPayrollBudgetPlanning } from '../school-payroll-budget-planning';
+export { post as schoolPayrollBudgetPlanning } from '../school-payroll-budget-planning';
 export { teacherImpactCardMeasuringTeachingWithoutLeaderboards } from '../teacher-impact-card-measuring-teaching-without-leaderboards';
 export { schoolErpDataOwnershipPreContractChecklist } from '../school-erp-data-ownership-pre-contract-checklist';
 export { coachingCentreVsSchoolErpSameEngineDifferentDataModel } from '../coaching-centre-vs-school-erp-same-engine-different-data-model';

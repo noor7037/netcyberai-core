@@ -14,7 +14,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'school-cost-per-student-and-break-even-fee': { figure: '₹', label: 'cost per student', line: 'Find the fee at which the year breaks even.' },
   'school-erp-data-ownership-pre-contract-checklist': { figure: 'Your', label: 'data, if you leave', line: 'What to ask a software vendor before you sign.' },
   'school-notices-paper-diary-to-whatsapp': { figure: 'Seen', label: 'not only sent', line: 'Where a paper diary loses a notice, and what to do.' },
-  'school-payroll-budget-planning': { figure: 'Roles', label: 'before names', line: 'Build the staff budget and test an increment.' },
   'teacher-impact-card-measuring-teaching-without-leaderboards': { figure: '2', label: 'people see it, no ranking', line: 'Why a private view is fairer than a public list.' },
   'udise-plus-data-export-made-simple': { figure: 'UDISE+', label: 'from one record', line: 'Why the yearly entry hurts, and how to make it lighter.' },
   'weekly-confidence-brief-dinner-table-questions': { figure: '3', label: 'questions at dinner', line: 'What to ask instead of “how was school?”' },
