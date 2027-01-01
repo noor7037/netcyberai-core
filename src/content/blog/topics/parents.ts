@@ -7,3 +7,4 @@ export { post as ptmInvitationMessageToParents } from '../ptm-invitation-message
 export { post as whatIsPenNumberStudent } from '../what-is-pen-number-student';
 export { post as bachchonKiMobileKiLatPehlePadhai } from '../bachchon-ki-mobile-ki-lat-pehle-padhai';
 export { post as keepGamesLockedUntilStudyIsDone } from '../keep-games-locked-until-study-is-done';
+export { post as scholarshipsForSchoolStudentsWhenToApply } from '../scholarships-for-school-students-when-to-apply';
