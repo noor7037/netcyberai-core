@@ -23,7 +23,13 @@ distinguishes the *shape* of a match:
    (the string, trimmed, ends in `?`) is not an assertion -- "Is the fee
    cap simply \"5% every year\"?" raises the number to negate it, it
    doesn't claim it. A rhetorical question is not a claim.
-4. Anything else needs a citation -- a URL, a `Source:`/`Sources:` line,
+5. In a blog guide (a file with `standard: 2,`, docs/website/BLOG_WRITING.md)
+   a fact is cited by a mark, `[^1]`, that points into the guide's own
+   `sources`. A number passes when a mark stands in the same block of the
+   guide (its table, timeline or example, however deep the number sits).
+   test/content/blog-standard.test.ts fails a mark that points at nothing,
+   and holds the cover's figure to one the guide itself states.
+6. Anything else needs a citation -- a URL, a `Source:`/`Sources:` line,
    a `SourceLink`, a `sources:` array entry, or a `checkedOn:` field --
    somewhere in the smallest enclosing block (the nearest brace-balanced
    `{...}`, or the enclosing `/* ... */` comment). That block is the
@@ -65,6 +71,8 @@ CLAIM_RE = re.compile(r"[0-9]+%|\u20b9[0-9]|\$[0-9]")
 CITATION_RE = re.compile(
     r"https?://|SourceLink|Sources?:|checkedOn:", re.IGNORECASE
 )
+GUIDE_RE = re.compile(r"^  standard: 2,$", re.M)
+GUIDE_MARK_RE = re.compile(r"\[\^[0-9]+\]")
 DERIVATION_RE = re.compile(r"[0-9]+\s*/\s*[0-9]+\s*=\s*[0-9.]+%")
 SQL_KEYWORD_RE = re.compile(
     r"\b(select|insert|update|delete|where|values|set_config|returning|from)\b",
@@ -235,6 +243,21 @@ def _is_sql_placeholder_shape(
     return bool(SQL_KEYWORD_RE.search(inner))
 
 
+def _is_cited_in_guide(
+    scope: tuple[int, int], text: str, spans: list[tuple[int, int, str]], starts: list[int]
+) -> bool:
+    """In a blog guide: a `[^1]` mark in this block or in a block around it,
+    never as far out as the guide itself (that would let one source cover
+    every number in the file)."""
+    while not GUIDE_RE.search(text[scope[0] : scope[1]]):
+        if scope[0] == 0:
+            return False
+        if GUIDE_MARK_RE.search(text[scope[0] : scope[1]]) or text[: scope[0]].endswith("\n  cover: "):
+            return True
+        scope = _enclosing_brace_block(scope[0], text, spans, starts)
+    return False
+
+
 def find_unsourced_claims(text: str) -> list[tuple[int, str]]:
     """Return (line_number, matched_text) for every claim lacking a source."""
     spans = _spans(text)
@@ -265,6 +288,8 @@ def find_unsourced_claims(text: str) -> list[tuple[int, str]]:
         scope = comment_scope if comment_scope else _enclosing_brace_block(start, text, spans, starts)
         scope_text = text[scope[0] : scope[1]]
         if CITATION_RE.search(scope_text) or DERIVATION_RE.search(scope_text):
+            continue
+        if not comment_scope and GUIDE_RE.search(text) and _is_cited_in_guide(scope, text, spans, starts):
             continue
 
         line_no = text.count("\n", 0, start) + 1
@@ -308,7 +333,19 @@ def main(argv: list[str]) -> int:
 
 
 def run_self_test() -> int:
+    guide = (
+        "export const post = {\n"
+        "  standard: 2,\n"
+        "  cover: { figure: '75%', label: 'needed' },\n"
+        "  body: [\n"
+        "    { type: 'timeline', points: [{ label: 'Fee is \u20b9320', detail: 'From the board.MARK' }, { label: 'Then \u20b9900' }] },\n"
+        "  ],\n"
+        "  sources: [{ label: 'The board', url: 'https://example.com' }],\n"
+        "};\n"
+    )
     cases: list[tuple[str, str, bool]] = [
+        ("a guide's number with a [^1] mark in the same block", guide.replace("MARK", "[^1]"), True),
+        ("a guide's number with no mark in its block, though the file has sources", guide.replace("MARK", ""), False),
         (
             "CSS value in a .tsx file",
             "export function Card() {\n"

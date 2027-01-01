@@ -1,5 +1,7 @@
+import { notFound } from 'next/navigation';
 import { blogPosts, getBlogPost } from '@/content/blog';
-import { renderOgCard } from '@/lib/og-card';
+import { renderBlogCover } from '@/lib/blog/og-cover';
+import { viewOf } from '@/lib/blog/view';
 import { ogImageSize } from '@/lib/seo';
 import { productName } from '@/lib/site-config';
 
@@ -13,5 +15,6 @@ export function generateStaticParams() {
 
 export default function Image({ params }: { params: { slug: string } }) {
   const post = getBlogPost(params.slug);
-  return renderOgCard({ eyebrow: `${productName} guide`, title: post?.title ?? `${productName} blog` });
+  if (!post) notFound();
+  return renderBlogCover(viewOf(post));
 }

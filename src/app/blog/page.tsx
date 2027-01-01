@@ -1,49 +1,38 @@
-import Link from 'next/link';
+import { BlogBrowser } from '@/components/blog/BlogBrowser';
 import { Container } from '@/components/ui/Container';
-import { Card } from '@/components/ui/Card';
-import { blogPosts } from '@/content/blog';
+import { blogTopics } from '@/content/blog/topics';
+import { cardOf } from '@/lib/blog/card';
+import { viewOf } from '@/lib/blog/view';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.blog);
 
+const newest = (topic: string): string => blogTopics.find((t) => t.id === topic)?.posts.map((p) => p.publishedOn).sort().pop() ?? '';
+
 export default function BlogIndexPage() {
-  const sorted = [...blogPosts].sort((a, b) => (a.publishedOn < b.publishedOn ? 1 : -1));
+  const topics = blogTopics
+    .filter((t) => t.posts.length > 0)
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      lead: t.lead,
+      cards: [...t.posts].sort((a, b) => (a.publishedOn < b.publishedOn ? 1 : a.publishedOn > b.publishedOn ? -1 : 0)).map((p) => cardOf(viewOf(p))),
+    }))
+    // The topic with the newest guide leads, so the page changes when something new is out.
+    .sort((a, b) => (newest(a.id) < newest(b.id) ? 1 : newest(a.id) > newest(b.id) ? -1 : 0));
 
   return (
-    <Container reading className="flex flex-col gap-8 py-12">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">Blog</h1>
-        <p className="text-lg text-slate">
-          The SchoolingRoot blog publishes practical guides for Indian school principals and staff
-          on WhatsApp fee automation, Haryana Form 6 compliance, digital certificate workflows,
-          and parent engagement that does not rely on ranking or comparing students. Rules,
-          dates and figures from a board or a government link to where we read them, with the day
-          we checked.
+    <Container className="flex flex-col gap-10 pb-20 pt-10 lg:pt-14">
+      <div className="flex max-w-3xl flex-col gap-4">
+        <h1 className="text-3xl font-extrabold tracking-tight text-sapphire sm:text-4xl">Guides for Indian schools</h1>
+        <p className="text-lg leading-relaxed text-slate">
+          Practical guides for principals, teachers, school offices and parents, grouped by the job in hand. Each one
+          opens with a short answer, then shows the steps, the dates or the message to send. Rules and figures from a
+          board or a government link to the page we read, with the day we read it.
         </p>
       </div>
-
-      <div className="flex flex-col gap-4">
-        {sorted.map((post) => (
-          <Link key={post.slug} href={`/blog/${post.slug}`}>
-            <Card className="transition-shadow hover:shadow-md">
-              <p className="text-xs text-slate/70">
-                {new Date(post.publishedOn).toLocaleDateString('en-IN', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </p>
-              <h2 className="mt-1 text-lg font-semibold text-sapphire">{post.title}</h2>
-              <p className="mt-2 text-sm text-slate">{post.description}</p>
-            </Card>
-          </Link>
-        ))}
-      </div>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.blog)) }}
-      />
+      <BlogBrowser topics={topics} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.blog)) }} />
     </Container>
   );
 }

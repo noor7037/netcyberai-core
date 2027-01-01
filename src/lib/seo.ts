@@ -128,9 +128,9 @@ export const pageMeta = {
   },
   blog: {
     path: '/blog',
-    title: 'Blog',
+    title: 'Guides for Indian schools',
     description:
-      'Guides on WhatsApp fee automation, Haryana Form 6 compliance, certificate workflows, and non-demotivating student recognition, for Indian school principals.',
+      'Short, sourced guides for Indian schools and parents: fees, admissions, certificates, CBSE attendance and registration, UDISE+, AI for teachers and learning.',
   },
   registerSchool: {
     path: '/register-school',
@@ -247,9 +247,15 @@ export function absoluteUrl(path: string): string {
 }
 
 export function buildMetadata(
-  input: PageMetaInput & { type?: 'website' | 'article'; publishedTime?: string }
+  input: PageMetaInput & {
+    type?: 'website' | 'article';
+    publishedTime?: string;
+    modifiedTime?: string;
+    // The same page in the other language (a Hindi guide and its English one name each other).
+    counterpart?: { path: string; language: 'en' | 'hi' };
+  }
 ): Metadata {
-  const { path, title, description, absoluteTitle = false, type = 'website', publishedTime, language } = input;
+  const { path, title, description, absoluteTitle = false, type = 'website', publishedTime, modifiedTime, language, counterpart } = input;
   const url = absoluteUrl(path);
   const locale = language === 'hi' ? 'hi_IN' : ogLocale;
   const pageLanguage = language === 'hi' ? 'hi-IN' : siteLanguage;
@@ -268,7 +274,7 @@ export function buildMetadata(
   // Every other page names its own card under /og.
   const openGraph =
     type === 'article'
-      ? { ...shared, type: 'article' as const, publishedTime }
+      ? { ...shared, type: 'article' as const, publishedTime, ...(modifiedTime ? { modifiedTime } : {}) }
       : {
           ...shared,
           type: 'website' as const,
@@ -278,7 +284,13 @@ export function buildMetadata(
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url, languages: { [pageLanguage]: url } },
+    alternates: {
+      canonical: url,
+      languages: {
+        [pageLanguage]: url,
+        ...(counterpart ? { [counterpart.language === 'hi' ? 'hi-IN' : siteLanguage]: absoluteUrl(counterpart.path) } : {}),
+      },
+    },
     openGraph,
     twitter: { card: 'summary_large_image' },
   };
@@ -529,11 +541,11 @@ export function howToJsonLd(input: { name: string; description: string; steps: H
   };
 }
 
-export function faqPageJsonLd(items: { question: string; answer: string }[]): JsonLd {
+export function faqPageJsonLd(items: { question: string; answer: string }[], language?: 'hi'): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: siteLanguage,
+    inLanguage: language === 'hi' ? 'hi-IN' : siteLanguage,
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -570,30 +582,52 @@ export function entityMentions(text: string): JsonLd[] {
 
 const DATES: Readonly<Record<string, string>> = pageDates;
 
-export function articleJsonLd(article: {
+// A blog post (the BlogPosting type is an Article). Its dates are the post's own: published, and the day it was really
+// updated when it says one; a post of the first format falls back to the day its file changed.
+export function blogPostingJsonLd(article: {
   path: string;
   title: string;
   description: string;
   publishedOn: string;
+  modifiedOn?: string;
+  language: 'en' | 'hi';
+  section: string;
+  keyword?: string;
+  author: { kind: 'team' | 'person'; name: string; role: string; url?: string };
+  // The pages it cites, as the Sources list shows them.
+  sources: { label: string; url: string; publisher?: string }[];
+  translation?: string;
+  words: number;
   // The article's words, for the entities it names.
-  text?: string;
+  text: string;
 }): JsonLd {
   const url = absoluteUrl(article.path);
-  const mentions = entityMentions(article.text ?? '');
+  const mentions = entityMentions(article.text);
+  const { author } = article;
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: article.title,
     description: article.description,
     datePublished: article.publishedOn,
-    // The day the article last changed (scripts/page_dates.py, from git), never earlier than it was published.
-    dateModified: [DATES[article.path], article.publishedOn].filter(Boolean).sort().pop(),
-    inLanguage: siteLanguage,
+    dateModified: article.modifiedOn ?? [DATES[article.path], article.publishedOn].filter(Boolean).sort().pop(),
+    inLanguage: article.language === 'hi' ? 'hi-IN' : siteLanguage,
     mainEntityOfPage: url,
     url,
     image: absoluteUrl(`${article.path}/opengraph-image`),
-    author: organizationRef,
-    publisher: organizationRef,
+    articleSection: article.section,
+    wordCount: article.words,
+    ...(article.keyword ? { keywords: article.keyword } : {}),
+    author:
+      author.kind === 'person'
+        ? { '@type': 'Person', name: author.name, jobTitle: author.role, ...(author.url ? { url: author.url } : {}), worksFor: organizationRef }
+        : { '@type': 'Organization', name: author.name, url: siteUrl, parentOrganization: organizationRef },
+    publisher: { ...organizationRef, logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/512') } },
+    isPartOf: { '@type': 'Blog', name: `${productName} blog`, url: absoluteUrl('/blog') },
+    ...(article.sources.length
+      ? { citation: article.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url, ...(s.publisher ? { publisher: { '@type': 'Organization', name: s.publisher } } : {}) })) }
+      : {}),
+    ...(article.translation ? { workTranslation: { '@type': 'BlogPosting', url: absoluteUrl(article.translation) } } : {}),
     ...(mentions.length ? { mentions } : {}),
   };
 }

@@ -92,7 +92,12 @@ export function GET() {
     ...freeTools.map((t) => `- **${t.name}** (${absoluteUrl(`/free-tools/${t.slug}`)}): ${t.description}`),
     '',
     '## Guides & Articles',
-    ...blogPosts.map((post) => `- **${post.title}** (${absoluteUrl(`/blog/${post.slug}`)}): ${post.description}`),
+    // A guide gives its short answer, the day its facts were checked and where it read them; an older post its summary.
+    ...blogPosts.map((post) =>
+      post.standard === 2
+        ? `- **${post.title}** (${absoluteUrl(`/blog/${post.slug}`)}): ${post.answerFirst} Facts checked ${post.factsCheckedOn}. Sources: ${post.sources.map((s) => `${s.label}, ${s.publisher} (${s.url})`).join('; ')}`
+        : `- **${post.title}** (${absoluteUrl(`/blog/${post.slug}`)}): ${post.description}`
+    ),
     '',
   ];
 
