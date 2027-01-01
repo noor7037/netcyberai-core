@@ -158,14 +158,14 @@ describe('the menu: Home, Frequent work, then All modules (C235-B)', () => {
     }
   });
 
-  it('the shell’s menu reaches every module for exactly the roles that reached it before: the Dashboard for the office only, as before', () => {
+  it('the shell’s menu reaches every module for exactly the roles that reached it before; the Dashboard has no item, its numbers are on My Day (C688)', () => {
     const reach = (role: SchoolRole) => {
       const menu = schoolShellMenu(buildNavigation(role, full), role);
       return new Set([...menu.home, ...menu.frequent, ...menu.groups.flatMap((g) => g.items)].map((i) => i.href));
     };
     const reached = Object.fromEntries(SCHOOL_ROLES.map((role) => [role, reach(role)])) as Record<SchoolRole, Set<string>>;
     for (const m of MODULE_REGISTRY) {
-      const before = m.roles.filter((role) => m.id !== 'dashboard' || office(role));
+      const before = m.id === 'dashboard' ? [] : m.roles;
       expect(SCHOOL_ROLES.filter((role) => reached[role].has(m.href)), m.id).toEqual(SCHOOL_ROLES.filter((role) => before.includes(role)));
     }
     // Nothing else is offered but My Day, the office's Settings and the tasks of Frequent work.
@@ -173,7 +173,7 @@ describe('the menu: Home, Frequent work, then All modules (C235-B)', () => {
     for (const role of SCHOOL_ROLES) for (const href of reached[role]) expect(known.has(href), `${role} ${href}`).toBe(true);
     expect(SCHOOL_ROLES.filter((role) => reached[role].has('/app/settings'))).toEqual(['principal', 'school_admin']);
     for (const role of SCHOOL_ROLES) expect(schoolShellMenu(buildNavigation(role, full), role).home[0].href).toBe('/app/my-day');
-    // All modules is the seven groups after Home, in order; the Home group's Dashboard sits with the Home items.
+    // All modules is the seven groups after Home, in order.
     expect(schoolShellMenu(buildNavigation('principal', full), 'principal').groups.map((g) => g.id)).toEqual(['school-people', 'teaching-learning', 'parent-engagement', 'finance', 'records-compliance', 'ai-intelligence', 'help']);
     // The teacher's phone bottom bar is unchanged: My Day and the day-to-day modules.
     expect(schoolShellMenu(buildNavigation('teacher', full), 'teacher').bottom?.map((i) => i.href)).toEqual(['/app/my-day', '/app/attendance', '/app/homework', '/app/pulse']);

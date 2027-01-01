@@ -221,11 +221,14 @@ describe('hero band', () => {
 });
 
 describe('the live dashboards', () => {
-  it('office: hero, the tiles in their groups, the attention list with its reasons, charts with a table and quick actions, from the given facts only', () => {
+  it('office: the tiles in their groups, the attention list with its reasons, charts with a table and quick actions, from the given facts only', () => {
     const html = render(h(OfficeDashboardView, { data: officeDashboardFixture, now: NOW }));
     const model = dashboardModel(officeDashboardFixture.facts);
-    expect(html).toContain('Illustrative Public School');
-    expect(html).toContain('4 things need you today'); // classes not marked, overdue fees, consent, held messages
+    // A part of My Day (C688): under the cards, which say the greeting and how much waits. It repeats neither.
+    expect(html).toContain('id="numbers"');
+    expect(html).toContain('>The school in numbers</h2>');
+    expect(html).not.toContain('<h1');
+    expect(html).not.toContain('need you today');
     for (const label of ['Classes marked today', 'Active students', 'Fees overdue', 'Homework checked', 'WhatsApp messages']) expect(html).toContain(label);
     for (const group of ['Today', 'Money', 'Learning', 'Parents', 'Running the school']) expect(html).toContain(`>${group}</h2>`);
     expect(html).toContain('14 of 16'); // classes marked today
@@ -253,7 +256,7 @@ describe('the live dashboards', () => {
     expect(withoutFees).not.toContain('Fees');
     expect(withoutFees).not.toContain('₹');
     expect(withoutFees).not.toContain('>Money</h2>');
-    expect(withoutFees).toContain('3 things need you today');
+    expect((withoutFees.match(/data-attention="/g) ?? []).length).toBe(3);
   });
 
   it('office, the table view of a chart: every row is said in words and links to its rows', () => {
@@ -274,8 +277,8 @@ describe('the live dashboards', () => {
 
   it('office, nothing set up yet: it says what is missing, and no number is made up', () => {
     const html = render(h(OfficeDashboardView, { data: officeDashboardEmptyFixture, now: NOW }));
-    expect(html).toContain('Nothing needs you right now.');
-    expect(html).toContain('Nothing needs attention right now.');
+    // With nothing to ask for there is no attention list, rather than a list that says it is empty.
+    expect(html).not.toContain('Needs your attention');
     expect((html.match(/Not set up yet/g) ?? []).length).toBe(5); // classes, students, two fee tiles, the budget
     expect(html).toContain('No fee has been raised yet.');
     expect(html).toContain('No monthly budget is set yet');
@@ -286,7 +289,7 @@ describe('the live dashboards', () => {
 
   it('office in Hindi: the same screen, every word from the message files', () => {
     const html = render(h(OfficeDashboardView, { data: officeDashboardFixture, lang: 'hi', now: NOW }));
-    expect(html).toContain('आज 4 काम आपका इंतज़ार कर रहे हैं');
+    expect(html).toContain('आँकड़ों में स्कूल');
     expect(html).toContain('इन पर ध्यान दें');
     expect(html).toContain('16 में से 14');
     expect(html).toContain('17 फ़ीस प्रविष्टियों की तारीख़ निकल चुकी है');

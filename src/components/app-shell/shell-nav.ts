@@ -32,8 +32,9 @@ export function toShellGroups(nav: Navigation, lang: Lang = 'en'): ShellGroup[] 
 
 
 // The school app's menu (C235-B), like a school app's menu is read: the Home
-// items (My Day, everyone's home, docs/19 rule 2; the Dashboard and Settings
-// for the office, who alone open them from here), then the role's Frequent
+// items (My Day, everyone's home, docs/19 rule 2, which holds the office's
+// numbers too, so the Dashboard has no item of its own (C688); Settings for
+// the office, who alone open it from here), then the role's Frequent
 // work, then All modules: every module of the role under its group. The
 // teacher's phone keeps its bottom bar: My Day and the day-to-day modules.
 export type SchoolShellMenu = { home: ShellItem[]; frequent: ShellItem[]; groups: ShellGroup[]; bottom?: ShellItem[] };
@@ -43,7 +44,7 @@ export function schoolShellMenu(nav: Navigation, role: SchoolRole, lang: Lang = 
   const settings: ShellItem = { href: '/app/settings', label: t(lang, 'shell.settings'), icon: 'operations' };
   const groups = toShellGroups(nav, lang);
   const homeModules = groups.find((g) => g.id === 'home')?.items ?? [];
-  const home = [myDay, ...homeModules.filter((i) => office || i.href !== '/app/dashboard'), ...(office ? [settings] : [])];
+  const home = [myDay, ...homeModules.filter((i) => i.href !== '/app/dashboard'), ...(office ? [settings] : [])];
   const bottom =
     shellForRole(role) === 'teacher'
       ? [myDay, ...bottomNavItems(nav).map((i) => toShellItem(i, lang)).filter((i) => i.href !== '/app/dashboard')].slice(0, 4)

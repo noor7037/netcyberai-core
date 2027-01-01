@@ -111,6 +111,15 @@ describe('telling parents on WhatsApp (C351)', () => {
   it('nothing before the class is published', async () => {
     expect(await preview()).toBe('not_published');
     expect(await send()).toEqual({ ok: false, reason: 'not_published' });
+    // C688: the publish box asks first who will be told. The same rules as after publishing, for the version it would
+    // be; nothing is written, and only the people who may tell parents are answered.
+    const before = (who: Who = office) => as(who, (c, a) => tellParentsPreview(c, a, X1, C6A, { before: true }));
+    const r = await before();
+    if (typeof r === 'string') throw new Error(r);
+    expect([r.version, r.will, r.wont]).toEqual([1, 2, 4]);
+    expect(r.children.find((c) => c.studentId === S1)).toMatchObject({ sent: false, guardians: [{ will: true }, { will: true }] });
+    for (const [who, answer] of [[{ role: 'academic_coordinator', user: COORDINATOR, school: A }, 'not_allowed'], [{ role: 'teacher', user: TEACHER, school: A }, 'not_allowed'], [{ role: 'principal', user: B_PRINCIPAL, school: B }, 'not_found']] as const) expect(await before(who)).toBe(answer);
+    expect([await jobs(), (await q(`select count(*)::int as n from marking_report_links`))[0].n, (await q(`select count(*)::int as n from exam_publications`))[0].n]).toEqual([[], 0, 0]);
     await db.pg.exec(`
       insert into marks (school_id, exam_id, subject_id, paper_id, component, student_id, kind, score, max_score, entered_by)
         select '${A}', '${X1}', '${MATH}', '${PP1}', 'marks', s, 'score', 40, 0, '${TEACHER}' from unnest(array['${S1}', '${S2}', '${S3}', '${S4}']::uuid[]) s;

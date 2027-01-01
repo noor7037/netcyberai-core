@@ -1,4 +1,5 @@
 import type { ColorToken } from '@/lib/contracts/modules';
+import type { TodayCardType } from '@/lib/contracts/today-cards';
 import type { CsvValue } from '@/lib/export/csv';
 import { minorToRupees } from '@/lib/fees/money';
 import { isMessageKey, t, tCount, type Lang, type MessageKey } from '@/lib/i18n';
@@ -113,6 +114,24 @@ export function dashboardModel(facts: readonly FactResult[]): DashboardModel {
     charts,
   };
 }
+
+// My Day stands above the numbers (C688) and its cards already ask for most of these: the card that asks for each.
+// A fact with no card of its own (a message that failed, answers written and waiting) is asked for by the list here.
+const CARD_ASKS: Partial<Record<FactId, TodayCardType>> = {
+  'attendance.classes_unmarked': 'attendance-school',
+  'proxy.uncovered_today': 'periods-uncovered',
+  'complaints.overdue': 'complaints-overdue',
+  'notices.waiting': 'notices-waiting',
+  'staff.leave_waiting': 'leave-waiting',
+  'fees.upi_to_verify': 'payments-to-verify',
+  'fees.promises_due': 'promises-due',
+  'fees.overdue': 'fees-overdue',
+  'followups.open': 'followups-open',
+  'students.waiting_consent': 'consent-waiting',
+  'messages.held': 'messages-held',
+  'tickets.waiting': 'tickets-waiting',
+};
+export const attentionBesideCards = (attention: readonly FactResult[], cards: readonly TodayCardType[]): FactResult[] => attention.filter((f) => !cards.some((c) => CARD_ASKS[f.id] === c));
 
 // The number an attention item's sentence says ("2 fee entries are overdue"): how many things ask for THIS
 // reader. Where a fact says that itself (`attentionCount`: the leave requests the reader may decide, not their

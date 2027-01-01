@@ -76,7 +76,7 @@ describe('the onboarding checklist, from an empty school', () => {
       teachers: '/app/staff',
       syllabus: '/app/syllabus',
       students: '/app/students',
-      fees: '/app/fees',
+      fees: '/app/fees?tab=plans',
       timetable: '/app/timetable',
       logo: '/app/settings',
     });
