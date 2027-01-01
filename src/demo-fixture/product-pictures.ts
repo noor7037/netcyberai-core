@@ -143,7 +143,6 @@ export const EXAMPLE_STUDENTS = 300;
 export const schoolHomePicture = {
   school: EXAMPLE_SCHOOL,
   greeting: 'Good morning · Monday, 11 January 2027',
-  needs: 4,
   measures: {
     present: { value: 94, detail: '376 of 400 children marked', change: '▲ 1 point' },
     collected: { value: 218_700_00, detail: '55 receipts this week', change: '▲ ₹42,500' },
@@ -152,11 +151,12 @@ export const schoolHomePicture = {
     syllabus: { value: 62, detail: 'Planned by now: 65', change: null },
   },
   homeworkDone: { done: 311, checked: 384 },
-  attention: [
-    { fact: 'attendance.classes_unmarked', count: 2 },
-    { fact: 'staff.leave_waiting', count: 1 },
-    { fact: 'fees.overdue', count: 23 },
-    { fact: 'students.waiting_consent', count: 12 },
+  // My Day's cards, by the app's own card names.
+  cards: [
+    { card: 'attendance-school', count: 2 },
+    { card: 'payments-to-verify', count: 3 },
+    { card: 'leave-waiting', count: 1 },
+    { card: 'consent-waiting', count: 12 },
   ],
   // The Today tab: each class's share in school.
   classes: [
