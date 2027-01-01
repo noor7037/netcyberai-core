@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { features } from '@/content/features/school';
+import { moduleStatus } from '@/content/module-status';
 import { FAMILY_FEATURE_SLUGS, SCHOOL_FEATURE_SLUGS } from '@/content/features/types';
 
 const all: string[] = [...SCHOOL_FEATURE_SLUGS, ...FAMILY_FEATURE_SLUGS];
@@ -11,7 +12,6 @@ const texts = (f: (typeof features)[number]) => [
   f.metaDescription,
   ...f.howItWorks.flatMap((s) => [s.title, s.detail]),
   ...f.whatYouGet,
-  ...f.whoUsesIt.flatMap((w) => [w.role, w.text]),
   ...f.faqs.flatMap((q) => [q.question, q.answer]),
 ];
 
@@ -22,7 +22,9 @@ describe('school feature pages', () => {
   for (const f of features) {
     it(f.slug, () => {
       expect(f.audience).toBe('school');
-      expect(f.module).toBeTruthy();
+      // A page says "available" only of a module a school can open (src/content/module-status.ts).
+      expect(f.stage).toBeTruthy();
+      expect(['live', 'partial']).toContain(moduleStatus[f.module as keyof typeof moduleStatus].status);
       expect(f.metaDescription.length).toBeLessThanOrEqual(160);
       expect(f.howItWorks.length).toBeGreaterThanOrEqual(4);
       expect(f.howItWorks.length).toBeLessThanOrEqual(6);

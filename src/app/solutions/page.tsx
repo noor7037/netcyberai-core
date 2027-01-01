@@ -1,55 +1,45 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
-import { EyebrowOnDark, SectionHeading } from '@/components/visual/Primitives';
 import { CatalogGrid } from '@/components/catalog/CatalogGrid';
-import { RoleExplorer } from '@/components/home/RoleExplorer';
+import { PageTop, QuietLink } from '@/components/catalog/parts';
 import { CTASection } from '@/components/home/CTASection';
-import { solutions } from '@/content/catalog';
+import { pageLink } from '@/content/page-links';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.solutions);
 
-const ROLE_SLUGS = ['principal', 'school-admin', 'teacher', 'finance', 'admissions', 'families'];
+const PEOPLE = ['/solutions/principal', '/solutions/school-admin', '/solutions/teacher', '/solutions/admissions', '/products/fees-billing', '/topperroot'];
+const SCHOOLS = ['/solutions/budget-private-schools', '/solutions/cbse', '/solutions/multi-school'];
 
 export default function SolutionsPage() {
   return (
     <>
-      <section aria-labelledby="solutions-title" className="relative overflow-hidden bg-midnight text-white">
-        <div aria-hidden="true" className="nca-mesh-dark absolute inset-0" />
-        <div aria-hidden="true" className="nca-spectrum-bar absolute inset-x-0 top-0 h-1" />
-        <Container className="relative flex flex-col gap-5 py-16">
-          <EyebrowOnDark tone="action">Solutions</EyebrowOnDark>
-          <h1 id="solutions-title" className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Built around who actually uses it
-          </h1>
-          <p className="max-w-3xl text-lg opacity-90">
-            The same platform, shaped around each real role&apos;s own daily reality — not one generic dashboard for
-            everyone. A principal, a school admin, a teacher, and a finance lead each open SchoolingRoot to a different
-            first screen, built around what that person actually needs to do that day.
-          </p>
-          <div className="flex flex-wrap gap-3">
+      <PageTop
+        label="Who it is for"
+        title="Start from your own day"
+        lead="A principal, a clerk and a teacher need different things at 8 in the morning. Pick who you are, and see what your first hour looks like."
+        actions={
+          <>
             <Button href="/book-demo" variant="secondary">
               Book a demo
             </Button>
-            <Button href="/book-demo#pilot" variant="outlineLight">
-              Start with a few classes
-            </Button>
-          </div>
-        </Container>
-      </section>
-      <section className="bg-off-white">
-        <Container className="flex flex-col gap-12 py-16">
-          <div className="flex flex-col gap-6">
-            <SectionHeading eyebrow="By role" tone="product" title="For each person in the school" />
-            <CatalogGrid pages={solutions.filter((s) => ROLE_SLUGS.includes(s.slug))} base="/solutions" />
-          </div>
-          <div className="flex flex-col gap-6">
-            <SectionHeading eyebrow="By school type" tone="achievement" title="For the kind of school you run" />
-            <CatalogGrid pages={solutions.filter((s) => !ROLE_SLUGS.includes(s.slug))} base="/solutions" />
-          </div>
-        </Container>
-      </section>
-      <RoleExplorer />
+            <QuietLink href="/compare/school-day">A school day, before and after</QuietLink>
+          </>
+        }
+      />
+      {[
+        { id: 'people', title: 'Who you are', hrefs: PEOPLE },
+        { id: 'schools', title: 'The kind of school you run', hrefs: SCHOOLS },
+      ].map((g, i) => (
+        <section key={g.id} aria-labelledby={`${g.id}-title`} className={i % 2 === 0 ? 'bg-white' : 'bg-off-white'}>
+          <Container className="py-14">
+            <h2 id={`${g.id}-title`} className="mb-6 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+              {g.title}
+            </h2>
+            <CatalogGrid links={g.hrefs.map(pageLink)} />
+          </Container>
+        </section>
+      ))}
       <CTASection />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.solutions)) }} />
     </>

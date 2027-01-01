@@ -4,46 +4,8 @@ import type { FeatureDetail } from './types';
 // sentence follows the built Family app: the Draw tab (src/components/family/draw), the Future tab and career hub
 // (src/lib/family/future-listings.ts, src/lib/family/careers), the parent area and Learning Vault
 // (src/components/family/ParentArea.tsx, the vault page), School Link (src/lib/family/school.ts, src/lib/school-link) and
-// the first steps (src/components/family/FirstSteps.tsx). No price is written: "Ask us about Family plans".
+// the first steps (src/components/family/FirstSteps.tsx). No price is written here: /topperroot says what is true today.
 export const features: FeatureDetail[] = [
-  {
-    slug: 'draw-studio',
-    audience: 'family',
-    name: 'Draw studio',
-    blurb: 'A drawing table for every child',
-    icon: 'sparkle',
-    tone: 'achievement',
-    title: 'A drawing studio that stays on the phone',
-    lead: 'The Draw tab is a painting and drawing table with pencils, brushes, crayons, watercolour, shapes, stickers and layers. Guided pages tie drawing to what the child is studying, and the drawings stay on the child’s own phone. Finished work is saved in My drawings, and the child can send it to the tutor with a question.',
-    metaDescription: 'TopperRoot’s Draw tab: pencils, brushes, crayons, watercolour, stickers and layers, and guided pages tied to a child’s studies. Drawings stay on the phone.',
-    howItWorks: [
-      { title: 'Open the Draw tab', detail: 'The child opens a free page and picks a pencil, brush, marker, highlighter, crayon or watercolour, a colour of their own choosing, and a paper: plain, ruled, squared or dotted.' },
-      { title: 'Add shapes, words and stickers', detail: 'Lines, boxes, circles, triangles, stars and arrows, a fill for colouring areas, a word placed on the page, and stickers that can be moved, turned and resized.' },
-      { title: 'Try a guided page', detail: 'Pages for the child’s class ask them to draw and label what a lesson is about. The outline stays on screen, and the colours offered suit the picture.' },
-      { title: 'Listen along', detail: 'For young children the page can read its steps aloud and play gentle sounds. A tap turns the sound off, and the words can always be read.' },
-      { title: 'Keep it or send it', detail: 'A drawing is saved in My drawings on the phone. If the child wants help, they send it to the tutor with a question, for example “What is this shape?”.' },
-    ],
-    whatYouGet: [
-      'A full art table: pencil, brush, marker, highlighter, crayon, watercolour, eraser, undo and redo',
-      'Stickers, shapes, words and layers to make a picture feel finished',
-      'Guided pages tied to the child’s class and what they study',
-      'Read-aloud steps and sounds for young children, which they can turn off',
-      'A daily limit on new drawings, so art stays a treat',
-      'Drawings kept only on the phone, shared with the tutor only when the child sends one',
-    ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Draws freely, follows a guided page, and asks the tutor about a drawing.' },
-      { role: 'Parent', text: 'Sees how many guided pages were finished, never the drawings, and can allow the pages that need a parent’s say.' },
-      { role: 'School', text: 'Nothing is shared with a school. The drawings belong to the family.' },
-    ],
-    faqs: [
-      { question: 'Where are the drawings kept?', answer: 'On the child’s own phone. They are not stored on our servers. The tutor sees a drawing only when the child sends it.' },
-      { question: 'Can a parent see the drawings?', answer: 'The parent area shows only a count of finished guided pages, this week and in all. No drawing is shown, marked or scored.' },
-      { question: 'Is there a daily limit?', answer: 'Yes. There is a limit on how many new drawings a child can start in a day. It is set by SchoolingRoot for every family, not by the parent. At the limit, drawings already made still open and can be finished.' },
-      { question: 'Do some pages need a parent?', answer: 'A few guided pages ask about family or show clothes from history. They stay locked until a parent allows them in the parent area.' },
-    ],
-    related: ['family-ai-tutor', 'parent-controls-progress', 'family-app-getting-started'],
-  },
   {
     slug: 'future-careers-exams-schemes',
     audience: 'family',
@@ -51,8 +13,9 @@ export const features: FeatureDetail[] = [
     blurb: 'Careers, entrance exams, scholarships',
     icon: 'career',
     tone: 'intelligence',
+    job: 'home',
     title: 'Careers, entrance exams and scholarships',
-    lead: 'The Future tab shows careers with step-by-step roadmaps from the child’s class, entrance exams, and scholarships and government schemes. Every entry is reviewed by a person before families see it. Each card links to the official site, so families can check the notice themselves.',
+    lead: 'What can my child become, and what should we do now? Career roadmaps from your child’s class, entrance exams, scholarships and government schemes, each checked by a person before you see it.',
     metaDescription: 'TopperRoot’s Future tab: career roadmaps from your child’s class, entrance exams, scholarships and government schemes, each one reviewed before it shows.',
     howItWorks: [
       { title: 'Start from the child’s class', detail: 'The tab uses the class and state saved for the child, so a younger child sees what to prepare for and an older child sees what is open now.' },
@@ -69,18 +32,13 @@ export const features: FeatureDetail[] = [
       'A link to the official site on each card, so the family can check the notice itself',
       'Nothing shown until a person has reviewed it, and entries whose review is too old drop out of view',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Looks at careers, sees what to start now, and learns what each path needs.' },
-      { role: 'Parent', text: 'Plans for exams and scholarships early and gets a reminder before a form closes.' },
-      { role: 'School', text: 'Teachers can point families to one place for the next step after Class 10.' },
-    ],
     faqs: [
       { question: 'Who checks what families see?', answer: 'A person reviews each entry before it shows. An entry that is not approved, or whose review is too old, is not shown.' },
       { question: 'Is it the final word on dates and rules?', answer: 'No. It is general guidance. Each card links to the official site, and the family should check the official notice before applying.' },
       { question: 'Does it know my state?', answer: 'Where state entries are built, yes. The state saved for the child is used. Where there is nothing for a class yet, the tab says so.' },
       { question: 'Does it take personal details?', answer: 'Only the class and the state are used. No caste, income or gender is asked for or kept.' },
     ],
-    related: ['family-ai-tutor', 'parent-controls-progress', 'family-app-getting-started'],
+    related: ['study-chapters-labs', 'parent-controls-progress', 'family-ai-tutor'],
   },
   {
     slug: 'parent-controls-progress',
@@ -89,8 +47,9 @@ export const features: FeatureDetail[] = [
     blurb: 'See progress and stay in control',
     icon: 'parent',
     tone: 'trust',
+    job: 'home',
     title: 'Parent area: progress, consent and control',
-    lead: 'One family account holds several children, each with their own class, language and profile. A parent PIN opens the parent area, where the family sees progress, reports and the child’s saved work, and decides what is switched on. A six-digit PIN keeps settings and account deletion with the parent.',
+    lead: 'Behind your own PIN you see what each child studied this week, what they asked the tutor and what is switched on. You can clear or delete any of it.',
     metaDescription: 'TopperRoot’s parent area, opened by PIN: one account for several children, progress, weekly reports, consent switches, the Learning Vault and data deletion.',
     howItWorks: [
       { title: 'One account, several children', detail: 'Add each child with a first name, class, board, state and language. Switch between children in the parent area.' },
@@ -107,18 +66,13 @@ export const features: FeatureDetail[] = [
       'A finished-drawings count and a switch for the guided drawing pages that need a parent',
       'Data controls: delete a child’s answers, remove a child, or delete the whole account',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Learns in their own profile, in their own class and language, and can use their own phone.' },
-      { role: 'Parent', text: 'Sees how the child is doing, decides what is on, and can clear or delete data at any time.' },
-      { role: 'School', text: 'A connected school adds attendance, homework, notices and marks to what the parent sees (see School Link).' },
-    ],
     faqs: [
       { question: 'Can I see what my child asks the tutor?', answer: 'Yes. The Learning Vault in the parent area lists each child’s conversations with the tutor by subject, with the child’s questions and a count of files attached. It opens only behind your parent PIN, never on a child’s own phone. The weekly report itself uses counts and chapter names only.' },
       { question: 'Can I delete my child’s data?', answer: 'Yes. In the parent area you can clear a child’s saved questions, answers and files in the Learning Vault, delete a child’s answers, remove a child with all their answers and progress, or delete the whole account with every child. Each asks you to confirm, and none can be undone.' },
       { question: 'Does the tutor get my child’s name?', answer: 'No. Explanations are written by AI, and the child’s name is never sent to it. The app keeps no surname, photo, phone number or Aadhaar number of the child, shows no ads and sells nothing.' },
       { question: 'Who decides what is switched on?', answer: 'The parent gives or withdraws each consent, switches read-aloud for a child, and allows the guided drawing pages that need a parent. Some limits, such as the daily number of new drawings, are set by SchoolingRoot for every family.' },
     ],
-    related: ['school-link', 'family-app-getting-started', 'draw-studio'],
+    related: ['school-link', 'family-ai-tutor', 'study-chapters-labs'],
   },
   {
     slug: 'school-link',
@@ -127,8 +81,9 @@ export const features: FeatureDetail[] = [
     blurb: 'Connect TopperRoot to your school',
     icon: 'link',
     tone: 'communication',
-    title: 'Link TopperRoot to your child’s school',
-    lead: 'A family whose school uses SchoolingRoot connects with a one-time code from the school and sees that child’s attendance, homework, notices, marks and timetable. The school’s own rules decide what a parent may see. The school office makes the code for one guardian, and it works only once.',
+    job: 'home',
+    title: 'School Link: join TopperRoot to your school',
+    lead: 'If your child’s school uses SchoolingRoot, the office gives you a one-time code. Type it once, and today’s attendance, homework, notices, timetable and results appear beside your child’s own learning.',
     metaDescription: 'School Link connects TopperRoot to a SchoolingRoot school with a one-time code: attendance, homework, notices, marks and timetable, under school rules.',
     howItWorks: [
       { title: 'The school gives a code', detail: 'The school office makes a single-use code for one guardian. It works one time and then it is spent.' },
@@ -145,55 +100,12 @@ export const features: FeatureDetail[] = [
       'Tonight’s practice made from what the class covered today',
       'The school’s information read from the school itself, not copied into the family record',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Practises tonight what the class covered that day.' },
-      { role: 'Parent', text: 'Sees only their own child’s school information, read only, in one app.' },
-      { role: 'School', text: 'Gives the code, keeps its own rules about what parents may see, and can end a link.' },
-    ],
     faqs: [
       { question: 'Do I need a school to use TopperRoot?', answer: 'No. TopperRoot works fully without a school. Connecting only adds the school’s information on top of your child’s own learning.' },
       { question: 'Can the school read my child’s tutor chats?', answer: 'No. Tutor chats stay in your parent area. If you answer a daily message from the school, the teacher sees your answer.' },
       { question: 'My school does not use SchoolingRoot. What now?', answer: 'You do not need a code. Add your child and start learning. If your school joins later, ask the office for a code.' },
       { question: 'What happens if I disconnect?', answer: 'The school’s information leaves the app straight away. Your child’s learning and progress stay.' },
     ],
-    related: ['parent-controls-progress', 'family-app-getting-started', 'family-ai-tutor'],
-  },
-  {
-    slug: 'family-app-getting-started',
-    audience: 'family',
-    name: 'Getting started',
-    blurb: 'Set up in a few minutes',
-    icon: 'play',
-    tone: 'action',
-    title: 'Getting started with TopperRoot',
-    lead: 'A parent signs in with an email code, adds each child and chooses their class and language, and the child starts learning. It works on the web and as an Android app, in English and Hindi, with or without a school.',
-    metaDescription: 'Start TopperRoot in a few minutes: sign in with an email code, add your child, choose class and language, and begin. Web and Android, Hindi and English.',
-    howItWorks: [
-      { title: 'Sign in with your email', detail: 'No password. We send a six-digit code to your email, which works for ten minutes.' },
-      { title: 'Read and agree', detail: 'A short page says what is kept and what never is. Nothing about a child is kept before the parent agrees.' },
-      { title: 'Set a parent PIN', detail: 'The PIN keeps the parent area for you only, even when your child uses the phone.' },
-      { title: 'Add your child', detail: 'Give a first name only, then class, board, state and language. For the senior classes, choose a stream. Add more children whenever you like.' },
-      { title: 'The child starts learning', detail: 'The child opens their subjects, asks the tutor, studies chapters, practises English, draws and explores the future. A child with their own phone links it with a code.' },
-    ],
-    whatYouGet: [
-      'One account for the whole family, on the web and as an Android app',
-      'The app in English or Hindi, with explanations in English, Hindi or Hinglish',
-      'Each child in their own class, board and state',
-      'Full use without a school, and School Link for homework, notices and marks when the school uses SchoolingRoot',
-      'A parent area behind a PIN for progress, consent and data controls',
-      'No published price: ask us about Family plans',
-    ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Learns in their own language and class, on a shared phone or their own.' },
-      { role: 'Parent', text: 'Sets it up in minutes and stays in charge of what is on.' },
-      { role: 'School', text: 'Can connect families later with a one-time code (see School Link).' },
-    ],
-    faqs: [
-      { question: 'Do I need a school to use it?', answer: 'No. TopperRoot works fully on its own. If your school uses SchoolingRoot, you can connect with a code from the school to add its information.' },
-      { question: 'Where does it work?', answer: 'On the web and as an Android app, on a phone, tablet or computer.' },
-      { question: 'Which languages are there?', answer: 'The app is in English and Hindi. A child can have explanations in English, Hindi or Hinglish.' },
-      { question: 'What does it cost?', answer: 'There is no published price yet. Ask us about Family plans through the enquiry page.' },
-    ],
-    related: ['school-link', 'parent-controls-progress', 'family-ai-tutor'],
+    related: ['parent-controls-progress', 'family-ai-tutor', 'study-chapters-labs'],
   },
 ];

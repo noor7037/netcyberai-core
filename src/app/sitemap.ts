@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { MetadataRoute } from 'next';
 import { blogPosts } from '@/content/blog';
 import { products, solutions } from '@/content/catalog';
-import { resourceSections } from '@/content/resources';
+import { publicHelp } from '@/content/help/public';
 import { featureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
 import { absoluteUrl } from '@/lib/seo';
@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const catalog = [
     ...products.map((p) => `/products/${p.slug}`),
     ...solutions.map((s) => `/solutions/${s.slug}`),
-    ...resourceSections.filter((r) => r.status !== 'coming').map((r) => `/resources/${r.slug}`),
+    ...publicHelp.map((a) => `/help/${a.slug}`),
     ...freeTools.map((t) => `/free-tools/${t.slug}`),
     ...featureDetails.map((f) => `/features/${f.slug}`),
   ].map(entry);

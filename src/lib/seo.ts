@@ -67,47 +67,10 @@ export const pageMeta = {
       'TopperRoot is an AI tutor and study app for children: homework explained in English, Hindi or Hinglish, chapters for most classes, and a parent area with a PIN.',
     absoluteTitle: true,
   },
-  feeRecovery: {
-    path: '/features/whatsapp-fee-recovery-upi',
-    title: 'WhatsApp Fee Reminders with UPI for Schools',
-    description:
-      'Three private fee reminders for each family, with a UPI link that pays the school’s own bank account. See how it works, what runs today and what it does not do.',
-  },
-  dailyPulse: {
-    path: '/features/daily-learning-pulse-hinglish',
-    title: 'Daily Learning Pulse in Hinglish on WhatsApp',
-    description:
-      'See how the Daily Learning Pulse sends a short Hinglish WhatsApp update to parents every school day, including honest delayed, partial, or not-taught flags.',
-  },
-  certificates: {
-    path: '/features/digital-tc-character-bonafide-pipeline',
-    title: 'Digital TC & Character Certificate Pipeline',
-    description:
-      'Track transfer certificate, character, and bonafide requests through a clear five-stage pipeline, from application to signed WhatsApp delivery, for schools.',
-  },
   aiAssistants: {
     path: '/features/connect-ai-assistant',
     title: `Connect ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} to Your School`,
     description: `Principals ask ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} about attendance, fees and children who need help. No child’s name leaves the school, and every change waits for approval.`,
-  },
-  teacherImpact: {
-    path: '/features/teacher-impact-card-principal-only',
-    title: 'Teacher Impact Card: Principal-and-Self View',
-    description:
-      'Why public teacher leaderboards backfire, and the private Teacher Impact Card we are building instead: seen only by the teacher and the principal, never ranked.',
-  },
-  weeklyBrief: {
-    path: '/features/parent-weekly-confidence-brief',
-    title: 'Weekly Confidence Brief for Parents',
-    description:
-      'We are building a weekly WhatsApp brief: three dinner-table questions for parents, based on what their child learned that week, in plain Hinglish, no jargon.',
-  },
-  form6: {
-    path: '/features/haryana-form-6-fee-advisory',
-    // Source: https://exam.buddy4study.com/haryana-government-sets-mandatory-cap-on-school-fee-hike -- same figure cited inline on the page itself, src/app/features/haryana-form-6-fee-advisory/page.tsx.
-    title: 'Haryana Form 6 Fee Advisory (CPI + 5% Cap)',
-    description:
-      'Haryana caps private school fee hikes near CPI plus 5% and requires an annual Form 6 filing. See the rule, the filing requirement, and an advisory-only check.',
   },
   dataOwnership: {
     path: '/security/data-ownership',
@@ -129,9 +92,9 @@ export const pageMeta = {
   },
   pricing: {
     path: '/pricing',
-    title: 'Pricing',
+    title: 'School software price per student',
     description:
-      'SchoolingRoot pricing per student: Free tools, then Starter, Growth and Compass plans, monthly or yearly with two months free, compared module by module here.',
+      'SchoolingRoot prices for each student: three plans, monthly or yearly with two months free, a calculator for your school’s size, and a list of what works today.',
   },
   blog: {
     path: '/blog',
@@ -153,26 +116,20 @@ export const pageMeta = {
   },
   products: {
     path: '/products',
-    title: 'Products',
+    title: 'Products for schools and families',
     description:
-      'Everything SchoolingRoot covers for every school: School Management, AI Insights, Parent Engagement, Fees, Attendance, Academics, Communication, Reports.',
+      'Everything in the SchoolingRoot ecosystem: records, fees, attendance, exams and reports for the school, TeacherRoot for teachers, and TopperRoot for families.',
   },
   solutions: {
     path: '/solutions',
-    title: 'Solutions',
+    title: 'For principals, offices and teachers',
     description:
-      'SchoolingRoot by role and school type: Principal, School Admin, Teacher, Finance, Admissions, Multi-school groups, CBSE schools, budget private schools.',
-  },
-  resources: {
-    path: '/resources',
-    title: 'Resources',
-    description:
-      'Guides, FAQs, architecture notes, and compliance resources for school leaders evaluating SchoolingRoot across school operations, teaching, and families.',
+      'See SchoolingRoot from your own day: the principal, the school office, the teacher, admissions and accounts, and small, CBSE or group schools, each on one page.',
   },
   about: {
     path: '/about',
-    title: 'About',
-    description: `${productName} is a truly AI-powered schooling ecosystem: one school record, ${teacherAppName} for teachers, ${studentAppName} with ${focusAppName} for students and parents.`,
+    title: 'About us',
+    description: `Why ${productName} exists, what its three parts are, who builds it in Palwal and Gurugram, Haryana, and what we promise to tell you plainly before you start.`,
   },
   contact: {
     path: '/contact',
@@ -181,9 +138,9 @@ export const pageMeta = {
   },
   features: {
     path: '/features',
-    title: 'Features',
+    title: 'Features, by the job you need done',
     description:
-      'SchoolingRoot features for schools: the Daily Learning Pulse, fee reminders with a UPI link, Personal Best, certificates from the record, an AI link and more.',
+      'Check answer sheets, make question papers, remind families about fees, issue a TC or help a child at home: each SchoolingRoot feature, with what works today.',
   },
   freeTools: {
     path: '/free-tools',
@@ -193,21 +150,27 @@ export const pageMeta = {
   },
   productTour: {
     path: '/product-tour',
-    title: 'Product Tour',
+    title: 'Product tour with example data',
     description:
-      'Explore SchoolingRoot hands-on: every principal dashboard module, the teacher staff app and the parent WhatsApp menu, and see which modules are live today.',
+      'Look inside SchoolingRoot with example data: the principal’s dashboard, TeacherRoot and a parent’s WhatsApp, and a short list of what a school can use today.',
   },
   brochure: {
     path: '/brochure',
-    title: 'Brochure',
+    title: 'Brochure to print or share',
     description:
-      'The SchoolingRoot brochure: what the connected school platform does for principals, teachers, parents and finance, in one printable page you can save as a PDF.',
+      'The SchoolingRoot brochure: how one record joins the school office, teachers, parents and children, in ten pages you can print or save as a PDF and share.',
   },
   support: {
     path: '/support',
-    title: 'Support',
+    title: 'Help from a real person',
     description:
-      'SchoolingRoot support: reach a real person by email or WhatsApp, see how onboarding works, and find answers for schools already on a pilot or on a full rollout.',
+      'Help with SchoolingRoot: WhatsApp or email a person on the team, read step-by-step guides in English and Hindi, and find answers on data, price and starting.',
+  },
+  help: {
+    path: '/help',
+    title: 'Step-by-step guides for school staff',
+    description:
+      'Step-by-step guides to SchoolingRoot for principals, offices and teachers, in English and Hindi: attendance, fees, exams, certificates, admissions and more.',
   },
   schoolInstall: {
     path: '/school-app',
@@ -229,9 +192,9 @@ export const pageMeta = {
   },
   compareSchoolDay: {
     path: '/compare/school-day',
-    title: 'A school day vs. SchoolingRoot',
+    title: 'Registers and WhatsApp groups vs an app',
     description:
-      'Compare how an Indian school handles attendance, homework, marks, report cards, fees and parent updates on paper and chat groups versus SchoolingRoot.',
+      'Paper registers and class WhatsApp groups, or one school record? See attendance, homework, marks, report cards, fees and parent updates, before and after.',
   },
   hiSchoolManagement: {
     path: '/hi/school-management-software',
@@ -377,7 +340,7 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
     security: 'Security',
     products: 'Products',
     solutions: 'Solutions',
-    resources: 'Resources',
+    help: 'Help',
     compare: 'Compare',
     'free-tools': 'Free tools',
   };
@@ -387,6 +350,8 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
   segments.forEach((seg, i) => {
     acc += `/${seg}`;
     const isLast = i === segments.length - 1;
+    // Folders with no page of their own are not named as a step.
+    if (!isLast && (acc === '/hi' || acc === '/compare' || acc === '/security')) return;
     items.push({ name: isLast ? page.title : (sectionLabel[seg] ?? seg), path: acc });
   });
   return {

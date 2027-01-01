@@ -45,7 +45,7 @@ export const SITE_SECTIONS: Readonly<Record<string, string>> = {
   '/solutions': 'Solutions',
   '/features': 'Features',
   '/free-tools': 'Free tools',
-  '/resources': 'Resources',
+  '/help': 'Help',
   '/blog': 'Blog',
   '/pricing': 'Pricing',
   '/topperroot': 'TopperRoot',
@@ -56,17 +56,12 @@ export const SITE_SECTIONS: Readonly<Record<string, string>> = {
   '/terms': 'Terms',
 };
 
-// A section that sits under another in the reader's mind: a blog post is a resource.
-const SITE_PARENT: Readonly<Record<string, string>> = { '/blog': '/resources' };
-
-// The public site: Products › Attendance, Resources › Blog › a post. The home page has none. `nameOf` names a page
+// The public site: Products › Attendance, Blog › a post. The home page has none. `nameOf` names a page
 // below a section (a product, a solution) from the site's own catalog; the slug, made readable, stands in.
 export function siteTrail(pathname: string | null | undefined, nameOf: (path: string) => string | undefined = () => undefined): Trail | null {
   const parts = (pathname ?? '').split('?')[0].split('/').filter(Boolean);
   if (!parts.length) return null;
   const items: Crumb[] = [];
-  const first = `/${parts[0]}`;
-  if (SITE_PARENT[first]) items.push({ label: SITE_SECTIONS[SITE_PARENT[first]], href: SITE_PARENT[first] });
   let path = '';
   parts.forEach((seg, i) => {
     path += `/${seg}`;

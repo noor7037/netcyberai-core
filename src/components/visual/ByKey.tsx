@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import type { ChartKey, ScreenKey } from '@/content/catalog';
 import { colors } from '@/lib/design-tokens';
 import { BrowserFrame } from './Frames';
 import { ColumnChart, Funnel, LineChart } from './Charts';
@@ -35,6 +34,9 @@ import {
   schoolHealth,
   teacherImpactSignals,
 } from '@/demo-fixture/website-demo';
+
+type ScreenKey = 'principal' | 'teacher' | 'parent' | 'student' | 'finance' | 'admissions' | 'attendance' | 'homework' | 'exams' | 'recognition' | 'certificates' | 'reports' | 'compliance' | 'operations' | 'pulse' | 'impact' | 'profile' | 'health';
+type ChartKey = 'attendance' | 'fees' | 'admissions' | 'homework' | 'performance' | 'parents' | 'health' | 'impact' | 'growth' | 'personalBest';
 
 const SCREENS: Record<ScreenKey, { url: string; node: () => ReactNode; phone?: boolean }> = {
   principal: { url: 'principal', node: () => <PrincipalScreen /> },

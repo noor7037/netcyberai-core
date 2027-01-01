@@ -696,12 +696,13 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
     # 8. Answer-block length (PROXY -- see report) -----------------------
     if p.first_p_text:
         word_count = len(p.first_p_text.split())
-        if not (40 <= word_count <= 60):
+        # 15 words is one useful sentence; the old floor of 40 made every page open with a dense block (website audit, 1 Jan 2027).
+        if not (15 <= word_count <= 60):
             problems.append(
                 Problem(
                     route,
                     "answer-block word count (proxy: first <p>, NOT a self-containment check)",
-                    "40-60 words",
+                    "15-60 words",
                     f"{word_count} words",
                 )
             )

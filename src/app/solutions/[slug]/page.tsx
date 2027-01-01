@@ -18,10 +18,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 export default function SolutionPage({ params }: { params: { slug: string } }) {
   const page = findSolution(params.slug);
   if (!page) notFound();
-  const related = page.related.map((slug) => ({ page: findSolution(slug)!, href: `/solutions/${slug}` }));
   return (
     <>
-      <CatalogPageView page={page} kind="Solution" related={related} />
+      <CatalogPageView page={page} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd({ path: `/solutions/${page.slug}`, title: page.name })) }}

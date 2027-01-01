@@ -1,114 +1,115 @@
-import Image from 'next/image';
-import { FaqSection } from '@/components/content/FaqSection';
-import { PRODUCT_TOUR_FAQS } from '@/content/faqs';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
-import { SectionHeading } from '@/components/visual/Primitives';
-import { FILM, MASTERCLASS } from '@/content/deck-slides';
-import { AppsSection, ModuleIndex, PrincipalSection } from '@/components/showcase/Sections';
+import { PageTop, QuietLink } from '@/components/catalog/parts';
+import { ProductPicture, type PictureKey } from '@/components/catalog/pictures';
+import { SchoolHomeExample } from '@/components/catalog/SchoolHomeExample';
+import { FaqBlock } from '@/components/content/FaqBlock';
 import { CTASection } from '@/components/home/CTASection';
-import { heroGuarantee } from '@/content/pricing';
-import { productName } from '@/lib/site-config';
+import { PRODUCT_TOUR_FAQS } from '@/content/faqs';
+import { AVAILABILITY_LABEL, moduleRows, type ModuleAvailability } from '@/content/pricing';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.productTour);
 
-// The same demo system as the homepage (principal dashboard, teacher
-// app, parent WhatsApp) plus the honest status of every module. Demo
-// fixtures only, never the API.
+// One school morning in five pictures, then the plain list of what a school can use today. Every picture is example data
+// (src/demo-fixture), drawn from the real screens; the list is the pricing page's own (src/content/pricing.ts).
+const STOPS: { id: string; time: string; title: string; line: string; picture: PictureKey; href: string; link: string }[] = [
+  { id: 'teacher', time: '8:10, in the classroom', title: 'The teacher marks the class', line: 'TeacherRoot opens on what is waiting: the register, the lesson to write, the copies to check. The register takes a few taps, even with no signal.', picture: 'teacher', href: '/solutions/teacher', link: 'TeacherRoot' },
+  { id: 'fees', time: '10:30, at the accounts desk', title: 'The fee is found in the bank', line: 'A parent has paid by UPI. The accountant finds it in the school’s own bank, and the numbered receipt goes out. Three families are left to call.', picture: 'fees', href: '/products/fees-billing', link: 'Fees' },
+  { id: 'certificate', time: '12:00, at the counter', title: 'A family asks for a transfer certificate', line: 'The clerk picks the child and types the reason. The rest comes from the record, with the next number and a QR code.', picture: 'certificate', href: '/features/digital-tc-character-bonafide-pipeline', link: 'Certificates' },
+  { id: 'parent', time: '3:00, on a parent’s phone', title: 'The parent knows what was taught', line: 'One message about today’s lesson and homework. A “2” in reply puts the child on the teacher’s list. This starts when Meta approves the school’s own WhatsApp number.', picture: 'pulse', href: '/products/parent-engagement', link: 'Parent updates' },
+];
+
+const ORDER: ModuleAvailability[] = ['now', 'whatsapp', 'building'];
+
 export default function ProductTourPage() {
-  const guarantee = heroGuarantee();
   return (
     <>
-      <section aria-labelledby="tour-title" className="bg-off-white">
-        <Container className="flex flex-col gap-4 py-10">
-          <h1 id="tour-title" className="max-w-3xl text-4xl font-extrabold tracking-tight text-slate sm:text-5xl">
-            Explore SchoolingRoot yourself
-          </h1>
-          <p className="max-w-3xl text-lg text-slate">
-            This is a hands-on tour of SchoolingRoot with example data. Open any of the principal’s modules, try the
-            teacher’s staff app and the parent’s WhatsApp menu, then check the list below to see which modules a school can
-            use today and which are still being built.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button href="#masterclass" variant="secondary">
-              Watch the whole school day
+      <PageTop
+        label="Product tour"
+        title="One school day, from the first bell"
+        lead="Walk through a Monday at an example school: what the principal, a teacher, the office and a parent each see. Every name and number here is invented."
+        actions={
+          <>
+            <Button href="/book-demo" variant="secondary">
+              See it with your school
             </Button>
-            <Button href="#principal-dashboard" variant="accent">
-              Start with the dashboard
-            </Button>
-            <Button href="#modules" variant="outline">
-              See every module’s status
-            </Button>
-          </div>
-        </Container>
-      </section>
-      <section id="masterclass" aria-labelledby="masterclass-title" className="scroll-mt-20 bg-midnight text-white">
-        <Container className="flex flex-col gap-6 py-14">
-          <SectionHeading
-            dark
-            id="masterclass-title"
-            eyebrow="Masterclass"
-            tone="intelligence"
-            title="One school day, from the dinner table to the result"
-            lead="The whole story in the product itself: the principal's morning, the teacher's day, exam days, TopperRoot at home and Focus Lock. Click or use the arrow keys to move through it."
-          />
-          {/* The founder's masterclass deck (C606), live: its own controls, notes (N) and full screen (F). */}
-          <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-black shadow-2xl ring-1 ring-white/10">
-            <iframe src={MASTERCLASS} title="The SchoolingRoot masterclass" loading="lazy" allow="fullscreen" className="absolute inset-0 h-full w-full border-0" />
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href={MASTERCLASS} variant="secondary">
-              Open it full screen
-            </Button>
-            <Button href={FILM} variant="outlineLight">
-              The short film
-            </Button>
-          </div>
-        </Container>
-      </section>
-      <section aria-labelledby="one-screen-title" className="bg-white">
-        <Container className="flex flex-col gap-6 py-14">
-          <SectionHeading
-            id="one-screen-title"
-            eyebrow="For the principal"
-            tone="intelligence"
-            title="Your whole school, on one screen"
-            lead="Attendance, learning, exams, fees and staff, each number explaining itself, with today's decisions waiting for one click. Staff sign in and out from their phones, and payroll is one click at month end."
-          />
-          <Image
-            src="/showcase/stills/intelligence-dashboard.jpg"
-            alt="The principal's dashboard: attendance, who understood each lesson, exams, fees and staff on one screen"
-            width={2560}
-            height={1640}
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            className="h-auto w-full rounded-3xl shadow-2xl ring-1 ring-slate/10"
-          />
-        </Container>
-      </section>
-      <section aria-labelledby="trial-title" className="bg-midnight text-white">
-        <Container className="flex flex-col gap-6 py-14">
-          <SectionHeading
-            dark
-            id="trial-title"
-            eyebrow="The trial"
-            tone="success"
-            title="Give us your weakest students"
-            lead={`Not your toppers. Pick the children who struggle most in every class and put them on ${productName} for the trial. We map their syllabus, they practise what was taught that day, and at the end you compare each child with where they started.`}
-          />
-          <p className="max-w-2xl text-xl font-bold">We only grow when your school grows.</p>
-          {guarantee ? <p className="max-w-2xl rounded-2xl border border-emerald/40 bg-midnight p-4 font-semibold text-off-white">{guarantee}</p> : null}
-          <div>
-            <Button href="/book-demo" variant="secondary">Book a 30-minute call</Button>
-          </div>
-        </Container>
-      </section>
-      <PrincipalSection />
-      <AppsSection />
-      <ModuleIndex />
-      <CTASection />
-      <FaqSection id="tour-faq" items={PRODUCT_TOUR_FAQS} />
+            <QuietLink href="#status">What works today</QuietLink>
+          </>
+        }
+      />
 
+      <section id="dashboard" aria-labelledby="dashboard-title" className="scroll-mt-20 bg-white">
+        <Container className="py-16">
+          <span className="text-sm font-bold text-royal">7:45, the principal’s first look</span>
+          <h2 id="dashboard-title" className="mt-2 max-w-2xl text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            What needs you today, before anything else
+          </h2>
+          <p className="mb-8 mt-3 max-w-2xl text-slate">
+            The first page opens with the things waiting for a decision, then six numbers. In the app each number opens the names behind it, and “Why this?” says how it was counted.
+          </p>
+          <figure>
+            <SchoolHomeExample />
+            <figcaption className="mt-4 text-sm text-slate/70">
+              <span className="font-semibold text-slate">Example.</span> The real screen’s layout and words, with an invented school and numbers.
+            </figcaption>
+          </figure>
+        </Container>
+      </section>
+
+      {STOPS.map((s, i) => (
+        <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={`scroll-mt-20 ${i % 2 === 0 ? 'bg-off-white' : 'bg-white'}`}>
+          <Container className="grid grid-cols-1 items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16">
+            <div className={`min-w-0 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <span className="text-sm font-bold text-royal">{s.time}</span>
+              <h2 id={`${s.id}-title`} className="mt-2 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+                {s.title}
+              </h2>
+              <p className="mb-4 mt-3 max-w-xl text-lg leading-relaxed text-slate">{s.line}</p>
+              <QuietLink href={s.href}>{s.link}</QuietLink>
+            </div>
+            <ProductPicture k={s.picture} />
+          </Container>
+        </section>
+      ))}
+
+      <section id="status" aria-labelledby="status-title" className="scroll-mt-20 bg-off-white">
+        <Container className="py-16">
+          <h2 id="status-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            What a school can use today
+          </h2>
+          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-4">
+            {ORDER.map((status) => (
+              <div key={status} className={status === 'now' ? 'lg:col-span-2' : ''}>
+                <h3 className="border-b border-slate/15 pb-3 text-lg font-bold text-slate">{AVAILABILITY_LABEL[status]}</h3>
+                <ul className={`mt-4 text-slate ${status === 'now' ? 'gap-x-8 sm:columns-2' : ''}`}>
+                  {moduleRows
+                    .filter((r) => r.status === status)
+                    .map((r) => (
+                      <li key={r.module} className="mb-3 break-inside-avoid">
+                        {r.module}
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6">
+            <QuietLink href="/pricing#compare">Which plan has what</QuietLink>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="tour-faq" className="bg-white">
+        <Container reading className="py-16">
+          <h2 id="tour-faq" className="mb-6 text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+            Questions
+          </h2>
+          <FaqBlock items={PRODUCT_TOUR_FAQS} />
+        </Container>
+      </section>
+
+      <CTASection />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.productTour)) }} />
     </>
   );

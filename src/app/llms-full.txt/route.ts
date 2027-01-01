@@ -1,5 +1,5 @@
 import { blogPosts } from '@/content/blog';
-import { products, solutions } from '@/content/catalog';
+import { products, solutions, type CatalogPage } from '@/content/catalog';
 import { familyFeatureDetails, schoolFeatureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
 import { plans, publishedClaims, YEARLY_MONTHS_CHARGED } from '@/content/pricing';
@@ -26,6 +26,14 @@ import { companySocialChannels, productSocialChannels } from '@/lib/social-profi
 
 export const dynamic = 'force-static';
 
+// What works, what waits and what is missing, in the page's own words.
+const standing = (p: CatalogPage) =>
+  [
+    `- Works today: ${p.today.join('; ')}`,
+    ...(p.whatsapp ? [`- Ready, starts when Meta approves the school’s own WhatsApp number: ${p.whatsapp.join('; ')}`] : []),
+    ...(p.notYet ? [`- Not built yet: ${p.notYet.join('; ')}`] : []),
+  ].join('\n');
+
 export function GET() {
   const lines: string[] = [
     `# ${productName} — Complete AI Reference`,
@@ -47,7 +55,7 @@ export function GET() {
     '## Ecosystem Apps',
     `- **${productName}** (${absoluteUrl('/school-app')}): School management platform for principals, office staff and administrators — attendance, fees with direct UPI collection, exams, certificates and WhatsApp parent engagement.`,
     `- **${teacherAppName}** (${absoluteUrl('/teacher-app')}): Teacher daily workspace — attendance, taught today, homework and copy checking.`,
-    `- **${studentAppName}** (${absoluteUrl('/products/family-app')}): Student and parent app (web and Android) — AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link.`,
+    `- **${studentAppName}** (${absoluteUrl('/topperroot')}): Student and parent app (web and Android) — AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link.`,
     `- **${focusAppName}** (${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android companion app by ${companyName} that keeps distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- **A School Day vs. ${productName}** (${absoluteUrl('/compare/school-day')}): Side-by-side comparison of paper registers, class chat groups, Excel marks and manual fee books against ${productName}.`,
     `- **In Hindi:** ${absoluteUrl('/hi/school-management-software')} (school management software) and ${absoluteUrl('/hi/school-fee-software')} (school fee software).`,
@@ -73,13 +81,13 @@ export function GET() {
     '## Products (Detailed)',
     ...products.map(
       (p) =>
-        `### ${p.name} (${absoluteUrl(`/products/${p.slug}`)})\n${p.heroLead}\n- Key outcomes: ${p.outcomes.join('; ')}\n${p.faqs.map((f) => `- Q: ${f.question} A: ${f.answer}`).join('\n')}`
+        `### ${p.name} (${absoluteUrl(`/products/${p.slug}`)})\n${p.heroLead}\n${standing(p)}\n${p.faqs.map((f) => `- Q: ${f.question} A: ${f.answer}`).join('\n')}`
     ),
     '',
     '## Solutions (Detailed)',
     ...solutions.map(
       (s) =>
-        `### ${s.name} (${absoluteUrl(`/solutions/${s.slug}`)})\n${s.heroLead}\n- Key outcomes: ${s.outcomes.join('; ')}`
+        `### ${s.name} (${absoluteUrl(`/solutions/${s.slug}`)})\n${s.heroLead}\n${standing(s)}`
     ),
     '',
     '## School Features',

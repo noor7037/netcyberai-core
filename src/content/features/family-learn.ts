@@ -1,7 +1,7 @@
 import { STUDY_CLASSES_TEXT, STUDY_COVERAGE_ANSWER } from '../study-coverage';
 import type { FeatureDetail } from './types';
 
-// The five Family learning feature pages (C533). Every sentence follows what the Family app does today
+// The Family learning feature pages (C533). Every sentence follows what the Family app does today
 // (src/lib/family, src/components/family, the fam.* words) and docs/website/ECOSYSTEM_FACTS.md.
 export const features: FeatureDetail[] = [
   {
@@ -11,9 +11,9 @@ export const features: FeatureDetail[] = [
     blurb: 'Ask by typing, speaking or a photo',
     icon: 'tutor',
     tone: 'intelligence',
-    title: 'An AI tutor in your child’s own language',
-    lead:
-      'Your child types, speaks or photographs a book page, and the tutor explains it in English, Hindi or Hinglish. A concept comes with pictures, simulations and short videos chosen for that topic, and a sum is explained first, then solved step by step.',
+    job: 'home',
+    title: 'AI tutor in Hindi, English and Hinglish',
+    lead: 'Your child types, speaks or photographs a page, and the tutor explains it in their own language. A sum is explained first, then solved step by step, until it makes sense.',
     metaDescription:
       'A tutor for school subjects that answers in English, Hindi or Hinglish, explains with pictures and short videos, solves sums step by step and takes calls.',
     howItWorks: [
@@ -32,16 +32,11 @@ export const features: FeatureDetail[] = [
       'Typing, speaking, photos and a voice call, so a child can ask the way they like',
       'A Learning Vault where only you, behind your PIN, can see and clear what was asked',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Asks any school question in their own words and gets it explained until it makes sense.' },
-      { role: 'Parent', text: 'Switches on what the child may use, and sees the questions and files in the Learning Vault.' },
-    ],
     faqs: [
       { question: 'Is it safe for my child?', answer: 'Every question and every answer goes through a safety check. Questions are for school subjects, and personal details such as an ID card in a photo are refused.' },
       { question: 'Do photos and voice need my permission?', answer: 'Yes. Photos and files, and speaking or calling, each need a parent to say yes in the parent area first. A recording is turned into words and not kept.' },
       { question: 'What if my child does not understand the answer?', answer: 'They reply “samajh nahi aaya” and the tutor explains the same problem in a different way.' },
       { question: 'Does it work without a SchoolingRoot school?', answer: 'Yes. TopperRoot is for any family, with or without a SchoolingRoot school.' },
-      { question: 'What does it cost?', answer: 'Ask us about Family plans.' },
     ],
     related: ['check-my-work', 'study-chapters-labs', 'parent-controls-progress'],
   },
@@ -52,9 +47,9 @@ export const features: FeatureDetail[] = [
     blurb: 'Your own working, marked step by step',
     icon: 'check',
     tone: 'success',
-    title: 'Check my work: photo of your working, marked',
-    lead:
-      'Your child photographs the working they wrote by hand and the app marks it line by line. It shows which steps are right and where the first mistake is, so they learn from it instead of just seeing a tick or a cross.',
+    job: 'home',
+    title: 'Homework checker: a photo, marked by step',
+    lead: 'Your child photographs their own handwritten working, and each line is marked. They see where the first mistake is, not just a tick or a cross.',
     metaDescription:
       'Take a photo of your own handwritten sum and get it marked step by step. Plain arithmetic is checked by the app itself, so a right line is never called wrong.',
     howItWorks: [
@@ -71,10 +66,6 @@ export const features: FeatureDetail[] = [
       'Hints and another way to understand, not just the final answer',
       'A typed version too: a child can type “Check my work” with a sum',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Finds out where a sum went wrong, in their own handwriting, without waiting for a teacher.' },
-      { role: 'Parent', text: 'Switches photos on once in the parent area. A homework photo is read once and not kept.' },
-    ],
     faqs: [
       { question: 'Is it safe for my child?', answer: 'The photo and the marking go through a safety check, and a photo that seems to show an ID card or ID number is refused and not kept.' },
       { question: 'Does it need my permission?', answer: 'Yes. A parent switches on photos and files in the parent area before a child can send one.' },
@@ -90,16 +81,17 @@ export const features: FeatureDetail[] = [
     blurb: 'Interactive chapters, tests and revision',
     icon: 'academics',
     tone: 'product',
-    title: 'Interactive chapters, labs and tests',
-    lead: `Study has chapters your child can read, listen to and explore, with animated diagrams, labs and simulations. Today it covers ${STUDY_CLASSES_TEXT}, and more chapters are being added. A doubt can be asked right where they are reading.`,
+    job: 'home',
+    title: 'NCERT-based chapters, labs and tests',
+    lead: `Chapters your child can read, listen to and explore, with diagrams that move, labs and a test at the end. They cover ${STUDY_CLASSES_TEXT}, and you can add your own book’s chapter list for the rest.`,
     metaDescription:
       'Interactive chapters with animated diagrams, labs and simulations, chapter tests, quizzes and revision. Works with a data saver and chapters saved for offline.',
     howItWorks: [
       { title: 'Open a chapter', detail: 'Your child picks a subject and a chapter in Study, and can read it or hear it read aloud, sentence by sentence.' },
       { title: 'Explore it', detail: 'Animated diagrams, labs and simulations sit inside the chapter, with questions to check as they go.' },
       { title: 'Ask a doubt', detail: 'A doubt can be asked right where they are reading, and the tutor answers about that part.' },
-      { title: 'Take the chapter test', detail: 'Each chapter has a test. Choice questions are marked by the app, and written or photo answers are kept for a parent or teacher to read.' },
-      { title: 'Revise what was learnt', detail: 'After a session with the tutor, a short quiz is made from it and comes back for review on later days.' },
+      { title: 'Take the chapter test', detail: 'Each chapter has a test. Choice questions are marked by the app, and written or photo answers are kept for a parent or teacher to read. Quizzes come back on later days.' },
+      { title: 'A book we do not have yet?', detail: 'In the parent area, add the chapter list from a PDF or photos of the contents page, or type it. Check each line, save, and your child can ask the tutor to explain any chapter.' },
       { title: 'Save data', detail: 'Turn on the data saver for text first with no pictures or videos, or save a chapter on the phone to open without internet.' },
     ],
     whatYouGet: [
@@ -110,56 +102,14 @@ export const features: FeatureDetail[] = [
       'Review quizzes that come back later so the learning sticks',
       'A data saver, and chapters saved for offline on the phone',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Reads, listens, tries a lab and tests themselves, all in one chapter.' },
-      { role: 'Parent', text: 'Sees chapter tests the child sent, and a weekly report after a week with the tutor.' },
-    ],
     faqs: [
       { question: 'Which classes are covered?', answer: STUDY_COVERAGE_ANSWER },
       { question: 'Is it safe for my child?', answer: 'Chapters are authored content. Anything the tutor says in answer to a question goes through a safety check first.' },
       { question: 'Does it work without internet?', answer: 'A chapter saved for offline opens without a connection, and answers given offline are checked when the internet is back. Asking the tutor needs internet.' },
+      { question: 'Does it read our whole book?', answer: 'No. From your contents page it takes only the chapter and topic names. Send no page with a child’s name or face on it: such a page is refused, and a photo is read once and not kept.' },
       { question: 'Are written answers marked?', answer: 'No. The app marks choice questions only. Written and photo answers are kept for a parent or teacher to read against the points given.' },
-      { question: 'What does it cost?', answer: 'Ask us about Family plans.' },
     ],
-    related: ['family-ai-tutor', 'your-own-syllabus', 'parent-controls-progress'],
-  },
-  {
-    slug: 'your-own-syllabus',
-    audience: 'family',
-    name: 'Your own syllabus',
-    blurb: 'Add your child’s own school syllabus',
-    icon: 'timetable',
-    tone: 'action',
-    title: 'Add a syllabus, or ask for a chapter',
-    lead:
-      'If your child’s class or board is not in the app yet, a parent can add the chapters of their own books, read from a PDF of the contents or from photos. Your child then sees them in Study and can ask the tutor to explain any chapter or topic.',
-    metaDescription: 'Add your child’s own syllabus from a PDF or photos of the contents pages, or ask us for a missing chapter. Your child studies it in Study, with the tutor.',
-    howItWorks: [
-      { title: 'Choose child and subject', detail: 'In the parent area, pick the child and the subject the syllabus is for.' },
-      { title: 'Add the contents', detail: 'Upload a PDF of the contents or syllabus pages, take photos of the contents pages, or type the chapters yourself.' },
-      { title: 'Check every line', detail: 'The chapters and topics read from the book are shown as a draft. Fix a name, remove a line, reorder, or add one that is missing.' },
-      { title: 'Save', detail: 'Nothing reaches your child until you save. Then the chapters show in Study.' },
-      { title: 'Study and ask', detail: 'Your child opens a chapter or topic and asks the tutor to explain it.' },
-      { title: 'Ask for a chapter', detail: 'If a chapter is missing, send its name, with a PDF if you can. You can follow the request in Study.' },
-    ],
-    whatYouGet: [
-      'Your child’s own chapters and topics in Study',
-      'Reading from a PDF or contents-page photos, or typing, with a check before anything is saved',
-      'A parent who stays in charge: edit, replace or delete the syllabus any time',
-      'A way to ask for a missing chapter, reviewed by our team before it appears',
-    ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Studies the chapters from their own school books and asks the tutor about any of them.' },
-      { role: 'Parent', text: 'Sets the syllabus up once, checks it and keeps control of it.' },
-    ],
-    faqs: [
-      { question: 'Is it safe for my child?', answer: 'Please send contents pages only, with no names, faces or ID cards. A page that seems to show personal details is refused. The photo is read once and not kept.' },
-      { question: 'Does it need my permission?', answer: 'Yes. Learning must be switched on in Privacy before a syllabus can be added.' },
-      { question: 'Does it read the whole book?', answer: 'No. It takes the chapter and topic names. The tutor then explains a chapter or topic when your child asks.' },
-      { question: 'What if my PDF is a scan?', answer: 'A scan has no text to read. Take photos of the contents pages instead, or type the chapters.' },
-      { question: 'What happens to a chapter request?', answer: 'It is received, then prepared by our team, and shown as published when ready. A PDF you send is seen only by our reviewer and is removed afterwards.' },
-    ],
-    related: ['study-chapters-labs', 'family-ai-tutor', 'parent-controls-progress'],
+    related: ['family-ai-tutor', 'check-my-work', 'parent-controls-progress'],
   },
   {
     slug: 'english-speaking-practice',
@@ -168,8 +118,9 @@ export const features: FeatureDetail[] = [
     blurb: 'Short daily lessons and live talk',
     icon: 'chat',
     tone: 'communication',
-    title: 'Spoken English in short lessons and practice',
-    lead: 'The English course teaches speaking in short daily lessons, grouped into units, at a level for your child’s age. A quick starting check places your child at the right unit. Conversation practice lets your child talk with an English partner on everyday topics and hear the reply.',
+    job: 'home',
+    title: 'Spoken English practice for children',
+    lead: 'One short lesson a day at your child’s level, then a talk with an English partner about school, the market or the day. No marks, and no fear of being wrong.',
     metaDescription: 'An English course in short daily lessons and units, with conversation practice on everyday topics. A parent switches it on, sets a weekly goal, sees progress.',
     howItWorks: [
       { title: 'Start with a check', detail: 'A quick starting check places your child at the right unit, and later checks show how far they have come.' },
@@ -186,16 +137,11 @@ export const features: FeatureDetail[] = [
       'Live conversation practice on everyday topics',
       'A weekly goal, and a parent report that never compares your child with other children',
     ],
-    whoUsesIt: [
-      { role: 'Child', text: 'Practises speaking a little every day without fear of being wrong.' },
-      { role: 'Parent', text: 'Switches on the course and voice practice, sets a weekly goal and sees progress and ideas to try at home.' },
-    ],
     faqs: [
       { question: 'Is it safe for my child?', answer: 'In live practice, every reply from the partner passes a safety check before it is shown, and the talk stays on the topic. Only the words are kept, never the recording.' },
       { question: 'Does it need my permission?', answer: 'Yes. A parent switches on the English course in the parent area, and live practice also needs voice practice switched on.' },
       { question: 'Is my child’s voice kept?', answer: 'No. The voice is turned into words and the recording is not kept. The words your child sent can be seen in the parent area.' },
       { question: 'Is my child scored on how they sound?', answer: 'No. The app does not score pronunciation, and live practice has no marks.' },
-      { question: 'What does it cost?', answer: 'Ask us about Family plans.' },
     ],
     related: ['family-ai-tutor', 'parent-controls-progress', 'study-chapters-labs'],
   },

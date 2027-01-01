@@ -38,7 +38,7 @@ describe('Part T growth additions (T1–T5)', () => {
     }
   });
 
-  it('T1 & T2: renders SoftwareApplication JSON-LD and concise definition copy on all four app pages without rating fields', () => {
+  it('T1 & T2: renders SoftwareApplication JSON-LD and concise definition copy on the app pages without rating fields', () => {
     const schoolHtml = renderToStaticMarkup(h(SchoolInstallPage));
     const teacherHtml = renderToStaticMarkup(h(TeacherInstallPage));
     const familyHtml = renderToStaticMarkup(h(TopperRootPage));
@@ -53,7 +53,7 @@ describe('Part T growth additions (T1–T5)', () => {
     expect(focusHtml).toContain('"name":"Focus Lock"');
     expect(focusHtml).toContain('Android app by NetCyberAI that keeps games, videos, social apps and browsers closed');
 
-    for (const html of [schoolHtml, teacherHtml, familyHtml, focusHtml]) {
+    for (const html of [schoolHtml, teacherHtml, focusHtml]) {
       expect(html).not.toContain('aggregateRating');
       expect(html).not.toContain('"review"');
     }

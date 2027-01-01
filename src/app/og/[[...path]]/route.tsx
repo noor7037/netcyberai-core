@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og';
 import { products, solutions } from '@/content/catalog';
 import { featureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
-import { resourceSections } from '@/content/resources';
+import { publicHelp } from '@/content/help/public';
 import { colors } from '@/lib/design-tokens';
 import { renderOgCard } from '@/lib/og-card';
 import { ogCards, ogImageSize, pageMeta } from '@/lib/seo';
@@ -23,7 +23,7 @@ const SECTION: Readonly<Record<string, string>> = {
   products: 'Product',
   solutions: 'Solution',
   'free-tools': 'Free tool',
-  resources: 'Resources',
+  help: 'Help',
   compare: 'Compare',
   hi: 'हिन्दी',
   security: 'Trust',
@@ -38,7 +38,7 @@ function cards(): Map<string, Card> {
   // C533: the feature pages drawn from data (src/content/features).
   for (const f of featureDetails) out.set(`/features/${f.slug}`, { eyebrow: f.audience === 'family' ? 'For families' : 'For schools', title: f.title });
   for (const t of freeTools) out.set(`/free-tools/${t.slug}`, { eyebrow: 'Free tool', title: t.title });
-  for (const r of resourceSections) out.set(`/resources/${r.slug}`, { eyebrow: 'Resources', title: r.title });
+  for (const a of publicHelp) out.set(`/help/${a.slug}`, { eyebrow: 'Help', title: a.title.en });
   out.set('/company', { eyebrow: companyName, title: companyTagline });
   return out;
 }

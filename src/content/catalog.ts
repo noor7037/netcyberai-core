@@ -1,45 +1,26 @@
+import type { ModuleId } from '@/demo-fixture/principal-dashboard';
 import type { Tone } from '@/lib/semantic';
 import type { IconName } from '@/components/visual/Icons';
+import type { PictureKey } from '@/components/catalog/pictures';
 import { companyName } from '@/lib/site-config';
-import { STUDY_CLASSES_TEXT, STUDY_COVERAGE_ANSWER } from './study-coverage';
 
-// Single source for the product and solution catalogue: the mega-menus,
-// the /products and /solutions hubs, and every detail page read from
-// here. src/content/catalog.test.ts enforces the SEO/AEO rules the CI
-// audit checks (meta description 150-160 chars, hero lead 40-60 words,
-// 4-6 FAQs) so a copy edit can't silently break the build.
+// Single source for the product and solution pages: the menus, the /products and /solutions hubs, every detail page and
+// the llms files read from here. src/content/catalog.test.ts holds each page to the site's SEO rules and to the truth
+// rules below, so a copy edit cannot quietly break either.
 //
-// Claims discipline: no customer names, results, statistics or
-// certifications. Where a board/regulatory claim would be tempting
-// (CBSE, DPDP), copy states what the product does, not a compliance
-// status that has not been verified.
-
-export type ScreenKey =
-  | 'principal'
-  | 'teacher'
-  | 'parent'
-  | 'student'
-  | 'finance'
-  | 'admissions'
-  | 'attendance'
-  | 'homework'
-  | 'exams'
-  | 'recognition'
-  | 'certificates'
-  | 'reports'
-  | 'compliance'
-  | 'operations'
-  | 'pulse'
-  | 'impact'
-  | 'profile'
-  | 'health';
-
-export type ChartKey = 'attendance' | 'fees' | 'admissions' | 'homework' | 'performance' | 'parents' | 'health' | 'impact' | 'growth' | 'personalBest';
+// Truth rules:
+//   - `today` is what a school can use now. `whatsapp` is built, and starts when Meta approves the school's own number.
+//     `notYet` is what is not built. A page whose module is not fully live must fill one of the last two.
+//   - No customer names, results, statistics or certifications. A board or a law is named for what the product does,
+//     never as an approval.
+//   - Prices are never typed here: `price` names the plans, and the page reads src/content/pricing.ts.
 
 export interface Faq {
   question: string;
   answer: string;
 }
+
+export type PaidPlan = 'starter' | 'growth' | 'compass';
 
 export interface CatalogPage {
   slug: string;
@@ -47,24 +28,27 @@ export interface CatalogPage {
   tone: Tone;
   icon: IconName;
   iconSrc?: string;
-  // A product for families, not schools (C603): family wording, its own icon instead of the school screens, and the
-  // family app's install page as the next step.
+  // A product for families, not schools (C603): family wording, and TopperRoot as the next step.
   audience?: 'family';
+  // The group on /products.
+  group?: 'school' | 'teachers' | 'families';
+  // The modules the page is about, for the test that holds `today` to src/content/module-status.ts.
+  modules: ModuleId[];
   menuBlurb: string;
   title: string;
   description: string;
   heroTitle: string;
+  // What the person gets in their own day, in one or two sentences.
   heroLead: string;
-  problem: string[];
-  solution: string[];
-  workflow: { title: string; detail: string }[];
-  benefits: string[];
-  users: { role: string; value: string }[];
-  screen: ScreenKey;
-  secondaryScreen?: ScreenKey;
-  chart: ChartKey;
-  automation: string[];
-  outcomes: string[];
+  picture: PictureKey;
+  today: string[];
+  whatsapp?: string[];
+  notYet?: string[];
+  facts: { title: string; detail: string }[];
+  price: { plan: PaidPlan; covers: string }[];
+  // A free tool or page that goes with this one.
+  next?: { label: string; href: string };
+  // Paths of pages that go with this one.
   related: string[];
   faqs: Faq[];
 }
@@ -72,202 +56,343 @@ export interface CatalogPage {
 export const products: CatalogPage[] = [
   {
     slug: 'school-management',
-    name: 'School Management',
+    name: 'School records',
     tone: 'trust',
     icon: 'school',
-    menuBlurb: 'Students, guardians, classes, admissions and certificates on one record.',
-    title: 'School Management',
+    group: 'school',
+    modules: ['students', 'parents', 'documents'],
+    menuBlurb: 'Students, families, ID cards and certificates from one record.',
+    title: 'School management software in India',
     description:
-      'School management on one validated record: students, guardians, classes, admissions and certificates, audited from the first entry and built for schools.',
-    heroTitle: 'One validated record for the whole school',
+      'School management software where a child’s details are typed once: student records, families, ID cards, certificates, fees and attendance on a single record.',
+    heroTitle: 'Type a child’s details once. Every page has them.',
     heroLead:
-      'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record. Every other module reads from it, so attendance, fees and parent messages never disagree, and nothing has to be typed twice. Every change is audited, and the principal can download the main records as CSV files.',
-    problem: [
-      'The same student is typed into three registers, two spreadsheets and a WhatsApp group.',
-      'Guardian numbers go stale, so messages reach the wrong person or nobody.',
-      'Certificates are issued without checking whether dues were cleared.',
+      'Attendance, fees, report cards, ID cards and the transfer certificate all read the same student record, so your office never copies a name from one register to another.',
+    picture: 'record',
+    today: [
+      'Student and guardian records, with brothers and sisters linked as one family',
+      'Import from a CSV file, or from a photo of a page of your admission register',
+      'ID cards with a QR code, five designs, printed for a whole class',
+      'Transfer, bonafide, character and study certificates from the record',
+      'Consent written down for each guardian and each purpose',
+      'The main records as CSV files, whenever you want them',
     ],
-    solution: [
-      'Enrol once; every module reads the same student and guardian record.',
-      'Guardian WhatsApp numbers are verified and consent is recorded per purpose.',
-      'Certificates are generated only after financial clearance or a formal waiver.',
+    notYet: ['One file that holds everything, uploaded documents included'],
+    facts: [
+      { title: 'Your old register comes along', detail: 'Photograph a page of the admission register. The app reads the rows, you check each one beside the photo, and nothing is saved until you import.' },
+      { title: 'A bad row never slips in', detail: 'The file is checked before anything is saved. Each row with a problem is listed, and the import saves every row or none.' },
+      { title: 'One register of certificates', detail: 'Each certificate takes the next number, and a number is never used twice. If one was issued by mistake, it is withdrawn and its QR code says so.' },
+      { title: 'A lost ID card stops working', detail: 'The QR code holds no personal details and opens only for your signed-in staff. Report a card lost and the old code is dead at once.' },
     ],
-    workflow: [
-      { title: 'Enquiry', detail: 'Captured from the website, a call or a walk-in' },
-      { title: 'Admission', detail: 'Documents checked, student record created once' },
-      { title: 'Guardians linked', detail: 'WhatsApp verified, consent recorded' },
-      { title: 'Class assigned', detail: 'Section, subjects and session set' },
-      { title: 'Certificates', detail: 'Issued with clearance and an audit trail' },
+    price: [
+      { plan: 'starter', covers: 'Records, import, ID cards and consent' },
+      { plan: 'growth', covers: 'Certificates and admissions' },
     ],
-    benefits: ['No duplicate data entry', 'Guardian contacts that actually work', 'A full audit trail of every change', 'One record, no spreadsheet copies'],
-    users: [
-      { role: 'School Admin', value: 'Enrols, updates and validates records' },
-      { role: 'Principal', value: 'Approves certificates and sees the whole school' },
-      { role: 'Admissions desk', value: 'Moves enquiries through clear stages' },
-    ],
-    screen: 'profile',
-    secondaryScreen: 'certificates',
-    chart: 'admissions',
-    automation: ['Duplicate students are flagged at entry', 'Unverified guardian numbers are held back from messaging', 'Certificate requests wait for clearance automatically'],
-    outcomes: ['One source of truth for every module', 'Fewer wrong-number messages', 'Certificates that can be traced'],
-    related: ['attendance-safety', 'fees-billing', 'compliance-security'],
+    next: { label: 'Make a transfer certificate free', href: '/free-tools/transfer-certificate-generator' },
+    related: ['/solutions/school-admin', '/products/fees-billing', '/solutions/admissions'],
     faqs: [
-      { question: 'Can we import our existing student list?', answer: 'Yes. A CSV import validates every row before anything is saved, and shows you exactly which rows need fixing.' },
-      { question: 'Can one student have several guardians?', answer: 'Yes. Each guardian has their own verified WhatsApp number and their own consent record.' },
-      { question: 'Who can issue a Transfer Certificate?', answer: 'Only an authorised person, and only after financial clearance or a formal waiver is recorded.' },
-      { question: 'Can we take all our data out?', answer: 'Yes, for the main records. The principal and the school admin download students, guardians, staff, attendance, homework, marks, fees, payments and more as CSV files, on every paid plan. One file holding everything, uploaded documents included, is planned but not live yet.' },
+      { question: 'Our records are in paper registers. Can we still start?', answer: 'Yes. Photograph the register pages and check what the app read, or send them to us: we prepare and upload your data free.' },
+      { question: 'Who can issue a transfer certificate?', answer: 'The school office, from the student record. Each certificate goes into the register with its number, the date and who issued it, and the principal can withdraw one.' },
+      { question: 'Can we take our data out?', answer: 'Yes. The principal and the school admin download students, guardians, staff, attendance, homework, marks, fees and payments as CSV files, on every paid plan. One file holding everything is not built yet.' },
     ],
   },
   {
-    slug: 'ai-insights',
-    name: 'AI Insights',
-    tone: 'intelligence',
-    icon: 'sparkle',
-    menuBlurb: 'Personal Best detection and learning gaps, decided by people.',
-    title: 'AI Insights',
+    slug: 'fees-billing',
+    name: 'Fees',
+    tone: 'action',
+    icon: 'fees',
+    group: 'school',
+    modules: ['fees'],
+    menuBlurb: 'Dues, UPI, receipts, reminders and the follow-up list.',
+    title: 'School fee management software with UPI',
     description:
-      'Private, useful AI insights for schools: Personal Best detection and early learning-gap signals, proposed by AI from the school’s own record, decided by people.',
-    heroTitle: 'Signals that help people act, never rankings',
+      'School fee management software: dues from your fee structure, UPI straight into the school’s own bank account, numbered receipts and a daily follow-up list.',
+    heroTitle: 'See who has paid, who has not, and who promised',
     heroLead:
-      'SchoolingRoot reads the validated school record to surface what deserves attention: a student who just beat their own best, a group slipping in fractions, a class whose homework went quiet. It proposes and flags. Teachers and principals decide what happens next, inside their permissions, and every step is recorded in the audit trail.',
-    problem: [
-      'Recognition goes only to the top three, so most children never hear they improved.',
-      'Learning gaps show up at the term exam, when it is too late to help.',
-      'A class whose homework goes quiet is noticed weeks later, if at all.',
+      'Each morning the accounts desk opens one list: payments to check against the bank, families past their date, and the promises due today. Parents pay by UPI straight into your school’s own account.',
+    picture: 'fees',
+    today: [
+      'Fee heads and dated structures for each class, with dues raised from them',
+      'Concessions a person approves, a sibling rule and RTE admissions',
+      'Counter payments with numbered receipts, one receipt for the whole family',
+      'UPI into the school’s own account, checked against your bank statement',
+      'Reminders by email 3 days before, on the day and 7 days after',
+      'A follow-up list with calls, promises to pay and hardship',
+      'An RTE claim desk, with the state’s rate and evidence for each child',
     ],
-    solution: [
-      'Personal Best compares each student with their own past, first and foremost.',
-      'Unit-level trends flag gaps while there is still time to reteach.',
-      'Every signal shows the evidence behind it, and a teacher decides what to do.',
+    whatsapp: ['The same reminders and receipts on WhatsApp'],
+    notYet: ['Paying online by card'],
+    facts: [
+      { title: 'We never touch the money', detail: 'Parents pay your school’s own UPI ID. The money does not pass through us, and we take no cut of it.' },
+      { title: 'A screenshot is not a receipt', detail: 'A receipt goes out after the payment is found in the bank, one by one or from the statement you upload. The amount or the date alone is never enough.' },
+      { title: 'A family that promised is left alone', detail: 'While a promise to pay or a hardship is open, no reminder goes to that family. When the date passes, they are back on your list.' },
+      { title: 'A mistake is reversed, never rewritten', detail: 'A wrong receipt is reversed with a reason and its number is not used again, so the book always adds up.' },
+      { title: 'The late fee is your choice', detail: 'It is off until you switch it on. You set the amount and the days of grace, and it never fines the past.' },
     ],
-    workflow: [
-      { title: 'Validated data', detail: 'Marks, attendance and activity from the portal' },
-      { title: 'Signal', detail: 'A Personal Best, a gap or an exception' },
-      { title: 'Proposal', detail: 'A suggested action for the right person' },
-      { title: 'Human decision', detail: 'Approved, edited or dismissed' },
-      { title: 'Recorded', detail: 'The outcome is kept in the audit trail' },
+    price: [
+      { plan: 'starter', covers: 'Dues, UPI, receipts, reminders and follow-up' },
+      { plan: 'growth', covers: 'The RTE claim desk' },
     ],
-    benefits: ['Recognition every student can earn', 'Earlier help for learning gaps', 'No ranking of children or teachers', 'AI that never writes to records on its own'],
-    users: [
-      { role: 'Teacher', value: 'Sees Personal Bests and gaps in their classes' },
-      { role: 'Principal', value: 'Sees which classes need support, with the reason' },
-      { role: 'Student and parent', value: 'Receive recognition for real progress' },
-    ],
-    screen: 'recognition',
-    secondaryScreen: 'profile',
-    chart: 'personalBest',
-    automation: ['Personal Bests detected after each assessment', 'Gap signals raised at unit level, not term level', 'Certificates drafted for teacher approval'],
-    outcomes: ['More students recognised for progress', 'Gaps noticed while they can still be closed', 'Teachers and children never ranked'],
-    related: ['academics', 'reports-analytics', 'parent-engagement'],
+    next: { label: 'Make a fee receipt free', href: '/free-tools/fee-receipt-generator' },
+    related: ['/features/whatsapp-fee-recovery-upi', '/solutions/school-admin', '/products/reports-analytics'],
     faqs: [
-      { question: 'Does the AI change marks or records?', answer: 'No. It reads validated records and proposes. People with the right permissions decide, and every decision is audited.' },
-      { question: 'Is there a class ranking?', answer: 'No. Personal Best is the main recognition and Most Improved the second. Class results are listed in roll order and never ranked.' },
-      { question: 'Are teachers scored or ranked?', answer: 'No. The signals are about children’s learning. There is no teacher score and no leaderboard.' },
-      { question: 'What data does it use?', answer: 'Only data entered and validated in the SchoolingRoot portal for that school, isolated from every other school.' },
+      { question: 'Does it replace our accounting software?', answer: 'No. It runs fee dues, payments, receipts and follow-up. Your accountant can keep the books in the software they use today, with the CSV files.' },
+      { question: 'Can one parent pay for two children together?', answer: 'Yes. Brothers and sisters can share one payment link and one receipt, and each child’s amount is shown.' },
+      { question: 'Do reminders go on WhatsApp?', answer: 'They go by email today, when the school switches them on. WhatsApp reminders start when Meta approves your school’s own number.' },
+    ],
+  },
+  {
+    slug: 'attendance-safety',
+    name: 'Attendance',
+    tone: 'success',
+    icon: 'attendance',
+    group: 'school',
+    modules: ['attendance', 'staff', 'early-warning'],
+    menuBlurb: 'Marked once on a phone. Absent children seen the same morning.',
+    title: 'School attendance app for teachers',
+    description:
+      'A school attendance app for teachers: everyone starts as present, tap only who is absent, works without internet, and the office sees every class by morning.',
+    heroTitle: 'Attendance done before the first lesson starts',
+    heroLead:
+      'Every child starts as present. The teacher taps only those who are absent, late or on leave and presses submit, even with no internet. The office sees which classes are still to be marked.',
+    picture: 'attendance',
+    today: [
+      'Class attendance on any phone, kept on the phone when the internet is down',
+      'Absent, late and on leave, each with its own count',
+      'Corrections with who made them and why',
+      'Flags for children whose absence is building up',
+      'Staff leave, staff check-in at the school, and cover for an absent teacher',
+    ],
+    whatsapp: ['A message to the parents of an absent child, the same morning'],
+    notYet: ['Cover duties sent to a teacher as a message: today they see them in the app'],
+    facts: [
+      { title: 'The first mark is safe', detail: 'If two people mark the same class, the first marks stay and the second is offered as a correction. Nothing is quietly overwritten.' },
+      { title: 'Past days are locked', detail: 'A teacher cannot change yesterday. The office can, with a reason, for as many days back as the school allows.' },
+      { title: 'Cover in one tap', detail: 'When a teacher’s leave is approved, their periods are listed with the free teachers for each, and why each is offered. A person chooses.' },
+      { title: 'Staff check-in keeps no location', detail: 'Staff check in with one tap at the school. Only the distance and the time are kept, never where the person was. The principal switches it on.' },
+    ],
+    price: [
+      { plan: 'starter', covers: 'Class attendance and alerts' },
+      { plan: 'growth', covers: 'Staff leave and teacher cover' },
+      { plan: 'compass', covers: 'Early Warning flags' },
+    ],
+    next: { label: 'Plan how a child can recover attendance', href: '/free-tools/attendance-recovery-planner' },
+    related: ['/solutions/teacher', '/products/parent-engagement', '/solutions/principal'],
+    faqs: [
+      { question: 'What happens when there is no internet?', answer: 'The marks stay on the phone and go up when the internet is back. Marks that arrive after the day has ended wait for the office to apply them.' },
+      { question: 'Is every absence sent to the parent?', answer: 'Only to a guardian who agreed to these messages, outside the school’s quiet hours, and once the school’s WhatsApp number is approved.' },
+      { question: 'Does it need a biometric machine?', answer: 'No. Teachers and staff use the phones they have.' },
+    ],
+  },
+  {
+    slug: 'academics',
+    name: 'Exams and report cards',
+    tone: 'product',
+    icon: 'academics',
+    group: 'school',
+    modules: ['exams', 'timetable', 'homework', 'academics'],
+    menuBlurb: 'Marks, AI-checked answer sheets, results and report card PDFs.',
+    title: 'Exam and report card software for schools',
+    description:
+      'Exam and report card software for CBSE, CISCE and state board schools: marks by phone, answer sheets checked with AI and approved by teachers, report card PDFs.',
+    heroTitle: 'From the last exam to report cards, without copying marks',
+    heroLead:
+      'Teachers enter marks on a phone, or photograph the answer sheets and approve what the AI suggests. The result follows your grading scheme, and the whole class’s report cards come out in one PDF.',
+    picture: 'results',
+    today: [
+      'Exams, papers and marks entry in roll order, with absent and exempt',
+      'Your own grading scheme, or the CBSE or CISCE preset copied from the board’s document',
+      'Answer sheets read and marked by AI, approved by the teacher before any mark counts',
+      'Question papers made from the chapters that were taught',
+      'Bubble sheets read by a phone, and online tests',
+      'Report cards and the Holistic Progress Card as PDFs',
+      'Homework with a photo or PDF, and who has done it',
+    ],
+    notYet: ['Report cards sent to parents on WhatsApp: today they are printed or handed over'],
+    facts: [
+      { title: 'The AI suggests, the teacher decides', detail: 'The app says which answers it was not sure of. The teacher looks at those, approves the rest, and can change any mark until the result is published.' },
+      { title: 'A published result is frozen', detail: 'Marks and the grading scheme are kept together. To correct one, the principal reopens it with a reason and publishes again.' },
+      { title: 'No rank, anywhere', detail: 'Results are in roll order. A child is compared only with their own earlier exams.' },
+      { title: 'A grade is never guessed', detail: 'If a percent falls in no band of your scheme, the card shows no grade instead of the nearest one.' },
+    ],
+    price: [
+      { plan: 'starter', covers: 'Exams, AI checking of 500 pages a month, and report cards' },
+      { plan: 'growth', covers: 'The timetable generator' },
+    ],
+    next: { label: 'Make a report card free', href: '/free-tools/report-card-generator' },
+    related: ['/features/ai-answer-sheet-marking', '/features/report-cards-hpc', '/solutions/cbse'],
+    faqs: [
+      { question: 'Can we keep our own grading scheme?', answer: 'Yes. Set your bands, pass marks, components and terms, or start from the CBSE or CISCE preset. For a state board we add the preset from the board’s circular when your school joins.' },
+      { question: 'Does the AI give the final marks?', answer: 'No. Nothing counts until the teacher has approved it.' },
+      { question: 'Do we need a scanner?', answer: 'No. A phone camera is enough. A PDF from a scanner works too.' },
     ],
   },
   {
     slug: 'parent-engagement',
-    name: 'Parent Engagement',
+    name: 'Parent updates',
     tone: 'communication',
     icon: 'parent',
-    menuBlurb: 'The Daily Learning Pulse on WhatsApp, with one-tap replies.',
-    title: 'Parent Engagement',
+    group: 'school',
+    modules: ['pulse', 'communication', 'ptm', 'events', 'complaints'],
+    menuBlurb: 'What was taught today, notices and replies, one parent at a time.',
+    title: 'WhatsApp updates for school parents',
     description:
-      'Parent engagement on WhatsApp, no app for school updates: a Daily Learning Pulse from verified class activity, one-tap replies and a weekly brief parents read.',
-    heroTitle: 'Parents who know what happened in class today',
+      'Parent updates for schools: what was taught today and the homework, sent one parent at a time on WhatsApp with consent, and replies that reach the teacher.',
+    heroTitle: 'Parents know what was taught today',
     heroLead:
-      'Every school day, SchoolingRoot builds a Daily Learning Pulse from verified class activity: what was taught, the homework, attendance and any note from the school. The teacher approves it, parents read it on WhatsApp, and a one-tap reply tells the teacher who understood and who may need a call. No app download is required.',
-    problem: [
-      'Parents learn what happened only at the parent-teacher meeting.',
-      'Class WhatsApp groups are noisy, unofficial and hard to trust.',
-      'Schools send messages but never hear whether they were understood.',
+      'The teacher taps what was taught. The message to parents is written from it, in English and Hindi, with the homework. A parent answers with one digit, and “needs help” reaches the teacher.',
+    picture: 'pulse',
+    today: [
+      'The day’s message written from what the teacher recorded, ready to read and change',
+      'Notices written by staff and approved by the principal',
+      'Parent meetings with time slots, events, and complaints with an owner and a due time',
+      'Consent for each purpose, quiet hours, and a log of every message',
     ],
-    solution: [
-      'One official Pulse per day, built only from verified class activity.',
-      'Delivered on WhatsApp, where parents already are, with consent recorded.',
-      'One-tap comprehension replies routed back to the class teacher.',
+    whatsapp: [
+      'The daily message, notices, meeting invitations and reminders on the parent’s phone',
+      'Replies: “understood”, “needs help”, a meeting time, or STOP',
     ],
-    workflow: [
-      { title: 'Class activity', detail: 'Attendance, lesson and homework recorded' },
-      { title: 'Pulse drafted', detail: 'Built only from those verified items' },
-      { title: 'Teacher approves', detail: 'Edit or send in one step' },
-      { title: 'Parent reads', detail: 'On WhatsApp, in simple Hinglish' },
-      { title: 'Reply routed', detail: 'The teacher sees who needs help' },
+    notYet: ['Photos with an event, and an events calendar'],
+    facts: [
+      { title: 'One parent at a time', detail: 'There is no class group. No parent sees another parent’s number or reply.' },
+      { title: 'Parents are never told a lesson happened when it did not', detail: 'A lesson marked “not taught” makes no message at all.' },
+      { title: 'Consent comes first', detail: 'Before a message goes, the app checks that this guardian agreed to this kind of message. STOP is respected.' },
+      { title: 'Nothing leaves at night', detail: 'You set the quiet hours. A message written at 10 pm waits for the morning.' },
+      { title: 'You know it arrived', detail: 'A notice shows how many guardians it was delivered to and how many read it.' },
     ],
-    benefits: ['No app to install', 'Messages parents trust', 'A question to ask at dinner, daily', 'The school hears back'],
-    users: [
-      { role: 'Parent', value: 'Knows what was taught and what is due' },
-      { role: 'Teacher', value: 'Sees understanding at a glance' },
-      { role: 'Principal', value: 'Sees Pulse coverage across classes' },
+    price: [
+      { plan: 'starter', covers: 'The daily message, notices and replies' },
+      { plan: 'growth', covers: 'Parent meetings, events and complaints' },
     ],
-    screen: 'parent',
-    secondaryScreen: 'pulse',
-    chart: 'parents',
-    automation: ['Pulse drafted from the day’s records', 'Quiet hours and consent checked before every send', 'Replies attached to the right class and student'],
-    outcomes: ['Parents who can talk about school at home', 'Fewer “what happened today?” calls', 'Teachers who know who to follow up with'],
-    related: ['communication', 'academics', 'attendance-safety'],
+    related: ['/features/daily-learning-pulse-hinglish', '/features/school-link', '/products/attendance-safety'],
     faqs: [
-      { question: 'Do parents need a smartphone app?', answer: 'No. Parents need no app for school updates: they arrive on WhatsApp, which parents already use. Families who want more for their child at home use TopperRoot.' },
-      { question: 'Can the Pulse contain something the teacher did not record?', answer: 'No. It is built only from verified class activity, and the teacher approves it before it is sent.' },
-      { question: 'What language is it in?', answer: 'Simple Hinglish by default, written for parents with a range of English reading comfort.' },
-      { question: 'What if a parent has not consented?', answer: 'Nothing is sent to them. The send gate checks consent and quiet hours for every message.' },
+      { question: 'When does WhatsApp start for our school?', answer: 'When Meta approves your school’s own WhatsApp number. We set it up with you. Until then the messages are prepared and kept in the app, and none reaches a parent.' },
+      { question: 'What does WhatsApp cost?', answer: 'Meta charges for each message at its own rate, separate from our price. You set a monthly budget, and messages stop when it is reached.' },
+      { question: 'Do parents have to install an app?', answer: 'No. School updates come on WhatsApp. A family that also wants the tutor and the chapters can use TopperRoot.' },
     ],
   },
   {
-    slug: 'family-app',
-    name: 'TopperRoot',
-    tone: 'intelligence',
-    icon: 'student',
-    menuBlurb: 'An AI tutor, study chapters, English and a parent area for the whole family.',
-    title: 'TopperRoot',
+    slug: 'compliance-security',
+    name: 'Compliance and student data',
+    tone: 'trust',
+    icon: 'shield',
+    group: 'school',
+    modules: ['compliance'],
+    menuBlurb: 'APAAR data check, TET register, disclosure, Form 6 and consent.',
+    title: 'School compliance and student data',
     description:
-      'TopperRoot: an AI tutor that speaks your child’s language, interactive study chapters, spoken English, and a parent control area on the web and Android.',
-    heroTitle: 'A tutor at home that speaks your child’s language',
+      'For school compliance work: APAAR and UDISE+ data check, teacher TET register, public disclosure, Haryana Form 6 fee data, SQAAF evidence and DPDP consent.',
+    heroTitle: 'When the inspector or the portal asks, the file is ready',
     heroLead:
-      'TopperRoot is a bilingual AI tutor and study app for students and parents on the web and Android, with or without a SchoolingRoot school. A child types, speaks or photographs a book page in English, Hindi or Hinglish while parents see progress and control consent.',
-    problem: [
-      'A child gets stuck on a homework sum at night, and nobody at home can explain it.',
-      'Explanations in a language the child does not think in do not stick.',
-      'Parents cannot tell what their child studied, or how much screen time is for study.',
+      'Names that do not match Aadhaar, TET certificates, the disclosure your board wants, Form 6 fee data and parents’ consent are kept in one place, with the date and the source of each.',
+    picture: 'compliance',
+    today: [
+      'Student data check for UDISE+ and APAAR: every name, date of birth and gender that does not match',
+      'Teacher qualification and TET register, with what ends soon listed first',
+      'Mandatory public disclosure items, ready to print',
+      'Haryana Form 6 fee data worked out from your fee structures',
+      'SQAAF evidence tagged to CBSE’s own standards',
+      'Consent for each guardian and purpose, and parents’ data requests followed to the end',
     ],
-    solution: [
-      'The child asks by typing, speaking or photographing a page, and gets an answer in their own language.',
-      'A sum is explained first, then solved step by step, and the tutor remembers the chat so it can explain again another way.',
-      'A parent area shows progress and the Learning Vault, with consent switches for each purpose (learning, English, photos, voice) and the child’s own data controls.',
+    whatsapp: ['Asking a family which spelling or date is right, and keeping the answer'],
+    notYet: ['A direct connection to the UDISE+ or APAAR portals: you enter the corrected details there yourself'],
+    facts: [
+      { title: 'Never the Aadhaar number', detail: 'You type the name, date of birth and gender as printed. A 12-digit Aadhaar number is refused wherever it is typed.' },
+      { title: 'Nothing is assumed', detail: 'For Form 6, the consumer price index and the deadline are typed by you with the web address of the official source and the day you read it.' },
+      { title: 'No other school can see your data', detail: 'Each school’s records are kept apart inside the database itself, not only by the screens.' },
+      { title: 'Nobody can quietly change a record', detail: 'Each change is written down with who, what and when. Staff cannot edit or delete that list.' },
     ],
-    workflow: [
-      { title: 'Ask', detail: 'Type, speak or photograph a page or homework' },
-      { title: 'Explained', detail: 'In English, Hindi or Hinglish, with pictures and short videos' },
-      { title: 'Solved step by step', detail: 'Explained first, then worked through, ending with “Samajh aaya?”' },
-      { title: 'Remembered', detail: '“Samajh nahi aaya” re-explains the same problem another way' },
-      { title: 'Parent sees progress', detail: 'In the parent area, with limits the family sets' },
+    price: [
+      { plan: 'starter', covers: 'The student data check and consent' },
+      { plan: 'growth', covers: 'The compliance desk' },
     ],
-    benefits: ['Help in the child’s own language', 'Study chapters with animated diagrams and labs', 'A spoken-English course in short daily lessons', 'Parent controls and the child’s own data controls'],
-    users: [
-      { role: 'Child', value: 'Asks, studies, practises English and draws' },
-      { role: 'Parent', value: 'Sees progress and chooses what is switched on, purpose by purpose' },
-      { role: 'Family with a SchoolingRoot school', value: 'Connects with a one-time code from the school through School Link' },
-    ],
-    screen: 'student',
-    secondaryScreen: 'parent',
-    chart: 'growth',
-    automation: [
-      'The tutor remembers the chat, so a follow-up continues the same problem',
-      `Study: interactive chapters for ${STUDY_CLASSES_TEXT}, with more being added`,
-      'Draw, a studio with guided templates tied to what the child studies; drawings stay on the phone',
-      'Future: careers, entrance exams, and scholarships and government schemes, each entry reviewed before families see it',
-      'School Link shows that child’s attendance, homework, notices, marks and timetable, read under the school’s own rules',
-      'Focus Lock, a separate Android app, keeps games and videos closed until the day’s study is done',
-    ],
-    outcomes: ['A child who can get unstuck at home', 'Parents who see progress and stay in control', 'A family connected to the school, if the school uses SchoolingRoot'],
-    related: ['parent-engagement', 'academics', 'school-management', 'focus-lock'],
+    next: { label: 'Check your student list for APAAR free', href: '/free-tools/student-data-check' },
+    related: ['/security/data-ownership', '/blog/haryana-form-6-fee-hike-compliance-guide', '/solutions/cbse'],
     faqs: [
-      { question: 'Does a family need a SchoolingRoot school to use it?', answer: 'No. TopperRoot works for any family. If the school uses SchoolingRoot, School Link adds that child’s school information.' },
-      { question: 'How does a family connect to the school?', answer: 'The school gives a one-time code. Once connected, the family sees the child’s attendance, homework, notices, marks and timetable, read under the school’s own rules.' },
-      { question: 'Which classes does Study cover today?', answer: STUDY_COVERAGE_ANSWER },
-      { question: 'Where does it run?', answer: 'On the web at /family and as an Android app.' },
-      { question: 'What does it cost?', answer: 'There is no published price yet. Ask us about Family plans through the enquiry page and we will reply.' },
+      { question: 'Does it file anything for us?', answer: 'No. It gets the details right and ready. You file them on the state’s or the board’s own portal.' },
+      { question: 'Are you certified for the DPDP Act?', answer: 'We claim no certificate. The app records consent, follows data requests and lets parents withdraw. Your own adviser decides what the law needs from your school.' },
+      { question: 'Where is our data kept?', answer: 'The database is in Mumbai. The services that run AI and send messages may process data in other countries. The data ownership page says which.' },
+    ],
+  },
+  {
+    slug: 'reports-analytics',
+    name: 'Reports',
+    tone: 'intelligence',
+    icon: 'reports',
+    group: 'school',
+    modules: ['reports', 'school-auditor'],
+    menuBlurb: 'Daily collection, attendance by class, dues and more as tables.',
+    title: 'School reports: fees, attendance, results',
+    description:
+      'School reports for principals and accounts: daily collection, dues, attendance by class, absentees and homework, for any dates, each one with its CSV file.',
+    heroTitle: 'The report you were going to ask someone for',
+    heroLead:
+      'Choose a report and the dates. You get one table with a total and a CSV file of exactly those rows, counted from the same record the school works in all day.',
+    picture: 'reports',
+    today: [
+      'A fixed list for each role: fees for accounts, attendance and homework for the coordinator, all of them for the principal',
+      'Today, 7 days, 30 days or any two dates, up to a year',
+      'A total row, and “Why this?” under each table',
+      'A CSV file with exactly the rows on the screen',
+      'A weekly check-up of the school: twelve checks, each passing or needing attention',
+    ],
+    notYet: ['Building your own report, a report sent on a schedule, and PDF reports'],
+    facts: [
+      { title: 'Every number opens', detail: 'On the dashboard, a number opens the rows behind it: the classes not marked, the fees overdue, the children absent.' },
+      { title: 'No mystery score', detail: 'The check-up counts how many of its twelve checks pass. It gives the school no score, grade or percentage.' },
+      { title: 'Nobody is ranked', detail: 'Rows come in the order of a date or a name, never from best to worst.' },
+      { title: 'Downloads are written down', detail: 'The school can see who downloaded which report, and when.' },
+    ],
+    price: [
+      { plan: 'starter', covers: 'Reports and CSV files' },
+      { plan: 'growth', covers: 'The principal’s dashboard' },
+      { plan: 'compass', covers: 'The school check-up' },
+    ],
+    related: ['/solutions/principal', '/products/fees-billing', '/products/academics'],
+    faqs: [
+      { question: 'Can we make our own report?', answer: 'Not yet. The list is fixed today. Each report downloads as a CSV file that opens in Excel, where you can arrange it as you like.' },
+      { question: 'Who can see the fee reports?', answer: 'The principal, the school admin and the accountant. Teachers do not see fees.' },
+    ],
+  },
+  {
+    slug: 'ai-insights',
+    name: 'AI for teachers',
+    tone: 'intelligence',
+    icon: 'sparkle',
+    group: 'teachers',
+    modules: ['early-warning', 'teacher-copilot', 'learning-genome', 'curriculum-gap', 'exams'],
+    menuBlurb: 'Answer sheets checked, lesson drafts, and children who need a look.',
+    title: 'AI tools for school teachers',
+    description:
+      'AI tools for school teachers: handwritten answer sheets checked, lesson plans and worksheets drafted, and the children who need help listed with the reason.',
+    heroTitle: 'The checking pile gets smaller. The quiet child gets noticed.',
+    heroLead:
+      'AI reads the answer sheets and drafts tomorrow’s worksheet. Plain rules, not AI, list the children who need a look and say why. In both, a teacher decides what happens next.',
+    picture: 'flags',
+    today: [
+      'Handwritten answer sheets read and marked against your answer key, for the teacher to approve',
+      'Teacher Copilot: a lesson plan, a worksheet or the day’s message from the topic you taught',
+      'Early Warning: children flagged from attendance, homework, “needs help” replies and marks',
+      'Personal Best and Most Improved, each child against their own past',
+      'Learning Genome: a child’s own strengths and gaps, exam by exam',
+      'Curriculum Gap: what was taught, what was tested and what was skipped',
+    ],
+    notYet: ['AI answers to a parent’s question “what can I do at home?”', 'A private feedback card for teachers'],
+    facts: [
+      { title: 'Each flag says why', detail: 'You see the days and the homework it rests on, and the rule. When the reasons are gone, the flag closes by itself.' },
+      { title: 'No child’s name goes out with a lesson draft', detail: 'Copilot is sent only the class level, the subject and the topic. Nothing about a student, a parent or a teacher.' },
+      { title: 'Nothing is kept until you approve', detail: 'A draft can be wrong. You change it, approve it, or throw it away.' },
+      { title: 'Teachers are not scored', detail: 'There is no teacher score, no ranking and no leaderboard.' },
+    ],
+    price: [
+      { plan: 'starter', covers: 'AI checking of 500 answer-sheet pages a month' },
+      { plan: 'compass', covers: 'Early Warning, Personal Best, Learning Genome and Curriculum Gap' },
+    ],
+    related: ['/features/ai-answer-sheet-marking', '/features/question-paper-generator', '/features/connect-ai-assistant'],
+    faqs: [
+      { question: 'Can the AI change marks or records?', answer: 'No. It suggests. A mark counts when a teacher approves it, and a record changes when a person with the right role changes it.' },
+      { question: 'Does the school see a list of weak students?', answer: 'It sees children who need a look, in the order of class and name, each with a reason. There is no ranking. Parents are sent nothing from this screen.' },
+      { question: 'Can we connect ChatGPT or Claude?', answer: 'The connection is built and runs on test schools. It is not switched on for real schools yet.' },
     ],
   },
   {
@@ -277,339 +402,36 @@ export const products: CatalogPage[] = [
     icon: 'lock',
     iconSrc: '/brand/focuslock-icon.svg',
     audience: 'family',
-    menuBlurb: 'Learn First. Unlock Next. Games and videos stay closed until today’s study is done.',
-    title: 'Focus Lock',
+    group: 'families',
+    modules: [],
+    menuBlurb: 'Learn First. Unlock Next. Games wait until today’s study is done.',
+    title: 'Focus Lock: study first, then the phone',
     description:
       'Focus Lock, a product of NetCyberAI: an Android app that keeps games and videos closed until your child finishes today’s study in TopperRoot. You set it up.',
     heroTitle: 'Learn First. Unlock Next.',
-    heroLead:
-      `Focus Lock is an Android app by ${companyName} that keeps games, videos, social apps and browsers closed on a child’s phone until today’s study in TopperRoot is done. Parents set the lock times and PIN while phone calls and messages continue working.`,
-    problem: [
-      'A child picks up the phone for homework and ends up in a game or a video.',
-      'Asking a child to study first turns into an argument every evening.',
-      'Parents cannot be at home to watch the phone all day.',
+    heroLead: `Focus Lock is an Android app by ${companyName} that keeps games, videos, social apps and browsers closed on a child’s phone until today’s study in TopperRoot is done. Calls and messages always work.`,
+    picture: 'focus',
+    today: [
+      'You pick the apps to lock, the days and the times',
+      'The lock opens by itself when today’s study in TopperRoot is done',
+      'Phone calls, contacts and messages are never locked',
+      'You choose whether WhatsApp stays open in study time',
+      'Your PIN opens everything for a while, and the lock comes back after',
+      'You are told if the lock is switched off or the phone’s clock is changed',
     ],
-    solution: [
-      'In the study times you set, the apps you choose stay closed behind a Focus Lock screen.',
-      'The lock opens when today’s study in TopperRoot is done, counted from answers the child has checked, not pages opened.',
-      'The screen a child sees lists what is still pending, so the way to the next lesson is clear.',
+    notYet: ['An iPhone version: Focus Lock is for Android phones only'],
+    facts: [
+      { title: 'Study counts, not opening a page', detail: 'The lock opens from answers your child has checked, so leaving a chapter open does nothing.' },
+      { title: 'The child knows what is left', detail: 'The lock screen lists what is still pending today, so there is no argument about it.' },
+      { title: 'Ready with sensible times', detail: 'Games, videos, social apps and browsers are ticked to start, Monday to Friday, 4 pm to 9 pm. Change any of it.' },
+      { title: 'App use stays on the phone', detail: 'Which apps are opened, and when, never leaves the phone. It reports only that the lock is on.' },
     ],
-    workflow: [
-      { title: 'Parent sets it up', detail: 'Install Focus Lock, connect it to TopperRoot and follow the steps on the phone' },
-      { title: 'Apps and times', detail: 'Games, videos, social apps and browsers are ticked to start; Monday to Friday, 4 pm to 9 pm is ready to use' },
-      { title: 'Locked', detail: 'A locked app shows the Focus Lock screen with the study still pending' },
-      { title: 'Study done', detail: 'Today’s plan in TopperRoot is completed from checked answers' },
-      { title: 'Unlocked', detail: 'The apps open by themselves; the parent PIN can open them at any time' },
-    ],
-    benefits: ['Study before play, without an argument', 'Calls and messages always work', 'App use stays on the phone', 'The parent is told if the lock is switched off'],
-    users: [
-      { role: 'Parent', value: 'Sets the PIN, picks the apps and the lock times, and sees if the lock stops working' },
-      { role: 'Child', value: 'Sees what is left to study and gets the apps back when it is done' },
-    ],
-    screen: 'parent',
-    chart: 'growth',
-    automation: [
-      'You pick the apps to lock, starting from games, videos, social apps and browsers, and the days and times',
-      'A choice to keep WhatsApp open in study times, because on some phones it is the family’s calling line',
-      'Parent time: your PIN opens all apps for a while, and the lock comes back after',
-      'The lock shows a small “Focus Lock is on” note, and the app guides you through the phone’s own permission steps',
-      'The phone reports only that the lock is on, its permissions are on, and whether its clock was changed; you are told in the parent area, and by email, if a permission is switched off, the clock is changed or the reports stop',
-      'Which apps are opened, and when, never leaves the phone',
-    ],
-    outcomes: ['Study that happens before play', 'A phone that stays useful for calls', 'A parent who knows when the lock stops working'],
-    related: ['family-app'],
+    price: [],
+    related: ['/topperroot', '/features/parent-controls-progress', '/features/study-chapters-labs'],
     faqs: [
-      { question: 'What is Focus Lock?', answer: 'An Android app, a product of NetCyberAI, that works with TopperRoot. It keeps the apps you choose closed, in the times you set, until today’s study in TopperRoot is done.' },
-      { question: 'Does it need TopperRoot?', answer: 'Yes. The lock opens when today’s study in TopperRoot is complete, so the child studies there and the parent connects the two apps.' },
-      { question: 'Do calls and messages still work?', answer: 'Yes. The phone, contacts and messages are never locked. You choose whether WhatsApp stays open in study times.' },
-      { question: 'Can my child get around it?', answer: 'A phone cannot be made impossible to tamper with. Changing the lock needs your parent PIN, and you are told if a permission is switched off or the clock is changed.' },
+      { question: 'Does it need TopperRoot?', answer: 'Yes. The child studies in TopperRoot, and the lock opens when that day’s study is complete. You connect the two when you set it up.' },
+      { question: 'Can my child get around it?', answer: 'No phone can be made impossible to tamper with. Changing the lock needs your PIN, and you are told if a permission is switched off or the clock is changed.' },
       { question: 'Does it work on iPhone?', answer: 'No. Focus Lock is for Android phones only.' },
-    ],
-  },
-  {
-    slug: 'fees-billing',
-    name: 'Fees & Billing',
-    tone: 'action',
-    icon: 'fees',
-    menuBlurb: 'Due dates, WhatsApp reminders with UPI links, receipts, reconciliation.',
-    title: 'Fees & Billing',
-    description:
-      'Fees and billing for Indian schools: fee structures, scheduled WhatsApp reminders with a UPI link, automatic receipts and a collection dashboard, no chasing.',
-    heroTitle: 'Fees collected on schedule, not from memory',
-    heroLead:
-      'SchoolingRoot turns each fee structure into dues, with concessions, sibling rules and RTE admissions applied, and sends reminders with a UPI payment link. Parents pay straight into the school’s own bank account, the office confirms each payment against its bank, and a numbered receipt follows. Accounts sees who has paid, who is due and who needs a call.',
-    problem: [
-      'Accounts staff chase families by phone from a paper list.',
-      'Payments arrive with no reference and take hours to match.',
-      'Families never receive a receipt they can find later.',
-    ],
-    solution: [
-      'Dues generated from the fee structure, with concessions, a sibling rule and RTE admissions.',
-      'Three reminders, from three days before to seven days after, each with a UPI link, and one link for the whole family.',
-      'UPI payments go straight to the school’s own account and are confirmed against its bank before the receipt.',
-    ],
-    workflow: [
-      { title: 'Fee falls due', detail: 'From the structure and concessions' },
-      { title: 'Reminder', detail: 'WhatsApp with a UPI link, inside quiet hours' },
-      { title: 'Payment', detail: 'UPI straight to the school’s own account' },
-      { title: 'Receipt', detail: 'Confirmed against the bank, then a numbered receipt' },
-      { title: 'Dashboard', detail: 'Collected, due and overdue at a glance' },
-    ],
-    benefits: ['Follow-ups that happen on schedule', 'Receipts families can find', 'Less manual reconciliation', 'Overdue families visible early'],
-    users: [
-      { role: 'Accounts', value: 'Sees dues and receipts in one place' },
-      { role: 'Parent', value: 'Pays via UPI from the reminder' },
-      { role: 'Principal', value: 'Sees collection status without asking' },
-    ],
-    screen: 'finance',
-    chart: 'fees',
-    automation: ['Reminders scheduled automatically from due dates', 'Receipts generated on payment', 'Overdue families listed for a personal call'],
-    outcomes: ['Fewer missed follow-ups', 'Clearer records for every family', 'Collection visible to the principal'],
-    related: ['school-management', 'communication', 'reports-analytics'],
-    faqs: [
-      { question: 'Can we set concessions and sibling discounts?', answer: 'Yes. Concessions, a sibling rule and RTE admissions are applied when dues are raised, and each concession is approved by a person before it counts.' },
-      { question: 'How often are reminders sent?', answer: 'On a fixed sequence from three days before the due date to a week after, inside quiet hours and only with consent.' },
-      { question: 'Does it replace our accounting software?', answer: 'It manages fee dues, reminders and receipts. It can run alongside the accounting system your school already uses.' },
-      { question: 'Are receipts sent automatically?', answer: 'Yes, once the school has confirmed the payment in its own bank, one by one or by uploading its bank statement. A screenshot or a typed transaction number alone never marks a fee paid.' },
-      { question: 'Does fee money pass through SchoolingRoot?', answer: 'No. Parents pay by UPI straight into the school’s own bank account. SchoolingRoot never holds the money and takes no cut of it.' },
-    ],
-  },
-  {
-    slug: 'attendance-safety',
-    name: 'Attendance & Safety',
-    tone: 'success',
-    icon: 'attendance',
-    menuBlurb: 'Attendance marked once, parents told the same morning, exceptions owned.',
-    title: 'Attendance & Safety',
-    description:
-      'Attendance and safety: marked once on a phone, validated, parents informed the same morning, and repeated absences routed to a named owner until resolved.',
-    heroTitle: 'Every absence seen the same morning',
-    heroLead:
-      'Teachers mark attendance once from the Today screen on any phone. SchoolingRoot validates it, updates the student record, lets consenting parents know on WhatsApp, and puts the day’s picture on the principal’s dashboard. When a pattern appears, like three days absent with no reason, it becomes a task with a named owner until it is resolved.',
-    problem: [
-      'Paper registers are typed up later, if at all.',
-      'Parents hear about an absence days after it happened.',
-      'Repeated absences are noticed by nobody in particular.',
-    ],
-    solution: [
-      'Mark once on a phone; the record updates immediately.',
-      'Parents informed on WhatsApp, with consent and quiet hours respected.',
-      'Patterns become tasks with a named owner and a due date.',
-    ],
-    workflow: [
-      { title: 'Marked', detail: 'From Teacher Today, in under a minute' },
-      { title: 'Validated', detail: 'Saved with an audit trail' },
-      { title: 'Parent informed', detail: 'On WhatsApp the same morning' },
-      { title: 'Pattern flagged', detail: 'Repeated absence with no reason' },
-      { title: 'Resolved', detail: 'Owner records the outcome' },
-    ],
-    benefits: ['No retyping registers', 'Parents informed early', 'Every exception has an owner', 'Corrections kept on the record'],
-    users: [
-      { role: 'Teacher', value: 'Marks attendance in one screen' },
-      { role: 'Parent', value: 'Hears about an absence the same day' },
-      { role: 'Principal', value: 'Sees attendance and exceptions live' },
-    ],
-    screen: 'attendance',
-    secondaryScreen: 'teacher',
-    chart: 'attendance',
-    automation: ['Absence messages sent after marking', 'Three-day patterns raised as tasks', 'Late corrections recorded, never overwritten'],
-    outcomes: ['Absences visible the same morning', 'Nothing silently missed', 'A trustworthy attendance history'],
-    related: ['school-management', 'parent-engagement', 'reports-analytics'],
-    faqs: [
-      { question: 'Can attendance be corrected?', answer: 'Yes. Corrections are recorded with who changed what and when; the original is never silently overwritten.' },
-      { question: 'Do parents get a message for every absence?', answer: 'Only if they have consented to attendance updates, and never inside the school’s quiet hours.' },
-      { question: 'Does it work on basic phones?', answer: 'The teacher screen is built for budget Android phones and patchy connections.' },
-      { question: 'Who is alerted about repeated absence?', answer: 'The owner the school sets, usually the class teacher, with the principal able to see it.' },
-    ],
-  },
-  {
-    slug: 'academics',
-    name: 'Academics',
-    tone: 'product',
-    icon: 'academics',
-    menuBlurb: 'Classes, homework, exams, marks and results on one timetable.',
-    title: 'Academics',
-    description:
-      'Academics in one place: classes, subjects, homework, exams and results, entered once by teachers and shared with parents without spreadsheets or retyping.',
-    heroTitle: 'Homework, exams and results without spreadsheets',
-    heroLead:
-      'SchoolingRoot keeps the academic structure, classes, sections, subjects and sessions, in one place, and builds homework, exams and results on top of it. Teachers enter marks once, the portal validates them, results are published by subject and student, and homework reaches parents through the Daily Learning Pulse on the day it is set.',
-    problem: [
-      'Marks live in personal spreadsheets that never match.',
-      'Homework is written on the board and forgotten by evening.',
-      'Report cards take days of copying and checking.',
-    ],
-    solution: [
-      'Marks entered once and validated against the exam’s maximum.',
-      'Homework shared with parents in the same day’s Pulse.',
-      'Results by subject and student, ready for report cards.',
-    ],
-    workflow: [
-      { title: 'Structure', detail: 'Classes, sections, subjects, session' },
-      { title: 'Homework', detail: 'Set, shared, tracked' },
-      { title: 'Exam', detail: 'Scheduled with maximum marks' },
-      { title: 'Marks', detail: 'Entered and validated' },
-      { title: 'Results', detail: 'Published by subject and student' },
-    ],
-    benefits: ['One set of marks, not five spreadsheets', 'Homework parents actually see', 'Faster report cards', 'Trends by subject and class'],
-    users: [
-      { role: 'Teacher', value: 'Enters homework and marks once' },
-      { role: 'Principal', value: 'Sees results by class and subject' },
-      { role: 'Parent', value: 'Sees homework and results on WhatsApp' },
-    ],
-    screen: 'exams',
-    secondaryScreen: 'homework',
-    chart: 'performance',
-    automation: ['Marks validated against maximums', 'Missing homework entries flagged by 4 pm', 'Personal Bests detected after each test'],
-    outcomes: ['Consistent marks across the school', 'Homework visible at home', 'Results ready without copying'],
-    related: ['ai-insights', 'parent-engagement', 'reports-analytics'],
-    faqs: [
-      { question: 'Can we keep our own grading scheme?', answer: 'Yes. The school builds its scheme of grades, pass marks and components, or starts from the CBSE or CISCE preset, which is copied from the board’s own document. Results follow that scheme.' },
-      { question: 'Is homework shared automatically?', answer: 'Homework recorded for the day is included in that day’s Pulse, which the teacher approves before it is sent.' },
-      { question: 'Can teachers see each other’s marks?', answer: 'Access follows each person’s role and classes, set by the school.' },
-      { question: 'Do you support multiple academic sessions?', answer: 'Yes. Classes and exams are scoped to an academic session, so each year stays separate.' },
-    ],
-  },
-  {
-    slug: 'communication',
-    name: 'Communication',
-    tone: 'communication',
-    icon: 'chat',
-    menuBlurb: 'One consent-aware WhatsApp channel for every school message.',
-    title: 'Communication',
-    description:
-      'School communication through one consent-aware WhatsApp channel: notices, reminders and replies that respect quiet hours, with every single message logged.',
-    heroTitle: 'One official channel, with the school in control',
-    heroLead:
-      'Every message SchoolingRoot sends, from the Daily Learning Pulse to a fee reminder or a notice, passes through one send gate. It checks consent for that purpose, respects the school’s quiet hours, and logs what was sent. During a pilot, outbound messages stay switched off until the school turns them on.',
-    problem: [
-      'Dozens of unofficial class groups with no record of what was said.',
-      'Messages at 10 pm that parents never asked for.',
-      'No way to prove what was sent to whom.',
-    ],
-    solution: [
-      'One official channel for every automated school message.',
-      'Consent checked per purpose, quiet hours enforced.',
-      'Every send logged against the student and guardian.',
-    ],
-    workflow: [
-      { title: 'Message created', detail: 'Pulse, reminder or notice' },
-      { title: 'Consent check', detail: 'For that purpose and guardian' },
-      { title: 'Quiet hours', detail: 'Held until the allowed window' },
-      { title: 'Delivered', detail: 'On WhatsApp' },
-      { title: 'Logged', detail: 'With replies routed back' },
-    ],
-    benefits: ['Parents get official messages only', 'No late-night surprises', 'A record of every send', 'Pilot mode keeps sending off'],
-    users: [
-      { role: 'School Admin', value: 'Sends notices through one channel' },
-      { role: 'Parent', value: 'Receives only what they consented to' },
-      { role: 'Principal', value: 'Sees what went out and when' },
-    ],
-    screen: 'pulse',
-    secondaryScreen: 'parent',
-    chart: 'parents',
-    automation: ['Consent checked on every send', 'Quiet-hours queue', 'Replies routed to the right teacher'],
-    outcomes: ['Trusted, official communication', 'Fewer complaints about timing', 'A complete message history'],
-    related: ['parent-engagement', 'fees-billing', 'compliance-security'],
-    faqs: [
-      { question: 'Which WhatsApp provider do you use?', answer: 'The send gate is provider-neutral. A school’s WhatsApp Business connection is configured during onboarding.' },
-      { question: 'Can messages go out during a pilot?', answer: 'Outbound messaging stays off in pilot mode until the school deliberately switches it on.' },
-      { question: 'What are quiet hours?', answer: 'A window set by the school when no automated message is sent. Messages wait until it ends.' },
-      { question: 'Can parents reply?', answer: 'Yes. Replies are routed back to the class teacher and kept with the message.' },
-    ],
-  },
-  {
-    slug: 'compliance-security',
-    name: 'Compliance & Security',
-    tone: 'trust',
-    icon: 'shield',
-    menuBlurb: 'Tenant isolation, consent ledger and an append-only audit trail.',
-    title: 'Compliance & Security',
-    description:
-      'Security built into the product: school-level data isolation, a per-purpose consent ledger, an append-only audit trail and a clear plan for full data export.',
-    heroTitle: 'Children’s data, protected by the product itself',
-    heroLead:
-      'SchoolingRoot isolates every school at the database layer, records consent per student and purpose, keeps an append-only audit trail of changes, and offers the main records as CSV downloads on every paid plan. These rules are enforced in the product, not in a policy document, and they apply to every module and every person who signs in.',
-    problem: [
-      'Student data sits in shared drives and personal phones.',
-      'Nobody can say who changed a record, or when.',
-      'Consent is assumed, not recorded.',
-    ],
-    solution: [
-      'Row-level security isolates each school’s data.',
-      'A consent ledger per student, guardian and purpose.',
-      'An append-only audit trail staff cannot edit or delete.',
-    ],
-    workflow: [
-      { title: 'Sign-in', detail: 'Role-based access for each person' },
-      { title: 'Isolation', detail: 'Every query scoped to one school' },
-      { title: 'Consent', detail: 'Checked before any message' },
-      { title: 'Audit', detail: 'Every change recorded' },
-      { title: 'Review', detail: 'Who changed what, and when' },
-    ],
-    benefits: ['School data never mixed', 'Consent on the record', 'Accountable changes', 'No lock-in'],
-    users: [
-      { role: 'Principal', value: 'Knows who changed what' },
-      { role: 'School Admin', value: 'Records and reviews consent' },
-      { role: 'Parent', value: 'Controls what they receive' },
-    ],
-    screen: 'compliance',
-    chart: 'health',
-    automation: ['Consent checked on every send', 'Audit entries written on every change', 'Pilot mode blocks outbound messages'],
-    outcomes: ['A defensible data record', 'Parents’ choices respected', 'Full control of your data'],
-    related: ['school-management', 'communication', 'reports-analytics'],
-    faqs: [
-      { question: 'Can another school see our data?', answer: 'No. Row-level security scopes every query to one school at the database layer.' },
-      { question: 'Is SchoolingRoot certified for DPDP?', answer: 'We do not claim a certification. The product records consent per purpose and lets schools honour choices; your own legal review decides compliance.' },
-      { question: 'Can staff edit the audit trail?', answer: 'No. School staff cannot update or delete audit entries.' },
-      { question: 'Can we leave and take our data?', answer: 'Yes. You can cancel anytime, and the main school records download as CSV files today, on every paid plan. One file holding everything, uploaded documents included, is planned but not live yet. The data ownership page states exactly what exists.' },
-    ],
-  },
-  {
-    slug: 'reports-analytics',
-    name: 'Reports & Analytics',
-    tone: 'intelligence',
-    icon: 'reports',
-    menuBlurb: 'School health and trends from real, validated records.',
-    title: 'Reports & Analytics',
-    description:
-      'Reports and analytics from real school records: a live school health score, attendance, results, parent engagement and fee trends, all from one record.',
-    heroTitle: 'The whole school, visible without chasing',
-    heroLead:
-      'SchoolingRoot turns validated records into the views a principal actually uses: a school health score, attendance and results trends, Pulse coverage and parent replies, fee collection and open exceptions. Every chart comes from the same record the school works in every day, and the underlying records can be downloaded as CSV files.',
-    problem: [
-      'Status comes from asking five people for five spreadsheets.',
-      'Reports are assembled once a term, already out of date.',
-      'Numbers disagree because they come from different copies.',
-    ],
-    solution: [
-      'Live views built from the one validated record.',
-      'A school health score with the reasons behind it.',
-      'Every number traces back to the records behind it.',
-    ],
-    workflow: [
-      { title: 'Recorded', detail: 'In the portal, validated' },
-      { title: 'Aggregated', detail: 'By class, subject and week' },
-      { title: 'Visualised', detail: 'Health, trends and exceptions' },
-      { title: 'Acted on', detail: 'Owners assigned from the view' },
-    ],
-    benefits: ['Answers without chasing', 'Numbers that agree', 'Trends, not just snapshots', 'Traceable numbers'],
-    users: [
-      { role: 'Principal', value: 'Sees school health daily' },
-      { role: 'Trust or group', value: 'Compares schools it owns' },
-      { role: 'Teacher', value: 'Sees their own class trends' },
-    ],
-    screen: 'reports',
-    secondaryScreen: 'health',
-    chart: 'growth',
-    automation: ['Health score updated through the day', 'Exceptions raised from trends', 'Weekly summaries prepared'],
-    outcomes: ['Faster decisions', 'One version of the truth', 'Earlier warning signs'],
-    related: ['ai-insights', 'academics', 'attendance-safety'],
-    faqs: [
-      { question: 'Where do the numbers come from?', answer: 'Only from records entered and validated in the SchoolingRoot portal for your school.' },
-      { question: 'Can we export the data behind a chart?', answer: 'Yes. Each report downloads as a CSV of exactly the rows on screen, and the principal and the school admin can download the underlying records too, for the dates they choose.' },
-      { question: 'What is the school health score?', answer: 'A summary of attendance, Pulse coverage, homework, fee follow-ups and open exceptions, with each part shown.' },
-      { question: 'Can a group of schools compare them?', answer: 'A group account can see each school it owns, while each school’s data stays isolated.' },
     ],
   },
 ];
@@ -617,371 +439,277 @@ export const products: CatalogPage[] = [
 export const solutions: CatalogPage[] = [
   {
     slug: 'principal',
-    name: 'Principal',
+    name: 'For principals',
     tone: 'trust',
     icon: 'principal',
-    menuBlurb: 'School health, exceptions and teaching signals in one view.',
-    title: 'For Principals',
+    modules: ['reports', 'early-warning', 'complaints'],
+    menuBlurb: 'What needs you today, and the numbers behind it.',
+    title: 'School dashboard for principals',
     description:
-      'For principals: school health, attendance, Pulse coverage, fee status and open exceptions in one private dashboard, without asking around or waiting on it.',
-    heroTitle: 'Know how your school is doing today, not next month',
+      'A school dashboard for principals: attendance, fees collected and overdue, homework, syllabus and what needs you today, each number opening the rows behind it.',
+    heroTitle: 'Know how the school is doing before the first bell',
     heroLead:
-      'As a principal you should not have to ask five people to find out how the school is doing. SchoolingRoot shows attendance, Pulse coverage, fee status and open exceptions in one private dashboard, updated through the day, with each exception assigned to a named owner who has to close it with a note.',
-    problem: ['Status arrives late and secondhand.', 'Exceptions are noticed by nobody in particular.', 'Problems reach you only once a parent complains.'],
-    solution: ['One live dashboard from the validated record.', 'Every exception gets an owner and a due date.', 'Complaints that go overdue come to you.'],
-    workflow: [
-      { title: 'Open dashboard', detail: 'School health at a glance' },
-      { title: 'Review exceptions', detail: 'What needs attention today' },
-      { title: 'Assign owner', detail: 'Inside each person’s permissions' },
-      { title: 'Track to closed', detail: 'Verified, with an audit trail' },
-      { title: 'Review the week', detail: 'What closed and what is still open' },
+      'Open one page and see how many children are here, what fees came in, which classes are not marked yet and what is waiting for your decision. Tap a number to see the names behind it.',
+    picture: 'home',
+    today: [
+      'Six main numbers, then a tab each for today, learning, money, parents and staff',
+      '“Needs your attention”, with one button to the place that fixes each thing',
+      'Today, 7 days, 30 days or your own dates, compared with the days before',
+      'Notices, results, leave and concessions waiting for your approval',
+      'Complaints that passed their due time come to you by themselves',
+      'Three what-ifs from your own records: a fee change, hiring, an attendance target',
     ],
-    benefits: ['Visibility without chasing', 'Nothing silently missed', 'No public ranking of teachers', 'Certificates you can trust'],
-    users: [
-      { role: 'Principal', value: 'Sees and assigns' },
-      { role: 'Vice principal', value: 'Owns academic exceptions' },
-      { role: 'Office', value: 'Owns operational follow-ups' },
+    whatsapp: ['How many parents a notice was delivered to, and how many read it'],
+    notYet: ['A report that reaches you by itself each week'],
+    facts: [
+      { title: 'A number you can question', detail: '“Why this?” under each number says how it is counted, from what, and when.' },
+      { title: 'A missing number is never a zero', detail: 'If something is not set up yet, the page says so and tells you what to do first.' },
+      { title: 'Ask in plain words', detail: 'Type “Make section C for Class 6”. The app prepares the change, shows what will be different, and waits for you to press “Go live”.' },
+      { title: 'No public list of teachers', detail: 'You see classes and open work. There is no teacher score to defend.' },
     ],
-    screen: 'principal',
-    secondaryScreen: 'certificates',
-    chart: 'health',
-    automation: ['Exceptions raised automatically', 'Daily summary prepared', 'Certificate requests wait for clearance'],
-    outcomes: ['Faster decisions', 'Clear ownership', 'Fewer surprises'],
-    related: ['school-admin', 'teacher', 'multi-school'],
+    price: [
+      { plan: 'growth', covers: 'The dashboard, leave, complaints and approvals' },
+      { plan: 'compass', covers: 'Early Warning and the school check-up' },
+    ],
+    next: { label: 'Look at the dashboard in the tour', href: '/product-tour#dashboard' },
+    related: ['/products/reports-analytics', '/products/compliance-security', '/solutions/teacher'],
     faqs: [
-      { question: 'Does it rank teachers?', answer: 'No. You see classes and open work, never a public list of teachers.' },
-      { question: 'Is the dashboard live?', answer: 'It updates as records are entered through the day.' },
-      { question: 'Can I approve certificates here?', answer: 'Yes, once financial clearance or a formal waiver is recorded.' },
-      { question: 'Do I need to install anything?', answer: 'No. It runs in the browser on a laptop or phone.' },
+      { question: 'Do I need to install anything?', answer: 'No. It opens in the browser on a laptop or a phone. You can also put it on your phone’s home screen.' },
+      { question: 'Can I see it from home?', answer: 'Yes. Sign in on your own phone. A new device asks for a code sent to your email, or your authenticator app.' },
     ],
   },
   {
     slug: 'school-admin',
-    name: 'School Admin',
+    name: 'For the school office',
     tone: 'product',
     icon: 'admin',
-    menuBlurb: 'Records, guardians, consent and notices without retyping.',
-    title: 'For School Admins',
+    modules: ['students', 'documents', 'fees'],
+    menuBlurb: 'The clerk’s day: admissions, TC, receipts and lists.',
+    title: 'School office software for daily work',
     description:
-      'For school office teams: student and guardian records, consent, attendance corrections, notices and certificates handled once, with every change audited.',
-    heroTitle: 'The office, without the retyping',
+      'For the school office: read an old register by photo, issue a transfer certificate in minutes, give fee receipts and print ID cards, all from a single record.',
+    heroTitle: 'The office day, without writing it all twice',
     heroLead:
-      'School office teams spend hours copying the same details between registers, spreadsheets and phones. SchoolingRoot gives them one validated record for students, guardians and classes, a clean way to record consent, one channel for notices, and a certificate workflow that checks clearance first, with every change kept in the audit trail automatically.',
-    problem: ['The same data typed into many places.', 'Guardian numbers go out of date.', 'Notices scattered across groups.'],
-    solution: ['Enrol once, used everywhere.', 'Verified guardians and recorded consent.', 'One channel for notices, logged.'],
-    workflow: [
-      { title: 'Enrol', detail: 'Or import a validated CSV' },
-      { title: 'Link guardians', detail: 'Verify WhatsApp numbers' },
-      { title: 'Record consent', detail: 'Per purpose' },
-      { title: 'Send notices', detail: 'Through the send gate' },
-      { title: 'Issue certificates', detail: 'After clearance' },
+      'A parent wants a transfer certificate. Another wants last term’s receipt. The principal wants the list of Class 6. Each is a search and a print, because the record is already there.',
+    picture: 'certificate',
+    today: [
+      'Morning: enquiries to call back, and payments to check in the bank',
+      'At the counter: a fee payment and its numbered receipt in one press',
+      'A certificate filled from the record, with the next number and a QR code',
+      'A new admission that becomes a student record with its class fees',
+      'ID cards for a class, several to an A4 sheet',
+      'An old register page read from a photo, for you to check',
     ],
-    benefits: ['Less retyping', 'Reliable contacts', 'Fewer queries at the counter', 'Traceable certificates'],
-    users: [
-      { role: 'Office staff', value: 'Keep records current' },
-      { role: 'Accounts', value: 'Clears dues for certificates' },
-      { role: 'Principal', value: 'Approves and oversees' },
+    whatsapp: ['Certificates and receipts sent to the family’s phone'],
+    notYet: ['Payslips by email or WhatsApp: staff read them in the app today'],
+    facts: [
+      { title: 'A whole class in one go', detail: 'Issue bonafide certificates for a class as one PDF, a page for each child, in roll order.' },
+      { title: 'Nothing is typed from memory', detail: 'The certificate takes the name, dates and class from the record. You type only the reason, the purpose or the remarks.' },
+      { title: 'Two people, one record', detail: 'What the accountant takes at the counter, the office and the principal see at once.' },
+      { title: 'A guide on each screen', detail: 'Press “Show me how” for the steps, in English and Hindi.' },
     ],
-    screen: 'profile',
-    secondaryScreen: 'certificates',
-    chart: 'attendance',
-    automation: ['Duplicate checks at entry', 'Unverified numbers held back', 'Audit entries written automatically'],
-    outcomes: ['Time back for the office', 'Fewer wrong-number messages', 'Cleaner records'],
-    related: ['principal', 'finance', 'admissions'],
+    price: [
+      { plan: 'starter', covers: 'Records, fees, receipts and ID cards' },
+      { plan: 'growth', covers: 'Certificates, admissions and leave' },
+    ],
+    next: { label: 'Try the free certificate tools', href: '/free-tools' },
+    related: ['/products/school-management', '/features/digital-tc-character-bonafide-pipeline', '/solutions/admissions'],
     faqs: [
-      { question: 'Can we import our student list?', answer: 'Yes. The CSV import validates every row before saving and shows what needs fixing.' },
-      { question: 'Can we scan documents?', answer: 'Documents can be captured and attached to the student record.' },
-      { question: 'Who can change a record?', answer: 'People whose role allows it, and every change is audited.' },
-      { question: 'Can we print ID cards?', answer: 'Student ID cards with QR codes can be generated from the record.' },
+      { question: 'I am not good with computers. Will I manage?', answer: 'We train your office free, on the screens you will use. Help is on each page in English and Hindi, and a person answers on WhatsApp.' },
+      { question: 'What if I make a mistake?', answer: 'A receipt is reversed, a certificate is withdrawn, a record is corrected. What was there before stays on record with the reason.' },
     ],
   },
   {
     slug: 'teacher',
-    name: 'Teacher',
+    name: 'For teachers: TeacherRoot',
     tone: 'product',
     icon: 'teacher',
-    menuBlurb: 'One Today screen: attendance, classes, homework, the Pulse.',
-    title: 'For Teachers',
+    modules: ['attendance', 'homework', 'teacher-copilot', 'exams'],
+    menuBlurb: 'Attendance, today’s class, homework and copies on a phone.',
+    title: 'TeacherRoot: the app for school teachers',
     description:
-      'For teachers: one Today screen for attendance, classes, homework, marks and the Daily Learning Pulse, built for a budget phone and for busy classroom teachers.',
-    heroTitle: 'Everything for today, on the phone in your pocket',
+      'TeacherRoot, the phone app for school teachers: attendance, today’s class, homework, checking copies with AI and covers, with less writing after school hours.',
+    heroTitle: 'Your day on one screen, finished before you go home',
     heroLead:
-      'Teachers open one Today screen: mark attendance, see the day’s classes, set homework, enter marks and approve the Daily Learning Pulse before it goes to parents. It is built for a budget Android phone. Teachers see the classes they teach, and no teacher is ever ranked against another.',
-    problem: ['Registers, diaries and group messages every day.', 'Parents ask the same questions repeatedly.', 'Cover for an absent teacher is arranged by phone calls.'],
-    solution: ['One screen for the whole day’s tasks.', 'The Pulse answers “what happened today?” for parents.', 'Cover periods show up in the app, with no phone calls.'],
-    workflow: [
-      { title: 'Mark attendance', detail: 'In under a minute' },
-      { title: 'Log the lesson', detail: 'Against the plan' },
-      { title: 'Set homework', detail: 'Shared in the Pulse' },
-      { title: 'Approve the Pulse', detail: 'Edit or send' },
-      { title: 'See replies', detail: 'Who may need help' },
+      'TeacherRoot opens on My Day: the class to mark, the lesson to write, the copies to check. Each card opens the right page in one tap, on the phone you already have.',
+    picture: 'teacher',
+    today: [
+      'Attendance: tap only the children who are not there',
+      'Today’s class: what you taught, the homework and the message to parents on one page',
+      'Check copies: photograph them, look at what the AI was not sure of, approve the rest',
+      'Homework copied to every section you teach, with a photo or PDF',
+      'Your timetable, your covers, your leave and your payslip',
+      'Lesson plans and worksheets drafted by Copilot for you to change',
     ],
-    benefits: ['Less paperwork', 'Fewer repeated parent questions', 'No ranking of teachers', 'Works on any phone'],
-    users: [
-      { role: 'Class teacher', value: 'Attendance and the Pulse' },
-      { role: 'Subject teacher', value: 'Homework and marks' },
-      { role: 'Principal', value: 'Sees coverage, supports privately' },
+    whatsapp: ['Parents’ “needs help” replies arriving in your follow-up list'],
+    notYet: ['Workload across teachers, for a fairer timetable'],
+    facts: [
+      { title: 'It works in a room with no signal', detail: 'Attendance, what you taught and homework checks stay on the phone and go up later.' },
+      { title: 'You see your own classes', detail: 'Not another teacher’s, and never a list that compares you.' },
+      { title: 'Tomorrow’s topic is already there', detail: 'If your syllabus is filled in, one tap records the next topic as taught.' },
+      { title: 'Parents get your words', detail: 'The message is written for you, but nothing goes until you have read it and pressed send.' },
     ],
-    screen: 'teacher',
-    secondaryScreen: 'homework',
-    chart: 'homework',
-    automation: ['Pulse drafted from the day’s records', 'Personal Bests detected after tests', 'Reminders when homework is missing'],
-    outcomes: ['Less writing at the end of the day', 'Parents who are informed', 'A day that is easier to plan'],
-    related: ['principal', 'school-admin', 'cbse'],
+    price: [{ plan: 'starter', covers: 'TeacherRoot for every teacher, at no extra price' }],
+    next: { label: 'Put TeacherRoot on your phone', href: '/teacher-app' },
+    related: ['/products/ai-insights', '/features/question-paper-generator', '/products/attendance-safety'],
     faqs: [
-      { question: 'Is there a teacher ranking?', answer: 'No. There is no teacher score, no leaderboard and no public comparison.' },
-      { question: 'Does it work offline?', answer: 'The screen is built for patchy connections on budget Android phones.' },
-      { question: 'Do I have to write the Pulse?', answer: 'No. It is drafted from what you recorded; you review and approve it.' },
-      { question: 'Can I see parent replies?', answer: 'Yes. Replies to your class’s Pulse come back to you.' },
-    ],
-  },
-  {
-    slug: 'finance',
-    name: 'Finance',
-    tone: 'action',
-    icon: 'fees',
-    menuBlurb: 'Dues, UPI reminders, receipts and collection in one view.',
-    title: 'For Finance Teams',
-    description:
-      'For school finance teams: dues from the fee structure, WhatsApp reminders with UPI links, matched payments, automatic receipts and a live collection view.',
-    heroTitle: 'Collections without the phone calls',
-    heroLead:
-      'Finance teams should not spend their mornings calling families from a paper list. SchoolingRoot generates dues from the fee structure, sends reminders with a UPI link on a fixed schedule, matches payments to students and sends PDF receipts, while the dashboard shows what is collected, due this week and overdue.',
-    problem: ['Chasing families by phone.', 'Payments with no reference.', 'Receipts lost or never sent.'],
-    solution: ['Scheduled reminders with UPI links.', 'UPI payments straight to the school’s own account, confirmed against its bank.', 'Numbered receipts once confirmed.'],
-    workflow: [
-      { title: 'Structure', detail: 'Heads, frequency, concessions' },
-      { title: 'Dues', detail: 'Generated per student' },
-      { title: 'Reminders', detail: '3 days before, due day, 7 days after' },
-      { title: 'Payments', detail: 'Confirmed against your bank' },
-      { title: 'Receipts', detail: 'PDF on WhatsApp' },
-    ],
-    benefits: ['Less manual chasing', 'Cleaner reconciliation', 'Families with receipts', 'Early view of overdue accounts'],
-    users: [
-      { role: 'Accounts', value: 'Runs collection' },
-      { role: 'Principal', value: 'Sees status' },
-      { role: 'Parent', value: 'Pays and gets a receipt' },
-    ],
-    screen: 'finance',
-    chart: 'fees',
-    automation: ['Reminder schedule', 'Receipt generation', 'Overdue list for personal calls'],
-    outcomes: ['Fewer missed follow-ups', 'Clear records', 'Less time on the phone'],
-    related: ['principal', 'admissions', 'budget-private-schools'],
-    faqs: [
-      { question: 'Can we set late fees?', answer: 'Yes. A late fee is a school setting, off until you switch it on, with an amount and days of grace; it is added as a new due, never by changing an old one.' },
-      { question: 'Which payment methods work?', answer: 'UPI to the school’s own account from the reminder link, and cash, UPI or cheque at the counter. Counter UPI and cheques are checked against the bank statement too.' },
-      { question: 'Does it replace our accounts software?', answer: 'It runs alongside it, handling dues, reminders and receipts.' },
-      { question: 'Can a certificate be issued with dues pending?', answer: 'Only with a formal waiver recorded by an authorised person.' },
+      { question: 'Does the principal see a score for me?', answer: 'No. There is no teacher score, no leaderboard and no comparison with another teacher.' },
+      { question: 'Will parents get my phone number?', answer: 'No. Messages go from the school’s number, not yours.' },
+      { question: 'Can I use it without my school?', answer: 'TeacherRoot needs a school on SchoolingRoot. The free tools for remarks, lesson plans and worksheets work for anyone.' },
     ],
   },
   {
     slug: 'admissions',
-    name: 'Admissions',
+    name: 'For admissions',
     tone: 'action',
     icon: 'admissions',
-    menuBlurb: 'Enquiry to admission with owners and next steps.',
-    title: 'For Admissions Teams',
+    modules: ['admissions'],
+    menuBlurb: 'Every enquiry with an owner, a stage and a next date.',
+    title: 'School admission enquiry software',
     description:
-      'For admissions teams: every enquiry tracked from first contact to admission with an owner and a next step, and the student record then created only once.',
-    heroTitle: 'Every enquiry has an owner and a next step',
+      'School admission enquiry software: each family has an owner, a stage and a follow-up date, quiet ones are listed, and Admit makes the student record and fees.',
+    heroTitle: 'No family that asked about a place is forgotten',
     heroLead:
-      'Admission season brings enquiries from calls, walk-ins and the website, and many are lost in a notebook. SchoolingRoot tracks each one through clear stages, enquiry, follow-up, campus visit, application and admission, with an owner and a next date, and creates the student record once on admission so nothing is typed again.',
-    problem: ['Enquiries lost in notebooks and phones.', 'No one knows who follows up.', 'Details retyped after admission.'],
-    solution: ['One pipeline with stages.', 'An owner and a next date on every enquiry.', 'The record created once on admission.'],
-    workflow: [
-      { title: 'Enquiry', detail: 'Website, call or walk-in' },
-      { title: 'Follow-up', detail: 'Owner and next date' },
-      { title: 'Campus visit', detail: 'Booked and logged' },
-      { title: 'Application', detail: 'Documents checked' },
-      { title: 'Admission', detail: 'Student record created' },
+      'Each morning the office opens “Follow up today” and knows whom to call. When the family says yes, one press makes the student record in the right class, with its fees.',
+    picture: 'admissions',
+    today: [
+      'Enquiries from a walk-in, a phone call, WhatsApp, your website or a referral',
+      'Stages: enquiry, visit booked, visited, form taken, form submitted, admitted',
+      '“Follow up today”, the most overdue first',
+      '“Gone quiet”: families nobody has contacted for the days you choose',
+      'Admit: the student record and the class’s fee structure in one press',
     ],
-    benefits: ['Fewer lost enquiries', 'Clear ownership', 'No retyping', 'A view of the season'],
-    users: [
-      { role: 'Admissions desk', value: 'Works the pipeline' },
-      { role: 'Principal', value: 'Sees the funnel' },
-      { role: 'Parent', value: 'Gets timely follow-ups' },
+    notYet: ['An offer letter', 'An enquiry that arrives by itself from WhatsApp'],
+    facts: [
+      { title: 'Every enquiry has a name on it', detail: 'Someone in the office owns it, with the next date. Hand it to a colleague when you are away.' },
+      { title: 'You learn why families left', detail: '“Not joining” asks for the reason, so at the end of the season you know if it was the fee, the distance or a slow call back.' },
+      { title: 'Consent before class', detail: 'An admitted child waits in the list until a guardian’s consent is recorded.' },
+      { title: 'A family can ask you to forget them', detail: 'Type the phone number of a family that never joined, and their enquiries are deleted.' },
     ],
-    screen: 'admissions',
-    chart: 'admissions',
-    automation: ['Follow-up reminders to the owner', 'Stage changes logged', 'Record created on admission'],
-    outcomes: ['A clear view of the season', 'Faster follow-ups', 'Cleaner records from day one'],
-    related: ['school-admin', 'finance', 'principal'],
+    price: [{ plan: 'growth', covers: 'Admissions, with certificates and the dashboard' }],
+    next: { label: 'Try the free enquiry tracker', href: '/free-tools/admissions-enquiry-tracker' },
+    related: ['/solutions/school-admin', '/products/school-management', '/solutions/budget-private-schools'],
     faqs: [
-      { question: 'Can website enquiries flow in?', answer: 'Enquiries can be captured from the website and added to the pipeline.' },
-      { question: 'Can we see conversion by stage?', answer: 'Yes. The funnel shows each stage for the season.' },
-      { question: 'What happens on admission?', answer: 'The student record is created once and every module uses it.' },
-      { question: 'Are parents messaged automatically?', answer: 'Only with consent, through the same send gate as every other message.' },
-    ],
-  },
-  {
-    slug: 'multi-school',
-    name: 'Multi-school groups',
-    tone: 'trust',
-    icon: 'school',
-    menuBlurb: 'Several schools, one account, each fully isolated.',
-    title: 'For Multi-School Groups',
-    description:
-      'For trusts and groups running several schools: one account to see each campus, while every school’s data stays isolated at the database layer on its own.',
-    heroTitle: 'Several schools, one view, no mixed data',
-    heroLead:
-      'Trusts and school groups need to see every campus without mixing their data. SchoolingRoot lets authorised people move between the schools they belong to, while row-level security keeps each school’s records isolated at the database layer. Each campus keeps its own settings, consent records and audit trail, so nothing leaks from one school into another.',
-    problem: ['One spreadsheet per campus, all different.', 'Group leaders depend on phone calls.', 'Fear of one school seeing another’s data.'],
-    solution: ['Switch between schools you belong to.', 'Each school isolated at the database layer.', 'Consistent views across campuses.'],
-    workflow: [
-      { title: 'Sign in', detail: 'One account' },
-      { title: 'Choose school', detail: 'From the ones you belong to' },
-      { title: 'See health', detail: 'Per campus' },
-      { title: 'Act', detail: 'Inside that school’s permissions' },
-      { title: 'Audit', detail: 'Per school' },
-    ],
-    benefits: ['One login for group leaders', 'No mixed data', 'Comparable views', 'Per-school control'],
-    users: [
-      { role: 'Group director', value: 'Sees each campus' },
-      { role: 'Principal', value: 'Runs their school' },
-      { role: 'Group finance', value: 'Sees collection per school' },
-    ],
-    screen: 'principal',
-    secondaryScreen: 'health',
-    chart: 'health',
-    automation: ['Per-school health summaries', 'Isolation enforced on every query', 'Per-school audit trails'],
-    outcomes: ['Group visibility without risk', 'Consistent operations', 'Clear accountability per campus'],
-    related: ['principal', 'finance', 'budget-private-schools'],
-    faqs: [
-      { question: 'Can one school see another’s data?', answer: 'No. Isolation is enforced by row-level security on every query.' },
-      { question: 'Can a person belong to several schools?', answer: 'Yes, and they choose which school they are working in.' },
-      { question: 'Can each school have its own settings?', answer: 'Yes. Quiet hours, consent and messaging are per school.' },
-      { question: 'Can we onboard campuses one at a time?', answer: 'Yes. Each school is onboarded and piloted separately.' },
+      { question: 'Who can see the enquiries?', answer: 'Only the principal and the school admin. Teachers and the accountant do not.' },
+      { question: 'Are parents messaged by themselves?', answer: 'No. A person calls or writes, and notes what happened.' },
     ],
   },
   {
     slug: 'cbse',
-    name: 'CBSE schools',
+    name: 'For CBSE schools',
     tone: 'product',
     icon: 'academics',
-    menuBlurb: 'Structured academics and parent updates for CBSE-affiliated schools.',
-    title: 'For CBSE Schools',
+    modules: ['exams', 'compliance'],
+    menuBlurb: 'CBSE grading, progress card, disclosure and SQAAF evidence.',
+    title: 'Software for CBSE schools',
     description:
-      'For CBSE-affiliated schools: classes, subjects, exams, results and daily parent updates in one validated record. We make no claim of CBSE board approval.',
-    heroTitle: 'Structured academics, honest parent updates',
+      'Software for CBSE schools: the CBSE grading preset, the Holistic Progress Card, SQAAF evidence, mandatory public disclosure and a register of teacher training.',
+    heroTitle: 'CBSE work that is ready when CBSE asks',
     heroLead:
-      'CBSE-affiliated schools run a structured academic year with regular assessments and high parent expectations. SchoolingRoot keeps classes, subjects, sessions, exams and results in one validated record and shares daily learning with parents on WhatsApp. We do not claim CBSE approval, certification or board-specific compliance; your school decides what its board requires.',
-    problem: ['Assessment data spread across spreadsheets.', 'Parents want more than a term report.', 'Report cards take days.'],
-    solution: ['Exams and marks on one record.', 'A Daily Learning Pulse for parents.', 'Results ready by subject and student.'],
-    workflow: [
-      { title: 'Session', detail: 'Classes and subjects set' },
-      { title: 'Teaching', detail: 'Lessons and homework logged' },
-      { title: 'Assessment', detail: 'Marks validated' },
-      { title: 'Results', detail: 'By subject and student' },
-      { title: 'Parents', detail: 'Informed daily and at results' },
+      'Your grading scheme, the Holistic Progress Card, mandatory public disclosure, SQAAF evidence and teachers’ qualifications sit on the same record your school uses every day, not in a file made the night before.',
+    picture: 'report-card',
+    today: [
+      'A CBSE grading preset copied from the board’s own document, with its link',
+      'Report cards, and the Holistic Progress Card with co-scholastic grades',
+      'SQAAF: evidence tagged to each standard in the board’s own words',
+      'Mandatory public disclosure items, printed from one page',
+      'Teacher qualifications and TET, and what is missing for each stage',
+      'Name and date of birth checked before APAAR and board registration',
     ],
-    benefits: ['Consistent assessment records', 'Parents informed daily', 'Faster results', 'Personal Best recognition'],
-    users: [
-      { role: 'Principal', value: 'Sees results by class' },
-      { role: 'Teacher', value: 'Enters marks once' },
-      { role: 'Parent', value: 'Sees progress through the year' },
+    notYet: ['A connection to any CBSE portal: you upload there yourself'],
+    facts: [
+      { title: 'The preset shows its source', detail: 'You can open the official document it was copied from. Change a band and your change is saved as a new version.' },
+      { title: 'Evidence as the year goes', detail: 'Add a note, photo or PDF under a standard the day it happens. At year end, the empty ones are easy to see.' },
+      { title: 'The progress card needs no retyping', detail: 'Marks, grades, attendance and the teacher’s remark come from the year’s record. The child and the parent add their part.' },
+      { title: 'We are not approved by CBSE', detail: 'No software is made official by saying so. We show you the board’s document and the school decides.' },
     ],
-    screen: 'exams',
-    secondaryScreen: 'student',
-    chart: 'performance',
-    automation: ['Marks validated on entry', 'Personal Bests detected', 'Homework shared in the Pulse'],
-    outcomes: ['Cleaner assessment records', 'Better-informed parents', 'Less report-card effort'],
-    related: ['teacher', 'principal', 'budget-private-schools'],
+    price: [
+      { plan: 'starter', covers: 'Exams, grading and progress cards' },
+      { plan: 'growth', covers: 'Disclosure, SQAAF and the teacher register' },
+    ],
+    next: { label: 'Check your student list for registration', href: '/free-tools/student-data-check' },
+    related: ['/products/academics', '/products/compliance-security', '/features/report-cards-hpc'],
     faqs: [
-      { question: 'Is SchoolingRoot approved by CBSE?', answer: 'No. We make no claim of board approval or certification.' },
-      { question: 'Does it follow CBSE report-card formats?', answer: 'Results follow the exams and subjects your school sets up; confirm format needs with us during the demo.' },
-      { question: 'Can we use it for classes 1 to 12?', answer: 'The academic structure supports the classes and sections your school runs.' },
-      { question: 'Is data shared with the board?', answer: 'No. SchoolingRoot does not send your school’s records to a board or any outside body.' },
+      { question: 'Is SchoolingRoot approved by CBSE?', answer: 'No, and we make no such claim. It uses the board’s published documents and shows you where each came from.' },
+      { question: 'Does it work for CISCE and state boards?', answer: 'Yes. CISCE has its own preset. For a state board, we add the preset from the board’s circular when your school joins.' },
+      { question: 'Is our data sent to the board?', answer: 'No. We send your school’s records to no board and no government portal.' },
     ],
   },
   {
     slug: 'budget-private-schools',
-    name: 'Budget private schools',
+    name: 'For small and growing schools',
     tone: 'achievement',
     icon: 'phone',
-    menuBlurb: 'Built for budget Android phones and WhatsApp-first families.',
-    title: 'For Budget Private Schools',
+    modules: ['attendance', 'fees', 'pulse'],
+    menuBlurb: 'A small monthly price, the phones you have, and a small office.',
+    title: 'Low-cost software for small schools',
     description:
-      'For budget private schools: built for budget Android phones, WhatsApp-first parents and small office teams, with no app to install and nothing extra to learn.',
-    heroTitle: 'Built for the phones and families you actually have',
+      'Low-cost software for small private schools: a small price for each student, the first month free, and it runs on the phones your teachers already have.',
+    heroTitle: 'Made for a school with one office and many jobs',
     heroLead:
-      'Many schools run on budget Android phones, patchy internet and a small office team, with parents who live on WhatsApp and read English with varying comfort. SchoolingRoot is designed for exactly that: simple screens, WhatsApp as the main channel, messages in simple Hinglish, and no app for parents to install or remember.',
-    problem: ['Expensive software built for desktops.', 'Parents who will not install an app.', 'A tiny office doing everything.'],
-    solution: ['Screens built for budget phones.', 'WhatsApp as the main parent channel.', 'Automation that saves office time.'],
-    workflow: [
-      { title: 'Teacher marks', detail: 'On their own phone' },
-      { title: 'Record updates', detail: 'Validated, once' },
-      { title: 'Parent informed', detail: 'On WhatsApp, in Hinglish' },
-      { title: 'Fees reminded', detail: 'With a UPI link' },
-      { title: 'Principal sees', detail: 'Without calling anyone' },
+      'You pay a small amount for each student, with no setup fee and the first month free. Teachers use the phones they have, and parents need no new app.',
+    picture: 'price',
+    today: [
+      'Attendance, homework, exams and report cards',
+      'Fees with UPI into your own bank account, and numbered receipts',
+      'Student records, ID cards and consent',
+      'Free setup: we put your registers into the app for you',
+      'Free training for the office and the teachers',
     ],
-    benefits: ['Works on phones you have', 'Parents need nothing new', 'Less office workload', 'Clear pricing conversation'],
-    users: [
-      { role: 'Owner-principal', value: 'Sees the whole school' },
-      { role: 'Teacher', value: 'Uses their own phone' },
-      { role: 'Parent', value: 'Uses WhatsApp only' },
+    whatsapp: ['Absence alerts, fee reminders and the day’s lesson on the parent’s phone'],
+    notYet: ['A permanent free plan for the whole app: the free tools are free for good'],
+    facts: [
+      { title: 'The first month is free', detail: 'With everything switched on, counted from the day your school is set up.' },
+      { title: 'Nothing to buy', detail: 'No server, no machine and no new phones. A teacher needs only a phone with a browser.' },
+      { title: 'Built for a weak signal', detail: 'Attendance and homework checks are kept on the phone and sent when the internet is back.' },
+      { title: 'Start with two classes', detail: 'Try it with a few classes first. Nothing goes to a parent until you are ready.' },
+      { title: 'Leave when you like', detail: 'There is no lock-in, and your main records download as CSV files.' },
     ],
-    screen: 'parent',
-    secondaryScreen: 'teacher',
-    chart: 'fees',
-    automation: ['Pulse drafted automatically', 'Fee reminders scheduled', 'Receipts sent on payment'],
-    outcomes: ['Better-informed parents', 'Steadier collection', 'Time back for a small team'],
-    related: ['finance', 'teacher', 'multi-school'],
+    price: [{ plan: 'starter', covers: 'Everything a small school needs each day' }],
+    next: { label: 'Use the free tools, no login', href: '/free-tools' },
+    related: ['/products/fees-billing', '/solutions/teacher', '/solutions/school-admin'],
     faqs: [
-      { question: 'Do parents need smartphones with lots of storage?', answer: 'No. If they have WhatsApp, they receive everything.' },
-      { question: 'Is it expensive?', answer: 'Pricing is scoped to the school’s size; request pricing and we will quote for your school.' },
-      { question: 'Does it work with slow internet?', answer: 'Screens are built to be light and to cope with patchy connections.' },
-      { question: 'Do messages come in Hindi?', answer: 'Parent messages default to simple Hinglish.' },
+      { question: 'What will our school pay?', answer: 'The price is for each enrolled student each month, and it is on the pricing page with a calculator. Paying yearly gives you two months free. Meta’s charge for WhatsApp messages is separate.' },
+      { question: 'Do messages come in Hindi?', answer: 'The day’s message is written in English and Hindi. Hindi goes to parents once its wording is approved on WhatsApp. The school app has a Hindi switch too.' },
+      { question: 'We have no computer person. Is that a problem?', answer: 'No. We set it up with you, train your staff free, and answer on WhatsApp.' },
     ],
   },
   {
-    slug: 'families',
-    name: 'Parents and families',
-    tone: 'intelligence',
-    icon: 'parent',
-    menuBlurb: 'TopperRoot for each child, progress, consent and school updates.',
-    title: 'For Parents and Families',
+    slug: 'multi-school',
+    name: 'For school groups',
+    tone: 'trust',
+    icon: 'school',
+    modules: ['students', 'reports'],
+    menuBlurb: 'One sign-in, each school kept apart.',
+    title: 'Software for a group of schools',
     description:
-      'For parents: TopperRoot for each child with progress tracking, screen-time limits, School Link if your school uses it, and school updates on WhatsApp.',
-    heroTitle: 'Help at home, and a clear view of how your child is doing',
+      'For a trust or group with several schools: one sign-in to move between the schools you belong to, each with its own records, settings, fees and staff access.',
+    heroTitle: 'One sign-in for the schools you run',
     heroLead:
-      'Parents want to know what their child studied today. TopperRoot gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',
-    problem: [
-      'Homework gets stuck at night, and nobody at home can explain it.',
-      'Parents cannot see what their child studied or how much time goes to study.',
-      'School news arrives in several groups and is easy to miss.',
+      'Choose a school and you are in it, with its own students, fees and staff. Switch to the next without signing out. No school’s data is ever mixed with another’s.',
+    picture: 'schools',
+    today: [
+      'One person belonging to several schools, with a role in each',
+      'Switching schools without signing out',
+      'Each school’s own settings, grading scheme, fee structures and quiet hours',
+      'A price agreed for the group and written into the agreement',
     ],
-    solution: [
-      'Each child gets TopperRoot, with an AI tutor that explains in their own language.',
-      'A parent area shows progress and lets the parent choose what is switched on.',
-      'School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',
+    notYet: ['One page that compares the schools of a group side by side', 'One report across schools: today you run it in each school'],
+    facts: [
+      { title: 'Kept apart in the database', detail: 'A person who works in one school cannot open another’s records, even by changing the address.' },
+      { title: 'Start with one campus', detail: 'Each school is set up by itself, so the others can wait and watch.' },
+      { title: 'The same report in each school', detail: 'Reports and CSV files have the same columns in every school, so your accounts team can put them side by side.' },
     ],
-    workflow: [
-      { title: 'Add each child', detail: 'Sign in and add each child to TopperRoot' },
-      { title: 'Learn', detail: 'The child works with the tutor and Study' },
-      { title: 'See progress', detail: 'In the parent area, with limits the family sets' },
-      { title: 'Connect the school', detail: 'With a one-time code, if the school uses SchoolingRoot' },
-    ],
-    benefits: ['Help in the child’s own language', 'Progress and consent in one place', 'School updates on WhatsApp', 'Works with or without a SchoolingRoot school'],
-    users: [
-      { role: 'Parent', value: 'Sees progress and manages consent, purpose by purpose' },
-      { role: 'Child', value: 'Asks the tutor, studies and practises English' },
-      { role: 'School', value: 'Sends updates; School Link connects it when it uses SchoolingRoot' },
-    ],
-    screen: 'parent',
-    secondaryScreen: 'student',
-    chart: 'parents',
-    automation: ['The tutor remembers the chat, so a follow-up continues the same problem', 'Parents see progress in one place','School updates arrive on WhatsApp'],
-    outcomes: ['Parents see what was studied', 'Children get help in their own language', 'One place for the school link and the family’s limits'],
-    related: ['principal', 'teacher'],
+    price: [{ plan: 'growth', covers: 'The usual choice for a group, at a price we agree with you' }],
+    related: ['/solutions/principal', '/products/reports-analytics', '/security/data-ownership'],
     faqs: [
-      { question: 'Do I need to install anything?', answer: 'No. TopperRoot works on the web, and there is an Android app.' },
-      { question: 'Do I need a SchoolingRoot school?', answer: 'No. Any family can use TopperRoot. School Link is for families whose school uses SchoolingRoot.' },
-      { question: 'How do I connect to my child’s school?', answer: 'The school gives a one-time code, and you enter it in TopperRoot.' },
-      { question: 'What can I control?', answer: 'You see your child’s progress and the questions they asked, switch each purpose on or off (learning, the English course, photos and files, voice), turn read-aloud on or off, and can delete your child’s data.' },
-      { question: 'How much does it cost?', answer: 'Ask us about Family plans.' },
+      { question: 'Can we see all our schools on one dashboard?', answer: 'Not yet. You open each school’s dashboard in turn. Tell us what you want to compare and we will show you what the CSV files can do today.' },
+      { question: 'Do we get a group price?', answer: 'Yes. Larger schools and groups can agree a price, extra modules or a discount with us.' },
     ],
   },
 ];
+
+export const productsIn = (group: NonNullable<CatalogPage['group']>) => products.filter((p) => p.group === group);
 
 export function findProduct(slug: string) {
   return products.find((p) => p.slug === slug);
@@ -991,11 +719,7 @@ export function findSolution(slug: string) {
   return solutions.find((s) => s.slug === slug);
 }
 
-// Feature landing pages that already exist under /features.
-export const featurePages: { href: string; name: string; blurb: string; tone: Tone; icon: IconName }[] = [
-  { href: '/features/connect-ai-assistant', name: 'Connect an AI assistant', blurb: 'Ask your school in plain words', tone: 'intelligence', icon: 'link' },
-  { href: '/features/daily-learning-pulse-hinglish', name: 'Daily Learning Pulse', blurb: 'What was taught today, on WhatsApp', tone: 'intelligence', icon: 'pulse' },
-  { href: '/features/whatsapp-fee-recovery-upi', name: 'WhatsApp Fee Recovery', blurb: 'Reminders with a UPI link', tone: 'action', icon: 'fees' },
-  { href: '/features/digital-tc-character-bonafide-pipeline', name: 'Digital Certificates', blurb: 'Clearance, PDF, WhatsApp, audit', tone: 'trust', icon: 'certificate' },
-  { href: '/features/haryana-form-6-fee-advisory', name: 'Form 6 Fee Advisory', blurb: 'Fee-change guidance for Haryana', tone: 'achievement', icon: 'reports' },
+// The feature page with a layout of its own under /features (the rest are drawn from src/content/features).
+export const featurePages: { href: string; name: string; blurb: string; tone: Tone; icon: IconName; module: ModuleId }[] = [
+  { href: '/features/connect-ai-assistant', name: 'Connect an AI assistant', blurb: 'Ask your school in plain words', tone: 'intelligence', icon: 'link', module: 'automation' },
 ];

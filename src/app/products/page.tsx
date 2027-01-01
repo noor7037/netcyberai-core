@@ -1,46 +1,49 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
-import { EyebrowOnDark } from '@/components/visual/Primitives';
 import { CatalogGrid } from '@/components/catalog/CatalogGrid';
-import { ProductShowcase } from '@/components/home/ProductShowcase';
+import { PageTop, QuietLink } from '@/components/catalog/parts';
 import { CTASection } from '@/components/home/CTASection';
-import { products } from '@/content/catalog';
+import { productsIn } from '@/content/catalog';
+import { pageLink } from '@/content/page-links';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
+import { studentAppName, teacherAppName } from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.products);
+
+const links = (group: 'school' | 'teachers' | 'families') => productsIn(group).map((p) => pageLink(`/products/${p.slug}`));
+const GROUPS = [
+  { id: 'school', title: 'For the school', line: 'The office and the principal work on one record of every child.', links: links('school') },
+  { id: 'teachers', title: 'For teachers', line: `${teacherAppName} is the same record on a teacher’s phone, with help where the writing piles up.`, links: [{ ...pageLink('/solutions/teacher'), name: teacherAppName }, ...links('teachers')] },
+  { id: 'families', title: 'For families', line: `${studentAppName} works for any family. If the school uses SchoolingRoot, the two can be joined.`, links: [pageLink('/topperroot'), ...links('families'), pageLink('/features/school-link')] },
+];
 
 export default function ProductsPage() {
   return (
     <>
-      <section aria-labelledby="products-title" className="relative overflow-hidden bg-midnight text-white">
-        <div aria-hidden="true" className="nca-mesh-dark absolute inset-0" />
-        <div aria-hidden="true" className="nca-spectrum-bar absolute inset-x-0 top-0 h-1" />
-        <Container className="relative flex flex-col gap-5 py-16">
-          <EyebrowOnDark tone="product">Products</EyebrowOnDark>
-          <h1 id="products-title" className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-            One platform, nine connected capabilities
-          </h1>
-          <p className="max-w-3xl text-lg opacity-90">
-            SchoolingRoot is built as one connected system, not a bundle of separate tools bolted together after the fact.
-            Every capability below reads and writes the same students, guardians, classes, sections, and consent
-            records, so nothing is duplicated or re-entered as a school moves between them.
-          </p>
-          <div className="flex flex-wrap gap-3">
+      <PageTop
+        label="Products"
+        title="A school, its teachers and its families, joined"
+        lead="The office keeps one record of each child. Teachers add to it from a phone, and parents and children see their own part of it. Use all of it, or start with one piece."
+        actions={
+          <>
             <Button href="/book-demo" variant="secondary">
               Book a demo
             </Button>
-            <Button href="/pricing" variant="outlineLight">
-              View pricing
-            </Button>
-          </div>
-        </Container>
-      </section>
-      <section className="bg-off-white">
-        <Container className="py-16">
-          <CatalogGrid pages={products} base="/products" />
-        </Container>
-      </section>
-      <ProductShowcase />
+            <QuietLink href="/product-tour">Take the tour</QuietLink>
+          </>
+        }
+      />
+      {GROUPS.map((g, i) => (
+        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className={`scroll-mt-20 ${i % 2 === 0 ? 'bg-white' : 'bg-off-white'}`}>
+          <Container className="py-14">
+            <h2 id={`${g.id}-title`} className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+              {g.title}
+            </h2>
+            <p className="mb-6 mt-2 max-w-2xl text-slate">{g.line}</p>
+            <CatalogGrid links={g.links} />
+          </Container>
+        </section>
+      ))}
       <CTASection />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.products)) }} />
     </>

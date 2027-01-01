@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { features } from '@/content/features/family-life';
 import { FAMILY_FEATURE_SLUGS, SCHOOL_FEATURE_SLUGS } from '@/content/features/types';
 
-const MINE = ['draw-studio', 'future-careers-exams-schemes', 'parent-controls-progress', 'school-link', 'family-app-getting-started'];
+const MINE = ['future-careers-exams-schemes', 'parent-controls-progress', 'school-link'];
 const ALL = new Set<string>([...SCHOOL_FEATURE_SLUGS, ...FAMILY_FEATURE_SLUGS]);
 
 describe('family life feature pages', () => {
-  it('has the five slugs once each', () => {
+  it('has its slugs once each', () => {
     expect(features.map((f) => f.slug).sort()).toEqual([...MINE].sort());
   });
   for (const f of features) {

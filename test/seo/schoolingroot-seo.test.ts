@@ -2,7 +2,6 @@ import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { netcyberaiOrganizationJsonLd, organizationJsonLd, softwareApplicationJsonLd } from '@/lib/seo';
-import { solutions } from '@/content/catalog';
 import { GET as getLlmsTxt } from '@/app/llms.txt/route';
 import { GET as getLlmsFullTxt } from '@/app/llms-full.txt/route';
 import { GET as getCompanySitemap } from '@/app/company-sitemap.xml/route';
@@ -80,14 +79,6 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     expect(app.operatingSystem).toBe('Web');
     expect(Array.isArray(app.offers)).toBe(true);
     expect((app.offers as unknown[]).length).toBeGreaterThanOrEqual(4);
-  });
-
-  it('solutions/families meta description avoids promising daily updates and stays 150-160 chars', () => {
-    const families = solutions.find((s) => s.slug === 'families');
-    expect(families).toBeDefined();
-    expect(families!.description).not.toMatch(/daily/i);
-    expect(families!.description.length).toBeGreaterThanOrEqual(150);
-    expect(families!.description.length).toBeLessThanOrEqual(160);
   });
 
   it('llms.txt covers all ecosystem apps, INR pricing and links to llms-full.txt', async () => {

@@ -15,6 +15,28 @@ const FAMILY_FRAME_HOSTS = [
   'demonstrations.wolfram.com',
 ];
 
+// A page that was removed or merged, and the page that answers the same need now.
+const FOLDED_PAGES = {
+  '/products/communication': '/products/parent-engagement',
+  '/solutions/finance': '/products/fees-billing',
+  '/features/teacher-impact-card-principal-only': '/products/ai-insights',
+  '/features/parent-weekly-confidence-brief': '/features/daily-learning-pulse-hinglish',
+  '/features/haryana-form-6-fee-advisory': '/blog/haryana-form-6-fee-hike-compliance-guide',
+  '/features/your-own-syllabus': '/features/study-chapters-labs',
+  '/features/draw-studio': '/topperroot',
+  '/features/family-app-getting-started': '/topperroot',
+  '/resources': '/support',
+  '/resources/guides': '/blog',
+  '/resources/help-center': '/help',
+  '/resources/faqs': '/support',
+  '/resources/case-studies': '/product-tour',
+  '/resources/webinars': '/book-demo',
+  '/resources/videos': '/product-tour',
+  '/resources/compliance': '/security/data-ownership',
+  '/resources/api-docs': '/security/data-ownership',
+  '/resources/release-notes': '/product-tour',
+};
+
 const nextConfig = {
   // tesseract.js (src/lib/capture/ocr.ts, Prompt F Task 3) spawns its
   // Node worker via `new Worker(workerPath)` with a path computed at
@@ -168,6 +190,8 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
         ],
       },
+      // The founder's presentation decks: example numbers, and some slides of things not built yet. Served, never indexed.
+      { source: '/showcase/:deck(schoolingroot-.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       {
         source: '/results/:path*',
         headers: [
@@ -210,8 +234,8 @@ const nextConfig = {
       '/free-tools/:path*',
       '/blog',
       '/blog/:path*',
-      '/resources',
-      '/resources/:path*',
+      '/help',
+      '/help/:path*',
       '/about',
       '/brochure',
       '/product-tour',
@@ -236,6 +260,7 @@ const nextConfig = {
     }));
 
     return [
+      ...Object.entries(FOLDED_PAGES).map(([source, destination]) => ({ source, has: netcyberaiHost, destination: `https://www.schoolingroot.com${destination}`, permanent: true })),
       // NetCyberAI's own home (C602): on netcyberai.com the front page is the company's page, which leads to
       // SchoolingRoot; every other app path on that host (sign-in, /family, /app, links already sent) is unchanged.
       { source: '/', has: netcyberaiHost, destination: '/company', permanent: false },
@@ -254,6 +279,9 @@ const nextConfig = {
         { source, has: netcyberaiHost, destination: 'https://www.schoolingroot.com/book-demo', permanent: true },
         { source, destination: '/book-demo', permanent: true },
       ]),
+      // Pages folded into a truer one (the website audit, 1 Jan 2027). Each goes straight to where its subject lives now, on
+      // both hosts in one hop; /products/family-app and /solutions/families go to /topperroot beside that page's own rules.
+      ...Object.entries(FOLDED_PAGES).map(([source, destination]) => ({ source, destination, permanent: true })),
       { source: '/demo', destination: '/product-tour', permanent: true },
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },

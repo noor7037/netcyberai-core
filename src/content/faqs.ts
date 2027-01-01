@@ -84,8 +84,8 @@ export const PRODUCT_TOUR_FAQS: FaqItem[] = [
     answer: 'No. The tour shows example data, so no real child or family appears anywhere on this website.',
   },
   {
-    question: 'Which modules are live today?',
-    answer: 'The module list on this page marks each one as live or in development. We never sell a module to a school as live until it is.',
+    question: 'Are all the screens in the tour working today?',
+    answer: 'The list above says which parts a school can use now, which wait for its WhatsApp number and which are in development.',
   },
   {
     question: 'Can I see it with my own school’s data?',

@@ -41,7 +41,7 @@ export function PlanCards({ plans }: { plans: Plan[] }) {
         {plans.map((p) => (
           <li key={p.id} className="relative">
             {p.recommended && (
-              <span className="absolute -top-3 left-5 z-10 rounded-full bg-tangerine px-3 py-1 text-xs font-bold text-slate">Most schools start here</span>
+              <span className="absolute -top-3 left-5 z-10 rounded-full bg-tangerine px-3 py-1 text-xs font-bold text-slate">The full school office</span>
             )}
             <div
               className={`flex h-full flex-col gap-4 rounded-3xl border bg-white p-6 ${p.recommended ? 'border-2 border-royal shadow-xl shadow-royal/10' : 'border-slate/10'}`}

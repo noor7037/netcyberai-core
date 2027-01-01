@@ -4,7 +4,10 @@ import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PrintButton } from '@/components/marketing/PrintButton';
-import { heroChips, heroGuarantee } from '@/content/pricing';
+import { ProductPicture } from '@/components/catalog/pictures';
+import { SchoolHomeExample } from '@/components/catalog/SchoolHomeExample';
+import { heroChips, plans } from '@/content/pricing';
+import { STUDY_CLASSES_TEXT } from '@/content/study-coverage';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 import {
   brandTagline,
@@ -21,10 +24,10 @@ import {
 export const metadata = buildMetadata(pageMeta.brochure);
 
 // The brochure (founder, C608): an overview for school leadership, in ten A4 pages. 1 cover, 2 executive summary,
-// 3 the gap, 4 one platform, 5 students, 6 teachers, 7 assessment, 8 home (parents and Focus Lock), 9 leadership,
-// operations and data protection, 10 the partnership and the call. Every picture is a real product screen rendered
-// by the site's own showcase components (demo data) or a diagram drawn here; trust statements repeat only what the
-// security and data-ownership pages already state. On screen each page is an A4 card; printed, each is one sheet.
+// 3 the gap, 4 one record, 5 students, 6 teachers, 7 assessment, 8 home (parents and Focus Lock), 9 leadership,
+// operations and data protection, 10 the partnership and the call. Every picture is example data in
+// the real screens' layout, or a diagram drawn here; a statement here says no more than the product pages do
+// (src/content/catalog.ts), and WhatsApp is always said with its condition. On screen each page is an A4 card; printed, each is one sheet.
 
 const page =
   'relative mx-auto flex w-full max-w-[210mm] flex-col gap-6 overflow-hidden rounded-3xl p-6 shadow-xl sm:aspect-[210/297] sm:p-[13mm] print:h-[297mm] print:w-[210mm] print:max-w-none print:rounded-none print:p-[13mm] print:shadow-none print:[break-after:page]';
@@ -102,7 +105,7 @@ function Principle({ label, children }: { label: string; children: ReactNode }) 
 const CONTENTS = [
   'Executive summary',
   'The gap every school knows',
-  'One platform, one record',
+  'Four apps, one record',
   'Students',
   'Teachers',
   'Assessment',
@@ -112,23 +115,23 @@ const CONTENTS = [
 ];
 
 const OUTCOMES = [
-  { k: '01', t: 'Every child known', b: 'What each child understood today, by class and topic, instead of at the half-yearly.' },
-  { k: '02', t: 'Teachers’ time returned', b: 'Registers, reminders, first drafts and parent messages handled; every decision stays with the teacher.' },
-  { k: '03', t: 'Parents as partners', b: 'One message each evening on what was taught and how to help. Their reply becomes evidence.' },
-  { k: '04', t: 'Leadership with evidence', b: 'Learning, attendance, fees and staff on one live view, every number traceable to its record.' },
+  { k: '01', t: 'Every child known', b: 'Who needs help this week, and why, instead of after the half-yearly.' },
+  { k: '02', t: 'Teachers’ time returned', b: 'The register, the first draft and the message to parents take a few taps. Every decision stays with the teacher.' },
+  { k: '03', t: 'Parents as partners', b: 'One message on what was taught and the homework. One digit in reply tells the teacher who needs help.' },
+  { k: '04', t: 'Leadership with evidence', b: 'Attendance, learning, fees and staff on one page, every number opening the names behind it.' },
 ];
 
 const STAKEHOLDERS = [
-  { who: 'Chairman and principal', q: 'Which classes are falling behind, and why, before the results?', a: 'A daily view of understanding by class and topic.' },
-  { who: 'Teacher', q: 'Who understood today’s lesson, and who did not?', a: 'A morning brief naming who needs the prerequisite and who is ready for more.' },
-  { who: 'Parent', q: 'What was taught today, and how do I help tonight?', a: 'One message each evening, in English and Hindi, with questions to ask.' },
-  { who: 'Student', q: 'Who helps me at 9 PM when I am stuck?', a: 'A tutor on the school’s own syllabus: a hint first, then the answer.' },
+  { who: 'Chairman and principal', q: 'Which classes are falling behind, and why, before the results?', a: 'The children who need a look, with the reason, and the chapters not yet taught or tested.' },
+  { who: 'Teacher', q: 'Who understood today’s lesson, and who did not?', a: 'One list of the children whose parents replied “needs help”, with the lesson.' },
+  { who: 'Parent', q: 'What was taught today, and how do I help tonight?', a: 'One message on the lesson and the homework, in English or Hindi.' },
+  { who: 'Student', q: 'Who helps me at 9 PM when I am stuck?', a: 'A tutor that explains in Hindi, English or Hinglish, step by step.' },
 ];
 
 const TABS = [
-  { name: 'Home', body: 'Today’s plan, built from what the class covered.' },
-  { name: 'Study', body: 'Your syllabus as interactive chapters, labs and simulations.' },
-  { name: 'AI Tutor', body: 'Doubts typed, spoken or photographed; a hint first, then the answer.' },
+  { name: 'Home', body: 'Today’s plan. With a linked school, it follows what the class covered.' },
+  { name: 'Study', body: 'Chapters to read and hear, with labs, simulations and tests.' },
+  { name: 'AI Tutor', body: 'Doubts typed, spoken or photographed, explained step by step.' },
   { name: 'English', body: 'Spoken English practice every day, at the child’s own pace.' },
   { name: 'Draw', body: 'A drawing studio with guided templates.' },
   { name: 'Future', body: 'Careers, entrance exams and scholarships, each entry checked by a person.' },
@@ -144,21 +147,21 @@ const EXAM_STEPS = [
 
 const FOCUS_STEPS = [
   { t: 'Locked', b: 'Games, videos and social media wait.' },
-  { t: 'Today’s homework', b: 'Already on the phone, from the class diary.' },
-  { t: 'Study and practice', b: 'Made from what was taught today.' },
+  { t: 'Today’s study', b: 'The child sees what is still left.' },
+  { t: 'Checked answers', b: 'Study counts from answers, not pages opened.' },
   { t: 'Unlocked', b: 'Entertainment, earned.' },
 ];
 
 const PILOT = [
   { t: 'You choose', b: 'The students who need the most help in each class: not your toppers.' },
-  { t: 'We set up', b: 'Your syllabus mapped, staff trained, parents connected on WhatsApp.' },
-  { t: 'They practise', b: 'Every day, on what was taught that day, with the tutor beside them.' },
+  { t: 'We set up', b: 'Your classes and syllabus added, staff trained, your WhatsApp number applied for.' },
+  { t: 'They practise', b: 'In TopperRoot, on what was taught, with the tutor beside them.' },
   { t: 'You judge', b: 'Each child compared with their own starting point, topic by topic.' },
 ];
 
 export default function BrochurePage() {
   const chips = heroChips();
-  const guarantee = heroGuarantee();
+  const from = Math.min(...plans.flatMap((p) => (p.price ? [p.price.monthly] : [])));
   return (
     <>
       <section aria-labelledby="brochure-title" className="bg-off-white print:hidden">
@@ -167,8 +170,8 @@ export default function BrochurePage() {
             {productName} brochure
           </h1>
           <p className="max-w-3xl text-lg text-slate/70">
-            An overview for school leadership in ten pages: the platform, what it changes for students, teachers, parents and
-            leadership, how children’s data is protected, and how a pilot works. Print it or save it as a PDF for your board.
+            Ten pages for your board or your staff room: what joins the office, teachers, parents and children, how a child’s data is
+            protected, and how to begin. Print it, or save it as a PDF and send it on WhatsApp.
           </p>
           <div className="flex flex-wrap gap-3">
             <PrintButton />
@@ -193,15 +196,15 @@ export default function BrochurePage() {
               <span className="text-royal">Brighter Futures.</span>
             </h2>
             <p className="max-w-[44ch] text-lg leading-snug text-slate/80">
-              {brandTagline}: one record for the school, a tutor for every child, a message for every parent, and a principal who
-              knows what was learned today.
+              One record for the school, a tutor for every child, a message for every parent, and a principal who knows what needs
+              attention today.
             </p>
           </div>
           <div aria-hidden="true" className="relative mt-2 h-[390px] overflow-hidden rounded-[28px] bg-gradient-to-br from-royal via-violet to-midnight">
             <div className="absolute inset-x-0 top-8 flex items-start justify-center gap-5">
-              <Phone src="teacher-brief" alt="" className="mt-14 w-[185px]" />
+              <Phone src="teacher-attendance" alt="" className="mt-14 w-[185px]" />
               <Phone src="tutor" alt="" className="w-[205px]" />
-              <Phone src="wa-pulse" alt="" tall className="mt-14 w-[185px]" />
+              <Phone src="parent-progress" alt="" className="mt-14 w-[185px]" />
             </div>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-[1fr_1.3fr]">
@@ -256,7 +259,7 @@ export default function BrochurePage() {
               ['Apps', 'Four, one per role'],
               ['Record', 'One, for the whole school'],
               ['Languages', 'English and Hindi'],
-              ['Parents', 'On WhatsApp, nothing to install'],
+              ['Parents', 'WhatsApp, no new app'],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-col gap-0.5 bg-white p-4">
                 <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate/70">{k}</dt>
@@ -266,7 +269,6 @@ export default function BrochurePage() {
           </dl>
           <Principle label="How we engage">
             Results first. We begin with a pilot on the students who need the most help, and you judge us by their progress.
-            {guarantee ? ` ${guarantee}` : ''}
           </Principle>
         </Page>
 
@@ -327,17 +329,17 @@ export default function BrochurePage() {
 
         {/* 4 · One platform */}
         <Page n={4}>
-          <Running n={4} label="One platform, one record" />
+          <Running n={4} label="Four apps, one record" />
           <Headline lead="Four apps for four roles, all writing to one school record. Information is entered once and every person who needs it sees it at the same moment, in the form that suits their role.">
             Enter once. Everyone knows.
           </Headline>
           <div className="flex flex-col gap-3">
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { icon: 'schoolingroot', name: productName, who: 'Principal and office', where: 'Web portal' },
+                { icon: 'schoolingroot', name: productName, who: 'Principal and office', where: 'Phone or computer' },
                 { icon: 'teacherroot', name: teacherAppName, who: 'Teachers', where: 'On their phone' },
-                { icon: 'topperroot', name: studentAppName, who: 'Students and parents', where: 'Android app' },
-                { icon: 'focuslock', name: focusAppName, who: 'Study before screens', where: `Inside ${studentAppName}` },
+                { icon: 'topperroot', name: studentAppName, who: 'Students and parents', where: 'Web and Android' },
+                { icon: 'focuslock', name: focusAppName, who: 'Study before screens', where: 'Its own Android app' },
               ].map((a) => (
                 <li key={a.name} className="flex flex-col items-start gap-2 rounded-2xl border border-slate/10 p-4">
                   {/* eslint-disable-next-line @next/next/no-img-element -- fixed vector icons */}
@@ -355,8 +357,8 @@ export default function BrochurePage() {
             <div className="rounded-2xl bg-slate px-5 py-4 text-off-white">
               <p className="text-[15px] font-extrabold">One school record</p>
               <p className="text-[13px] text-off-white/80">
-                Students, classes, lessons, attendance, homework, marks, fees, staff and consent. Parents without the app are
-                reached on WhatsApp; nothing to install.
+                Students, classes, lessons, attendance, homework, marks, fees, staff and consent. Parents need no app: they are
+                reached on WhatsApp once the school’s own number is approved.
               </p>
             </div>
           </div>
@@ -365,25 +367,25 @@ export default function BrochurePage() {
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">One example, 8:45 in the morning</p>
               <ol className="flex flex-col gap-3">
                 <Row k="1" title="The teacher marks the register">
-                  One tap per class in {teacherAppName}. Aarav is absent.
+                  Everyone starts present in {teacherAppName}. She taps Aarav: absent.
                 </Row>
-                <Row k="2" title="His parent knows at once">
-                  An alert on the phone, with a one-tap leave note in reply.
+                <Row k="2" title="His parent is told">
+                  In {studentAppName} if the family is linked, and on WhatsApp once the school’s number is approved.
                 </Row>
                 <Row k="3" title="The principal’s view updates">
-                  Attendance by class, with absences and late arrivals, without a single phone call.
+                  Attendance by class, and the classes still to be marked, without a phone call.
                 </Row>
               </ol>
             </div>
-            <Phone src="parent-alert" alt="The parent's app: Aarav was marked absent in 6-A at 8:45, with a leave note button" className="mx-auto w-[165px]" />
+            <Phone src="parent-alert" alt="The parent's app: Aarav was marked absent in 6-A at 8:45, with a button to send a leave note" className="mx-auto w-[165px]" />
           </div>
         </Page>
 
         {/* 5 · Students */}
         <Page n={5}>
           <Running n={5} label={`Students · ${studentAppName}`} />
-          <Headline lead="We map your school’s own syllabus and books, chapter by chapter, so every child studies exactly what was taught in class that day, joined to the real world through labs and simulations.">
-            A personal tutor for every child, on your own syllabus.
+          <Headline lead={`Chapters for ${STUDY_CLASSES_TEXT}, a tutor that answers in the child’s own language, and labs that make an idea move. It works at home with or without the school, and follows the class when the two are linked.`}>
+            A patient tutor for every child, at home.
           </Headline>
           <div className="grid flex-1 grid-cols-1 items-start gap-8 sm:grid-cols-[250px_1fr]">
             <Phone src="tutor" alt={`${studentAppName}'s AI tutor explaining an equation step by step`} className="mx-auto w-[250px]" />
@@ -399,9 +401,9 @@ export default function BrochurePage() {
           </div>
           <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {[
-              { t: 'Your books, uploaded', b: 'The school’s own syllabus and textbooks, not a generic course.' },
-              { t: 'Mapped, chapter by chapter', b: 'Every lesson linked to its practice, labs and simulations.' },
-              { t: 'Today’s lesson, tonight’s practice', b: 'What the teacher covered in class is what the child studies at home.' },
+              { t: 'Linked by one code', b: 'The school office gives the family a one-time code.' },
+              { t: 'The school’s day at home', b: 'Attendance, homework, notices, timetable and published results.' },
+              { t: 'Today’s lesson, tonight’s practice', b: 'Practice made from what the class covered today.' },
             ].map((s, i) => (
               <li key={s.t} className="flex flex-col gap-1 rounded-2xl bg-slate/5 p-4">
                 <span className="text-xs font-extrabold text-royal">Step {i + 1}</span>
@@ -419,27 +421,22 @@ export default function BrochurePage() {
         {/* 6 · Teachers */}
         <Page n={6}>
           <Running n={6} label={`Teachers · ${teacherAppName}`} />
-          <Headline lead="The best teachers carry the heaviest load: registers, homework chasing, marking and the same message typed three times. We take that work off their evenings and leave every decision with them.">
-            Teachers teach. The system does the rest.
+          <Headline lead="The best teachers carry the heaviest load: registers, homework chasing, marking and the same message typed three times. We make that work smaller and leave every decision with them.">
+            Less writing. More teaching.
           </Headline>
-          <div className="grid grid-cols-3 gap-4">
-            {[
-              { src: 'teacher-brief', cap: 'The morning brief' },
-              { src: 'teacher-attendance', cap: 'Attendance in one tap' },
-              { src: 'teacher-homework', cap: 'Homework, tracked' },
-            ].map((p) => (
-              <figure key={p.src} className="flex flex-col items-center gap-2">
-                <Phone src={p.src} alt={`${teacherAppName}: ${p.cap.toLowerCase()}`} className="w-full max-w-[175px]" />
-                <figcaption className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate/70">{p.cap}</figcaption>
-              </figure>
-            ))}
+          <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-[1.35fr_1fr]">
+            <ProductPicture k="teacher" />
+            <figure className="flex flex-col items-center gap-4">
+              <Phone src="teacher-attendance" alt={`${teacherAppName}: a class with one child marked absent`} className="w-full max-w-[225px]" />
+              <figcaption className="text-sm text-slate/70">Attendance: tap only who is absent</figcaption>
+            </figure>
           </div>
           <ol className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-            <Row k="01" title="Know the class before it starts">
-              Who missed the prerequisite, who is ready for extension work, and who was absent last lesson.
+            <Row k="01" title="Know who needs you">
+              The children whose parents replied “needs help”, and those whose attendance or homework is slipping.
             </Row>
-            <Row k="02" title="Registers and reminders, handled">
-              Attendance in one tap; parents alerted; pending homework reminded without a phone call.
+            <Row k="02" title="Write it once">
+              Homework goes to every section you teach. The lesson you record becomes the message to parents.
             </Row>
             <Row k="03" title="First drafts in seconds">
               Lesson plans, worksheets and messages drafted by AI. Nothing goes out until the teacher approves it.
@@ -449,15 +446,15 @@ export default function BrochurePage() {
             </Row>
           </ol>
           <p className="border-l-4 border-tangerine pl-4 text-xl font-extrabold leading-snug text-slate">
-            The goal is not a faster teacher. It is a teacher with time to teach, and an evening of their own.
+            The goal is not a faster teacher. It is a teacher with time to teach.
           </p>
         </Page>
 
         {/* 7 · Assessment */}
         <Page n={7}>
           <Running n={7} label="Assessment" />
-          <Headline lead="Answer scripts that took a weekend are checked in an evening. Parents see the checked copy, not just a number, and report cards build themselves from the approved marks.">
-            Scripts checked in an evening. Results the same day.
+          <Headline lead="The AI reads the answer sheets and suggests marks. The teacher looks at the ones it was not sure of and approves the rest. Report cards are made from the approved marks.">
+            Copies read by AI. Marks approved by the teacher.
           </Headline>
           <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5">
             {EXAM_STEPS.map((s, i) => (
@@ -471,14 +468,14 @@ export default function BrochurePage() {
           <div className="grid flex-1 grid-cols-1 items-start gap-8 sm:grid-cols-[1fr_215px]">
             <ol className="flex flex-col gap-3">
               <Row k="01" title="The real copy reaches home">
-                Each parent sees their child’s checked script with the marks beside each answer, the moment results are
+                A family linked in {studentAppName} sees the checked paper with the marks beside each answer, once the result is
                 published.
               </Row>
               <Row k="02" title="No report card is typed">
                 Marks flow from the approved scripts into report cards for the whole class, ready to print.
               </Row>
               <Row k="03" title="Every lost mark has a name">
-                When most of a class misses the same question, that topic is flagged to be taught again, before the next exam.
+                Marks are kept by chapter and topic, so the teacher can see what to teach again before the next exam.
               </Row>
               <Row k="04" title="Fair by design">
                 Personal Best compares each child with their own past results, never with classmates.
@@ -494,14 +491,11 @@ export default function BrochurePage() {
         {/* 8 · Home */}
         <Page n={8}>
           <Running n={8} label="Home: parents and screens" />
-          <Headline lead="Every evening each parent receives what was taught today and a few questions to ask at dinner, in English and Hindi. One tap tells the teacher how well the child understood.">
+          <Headline lead="A parent receives what was taught and the homework, in English or Hindi, from the school’s own WhatsApp number once Meta approves it. One digit in reply tells the teacher if the child needs help.">
             The school day continues at home.
           </Headline>
           <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[340px_1fr]">
-            <div className="flex justify-center gap-4">
-              <Phone src="wa-pulse" alt="The evening WhatsApp message: today's learning for each subject, with questions to ask" tall className="w-[160px]" />
-              <Phone src="wa-check" alt="The parent's one-tap answer: understood well, partly, cannot explain, or not understood" tall className="w-[160px]" />
-            </div>
+            <ProductPicture k="pulse" />
             <div className="flex flex-col gap-4">
               <blockquote className="flex flex-col gap-1">
                 <p lang="hi" className="text-2xl font-extrabold leading-snug text-slate">
@@ -511,10 +505,10 @@ export default function BrochurePage() {
               </blockquote>
               <ol className="flex flex-col gap-3">
                 <Row k="01" title="Personal, not broadcast">
-                  Each message is about this child’s class, subjects and teachers, on WhatsApp. No app to install.
+                  Each message goes to one parent, about that child’s class. There is no group.
                 </Row>
-                <Row k="02" title="The parent’s answer is data">
-                  Understood well, partly, cannot explain, or not understood: the teacher and principal see who knows what.
+                <Row k="02" title="The answer reaches the teacher">
+                  1 for understood, 2 for needs help. A “2” puts the child on the teacher’s list to follow up.
                 </Row>
               </ol>
             </div>
@@ -522,11 +516,11 @@ export default function BrochurePage() {
           <div className="flex flex-col gap-4 rounded-[22px] bg-midnight p-6 text-off-white">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-xl font-extrabold">{focusAppName}: Learn first. Unlock next.</p>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan">Inside {studentAppName}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan">A separate Android app</p>
             </div>
             <p className="max-w-[64ch] text-[13.5px] leading-relaxed text-off-white/80">
               Almost every child now has a phone, and games and social media win every evening. {focusAppName} keeps them locked
-              until the homework and study the school set for today are done. Entertainment becomes something earned, and study
+              until today’s study in {studentAppName} is done. Entertainment becomes something earned, and study
               becomes a habit, not a fight.
             </p>
             <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -546,19 +540,12 @@ export default function BrochurePage() {
         {/* 9 · Leadership and trust */}
         <Page n={9}>
           <Running n={9} label="Leadership and trust" />
-          <Headline lead="Learning, attendance, exams, fees and staff on one live view, each number explaining itself and today’s decisions waiting for one click.">
+          <Headline lead="The first page opens with what is waiting for a decision, then the numbers. Each one opens the names behind it and says how it was counted.">
             Leadership with evidence, not reports.
           </Headline>
           <figure className="flex flex-col gap-1.5">
-            <Image
-              src="/showcase/stills/intelligence-dashboard.jpg"
-              alt="The principal's dashboard: who understood today's lessons, attendance, exams, fees and staff on one screen"
-              width={2560}
-              height={1640}
-              loading="eager"
-              className="h-auto w-full rounded-2xl ring-1 ring-slate/10"
-            />
-            <figcaption className="text-[11px] text-slate/70">The principal’s dashboard, shown with an example school’s demo data.</figcaption>
+            <SchoolHomeExample />
+            <figcaption className="text-[11px] text-slate/70">The principal’s dashboard, with an invented school and numbers.</figcaption>
           </figure>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
@@ -568,7 +555,7 @@ export default function BrochurePage() {
                   <b className="text-slate">Staff sign in and out</b> from their phones; late arrivals and leave counted.
                 </li>
                 <li>
-                  <b className="text-slate">Payroll in one click</b> at month end, from attendance already recorded.
+                  <b className="text-slate">Salaries</b> drafted from attendance, checked by one person and approved by the principal.
                 </li>
                 <li>
                   <b className="text-slate">Fees</b> straight to the school’s account, with numbered receipts and follow-up.
@@ -582,14 +569,14 @@ export default function BrochurePage() {
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">Children’s data, protected by the product</p>
               <ul className="flex flex-col gap-1.5 text-[13px] leading-snug text-slate/80">
                 <li>
-                  <b className="text-slate">Each school isolated</b> at the database layer; stored in India by default.
+                  <b className="text-slate">Each school isolated</b> inside the database, which is in Mumbai.
                 </li>
                 <li>
                   <b className="text-slate">Consent on the record</b> per child, guardian and purpose; every message type is off
                   until a parent opts in.
                 </li>
                 <li>
-                  <b className="text-slate">An append-only audit trail</b> that staff cannot edit or delete.
+                  <b className="text-slate">A list of every change</b> that staff cannot edit or delete.
                 </li>
                 <li>
                   <b className="text-slate">No advertising or tracking scripts</b> on any signed-in page.
@@ -632,9 +619,9 @@ export default function BrochurePage() {
               </li>
             ))}
           </ul>
-          {guarantee ? (
-            <p className="rounded-xl border border-cyan/50 bg-midnight px-4 py-3 text-[14px] font-bold text-off-white">{guarantee}</p>
-          ) : null}
+          <p className="rounded-xl border border-cyan/50 bg-midnight px-4 py-3 text-[14px] font-bold text-off-white">
+            From ₹{from} a student a month. Every plan and price is on {siteUrl.replace(/^https?:\/\//, '')}/pricing.
+          </p>
           <div className="mt-auto flex flex-col gap-3 rounded-2xl bg-white p-6 text-slate sm:flex-row sm:items-end sm:justify-between">
             <div className="flex max-w-[34ch] flex-col gap-1">
               <p className="text-xl font-extrabold">Let’s talk about your school.</p>
