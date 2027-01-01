@@ -95,11 +95,11 @@ File: `src/content/blog/school-late-fee-rules-india.ts`
 
 - In the product, the fee check before a transfer certificate **starts switched off**. A school can switch it on, and only the
   principal can then waive it, with a reason.
-- An older guide on the site, `src/content/blog/digital-tc-character-certificate-workflow.ts`, still presents "Finance
-  clearance" as a step before a TC.
+- The older guide on the site, `src/content/blog/digital-tc-character-certificate-workflow.ts`, was rewritten on 1 January 2027. It
+  no longer makes finance clearance a step before a TC: it says that the rules do not read the same, and names both.
 - **Questions:** (1) May a private school in Haryana lawfully hold a TC for unpaid fees, up to Class 8 and above it?
-  (2) If not, should the switch be removed for transfer certificates in Haryana, or carry a warning? (3) Should the older
-  guide be changed now? We think yes.
+  (2) If not, should the switch be removed for transfer certificates in Haryana, or carry a warning? (3) Is the
+  rewritten guide fair?
 - **Our proposal until you answer:** leave the switch off, and do not tell any school that it may hold a TC.
 
 ### 2b. The six-month money-back guarantee
