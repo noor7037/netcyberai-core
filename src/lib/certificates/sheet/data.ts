@@ -92,8 +92,8 @@ export function transferLines(v: CertValues, layout: string): LineGroup[] {
       [
         L('Gender', 'लिंग', val(v, 'gender'), false),
         L('Nationality', 'राष्ट्रीयता', val(v, 'nationality')),
-        L('Whether SC, ST or OBC', 'वर्ग', val(v, 'category')),
-        L('First admission, with class', 'प्रथम प्रवेश एवं कक्षा', join(formatDate(val(v, 'admissionDate')), classLabel(val(v, 'admissionClass')))),
+        L('Whether SC, ST or OBC', 'एससी, एसटी या ओबीसी', val(v, 'category')),
+        L('First admission, with class', 'प्रथम प्रवेश की तिथि एवं कक्षा', join(formatDate(val(v, 'admissionDate')), classLabel(val(v, 'admissionClass')))),
       ],
     ],
     [
@@ -110,7 +110,7 @@ export function transferLines(v: CertValues, layout: string): LineGroup[] {
         L('Games and activities', 'खेल एवं गतिविधियाँ', val(v, 'activities')),
         L('Fee concession', 'शुल्क में रियायत', val(v, 'concession')),
         L('Scholarship', 'छात्रवृत्ति', val(v, 'scholarship'), false),
-        L('Fees paid up to', 'शुल्क भुगतान', val(v, 'duesMonth'), false),
+        L('Fees paid up to', 'शुल्क किस माह तक जमा', val(v, 'duesMonth'), false),
       ],
     ],
     [
@@ -118,7 +118,7 @@ export function transferLines(v: CertValues, layout: string): LineGroup[] {
       'विद्यालय छोड़ना',
       [
         L('General conduct', 'सामान्य आचरण', val(v, 'conduct')),
-        L('Last day at school', 'अंतिम उपस्थिति', formatDate(val(v, 'lastAttendance')), false),
+        L('Last day at school', 'अंतिम उपस्थिति की तिथि', formatDate(val(v, 'lastAttendance')), false),
         L('Date of application', 'आवेदन की तिथि', formatDate(val(v, 'applicationDate'))),
         L('Reason for leaving', 'विद्यालय छोड़ने का कारण', val(v, 'reason'), true),
         L('Any other remarks', 'अन्य टिप्पणी', val(v, 'remarks'), full, 'Nil'),

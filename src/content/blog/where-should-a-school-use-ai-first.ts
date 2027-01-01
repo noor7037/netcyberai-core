@@ -1,0 +1,160 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'where-should-a-school-use-ai-first',
+  title: 'Where Should a School Use AI First? Five Jobs to Try',
+  description:
+    'AI for schools in India: five jobs worth giving it first, six to keep with people, a one-page rule for your staff and a four-week trial that costs nothing.',
+  line: 'Five jobs to give it, six to keep, and a one-page rule for your staff.',
+  keyword: 'AI for schools India',
+  topic: 'ai',
+  audience: 'principals and school owners',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '5 jobs', label: 'to start with, 6 to keep' },
+  answerFirst:
+    'Give AI the jobs where there are many words, a mistake is easy to see, and no child’s name is needed. That means notices in two languages, lesson and worksheet drafts, practice questions, and long circulars made short. Class tests come fifth, with a teacher approving every mark. Keep decisions about a child with people.',
+  atAGlance: [
+    { label: 'Start here', value: 'Notices in Hindi and English. Anyone in the office can see whether the draft is right' },
+    { label: 'Your staff may have started already', value: 'In one 2025 survey, 51% of teachers who use digital tools used AI too[^1]' },
+    { label: 'The habit to stop', value: 'In another, 51% of AI users had typed in a student’s name, marks or photo[^1]' },
+    { label: 'Official rule on using it', value: 'None found from CBSE, NCERT or the ministry, up to November 2026[^2]' },
+    { label: 'Law on children’s data', value: 'Main duties begin in mid-May 2027[^3]' },
+  ],
+  body: [
+    { type: 'heading', text: 'How do you tell a safe job from a risky one?' },
+    {
+      type: 'flow',
+      title: 'Three questions, in this order',
+      steps: [
+        { title: 'Can it be done without a child’s name?', text: 'If yes, go on. If no, stop and ask how the name can be left out.' },
+        { title: 'Will we notice a mistake at once?', text: 'A wrong date in a notice, yes. A wrong judgement about a child, perhaps never.' },
+        { title: 'Does a person press the last button?', text: 'Someone reads it and signs. If not, it is not a job for AI yet.' },
+      ],
+      note: 'Three times yes: begin. One no: change the job until it is a yes.',
+    },
+    { type: 'heading', text: 'Which five jobs come first?' },
+    {
+      type: 'table',
+      caption: 'In the order we would start them',
+      columns: ['Job', 'What you get', 'Who checks', 'What stays out'],
+      rows: [
+        ['1. Notices and messages in two languages', 'A clear Hindi and English draft from three rough lines', 'The clerk checks dates and amounts, the principal signs', 'Names of children, fee dues of a family'],
+        ['2. Lesson plans and worksheets', 'A first draft for one period, at two or three levels', 'The subject teacher, with the NCERT book open', 'Anything about the children in the class'],
+        ['3. Practice questions and answer keys', 'Twenty questions, of which perhaps twelve are good', 'The teacher solves each one before it is printed', 'The real exam paper, before the exam'],
+        ['4. Long circulars made short', 'Five lines: what, who, by when, what to send, which page', 'The person who has to act opens that page', 'Letters marked confidential'],
+        ['5. Class test answer sheets', 'Suggested marks against your key', 'The teacher opens and approves every script', 'Names. Use roll numbers'],
+      ],
+      note: 'The order is our view. Job 5 needs the most care, so read [can AI check answer sheets](/blog/can-ai-check-answer-sheets) before you try it.',
+    },
+    {
+      type: 'message',
+      title: 'Words to use for job 4, a long circular',
+      when: 'Attach the PDF from the board or the department.',
+      en: 'This is a circular for schools in India. Tell me in simple English: 1. What must a school do? 2. Which classes or staff? 3. By which dates? 4. What must be sent, to whom and how? 5. What happens if we do not? Write the page number beside every line. If the circular does not say something, write “not stated”. Do not guess.',
+      hi: 'यह स्कूलों के लिए एक परिपत्र है। आसान हिंदी में बताइए: 1. स्कूल को क्या करना है? 2. किन कक्षाओं या स्टाफ़ के लिए? 3. किन तारीखों तक? 4. क्या भेजना है, किसे और कैसे? 5. न करने पर क्या होगा? हर लाइन के साथ पेज नंबर लिखिए। जो बात परिपत्र में नहीं है, वहाँ “नहीं लिखा” लिखिए। अंदाज़ा मत लगाइए।',
+    },
+    { type: 'heading', text: 'Which jobs should stay with people?' },
+    {
+      type: 'list',
+      items: [
+        '**The final mark, and pass or fail.** A draft is help. A decision is yours.',
+        '**Discipline.** A program that has never met the child cannot know what happened at recess.',
+        '**Who gets admission.** A family may ask why, and “the computer said so” is not an answer.',
+        '**Predicting which child will fail or leave.** Attendance and homework, counted honestly, already show whom to call first.',
+        '**Judging teachers.** It ends trust in a week, and then nobody tells you what the tool gets wrong.',
+        '**Answering a worried parent.** Use it to tidy your words, if you must. Then ring them.',
+      ],
+    },
+    { type: 'heading', text: 'What should your staff be told?' },
+    {
+      type: 'paragraph',
+      text: 'Silence is also a policy, and a poor one. In a 2026 survey of government school teachers in four states, staff who knew of some guidance checked AI’s answers about twice as often.[^1] One page is enough. Read it aloud in the staff meeting and let people argue with it.',
+    },
+    {
+      type: 'notice',
+      title: 'Staff rule on AI, one page',
+      to: 'To all teaching and office staff',
+      subject: 'Subject: How we use AI in this school',
+      body: [
+        '1. You may use AI for drafts: notices, lesson plans, worksheets, practice questions and summaries of circulars.',
+        '2. Never type or upload a child’s name, photo, marks, health, caste, Aadhaar or phone number, or a parent’s. Write “a Class 6 student”.',
+        '3. You are the author. Read every line before you use it. Check facts with the NCERT book or the original circular.',
+        '4. No mark, remark, punishment or admission is decided by AI.',
+        '5. Do not upload a question paper before its exam.',
+        '6. Do not accuse a student of using AI because a detector says so. Ask the student to explain the work.',
+        '7. If something private was uploaded by mistake, tell [name] the same day. Nobody will be punished for telling.',
+        '8. Students do not use AI in school except in [class and activity], with a teacher, and only in an app that allows their age.',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and date]', 'To be read again on: [date, six months later]'],
+    },
+    {
+      type: 'callout',
+      kind: 'legal',
+      title: 'Ask before you sign with any AI company',
+      text: 'The data protection law treats everyone under 18 as a child and gives schools only a narrow exemption, for educational activities and safety.[^2][^3] Ask the company in writing where children’s data goes, and show the agreement to a lawyer. This guide is not legal advice.',
+    },
+    { type: 'heading', text: 'How do you run a four-week trial?' },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Week 1: ask, do not announce', text: 'In the staff room: who uses it already, for what, and on whose phone? Expect to be surprised. Read out the one-page rule.' },
+        { title: 'Week 2: one job, three people', text: 'Notices only. The clerk, one Hindi teacher, one English teacher. Write down the minutes taken before and after, and every mistake caught.' },
+        { title: 'Week 3: add worksheets', text: 'Three willing teachers, one subject each. Each brings one good page and one bad page to the meeting.' },
+        { title: 'Week 4: decide with the list', text: 'Keep a job if it saved time and the mistakes were caught before they left the school. Drop it if not. Only now think of paying for anything.' },
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'The sheet to keep during the trial',
+      columns: ['Date and job', 'Minutes before', 'Minutes now', 'Mistakes caught', 'Keep it?'],
+      rows: [
+        ['Example: holiday notice', '25', '10', 'Wrong day of the week', 'Yes'],
+        ['Example: Class 8 science worksheet', '40', '25', 'Two questions not in the chapter', 'Yes, with the book open'],
+        ['[your line]', '', '', '', ''],
+      ],
+      note: 'The two lines are made up, to show how to fill it. Your own sheet is the only evidence that matters.',
+    },
+    {
+      type: 'paragraph',
+      text: 'For which app a teacher might open, see [three assistants compared](/blog/which-ai-assistant-for-indian-teachers). Before you connect any assistant to your student records, read [seven questions to ask](/blog/connect-ai-assistant-to-school-data-safely).',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot, AI drafts lesson plans, worksheets and answer-sheet marks, and a teacher approves each. No child’s name is sent with a lesson draft. The list of children who need a look comes from plain rules, not AI.',
+      href: '/products/ai-insights',
+      label: 'See AI for teachers',
+    },
+  ],
+  hindiSummary: [
+    'AI को पहले वह काम दें जिसमें बच्चे का नाम न देना पड़े और गलती तुरंत दिख जाए, जैसे दो भाषाओं में नोटिस।',
+    'फिर पाठ योजना, अभ्यास के सवाल और लंबे परिपत्र का सार। टेस्ट की कॉपियाँ सबसे बाद में।',
+    'अंतिम अंक, अनुशासन, दाखिला और टीचर का मूल्यांकन इंसान ही करें।',
+    'स्टाफ़ को एक पेज का नियम दें: बच्चे का नाम, फ़ोटो या अंक कभी न डालें।',
+    'चार हफ़्ते का ट्रायल मुफ़्त में करें, समय और गलतियाँ लिखें, फिर फ़ैसला लें।',
+  ],
+  faqs: [
+    {
+      question: 'Do we need to buy an AI system to begin?',
+      answer: 'No. The first four jobs need one computer or phone and a free app, used by an adult. Pay only when your own trial sheet shows which job is worth it.',
+    },
+    {
+      question: 'Are AI detectors reliable for homework?',
+      answer: 'Not enough to punish a child. Ask the student to explain two lines of the work aloud, or to write one paragraph in class. That tells you more than any percentage.',
+    },
+  ],
+  sources: [
+    { label: 'How Indian teachers are using AI: what the surveys show', publisher: 'EdTechReview, on the BaSE 2025 and JanAI 2026 surveys', url: 'https://www.edtechreview.in/voices/practices/how-indian-teachers-are-using-ai-what-the-surveys-show-and-how-to-use-it-safely/', checkedOn: '2027-01-01' },
+    { label: 'How to write an AI use policy for your school', publisher: 'EdTechReview, November 2026', url: 'https://www.edtechreview.in/voices/practices/how-to-write-an-ai-use-policy-for-your-school/', checkedOn: '2027-01-01' },
+    { label: 'FAQs on children’s personal data (PDF)', publisher: 'Data Security Council of India, 2025', url: 'https://www.dsci.in/files/content/documents/2025/FAQs-on-Children-and-PwD-personal-data.pdf', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Try job 2 with one class',
+    text: 'Bring a checked draft and print it as a timed plan and a worksheet, with your school’s name. Free.',
+    href: '/free-tools/lesson-plan-worksheet-maker',
+    label: 'Open the lesson plan maker',
+  },
+};

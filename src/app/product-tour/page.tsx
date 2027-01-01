@@ -46,7 +46,7 @@ export default function ProductTourPage() {
             What needs you today, before anything else
           </h2>
           <p className="mb-8 mt-3 max-w-2xl text-slate">
-            The first page opens with the things waiting for a decision, then six numbers. In the app each number opens the names behind it, and “Why this?” says how it was counted.
+            The first page opens with the work that waits for a person, then the school in five numbers. In the app each number opens the names behind it, and “Why this?” says how it was counted.
           </p>
           <figure>
             <SchoolHomeExample />

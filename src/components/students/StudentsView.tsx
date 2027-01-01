@@ -130,6 +130,7 @@ export function StudentsView({ title, description, statusFilter, openNew = false
   const [savingClass, setSavingClass] = useState<string | null>(null);
   // The standard classes in one step, and classes from a CSV file (C235-A): the principal and the school admin.
   const [mayManageClasses, setMayManageClasses] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [classesBusy, setClassesBusy] = useState(false);
   const [classCsv, setClassCsv] = useState('');
   const [classCsvResult, setClassCsvResult] = useState<ClassCsvResult | null>(null);
@@ -397,7 +398,7 @@ export function StudentsView({ title, description, statusFilter, openNew = false
     ...(gaps
       ? [
           { id: 'noGuardian', label: t('c578g.sr.noGuardian'), value: gaps.noGuardian, attention: gaps.noGuardian > 0 },
-          { id: 'noConsent', label: t('c578g.sr.noConsent'), value: gaps.noConsent, attention: gaps.noConsent > 0 },
+          { id: 'noConsent', label: t('c578g.sr.noConsent'), value: gaps.noConsent, href: office ? '/app/students/consent' : undefined, attention: gaps.noConsent > 0 },
         ]
       : []),
   ];
@@ -416,6 +417,11 @@ export function StudentsView({ title, description, statusFilter, openNew = false
       }
       more={
         <>
+          {/* On a phone one button opens these (C688), so the search and the list start higher up. */}
+          <button type="button" data-students-more aria-expanded={moreOpen} aria-controls="students-more" onClick={() => setMoreOpen(!moreOpen)} className={`${QUIET_ACTION} md:hidden`}>
+            {t(moreOpen ? 'c688.students.less' : 'c688.students.more')}
+          </button>
+          <div id="students-more" className={`${moreOpen ? 'flex' : 'hidden'} basis-full flex-wrap items-center gap-2 md:contents`}>
           <button type="button" onClick={() => setClassModalOpen(true)} className={QUIET_ACTION}>
             Manage classes
           </button>
@@ -423,11 +429,17 @@ export function StudentsView({ title, description, statusFilter, openNew = false
             {t('students.import.open')}
           </button>
           {office && (
+            <Link href="/app/students/consent" data-students-consent className={QUIET_ACTION}>
+              {t('cc.open')}
+            </Link>
+          )}
+          {office && (
             <Link href="/app/students/data-check" data-students-data-check title={t('students.dataCheck.how')} className={QUIET_ACTION}>
               {t('students.dataCheck.link')}
             </Link>
           )}
           {office && statusFilter !== 'pending_consent' && <ListExport lists={['students', 'classes']} status={statusFilter} />}
+          </div>
         </>
       }
       search={

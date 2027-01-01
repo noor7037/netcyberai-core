@@ -127,7 +127,7 @@ export const post: GuidePost = {
       title: 'Message to parents before the switch',
       when: 'One week before. It stops most of the worried calls.',
       en: 'Dear parent,\nFrom [date] our office will use a new system. Your child’s record moves with it. Please check these details:\n\n[Child’s name], Class [class], admission no. [number]\nDate of birth: [date]\nFee pending as on today: ₹[amount]\n\nIf anything is wrong, tell us by [date]. The counter will be closed on [day] from 2 pm.\nOur UPI ID is the same as before. If anyone sends you a different one, please call us first on [number].\n[School name]',
-      hi: 'प्रिय अभिभावक,\n[तारीख] से हमारा ऑफ़िस नए सिस्टम पर काम करेगा। आपके बच्चे का रिकॉर्ड भी उसी में आ जाएगा। कृपया यह जाँच लें:\n\n[बच्चे का नाम], कक्षा [कक्षा], दाखिला नंबर [नंबर]\nजन्म तिथि: [तारीख]\nआज तक बाकी फीस: ₹[रकम]\n\nकुछ गलत हो तो [तारीख] तक बता दें। [दिन] को दोपहर 2 बजे से काउंटर बंद रहेगा।\nहमारी UPI ID वही पुरानी है। कोई दूसरी ID भेजे तो पहले [नंबर] पर फ़ोन कीजिए।\n[स्कूल का नाम]',
+      hi: 'प्रिय अभिभावक,\n[तारीख] से हमारा ऑफ़िस नए सिस्टम पर काम करेगा। आपके बच्चे का रिकॉर्ड भी उसी में आ जाएगा। कृपया यह जाँच लें:\n\n[बच्चे का नाम], कक्षा [कक्षा], एडमिशन नंबर [नंबर]\nजन्म तिथि: [तारीख]\nआज तक बाकी फीस: ₹[रकम]\n\nकुछ गलत हो तो [तारीख] तक बता दें। [दिन] को दोपहर 2 बजे से काउंटर बंद रहेगा।\nहमारी UPI ID वही पुरानी है। कोई दूसरी ID भेजे तो पहले [नंबर] पर फ़ोन कीजिए।\n[स्कूल का नाम]',
     },
     { type: 'heading', text: 'Which papers must you still keep?' },
     {
@@ -145,7 +145,7 @@ export const post: GuidePost = {
   hindiSummary: [
     'पुरानी कंपनी को बताने से पहले अपना सारा डेटा Excel और PDF में निकाल लीजिए।',
     'सिर्फ़ ज़रूरी चीज़ें ले जाइए: मौजूदा बच्चे, अभिभावक, स्टाफ़, बाकी फीस और छूट।',
-    'पुराने सिस्टम के आखिरी दिन छह जोड़ काग़ज़ पर लिखिए। नए में वही छह जोड़ आएँ, तभी शुरू कीजिए।',
+    'पुराने सिस्टम के आखिरी दिन छह जोड़ कागज़ पर लिखिए। नए में वही छह जोड़ आएँ, तभी शुरू कीजिए।',
     'फीस काउंटर शनिवार को बंद करके बदलिए, और बाद में दो जगह एंट्री मत कीजिए।',
     'दाखिला रजिस्टर और रसीदें सँभालकर रखिए। कितने साल रखनी हैं, यह अपने अकाउंटेंट से पूछिए।',
   ],

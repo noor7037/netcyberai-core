@@ -18,7 +18,7 @@ export const post: GuidePost = {
     'Every CBSE school asks for 3 papers: the transfer certificate, the last report card or mark sheet, and the birth certificate. Up to Class 8 that is usually enough. For Class 9 and 11 you also prove why you are moving. Direct admission to Class 10 or 12 is allowed only in special cases, so ask before you withdraw.',
   atAGlance: [
     { label: 'Always', value: 'TC, proof of the last class passed, birth certificate[^1]' },
-    { label: 'From another board', value: 'TC signed by that board’s education authority too[^1][^2]' },
+    { label: 'From another board', value: 'Ask if the TC must be signed by that board’s education authority too[^1][^2]' },
     { label: 'Class 9 and 11', value: 'Papers that prove the reason, and CBSE’s approval through the school[^2]' },
     { label: 'Class 10 and 12', value: 'No direct admission, apart from the cases CBSE allows[^1]' },
     { label: 'Date to remember', value: '31 August for Class 9 and above[^1]' },
@@ -82,7 +82,7 @@ export const post: GuidePost = {
     {
       type: 'list',
       items: [
-        'Your TC needs one more signature, from the education authority of that board.[^2] Ask the old school where to get it, and do it before you leave the city.',
+        'CBSE’s rules ask for one more signature on your TC, from the education authority of that board.[^1][^2] In November 2025 CBSE also told schools that no TC needs a counter signature, though the report does not mention other boards.[^6] So ask the new school in writing whether it wants one, and get it before you leave the city.',
         'For Class 10 or 12, CBSE accepts a child from another board only when the family moves, and the school must get its approval within one month.[^1]',
         'Compare the third language before you decide. Class 9 students now need a school-assessed third language to get through Class 10.[^4]',
       ],
@@ -93,7 +93,7 @@ export const post: GuidePost = {
       title: 'Message to the old school’s office',
       when: 'After the new school has confirmed the seat.',
       en: 'Dear [school name],\n[Child’s name], Class [class], admission number [number], is moving to [new school, city] from [date] because [reason].\n\nPlease prepare by [date]:\n1. Transfer certificate\n2. Report card with attendance, signed\n3. Fee clearance, or a written list of what is due\n4. PEN, and an entry in UDISE+ that the child has left with a TC\n\nI will bring a signed application to the office on [day].\n[Parent’s name and phone number]',
-      hi: 'नमस्ते,\n[बच्चे का नाम], कक्षा [कक्षा], एडमिशन नंबर [नंबर], [कारण] की वजह से [तारीख] से [नए स्कूल, शहर] में जा रहा / रही है।\n\nकृपया [तारीख] तक ये तैयार कर दें:\n1. टीसी\n2. हाज़िरी के साथ, हस्ताक्षर किया हुआ रिपोर्ट कार्ड\n3. फीस की क्लियरेंस, या बकाये की लिखित सूची\n4. PEN, और UDISE+ में यह दर्ज करना कि बच्चा टीसी लेकर गया है\n\nहस्ताक्षर वाला आवेदन मैं [दिन] को ऑफ़िस में दे दूँगा / दूँगी।\n[अभिभावक का नाम और फ़ोन नंबर]',
+      hi: 'नमस्ते,\n[बच्चे का नाम], कक्षा [कक्षा], एडमिशन नंबर [नंबर], [कारण] की वजह से [तारीख] से [नए स्कूल, शहर] में जा रहा / रही है।\n\nकृपया [तारीख] तक ये तैयार कर दें:\n1. टीसी\n2. हस्ताक्षर वाला रिपोर्ट कार्ड, जिसमें हाज़िरी भी हो\n3. फीस पूरी जमा होने का पत्र, या बकाये की लिखित सूची\n4. PEN, और UDISE+ में यह दर्ज करना कि बच्चा टीसी लेकर गया है\n\nहस्ताक्षर वाला आवेदन मैं [दिन] को ऑफ़िस में दे दूँगा / दूँगी।\n[अभिभावक का नाम और फ़ोन नंबर]',
     },
     {
       type: 'paragraph',
@@ -132,7 +132,7 @@ export const post: GuidePost = {
     'हर CBSE स्कूल तीन कागज़ माँगता है: टीसी, आखिरी रिपोर्ट कार्ड और जन्म प्रमाण पत्र।',
     'कक्षा 9 और 11 में स्कूल बदलने के कारण का सबूत भी चाहिए, जैसे ट्रांसफर आदेश या रजिस्टर्ड किराया समझौता।',
     'कक्षा 10 और 12 में सीधा दाखिला सिर्फ़ खास मामलों में मिलता है। पहले नए स्कूल से पक्का करें।',
-    'दूसरे बोर्ड से आ रहे हैं तो टीसी पर उस बोर्ड के शिक्षा अधिकारी के हस्ताक्षर भी चाहिए।',
+    'दूसरे बोर्ड से आ रहे हैं तो नए स्कूल से पूछ लें कि टीसी पर उस बोर्ड के शिक्षा अधिकारी के हस्ताक्षर चाहिए या नहीं।',
     'नई सीट लिखित में मिलने के बाद ही पुराने स्कूल से टीसी माँगें।',
   ],
   faqs: [
@@ -178,6 +178,12 @@ export const post: GuidePost = {
       label: 'UDISE+ 2026-27: answers to the questions parents, teachers and school heads are asking',
       publisher: 'Education for All in India, 2026',
       url: 'https://educationforallinindia.com/udise-2026-27-answers-to-the-questions-parents-teachers-and-school-heads-are-actually-asking/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'No need for countersignature of transfer certificates, CBSE tells schools',
+      publisher: 'ThePrint, November 2025',
+      url: 'https://theprint.in/india/no-need-for-countersignature-of-transfer-certificates-cbse-tells-schools/2776927',
       checkedOn: '2027-01-01',
     },
   ],

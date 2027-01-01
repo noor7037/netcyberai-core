@@ -32,7 +32,7 @@ export const post: GuidePost = {
         { date: '1 February', label: 'Last day for CBSE Class 9 and 11 registration without late fee', detail: 'It closes fully on 13 February.[^4]' },
         { date: '16 February', label: 'Board exams begin', detail: 'Count the rooms and teachers you lose each day.[^2]', highlight: true },
         { date: '9 March', label: 'Class 10 exams end' },
-        { date: 'March', label: 'RTE seats and state forms', detail: 'In Haryana, 2026 seats were declared from 11 to 17 March,[^5] and [Form 6](/blog/haryana-form-6-fee-hike-compliance-guide) was due on 31 March, though it usually falls at the end of January.[^6] We could not find the 2027 dates, so watch the department’s site.' },
+        { date: 'March', label: 'RTE seats and state forms', detail: 'In Haryana, 2026 seats were declared from 11 to 17 March,[^5] and [Form 6](/blog/haryana-form-6-fee-hike-compliance-guide) was due on 31 March.[^6] Its regular date is 1 February, as that guide shows, so have the figures ready by then. We could not find the orders for 2027, so watch the department’s site.' },
         { date: '1 April', label: 'New session begins', highlight: true },
         { date: '9 April', label: 'Class 12 exams end', detail: 'Some senior teachers and rooms stay busy until then.[^2]' },
       ],
@@ -139,7 +139,7 @@ export const post: GuidePost = {
   hindiSummary: [
     'तैयारी जनवरी के दूसरे हफ़्ते से शुरू कीजिए, पर नई क्लास 1 अप्रैल से पहले मत लगाइए।',
     'सबसे पहले तय कीजिए कि हर कक्षा में कितने सेक्शन होंगे। टीचर, कमरे और सीटें उसी से तय होंगी।',
-    '16 फरवरी से बोर्ड परीक्षा है। उससे पहले किताबों की सूची और टाइमटेबल बना लीजिए।',
+    '16 फ़रवरी से बोर्ड परीक्षा है। उससे पहले किताबों की सूची और टाइमटेबल बना लीजिए।',
     'मार्च में नतीजे, प्रमोशन, नई सूची और बकाया फीस का हिसाब पूरा कीजिए।',
     'अभिभावकों को एक ही पन्ने में सब बता दीजिए: समय, सेक्शन, फीस और किताबें।',
   ],

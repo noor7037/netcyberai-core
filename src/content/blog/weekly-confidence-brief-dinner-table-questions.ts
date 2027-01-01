@@ -1,97 +1,164 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const weeklyConfidenceBriefDinnerTableQuestions: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'weekly-confidence-brief-dinner-table-questions',
-  title: 'Weekly Confidence Brief: 3 Dinner-Table Questions',
+  title: 'Questions to Ask Your Child After School, by Class',
   description:
-    'Why three simple weekly questions, sent on WhatsApp, do more for a parent-child conversation about school than a report card or a daily flood of updates.',
+    'Twenty questions to ask your child after school instead of “how was school?”, by class, in English and Hindi, with what to do when the answer is only “fine”.',
+  line: 'Twenty questions in English and Hindi, from Nursery to Class 12.',
+  keyword: 'questions to ask your child after school',
+  topic: 'parents',
+  audience: 'parents',
+  language: 'en',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '20', label: 'questions, English and Hindi' },
   answerFirst:
-    'A parent who wants to ask their child about school often does not know what to ask beyond "how was school today" — a question almost any child answers with "fine." Three specific questions, based on what the class really covered that week, work far better. SchoolingRoot is building a weekly message that does this, called the Weekly Confidence Brief.',
+    'Ask about one small thing, not the whole day. “What made you laugh today?” gets a story, and “How was school?” gets “fine”. Wait until your child has eaten and rested, ask one question, and listen without correcting. Below are 20 questions by class, in English and Hindi, that need no knowledge of the subject.',
+  atAGlance: [
+    { label: 'When', value: 'After food and some rest, not at the school gate[^1]' },
+    { label: 'How many', value: 'One or two a day. More can feel like a test, above all to a teenager[^1]' },
+    { label: 'Where', value: 'While cooking, walking or on the scooter. Side by side is easier than face to face[^2]' },
+    { label: 'If you cannot read the textbook', value: 'It does not matter. Ask your child to teach you' },
+  ],
   body: [
+    { type: 'heading', text: 'Why does “How was school?” never work?' },
     {
       type: 'paragraph',
-      text: '"How was school today" is one of the most commonly asked, least useful questions in a parent-child relationship — not because parents do not care, but because the question gives a child nothing specific to respond to. A specific question about an actual lesson invites a real answer in a way a generic one cannot.',
+      text: 'Because it is too big. Six hours, eight periods, one quarrel, half a samosa: your child has to sum all of it up for you at the door, hungry. “Fine” is a fair answer. A small question is easy to answer, and the small answer leads to the next one.',
+    },
+    { type: 'heading', text: 'Nursery to Class 2: what do you ask a small child?' },
+    { type: 'paragraph', text: 'Small children remember things they did and touched. Ask for those, or ask to be shown.' },
+    {
+      type: 'table',
+      caption: 'Five for the little ones',
+      columns: ['Ask', 'हिंदी में'],
+      rows: [
+        ['What made you laugh today?', 'आज किस बात पर हँसी आई?'],
+        ['Who did you sit with?', 'आज किसके साथ बैठे थे?'],
+        ['Show me one thing you made or wrote.', 'आज जो बनाया या लिखा, वह दिखाओ।'],
+        ['Did anyone cry? What happened then?', 'कोई रोया था क्या? फिर क्या हुआ?'],
+        ['If I were the teacher, what would I say first in class?', 'मैं तुम्हारी मैडम बन जाऊँ, तो सबसे पहले क्या बोलूँ?'],
+      ],
+    },
+    { type: 'heading', text: 'Classes 3 to 5: what gets a story out of them?' },
+    { type: 'paragraph', text: 'Friends matter more now, and they know more than you about some things. Let them enjoy that.' },
+    {
+      type: 'table',
+      caption: 'Five for the middle years of primary',
+      columns: ['Ask', 'हिंदी में'],
+      rows: [
+        ['What did you learn today that I may not know?', 'आज ऐसा क्या पता चला जो शायद मुझे भी नहीं पता?'],
+        ['What did you play, and who made the rules?', 'आज क्या खेला? नियम किसने बनाए?'],
+        ['Which period felt the longest?', 'कौन-सा पीरियड सबसे लंबा लगा?'],
+        ['Did you help anyone, or did anyone help you?', 'आज किसी की मदद की, या किसी ने तुम्हारी की?'],
+        ['Teach me one sum the way your teacher did it.', 'एक सवाल मुझे वैसे समझाओ जैसे टीचर ने समझाया।'],
+      ],
+    },
+    { type: 'heading', text: 'Classes 6 to 8: how do you ask without prying?' },
+    { type: 'paragraph', text: 'Direct questions begin to sound like an inquiry. Ask about the class, a friend or an opinion, and your child will often step into the answer alone.' },
+    {
+      type: 'table',
+      caption: 'Five that leave the door open',
+      columns: ['Ask', 'हिंदी में'],
+      rows: [
+        ['What is everyone in class talking about these days?', 'आजकल क्लास में सब किस बारे में बात कर रहे हैं?'],
+        ['What did you ask today? What did you want to ask and did not?', 'आज क्या पूछा? और क्या पूछना था पर पूछा नहीं?'],
+        ['Which chapter would you throw out of the book?', 'किताब से कौन-सा चैप्टर हटा दोगे? क्यों?'],
+        ['Is anyone in class left alone at lunch?', 'लंच में कोई अकेला तो नहीं रह जाता?'],
+        ['What was easy today that used to be hard?', 'पहले क्या मुश्किल लगता था जो आज आसान लगा?'],
+      ],
+    },
+    { type: 'heading', text: 'Classes 9 to 12: what do you ask a teenager?' },
+    { type: 'paragraph', text: 'Say something about your own day first. Then ask once, and let silence be all right. Not every question here is about marks, and that is the point.' },
+    {
+      type: 'table',
+      caption: 'Five for the years of boards and big choices',
+      columns: ['Ask', 'हिंदी में'],
+      rows: [
+        ['What is taking most of your head space this week?', 'इस हफ़्ते दिमाग में सबसे ज़्यादा क्या चल रहा है?'],
+        ['Which topic can I help you arrange time for?', 'किस टॉपिक के लिए समय निकालने में मदद करूँ?'],
+        ['What do you think about that news? I am not sure myself.', 'उस ख़बर के बारे में तुम क्या सोचते हो? मुझे खुद समझ नहीं आ रहा।'],
+        ['Whom do you go to when you are stuck?', 'अटक जाते हो तो किससे पूछते हो?'],
+        ['What should we stop asking you?', 'हम क्या पूछना बंद कर दें?'],
+      ],
+      note: 'The last one takes courage. Ask it once a year and act on the answer.',
+    },
+    { type: 'heading', text: 'What if the answer is still “fine”?' },
+    {
+      type: 'steps',
+      title: 'Try these in order, on different days',
+      items: [
+        { title: 'Tell first', text: '“The lift stopped with four of us inside today.” A story brings out a story.' },
+        { title: 'Give a choice', text: '“Was maths worse today, or Hindi?” Choosing is easier than describing.[^2]' },
+        { title: 'Use the school bag', text: 'Open a notebook together and ask about one page. Not the red marks, the page.' },
+        { title: 'Ask later', text: 'The answer often comes at bedtime, in the dark, when nobody is looking.' },
+        { title: 'Leave it', text: 'Some days are only fine. Short, frequent, friendly talks may do more than one long one.[^1]' },
+      ],
     },
     {
-      type: 'heading',
-      text: 'Turning a week of lessons into three questions',
+      type: 'table',
+      caption: 'How a good start is lost, and how to keep it',
+      columns: ['Your child says', 'Easy to say', 'Try this'],
+      rows: [
+        ['“I got 11 out of 20”', '“And how much did your friend get?”', '“Which question do you want to try again?”'],
+        ['“Sir shouted at me”', '“You must have done something”', '“What happened just before that?”'],
+        ['“Nobody played with me”', '“Make other friends”', '“That hurts. What did you do then?”'],
+        ['“I hate science”', '“You want to fail?”', '“Since which chapter?”'],
+      ],
+    },
+    { type: 'heading', text: 'Does talking really help with studies?' },
+    {
+      type: 'paragraph',
+      text: 'It seems to, and more than sitting over the homework. Researchers at Harvard put together more than 50 studies of parents and middle-school children. What went with better results was showing why learning matters and connecting it with the child’s own interests. Helping with homework was the one kind of involvement that went with lower results.[^3] That may be partly because children who struggle get more help. Still, it is good news for a parent who left school after Class 8. You can do the part that counts.',
+    },
+    { type: 'heading', text: 'When is a quiet child a worry?' },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'Look for a change, not for a type',
+      text: 'Some children are quiet all their lives. Take notice when a child who talked stops, will not go to school, loses sleep or appetite, or hides the phone. Begin with the class teacher, in private. If your child suddenly withdraws or behaves very differently, see a doctor or a counsellor.[^1] Do not wait for the next PTM.',
     },
     {
       type: 'paragraph',
-      text: 'Every subject’s syllabus progress for the week already exists as data, from daily teacher entries. The [Weekly Confidence Brief](/features/parent-weekly-confidence-brief), which we are still building, will turn that into three questions — typically one per major subject area — phrased the way an actual parent would ask them at dinner, not the way a syllabus document would phrase them.',
+      text: 'The easiest question of all is about something you know was taught today. Ask your school if it can tell you. Even one line a day, “fractions, page 64”, lets you say “Show me how to cut this roti into eighths”.',
     },
     {
-      type: 'heading',
-      text: 'What this looks like in practice',
+      type: 'product',
+      status: 'planned',
+      text: 'In SchoolingRoot a teacher can prepare a short message on what was taught, and parents will get it once the school’s WhatsApp is approved. A weekly message with three questions for home is planned and not built yet.',
+      href: '/features/daily-learning-pulse-hinglish',
+      label: 'See the daily class update',
     },
-    {
-      type: 'paragraph',
-      text: 'Instead of a syllabus line reading "Chapter 4: Photosynthesis, Chapter 7: Fractions, Unit 3: Narrative Composition," a parent receives something closer to three plain questions: what did you learn about how plants make their own food this week, can you show me how to split something into quarters, and what was your favourite part of the story you read in Hindi class. The underlying facts are identical to what a teacher logged; only the phrasing changes, from a curriculum document’s language to a parent’s.',
-    },
-    {
-      type: 'heading',
-      text: 'Why weekly, not daily',
-    },
-    {
-      type: 'paragraph',
-      text: 'A daily update, like [the Daily Learning Pulse](/features/daily-learning-pulse-hinglish), is useful in the moment but easy to lose track of across a busy week — five separate messages do not naturally add up to a coherent picture in a parent’s head. A weekly brief solves a different problem: it steps back and gives a parent one message that represents the whole week, at a cadence that does not compete with daily life for attention.',
-    },
-    {
-      type: 'heading',
-      text: 'Why the questions have to be genuinely answerable',
-    },
-    {
-      type: 'paragraph',
-      text: 'A question a child cannot actually answer from what was taught defeats the purpose and can even feel like a trap. This is why the questions are generated from what a teacher actually recorded as covered that week — not a generic template disconnected from the real classroom, and never a question about a topic that was delayed or not taught, which would set a child up to fail at answering something they were never taught in the first place.',
-    },
-    {
-      type: 'heading',
-      text: 'Delivered in the language a parent actually reads',
-    },
-    {
-      type: 'paragraph',
-      text: 'Like the Daily Learning Pulse, the brief defaults to Hinglish — Hindi written in Roman script — rather than assuming a parent is comfortable reading English or has a Devanagari keyboard installed. This is not a translation layer bolted onto an English-first product; it is the default output, because it is how the intended audience already reads everyday WhatsApp messages from friends and family.',
-    },
-    {
-      type: 'heading',
-      text: 'What this is not',
-    },
-    {
-      type: 'paragraph',
-      text: 'The brief is not a substitute for a report card or a parent-teacher meeting, and it does not score or grade anything. It also is not a tool for catching a child out — there is no consequence tied to whether a child can answer the question well, and a parent’s engagement with the brief has no bearing on anything the child receives. This mirrors the same principle in [how we handle recognition without ranking students](/blog/personal-best-vs-top-3-recognition): a useful signal should never quietly turn into a judgment of the person it is meant to help.',
-    },
-    {
-      type: 'heading',
-      text: 'Delivered where a parent already is',
-    },
-    {
-      type: 'paragraph',
-      text: 'The brief will arrive on WhatsApp rather than needing a separate app login — a busy parent is far more likely to actually read a message that arrives where they already are, at a time they are already checking their phone, than one waiting in an app they have to remember to open.',
-    },
+  ],
+  hindiSummary: [
+    '“स्कूल कैसा रहा?” बहुत बड़ा सवाल है। एक छोटी बात पूछिए, जैसे “आज किस बात पर हँसी आई?”',
+    'बच्चे को पहले खाने और सुस्ताने दीजिए। दिन में एक-दो सवाल काफ़ी हैं।',
+    'विषय आपको न आता हो तो भी चलेगा। बच्चे से कहिए कि वह आपको समझाए।',
+    'जवाब सुनकर तुरंत डाँटिए या सुधारिए मत। किसी और बच्चे के नंबर मत पूछिए।',
+    'बोलने वाला बच्चा अचानक चुप हो जाए, तो क्लास टीचर से अकेले में बात कीजिए।',
   ],
   faqs: [
     {
-      question: 'Is the brief sent to every parent automatically?',
-      answer:
-        'Not yet: it is still being built. When it is ready, it will be off until a parent has agreed to it, like every other kind of message.',
+      question: 'Both of us come home late. Is ten minutes enough?',
+      answer: 'Yes, if the phone is away for those ten minutes. Pick a fixed moment such as dinner or the walk to the milk booth, and keep it on most days. On other days a voice note with one question works too.',
     },
     {
-      question: 'What happens if a subject had no lessons recorded that week?',
-      answer:
-        'A question is only generated from a subject that actually had recorded progress that week — the brief does not invent a question about a subject with nothing to report.',
-    },
-    {
-      question: 'Can a parent reply to the brief?',
-      answer:
-        'The brief itself is informational and does not require a reply to be useful. A separate, optional comprehension-check mechanism exists elsewhere in the product design, kept distinct from this weekly summary.',
-    },
-    {
-      question: 'Why three questions specifically, not one or five?',
-      answer:
-        'Three is enough to cover the major subject areas without becoming a checklist a parent skims past — the goal is a real conversation starter, not a comprehensive weekly report.',
+      question: 'Should I write down what my child tells me?',
+      answer: 'Only what you need to act on, such as a name or a date, and not in front of your child. If you want to raise it with the school, ask your child first how they would like you to do it.',
     },
   ],
-  sources: [],
-  caseStudy: null,
+  sources: [
+    { label: 'How to get kids talking about their school day', publisher: 'The Conversation, psychologists at the University of Calgary, 2019', url: 'https://theconversation.com/how-to-get-kids-talking-about-their-school-day-119837', checkedOn: '2027-01-01' },
+    { label: 'When “How was your day?” doesn’t work: ways to encourage conversation', publisher: 'AboutKidsHealth, The Hospital for Sick Children, Toronto, 2026', url: 'https://www.aboutkidshealth.ca/encouraging-conversation', checkedOn: '2027-01-01' },
+    { label: 'The parental involvement puzzle', publisher: 'Harvard Graduate School of Education, 2009', url: 'https://www.gse.harvard.edu/ideas/usable-knowledge/09/10/parental-involvement-puzzle', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Learn the chapter together',
+    text: 'Open your child’s class, pick tonight’s chapter and let your child explain the lab to you.',
+    href: '/topperroot',
+    label: 'See TopperRoot',
+  },
 };

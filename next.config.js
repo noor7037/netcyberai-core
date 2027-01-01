@@ -25,6 +25,7 @@ const FOLDED_PAGES = {
   '/features/your-own-syllabus': '/features/study-chapters-labs',
   '/features/draw-studio': '/topperroot',
   '/features/family-app-getting-started': '/topperroot',
+  '/blog/fair-teacher-workload-and-substitution': '/blog/timetable-clashes-and-substitution',
   '/resources': '/support',
   '/resources/guides': '/blog',
   '/resources/help-center': '/help',
@@ -35,6 +36,11 @@ const FOLDED_PAGES = {
   '/resources/compliance': '/security/data-ownership',
   '/resources/api-docs': '/security/data-ownership',
   '/resources/release-notes': '/product-tour',
+  // Guides taken into a fuller one.
+  '/blog/school-notices-paper-diary-to-whatsapp': '/blog/school-notice-to-parents-format',
+  '/blog/how-to-measure-what-parents-actually-open': '/blog/why-parents-dont-check-school-apps',
+  '/blog/coaching-centre-vs-school-erp-same-engine-different-data-model': '/blog/school-erp-vs-app-vs-ecosystem',
+  '/blog/fee-recovery-sequence-d3-to-d7-playbook': '/blog/automate-school-fee-reminders-whatsapp-upi-india',
 };
 
 const nextConfig = {

@@ -34,7 +34,7 @@ export const post: GuidePost = {
       title: 'Invitation with a time',
       when: 'Seven days before. One message to one family.',
       en: 'Dear [parent’s name],\nI would like to meet you about [child’s name], Class [class], on [day and date] at [time], in Room [number]. It will take about 8 minutes.\n\nWe will talk about: how [child’s name] is doing in class, one thing going well, and one thing to work on at home.\n\nIf this time does not suit you, reply with “morning”, “afternoon” or “phone call”.\n[Teacher’s name], class teacher',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम], कक्षा [कक्षा], के बारे में आपसे मिलना है: [दिन और तारीख] को [समय] पर, कमरा नंबर [नंबर] में। करीब 8 मिनट लगेंगे।\n\nहम बात करेंगे कि [बच्चे का नाम] क्लास में कैसा कर रहा/रही है, क्या अच्छा चल रहा है और घर पर किस एक बात पर ध्यान देना है।\n\nयह समय ठीक न हो तो “सुबह”, “दोपहर” या “फ़ोन” लिखकर भेज दें।\n[टीचर का नाम], क्लास टीचर',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम], कक्षा [कक्षा], के बारे में आपसे मिलना है: [दिन और तारीख] को [समय] पर, कमरा नंबर [नंबर] में। करीब 8 मिनट लगेंगे।\n\nहम बात करेंगे कि क्लास में [बच्चे का नाम] की पढ़ाई कैसी चल रही है, क्या अच्छा चल रहा है और घर पर किस एक बात पर ध्यान देना है।\n\nयह समय ठीक न हो तो “सुबह”, “दोपहर” या “फ़ोन” लिखकर भेज दें।\n[टीचर का नाम], क्लास टीचर',
     },
     {
       type: 'message',
@@ -86,7 +86,7 @@ export const post: GuidePost = {
       body: [
         'Please meet the class teacher on [day, date] at [time] in Room [number]. Either parent, or a grandparent who looks after the child, is welcome.',
         'कृपया [दिन, तारीख] को [समय] पर कमरा [नंबर] में क्लास टीचर से मिलें। माता-पिता में से कोई भी, या बच्चे को सँभालने वाले दादा-दादी या नाना-नानी आ सकते हैं।',
-        'Tick one and send it back tomorrow / एक पर निशान लगाकर कल वापस भेजें:   ☐ I will come / आऊँगा   ☐ Another day / किसी और दिन   ☐ Phone call / फ़ोन पर',
+        'Tick one and send it back tomorrow / एक पर निशान लगाकर कल वापस भेजें:   ☐ I will come / हम आएँगे   ☐ Another day / किसी और दिन   ☐ Phone call / फ़ोन पर',
       ],
       signoff: ['[Teacher’s name]', 'Class teacher', 'Parent’s signature: ____________'],
     },

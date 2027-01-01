@@ -373,7 +373,7 @@ export const documentTools: FreeTool[] = [
       { question: 'Does SchoolingRoot see my dues list?', answer: 'No. The list is read in this tab and cleared when you close it. Only when you open WhatsApp does that one message go there, to your own account.' },
     ],
     keywords: ['school fee reminder message', 'fee reminder message in hindi', 'polite fee reminder to parents', 'school fees message for whatsapp'],
-    blogSlug: 'automate-school-fee-reminders-whatsapp-upi-india',
+    blogSlug: 'school-fee-reminder-messages-hindi-english',
     product: { text: 'SchoolingRoot is built so each family gets its own reminder with a payment link, and the reminders stop by themselves when the fee is paid. Ask us which parts are live for your school today.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
   },
   {

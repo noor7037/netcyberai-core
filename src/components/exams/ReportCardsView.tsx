@@ -11,6 +11,7 @@ import type { ReportCardsScreen } from '@/lib/exams/publish';
 import type { ReportCardSet } from '@/lib/exams/report-card';
 import { reportCardBlocks, type CardBlock } from '@/lib/exams/report-card-text';
 import type { MessageKey } from '@/lib/i18n';
+import type { NotSentWhy, TellParents } from '@/lib/marking/result-send';
 import { downloadBlob, safeFilename } from '@/lib/pdf/browser';
 import { CardPreview } from './CardPreview';
 import { momentWords } from './exam-format';
@@ -30,12 +31,15 @@ const ERRORS = ['not_found', 'not_entered', 'scripts_changed', 'no_scheme', 'pub
 const coKey = (studentId: string, area: string) => `${studentId}|${area}`;
 
 export function ReportCardsView({ examId, classId }: { examId: string; classId: string }) {
-  const { t, lang } = useT();
+  const { t, tCount, lang } = useT();
   const [data, setData] = useState<ReportCardsScreen | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   // W15-B: publishing is confirmed first, in words that say what happens (marks frozen, parents told).
   const [confirming, setConfirming] = useState(false);
+  // C688: the same box says who will be told, asked before the press. 'none': telling is not this person's to do (the
+  // coordinator); 'failed': the answer did not come, so publishing goes on without telling.
+  const [tell, setTell] = useState<TellParents | 'checking' | 'none' | 'failed'>('checking');
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [reason, setReason] = useState('');
   const [remarks, setRemarks] = useState<Record<string, string>>({});
@@ -72,6 +76,32 @@ export function ReportCardsView({ examId, classId }: { examId: string; classId: 
     setShown(null);
     await load();
     return true;
+  };
+
+  const askPublish = async () => {
+    setTell('checking');
+    setConfirming(true);
+    const res = await fetch(`/api/app/exams/${examId}/classes/${classId}/tell-parents?before=1`, { cache: 'no-store' }).catch(() => null);
+    const got = res?.ok ? ((await res.json().catch(() => null)) as TellParents | null) : null;
+    setTell(got ?? (res && (res.status === 403 || res.status === 404) ? 'none' : 'failed'));
+  };
+  // Publishes and, with `andTell`, makes the progress reports and tells the parents in the same press: WhatsApp for those
+  // the box named, a notification for the families on TopperRoot (src/lib/exams/publish-outputs.ts). Should the second part not work, the result is
+  // still published and the words say what is left to do; My Day keeps a card for it too.
+  const publish = async (andTell: boolean) => {
+    setConfirming(false);
+    let version = 0;
+    const ok = await post({ action: 'publish' }, (b) => {
+      version = Number(b.version);
+      return t(andTell ? 'c688.rc.telling' : 'rc.publish.done', { version });
+    });
+    if (!ok || !andTell) return;
+    setBusy(true);
+    const r = await import('./send-result')
+      .then((m) => m.sendResult({ examId, classId, to: 'outputs', onPdf: (at) => setNote({ ok: true, text: at ? `${t('c688.rc.telling', { version })} ${t('ex.pdf.making', at)}` : t('c688.rc.telling', { version }) }) }))
+      .catch(() => null);
+    setBusy(false);
+    setNote(r?.sent ? { ok: true, text: [r.sent.queued > 0 ? tCount('c688.rc.told', r.sent.queued, { version }) : t('c688.rc.toldNone', { version }), r.pdfFailed > 0 ? t('ex.pdf.failed', { n: r.pdfFailed }) : ''].filter(Boolean).join(' ') } : { ok: false, text: t('c688.rc.notTold', { version }) });
   };
 
   const cards = async (studentId: string | null): Promise<ReportCardSet | null> => {
@@ -163,7 +193,7 @@ export function ReportCardsView({ examId, classId }: { examId: string; classId: 
           {data.scheme ? <p>{t('rc.publish.how', { className: data.className, version: data.scheme.version })}</p> : <p>{t('rc.publish.noScheme')}</p>}
           {data.papers.some((p) => !p.entered) && <p className="rounded-md bg-off-white px-3 py-2">{t('rc.publish.waiting')}</p>}
           {data.mayPublish ? (
-            <button type="button" data-rc-publish-button className={`${PRIMARY} self-start`} disabled={busy || !data.ready} onClick={() => setConfirming(true)}>
+            <button type="button" data-rc-publish-button className={`${PRIMARY} self-start`} disabled={busy || !data.ready} onClick={() => void askPublish()}>
               {t('rc.publish.button')}
             </button>
           ) : (
@@ -175,19 +205,16 @@ export function ReportCardsView({ examId, classId }: { examId: string; classId: 
       <Modal open={confirming} onClose={() => setConfirming(false)} title={t('rc.publish.confirm.title', { className: data.className })}>
         <div data-rc-publish-confirm className="flex flex-col gap-4">
           <p>{t('rc.publish.confirm.text', { className: data.className })}</p>
+          <WhoIsTold tell={tell} />
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-rc-publish-confirm-button
-              className={PRIMARY}
-              disabled={busy}
-              onClick={() => {
-                setConfirming(false);
-                void post({ action: 'publish' }, (b) => t('rc.publish.done', { version: Number(b.version) }));
-              }}
-            >
-              {t('rc.publish.confirm.yes')}
+            <button type="button" data-rc-publish-confirm-button className={PRIMARY} disabled={busy || tell === 'checking'} onClick={() => void publish(typeof tell === 'object')}>
+              {typeof tell === 'object' && tell.will > 0 ? tCount('c688.rc.yes', tell.will) : t('rc.publish.confirm.yes')}
             </button>
+            {typeof tell === 'object' && tell.will > 0 && (
+              <button type="button" data-rc-publish-only className={TAP} disabled={busy} onClick={() => void publish(false)}>
+                {t('c688.rc.only')}
+              </button>
+            )}
             <button type="button" data-rc-publish-cancel className={TAP} onClick={() => setConfirming(false)}>
               {t('rc.publish.confirm.no')}
             </button>
@@ -327,6 +354,32 @@ export function ReportCardsView({ examId, classId }: { examId: string; classId: 
             ))}
           </ul>
         </section>
+      )}
+    </div>
+  );
+}
+
+// Who will be told, in the confirm box: how many guardians, and how many will not be and why, before anything is pressed.
+function WhoIsTold({ tell }: { tell: TellParents | 'checking' | 'none' | 'failed' }) {
+  const { t, tCount } = useT();
+  if (tell === 'checking') return <p role="status" data-rc-tell="checking" className="text-slate/70">{t('c688.rc.checking')}</p>;
+  if (typeof tell === 'string') return <p data-rc-tell={tell} className="rounded-md bg-off-white px-3 py-2">{t(tell === 'none' ? 'c688.rc.office' : 'c688.rc.unknown')}</p>;
+  const why = new Map<NotSentWhy, number>();
+  for (const g of tell.children.filter((c) => !c.sent).flatMap((c) => c.guardians)) if (!g.will) why.set(g.why ?? 'whatsapp_off', (why.get(g.why ?? 'whatsapp_off') ?? 0) + 1);
+  return (
+    <div data-rc-tell="ready" data-rc-will={tell.will} data-rc-wont={tell.wont} className="flex flex-col gap-1 rounded-md bg-off-white px-3 py-2">
+      <p className="font-semibold">{tell.will > 0 ? tCount('c688.rc.will', tell.will) : t('c688.rc.noneWill')}</p>
+      {tell.wont > 0 && (
+        <>
+          <p>{tCount('c688.rc.wont', tell.wont)}</p>
+          <ul className="list-disc pl-5">
+            {[...why].map(([w, n]) => (
+              <li key={w}>
+                {t(`ex.tell.why.${w}` as MessageKey)}: {n}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );

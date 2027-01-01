@@ -45,7 +45,7 @@ function answer(c: Ctx, f: FormField, x: number, y: number, w: number, h: number
   if (f.tall) p.line(x, y + h * 0.56, x + w, y + h * 0.56, tint(INK, 0.45), 0.16);
 }
 
-const DECLARATION: [string, string] = ['The details in this form are correct. I will tell the school if any of them change.', 'इस प्रपत्र में दी गई जानकारी सही है। कोई बदलाव होने पर मैं विद्यालय को सूचित करूँगा या करूँगी।'];
+const DECLARATION: [string, string] = ['The details in this form are correct. I will tell the school if any of them change.', 'इस प्रपत्र में दी गई जानकारी सही है। कोई बदलाव होने पर मैं विद्यालय को सूचित करूँगा / करूँगी।'];
 const NO_AADHAAR: [string, string] = ['Please do not write an Aadhaar number on this form.', 'कृपया इस प्रपत्र पर आधार संख्या न लिखें।'];
 
 export function admissionFormSheet(d: FormDoc): Sheet[] {
@@ -127,7 +127,7 @@ export function admissionFormSheet(d: FormDoc): Sheet[] {
   y = one < 9 ? y + 4 : Math.max(y + 1.5, FOOT - tail);
   if (papers.length) {
     y += 4.4;
-    p.runs(L, y, [{ t: 'Papers to bring, photocopies only', font: 'sansB' }, ...(c.both ? [{ t: '   साथ लाने वाले काग़ज़, केवल फोटोकॉपी', font: 'devaB' as const }] : [])], { size: 9, fill: c.accent });
+    p.runs(L, y, [{ t: 'Papers to bring, photocopies only', font: 'sansB' }, ...(c.both ? [{ t: '   साथ लाने वाले कागज़, केवल फ़ोटोकॉपी', font: 'devaB' as const }] : [])], { size: 9, fill: c.accent });
     const size = Math.min(...papers.map((x) => p.fit(c.both ? `${x.en}  ${x.hi}` : x.en, 'sans', 8, W / 2 - 8, 6)));
     papers.forEach((x, i) => {
       const xx = L + (i % 2) * (W / 2);
@@ -149,8 +149,8 @@ export function admissionFormSheet(d: FormDoc): Sheet[] {
   // For the office.
   const oy = FOOT - 13.5;
   p.rect(L, oy, W, 13.5, { fill: tint(c.accent, 0.06), stroke: tint(c.accent, 0.5), w: 0.18 });
-  p.runs(L + 3, oy + 4, [{ t: 'For the office', font: 'sansB' }, ...(c.both ? [{ t: '  कार्यालय उपयोग', font: 'devaB' as const }] : [])], { size: 7.6, fill: c.accent });
-  const office: [string, string][] = [['Admission number', 'प्रवेश संख्या'], ['Class and section', 'कक्षा व वर्ग'], ['Date of admission', 'प्रवेश तिथि'], ['Checked by', 'जाँचकर्ता']];
+  p.runs(L + 3, oy + 4, [{ t: 'For the office', font: 'sansB' }, ...(c.both ? [{ t: '  कार्यालय उपयोग के लिए', font: 'devaB' as const }] : [])], { size: 7.6, fill: c.accent });
+  const office: [string, string][] = [['Admission number', 'प्रवेश संख्या'], ['Class and section', 'कक्षा व सेक्शन'], ['Date of admission', 'प्रवेश तिथि'], ['Checked by', 'जाँचकर्ता']];
   office.forEach(([en, hi], i) => {
     const w = (W - 6) / 4;
     const x = L + 3 + i * w;
@@ -167,7 +167,7 @@ const ENQUIRY: FormField[][] = [
   [E('c', 'Date of birth', 'जन्म तिथि', 7, { kind: 'date' }), E('d', 'Present school, if any', 'वर्तमान विद्यालय, यदि हो', 5)],
   [E('e', 'Parent’s name', 'माता-पिता का नाम', 7), E('f', 'Mobile', 'मोबाइल', 5)],
   [E('g', 'Area or village', 'मोहल्ला या गाँव', 7), E('h', 'Good time to call', 'फ़ोन करने का सही समय', 5)],
-  [E('i', 'How did you hear about us?', 'हमारे बारे में कैसे पता चला?', 12, { kind: 'tick', options: [['Friend or family', 'परिचित'], ['Board or banner', 'बोर्ड या बैनर'], ['Internet', 'इंटरनेट'], ['Passing by', 'रास्ते से']] })],
+  [E('i', 'How did you hear about us?', 'हमारे बारे में कैसे पता चला?', 12, { kind: 'tick', options: [['Friend or family', 'मित्र या परिवार'], ['Board or banner', 'बोर्ड या बैनर'], ['Internet', 'इंटरनेट'], ['Passing by', 'आते-जाते']] })],
   [E('j', 'What would you like to ask us?', 'आप क्या जानना चाहते हैं?', 12)],
 ];
 
@@ -198,8 +198,8 @@ function slip(d: FormDoc): Ctx['p'] {
     y += pitch;
   }
   p.rect(L, 118, R - L, 17, { fill: tint(c.accent, 0.06), stroke: tint(c.accent, 0.5), w: 0.18 });
-  p.runs(L + 3, 122.4, [{ t: 'For the office', font: 'sansB' }, ...(c.both ? [{ t: '  कार्यालय उपयोग', font: 'devaB' as const }] : [])], { size: 7.6, fill: c.accent });
-  ([['Date', 'दिनांक'], ['Met by', 'किससे मिले'], ['Call back on', 'दोबारा फ़ोन'], ['Result', 'परिणाम']] as const).forEach(([en, hi], i) => {
+  p.runs(L + 3, 122.4, [{ t: 'For the office', font: 'sansB' }, ...(c.both ? [{ t: '  कार्यालय उपयोग के लिए', font: 'devaB' as const }] : [])], { size: 7.6, fill: c.accent });
+  ([['Date', 'दिनांक'], ['Met by', 'किसने बात की'], ['Call back on', 'दोबारा फ़ोन कब'], ['Result', 'परिणाम']] as const).forEach(([en, hi], i) => {
     const w = (R - L - 6) / 4;
     const x = L + 3 + i * w;
     p.line(x, 129.6, x + w - 4, 129.6, tint(INK, 0.45), 0.16);

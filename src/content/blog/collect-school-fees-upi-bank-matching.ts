@@ -93,7 +93,11 @@ export const post: GuidePost = {
       title: 'How to pay school fees by UPI',
       when: 'Once, when you start, and again at the beginning of each session. Send the QR picture with it.',
       en: 'Dear parent,\nYou can now pay school fees by UPI.\n\nUPI ID: [school’s UPI ID]\nName you will see: [name on the account]\n\n1. Check that the name matches before you pay.\n2. In the note, type the admission number and month, like 1182 April.\n3. Pay for each child separately, even if you have two children here.\n\nYour receipt will come by the next working day. We will never ask for your PIN or an OTP.\n[School name], [office number]',
-      hi: 'प्रिय अभिभावक,\nअब आप स्कूल की फीस UPI से जमा कर सकते हैं।\n\nUPI ID: [स्कूल की UPI ID]\nआपको यह नाम दिखेगा: [खाते का नाम]\n\n1. पैसे भेजने से पहले नाम मिला लें।\n2. नोट में एडमिशन नंबर और महीना लिखें, जैसे 1182 अप्रैल।\n3. दो बच्चे हों तो दोनों की फीस अलग-अलग भेजें।\n\nरसीद अगले काम के दिन तक मिल जाएगी। हम कभी PIN या OTP नहीं माँगते।\n[स्कूल का नाम], [ऑफ़िस का नंबर]',
+      hi: 'प्रिय अभिभावक,\nअब आप स्कूल की फीस UPI से जमा कर सकते हैं।\n\nUPI ID: [स्कूल की UPI ID]\nआपको यह नाम दिखेगा: [खाते का नाम]\n\n1. पैसे भेजने से पहले नाम मिला लें।\n2. नोट में एडमिशन नंबर और महीना लिखें, जैसे 1182 अप्रैल।\n3. दो बच्चे हों तो दोनों की फीस अलग-अलग भेजें।\n\nरसीद अगले कामकाजी दिन तक मिल जाएगी। हम कभी PIN या OTP नहीं माँगते।\n[स्कूल का नाम], [ऑफ़िस का नंबर]',
+    },
+    {
+      type: 'paragraph',
+      text: 'For the reminders that carry this UPI ID, see [messages in Hindi and English](/blog/school-fee-reminder-messages-hindi-english) and [when to send them automatically](/blog/automate-school-fee-reminders-whatsapp-upi-india).',
     },
     { type: 'heading', text: 'How do you match payments with the bank?' },
     {

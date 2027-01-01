@@ -1,97 +1,190 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const schoolAttendanceAlertsWithoutSpammingParents: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'school-attendance-alerts-without-spamming-parents',
-  title: 'School Attendance Alerts Without Spamming Parents',
+  title: 'Absent Messages to Parents: 7 to Copy in Hindi and English',
   description:
-    'How to flag falling attendance to staff and parents without daily nag messages, comparisons to other students, or language that quietly implies blame or fault.',
+    'Seven absent messages for parents to copy in Hindi and English: same morning, no reply, third day, late arrival, monthly total and more, and when to send each.',
+  line: 'From the same-morning alert to “welcome back”, with a morning routine.',
+  keyword: 'absent message to parents from school',
+  topic: 'exams',
+  audience: 'class teachers and school offices',
+  language: 'en',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '7', label: 'absent messages to copy' },
   answerFirst:
-    'An attendance alert system should tell a principal an aggregate number, tell a teacher a specific student and a suggested next step, and tell a parent something supportive about their own child only — never a daily message, never a comparison to another student or a class average, and never language that implies fault.',
+    'If a child is absent and nobody has told the school why, message the parent the same morning, early enough for a reply before school ends. Name the child, the date and a number to call. Ask, do not accuse. If no one answers, phone. Save totals and worries for one calm message a month.',
+  atAGlance: [
+    { label: 'When to send', value: 'The same morning, for every absence that nobody has explained' },
+    { label: 'Who gets it', value: 'That child’s parent alone, never the class group' },
+    { label: 'If there is no reply', value: 'A phone call the same day' },
+    { label: 'Why it is worth it', value: 'Parents told of their child’s total absences: chronic absence fell by 10% or more in one study[^1]' },
+    { label: 'Keep out of it', value: 'Other children, the class average, punishment, and guesses about the reason' },
+  ],
   body: [
+    { type: 'heading', text: 'Is one message for every absence too much?' },
     {
       type: 'paragraph',
-      text: 'Attendance is one of the easiest things for a school system to alert on, and one of the easiest to get wrong by over-alerting. A daily "your child was absent" message for every absence quickly becomes background noise a parent stops reading, and a message that compares one child’s attendance to a class average risks reading as an accusation rather than information. The right design is not "alert more" — it is alerting the right person, at the right level of detail, in the right tone.',
+      text: 'We used to say so here, and we have changed our mind. A daily message to everyone is noise. A message about a child who left home and did not reach school is the one message that no parent would want to miss. So there are two different jobs, and they need different habits.',
     },
     {
-      type: 'heading',
-      text: 'One fact, three different messages',
-    },
-    {
-      type: 'paragraph',
-      text: 'The same underlying signal — a student’s attendance has fallen below a threshold over a rolling window — should reach three different audiences in three different ways.',
-    },
-    {
-      type: 'list',
-      items: [
-        'Principal: an aggregate view — "6 students across Class 8 crossed the attendance threshold this week" — to allocate attention, not 40 individual pings.',
-        'Teacher: a specific student and one concrete suggested next step, readable on a phone in a few seconds.',
-        'Parent: a supportive, specific message about their own child only — no class average, no rank, no comparison to any other student.',
+      type: 'comparison',
+      title: 'Two jobs, two messages',
+      options: [
+        { name: 'Is the child safe?', bestFor: 'Any absence that nobody has explained', good: ['Goes the same morning', 'Two lines and a number to call'], watch: ['Never skip it because “he is often absent”', 'Do not send it when leave was already given'] },
+        { name: 'Is the child falling behind?', bestFor: 'Absences that are adding up', good: ['Goes once a month, with the count', 'Offers help'], watch: ['Never every day', 'No comparison with other children'] },
       ],
     },
     {
-      type: 'heading',
-      text: 'Why the parent message is the one that needs the most care',
+      type: 'paragraph',
+      text: 'Others do it too. Queensland in Australia tells its schools to notify parents on the same day as an unexplained absence, soon enough for an answer before the school day ends, and to phone if the message brings nothing.[^2] In April 2026 Punjab announced daily SMS alerts to parents for every absence in its schools.[^3]',
+    },
+    { type: 'heading', text: 'What should the morning look like?' },
+    {
+      type: 'flow',
+      title: 'From the register to an answer',
+      steps: [
+        { title: 'Attendance closes', text: 'By the end of the first period, in every class.' },
+        { title: 'Remove the known', text: 'Leave letters, calls to the office, children on a school trip, a late bus.' },
+        { title: 'Message the rest', text: 'One parent at a time.' },
+        { title: 'Phone the silent', text: 'After about an hour. Try the second number too.' },
+      ],
+      note: 'The second step saves your name. A message about a child who is in the building, or whose leave was sanctioned yesterday, teaches parents to ignore the next one.',
+    },
+    { type: 'heading', text: 'What do you send on the day?' },
+    {
+      type: 'message',
+      title: '1. Same morning, nobody has told us',
+      when: 'After the known reasons are removed.',
+      en: 'Dear [parent’s name],\n[Child’s name], Class [class], has not reached school today, [date].\n\nIf you know about it, please reply with the reason.\nIf [child’s name] left for school, call us now on [number].\n[School name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम], कक्षा [कक्षा], आज [तारीख] को स्कूल नहीं पहुँचे हैं।\n\nआपको पता है तो कारण लिखकर भेज दें।\nअगर बच्चा घर से स्कूल के लिए निकला था, तो तुरंत [नंबर] पर फ़ोन करें।\n[स्कूल का नाम]',
+    },
+    {
+      type: 'message',
+      title: '2. Thank you for telling us',
+      when: 'Within the hour, when the parent replies.',
+      en: 'Thank you. We have noted that [child’s name] is [at home with fever / out of town] and may be back on [date].\n\nPlease send a leave letter or the doctor’s paper on that day. Today’s homework is with [teacher or place].\n[School name]',
+      hi: 'धन्यवाद। हमने लिख लिया है कि [बच्चे का नाम] [बुखार के कारण घर पर / शहर से बाहर] हैं और शायद [तारीख] को स्कूल आएँगे।\n\nउस दिन छुट्टी की अर्ज़ी या डॉक्टर का पर्चा साथ भेज दीजिए। आज का होमवर्क [शिक्षक या जगह] से मिल जाएगा।\n[स्कूल का नाम]',
+    },
+    {
+      type: 'message',
+      title: '3. Reached late',
+      when: 'Only if the first message had already gone.',
+      en: 'Dear [parent’s name],\n[Child’s name] reached school at [time] and is in class. All is well. Please ignore our earlier message.\n[School name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम] [समय] पर स्कूल पहुँच गए हैं और कक्षा में हैं। सब ठीक है। हमारे पहले मैसेज पर ध्यान न दें।\n[स्कूल का नाम]',
+    },
+    { type: 'heading', text: 'What do you send when days add up?' },
+    {
+      type: 'message',
+      title: '4. Third day in a row',
+      when: 'From the class teacher, who signs with a name. A call is even better.',
+      en: 'Dear [parent’s name],\nThis is [teacher’s name], [child’s name]’s class teacher. [Child’s name] has not come since [date], and the class is missing [child’s name].\n\nIs everything all right at home? Is there something the school can do?\n\nI will call you today at [time], or you can call me on [number] before that.',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nमैं [शिक्षक का नाम], [बच्चे का नाम] का क्लास टीचर / की क्लास टीचर। [बच्चे का नाम] [तारीख] से स्कूल नहीं आए हैं और कक्षा में उनकी कमी महसूस हो रही है।\n\nघर पर सब ठीक है? क्या स्कूल किसी तरह मदद कर सकता है?\n\nमेरा फ़ोन आज [समय] पर आएगा, या आप उससे पहले [नंबर] पर फ़ोन कर लें।',
+    },
+    {
+      type: 'message',
+      title: '5. The month in one line',
+      when: 'On the last school day, only to families whose count is a worry.',
+      en: 'Dear [parent’s name],\nIn [month], [child’s name] was present on [present] of [total] school days. Since April the total missed is [number] days.\n\nThe lessons missed most are in [subject]. [Teacher’s name] has kept the notes ready.\n\nIf something is making it hard to come, please tell us.\n[School name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[महीना] में [बच्चे का नाम] [कुल] में से [उपस्थित] दिन स्कूल आए। अप्रैल से अब तक कुल [संख्या] दिन छूट चुके हैं।\n\nसबसे ज़्यादा [विषय] के पाठ छूटे हैं। [शिक्षक का नाम] जी ने नोट्स तैयार रखे हैं।\n\nआने में कोई दिक्कत हो तो हमें ज़रूर बताइए।\n[स्कूल का नाम]',
     },
     {
       type: 'paragraph',
-      text: 'An attendance alert is, underneath the framing, a form of monitoring a child’s behaviour. Sent supportively — "we noticed a few missed days this month, is there anything the school can help with" — it opens a door. Sent in a risk-flavoured tone, it produces defensiveness, and in the worst case, a child being punished at home for what was meant to be a helpful notice. That outcome runs directly against the point of sending it at all.',
+      text: 'The total is the part that works. In a study of 28,080 students, families were sent letters through the year that showed how many days their own child had missed. The best versions cut chronic absence by 10% or more, partly because parents had been guessing too low.[^1] Most of us would.',
+    },
+    { type: 'heading', text: 'What about an exam day, and the day the child returns?' },
+    {
+      type: 'message',
+      title: '6. Absent on a test or exam day',
+      when: 'Call first. Send this at the same time.',
+      en: 'Dear [parent’s name],\n[Child’s name] is not at school for today’s [subject] test, which starts at [time].\n\nIf [child’s name] is on the way, please tell us and we will keep the seat. If unwell, rest comes first. Call us on [number] and we will explain what can be done about the test.\n[School name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआज [विषय] का टेस्ट [समय] पर है और [बच्चे का नाम] अभी स्कूल नहीं पहुँचे हैं।\n\nरास्ते में हों तो बता दें, हम जगह रखेंगे। तबीयत ठीक न हो तो पहले आराम कराइए और [नंबर] पर फ़ोन कीजिए। टेस्ट के लिए क्या हो सकता है, हम समझा देंगे।\n[स्कूल का नाम]',
     },
     {
-      type: 'heading',
-      text: 'Why this should not go straight to parents by default',
+      type: 'message',
+      title: '7. Welcome back',
+      when: 'After an absence of a week or more, on the first day back.',
+      en: 'Dear [parent’s name],\n[Child’s name] is back in class today and we are very happy about it. We will take the missed work in small parts, beginning with [topic]. There is no hurry.\n[Teacher’s name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम] आज कक्षा में वापस आ गए हैं, हमें बहुत अच्छा लगा। छूटा हुआ काम थोड़ा-थोड़ा करके करेंगे, शुरुआत [टॉपिक] से। कोई जल्दी नहीं है।\n[शिक्षक का नाम]',
+    },
+    { type: 'heading', text: 'Which words make it worse?' },
+    {
+      type: 'table',
+      caption: 'Small changes that keep a child out of trouble at home',
+      columns: ['Not this', 'Why', 'This'],
+      rows: [
+        ['“Your ward is absent without permission”', 'It sounds like a charge, and the child may be punished at home', '“has not reached school today”'],
+        ['“Your child is irregular”', 'A label, with nothing to act on', '“missed 9 days since April”'],
+        ['“Class average is 92, your child has 71”', 'It is about other children', 'Only this child’s days'],
+        ['“Strict action will be taken”', 'Parents stop replying', '“Is there something the school can do?”'],
+        ['“Dear parent, your ward…”', 'Which of my three children?', 'Name and class, every time'],
+      ],
     },
     {
-      type: 'paragraph',
-      text: 'Because attendance-based flagging is a form of behavioural monitoring of a child, and monitoring a child’s behaviour touches specific obligations around consent under India’s data protection law, the sensible sequencing is to let staff see and act on the signal first — where there is a clear educational purpose — and keep automatic parent-facing dispatch behind a setting that stays off until the consent basis for it is specifically confirmed. This mirrors the same sequencing used for [the Haryana Form 6 fee advisory](/features/haryana-form-6-fee-advisory): staff-facing insight can move faster than anything reaching a parent automatically.',
+      type: 'callout',
+      kind: 'legal',
+      title: 'Attendance is a child’s data',
+      text: 'India’s data protection rules name schools among those who may track children for their educational activities or for their safety, and only for that.[^4] So use attendance for these messages, keep it away from adverts and public lists, and read our guide on [parental consent](/blog/onboarding-500-students-without-dpdp-problem). For board classes the attendance rule is separate. See the [75% rule and its dates](/blog/attendance-recovery-plan-for-exam-eligibility).[^5]',
+    },
+    { type: 'heading', text: 'Who in the school should see what?' },
+    {
+      type: 'table',
+      caption: 'One register, three views',
+      columns: ['Person', 'Every morning', 'Every month'],
+      rows: [
+        ['Class teacher', 'Names of absent children, with who has replied', 'Children whose days are adding up, and one step for each'],
+        ['Office', 'Names with no reply, to phone', 'Numbers that did not work, to correct'],
+        ['Principal', 'One number for each class', 'Classes where it is rising, and why'],
+      ],
     },
     {
-      type: 'heading',
-      text: 'The threshold itself should be a setting, not a constant',
+      type: 'tool',
+      slug: 'attendance-recovery-planner',
+      text: 'Enter the days present and absent. It shows how many of the remaining days the child must attend, and prints a plan for the family.',
     },
     {
-      type: 'paragraph',
-      text: 'A single hardcoded attendance percentage baked into the code assumes every school’s context is identical, which it is not — a school in an area with frequent transport disruption may reasonably want a different threshold than one without that issue. Treating the trigger — the attendance percentage, the window it is measured over — as a per-school configurable value, with a sensible default, avoids forcing every school into the same assumption and avoids a future change requiring a code deployment rather than a settings change.',
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot a teacher marks a class on the phone and the office sees every absent child the same morning. The message to the parent is built, and goes out once the school’s WhatsApp number is approved by Meta and the guardian has agreed.',
+      href: '/products/attendance-safety',
+      label: 'See attendance',
     },
-    {
-      type: 'heading',
-      text: 'Guarding against false positives',
-    },
-    {
-      type: 'paragraph',
-      text: 'A threshold applied blindly will catch students whose real story is not attendance at all — a student with very few graded assessments in a window, for instance, can produce a misleading signal. A sensible design excludes students with too little data to say anything meaningful, rather than flagging them anyway with false confidence.',
-    },
-    {
-      type: 'heading',
-      text: 'What this connects to',
-    },
-    {
-      type: 'paragraph',
-      text: 'The same non-comparative, supportive tone rule applies to how we handle [student recognition](/blog/personal-best-vs-top-3-recognition) — a parent-facing message about their own child, positive or concerning, should never lean on a comparison to someone else’s child to make its point. And the same "aggregate for principals, specific-but-careful for the person closest to it" pattern shows up again in [how we handle the Daily Learning Pulse](/features/daily-learning-pulse-hinglish), where honesty about what actually happened in class matters more than volume of messaging.',
-    },
+  ],
+  hindiSummary: [
+    'बच्चा बिना बताए नहीं आया, तो उसी सुबह अभिभावक को मैसेज भेजिए। जवाब न आए तो फ़ोन कीजिए।',
+    'भेजने से पहले देख लीजिए कि छुट्टी की अर्ज़ी तो नहीं आई थी, या बस तो लेट नहीं है।',
+    'मैसेज में बच्चे का नाम, कक्षा, तारीख और फ़ोन नंबर हो। डाँट, धमकी या दूसरे बच्चों से तुलना न हो।',
+    'महीने में एक बार कुल छूटे हुए दिन बताइए। अभिभावक अक्सर कम मानकर चलते हैं।',
+    'लंबी गैरहाज़िरी के बाद बच्चा लौटे, तो स्वागत का मैसेज ज़रूर भेजिए।',
   ],
   faqs: [
     {
-      question: 'Does a parent get an alert every time their child is absent?',
-      answer:
-        'No. The design is a threshold crossed over a rolling window, not a message for every single absence — a single missed day is normal and does not need a notice.',
+      question: 'What if the phone number is wrong or switched off?',
+      answer: 'Call the second number on the admission form, and then the person named for emergencies. Mark the wrong number the same day and ask for a new one when the child returns. Once a term, send a test message to every family.',
     },
     {
-      question: 'Can a parent-facing attendance alert mention other students or a class average?',
-      answer:
-        'No, as a hard rule. A parent message covers their own child only, with no ranking, no comparison, and no language implying fault or negligence.',
+      question: 'Should we message parents of children who came?',
+      answer: 'No, except where a parent has asked because the child travels alone. A daily “reached safely” to everyone is the quickest way to have your messages muted.',
     },
     {
-      question: 'Why would a school want this off for parents by default?',
-      answer:
-        'Because it is a form of monitoring a child’s behaviour, and the appropriate consent basis for that should be confirmed before it reaches parents automatically — staff, who have a direct educational role, can see and act on it in the meantime.',
-    },
-    {
-      question: 'What happens with a student who has very low attendance but almost no test scores recorded?',
-      answer:
-        'That combination is treated as insufficient data to flag confidently, rather than being flagged anyway — a low-confidence signal presented as a firm alert is worse than no alert at all.',
+      question: 'Who replies when parents write back at night?',
+      answer: 'Nobody has to. Say in the first message of the year which hours the number is read, and give one emergency number for the rest.',
     },
   ],
-  sources: [],
-  caseStudy: null,
+  sources: [
+    { label: 'Reducing student absences at scale by targeting parents’ misbeliefs (Rogers and Feller, 2018)', publisher: 'Harvard Kennedy School', url: 'https://www.hks.harvard.edu/publications/reducing-student-absences-scale-targeting-parents-misbeliefs', checkedOn: '2027-01-01' },
+    { label: 'Same-day absence notification', publisher: 'Department of Education, Queensland', url: 'https://education.qld.gov.au/parents-and-carers/school-information/school-operations/same-day-absence-notification', checkedOn: '2027-01-01' },
+    { label: 'Punjab schools to send daily SMS alerts on students’ attendance to parents', publisher: 'Careers360, 9 April 2026', url: 'https://news.careers360.com/punjab-sms-attendance-alerts-mission-samrath-4-0-school-tracking-learning-outcomes-reforms', checkedOn: '2027-01-01' },
+    { label: 'Fourth Schedule, DPDP Rules, 2025', publisher: 'dpdpa.com, text of the Rules', url: 'https://www.dpdpa.com/schedule/schedule4.html', checkedOn: '2027-01-01' },
+    { label: 'CBSE board exams 2027: attendance guidelines for schools', publisher: 'Careers360', url: 'https://news.careers360.com/cbse-board-exams-2027-guidelines-schools-75-percent-attendance-shortage-submission-sports-olympiad-students-exam-rescheduling-class-10-12', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Is the count already a worry?',
+    text: 'See how many of the days left must be attended, and print the plan before you call the family.',
+    href: '/free-tools/attendance-recovery-planner',
+    label: 'Open the attendance planner',
+  },
 };

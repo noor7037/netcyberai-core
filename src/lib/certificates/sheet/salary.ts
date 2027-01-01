@@ -42,10 +42,10 @@ function slip(doc: SheetDoc, copy: [string, string] | null): Pen['ops'] {
   const days = [v('daysPaid'), v('workingDays')];
   const cells: Cell[] = [
     { en: 'Employee number', hi: 'कर्मचारी संख्या', value: v('employeeNo') },
-    { en: 'Days paid', hi: 'भुगतान के दिन', value: days[0] && days[1] ? `${days[0]} of ${days[1]}` : days[0] || '' },
+    { en: 'Days paid', hi: 'वेतन योग्य दिन', value: days[0] && days[1] ? `${days[0]} of ${days[1]}` : days[0] || '' },
     { en: 'UAN or PF number', hi: 'यूएएन / पीएफ संख्या', value: v('pfNo') },
     { en: 'Paid on', hi: 'भुगतान तिथि', value: formatDate(v('paymentDate')) },
-    { en: 'Paid by', hi: 'भुगतान माध्यम', value: v('mode') },
+    { en: 'Paid by', hi: 'भुगतान का माध्यम', value: v('mode') },
   ].filter((x) => x.value);
   if (cells.length) y = strip(c, L, R, y, 9.8, cells, { size: 9, fill: tint(c.accent, 0.05) });
   y += 4.4;

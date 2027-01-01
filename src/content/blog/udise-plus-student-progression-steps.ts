@@ -111,7 +111,7 @@ export const post: GuidePost = {
       title: 'Message to the old school',
       when: 'Send the day you find that the child is still active there.',
       en: 'Dear [school name],\n[Child’s name], date of birth [dd-mm-yyyy], PEN [number], took a TC from your school: number [number], dated [date]. The child now studies in our Class [class].\n\nIn UDISE+ the child still shows as active with you. Please mark “Left school with TC”, finalise the progression and release the record.\n\nOur UDISE code is [code]. Please tell us when it is done, by [date] if possible.\n[Name, school, phone number]',
-      hi: 'नमस्ते [स्कूल का नाम],\n[बच्चे का नाम], जन्म तिथि [dd-mm-yyyy], PEN [नंबर], ने आपके स्कूल से टीसी ली है: नंबर [नंबर], तारीख [तारीख]। बच्चा अब हमारी कक्षा [कक्षा] में पढ़ रहा है।\n\nUDISE+ में बच्चा अभी भी आपके यहाँ एक्टिव दिख रहा है। कृपया “Left school with TC” दर्ज करें, प्रोग्रेशन फाइनल करें और रिकॉर्ड रिलीज़ कर दें।\n\nहमारा UDISE कोड [कोड] है। हो सके तो [तारीख] तक करके बता दें।\n[नाम, स्कूल, फ़ोन नंबर]',
+      hi: 'नमस्ते [स्कूल का नाम],\n[बच्चे का नाम], जन्म तिथि [dd-mm-yyyy], PEN [नंबर], ने आपके स्कूल से टीसी ली है: नंबर [नंबर], तारीख [तारीख]। बच्चा अब हमारी कक्षा [कक्षा] में पढ़ रहा है।\n\nUDISE+ में बच्चा अभी भी आपके यहाँ एक्टिव दिख रहा है। कृपया “Left school with TC” दर्ज करें, प्रोग्रेशन फ़ाइनल करें और रिकॉर्ड रिलीज़ कर दें।\n\nहमारा UDISE कोड [कोड] है। हो सके तो [तारीख] तक करके बता दें।\n[नाम, स्कूल, फ़ोन नंबर]',
     },
     { type: 'heading', text: 'What about a child who was never in UDISE+?' },
     {
@@ -141,7 +141,7 @@ export const post: GuidePost = {
   ],
   hindiSummary: [
     'पहले हर बच्चे को प्रमोट करें, फिर जो टीसी लेकर गए उन्हें दर्ज करें, फिर Finalize Progression दबाएँ, और आखिर में नए बच्चे इम्पोर्ट करें।',
-    'पुराना स्कूल जब तक फाइनल नहीं करता, नए स्कूल को बच्चा दिखाई नहीं देता। कागज़ की टीसी से कुछ नहीं बदलता।',
+    'पुराना स्कूल जब तक फ़ाइनल नहीं करता, नए स्कूल को बच्चा दिखाई नहीं देता। कागज़ की टीसी से कुछ नहीं बदलता।',
     'हर कक्षा का जोड़ मिलाएँ: प्रमोट, दोबारा, टीसी लेकर गए और बिना टीसी गए, कुल मार्च की संख्या के बराबर हो।',
     'बच्चा दूसरे स्कूल में एक्टिव दिखे तो नया रिकॉर्ड न बनाएँ। पहले रिलीज़ के लिए लिखें, फिर ब्लॉक या ज़िला MIS के पास जाएँ।',
     '2027-28 की तारीखें हमें अभी नहीं मिलीं। मार्च में हाज़िरी, अंक और टीसी की सूची तैयार रखें।',
