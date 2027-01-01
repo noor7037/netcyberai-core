@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/visual/Icons';
 import { teacherRegisterExample } from '@/demo-fixture/teacher-qualification-register-example';
 import { forgetDeviceList, readDeviceList, writeDeviceList } from '@/lib/free-tools/device-list';
-import { withSchool } from '@/lib/free-tools/report';
 import { dateOf, type DayDate } from '@/lib/free-tools/student-data-check';
 import {
   MAX_TEACHERS,
@@ -30,16 +29,13 @@ import {
   type TetType,
 } from '@/lib/free-tools/teacher-register';
 import { downloadBlob } from '@/lib/pdf/browser';
-import { ReportActions, btnLine, btnQuiet, useToday } from './ReportActions';
-import { ReportView } from './ReportView';
-import { SchoolProfilePanel } from './SchoolProfilePanel';
-import { useSchoolProfile } from './useSchoolProfile';
+import { btnQuiet } from './ReportActions';
+import { ReportTool } from './ReportTool';
+import { MoreDetails, inputCls, panelCls } from './ToolFrame';
 
 const RULES_UPDATED = '14 October 2026';
 const SOURCE = '/free-tools/teacher-qualification-register';
 const MAX_BYTES = 1024 * 1024;
-const inputCls =
-  'min-h-[44px] w-full rounded-md border border-slate/20 bg-white px-3 text-base text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire';
 const labelCls = 'text-sm font-medium text-slate';
 const thCls = 'px-2 pb-1 text-left text-xs font-bold text-slate';
 const legendCls = 'mb-1 text-base font-extrabold text-sapphire';
@@ -53,19 +49,15 @@ const csvBlob = (csv: string) => new Blob(['﻿' + csv], { type: 'text/csv;chars
 // Teacher Qualification and TET Register (content: src/content/free-tools.ts,
 // slug teacher-qualification-register). The rules for each stage are
 // remembered in this browser. The teacher list stays in this tab unless the
-// school ticks "Keep on this device" (device-list.ts); loading the example
-// pauses that, so example teachers never replace a kept list.
+// school ticks "Keep on this device" (device-list.ts).
 export function TeacherRegisterTool() {
   const [settings, setSettings] = useState<RegisterSettings>(defaultRegisterSettings);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [keep, setKeep] = useState(false);
-  const [isExample, setIsExample] = useState(false);
   const [msg, setMsg] = useState('');
   const [todayD, setTodayD] = useState<DayDate | null>(null);
   const touched = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const today = useToday();
-  const { profile } = useSchoolProfile();
 
   useEffect(() => {
     setTodayD(dateOf(new Date()));
@@ -91,7 +83,6 @@ export function TeacherRegisterTool() {
   };
   const setRule = (stage: StageId, rule: RuleId, on: boolean) => editSettings({ ...settings, rules: { ...settings.rules, [stage]: { ...settings.rules[stage], [rule]: on } } });
   const editTeachers = (next: Teacher[]) => {
-    setIsExample(false);
     setTeachers(next);
   };
   const setTeacher = (i: number, patch: Partial<Teacher>) => editTeachers(teachers.map((t, j) => (j === i ? { ...t, ...patch } : t)));
@@ -106,16 +97,6 @@ export function TeacherRegisterTool() {
       forgetDeviceList(REGISTER_SLUG);
       setMsg('The list was removed from this device. It stays on this page until you close the tab.');
     }
-  }
-
-  function loadExample() {
-    setTeachers(teacherRegisterExample());
-    setIsExample(true);
-    if (keep) {
-      // Pause keeping (the kept list is not touched) so example teachers are never written over it.
-      setKeep(false);
-      setMsg('Keep on this device is paused while the example is shown. Your kept list is unchanged and comes back when you reload the page.');
-    } else setMsg('');
   }
 
   async function openCsv(file: File) {
@@ -135,89 +116,22 @@ export function TeacherRegisterTool() {
   }
 
   const result = useMemo(() => (todayD ? buildRegister(teachers, settings, todayD) : null), [teachers, settings, todayD]);
-  const report = useMemo(() => (result?.report ? withSchool(result.report, profile) : null), [result, profile]);
+  const fallback = useMemo(() => buildRegister(teacherRegisterExample(), defaultRegisterSettings(), todayD ?? dateOf(new Date(2026, 9, 14))).report ?? undefined, [todayD]);
 
   return (
-    <div className="flex flex-col gap-8">
-      <SchoolProfilePanel compact />
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={btnQuiet} onClick={loadExample}>
-          <Icon name="sparkle" className="h-4 w-4" /> Try an example
-        </button>
-        <button type="button" className={btnQuiet} onClick={() => (editTeachers([]), setMsg(''))}>
-          Clear list
-        </button>
-      </div>
-      {isExample && <p className="rounded-xl border border-amber bg-white p-3 text-sm font-semibold text-amber-text">Example data: fictional teachers. Replace them with your own.</p>}
-
-      <form className="flex flex-col gap-8 rounded-3xl border border-slate/10 bg-white p-5" onSubmit={(e) => e.preventDefault()} noValidate>
-        <fieldset className="flex min-w-0 flex-col gap-3">
-          <legend className={legendCls}>What each stage needs</legend>
-          <p className="rounded-xl bg-off-white p-3 text-sm text-slate">
-            TET starts marked as needed for classes I to VIII, as the NCTE requires under the RTE Act. Check your board’s and state’s rules.
-          </p>
-          <div className="nca-scroll relative overflow-x-auto" role="region" aria-label="What each stage needs" tabIndex={0}>
-            <table className="w-full min-w-[36rem] border-collapse text-sm">
-              <thead>
-                <tr className="align-bottom">
-                  <th scope="col" className={thCls}>
-                    Stage
-                  </th>
-                  {RULE_COLUMNS.map((k) => (
-                    <th key={k} scope="col" className={`${thCls} text-center`}>
-                      {RULE_HEAD[k]}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {STAGES.map((st) => (
-                  <tr key={st.id} className="border-t border-slate/10">
-                    <th scope="row" className="px-2 py-1 text-left font-semibold text-slate">
-                      {st.label}
-                    </th>
-                    {RULE_COLUMNS.map((k) => (
-                      <td key={k} className="p-1 text-center">
-                        <label className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md hover:bg-off-white">
-                          <input
-                            type="checkbox"
-                            className="h-5 w-5 accent-sapphire"
-                            aria-label={`${RULE_LABEL[k]} needed for ${st.label}`}
-                            checked={settings.rules[st.id][k]}
-                            onChange={(e) => setRule(st.id, k, e.target.checked)}
-                          />
-                        </label>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-slate/70">Professional qualification means a B.Ed, D.El.Ed or other teacher training. These rules are remembered in this browser.</p>
-          <div className="flex max-w-xs flex-col gap-1.5">
-            <label htmlFor="tr-window" className={labelCls}>
-              List certificates and approvals ending within
-            </label>
-            <select id="tr-window" className={inputCls} value={settings.window} onChange={(e) => editSettings({ ...settings, window: Number(e.target.value) as ExpiryWindow })}>
-              {WINDOWS.map((w) => (
-                <option key={w} value={w}>{`${w} days`}</option>
-              ))}
-            </select>
-          </div>
-        </fieldset>
-
+    <ReportTool
+      report={result?.report ?? null}
+      errors={result?.errors}
+      example={!teachers.length}
+      fallback={fallback}
+      fileBase="Teacher qualification register"
+      rulesUpdated={RULES_UPDATED}
+      sourcePath={SOURCE}
+      wide
+    >
+      <form className={panelCls} onSubmit={(e) => e.preventDefault()} noValidate>
         <fieldset className="flex min-w-0 flex-col gap-4">
           <legend className={legendCls}>Teachers</legend>
-          <div className="flex flex-col gap-1 rounded-xl border border-slate/10 p-3">
-            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-3 text-sm font-semibold text-slate">
-              <input type="checkbox" className="h-5 w-5 accent-sapphire" checked={keep} aria-describedby="tr-keep-help" onChange={(e) => onKeep(e.target.checked)} />
-              Keep on this device
-            </label>
-            <p id="tr-keep-help" className="text-sm text-slate/70">
-              Tick this only on a computer used by school staff. The list stays on this device and is never sent to SchoolingRoot.
-            </p>
-          </div>
           <datalist id="tr-professional-options">
             <option value="B.Ed" />
             <option value="D.El.Ed" />
@@ -229,13 +143,25 @@ export function TeacherRegisterTool() {
             <button type="button" className={btnQuiet} disabled={teachers.length >= MAX_TEACHERS} onClick={() => editTeachers([...teachers, blankTeacher()])}>
               + Add a teacher
             </button>
+            {teachers.length > 0 && (
+              <button type="button" className={btnQuiet} onClick={() => (editTeachers([]), setMsg(''))}>
+                Clear list
+              </button>
+            )}
+          </div>
+          <p role="status" className="text-sm font-semibold text-emerald-text empty:hidden">
+            {msg}
+          </p>
+        </fieldset>
+        <MoreDetails label="Open, save or keep the list">
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" className={btnQuiet} onClick={() => fileRef.current?.click()}>
               <Icon name="download" className="h-4 w-4 rotate-180" /> Open CSV
             </button>
             <button type="button" className={btnQuiet} disabled={!teachers.length} onClick={() => downloadBlob(csvBlob(teachersToCsv(teachers)), 'teacher-register.csv')}>
               <Icon name="download" className="h-4 w-4" /> Save list as CSV
             </button>
-            <button type="button" className={btnLine} onClick={() => downloadBlob(csvBlob(TEACHER_TEMPLATE_CSV), 'teacher-register-template.csv')}>
+            <button type="button" className={btnQuiet} onClick={() => downloadBlob(csvBlob(TEACHER_TEMPLATE_CSV), 'teacher-register-template.csv')}>
               <Icon name="download" className="h-4 w-4" /> Download CSV template
             </button>
             <input
@@ -252,35 +178,75 @@ export function TeacherRegisterTool() {
               }}
             />
           </div>
-          <p role="status" className="text-sm font-semibold text-emerald-text empty:hidden">
-            {msg}
-          </p>
-        </fieldset>
-      </form>
-      <p className="flex items-start gap-2 text-sm text-slate/70">
-        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. Nothing you type is sent to SchoolingRoot.
-      </p>
-
-      <div className="flex min-w-0 flex-col gap-4" aria-live="polite">
-        {result && result.errors.length > 0 ? (
-          <div role="alert" className="rounded-3xl border-2 border-red-600 bg-white p-6">
-            <p className="font-bold text-red-800">Please fix these first:</p>
-            <ul className="mt-2 list-disc pl-5 text-red-800">
-              {result.errors.map((e) => (
-                <li key={e}>{e}</li>
-              ))}
-            </ul>
+          <div className="flex flex-col gap-1 rounded-xl border border-slate/10 p-3">
+            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-3 text-sm font-semibold text-slate">
+              <input type="checkbox" className="h-5 w-5 accent-sapphire" checked={keep} aria-describedby="tr-keep-help" onChange={(e) => onKeep(e.target.checked)} />
+              Keep on this device
+            </label>
+            <p id="tr-keep-help" className="text-sm text-slate/70">
+              Tick this only on a computer used by school staff. The list stays on this device and is never sent to SchoolingRoot.
+            </p>
           </div>
-        ) : report ? (
-          <>
-            <ReportActions report={report} lang="en" fileBase="Teacher qualification register" rulesUpdated={RULES_UPDATED} sourcePath={SOURCE} />
-            <ReportView report={report} meta={{ generatedOn: today, rulesUpdated: RULES_UPDATED, rulesLabel: 'Rules last updated', assumptionsLabel: 'Assumptions' }} />
-          </>
-        ) : (
-          <p className="rounded-2xl bg-off-white p-4 text-slate">Add your teachers, or open a CSV, to see the register.</p>
-        )}
-      </div>
-    </div>
+        </MoreDetails>
+        <MoreDetails label="What each class needs, and the expiry list">
+          <fieldset className="flex min-w-0 flex-col gap-3">
+            <legend className={legendCls}>What each stage needs</legend>
+            <p className="rounded-xl bg-off-white p-3 text-sm text-slate">
+              TET starts marked as needed for classes I to VIII, as the NCTE requires under the RTE Act. Check your board’s and state’s rules.
+            </p>
+            <div className="nca-scroll relative overflow-x-auto" role="region" aria-label="What each stage needs" tabIndex={0}>
+              <table className="w-full min-w-[36rem] border-collapse text-sm">
+                <thead>
+                  <tr className="align-bottom">
+                    <th scope="col" className={thCls}>
+                      Stage
+                    </th>
+                    {RULE_COLUMNS.map((k) => (
+                      <th key={k} scope="col" className={`${thCls} text-center`}>
+                        {RULE_HEAD[k]}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {STAGES.map((st) => (
+                    <tr key={st.id} className="border-t border-slate/10">
+                      <th scope="row" className="px-2 py-1 text-left font-semibold text-slate">
+                        {st.label}
+                      </th>
+                      {RULE_COLUMNS.map((k) => (
+                        <td key={k} className="p-1 text-center">
+                          <label className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-md hover:bg-off-white">
+                            <input
+                              type="checkbox"
+                              className="h-5 w-5 accent-sapphire"
+                              aria-label={`${RULE_LABEL[k]} needed for ${st.label}`}
+                              checked={settings.rules[st.id][k]}
+                              onChange={(e) => setRule(st.id, k, e.target.checked)}
+                            />
+                          </label>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate/70">Professional qualification means a B.Ed, D.El.Ed or other teacher training. These rules are remembered in this browser.</p>
+            <div className="flex max-w-xs flex-col gap-1.5">
+              <label htmlFor="tr-window" className={labelCls}>
+                List certificates and approvals ending within
+              </label>
+              <select id="tr-window" className={inputCls} value={settings.window} onChange={(e) => editSettings({ ...settings, window: Number(e.target.value) as ExpiryWindow })}>
+                {WINDOWS.map((w) => (
+                  <option key={w} value={w}>{`${w} days`}</option>
+                ))}
+              </select>
+            </div>
+          </fieldset>
+        </MoreDetails>
+      </form>
+    </ReportTool>
   );
 }
 

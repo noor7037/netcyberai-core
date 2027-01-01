@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
-import { EyebrowOnDark } from '@/components/visual/Primitives';
 import { Icon } from '@/components/visual/Icons';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { CertificateStudio } from '@/components/free-tools/CertificateStudio';
@@ -16,8 +15,7 @@ import { FeePromiseTool } from '@/components/free-tools/FeePromiseTool';
 import { RemarksBuilderTool } from '@/components/free-tools/RemarksBuilderTool';
 import { LessonPlanTool } from '@/components/free-tools/LessonPlanTool';
 import { ToolShell } from '@/components/free-tools/ToolShell';
-import { TrialCta } from '@/components/free-tools/TrialCta';
-import { LockedFeatures } from '@/components/free-tools/LockedFeatures';
+import { ToolNext } from '@/components/free-tools/ToolFrame';
 import { FREE_TOOLS_UPDATED, KIND_LABELS, findFreeTool, freeTools, toolsOfKind, type FreeTool } from '@/content/free-tools';
 import { getBlogPost } from '@/content/blog';
 import { findCertDef } from '@/lib/certificates/definitions';
@@ -89,60 +87,57 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <section aria-labelledby="tool-title" className="relative overflow-hidden bg-midnight text-white print:hidden">
-        <div aria-hidden="true" className="nca-mesh-dark absolute inset-0" />
-        <div aria-hidden="true" className="nca-spectrum-bar absolute inset-x-0 top-0 h-1" />
-        <Container className="relative flex flex-col gap-5 py-12 sm:py-14">
-          <nav aria-label="Breadcrumb" className="text-sm opacity-90">
-            <Link href="/free-tools" className="font-semibold underline-offset-4 hover:underline">
-              Free tools
-            </Link>{' '}
-            <span aria-hidden="true">/</span> {KIND_LABELS[t.kind].title}
-          </nav>
-          <EyebrowOnDark tone={t.tone}>Free tool</EyebrowOnDark>
-          <h1 id="tool-title" className="max-w-4xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-            {t.name}
-          </h1>
-          <p className="max-w-3xl text-lg opacity-90">{t.heroLead}</p>
-          <ul className="flex flex-wrap gap-2 text-sm font-semibold">
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1">
-              <Icon name="check" className="h-4 w-4" /> Free, no login, no limit
-            </li>
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1">
-              <Icon name="lock" className="h-4 w-4" /> Runs in your browser
-            </li>
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1">
-              <Icon name="chat" className="h-4 w-4" /> {t.kind === 'certificate' ? 'Print-ready A4 PDF' : t.kind === 'decision' ? 'English and Hinglish' : 'Print, PDF and CSV'}
-            </li>
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3 py-1">Last updated {FREE_TOOLS_UPDATED}</li>
-          </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="tool-problem-title" className="bg-white print:hidden">
-        <Container className="grid grid-cols-1 gap-6 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
-          <div className="flex flex-col gap-2">
-            <h2 id="tool-problem-title" className="text-2xl font-extrabold text-slate">
-              The problem this solves
-            </h2>
-            <p className="text-slate/80">{t.problem}</p>
-          </div>
-          <TrialCta compact />
-        </Container>
-      </section>
-
-      <section aria-label={t.name} className="bg-off-white">
-        <Container className="py-10">
-          <Tool t={t} />
-          {t.kind !== 'certificate' && (
-            <div className="mt-10 print:hidden">
-              <LockedFeatures kind={t.kind} />
+      {/* The tool is the first thing on the screen. The introduction comes first in the page's order, for a reader or a
+          search engine that takes it from the top, and sits below the tool on screen; nothing in it takes focus. */}
+      <div className="flex flex-col">
+        <section aria-labelledby="tool-title" className="order-1 border-b border-slate/10 bg-white print:hidden">
+          <Container className="flex flex-col gap-1 py-3 sm:py-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 text-sm text-slate/80">
+              <nav aria-label="Breadcrumb">
+                <Link href="/free-tools" className="inline-flex min-h-[44px] items-center font-semibold text-royal-deep underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal sm:min-h-[32px]">
+                  Free tools
+                </Link>{' '}
+                <span className="hidden sm:inline">
+                  <span aria-hidden="true">/</span> {KIND_LABELS[t.kind].title}
+                </span>
+              </nav>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="lock" className="h-4 w-4 text-emerald-text" /> Free, no login<span className="hidden sm:inline">. What you type stays on this device</span>
+              </span>
             </div>
-          )}
-        </Container>
-      </section>
+            <h1 id="tool-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
+              {t.name}
+            </h1>
+            <span className="hidden text-slate/80 sm:block">{t.menuBlurb}</span>
+          </Container>
+        </section>
 
-      <section aria-labelledby="tool-guide-title" className="bg-white print:hidden">
+        <section aria-labelledby="tool-about-title" className="order-3 bg-white print:hidden">
+          <Container className="grid grid-cols-1 gap-6 py-12 lg:grid-cols-2 lg:gap-10">
+            <div className="flex flex-col gap-2">
+              <h2 id="tool-about-title" className="text-2xl font-extrabold text-slate">
+                What this tool does
+              </h2>
+              <p className="max-w-prose text-slate/80">{t.heroLead}</p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <h2 className="text-2xl font-extrabold text-slate">The problem it solves</h2>
+              <p className="max-w-prose text-slate/80">{t.problem}</p>
+              <p className="text-sm text-slate/70">Last updated {FREE_TOOLS_UPDATED}.</p>
+            </div>
+          </Container>
+        </section>
+
+        <section aria-label={t.name} className="order-2 bg-off-white">
+          <Container className="py-4 sm:py-6">
+            <ToolNext href={t.product.href} cta="See how SchoolingRoot fills this in from your records">
+              <Tool t={t} />
+            </ToolNext>
+          </Container>
+        </section>
+      </div>
+
+      <section aria-labelledby="tool-guide-title" className="bg-off-white print:hidden">
         <Container className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
             <h2 id="tool-guide-title" className="text-2xl font-extrabold text-slate">
@@ -160,7 +155,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
               ))}
             </ol>
             {post && (
-              <p className="rounded-2xl bg-off-white p-4 text-slate">
+              <p className="rounded-2xl bg-white p-4 text-slate">
                 <span className="font-bold">Read the guide: </span>
                 <Link href={`/blog/${post.slug}`} className="font-semibold text-royal underline">
                   {post.title}
@@ -175,7 +170,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
         </Container>
       </section>
 
-      <section aria-labelledby="tool-more-title" className="bg-off-white print:hidden">
+      <section aria-labelledby="tool-more-title" className="bg-white print:hidden">
         <Container className="flex flex-col gap-6 py-14">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex max-w-2xl flex-col gap-2">
@@ -188,11 +183,10 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
               {t.product.cta}
             </Button>
           </div>
-          <TrialCta />
         </Container>
       </section>
 
-      <section aria-labelledby="other-tools-title" className="bg-white print:hidden">
+      <section aria-labelledby="other-tools-title" className="bg-off-white print:hidden">
         <Container className="flex flex-col gap-4 py-12">
           <h2 id="other-tools-title" className="text-lg font-extrabold text-slate">
             More free tools
@@ -202,7 +196,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
               <li key={o.slug}>
                 <Link
                   href={`/free-tools/${o.slug}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-off-white px-4 text-sm font-bold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
                 >
                   <Icon name={o.icon} className="h-4 w-4" /> {o.name}
                 </Link>

@@ -116,7 +116,7 @@ describe('buildBatch', () => {
     expect(b.ready[0].doc.values.relation).toBe('daughter');
   });
 
-  it('takes batch-wide fields from step 3 only when the file has no column for them', () => {
+  it('takes batch-wide fields from the form only when the file has no column for them', () => {
     const d = def('achievement');
     const form = { number: 'AC/1', event: 'Annual Sports Day', issueDate: '2026-11-20', award: 'First Prize', kind: 'Participation' };
     const names = csv([['recipientName'], ['Asha'], ['Bina']]);
@@ -132,7 +132,7 @@ describe('buildBatch', () => {
     expect(d.fields.some((f) => f.id === 'award')).toBe(true);
   });
 
-  it('never fills a personal choice or a person’s details from step 3', () => {
+  it('never fills a personal choice or a person’s details from the form', () => {
     const table = csv([['studentName', 'admissionNo', 'parentName', 'className', 'year', 'purpose', 'issueDate'], ['Asha', 'A-1', 'P', '7', '2026-27', 'x', '2026-09-27']]);
     const b = buildBatch(table, baseDoc('bonafide', { number: '1', relation: 'son', dob: '2013-01-01' }), BULK_LIMIT.desktop);
     expect(b.rows[0].problems).toContain('Student is the: use one of ward, son, daughter');
@@ -142,13 +142,13 @@ describe('buildBatch', () => {
   it('reports problems with the studio once, not on every row', () => {
     const table = csv([head, row('Asha'), row('Bina')]);
     const b = buildBatch(table, { ...baseDoc('bonafide'), values: { number: '' } }, BULK_LIMIT.desktop);
-    expect(b.batchProblems).toEqual(['School name: type it in step 2.', 'Certificate number: type the first number of the batch.']);
+    expect(b.batchProblems).toEqual(['School name: add it once in your school details, above.', 'Certificate number: type the first number of the batch.']);
     expect(b.rows.every((r) => r.problems.length === 0)).toBe(true);
     const words = buildBatch(table, baseDoc('bonafide', { number: 'FIRST' }), BULK_LIMIT.desktop);
     expect(words.batchProblems[0]).toMatch(/needs digits/);
-    // A required batch-wide field missing from both the file and step 3.
+    // A required batch-wide field missing from both the file and the form.
     const noDate = buildBatch(csv([['recipientName', 'event'], ['Asha', 'Quiz'], ['Bina', 'Quiz']]), baseDoc('achievement'), BULK_LIMIT.desktop);
-    expect(noDate.batchProblems).toEqual(['Date of issue: type it in step 3, or add a column named issueDate to the file.']);
+    expect(noDate.batchProblems).toEqual(['Date of issue: type it in the boxes above, or add a column named issueDate to the file.']);
     expect(noDate.rows.every((r) => r.problems.length === 0)).toBe(true);
   });
 
@@ -165,7 +165,7 @@ describe('buildBatch', () => {
     expect(buildBatch(csv([head]), baseDoc('bonafide'), BULK_LIMIT.desktop).error).toMatch(/no students/);
   });
 
-  it('reads each student’s marks from numbered columns, and fee heads from step 3 when absent', () => {
+  it('reads each student’s marks from numbered columns, and fee heads from the form when absent', () => {
     const marks = csv([
       ['studentName', 'rollNo', 'className', 'examName', 'year', 'issueDate', 'subject_1', 'max_1', 'theory_1', 'practical_1', 'subject_2', 'max_2', 'theory_2', 'practical_2'],
       ['Asha', '1', '8', 'Half-Yearly', '2026-27', '2026-10-18', 'English', '100', '70', '15', 'Hindi', '100', '66', ''],

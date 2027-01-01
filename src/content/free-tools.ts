@@ -47,77 +47,6 @@ export const TRIAL_CTA = {
   button: 'Book your free trial session',
 };
 
-// What the free tool cannot do and NetCyberAI does: shown as locked
-// features on every tool page (founder, Decision Log C79). Wording says
-// what the product is built to do; the note under each list asks schools
-// to check which parts are live for them today.
-export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { title: string; text: string }[] }> = {
-  certificate: {
-    title: 'Unlocked with SchoolingRoot',
-    items: [
-      { title: 'Certificates straight from your records', text: 'A whole class made from the student record, with no list to prepare and numbers issued in sequence.' },
-      { title: 'Auto-send to parents', text: 'The signed PDF goes to each family on WhatsApp the moment it is approved.' },
-      { title: 'Online QR verification', text: 'Colleges and employers scan to confirm a certificate against the school’s record.' },
-      { title: 'Request to signature workflow', text: 'Application, fee clearance, remarks and principal sign-off, with nothing lost on a desk.' },
-      { title: 'Permanent issue register', text: 'Every certificate recorded, duplicates blocked, reprints in seconds.' },
-      { title: 'Signatures and seal set up once', text: 'Logo, seal and signatures kept securely for every authorised staff member.' },
-    ],
-  },
-  decision: {
-    title: 'Unlocked with SchoolingRoot',
-    items: [
-      { title: 'Numbers that fill themselves', text: 'Attendance, fees, marks and timetables come straight from the school record, not retyped.' },
-      { title: 'Automatic reminders and alerts', text: 'Fee reminders and attendance alerts go to each family on WhatsApp, one family at a time.' },
-      { title: 'Early warnings for the principal', text: 'Students, fees and classes drifting off track are flagged with an owner assigned.' },
-      { title: 'Reports on a schedule', text: 'Collection, attendance and results reports ready every week without a spreadsheet.' },
-      { title: 'Every campus in one view', text: 'Compare branches side by side when you run more than one school.' },
-      { title: 'Free setup and staff training', text: 'We set it up with your team and train your staff at no cost.' },
-    ],
-  },
-  data: {
-    title: 'Unlocked with SchoolingRoot',
-    items: [
-      { title: 'One-step import', text: 'Every valid row saved at once; every problem row reported back, never dropped.' },
-      { title: 'We load your data for you', text: 'Send your Excel sheet, or even paper registers, and our team does the upload free.' },
-      { title: 'Consent recorded for every family', text: 'Guardian consent tracked before any message is sent.' },
-      { title: 'One master record', text: 'Fees, attendance and certificates all read from the same student record.' },
-      { title: 'Mismatches caught on entry', text: 'Names and dates of birth checked as they are typed, before they reach UDISE+.' },
-      { title: 'Corrections asked on WhatsApp', text: 'Each family is asked to confirm the right spelling and date, with the reply kept on record.' },
-    ],
-  },
-  compliance: {
-    title: 'Unlocked with SchoolingRoot',
-    items: [
-      { title: 'Evidence filed as you go', text: 'Each RTE child’s documents are attached to the student record from admission onward.' },
-      { title: 'Claims from your own records', text: 'Enrolment, attendance and fee records fill the claim sheet, so nothing is retyped.' },
-      { title: 'Unpaid claims followed up', text: 'Every claim tracked by age until it is paid, with the next step and an owner.' },
-      { title: 'Qualification alerts', text: 'The principal is told before a teacher’s certificate or approval runs out.' },
-      { title: 'Disclosures kept current', text: 'Mandatory disclosure and fee forms drawn from one up-to-date school record.' },
-      { title: 'Inspection evidence all year', text: 'Registers, photos and reports tagged to each quality standard as the work happens.' },
-    ],
-  },
-  office: {
-    title: 'Unlocked with SchoolingRoot',
-    items: [
-      { title: 'Enquiries straight from WhatsApp', text: 'A parent’s message becomes an enquiry with an owner and a follow-up date.' },
-      { title: 'Reminders for every follow-up', text: 'Staff see the calls and visits due today without opening a register.' },
-      { title: 'Promises checked against payments', text: 'A promise to pay is matched to the payment when it reaches the school’s bank.' },
-      { title: 'Hardship handled by a person', text: 'Families who ask for help go to a named staff member and are never chased by automation.' },
-      { title: 'Admission to fee schedule in one step', text: 'A confirmed admission becomes a student record and the family’s fee plan.' },
-      { title: 'Free setup and staff training', text: 'We set it up with your team and train your staff at no cost.' },
-    ],
-  },
-  teaching: {
-    title: 'Unlocked with SchoolingRoot',
-    items: [
-      { title: 'Drafts from the class record', text: 'Remarks drafted from marks and attendance already in the system, for the teacher to edit.' },
-      { title: 'Plans against the syllabus', text: 'Lesson plans laid out across the term, showing what is done and what is left.' },
-      { title: 'Worksheets for each class', text: 'Practice sheets drafted for the topic, reviewed by the teacher before students see them.' },
-      { title: 'Nothing goes out unchecked', text: 'Every draft waits for the teacher’s edit and approval before it is used.' },
-    ],
-  },
-};
-
 export const KIND_LABELS: Record<FreeToolKind, { title: string; blurb: string }> = {
   decision: { title: 'Planning and decision tools', blurb: 'Fees, attendance, capacity, timetables, marks, payroll and budgets.' },
   certificate: { title: 'Certificates and receipts', blurb: 'Print-ready A4 documents with your logo. Nothing is uploaded.' },
@@ -127,29 +56,29 @@ export const KIND_LABELS: Record<FreeToolKind, { title: string; blurb: string }>
   teaching: { title: 'Teacher help', blurb: 'Report card remarks, lesson plans and worksheets, ready for the teacher to edit.' },
 };
 
-const certSteps = (doc: string): FreeTool['steps'] => [
-  { name: 'Choose the design', text: `Pick ${doc} and a template. Black-and-white templates suit official records; colour suits celebrations.` },
-  { name: 'Add your school details once', text: 'Type the school name, affiliation number, address and logo, and save them in this browser. Every certificate and tool fills them in from then on.' },
-  { name: 'Fill in one student, or a whole list', text: 'Type one student with a live preview, or open a CSV of up to 200 students to make them all at once. Required fields are marked with a star.' },
-  { name: 'Generate, then download or print', text: 'Press Generate, then download the A4 PDF at 300 DPI or print it. Start new keeps the school details and moves the number on by one.' },
+const certSteps = (doc: string, first: string): FreeTool['steps'] => [
+  { name: 'Look at the example', text: `The page opens on a finished ${doc}. It turns into yours as you type.` },
+  { name: 'Add your school once', text: 'The name, the address and a logo. They stay in this browser and every free tool uses them. With no logo, your school’s initials are drawn as a crest.' },
+  { name: 'Fill in a few boxes', text: `${first} Everything else waits under More details.` },
+  { name: 'Download, print or share', text: 'Press Download PDF. The number moves on by one for the next student. For a whole class, paste the rows from Excel and get one PDF with a page for each.' },
 ];
 
 const certFaqs = (doc: string): FreeTool['faqs'] => [
   {
     question: `Is my ${doc} data uploaded or stored anywhere?`,
-    answer: 'No. Nothing is sent to SchoolingRoot and the PDF is made on your device. Only your school’s own details and logo, the design and the next certificate number are saved, in this browser. Student details stay in the tab and are cleared when you close it.',
+    answer: 'No. The PDF is made on your device and nothing is sent to SchoolingRoot. Only your school’s own details, the layout and the next number are kept, in this browser. Student details stay in the tab and are gone when you close it.',
   },
   {
-    question: 'How many certificates can I make for free?',
-    answer: 'As many as you need. There is no login, no limit and no watermark. We do not save your certificates or form data.',
+    question: 'How many can I make for free?',
+    answer: 'As many as you need. There is no login, no limit and no watermark.',
   },
   {
     question: 'Is the PDF good enough to print?',
-    answer: 'Yes. Each page is an A4 image at 300 DPI, the usual print standard, with fixed margins. You can also print directly from the page.',
+    answer: 'Yes. It is an A4 page of sharp lines and real text, so it prints cleanly at any size, in colour or black and white. You can also search it and copy from it.',
   },
   {
     question: 'Does the QR code verify the certificate online?',
-    answer: 'No. Because nothing is stored, the optional QR code holds the certificate’s key details as text so anyone can compare it with the printed page. Online verification needs a school system that keeps records, such as SchoolingRoot.',
+    answer: 'No. Because nothing is stored, the optional QR code holds the main details as text, so anyone can compare it with the printed page. Online verification needs a school system that keeps records, such as SchoolingRoot.',
   },
 ];
 
@@ -461,17 +390,17 @@ export const freeTools: FreeTool[] = [
     slug: 'transfer-certificate-generator',
     kind: 'certificate',
     name: 'Transfer Certificate Generator',
-    menuBlurb: 'A complete TC format, printed in black and white.',
+    menuBlurb: 'One printed page, in English or in Hindi and English.',
     icon: 'certificate',
     tone: 'trust',
     title: 'Free Transfer Certificate (TC) Generator',
     description:
-      'Make a school transfer certificate with every standard field, the date of birth in figures and words, your logo and signature, as a print-ready A4 PDF file.',
+      'Make a school transfer certificate in a simple or CBSE-style layout, in English or with Hindi, with the date of birth in words, as a print-ready A4 PDF.',
     heroLead:
-      'Fill in the standard transfer certificate fields, from admission number and date of birth to dues, conduct and reason for leaving. The date of birth is written in figures and words for you, your logo is fitted automatically, and the certificate prints in black and white on A4 at 300 DPI.',
+      'Fill in eight boxes, from the admission number to the reason for leaving, and a finished transfer certificate is ready to sign. Choose a simple layout or a CBSE-style one, in English or in Hindi and English. The date of birth is written in words for you, and nothing about fees is printed unless you add it.',
     problem:
       'Transfer certificates are still typed into old Word files, with dates of birth written in words by hand and fields forgotten, so errors reach the next school.',
-    steps: certSteps('the Transfer Certificate'),
+    steps: certSteps('transfer certificate', 'The student, the parent, the dates, the class, the result and the reason for leaving.'),
     faqs: certFaqs('transfer certificate'),
     keywords: ['transfer certificate format', 'school leaving certificate format', 'tc format for school', 'transfer certificate generator'],
     blogSlug: 'school-certificate-formats-guide',
@@ -481,17 +410,17 @@ export const freeTools: FreeTool[] = [
     slug: 'bonafide-certificate-generator',
     kind: 'certificate',
     name: 'Bonafide Certificate Generator',
-    menuBlurb: 'For bank accounts, passports and scholarships.',
+    menuBlurb: 'For bank accounts, scholarships and concessions.',
     icon: 'certificate',
     tone: 'product',
     title: 'Free Bonafide Certificate Generator',
     description:
-      'Create a bonafide certificate for a student with class, academic year, purpose, your logo and signature. Preview it live and download a print-ready A4 PDF.',
+      'Create a bonafide certificate with the class, year, purpose, your logo and signature. Two copies on one A4, one for the family and one for the school file.',
     heroLead:
-      'Enter the student, parent, class, academic year and the purpose, such as a bank account or passport. The bonafide certificate is written in standard wording, with your logo fitted and the date of birth in figures and words, ready to download as an A4 PDF at 300 DPI or print.',
+      'Enter the student, the parent, the class, the admission number and the purpose, such as a bank account or a scholarship. The bonafide certificate is written in plain, correct wording and printed twice on one A4 page, a copy for the family and a copy for the school file. Some offices have their own form, so ask first.',
     problem:
       'Bonafide requests arrive every week, each one retyped from a template with a slightly different wording and a new chance of a spelling mistake in a name.',
-    steps: certSteps('the Bonafide Certificate'),
+    steps: certSteps('bonafide certificate', 'The student, the parent, the class, the admission number and the purpose.'),
     faqs: certFaqs('bonafide certificate'),
     keywords: ['bonafide certificate format', 'bonafide certificate for bank account', 'student bonafide certificate', 'bonafide certificate generator'],
     blogSlug: 'school-certificate-formats-guide',
@@ -501,17 +430,17 @@ export const freeTools: FreeTool[] = [
     slug: 'character-certificate-generator',
     kind: 'certificate',
     name: 'Character Certificate Generator',
-    menuBlurb: 'Conduct, participation and remarks, in black and white.',
+    menuBlurb: 'Fair, standard wording that says only what you typed.',
     icon: 'certificate',
     tone: 'trust',
     title: 'Free Character Certificate Generator',
     description:
-      'Write a school character and conduct certificate with period of study, conduct, activities and disciplinary remarks, as a black-and-white A4 PDF to print.',
+      'Write a school character and conduct certificate with the period of study, conduct and activities, on your own letterhead, as an A4 PDF ready to be signed.',
     heroLead:
-      'Enter the student, the period at the school, conduct, activities and any disciplinary remarks. The character certificate uses standard, fair wording, prints in black and white with your logo and signature, and downloads as an A4 PDF at 300 DPI. Leave the remarks blank and it says nothing about discipline.',
+      'Enter the student, the period at the school, conduct, activities and any disciplinary remarks. The character certificate uses standard, fair wording on your own letterhead, with a place for the signature and the seal, and downloads as an A4 PDF. Leave the remarks blank and it says nothing about discipline.',
     problem:
       'Character certificates are needed in a rush at admission time, and wording varies from one clerk to the next, which colleges notice.',
-    steps: certSteps('the Character Certificate'),
+    steps: certSteps('character certificate', 'The student, the parent, the class, the years at the school and the conduct.'),
     faqs: certFaqs('character certificate'),
     keywords: ['character certificate format for school', 'school character certificate', 'conduct certificate format', 'character certificate generator'],
     blogSlug: 'school-certificate-formats-guide',
@@ -520,21 +449,21 @@ export const freeTools: FreeTool[] = [
   {
     slug: 'report-card-generator',
     kind: 'certificate',
-    name: 'Report Card and Marksheet Generator',
+    name: 'Report Card Generator',
     menuBlurb: 'Marks, grades, result and remarks on one A4 page.',
     icon: 'exams',
     tone: 'alert',
     title: 'Free Report Card and Marksheet Generator',
     description:
-      'Make a student report card with theory and practical marks, totals, percentage, grades on your own scale, result, attendance and remarks, as an A4 PDF.',
+      'Make a school report card with marks, totals, percentage, grades on your own scale, a bar for every subject, attendance and remarks, on one A4 PDF page.',
     heroLead:
-      'Enter the exam, the student and each subject’s maximum, theory and practical marks. Totals, percentage, subject grades on your own scale and the result are worked out for you, with attendance and remarks from the class teacher and principal, on a print-ready A4 report card at 300 DPI.',
+      'Enter the exam, the student and one mark for each subject. The totals, percentage and grades are worked out for you on your own scale, and a bar on every subject shows a parent the strong ones at a glance. This is a report card for school exams, not a board mark sheet.',
     problem:
       'Report cards take teachers evenings of copying marks into templates, and one wrong total is enough to cost a school a parent’s trust.',
-    steps: certSteps('the Report Card'),
+    steps: certSteps('report card', 'The exam, the class, the student and one mark for each subject. Write AB for absent.'),
     faqs: [
       ...certFaqs('report card').slice(0, 2),
-      { question: 'Can I change the grading scale?', answer: 'Yes. Type your board’s or school’s scale as grade and lowest percentage pairs, such as A1:91, A2:81 and so on, and the pass mark per subject.' },
+      { question: 'Can I change the grading scale?', answer: 'Yes. Under More details, type your school’s scale as grades with their lowest percentage, such as A1:91, A2:81, and the pass mark in each subject.' },
       certFaqs('report card')[2],
     ],
     keywords: ['report card format', 'marksheet format for school', 'report card generator', 'progress report card format'],
@@ -550,14 +479,14 @@ export const freeTools: FreeTool[] = [
     tone: 'success',
     title: 'Free Study Certificate Generator',
     description:
-      'Create a study or enrollment certificate showing a student’s class, academic year, admission date and purpose, with your logo, as a print-ready A4 PDF.',
+      'Create a study or enrollment certificate with the student’s class, academic year and purpose, on your letterhead. Two copies on one A4 page, ready to sign.',
     heroLead:
-      'Enter the student, parent, class, academic year, admission date and purpose. The study certificate states clearly whether the student is studying or has studied at the school, with the date of birth in figures and words, your logo and signature, ready as an A4 PDF at 300 DPI.',
+      'Enter the student, parent, class, academic year, admission date and purpose. The study certificate states clearly whether the student is studying or has studied at the school, with your letterhead and a place for the signature and seal, printed twice on one A4 page.',
     problem:
-      'Study certificates for scholarships, passports and transfers of parents’ jobs are requested all year, and each one is typed afresh.',
-    steps: certSteps('the Study Certificate'),
+      'Study certificates for scholarships, concessions and transfers of parents’ jobs are requested all year, and each one is typed afresh.',
+    steps: certSteps('study certificate', 'The student, the parent, the class, the admission number and the purpose.'),
     faqs: certFaqs('study certificate'),
-    keywords: ['study certificate format', 'enrollment certificate for school', 'study certificate for passport', 'student study certificate'],
+    keywords: ['study certificate format', 'enrollment certificate for school', 'study certificate for scholarship', 'student study certificate'],
     blogSlug: 'school-certificate-formats-guide',
     product: { text: 'In SchoolingRoot study certificates come from the enrollment record, with the right class and year every time.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
   },
@@ -565,17 +494,17 @@ export const freeTools: FreeTool[] = [
     slug: 'fee-receipt-generator',
     kind: 'certificate',
     name: 'Fee Receipt Generator',
-    menuBlurb: 'Fee heads, discount, balance and amount in words.',
+    menuBlurb: 'Parent copy and office copy on one page, amount in words.',
     icon: 'fees',
     tone: 'action',
     title: 'Free School Fee Receipt Generator',
     description:
-      'Make a school fee receipt with fee heads, discount, late fee, amount paid, balance, payment mode, transaction ID and the amount in words, as an A4 PDF.',
+      'Make a school fee receipt with fee heads, the amount in words, the balance and the payment mode. Parent copy and office copy on one A4, as a PDF to print.',
     heroLead:
-      'Enter the receipt number, student, fee heads and amounts, any discount or late fee and the payment details. The receipt totals everything, shows the balance, writes the amount paid in words using lakh and crore, and prints on A4 at 300 DPI or shares as a PDF by WhatsApp or email.',
+      'Enter the student, the class and the fee. The receipt adds up every fee head, writes the amount in words with lakh and crore, and shows a balance only when there is one. The parent copy and the office copy print on one A4 page, with tuition fee on its own line for the parent’s tax papers.',
     problem:
       'Hand-written receipt books go missing, totals are added wrongly, and a family with a paid receipt and a school with no record is a dispute nobody wins.',
-    steps: certSteps('the Fee Receipt'),
+    steps: certSteps('fee receipt', 'The student, the class, the fee and how it was paid. The amount is typed once.'),
     faqs: [
       certFaqs('fee receipt')[0],
       { question: 'Is the amount in words written for me?', answer: 'Yes, in Indian numbering with lakh and crore, for example Rupees One Lakh Twenty Thousand Only.' },
@@ -590,20 +519,20 @@ export const freeTools: FreeTool[] = [
     slug: 'achievement-certificate-generator',
     kind: 'certificate',
     name: 'Achievement Certificate Generator',
-    menuBlurb: 'Colourful certificates for prizes, merit and participation.',
+    menuBlurb: 'One elegant page for prizes, merit and participation.',
     icon: 'trophy',
     tone: 'achievement',
     title: 'Free Achievement & Participation Certificate',
     description:
-      'Design colourful achievement, merit, improvement and participation certificates for students or teachers, with your logo, two signatures and optional QR.',
+      'Make achievement, merit, improvement and participation certificates for students or teachers in your school’s colour, for one name or for the whole class.',
     heroLead:
-      'Choose achievement, merit, improvement or participation, enter the name, the award and the event, and pick a colourful or classic design. Add your logo and up to two signatures, and an optional QR code with the certificate details, then download an A4 PDF at 300 DPI or print it.',
+      'Choose achievement, merit, improvement or participation, then enter the name, the award and the event. The certificate prints on A4 on its side, in your school’s own colour, with the child’s name largest on the page and up to two signatures. Paste a list of names and every child gets one.',
     problem:
       'Annual day and competition certificates are made in a hurry in design apps, with names misspelled and no record of what was issued.',
-    steps: certSteps('an Achievement Certificate'),
+    steps: certSteps('certificate', 'The kind of certificate, the name, the award and the event.'),
     faqs: [
       certFaqs('achievement certificate')[0],
-      { question: 'Can I make certificates for a whole class at once?', answer: 'Yes. Open a CSV of up to 200 names and the tool makes one PDF with a page for each, numbered in sequence. In SchoolingRoot the list comes from your student records and each certificate reaches the family on WhatsApp.' },
+      { question: 'Can I make certificates for a whole class at once?', answer: 'Yes. Paste up to 200 rows from Excel, or open a CSV, and the tool makes one PDF with a page for each, numbered in order.' },
       certFaqs('achievement certificate')[1],
       certFaqs('achievement certificate')[3],
     ],

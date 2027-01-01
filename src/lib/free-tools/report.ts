@@ -50,6 +50,11 @@ export function withSchool(report: ToolReport, p: SchoolProfile): ToolReport {
   };
 }
 
+// A report still holding the tool's example says so in its own text, so the mark is in the PDF, the print and the CSV.
+export function markExample(report: ToolReport, mark: string): ToolReport {
+  return { ...report, subtitle: [mark, report.subtitle].filter(Boolean).join('. ') };
+}
+
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const inr2 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 

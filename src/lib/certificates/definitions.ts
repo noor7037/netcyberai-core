@@ -13,13 +13,16 @@ export interface CertField {
   options?: string[];
   help?: string;
   max?: number; // max characters
+  // Kept for the school app's own register; the free tools neither ask for it nor put it in their list template.
+  appOnly?: boolean;
 }
 
 export interface CertTable {
   id: string;
   label: string;
-  columns: { id: string; label: string; kind: 'text' | 'number' }[];
+  columns: { id: string; label: string; kind: 'text' | 'number'; absent?: boolean }[]; // absent: takes AB as well as a number
   maxRows: number;
+  optional?: boolean;
 }
 
 export interface CertDef {
@@ -34,13 +37,6 @@ export interface CertDef {
   templates: TemplateId[];
 }
 
-export const TEMPLATE_NAMES: Record<TemplateId, { name: string; note: string }> = {
-  classic: { name: 'Classic', note: 'Black and white, double border' },
-  formal: { name: 'Formal', note: 'Black and white, centred crest' },
-  modern: { name: 'Modern', note: 'Navy and blue accents' },
-  celebration: { name: 'Celebration', note: 'Full brand colours' },
-};
-
 // School details shared by every document.
 export const SCHOOL_FIELDS: CertField[] = [
   { id: 'schoolName', label: 'School name', kind: 'text', required: true, max: 90 },
@@ -52,6 +48,8 @@ export const SCHOOL_FIELDS: CertField[] = [
   { id: 'place', label: 'Place (printed beside the date)', kind: 'text', max: 40 },
 ];
 
+// One tap on a transfer certificate that fills two lines (sheet/data.ts outcomeLines).
+export const OUTCOMES = ['Passed and promoted', 'Passed, course completed', 'Not promoted', 'Left during the year'];
 const CONDUCT = ['Excellent', 'Very Good', 'Good', 'Satisfactory'];
 const SIGN: CertField[] = [
   { id: 'signName', label: 'Signatory name', kind: 'text', max: 60 },
@@ -80,13 +78,18 @@ export const CERT_DEFS: CertDef[] = [
       { id: 'admissionDate', label: 'Date of first admission', kind: 'date' },
       { id: 'admissionClass', label: 'Class at first admission', kind: 'text', max: 30 },
       { id: 'lastClass', label: 'Class last studied', kind: 'text', required: true, max: 40 },
+      { id: 'outcome', label: 'Result', kind: 'select', options: ['', ...OUTCOMES], help: 'Fills the examination and promotion lines for you.' },
       { id: 'boardResult', label: 'Last board or school exam and result', kind: 'text', max: 90 },
       { id: 'promotion', label: 'Qualified for promotion to a higher class', kind: 'text', max: 60, help: 'For example: Yes, to Class 9' },
+      { id: 'failedBefore', label: 'Failed in the same class', kind: 'select', options: ['', 'No', 'Once', 'Twice or more'] },
+      { id: 'subjectsStudied', label: 'Subjects studied', kind: 'text', max: 140 },
       { id: 'workingDays', label: 'Total working days', kind: 'number' },
       { id: 'daysPresent', label: 'Days present', kind: 'number' },
-      { id: 'dues', label: 'All dues paid', kind: 'select', options: ['', 'Yes', 'No'] },
+      { id: 'dues', label: 'All dues paid', kind: 'select', options: ['', 'Yes', 'No'], appOnly: true },
+      { id: 'duesMonth', label: 'Fees paid up to (month)', kind: 'text', max: 40, help: 'Left off the certificate unless you fill it in.' },
       { id: 'concession', label: 'Fee concession, if any', kind: 'text', max: 60 },
       { id: 'scholarship', label: 'Scholarship, if any', kind: 'text', max: 60 },
+      { id: 'ncc', label: 'NCC, Scout or Guide', kind: 'text', max: 60 },
       { id: 'activities', label: 'Games and activities', kind: 'text', max: 90 },
       { id: 'conduct', label: 'General conduct', kind: 'select', options: ['', ...CONDUCT] },
       { id: 'lastAttendance', label: 'Date of last attendance', kind: 'date' },
@@ -94,6 +97,9 @@ export const CERT_DEFS: CertDef[] = [
       { id: 'issueDate', label: 'Date of issue', kind: 'date', required: true },
       { id: 'reason', label: 'Reason for leaving', kind: 'text', required: true, max: 90 },
       { id: 'remarks', label: 'Any other remarks', kind: 'text', max: 120 },
+      { id: 'pen', label: 'PEN (UDISE+ student number)', kind: 'text', max: 20, help: 'Helps the next school find the record. Never write an Aadhaar number.' },
+      { id: 'preparedBy', label: 'Prepared by', kind: 'text', max: 60 },
+      { id: 'checkedBy', label: 'Checked by', kind: 'text', max: 60 },
       ...SIGN,
     ],
   },
@@ -147,7 +153,7 @@ export const CERT_DEFS: CertDef[] = [
   {
     type: 'marksheet',
     slug: 'report-card-generator',
-    name: 'Marksheet and Report Card',
+    name: 'Report Card (school exams)',
     docTitle: 'Report Card',
     numberField: 'rollNo',
     personField: 'studentName',
@@ -159,12 +165,14 @@ export const CERT_DEFS: CertDef[] = [
       { id: 'admissionNo', label: 'Admission number', kind: 'text', max: 30 },
       { id: 'rollNo', label: 'Roll number', kind: 'text', required: true, max: 20 },
       { id: 'dob', label: 'Date of birth', kind: 'date' },
+      { id: 'parentName', label: 'Parent’s or guardian’s name', kind: 'text', max: 80 },
       { id: 'className', label: 'Class', kind: 'text', required: true, max: 20 },
       { id: 'section', label: 'Section', kind: 'text', max: 10 },
       { id: 'grades', label: 'Grade scale (grade:lowest percentage)', kind: 'text', max: 120, help: 'Change to your board’s or school’s scale.' },
       { id: 'passPercent', label: 'Pass mark in each subject (percentage of maximum)', kind: 'number' },
       { id: 'attendance', label: 'Attendance', kind: 'text', max: 30, help: 'For example: 182 of 196 days' },
       { id: 'teacherRemarks', label: 'Class teacher’s remarks', kind: 'text', max: 140 },
+      { id: 'nextStep', label: 'Next step for the child', kind: 'text', max: 140 },
       { id: 'principalRemarks', label: 'Principal’s remarks', kind: 'text', max: 140 },
       { id: 'issueDate', label: 'Date of issue', kind: 'date', required: true },
       { id: 'teacherName', label: 'Class teacher name', kind: 'text', max: 60 },
@@ -178,8 +186,18 @@ export const CERT_DEFS: CertDef[] = [
         columns: [
           { id: 'subject', label: 'Subject', kind: 'text' },
           { id: 'max', label: 'Maximum', kind: 'number' },
-          { id: 'theory', label: 'Theory', kind: 'number' },
-          { id: 'practical', label: 'Practical', kind: 'number' },
+          { id: 'theory', label: 'Theory', kind: 'number', absent: true },
+          { id: 'practical', label: 'Practical', kind: 'number', absent: true },
+        ],
+      },
+      {
+        id: 'coscholastic',
+        label: 'Beyond the classroom',
+        maxRows: 6,
+        optional: true,
+        columns: [
+          { id: 'area', label: 'Area', kind: 'text' },
+          { id: 'coGrade', label: 'Grade', kind: 'text' },
         ],
       },
     ],
@@ -224,9 +242,10 @@ export const CERT_DEFS: CertDef[] = [
       { id: 'className', label: 'Class', kind: 'text', max: 20 },
       { id: 'parentName', label: 'Parent’s name', kind: 'text', max: 80 },
       { id: 'year', label: 'Academic year', kind: 'text', max: 20 },
+      { id: 'period', label: 'Fee period', kind: 'text', max: 40, help: 'For example: July to September 2026' },
       { id: 'discount', label: 'Discount', kind: 'number' },
       { id: 'lateFee', label: 'Late fee', kind: 'number' },
-      { id: 'paid', label: 'Amount paid', kind: 'number', required: true },
+      { id: 'paid', label: 'Amount paid', kind: 'number', help: 'Leave it blank when the full amount was paid.' },
       { id: 'mode', label: 'Payment mode', kind: 'select', options: ['Cash', 'UPI', 'Card', 'Cheque', 'Bank transfer', 'Demand draft'] },
       { id: 'transactionId', label: 'Transaction or cheque number', kind: 'text', max: 40 },
       { id: 'paymentDate', label: 'Payment date', kind: 'date', required: true },
@@ -301,7 +320,7 @@ export function missingRequired(doc: CertDoc): string[] {
   const missing = all.filter((f) => f.required && !(doc.values[f.id] ?? '').trim()).map((f) => f.label);
   for (const t of doc.def.tables ?? []) {
     const rows = (doc.rows[t.id] ?? []).filter((r) => Object.values(r).some((x) => (x ?? '').trim()));
-    if (rows.length === 0) missing.push(t.label);
+    if (rows.length === 0 && !t.optional) missing.push(t.label);
   }
   return missing;
 }

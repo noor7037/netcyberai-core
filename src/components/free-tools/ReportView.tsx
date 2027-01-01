@@ -18,6 +18,9 @@ const TONE_EDGE: Record<ReportTone, string> = {
 };
 const TONE_WORD: Record<ReportTone, string> = { good: 'Good', warn: 'Check', bad: 'Problem', neutral: '' };
 
+// A table of many columns is set smaller, the way a printed register is, so it fits the sheet.
+const wide = (columns: string[]) => columns.length > 6;
+
 export function ReportView({
   report,
   meta,
@@ -30,7 +33,7 @@ export function ReportView({
   const H = headingLevel === 2 ? 'h2' : 'h3';
   const Sub = headingLevel === 2 ? 'h3' : 'h4';
   return (
-    <article className="nca-report flex flex-col gap-6 rounded-3xl border border-slate/10 bg-white p-5 sm:p-8" aria-label={report.title}>
+    <article className="nca-report flex flex-col gap-6 rounded-sm border border-slate/15 bg-white p-5 shadow-[0_18px_50px_-18px_rgba(6,18,51,0.35)] sm:p-8" aria-label={report.title}>
       <header className="flex flex-col gap-1 border-b border-slate/10 pb-4">
         {report.school && (
           <div className="mb-3 flex items-center gap-3">
@@ -51,7 +54,7 @@ export function ReportView({
         <H className="text-2xl font-extrabold text-sapphire">{report.title}</H>
         {report.subtitle && <p className="text-slate/70">{report.subtitle}</p>}
         <p className="text-xs text-slate/70">
-          {meta.generatedOn} · {meta.rulesLabel} {meta.rulesUpdated}
+          {meta.generatedOn && `${meta.generatedOn} · `}{meta.rulesLabel} {meta.rulesUpdated}
         </p>
       </header>
 
@@ -65,7 +68,7 @@ export function ReportView({
                 return (
                   <div key={it.label} className={`rounded-2xl border border-l-4 border-y-slate/10 border-r-slate/10 bg-white p-4 ${TONE_EDGE[tone]}`}>
                     <dt className="text-sm text-slate/70">{it.label}</dt>
-                    <dd className={`text-2xl font-extrabold ${TONE_TEXT[tone]}`}>
+                    <dd className={`break-words ${String(it.value).length > 9 ? 'text-lg' : 'text-2xl'} font-extrabold ${TONE_TEXT[tone]}`}>
                       {it.value}
                       {tone !== 'neutral' && <span className="sr-only"> ({TONE_WORD[tone]})</span>}
                     </dd>
@@ -77,7 +80,7 @@ export function ReportView({
           )}
           {s.kind === 'table' && (
             <div className="nca-scroll relative -mx-1 overflow-x-auto px-1" tabIndex={0} role="region" aria-label={s.heading}>
-              <table className="w-full min-w-[32rem] border-collapse text-sm">
+              <table className={`w-full border-collapse ${wide(s.columns) ? 'min-w-[40rem] text-xs [&_td]:px-1.5 [&_th]:px-1.5' : 'min-w-[30rem] text-sm'}`}>
                 <thead>
                   <tr className="bg-off-white">
                     {s.columns.map((c, ci) => (
