@@ -2,7 +2,6 @@
 // Each is drawn from the post's own text. A post rewritten as a guide carries its own `line` and `cover`: delete its
 // entry here then.
 export const legacyCards: Readonly<Record<string, { figure: string; label: string; line: string }>> = {
-  'admission-season-capacity-and-revenue': { figure: 'Seats', label: 'open before you advertise', line: 'Work out open seats, follow-ups a day and first-year fees.' },
   'automate-school-fee-reminders-whatsapp-upi-india': { figure: '3', label: 'well-timed reminders', line: 'A fixed schedule with a UPI link, and what stays manual.' },
   'coaching-centre-vs-school-erp-same-engine-different-data-model': { figure: 'Batch', label: 'or class?', line: 'What a coaching centre records differently from a school.' },
   'connect-ai-assistant-to-school-data-safely': { figure: '7', label: 'questions to ask first', line: 'Who signs in, what leaves the school and who approves.' },
