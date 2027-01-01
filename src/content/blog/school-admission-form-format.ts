@@ -68,7 +68,7 @@ export const post: GuidePost = {
         '16. Who may take the child home? / बच्चे को घर कौन ले जा सकता है? ____________',
         '17. Any allergy, medicine or need the teacher must know? / कोई एलर्जी, दवा या ज़रूरत जो टीचर को पता होनी चाहिए? ____________',
         '18. Brother or sister in this school, and class / इस स्कूल में भाई या बहन, और कक्षा: ____________',
-        'I have read the note on how the school uses these details. The details above are correct as far as I know. / मैंने पढ़ लिया है कि स्कूल इस जानकारी का क्या करेगा। ऊपर की जानकारी मेरी जानकारी में सही है।',
+        'I have read the note on how the school uses these details. The details above are correct as far as I know. / मैंने पढ़ लिया है कि स्कूल इस जानकारी का क्या करेगा। जहाँ तक मुझे पता है, ऊपर लिखी सब बातें सही हैं।',
       ],
       signoff: ['Parent’s signature and date / अभिभावक के हस्ताक्षर और तारीख', 'For office: admission no. ______  class and section ______  papers seen ☐ birth certificate ☐ TC'],
     },

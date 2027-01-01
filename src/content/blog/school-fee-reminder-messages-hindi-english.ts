@@ -74,7 +74,7 @@ export const post: GuidePost = {
       title: '4. About the date you gave',
       when: 'The day after a promised date. Send it from the same person who took the promise.',
       en: 'Dear [parent’s name],\nYou had told us [child’s name]’s fee would come by [date]. It has not reached us yet.\n\nHas something come up? If you need to split it, tell me what you can pay now and when the rest will come.\n[Name], [school name]',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआपने बताया था कि [बच्चे का नाम] की फीस [तारीख] तक आ जाएगी। अभी हमें नहीं मिली है।\n\nकोई दिक्कत आ गई क्या? दो हिस्सों में देना हो तो बता दें कि अभी कितना दे पाएँगे और बाकी कब।\n[नाम], [स्कूल का नाम]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआपने बताया था कि [बच्चे का नाम] की फीस [तारीख] तक आ जाएगी। अभी हमें नहीं मिली है।\n\nक्या कोई दिक्कत आ गई है? दो हिस्सों में देना हो तो बता दें कि अभी कितना दे पाएँगे और बाकी कब।\n[नाम], [स्कूल का नाम]',
     },
     { type: 'heading', text: 'What do you send when money comes in?' },
     {
@@ -120,7 +120,7 @@ export const post: GuidePost = {
       title: '9. Private message from the principal',
       when: 'To one parent only. Do not name the reason, even if everyone knows it.',
       en: 'Dear [parent’s name],\nThis is [name], principal of [school name]. I wanted to speak to you about [child’s name]’s fee, privately.\n\nIf this is a hard time, please tell me. We can spread the amount over some months, or see what else the school can do. [Child’s name] should keep coming to school and need not worry about this.\n\nWhen can I call you?',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\nमैं [नाम], [स्कूल का नाम] से प्रिंसिपल। [बच्चे का नाम] की फीस के बारे में आपसे अकेले में बात करनी थी।\n\nअगर अभी समय कठिन है, तो बेझिझक बताइए। रकम कुछ महीनों में बाँट सकते हैं, या देखेंगे कि स्कूल और क्या कर सकता है। [बच्चे का नाम] को रोज़ स्कूल भेजते रहिए, उसे इसकी चिंता करने की ज़रूरत नहीं।\n\nआपको किस समय फ़ोन करूँ?',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nमैं [नाम], प्रिंसिपल, [स्कूल का नाम]। [बच्चे का नाम] की फीस के बारे में आपसे अकेले में बात करनी थी।\n\nअगर अभी समय कठिन है, तो बेझिझक बताइए। रकम कुछ महीनों में बाँट सकते हैं, या देखेंगे कि स्कूल और क्या कर सकता है। [बच्चे का नाम] को रोज़ स्कूल भेजते रहिए, उसे इसकी चिंता करने की ज़रूरत नहीं।\n\nआपको किस समय फ़ोन करूँ?',
     },
     { type: 'heading', text: 'What should never be in a fee message?' },
     {
@@ -181,7 +181,7 @@ export const post: GuidePost = {
     'तीन रिमाइंडर काफ़ी हैं: तीन दिन पहले, उसी दिन और सात दिन बाद। उसके बाद फ़ोन कीजिए।',
     'पैसा आने पर उसी दिन रसीद और धन्यवाद भेजिए। आधी फीस आए तो बाकी रकम भी लिखिए।',
     'क्लास के ग्रुप में नाम मत डालिए और बच्चे के हाथ संदेश मत भेजिए।',
-    'जिस परिवार की हालत कठिन हो, उससे प्रिंसिपल अकेले में बात करें। उसे रिमाइंडर मत भेजिए।',
+    'जिस परिवार का समय कठिन चल रहा हो, उससे प्रिंसिपल अकेले में बात करें। उसे रिमाइंडर मत भेजिए।',
   ],
   faqs: [
     {

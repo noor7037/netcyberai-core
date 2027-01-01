@@ -108,7 +108,7 @@ export const post: GuidePost = {
       title: 'What to send the child before you change the phone',
       when: 'Talk first if you can. A lock that appears by surprise feels like a punishment.',
       en: 'From Monday, games open after study. Every day, same rule, no shouting.\n\nStudy = [what you agreed]\nShow me = [notebook or photo]\nThen games are open for [30] minutes.\n\nCalls and messages are always open. If the rule is unfair on some day, tell me before it starts, not after.',
-      hi: 'सोमवार से गेम पढ़ाई के बाद खुलेंगे। रोज़ यही नियम, कोई चिल्लाना नहीं।\n\nपढ़ाई = [जो तय हुआ]\nदिखाना = [कॉपी या फ़ोटो]\nफिर गेम [30] मिनट के लिए खुलेंगे।\n\nकॉल और मैसेज हमेशा खुले हैं। किसी दिन नियम ठीक न लगे तो शुरू होने से पहले बताना, बाद में नहीं।',
+      hi: 'सोमवार से गेम पढ़ाई के बाद खुलेंगे। रोज़ यही नियम, कोई चिल्लाएगा नहीं।\n\nपढ़ाई = [जो तय हुआ]\nदिखाना = [कॉपी या फ़ोटो]\nफिर गेम [30] मिनट के लिए खुलेंगे।\n\nकॉल और मैसेज हमेशा खुले हैं। किसी दिन नियम ठीक न लगे तो शुरू होने से पहले बताना, बाद में नहीं।',
     },
     { type: 'heading', text: 'How will a clever child get around it?' },
     {

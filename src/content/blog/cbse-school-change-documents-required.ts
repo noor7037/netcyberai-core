@@ -93,7 +93,7 @@ export const post: GuidePost = {
       title: 'Message to the old school’s office',
       when: 'After the new school has confirmed the seat.',
       en: 'Dear [school name],\n[Child’s name], Class [class], admission number [number], is moving to [new school, city] from [date] because [reason].\n\nPlease prepare by [date]:\n1. Transfer certificate\n2. Report card with attendance, signed\n3. Fee clearance, or a written list of what is due\n4. PEN, and an entry in UDISE+ that the child has left with a TC\n\nI will bring a signed application to the office on [day].\n[Parent’s name and phone number]',
-      hi: 'नमस्ते,\n[बच्चे का नाम], कक्षा [कक्षा], एडमिशन नंबर [नंबर], [कारण] की वजह से [तारीख] से [नए स्कूल, शहर] में जा रहा / रही है।\n\nकृपया [तारीख] तक ये तैयार कर दें:\n1. टीसी\n2. हाज़िरी के साथ, हस्ताक्षर किया हुआ रिपोर्ट कार्ड\n3. फीस की क्लियरेंस, या बकाये की लिखित सूची\n4. PEN, और UDISE+ में यह दर्ज करना कि बच्चा टीसी लेकर गया है\n\nहस्ताक्षर वाला आवेदन मैं [दिन] को ऑफ़िस में दे दूँगा / दूँगी।\n[अभिभावक का नाम और फ़ोन नंबर]',
+      hi: 'नमस्ते,\n[बच्चे का नाम], कक्षा [कक्षा], एडमिशन नंबर [नंबर], [कारण] की वजह से [तारीख] से [नए स्कूल, शहर] में जा रहा / रही है।\n\nकृपया [तारीख] तक ये तैयार कर दें:\n1. टीसी\n2. हस्ताक्षर वाला रिपोर्ट कार्ड, जिसमें हाज़िरी भी हो\n3. फीस पूरी जमा होने का पत्र, या बकाये की लिखित सूची\n4. PEN, और UDISE+ में यह दर्ज करना कि बच्चा टीसी लेकर गया है\n\nहस्ताक्षर वाला आवेदन मैं [दिन] को ऑफ़िस में दे दूँगा / दूँगी।\n[अभिभावक का नाम और फ़ोन नंबर]',
     },
     {
       type: 'paragraph',

@@ -509,7 +509,7 @@ export default function BrochurePage() {
           </figure>
           <blockquote className="flex flex-col gap-1">
             <p lang="hi" className="text-2xl font-extrabold leading-snug text-slate">
-              “आज ये पढ़ाया। आप उससे बात करें।”
+              “आज यह पढ़ाया गया। अपने बच्चे से इस पर बात करें।”
             </p>
             <p className="text-[13px] italic text-slate/80">“This is what was taught today. Talk to your child about it.”</p>
           </blockquote>

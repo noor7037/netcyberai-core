@@ -284,7 +284,7 @@ export function photo(c: Ctx, x: number, y: number, w: number, h: number) {
   const img = c.doc.images.photo;
   if (img) c.p.image(x, y, w, h, img.src);
   c.p.rect(x, y, w, h, { stroke: tint(c.accent, 0.5), w: 0.2, dash: img ? undefined : [0.9, 0.9] });
-  if (!img) c.p.text(x + w / 2, y + h / 2 + 1, c.both ? 'Photo  फोटो' : 'Photo', { size: 7, fill: SOFT, anchor: 'middle' });
+  if (!img) c.p.text(x + w / 2, y + h / 2 + 1, c.both ? 'Photo  फ़ोटो' : 'Photo', { size: 7, fill: SOFT, anchor: 'middle' });
 }
 
 // A ring filled to a share, as a pie-free gauge: the number beside it is always printed too.

@@ -116,7 +116,7 @@ export const post: GuidePost = {
       type: 'message',
       title: 'Reply when a parent asks for the certificate',
       en: 'Dear parent,\nPlease tell us which office has asked for the date of birth certificate, and for what.\n\nFor a passport, the TC or the Class 10 certificate is on the list for those born before October 2023. For an Aadhaar change under 18, only the birth certificate works. Our letter will not help there.\n\nIf the office confirms that it accepts a school certificate, send us a photo of its list or form. We will prepare it by [day].\n[School name]',
-      hi: 'प्रिय अभिभावक,\nकृपया बताएँ कि जन्म तिथि का प्रमाण पत्र किस दफ़्तर ने और किस काम के लिए माँगा है।\n\nअक्टूबर 2023 से पहले जन्मे बच्चों के पासपोर्ट के लिए टीसी या 10वीं का सर्टिफिकेट सूची में है। 18 साल से कम उम्र में आधार बदलवाने के लिए सिर्फ़ जन्म प्रमाण पत्र चलता है। वहाँ स्कूल का पत्र काम नहीं आएगा।\n\nअगर दफ़्तर कहे कि स्कूल का प्रमाण पत्र मान्य है, तो उसकी सूची या फ़ॉर्म की फ़ोटो भेज दें। हम [दिन] तक बना देंगे।\n[स्कूल का नाम]',
+      hi: 'प्रिय अभिभावक,\nकृपया बताएँ कि जन्म तिथि का प्रमाण पत्र किस दफ़्तर ने और किस काम के लिए माँगा है।\n\nअक्टूबर 2023 से पहले जन्मे बच्चों के पासपोर्ट के लिए टीसी या 10वीं का सर्टिफिकेट सूची में है। 18 साल से कम उम्र में आधार की जन्म तिथि बदलवाने के लिए सिर्फ़ जन्म प्रमाण पत्र चलता है। वहाँ स्कूल का पत्र काम नहीं आएगा।\n\nअगर दफ़्तर कहे कि स्कूल का प्रमाण पत्र मान्य है, तो उसकी सूची या फ़ॉर्म की फ़ोटो भेज दें। हम [दिन] तक बना देंगे।\n[स्कूल का नाम]',
     },
   ],
   hindiSummary: [

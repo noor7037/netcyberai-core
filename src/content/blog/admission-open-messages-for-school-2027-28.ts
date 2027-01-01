@@ -44,14 +44,14 @@ export const post: GuidePost = {
       title: '1. To parents of your own students',
       when: 'First week of January. Send this before any poster or paid advertisement.',
       en: 'Dear parents,\nAdmissions for 2027-28 are open at [school name].\nSeats: [class] [number], [class] [number], [class] [number].\n\nIf you have a younger child, please tell us by [date] and we will keep the form ready.\nIf a neighbour or relative is looking for a school, share this message. They can come and see a class on any [day], [time].\n\nDo you have a child joining this year? Just reply with the class.\n[School name], [phone]',
-      hi: 'आदरणीय अभिभावक,\n[स्कूल का नाम] में 2027-28 के लिए दाखिले शुरू हैं।\nसीटें: [कक्षा] [संख्या], [कक्षा] [संख्या], [कक्षा] [संख्या]।\n\nघर में छोटा बच्चा है तो [तारीख] तक बता दें, हम फ़ॉर्म तैयार रखेंगे।\nकोई पड़ोसी या रिश्तेदार स्कूल ढूँढ रहा हो तो यह मैसेज भेज दें। वे किसी भी [दिन] को [समय] पर आकर क्लास देख सकते हैं।\n\nइस साल आपका कोई बच्चा दाखिला ले रहा है? बस कक्षा लिखकर भेज दें।\n[स्कूल का नाम], [फ़ोन]',
+      hi: 'आदरणीय अभिभावक,\n[स्कूल का नाम] में 2027-28 के लिए दाखिले शुरू हैं।\nसीटें: [कक्षा] [संख्या], [कक्षा] [संख्या], [कक्षा] [संख्या]।\n\nघर में छोटा बच्चा है तो [तारीख] तक बता दें, हम फ़ॉर्म तैयार रखेंगे।\nकोई पड़ोसी या रिश्तेदार स्कूल ढूँढ रहा हो तो यह मैसेज भेज दें। वे किसी भी [दिन] को [समय] पर आकर क्लास देख सकते हैं।\n\nक्या इस साल आपके घर से किसी बच्चे का दाखिला होना है? बस कक्षा लिखकर भेज दें।\n[स्कूल का नाम], [फ़ोन]',
     },
     {
       type: 'message',
       title: '2. For the public: status, poster or group',
       when: 'For your WhatsApp status, the school gate and the local paper.',
       en: '[School name], [place]: admissions open for 2027-28\n\nClasses with seats: [classes]\nFee: from ₹[amount] a month. The full fee card is given before you pay anything.\nBus: [areas]\n\nSee a real class before you decide: every [day], [time]. No appointment needed.\n\nWhatsApp [number] and write only the class. Example: “Class 3”.',
-      hi: '[स्कूल का नाम], [जगह]: 2027-28 के लिए दाखिले शुरू\n\nइन कक्षाओं में सीटें हैं: [कक्षाएँ]\nफीस: ₹[रकम] महीने से। पूरा फीस कार्ड पैसे देने से पहले मिलेगा।\nबस: [इलाके]\n\nफ़ैसला करने से पहले चलती हुई क्लास देखिए: हर [दिन], [समय]। पहले से बताने की ज़रूरत नहीं।\n\n[नंबर] पर WhatsApp कीजिए और सिर्फ़ कक्षा लिखिए। जैसे: “कक्षा 3”।',
+      hi: '[स्कूल का नाम], [जगह]: 2027-28 के लिए दाखिले शुरू\n\nइन कक्षाओं में सीटें हैं: [कक्षाएँ]\nफीस: ₹[रकम] महीने से शुरू। पूरा फीस कार्ड पैसे देने से पहले मिलेगा।\nबस: [इलाके]\n\nफ़ैसला करने से पहले चलती हुई क्लास देखिए: हर [दिन], [समय]। पहले से बताने की ज़रूरत नहीं।\n\n[नंबर] पर WhatsApp कीजिए और सिर्फ़ कक्षा लिखिए। जैसे: “कक्षा 3”।',
     },
     { type: 'heading', text: 'What do you answer when a parent replies?' },
     {
@@ -83,7 +83,7 @@ export const post: GuidePost = {
       title: '4. After the visit',
       when: 'Day 4. Change the second line for every family. That line is the whole message.',
       en: 'Dear [parent’s name],\nIt was good to meet you and [child’s name] on [day].\nYou had asked about [their question]. The answer is: [one or two lines].\n\nIf you would like the seat in Class [class], please bring [two papers] by [date]. Any other question in your mind?\n[Name], [school name]',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[दिन] को आपसे और [बच्चे का नाम] से मिलकर अच्छा लगा।\nआपने [उनका सवाल] के बारे में पूछा था। जवाब यह है: [एक-दो लाइन]।\n\nकक्षा [कक्षा] की सीट चाहिए हो तो [तारीख] तक [दो काग़ज़] लेकर आ जाइए। मन में कोई और सवाल है?\n[नाम], [स्कूल का नाम]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[दिन] को आपसे और [बच्चे का नाम] से मिलकर अच्छा लगा।\nआपने [उनका सवाल] के बारे में पूछा था। जवाब यह है: [एक-दो लाइन]।\n\nकक्षा [कक्षा] की सीट चाहिए हो तो [तारीख] तक [दो कागज़] लेकर आ जाइए। मन में कोई और सवाल है?\n[नाम], [स्कूल का नाम]',
     },
     {
       type: 'message',
@@ -98,7 +98,7 @@ export const post: GuidePost = {
       title: '6. The seat is yours',
       when: 'The same day the school decides.',
       en: 'Dear [parent’s name],\n[Child’s name] has a seat in Class [class] at [school name] for 2027-28.\n\nTo confirm it by [date]:\n1. ₹[amount] at the office or by UPI to [UPI ID]. You will get a receipt.\n2. Copies of [papers].\n\nBooks, uniform and bus: the list is attached. The first day is [date].\nWelcome to the school.\n[Name], [phone]',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[स्कूल का नाम] में 2027-28 के लिए [बच्चे का नाम] की कक्षा [कक्षा] में सीट पक्की है।\n\n[तारीख] तक ये दो काम कर दीजिए:\n1. ₹[रकम] ऑफ़िस में या UPI से [UPI ID] पर। रसीद मिलेगी।\n2. [काग़ज़] की कॉपी।\n\nकिताबें, यूनिफ़ॉर्म और बस की सूची साथ में है। पहला दिन [तारीख] है।\nस्कूल में स्वागत है।\n[नाम], [फ़ोन]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[स्कूल का नाम] में 2027-28 के लिए [बच्चे का नाम] की कक्षा [कक्षा] में सीट पक्की है।\n\n[तारीख] तक ये दो काम कर दीजिए:\n1. ₹[रकम] ऑफ़िस में या UPI से [UPI ID] पर। रसीद मिलेगी।\n2. [कागज़] की कॉपी।\n\nकिताबें, यूनिफ़ॉर्म और बस की सूची साथ में है। पहला दिन [तारीख] है।\nस्कूल में स्वागत है।\n[नाम], [फ़ोन]',
     },
     {
       type: 'message',

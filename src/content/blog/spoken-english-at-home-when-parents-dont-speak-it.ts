@@ -118,7 +118,7 @@ export const post: GuidePost = {
       title: 'Ask the English teacher for one voice note',
       when: 'Once a fortnight is enough. Teachers are busy.',
       en: 'Good evening Ma’am/Sir,\nWe have started 15 minutes of English at home with [child’s name], Class [class]. My own English is not strong. Could you please send one voice note reading [poem or paragraph], so that [child’s name] can listen and repeat?\nThank you,\n[Parent’s name]',
-      hi: 'नमस्ते मैम/सर,\nहमने घर पर [बच्चे का नाम], कक्षा [कक्षा], के साथ रोज़ 15 मिनट अंग्रेज़ी शुरू की है। मेरी अंग्रेज़ी ज़्यादा अच्छी नहीं है। क्या आप [कविता या पैराग्राफ] पढ़कर एक वॉइस नोट भेज सकते हैं, ताकि बच्चा सुनकर दोहराए?\nधन्यवाद,\n[अभिभावक का नाम]',
+      hi: 'नमस्ते मैम/सर,\nहमने घर पर [बच्चे का नाम], कक्षा [कक्षा], के साथ रोज़ 15 मिनट अंग्रेज़ी शुरू की है। मेरी अंग्रेज़ी ज़्यादा अच्छी नहीं है। क्या आप [कविता या पैराग्राफ़] पढ़कर एक वॉइस नोट भेज सकते हैं, ताकि बच्चा सुनकर दोहराए?\nधन्यवाद,\n[अभिभावक का नाम]',
     },
     { type: 'heading', text: 'How will you know it is working?' },
     {
@@ -143,7 +143,7 @@ export const post: GuidePost = {
   hindiSummary: [
     'आपकी अंग्रेज़ी अच्छी न हो तो भी बच्चा घर पर बोलना सीख सकता है। रोज़ 15 मिनट, एक ही समय, एक ही जगह।',
     'हर दिन के काम से जुड़े वही वाक्य दोहराइए: उठना, खाना, बाज़ार, सोना।',
-    'ग़लती पर टोकिए मत। सही वाक्य अपनी बात में बोल दीजिए, बच्चा पकड़ लेगा।',
+    'गलती पर टोकिए मत। सही वाक्य अपनी बात में बोल दीजिए, बच्चा पकड़ लेगा।',
     'उच्चारण के लिए मुफ़्त ऑडियो कहानियाँ चलाइए: StoryWeaver और Read Along।',
     'आज एक मिनट रिकॉर्ड कीजिए और 30 दिन बाद फिर। लंबे जवाब आना ही तरक्की है।',
   ],

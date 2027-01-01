@@ -102,7 +102,7 @@ export const post: GuidePost = {
       title: 'Reply to a parent asking about a free RTE seat',
       when: 'In January and February, before the portal opens.',
       en: 'Dear parent,\nRTE seats are given by the Education Department through an online lottery, not by the school. The dates for 2027-28 are not out yet. Last year parents applied from 9 to 16 April.\n\nPlease keep ready: Parivar Pehchan Patra, your child’s Aadhaar, birth proof, address proof and income or category proof.\n\nWatch harprathmik.gov.in from March. No one can promise you a seat, and the form is filled only on the government portal.\n[School name]',
-      hi: 'प्रिय अभिभावक,\nRTE की सीट शिक्षा विभाग ऑनलाइन लॉटरी से देता है, स्कूल नहीं। 2027-28 की तारीखें अभी नहीं आई हैं। पिछले साल आवेदन 9 से 16 अप्रैल तक हुए थे।\n\nये कागज़ तैयार रखें: परिवार पहचान पत्र, बच्चे का आधार, जन्म का प्रमाण, पते का प्रमाण और आय या श्रेणी का प्रमाण।\n\nमार्च से harprathmik.gov.in देखते रहें। सीट का वादा कोई नहीं कर सकता, और फॉर्म सिर्फ़ सरकारी पोर्टल पर भरता है।\n[स्कूल का नाम]',
+      hi: 'प्रिय अभिभावक,\nRTE की सीट शिक्षा विभाग ऑनलाइन लॉटरी से देता है, स्कूल नहीं। 2027-28 की तारीखें अभी नहीं आई हैं। पिछले साल आवेदन 9 से 16 अप्रैल तक हुए थे।\n\nये कागज़ तैयार रखें: परिवार पहचान पत्र, बच्चे का आधार, जन्म का प्रमाण, पते का प्रमाण और आय या श्रेणी का प्रमाण।\n\nमार्च से harprathmik.gov.in देखते रहें। सीट का वादा कोई नहीं कर सकता, और फ़ॉर्म सिर्फ़ सरकारी पोर्टल पर भरा जाता है।\n[स्कूल का नाम]',
     },
     { type: 'heading', text: 'Can you refuse a child the lottery sends?' },
     {
@@ -131,7 +131,7 @@ export const post: GuidePost = {
     'हर मान्यता प्राप्त निजी स्कूल को शुरुआती कक्षा की कुल सीटें भरनी होती हैं। 25% सीटें पोर्टल खुद निकालता है।',
     'विभाग का मान्यता प्रमाण पत्र चाहिए। CBSE या बोर्ड की संबद्धता का कागज़ नहीं चलता।',
     'अस्थायी मान्यता हर साल बढ़वानी होती है। अभी जाँच लें कि इस साल वाली आपके पास है।',
-    'फॉर्म सिर्फ़ सेव करने से नहीं गिना जाता। “Final Submit” दबाएँ और प्रिंट रखें।',
+    'फ़ॉर्म सिर्फ़ सेव करने से नहीं गिना जाता। “Final Submit” दबाएँ और प्रिंट रखें।',
   ],
   faqs: [
     {

@@ -41,7 +41,7 @@ export const post: GuidePost = {
       title: 'Message to the class teacher or office',
       when: 'Send it privately, not in the class group.',
       en: 'Namaste,\nPlease share the PEN (the 11-digit UDISE+ number) of my child [name], Class [class and section], admission number [number], date of birth [dd-mm-yyyy].\n\nWe need it for [reason].\nPlease also tell me the name and date of birth as written in UDISE+, so that I can check them.\n[Your name and phone number]',
-      hi: 'नमस्ते,\nकृपया मेरे बच्चे [नाम], कक्षा [कक्षा और सेक्शन], एडमिशन नंबर [नंबर], जन्म तिथि [dd-mm-yyyy] का PEN (UDISE+ का 11 अंकों का नंबर) बता दें।\n\nयह [कारण] के लिए चाहिए।\nसाथ में यह भी बताएँ कि UDISE+ में नाम और जन्म तिथि क्या लिखी है, ताकि मैं मिला लूँ।\n[आपका नाम और फ़ोन नंबर]',
+      hi: 'नमस्ते,\nकृपया मेरे बच्चे [नाम], कक्षा [कक्षा और सेक्शन], एडमिशन नंबर [नंबर], जन्म तिथि [dd-mm-yyyy], का PEN (UDISE+ का 11 अंकों का नंबर) बता दें।\n\nयह [कारण] के लिए चाहिए।\nसाथ में यह भी बताएँ कि UDISE+ में नाम और जन्म तिथि क्या लिखी है, ताकि मैं मिला लूँ।\n[आपका नाम और फ़ोन नंबर]',
     },
     {
       type: 'paragraph',

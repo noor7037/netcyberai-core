@@ -67,7 +67,7 @@ export const post: GuidePost = {
       title: '2. Thank you for telling us',
       when: 'Within the hour, when the parent replies.',
       en: 'Thank you. We have noted that [child’s name] is [at home with fever / out of town] and may be back on [date].\n\nPlease send a leave letter or the doctor’s paper on that day. Today’s homework is with [teacher or place].\n[School name]',
-      hi: 'धन्यवाद। हमने लिख लिया है कि [बच्चे का नाम] [बुखार के कारण घर पर / शहर से बाहर] हैं और [तारीख] तक आएँगे।\n\nउस दिन छुट्टी की अर्ज़ी या डॉक्टर का पर्चा साथ भेज दीजिए। आज का होमवर्क [शिक्षक या जगह] से मिल जाएगा।\n[स्कूल का नाम]',
+      hi: 'धन्यवाद। हमने लिख लिया है कि [बच्चे का नाम] [बुखार के कारण घर पर / शहर से बाहर] हैं और शायद [तारीख] को स्कूल आएँगे।\n\nउस दिन छुट्टी की अर्ज़ी या डॉक्टर का पर्चा साथ भेज दीजिए। आज का होमवर्क [शिक्षक या जगह] से मिल जाएगा।\n[स्कूल का नाम]',
     },
     {
       type: 'message',
@@ -82,7 +82,7 @@ export const post: GuidePost = {
       title: '4. Third day in a row',
       when: 'From the class teacher, who signs with a name. A call is even better.',
       en: 'Dear [parent’s name],\nThis is [teacher’s name], [child’s name]’s class teacher. [Child’s name] has not come since [date], and the class is missing [child’s name].\n\nIs everything all right at home? Is there something the school can do?\n\nI will call you today at [time], or you can call me on [number] before that.',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\nमैं [शिक्षक का नाम], [बच्चे का नाम] की कक्षा से। [बच्चे का नाम] [तारीख] से स्कूल नहीं आए हैं और कक्षा में उनकी कमी महसूस हो रही है।\n\nघर पर सब ठीक है? स्कूल कुछ मदद कर सकता है क्या?\n\nमेरा फ़ोन आज [समय] पर आएगा, या आप जब चाहें [नंबर] पर फ़ोन कर लें।',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nमैं [शिक्षक का नाम], [बच्चे का नाम] का क्लास टीचर / की क्लास टीचर। [बच्चे का नाम] [तारीख] से स्कूल नहीं आए हैं और कक्षा में उनकी कमी महसूस हो रही है।\n\nघर पर सब ठीक है? क्या स्कूल किसी तरह मदद कर सकता है?\n\nमेरा फ़ोन आज [समय] पर आएगा, या आप उससे पहले [नंबर] पर फ़ोन कर लें।',
     },
     {
       type: 'message',
@@ -101,7 +101,7 @@ export const post: GuidePost = {
       title: '6. Absent on a test or exam day',
       when: 'Call first. Send this at the same time.',
       en: 'Dear [parent’s name],\n[Child’s name] is not at school for today’s [subject] test, which starts at [time].\n\nIf [child’s name] is on the way, please tell us and we will keep the seat. If unwell, rest comes first. Call us on [number] and we will explain what can be done about the test.\n[School name]',
-      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआज [विषय] की परीक्षा [समय] पर है और [बच्चे का नाम] अभी स्कूल नहीं पहुँचे हैं।\n\nरास्ते में हों तो बता दें, हम जगह रखेंगे। तबीयत ठीक न हो तो पहले आराम कराइए और [नंबर] पर फ़ोन कीजिए। परीक्षा का क्या हो सकता है, हम समझा देंगे।\n[स्कूल का नाम]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआज [विषय] का टेस्ट [समय] पर है और [बच्चे का नाम] अभी स्कूल नहीं पहुँचे हैं।\n\nरास्ते में हों तो बता दें, हम जगह रखेंगे। तबीयत ठीक न हो तो पहले आराम कराइए और [नंबर] पर फ़ोन कीजिए। टेस्ट के लिए क्या हो सकता है, हम समझा देंगे।\n[स्कूल का नाम]',
     },
     {
       type: 'message',
