@@ -5,7 +5,7 @@ import { createPgJobQueue } from '@/lib/jobs/pg-queue';
 import { listDrafts } from '@/lib/pulse/drafts';
 import { listFollowups } from '@/lib/pulse/followups';
 import { pulseAnswer } from '@/lib/pulse/replies';
-import { oneLine, sendPulse } from '@/lib/pulse/send';
+import { oneLine, sendPulse, sendShown } from '@/lib/pulse/send';
 import { applyNotices } from '@/lib/whatsapp/delivery';
 import { deliverQueued, enqueueQueued } from '@/lib/whatsapp/gate';
 import { StandInWhatsAppProvider, type WhatsAppNotice } from '@/lib/whatsapp/provider';
@@ -192,5 +192,23 @@ describe('on the real schema', () => {
   it('the database: a message is “sent” only with who sent it and when', async () => {
     await expect(db.pg.query(`update pulse_messages set status = 'sent' where pulse_id = $1`, [PULSE_DRAFT])).rejects.toThrow(/sent_says_who/);
     await expect(db.pg.query(`update pulse_messages set sent_at = now(), sent_by = $2 where pulse_id = $1`, [PULSE_DRAFT, TEACHER_5A])).rejects.toThrow(/sent_says_who/);
+  });
+
+  it('one tap (C686): the words read are marked ready and sent together; changed words are not sent, and what could not be sent is a draft again', async () => {
+    const words = (await db.pg.query(`select body_en as en, body_hi as hi from pulse_messages where pulse_id = $1`, [PULSE_DRAFT])).rows[0];
+    const status = async () => (await db.pg.query(`select status from pulse_messages where pulse_id = $1`, [PULSE_DRAFT])).rows[0].status;
+    const tap = (shown = words, by = teacher5A) => as(by, (c) => sendShown(c, queue, actor(by), PULSE_DRAFT, shown));
+    expect(await status()).toBe('draft');
+    expect(await tap({ ...words, en: 'Other words' })).toEqual({ ok: false, reason: 'moved' });
+    expect(await tap(words, teacher6B)).toEqual({ ok: false, reason: 'not_found' }); // another teacher's class
+    expect(await status()).toBe('draft');
+    const phones = (await db.pg.query(`select parent_id, phone from parents`)).rows as { parent_id: string; phone: string | null }[];
+    await db.pg.query(`update parents set phone = 'none ' || parent_id`);
+    expect(await tap()).toEqual({ ok: false, reason: 'nobody' });
+    expect(await status()).toBe('draft');
+    for (const p of phones) await db.pg.query(`update parents set phone = $2 where parent_id = $1`, [p.parent_id, p.phone]);
+    expect(await tap()).toMatchObject({ ok: true });
+    expect(await status()).toBe('sent');
+    expect(await tap()).toEqual({ ok: false, reason: 'already_sent' });
   });
 });

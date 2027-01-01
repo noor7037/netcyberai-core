@@ -5,6 +5,7 @@ import type { JobQueue } from '@/lib/jobs/types';
 import { languageFor, queueWhatsAppMessage } from '@/lib/whatsapp/gate';
 import { templateToSend } from '@/lib/whatsapp/templates';
 import { normalizePhone } from '@/lib/whatsapp/phone';
+import { changeDraft } from './drafts';
 
 // Sending the day's Pulse (docs/25 slice 7h, C189).
 //
@@ -64,4 +65,24 @@ export async function sendPulse(db: PoolClient, queue: JobQueue, actor: Actor, p
   await db.query(`update pulse_messages set status = 'sent', sent_by = $3, sent_at = now() where school_id = $1 and pulse_id = $2`, [actor.schoolId, pulseId, actor.userId]);
   await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'pulse.sent', targetType: 'pulse_messages', targetId: pulseId, beforeState: { status: 'ready' }, afterState: { status: 'sent', ...out } });
   return { ok: true, ...out };
+}
+
+// One tap on "Today's class" (C686): the person has these very words in front of them, so the tap marks the message ready
+// and sends it, both in this transaction. Words changed meanwhile are not sent ("moved"), and a message that could not
+// be sent is a draft again, so homework given later still gets into it.
+export type SendShownResult = SendPulseResult | { ok: false; reason: 'moved' | 'words_missing' };
+
+export async function sendShown(db: PoolClient, queue: JobQueue, actor: Actor, pulseId: string, shown: { en: string; hi: string }): Promise<SendShownResult> {
+  if (!STAFF.includes(actor.role)) return { ok: false, reason: 'not_allowed' };
+  const now = (await db.query(`select status, body_en, body_hi from pulse_messages where school_id = $1 and pulse_id = $2 for update`, [actor.schoolId, pulseId])).rows[0];
+  if (!now) return { ok: false, reason: 'not_found' };
+  if (now.status === 'sent') return { ok: false, reason: 'already_sent' };
+  if (now.body_en !== shown.en || now.body_hi !== shown.hi) return { ok: false, reason: 'moved' };
+  if (now.status === 'draft') {
+    const readied = await changeDraft(db, actor, pulseId, { status: 'ready' });
+    if (!readied.ok) return { ok: false, reason: readied.reason === 'words_missing' ? 'words_missing' : 'not_ready' };
+  }
+  const sent = await sendPulse(db, queue, actor, pulseId);
+  if (!sent.ok && now.status === 'draft') await changeDraft(db, actor, pulseId, { status: 'draft' });
+  return sent;
 }

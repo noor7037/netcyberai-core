@@ -95,6 +95,9 @@ export const TODAY_CARD_TYPES = [
   // c578 school a begin
   'notices-waiting', 'certificates-waiting', 'money-in-today', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday', 'done-today',
   // c578 school a end
+  // c686 begin
+  'lessons-today',
+  // c686 end
 ] as const;
 export type TodayCardType = (typeof TODAY_CARD_TYPES)[number];
 

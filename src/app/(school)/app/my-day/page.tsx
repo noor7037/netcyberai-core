@@ -10,8 +10,10 @@ import type { SchoolRole } from '@/lib/contracts/modules';
 import { arrangeMyDay, type MyDay } from '@/lib/contracts/today-cards';
 import { myDayTour } from '@/lib/contracts/tours';
 import { loadEntitlements } from '@/lib/frameworks/entitlements';
+import { planHasFeature } from '@/lib/frameworks/plans';
 import { t, type Lang } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
+import { LEAVE_OFFICE, LEAVE_ROLES } from '@/lib/staff/leave-rules';
 import { loadMyDay } from '@/lib/today/cards';
 
 // My Day (docs/19 rule 2, C136): the home every role lands on. The cards
@@ -36,10 +38,13 @@ export default async function MyDayPage() {
   let day: MyDay & { failed: number } = { ...arrangeMyDay([]), failed: 1 };
   // C684: a teacher's own class test starts here, in one tap.
   let checksCopies = false;
+  // C686: and so does asking for leave, for everyone whose leave the office decides, where the school has leave.
+  let asksLeave = false;
   try {
     day = await withTenantContext(session!, async (db) => {
       const entitlements = await loadEntitlements(db, session!.schoolId!);
       checksCopies = role === 'teacher' && isModuleEnabled(entitlements, 'exams');
+      asksLeave = LEAVE_ROLES.includes(role) && !LEAVE_OFFICE.includes(role) && isModuleEnabled(entitlements, 'staff') && (await planHasFeature(db, session!.schoolId!, 'staff-leave'));
       return loadMyDay(db, { schoolId: session!.schoolId!, userId: session!.sub, role }, entitlements);
     });
   } catch (err) {
@@ -51,7 +56,7 @@ export default async function MyDayPage() {
     <ModulePage
       primary={checksCopies ? <Link href="/app/exams/check" data-check-copies-open className={PRIMARY_ACTION}>{t(lang, 'chk.title')}</Link> : undefined}
       moduleId="dashboard" help="use-my-day" tour={myDayTour(role)} title={t(lang, 'myDay.title')} purpose={t(lang, 'myDay.purpose')} eyebrow={greeting(lang, new Date())} phoneLine={greeting(lang, new Date())} headerLang={lang}>
-      <MyDayView day={day} lang={lang} failed={day.failed} dashboardHref={shellForRole(role) === 'office' ? '/app/dashboard' : undefined} />
+      <MyDayView day={day} lang={lang} failed={day.failed} dashboardHref={shellForRole(role) === 'office' ? '/app/dashboard' : undefined} leaveHref={asksLeave ? '/app/account?tab=leave' : undefined} />
     </ModulePage>
   );
 }
