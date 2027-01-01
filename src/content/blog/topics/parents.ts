@@ -5,3 +5,4 @@ export { howToMeasureWhatParentsActuallyOpen } from '../how-to-measure-what-pare
 export { schoolNoticesPaperDiaryToWhatsapp } from '../school-notices-paper-diary-to-whatsapp';
 export { post as ptmInvitationMessageToParents } from '../ptm-invitation-message-to-parents';
 export { post as whatIsPenNumberStudent } from '../what-is-pen-number-student';
+export { post as aiTutorVsChatbotForStudents } from '../ai-tutor-vs-chatbot-for-students';
