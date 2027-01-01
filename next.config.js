@@ -25,6 +25,7 @@ const FOLDED_PAGES = {
   '/features/your-own-syllabus': '/features/study-chapters-labs',
   '/features/draw-studio': '/topperroot',
   '/features/family-app-getting-started': '/topperroot',
+  '/blog/fair-teacher-workload-and-substitution': '/blog/timetable-clashes-and-substitution',
   '/resources': '/support',
   '/resources/guides': '/blog',
   '/resources/help-center': '/help',
