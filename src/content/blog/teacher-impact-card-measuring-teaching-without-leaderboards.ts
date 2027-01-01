@@ -52,7 +52,6 @@ export const post: GuidePost = {
         ['6. Own growth', 'Training attended and one thing tried after it', 'Starting', 'Starting', 'School gives two free periods in October'],
       ],
       note: 'The scale is Starting, Growing, Good, Strong. Four words are easier to talk about than 6.5 out of 10. No total is added at the bottom, and that is on purpose.',
-      wide: true,
     },
     { type: 'heading', text: 'How many class visits, and by whom?' },
     {

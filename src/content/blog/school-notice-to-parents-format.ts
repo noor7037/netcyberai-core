@@ -32,9 +32,10 @@ export const post: GuidePost = {
     {
       type: 'table',
       caption: 'The same notice, before and after',
-      columns: ['As it is usually written', 'As a parent needs it'],
+      columns: ['Version', 'The words'],
       rows: [
-        ['“This is to bring to the kind notice of all the respected parents that owing to the prevailing cold wave conditions and keeping in view the health of the students, it has been decided by the competent authority that the timings of the school shall stand revised with immediate effect from the 5th of this month till further orders.”', '“From Tuesday, 5 January, school starts at 9:30 am for Classes 1 to 8. It ends at 2:30 pm as before. Buses will come one hour later. Reason: the cold.”'],
+        ['As it is often written', '“This is to bring to the kind notice of all the respected parents that owing to the prevailing cold wave conditions and keeping in view the health of the students, it has been decided by the competent authority that the timings of the school shall stand revised with immediate effect from the 5th of this month till further orders.”'],
+        ['As a parent needs it', '“From Tuesday, 5 January, school starts at 9:30 am for Classes 1 to 8. It ends at 2:30 pm as before. Buses will come one hour later. Reason: the cold.”'],
       ],
       note: 'An example. The second one is shorter by half and answers what the first one forgets: which classes, what time, and what about the bus.',
     },

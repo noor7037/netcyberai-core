@@ -14,7 +14,7 @@ export const post: GuidePost = {
   publishedOn: '2026-09-16',
   updatedOn: '2027-01-01',
   factsCheckedOn: '2027-01-01',
-  cover: { figure: 'May 2027', label: 'when most duties begin' },
+  cover: { figure: 'May', label: '2027: most duties begin' },
   answerFirst:
     'The DPDP Act asks for a parent’s verifiable consent before a child’s personal data is used, with a limited exemption for schools. Most duties begin in May 2027. Until then, build a record for every child: who agreed, to what, how, when, and how they can say no. Ask a lawyer which uses need it.',
   atAGlance: [
@@ -49,7 +49,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'What exactly is the exemption for schools?' },
     {
       type: 'paragraph',
-      text: 'This is where most half-knowledge begins. Some people say that schools are exempt, and others that every mark needs a signed form. The text is narrower than the first and kinder than the second. The Rules have a Fourth Schedule. It lists who is freed from two parts of section 9, the parent’s consent and the ban on tracking, and for what.',
+      text: 'This is where most half-knowledge begins. Some people say that schools are exempt, and others that every mark needs a signed form. The text says neither of these. The Rules have a Fourth Schedule. It lists who is freed from two parts of section 9, the parent’s consent and the ban on tracking, and for what.',
     },
     {
       type: 'table',
@@ -74,15 +74,15 @@ export const post: GuidePost = {
       caption: 'A purpose list, filled for one school as an example',
       columns: ['Why we use it', 'Which data', 'Who sees it', 'Lawyer’s answer'],
       rows: [
-        ['Attendance and absence messages', 'Name, class, days, parent’s number', 'Class teacher, office, software vendor', ''],
-        ['Marks and report cards', 'Name, marks, remarks', 'Teachers, parent, software vendor', ''],
-        ['Board and UDISE+ records', 'Name, birth date, parents’ names', 'Office, board, education department', ''],
-        ['Fee reminders', 'Parent’s name and number, amount', 'Accountant, software vendor', ''],
-        ['Photos on the website and social media', 'Face, name, class', 'Everyone', ''],
-        ['School bus location', 'Child’s stop, bus position', 'Transport in-charge, parents', ''],
-        ['Messages about a picnic or a fair', 'Parent’s number', 'Office', ''],
+        ['Attendance and absence messages', 'Name, class, days, parent’s number', 'Class teacher, office, software vendor', 'To ask'],
+        ['Marks and report cards', 'Name, marks, remarks', 'Teachers, parent, software vendor', 'To ask'],
+        ['Board and UDISE+ records', 'Name, birth date, parents’ names', 'Office, board, education department', 'To ask'],
+        ['Fee reminders', 'Parent’s name and number, amount', 'Accountant, software vendor', 'To ask'],
+        ['Photos on the website and social media', 'Face, name, class', 'Everyone', 'To ask'],
+        ['School bus location', 'Child’s stop, bus position', 'Transport in-charge, parents', 'To ask'],
+        ['Messages about a picnic or a fair', 'Parent’s number', 'Office', 'To ask'],
       ],
-      note: 'The last column is left empty on purpose. While you write, cross out any use that nobody can explain.',
+      note: 'The lawyer fills the last column, not you and not us. While you write, cross out any use that nobody can explain.',
     },
     { type: 'heading', text: 'What goes in a consent record?' },
     {
@@ -94,11 +94,10 @@ export const post: GuidePost = {
       caption: 'One child’s record, as an example',
       columns: ['Purpose', 'Answer', 'Given by', 'How', 'Date', 'Changed later'],
       rows: [
-        ['Absence messages on WhatsApp', 'Yes', 'Mother, guardian on record', 'Signed slip at PTM', '12 February 2027', ''],
-        ['Photo on the school website', 'No', 'Mother', 'Same slip', '12 February 2027', ''],
+        ['Absence messages on WhatsApp', 'Yes', 'Mother, guardian on record', 'Signed slip at PTM', '12 February 2027', 'No change'],
+        ['Photo on the school website', 'No', 'Mother', 'Same slip', '12 February 2027', 'No change'],
         ['Messages about events', 'Yes', 'Mother', 'Same slip', '12 February 2027', 'Withdrawn by message, 3 June 2027'],
       ],
-      wide: true,
     },
     {
       type: 'checklist',
@@ -125,7 +124,9 @@ export const post: GuidePost = {
       body: [
         'We keep these details of your child: [name, date of birth, parents’ names and phone numbers, attendance, marks, photo].',
         'We ask for your permission for each use below. Please mark Yes or No for each one. You may say No to any of them, and your child’s place and studies will not be affected.',
-        '1. Messages to you about your child’s absence, by WhatsApp or SMS: Yes / No.   2. Your child’s photo on the school’s website and social media: Yes / No.   3. Messages about school events: Yes / No.',
+        '1. Messages to you about your child’s absence, by WhatsApp or SMS: Yes / No',
+        '2. Your child’s photo on the school’s website and social media: Yes / No',
+        '3. Messages about school events: Yes / No',
         'We use [name of software company] to keep these records. It works for the school and may not use them for anything else.',
         'You can change your mind on any day. Write to [email] or send a message to [number]. You can also ask to see, correct or remove your child’s information. If we do not settle your complaint, you can go to the Data Protection Board of India.',
       ],

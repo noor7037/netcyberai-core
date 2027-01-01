@@ -3,7 +3,7 @@ import type { GuidePost } from '../contract';
 export const post: GuidePost = {
   standard: 2,
   slug: 'automate-school-fee-reminders-whatsapp-upi-india',
-  title: 'Automatic School Fee Reminders With UPI: How to Set Up',
+  title: 'How to Set Up Automatic School Fee Reminders With UPI',
   description:
     'Set up automatic school fee reminders with UPI: the three dates, who must be left out, when a fee is truly paid, the new UPI charge and the call that follows.',
   line: 'Three dates, one list of families to leave out, and a call at the end.',
