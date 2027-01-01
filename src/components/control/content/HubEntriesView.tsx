@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
+import { Fold } from '@/components/control/console/Fold';
 import { PRIMARY, SECTION, TAP } from '@/components/exams/SchemeParts';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
@@ -155,7 +156,6 @@ export function HubEntriesView({ initial }: { initial: HubEntryRow[] }) {
         <h2 className="text-base font-bold">{t('hubs.title')}</h2>
         <InfoTip>{t('hubs.how')}</InfoTip>
       </div>
-      <p>{t('hubs.lead')}</p>
       {note && (
         <p role="status" data-hub-note={note.ok ? 'ok' : 'error'} className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>
           {note.text}
@@ -178,50 +178,55 @@ export function HubEntriesView({ initial }: { initial: HubEntryRow[] }) {
                 </div>
               </>
             ) : (
-              <>
-                <div className="flex flex-wrap items-center gap-2">
-                  {statusBadge(e)}
-                  <span className="text-slate/70">{t(HUB_KEY[e.hub])}</span>
-                  <span data-hub-expiry className={e.expired ? 'font-semibold text-red-800' : 'text-slate/70'}>
-                    {e.expired ? t('hubs.expired') : t('hubs.expiresOn').replace('{date}', e.reviewOn)}
+              // One line an entry (C692): its state, hub, review day and title; the text and its buttons open under it.
+              <details>
+                <summary className="flex min-h-[44px] cursor-pointer flex-col justify-center gap-1">
+                  <span className="flex flex-wrap items-center gap-x-2 text-xs">
+                    {statusBadge(e)}
+                    <span className="text-slate/70">{t(HUB_KEY[e.hub])}</span>
+                    <span data-hub-expiry className={e.expired ? 'font-semibold text-red-800' : 'text-slate/70'}>
+                      {e.expired ? t('hubs.expired') : t('hubs.expiresOn').replace('{date}', e.reviewOn)}
+                    </span>
                   </span>
-                </div>
-                <p className="font-bold">{e.titleEn}</p>
-                {e.titleHi ? <p lang="hi">{e.titleHi}</p> : <p className="text-slate/70">{t('hubs.noHindi')}</p>}
-                <p className="whitespace-pre-line">{e.bodyEn}</p>
-                <p className="text-slate/70">
-                  {e.scope === 'state' ? (INDIAN_STATES.find((s) => s.code === e.stateCode)?.name ?? e.stateCode) : t('hubs.scope.national')} · {t('hubs.classes').replace('{from}', classWord(e.classFrom)).replace('{to}', classWord(e.classTo))}
-                </p>
-                <p className="break-all text-slate/70">
-                  {e.sourceUrl} · {t('hubs.checked').replace('{date}', e.verifiedOn)}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" data-hub-edit className={TAP} disabled={busy} onClick={() => setEditing({ id: e.entryId, form: formOf(e) })}>
-                    {t('hubs.edit')}
-                  </button>
-                  {e.status !== 'published' && (
-                    <button type="button" data-hub-publish className={TAP} disabled={busy} onClick={() => void send({ action: 'publish', entryId: e.entryId }, 'hubs.published')}>
-                      {t('hubs.publish')}
+                  <span className="truncate font-bold">{e.titleEn}</span>
+                </summary>
+                <div className="flex flex-col gap-2 pt-2">
+                  {e.titleHi ? <p lang="hi">{e.titleHi}</p> : <p className="text-slate/70">{t('hubs.noHindi')}</p>}
+                  <p className="whitespace-pre-line">{e.bodyEn}</p>
+                  <p className="text-slate/70">
+                    {e.scope === 'state' ? (INDIAN_STATES.find((s) => s.code === e.stateCode)?.name ?? e.stateCode) : t('hubs.scope.national')} · {t('hubs.classes').replace('{from}', classWord(e.classFrom)).replace('{to}', classWord(e.classTo))}
+                  </p>
+                  <p className="break-all text-slate/70">
+                    {e.sourceUrl} · {t('hubs.checked').replace('{date}', e.verifiedOn)}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" data-hub-edit className={TAP} disabled={busy} onClick={() => setEditing({ id: e.entryId, form: formOf(e) })}>
+                      {t('hubs.edit')}
                     </button>
-                  )}
-                  {e.status !== 'withdrawn' && (
-                    <button type="button" data-hub-withdraw className={TAP} disabled={busy} onClick={() => void send({ action: 'withdraw', entryId: e.entryId }, 'hubs.withdrawn')}>
-                      {t('hubs.withdraw')}
-                    </button>
-                  )}
+                    {e.status !== 'published' && (
+                      <button type="button" data-hub-publish className={TAP} disabled={busy} onClick={() => void send({ action: 'publish', entryId: e.entryId }, 'hubs.published')}>
+                        {t('hubs.publish')}
+                      </button>
+                    )}
+                    {e.status !== 'withdrawn' && (
+                      <button type="button" data-hub-withdraw className={TAP} disabled={busy} onClick={() => void send({ action: 'withdraw', entryId: e.entryId }, 'hubs.withdrawn')}>
+                        {t('hubs.withdraw')}
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </>
+              </details>
             )}
           </li>
         ))}
       </ul>
-      <div data-hub-new className="flex flex-col gap-3 border-t border-slate/10 pt-3">
-        <h3 className="font-bold">{t('hubs.add.title')}</h3>
+      <Fold data-hub-new="" title={t('hubs.add.title')}>
+        <p>{t('hubs.lead')}</p>
         {fields(adding, setAdding, 'hn')}
         <button type="button" data-hub-add className={`${PRIMARY} self-start`} disabled={busy || !complete(adding)} onClick={() => void send({ action: 'add', ...adding }, 'hubs.added').then((ok) => ok && setAdding(EMPTY))}>
           {t('hubs.add.save')}
         </button>
-      </div>
+      </Fold>
     </section>
   );
 }

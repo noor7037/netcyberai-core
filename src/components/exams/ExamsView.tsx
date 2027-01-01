@@ -16,6 +16,8 @@ import type { PaperExtras } from '@/lib/exams/paper-extras';
 import type { MessageKey } from '@/lib/i18n';
 import { ExamDetail } from './ExamDetail';
 import { ExamJourneyBar } from './ExamJourneyBar';
+import { MakeExam, type FilledExam } from './MakeExam';
+import { MAX_PAPERS } from '@/lib/exams/fill';
 import { emptyPaper, PaperRow, paperPayload, type PaperForm } from './PaperForm';
 import { PRIMARY, SECTION, TAP } from './SchemeParts';
 import { dayWords } from './exam-format';
@@ -40,6 +42,9 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
   const [papers, setPapers] = useState<PaperForm[]>([emptyPaper()]);
   const [adding, setAdding] = useState<{ examId: string; paper: PaperForm } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [byHand, setByHand] = useState(false);
+  // Papers beyond what one request takes (C691): kept here until the second press has added them.
+  const [rest, setRest] = useState<{ examId: string; name: string; papers: FilledExam['papers'] } | null>(null);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   const load = useCallback(async (asked: string | undefined) => {
@@ -77,8 +82,41 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
     setTerm('');
     setExamType(OTHER_EXAM_TYPE);
     setPapers([emptyPaper()]);
+    setByHand(false);
     await load(sessionParam);
     router.replace(listHref());
+  };
+  const makeAll = async (exam: FilledExam) => {
+    if (!data) return;
+    const r = await post('/api/app/exams', { ...exam, sessionId: data.session, papers: exam.papers.slice(0, MAX_PAPERS) });
+    if (!r.ok) return setNote({ ok: false, text: errorWords(r.body) });
+    const name = exam.name.trim();
+    const left = exam.papers.slice(MAX_PAPERS);
+    setRest(left.length ? { examId: String(r.body?.examId ?? ''), name, papers: left } : null);
+    setNote({ ok: true, text: t('ex.make.done', { name }) });
+    await load(sessionParam);
+    router.replace(listHref());
+  };
+  // The second press: each remaining paper through the exam's own "add a paper". One that fails stays, with the rest.
+  const addRest = async () => {
+    if (!rest) return;
+    let left = rest.papers;
+    while (left.length) {
+      const r = await post(`/api/app/exams/${rest.examId}`, { action: 'add_paper', paper: left[0] });
+      setBusy(true);
+      if (!r.ok && r.body?.code !== 'paper_twice') {
+        setNote({ ok: false, text: errorWords(r.body) });
+        break;
+      }
+      left = left.slice(1);
+      setRest({ ...rest, papers: left });
+    }
+    setBusy(false);
+    if (!left.length) {
+      setRest(null);
+      setNote({ ok: true, text: t('ex.make.done', { name: rest.name }) });
+    }
+    await load(sessionParam);
   };
   const change = async (id: string, payload: Record<string, unknown>, done: MessageKey) => {
     const r = await post(`/api/app/exams/${id}`, payload);
@@ -100,6 +138,14 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
     <p role="status" data-exams-note={note.ok ? 'ok' : 'error'} className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>
       {note.text}
     </p>
+  );
+
+  // While papers wait, no second exam is started: making one would forget them.
+  const restBox = rest && (
+    <div data-exam-rest className="flex flex-col items-start gap-2 rounded-md border border-slate/20 bg-off-white px-3 py-2">
+      <p className="font-semibold">{t('c691.exam.rest', { name: rest.name, n: rest.papers.length })}</p>
+      <button type="button" data-exam-add-rest className={PRIMARY} disabled={busy} onClick={() => void addRest()}>{t('c691.exam.addRest', { n: rest.papers.length })}</button>
+    </div>
   );
 
   const open = data.exams.find((e) => e.examId === examId);
@@ -140,6 +186,7 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
   return (
     <div lang={lang} data-exams className="flex flex-col gap-4 text-sm text-slate">
       {noteBox}
+      {restBox}
 
       <details data-exams-how className="rounded-lg border border-slate/10 bg-white p-4">
         <summary className="min-h-[44px] cursor-pointer py-2 text-base font-bold">{t('ex2.how.title')}</summary>
@@ -171,12 +218,12 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-3">
-          {making && data.mayRun && (
+          {making && data.mayRun && !rest && (
             <section data-exam-make className={SECTION}>
               <div className="flex flex-wrap items-center gap-x-1">
                 <h2 className="text-base font-bold">{t('ex.make.title')}</h2>
                 <InfoTip>
-                  <p>{t('ex.make.how')}</p>
+                  <p>{t(byHand ? 'ex.make.how' : 'c691.exam.how')}</p>
                   {sessionLabel && <p className="mt-2">{t('ex.make.inSession', { session: sessionLabel })}</p>}
                 </InfoTip>
               </div>
@@ -186,6 +233,9 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
                   <a href="/app/exams/scheme" className={TAP}>{t('ex.make.openScheme')}</a>
                 </div>
               )}
+              {!byHand && <MakeExam key={data.session ?? 'none'} data={data} parts={parts} busy={busy} onMake={(exam) => void makeAll(exam)} onByHand={() => setByHand(true)} cancelHref={listHref()} />}
+              {byHand && (
+              <>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 <Input id="exam-name" label={t('ex.make.name')} maxLength={120} value={name} onChange={(e) => setName(e.target.value)} />
                 <Select id="exam-term" label={t('ex.make.term')} value={term} onChange={(e) => setTerm(e.target.value)}>
@@ -216,6 +266,8 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
                 </button>
                 <Link href={listHref()} className={TAP}>{t('ex.cancel')}</Link>
               </div>
+              </>
+              )}
             </section>
           )}
 
@@ -263,7 +315,7 @@ export function ExamsView({ examId, step, making = false, show = 'all', sessionP
           </section>
         </div>
 
-        <aside id="exams-waiting" data-exams-to-enter className={`${SECTION} ${data.toEnter.length ? 'order-first lg:order-none' : ''} lg:sticky lg:top-4`}>
+        <aside id="exams-waiting" data-exams-to-enter className={`${SECTION} ${data.toEnter.length && !(making && data.mayRun) ? 'order-first lg:order-none' : ''} lg:sticky lg:top-4`}>
           <div className="flex flex-wrap items-center gap-x-1">
             <h2 className="text-base font-bold">{t('ex.toEnter.title')}</h2>
             <InfoTip>{t('ex.toEnter.how')}</InfoTip>

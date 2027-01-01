@@ -50,6 +50,8 @@ export type SettingDefinition = {
   pinnedRows?: readonly string[];
   // Who may change it. Everyone who can open the module may read it.
   editableBy: readonly SchoolRole[];
+  // One of the few a school sets itself (C690): shown first; the others sit under "More settings".
+  everyday?: true;
   // Changing it affects records already created (shown as a warning).
   affectsExistingRecords?: boolean;
 };

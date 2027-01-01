@@ -1,5 +1,6 @@
 import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { childHelpStrip } from '@/components/children-help/ChildHelpTabs';
 import { GenomeView } from '@/components/genome/GenomeView';
 import { getServerSession } from '@/lib/auth/server-session';
 import { isUuid } from '@/lib/frameworks/custom-fields';
@@ -21,7 +22,7 @@ export default async function LearningGenomePage({ searchParams = {} }: { search
   const classId = isUuid(searchParams.class) ? searchParams.class : null;
   const childId = classId && isUuid(searchParams.child) ? searchParams.child : null;
   return (
-    <ModulePage moduleId="learning-genome" help="read-a-learning-genome" tour="learning-genome" title={t(lang, 'gn.page.title')} purpose={t(lang, 'gn.page.purpose')}>
+    <ModulePage moduleId="learning-genome" notice={await childHelpStrip('learning-genome')} help="read-a-learning-genome" tour="learning-genome" title={t(lang, 'c690.tab.learning-genome')} purpose={t(lang, 'gn.page.purpose')}>
       <WordsProvider words={pageWords(lang, '/app/learning-genome')}>
       <GenomeView initialClass={classId} initialChild={childId} />
       </WordsProvider>

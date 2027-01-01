@@ -11,6 +11,7 @@ import { TutorsTile } from '@/components/family/TutorsTile';
 import { FamIcon } from '@/components/family/FamIcon';
 import { Button } from '@/components/family/ui/Button';
 import { HomeAsk } from '@/components/family/ui/HomeAsk';
+import { JoinWaiting } from '@/components/family/school/JoinWaiting';
 import { LinkRow } from '@/components/family/ui/LinkRow';
 import { SubjectGrid } from '@/components/family/ui/SubjectGrid';
 import { classSubjects } from '@/lib/family/catalog';
@@ -118,6 +119,7 @@ export default async function FamilyHomePage() {
   return (
     <div lang={lang} data-fam-motion={settings.motion ? undefined : 'off'} className="flex min-h-screen flex-col">
       <FamilyHeader w={familyWords(lang, KEYS)} child={child} children={page.children} news={news?.total ?? 0} />
+      <JoinWaiting />
       <main className="fam-page">
         {plan && offlineOn && plan.items.length > 0 && <PlanAutoSave childId={child.childId} items={plan.items.filter((i) => !lessonParts(i.topicKey)).map((i) => ({ topicKey: i.topicKey, done: i.done }))} />}
         {plan ? (

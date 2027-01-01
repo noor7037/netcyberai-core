@@ -28,6 +28,8 @@ type Sql = Pick<PoolClient, 'query'>;
 export { SchoolLinkGoneError };
 export { readSchoolPaper, readSchoolPagePicture, readSchoolReportCard, readSchoolHpc, PictureUnavailableError, ReportCardUnavailableError, type ReadAs } from './marking';
 import type { ReadAs } from './marking';
+// C689: leave, complaints and event answers, told as the guardian.
+export { answerEvent, raiseComplaint, readTold, takeBackLeave, tellLeave, type ComplaintResult, type LeaveResult } from './tell';
 // W20-A: fees, read and paid as the guardian.
 export { claimFamilyPayment, readFamilyFees, readFeeReminderFeed, startFamilyPayment } from './fees';
 
@@ -325,9 +327,9 @@ async function classNotices(db: Sql, studentId: string, today: string): Promise<
 // one stays, marked cancelled, so the family knows). Drafts are never read.
 async function classEvents(db: Sql, studentId: string, today: string): Promise<SchoolEvent[]> {
   const { rows } = await db.query(
-    `select e.title, e.details, e.held_on::text as held_on, to_char(e.starts_at, 'HH24:MI') as starts_at,
+    `select e.event_id, a.answer, public.guardian_self('events') is not null as can_answer, e.title, e.details, e.held_on::text as held_on, to_char(e.starts_at, 'HH24:MI') as starts_at,
             e.status = 'cancelled' as cancelled, cardinality(e.class_ids) = 0 as whole_school
-       from school_events e
+       from school_events e left join public.guardian_event_answers() a on a.event_id = e.event_id
       where e.invited_at is not null and e.held_on >= $2::date
         and e.school_id = (select s.school_id from students s where s.student_id = $1)
         and (cardinality(e.class_ids) = 0 or (select s.class_id from students s where s.student_id = $1) = any (e.class_ids))
@@ -335,7 +337,10 @@ async function classEvents(db: Sql, studentId: string, today: string): Promise<S
       limit 5`,
     [studentId, today]
   );
-  return (rows as { title: string; details: string; held_on: string; starts_at: string | null; cancelled: boolean; whole_school: boolean }[]).map((r) => ({
+  return (rows as { event_id: string; answer: 'yes' | 'no' | null; can_answer: boolean; title: string; details: string; held_on: string; starts_at: string | null; cancelled: boolean; whole_school: boolean }[]).map((r) => ({
+    eventId: r.event_id,
+    answer: r.answer,
+    canAnswer: r.can_answer,
     title: r.title,
     details: r.details,
     heldOn: r.held_on,
