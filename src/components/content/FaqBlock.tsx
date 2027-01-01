@@ -5,7 +5,8 @@ export interface FaqItem {
   answer: string;
 }
 
-export function FaqBlock({ items }: { items: FaqItem[] }) {
+// `language`: the questions' own language, when it is not the site's English (a Hindi guide).
+export function FaqBlock({ items, language }: { items: FaqItem[]; language?: 'hi' }) {
 
   return (
     <div className="space-y-3">
@@ -19,7 +20,7 @@ export function FaqBlock({ items }: { items: FaqItem[] }) {
       ))}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd(items)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd(items, language)) }}
       />
     </div>
   );

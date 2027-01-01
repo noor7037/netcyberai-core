@@ -430,6 +430,12 @@ def check_llms_txt(base_url: str) -> list[Problem]:
 # ---------------------------------------------------------------------
 
 
+def blog_source(route: str) -> str:
+    """The source file of a blog post's route, or nothing for any other route."""
+    file = BLOG_CONTENT_DIR / f"{route.rsplit('/', 1)[-1]}.ts"
+    return file.read_text(encoding="utf-8") if route.startswith("/blog/") and file.exists() else ""
+
+
 def route_schema_requirements(route: str) -> dict[str, bool]:
     is_home = route in ("/", "/company")
     is_feature = route.startswith("/features/")
@@ -438,8 +444,9 @@ def route_schema_requirements(route: str) -> dict[str, bool]:
         "Organization": True,  # every page
         "WebSite": True,  # every page (sitewide via layout)
         "BreadcrumbList": not is_home,  # every non-home page
-        "FAQPage": route in FAQ_FIXED_ROUTES or is_feature or is_blog_post,
-        "Article": is_blog_post,
+        # A guide in the newer format may have no questions; then it must carry no FAQPage either (analyze_page).
+        "FAQPage": route in FAQ_FIXED_ROUTES or is_feature or (is_blog_post and not re.search(r"^  faqs: \[\],", blog_source(route), re.M)),
+        "BlogPosting": is_blog_post,
         "SoftwareApplication": route in ("/", "/pricing"),
     }
 
@@ -588,8 +595,10 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
 
     # 3. Locale ---------------------------------------------------------
     locale_contents = meta_content(p.metas, property="og:locale")
-    # The Hindi landing pages under /hi are Hindi (C663); every other page is English.
-    expected_locale = "hi_IN" if route == "/hi" or route.startswith("/hi/") else "en_IN"
+    # The Hindi landing pages under /hi (C663) and a guide whose file says `language: 'hi'` are Hindi; every other page
+    # is English.
+    hindi = route == "/hi" or route.startswith("/hi/") or re.search(r"^  language: 'hi',", blog_source(route), re.M)
+    expected_locale = "hi_IN" if hindi else "en_IN"
     if locale_contents != [expected_locale]:
         problems.append(Problem(route, "og:locale", expected_locale, str(locale_contents)))
 
@@ -625,8 +634,9 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
         faq_blocks = [b for b in parsed_blocks if b.get("@type") == "FAQPage"]
         if faq_blocks:
             n = len(faq_blocks[0].get("mainEntity", []))
-            if not (4 <= n <= 6):
-                problems.append(Problem(route, "FAQPage question count", "4-6", str(n)))
+            fewest = 2 if "standard: 2," in blog_source(route) else 4
+            if not (fewest <= n <= 6):
+                problems.append(Problem(route, "FAQPage question count", f"{fewest}-6", str(n)))
 
     if reqs["SoftwareApplication"]:
         sa_blocks = [b for b in parsed_blocks if b.get("@type") == "SoftwareApplication"]

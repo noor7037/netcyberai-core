@@ -1,0 +1,5 @@
+// The parents posts, one line each. Add yours at the end (docs/website/BLOG_WRITING.md); the order does not matter.
+export { weeklyConfidenceBriefDinnerTableQuestions } from '../weekly-confidence-brief-dinner-table-questions';
+export { whyParentsDontCheckSchoolApps } from '../why-parents-dont-check-school-apps';
+export { howToMeasureWhatParentsActuallyOpen } from '../how-to-measure-what-parents-actually-open';
+export { schoolNoticesPaperDiaryToWhatsapp } from '../school-notices-paper-diary-to-whatsapp';

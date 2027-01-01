@@ -1,0 +1,5 @@
+// The exams posts, one line each. Add yours at the end (docs/website/BLOG_WRITING.md); the order does not matter.
+export { attendanceRecoveryPlanForExamEligibility } from '../attendance-recovery-plan-for-exam-eligibility';
+export { examResultAnalysisForTeachers } from '../exam-result-analysis-for-teachers';
+export { personalBestVsTop3Recognition } from '../personal-best-vs-top-3-recognition';
+export { schoolAttendanceAlertsWithoutSpammingParents } from '../school-attendance-alerts-without-spamming-parents';
