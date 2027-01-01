@@ -4,3 +4,4 @@ export { admissionSeasonCapacityAndRevenue } from '../admission-season-capacity-
 export { digitalTcCharacterCertificateWorkflow } from '../digital-tc-character-certificate-workflow';
 export { post as admissionOpenMessagesForSchool202728 } from '../admission-open-messages-for-school-2027-28';
 export { post as schoolAdmissionFormFormat } from '../school-admission-form-format';
+export { post as duplicateTransferCertificateLostTc } from '../duplicate-transfer-certificate-lost-tc';
