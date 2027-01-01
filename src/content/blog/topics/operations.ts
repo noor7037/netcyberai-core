@@ -9,3 +9,4 @@ export { post as schoolManagementSoftwareCostIndia } from '../school-management-
 export { post as howToChooseSchoolManagementSoftwareIndia } from '../how-to-choose-school-management-software-india';
 export { post as schoolErpVsAppVsEcosystem } from '../school-erp-vs-app-vs-ecosystem';
 export { post as schoolManagementSoftwareKaiseChune } from '../school-management-software-kaise-chune';
+export { post as newAcademicSessionChecklistPrincipal } from '../new-academic-session-checklist-principal';
