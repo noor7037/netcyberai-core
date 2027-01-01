@@ -1,95 +1,171 @@
-import type { BlogPost } from '../contract';
+import type { GuidePost } from '../contract';
 
-export const digitalTcCharacterCertificateWorkflow: BlogPost = {
+export const post: GuidePost = {
+  standard: 2,
   slug: 'digital-tc-character-certificate-workflow',
-  title: 'Digital TC & Character Certificate Workflow',
+  title: 'TC Process in a School Office: From Request to Handover',
   description:
-    'How a transfer, character, or bonafide certificate request moves through a school — from application to a signed PDF delivered on WhatsApp, start to finish.',
+    'How a school office should handle a transfer certificate: who does each step, in how many days, a request register to copy, checks and messages for parents.',
+  line: 'Six steps, one name and one date at each, so no TC sits on a desk.',
+  keyword: 'transfer certificate process in school office',
+  topic: 'records',
+  audience: 'school office staff and principals',
+  language: 'en',
   publishedOn: '2026-09-16',
+  updatedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '6', label: 'steps, with a name at each' },
   answerFirst:
-    'A digital TC or character certificate workflow moves a request through five stages — applied, finance clearance, remarks, principal signed, delivered — instead of a paper file that can sit on a desk for weeks. The finished certificate is a signed PDF sent straight to WhatsApp, carrying a QR code a receiving college or employer can verify independently.',
+    'A transfer certificate should move through 6 steps: request received, record checked, certificate prepared, signed, handed over, and register closed. Give each step one named person and one day, write both in a request register, and tell the parent the collection date on the day they apply. Most delays are waiting, not work.',
+  atAGlance: [
+    { label: 'Who can hold it up', value: 'The fee counter, the class teacher, the principal’s table. Name a person for each' },
+    { label: 'Our suggestion for the time', value: 'Three working days from the request to the parent’s hand' },
+    { label: 'What the RTE Act says on time', value: 'The head of the last school shall issue the TC immediately, for a child in elementary classes moving school[^1]' },
+    { label: 'Who signs, in CBSE schools', value: 'The head of the school the child last attended[^2]' },
+    { label: 'After it is given', value: 'Close it in the register, in UDISE+ and, for CBSE, on the school’s website[^3]' },
+  ],
   body: [
+    { type: 'heading', text: 'Who does what, and by when?' },
     {
       type: 'paragraph',
-      text: 'A Transfer Certificate, Character Certificate, or Bonafide Certificate request touches at least three people at most schools: the accountant, who has to confirm there is no pending fee balance; a class teacher or the principal, who adds remarks; and the principal again, who signs off. When this lives in a paper register, a request can sit for weeks with no one quite sure whose desk it is on. A digital workflow does not change who is involved — it changes whether the request is ever actually lost.',
+      text: 'Filling a TC takes ten minutes when the register is right. The rest of the week goes in waiting: for a remark, for a signature, for someone to notice the file. So do not begin with a better format. Begin with this table on the office wall, with your own names in it.',
     },
     {
-      type: 'heading',
-      text: 'The five stages',
+      type: 'table',
+      caption: 'The six steps',
+      columns: ['Step', 'Who', 'By', 'It is done when'],
+      rows: [
+        ['1. Request received', 'Front office', 'Day 1, at the counter', 'The parent has a request number and a collection date'],
+        ['2. Record checked', 'Office clerk', 'Day 1', 'Name, parents’ names, birth date and class match the admission register'],
+        ['3. Certificate prepared', 'Office clerk', 'Day 2', 'The next TC number is used and the draft is read by a second person'],
+        ['4. Signed and sealed', 'Principal', 'Day 2, at one fixed time', 'Signature, seal and date of issue are on it'],
+        ['5. Handed over', 'Front office', 'Day 3', 'The parent has read it and signed the counterfoil'],
+        ['6. Register closed', 'Office clerk', 'Day 3', 'Admission register, UDISE+ and the website are updated'],
+      ],
+      note: 'The days are our suggestion, not a rule. Step 4 needs a fixed time, such as 1 pm daily. Files wait longest where no time is set.',
+    },
+    { type: 'heading', text: 'What should the request register look like?' },
+    {
+      type: 'paragraph',
+      text: 'One line for one request, in a bound register or a sheet. The last two columns are what most schools leave out, and they are the ones that answer a parent on the phone.',
     },
     {
-      type: 'list',
+      type: 'table',
+      caption: 'Request register, filled as an example',
+      columns: ['No.', 'Asked on', 'Child and class', 'Certificate', 'Promised for', 'Now with', 'Since'],
+      rows: [
+        ['R-31', '3 March', 'Child A, Class 5', 'TC', '6 March', 'Principal, for signature', '4 March'],
+        ['R-32', '3 March', 'Child B, Class 10', 'Character', '5 March', 'Ready at the counter', '4 March'],
+        ['R-33', '4 March', 'Child C, Class 8', 'TC', '9 March', 'Clerk: birth date differs from the register', '4 March'],
+      ],
+      note: 'Every evening read only the “Since” column. Anything older than two days gets a phone call, not a reminder slip.',
+      wide: true,
+    },
+    { type: 'heading', text: 'What do you check before you type?' },
+    {
+      type: 'checklist',
+      title: 'Two minutes with the admission register open',
       items: [
-        'Applied — a parent or student submits the request',
-        'Finance clearance — the accountant confirms no fee balance is outstanding',
-        'Remarks — the class teacher or principal adds any required notes',
-        'Principal signed — final review and sign-off',
-        'Delivered — a signed PDF is generated and sent on WhatsApp',
+        'The request is signed by the parent or guardian on your record, or carries a letter from them.',
+        'The child’s name and both parents’ names are copied from the register, letter for letter, not from the request.',
+        'Date of birth is written in figures and in words, and the two agree.',
+        'Class last studied, result and whether promoted come from the result register.',
+        'The last day of attendance comes from the attendance register. It is not always the day of the request.',
+        'The PEN is on the certificate or on a slip with it, because the new school will ask for it.',
+        'No TC has already been given for this child. A second one is a duplicate and must say so.[^2]',
       ],
     },
     {
-      type: 'paragraph',
-      text: 'Structuring the process this way, as described on our [digital TC and certificate pipeline page](/features/digital-tc-character-bonafide-pipeline), means every request has exactly one stage it is sitting at, and exactly one person whose action moves it forward. That is a small change on paper, but it is the difference between a principal seeing a queue of three pending requests and a parent calling the office to ask what happened to theirs.',
+      type: 'tool',
+      slug: 'transfer-certificate-generator',
+      text: 'Makes a clean TC in your browser, in the common format or with CBSE-style fields, ready to print on your letterhead. It does not keep a register, so write the number in yours.',
     },
+    { type: 'heading', text: 'What about unpaid fees?' },
     {
-      type: 'heading',
-      text: 'Why finance clearance is a stage, not an assumption',
-    },
-    {
-      type: 'paragraph',
-      text: 'Issuing a Transfer Certificate while a fee balance is outstanding is a common source of dispute once a student has already left for another school. Building finance clearance in as an explicit stage — rather than trusting that someone remembered to check — catches this before the certificate goes out. A principal can still override it for a genuine reason, and that override should be recorded, not silent, so there is a record of why an exception was made.',
-    },
-    {
-      type: 'heading',
-      text: 'Verifying a certificate without blockchain',
+      type: 'callout',
+      kind: 'legal',
+      title: 'We give no view on this, and here is why',
+      text: 'The rules do not read the same. CBSE’s admission rules speak of a TC on payment of all dues.[^2] The RTE Act, for elementary classes, says the head shall issue it immediately, and that delay can bring disciplinary action.[^1] State rules and court orders add more. We are not lawyers and give no view here. Until you have advice of your own, the person who decides is your principal, with the district education office. Do not leave it to the clerk at the counter.',
     },
     {
       type: 'paragraph',
-      text: 'Certificate verification is often pitched as a blockchain problem, but the actual requirement is simpler: a receiving college or employer needs a way to confirm a certificate is genuine without calling the school. A signed digital claim behind a QR code solves this without a third-party ledger, a token, or a wallet — the QR code resolves to a verification page that checks a cryptographic signature created by the school. The complexity that blockchain credentials add — a distributed ledger, a token standard, ongoing infrastructure — solves a problem this simpler approach already solves.',
+      text: 'Whatever you decide, keep two things apart. The fee office tells the principal the balance on day 1, on paper, with the amount. The certificate goes on through its steps. Then nobody finds out on day 3 that a file was quietly kept back, and the principal decides once, with the facts in hand.',
+    },
+    { type: 'heading', text: 'How is a character certificate different?' },
+    {
+      type: 'list',
+      items: [
+        '**It needs a person who knows the child.** The class teacher writes one line, the principal signs. Keep it to what the school saw: conduct, attendance, duties held.',
+        '**It is often needed the same day**, for a form or an interview. Keep blanks ready and the seal unlocked at a fixed hour.',
+        '**It does not end anything.** The child may still be studying with you, so nothing changes in the admission register.',
+        '**It must not carry a surprise.** If a teacher cannot write something good and true, the principal speaks to the parent first.',
+      ],
+    },
+    { type: 'heading', text: 'What should the parent be told?' },
+    {
+      type: 'message',
+      title: 'On the day of the request',
+      when: 'Before the parent leaves the counter.',
+      en: 'Dear [parent’s name],\nWe have received your request for the transfer certificate of [child’s name], Class [class]. Request no. [number].\n\nIt will be ready on [date]. Please come between [time] and [time] with this message and an identity card.\n\nIf anything is missing we will call you by [date].\n[School name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम], कक्षा [कक्षा] की टीसी के लिए आपका आवेदन मिल गया है। आवेदन नंबर [नंबर]।\n\nटीसी [तारीख] को तैयार मिलेगी। [समय] से [समय] के बीच यह मैसेज और अपना पहचान पत्र लेकर आएँ।\n\nकोई कागज़ कम हुआ तो हम [तारीख] तक आपको फ़ोन करेंगे।\n[स्कूल का नाम]',
     },
     {
-      type: 'paragraph',
-      text: 'The one part of this that has to be handled carefully is the signing key itself. It should live and rotate on the server side only — never shipped to a browser, never embedded inside the PDF, never held on a device at the school. A signing key on a school-side laptop is one lost laptop away from a forged certificate.',
+      type: 'message',
+      title: 'When it will be late',
+      when: 'Before the promised day, never after it.',
+      en: 'Dear [parent’s name],\nThe transfer certificate of [child’s name] will take until [new date]. The reason: [one plain line].\n\nIf the new school needs something before that, tell us and we will give you a letter today saying that the certificate is being prepared.\n[Name], [phone number]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम] की टीसी [नई तारीख] तक मिल पाएगी। कारण: [एक सीधी लाइन]।\n\nनए स्कूल को उससे पहले कुछ चाहिए तो बताइए, हम आज ही लिखकर दे देंगे कि टीसी बन रही है।\n[नाम], [फ़ोन नंबर]',
+    },
+    { type: 'heading', text: 'What is left after the parent goes home?' },
+    {
+      type: 'steps',
+      title: 'Closing the file',
+      items: [
+        { title: 'Keep the signed counterfoil', text: 'Or a photocopy with the parent’s signature, the date and the name of whoever collected it.' },
+        { title: 'Write it in the admission register', text: 'TC number, date, and the class the child left from. This line answers a duplicate request ten years later.' },
+        { title: 'Mark it in UDISE+', text: 'The new school cannot bring in the child’s record until you do. Our [progression guide](/blog/udise-plus-student-progression-steps) shows the button.' },
+        { title: 'Update the website, if you are a CBSE school', text: 'CBSE’s list of things to keep on a school’s website includes copies of transfer certificates issued.[^3]' },
+        { title: 'Take the child off every other list', text: 'The class WhatsApp list, the bus list and next month’s fee reminders.' },
+      ],
     },
     {
-      type: 'heading',
-      text: 'Delivery matters as much as the certificate itself',
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot the office picks the child and the certificate fills itself from the record, takes the next number and carries a QR code anyone can scan to see if it is valid. Each request shows as requested, issued, ready or collected.',
+      href: '/features/digital-tc-character-bonafide-pipeline',
+      label: 'See certificates',
     },
-    {
-      type: 'paragraph',
-      text: 'A certificate that is ready but sitting in a folder waiting for someone to print it is not meaningfully different from a paper process. Sending the finished, signed PDF directly to the parent’s WhatsApp closes the loop the same way [WhatsApp fee reminders](/blog/automate-school-fee-reminders-whatsapp-upi-india) do — the document reaches the person who needs it without a second trip to the school office.',
-    },
-    {
-      type: 'heading',
-      text: 'What this does not solve',
-    },
-    {
-      type: 'paragraph',
-      text: 'A digital pipeline does not remove the human judgment involved in remarks or in a principal’s sign-off — nor should it. It also does not retroactively fix a backlog of paper requests already in progress; it only prevents new ones from getting lost the same way. If your school is also digitizing fee records, see our guide on [Haryana’s Form 6 filing requirement](/blog/haryana-form-6-fee-hike-compliance-guide), which covers a related but separate compliance obligation around fee structures.',
-    },
+  ],
+  hindiSummary: [
+    'टीसी के छह कदम हैं: आवेदन, रिकॉर्ड का मिलान, तैयार करना, दस्तखत, सौंपना और रजिस्टर बंद करना। हर कदम पर एक नाम और एक तारीख लिखिए।',
+    'आवेदन के दिन ही अभिभावक को बता दीजिए कि टीसी किस तारीख को मिलेगी।',
+    'नाम और जन्म तिथि दाखिला रजिस्टर से उतारिए, आवेदन पत्र से नहीं।',
+    'बकाया फीस और टीसी पर हम कोई कानूनी राय नहीं दे रहे। वकील का जवाब आना बाकी है। फ़ैसला प्रिंसिपल, ज़िला शिक्षा कार्यालय से पूछकर करें।',
+    'टीसी देने के बाद UDISE+ में भी दर्ज कीजिए, नहीं तो नया स्कूल बच्चे का रिकॉर्ड नहीं ला पाएगा।',
   ],
   faqs: [
     {
-      question: 'Can a certificate be issued if the student still owes fees?',
-      answer:
-        'The finance clearance stage exists specifically to surface this before a certificate is signed. A principal can still override it for a genuine reason, and that override is recorded rather than silent.',
+      question: 'We gave a TC with a mistake in it. What now?',
+      answer: 'Ask for it back, mark it cancelled in the register with the reason, and issue a fresh one with a new number. Do not correct it with a pen and a second signature, because the next school may refuse it.',
     },
     {
-      question: 'How does a college or employer actually verify the certificate?',
-      answer:
-        'The PDF carries a QR code linking to a verification page that checks a school-signed digital claim — no blockchain, no app to install, no account to create.',
+      question: 'Who may collect the certificate?',
+      answer: 'The parent or guardian on your record. Anyone else brings a signed letter from that parent and an identity card, and signs the counterfoil in their own name.',
     },
     {
-      question: 'Where is the school’s signing key stored?',
-      answer:
-        'Server-side only, held and rotated by the platform. It is never shipped to a client device, embedded in the PDF, or exposed in a browser.',
-    },
-    {
-      question: 'Does this work for Bonafide and Character certificates too, or only Transfer Certificates?',
-      answer:
-        'The same five-stage structure applies to all three certificate types, since the underlying problem — a request moving through clearance, remarks, and sign-off — is the same regardless of which certificate is being issued.',
+      question: 'Can the office send the TC by WhatsApp?',
+      answer: 'A photo helps the family to fill a form early. The signed paper is still what most schools ask to see, so hand it over as well.',
     },
   ],
-  sources: [],
-  caseStudy: null,
+  sources: [
+    { label: 'Right of Children to Free and Compulsory Education Act, 2009, section 5 (PDF)', publisher: 'India Code', url: 'https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf', checkedOn: '2027-01-01' },
+    { label: 'Admission of students to a school, transfer and migration', publisher: 'CBSE', url: 'https://www.cbse.gov.in/cbsenew/admission.html', checkedOn: '2027-01-01' },
+    { label: 'Circular 03/2021: what affiliated schools keep on their website (PDF)', publisher: 'CBSE, 5 March 2021', url: 'https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Need the formats too?',
+    text: 'See what goes on a TC, a bonafide, a character certificate and the others, line by line.',
+    href: '/blog/school-certificate-formats-guide',
+    label: 'Open the format guide',
+  },
 };

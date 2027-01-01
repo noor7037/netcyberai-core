@@ -140,7 +140,7 @@ const planningTools: FreeTool[] = [
       { question: 'Are concessions and RTE seats counted as leakage?', answer: 'No. A concession you agreed to is not a leak. Leave those students out of the count, or lower the average fee to what you really expect.' },
     ],
     keywords: ['school fee collection problems', 'fee recovery strategy for schools', 'how to reduce fee defaulters', 'fee leakage in schools'],
-    blogSlug: 'fee-recovery-sequence-d3-to-d7-playbook',
+    blogSlug: 'automate-school-fee-reminders-whatsapp-upi-india',
     product: { text: 'SchoolingRoot is built so each family gets its own reminder and payment link on WhatsApp, receipts follow the payment, and the overdue list updates itself. Ask us which parts are live for your school today.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
   },
   {
@@ -173,7 +173,7 @@ const planningTools: FreeTool[] = [
       { question: 'Can two people work on the same follow-up list?', answer: 'One at a time. The list stays in this tab, or on this computer if you tick Keep on this device. To hand it over, save it as a CSV and let the other person open that file.' },
     ],
     keywords: ['school fee follow up register', 'fee defaulter list format', 'promise to pay tracker', 'school fee recovery follow up'],
-    blogSlug: 'fee-recovery-sequence-d3-to-d7-playbook',
+    blogSlug: 'automate-school-fee-reminders-whatsapp-upi-india',
     product: { text: 'In SchoolingRoot a promise to pay is matched to the payment when it reaches the school’s bank, reminders go one family at a time, and hardship requests go to a named person.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
   },
   {
