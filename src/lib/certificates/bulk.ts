@@ -1,5 +1,6 @@
 import { parseCsv, rowsToRecords } from '@/lib/import/csv';
 import { SCHOOL_FIELDS, missingRequired, type CertDef, type CertDoc, type CertField, type CertRows, type CertTable, type CertValues } from './definitions';
+import { isAbsent } from './sheet/data';
 import { formatDate, parseIsoDate } from './words';
 
 // Many certificates at once from a CSV (the studio's "Make many at once").
@@ -15,7 +16,7 @@ export const BULK_LIMIT = { desktop: 200, phone: 50 } as const;
 
 // The school's details and the signatory come from the studio's own steps
 // for the whole batch, never from the file.
-export const SCHOOL_IDS = new Set([...SCHOOL_FIELDS.map((f) => f.id), 'signName', 'signTitle']);
+export const SCHOOL_IDS = new Set([...SCHOOL_FIELDS.map((f) => f.id), 'signName', 'signTitle', 'board', 'udise', 'schoolNameHi']);
 
 // Fields that are usually the same for every certificate in a batch. When
 // the file has no column for one of them, the value typed in step 3 is
@@ -101,7 +102,7 @@ export function selectDefaults(def: CertDef): CertValues {
 // The fields a row of the file holds: the type's own fields, less the
 // school's and the number issued in sequence.
 export function rowFields(def: CertDef): CertField[] {
-  return def.fields.filter((f) => !SCHOOL_IDS.has(f.id) && !(numbersInSequence(def) && f.id === def.numberField));
+  return def.fields.filter((f) => !f.appOnly && !SCHOOL_IDS.has(f.id) && !(numbersInSequence(def) && f.id === def.numberField));
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -154,7 +155,7 @@ export function toPlainNumber(s: string): string | null {
   return /^-?\d+(\.\d+)?$/.test(t) ? t : null;
 }
 
-function cleanCell(f: Pick<CertField, 'label' | 'kind' | 'options' | 'max'>, raw: string, problems: string[]): string {
+function cleanCell(f: Pick<CertField, 'label' | 'kind' | 'options' | 'max'> & { absent?: boolean }, raw: string, problems: string[]): string {
   const s = raw.trim();
   if (!s) return '';
   if (f.kind === 'date') {
@@ -163,8 +164,9 @@ function cleanCell(f: Pick<CertField, 'label' | 'kind' | 'options' | 'max'>, raw
     return iso ?? '';
   }
   if (f.kind === 'number') {
+    if (f.absent && isAbsent(s)) return 'AB';
     const n = toPlainNumber(s);
-    if (n === null) problems.push(`${f.label}: write a number`);
+    if (n === null) problems.push(`${f.label}: write a number${f.absent ? ', or AB for absent' : ''}`);
     return n ?? '';
   }
   if (f.kind === 'select') {
@@ -287,7 +289,7 @@ export function buildBatch(table: string[][], base: CertDoc, limit: number, issu
     for (const t of def.tables ?? []) rows[t.id] = BATCH_TABLES.has(t.id) && !tablesInFile.has(t.id) ? (base.rows[t.id] ?? []).map((x) => ({ ...x })) : [];
     const cells: Record<string, Record<number, Record<string, string>>> = {};
     for (const [key, t] of cellCols) {
-      const v = cleanCell({ label: `${t.col.label} ${t.n}`, kind: t.col.kind, max: 60 }, r[key] ?? '', problems);
+      const v = cleanCell({ label: `${t.col.label} ${t.n}`, kind: t.col.kind, max: 60, absent: t.col.absent }, r[key] ?? '', problems);
       ((cells[t.table.id] ??= {})[t.n] ??= {})[t.col.id] = v;
     }
     for (const [tid, byN] of Object.entries(cells)) {
