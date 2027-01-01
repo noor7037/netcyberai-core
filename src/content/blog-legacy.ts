@@ -7,7 +7,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'connect-ai-assistant-to-school-data-safely': { figure: '7', label: 'questions to ask first', line: 'Who signs in, what leaves the school and who approves.' },
   'exam-result-analysis-for-teachers': { figure: 'A to E', label: 'and who needs help first', line: 'Turn a marks sheet into three useful lists.' },
   'fair-teacher-workload-and-substitution': { figure: 'Hours', label: 'not only periods', line: 'Count the real week, then share cover by a written rule.' },
-  'school-attendance-alerts-without-spamming-parents': { figure: '1', label: 'calm message, one child', line: 'What to tell the principal, the teacher and the parent.' },
   'school-capacity-and-section-planning': { figure: 'Seats', label: 'by floor area', line: 'Safe seats per room, sections per class and teachers needed.' },
   'school-certificate-formats-guide': { figure: 'TC', label: 'and six more formats', line: 'What each certificate must carry, field by field.' },
   'school-cost-per-student-and-break-even-fee': { figure: '₹', label: 'cost per student', line: 'Find the fee at which the year breaks even.' },
