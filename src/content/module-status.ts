@@ -54,7 +54,7 @@ export const moduleStatus: Record<ModuleId, { status: ModuleStatus; note: string
   pulse: { status: 'partial', note: 'One tap “taught today” prepares the day’s message in English, Hindi and Hinglish with the homework; a person sends it to the class’s guardians, “Understood” and “Needs help” replies are counted, and “Needs help” opens a follow-up for the child’s teacher. Messages reach parents once the school’s WhatsApp is switched on (Meta approval); until then the school sees everything in the app.' },
   ptm: { status: 'partial', note: 'Meeting slots for class teachers and, when chosen, subject teachers; an invitation, booking a slot by reply, a reminder the day before and attendance at the meeting. Messages reach parents once the school’s WhatsApp is switched on (Meta approval); until then the school sees everything in the app.' },
   proxy: { status: 'partial', note: 'When a teacher is on approved leave, the app lists their periods and the teachers who are free, and the office assigns cover with one tap; the substitute sees it in the app, not by a message.' },
-  'help-center': { status: 'live', note: 'Step-by-step guides in English and Hindi, inside the school app and on the website.' },
+  'help-center': { status: 'live', note: 'Step-by-step guides in English and Hindi, inside the school app.' },
   'raise-ticket': { status: 'live', note: 'A school raises a ticket with a screenshot; SchoolingRoot answers in the app.' },
 };
 

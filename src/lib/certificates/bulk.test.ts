@@ -135,7 +135,7 @@ describe('buildBatch', () => {
   it('never fills a personal choice or a person’s details from step 3', () => {
     const table = csv([['studentName', 'admissionNo', 'parentName', 'className', 'year', 'purpose', 'issueDate'], ['Asha', 'A-1', 'P', '7', '2026-27', 'x', '2026-09-27']]);
     const b = buildBatch(table, baseDoc('bonafide', { number: '1', relation: 'son', dob: '2013-01-01' }), BULK_LIMIT.desktop);
-    expect(b.rows[0].problems).toContain('Student is the: use one of son, daughter, ward');
+    expect(b.rows[0].problems).toContain('Student is the: use one of ward, son, daughter');
     expect(b.rows[0].doc.values.dob).toBe('');
   });
 

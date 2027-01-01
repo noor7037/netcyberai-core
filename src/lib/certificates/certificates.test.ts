@@ -31,6 +31,17 @@ describe('words', () => {
 });
 
 describe('certificates', () => {
+  it('a character certificate says nothing about discipline unless the school typed it', () => {
+    const draw = (discipline: string) => {
+      const d = docFor('character');
+      return renderCertificateSvg({ ...d, values: { ...d.values, discipline } });
+    };
+    expect(draw('')).not.toMatch(/disciplinar/i);
+    expect(draw('Checked')).toContain('Checked');
+  });
+  it('never guesses whose son or daughter a student is', () => {
+    for (const t of ['bonafide', 'study']) expect(CERT_DEFS.find((d) => d.type === t)!.fields.find((f) => f.id === 'relation')!.options![0]).toBe('ward');
+  });
   it('defines all seven documents with unique slugs and allowed templates', () => {
     expect(CERT_DEFS.map((d) => d.type).sort()).toEqual(['achievement', 'bonafide', 'character', 'fee-receipt', 'marksheet', 'study', 'transfer']);
     expect(new Set(CERT_DEFS.map((d) => d.slug)).size).toBe(7);

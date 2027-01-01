@@ -6669,7 +6669,7 @@ export const hi: Record<keyof typeof en, string> = {
   'crt.field.period': 'स्कूल में कौन-से साल',
   'crt.field.periodHelp': 'जैसे: 2019-20 से 2025-26',
   'crt.field.discipline': 'अनुशासन संबंधी टिप्पणी',
-  'crt.field.disciplineHelp': 'ख़ाली छोड़ें तो प्रमाणपत्र पर लिखा जाता है कि कोई अनुशासनात्मक कार्रवाई दर्ज नहीं है।',
+  'crt.field.disciplineHelp': 'जैसा आप लिखेंगे वैसा ही छपेगा। ख़ाली छोड़ें तो प्रमाणपत्र इस बारे में कुछ नहीं कहता।',
   'crt.field.optional': '(अगर हो)',
   'crt.field.choose': 'चुनें',
   'crt.year.printed': 'छपने वाला स्कूल वर्ष: {year}',

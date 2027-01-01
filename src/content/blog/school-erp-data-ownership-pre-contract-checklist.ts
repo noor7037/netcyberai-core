@@ -51,7 +51,7 @@ export const schoolErpDataOwnershipPreContractChecklist: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'Ask how access is restricted between roles — can a teacher see another teacher’s private performance notes, can a parent see another family’s fee balance, can front-desk staff see salary data mixed in with student records. The important follow-up question is not whether the answer is "no," but *where* that "no" is enforced. A restriction enforced only in the app’s screens can be bypassed by a bug or a direct database query; a restriction enforced at the database layer itself, so a query simply cannot return another school’s or another family’s row, holds even if the application code has a mistake somewhere else.',
+      text: 'Ask how access is restricted between roles — can a teacher see another teacher’s private performance notes, can a parent see another family’s fee balance, can front-desk staff see salary data mixed in with student records. The important follow-up question is not whether the answer is "no," but where that "no" is enforced. A restriction enforced only in the app’s screens can be bypassed by a bug or a direct database query; a restriction enforced at the database layer itself, so a query simply cannot return another school’s or another family’s row, holds even if the application code has a mistake somewhere else.',
     },
     {
       type: 'list',

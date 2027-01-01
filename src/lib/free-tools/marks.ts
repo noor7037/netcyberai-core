@@ -24,6 +24,27 @@ export interface MarksInput {
   atRiskBelow: string; // overall percentage that flags a student
 }
 
+// Renames one subject and carries every child's marks over. Marks are keyed by subject name, so a name another
+// subject already uses is refused (null) instead of overwriting that subject's marks.
+export function renameSubject(input: MarksInput, index: number, next: string): MarksInput | null {
+  const name = next.trim();
+  const old = input.subjects[index]?.name;
+  if (old === undefined) return null;
+  if (name === old) return input;
+  const others = input.subjects.filter((_, j) => j !== index).map((s) => s.name.trim().toLowerCase());
+  if (name && others.includes(name.toLowerCase())) return null;
+  const shared = input.subjects.some((s, j) => j !== index && s.name === old);
+  return {
+    ...input,
+    subjects: input.subjects.map((s, j) => (j === index ? { ...s, name } : s)),
+    students: input.students.map((st) => {
+      const { [old]: moved = '', ...rest } = st.marks;
+      if (shared) return { ...st, marks: { ...st.marks, [name]: '' } };
+      return { ...st, marks: { ...rest, [name]: moved } };
+    }),
+  };
+}
+
 export interface GradeBand {
   grade: string;
   min: number;

@@ -36,7 +36,7 @@ export const schoolCapacityAndSectionPlanning: BlogPost = {
     },
   ],
   faqs: [
-    { question: 'How many students can sit in a 500 sq ft classroom?', answer: 'About 40 at 1 sq m per student, before furniture and walkways. With a usable share of around 85 of every 100 sq ft, the area allows about 39 to 40.' },
+    { question: 'How many students can sit in a 500 sq ft classroom?', answer: '500 sq ft is about 46 sq m, so about 46 students at 1 sq m each before furniture and walkways. If 85 of every 100 sq ft is usable, the room seats 39.' },
     { question: 'What is the CBSE norm for classroom size?', answer: 'The Affiliation Bye-Laws 2018 describe at least 8 m by 6 m, about 500 sq ft, with 1 sq m per student and an optimum of 40 per section. Check the current bye-laws before relying on them.' },
     { question: 'How many teachers does a school need?', answer: 'At least sections × weekly periods per section ÷ periods per teacher, rounded up, and more for specialist subjects. Elementary classes must also meet RTE pupil-teacher ratios.' },
     { question: 'Is this a legal compliance check?', answer: 'No. It is planning arithmetic. Your board, state education department and building rules decide what is allowed.' },

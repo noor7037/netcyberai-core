@@ -6675,7 +6675,7 @@ export const en = {
   'crt.field.period': 'Years at the school',
   'crt.field.periodHelp': 'For example: 2019-20 to 2025-26',
   'crt.field.discipline': 'Disciplinary remarks',
-  'crt.field.disciplineHelp': 'Left blank, the certificate says that no disciplinary action is on record.',
+  'crt.field.disciplineHelp': 'Printed exactly as you type it. Left blank, the certificate says nothing about it.',
   'crt.field.optional': '(if any)',
   'crt.field.choose': 'Choose',
   'crt.year.printed': 'School year printed: {year}',

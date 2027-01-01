@@ -64,7 +64,7 @@ export const pageMeta = {
     path: '/features/whatsapp-fee-recovery-upi',
     title: 'WhatsApp Fee Reminders with UPI for Schools',
     description:
-      'Automate WhatsApp fee reminders and UPI payment links for your school with a D-3 to D+7 sequence. See exactly how the flow works, and what it does not do.',
+      'Three private fee reminders for each family, with a UPI link that pays the school’s own bank account. See how it works, what runs today and what it does not do.',
   },
   dailyPulse: {
     path: '/features/daily-learning-pulse-hinglish',
@@ -87,13 +87,13 @@ export const pageMeta = {
     path: '/features/teacher-impact-card-principal-only',
     title: 'Teacher Impact Card: Principal-and-Self View',
     description:
-      'Why public teacher leaderboards backfire, and how a private, principal-and-self-only Teacher Impact Card measures teaching quality without public shaming.',
+      'Why public teacher leaderboards backfire, and the private Teacher Impact Card we are building instead: seen only by the teacher and the principal, never ranked.',
   },
   weeklyBrief: {
     path: '/features/parent-weekly-confidence-brief',
     title: 'Weekly Confidence Brief for Parents',
     description:
-      'A weekly WhatsApp brief gives parents three dinner-table questions based on what their child actually learned that week, in plain Hinglish, not jargon.',
+      'We are building a weekly WhatsApp brief: three dinner-table questions for parents, based on what their child learned that week, in plain Hinglish, no jargon.',
   },
   form6: {
     path: '/features/haryana-form-6-fee-advisory',
@@ -148,7 +148,7 @@ export const pageMeta = {
     path: '/book-demo',
     title: 'Book a Demo',
     description:
-      'Pick a preferred date and time, tell us what to cover, and our team will confirm a real product walkthrough of SchoolingRoot for your school; no auto-reply.',
+      'Pick a date and time, tell us what to cover, and our team will call you to confirm a real product walkthrough of SchoolingRoot with your own school in mind.',
   },
   products: {
     path: '/products',
@@ -171,18 +171,18 @@ export const pageMeta = {
   about: {
     path: '/about',
     title: 'About',
-    description: `${productName} is a truly AI-powered schooling ecosystem: school management (ERP), ${teacherAppName} for teachers, ${studentAppName} with ${focusAppName} for students and parents.`,
+    description: `${productName} is a truly AI-powered schooling ecosystem: one school record, ${teacherAppName} for teachers, ${studentAppName} with ${focusAppName} for students and parents.`,
   },
   contact: {
     path: '/contact',
     title: 'Contact',
-    description: `Contact ${productName} for school management software (ERP), ${teacherAppName}, ${studentAppName} with ${focusAppName}, and updates for parents on WhatsApp — or book a live demo.`,
+    description: `Talk to ${productName} about your school’s records and fees, ${teacherAppName}, ${studentAppName} with ${focusAppName}, and updates for parents on WhatsApp, or book a live demo.`,
   },
   features: {
     path: '/features',
     title: 'Features',
     description:
-      'SchoolingRoot features for schools: the Daily Learning Pulse, WhatsApp fee recovery, Personal Best, Teacher Impact Card, digital certificates and more.',
+      'SchoolingRoot features for schools: the Daily Learning Pulse, fee reminders with a UPI link, Personal Best, certificates from the record, an AI link and more.',
   },
   freeTools: {
     path: '/free-tools',
@@ -242,7 +242,7 @@ export const pageMeta = {
     path: '/hi/school-management-software',
     title: 'स्कूल मैनेजमेंट सॉफ्टवेयर',
     description:
-      'भारतीय स्कूलों के लिए स्कूल मैनेजमेंट सॉफ्टवेयर (ERP): हाज़िरी, होमवर्क, फीस, UPI, परीक्षा, रिपोर्ट कार्ड, अभिभावकों से बात, एक रिकॉर्ड पर। पहला महीना मुफ़्त।',
+      'भारतीय स्कूलों के लिए स्कूल मैनेजमेंट सॉफ्टवेयर: हाज़िरी, होमवर्क, फीस, UPI, परीक्षा, रिपोर्ट कार्ड, अभिभावकों से बात, एक रिकॉर्ड पर। पहला महीना मुफ़्त।',
     language: 'hi',
   },
   hiSchoolFees: {

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/visual/Icons';
-import { heroChips, heroGuarantee } from '@/content/pricing';
+import { heroChips } from '@/content/pricing';
 import { WhatsAppPhone } from '@/components/showcase/WhatsAppPhone';
 import { Brain, Ecosystem } from './Ecosystem';
 import { ScaledStage } from './ScaledStage';
@@ -26,7 +26,6 @@ const [sloganLead, sloganTail] = (() => {
 
 export function Hero() {
   const chips = heroChips();
-  const guarantee = heroGuarantee();
   return (
     <section aria-labelledby="hero-title" className="nca-hero-sky relative overflow-hidden pb-12">
       <HeroBackdrop />
@@ -66,8 +65,8 @@ export function Hero() {
                 <Button href="#family-app" variant="outline">
                   Meet TopperRoot
                 </Button>
-                <Button href="#principal-dashboard" variant="accent">
-                  <Icon name="play" className="mr-1.5 h-4 w-4" /> Try the principal dashboard
+                <Button href="/product-tour" variant="accent">
+                  <Icon name="play" className="mr-1.5 h-4 w-4" /> Take the product tour
                 </Button>
               </div>
               <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="What every school gets">
@@ -80,14 +79,6 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              {guarantee && (
-                <p className="flex items-start gap-3 rounded-2xl border-2 border-emerald bg-white px-4 py-3 text-base font-bold text-slate shadow-sm">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald text-white">
-                    <Icon name="shield" className="h-4 w-4" />
-                  </span>
-                  <span>{guarantee}</span>
-                </p>
-              )}
             </div>
           </div>
         </ScaledStage>

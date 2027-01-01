@@ -61,8 +61,11 @@ export const feeLeakageSpec: ToolSpec = {
 
     const billed = students * fee;
     const overdueAmt = billed * (overdue / 100);
-    const failedAmt = billed * (online / 100) * (failed / 100);
-    const cashAmt = billed * (1 - online / 100) * (cash / 100);
+    // The overdue fee was never paid, online or in cash, so the other two leaks come out of the rest. The three can
+    // never add up to more than the billed fee.
+    const paid = billed - overdueAmt;
+    const failedAmt = paid * (online / 100) * (failed / 100);
+    const cashAmt = paid * (1 - online / 100) * (cash / 100);
     const leakage = overdueAmt + failedAmt + cashAmt;
     const recovery = (rem: number) => overdueAmt * (rem / 100) + failedAmt * (retry / 100) + cashAmt;
     const expected = recovery(reminder);
@@ -122,7 +125,7 @@ export const feeLeakageSpec: ToolSpec = {
         sections,
         assumptions: [
           p('Unreceipted cash counts as fully recoverable once receipting is fixed.', 'Receipt theek hone par bina receipt cash poora wapas maana gaya hai.'),
-          p('Overdue, failed and cash leaks do not overlap.', 'Overdue, fail aur cash leakage ek doosre mein shaamil nahi.'),
+          p('Failed payments and unreceipted cash are counted on the fee that is not overdue, so no rupee is counted twice.', 'Fail payments aur bina receipt cash us fees par gine gaye hain jo overdue nahi, isliye koi rupaya do baar nahi gina.'),
           p('Recovery rates are your own estimates, not measured results.', 'Recovery rate aapke anumaan hain, naape gaye nateeje nahi.'),
         ],
         disclaimer: ESTIMATE(p),

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MARKS_EXAMPLE, TOOL_EXAMPLES } from '@/demo-fixture/free-tool-examples';
 import { decodeShare, encodeShare, shareableValues, type Values } from '../engine';
-import { analyseMarks, gradeFor, parseGrades } from '../marks';
+import { analyseMarks, gradeFor, parseGrades, renameSubject, type MarksInput } from '../marks';
 import { csvCell, money, reportToCsv, type ReportSection } from '../report';
 import { jpegPagesToPdf } from '../../pdf/jpeg-pdf';
 import { attendanceRecovery } from './attendance-recovery';
@@ -51,6 +51,19 @@ describe('fee planner', () => {
     const r = findToolSpec('school-fee-planner')!.compute({ ...TOOL_EXAMPLES['school-fee-planner'], onTime: '90', late: '20' }, 'en');
     expect(r.errors.join(' ')).toContain('100 percent');
   });
+  it('a family’s link carries the fee and the dates, never the school’s own numbers', () => {
+    const spec = findToolSpec('school-fee-planner')!;
+    const ex = TOOL_EXAMPLES['school-fee-planner'];
+    expect(Object.keys(shareableValues(spec, ex)).sort()).toEqual(['annualFee', 'downPayment', 'dueDay', 'lateFee', 'plan', 'startMonth']);
+    // A link made before this rule still holds the other numbers in its address: they are dropped on opening.
+    const old = btoa(JSON.stringify({ ...ex, students: '620' })).replace(/=+$/, '');
+    expect(decodeShare(spec, old)!.students).toBe('');
+    const card = spec.parentCard!.compute(decodeShare(spec, encodeShare(spec, ex))!, 'en');
+    expect(card.errors).toEqual([]);
+    expect(stat(card.report.sections, 'Annual fee')).toBe(money(48000));
+    expect(stat(card.report.sections, 'Each instalment')).toBe(money(10750));
+    expect(JSON.stringify(card.report)).not.toMatch(/620|shortfall|collection|sibling/i);
+  });
 });
 
 describe('attendance recovery', () => {
@@ -61,6 +74,13 @@ describe('attendance recovery', () => {
   it('is exact on the boundary and reports unreachable targets', () => {
     expect(attendanceRecovery(150, 50, 0, 75)).toMatchObject({ mustAttend: 0, maxMisses: 0 });
     expect(attendanceRecovery(40, 60, 20, 75).mustAttend).toBeNull();
+  });
+  it('never offers a run of days longer than the days left', () => {
+    const run = (remaining: string) => findToolSpec('attendance-recovery-planner')!.compute({ present: '60', absent: '40', remaining, target: '75', planned: '0' }, 'en');
+    // 60 of 100 needs 60 more days in a row: possible with 70 left, not with 20.
+    expect(stat(run('70').report.sections, 'Days in a row to be back on target')).toBe('60');
+    expect(stat(run('20').report.sections, 'Days to attend of those left')).toBe('Not reachable');
+    expect(JSON.stringify(run('20').report)).not.toContain('Days in a row');
   });
 });
 
@@ -73,6 +93,17 @@ describe('capacity planner', () => {
     expect(stat(r.report.sections, 'Sections required')).toBe('24');
     // 24 sections x 48 periods / 30 = 38.4, so 39 teachers
     expect(stat(r.report.sections, 'Teachers required (teaching load)')).toBe('39');
+  });
+  it('gives the same seats in square metres, with no false warning at the norm', () => {
+    const run = (over: Values) => findToolSpec('school-capacity-planner')!.compute({ ...TOOL_EXAMPLES['school-capacity-planner'], ...over }, 'en');
+    expect(JSON.stringify(run({}).report)).not.toContain('below the 1 sq m');
+    expect(stat(run({ unit: 'sqm', roomArea: '44.59', perStudent: '' }).report.sections, 'Safe seats per classroom')).toBe('37');
+    expect(JSON.stringify(run({ perStudent: '9' }).report)).toContain('below the 1 sq m');
+  });
+  it('asks again instead of answering from a mixed-up unit or a room with no seat', () => {
+    const run = (over: Values) => findToolSpec('school-capacity-planner')!.compute({ ...TOOL_EXAMPLES['school-capacity-planner'], ...over }, 'en');
+    expect(run({ unit: 'sqm', roomArea: '44', perStudent: '10.76' }).errors.join(' ')).toContain('square feet');
+    expect(run({ roomArea: '5' }).errors.join(' ')).toContain('no seat');
   });
   it('keeps the reference norms as cited', () => {
     expect(CBSE_REFERENCE).toEqual({ classroomSqft: 500, sectionSize: 40, sqmPerStudent: 1 });
@@ -110,9 +141,13 @@ describe('payroll, leakage, admission, workload, operations', () => {
   });
   it('fee leakage adds its three sources', () => {
     const r = findToolSpec('fee-leakage-calculator')!.compute({ students: '100', fee: '10000', overdue: '10', online: '50', failed: '10', cash: '10', reminder: '50', retry: '0', months: '5' }, 'en');
-    // overdue 1,00,000 + failed 50,000 + cash 50,000
-    expect(stat(r.report.sections, 'Annual fee leakage')).toBe(money(200000));
-    expect(stat(r.report.sections, 'Expected recovery')).toBe(money(100000));
+    // overdue 1,00,000; of the 9,00,000 that is paid, failed 45,000 + cash 45,000
+    expect(stat(r.report.sections, 'Annual fee leakage')).toBe(money(190000));
+    expect(stat(r.report.sections, 'Expected recovery')).toBe(money(95000));
+  });
+  it('leakage can never pass the fee that was billed', () => {
+    const r = findToolSpec('fee-leakage-calculator')!.compute({ students: '100', fee: '10000', overdue: '100', online: '50', failed: '100', cash: '100', reminder: '0', retry: '0', months: '5' }, 'en');
+    expect(stat(r.report.sections, 'Annual fee leakage')).toBe(money(1000000));
   });
   it('admissions never exceed open seats', () => {
     const r = findToolSpec('admission-revenue-planner')!.compute({ ...TOOL_EXAMPLES['admission-revenue-planner'], seats: '800', continuing: '790' }, 'en');
@@ -173,6 +208,16 @@ describe('marks analyzer', () => {
     // 199 of 400 = 49.75, down from 66
     expect(rohan.percent).toBeCloseTo(49.75, 5);
     expect(rohan.change).toBeCloseTo(-16.25, 5);
+  });
+  it('renaming a subject keeps every mark and never takes another subject’s name', () => {
+    const input: MarksInput = { ...MARKS_EXAMPLE, subjects: [{ name: 'Maths', max: '100', pass: '33' }, { name: 'Art', max: '50', pass: '17' }], students: [{ name: 'A', roll: '1', previous: '', marks: { Maths: '71', Art: '40' } }] };
+    expect(renameSubject(input, 1, 'maths ')).toBeNull();
+    const next = renameSubject(input, 1, 'Maths Lab')!;
+    expect(next.students[0].marks).toEqual({ Maths: '71', 'Maths Lab': '40' });
+    expect(next.subjects.map((s) => s.name)).toEqual(['Maths', 'Maths Lab']);
+    // Two new, still unnamed subjects: naming one leaves the other as it was.
+    const two = { ...input, subjects: [...input.subjects, { name: '', max: '10', pass: '3' }, { name: '', max: '10', pass: '3' }] };
+    expect(renameSubject(two, 2, 'Music')!.subjects.map((s) => s.name)).toEqual(['Maths', 'Art', 'Music', '']);
   });
   it('applies a configurable grade scale', () => {
     const bands = parseGrades('A:90, B:75, C:0')!;

@@ -43,7 +43,7 @@ export const whyParentsDontCheckSchoolApps: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'A single daily message is useful in the moment but easy to lose track of across a busy week. That is a separate problem from app fatigue, and it is why we also send a [Weekly Confidence Brief](/features/parent-weekly-confidence-brief) that rolls five days of updates into three simple questions a parent can ask over dinner — a different cadence solving a different problem, on the same channel.',
+      text: 'A single daily message is useful in the moment but easy to lose track of across a busy week. That is a separate problem from app fatigue, and it is why we are building a [Weekly Confidence Brief](/features/parent-weekly-confidence-brief), which will turn five days of updates into three simple questions a parent can ask over dinner.',
     },
     {
       type: 'heading',

@@ -217,6 +217,9 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
   const [isExample, setIsExample] = useState(true);
   const [savedNote, setSavedNote] = useState('');
   const [hasSaved, setHasSaved] = useState(false);
+  // A link made for families opens the parent card alone; the school can also preview that card beside its own report.
+  const [familyLink, setFamilyLink] = useState(false);
+  const [view, setView] = useState<'school' | 'parents'>('school');
   const formId = useId();
   const today = useToday();
 
@@ -230,6 +233,7 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
     if (shared) {
       setValues(shared);
       setIsExample(false);
+      setFamilyLink(Boolean(spec.parentCard));
     } else if (stored) {
       setValues({ ...spec.defaults, ...stored });
       setIsExample(false);
@@ -241,7 +245,8 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
     setIsExample(false);
   };
 
-  const result = useMemo(() => spec.compute(values, lang), [spec, values, lang]);
+  const parents = Boolean(spec.parentCard) && (familyLink || view === 'parents');
+  const result = useMemo(() => (parents && spec.parentCard ? spec.parentCard.compute(values, lang) : spec.compute(values, lang)), [spec, values, lang, parents]);
   const { profile } = useSchoolProfile();
   const report = useMemo(() => withSchool(result.report, profile), [result.report, profile]);
 
@@ -266,6 +271,32 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
   }
 
   const shareUrl = () => `${window.location.origin}${path}#s=${encodeShare(spec, values)}`;
+
+  const reportMeta = { generatedOn: today, rulesUpdated: spec.rulesUpdated, rulesLabel: UI.lastUpdated[lang], assumptionsLabel: UI.assumptions[lang] };
+  const errorBox = (
+    <div role="alert" className="rounded-3xl border-2 border-red-600 bg-white p-6">
+      <p className="font-bold text-red-800">{UI.fixFirst[lang]}</p>
+      <ul className="mt-2 list-disc pl-5 text-red-800">
+        {result.errors.map((e) => (
+          <li key={e}>{e}</li>
+        ))}
+      </ul>
+    </div>
+  );
+
+  if (familyLink) {
+    return (
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <LangToggle lang={lang} setLang={setLang} />
+          <button type="button" className={btnQuiet} onClick={() => (window.history.replaceState(null, '', path), setFamilyLink(false), setValues(example), setIsExample(true))}>
+            {UI.openPlanner[lang]}
+          </button>
+        </div>
+        {result.errors.length > 0 ? errorBox : <ReportView report={result.report} meta={reportMeta} />}
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -311,19 +342,30 @@ export function ToolShell({ slug, example, name, path, children }: { slug: strin
         </div>
 
         <div className="flex min-w-0 flex-col gap-4" aria-live="polite">
-          {result.errors.length > 0 ? (
-            <div role="alert" className="rounded-3xl border-2 border-red-600 bg-white p-6">
-              <p className="font-bold text-red-800">{UI.fixFirst[lang]}</p>
-              <ul className="mt-2 list-disc pl-5 text-red-800">
-                {result.errors.map((e) => (
-                  <li key={e}>{e}</li>
+          {spec.parentCard && (
+            <div className="flex flex-col gap-2 print:hidden">
+              <div role="group" className="flex w-fit gap-1 rounded-full border border-slate/20 bg-white p-1">
+                {(['school', 'parents'] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={view === k}
+                    onClick={() => setView(k)}
+                    className={`min-h-[44px] rounded-full px-4 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal ${view === k ? 'bg-sapphire text-white' : 'text-slate'}`}
+                  >
+                    {k === 'school' ? UI.forSchool[lang] : UI.forParents[lang]}
+                  </button>
                 ))}
-              </ul>
+              </div>
+              {parents && <p className="text-sm text-slate/70">{UI.parentsNote[lang]}</p>}
             </div>
+          )}
+          {result.errors.length > 0 ? (
+            errorBox
           ) : (
             <>
-              <ReportActions report={report} lang={lang} fileBase={name} rulesUpdated={spec.rulesUpdated} sourcePath={path} shareUrl={shareUrl} />
-              <ReportView report={report} meta={{ generatedOn: today, rulesUpdated: spec.rulesUpdated, rulesLabel: UI.lastUpdated[lang], assumptionsLabel: UI.assumptions[lang] }} />
+              <ReportActions report={report} lang={lang} fileBase={name} rulesUpdated={spec.rulesUpdated} sourcePath={path} shareUrl={spec.parentCard && !parents ? undefined : shareUrl} shareLabel={parents ? UI.shareParents[lang] : undefined} privateReport={Boolean(spec.parentCard) && !parents} />
+              <ReportView report={report} meta={reportMeta} />
             </>
           )}
           {children}

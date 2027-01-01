@@ -60,7 +60,7 @@ export interface NavItem {
 export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   { title: 'Main', items: [{ id: 'dashboard', label: 'Dashboard', icon: 'principal' }] },
   {
-    title: 'ERP Core · Day-to-Day Mandatory',
+    title: 'School core · Every day',
     items: [
       { id: 'setup', label: 'Setup', icon: 'school' },
       { id: 'admissions', label: 'Admissions', icon: 'admissions', badge: '124 new' },
@@ -655,7 +655,7 @@ export const AI_CORE: { num: string; id: ModuleId; name: string; line: string; m
   { num: '10', id: 'twin', name: 'Digital Twin', line: 'Simulate staffing + outcomes', metric: '14 simulations', rail: 'Scenario simulation', icon: 'chart' },
 ];
 
-export const AI_FLOW = ['ERP + Attendance', 'Evidence Graph', 'AI Intelligence', 'Human Review', 'Intervention', 'Outcome Feedback'];
+export const AI_FLOW = ['School record + Attendance', 'Evidence Graph', 'AI Intelligence', 'Human Review', 'Intervention', 'Outcome Feedback'];
 export const AI_STATS = [
   { label: 'Students connected', value: '1,240' },
   { label: 'Staff workflows', value: '86' },

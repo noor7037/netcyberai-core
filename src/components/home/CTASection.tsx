@@ -15,8 +15,8 @@ export function CTASection() {
             See it running on your own school
           </h2>
           <p className="text-lg opacity-90">
-            Book a walkthrough, start a pilot, or tell us about your school. A real person follows up, never an
-            automated reply.
+            Book a walkthrough, start a pilot, or tell us about your school. A real person follows up on
+            every enquiry.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/book-demo" variant="secondary">

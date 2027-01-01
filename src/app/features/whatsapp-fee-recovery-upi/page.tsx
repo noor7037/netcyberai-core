@@ -11,39 +11,34 @@ export const metadata = buildMetadata(pageMeta.feeRecovery);
 
 const sequence = [
   {
-    label: 'D-3',
-    title: 'Advance reminder',
-    body: 'A gentle WhatsApp message reminds the parent that a fee is due in three days, with the amount and a UPI link.',
+    label: '3 days before',
+    title: 'A gentle heads-up',
+    body: 'The family hears that a fee is due in three days, with the amount and a UPI link.',
   },
   {
-    label: 'D-Day',
-    title: 'Due date notice',
-    body: 'On the due date, the parent gets the same link again, so paying takes one tap from inside WhatsApp.',
+    label: 'Due date',
+    title: 'The same link again',
+    body: 'On the day itself the family gets the same link, so nobody has to search for the first message.',
   },
   {
-    label: 'D+2',
-    title: 'Follow-up',
-    body: 'If unpaid, a follow-up message goes out two days later. No penalty language — just a reminder and the link.',
-  },
-  {
-    label: 'D+7',
-    title: 'Escalation to staff',
-    body: 'If still unpaid a week later, the accountant or principal sees it on their own dashboard for a human follow-up call.',
+    label: '7 days after',
+    title: 'One last reminder, then a person',
+    body: 'If the fee is still unpaid, one more reminder goes. After that the family is on the office’s follow-up list for a call.',
   },
 ];
 
 const steps = [
   {
     title: 'The school sets the fee structure',
-    body: 'Amounts, due dates, and any concessions are entered once per class per academic year.',
+    body: 'Amounts, due dates and concessions are entered once for each class and year.',
   },
   {
-    title: 'Reminders go out automatically',
-    body: 'The D-3 to D+7 sequence runs on its own, in the parent’s own language, with a UPI link attached.',
+    title: 'The school switches reminders on',
+    body: 'They go by email today. They go on WhatsApp once the school’s own WhatsApp number is approved by Meta.',
   },
   {
-    title: 'Payments update the ledger instantly',
-    body: 'A payment through the link — or one recorded in cash by the school — updates the fee status and sends a receipt.',
+    title: 'The office confirms each payment',
+    body: 'UPI money goes straight to the school’s own account. The office checks it against the bank, and then the numbered receipt is made.',
   },
 ];
 
@@ -66,7 +61,7 @@ const faqs = [
   {
     question: 'Is a message sent every single day until the fee is paid?',
     answer:
-      'No. The sequence is four touchpoints — D-3, D-Day, D+2, D+7 — not a daily nag. After D+7 it becomes a human follow-up, not an automated message.',
+      'No. There are three reminders: three days before, on the due date and seven days after. Then a person follows up. A family gets at most one reminder a day, however many fees are due.',
   },
   {
     question: 'What does WhatsApp messaging cost per school?',
@@ -80,13 +75,13 @@ export default function WhatsappFeeRecoveryPage() {
     <Container reading className="flex flex-col gap-12 py-12">
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">
-          WhatsApp Fee Reminders with UPI, on a D-3 to D+7 Sequence
+          WhatsApp Fee Reminders with a UPI Link
         </h1>
         <AnswerFirst>
-          {productName} sends fee reminders straight to a parent&rsquo;s WhatsApp with a
-          one-tap UPI payment link, on a fixed D-3 / D-Day / D+2 / D+7 sequence. Paid amounts
-          update the fee ledger automatically from real payment records, never from a reminder
-          being sent, so the balance shown is always correct.
+          {productName} reminds each family privately three times: three days before the due date,
+          on the day and seven days after, with a UPI link that pays the school&rsquo;s own bank
+          account. Reminders go by email today, and on WhatsApp once Meta approves the school&rsquo;s
+          own number. A fee shows as paid only after the school confirms the money.
         </AnswerFirst>
       </div>
 
@@ -131,7 +126,7 @@ export default function WhatsappFeeRecoveryPage() {
             onboarding rather than publish a number here that could already be stale by the time
             you read it.
           </li>
-          <li>It does not chase payment daily — the sequence is four touchpoints, then a human follow-up.</li>
+          <li>It does not chase payment daily. After three reminders a person takes over.</li>
         </ul>
       </div>
 

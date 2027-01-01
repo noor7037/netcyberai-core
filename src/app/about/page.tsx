@@ -20,7 +20,7 @@ export default function AboutPage() {
           <p className="max-w-2xl text-lg text-off-white/90">
             Most parents stay disconnected from what happens in class each day while school teams
             juggle separate tools. {productName} is a truly AI-powered schooling ecosystem bringing
-            school management software (ERP), {teacherAppName} for teachers, and {studentAppName}{' '}
+            school management, {teacherAppName} for teachers, and {studentAppName}{' '}
             with {focusAppName} for students and parents together with updates for parents on
             WhatsApp.
           </p>
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <section className="bg-off-white">
         <Container reading className="flex flex-col gap-6 py-16 text-slate">
           <p className="max-w-2xl text-lg">
-            Built by {companyName}, the school ERP keeps admissions, attendance, fees with direct UPI
+            Built by {companyName}, the school app keeps admissions, attendance, fees with direct UPI
             payment links, exams, report cards, and digital certificates on one validated record.{' '}
             {teacherAppName} gives teachers a mobile-first daily classroom workspace, and{' '}
             {studentAppName} with {focusAppName} helps children study calmly at home.

@@ -209,7 +209,7 @@ export function LeadForm({ source }: { source: Source }) {
         <Input
           id="lead-current-erp"
           label="Current system (if any)"
-          helperText="e.g. spreadsheets, another ERP, none"
+          helperText="e.g. spreadsheets, other school software, none"
           value={values.currentErp}
           onChange={(e) => update('currentErp', e.target.value)}
         />

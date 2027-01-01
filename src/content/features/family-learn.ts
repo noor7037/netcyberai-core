@@ -1,3 +1,4 @@
+import { STUDY_CLASSES_TEXT, STUDY_COVERAGE_ANSWER } from '../study-coverage';
 import type { FeatureDetail } from './types';
 
 // The five Family learning feature pages (C533). Every sentence follows what the Family app does today
@@ -90,7 +91,7 @@ export const features: FeatureDetail[] = [
     icon: 'academics',
     tone: 'product',
     title: 'Interactive chapters, labs and tests',
-    lead: 'Study has chapters your child can read, listen to and explore, with animated diagrams, labs and simulations. Today it covers Classes 1, 2 and 3, and Class 10 Science and Mathematics, and more classes are being added. A doubt can be asked right where they are reading.',
+    lead: `Study has chapters your child can read, listen to and explore, with animated diagrams, labs and simulations. Today it covers ${STUDY_CLASSES_TEXT}, and more chapters are being added. A doubt can be asked right where they are reading.`,
     metaDescription:
       'Interactive chapters with animated diagrams, labs and simulations, chapter tests, quizzes and revision. Works with a data saver and chapters saved for offline.',
     howItWorks: [
@@ -102,7 +103,7 @@ export const features: FeatureDetail[] = [
       { title: 'Save data', detail: 'Turn on the data saver for text first with no pictures or videos, or save a chapter on the phone to open without internet.' },
     ],
     whatYouGet: [
-      'Chapters for Classes 1, 2 and 3, and Class 10 Science and Mathematics',
+      `Chapters for ${STUDY_CLASSES_TEXT}`,
       'Read-aloud for a chapter’s text',
       'Animated diagrams, labs and simulations inside the chapter',
       'Chapter tests, and quick quizzes made from what the child asked the tutor',
@@ -114,7 +115,7 @@ export const features: FeatureDetail[] = [
       { role: 'Parent', text: 'Sees chapter tests the child sent, and a weekly report after a week with the tutor.' },
     ],
     faqs: [
-      { question: 'Which classes are covered?', answer: 'Classes 1, 2 and 3, and Class 10 Science and Mathematics. More classes are being added.' },
+      { question: 'Which classes are covered?', answer: STUDY_COVERAGE_ANSWER },
       { question: 'Is it safe for my child?', answer: 'Chapters are authored content. Anything the tutor says in answer to a question goes through a safety check first.' },
       { question: 'Does it work without internet?', answer: 'A chapter saved for offline opens without a connection, and answers given offline are checked when the internet is back. Asking the tutor needs internet.' },
       { question: 'Are written answers marked?', answer: 'No. The app marks choice questions only. Written and photo answers are kept for a parent or teacher to read against the points given.' },

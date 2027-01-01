@@ -4,9 +4,12 @@ import { useEffect, useState } from 'react';
 import { Icon } from '@/components/visual/Icons';
 import { UI, type Lang } from '@/lib/free-tools/engine';
 import { reportToCsv, type ToolReport } from '@/lib/free-tools/report';
+import { siteUrl } from '@/lib/site-config';
 import { downloadBlob, safeFilename, shareFile } from '@/lib/pdf/browser';
 import { ReportView } from './ReportView';
 import { usePrint } from './PrintPortal';
+
+const siteHost = new URL(siteUrl).host.replace(/^www\./, '');
 
 export const btn =
   'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal disabled:opacity-60';
@@ -35,6 +38,8 @@ export function ReportActions({
   rulesUpdated,
   sourcePath,
   shareUrl,
+  shareLabel,
+  privateReport = false,
 }: {
   report: ToolReport;
   lang: Lang;
@@ -42,6 +47,9 @@ export function ReportActions({
   rulesUpdated: string;
   sourcePath: string;
   shareUrl?: () => string;
+  shareLabel?: string;
+  // The school's own figures: download and print only, with no one-tap way to send them on.
+  privateReport?: boolean;
 }) {
   const { print, portal } = usePrint();
   const [busy, setBusy] = useState(false);
@@ -58,14 +66,16 @@ export function ReportActions({
     const first = report.sections.find((s) => s.kind === 'stats');
     const lines = first && first.kind === 'stats' ? first.items.slice(0, 4).map((i) => `${i.label}: ${i.value}`) : [];
     const link = shareUrl ? shareUrl() : `${window.location.origin}${sourcePath}`;
-    return [report.title, ...lines, '', link].join('\n');
+    // A parent needs to know which school the message is from.
+    const from = shareLabel && report.school ? [report.school.name] : [];
+    return [...from, report.title, ...lines, '', link].join('\n');
   };
 
   async function pdf() {
     setBusy(true);
     try {
       const { reportPdf } = await import('@/lib/pdf/report-canvas');
-      const blob = await reportPdf(report, { ...meta, sourceLine: `netcyberai.com${sourcePath}` });
+      const blob = await reportPdf(report, { ...meta, sourceLine: `${siteHost}${sourcePath}` });
       const name = safeFilename(fileBase, 'pdf');
       const shared = window.matchMedia('(pointer: coarse)').matches && (await shareFile(blob, name, report.title));
       if (!shared) downloadBlob(blob, name);
@@ -100,15 +110,19 @@ export function ReportActions({
         </button>
         {shareUrl && (
           <button type="button" className={btnQuiet} onClick={copyLink}>
-            <Icon name="link" className="h-4 w-4" /> {UI.share[lang]}
+            <Icon name="link" className="h-4 w-4" /> {shareLabel ?? UI.share[lang]}
           </button>
         )}
-        <a className={btnQuiet} href="https://wa.me/" target="_blank" rel="noopener noreferrer" onClick={(e) => (e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(summary())}`)}>
-          <Icon name="chat" className="h-4 w-4" /> {UI.whatsapp[lang]}
-        </a>
-        <a className={btnQuiet} href="mailto:" onClick={(e) => (e.currentTarget.href = `mailto:?subject=${encodeURIComponent(report.title)}&body=${encodeURIComponent(summary())}`)}>
-          <Icon name="mail" className="h-4 w-4" /> {UI.email[lang]}
-        </a>
+        {!privateReport && (
+          <>
+            <a className={btnQuiet} href="https://wa.me/" target="_blank" rel="noopener noreferrer" onClick={(e) => (e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(summary())}`)}>
+              <Icon name="chat" className="h-4 w-4" /> {UI.whatsapp[lang]}
+            </a>
+            <a className={btnQuiet} href="mailto:" onClick={(e) => (e.currentTarget.href = `mailto:?subject=${encodeURIComponent(report.title)}&body=${encodeURIComponent(summary())}`)}>
+              <Icon name="mail" className="h-4 w-4" /> {UI.email[lang]}
+            </a>
+          </>
+        )}
       </div>
       <p role="status" className="min-h-[1.25rem] text-sm font-semibold text-emerald-text">
         {status}

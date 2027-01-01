@@ -4,10 +4,10 @@ export const automateSchoolFeeRemindersWhatsappUpiIndia: BlogPost = {
   slug: 'automate-school-fee-reminders-whatsapp-upi-india',
   title: 'Automate School Fee Reminders on WhatsApp with UPI',
   description:
-    'A practical guide to automating school fee reminders on WhatsApp with a UPI payment link, using a fixed D-3 to D+7 sequence instead of manual phone calls.',
+    'A practical guide to automating school fee reminders on WhatsApp with a UPI payment link, using three well-timed messages instead of phone calls each day.',
   publishedOn: '2026-09-16',
   answerFirst:
-    'Automating school fee reminders means sending a WhatsApp message with a one-tap UPI payment link on a fixed schedule — before the due date, on it, and twice after — so the accountant is not manually calling parents. The fee ledger updates from real payment records, never from a reminder being sent, so the balance shown always stays correct.',
+    'Automating school fee reminders means sending a WhatsApp message with a one-tap UPI payment link on a fixed schedule, three days before the due date, on it and seven days after, so the accountant is not manually calling parents. The fee ledger updates from real payment records, never from a reminder being sent, so the balance shown always stays correct.',
   body: [
     {
       type: 'paragraph',
@@ -19,15 +19,15 @@ export const automateSchoolFeeRemindersWhatsappUpiIndia: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'A fee reminder that goes out every single day until payment reads as harassment, and parents tune it out within a week. A sequence with a small, fixed number of touchpoints holds attention without becoming noise. [SchoolingRoot’s fee recovery flow](/features/whatsapp-fee-recovery-upi) uses four: three days before the due date (a gentle heads-up), on the due date itself (a repeat of the same link, since paying should take one tap), two days after if still unpaid (a follow-up, not a warning), and seven days after if it remains unpaid, which is when it becomes a human follow-up rather than another automated message.',
+      text: 'A fee reminder that goes out every single day until payment reads as harassment, and parents tune it out within a week. A sequence with a small, fixed number of touchpoints holds attention without becoming noise. [SchoolingRoot’s fee recovery flow](/features/whatsapp-fee-recovery-upi) uses three: three days before the due date (a gentle heads-up), on the due date itself (the same link, since paying should take one tap) and seven days after if the fee is still unpaid. Then the family goes on the office’s list for a call. In SchoolingRoot these reminders go by email today, and on WhatsApp once Meta approves the school’s own number.',
     },
     {
       type: 'list',
       items: [
-        'D-3 — advance reminder with the amount due and a UPI link',
-        'D-Day — the same link again, so paying is one tap inside WhatsApp',
-        'D+2 — a follow-up message, no penalty language',
-        'D+7 — escalates to a staff member for a real phone call, not another automated text',
+        'Three days before: the amount due and a UPI link',
+        'Due date: the same link again, so paying is one tap',
+        'Seven days after: one polite reminder, with no penalty words',
+        'After that: a call from the office, not another message',
       ],
     },
     {
@@ -90,7 +90,7 @@ export const automateSchoolFeeRemindersWhatsappUpiIndia: BlogPost = {
     {
       question: 'How many messages does a parent actually receive?',
       answer:
-        'Four, at most, spread across ten days — not a daily reminder. After the seventh day past due, follow-up becomes a human phone call rather than another automated message.',
+        'Three, spread across ten days, and never a daily reminder. After the third one, a person from the office calls.',
     },
     {
       question: 'Is the WhatsApp messaging cost included in a flat software price?',

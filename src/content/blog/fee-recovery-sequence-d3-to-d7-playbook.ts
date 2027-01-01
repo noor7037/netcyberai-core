@@ -2,20 +2,20 @@ import type { BlogPost } from '../contract';
 
 export const feeRecoverySequenceD3ToD7Playbook: BlogPost = {
   slug: 'fee-recovery-sequence-d3-to-d7-playbook',
-  title: 'The Fee Recovery Sequence, Step by Step: D-3 to D+7',
+  title: 'School Fee Reminders: A Three-Message Plan',
   description:
-    'A step-by-step playbook for a four-touchpoint WhatsApp fee reminder sequence — the exact timing, tone, and escalation logic, without invented results.',
+    'When to remind parents about school fees, what each of the three messages should say, and when a person should call instead. With wording you can copy today.',
   publishedOn: '2026-09-16',
   answerFirst:
-    'A fee recovery sequence should have a small, fixed number of touchpoints — D-3, D-Day, D+2, D+7 — not a daily reminder. Each stage has a specific job: reminding, prompting, following up, and finally escalating to a human. This is a playbook for the sequence itself, not a claim about results any specific school achieved with it.',
+    'Remind each family three times and then stop: three days before the due date, on the due date and seven days after. Each message names the amount, the date and how to pay, in a calm tone. If the fee is still unpaid after the third message, a person should call, because another message will not help.',
   body: [
     {
       type: 'paragraph',
-      text: 'This is a methodology post, not a results post. We are not going to tell you a percentage by which this sequence improved fee collection at some school, because we do not have a real, consented pilot to cite one from yet — and a made-up number would be worse than no number at all. What we can walk through is the actual design of the sequence: why it has exactly four touchpoints, what each one should say, and where a human needs to take over.',
+      text: 'This post is about the plan, not about results. We have no measured result from a school to share yet, so we do not quote one. What follows is why there are three messages, what each one should say and where a person takes over.',
     },
     {
       type: 'heading',
-      text: 'D-3: the advance reminder',
+      text: 'Three days before: a heads-up',
     },
     {
       type: 'paragraph',
@@ -23,35 +23,35 @@ export const feeRecoverySequenceD3ToD7Playbook: BlogPost = {
     },
     {
       type: 'heading',
-      text: 'D-Day: the same link, repeated',
+      text: 'On the due date: the same link again',
     },
     {
       type: 'paragraph',
       text: 'On the due date itself, the same payment link goes out again. This is deliberate repetition, not a new message with new wording — a parent who intends to pay that day should be able to do it in one tap without hunting for a link they saw three days earlier.',
     },
     {
-      type: 'heading',
-      text: 'D+2: a follow-up, not a warning',
-    },
-    {
       type: 'paragraph',
-      text: 'Two days after the due date, if the fee is still unpaid, a follow-up message goes out. This is where it is tempting to introduce penalty language — late fee warnings, threats of consequence — and where we think that temptation should be resisted at this stage. A short, plain follow-up outperforms an aggressive one, because most late payments are not refusals; they are a parent who missed the first two messages or is waiting on their own next payday.',
+      text: 'You can use this wording: “Dear parent, the school fee of Rs ___ is due today. You can pay here: ___. If you have already paid, please ignore this message. Thank you.”',
     },
     {
       type: 'heading',
-      text: 'D+7: escalate to a person, not another message',
+      text: 'Seven days after: one last message, then a call',
     },
     {
       type: 'paragraph',
-      text: 'If a week has passed with no payment, the sequence ends and a human — the accountant or the principal — sees it as an item requiring a real phone call. This is the most important design decision in the whole sequence: automation gets you four well-timed nudges, and then it hands off. A bot that keeps messaging daily past this point stops being useful and starts being noise a parent learns to ignore, which undermines every future reminder too.',
+      text: 'A week later, if the fee is still unpaid, one more message goes out. Keep threats and penalty words out of it. Most late payments are not refusals: the parent missed the first two messages, or is waiting for a salary.',
+    },
+    {
+      type: 'paragraph',
+      text: 'After that, the office calls. Automation gives you three well-timed messages and then hands over to a person. A system that keeps messaging after this point becomes noise, and parents learn to ignore every later reminder too.',
     },
     {
       type: 'list',
       items: [
-        'D-3 — neutral advance reminder with amount and UPI link',
-        'D-Day — repeat the same link; paying should be one tap',
-        'D+2 — plain follow-up, no penalty language',
-        'D+7 — hands off to a staff member for a real conversation',
+        'Three days before: a neutral heads-up with the amount and a UPI link.',
+        'Due date: the same link, so paying is one tap.',
+        'Seven days after: one polite reminder, with no penalty words.',
+        'After that: a call from the office, with a note of what the family said.',
       ],
     },
     {
@@ -68,14 +68,14 @@ export const feeRecoverySequenceD3ToD7Playbook: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'A school might reasonably want to adjust the exact day offsets for its own calendar, or add a fifth stage for a specific fee type. What should not change is the underlying shape: a small, finite number of touchpoints, a tone that starts neutral and stays non-punitive, and a defined point where automation stops and a person takes over. If your school is also tracking compliance with a state fee-hike rule alongside collection itself, see our [Haryana Form 6 compliance guide](/blog/haryana-form-6-fee-hike-compliance-guide), which covers a related but separate part of the same fee cycle.',
+      text: 'A school may want different days for its own calendar. What should not change is the shape: a small, fixed number of messages, a calm tone throughout, and a clear point where the messages stop and a person takes over. If your school is also tracking compliance with a state fee-hike rule alongside collection itself, see our [Haryana Form 6 compliance guide](/blog/haryana-form-6-fee-hike-compliance-guide), which covers a related but separate part of the same fee cycle.',
     },
   ],
   faqs: [
     {
-      question: 'Why exactly four touchpoints, not more or fewer?',
+      question: 'Why three messages, and not more?',
       answer:
-        'Four is enough to remind a parent at the moments that actually matter — before, on, and shortly after the due date — without turning into a daily nag that gets muted or ignored.',
+        'Three covers the moments that matter: before the due date, on it and a week after. A daily message gets muted.',
     },
     {
       question: 'Should the tone change if a fee is very overdue?',
@@ -85,7 +85,7 @@ export const feeRecoverySequenceD3ToD7Playbook: BlogPost = {
     {
       question: 'Does this sequence work the same way for every fee type?',
       answer:
-        'The shape works generally, but a school may reasonably want different timing for, say, an annual fee versus a monthly transport fee. What should stay constant is the finite touchpoint count and the human hand-off at the end.',
+        'The shape works generally, but a school may reasonably want different timing for, say, an annual fee versus a monthly transport fee. What should stay the same is a small number of messages and a person at the end.',
     },
     {
       question: 'What happens to the sequence if a parent already paid in cash?',
