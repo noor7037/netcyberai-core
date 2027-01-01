@@ -4,3 +4,4 @@ export { schoolCostPerStudentAndBreakEvenFee } from '../school-cost-per-student-
 export { haryanaForm6FeeHikeComplianceGuide } from '../haryana-form-6-fee-hike-compliance-guide';
 export { automateSchoolFeeRemindersWhatsappUpiIndia } from '../automate-school-fee-reminders-whatsapp-upi-india';
 export { feeRecoverySequenceD3ToD7Playbook } from '../fee-recovery-sequence-d3-to-d7-playbook';
+export { post as schoolFeeReminderMessagesHindiEnglish } from '../school-fee-reminder-messages-hindi-english';
