@@ -42,7 +42,7 @@ export const payrollSpec: ToolSpec = {
     {
       title: bi('School and scenarios', 'School aur scenarios'),
       fields: [
-        { kind: 'number', id: 'students', label: F.students, suffix: 'students', min: 1 },
+        { kind: 'number', id: 'students', label: F.students, min: 1 },
         { kind: 'number', id: 'months', label: F.months, suffix: 'months', min: 1, max: 14 },
         { kind: 'number', id: 'incA', label: F.incA, suffix: 'percent', min: 0, max: 100 },
         { kind: 'number', id: 'incB', label: F.incB, suffix: 'percent', min: 0, max: 100 },

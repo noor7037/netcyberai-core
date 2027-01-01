@@ -102,7 +102,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
                 </span>
               </nav>
               <span className="inline-flex items-center gap-1.5">
-                <Icon name="lock" className="h-4 w-4 text-emerald-text" /> Free, no login<span className="hidden sm:inline">. What you type stays on this device</span>
+                <Icon name="lock" className="h-4 w-4 text-emerald-text" /> <span>Free, no login<span className="hidden sm:inline">. What you type stays on this device</span></span>
               </span>
             </div>
             <h1 id="tool-title" className="text-2xl font-extrabold tracking-tight text-slate sm:text-3xl">
