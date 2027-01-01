@@ -130,7 +130,7 @@ export const post: GuidePost = {
     {
       type: 'list',
       items: [
-        '**Decide marks or write about a real child by name.** OpenAI’s terms warn against using an answer about a person for decisions that affect that person.[^13]',
+        '**Decide marks or write about a real child by name.** OpenAI’s terms warn against using an answer about a person for decisions that affect that person.[^13] See [what AI can and cannot do with answer sheets](/blog/can-ai-check-answer-sheets).',
         '**Be the only source.** All three companies say in their own pages that answers can be wrong.[^13][^15][^22]',
         '**Handle a worry about a child’s safety.** That goes to the principal and the parents, the same day.',
       ],
