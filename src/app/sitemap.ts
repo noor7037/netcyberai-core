@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next';
 import { blogPosts } from '@/content/blog';
 import { products, solutions } from '@/content/catalog';
 import { publicHelp } from '@/content/help/public';
+import { openChapterPath, openChapters } from '@/content/open-chapters';
 import { featureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
 import { absoluteUrl } from '@/lib/seo';
@@ -60,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publicHelp.map((a) => `/help/${a.slug}`),
     ...freeTools.map((t) => `/free-tools/${t.slug}`),
     ...featureDetails.map((f) => `/features/${f.slug}`),
+    ...openChapters.map((c) => openChapterPath(c.slug)),
   ].map(entry);
 
   // /family/install is public but not listed: the Family layout makes it dynamic (it reads the language cookie), and the
