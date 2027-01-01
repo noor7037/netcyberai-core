@@ -41,7 +41,7 @@ export const operationsCostSpec: ToolSpec = {
     {
       title: bi('Students and fees', 'Students aur fees'),
       fields: [
-        { kind: 'number', id: 'students', label: F.students, suffix: 'students', min: 1 },
+        { kind: 'number', id: 'students', label: F.students, min: 1 },
         { kind: 'number', id: 'fee', label: F.fee, suffix: 'money', min: 0 },
         { kind: 'number', id: 'collection', label: F.collection, suffix: 'percent', min: 1, max: 100 },
         { kind: 'number', id: 'margin', label: F.margin, suffix: 'percent', min: 0, max: 100, help: bi('For building, repairs and emergencies.', 'Building, marammat aur emergency ke liye.') },
