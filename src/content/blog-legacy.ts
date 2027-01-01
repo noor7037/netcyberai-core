@@ -5,7 +5,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'admission-season-capacity-and-revenue': { figure: 'Seats', label: 'open before you advertise', line: 'Work out open seats, follow-ups a day and first-year fees.' },
   'attendance-recovery-plan-for-exam-eligibility': { figure: '75%', label: 'attendance for the boards', line: 'The dates, the papers and what to tell parents.' },
   'connect-ai-assistant-to-school-data-safely': { figure: '7', label: 'questions to ask first', line: 'Who signs in, what leaves the school and who approves.' },
-  'digital-tc-character-certificate-workflow': { figure: '5', label: 'stages to a signed PDF', line: 'How a certificate request moves from application to delivery.' },
   'exam-result-analysis-for-teachers': { figure: 'A to E', label: 'and who needs help first', line: 'Turn a marks sheet into three useful lists.' },
   'fair-teacher-workload-and-substitution': { figure: 'Hours', label: 'not only periods', line: 'Count the real week, then share cover by a written rule.' },
   'how-to-measure-what-parents-actually-open': { figure: 'Read', label: 'rates, not guesses', line: 'What to count, and how to read it fairly.' },

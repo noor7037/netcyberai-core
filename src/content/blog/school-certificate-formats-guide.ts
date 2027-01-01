@@ -51,7 +51,7 @@ export const schoolCertificateFormatsGuide: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'For how a request should move from application to a signed certificate, see the [digital TC and character certificate workflow](/blog/digital-tc-character-certificate-workflow).',
+      text: 'For how a request should move from application to a signed certificate, see the [TC process, step by step](/blog/digital-tc-character-certificate-workflow).',
     },
   ],
   faqs: [
