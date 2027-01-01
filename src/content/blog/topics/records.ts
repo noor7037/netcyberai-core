@@ -6,3 +6,4 @@ export { post as admissionOpenMessagesForSchool202728 } from '../admission-open-
 export { post as schoolAdmissionFormFormat } from '../school-admission-form-format';
 export { post as duplicateTransferCertificateLostTc } from '../duplicate-transfer-certificate-lost-tc';
 export { post as tcKeLiyeAavedanPatra } from '../tc-ke-liye-aavedan-patra';
+export { post as bonafideCertificateHindiAavedan } from '../bonafide-certificate-hindi-aavedan';
