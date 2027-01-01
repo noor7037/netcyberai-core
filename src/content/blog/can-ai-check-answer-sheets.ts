@@ -15,7 +15,7 @@ export const post: GuidePost = {
   factsCheckedOn: '2027-01-01',
   cover: { figure: 'Draft', label: 'by AI. The marks are yours' },
   answerFirst:
-    'Yes, as a first draft. AI can read most handwriting and suggest marks against an answer key, but it still misreads blurred pages and can give credit for something the child never wrote. Use it for class tests, check every script yourself, and keep board-style decisions with a teacher. CBSE does not use AI to mark its papers.',
+    'Yes, as a first draft. AI can read most handwriting and suggest marks against an answer key, but it still misreads blurred pages and can give credit for something the child never wrote. Use it for class tests, check every script yourself, and keep pass or fail with a teacher. CBSE does not use AI to mark its papers.',
   atAGlance: [
     { label: 'In CBSE board exams', value: 'No AI. Teachers mark; Class 12 is marked on a screen[^1][^2]' },
     { label: 'Best accuracy in one 2026 study', value: '89% to 99%, depending on the question[^3]' },

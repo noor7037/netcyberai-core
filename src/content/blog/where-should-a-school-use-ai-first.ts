@@ -3,7 +3,7 @@ import type { GuidePost } from '../contract';
 export const post: GuidePost = {
   standard: 2,
   slug: 'where-should-a-school-use-ai-first',
-  title: 'Where Should a School Use AI First? Five Safe Jobs',
+  title: 'Where Should a School Use AI First? Five Jobs to Try',
   description:
     'AI for schools in India: five jobs worth giving it first, six to keep with people, a one-page rule for your staff and a four-week trial that costs nothing.',
   line: 'Five jobs to give it, six to keep, and a one-page rule for your staff.',

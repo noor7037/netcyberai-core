@@ -46,7 +46,7 @@ export const post: GuidePost = {
       steps: [
         { title: 'Keep the answer', text: 'Write down what a child must know. Here: lime cures acidic soil.' },
         { title: 'Add a situation', text: 'Two or three facts a child can picture. A field, a litmus test, two sacks.' },
-        { title: 'Ask for a decision', text: '“Which one, and why?” The “why” carries most of the marks.' },
+        { title: 'Ask for a decision', text: '“Which one, and why?” Without the “why”, half the class will guess right.' },
       ],
       note: 'A simple test: if a child can answer after covering the situation with a hand, the situation is only decoration.',
     },
