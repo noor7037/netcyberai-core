@@ -134,7 +134,7 @@ export const post: GuidePost = {
     {
       type: 'list',
       items: [
-        '**You have under about 100 students and one person who keeps good registers.** A tidy spreadsheet and [free tools](/free-tools) may be enough for now.',
+        '**You have up to about 150 students and one person who keeps good registers.** [Free software or a tidy spreadsheet](/blog/is-free-school-software-enough) may be enough for now.',
         '**No one in the school will own it.** Software without one named person becomes a second register.',
         '**It is April or the week before exams.** Wait. Starting badly costs more than starting late.',
       ],
