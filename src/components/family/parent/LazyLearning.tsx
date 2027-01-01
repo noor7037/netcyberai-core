@@ -13,3 +13,6 @@ export const StudyPrioritiesSection = dynamic(() => import('../StudyPrioritiesSe
 // The meeting card shows nothing until it has read the school's meetings, which it does after the page opens, so its
 // code comes then too (C685).
 export const SchoolPtm = dynamic(() => import('../SchoolPtm').then((m) => m.SchoolPtm));
+// What a parent tells the school (C689): read after the page opens too.
+export const TellSchool = dynamic(() => import('../school/TellSchool').then((m) => m.TellSchool));
+export const EventAnswerButtons = dynamic(() => import('../school/TellSchool').then((m) => m.EventAnswerButtons));

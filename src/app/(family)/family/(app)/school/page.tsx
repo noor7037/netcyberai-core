@@ -10,6 +10,7 @@ import { OPEN_SCHOOL_KEYS } from '@/lib/family/school-open-words';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
+import { indiaDate } from '@/lib/time/india';
 
 // "Your school" without the parent PIN (C685): the founder asked for the PIN only where it matters. What a parent opens
 // every day is here, in the parent's language, for the child using the app now: today's mark, the daily message,
@@ -58,7 +59,7 @@ export default async function FamilySchoolPage() {
       <SubPageHeader back="/family" backLabel={w['fam.tab.home']} kicker={child?.firstName} title={w['fam.school.title']} tone="ink" />
       <main className="fam-page" data-family-school>
         <ChildSwitcher w={w} children={page.children.map((c) => ({ childId: c.childId, firstName: c.firstName }))} activeId={child?.childId ?? null} big={!child} news={news} />
-        {child && schools.map((s) => <SchoolOpen key={`${s.linkId}:${child.childId}`} w={w} lang={lang} childId={child.childId} school={s} />)}
+        {child && schools.map((s) => <SchoolOpen key={`${s.linkId}:${child.childId}`} w={w} lang={lang} childId={child.childId} school={s} today={indiaDate()} />)}
         {child && schools.length === 0 && (
           <p data-school-none className="fam-card bg-white p-4 text-base font-semibold text-slate">
             {links.length === 0 ? w['fam.school.openNone'] : w[matched ? 'fam.school.openWaiting' : 'fam.school.openNotMatched'].replace('{name}', child.firstName)}
