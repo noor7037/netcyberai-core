@@ -30,7 +30,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'What changed on 24 December 2026?' },
     {
       type: 'paragraph',
-      text: 'The State replaced sub-rule (9) of rule 158, the one that decides how much a school may raise fees for children already studying there.[^1] If your file still has the formula from 2021, it is out of date.',
+      text: 'The State replaced sub-rule (9) of rule 158, the one that decides how much a school may raise fees for children already studying there.[^1] If your file still has the formula from 2021, it is out of date. The ceiling is on the fee named in rule 158(4)(i), so ask your district office which of your charges that covers.',
     },
     {
       type: 'table',

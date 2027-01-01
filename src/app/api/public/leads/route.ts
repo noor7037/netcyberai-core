@@ -5,6 +5,7 @@ import { jobQueue } from '@/lib/jobs/pg-queue';
 import { queueFirstReply } from '@/lib/leads/reply';
 import { DEFAULT_COUNTRY_CODE, normaliseCountryCode, normaliseEmail, toE164 } from '@/lib/leads/contact';
 import { noSchoolNameFor } from '@/lib/leads/enquiry';
+import { appUrl } from '@/lib/site-config';
 
 // Public, unauthenticated intake for every enquiry form on the website
 // (src/lib/leads/enquiry.ts). 'get_started' and 'start_pilot' have no page
@@ -174,6 +175,25 @@ export async function POST(req: NextRequest) {
       { error: 'We already received several requests from this number in the last few minutes. Our team will be in touch.' },
       { status: 429 }
     );
+  }
+
+  // C693: the founder hears about every new enquiry. Nobody was told before, so a visitor who left only a phone number
+  // waited until someone happened to open Control → Leads. The enquiry is already saved: a failure here loses nothing.
+  if (!result.isDuplicate) {
+    const alertKey = `email.send:new_enquiry:${result.lead.lead_id}`;
+    try {
+      await withPlatformService((db) =>
+        jobQueue.enqueue(db, {
+          type: 'email.send',
+          idempotencyKey: alertKey,
+          payload: { to: 'founders', template: 'new_enquiry', data: { schoolName, phoneOnly: !contactEmail, leadUrl: `${appUrl}/control/leads` } },
+          maxAttempts: 4,
+        })
+      );
+      await kickJobs([alertKey]);
+    } catch (err) {
+      console.error('[leads] enquiry alert not queued', err instanceof Error ? err.name : 'error');
+    }
   }
 
   // A first request that left an email address gets a confirmation email through the jobs queue, the
