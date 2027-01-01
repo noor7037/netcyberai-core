@@ -59,7 +59,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
     title: 'Read',
     links: [
       { href: '/blog', label: 'Blog' },
-      { href: '/support', label: 'Help' },
+      { href: '/help', label: 'Help guides' },
       { href: '/hi/school-management-software', label: 'स्कूल मैनेजमेंट सॉफ्टवेयर', hi: true },
       { href: '/hi/school-fee-software', label: 'स्कूल फीस सॉफ्टवेयर', hi: true },
     ],

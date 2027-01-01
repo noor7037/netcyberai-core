@@ -32,7 +32,7 @@ export const schoolCapacityAndSectionPlanning: BlogPost = {
     { type: 'heading', text: 'Use it before every admission season' },
     {
       type: 'paragraph',
-      text: 'The [free Capacity and Section Planner](/free-tools/school-capacity-planner) does this arithmetic from your rooms and enrollment and flags rooms below the reference norms. Pair it with the [Admission Capacity and Revenue Planner](/free-tools/admission-revenue-planner) so the seats you promise are seats you have.',
+      text: 'The [free Capacity and Section Planner](/free-tools/school-capacity-planner) does this arithmetic from your rooms and enrollment and flags rooms below the reference norms. Pair it with the [Admission Capacity and Revenue Planner](/free-tools/school-capacity-planner) so the seats you promise are seats you have.',
     },
   ],
   faqs: [

@@ -30,7 +30,7 @@ export const timetableClashesAndSubstitution: BlogPost = {
     { type: 'heading', text: 'A substitute rule that feels fair' },
     {
       type: 'paragraph',
-      text: 'When a teacher is absent, choose only from teachers who are free in that period and not unavailable. Prefer the same subject, then whoever has the lightest day. Writing the rule down, and applying it the same way each morning, stops the same willing teachers covering every gap. The [free Timetable Clash Checker](/free-tools/timetable-clash-checker) applies exactly these checks and suggests substitutes, and the [Teacher Workload Planner](/free-tools/teacher-workload-planner) adds preparation and correction hours to the picture.',
+      text: 'When a teacher is absent, choose only from teachers who are free in that period and not unavailable. Prefer the same subject, then whoever has the lightest day. Writing the rule down, and applying it the same way each morning, stops the same willing teachers covering every gap. The [free Timetable Clash Checker](/free-tools/timetable-clash-checker) applies exactly these checks and suggests substitutes, and the [Teacher Workload Planner](/free-tools/timetable-clash-checker) adds preparation and correction hours to the picture.',
     },
   ],
   faqs: [

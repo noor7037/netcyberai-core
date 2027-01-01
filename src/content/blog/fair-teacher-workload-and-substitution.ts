@@ -27,7 +27,7 @@ export const fairTeacherWorkloadAndSubstitution: BlogPost = {
     { type: 'heading', text: 'A substitution rule everyone can see' },
     {
       type: 'paragraph',
-      text: 'Choose substitutes only from teachers not on leave and within the limits: same subject first, then the most free periods, then the lightest week. The [free Teacher Workload and Substitution Planner](/free-tools/teacher-workload-planner) applies this rule and prints a weekly plan, and the [Timetable Clash Checker](/free-tools/timetable-clash-checker) handles period-by-period cover.',
+      text: 'Choose substitutes only from teachers not on leave and within the limits: same subject first, then the most free periods, then the lightest week. The [free Teacher Workload and Substitution Planner](/free-tools/timetable-clash-checker) applies this rule and prints a weekly plan, and the [Timetable Clash Checker](/free-tools/timetable-clash-checker) handles period-by-period cover.',
     },
   ],
   faqs: [

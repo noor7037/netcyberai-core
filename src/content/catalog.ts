@@ -587,7 +587,7 @@ export const solutions: CatalogPage[] = [
       { title: 'A family can ask you to forget them', detail: 'Type the phone number of a family that never joined, and their enquiries are deleted.' },
     ],
     price: [{ plan: 'growth', covers: 'Admissions, with certificates and the dashboard' }],
-    next: { label: 'Try the free enquiry tracker', href: '/free-tools/admissions-enquiry-tracker' },
+    next: { label: 'Try the free enquiry tracker', href: '/free-tools/school-admission-form-maker' },
     related: ['/solutions/school-admin', '/products/school-management', '/solutions/budget-private-schools'],
     faqs: [
       { question: 'Who can see the enquiries?', answer: 'Only the principal and the school admin. Teachers and the accountant do not.' },

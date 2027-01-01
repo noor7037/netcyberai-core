@@ -144,9 +144,9 @@ export const pageMeta = {
   },
   freeTools: {
     path: '/free-tools',
-    title: 'Free Tools for Schools',
+    title: 'Free School Tools and Certificate Makers',
     description:
-      'Free school tools: fee and attendance planners, bulk TC and certificate maker, APAAR data check, RTE claim sheet, admission and fee trackers and remarks.',
+      'Free tools for Indian schools: make TC, bonafide, report card, fee receipt, salary slip or ID cards, check UDISE+ data, and plan fees and attendance. No login.',
   },
   productTour: {
     path: '/product-tour',

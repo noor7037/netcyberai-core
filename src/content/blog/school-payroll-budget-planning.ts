@@ -31,7 +31,7 @@ export const schoolPayrollBudgetPlanning: BlogPost = {
     { type: 'heading', text: 'Compare increments before agreeing them' },
     {
       type: 'paragraph',
-      text: 'Put two increment levels side by side and look at the change in the annual budget and in cost per student. A decision that looks small per month can decide whether next year’s fee must rise. The [free Payroll and Staff Cost Planner](/free-tools/school-payroll-planner) prints this comparison, and the [Operations Cost Calculator](/free-tools/school-operations-cost-calculator) places payroll in the whole budget.',
+      text: 'Put two increment levels side by side and look at the change in the annual budget and in cost per student. A decision that looks small per month can decide whether next year’s fee must rise. The [free Payroll and Staff Cost Planner](/free-tools/school-operations-cost-calculator) prints this comparison, and the [Operations Cost Calculator](/free-tools/school-operations-cost-calculator) places payroll in the whole budget.',
     },
   ],
   faqs: [

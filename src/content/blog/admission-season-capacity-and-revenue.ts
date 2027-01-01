@@ -30,7 +30,7 @@ export const admissionSeasonCapacityAndRevenue: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'The [free Admission Capacity and Revenue Planner](/free-tools/admission-revenue-planner) shows all three and compares what a few points of better conversion are worth. Check room capacity with the [Capacity and Section Planner](/free-tools/school-capacity-planner) before confirming offers.',
+      text: 'The [free Admission Capacity and Revenue Planner](/free-tools/school-capacity-planner) shows all three and compares what a few points of better conversion are worth. Check room capacity with the [Capacity and Section Planner](/free-tools/school-capacity-planner) before confirming offers.',
     },
   ],
   faqs: [
