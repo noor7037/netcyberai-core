@@ -5,3 +5,4 @@ export { personalBestVsTop3Recognition } from '../personal-best-vs-top-3-recogni
 export { schoolAttendanceAlertsWithoutSpammingParents } from '../school-attendance-alerts-without-spamming-parents';
 export { post as cbseGradingScaleClass9ReportCard } from '../cbse-grading-scale-class-9-report-card';
 export { post as class10BoardExamLastFourWeeks } from '../class-10-board-exam-last-four-weeks';
+export { post as freeVirtualScienceLabsCbse } from '../free-virtual-science-labs-cbse';
