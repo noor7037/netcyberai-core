@@ -13,3 +13,5 @@ export { post as reportCardTippaniHindi } from '../report-card-tippani-hindi';
 export { post as competencyBasedQuestionsBeforeAfter } from '../competency-based-questions-before-after';
 export { post as lessonPlanFormatCbseOnePage } from '../lesson-plan-format-cbse-one-page';
 export { post as cbseClass10SecondBoardExam2027 } from '../cbse-class-10-second-board-exam-2027';
+export { post as class10BoardExamLastFourWeeks } from '../class-10-board-exam-last-four-weeks';
+export { post as freeVirtualScienceLabsCbse } from '../free-virtual-science-labs-cbse';

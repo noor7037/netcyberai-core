@@ -1,0 +1,181 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'school-whatsapp-group-rules-for-parents',
+  title: 'Should Your School Run Parent WhatsApp Groups?',
+  description:
+    'When a class WhatsApp group helps and when it hurts, with eight group rules to copy in Hindi and English, the right settings, and replies for hard moments.',
+  line: 'Eight rules to pin, the right settings, and replies for hard moments.',
+  keyword: 'school whatsapp group rules for parents',
+  topic: 'parents',
+  audience: 'principals and class teachers',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '8 rules', label: 'to pin in every class group' },
+  answerFirst:
+    'Yes, if only the school can post in it. An official group for notices, set so that only admins send messages, keeps every family informed. An open group where sixty parents talk soon fills with forwards and complaints about a child or a teacher. Keep talk about one child private, and never put marks or dues in any group.',
+  atAGlance: [
+    { label: 'Best setting', value: 'Send messages: only admins[^1]' },
+    { label: 'Quiet hours', value: 'No posts from 9 pm to 7 am, says an NCERT handout[^2]' },
+    { label: 'Never in a group', value: 'Marks, dues, illness, a complaint, a child’s photo without consent' },
+    { label: 'If numbers must stay private', value: 'A WhatsApp Channel hides them[^3]' },
+    { label: 'Karnataka, March 2026', value: 'Child rights body said no to homework through WhatsApp[^4]' },
+  ],
+  body: [
+    { type: 'heading', text: 'Which kind of group are you really running?' },
+    {
+      type: 'paragraph',
+      text: 'Most schools have three kinds and call them all “the class group”. Parents behave badly in them mainly because nobody said which one it is.',
+    },
+    {
+      type: 'comparison',
+      title: 'Three ways to reach a class on WhatsApp',
+      options: [
+        {
+          name: 'Notice group',
+          bestFor: 'Holidays, timings, exam dates, bus delays',
+          good: ['Only admins post[^1]', 'No noise, so parents do not mute it', 'One place to scroll back to'],
+          watch: ['Parents need another way to ask a question', 'Members of a group can find each other’s numbers'],
+        },
+        {
+          name: 'Open class group',
+          bestFor: 'A trip or an annual function, for two weeks',
+          good: ['Quick answers between parents', 'Useful for lost bottles and shared autos'],
+          watch: ['One angry message at 10 pm becomes forty', 'Someone must watch it every day', 'Close it when the event is over'],
+        },
+        {
+          name: 'WhatsApp Channel',
+          bestFor: 'News from the whole school',
+          good: ['One way, from school to parents[^3]', 'Followers’ numbers are not shown to each other[^3]'],
+          watch: ['History stays for 30 days only[^3]', 'You cannot know which family has read it', 'Nothing about a class or a child'],
+        },
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Our advice: one notice group for each class, one channel for the school if you have news every week, and an open group only for an event with an end date.',
+    },
+    { type: 'heading', text: 'What rules should you pin in the group?' },
+    {
+      type: 'message',
+      title: 'Eight rules, to pin and to put in the group description',
+      when: 'Post on the first day, and again in January. Change the names and times.',
+      en: 'Welcome to [Class and section], [School name].\n\n1. This group is for school notices. Only the school posts here.\n2. About your own child, message [Class teacher] on this number, or call the office: [number], [hours].\n3. We reply on working days between [8 am] and [5 pm].\n4. No notice is sent after 9 pm, except in an emergency.\n5. We never post marks, fees, illness or a complaint about any child here. Please do not ask for them here.\n6. Please do not copy numbers from this group or add them to other groups.\n7. Photos of children are shared only when their parents have agreed in writing.\n8. Each family may keep two numbers here. Tell us if a number changes.',
+      hi: '[कक्षा और सेक्शन], [स्कूल का नाम] में आपका स्वागत है।\n\n1. यह ग्रुप स्कूल की सूचना के लिए है। इसमें सिर्फ़ स्कूल लिखेगा।\n2. अपने बच्चे के बारे में बात करनी हो तो [कक्षा अध्यापक] को इस नंबर पर मैसेज करें, या ऑफ़िस में फ़ोन करें: [नंबर], [समय]।\n3. हम स्कूल वाले दिन [सुबह 8] से [शाम 5] बजे के बीच जवाब देते हैं।\n4. रात 9 बजे के बाद कोई सूचना नहीं आएगी, सिवाय इमरजेंसी के।\n5. किसी बच्चे के नंबर, फीस, बीमारी या शिकायत यहाँ कभी नहीं लिखी जाएगी। कृपया यहाँ पूछें भी नहीं।\n6. इस ग्रुप से किसी का नंबर लेकर दूसरे ग्रुप में न जोड़ें।\n7. बच्चों की फ़ोटो तभी साझा होगी जब उनके माता-पिता लिखित में हाँ कह चुके हों।\n8. हर परिवार के दो नंबर रह सकते हैं। नंबर बदले तो बताएँ।',
+    },
+    {
+      type: 'callout',
+      kind: 'tip',
+      title: 'A rule needs a door next to it',
+      text: 'If parents may not write in the group, they must have somewhere else to write, and get an answer there. Rule 2 is the one that makes the others work. Decide who replies, and by when, before you post the rules.',
+    },
+    { type: 'heading', text: 'How do you set the group up correctly?' },
+    {
+      type: 'steps',
+      title: 'Ten minutes for each class',
+      items: [
+        { title: 'Use a school phone and a school number', text: 'When a teacher leaves, the group should not leave with them. Keep two admins: the class teacher and the office.' },
+        { title: 'Name it clearly', text: '“7B notices, 2027-28, [School name]”. The year matters, because you will make a new one in April.' },
+        { title: 'Lock the posting', text: 'Open group info, then group settings, then Send messages, and choose Only admins.[^1] Lock the name and photo in the same place.' },
+        { title: 'Approve who joins', text: 'Switch on join requests, so that an admin sees each new person first.[^5] Ask for the child’s name before you approve.' },
+        { title: 'Match numbers with the register', text: 'Once a term, remove numbers that no longer belong to a family of the class. Do it the week a child takes a TC.' },
+        { title: 'Close it in April', text: 'Say goodbye, export what you must keep, and delete. NCERT’s handout gives the same advice for a group that has done its work.[^2]' },
+      ],
+    },
+    { type: 'heading', text: 'What must never go into a class group?' },
+    {
+      type: 'table',
+      caption: 'Where each kind of message belongs',
+      columns: ['Message', 'Class group', 'Send it here instead'],
+      rows: [
+        ['School closed tomorrow', 'Yes', 'And a paper on the school gate'],
+        ['Syllabus and dates of a test', 'Yes', 'And in the diary'],
+        ['“Fees of these children are pending”', 'Never', 'One family, one message'],
+        ['Marks, or a list of toppers', 'Never', 'Report card, or a private message'],
+        ['“[Child’s name] hit my son”', 'Never', 'A call from the class teacher, the same day'],
+        ['A child is ill, or has an infection', 'Never with a name', '“A case of chickenpox in the class. Please watch for spots.”'],
+        ['Photos from Sports Day', 'Only children whose parents agreed in writing', 'An album for those families'],
+        ['Daily homework', 'As a copy only', 'The diary first'],
+      ],
+    },
+    {
+      type: 'list',
+      items: [
+        '**Homework:** in March 2026 Karnataka’s child rights commission told the State’s education department that homework should not be given mainly through WhatsApp, that the diary should be used, and that children’s photos need prior written permission. It left groups open for emergencies and general updates.[^4]',
+        '**Notes:** Kerala told its teachers in 2024 to stop sending study notes through WhatsApp, after parents complained of the cost of printing them.[^6]',
+        '**Your State may differ.** Ask your district education office what applies to private schools.',
+      ],
+    },
+    { type: 'heading', text: 'What do you write when someone breaks a rule?' },
+    {
+      type: 'message',
+      title: 'A complaint about a teacher or a child, posted in the group',
+      when: 'Reply once in the group within the hour, then pick up the phone.',
+      en: 'Thank you for raising this, [parent’s name]. It deserves a proper talk, so I am calling you now. To keep every child’s matters private, we do not discuss them in the group. I have removed the message for that reason.',
+      hi: 'बात उठाने के लिए धन्यवाद, [अभिभावक का नाम] जी। इस पर ठीक से बात होनी चाहिए, इसलिए मैं अभी आपको फ़ोन कर रही/रहा हूँ। हर बच्चे की बात निजी रहे, इसलिए हम ग्रुप में चर्चा नहीं करते। इसी कारण मैसेज हटाया है।',
+    },
+    {
+      type: 'message',
+      title: 'A rumour or a forward',
+      when: 'Say what is true in the first line. Do not repeat the rumour.',
+      en: 'School is open tomorrow at the usual time. Any change will come from this number only. Please do not forward other messages about the school until you have checked with the office: [number].',
+      hi: 'स्कूल कल अपने समय पर खुला है। कोई बदलाव होगा तो सिर्फ़ इसी नंबर से बताया जाएगा। स्कूल के बारे में कोई और मैसेज आगे भेजने से पहले ऑफ़िस से पूछ लें: [नंबर]।',
+    },
+    { type: 'heading', text: 'What about the group parents have made on their own?' },
+    {
+      type: 'paragraph',
+      text: 'Let it be. It is theirs, and you cannot police it. Teachers should not sit in it, because silence there is read as agreement. What you can do is make it less needed: if the official notice is out by 4 pm, nobody has to ask twenty people what tomorrow’s test is. If that group is hurting a child, call those parents in and talk in person.',
+    },
+    {
+      type: 'callout',
+      kind: 'legal',
+      title: 'Numbers and photos are personal data',
+      text: 'India’s data protection law asks for a parent’s verifiable consent before a child’s personal data is processed, and a general line in the admission form may not be enough.[^7] Ask for photo consent separately, in writing, and let a parent say no. [The consent guide](/blog/onboarding-500-students-without-dpdp-problem) has more. This is not legal advice: for your own forms, ask a lawyer.',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot a class notice is written by staff, approved by the principal and kept in one record, so it does not depend on a group at all. It reaches each guardian separately, outside quiet hours, once Meta approves your school’s WhatsApp number.',
+      href: '/products/parent-engagement',
+      label: 'See parent updates',
+    },
+  ],
+  hindiSummary: [
+    'स्कूल का ग्रुप रखिए, पर उसमें सिर्फ़ एडमिन लिख सकें। ग्रुप सेटिंग में “Send messages” को “Only admins” कीजिए।',
+    'नंबर, फीस, बीमारी और शिकायत किसी भी ग्रुप में कभी मत लिखिए। एक परिवार से एक मैसेज में बात कीजिए।',
+    'NCERT की एक पुस्तिका रात 9 से सुबह 7 बजे तक ग्रुप में न लिखने की सलाह देती है।',
+    'माता-पिता ग्रुप में नहीं लिख सकते तो उन्हें दूसरा नंबर और जवाब का समय ज़रूर बताइए।',
+    'बच्चों की फ़ोटो तभी डालिए जब माता-पिता लिखित में हाँ कह चुके हों।',
+  ],
+  faqs: [
+    {
+      question: 'Should teachers give parents their personal number?',
+      answer: 'Better not. Use a school phone or a second number for the class, with reply hours printed on it. A teacher who answers at 11 pm once will be asked again at 11 pm tomorrow.',
+    },
+    {
+      question: 'Can we remove a parent from the group?',
+      answer: 'For repeated abuse, yes, after one private warning. The family must still get every notice by another way, such as the diary or a direct message. The child should not miss an exam date because of a parent’s temper.',
+    },
+    {
+      question: 'What about parents who have no smartphone?',
+      answer: 'Keep the paper diary for them, and mark those children on the class list so that no one forgets. Every notice that needs an answer should also go home on paper.',
+    },
+  ],
+  sources: [
+    { label: 'New group setting for admins', publisher: 'WhatsApp blog', url: 'https://blog.whatsapp.com/new-group-setting-for-admins', checkedOn: '2027-01-01' },
+    { label: 'WhatsApp for teaching and learning (handout, PDF)', publisher: 'CIET, NCERT', url: 'https://ciet.ncert.gov.in/storage/app/public/files/17/Presentation%20PDF/WhatsApp%20for%20Teaching%20Learning%20Handout.pdf', checkedOn: '2027-01-01' },
+    { label: 'Introducing WhatsApp Channels', publisher: 'WhatsApp blog', url: 'https://blog.whatsapp.com/introducing-whatsapp-channels-a-private-way-to-follow-what-matters', checkedOn: '2027-01-01' },
+    { label: 'Karnataka bans WhatsApp homework in schools', publisher: 'Asianet Newsable, 24 March 2026', url: 'https://newsable.asianetnews.com/karnataka-news/karnataka-bans-whatsapp-homework-in-schools-to-curb-screen-time-articleshow-a4ldt2n', checkedOn: '2027-01-01' },
+    { label: 'Building a safe community', publisher: 'WhatsApp', url: 'https://www.whatsapp.com/communities/learning/buildingasafecommunity?lang=en', checkedOn: '2027-01-01' },
+    { label: 'Circular asks teachers to stop sharing study notes on social media', publisher: 'Onmanorama, 26 September 2024', url: 'https://www.onmanorama.com/career-and-campus/top-news/2024/09/26/circular-asks-to-stop-teachers-sharing-study-notes-via-social-media-to-students.html', checkedOn: '2027-01-01' },
+    { label: 'Schools and coaching centres processing children’s data: are you compliant?', publisher: 'Chambers and Partners, 5 August 2026', url: 'https://chambers.com/articles/schools-coaching-centres-platforms-processing-children-s-data-are-you-compliant', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'The next notice: a PTM',
+    text: 'Invitations, a reminder and a thank-you, in Hindi and English, ready to paste in the group you have just set up.',
+    href: '/blog/ptm-invitation-message-to-parents',
+    label: 'Copy the PTM messages',
+  },
+};
