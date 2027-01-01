@@ -23,7 +23,7 @@ import {
   type PlanSummary,
   type SchoolEntitlements,
 } from '@/lib/contracts/entitlements';
-import { AI_MARKING_PAGES_LIMIT } from '@/lib/contracts/marking';
+import { AI_MARKING_PAGES_LIMIT, STANDARD_AI_MARKING_PAGES } from '@/lib/contracts/marking';
 import { MODULE_GROUPS, MODULE_REGISTRY, type ModuleDefinition } from '@/lib/contracts/modules';
 
 // Control → a school → Modules & access (C123): apply a plan, switch a
@@ -177,9 +177,9 @@ export function SchoolEntitlementsPanel({
           <p className="text-sm font-semibold text-slate">{t('school.aiPages.title')}</p>
           <InfoTip label={t('school.aiPages.title')}>{t('school.aiPages.help')}</InfoTip>
         </div>
-        <p className="text-xs text-slate/70">{typeof planValue === 'number' ? t('school.aiPages.plan', { n: pages(planValue) }) : t('school.aiPages.planNone')}</p>
+        <p className="text-xs text-slate/70">{typeof planValue === 'number' ? t('school.aiPages.plan', { n: pages(planValue) }) : t('school.aiPages.planNone', { n: pages(STANDARD_AI_MARKING_PAGES) })}</p>
         <p className="text-sm text-slate">
-          {typeof own !== 'number' ? t('school.aiPages.none') : t(byHand ? 'school.aiPages.byHand' : 'school.aiPages.fromPlan', { n: pages(own) })}
+          {typeof own !== 'number' ? t('school.aiPages.none', { n: pages(STANDARD_AI_MARKING_PAGES) }) : t(byHand ? 'school.aiPages.byHand' : 'school.aiPages.fromPlan', { n: pages(own) })}
         </p>
         <form
           className="flex flex-col gap-3"

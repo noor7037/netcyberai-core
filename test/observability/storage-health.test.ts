@@ -199,7 +199,7 @@ describe('no key material anywhere', () => {
     }
   });
 
-  it('in the red line, which names the setting and what is wrong, never its value', () => {
+  it('in the red line: Control reads the setting and what is wrong, a school only that it is ours to fix; never its value', () => {
     setKey(SERVICE_OTHER);
     for (const scope of ['control', 'school'] as const) {
       for (const state of ['missing', 'other_project', 'refused'] as const) {
@@ -207,7 +207,8 @@ describe('no key material anywhere', () => {
           const html = renderToStaticMarkup(createElement(StorageAlert, { state, scope, lang }));
           expect(html).toContain('role="alert"');
           expect(html).toContain(`data-storage-state="${state}"`);
-          expect(html).toContain('SUPABASE_SERVICE_ROLE_KEY');
+          if (scope === 'control') expect(html).toContain('SUPABASE_SERVICE_ROLE_KEY');
+          else expect(html).not.toContain('SUPABASE');
           for (const piece of pieces(SERVICE_OTHER)) expect(html).not.toContain(piece);
         }
       }

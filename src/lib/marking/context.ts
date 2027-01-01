@@ -1,4 +1,4 @@
-import { AI_MARKING_PAGES_LIMIT, type MarkingPaper, type RosterChild } from '@/lib/contracts/marking';
+import { aiMarkingPagesOf, type MarkingPaper, type RosterChild } from '@/lib/contracts/marking';
 import type { SchoolRole } from '@/lib/contracts/modules';
 import { EXAM_READERS } from '@/lib/exams/exams';
 import { ON_ROLL, ROLL_ORDER, type PaperComponent } from '@/lib/exams/papers';
@@ -110,16 +110,16 @@ export async function pagesThisMonth(db: Sql, schoolId: string): Promise<number>
   return Number(rows[0]?.n ?? 0);
 }
 
-// On only when all four hold: the school's plan gives a monthly page limit (Control), the exams module is on and the
+// On only when all four hold: the school has pages this month (500 unless Control names a number), the exams module is on and the
 // school may write, the school has not switched AI marking off, and Control has a provider and model chosen for both
 // marking tasks and switched them on. Says which is missing otherwise.
 export async function aiMarkingState(db: Sql, schoolId: string): Promise<AiMarkingState> {
   const used = await pagesThisMonth(db, schoolId);
   const entitlements = await loadEntitlements(db, schoolId);
   const module = entitlements.modules['exams'];
-  const limit = module?.limits?.[AI_MARKING_PAGES_LIMIT];
+  const limit = aiMarkingPagesOf(module?.limits);
   const writable = entitlements.accessMode === 'full' || entitlements.accessMode === 'grace';
-  if (!module?.enabled || !writable || typeof limit !== 'number' || !(limit > 0)) return { on: false, why: 'no_limit', pagesThisMonth: used, limit: typeof limit === 'number' && limit > 0 ? limit : null };
+  if (!module?.enabled || !writable || !(limit > 0)) return { on: false, why: 'no_limit', pagesThisMonth: used, limit: limit > 0 ? limit : null };
   if (!(await markingSettings(db, schoolId)).on) return { on: false, why: 'switched_off', pagesThisMonth: used, limit };
   const { rows } = await db.query(
     `select count(*)::int as n from control.ai_profiles where profile_id in ('exams.read_pages', 'exams.mark') and enabled and provider_id is not null and model is not null`

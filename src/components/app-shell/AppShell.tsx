@@ -390,7 +390,7 @@ export function AppShell({
           )}
           <QuickAdd items={quickAdd} />
           {device && <SyncLine />}
-          <ChangesWaiting />
+          {scope === 'school' && <ChangesWaiting />}
           <div className="ml-auto">
             <LanguageSwitch known={langKnown} saved={langSaved} />
           </div>

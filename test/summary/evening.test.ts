@@ -47,6 +47,7 @@ beforeAll(async () => {
       ('${P1}', '${A}', 'p1@summary.invalid', 'principal', 'Priya One', true, null, true),
       ('${P2}', '${A}', 'p2@summary.invalid', 'principal', 'Pooja Two', true, 'hi', true),
       ('${P3}', '${A}', 'p3@summary.invalid', 'principal', 'Preeti Three', true, null, false),
+      ('${u(18)}', '${A}', 'demo@demo-school.example.com', 'principal', 'Demo Four', true, null, true),
       ('${PB}', '${B}', 'pb@summary.invalid', 'principal', 'Bela Principal', true, null, true),
       ('${PS}', '${S}', 'ps@summary.invalid', 'principal', 'Suman Principal', true, null, true),
       ('${PC}', '${C}', 'pc@summary.invalid', 'principal', 'Chitra Principal', true, null, false),
@@ -122,7 +123,7 @@ describe('what the summary counts', () => {
 });
 
 describe('the evening email', () => {
-  it('one email a principal, in their language, with the links; none for a person who switched it off; counts only', async () => {
+  it('one email a principal, in their language, with the links; none for a person who switched it off or has a made-up example.com address; counts only', async () => {
     await handler()(job(A));
     const rows = await emails(A);
     expect(rows.map((r: { idempotency_key: string }) => r.idempotency_key)).toEqual([`email.send:evening_summary:${A}:${DATE}:${P1}`, `email.send:evening_summary:${A}:${DATE}:${P2}`]);

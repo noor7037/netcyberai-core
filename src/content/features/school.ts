@@ -31,14 +31,14 @@ export const features: FeatureDetail[] = [
     ],
     whoUsesIt: [
       { role: 'Teacher', text: 'Scans the class, reviews each script and approves the marks.' },
-      { role: 'Office', text: 'Switches AI marking on for the school in Exams settings.' },
+      { role: 'Office', text: 'Makes the exam, and can switch AI marking off in Exams settings.' },
       { role: 'Principal', text: 'Knows that no AI mark counts until a teacher has approved it.' },
     ],
     faqs: [
       { question: 'Does the AI decide the marks?', answer: 'No. It only drafts them. A teacher checks each script and approves it before any mark goes into the paper.' },
       { question: 'Do we need a scanner?', answer: 'No. A phone camera or ordinary PDFs and photos are enough. Each page is turned into a picture on the phone or computer.' },
       { question: 'What if the AI cannot mark a script?', answer: 'The script says why, for example blank pages or missing pages, and the teacher can mark it again or enter the marks by hand.' },
-      { question: 'Can we turn it off?', answer: 'Yes. The school can switch AI marking off in Exams settings, and it also depends on the school’s plan.' },
+      { question: 'Can we turn it off?', answer: 'Yes. The school can switch AI marking off in Exams settings. It is on from the start, with 500 pages a month in every school plan.' },
     ],
     related: ['omr-bubble-sheets', 'online-tests', 'question-paper-generator', 'report-cards-hpc'],
   },

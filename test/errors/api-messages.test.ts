@@ -61,7 +61,7 @@ describe('what a screen shows for these refusals', () => {
   it('what the entitlement check refused is said plainly, with its status kept', async () => {
     const off = accessDenied({ status: 403, error: 'module_not_enabled' });
     expect(off.status).toBe(403);
-    expect(await said(off)).toContain('does not have this part switched on');
+    expect(await said(off)).toContain('This part is not switched on for your school');
     expect(await said(accessDenied({ status: 403, error: 'read_only' }))).toContain('can be read but not changed');
     expect(await said(accessDenied({ status: 403, error: 'role_not_allowed' }))).toBe('Your role cannot do this. Ask your principal or school admin.');
   });

@@ -116,11 +116,11 @@ describe('each rule says what is wrong and how to fix it, in English and Hindi',
     expect(hi('not_sent_properly')).toMatch(DEVANAGARI);
   });
   it('module_off', () => {
-    expect(en('module_off')).toBe('Your school does not have this part switched on. Ask your principal, or raise a ticket to SchoolingRoot.');
+    expect(en('module_off')).toBe('This part is not switched on for your school. To ask for it, raise a ticket to SchoolingRoot.');
     expect(hi('module_off')).toMatch(DEVANAGARI);
   });
   it('read_only', () => {
-    expect(en('read_only')).toBe('Your school’s account can be read but not changed right now. Ask your principal, or raise a ticket to SchoolingRoot.');
+    expect(en('read_only')).toBe('Your school’s account can be read but not changed right now. To sort it out, raise a ticket to SchoolingRoot.');
     expect(hi('read_only')).toMatch(DEVANAGARI);
   });
   it('guardian_not_linked', () => {
@@ -164,7 +164,7 @@ describe('each rule says what is wrong and how to fix it, in English and Hindi',
     expect(hi('already_done')).toMatch(DEVANAGARI);
   });
   it('account_paused', () => {
-    expect(en('account_paused')).toBe('Your school’s account is paused, so nothing can be changed right now. Ask your principal, or raise a ticket to SchoolingRoot.');
+    expect(en('account_paused')).toBe('Your school’s account is paused, so nothing can be changed right now. To sort it out, raise a ticket to SchoolingRoot.');
     expect(hi('account_paused')).toMatch(DEVANAGARI);
   });
   it('not_saved', () => {
