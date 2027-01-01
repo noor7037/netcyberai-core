@@ -1,0 +1,222 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'rte-reimbursement-private-school-how-much',
+  title: 'RTE Reimbursement: How Much Can a Private School Claim?',
+  description:
+    'The RTE Act pays the lower of two figures: your state’s rate per child and your own fee. See a claim worked out, why rates differ, and a letter for old dues.',
+  line: 'The rule in one line, a claim worked out, and a letter for old dues.',
+  keyword: 'RTE reimbursement calculation private school',
+  topic: 'rules',
+  audience: 'owners and accountants of private unaided schools',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: 'Lower', label: 'of the state’s rate and your fee' },
+  answerFirst:
+    'For each child admitted free under section 12(1)(c) of the RTE Act, a private unaided school can claim the lower of two figures: what the state says it spends on one child, and the fee the school really charges. There is no national amount. Your state’s order for that year gives the rate.',
+  atAGlance: [
+    { label: 'The rule', value: 'State’s spending per child or your actual fee, whichever is less[^1]' },
+    { label: 'Who fixes the rate', value: 'Each state, by its own order. Some have not changed it in over ten years[^2][^3]' },
+    { label: 'Who pays you', value: 'The state government. It then asks the Centre for a share[^4]' },
+    { label: 'Not paid', value: 'Seats you already owed for land or a building given free or cheaply[^1]' },
+    { label: 'Time limit for payment', value: 'The Act sets none, and no interest for delay[^5]' },
+  ],
+  body: [
+    { type: 'heading', text: 'How do you work out the claim?' },
+    {
+      type: 'paragraph',
+      text: 'Do it class by class, because your fee changes with the class. Put the two figures side by side and take the smaller one. Never add the fee of a higher class to lift a lower one.',
+    },
+    {
+      type: 'example',
+      title: 'Example: twelve children in two classes',
+      given: [
+        { label: 'State’s rate for the year', value: '₹1,200 a month, made up for this sum' },
+        { label: 'Class 1: your fee', value: '₹900 a month, 7 children' },
+        { label: 'Class 3: your fee', value: '₹1,500 a month, 5 children' },
+      ],
+      lines: [
+        { text: 'Class 1: your fee is lower, so use ₹900', sum: '7 × ₹900 × 12 = ₹75,600' },
+        { text: 'Class 3: the state’s rate is lower, so use ₹1,200', sum: '5 × ₹1,200 × 12 = ₹72,000' },
+        { text: 'Claim for the year', sum: '₹75,600 + ₹72,000 = ₹1,47,600' },
+        { text: 'Fee these children would have paid', sum: '₹75,600 + ₹90,000 = ₹1,65,600' },
+        { text: 'The school’s own share', sum: '₹1,65,600 − ₹1,47,600 = ₹18,000' },
+      ],
+      result: 'The school claims ₹1,47,600 and carries ₹18,000 itself.',
+      note: 'All figures are examples. The “whichever is less” rule is from section 12(2).[^1] Put the last line in next year’s budget, so that it does not surprise you in March.',
+    },
+    { type: 'heading', text: 'Why can nobody tell you one national figure?' },
+    {
+      type: 'paragraph',
+      text: 'The rate is meant to be the state’s own yearly spending on its schools divided by the children in them, and every state spends and counts differently.[^5] Even newspapers that put the states in one list do not agree with each other.',
+    },
+    {
+      type: 'table',
+      caption: 'The same states in two reports',
+      columns: ['State', 'Report of May 2025, a year', 'Report of August 2026, a year'],
+      rows: [
+        ['Delhi', '₹26,800', '₹19,176'],
+        ['Tamil Nadu', '₹12,076 to ₹15,711', '₹25,155 to ₹33,806'],
+        ['Maharashtra', '₹17,760', '₹17,670'],
+        ['Karnataka', '₹11,848', '₹8,000 to ₹16,000'],
+        ['Uttar Pradesh', '₹5,400, not revised since 2013', 'Not in the report'],
+        ['Madhya Pradesh', 'Not in the report', '₹4,419'],
+      ],
+      note: 'From Hindustan Times[^2] and Deccan Herald.[^6] The second list uses state orders issued between 2013 and 2018. Do not claim on a figure from either column, or from this page. Claim on your state’s order for the year.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Some of these rates are old. Chhattisgarh set up a committee in November 2026 after private schools said theirs had not moved in 14 years.[^3] So read the date on the order each year, even when you think you know the figure.',
+    },
+    { type: 'heading', text: 'Which children and which costs are left out?' },
+    {
+      type: 'list',
+      items: [
+        '**Children you already had to teach free.** If the school got land, a building or equipment free or at a concession on that condition, those seats earn nothing.[^1]',
+        '**Your optional charges.** Many states leave out books, uniforms and meals, or pay for them separately.[^5] Uttar Pradesh, for one, was reported to give ₹5,000 for books and uniforms beside its fee rate.[^2]',
+        '**Children who left.** Note the date on the TC, and ask your district office whether the claim stops that month or runs to the end of the year.',
+        '**Nursery and KG, in some places.** The Act covers pre-school admission where the school has it,[^1] but the rate may be different. Tamil Nadu schools said theirs stayed at ₹6,000 a year for LKG and UKG up to 2025-26.[^7]',
+      ],
+    },
+    { type: 'heading', text: 'What should be in the file before you claim?' },
+    {
+      type: 'checklist',
+      title: 'One folder for the year, one page for each child',
+      items: [
+        'The **state’s rate order** for that year, printed, with the date and page marked.',
+        'Your **fee structure** for the year, the same one you gave the department.',
+        'The department’s **allotment list** with your RTE children on it.',
+        'For each child: admission number, date of admission, class, and the category or income proof that the portal asked for.',
+        '**Attendance** for the year, signed, because an officer may check that the child was there.',
+        'Proof that you took **no fee** from the family for what the Act covers.',
+        'The school’s **bank details** exactly as on the portal. Delhi, for example, asked for a separate account for this money.[^5]',
+        'The **acknowledgement** of the claim, with its number and date.',
+      ],
+    },
+    {
+      type: 'tool',
+      slug: 'rte-claim-sheet-builder',
+      text: 'Type the state’s rate, your fee and the children. It takes the lower figure for each child, lists missing papers and shows how old each unpaid claim is. It does not file the claim on any portal.',
+    },
+    { type: 'heading', text: 'When does the money come?' },
+    {
+      type: 'flow',
+      title: 'The road a claim takes',
+      steps: [
+        { title: 'Your school files', text: 'On the state’s portal or at the block office.' },
+        { title: 'The district checks', text: 'Children, papers and sometimes a visit.' },
+        { title: 'The state pays', text: 'From its own funds first.' },
+        { title: 'The Centre gives a share', text: 'To the state, through Samagra Shiksha, if the papers are in order.' },
+      ],
+      note: 'The ministry described this order to the Rajya Sabha on 30 December 2026.[^4] The last step is between governments. A school cannot claim from Delhi directly.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Be careful with your budget: late payment is common. Madhya Pradesh sent ₹502 crore to 20,456 schools in October 2026,[^8] while schools in many states say they are still waiting for older years. Count this money only when it is in the bank, and keep a list of what is due for each year.',
+    },
+    {
+      type: 'notice',
+      title: 'Letter asking for an old claim to be paid',
+      to: 'To the [Block or District] Education Officer, [place]',
+      subject: 'Subject: RTE reimbursement for [year], claim no. [number]. Request for payment or the reason for delay',
+      body: [
+        'Our school, [name], UDISE code [code], admitted [number] children under section 12(1)(c) of the RTE Act in [year]. We filed our claim of ₹[amount] on [date]. A copy of the acknowledgement is attached.',
+        'We have not received the amount, or any letter about a missing paper. Please tell us in writing whether the claim is approved, and if something is missing, what it is and by which date we should give it.',
+        'The claims of these years are also pending: [year, claim number and amount for each].',
+      ],
+      signoff: ['[Name]', 'Manager or Principal', '[School, phone number and date]'],
+    },
+    {
+      type: 'callout',
+      kind: 'limits',
+      title: 'Keep the child out of it',
+      text: 'A late payment is a matter between the school and the state. The child has a right to study free till Class 8 is complete.[^1] Do not ask the family for the fee “until the government pays”. If you plan to take the matter to court, speak to a lawyer first, or to your schools’ association.',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'SchoolingRoot has an RTE claim desk: you enter the state’s rate with its source, and each claim is made at the lower of that rate and the fee, with unpaid claims listed by year. It does not file on the state portal.',
+      href: '/products/fees-billing',
+      label: 'See fees and billing',
+    },
+  ],
+  hindiSummary: [
+    'RTE में दाखिल हर बच्चे के लिए दो रकम देखें: राज्य की प्रति बच्चा दर और आपकी असली फीस। जो कम हो, वही मिलेगी।',
+    'पूरे देश की कोई एक रकम नहीं है। अपने राज्य का उस साल का आदेश देखें।',
+    'ज़मीन या भवन रियायत में मिला हो और उसके बदले मुफ़्त सीटें देनी हों, तो उन सीटों का पैसा नहीं मिलता।',
+    'पैसा पहले राज्य सरकार देती है। दावा नंबर और तारीख वाली पावती सँभालकर रखें।',
+    'भुगतान में देर हो तो बच्चे के परिवार से फीस न माँगें। विभाग को लिखित में याद दिलाएँ।',
+  ],
+  faqs: [
+    {
+      question: 'Can a CBSE school claim, or only state board schools?',
+      answer: 'The board does not matter. What matters is that the school is private, unaided and recognised, and that the child came through the state’s section 12(1)(c) process.',
+    },
+    {
+      question: 'Do minority schools get reimbursement?',
+      answer: 'Minority schools are usually outside the free seat rule, so there is nothing to claim for it. Keep the minority certificate ready, because the department asks for it when seats are declared. Ask your district office if you admitted such children anyway.',
+    },
+    {
+      question: 'We charge less than the state’s rate. Can we raise the fee only for RTE children?',
+      answer: 'No. The claim is for the amount you actually charge, so the fee you give must be the one other families in that class pay and the one in your approved fee structure.',
+    },
+  ],
+  sources: [
+    {
+      label: 'RTE Act 2009, section 12: extent of school’s responsibility',
+      publisher: 'AdvocateKhoj, text of the Act',
+      url: 'https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/12.php',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Rising RTE admissions amid stagnant reimbursement in UP',
+      publisher: 'Hindustan Times, 17 May 2025',
+      url: 'https://www.magzter.com/en/stories/newspaper/Hindustan-Times-Lucknow/RISING-RTE-ADMISSIONS-AMID-STAGNANT-REIMBURSEMENT-IN-UP',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Chhattisgarh forms a committee on RTE reimbursement',
+      publisher: 'UNI, 6 November 2026',
+      url: 'https://www.uniindia.com/north-india/education-chhattisgarh-rte-reimbursement/237444',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Parliament question: reimbursement to private schools under the RTE Act',
+      publisher: 'Ministry of Education, PIB, 30 December 2026',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2357219',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Reimbursements under RTE (research paper, PDF)',
+      publisher: 'Centre for Civil Society, 2021',
+      url: 'https://ccs.in/sites/default/files/2023-02/Reimbursements_under_RTE_RR2021.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Private schools body in Karnataka writes on variance in RTE per-child expenditure',
+      publisher: 'Deccan Herald, 6 August 2026',
+      url: 'https://www.deccanherald.com/amp/story/india/karnataka/private-schools-body-in-karnataka-writes-to-pm-modi-on-variance-in-rte-per-child-expenditure-4099446',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Tamil Nadu private schools seek higher RTE reimbursement, clearance of dues',
+      publisher: 'Careers360, 10 August 2026',
+      url: 'https://news.careers360.com/tamil-nadu-private-schools-seek-higher-rte-reimbursement-clearance-of-pending-dues',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Madhya Pradesh releases ₹502 crore as RTE fee reimbursement',
+      publisher: 'Careers360, 12 October 2026',
+      url: 'https://news.careers360.com/madhya-pradesh-releases-rs-502-crore-as-rte-fee-reimbursement-20456-private-schools-classes-1-8/amp',
+      checkedOn: '2027-01-01',
+    },
+  ],
+  nextStep: {
+    title: 'Work out this year’s claim',
+    text: 'Two figures and your list of children. Print the claim sheet and the list of missing papers.',
+    href: '/free-tools/rte-claim-sheet-builder',
+    label: 'Open the RTE claim sheet maker',
+  },
+};

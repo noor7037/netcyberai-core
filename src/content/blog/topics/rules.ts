@@ -7,3 +7,4 @@ export { post as cbseMandatoryPublicDisclosure } from '../cbse-mandatory-public-
 export { post as udisePlusNameDateOfBirthCorrection } from '../udise-plus-name-date-of-birth-correction';
 export { post as apaarIdNotGeneratedWhatToFix } from '../apaar-id-not-generated-what-to-fix';
 export { post as udisePlusStudentProgressionSteps } from '../udise-plus-student-progression-steps';
+export { post as rteReimbursementPrivateSchoolHowMuch } from '../rte-reimbursement-private-school-how-much';
