@@ -3,6 +3,7 @@ import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
 import Link from 'next/link';
 import { ModulePage, QUIET_ACTION } from '@/components/app-ui/ModulePage';
 import { SetupChecklist } from '@/components/setup/SetupChecklist';
+import { AUDITOR_ROLES } from '@/lib/auditor/rules';
 import { getServerSession } from '@/lib/auth/server-session';
 import { moduleOffReason } from '@/lib/frameworks/page-access';
 import { t } from '@/lib/i18n';
@@ -19,6 +20,8 @@ export default async function SetupPage() {
   const off = await moduleOffReason('setup');
   if (off) return <ModuleOffPage moduleId="setup" reason={off} />;
   const { lang } = getLang(session.sub);
+  // The check-up of the school's records is no menu link (C690): it is reached from here, by the two who may run it.
+  const checkUp = AUDITOR_ROLES.includes(session.role) && (await moduleOffReason('school-auditor')) === null;
   return (
     <ModulePage moduleId="setup" help="set-up-your-school" tour="setup" title={t(lang, 'setup.page.title')} purpose={t(lang, 'setup.page.purpose')} about={t(lang, 'setup.page.about')}
       more={
@@ -29,6 +32,11 @@ export default async function SetupPage() {
       }
     >
       <SetupChecklist />
+      {checkUp && (
+        <Link href="/app/school-auditor" data-check-records className="inline-flex min-h-[44px] items-center self-start text-sm font-semibold text-sapphire underline">
+          {t(lang, 'c690.setup.check')}
+        </Link>
+      )}
     </ModulePage>
   );
 }

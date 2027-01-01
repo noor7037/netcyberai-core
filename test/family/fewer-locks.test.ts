@@ -10,7 +10,7 @@ import { requireParent, requireParentPhone } from '@/lib/family/request';
 // parent's own phone only; what cannot be taken back, or is private from the child, still asks for it.
 
 const ROOT = path.resolve(__dirname, '../../src/app/api/family/school');
-const OPEN = ['fees', 'fees/claim', 'ptm', 'ptm/book', 'pulse', 'seen'];
+const OPEN = ['complaint', 'event', 'fees', 'fees/claim', 'leave', 'ptm', 'ptm/book', 'pulse', 'seen', 'tell'];
 const PIN = ['certificates', 'certificates/file', 'certificates/link', 'certificates/request', 'children', 'connect', 'ptm/cancel', 'unlink'];
 // The child's own pages: the child's own results, when the school lets children see them (marking.ts decides).
 const CHILD = ['hpc', 'marking/pages/[pageId]', 'report-card'];

@@ -11,7 +11,7 @@ import type { ModuleId, SchoolRole } from './modules';
 // to say returns no card; a home with no card shows an honest empty state.
 
 export const TODAY_CARD_TYPES = [
-  'attendance-class', 'attendance-school', 'attendance-requests', 'followups-open', 'homework-to-check', 'consent-waiting', 'fees-due-today', 'fees-overdue', 'payments-to-verify', 'promises-due', 'replies-waiting', 'complaints-overdue', 'tickets-waiting', 'messages-held', 'timetable-today',
+  'attendance-class', 'attendance-school', 'attendance-requests', 'followups-open', 'homework-to-check', 'consent-waiting', 'fees-due-today', 'fees-overdue', 'payments-to-verify', 'promises-due', 'replies-waiting', 'complaints-overdue', 'complaints-new', 'tickets-waiting', 'messages-held', 'timetable-today',
   // --- P5 (docs/26): one block a slice. A slice's lines go between its own two marker lines, nowhere else. ---
   // p5-8a begin
   // p5-8a end

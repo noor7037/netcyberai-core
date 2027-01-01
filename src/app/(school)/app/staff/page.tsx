@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
 import { StaffAccounts } from '@/components/account/StaffAccounts';
-import { StaffCreateLogin } from '@/components/account/StaffCreateLogin';
 import { StaffInvitations } from '@/components/account/StaffInvitations';
 import { schoolLoginRoles } from '@/lib/auth/school-logins';
 import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
@@ -30,7 +29,7 @@ import { pageWords } from '@/components/app-shell/page-words';
 //   People             the staff list: search, role filter, each person opens their page
 //   Today              who is in, late, not in yet, on leave; the month in squares; insights; presence settings (C572)
 //   Leave              the requests waiting, leave ahead and past, recording leave, leave taken this year (C201)
-//   Logins and invites Invite staff (C98), Create a login (C564), reset codes and the school's accounts (C89)
+//   Logins and invites Add staff (an invitation, C98, or a login, C564; one form, C691), reset codes and the school's accounts (C89)
 //   Who teaches what   the teachers' subjects and classes with their proposals (Setup, C231)
 // A strip of counts on top says how the day stands; a count the data cannot honestly give says so in words.
 //
@@ -135,17 +134,8 @@ export default async function StaffPage({ searchParams = {} }: { searchParams?: 
         )}
         {tab === 'logins' && (
           <div className="flex flex-col gap-6">
-            <section className="flex flex-col gap-3" aria-labelledby="staff-give-access">
-              <div>
-                <h2 id="staff-give-access" className="text-lg font-bold text-slate">{t(lang, 'c578d.logins.title')}</h2>
-                <p className="text-sm text-slate/70">{t(lang, 'c578d.logins.help')}</p>
-              </div>
-              {/* C564: "Create a login" beside "Invite staff": side by side on a wide screen, one under the other on a phone. */}
-              <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-                <StaffInvitations />
-                <StaffCreateLogin roles={schoolLoginRoles(session.role)} />
-              </div>
-            </section>
+            {/* C691: one "Add staff" form: an email sends the invitation (C98), "They have no email" makes the login (C564). */}
+            <StaffInvitations roles={schoolLoginRoles(session.role)} />
             <section className="flex flex-col gap-3" aria-labelledby="staff-accounts-h">
               <div>
                 <h2 id="staff-accounts-h" className="text-lg font-bold text-slate">{t(lang, 'c578d.accounts.title')}</h2>

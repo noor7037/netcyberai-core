@@ -1019,6 +1019,46 @@ const parentsScreenDone = async () => {
   await db.pg.query(`update parents set preferred_language = $2 where parent_id = $1`, [parentTouched.parent_id, parentTouched.preferred_language]);
   if (now !== 'hi' || parentsSeen.purposes !== 6 || parentsSeen.requests !== 1) throw new Error(`the Parents screen: language ${now}, ${JSON.stringify(parentsSeen)}`);
 };
+// C689: the school's link for TopperRoot, made and ready to share; a complaint a parent sent from the app; leave a
+// parent told, already chosen for the teacher. Each puts back what it changed in the throwaway database.
+const shareLink = async (page) => {
+  await page.locator('[data-guardian]').first().click();
+  await page.locator('[data-tab="familyApp"]').click();
+  await page.locator('[data-guardian-family-app] button').first().click();
+  await page.locator('[data-family-link-share]').waitFor({ timeout: 20000 });
+  const href = decodeURIComponent(await page.locator('[data-family-link-share]').getAttribute('href'));
+  const code = (await page.locator('[data-family-code] span').textContent()).trim();
+  if (!href.includes(`/family/join#${code}`)) throw new Error('the link to share does not carry the code');
+};
+const shareLinkDone = () => db.pg.query(`update family_connect_codes set expires_at = now() where used_at is null and expires_at > now()`);
+const TOLD_COMPLAINT = '00000000-0000-4000-8000-0000000c6891';
+const complaintFromParent = async (page) => {
+  const guardian = (await db.pg.query(`select parent_id from parent_student_map where school_id = $1 and student_id = $2 limit 1`, [SCHOOL, STUDENT])).rows[0].parent_id;
+  await db.pg.query(
+    `insert into complaints (complaint_id, school_id, parent_id, student_id, source, summary, owner_id, due_at, created_by) values ($1, $2, $3, $4, 'family', 'The school bus came late three days this week.', $5, now() + interval '2 days', null) on conflict do nothing`,
+    [TOLD_COMPLAINT, SCHOOL, guardian, STUDENT, PEOPLE.principal.sub]
+  );
+  await db.pg.query(`insert into complaint_events (school_id, complaint_id, kind) select $1, $2, 'opened' where not exists (select 1 from complaint_events where complaint_id = $2)`, [SCHOOL, TOLD_COMPLAINT]);
+  await page.reload();
+  await page.getByText('The school bus came late three days this week.').first().waitFor({ timeout: 20000 });
+};
+const leaveTold = async (page) => {
+  seededMarks = (await db.pg.query(`select student_id, status, marked_by from attendance where school_id = $1 and class_id = $2 and date = ${TODAY_SQL}`, [SCHOOL, CLASS_5A])).rows;
+  await clearMarksToday();
+  await db.pg.query(
+    `insert into student_leave_notes (school_id, student_id, parent_id, from_day, to_day, reason) select school_id, student_id, parent_id, ${TODAY_SQL}, ${TODAY_SQL} + 1, 'sick' from parent_student_map where school_id = $1 and student_id = $2 limit 1`,
+    [SCHOOL, STUDENT]
+  );
+  await page.reload({ waitUntil: 'networkidle' });
+  await chooseClass(page);
+  await page.locator('[data-leave-told]').waitFor({ timeout: 20000 });
+  const on = await page.locator('[data-student-row]', { has: page.locator('[data-leave-told]') }).locator('button[aria-pressed="true"]').textContent();
+  if (!on?.includes('On leave')) throw new Error(`leave told by a parent is not chosen already: ${on}`);
+};
+const leaveToldDone = async () => {
+  await db.pg.query(`update student_leave_notes set withdrawn_at = now() where withdrawn_at is null`);
+  for (const m of seededMarks) await db.pg.query(`insert into attendance (school_id, class_id, date, student_id, status, marked_by) values ($1, $2, ${TODAY_SQL}, $3, $4, $5)`, [SCHOOL, CLASS_5A, m.student_id, m.status, m.marked_by]);
+};
 let parentsTeacherSeen = null;
 const parentsTeacher = async (page) => {
   await page.locator('[data-guardian]').first().waitFor({ timeout: 20000 });
@@ -1482,7 +1522,7 @@ const accountLeaveAlone = async (page) => {
   await page.locator(`button[data-info-tip][aria-controls="${tip}"]`).click();
   await how.waitFor({ timeout: 5000 });
   const words = await how.innerText();
-  aloneLeaveSeen = { how: await how.getAttribute('data-my-leave-how'), saysWhy: words.includes('Nobody decides their own'), saysWhatNext: words.includes('“Invite staff”'), namesAnother: words.includes('the other person in the office') };
+  aloneLeaveSeen = { how: await how.getAttribute('data-my-leave-how'), saysWhy: words.includes('Nobody decides their own'), saysWhatNext: words.includes('“Add staff”'), namesAnother: words.includes('the other person in the office') };
 };
 const accountLeaveAloneDone = async () => {
   await db.pg.query(`update users set is_active = true where user_id = $1`, [PEOPLE.office.sub]);
@@ -3931,6 +3971,7 @@ const examsMake = async (page) => {
   await examsFixture();
   await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
+  await page.locator('[data-exam-by-hand]').click();
   await page.locator('#exam-name').fill('Half-yearly (harness)');
   await page.locator('#exam-term').selectOption('Term 1');
   await page.locator('#exam-paper-0-class').selectOption({ label: '5-B' });
@@ -5219,6 +5260,7 @@ const complianceDesk = async (page) => {
   await db.pg.query(`insert into staff_qualifications (school_id, user_id, stage, degree, professional_qualification, tet_type, tet_paper, tet_certificate_date, tet_valid_until, updated_by) values ($1, $2, 'upper', 'B.Sc.', 'B.Ed', 'State TET', 'II', ${TODAY_SQL} - 700, ${TODAY_SQL} + 20, $3)`, [SCHOOL, CDK_TANVI, PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('[data-compliance-desk]').waitFor({ timeout: 20000 });
+  await page.locator('[data-cdk-open="qualifications"]').click();
   const tara = page.locator(`[data-cdk-staff="${CDK_TARA}"]`);
   await tara.locator('[data-cdk-edit]').click();
   await page.locator('#cdk-q-stage').selectOption('primary');
@@ -5229,25 +5271,28 @@ const complianceDesk = async (page) => {
   await page.locator('#cdk-q-tet_certificate_date').fill('2022-06-01');
   await tara.locator('[data-cdk-save]').click();
   await page.locator(`[data-cdk-staff="${CDK_TARA}"][data-cdk-gaps="0"]`).waitFor({ timeout: 20000 });
+  const endings = await page.locator('[data-cdk-ending-row="ending"]').count();
+  await page.locator('[data-cdk-back]').click();
+  await page.locator('[data-cdk-open="disclosure"]').click();
   await page.locator('#cdk-dis-heading').fill('Affiliation number');
   await page.locator('#cdk-dis-value').fill('530000, valid until 31-03-2029');
   await page.locator('#cdk-dis-source').fill('Board affiliation letter on the office file');
   await page.locator('[data-cdk-dis-save]').click();
   await page.locator('[data-cdk-item]').first().waitFor({ timeout: 20000 });
+  const items = await page.locator('[data-cdk-item]').count();
+  await page.locator('[data-cdk-back]').click();
+  await page.locator('[data-cdk-open="sqaaf"]').click();
   await page.locator('[data-cdk-domain="2"] summary').click();
   const std = page.locator('[data-cdk-standard="2.8.1"]');
   await std.locator('[data-cdk-sq-add]').click();
   await std.locator('textarea').fill('Fire drill held each term; the register is in the office.');
   await std.locator('[data-cdk-sq-save]').click();
   await page.locator('[data-cdk-standard="2.8.1"][data-cdk-pieces="1"]').waitFor({ timeout: 20000 });
-  await page.locator('[data-cdk-domain="2"] summary').click();
+  const withEvidence = (await page.locator('[data-cdk-sq-total]').textContent()).trim();
+  await page.locator('[data-cdk-back]').click();
+  await page.locator('[data-cdk-open="form6"]').click();
   await page.locator('[data-cdk-form6-state]').waitFor({ timeout: 20000 });
-  cdkSeen = {
-    endings: await page.locator('[data-cdk-ending-row="ending"]').count(),
-    items: await page.locator('[data-cdk-item]').count(),
-    withEvidence: (await page.locator('[data-cdk-sq-total]').textContent()).trim(),
-    form6: await page.locator('[data-cdk-form6-state]').getAttribute('data-cdk-form6-state'),
-  };
+  cdkSeen = { endings, items, withEvidence, form6: await page.locator('[data-cdk-form6-state]').getAttribute('data-cdk-form6-state') };
 };
 const complianceDeskDone = async () => {
   const { rows } = await db.pg.query(
@@ -5297,6 +5342,7 @@ const formerStaffErase = async (page) => {
   await db.pg.query(`insert into users (user_id, school_id, email, role, display_name, is_active) values ($1, $2, 'leela.c241@example.invalid', 'teacher', 'Leela Example', false)`, [`${C241}3`, SCHOOL]);
   await db.pg.query(`insert into staff_qualifications (school_id, user_id, stage, degree, professional_qualification, updated_by) values ($1, $2, 'primary', 'B.A.', 'D.El.Ed', $3)`, [SCHOOL, `${C241}3`, PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-cdk-open="qualifications"]').click();
   await page.locator(`[data-cdk-former-row="${C241}3"]`).waitFor({ timeout: 30000 });
   await page.locator(`[data-cdk-erase="${C241}3"]`).click();
   await page.locator('[data-cdk-erase-confirm]').waitFor({ timeout: 10000 });
@@ -5343,6 +5389,61 @@ const disclosurePrintDone = async () => {
   await clearComplianceDesk();
   if (JSON.stringify(cdkSeen) !== JSON.stringify({ items: 2, newest: true, older: false, removed: false })) throw new Error(`the printable disclosure: ${JSON.stringify(cdkSeen)}`);
 };
+// c691 begin
+// "Make an exam" in one go: the exam's type, a first day and the marks; one subject taken out with a tap. Nothing is
+// saved, so nothing is put back but the fixture.
+const c691Exam = async (page) => {
+  await examsFixture();
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-exam-fill-list]').waitFor({ timeout: 20000 });
+  await page.locator('#make-type').selectOption('unit');
+  await page.locator('#make-day').fill(indiaDay(-3));
+  await page.locator('[id^="make-max-"]').first().fill('40');
+  await page.locator('[data-fill-chip]').nth(1).click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+};
+const c691ExamDone = async () => {
+  await examsPutBack();
+};
+// The one press, for real: the two papers left on the screen are in the database, each with its day and marks.
+const c691ExamPress = async (page) => {
+  await c691Exam(page);
+  await page.locator('[data-exam-fill-save]').click();
+  await page.locator('[data-exams-note="ok"]').waitFor({ timeout: 20000 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+};
+const c691ExamPressDone = async () => {
+  const { rows } = await db.pg.query(`select count(*)::int as papers, count(p.paper_date)::int as dated from exams e join exam_papers p on p.exam_id = e.exam_id where e.school_id = $1 and e.name = 'Unit test'`, [SCHOOL]);
+  await db.pg.exec(`set session_replication_role = replica;
+    delete from exam_papers where exam_id in (select exam_id from exams where school_id = '${SCHOOL}' and name = 'Unit test');
+    delete from exams where school_id = '${SCHOOL}' and name = 'Unit test';
+    delete from audit_log where school_id = '${SCHOOL}' and event_action = 'exam.made';
+    set session_replication_role = origin;`);
+  await examsPutBack();
+  if (rows[0].papers !== 2 || rows[0].dated !== 2) throw new Error(`the exam made in one press: ${JSON.stringify(rows[0])}`);
+};
+const c691NoEmail = async (page) => {
+  await page.locator('#invite-name').fill('Priya Example');
+  await page.locator('#staff-no-email').check();
+  await page.locator('#staff-login-sign-in').fill('priya.example');
+  await page.evaluate(() => window.scrollTo(0, 0));
+};
+// The desk's list: one certificate ending soon, one teacher not entered, nothing else kept.
+const c691Desk = async (page) => {
+  await clearComplianceDesk();
+  await db.pg.query(`insert into staff_qualifications (school_id, user_id, stage, degree, professional_qualification, tet_type, tet_paper, tet_certificate_date, tet_valid_until, updated_by) values ($1, $2, 'upper', 'B.Sc.', 'B.Ed', 'State TET', 'II', ${TODAY_SQL} - 700, ${TODAY_SQL} + 20, $3)`, [SCHOOL, CDK_TANVI, PEOPLE.principal.sub]);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-cdk-todo]').waitFor({ timeout: 30000 });
+};
+const c691DeskItem = async (page) => {
+  await c691Desk(page);
+  await page.locator('[data-cdk-row="teacher"] [data-cdk-row-open]').first().click();
+  await page.locator('[data-cdk-form]').waitFor({ timeout: 20000 });
+};
+const c691DeskDone = async () => {
+  await clearComplianceDesk();
+};
+// c691 end
 // p7-10d end
 // p7-10e begin
 // Certificates (C228). The principal issues transfer certificates for 5-A from the record: a child the fee counter
@@ -5996,7 +6097,7 @@ const ttgLimit = async (page) => {
 };
 const ttgLimitDone = async () => {
   const proposals = (await db.pg.query(`select count(*)::int as n from timetable_proposals where school_id = $1`, [SCHOOL])).rows[0].n;
-  if (proposals !== 0 || JSON.stringify(ttgSeen) !== JSON.stringify({ disabled: true, link: '/app/settings#set-timetable-max_consecutive', rule: 'unset' })) throw new Error(`the generator with no limit set: ${JSON.stringify({ proposals, seen: ttgSeen })}`);
+  if (proposals !== 0 || JSON.stringify(ttgSeen) !== JSON.stringify({ disabled: true, link: '/app/settings?tab=rules&module=timetable&setting=max_consecutive', rule: 'unset' })) throw new Error(`the generator with no limit set: ${JSON.stringify({ proposals, seen: ttgSeen })}`);
 };
 // Who teaches what in the Timetable module (C243), as the principal opens it (the academic coordinator has the same
 // page): one line per teacher with their subjects, the form to add one, no heading of the panel's own (the page's).
@@ -6621,6 +6722,7 @@ const pilotDone = async () => {
 // w4-3 begin
 // Control → Content → Hubs: the first entry opened for editing, to show the whole form.
 const hubsEdit = async (page) => {
+  await page.locator('[data-hub-entry] summary').first().click();
   await page.locator('[data-hub-edit]').first().click();
   await page.locator('[data-hub-save]').waitFor({ timeout: 10000 });
 };
@@ -6727,6 +6829,7 @@ const settingsLateFee = async (page) => {
   const fees = page.locator('[data-settings-module="fees"]');
   await fees.locator('#set-fees-late_fee_enabled').check();
   await fees.locator('#set-fees-late_fee_rupees').fill('50');
+  await fees.locator('[data-settings-more] > summary').click();
   await fees.locator('#set-fees-late_fee_grace_days').fill('3');
   await fees.locator('[data-save-settings]').click();
   await fees.locator('[data-setting="late_fee_enabled"] [data-reset]').waitFor({ timeout: 20000 });
@@ -7689,6 +7792,7 @@ const aj2Settings = async (page) => {
   await page.reload({ waitUntil: 'networkidle' });
   const card = page.locator('[data-settings-module="exams"]');
   const list = card.locator('[data-list-setting="exam_types"]');
+  if (!(await list.isVisible())) await card.locator('[data-settings-more] > summary').click();
   await list.waitFor({ timeout: 20000 });
   await page.locator('#set-exams-exam_types-2-en').fill('Class test');
   await page.locator('#set-exams-exam_types-0-hidden').check();
@@ -7719,6 +7823,7 @@ const aj2ExamMake = async (page) => {
   await aj2SeedTypes();
   await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
+  await page.locator('[data-exam-by-hand]').click();
   const offered = await page.locator('#exam-type option').allTextContents();
   await page.locator('#exam-name').fill('Olympiad (harness)');
   await page.locator('#exam-term').selectOption('Term 1');
@@ -7973,7 +8078,27 @@ const controlAiTts = (hindi) => async (page) => {
   });
   console.log(`control-ai-tts card at ${box.join(' ')}`);
 };
+// C690: the shorter menu, the tabs of "Children who need help", and Settings with "More settings" closed and open.
+const c690Menu = async (page) => {
+  if (page.viewportSize().width < 768) await page.locator('[data-shell-menu-button]').click();
+  await page.locator('[data-nav-group="ai-intelligence"] button:visible').first().click();
+  await page.locator('a[href="/app/early-warning"]:visible').first().waitFor({ timeout: 20000 });
+};
+const c690Open = async (page) => {
+  await page.locator('[data-settings-more] summary').click();
+};
 const SCREENS = [
+  ['principal', 'c690-menu', '/app/my-day', c690Menu],
+  ['principal', 'c690-who', '/app/early-warning'],
+  ['principal', 'c690-one', '/app/learning-genome'],
+  ['principal', 'c690-taught', '/app/curriculum-gap'],
+  ['principal', 'c690-home', '/app/parent-ai'],
+  ['principal', 'c690-setup', '/app/setup'],
+  ['principal', 'c690-fees', '/app/settings?tab=rules&module=fees'],
+  ['principal', 'c690-fees-open', '/app/settings?tab=rules&module=fees', c690Open],
+  ['principal', 'c690-exams', '/app/settings?tab=rules&module=exams'],
+  ['principal', 'c690-found', '/app/settings?tab=rules&module=fees&setting=sibling_percent'],
+  ['principal', 'c690-modules', '/app/settings?tab=modules'],
   ['principal', 'app-my-day', '/app/my-day'],
   ['principal', 'app-ask', '/app/ask'],
   ['teacher', 'teacher-ask', '/app/ask'],
@@ -8028,6 +8153,9 @@ const SCREENS = [
   ['principal', 'app-communication-replies', '/app/communication', parentReplies, parentRepliesDone],
   ['principal', 'app-communication-notices', '/app/communication?tab=notices', classNotice, classNoticeDone],
   ['principal', 'app-parents', '/app/parents', parentsScreen, parentsScreenDone],
+  ['principal', 'c689-share-link', '/app/parents', shareLink, shareLinkDone],
+  ['principal', 'c689-complaint-from-parent', '/app/complaints', complaintFromParent],
+  ['teacher', 'c689-teacher-leave-told', '/app/attendance', leaveTold, leaveToldDone],
   ['principal', 'app-ptm', '/app/ptm', ptmScreen, ptmScreenDone],
   ['principal', 'app-events', '/app/events', eventsScreen, eventsScreenDone],
   ['principal', 'app-complaints', '/app/complaints', complaintsScreen, complaintsScreenDone],
@@ -8088,6 +8216,7 @@ const SCREENS = [
   ['founder', 'control-view-as', `/control/schools/${SCHOOL}?tab=people&sub=logins`, viewAs, viewAsDone],
   ['founder', 'control-users', '/control/users'],
   ['founder', 'control-onboarding', '/control/onboarding'],
+  ['founder', 'control-onboarding-new', '/control/onboarding?tab=new'],
   ['founder', 'control-leads', '/control/leads'],
   ['founder', 'control-lead-panel', '/control/leads', openLead],
   ['founder', 'control-applications', '/control/onboarding/applications'],
@@ -8205,6 +8334,16 @@ const SCREENS = [
   ['principal', 'aj2-scheme-types', '/app/exams/scheme', aj2Scheme, aj2SchemeDone],
   ['principal', 'aj2-scheme-types-hindi', '/app/exams/scheme', ...aj2Hindi(aj2Scheme, aj2SchemeDone)],
   // aj-2 end
+  // c691 begin
+  ['principal', 'c691-exam-fill', '/app/exams', c691Exam, c691ExamDone],
+  ['principal', 'c691-exam-fill-hindi', '/app/exams', ...aj2Hindi(c691Exam, c691ExamDone)],
+  ['principal', 'c691-exam-made', '/app/exams', c691ExamPress, c691ExamPressDone],
+  ['principal', 'c691-staff-email', '/app/staff?tab=logins'],
+  ['principal', 'c691-staff-no-email', '/app/staff?tab=logins', c691NoEmail],
+  ['principal', 'c691-desk-list', '/app/compliance/desk', c691Desk, c691DeskDone],
+  ['principal', 'c691-desk-item', '/app/compliance/desk', c691DeskItem, c691DeskDone],
+  ['principal', 'c691-desk-list-hindi', '/app/compliance/desk', ...aj2Hindi(c691Desk, c691DeskDone)],
+  // c691 end
   // p6-9b begin
   ['principal', 'app-exams-list', '/app/exams', examsMake, examsMakeDone],
   ['principal', 'app-exams-result', `/app/exams/${X_EXAM}/classes/${X_5A}`, examsResult, examsResultDone],
@@ -8464,30 +8603,68 @@ const SCREENS = [
   ...onlineScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, speak, backToEnglish }),
   // aq-4 end
   // w6-e begin
-  // Control → Onboarding → Provision a school (C399): the one screen filled in and checked (a dry run: nothing is
-  // kept), so the picture shows all three steps and what would be made.
+  // Control → Onboarding → Provision a school (C399, C692): the four boxes as they first show; the closed part opened
+  // and filled with a teacher and two children; a press with nothing typed, each problem beside its box; and a school of
+  // a name already taken, which saves nothing. None of these keeps a school.
+  ['founder', 'control-provision', '/control/onboarding/provision'],
   [
     'founder',
-    'control-provision',
+    'control-provision-open',
+    '/control/onboarding/provision',
+    async (page) => {
+      await page.locator('[data-provision-more] > summary').click();
+      await page.locator('#provision-teacher-0-name').fill('Ravi Kumar');
+      await page.locator('#provision-teacher-0-email').fill('ravi@provision.example');
+      await page.locator('#provision-students').fill('name,class,section,guardian_phone\nAsha Verma,9,A,9800000101\nBilal Khan,9,A,9800000102');
+    },
+  ],
+  [
+    'founder',
+    'control-provision-problems',
+    '/control/onboarding/provision',
+    async (page) => {
+      page.setDefaultTimeout(30000);
+      await page.locator('[data-provision-go]').click();
+      await page.locator('#provision-name[aria-invalid="true"]').waitFor({ timeout: 30000 });
+    },
+  ],
+  [
+    'founder',
+    'control-provision-exists',
+    '/control/onboarding/provision',
+    async (page) => {
+      page.setDefaultTimeout(30000);
+      const taken = (await db.pg.query(`select name from schools where school_id = $1`, [SCHOOL])).rows[0].name;
+      await page.locator('#provision-name').fill(taken);
+      await page.locator('#provision-state').selectOption('IN-KA');
+      await page.locator('#provision-principal-name').fill('Meera Iyer');
+      await page.locator('#provision-principal-email').fill('meera@provision.example');
+      await page.locator('[data-provision-go]').click();
+      await page.locator('[data-provision-exists]').waitFor({ timeout: 30000 });
+    },
+  ],
+  // The whole press: checked, then saved. Last, because it makes a school, which is taken out of the list afterwards.
+  [
+    'founder',
+    'control-provision-done',
     '/control/onboarding/provision',
     async (page) => {
       page.setDefaultTimeout(30000);
       await page.locator('#provision-name').fill('Harness Provisioned School');
-      await page.locator('#provision-board').selectOption('cbse');
       await page.locator('#provision-state').selectOption('IN-KA');
-      await page.locator('#provision-city').fill('Mysuru');
       await page.locator('#provision-principal-name').fill('Meera Iyer');
       await page.locator('#provision-principal-email').fill('meera@provision.example');
-      await page.locator('#provision-teacher-0-name').fill('Ravi Kumar');
-      await page.locator('#provision-teacher-0-email').fill('ravi@provision.example');
-      await page.locator('#provision-teacher-0-class').fill('9-A');
-      await page.locator('#provision-students').fill('name,class,section,guardian_phone\nAsha Verma,9,A,9800000101\nBilal Khan,9,A,9800000102');
-      await page.locator('[data-provision-check]').click();
-      await page.locator('[data-provision-result="preview"]').waitFor({ timeout: 30000 });
+      await page.locator('[data-provision-go]').click();
+      await page.locator('[data-provision-result="done"]').waitFor({ timeout: 60000 });
     },
     async () => {
-      const kept = (await db.pg.query(`select count(*)::int as n from schools where name = 'Harness Provisioned School'`)).rows[0].n;
-      if (kept !== 0) throw new Error(`the check kept a school: ${kept}`);
+      // One school for one press; then taken out whole, so the next width and the later screens see the seeded schools.
+      const kept = (await db.pg.query(`select school_id from schools where name = 'Harness Provisioned School'`)).rows;
+      if (kept.length !== 1) throw new Error(`one press should keep one school, kept ${kept.length}`);
+      const tables = (await db.pg.query(`select c.table_name as t from information_schema.columns c join information_schema.tables x using (table_schema, table_name) where c.table_schema = 'public' and c.column_name = 'school_id' and x.table_type = 'BASE TABLE' and c.table_name <> 'schools'`)).rows;
+      await db.pg.exec(`set session_replication_role = replica;
+        ${[...tables.map((r) => r.t), 'schools'].map((t) => `delete from public."${t}" where school_id = '${kept[0].school_id}';`).join('\n')}
+        set session_replication_role = origin;`);
     },
   ],
   // w6-e end

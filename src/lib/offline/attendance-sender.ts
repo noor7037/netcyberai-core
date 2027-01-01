@@ -26,6 +26,7 @@ export type KeptRosterRow = {
   leave_code: string | null;
   editable_without_note: boolean;
   locked: boolean;
+  leave_told?: 'sick' | 'family' | 'other' | null; // C689; a list kept before it has none
 };
 export type KeptRoster = { date: string; roster: KeptRosterRow[] };
 

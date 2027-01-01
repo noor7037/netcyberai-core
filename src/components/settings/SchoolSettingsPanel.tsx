@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { schoolNameKey } from '@/components/children-help/school-name';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
@@ -8,12 +9,13 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
 import { useToast } from '@/components/ui/Toast';
-import type { ModuleId } from '@/lib/contracts/modules';
+import { type ModuleId } from '@/lib/contracts/modules';
 import type { SettingDefinition, SettingValue } from '@/lib/contracts/settings';
 import { colors } from '@/lib/design-tokens';
 import { asRows, blankKeptRow, finishListRows, listSummary } from '@/lib/frameworks/list-rows';
 import type { MessageKey } from '@/lib/i18n';
 import { ListSettingEditor } from './ListSettingEditor';
+import { splitSettings } from './split';
 
 // The school's settings, generated from every module's schema (17 §1a,
 // C166): one card per module, each field with its plain sentence, its
@@ -33,7 +35,7 @@ const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-se
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-function ModuleCard({ module }: { module: SettingsModule }) {
+function ModuleCard({ module, focus }: { module: SettingsModule; focus?: string }) {
   const { t, lang } = useT();
   const toast = useToast();
   const router = useRouter();
@@ -138,45 +140,60 @@ function ModuleCard({ module }: { module: SettingsModule }) {
     );
   }
 
-  return (
-    <section data-settings-module={module.moduleId} className="flex flex-col gap-3 rounded-2xl border border-slate/10 bg-white p-4 shadow-sm md:p-5">
-      <h3 className="text-base font-bold text-slate">{t(`module.${module.moduleId}` as MessageKey)}</h3>
-      {module.fields.map(({ def, isDefault, mayEdit }) => (
-        <div key={def.key} data-setting={def.key} className="flex flex-col gap-1 border-t border-slate/10 pt-3">
-          <div className="flex flex-wrap items-start gap-x-1">
-            <div className="min-w-0 flex-1">{control(def, mayEdit)}</div>
-            <InfoTip label={t(key(def, 'label'))} className="mt-1">
-              {!legal(def) && <>{t(key(def, 'help'))} </>}
-              {def.default === null ? t('set.noDefault') : t('set.default', { value: show(def, def.default) })}
-            </InfoTip>
-          </div>
-          {/* The legal note on holding a transfer certificate for fees is always on the screen, never folded (C240). */}
-          {legal(def) && <p data-setting-legal className="text-sm text-slate">{t(key(def, 'help'))}</p>}
-          {/* A field with no default (C231): the school sets it, and it is never reset. */}
-          {def.default === null ? (
-            isDefault && (
-              <p data-not-set className="text-xs font-semibold text-slate">
-                {t('set.notSet')}
-              </p>
-            )
-          ) : isDefault ? (
-            <p className="text-xs text-slate/70">
-              <span data-is-default className="sr-only">
-                {t('set.isDefault')}
-              </span>
-            </p>
-          ) : (
-            <p className="flex flex-wrap items-center gap-3 text-xs text-slate/70">
-              <span>{t('set.default', { value: show(def, def.default) })}</span>
-              {mayEdit && (
-                <button type="button" data-reset disabled={busy} className="min-h-[44px] font-semibold text-sapphire underline disabled:opacity-60" onClick={() => void send({ resetToDefault: [def.key] }, 'set.reset.done')}>
-                  {t('set.reset')}
-                </button>
-              )}
-            </p>
+  const { shown, more } = splitSettings(module.fields);
+  // A setting found by Search (?setting=) is brought into view, with "More settings" open if it is in there.
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (focus) card.current?.querySelector(`[data-setting="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: 'center' });
+  }, [focus]);
+
+  const row = ({ def, isDefault, mayEdit }: SettingsModule['fields'][number]) => (
+    <div key={def.key} data-setting={def.key} className="flex flex-col gap-1 border-t border-slate/10 pt-3">
+      <div className="flex flex-wrap items-start gap-x-1">
+        <div className="min-w-0 flex-1">{control(def, mayEdit)}</div>
+        <InfoTip label={t(key(def, 'label'))} className="mt-1">
+          {!legal(def) && <>{t(key(def, 'help'))} </>}
+          {def.default === null ? t('set.noDefault') : t('set.default', { value: show(def, def.default) })}
+        </InfoTip>
+      </div>
+      {/* The legal note on holding a transfer certificate for fees is always on the screen, never folded (C240). */}
+      {legal(def) && <p data-setting-legal className="text-sm text-slate">{t(key(def, 'help'))}</p>}
+      {/* A field with no default (C231): the school sets it, and it is never reset. */}
+      {def.default === null ? (
+        isDefault && (
+          <p data-not-set className="text-xs font-semibold text-slate">
+            {t('set.notSet')}
+          </p>
+        )
+      ) : isDefault ? (
+        <p className="text-xs text-slate/70">
+          <span data-is-default className="sr-only">
+            {t('set.isDefault')}
+          </span>
+        </p>
+      ) : (
+        <p className="flex flex-wrap items-center gap-3 text-xs text-slate/70">
+          <span>{t('set.default', { value: show(def, def.default) })}</span>
+          {mayEdit && (
+            <button type="button" data-reset disabled={busy} className="min-h-[44px] font-semibold text-sapphire underline disabled:opacity-60" onClick={() => void send({ resetToDefault: [def.key] }, 'set.reset.done')}>
+              {t('set.reset')}
+            </button>
           )}
-        </div>
-      ))}
+        </p>
+      )}
+    </div>
+  );
+
+  return (
+    <section ref={card} data-settings-module={module.moduleId} className="flex flex-col gap-3 rounded-2xl border border-slate/10 bg-white p-4 shadow-sm md:p-5">
+      <h3 className="text-base font-bold text-slate">{t(schoolNameKey(module.moduleId) as MessageKey)}</h3>
+      {shown.map(row)}
+      {more.length > 0 && (
+        <details data-settings-more open={more.some((f) => f.def.key === focus) || undefined} className="border-t border-slate/10 pt-1">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-sapphire">{t('c690.settings.more', { count: more.length })}</summary>
+          <div className="flex flex-col gap-3 pt-2">{more.map(row)}</div>
+        </details>
+      )}
       {mayEditAny ? (
         <>
           {unnamed !== null && (
@@ -215,7 +232,7 @@ function ModuleCard({ module }: { module: SettingsModule }) {
   );
 }
 
-export function SchoolSettingsPanel({ modules }: { modules: SettingsModule[] }) {
+export function SchoolSettingsPanel({ modules, focus }: { modules: SettingsModule[]; focus?: string }) {
   const { t, lang } = useT();
   if (modules.length === 0) return null;
   return (
@@ -226,7 +243,7 @@ export function SchoolSettingsPanel({ modules }: { modules: SettingsModule[] }) 
       </div>
       {/* The key holds the revision: after a save the card starts again from what is stored. */}
       {modules.map((m) => (
-        <ModuleCard key={`${m.moduleId}:${m.revision}:${JSON.stringify(m.fields.map((f) => f.value))}`} module={m} />
+        <ModuleCard key={`${m.moduleId}:${m.revision}:${JSON.stringify(m.fields.map((f) => f.value))}`} module={m} focus={focus} />
       ))}
     </section>
   );
