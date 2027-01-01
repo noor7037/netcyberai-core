@@ -5,3 +5,4 @@ export { personalBestVsTop3Recognition } from '../personal-best-vs-top-3-recogni
 export { schoolAttendanceAlertsWithoutSpammingParents } from '../school-attendance-alerts-without-spamming-parents';
 export { post as cbseGradingScaleClass9ReportCard } from '../cbse-grading-scale-class-9-report-card';
 export { post as howToFillHolisticProgressCard } from '../how-to-fill-holistic-progress-card';
+export { post as reportCardTippaniHindi } from '../report-card-tippani-hindi';
