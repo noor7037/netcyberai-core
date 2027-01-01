@@ -7,7 +7,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'connect-ai-assistant-to-school-data-safely': { figure: '7', label: 'questions to ask first', line: 'Who signs in, what leaves the school and who approves.' },
   'exam-result-analysis-for-teachers': { figure: 'A to E', label: 'and who needs help first', line: 'Turn a marks sheet into three useful lists.' },
   'fair-teacher-workload-and-substitution': { figure: 'Hours', label: 'not only periods', line: 'Count the real week, then share cover by a written rule.' },
-  'onboarding-500-students-without-dpdp-problem': { figure: '500', label: 'students, each with consent', line: 'Why a fast import still needs a parent’s yes.' },
   'school-attendance-alerts-without-spamming-parents': { figure: '1', label: 'calm message, one child', line: 'What to tell the principal, the teacher and the parent.' },
   'school-capacity-and-section-planning': { figure: 'Seats', label: 'by floor area', line: 'Safe seats per room, sections per class and teachers needed.' },
   'school-certificate-formats-guide': { figure: 'TC', label: 'and six more formats', line: 'What each certificate must carry, field by field.' },

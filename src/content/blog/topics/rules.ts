@@ -1,6 +1,6 @@
 // The rules posts, one line each. Add yours at the end (docs/website/BLOG_WRITING.md); the order does not matter.
 export { schoolCapacityAndSectionPlanning } from '../school-capacity-and-section-planning';
-export { onboarding500StudentsWithoutDpdpProblem } from '../onboarding-500-students-without-dpdp-problem';
+export { post as dpdpParentalConsentRecord } from '../onboarding-500-students-without-dpdp-problem';
 export { udisePlusDataExportMadeSimple } from '../udise-plus-data-export-made-simple';
 export { post as cbseClass911RegistrationWhatToCheck } from '../cbse-class-9-11-registration-what-to-check';
 export { post as cbseMandatoryPublicDisclosure } from '../cbse-mandatory-public-disclosure-school-website';
