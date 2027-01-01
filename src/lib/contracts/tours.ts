@@ -27,6 +27,7 @@ export const TOURS = {
   attendance: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   'taught-today': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   'today-class': { steps: [{ slot: 'body' }] },
+  'class-consent': { steps: [{ slot: 'body' }] },
   timetable: { steps: [{ slot: 'body' }, { slot: 'body' }] },
   academics: { steps: [{ slot: 'body' }, { slot: 'body' }] },
   pulse: { steps: [{ slot: 'body' }, { slot: 'body' }] },

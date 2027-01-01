@@ -39,6 +39,7 @@ import { markingScreens } from './marking-screens.mjs';
 import { bubbleScreens } from './bubble-screens.mjs';
 import { checkScreens } from './check-screens.mjs';
 import { todayClassScreens } from './today-class-screens.mjs';
+import { classConsentScreens } from './class-consent-screens.mjs';
 import { onlineScreens } from './online-screens.mjs';
 import { paperScreens } from './paper-screens.mjs';
 import { clearOutputs, seedOutputs } from './outputs-seed.mjs';
@@ -8338,6 +8339,8 @@ const SCREENS = [
   ...checkScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, speak, backToEnglish }),
   // C686: "Today's class", the teacher's one card after a lesson.
   ...todayClassScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, speak, backToEnglish }),
+  // C687: consent for a class, from signed forms.
+  ...classConsentScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, speak, backToEnglish }),
   ...bubbleScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, base: () => base, secret: () => secret, cookieFor, speak, backToEnglish }),
   // am-3 end
   // aq-2 begin

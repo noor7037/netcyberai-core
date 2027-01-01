@@ -87,7 +87,7 @@ export function ModulePage({
   const glyph = icon ?? mod?.icon;
   const over = eyebrow ?? group?.label;
   return (
-    <div data-module-page={moduleId ?? 'page'} className="flex flex-col gap-3 px-4 pb-4 pt-3 md:gap-4 md:p-6">
+    <div data-module-page={moduleId ?? 'page'} className={`flex flex-col gap-3 px-4 pb-4 pt-3 md:gap-4 md:p-6 ${hideHeaderInPrint ? 'print:block print:p-0' : ''}`}>
       <Breadcrumbs current={title} crumbs={crumbs} />
       {compact ? (
         <header lang={headerLang} data-page-banner={colour} data-console-header className={`flex flex-wrap items-start justify-between gap-3 ${hideHeaderInPrint ? 'print:hidden' : ''}`}>

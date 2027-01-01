@@ -168,7 +168,7 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: OFFICE,
     async load(db, ctx) {
       const { rows } = await db.query(`select count(*) as c from students where school_id = $1 and status = 'pending_consent'`, [ctx.schoolId]);
-      return waiting('consent-waiting', 'students', n(rows[0]?.c), '/app/students');
+      return waiting('consent-waiting', 'students', n(rows[0]?.c), '/app/students/consent');
     },
   },
   {
