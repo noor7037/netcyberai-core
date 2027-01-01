@@ -32,7 +32,7 @@ IMPORT = re.compile(r"""from\s+['"]@/content/([^'"]+)['"]""")
 COLLECTIONS = {
     "products/[slug]": "src/content/catalog.ts",
     "solutions/[slug]": "src/content/catalog.ts",
-    "resources/[slug]": "src/content/resources.ts",
+    "help/[slug]": "src/content/help/articles.ts",
     "free-tools/[slug]": "src/content/free-tools.ts",
     # C533: the feature pages drawn from data, one file per audience.
     "features/[slug]": ["src/content/features/school.ts", "src/content/features/family-learn.ts", "src/content/features/family-life.ts"],
@@ -106,8 +106,15 @@ def static_routes(folder: Path, route: str) -> list[tuple[str, Path]]:
     return found
 
 
+# Help guides that stay inside the app (src/content/help/public.ts) have no public page to date.
+def hidden_help() -> set[str]:
+    listed = (ROOT / "src/content/help/public.ts").read_text().split("NOT_PUBLIC", 1)[1].split("};", 1)[0]
+    return set(re.findall(r"^\s+'([a-z0-9-]+)':", listed, re.M))
+
+
 def collection_slugs(file: str) -> list[str]:
-    return re.findall(r"^\s+slug: '([a-z0-9-]+)'", (ROOT / file).read_text(), re.M)
+    slugs = re.findall(r"^\s+slug: '([a-z0-9-]+)'", (ROOT / file).read_text(), re.M)
+    return [s for s in slugs if s not in hidden_help()] if file.endswith("help/articles.ts") else slugs
 
 
 def compute() -> dict[str, str]:
