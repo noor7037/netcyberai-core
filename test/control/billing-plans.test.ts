@@ -160,12 +160,10 @@ describe('plans are rows, not code', () => {
     expect(sources.length).toBeGreaterThan(500);
     expect(all.length - sources.length).toBeLessThan(300); // the website is the smaller part
     expect(sources).toContain(path.join(ROOT, 'src/demo-fixture/control-entitlements.ts'));
-    // Lines that are not about a plan are left out of the search, each by its own words: an option of the "Audit
-    // Logging" field in the website showcase's illustrative form is the same everyday word as the first plan's name,
-    // and a kind of message on the showcase's phone is the same word as a seeded plan's id. Each matches one line.
+    // A line that is not about a plan is left out of the search by its own words: an option of the "Audit Logging" field
+    // in the website showcase's illustrative form is the same everyday word as the first plan's name. It matches one line.
     const NOT_A_PLAN: Record<string, RegExp> = {
       'src/demo-fixture/principal-dashboard.ts': /^.*s\('Audit Logging', \[.*$/gm,
-      'src/demo-fixture/whatsapp-chats.ts': /^.*\{ t: 'growth'; rows: .*$/gm,
     };
     for (const [file, re] of Object.entries(NOT_A_PLAN)) expect(readFileSync(path.join(ROOT, file), 'utf8').match(re) ?? [], file).toHaveLength(1);
     // The files this slice is made of are in the search, by name.

@@ -323,7 +323,10 @@ describe('the word (C375)', () => {
   // assistants (docs/46 §2).
   // And the one place the assistants a person may connect are named, for the connect guide and buttons (C619).
   const ALLOWED = new Set(['src/app/robots.ts', 'src/lib/mcp/oauth.ts', 'src/lib/mcp/assistant-names.ts']);
-  it('"ChatGPT" appears nowhere in the product: screens, messages or code', () => {
+  // And the public website's guides, which may name the assistants parents and teachers ask about (Noor, 1 Jan 2027:
+  // decision 6 of the website audit, C709). Nothing of the app reads src/content/blog.
+  const GUIDES = /^src\/content\/blog\//;
+  it('"ChatGPT" appears nowhere in the product: screens, messages or code (the website’s guides apart)', () => {
     const root = path.resolve(__dirname, '../..');
     const found: string[] = [];
     const walk = (dir: string) => {
@@ -334,7 +337,7 @@ describe('the word (C375)', () => {
       }
     };
     walk(path.join(root, 'src'));
-    expect(found.filter((f) => !ALLOWED.has(f))).toEqual([]);
+    expect(found.filter((f) => !ALLOWED.has(f) && !GUIDES.test(f))).toEqual([]);
   });
   it('the kept part of an answer drops every quiz block', () => {
     expect(keptTutorBlocks([CHECK, EXPLANATION, PRACTICE]).map((b) => b.type)).toEqual(['explanation']);
