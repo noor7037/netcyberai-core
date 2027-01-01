@@ -392,7 +392,7 @@ export const products: CatalogPage[] = [
     faqs: [
       { question: 'Can the AI change marks or records?', answer: 'No. It suggests. A mark counts when a teacher approves it, and a record changes when a person with the right role changes it.' },
       { question: 'Does the school see a list of weak students?', answer: 'It sees children who need a look, in the order of class and name, each with a reason. There is no ranking. Parents are sent nothing from this screen.' },
-      { question: 'Can we connect ChatGPT or Claude?', answer: 'The connection is built and runs on test schools. It is not switched on for real schools yet.' },
+      { question: 'Can we connect our own AI assistant?', answer: 'The connection is built and runs on test schools. It is not switched on for real schools yet.' },
     ],
   },
   {

@@ -53,7 +53,7 @@ export const TODAY_CARD_TYPES = [
   'marks-to-enter',
   // p6-9b end
   // p6-9c begin
-  'results-ready',
+  'results-ready', 'results-untold',
   // p6-9c end
   // p6-9d begin
   // p6-9d end

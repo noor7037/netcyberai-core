@@ -160,12 +160,15 @@ describe('the rule for reads (C140)', () => {
       if (module !== 'checks-itself' && module !== 'any-module' && module !== 'raise-ticket') expect(inPlan.has(module), `${pattern} → ${module}`).toBe(true);
     }
     // And the pages: each gate names a module of the plan.
-    const pages = ['students/page.tsx', 'students/[studentId]/page.tsx', 'students/[studentId]/id-card/page.tsx', 'admissions/page.tsx', 'attendance/page.tsx', 'syllabus/page.tsx', 'compliance/page.tsx', 'dashboard/page.tsx'];
+    const pages = ['students/page.tsx', 'students/[studentId]/page.tsx', 'students/[studentId]/id-card/page.tsx', 'admissions/page.tsx', 'attendance/page.tsx', 'syllabus/page.tsx', 'compliance/page.tsx'];
     for (const p of pages) {
       const gate = /moduleOffReason\('([a-z-]+)'[,)]/.exec(readFileSync(path.join(__dirname, '../../src/app/(school)/app', p), 'utf8'));
       expect(gate, p).not.toBeNull();
       expect(inPlan.has(gate![1]), `${p} → ${gate![1]}`).toBe(true);
     }
+    // The office's numbers stand on My Day, which is everyone's (C688): that page gates them by the Dashboard module.
+    expect(readFileSync(path.join(__dirname, '../../src/app/(school)/app/my-day/page.tsx'), 'utf8')).toMatch(/numbers = office && readRefusal\(entitlements, 'dashboard'\) === null/);
+    expect(inPlan.has('dashboard')).toBe(true);
   });
 });
 

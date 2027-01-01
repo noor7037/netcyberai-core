@@ -52,10 +52,13 @@ export function previousRange(range: FactRange): FactRange {
   return { from: isoOf(to - (length - 1)), to: isoOf(to) };
 }
 
-// The address of the dashboard for a range and a tab; the default tab is left out, so today's address is unchanged.
-export function dashboardHref(opts: { rangeId: ChosenRangeId; range: FactRange; tab?: DashboardTab }, path = '/app/dashboard'): string {
+// The school's numbers are a part of My Day (C688): this is the part's own place on that page.
+export const NUMBERS_ID = 'numbers';
+
+// The address of the numbers for a range and a tab; the default tab is left out, so today's address is unchanged.
+export function dashboardHref(opts: { rangeId: ChosenRangeId; range: FactRange; tab?: DashboardTab }, path = '/app/my-day'): string {
   const q = opts.rangeId === 'custom' ? `from=${opts.range.from}&to=${opts.range.to}` : `range=${opts.rangeId}`;
-  return `${path}?${q}${opts.tab && opts.tab !== DEFAULT_TAB ? `&tab=${opts.tab}` : ''}`;
+  return `${path}?${q}${opts.tab && opts.tab !== DEFAULT_TAB ? `&tab=${opts.tab}` : ''}#${NUMBERS_ID}`;
 }
 
 // ---- Change against the days before ------------------------------------------------------------------------

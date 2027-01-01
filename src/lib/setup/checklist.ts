@@ -55,7 +55,7 @@ export const CHECKLIST_HREFS: Record<ChecklistId, string> = {
   teachers: '/app/staff',
   syllabus: '/app/syllabus',
   students: '/app/students',
-  fees: '/app/fees',
+  fees: '/app/fees?tab=plans',
   timetable: '/app/timetable',
   logo: '/app/settings',
 };

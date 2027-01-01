@@ -7,8 +7,9 @@ import { LANG_COOKIE, isMessageKey, langCookieValue, t } from '@/lib/i18n';
 import { en } from '@/lib/i18n/messages/en';
 import { hi } from '@/lib/i18n/messages/hi';
 import { FACTS, FACT_IDS, NO_LIST_YET, loadFacts, type FactId, type FactResult } from '@/lib/insights';
-import { DASHBOARD_ATTENTION, DASHBOARD_CSV_HEADER, DASHBOARD_GROUPS, chartRowLabel, chartTitle, dashboardCsvRows, dashboardModel, sayDay, sayDetail, sayNumber, sayPeriod, sayValue } from '@/lib/insights/dashboard';
+import { DASHBOARD_ATTENTION, DASHBOARD_CSV_HEADER, DASHBOARD_GROUPS, attentionBesideCards, chartRowLabel, chartTitle, dashboardCsvRows, dashboardModel, sayDay, sayDetail, sayNumber, sayPeriod, sayValue } from '@/lib/insights/dashboard';
 import { READ_ROUTES, readModuleFor } from '@/lib/frameworks/write-guard';
+import { TODAY_CARD_TYPES } from '@/lib/contracts/today-cards';
 import { A, ACCOUNTANT, C5A, C6B, PRINCIPAL, TARA, TODAY, accountant, admin, asWho, asWhoKept, coordinator, day, ents, principal, startSchool, tara, type Db, type Who } from './seed';
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
 
@@ -27,7 +28,9 @@ vi.mock('@/lib/auth/db', async (original) => ({
 
 import { GET as exportDashboard } from '@/app/api/app/dashboard/export/route';
 import DashboardPage from '@/app/(school)/app/dashboard/page';
+import MyDayPage from '@/app/(school)/app/my-day/page';
 import { OfficeDashboard } from '@/components/shell/OfficeDashboard';
+import { MyDayView } from '@/components/dashboards/MyDayView';
 import { OfficeDashboardView } from '@/components/dashboards/OfficeDashboardView';
 import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
 import AttendancePage from '@/app/(school)/app/attendance/page';
@@ -204,7 +207,12 @@ describe('the dashboard on the whole schema', () => {
     // The file says what the screen says: 1 under "Needs your attention", 2 on the tile's row.
     const officeRows = dashboardCsvRows('en', dashboardModel(office.facts), office.range);
     expect(officeRows.filter((r) => r[1] === 'Leave requests waiting').map((r) => [r[0], r[2], r[4]])).toEqual([['Needs your attention', 1, 'count'], ['Running the school', 2, 'count']]);
-    expect(html).toContain(`data-needs-you="${model.attention.length}"`);
+    // Under My Day's cards (C688) what a card already asks for is not asked again; what has no card still is.
+    const beside = attentionBesideCards(model.attention, ['fees-overdue', 'leave-waiting', 'results-ready']).map((f) => f.id);
+    expect(beside).toEqual(model.attention.map((f) => f.id).filter((id) => id !== 'fees.overdue' && id !== 'staff.leave_waiting'));
+    const under = renderToStaticMarkup(h(OfficeDashboardView, { data: { schoolName: 'School A', rangeId: '7d', range, facts, failed: 0 }, saidAbove: ['fees-overdue'] }));
+    expect([under.includes('data-attention="fees.overdue"'), under.includes('data-attention="messages.failed"'), under.includes('data-fact="fees.overdue"')]).toEqual([false, true, true]);
+    for (const id of DASHBOARD_ATTENTION) expect(attentionBesideCards([{ id } as FactResult], TODAY_CARD_TYPES).length, id).toBe(['messages.failed', 'parent_ai.drafts'].includes(id) ? 1 : 0);
     // Charts: one message each, and a table whose rows are the facts' own parts.
     // In the order the principal reads them: today's attendance (the school, then each class), the trend, the fees,
     // students by class, syllabus progress, the admissions steps, then the rest.
@@ -246,32 +254,43 @@ describe('the dashboard on the whole schema', () => {
     expect(chartTitle('hi', chartOf('homework-checked'))).toBe('जाँचा गया होमवर्क: 2 में से 1');
   });
 
-  it('the range is in the address: today unless a real range is asked for; other roles are sent to My Day', async () => {
+  it('the office has one home page: the numbers are on My Day for the days and the tab in the address; other roles see their day alone', async () => {
+    const numbers = async (searchParams: Record<string, string>) => has(await MyDayPage({ searchParams }), OfficeDashboard)?.props as any;
     signIn(principal);
-    const page: any = await DashboardPage({ searchParams: { range: '30d' } });
-    expect(page.type).toBe(OfficeDashboard);
-    expect(page.props).toMatchObject({ rangeId: '30d', lang: 'en' });
-    expect(((await DashboardPage({ searchParams: { range: 'forever' } })) as any).props.rangeId).toBe('today');
-    expect(((await DashboardPage({ searchParams: {} })) as any).props.rangeId).toBe('today');
+    expect(await numbers({ range: '30d' })).toMatchObject({ rangeId: '30d', tab: 'today', lang: 'en' });
+    expect((await numbers({ range: 'forever' })).rangeId).toBe('today');
+    expect((await numbers({})).rangeId).toBe('today');
+    // The cards come first on the page, and the numbers are told which of them wait.
+    const page: any = await MyDayPage({ searchParams: {} });
+    const view = has(page, MyDayView)?.props as any;
+    expect((await numbers({})).saidAbove).toEqual(view.day.cards.filter((c: any) => c.state === 'todo').map((c: any) => c.type));
+    expect([view.summaryHref, (await numbers({})).saidAbove.includes('fees-overdue')]).toEqual(['/app/summary', true]);
     state.cookies[LANG_COOKIE] = langCookieValue(PRINCIPAL, 'hi');
-    expect(((await DashboardPage({ searchParams: {} })) as any).props.lang).toBe('hi');
+    expect((await numbers({})).lang).toBe('hi');
     state.cookies = {};
+    // C578 school b: any days from the address, the tab, and the days before loaded in the same session.
+    expect(await numbers({ from: day(20), to: day(10), tab: 'money' })).toMatchObject({ rangeId: 'custom', range: { from: day(20), to: day(10) }, tab: 'money', problem: null });
+    expect(await numbers({ range: '7d', from: day(10), to: day(20), tab: 'nonsense' })).toMatchObject({ rangeId: '7d', tab: 'today', problem: 'order' });
     for (const w of [{ role: 'teacher', user: TARA }, { role: 'accountant', user: ACCOUNTANT }]) {
       signIn(w);
-      await expect(DashboardPage({ searchParams: {} })).rejects.toThrow(/NEXT_REDIRECT/);
+      const own: any = await MyDayPage({ searchParams: { range: '30d' } });
+      expect([has(own, OfficeDashboard), (has(own, MyDayView)?.props as any).summaryHref], w.role).toEqual([null, undefined]);
     }
+    // The Dashboard's old address opens the numbers, for the same days and tab; nothing else in it is carried.
+    const sent = (searchParams: Record<string, string>) => {
+      try {
+        DashboardPage({ searchParams });
+      } catch (e) {
+        return String((e as { digest?: string }).digest).split(';')[2];
+      }
+    };
+    expect([sent({}), sent({ range: '7d', tab: 'money', next: '//elsewhere.example' })]).toEqual(['/app/my-day#numbers', '/app/my-day?range=7d&tab=money#numbers']);
     // The server component loads in the reader's own session and hands the view real facts.
     signIn(admin);
     const drawn: any = await OfficeDashboard({ session: claimsOf(admin) as never, rangeId: '7d', lang: 'en' });
-    expect(drawn.props).toMatchObject({ tour: 'dashboard', help: 'read-the-dashboard', lang: 'en' });
+    expect(drawn.props).toMatchObject({ help: 'read-the-dashboard', lang: 'en' });
     expect(drawn.props.data).toMatchObject({ schoolName: 'School A', rangeId: '7d', range: { from: day(6), to: TODAY }, failed: 0 });
     expect(drawn.props.data.facts).toHaveLength(FACT_IDS.length);
-    // C578 school b: any days from the address, the tab, and the days before loaded in the same session.
-    signIn(principal);
-    const custom: any = await DashboardPage({ searchParams: { from: day(20), to: day(10), tab: 'money' } });
-    expect(custom.props).toMatchObject({ rangeId: 'custom', range: { from: day(20), to: day(10) }, tab: 'money', problem: null });
-    const refused: any = await DashboardPage({ searchParams: { range: '7d', from: day(10), to: day(20), tab: 'nonsense' } });
-    expect(refused.props).toMatchObject({ rangeId: '7d', tab: 'today', problem: 'order' });
     const loaded: any = await OfficeDashboard({ session: claimsOf(principal) as never, rangeId: 'custom', range: { from: day(20), to: day(10) }, tab: 'learning', lang: 'en' });
     expect(loaded.props.data).toMatchObject({ rangeId: 'custom', tab: 'learning', previous: { from: day(31), to: day(21) }, failed: 0 });
     expect(loaded.props.data.before.length).toBeGreaterThan(0);
@@ -279,12 +298,12 @@ describe('the dashboard on the whole schema', () => {
     expect(loaded.props.data.insights.weekdays).toBeDefined();
   });
 
-  it('switched off for the school, the dashboard page shows the "module off" state', async () => {
+  it('with the Dashboard off for the school, or not in its plan, My Day opens with the day’s work alone', async () => {
     signIn(principal);
     await db.pg.query(`update school_module_entitlements set enabled = false where school_id = $1 and module_id = 'dashboard'`, [A]);
     try {
-      const page: any = await DashboardPage({ searchParams: {} });
-      expect(page.type).toBe(ModuleOffPage);
+      const page: any = await MyDayPage({ searchParams: {} });
+      expect([has(page, OfficeDashboard), has(page, MyDayView) !== null]).toEqual([null, true]);
       const res = await get();
       expect(res.status).toBe(403);
       expect((await res.json()).code).toBe('module_off');
@@ -626,7 +645,21 @@ describe('the dashboard on the whole schema', () => {
     expect([await above(AttendancePage({ searchParams: { show: 'unmarked' } }), AttendanceView), await above(AttendancePage({ searchParams: { show: 'days', ...days } }), AttendanceView), await above(AttendancePage({ searchParams: { show: 'days' } }), AttendanceView), await above(AttendancePage({ searchParams: {} }), AttendanceView)]).toEqual([true, true, false, false]);
     expect([await above(CommunicationPage({ searchParams: { show: 'notices' } }), NoticesView), await above(CommunicationPage({ searchParams: { tab: 'notices' } }), NoticesView)]).toEqual([true, false]);
     expect([await above(EventsPage({ searchParams: { show: 'coming' } }), EventsView), await above(EventsPage({ searchParams: { show: 'past' } }), EventsView), await above(EventsPage({}), EventsView)]).toEqual([true, false, false]);
-    expect([await above(FeesPage({ searchParams: { show: 'verify' } }), FeesFirstLoad), await above(FeesPage({ searchParams: { show: 'collected', ...days } }), FeesFirstLoad), await above(FeesPage({ searchParams: { show: 'all' } }), FeesFirstLoad), await above(FeesPage({}), FeesFirstLoad)]).toEqual([true, true, false, false]);
+    // On Fees the Payments tab also says how many UPI payments wait to be checked (C688). The server counts it, so a
+    // change made while one waits has the page read again too.
+    const fees = async () => [await above(FeesPage({ searchParams: { show: 'verify' } }), FeesFirstLoad), await above(FeesPage({ searchParams: { show: 'collected', ...days } }), FeesFirstLoad), await above(FeesPage({ searchParams: { show: 'all' } }), FeesFirstLoad), await above(FeesPage({}), FeesFirstLoad)];
+    expect(await fees()).toEqual([true, true, true, true]);
+    const waiting = (await db.pg.query(`select report_id, status from payment_reports where school_id = $1 and status in ('reported', 'awaiting_principal')`, [A])).rows as { report_id: string; status: string }[];
+    expect(waiting.length).toBeGreaterThan(0);
+    await db.pg.query(`update payment_reports set status = 'not_found', decided_by = $2, decided_at = now() where report_id = any($1::uuid[])`, [waiting.map((w) => w.report_id), PRINCIPAL]);
+    try {
+      expect(await fees()).toEqual([true, true, false, false]);
+    } finally {
+      // Put back as it was; the app itself never decides a report twice, so the triggers are paused for it, as in the seed.
+      await db.pg.exec(`set session_replication_role = replica`);
+      for (const w of waiting) await db.pg.query(`update payment_reports set status = $2, decided_by = null, decided_at = null where report_id = $1`, [w.report_id, w.status]);
+      await db.pg.exec(`set session_replication_role = origin`);
+    }
     expect([await above(HomeworkPage({ searchParams: { show: 'due', ...days } }), HomeworkView), await above(HomeworkPage({ searchParams: { show: 'due' } }), HomeworkView), await above(HomeworkPage({}), HomeworkView)]).toEqual([true, false, false]);
     expect([await above(ParentAiPage({ searchParams: { show: 'drafts' } }), ParentAiView), await above(ParentAiPage({ searchParams: { show: 'sent' } }), ParentAiView), await above(ParentAiPage({}), ParentAiView)]).toEqual([true, false, false]);
     expect([await above(PulsePage({ searchParams: { show: 'sent', ...days } }), PulseDraftsView), await above(PulsePage({ searchParams: { show: 'drafts', ...days } }), PulseDraftsView), await above(PulsePage({}), PulseDraftsView)]).toEqual([true, false, false]);

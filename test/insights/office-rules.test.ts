@@ -40,9 +40,9 @@ describe('the days the address asks for', () => {
   });
 
   it('the address of a tab keeps the days; the default tab is left out', () => {
-    expect(dashboardHref({ rangeId: '7d', range: { from: '2026-11-20', to: TODAY } })).toBe('/app/dashboard?range=7d');
-    expect(dashboardHref({ rangeId: '7d', range: { from: '2026-11-20', to: TODAY }, tab: 'money' })).toBe('/app/dashboard?range=7d&tab=money');
-    expect(dashboardHref({ rangeId: 'custom', range: { from: '2026-10-01', to: '2026-10-31' }, tab: 'staff' })).toBe('/app/dashboard?from=2026-10-01&to=2026-10-31&tab=staff');
+    expect(dashboardHref({ rangeId: '7d', range: { from: '2026-11-20', to: TODAY } })).toBe('/app/my-day?range=7d#numbers');
+    expect(dashboardHref({ rangeId: '7d', range: { from: '2026-11-20', to: TODAY }, tab: 'money' })).toBe('/app/my-day?range=7d&tab=money#numbers');
+    expect(dashboardHref({ rangeId: 'custom', range: { from: '2026-10-01', to: '2026-10-31' }, tab: 'staff' })).toBe('/app/my-day?from=2026-10-01&to=2026-10-31&tab=staff#numbers');
   });
 });
 
