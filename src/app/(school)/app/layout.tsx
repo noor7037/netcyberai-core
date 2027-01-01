@@ -139,7 +139,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         navLabel={t(lang, 'shell.nav.school')}
         accountHref="/app/account"
         action={
-          <span className="flex items-center gap-2">
+          <span className="flex flex-wrap items-center gap-2">
             {/* The school agent (C546): one tap from every screen. */}
             {showAttendance && !viewAs && <AttendanceButton />}
             <ModeSwitch mode={mode} lang={lang} />
@@ -147,6 +147,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             {isTeacher && <ScanButton onDark />}
           </span>
         }
+        phoneHome={showAttendance && !viewAs ? <AttendanceButton /> : undefined}
         lang={lang}
         langKnown={known}
         device={{ schoolId, userId: session!.sub }}

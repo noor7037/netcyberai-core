@@ -77,6 +77,23 @@ describe('ModulePage', () => {
     expect(render(h(ModulePage, { title: 'T', purpose: 'p', children: 'x' }))).not.toContain('data-banner-actions');
   });
 
+  it('on a phone there is no banner: Help opens the short line and “Show me how”, and the page keeps its own text colour (C683)', () => {
+    const html = render(h(ModulePage, { moduleId: 'fees', title: 'Fees', purpose: 'What the school charges.', help: 'collect-a-fee', children: 'x' }));
+    const header = /<header[^>]*class="([^"]*)"/.exec(html)![1];
+    for (const cls of ['md:bg-gradient-to-br', 'md:text-white', 'md:p-7', 'text-slate']) expect(header.split(' '), cls).toContain(cls);
+    for (const cls of ['bg-gradient-to-br', 'bg-grape', 'text-white', 'p-5']) expect(header.split(' '), cls).not.toContain(cls);
+    expect(html).toMatch(/<button[^>]*aria-expanded="false"[^>]*data-page-help[^>]*md:hidden[^>]*>.*?Help<\/button>/);
+    const panel = html.slice(html.indexOf('data-page-help-panel'));
+    expect(panel).toContain('What the school charges.');
+    expect(panel).toContain('data-show-me-how="collect-a-fee"');
+  });
+
+  it('information is never behind Help: a phoneLine stays under the title, and is not repeated inside (C683)', () => {
+    const html = render(h(ModulePage, { title: 'Attendance', purpose: 'This part is off.', phoneLine: 'This part is off.', children: 'x' }));
+    expect(html).toMatch(/<h1[^>]*>Attendance<\/h1><p class="[^"]*md:hidden">This part is off\.<\/p>/);
+    expect(html).not.toContain('data-page-help'); // nothing more to open
+  });
+
   it('the CI check passes on the repo, and its self-test catches a page with its own layout', () => {
     const run = (...args: string[]) => execFileSync('python3', [path.resolve(__dirname, '../../scripts/check_module_pages.py'), ...args], { encoding: 'utf8' });
     expect(run()).toMatch(/^PASS: \d+ \/app and \/control pages/);

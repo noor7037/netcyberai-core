@@ -225,6 +225,10 @@ already a permanent ban (C23).
   loaders, no layout shift; everything off under `prefers-reduced-motion`.
 - **Speed budgets:** LCP < 2.5 s on 4G mid-range Android; < 200 KB JS per
   route; interactions < 100 ms; server pagination for lists.
+- **Phones, the top of the screen (C683):** one slim bar (menu, school, search, New) and no banner: the title,
+  Help and the primary action in a row, then the work. The short line, the longer explanation and "Show me how"
+  are behind Help; a line that is information (a date, why a part is off) is `phoneLine` and stays on the screen.
+  The person, check-in, Ask, Scan, light or dark and the language are in the menu; check-in is on My Day too.
 - **Phones:** the product is responsive-native, not scaled. (The website's
   scaled "desktop view" is a showcase choice with 20 px tap targets, C82;
   working screens need 44 px targets.) Tables become card lists, dashboards

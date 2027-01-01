@@ -19,7 +19,9 @@ const BACK = 'inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-md bo
 export type TrailLabels = { nav: string; back: string; backTo: string };
 
 // The trail as drawn, for any shell: the school app and Control (below) and the public site draw it the same way.
-export function TrailView({ trail, labels, className = '' }: { trail: Trail; labels: TrailLabels; className?: string }) {
+// `titleBelow`: the page's title follows at once (C683). A phone then shows one row, Back and the level above; the levels
+// further up are in the menu, and the last one is the title itself.
+export function TrailView({ trail, labels, className = '', titleBelow = false }: { trail: Trail; labels: TrailLabels; className?: string; titleBelow?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const [search, setSearch] = useState('');
@@ -51,9 +53,9 @@ export function TrailView({ trail, labels, className = '' }: { trail: Trail; lab
       </button>
       <ol className="flex min-w-0 flex-wrap items-center gap-x-1 text-sm text-slate">
         {trail.items.map((c: Crumb, i) => (
-          <li key={`${i}:${c.label}`} className="flex min-w-0 max-w-full items-center gap-1">
+          <li key={`${i}:${c.label}`} className={`min-w-0 max-w-full items-center gap-1 ${titleBelow && last > 0 && i !== last - 1 ? 'hidden md:flex' : 'flex'}`}>
             {i > 0 && (
-              <span aria-hidden="true" className="text-slate">
+              <span aria-hidden="true" className={`text-slate ${titleBelow ? 'hidden md:inline' : ''}`}>
                 ›
               </span>
             )}
@@ -97,5 +99,5 @@ export function Breadcrumbs({ current, crumbs }: { current: string; crumbs?: rea
   const trail = buildTrail({ pathname, rootLabel, current, crumbs });
   if (!trail) return null;
   const labels: TrailLabels = { nav: words['crumbs.nav'] ?? '', back: words['crumbs.back'] ?? '', backTo: words['crumbs.backTo'] ?? '{name}' };
-  return <TrailView trail={trail} labels={labels} />;
+  return <TrailView trail={trail} labels={labels} titleBelow />;
 }

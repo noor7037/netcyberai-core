@@ -6827,7 +6827,10 @@ const registerPage = async (page) => {
   await page.waitForTimeout(300);
 };
 
+// On a phone the search box is behind its button, and the language is in the menu (C683).
+const isPhone = (page) => page.viewportSize().width < 768;
 const typeInSearch = (text) => async (page) => {
+  if (isPhone(page) && !(await page.getByRole('combobox', { name: /Search|खोजें/ }).isVisible())) await page.locator('[data-shell-search-button]').click();
   await page.getByRole('combobox', { name: /Search|खोजें/ }).fill(text);
   await page.getByRole('option').first().waitFor({ timeout: 15000 });
 };
@@ -6836,8 +6839,15 @@ const openNew = async (page) => {
   await page.getByRole('menuitem').first().waitFor({ timeout: 5000 });
 };
 const speak = (language) => async (page) => {
+  const drawer = page.locator('[data-shell-drawer]');
+  const openIt = isPhone(page) && (await page.locator('[data-shell-menu-button]').count()) > 0 && !(await drawer.isVisible());
+  if (openIt) await page.locator('[data-shell-menu-button]').click();
   await page.getByRole('button', { name: language, exact: true }).click();
   await page.locator(`[data-shell-lang="${language === 'English' ? 'en' : 'hi'}"]`).first().waitFor({ timeout: 15000 });
+  if (isPhone(page) && (await drawer.isVisible())) {
+    await page.locator('[data-shell-menu-button]').click();
+    await drawer.waitFor({ state: 'detached', timeout: 5000 });
+  }
   await page.waitForTimeout(400);
 };
 // First-visit tours (C138). Every other screen is photographed as a person
@@ -6942,16 +6952,19 @@ const hideLogo = async (page) => {
 // The bar: the logo (loaded), the school's name, the person's name and role; still at the top after scrolling.
 const brandBar = async (page, { name, role }) => {
   const phone = page.viewportSize().width < 768;
+  // On a phone the person is named at the top of the menu (C683).
+  if (phone) await page.locator('[data-shell-menu-button]').click();
   const seen = await page.evaluate(() => {
     const logo = document.querySelector('[data-shell-brand] [data-school-logo]');
     return {
       logo: logo?.getAttribute('data-school-logo') ?? null,
       loaded: logo instanceof HTMLImageElement ? logo.complete && logo.naturalWidth > 0 : null,
       school: document.querySelector('[data-shell-school]')?.textContent?.trim() ?? null,
-      line: document.querySelector('[data-shell-person-line]')?.textContent?.trim() ?? null,
+      line: document.querySelector('[data-shell-drawer-person]')?.textContent?.trim() ?? null,
       person: document.querySelector('[data-shell-person]')?.getAttribute('aria-label') ?? null,
     };
   });
+  if (phone) await page.locator('[data-shell-menu-button]').click();
   await page.mouse.wheel(0, 1500);
   await page.waitForTimeout(300);
   const top = await page.locator(phone ? '[data-shell-brand]' : '[data-shell-header]').evaluate((e) => Math.round(e.getBoundingClientRect().top));
@@ -7133,6 +7146,78 @@ const menuToggleDone = async (page) => {
     const st = await menuState(page);
     if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page) || st.stored !== null) menuFail('the sidebar was not shown again', st);
   }
+};
+// The phone's top (C683): one slim bar, no banner, the tips as one line, and the work right below. Search is behind its
+// button and takes the keyboard at once; Help opens the short line and "Show me how"; the tips open only when asked. On a
+// wide screen none of this is drawn: the banner, the search box and the tip card are.
+const phoneTop = async (page) => {
+  const fail = (what) => {
+    throw new Error(`the phone's top: ${what}`);
+  };
+  // The teacher's other first-visit screen may have run before this one: the account forgets its tips again.
+  await db.pg.query(`update users set tours_seen = '{}' where user_id = $1`, [PEOPLE.teacher.sub]);
+  await firstVisit(page);
+  const body = page.locator('[data-module-page] [data-slot="body"]');
+  const searchBox = page.getByRole('combobox', { name: 'Search' });
+  if (!isPhone(page)) {
+    if (await page.locator('[data-shell-search-button]').isVisible()) fail('a wide screen shows the phone’s search button');
+    if (!(await searchBox.isVisible()) || !(await page.getByRole('link', { name: 'Show me how' }).isVisible())) fail('a wide screen lost its search box or Show me how');
+    if (await page.locator('[data-tour-line]').isVisible()) fail('a wide screen shows the phone’s tip line');
+    return;
+  }
+  const top = Math.round((await body.boundingBox()).y);
+  if (top > 200) fail(`the work starts ${top} px down on a first visit`);
+  if (await searchBox.isVisible()) fail('the search box is open before it is asked for');
+  await page.locator('[data-shell-search-button]').click();
+  await searchBox.waitFor({ timeout: 5000 });
+  if (!(await searchBox.evaluate((e) => e === document.activeElement))) fail('search did not take the keyboard');
+  await page.keyboard.press('Escape');
+  await searchBox.waitFor({ state: 'hidden', timeout: 5000 });
+  if (!(await page.locator('[data-shell-search-button]').evaluate((e) => e === document.activeElement))) fail('closing search did not give the focus back to its button');
+  await page.locator('[data-tour-line]').getByRole('button', { name: 'New here? See how it works' }).click();
+  await page.locator('[data-tour]').getByRole('button', { name: 'Next' }).waitFor({ timeout: 5000 });
+  if (!(await page.evaluate(() => !!document.activeElement?.closest('[data-tour]')))) fail('the opened tips did not take the focus');
+  await page.locator('[data-page-help]').click();
+  await page.locator('[data-page-help-panel]').getByRole('link', { name: 'Show me how' }).waitFor({ timeout: 5000 });
+};
+// Staff check-in by place (C572) on the phone (C683): on My Day itself, and in the menu on every other screen.
+const phoneCheckIn = async (page) => {
+  await db.pg.query(
+    `insert into staff_presence_config (school_id, enabled, point_lat, point_lng, radius_m, tracking_from) values ($1, true, 28.6, 77.2, 100, current_date)
+     on conflict (school_id) do update set enabled = true, mode = 'location', point_lat = 28.6, point_lng = 77.2`,
+    [SCHOOL]
+  );
+  await page.reload({ waitUntil: 'networkidle' });
+  const shown = page.locator('[data-attendance-button] > button').filter({ visible: true });
+  await shown.first().waitFor({ timeout: 15000 });
+  if (!isPhone(page)) return;
+  if (!(await page.locator('[data-phone-home] [data-attendance-button] > button').isVisible())) throw new Error('the check-in is not on My Day on a phone');
+  // From the menu too, and its panel opens over the menu, inside the screen.
+  await page.locator('[data-shell-menu-button]').click();
+  await page.locator('[data-shell-drawer] [data-attendance-button] > button').click();
+  const box = await page.locator('[data-shell-drawer] [data-attendance-button] [role="dialog"]').boundingBox();
+  if (!box || box.x < 0 || box.width < 300 || box.x + box.width > page.viewportSize().width) throw new Error(`the check-in panel does not fit the phone: ${JSON.stringify(box)}`);
+  // Turned sideways the phone is as wide as a tablet: what was opened from the menu stays, and the menu goes once it is closed.
+  const size = page.viewportSize();
+  const panel = page.locator('[data-shell-drawer] [data-attendance-button] [role="dialog"]');
+  await page.setViewportSize({ width: 844, height: size.width });
+  await page.waitForTimeout(400);
+  if (!(await panel.isVisible())) throw new Error('turning the phone closed the check-in');
+  await panel.getByRole('button', { name: 'Close' }).click();
+  await page.locator('[data-shell-drawer]').waitFor({ state: 'detached', timeout: 5000 });
+  await page.setViewportSize(size);
+  // A check-in made from one button is known to the other: both read the day again.
+  const reads = [];
+  page.on('request', (r) => r.url().endsWith('/api/app/staff/presence/today') && reads.push(1));
+  await page.evaluate(() => window.dispatchEvent(new Event('nca:attendance-changed')));
+  await page.waitForTimeout(600);
+  if (reads.length < 2) throw new Error(`only ${reads.length} check-in button read the day again`);
+  await page.locator('[data-shell-menu-button]').click();
+  await page.locator('[data-shell-drawer] [data-attendance-button] > button').click();
+};
+const phoneCheckInDone = async (page) => {
+  await db.pg.query(`update staff_presence_config set enabled = false where school_id = $1`, [SCHOOL]);
+  await page.keyboard.press('Escape');
 };
 // Settings, as the principal: the school's name changed and saved (the bar follows with no reload, one audit row by
 // ids only), and an SVG chosen as the logo: drawn on this device and shown, waiting to be saved.
@@ -8167,6 +8252,8 @@ const SCREENS = [
   ['principal', 'shell-menu-toggle', '/app/attendance', menuToggle, menuToggleDone],
   ['founder', 'shell-menu-toggle-control', '/control', menuToggle, menuToggleDone],
   ['teacher', 'shell-menu-toggle-teacher', '/app/my-day', menuToggle, menuToggleDone],
+  ['teacher', 'shell-phone-top', '/app/my-day', phoneTop, skipAndCheck('teacher')],
+  ['teacher', 'shell-phone-check-in', '/app/my-day', phoneCheckIn, phoneCheckInDone],
   ['principal', 'brand-app-settings', '/app/settings', settingsBranding, settingsBrandingDone],
   ['teacher', 'brand-teacher-settings', '/app/settings', teacherNoBranding, teacherNoBrandingDone],
   ['founder', 'brand-control-school', `/control/schools/${SCHOOL}?tab=settings&sub=branding`, controlBranding, controlBrandingDone],
@@ -8541,6 +8628,11 @@ try {
             modulePage: document.querySelectorAll('[data-module-page]').length,
             horizontalScroll: document.documentElement.scrollWidth > window.innerWidth,
             smallTargets: small,
+            // How far down the page the screen's own work begins (C683: near the top on a phone).
+            workStartsAt: (() => {
+              const body = document.querySelector('[data-module-page] [data-slot="body"]');
+              return body ? Math.round(body.getBoundingClientRect().top + window.scrollY) : null;
+            })(),
           };
         });
         await page.screenshot({ path: path.join(OUT, `${name}-${width}.png`), fullPage: true });
@@ -8554,7 +8646,7 @@ try {
         // A server error: keep what the app printed, so the report says why.
         const failedOnServer = response.status() >= 500 || errors.some((e) => / answered 5\d\d$/.test(e));
         const serverSaid = failedOnServer ? appLog.slice(logFrom).split('\n').filter((l) => /error|Error|⨯/.test(l)).slice(-4).map((l) => l.trim().slice(0, 300)) : [];
-        const row = { name, width, route, status: response.status(), serverSaid, landedOn: seen.path, h1: seen.h1, modulePage: seen.modulePage, horizontalScroll: seen.horizontalScroll, smallTargets: seen.smallTargets, words: words.length, pageErrors: [...errors] };
+        const row = { name, width, route, status: response.status(), serverSaid, landedOn: seen.path, h1: seen.h1, modulePage: seen.modulePage, horizontalScroll: seen.horizontalScroll, workStartsAt: seen.workStartsAt, smallTargets: seen.smallTargets, words: words.length, pageErrors: [...errors] };
         errors.length = 0;
         return row;
         };
@@ -8570,7 +8662,7 @@ try {
         const serverSaid = row.serverSaid;
         report.push(row);
         if (serverSaid.length) console.log('   server: ' + serverSaid.join(' | '));
-        console.log(`${width} ${name}: ${row.status} h1=${JSON.stringify(row.h1)} modulePage=${row.modulePage} hscroll=${row.horizontalScroll} small=${row.smallTargets.length} errors=${row.pageErrors.length}${landedWhereExpected(name, route, row.landedOn) ? '' : ` LANDED ON ${row.landedOn}`}${row.firstTry ? ' (after a retry)' : ''}`);
+        console.log(`${width} ${name}: ${row.status} h1=${JSON.stringify(row.h1)} modulePage=${row.modulePage} hscroll=${row.horizontalScroll} small=${row.smallTargets.length} work=${row.workStartsAt} errors=${row.pageErrors.length}${landedWhereExpected(name, route, row.landedOn) ? '' : ` LANDED ON ${row.landedOn}`}${row.firstTry ? ' (after a retry)' : ''}`);
       }
       await context.close();
     }

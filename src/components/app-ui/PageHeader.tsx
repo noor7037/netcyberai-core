@@ -14,6 +14,8 @@ import { HERO_TONES } from './tones';
 // scripts/check_contrast.py checks the white text against the worst case;
 // test/app-ui/tones.test.ts checks every stop. The two soft circles darken
 // (slate/10), never lighten, so they only add contrast.
+// On a phone there is no banner (C683): the title, Help and the primary action
+// sit on the page itself, in the page's own text colour (BannerTitle).
 export function PageBanner({
   title,
   subtitle,
@@ -21,7 +23,9 @@ export function PageBanner({
   tone = 'royal',
   icon,
   about,
-  actions,
+  help,
+  primary,
+  phoneLine,
   lang,
   className = '',
 }: {
@@ -31,25 +35,26 @@ export function PageBanner({
   tone?: ColorToken;
   icon?: IconName;
   about?: ReactNode;
-  actions?: ReactNode;
+  help?: ReactNode;
+  primary?: ReactNode;
+  phoneLine?: string;
   lang?: string;
   className?: string;
 }) {
   return (
-    <header lang={lang} data-page-banner={tone} className={`relative isolate overflow-hidden rounded-3xl bg-grape bg-gradient-to-br ${HERO_TONES[tone].cls} p-5 text-white shadow-lg shadow-slate/10 md:p-7 ${className}`}>
-      <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-28 -z-10 h-64 w-64 rounded-full bg-slate/10" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-28 -z-10 h-56 w-56 rounded-full bg-slate/10" />
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-1 basis-72 items-start gap-4">
-          {icon && <ModuleIcon name={icon} tone={tone} size="lg" variant="glass" />}
-          <BannerTitle eyebrow={eyebrow} title={title} subtitle={subtitle} about={about} />
-        </div>
-        {actions && (
-          <div data-banner-actions className="flex flex-wrap items-center gap-1 rounded-2xl bg-white/95 p-1 shadow-sm backdrop-blur">
-            {actions}
-          </div>
-        )}
-      </div>
+    <header lang={lang} data-page-banner={tone} className={`relative isolate text-slate md:overflow-hidden md:rounded-3xl md:bg-grape md:bg-gradient-to-br ${HERO_TONES[tone].cls} md:p-7 md:text-white md:shadow-lg md:shadow-slate/10 ${className}`}>
+      <span aria-hidden="true" className="pointer-events-none absolute hidden md:block -right-16 -top-28 -z-10 h-64 w-64 rounded-full bg-slate/10" />
+      <span aria-hidden="true" className="pointer-events-none absolute hidden md:block -bottom-32 right-28 -z-10 h-56 w-56 rounded-full bg-slate/10" />
+      <BannerTitle
+        eyebrow={eyebrow}
+        title={title}
+        subtitle={subtitle}
+        about={about}
+        icon={icon && <ModuleIcon name={icon} tone={tone} size="lg" variant="glass" />}
+        help={help}
+        primary={primary}
+        phoneLine={phoneLine}
+      />
     </header>
   );
 }
@@ -73,5 +78,5 @@ export function PageHeader({
   about?: ReactNode;
   actions?: ReactNode;
 }) {
-  return <PageBanner className="mb-4" title={title} subtitle={description} eyebrow={eyebrow} tone={tone} icon={icon} about={about} actions={actions} />;
+  return <PageBanner className="mb-4" title={title} subtitle={description} eyebrow={eyebrow} tone={tone} icon={icon} about={about} primary={actions} />;
 }

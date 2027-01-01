@@ -13,9 +13,13 @@ import { readPlaceOnce, setCheckedIn } from '@/lib/staff/presence-client';
 type Today = { state: 'off' | 'needs_consent' | 'on_leave' | 'not_in' | 'in' | 'done'; status: string | null; firstInAt: string | null; lastOutAt: string | null; radiusM: number };
 type Note = { ok: boolean; text: string } | null;
 
-const BTN = 'inline-flex min-h-[44px] items-center gap-1 rounded-full bg-white px-3 text-sm font-bold text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal';
+const BTN = 'inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate/30 bg-white px-4 text-sm font-bold text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal';
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
+
+// The button is drawn in more than one place (My Day on a phone, and the menu): after a check-in, a check-out or a yes,
+// every copy on the page reads the day again, so they never disagree (C683).
+const CHANGED = 'nca:attendance-changed';
 
 export function AttendanceButton() {
   const { t, lang } = useWords();
@@ -36,6 +40,9 @@ export function AttendanceButton() {
   }, []);
   useEffect(() => {
     void load();
+    const again = () => void load();
+    window.addEventListener(CHANGED, again);
+    return () => window.removeEventListener(CHANGED, again);
   }, [load]);
   useEffect(() => {
     if (open) panel.current?.querySelector<HTMLElement>('button,a')?.focus();
@@ -75,7 +82,7 @@ export function AttendanceButton() {
     setBusy(false);
     if (res?.ok) setNote({ ok: true, text: t(kind === 'in' ? (body?.status === 'late' ? 'pres.btn.ok.inLate' : 'pres.btn.ok.in') : 'pres.btn.ok.out', { distance: body?.distanceM ?? 0 }) });
     else setNote({ ok: false, text: refusal(body) });
-    await load();
+    window.dispatchEvent(new Event(CHANGED));
   };
 
   const consent = async () => {

@@ -240,6 +240,7 @@ export function AppShell({
   navLabel,
   accountHref,
   action,
+  phoneHome,
   lang = 'en',
   langKnown = true,
   toursSeen = [],
@@ -265,6 +266,8 @@ export function AppShell({
   accountHref: string;
   // A persistent action beside the menu (the teacher's QR scan, PRD §7.3).
   action?: ReactNode;
+  // On a phone, shown above the home screen (My Day) only: the staff check-in (C683). On every other screen it is in the menu.
+  phoneHome?: ReactNode;
   lang?: Lang;
   // False when this browser has no language cookie for this person yet.
   langKnown?: boolean;
@@ -287,6 +290,10 @@ export function AppShell({
   const wide = useWideScreen();
   const [drawer, setDrawer] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(false);
+  // A phone's search box: behind its button in the bar (C683), open under the bar until a result is opened or it is closed.
+  const [searching, setSearching] = useState(false);
+  const searchBar = useRef<HTMLDivElement>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const drawerId = useId();
@@ -295,14 +302,31 @@ export function AppShell({
   // "Asha Verma · Principal", or the role alone.
   const whoLine = who.name ? `${who.name} · ${who.role}` : who.role;
   // The drawer is a phone's: a screen that grows past the phone's width closes it.
-  const drawerOpen = drawer && !wide;
+  // Not while something opened from it is still in use (Scan, the check-in): a phone turned sideways keeps its scan (C683).
+  const [held, setHeld] = useState(false);
+  const drawerOpen = drawer && (!wide || held);
   const expanded = wide ? !sidebarHidden : drawerOpen;
   const menuLabel = t(wide ? (sidebarHidden ? 'shell.menu.show' : 'shell.menu.hide') : drawerOpen ? 'shell.menu.close' : 'shell.menu.open');
 
-  useEffect(() => setDrawer(false), [pathname]);
   useEffect(() => {
-    if (wide) setDrawer(false);
-  }, [wide]);
+    setDrawer(false);
+    setSearching(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (searching) searchBar.current?.querySelector('input')?.focus();
+  }, [searching]);
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!drawer || !panel) return setHeld(false);
+    const look = () => setHeld(!!panel.querySelector('dialog[open], [role="dialog"]'));
+    look();
+    const watch = new MutationObserver(look);
+    watch.observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+    return () => watch.disconnect();
+  }, [drawer]);
+  useEffect(() => {
+    if (wide && !held) setDrawer(false);
+  }, [wide, held]);
   // What this device chose last time; until it is read (and when the browser has no store) the sidebar is shown.
   useEffect(() => setSidebarHidden(readSidebarHidden()), []);
   const toggleMenu = () => {
@@ -319,6 +343,8 @@ export function AppShell({
     if (!drawerOpen) return;
     // Esc closes. Tab stays among the button and the drawer's own links, so focus never lands on the page behind it.
     const onKey = (e: KeyboardEvent) => {
+      // A dialog opened from the drawer (Scan) keeps its own keys.
+      if (document.querySelector('dialog[open]')) return;
       if (e.key === 'Escape') {
         setDrawer(false);
         return;
@@ -331,7 +357,8 @@ export function AppShell({
       stops[next]?.focus();
     };
     document.addEventListener('keydown', onKey);
-    panelRef.current?.querySelector<HTMLElement>('a[href],button')?.focus();
+    // The first link of the menu, not the tools above it.
+    panelRef.current?.querySelector<HTMLElement>('nav a[href],nav button')?.focus();
     return () => document.removeEventListener('keydown', onKey);
   }, [drawerOpen]);
   // However the drawer closed (the button, a tap outside, Esc, a link), focus goes back to the button.
@@ -351,10 +378,12 @@ export function AppShell({
       <ToursProvider initial={toursSeen}>
       <OfflineProvider schoolId={device?.schoolId ?? null} userId={device?.userId ?? null}>
       <div className="min-h-screen bg-off-white">
-      {/* The branded bar (C235-B). On wide screens: one sticky, translucent bar the width of the page. On phones its
-          parts stand on their own: the brand row sticks to the top, the tools below it scroll away. */}
+      {/* The branded bar (C235-B). On wide screens: one sticky, translucent bar the width of the page. On phones (C683):
+          one slim row with the menu, the school, search and New, so the work starts right below it. The person, their
+          tools and the language are in the menu; a line appears under the bar only when something waits to be sent or
+          checked. */}
       <header lang={lang} data-shell-header className="contents md:sticky md:top-0 md:z-40 md:flex md:h-16 md:items-center md:border-b md:border-slate/10 md:bg-white/90 md:backdrop-blur print:hidden">
-        <div data-shell-brand className={`sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate/10 bg-white/90 pl-1 pr-2 backdrop-blur md:static md:z-auto md:h-full ${rail.mdW} md:shrink-0 md:border-b-0 md:border-r md:bg-transparent md:pr-3 md:backdrop-blur-none`}>
+        <div data-shell-brand data-shell-lang={lang} className={`sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate/10 bg-white/90 pl-1 pr-2 backdrop-blur md:static md:z-auto md:h-full ${rail.mdW} md:shrink-0 md:border-b-0 md:border-r md:bg-transparent md:pr-3 md:backdrop-blur-none`}>
           <button
             ref={toggleRef}
             type="button"
@@ -371,27 +400,56 @@ export function AppShell({
           </button>
           <SchoolLogo src={logoSrc} name={brand} size="md" />
           <div className="min-w-0 flex-1">
-            <p data-shell-school className="truncate text-sm font-extrabold leading-tight text-slate lg:line-clamp-2 lg:whitespace-normal" title={brand}>
+            <p data-shell-school className="line-clamp-2 text-xs font-extrabold leading-tight text-slate md:line-clamp-1 md:text-sm lg:line-clamp-2" title={brand}>
               {brand}
             </p>
-            <p data-shell-person-line className="truncate text-xs text-slate/70 lg:hidden">
+            <p data-shell-person-line className="hidden truncate text-xs text-slate/70 md:block lg:hidden">
               {whoLine}
             </p>
           </div>
+          <div className="flex shrink-0 items-center gap-1 md:hidden">
+            <button
+              ref={searchButton}
+              type="button"
+              data-shell-search-button
+              aria-label={t('search.label')}
+              aria-expanded={searching}
+              onClick={() => setSearching((s) => !s)}
+              className="flex h-11 w-11 items-center justify-center rounded-md text-slate hover:bg-slate/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal"
+            >
+              {searching ? (
+                <span aria-hidden="true" className="text-2xl leading-none">
+                  ×
+                </span>
+              ) : (
+                <Icon name="search" className="h-6 w-6" aria-hidden="true" />
+              )}
+            </button>
+            <QuickAdd items={quickAdd} compact />
+          </div>
         </div>
-        <div data-shell-lang={lang} role="region" aria-label={t('shell.tools')} className="flex flex-wrap items-center gap-2 border-b border-slate/10 bg-white px-4 py-2 md:h-full md:min-w-0 md:flex-1 md:flex-nowrap md:border-b-0 md:bg-transparent md:py-0">
-          <GlobalSearch scope={scope} />
-          {/* On a phone the person's tools (check in, Ask, Scan, light or dark) sit in this row, not the top bar, so the
-              school's and the person's names are never cut short. On wide screens they head the menu. */}
-          {action && (
-            <div lang="en" className="flex shrink-0 items-center md:hidden">
-              {action}
-            </div>
-          )}
-          <QuickAdd items={quickAdd} />
+        <div
+          ref={searchBar}
+          data-shell-tools
+          role="region"
+          aria-label={t('shell.tools')}
+          className={`flex flex-wrap items-center gap-x-2 px-3 [&>*]:my-1.5 md:static md:h-full md:min-w-0 md:flex-1 md:flex-nowrap md:border-b-0 md:bg-transparent md:px-4 md:[&>*]:my-0 ${searching ? 'sticky top-14 z-30 border-b border-slate/10 bg-white' : ''}`}
+        >
+          <GlobalSearch
+            scope={scope}
+            shownOnPhone={searching}
+            onWanted={() => setSearching(true)}
+            onDone={() => {
+              setSearching(false);
+              searchButton.current?.focus(); // not drawn on a wide screen: nothing happens there
+            }}
+          />
+          <div className="hidden md:block">
+            <QuickAdd items={quickAdd} />
+          </div>
           {device && <SyncLine />}
           {scope === 'school' && <ChangesWaiting />}
-          <div className="ml-auto">
+          <div className="ml-auto hidden md:block">
             <LanguageSwitch known={langKnown} saved={langSaved} />
           </div>
         </div>
@@ -428,16 +486,29 @@ export function AppShell({
         <>
           {/* A tap anywhere outside the drawer closes it. Both sit below the bar, so the button stays in reach. */}
           <div aria-hidden="true" data-shell-scrim onClick={() => setDrawer(false)} className="fixed inset-x-0 bottom-0 top-14 z-40 bg-midnight/60" />
-          <div id={drawerId} ref={panelRef} lang={lang} role="dialog" aria-label={navLabel} data-shell-drawer className="fixed bottom-0 left-0 top-14 z-40 flex w-max min-w-[15rem] max-w-[80vw] animate-drawer-in flex-col bg-midnight motion-reduce:animate-none">
-            <nav aria-label={navLabel} className="flex-1 overflow-y-auto px-2 pb-2 pt-2">
+          <div id={drawerId} ref={panelRef} lang={lang} role="dialog" aria-label={navLabel} data-shell-drawer className="fixed bottom-0 left-0 top-14 z-40 flex w-max min-w-[15rem] max-w-[80vw] animate-drawer-in flex-col overflow-y-auto bg-midnight motion-reduce:animate-none">
+            {/* Who is signed in, and their own tools (check in, Ask, Scan, light or dark). */}
+            <div className="flex flex-col gap-2 border-b border-white/10 px-3 py-3">
+              <p data-shell-drawer-person className="bg-midnight text-sm font-semibold text-white">
+                {whoLine}
+              </p>
+              {action}
+            </div>
+            <nav aria-label={navLabel} className="min-h-[12rem] flex-1 overflow-y-auto px-2 pb-2 pt-2">
               {menu(() => setDrawer(false))}
             </nav>
+            <div className="border-t border-white/10 px-3 pt-3">
+              <LanguageSwitch known={langKnown} saved={langSaved} inMenu />
+            </div>
             <Footer accountHref={accountHref} />
           </div>
         </>
       )}
 
-      <main className={`${sidebarHidden ? '' : rail.pl} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>{children}</main>
+      <main className={`${sidebarHidden ? '' : rail.pl} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>
+        {phoneHome && home?.[0]?.href === pathname && <div data-phone-home className="px-4 pt-3 empty:hidden md:hidden">{phoneHome}</div>}
+        {children}
+      </main>
 
       {bottomItems && bottomItems.length > 0 && (
         <nav lang={lang} aria-label={t('shell.nav.quick')} className="fixed inset-x-0 bottom-0 z-30 grid border-t border-white/10 bg-midnight md:hidden" style={{ gridTemplateColumns: `repeat(${bottomItems.length + 1}, minmax(0, 1fr))` }}>

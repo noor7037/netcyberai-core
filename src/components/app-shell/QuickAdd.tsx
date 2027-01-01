@@ -11,7 +11,8 @@ import { useWords } from './Words';
 // registry, the role and the school's modules (buildQuickAdd); with none,
 // the button is not drawn. A menu button: Enter or Space opens, arrows
 // move, Escape closes and returns to the button.
-export function QuickAdd({ items }: { items: readonly QuickAddItem[] }) {
+// `compact`: the phone bar's, a + alone, its menu opening to the left (C683).
+export function QuickAdd({ items, compact = false }: { items: readonly QuickAddItem[]; compact?: boolean }) {
   const { t } = useWords();
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -62,15 +63,15 @@ export function QuickAdd({ items }: { items: readonly QuickAddItem[] }) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-sapphire px-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+        className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-sapphire text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal ${compact ? 'w-11' : 'px-3'}`}
       >
         <span aria-hidden="true" className="text-lg leading-none">
           +
         </span>
-        {t('new.button')}
+        {compact ? <span className="sr-only">{t('new.button')}</span> : t('new.button')}
       </button>
       {open && (
-        <ul id={menuId} role="menu" aria-label={t('new.menu')} className="absolute left-0 z-40 mt-1 w-72 md:left-auto md:right-0 max-w-[calc(100vw-2rem)] rounded-lg border border-slate/10 bg-white p-1 shadow-lg">
+        <ul id={menuId} role="menu" aria-label={t('new.menu')} className="absolute right-0 z-40 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-slate/10 bg-white p-1 shadow-lg">
           {items.map((i) => (
             <li key={i.id} role="none">
               <Link role="menuitem" href={i.href} onClick={() => setOpen(false)} className="flex min-h-[56px] items-center gap-3 rounded-md px-2 text-left hover:bg-slate/5 focus-visible:bg-slate/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal">

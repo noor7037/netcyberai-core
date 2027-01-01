@@ -514,7 +514,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       hi: 'सहायक को बताइए क्या चाहिए। वह आपके स्कूल का अपना डेटा देखता है, बदलाव तैयार करता है, और जब तक आप “लाइव करें” न दबाएँ, कुछ भी असली नहीं होता।',
     },
     steps: [
-      { en: 'Tap “Ask” at the top of any screen. Type or speak what you need, for example “Make section C for Class 6”.', hi: 'किसी भी स्क्रीन के ऊपर “Ask” दबाएँ। जो चाहिए वह लिखें या बोलें, जैसे “Make section C for Class 6”।' },
+      { en: 'Tap “Ask” at the top of the menu, on any screen. Type or speak what you need, for example “Make section C for Class 6”.', hi: 'किसी भी स्क्रीन पर मेनू खोलें और सबसे ऊपर “Ask” दबाएँ। जो चाहिए वह लिखें या बोलें, जैसे “Make section C for Class 6”।' },
       { en: 'For a question, it answers from your school’s data. For a change, it shows “Check and go live”.', hi: 'सवाल का जवाब वह आपके स्कूल के डेटा से देता है। बदलाव के लिए वह “Check and go live” दिखाता है।' },
       { en: 'Read “What will change”. To see it in the real app first, press “See it in the app first”; an orange bar says Preview, and nobody else sees it.', hi: '“What will change” पढ़ें। पहले असली ऐप में देखने के लिए “See it in the app first” दबाएँ; नारंगी पट्टी Preview बताती है, और किसी और को नहीं दिखता।' },
       { en: 'Press “Go live” to make it real, or “Discard”. After it is live, “Undo this” prepares the reverse for you to check.', hi: 'असली करने के लिए “Go live” दबाएँ, या “Discard”। लाइव होने के बाद “Undo this” उल्टा बदलाव तैयार करता है, जिसे आप देखते हैं।' },
@@ -1051,12 +1051,12 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     audience: 'everyone',
     title: { en: 'Check in at school, and see your days', hi: 'स्कूल में चेक-इन करें, और अपने दिन देखें' },
     summary: {
-      en: 'Staff check in and out with the button at the top of every screen, only at the school. The phone’s place is read when you tap, and only the distance is kept. The principal turns it on.',
-      hi: 'स्टाफ़ हर स्क्रीन के ऊपर के बटन से स्कूल में ही चेक-इन और चेक-आउट करता है। फ़ोन की जगह टैप के समय पढ़ी जाती है, और केवल दूरी रखी जाती है। प्रिंसिपल इसे चालू करते हैं।',
+      en: 'Staff check in and out with one button, only at the school: on My Day on a phone, and at the top of the menu everywhere. The phone’s place is read when you tap, and only the distance is kept. The principal turns it on.',
+      hi: 'स्टाफ़ एक बटन से स्कूल में ही चेक-इन और चेक-आउट करता है: फ़ोन पर मेरा दिन में, और हर जगह मेनू में सबसे ऊपर। फ़ोन की जगह टैप के समय पढ़ी जाती है, और केवल दूरी रखी जाती है। प्रिंसिपल इसे चालू करते हैं।',
     },
     steps: [
       { en: 'The principal opens “Staff presence”, presses “Use this device’s location” while at the school, adjusts the point if needed, chooses the radius (100 metres to start), and presses “Turn on”.', hi: 'प्रिंसिपल “Staff presence” खोलते हैं, स्कूल में रहते हुए “Use this device’s location” दबाते हैं, ज़रूरत हो तो जगह ठीक करते हैं, दायरा चुनते हैं (शुरू में 100 मीटर), और “Turn on” दबाते हैं।' },
-      { en: 'On arrival at school, tap “Check in” at the top of the screen. The first time, read the short notice and press “I agree”. Allow location when the phone asks.', hi: 'स्कूल पहुँचकर स्क्रीन के ऊपर “Check in” टैप करें। पहली बार छोटी सूचना पढ़कर “I agree” दबाएँ। फ़ोन पूछे तो लोकेशन की अनुमति दें।' },
+      { en: 'On arrival at school, tap “Check in” on My Day, or at the top of the menu. The first time, read the short notice and press “I agree”. Allow location when the phone asks.', hi: 'स्कूल पहुँचकर मेरा दिन में, या मेनू में सबसे ऊपर, “Check in” टैप करें। पहली बार छोटी सूचना पढ़कर “I agree” दबाएँ। फ़ोन पूछे तो लोकेशन की अनुमति दें।' },
       { en: 'You see at once if it passed. If you are too far, it says how far, and nothing is marked.', hi: 'तुरंत दिखता है कि हुआ या नहीं। अगर आप बहुत दूर हैं तो लिखा आता है कितनी दूर, और कुछ दर्ज नहीं होता।' },
       { en: 'When you leave, tap “Check out”. Signing out while checked in also asks for your place; if you are outside the school you are signed out all the same, and it does not count as a check-out.', hi: 'जाते समय “Check out” टैप करें। चेक-इन रहते हुए साइन-आउट करने पर भी जगह माँगी जाती है; अगर आप स्कूल के बाहर हैं तब भी आप साइन-आउट हो जाते हैं, पर वह चेक-आउट नहीं गिना जाता।' },
       { en: 'Open “My attendance” from the same button to see your month: each day, the times, whether each check was inside the school and how far, and your leave. “Apply for leave” opens the same leave form as “My account”.', hi: 'उसी बटन से “My attendance” खोलें: आपका महीना, हर दिन, समय, हर जाँच स्कूल के अंदर थी या नहीं और कितनी दूर, और आपकी छुट्टी। “Apply for leave” वही फ़ॉर्म खोलता है जो “My account” में है।' },
