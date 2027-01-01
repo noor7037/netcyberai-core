@@ -533,6 +533,22 @@ export default function LoginPage() {
       </section>
 
       <div className="flex flex-col items-center gap-4 bg-off-white px-4 py-4 lg:justify-center lg:py-10">
+        {/* Two doors: the school's sign-in is on this page, a family's is in TopperRoot. */}
+        {step.kind === 'credentials' && (
+          <nav aria-label="Which login" className="grid w-full max-w-md grid-cols-2 gap-3">
+            <span aria-current="page" className="flex min-h-[72px] flex-col justify-center rounded-2xl border-2 border-sapphire bg-white px-4 py-3">
+              <b className="text-base text-sapphire">School login</b>
+              <span className="text-sm text-slate/80">Principal, office, teachers</span>
+            </span>
+            <a
+              href="/family"
+              className="flex min-h-[72px] flex-col justify-center rounded-2xl border border-slate/20 bg-white px-4 py-3 hover:border-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+            >
+              <b className="text-base text-royal">TopperRoot</b>
+              <span className="text-sm text-slate/80">Parents and children</span>
+            </a>
+          </nav>
+        )}
         <Card className="w-full max-w-md">
           {/* The compact step line on phones; the full guide is beside or under the form. */}
           <p className="text-sm font-bold text-royal">{guide.position}</p>

@@ -105,6 +105,11 @@ export function InstallPage({
               <p className="select-all break-all text-sm font-semibold">{address}</p>
             </div>
           )}
+          {view === 'desktop-hint' && (
+            <a href={startUrl} className={btn}>
+              {w.openHere}
+            </a>
+          )}
           {view === null && (
             <span className={`${btn} opacity-60`} aria-hidden="true">
               {w.install}
