@@ -7,7 +7,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'coaching-centre-vs-school-erp-same-engine-different-data-model': { figure: 'Batch', label: 'or class?', line: 'What a coaching centre records differently from a school.' },
   'connect-ai-assistant-to-school-data-safely': { figure: '7', label: 'questions to ask first', line: 'Who signs in, what leaves the school and who approves.' },
   'digital-tc-character-certificate-workflow': { figure: '5', label: 'stages to a signed PDF', line: 'How a certificate request moves from application to delivery.' },
-  'exam-result-analysis-for-teachers': { figure: 'A to E', label: 'and who needs help first', line: 'Turn a marks sheet into three useful lists.' },
   'fee-recovery-sequence-d3-to-d7-playbook': { figure: '3 + 1', label: 'messages, then a call', line: 'What to send, on which day, and when to phone.' },
   'how-to-measure-what-parents-actually-open': { figure: 'Read', label: 'rates, not guesses', line: 'What to count, and how to read it fairly.' },
   'onboarding-500-students-without-dpdp-problem': { figure: '500', label: 'students, each with consent', line: 'Why a fast import still needs a parent’s yes.' },
