@@ -11,7 +11,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'exam-result-analysis-for-teachers': { figure: 'A to E', label: 'and who needs help first', line: 'Turn a marks sheet into three useful lists.' },
   'fair-teacher-workload-and-substitution': { figure: 'Hours', label: 'not only periods', line: 'Count the real week, then share cover by a written rule.' },
   'fee-recovery-sequence-d3-to-d7-playbook': { figure: '3 + 1', label: 'messages, then a call', line: 'What to send, on which day, and when to phone.' },
-  'haryana-form-6-fee-hike-compliance-guide': { figure: 'Form 6', label: 'before any fee rise', line: 'The filing, the cap on a rise and what a missed form costs.' },
   'how-to-measure-what-parents-actually-open': { figure: 'Read', label: 'rates, not guesses', line: 'What to count, and how to read it fairly.' },
   'onboarding-500-students-without-dpdp-problem': { figure: '500', label: 'students, each with consent', line: 'Why a fast import still needs a parent’s yes.' },
   'personal-best-vs-top-3-recognition': { figure: 'Best', label: 'against yourself', line: 'Recognition most of a class can earn.' },
