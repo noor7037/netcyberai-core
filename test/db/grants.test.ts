@@ -47,6 +47,7 @@ const APP_USER: Record<string, string> = {
   exams: 'DELETE,INSERT,SELECT,UPDATE',
   families: 'INSERT,SELECT,UPDATE',
   fee_concessions: 'INSERT,SELECT,UPDATE',
+  fee_corrections: 'INSERT,SELECT,UPDATE', // what it says is fixed; decided once, applied once (trigger, C695)
   fee_heads: 'INSERT,SELECT,UPDATE',
   fee_structure_items: 'INSERT,SELECT',
   fee_structures: 'INSERT,SELECT',
@@ -370,6 +371,7 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   payment_gateway_access: 'INSERT,SELECT,UPDATE',
   fee_followups: 'SELECT', // the nightly reminders hold while a promise or hardship is open
   fee_refunds: '',
+  fee_corrections: 'SELECT', // read by the platform role, never written (C695)
   fee_reminders: 'INSERT,SELECT', // the nightly reminders (C179)
   lead_replies: 'INSERT,SELECT', // W12-F: a sent reply is recorded once, never changed
   fee_clearance_overrides: '',
