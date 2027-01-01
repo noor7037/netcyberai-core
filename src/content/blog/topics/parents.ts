@@ -9,3 +9,4 @@ export { post as bachchonKiMobileKiLatPehlePadhai } from '../bachchon-ki-mobile-
 export { post as keepGamesLockedUntilStudyIsDone } from '../keep-games-locked-until-study-is-done';
 export { post as scholarshipsForSchoolStudentsWhenToApply } from '../scholarships-for-school-students-when-to-apply';
 export { post as dasviKeBaadKyaKarenStream } from '../10vi-ke-baad-kya-karen-stream';
+export { post as spokenEnglishAtHomeWhenParentsDontSpeakIt } from '../spoken-english-at-home-when-parents-dont-speak-it';
