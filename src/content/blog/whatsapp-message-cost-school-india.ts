@@ -22,7 +22,7 @@ export const post: GuidePost = {
     { label: 'Replying to a parent', value: 'First 1,000 a month free, then ₹0.115[^1]' },
     { label: 'Message from a parent to you', value: 'Free[^2]' },
     { label: 'WhatsApp Business app on a phone', value: 'Not affected by these charges[^3]' },
-    { label: 'Next change', value: 'None for India in rupees on 1 January 2027[^2]. Look again each quarter' },
+    { label: 'Next change', value: 'No change for India on 1 January 2027.[^2] Look again each quarter' },
   ],
   body: [
     { type: 'heading', text: 'Where do these figures come from?' },

@@ -89,7 +89,7 @@ export const post: GuidePost = {
         ['Leave with an application', 'Not present', 'Write L, so that you know the reason is on file. CBSE wants every absence in board classes backed by a written request[^3]'],
         ['Half day', 'Half', 'Only if your school has a written rule for it. Otherwise choose P or A'],
         ['Came late', 'Present', 'Keep late marks in a separate column'],
-        ['Away for an authorised tournament, NCC or NSS', 'Present, in CBSE board classes', 'CBSE counts these days, with the travel, as full attendance[^1]. Keep the letter'],
+        ['Away for an authorised tournament, NCC or NSS', 'Present, in CBSE board classes', 'CBSE counts these days, with the travel, as full attendance.[^1] Keep the letter'],
         ['Rain holiday declared that morning', 'Not a working day', 'Cut the whole column, even if ten children came'],
         ['Exam day', 'Working day', 'Mark it from the exam hall sheet'],
         ['Joined from another recognised school', 'From the day of joining, for your month', 'For the CBSE year figure, attendance at the old school is added.[^1] Ask for it with the TC'],
