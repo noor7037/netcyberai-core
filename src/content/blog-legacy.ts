@@ -14,7 +14,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'onboarding-500-students-without-dpdp-problem': { figure: '500', label: 'students, each with consent', line: 'Why a fast import still needs a parent’s yes.' },
   'personal-best-vs-top-3-recognition': { figure: 'Best', label: 'against yourself', line: 'Recognition most of a class can earn.' },
   'school-attendance-alerts-without-spamming-parents': { figure: '1', label: 'calm message, one child', line: 'What to tell the principal, the teacher and the parent.' },
-  'school-capacity-and-section-planning': { figure: 'Seats', label: 'by floor area', line: 'Safe seats per room, sections per class and teachers needed.' },
   'school-cost-per-student-and-break-even-fee': { figure: '₹', label: 'cost per student', line: 'Find the fee at which the year breaks even.' },
   'school-erp-data-ownership-pre-contract-checklist': { figure: 'Your', label: 'data, if you leave', line: 'What to ask a software vendor before you sign.' },
   'school-fee-instalment-plan-and-collection-forecast': { figure: 'April', label: 'not February', line: 'Set instalments and see the shortfall early.' },
