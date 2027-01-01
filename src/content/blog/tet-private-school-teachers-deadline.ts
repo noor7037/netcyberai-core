@@ -13,7 +13,7 @@ export const post: GuidePost = {
   language: 'en',
   publishedOn: '2027-01-01',
   factsCheckedOn: '2027-01-01',
-  cover: { figure: '31 Aug', label: '2028, last day to qualify' },
+  cover: { figure: '31 Aug', label: 'last day to qualify, in 2028' },
   answerFirst:
     'Teachers of Classes 1 to 8 need TET, and the Supreme Court’s ruling speaks of all schools the RTE Act defines, which includes recognised unaided private schools. Teachers already in service with more than five years left must qualify by 31 August 2028. Minority schools are outside it for now, until a larger bench decides.',
   atAGlance: [
@@ -37,6 +37,7 @@ export const post: GuidePost = {
         ['Newly appointed for Classes 1 to 8', 'Yes', 'Before you appoint. TET is a condition of eligibility[^1]'],
         ['In service, more than 5 years to retirement', 'Yes', '31 August 2028[^1]'],
         ['In service, fewer than 5 years to retirement', 'Not to continue. Yes for promotion[^2]', 'Before the promotion'],
+        ['Joined after TET became a rule, without TET', 'Yes, and the extra time may not cover them', 'Ask a lawyer now'],
         ['Minority school, aided or unaided', 'Not for now[^3]', 'Watch the larger bench'],
         ['Special educator with an RCI qualification', 'General TET is not needed, the Court said in December 2026[^5]', 'Keep the RCI certificate on file'],
         ['Teaches only Classes 9 to 12', 'This ruling is about Classes 1 to 8', 'Check your board’s own qualifications'],
@@ -81,7 +82,7 @@ export const post: GuidePost = {
       wide: true,
       columns: ['Staff no.', 'Classes', 'Joined', 'Retires', 'TET', 'Proof on file', 'Next step'],
       rows: [
-        ['T-04', '1 to 5', '2011', '2030', 'None', 'Not needed to continue', 'Tell in writing: no promotion without TET'],
+        ['T-04', '1 to 5', '2006', 'March 2030', 'None', 'Not needed to continue', 'Tell in writing: no promotion without TET'],
         ['T-11', '6 to 8', '2009', '2032', 'None', 'None', 'Exam plan for 2027, letter given'],
         ['T-19', '6 to 8', '2022', '2051', 'CTET Paper II', 'Copy checked on the official site', 'None'],
         ['T-23', '9 to 12', '2018', '2045', 'Not needed', 'Degree and B.Ed', 'Do not give Class 8 periods'],

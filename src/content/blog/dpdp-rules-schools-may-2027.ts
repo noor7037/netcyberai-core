@@ -13,7 +13,7 @@ export const post: GuidePost = {
   language: 'en',
   publishedOn: '2027-01-01',
   factsCheckedOn: '2027-01-01',
-  cover: { figure: '13 May', label: '2027, when most duties begin' },
+  cover: { figure: '13 May', label: 'most duties begin, in 2027' },
   answerFirst:
     'From 13 May 2027 a school must give parents a clear notice, get verifiable consent for a child’s data where no exemption applies, keep the data safe, and tell parents and the Data Protection Board about a leak. Schools have an exemption, but a narrow one: for their educational activities and the safety of enrolled children.',
   atAGlance: [
