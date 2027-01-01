@@ -7,3 +7,4 @@ export { feeRecoverySequenceD3ToD7Playbook } from '../fee-recovery-sequence-d3-t
 export { post as schoolFeeReminderMessagesHindiEnglish } from '../school-fee-reminder-messages-hindi-english';
 export { post as haryanaForm6FeesHindi } from '../haryana-form-6-fees-hindi';
 export { post as schoolFeesRasidMeinKyaLikhen } from '../school-fees-rasid-mein-kya-likhen';
+export { post as collectSchoolFeesUpiBankMatching } from '../collect-school-fees-upi-bank-matching';
