@@ -57,6 +57,10 @@ beforeAll(async () => {
     create table certificate_requests (cert_id uuid primary key default gen_random_uuid(), school_id uuid not null, student_id uuid, stage text not null default 'requested', created_at timestamptz not null default now());
     create table receipts (receipt_id uuid primary key default gen_random_uuid(), school_id uuid not null, total_minor bigint not null, issued_at timestamptz not null default now(), reversed_at timestamptz);
     create table ptm_events (ptm_id uuid primary key default gen_random_uuid(), school_id uuid not null, title text not null, held_on date not null, starts_at time not null default '10:00', status text not null default 'invited', class_ids uuid[] not null default '{}');
+    alter table exam_publications add column if not exists version integer not null default 1, add column if not exists published_at timestamptz not null default now();
+    create table exam_outputs (school_id uuid not null, publication_id uuid not null);
+    create table marking_report_links (school_id uuid not null, exam_id uuid not null, class_id uuid not null, publication_version integer not null);
+    grant select on exam_outputs, marking_report_links to app_user, nca_super;
     create table school_events (event_id uuid primary key default gen_random_uuid(), school_id uuid not null, title text not null, held_on date not null, starts_at time, status text not null default 'invited', class_ids uuid[] not null default '{}');
     grant select, insert, update on class_notices, certificate_requests, receipts, ptm_events, school_events to app_user, nca_super;
   `);
@@ -127,7 +131,7 @@ describe('the contract', () => {
     expect(providersFor('teacher', ents({ attendance: { enabled: false } })).map((p) => p.type).sort()).toEqual(['automation-absent-streak', 'complaints-overdue', 'covers-released', 'covers-today', 'flags-own-classes', 'followups-open', 'homework-to-check', 'lessons-today', 'marks-to-enter', 'replies-waiting', 'tickets-waiting', 'timetable-today', 'tomorrow-events', 'tomorrow-exams', 'tomorrow-holiday', 'tomorrow-ptm'].sort());
     expect(providersFor('teacher', ents({ academics: { enabled: false }, attendance: { enabled: false }, timetable: { enabled: false }, pulse: { enabled: false }, homework: { enabled: false }, communication: { enabled: false }, proxy: { enabled: false }, 'early-warning': { enabled: false }, complaints: { enabled: false }, exams: { enabled: false }, automation: { enabled: false }, ptm: { enabled: false }, events: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
     expect(providersFor('accountant', ents({ fees: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
-    expect(providersFor('principal', ents({ fees: { enabled: false }, communication: { enabled: false } })).map((p) => p.type)).toEqual(['attendance-school', 'attendance-requests', 'followups-open', 'consent-waiting', 'complaints-overdue', 'tickets-waiting', 'leave-waiting', 'periods-uncovered', 'covers-not-needed', 'flags-no-action', 'checkup-attention', 'checkup-not-run', 'grading-scheme', 'results-ready', 'admissions-follow-up', 'data-check-answers', 'qualifications-ending', 'timetable-draft', 'setup-checklist', 'certificates-waiting', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday', 'done-today']);
+    expect(providersFor('principal', ents({ fees: { enabled: false }, communication: { enabled: false } })).map((p) => p.type)).toEqual(['attendance-school', 'attendance-requests', 'followups-open', 'consent-waiting', 'complaints-overdue', 'tickets-waiting', 'leave-waiting', 'periods-uncovered', 'covers-not-needed', 'flags-no-action', 'checkup-attention', 'checkup-not-run', 'grading-scheme', 'results-ready', 'results-untold', 'admissions-follow-up', 'data-check-answers', 'qualifications-ending', 'timetable-draft', 'setup-checklist', 'certificates-waiting', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday', 'done-today']);
     expect(providersFor('principal', ents({}, 'suspended')).map((p) => p.type)).toEqual(['tickets-waiting']);
   });
 });
@@ -200,7 +204,7 @@ describe('each role’s day, counted from the school’s own rows', () => {
     await db.platform((q) => q.query(`insert into fee_followups (school_id, kind, status, promise_date) values
       ('${A}', 'promise', 'open', (now() at time zone 'Asia/Kolkata')::date), ('${A}', 'promise', 'open', (now() at time zone 'Asia/Kolkata')::date - 3),
       ('${A}', 'promise', 'open', (now() at time zone 'Asia/Kolkata')::date + 2), ('${A}', 'promise', 'closed', (now() at time zone 'Asia/Kolkata')::date), ('${A}', 'hardship', 'open', null)`));
-    expect(card((await day('accountant', accountant)).cards, 'promises-due')).toMatchObject({ count: 2, state: 'todo', href: '/app/fees' });
+    expect(card((await day('accountant', accountant)).cards, 'promises-due')).toMatchObject({ count: 2, state: 'todo', href: '/app/fees?show=promises' });
     expect(card((await day('teacher', teacher)).cards, 'promises-due')).toBeUndefined();
     await db.platform((q) => q.query(`delete from fee_followups`));
     expect(card((await day('accountant', accountant)).cards, 'promises-due')).toBeUndefined();
@@ -386,6 +390,28 @@ describe('the three bands and the new cards (C578)', () => {
     expect(card(t.cards, 'notices-waiting')).toBeUndefined();
     expect(card(t.cards, 'certificates-waiting')).toBeUndefined();
     expect(card(t.cards, 'money-in-today')).toBeUndefined();
+  });
+
+  it('results published this week whose parents were not told wait for the people who may tell them, and go once told (C688)', async () => {
+    const [exam, old, told, reopened] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()];
+    await db.platform(async (q) => {
+      const put = (id: string, cls: string, at: string, reopenedAt = 'null') => q.query(`insert into exam_publications (publication_id, school_id, exam_id, class_id, version, published_at, reopened_at) values ($1, $2, $3, $4, 1, now() - interval '${at}', ${reopenedAt})`, [id, A, exam, cls]);
+      await put(old, classEmpty, '9 days');
+      await put(told, classOther, '2 days');
+      await put(reopened, classEmpty, '1 day', 'now()');
+      await q.query(`insert into exam_outputs (school_id, publication_id) values ($1, $2)`, [A, told]);
+    });
+    const waits = async (role: SchoolRole, user: string) => card((await day(role, user)).cards, 'results-untold');
+    expect(await waits('principal', principal)).toBeUndefined(); // too old, told already, or open again
+    const id = randomUUID();
+    await db.platform((q) => q.query(`insert into exam_publications (publication_id, school_id, exam_id, class_id, version, published_at) values ($1, $2, $3, $4, 2, now() - interval '3 hours')`, [id, A, exam, classOwn]));
+    expect(await waits('principal', principal)).toMatchObject({ state: 'todo', count: 1, subject: '5-A', href: `/app/exams/${exam}/classes/${classOwn}` });
+    expect(await waits('school_admin', admin)).toBeDefined();
+    expect([await waits('teacher', teacher), card((await day('principal', principal, ents(), B)).cards, 'results-untold')]).toEqual([undefined, undefined]);
+    // A private link already sent for this version is telling too.
+    await db.platform((q) => q.query(`insert into marking_report_links (school_id, exam_id, class_id, publication_version) values ($1, $2, $3, 2)`, [A, exam, classOwn]));
+    expect(await waits('principal', principal)).toBeUndefined();
+    await db.platform((q) => q.query(`delete from exam_publications where exam_id = $1`, [exam]));
   });
 
   it('done today counts only the decisions this person made today', async () => {

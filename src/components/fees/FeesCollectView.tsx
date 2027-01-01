@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { useFeesChanged, useFeesPart } from './FeesFirstLoad';
 import { FeeClearance } from './FeeClearance';
@@ -15,7 +15,7 @@ import type { MessageKey } from '@/lib/i18n';
 import { minorToRupees, rupeesToMinor } from '@/lib/fees/money';
 
 // Taking a payment at the counter (docs/23 6c, C160). The office finds the
-// student, sees what is owed (oldest first), types the amount received and
+// student (by name, or by class: C688), sees what is owed (oldest first), types the amount received and
 // how it was paid. By default the money goes to the oldest due first; the
 // office may instead pick the dues. One press makes one numbered receipt,
 // however many times the press arrives. A wrong receipt is reversed with a
@@ -23,6 +23,7 @@ import { minorToRupees, rupeesToMinor } from '@/lib/fees/money';
 
 type Due = { fee_id: string; student_id: string; student_name: string; head_name: string | null; period_key: string | null; is_late_fee: boolean; overdue: boolean; due_date: string; balance_minor: number };
 type Receipt = { receipt_id: string; receipt_no: string; issued_at: string; total_minor: number; method: string; student_name: string; reversed_at: string | null };
+type Found = { student_id: string; name: string; class_id: string | null; class_label: string | null };
 type PayLink = { linkId: string; token: string; amountMinor: number; payable: boolean };
 const METHODS = ['cash', 'upi', 'cheque', 'card', 'netbanking'] as const;
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate';
@@ -38,6 +39,12 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
   const [classId, setClassId] = useState('');
   const [students, setStudents] = useState<{ student_id: string; name: string }[]>([]);
   const [studentId, setStudentId] = useState('');
+  // C688: the child by a part of the name, in any class. A child chosen from the list waits in `picking` until the
+  // class's own list is read.
+  const [q, setQ] = useState('');
+  const [found, setFound] = useState<Found[] | null>(null);
+  const [findFailed, setFindFailed] = useState(false);
+  const picking = useRef<Found | null>(null);
   const [scope, setScope] = useState<'student' | 'family'>('student');
   const [inFamily, setInFamily] = useState(false);
   const [dues, setDues] = useState<Due[] | null>(null);
@@ -73,22 +80,71 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
   }, [loadSummary, getSetup]);
 
   useEffect(() => {
-    setStudents([]);
-    setStudentId('');
+    const want = picking.current;
+    picking.current = null;
+    setStudents(want ? [want] : []);
+    setStudentId(want?.student_id ?? '');
     if (!classId) return;
+    let current = true;
     fetch(`/api/app/fees/students?classId=${classId}`)
       .then((r) => r.json())
-      .then((b) => setStudents(b.students ?? []))
+      .then((b) => current && setStudents(b.students ?? []))
       .catch(() => undefined);
+    return () => {
+      current = false;
+    };
   }, [classId]);
 
+  useEffect(() => {
+    const text = q.trim();
+    setFindFailed(false);
+    if (text.length < 2) {
+      setFound(null);
+      return;
+    }
+    let current = true;
+    const wait = setTimeout(() => {
+      // A search that did not work says so; it never reads as "no such child".
+      fetch(`/api/app/fees/students?q=${encodeURIComponent(text)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((b) => {
+          if (!current) return;
+          setFound(Array.isArray(b?.students) ? b.students : null);
+          setFindFailed(!Array.isArray(b?.students));
+        });
+    }, 250);
+    return () => {
+      current = false;
+      clearTimeout(wait);
+    };
+  }, [q]);
+
+  const pickChild = (s: Found) => {
+    setQ('');
+    setScope('student');
+    if ((s.class_id ?? '') === classId) {
+      setStudents((list) => (list.some((x) => x.student_id === s.student_id) ? list : [...list, s]));
+      setStudentId(s.student_id);
+      return;
+    }
+    picking.current = s;
+    setClassId(s.class_id ?? '');
+  };
+
+  // The child (or family) the form is for now: an answer that comes late, for the child chosen before, is dropped, so
+  // one child's dues and amount never stand under another child's name.
+  const asked = useRef('');
   const loadDues = useCallback(async () => {
+    const mine = `${studentId}|${scope}`;
+    asked.current = mine;
     if (!studentId) {
       setDues(null);
       return;
     }
     const res = await fetch(`/api/app/fees/payments?studentId=${studentId}&scope=${scope}`).catch(() => null);
     const body = (await res?.json().catch(() => null)) ?? {};
+    if (asked.current !== mine) return;
     if (!res?.ok) {
       setDues([]);
       return;
@@ -101,12 +157,19 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
     setClientRef(crypto.randomUUID());
     // The family's total and its payment link, whichever way the dues above are shown.
     const fam = await fetch(`/api/app/fees/family?studentId=${studentId}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (asked.current !== mine) return;
     setFamilyOwed(fam?.family?.totalMinor ?? null);
     setLink(fam?.link ?? null);
     setOnline(fam?.online === true);
   }, [studentId, scope]);
   useEffect(() => {
+    // Another child or the family: what stood here was not theirs.
     setLast(null);
+    setDues(null);
+    setAmount('');
+    setPicked({});
+    setFamilyOwed(null);
+    setLink(null);
     void loadDues();
   }, [loadDues]);
 
@@ -188,6 +251,22 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
       {part === 'collect' && (
       <div data-collect className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
         <h2 className="text-base font-bold text-slate">{t('pay.title')}</h2>
+        <Input id="pay-find" type="search" autoComplete="off" label={t('c688.fee.find')} value={q} onChange={(e) => setQ(e.target.value)} />
+        {findFailed && <p role="alert" data-find-failed className="text-sm font-semibold text-slate">{t('c688.fee.find.failed')}</p>}
+        {found && found.length === 0 && <p role="status" data-find-none className="text-sm text-slate">{t('c688.fee.find.none')}</p>}
+        {found && found.length > 0 && (
+          <ul data-find-list aria-label={t('c688.fee.find')} className="flex flex-col divide-y divide-slate/10 rounded-md border border-slate/10">
+            {found.map((s) => (
+              <li key={s.student_id}>
+                <button type="button" data-find-child={s.student_id} onClick={() => pickChild(s)} className="flex min-h-[44px] w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm font-semibold text-slate hover:bg-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal">
+                  <span className="min-w-0">{s.name}</span>
+                  {s.class_label && <span className="shrink-0 font-normal text-slate/70">{s.class_label}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-sm text-slate/70">{t('c688.fee.orClass')}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <Select id="pay-class" label={t('fee.class')} value={classId} onChange={(e) => setClassId(e.target.value)}>
             <option value="">{t('fee.class.choose')}</option>

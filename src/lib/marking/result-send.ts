@@ -87,26 +87,32 @@ async function messageState(db: Sql, schoolId: string, key: string): Promise<Res
   return r ? stateOf(r.status) : null;
 }
 
-async function publishedExam(db: Sql, actor: Actor, examId: string, classId: string): Promise<{ version: number; publicationId: string; examName: string } | TellProblem> {
+// `before` (C688): the class need not be published yet, for the confirm box of "Publish and tell parents": the version it
+// would be published as, and no publication.
+async function publishedExam(db: Sql, actor: Actor, examId: string, classId: string, before: boolean): Promise<{ version: number; publicationId: string | null; examName: string } | TellProblem> {
   if (!TELL_ROLES.includes(actor.role)) return 'not_allowed';
   if (!isUuid(examId) || !isUuid(classId)) return 'not_found';
   const exam = (await db.query(`select name from exams where school_id = $1 and exam_id = $2`, [actor.schoolId, examId])).rows[0] as { name: string } | undefined;
   if (!exam) return 'not_found';
   const pub = await publicationInForce(db, actor.schoolId, examId, classId);
-  if (!pub) return 'not_published';
+  if (!pub) {
+    if (!before) return 'not_published';
+    const last = (await db.query(`select coalesce(max(version), 0) as v from exam_publications where school_id = $1 and exam_id = $2 and class_id = $3`, [actor.schoolId, examId, classId])).rows[0] as { v: unknown };
+    return { version: Number(last.v) + 1, publicationId: null, examName: exam.name };
+  }
   return { version: pub.version, publicationId: pub.publicationId, examName: exam.name };
 }
 
 // Every child of the class in roll order, each guardian as the gate would take them now. A child with checked pages
 // still kept is asked about with the PDF message (C366) while the school's PDF message may go; any other child with
 // the link-only one, as before.
-async function plan(db: PoolClient, actor: Actor, examId: string, classId: string): Promise<Plan | TellProblem> {
-  const p = await publishedExam(db, actor, examId, classId);
+async function plan(db: PoolClient, actor: Actor, examId: string, classId: string, before = false): Promise<Plan | TellProblem> {
+  const p = await publishedExam(db, actor, examId, classId, before);
   if (typeof p === 'string') return p;
   const links = await linksOf(db, actor.schoolId, examId, classId, p.version);
   const pdf = await pdfSchoolState(db, actor.schoolId);
   const withPages = pdf.on ? await childrenWithPages(db, actor.schoolId, examId, classId) : new Set<string>();
-  const kept = pdf.on ? await keptPdfs(db, actor.schoolId, p.publicationId) : new Map<string, string>();
+  const kept = pdf.on && p.publicationId ? await keptPdfs(db, actor.schoolId, p.publicationId) : new Map<string, string>();
   const children: Plan['children'] = [];
   for (const c of await classRoll(db, actor.schoolId, classId)) {
     const consented = await recordsConsented(db, actor.schoolId, c.student_id);
@@ -152,8 +158,9 @@ async function plan(db: PoolClient, actor: Actor, examId: string, classId: strin
 // Who will get it, child by child in roll order, and the state of every message already queued for this publication.
 // A child is "sent" while their live link for this publication exists: only Send makes one, and never without
 // queueing; once the office ends it, the child waits for Send again.
-export async function tellParentsPreview(db: PoolClient, actor: Actor, examId: string, classId: string): Promise<TellParents | TellProblem> {
-  const p = await plan(db, actor, examId, classId);
+// `before`: asked before the class is published, so the person sees who will be told before they press. Reading only.
+export async function tellParentsPreview(db: PoolClient, actor: Actor, examId: string, classId: string, { before = false }: { before?: boolean } = {}): Promise<TellParents | TellProblem> {
+  const p = await plan(db, actor, examId, classId, before);
   if (typeof p === 'string') return p;
   const children: ChildLine[] = p.children.map(({ pdfId: _pdfId, ...c }) => ({ ...c, guardians: c.guardians.map(({ phone: _phone, language: _language, ...shown }) => shown) }));
   const open = children.filter((c) => !c.sent);

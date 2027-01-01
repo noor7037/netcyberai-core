@@ -5,7 +5,8 @@ import { tellParentsPreview, tellParentsSend, type TellProblem } from '@/lib/mar
 
 // "Tell parents on WhatsApp" for a published class (C351). GET: who will get a private link to their own child's
 // result and who will not (and why, by the send-gate's own rules), and the state of every message already queued for
-// this publication. POST: makes each child's link and queues one message per guardian through the send-gate's outbox;
+// this publication; ?before=1 answers the same for a class not published yet (C688), for the confirm box.
+// POST: makes each child's link and queues one message per guardian through the send-gate's outbox;
 // a second press sends nothing twice. The principal and the school admin only (TELL_ROLES); nothing here calls a provider.
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,7 @@ const refused = (reason: TellProblem) =>
 
 export async function GET(req: NextRequest, { params }: { params: { examId: string; classId: string } }) {
   return appRoute(req, async ({ claims, db }) => {
-    const r = await tellParentsPreview(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, params.examId, params.classId);
+    const r = await tellParentsPreview(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, params.examId, params.classId, { before: req.nextUrl.searchParams.get('before') === '1' });
     if (typeof r === 'string') return refused(r);
     return NextResponse.json(r, { headers: { 'Cache-Control': 'no-store' } });
   });

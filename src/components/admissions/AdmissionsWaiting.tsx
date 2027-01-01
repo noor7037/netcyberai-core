@@ -49,6 +49,11 @@ export async function AdmissionsWaiting() {
           ))}
         </ul>
       )}
+      {office && got.total > 0 && (
+        <Link href="/app/students/consent" data-adm-waiting-consent className="inline-flex min-h-[44px] items-center font-semibold text-sapphire underline">
+          {t(lang, 'cc.open')}
+        </Link>
+      )}
       {office && (
         <Link href="/app/admissions/waiting" data-adm-waiting-all className="inline-flex min-h-[44px] items-center font-semibold text-sapphire underline">
           {t(lang, 'adm.waiting.all')}

@@ -118,14 +118,14 @@ describe('the tabs of the screen', () => {
     for (const f of model.groups.flatMap((g) => g.tiles)) expect(DASHBOARD_TABS.filter((tab) => html(tab).includes(`data-fact="${f.id}"`)).length, f.id).toBe(1);
   });
 
-  it('the page keeps the days in each tab’s link, has the six numbers on top, and carries a custom range into the CSV', () => {
+  it('the page keeps the days in each tab’s link, has the numbers that matter most on top, and carries a custom range into the CSV', () => {
     const page = html('money');
     expect(page).toContain('data-dashboard-tab="money"');
-    for (const tab of DASHBOARD_TABS) expect(page).toContain(`href="/app/dashboard?from=2026-09-10&amp;to=2026-09-25${tab === 'today' ? '' : `&amp;tab=${tab}`}"`);
+    for (const tab of DASHBOARD_TABS) expect(page).toContain(`href="/app/my-day?from=2026-09-10&amp;to=2026-09-25${tab === 'today' ? '' : `&amp;tab=${tab}`}#numbers"`);
     expect(page).toContain('href="/api/app/dashboard/export?from=2026-09-10&amp;to=2026-09-25"');
     expect(page).toContain('aria-current="page"');
-    expect((page.match(/data-measure="/g) ?? []).length).toBe(4); // no homework or syllabus figure was given: neither is drawn, and not as a zero
-    for (const m of ['attendance.present_rate', 'fees.collected', 'fees.overdue', 'open']) expect(page, m).toContain(`data-measure="${m}"`);
+    expect((page.match(/data-measure="/g) ?? []).length).toBe(3); // no homework or syllabus figure was given: neither is drawn, and not as a zero
+    for (const m of ['attendance.present_rate', 'fees.collected', 'fees.overdue']) expect(page, m).toContain(`data-measure="${m}"`);
     expect(page).not.toContain('data-measure="homework.done"');
     expect(page).toContain('data-custom-range');
     expect(page).toContain('name="from"');

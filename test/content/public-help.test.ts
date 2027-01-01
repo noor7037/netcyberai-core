@@ -8,7 +8,9 @@ describe('public help', () => {
     const all = new Set(HELP_ARTICLES.map((a) => a.slug));
     for (const s of notPublicSlugs) expect(all.has(s), s).toBe(true);
     expect(publicHelpGroups.flatMap((g) => g.articles)).toHaveLength(publicHelp.length);
-    expect(publicHelp.length).toBe(HELP_ARTICLES.length - notPublicSlugs.length);
+    // A guide on neither list is new: it stays inside the app until someone reads it for the public one.
+    expect(publicHelp.filter((a) => notPublicSlugs.includes(a.slug))).toEqual([]);
+    expect(publicHelp.length).toBeGreaterThan(50);
   });
   it.each(publicHelp.map((a) => [a.slug, a] as const))('%s is safe to publish and fits the SEO rules', (_, a) => {
     const text = JSON.stringify([a.title, a.summary, a.steps, a.tips]);
