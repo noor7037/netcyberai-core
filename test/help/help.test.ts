@@ -178,7 +178,7 @@ describe('the guides', () => {
 
   it('link only to pages that exist', () => {
     const exists = (href: string) => {
-      const p = href.replace(/^\//, '');
+      const p = href.replace(/^\//, '').split(/[?#]/)[0]; // a guide may open on a tab of its page
       const roots = [`src/app/${p}/page.tsx`, `src/app/(school)/${p}/page.tsx`];
       return roots.some((r) => {
         try {

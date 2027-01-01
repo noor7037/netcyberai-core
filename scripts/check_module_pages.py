@@ -56,7 +56,6 @@ ROOTS = ["app/(school)/app", "app/(admin)/control"]
 
 # path (relative to src/app) -> why it does not use ModulePage.
 EXCEPTIONS = {
-    "(school)/app/dashboard/page.tsx": "Role dashboard: the dashboard anatomy of docs/19 §3.3 (hero band, KPI row, attention list, charts).",
     "(admin)/control/page.tsx": "Control dashboard: the dashboard anatomy of docs/19 §3.3.",
     "(school)/app/help/[slug]/page.tsx": "Help Center article: a reading page (title, steps, related guides), not a module screen.",
 }
