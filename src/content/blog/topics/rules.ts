@@ -9,3 +9,4 @@ export { post as apaarIdNotGeneratedWhatToFix } from '../apaar-id-not-generated-
 export { post as udisePlusStudentProgressionSteps } from '../udise-plus-student-progression-steps';
 export { post as rteReimbursementPrivateSchoolHowMuch } from '../rte-reimbursement-private-school-how-much';
 export { post as haryanaRteSeatDeclarationPrivateSchools } from '../haryana-rte-seat-declaration-private-schools';
+export { post as sqaafEvidenceThroughTheYear } from '../sqaaf-evidence-through-the-year';
