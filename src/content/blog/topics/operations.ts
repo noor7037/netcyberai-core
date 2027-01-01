@@ -11,3 +11,4 @@ export { post as schoolErpVsAppVsEcosystem } from '../school-erp-vs-app-vs-ecosy
 export { post as schoolManagementSoftwareKaiseChune } from '../school-management-software-kaise-chune';
 export { post as newAcademicSessionChecklistPrincipal } from '../new-academic-session-checklist-principal';
 export { post as isFreeSchoolSoftwareEnough } from '../is-free-school-software-enough';
+export { post as moveToNewSchoolSoftwareWithoutLosingRecords } from '../move-to-new-school-software-without-losing-records';
