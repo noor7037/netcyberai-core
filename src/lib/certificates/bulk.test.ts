@@ -3,12 +3,13 @@ import { CERT_EXAMPLES, CERT_SCHOOL_EXAMPLE } from '@/demo-fixture/certificate-e
 import { toCsv } from '@/lib/free-tools/report';
 import { BULK_LIMIT, buildBatch, nextNumber, numberSeries, readCsv, registerRows, rowFields, templateCsv, templateHeader, toIsoDate, toPlainNumber } from './bulk';
 import { CERT_DEFS, findCertDef, type CertDef, type CertDoc, type CertValues } from './definitions';
-import { renderCertificateSvg } from './render';
+import { drawSheets, type SheetDoc } from './sheet';
+import { sheetSvg } from './sheet/svg';
 
 const def = (t: string) => findCertDef(t) as CertDef;
 const baseDoc = (t: string, values: CertValues = {}): CertDoc => ({
   def: def(t),
-  template: def(t).templates[0],
+  template: 'classic',
   values: { ...CERT_SCHOOL_EXAMPLE, ...values },
   rows: {},
   images: {},
@@ -80,10 +81,24 @@ describe('template', () => {
       expect(b.batchProblems).toEqual([]);
       expect(b.rows[0].problems).toEqual([]);
       expect(b.ready).toHaveLength(1);
-      const svg = renderCertificateSvg(b.ready[0].doc);
+      const svg = drawSheets([{ ...b.ready[0].doc, sheet: { layout: 'full', lang: 'en', accent: '' } } as SheetDoc]).map(sheetSvg).join('');
       expect(svg).toContain(CERT_EXAMPLES[d.type].values[d.personField]);
       expect(svg).not.toContain('undefined');
     }
+  });
+});
+
+describe('a school’s own headings', () => {
+  it('finds the fields by meaning, in English and Hindi', () => {
+    const b = buildBatch([['S.No.', 'छात्र का नाम', 'Father Name', 'Adm. No.', 'कक्षा'], ['1', 'Diya Nair', 'Suresh Nair', '54', '7 B']], baseDoc('bonafide', { number: 'B/1', year: '2026-27', purpose: 'as proof of study', issueDate: '2026-09-27' }), 200);
+    expect([b.error, b.batchProblems, b.rows[0].problems, b.unknown]).toEqual(['', [], [], ['S.No.']]);
+    expect(b.ready[0].doc.values).toMatchObject({ studentName: 'Diya Nair', parentName: 'Suresh Nair', admissionNo: '54', className: '7 B', relation: 'ward' });
+  });
+  it('puts two salary slips on a page', () => {
+    const t = [['Name', 'post', 'month', 'paymentDate', 'earning_1', 'earningAmount_1'], ...['A', 'B', 'C'].map((n) => [`${n} Rao`, 'Teacher', 'July 2026', '31/07/2026', 'Basic pay', '20000'])];
+    const b = buildBatch(t, baseDoc('salary'), 200);
+    expect(b.ready).toHaveLength(3);
+    expect(drawSheets(b.ready.map((r) => ({ ...r.doc, sheet: { layout: 'two', lang: 'en', accent: '' } }) as SheetDoc))).toHaveLength(2);
   });
 });
 
@@ -135,8 +150,12 @@ describe('buildBatch', () => {
   it('never fills a personal choice or a person’s details from the form', () => {
     const table = csv([['studentName', 'admissionNo', 'parentName', 'className', 'year', 'purpose', 'issueDate'], ['Asha', 'A-1', 'P', '7', '2026-27', 'x', '2026-09-27']]);
     const b = buildBatch(table, baseDoc('bonafide', { number: '1', relation: 'son', dob: '2013-01-01' }), BULK_LIMIT.desktop);
-    expect(b.rows[0].problems).toContain('Student is the: use one of ward, son, daughter');
+    // The form says son; the row says nothing, so it prints the word that is true of every child.
+    expect(b.rows[0].doc.values.relation).toBe('ward');
     expect(b.rows[0].doc.values.dob).toBe('');
+    // With the column there, a blank or a strange word is a problem to fix, never a guess.
+    const withCol = buildBatch(table.map((r, i) => [...r, i ? '' : 'relation']), baseDoc('bonafide', { number: '1' }), BULK_LIMIT.desktop);
+    expect(withCol.rows[0].problems).toContain('Student is the: use one of ward, son, daughter');
   });
 
   it('reports problems with the studio once, not on every row', () => {

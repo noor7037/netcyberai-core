@@ -5,9 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { CERT_EXAMPLES, CERT_SCHOOL_EXAMPLE } from '@/demo-fixture/certificate-examples';
 import { CERT_DEFS, findCertDef, type CertType } from './definitions';
 import { LAYOUTS, drawSheet, type SheetDoc } from './sheet';
-import { academicYear, attendancePercent, cardFigures, classInWords, classLabel, classNumber, marksProblems, outcomeLines, purposeSentence, receiptFigures, transferLines, unrecorded } from './sheet/data';
-import { shiftPath } from './sheet/letter';
-import { ACCENTS, FONT_FILES, Pen, contrastOnWhite, safeAccent, splitScripts, textWidth, type FontId, type Sheet } from './sheet/ops';
+import { academicYear, attendancePercent, cardFigures, classInWords, classLabel, classNumber, marksProblems, outcomeLines, purposeSentence, receiptFigures, salaryFigures, transferLines, unrecorded } from './sheet/data';
+import { ACCENTS, FONT_FILES, Pen, contrastOnWhite, safeAccent, shiftPath, splitScripts, textWidth, type FontId, type Sheet } from './sheet/ops';
 import { fontsUsed, sheetsPdf, type PdfMaker } from './sheet/pdf';
 import { sheetSvg } from './sheet/svg';
 
@@ -112,6 +111,23 @@ describe('fee receipt', () => {
     const heads = Array.from({ length: 8 }, (_, i) => ({ head: `Head ${i}`, amount: '100' }));
     const count = (r: SheetDoc['rows']) => words(drawSheet({ ...docOf('fee-receipt', { layout: 'three' }), rows: r })).filter((t) => t === 'FEE RECEIPT').length;
     expect([count(rows), count({ heads })]).toEqual([3, 2]);
+  });
+});
+
+describe('date of birth certificate and salary slip', () => {
+  it('says on the page that it is not a birth certificate, and names the paper only when it was typed', () => {
+    const d = docOf('birth');
+    for (const l of LAYOUTS.birth) expect(all(drawSheet({ ...d, sheet: { ...d.sheet, layout: l.id } }))).toContain('It is not a birth certificate.');
+    expect(all(drawSheet(d))).toContain('Fourteenth September Two Thousand Thirteen');
+    expect(all(drawSheet({ ...d, values: { ...d.values, proof: '' } }))).not.toMatch(/Paper seen/);
+  });
+  it('adds up the pay, and prints both copies', () => {
+    const d = docOf('salary');
+    expect(salaryFigures(d.rows)).toMatchObject({ gross: 30200, cut: 2800, net: 27400 });
+    const t = words(drawSheet(d));
+    expect(t.filter((x) => x === '₹ 27,400.00')).toHaveLength(2);
+    expect(t).toContain('Employee copy');
+    expect(all(drawSheet({ ...d, rows: { ...d.rows, deductions: [] } }))).toContain('None');
   });
 });
 

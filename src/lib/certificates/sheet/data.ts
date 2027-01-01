@@ -233,3 +233,15 @@ export function receiptFigures(v: CertValues, rows: CertRows) {
 
 // Above this a receipt has space for a revenue stamp.
 export const STAMP_ABOVE = 5000;
+
+// ---- the salary slip ---------------------------------------------------------------
+
+export function salaryFigures(rows: CertRows) {
+  const read = (table: string, name: string, amount: string) => (rows[table] ?? []).map((r) => ({ head: (r[name] ?? '').trim(), amount: toNumber(r[amount]) })).filter((h) => Number.isFinite(h.amount) && (h.head || h.amount));
+  const earnings = read('earnings', 'earning', 'earningAmount');
+  const deductions = read('deductions', 'deduction', 'deductionAmount');
+  const sum = (l: { amount: number }[]) => round2(l.reduce((a, h) => a + h.amount, 0));
+  const gross = sum(earnings);
+  const cut = sum(deductions);
+  return { earnings, deductions, gross, cut, net: round2(gross - cut) };
+}

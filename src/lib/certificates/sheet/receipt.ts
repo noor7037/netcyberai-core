@@ -1,8 +1,8 @@
 import { formatDate, rupeesInWords } from '../words';
 import { STAMP_ABOVE, academicYear, classLabel, receiptFigures } from './data';
-import { INK, Pen, SOFT, textWidth, tint, type Sheet } from './ops';
+import { INK, Pen, SOFT, moved, textWidth, tint, type Sheet } from './ops';
 import { codesLine, contactLine, crest, ctxOf, exampleTag, label, qr, seal, signature, strip, type SheetDoc } from './parts';
-import { cutLine, shiftPath } from './letter';
+import { cutLine } from './letter';
 
 // The fee receipt: the same receipt two or three times on one A4, for the parent, the office and the accounts file.
 
@@ -130,8 +130,7 @@ export function receiptSheet(doc: SheetDoc): Sheet {
   const H = n === 1 ? 148.5 : 297 / n;
   const p = new Pen();
   for (let i = 0; i < n; i++) {
-    const dy = i * H;
-    p.ops.push(...receipt(doc, H, COPIES[i]).map((o) => (o.k === 'path' ? { ...o, d: shiftPath(o.d, dy) } : { ...o, y: o.y + dy })));
+    p.ops.push(...moved(receipt(doc, H, COPIES[i]), i * H));
   }
   for (let i = 1; i < n; i++) cutLine(p, i * H);
   return { w: 210, h: n === 1 ? 148.5 : 297, label: `Fee receipt${doc.values.schoolName ? `, ${doc.values.schoolName}` : ''}`, ops: p.ops };

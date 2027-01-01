@@ -1,9 +1,9 @@
 import { dateInWords, formatDate } from '../words';
 import { academicYear, classLabel, purposeSentence } from './data';
-import { INK, Pen, SOFT, tint, type Run, type Sheet } from './ops';
+import { INK, Pen, SOFT, moved, tint, type Run, type Sheet } from './ops';
 import { ctxOf, exampleTag, label, letterhead, photo, seal, signature, signer, strip, title, watermark, type Cell, type Ctx, type SheetDoc } from './parts';
 
-// Bonafide, study and character certificates: one short letter. Two to a page (one for the family, one for the
+// Bonafide, study, character and date of birth certificates: one short letter. Two to a page (one for the family, one for the
 // office file) or one on a full page, from the same words.
 
 interface Words {
@@ -33,6 +33,21 @@ function words(c: Ctx): Words {
   const dob = v('dob');
   const hiChild = [H('प्रमाणित किया जाता है कि '), { ...name, font: 'serifB' as const }, ...(parent ? [H(`, ${HINDI_RELATION[type === 'character' ? 'ward' : rel]} `), HB(parent)] : []), ...(adm && type === 'character' ? [H(' (प्रवेश संख्या '), HB(adm), H(')')] : [])];
   const plainClass = cls.replace(/^Class\s+/i, '');
+
+  if (type === 'birth') {
+    const past = v('status').startsWith('studied');
+    const mother = v('motherName');
+    const parents = [...(parent ? [B(parent)] : []), ...(mother ? [T(parent ? ' and ' : ''), B(mother)] : [])];
+    return {
+      titleEn: 'Date of Birth Certificate',
+      titleHi: 'जन्म तिथि प्रमाण पत्र',
+      en: [
+        [T('This is to certify that '), name, ...(parents.length ? [T(`, ${rel} of `), ...parents] : []), T(past ? ', was a student of this school' : ', is a student of this school'), ...(cls ? [T(past ? ', last in ' : ', studying in '), B(cls)] : []), T('. In the school’s admission register the date of birth is '), B(formatDate(dob) || '____________'), T('.')],
+        [...(v('proof') ? [T('Paper seen at admission: '), B(v('proof').replace(/\.$/, '')), T('. ')] : []), ...(purpose ? [T(purpose.replace(/^It is/, 'This certificate is'))] : [])],
+      ].filter((x) => x.length),
+      hi: [H('प्रमाणित किया जाता है कि '), { ...name, font: 'serifB' as const }, ...(parent ? [H(`, ${HINDI_RELATION[rel]} `), HB(parent)] : []), ...(mother ? [H(parent ? ' एवं ' : ', '), HB(mother)] : []), H(', इस विद्यालय के विद्यार्थी '), H(past ? 'थे' : 'हैं'), H('। विद्यालय के प्रवेश रजिस्टर में इनकी जन्म तिथि '), HB(formatDate(dob) || '________'), H(' दर्ज है।')],
+    };
+  }
 
   if (type === 'character') {
     const conduct = v('conduct').toLowerCase();
@@ -69,23 +84,6 @@ function words(c: Ctx): Words {
   };
 }
 
-const withTop = (ops: Pen['ops'], dy: number): Pen['ops'] =>
-  ops.map((o) => {
-    if (o.k !== 'path') return { ...o, y: o.y + dy };
-    // Every path here is written with absolute commands or starts with a moveto; shift the y of each pair.
-    return { ...o, d: shiftPath(o.d, dy) };
-  });
-
-// Moves a path down. Paths made by Pen use M, L, C, V, H and Z in absolute form, and h, v, z inside a QR code.
-export function shiftPath(d: string, dy: number): string {
-  return d.replace(/([MLCVHhvz]|Z)([^MLCVHhvzZ]*)/g, (_, cmd: string, args: string) => {
-    if (cmd === 'V') return `V${Number((Number(args) + dy).toFixed(3))}`;
-    if (!'MLC'.includes(cmd)) return cmd + args;
-    const n = args.trim().split(/[\s,]+/).map(Number);
-    return cmd + n.map((x, i) => (i % 2 ? Number((x + dy).toFixed(3)) : x)).join(' ');
-  });
-}
-
 // Left of the middle, where the second copy's own top line never meets it.
 export function cutLine(p: Pen, y: number, w = 210) {
   p.line(6, y, w - 6, y, tint(INK, 0.45), 0.18, [1.6, 1.4]);
@@ -95,11 +93,21 @@ export function cutLine(p: Pen, y: number, w = 210) {
 
 // The facts a desk looks for first, above the sentence.
 const letterCells = (c: Ctx): Cell[] =>
-  [
+  c.doc.def.type === 'birth'
+    ? [
+        { en: 'Admission number', hi: 'प्रवेश संख्या', value: c.v('admissionNo'), w: 0.9 },
+        { en: 'Date of birth', hi: 'जन्म तिथि', value: formatDate(c.v('dob')), w: 0.8 },
+        { en: 'In words', hi: 'शब्दों में', value: dateInWords(c.v('dob')), w: 1.9 },
+      ].filter((x) => x.value)
+    : [
     { en: 'Admission number', hi: 'प्रवेश संख्या', value: c.v('admissionNo') },
     { en: 'Class and section', hi: 'कक्षा', value: [classLabel(c.v('className')).replace(/^Class\s+/i, ''), c.v('section')].filter(Boolean).join(' ') },
     { en: c.doc.def.type === 'character' ? 'Period' : 'Academic year', hi: 'सत्र', value: c.doc.def.type === 'character' ? c.v('period') : c.v('year') || academicYear(c.v('issueDate')) },
   ].filter((x) => x.value);
+
+// What a date of birth letter must say for itself: only the registrar of births issues a birth certificate.
+export const NOT_A_BIRTH_CERTIFICATE = 'This is an extract of the school’s admission register. It is not a birth certificate.';
+const NOT_A_BIRTH_CERTIFICATE_HI = 'यह विद्यालय के प्रवेश रजिस्टर का विवरण है। यह जन्म प्रमाण पत्र नहीं है।';
 
 // The half page: everything a desk needs, nothing repeated.
 function halfLetter(doc: SheetDoc, copy: string): Pen['ops'] {
@@ -139,6 +147,7 @@ function halfLetter(doc: SheetDoc, copy: string): Pen['ops'] {
     for (const para of w.en) y = p.para(L, y, right - L, para, { size, lead: lead(size) }) + 2.4;
   }
   const base = 133.5;
+  if (doc.def.type === 'birth') p.text(105, base + 10.6, c.both ? `${NOT_A_BIRTH_CERTIFICATE}  ${NOT_A_BIRTH_CERTIFICATE_HI}` : NOT_A_BIRTH_CERTIFICATE, { size: 7.2, fill: SOFT, anchor: 'middle' });
   label(c, L, base - 4.6, 'Place', 'स्थान');
   p.text(L, base, v('place') || '', { font: 'sansB', size: 9.5 });
   p.text(L, base + 7, copy, { size: 7, fill: SOFT });
@@ -152,7 +161,7 @@ export function letterSheet(doc: SheetDoc): Sheet {
   const name = `${doc.def.docTitle}${c.v('schoolName') ? `, ${c.v('schoolName')}` : ''}`;
   if (doc.sheet.layout === 'two') {
     const p = new Pen();
-    p.ops.push(...halfLetter(doc, 'Copy for the family'), ...withTop(halfLetter(doc, 'School file copy'), 148.5));
+    p.ops.push(...halfLetter(doc, 'Copy for the family'), ...moved(halfLetter(doc, 'School file copy'), 148.5));
     cutLine(p, 148.5);
     return { w: 210, h: 297, label: name, ops: p.ops };
   }
@@ -180,6 +189,10 @@ export function letterSheet(doc: SheetDoc): Sheet {
     p.para(L, y + 7, R - L, w.hi, { size: 12, lead: 7.6 });
   }
   const base = 258;
+  if (doc.def.type === 'birth') {
+    p.text(105, 279, NOT_A_BIRTH_CERTIFICATE, { size: 8.6, fill: SOFT, anchor: 'middle' });
+    if (c.both) p.text(105, 283.6, NOT_A_BIRTH_CERTIFICATE_HI, { size: 8.6, fill: SOFT, anchor: 'middle' });
+  }
   label(c, L, base - 5, 'Place', 'स्थान');
   p.text(L, base, v('place'), { font: 'sansB', size: 10.5 });
   seal(c, 106, base - 7, 15);

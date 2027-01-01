@@ -140,10 +140,12 @@ export function RowsInput({ type, table, rows, onChange, split, error }: { type:
   const cols = marks
     ? [{ id: 'subject', label: 'Subject' }, { id: 'theory', label: split ? 'Theory' : 'Marks' }, ...(split ? [{ id: 'practical', label: 'Practical' }] : []), { id: 'max', label: 'Out of' }]
     : table.columns;
+  const one = ({ 'fee-receipt': 'a fee head', salary: table.id === 'earnings' ? 'an earning' : 'a deduction' } as Partial<Record<CertType, string>>)[type] ?? 'a line';
+  const nameOf = (r: CertRows[string][number]) => r[cols[0].id] ?? '';
   const grid = marks ? (split ? 'grid-cols-[minmax(0,1fr)_3.25rem_3.25rem_3.25rem_2.75rem]' : 'grid-cols-[minmax(0,1fr)_4rem_4rem_2.75rem]') : 'grid-cols-[minmax(0,1fr)_7.5rem_2.75rem]';
   const blank = () => Object.fromEntries(table.columns.map((c) => [c.id, c.id === 'max' ? '100' : '']));
   return (
-    <fieldset id="cert-rows" tabIndex={-1} className="flex flex-col gap-2">
+    <fieldset id={table.optional ? undefined : 'cert-rows'} tabIndex={-1} className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-bold text-slate">{table.label}</legend>
       <div aria-hidden="true" className={`grid ${grid} gap-1.5 text-xs font-semibold text-slate/70`}>
         {cols.map((c) => (
@@ -155,7 +157,7 @@ export function RowsInput({ type, table, rows, onChange, split, error }: { type:
           {cols.map((c, ci) => (
             <input
               key={c.id}
-              aria-label={`${c.label}, line ${i + 1}${ci && (r.subject || r.head) ? `, ${r.subject || r.head}` : ''}`}
+              aria-label={`${c.label}, line ${i + 1}${ci && nameOf(r) ? `, ${nameOf(r)}` : ''}`}
               className={`${inputCls} !px-2 ${ci ? 'text-right tabular-nums' : ''}`}
               inputMode={ci ? (marks && c.id !== 'max' ? 'text' : 'decimal') : undefined}
               maxLength={ci ? 12 : 60}
@@ -164,15 +166,15 @@ export function RowsInput({ type, table, rows, onChange, split, error }: { type:
               onChange={(e) => onChange(rows.map((x, j) => (j === i ? { ...x, [c.id]: e.target.value } : x)))}
             />
           ))}
-          <button type="button" aria-label={`Remove ${r.subject || r.head || `line ${i + 1}`}`} className={remove} onClick={() => onChange(rows.filter((_, j) => j !== i))}>
+          <button type="button" aria-label={`Remove ${nameOf(r) || `line ${i + 1}`}`} className={remove} onClick={() => onChange(rows.filter((_, j) => j !== i))}>
             ✕
           </button>
         </div>
       ))}
-      <FieldError id="cert-rows-error" text={error} />
+      <FieldError id={`cert-rows-error-${table.id}`} text={error} />
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className={btnQuiet} disabled={rows.length >= table.maxRows} onClick={() => onChange([...rows, blank()])}>
-          {marks ? 'Add a subject' : 'Add a fee head'}
+          {marks ? 'Add a subject' : `Add ${one}`}
         </button>
         {marks && <span className="text-xs text-slate/70">Write AB for absent.</span>}
       </div>

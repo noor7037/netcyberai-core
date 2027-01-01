@@ -1,6 +1,6 @@
 import { toIsoDate } from './bulk';
 import { missingRequired, type CertDef, type CertDoc, type CertField, type CertType, type CertValues } from './definitions';
-import { PURPOSES, marksProblems } from './sheet/data';
+import { PURPOSES, marksProblems, salaryFigures, toNumber } from './sheet/data';
 
 // Which boxes each document asks for first. Everything else a document can hold waits under "More details", so a
 // clerk fills what the document makes no sense without, and nothing more.
@@ -9,6 +9,8 @@ export const ASK: Record<CertType, string[]> = {
   transfer: ['studentName', 'admissionNo', 'fatherName', 'dob', 'admissionDate', 'lastClass', 'outcome', 'reason'],
   bonafide: ['studentName', 'relation', 'parentName', 'className', 'admissionNo', 'purpose'],
   study: ['studentName', 'relation', 'parentName', 'className', 'admissionNo', 'purpose'],
+  birth: ['studentName', 'parentName', 'motherName', 'dob', 'admissionNo', 'proof'],
+  salary: ['employeeName', 'post', 'month'],
   character: ['studentName', 'parentName', 'className', 'period', 'conduct'],
   marksheet: ['examName', 'className', 'studentName', 'rollNo'],
   'fee-receipt': ['studentName', 'className', 'mode', 'transactionId'],
@@ -37,10 +39,11 @@ export const SUGGEST: Record<string, readonly string[]> = {
   purpose: PURPOSES,
   reason: ['Parent’s request', 'Family moving to another city', 'Completed the last class here'],
   examName: ['Half-Yearly Examination', 'Annual Examination', 'Periodic Test 1'],
+  proof: ['Birth certificate', 'Hospital record', 'Transfer certificate of the last school', 'Parent’s declaration'],
   award: ['First Prize', 'Second Prize', 'Third Prize'],
 };
 
-const PREFIX: Record<CertType, string> = { transfer: 'TC', bonafide: 'BC', character: 'CC', study: 'SC', marksheet: '', 'fee-receipt': 'FR', achievement: 'AC' };
+const PREFIX: Record<CertType, string> = { transfer: 'TC', bonafide: 'BC', character: 'CC', study: 'SC', birth: 'DOB', salary: '', marksheet: '', 'fee-receipt': 'FR', achievement: 'AC' };
 // The number a new school starts at: "TC/2027/001".
 export const firstNumber = (type: CertType, today: string): string => (PREFIX[type] ? `${PREFIX[type]}/${today.slice(0, 4)}/001` : '');
 
@@ -68,6 +71,13 @@ export function problemsOf(doc: CertDoc): { id: string; text: string }[] {
     const empty = (doc.rows.subjects ?? []).filter((r) => (r.subject ?? '').trim() && !(r.theory ?? '').trim() && !(r.practical ?? '').trim()).map((r) => r.subject);
     if (empty.length && !out.some((p) => p.id === 'rows')) out.push({ id: 'rows', text: `No marks yet for ${empty.join(', ')}. Write AB for absent, or remove the subject.` });
   }
+  if (doc.def.type === 'salary' && !out.some((p) => p.id === 'rows')) {
+    const f = salaryFigures(doc.rows);
+    const bad = [...(doc.rows.earnings ?? []).map((r) => r.earningAmount), ...(doc.rows.deductions ?? []).map((r) => r.deductionAmount)].some((x) => (x ?? '').trim() && !(toNumber(x) >= 0));
+    if (bad) out.push({ id: 'rows', text: 'Write each amount as a number.' });
+    else if (!(f.gross > 0)) out.push({ id: 'rows', text: 'Type the earnings.' });
+    else if (f.net < 0) out.push({ id: 'rows', text: 'The deductions are more than the earnings.' });
+  }
   if (doc.def.type === 'fee-receipt' && !missing.has('Fee heads') && !(doc.rows.heads ?? []).some((r) => Number((r.amount ?? '').replace(/,/g, '')) > 0)) out.push({ id: 'rows', text: 'Type the amount.' });
   return out;
 }
@@ -84,7 +94,7 @@ export function readSentence(text: string, type: CertType): CertValues {
   const t = text.replace(/\s+/g, ' ').trim();
   const out: CertValues = {};
   const take = (re: RegExp) => t.match(re)?.slice(1).find(Boolean)?.trim() ?? '';
-  const person = type === 'achievement' ? 'recipientName' : 'studentName';
+  const person = type === 'achievement' ? 'recipientName' : type === 'salary' ? 'employeeName' : 'studentName';
   const name = title(t.match(/^([\p{L}\p{M}.' ]{2,60}?)(?=\s+(?:son|daughter|ward|s\/o|d\/o|of class|class|adm|roll|dob|born)\b|[,;]|$)/iu)?.[1] ?? '');
   if (name && !DATE.test(name)) out[person] = name;
   const rel = t.match(/\b(son|daughter|ward|s\/o|d\/o)\b(?:\s+of)?\s+([\p{L}\p{M}.' ]{2,80}?)(?=[,;]|\s+(?:adm|class|roll|dob|born)\b|$)/iu);
@@ -95,7 +105,8 @@ export function readSentence(text: string, type: CertType): CertValues {
       if (father) out.fatherName = father;
       if (mother) out.motherName = mother;
     } else if (father) out.parentName = father;
-    if (type === 'bonafide' || type === 'study') out.relation = word === 's/o' ? 'son' : word === 'd/o' ? 'daughter' : word;
+    if (type === 'birth' && mother) out.motherName = mother;
+    if (type === 'bonafide' || type === 'study' || type === 'birth') out.relation = word === 's/o' ? 'son' : word === 'd/o' ? 'daughter' : word;
   }
   const adm = take(/\badm(?:ission)?\.?\s*(?:no|number)?\.?\s*[:#]?\s*([A-Za-z0-9/-]*\d[A-Za-z0-9/-]*)/i);
   if (adm) out.admissionNo = adm;
