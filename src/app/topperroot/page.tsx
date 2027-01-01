@@ -129,6 +129,9 @@ export default function TopperRootPage() {
             <p className="text-slate/80">
               Is a chapter missing? Ask for it in the parent area, or add the contents page of your child’s own book and the tutor works from that.
             </p>
+            <Link href="/topperroot/chapters" className={link}>
+              Open one full chapter, without signing in <Icon name="arrow" className="h-4 w-4" />
+            </Link>
             <Link href="/features/study-chapters-labs" className={link}>
               What is inside a chapter <Icon name="arrow" className="h-4 w-4" />
             </Link>

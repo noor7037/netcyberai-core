@@ -67,6 +67,12 @@ export const pageMeta = {
       'TopperRoot is an AI tutor and study app for children: homework explained in English, Hindi or Hinglish, chapters for most classes, and a parent area with a PIN.',
     absoluteTitle: true,
   },
+  openChapters: {
+    path: '/topperroot/chapters',
+    title: 'Free Interactive Chapters, Class 1 to 10 and Class 12',
+    description:
+      'Open one full chapter for your child’s class without signing in: lessons, labs, diagrams and questions in English and Hindi, following the NCERT book.',
+  },
   aiAssistants: {
     path: '/features/connect-ai-assistant',
     title: `Connect ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} to Your School`,
@@ -343,6 +349,8 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
     help: 'Help',
     compare: 'Compare',
     'free-tools': 'Free tools',
+    topperroot: 'TopperRoot',
+    chapters: 'Open chapters',
   };
   const segments = page.path.split('/').filter(Boolean);
   const items = [{ name: 'Home', path: '/' }];

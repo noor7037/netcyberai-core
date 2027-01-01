@@ -36,6 +36,8 @@ COLLECTIONS = {
     "free-tools/[slug]": ["src/content/free-tools.ts", "src/content/free-tools/documents.ts"],
     # C533: the feature pages drawn from data, one file per audience.
     "features/[slug]": ["src/content/features/school.ts", "src/content/features/family-learn.ts", "src/content/features/family-life.ts"],
+    # C711: the chapter of each class anyone may open.
+    "topperroot/chapters/[slug]": "src/content/open-chapters.ts",
 }
 
 
@@ -124,7 +126,7 @@ def compute() -> dict[str, str]:
         if day:
             dates[route] = day
     for segment, source in COLLECTIONS.items():
-        base = segment.split("/")[0]
+        base = segment.rsplit("/", 1)[0]
         files = source if isinstance(source, list) else [source]
         # The template page and the collection both make each entry's page.
         day = last_change([*files, *page_sources(APP / base / "[slug]")])

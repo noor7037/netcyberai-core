@@ -196,6 +196,8 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
         ],
       },
+      // The open chapters' own files (C711): the page about each chapter is the one to find in a search.
+      { source: '/open-chapters/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       // The founder's presentation decks: example numbers, and some slides of things not built yet. Served, never indexed.
       { source: '/showcase/:deck(schoolingroot-.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       {
