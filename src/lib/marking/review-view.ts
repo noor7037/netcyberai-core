@@ -30,6 +30,12 @@ export function bucketCounts(sheets: readonly SheetRow[]): Record<Exclude<Bucket
   return out;
 }
 
+// Every copy that came in is approved. Whether the class is done also needs every other child's marks (overview.missing).
+export function allApproved(sheets: readonly SheetRow[]): boolean {
+  const c = bucketCounts(sheets);
+  return c.approved > 0 && c.ready + c.needs + c.working === 0;
+}
+
 export type ReviewFilter = 'all' | 'needs' | 'ready' | 'approved';
 export function filterSheets<T extends Pick<SheetRow, 'state' | 'flags' | 'student'>>(sheets: readonly T[], filter: ReviewFilter): T[] {
   if (filter === 'all') return [...sheets];

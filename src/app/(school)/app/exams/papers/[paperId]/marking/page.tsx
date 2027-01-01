@@ -19,7 +19,7 @@ export default async function PaperMarkingPage({ params }: { params: { paperId: 
   const { lang } = getLang(session?.sub ?? '');
   const crumbs = paperCrumbs(session ? await paperNames(session, params.paperId) : null, params.paperId, true);
   return (
-    <ModulePage moduleId="exams" crumbs={crumbs} help="enter-exam-marks" tour="marking" title={t(lang, 'mk.page.title')} purpose={t(lang, 'mk.page.purpose')}>
+    <ModulePage moduleId="exams" crumbs={crumbs} help="check-copies" tour="marking" title={t(lang, 'mk.page.title')} purpose={t(lang, 'mk.page.purpose')}>
       <MarkingHubView paperId={params.paperId} />
     </ModulePage>
   );

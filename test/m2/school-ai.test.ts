@@ -65,7 +65,7 @@ describe('what school staff may reach in Control', () => {
     // writing a paper's questions (C363), which the paper maker needs, and reading a paper register page into the
     // student import (W21-M5), which follows the page reader's chain.
     // And reading a child's admission document into the admission form (C566).
-    expect(ids).toEqual(['admissions.document_read', 'copilot.draft', 'exams.mark', 'exams.read_pages', 'exams.write_questions', 'parent_ai.home_help', 'school_agent.plan', 'students.register_ocr']);
+    expect(ids).toEqual(['admissions.document_read', 'copilot.draft', 'exams.mark', 'exams.read_pages', 'exams.read_question_paper', 'exams.write_questions', 'parent_ai.home_help', 'school_agent.plan', 'students.register_ocr']);
     expect(await refused(() => asTeacher((c) => c.query(`update control.ai_profiles set enabled = false where profile_id = 'copilot.draft'`)))).toMatch(/permission denied|row-level security/);
     expect(await refused(() => asTeacher((c) => c.query(`select * from control.settings`)))).toMatch(/permission denied/);
     expect(await refused(() => asTeacher((c) => c.query(`select * from control.ai_credentials`)))).toMatch(/permission denied/);

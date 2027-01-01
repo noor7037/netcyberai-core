@@ -554,7 +554,9 @@ create table exam_papers (
   class_id uuid not null,
   subject_id uuid not null,
   paper_date date,
-  components jsonb not null
+  components jsonb not null,
+  entered_by uuid,
+  entered_at timestamptz
 );
 create table marks (
   mark_id uuid primary key default gen_random_uuid(),

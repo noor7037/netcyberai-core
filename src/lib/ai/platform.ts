@@ -73,6 +73,7 @@ export type ProfileId =
   | 'exams.write_questions'
   | 'students.register_ocr'
   | 'admissions.document_read'
+  | 'exams.read_question_paper'
   | 'school_agent.plan';
 export type Capability = 'text' | 'speech_to_text' | 'moderation' | 'text_to_speech' | 'realtime';
 // `audience`: a family profile counts against the family's daily cap; a school profile's limit is the school's own
@@ -179,6 +180,11 @@ export const PROFILES: readonly AiProfile[] = [
   // runs on the marking page reader's vision chain until Control gives it its own. A photo the server's own OCR reads
   // as an Aadhaar card is never sent to it.
   { id: 'admissions.document_read', carriesChildWords: true, capability: 'text', audience: 'school', callMs: 60_000, chainFrom: 'exams.read_pages', needs: ['vision'] },
+  // C684: one photographed page of a question paper, read into the questions form of "Check copies" for the teacher to
+  // correct (src/lib/marking/question-paper.ts). The teacher waits, a page at a time. The paper is the teacher's, but a
+  // photo can show a child's name or hand, so only a provider cleared for children may serve it. It runs on the marking
+  // page reader's vision chain until Control gives it its own. Nothing it returns is saved until the teacher saves.
+  { id: 'exams.read_question_paper', carriesChildWords: true, capability: 'text', audience: 'school', callMs: 90_000, chainFrom: 'exams.read_pages', needs: ['vision'] },
   // C546: the school agent's planner (src/lib/agent/loop.ts). It reads the school's own data through the school app's
   // routes, as the person asking, and writes a JSON plan of those routes; students reach it as tokens, never by name.
   // It describes children's school records, so only a provider cleared for minors may serve it. It follows

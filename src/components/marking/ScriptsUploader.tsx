@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { PRIMARY, TAP } from '@/components/exams/SchemeParts';
@@ -85,6 +85,9 @@ function BooksUploader({ paperId, overview, mayUpload, why, onChanged }: { paper
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const stopped = useRef(false);
+  // A phone has the camera; choosing files is folded away there and open on a computer.
+  const [onComputer, setOnComputer] = useState(false);
+  useEffect(() => setOnComputer(window.matchMedia('(pointer: fine)').matches), []);
   const files = useRef<Map<number, File>>(new Map());
   const input = useRef<HTMLInputElement>(null);
 
@@ -185,8 +188,13 @@ function BooksUploader({ paperId, overview, mayUpload, why, onChanged }: { paper
               <a href={scanHref(paperId)} data-scan-open className={PRIMARY}>{t('mk.scan.open')}</a>
               <InfoTip>{t('mk.scan.openHow')}</InfoTip>
             </div>
-            <p className="text-slate/80">{t('mk.scan.orFiles')}</p>
           </div>
+          <details data-files-instead open={onComputer} className="group">
+            <summary className="flex min-h-[44px] cursor-pointer items-center gap-1 font-semibold text-sapphire">
+              {t('mk.scan.orFiles')}
+              <Icon name="chevronDown" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+            </summary>
+            <div className="mt-1 flex flex-col gap-3">
           <div className="flex flex-wrap items-end gap-x-1">
             <SegmentedControl
               id="mk-upload-mode"
@@ -234,6 +242,8 @@ function BooksUploader({ paperId, overview, mayUpload, why, onChanged }: { paper
               </div>
             </>
           )}
+            </div>
+          </details>
         </>
       )}
 

@@ -216,6 +216,8 @@ export function paperScreens({ db, SCHOOL, PEOPLE, base, speak, backToEnglish })
       await speak('हिन्दी')(page);
       await page.waitForTimeout(500);
     }
+    // The maker is under "Other tools", closed until a paper is made with it (C684).
+    await page.locator('[data-other-tools] > summary').click();
     await page.locator('[data-plan-chapters] > li').first().waitFor({ timeout: 30000 });
     seen.scope = await page.locator('[data-scope]').getAttribute('data-scope');
     seen.chapters = await page.locator('[data-plan-chapters] > li').count();
@@ -295,6 +297,6 @@ export function paperScreens({ db, SCHOOL, PEOPLE, base, speak, backToEnglish })
     ['teacher', 'app-papers-make-hindi', makeRoute, openMake('hi'), finish(makeChecks('hi'), { hindi: true })],
     ['teacher', 'app-papers-made', quizRoute, openMade, finish(madeChecks)],
     ['teacher', 'app-papers-kept', madeRoute, keepIt, finish(keepChecks)],
-    ['principal', 'app-papers-make-every', '/app/exams', makeAll, finish(makeAllChecks)],
+    ['principal', 'app-papers-make-every', `/app/exams?exam=${PP.half}&step=papers`, makeAll, finish(makeAllChecks)],
   ];
 }

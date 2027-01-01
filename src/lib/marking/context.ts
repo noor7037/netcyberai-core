@@ -20,7 +20,8 @@ export async function markingPaper(db: Sql, actor: Actor, paperId: string): Prom
   if (!EXAM_READERS.includes(actor.role) || !isUuid(paperId)) return null;
   const r = (
     await db.query(
-      `select p.paper_id, p.exam_id, e.name as exam_name, p.class_id, c.name as class_name, c.section, p.subject_id, sb.name as subject_name,
+      `select p.paper_id, p.exam_id, e.name as exam_name, e.quick,
+              (e.quick and not exists (select 1 from marks m where m.school_id = p.school_id and m.paper_id = p.paper_id)) as total_follows, p.class_id, c.name as class_name, c.section, p.subject_id, sb.name as subject_name,
               p.paper_date::text as paper_date, p.components, public.exam_class_published(p.exam_id, p.class_id) as published,
               public.may_mark_paper(p.paper_id) as may_mark
          from exam_papers p
@@ -48,6 +49,8 @@ export async function markingPaper(db: Sql, actor: Actor, paperId: string): Prom
     units,
     published: r.published === true,
     mayMark: r.may_mark === true,
+    classTest: r.quick === true,
+    totalFollows: r.total_follows === true,
   };
 }
 

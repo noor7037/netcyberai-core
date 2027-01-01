@@ -152,6 +152,8 @@ export type MarkingPaper = {
   units: MarkingUnit[];
   published: boolean;
   mayMark: boolean;
+  classTest: boolean; // C684: a teacher's own class test from "Check copies"
+  totalFollows: boolean; // its total follows its questions: a class test, until its first mark is entered
 };
 
 export type SetupScreen = {
@@ -263,6 +265,7 @@ export type MarkingOverview = {
   candidates: RosterChild[]; // the paper's candidates, in roll order (the scan screen offers them one by one)
   withoutScript: RosterChild[]; // candidates on the roll with no live script, in roll order
   absent: string[]; // of them, already marked absent for every part
+  missing: number; // of them, how many have no mark, absent or exempt yet
   reviewBelow: number; // the school's line, 0 to 1: a question the AI was less sure of flags its script
   pictures: PicturesUntil | null; // null: nothing uploaded yet
   exceptions: MarkingException[]; // in the order of the review list (roll order, then the scripts of no one)

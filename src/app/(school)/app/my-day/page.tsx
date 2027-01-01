@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ModulePage } from '@/components/app-ui/ModulePage';
+import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
 import { MyDayView } from '@/components/dashboards/MyDayView';
 import { SessionRevokedError, withTenantContext } from '@/lib/auth/db';
 import { canAccessApp, shellForRole } from '@/lib/auth/guards';
 import { getServerSession } from '@/lib/auth/server-session';
+import { isModuleEnabled } from '@/lib/contracts/entitlements';
 import type { SchoolRole } from '@/lib/contracts/modules';
 import { arrangeMyDay, type MyDay } from '@/lib/contracts/today-cards';
 import { myDayTour } from '@/lib/contracts/tours';
@@ -32,15 +34,23 @@ export default async function MyDayPage() {
   const { lang } = getLang(session!.sub);
 
   let day: MyDay & { failed: number } = { ...arrangeMyDay([]), failed: 1 };
+  // C684: a teacher's own class test starts here, in one tap.
+  let checksCopies = false;
   try {
-    day = await withTenantContext(session!, async (db) => loadMyDay(db, { schoolId: session!.schoolId!, userId: session!.sub, role }, await loadEntitlements(db, session!.schoolId!)));
+    day = await withTenantContext(session!, async (db) => {
+      const entitlements = await loadEntitlements(db, session!.schoolId!);
+      checksCopies = role === 'teacher' && isModuleEnabled(entitlements, 'exams');
+      return loadMyDay(db, { schoolId: session!.schoolId!, userId: session!.sub, role }, entitlements);
+    });
   } catch (err) {
     if (err instanceof SessionRevokedError) redirect('/login');
     console.error('[my-day] could not load', err instanceof Error ? err.name : 'error');
   }
 
   return (
-    <ModulePage moduleId="dashboard" help="use-my-day" tour={myDayTour(role)} title={t(lang, 'myDay.title')} purpose={t(lang, 'myDay.purpose')} eyebrow={greeting(lang, new Date())} phoneLine={greeting(lang, new Date())} headerLang={lang}>
+    <ModulePage
+      primary={checksCopies ? <Link href="/app/exams/check" data-check-copies-open className={PRIMARY_ACTION}>{t(lang, 'chk.title')}</Link> : undefined}
+      moduleId="dashboard" help="use-my-day" tour={myDayTour(role)} title={t(lang, 'myDay.title')} purpose={t(lang, 'myDay.purpose')} eyebrow={greeting(lang, new Date())} phoneLine={greeting(lang, new Date())} headerLang={lang}>
       <MyDayView day={day} lang={lang} failed={day.failed} dashboardHref={shellForRole(role) === 'office' ? '/app/dashboard' : undefined} />
     </ModulePage>
   );

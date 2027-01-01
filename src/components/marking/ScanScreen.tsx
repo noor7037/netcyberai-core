@@ -16,6 +16,7 @@ import { openScanOutbox } from '@/lib/marking/outbox-idb';
 import type { Quad } from '@/lib/marking/scan-image';
 import { SteadyWatch } from '@/lib/marking/scan-steady';
 import { childStatus, firstChild, httpOutboxApi, nextChild, progressStrip, scanState, type ChildStatus } from '@/lib/marking/scan-flow';
+import { CheckSteps } from './CheckSteps';
 import { ask, childLine, errorWords, scriptsHref } from './parts';
 import { liveFrame, openCamera, takePhoto, type Camera, type CameraProblem } from './scan-camera';
 
@@ -396,6 +397,7 @@ function BookScanScreen({ paperId, owner }: { paperId: string; owner: string }) 
 
   return (
     <div lang={lang} data-scan-screen={paperId} className="flex flex-col gap-4 text-sm text-slate">
+      <CheckSteps step="copies" />
       {whyNot && <p data-scan-off role="status" className="rounded-md bg-off-white px-3 py-2 font-semibold">{t(whyNot)}</p>}
       {!online && <p data-scan-offline role="status" className="rounded-md border border-amber/40 bg-amber/10 px-3 py-2 font-semibold text-amber-text">{t('mk.scan.offline')}</p>}
       {!onPhone && <p data-scan-memory role="status" className="rounded-md border border-amber/40 bg-amber/10 px-3 py-2 font-semibold text-amber-text">{t('mk.scan.memory')}</p>}

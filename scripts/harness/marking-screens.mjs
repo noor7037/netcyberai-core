@@ -193,7 +193,7 @@ export function markingScreens({ db, SCHOOL, PEOPLE, CLASS_5A, base, secret, coo
     seen.rows = await page.locator('[data-review-rows] > li').evaluateAll((els) => els.map((e) => e.getAttribute('data-sheet')));
     seen.buckets = await page.locator('[data-review-rows] > li').evaluateAll((els) => els.map((e) => e.getAttribute('data-bucket')));
     seen.ready = await text(page, '[data-ready-count]');
-    seen.steps = await page.locator('[data-step]').evaluateAll((els) => els.map((e) => e.getAttribute('data-step')));
+    seen.steps = await page.locator('section[data-step]').evaluateAll((els) => els.map((e) => e.getAttribute('data-step')));
     seen.allowance = await text(page, '[data-ai-allowance]');
     seen.insights = await page.locator('[data-insights-link]').getAttribute('href');
     seen.noRank = await notRanked(page);
@@ -206,8 +206,8 @@ export function markingScreens({ db, SCHOOL, PEOPLE, CLASS_5A, base, secret, coo
     const want = ['aarav', 'meera', 'vihaan', 'anaya', 'neel', 'sana', 'ishaan', 'kabir'].map((n) => SHEET[n]);
     if (JSON.stringify(seen.rows) !== JSON.stringify(want)) throw new Error(`the review list is not in roll order: ${JSON.stringify(seen.rows)}`);
     if (JSON.stringify(seen.buckets) !== JSON.stringify(['approved', 'approved', 'needs', 'ready', 'needs', 'ready', 'needs', 'needs'])) throw new Error(`the scripts' lists: ${JSON.stringify(seen.buckets)}`);
-    if (!/^2 scripts are ready/.test(seen.ready)) throw new Error(`the ready count: ${seen.ready}`);
-    if (JSON.stringify(seen.steps) !== JSON.stringify(['questions', 'scripts', 'progress', 'review'])) throw new Error(`the steps: ${JSON.stringify(seen.steps)}`);
+    if (!/^2 ready, 4 need a look$/.test(seen.ready)) throw new Error(`the ready count: ${seen.ready}`);
+    if (JSON.stringify(seen.steps) !== JSON.stringify(['review', 'scripts', 'questions'])) throw new Error(`the steps: ${JSON.stringify(seen.steps)}`);
     if (!/2,000/.test(seen.allowance)) throw new Error(`the pages allowance: ${seen.allowance}`);
     if (seen.insights !== `/app/exams/papers/${MK.paper}/insights`) throw new Error(`the insights link: ${seen.insights}`);
     if (seen.noRank !== true) throw new Error('the hub says rank, position or topper');
@@ -349,15 +349,12 @@ export function markingScreens({ db, SCHOOL, PEOPLE, CLASS_5A, base, secret, coo
   };
 
   // "Approve all ready": only the marked scripts of a child with nothing to check (Anaya and Sana); the unsure, the
-  // missing-page, the unmatched and the failed are left for a person. The count is said before it is pressed.
+  // missing-page, the unmatched and the failed are left for a person. One tap; the count is on the button.
   const approveAll = async (page) => {
     await seed(page);
     await page.locator('[data-approve-all]').waitFor({ timeout: 30000 });
     seen.label = await text(page, '[data-approve-all]');
     await page.locator('[data-approve-all]').click();
-    await page.locator('[data-approve-confirm]').waitFor({ timeout: 10000 });
-    seen.confirm = await text(page, '[data-approve-confirm]');
-    await page.locator('[data-approve-yes]').click();
     await page.locator('[data-review-note="ok"]').waitFor({ timeout: 30000 });
     await page.waitForFunction(() => document.querySelectorAll('[data-review-rows] > li[data-bucket="ready"]').length === 0, null, { timeout: 20000 });
     seen.note = await text(page, '[data-review-note]');
@@ -375,7 +372,7 @@ export function markingScreens({ db, SCHOOL, PEOPLE, CLASS_5A, base, secret, coo
     for (const [name, state] of Object.entries(want)) if (states[SHEET[name]] !== state) throw new Error(`${name} is ${states[SHEET[name]]}, expected ${state}`);
     if (JSON.stringify(marks) !== JSON.stringify([KID.aarav, KID.meera, KID.anaya, KID.sana].sort())) throw new Error(`the paper's marks after approving all: ${JSON.stringify(marks)}`);
     if (audits.length !== 1 || audits[0].after_state?.scripts !== 2 || audits[0].after_state?.all_unflagged !== true) throw new Error(`the audit of approving all: ${JSON.stringify(audits)}`);
-    if (seen.label !== 'Approve all 2 ready' || !/^Approve all 2 ready\?/.test(seen.confirm) || !/Scripts approved: 2/.test(seen.note)) throw new Error(`the words around approving all: ${JSON.stringify(seen)}`);
+    if (seen.label !== 'Approve all 2 ready' || !/Scripts approved: 2/.test(seen.note)) throw new Error(`the words around approving all: ${JSON.stringify(seen)}`);
   };
 
   // ---- an exam's candidates and exam numbers ------------------------------------------------------------------------

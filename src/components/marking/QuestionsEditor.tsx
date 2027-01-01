@@ -11,8 +11,10 @@ import { Textarea } from '@/components/ui/Textarea';
 import { Icon } from '@/components/visual/Icons';
 import { MARKING_LANGUAGES, MAX_QUESTIONS, QUESTION_KINDS, type SetupScreen, type StructureProblem } from '@/lib/contracts/marking';
 import type { MessageKey } from '@/lib/i18n';
-import { firstProblem, formFromQuestion, groupsOf, move, needsSteps, newQuestion, partsWithoutQuestions, problemsOf, sameAsSaved, toNumber, toSaveBody, type QuestionForm, type StepForm } from '@/lib/marking/question-form';
+import { formFromQuestion, formsTotal, groupsOf, move, needsSteps, newQuestion, partsWithoutQuestions, problemsOf, sameAsSaved, toNumber, toSaveBody, type QuestionForm, type StepForm } from '@/lib/marking/question-form';
+import { ChoiceGroups } from './ChoiceGroups';
 import { ask, errorWords } from './parts';
+import { formsNote, KIND_KEYS, refusedNote, type QuestionNote } from './question-words';
 import { AnswerFields, kindChange } from '@/components/papers/AnswerFields';
 import { BankPicker, ReplaceQuestion } from '@/components/papers/BankTools';
 
@@ -30,31 +32,7 @@ export function problemWords(t: (k: MessageKey, p?: Record<string, string | numb
   return t('mk.problem.no_questions');
 }
 
-const KIND_KEYS: Record<(typeof QUESTION_KINDS)[number], MessageKey> = {
-  objective: 'mk.kind.objective',
-  short: 'mk.kind.short',
-  long: 'mk.kind.long',
-  numerical: 'mk.kind.numerical',
-  diagram: 'mk.kind.diagram',
-};
 const LANGUAGE_KEYS: Record<(typeof MARKING_LANGUAGES)[number], MessageKey> = { en: 'mk.lang.en', hi: 'mk.lang.hi', mixed: 'mk.lang.mixed' };
-const FIELD_KEYS: Record<string, MessageKey> = {
-  label: 'mk.field.label',
-  component: 'mk.field.component',
-  maxMarks: 'mk.field.maxMarks',
-  choiceGroup: 'mk.field.choiceGroup',
-  unitId: 'mk.field.unitId',
-  kind: 'mk.field.kind',
-  prompt: 'mk.field.prompt',
-  answerKey: 'mk.field.answerKey',
-  steps: 'mk.field.steps',
-  twice: 'mk.field.twice',
-  question: 'mk.field.question',
-  options: 'pp.field.options',
-  correct: 'pp.field.correct',
-  section: 'pp.field.section',
-  difficulty: 'pp.field.difficulty',
-};
 
 // AQ-2 (C362, C363): each question's answer fields (options and right keys, a number's value, difficulty, section),
 // "Replace" one saved question from the bank or anew by the AI, and "Pick from the bank" (src/components/papers).
@@ -83,7 +61,7 @@ export function QuestionsEditor({
   const [language, setLanguage] = useState(screen.setup.language);
   const [guidance, setGuidance] = useState(screen.setup.guidance);
   const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState<{ ok: boolean; text: string; at?: number } | null>(null);
+  const [note, setNote] = useState<QuestionNote | null>(null);
   // W14-C: the question whose steps the AI is suggesting, and what came of the last suggestion (by the question's key).
   const [suggesting, setSuggesting] = useState<string | null>(null);
   const [stepsNote, setStepsNote] = useState<{ key: string; ok: boolean; text: string } | null>(null);
@@ -93,7 +71,10 @@ export function QuestionsEditor({
   // A new group has no count yet: one, until the teacher says otherwise.
   const countOf = (g: string) => counts[g] ?? '1';
   const effectiveCounts = Object.fromEntries(groups.map((g) => [g, countOf(g)]));
-  const problems = problemsOf(forms, paper.components, effectiveCounts);
+  // C684: a class test's total follows its questions until a mark is in, so a changed total is no mistake before that.
+  const total = formsTotal(forms, effectiveCounts);
+  const components = paper.totalFollows && total > 0 ? paper.components.map((c) => ({ ...c, max: total })) : paper.components;
+  const problems = problemsOf(forms, components, effectiveCounts);
   const byHand = partsWithoutQuestions(forms, paper.components);
   const dirty = !sameAsSaved(forms, effectiveCounts, { questions: screen.questions, choiceCounts: screen.setup.choiceCounts }, { language, guidance }, screen.setup);
 
@@ -113,23 +94,13 @@ export function QuestionsEditor({
   };
 
   const save = async () => {
-    const wrong = firstProblem(forms, parts, effectiveCounts);
-    if (wrong) {
-      const where = wrong.at >= 0 ? t('mk.err.question_n', { n: wrong.at + 1 }) : '';
-      const what = wrong.field === 'too_many' ? t('mk.err.too_many') : wrong.field === 'group_count' ? t('mk.err.group_count') : t(FIELD_KEYS[wrong.field] ?? 'mk.field.question');
-      return setNote({ ok: false, text: `${where} ${what}`.trim(), at: wrong.at >= 0 ? wrong.at : undefined });
-    }
+    const wrong = formsNote(t, forms, parts, effectiveCounts);
+    if (wrong) return setNote(wrong);
     setBusy(true);
     setNote(null);
     const r = await ask('POST', `/api/app/marking/papers/${paperId}/setup`, toSaveBody(forms, effectiveCounts, { language, guidance }));
     setBusy(false);
-    if (!r.ok) {
-      const at = typeof r.body?.at === 'number' ? r.body.at : undefined;
-      const field = typeof r.body?.field === 'string' ? r.body.field : '';
-      const where = at !== undefined ? t('mk.err.question_n', { n: at + 1 }) : '';
-      const what = r.body?.code === 'question' && field && FIELD_KEYS[field] ? t(FIELD_KEYS[field]) : errorWords(t, r);
-      return setNote({ ok: false, text: `${where} ${what}`.trim(), at });
-    }
+    if (!r.ok) return setNote(refusedNote(t, r));
     const next = (r.body?.screen ?? null) as SetupScreen | null;
     setNote({ ok: true, text: t('mk.q.saved') });
     if (next) onSaved(next);
@@ -260,25 +231,7 @@ export function QuestionsEditor({
         })}
       </ol>
 
-      {groups.length > 0 && (
-        <fieldset data-choice-groups className="flex flex-col gap-2 rounded-md border border-slate/10 p-3">
-          <legend className="flex flex-wrap items-center gap-x-1 px-1 text-sm font-semibold">
-            {t('mk.group.title')}
-            <InfoTip>{t('mk.group.how')}</InfoTip>
-          </legend>
-          {groups.map((g) => {
-            const size = forms.filter((f) => f.choiceGroup.trim().toUpperCase() === g).length;
-            return (
-              <div key={g} className="flex flex-wrap items-center gap-3">
-                <div className="w-28">
-                  <Input id={`mk-group-${g}`} label={t('mk.group.count', { group: g })} inputMode="numeric" floating={false} value={countOf(g)} disabled={!mayChange} onChange={(e) => setCounts({ ...counts, [g]: e.target.value })} />
-                </div>
-                <p>{t('mk.group.of', { group: g, size })}</p>
-              </div>
-            );
-          })}
-        </fieldset>
-      )}
+      <ChoiceGroups forms={forms} countOf={countOf} disabled={!mayChange} onCount={(g, n) => setCounts({ ...counts, [g]: n })} />
 
       {byHand.length > 0 && forms.length > 0 && (
         <p data-typed-by-hand className="rounded-md bg-off-white px-3 py-2">{t('mk.q.byHand', { parts: byHand.map((p) => p.name).join(', ') })}</p>
@@ -290,7 +243,7 @@ export function QuestionsEditor({
             {problems.map((p, i) => (
               <li key={i} className="flex items-start gap-2 text-amber-text">
                 <Icon name="alert" className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>{problemWords(t, p, paper.components, lang)}</span>
+                <span>{problemWords(t, p, components, lang)}</span>
               </li>
             ))}
           </ul>
