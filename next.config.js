@@ -220,6 +220,7 @@ const nextConfig = {
       '/compare/:path*',
       '/hi',
       '/hi/:path*',
+      '/topperroot',
       '/school-app',
       '/teacher-app',
       '/register-school',
@@ -241,6 +242,12 @@ const nextConfig = {
       { source: '/demo', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/product-tour', permanent: true },
       { source: '/security', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/data-ownership', permanent: true },
       { source: '/security/:path*', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/:path*', permanent: true },
+      // TopperRoot has one page of its own (website audit, 1 Jan 2027). Before the list below, so an old link on
+      // netcyberai.com still takes one hop.
+      ...['/products/family-app', '/solutions/families'].flatMap((source) => [
+        { source, has: netcyberaiHost, destination: 'https://www.schoolingroot.com/topperroot', permanent: true },
+        { source, destination: '/topperroot', permanent: true },
+      ]),
       ...schoolingRootMarketingRedirects,
       // One page for a school that wants to talk to us: Get started and Start a pilot are part of Book a demo now.
       ...['/get-started', '/start-pilot'].flatMap((source) => [

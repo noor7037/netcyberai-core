@@ -48,6 +48,7 @@ export const SITE_SECTIONS: Readonly<Record<string, string>> = {
   '/resources': 'Resources',
   '/blog': 'Blog',
   '/pricing': 'Pricing',
+  '/topperroot': 'TopperRoot',
   '/about': 'About',
   '/contact': 'Contact',
   '/support': 'Support',

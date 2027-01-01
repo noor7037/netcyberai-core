@@ -55,9 +55,16 @@ export interface PageMetaInput {
 export const pageMeta = {
   home: {
     path: '/',
-    title: 'SchoolingRoot: Smarter Schooling. Brighter Futures.',
+    title: 'SchoolingRoot: AI-Powered Schooling Ecosystem for India',
     description:
-      'SchoolingRoot: a school app for principals and teachers, and TopperRoot, an AI tutor for children and parents, joined on one validated record for each school.',
+      'SchoolingRoot is an AI-powered schooling ecosystem: one record for a school’s office and teachers, and TopperRoot, an AI tutor for children and parents at home.',
+    absoluteTitle: true,
+  },
+  topperRoot: {
+    path: '/topperroot',
+    title: 'TopperRoot: AI Tutor in Hindi and English for Your Child',
+    description:
+      'TopperRoot is an AI tutor and study app for children: homework explained in English, Hindi or Hinglish, chapters for most classes, and a parent area with a PIN.',
     absoluteTitle: true,
   },
   feeRecovery: {
@@ -204,15 +211,15 @@ export const pageMeta = {
   },
   schoolInstall: {
     path: '/school-app',
-    title: 'Install SchoolingRoot School',
+    title: 'Install the School App',
     description:
-      'Install the SchoolingRoot School app on your phone: the principal’s dashboard, every module and the Ask assistant, opened from your home screen like any app.',
+      'Install SchoolingRoot, the school app, on your phone: the principal’s dashboard, every module and the Ask assistant, on your home screen like any other app.',
   },
   teacherInstall: {
     path: '/teacher-app',
-    title: 'Install SchoolingRoot Teacher',
+    title: 'Install TeacherRoot',
     description:
-      'Teachers install the SchoolingRoot School app from this page: your day, attendance and classes on your phone’s home screen, opened with your own school login.',
+      'Install TeacherRoot on your phone from this page: your day, attendance and classes open from your home screen after you sign in with your own school login once.',
   },
   familyInstall: {
     path: '/family/install',
@@ -411,9 +418,9 @@ const APP_SPECS: Record<AppKey, { name: string; path: string; operatingSystem: s
   },
   family: {
     name: studentAppName,
-    path: '/products/family-app',
+    path: '/topperroot',
     operatingSystem: 'Web, Android',
-    description: () => products.find((p) => p.slug === 'family-app')?.description ?? siteDescription,
+    description: () => pageMeta.topperRoot.description,
   },
   focus: {
     name: focusAppName,

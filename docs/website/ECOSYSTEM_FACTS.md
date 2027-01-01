@@ -42,7 +42,8 @@ from module-status.ts, never as live).
 
 - **No invented numbers.** No counts of schools, students, users, results, percentages or time saved. Numbers on a mock
   screen are example data and live only in `src/demo-fixture/**` (`scripts/check_claims.py` fails otherwise). Prices
-  only from the pricing source; the Family app has **no published price** (say "Ask us about Family plans").
+  only from the pricing source; TopperRoot has **no published price**: say what `src/lib/family/modules.ts` does today (one subject free for
+  each child, the rest with Family Plus, which is not ready) and link /topperroot. Never "Ask us about Family plans".
 - **No names of other companies** (no competitor, no "Canva", no "Aqua", no app store).
 - **Never mention** QR/NFC labels or hardware, Focus Lock, Digital Twin, Automation OS, Payroll, Career Graph as
   products (spec only).
