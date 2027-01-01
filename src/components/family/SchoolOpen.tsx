@@ -7,7 +7,7 @@ import { fill, type Words } from '@/lib/family/fill';
 import { familyApi } from './client';
 import { ExamTimetable } from './ExamTimetable';
 import { SchoolFees } from './SchoolFees';
-import { SchoolPtm } from './parent/LazyLearning';
+import { EventAnswerButtons, SchoolPtm, TellSchool } from './parent/LazyLearning';
 import { EventList, HomeworkList, NoticeList, PulseList, Timetable } from './SchoolSection';
 import { SchoolText } from './SchoolText';
 import { LinkRow } from './ui/LinkRow';
@@ -17,7 +17,7 @@ import { LinkRow } from './ui/LinkRow';
 // day opens in one tap; results open only where the school lets children see them, and the rest is in the parent area.
 const CARD = 'fam-card fam-section fam-rise bg-white';
 
-export function SchoolOpen({ w, lang, childId, school }: { w: Words; lang: 'en' | 'hi'; childId: string; school: OpenSchool }) {
+export function SchoolOpen({ w, lang, childId, school, today }: { w: Words; lang: 'en' | 'hi'; childId: string; school: OpenSchool; today: string }) {
   const { linkId, child: c } = school;
   // What this page shows is now seen (C338). Results are not shown here: they stay new until they are opened.
   useEffect(() => {
@@ -34,6 +34,7 @@ export function SchoolOpen({ w, lang, childId, school }: { w: Words; lang: 'en' 
           {c.markedDays > 0 ? ` · ${fill(w['fam.school.present'], { present: c.presentDays, marked: c.markedDays })}` : ''}
         </p>
         {c.pulse && <PulseList w={w} lang={lang} linkId={linkId} studentId={c.studentId} pulse={c.pulse} />}
+        <TellSchool w={w} lang={lang} linkId={linkId} studentId={c.studentId} today={today} />
       </section>
       {(c.homework || c.notices) && (
         <section className={CARD}>
@@ -56,7 +57,7 @@ export function SchoolOpen({ w, lang, childId, school }: { w: Words; lang: 'en' 
             </Link>
           }
         />
-        {c.events && <EventList w={w} lang={lang} items={c.events} />}
+        {c.events && <EventList w={w} lang={lang} items={c.events} answer={(e) => e.canAnswer && <EventAnswerButtons w={w} linkId={linkId} studentId={c.studentId} eventId={e.eventId} first={e.answer} />} />}
         {c.examSchedule && <ExamTimetable w={w} lang={lang} papers={c.examSchedule} />}
         {c.timetable && <Timetable w={w} lang={lang} periods={c.timetable} />}
       </section>

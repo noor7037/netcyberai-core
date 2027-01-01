@@ -93,6 +93,7 @@ const APP_USER: Record<string, string> = {
   complaint_events: 'INSERT,SELECT', // append-only
   parent_ai_answers: 'INSERT,SELECT,UPDATE', // a sent or discarded answer is never changed (trigger); never deleted
   event_replies: 'SELECT', // written by the platform role from the parent's reply
+  student_leave_notes: 'SELECT', // written only by the guardian's own functions (C689)
   ptm_slots: 'INSERT,SELECT',
   ptm_bookings: 'DELETE,INSERT,SELECT,UPDATE', // staff move, never delete; a guardian cancels their own app booking (W20-E, C477)
   message_threads: 'SELECT,UPDATE', // read, and marked read; written by the webhook as the platform role (C187)
@@ -355,6 +356,7 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   agent_messages: 'DELETE,INSERT,SELECT', // the 90-day clean-up of the school agent's conversation (C546)
   hpc_cards: '', // a school's cards and words are the school's alone (W21-M4)
   hpc_entries: '',
+  student_leave_notes: '', // what a parent told their school is the school's alone (C689)
   timetable_changes: '', // the school's own history (W21-M3)
   promotion_runs: 'SELECT', // the platform reads a promotion for support, never runs one (W21-M2)
   promotion_events: 'SELECT',
