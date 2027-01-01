@@ -29,7 +29,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     title: 'Go live',
-    text: 'We set up your school and train your staff, free. Parents start getting WhatsApp updates, and your first month is free.',
+    text: 'We set up your school and train your staff, free. Your first month is free, and WhatsApp updates to parents start when you turn them on.',
     icon: 'check',
     tone: 'success',
   },
