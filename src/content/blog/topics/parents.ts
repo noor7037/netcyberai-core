@@ -4,3 +4,5 @@ export { post as whyParentsDoNotOpenTheApp } from '../why-parents-dont-check-sch
 export { post as ptmInvitationMessageToParents } from '../ptm-invitation-message-to-parents';
 export { post as whatIsPenNumberStudent } from '../what-is-pen-number-student';
 export { post as schoolNoticeToParentsFormat } from '../school-notice-to-parents-format';
+export { post as aiTutorVsChatbotForStudents } from '../ai-tutor-vs-chatbot-for-students';
+export { post as isAiSafeForChildrenIndia } from '../is-ai-safe-for-children-india';

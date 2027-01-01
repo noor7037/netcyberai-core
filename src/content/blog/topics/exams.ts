@@ -8,3 +8,8 @@ export { examResultAnalysisForTeachers } from '../exam-result-analysis-for-teach
 export { post as studentRecognitionIdeas } from '../personal-best-vs-top-3-recognition';
 export { post as absentMessagesToParents } from '../school-attendance-alerts-without-spamming-parents';
 export { post as cbseGradingScaleClass9ReportCard } from '../cbse-grading-scale-class-9-report-card';
+export { post as howToFillHolisticProgressCard } from '../how-to-fill-holistic-progress-card';
+export { post as reportCardTippaniHindi } from '../report-card-tippani-hindi';
+export { post as competencyBasedQuestionsBeforeAfter } from '../competency-based-questions-before-after';
+export { post as lessonPlanFormatCbseOnePage } from '../lesson-plan-format-cbse-one-page';
+export { post as cbseClass10SecondBoardExam2027 } from '../cbse-class-10-second-board-exam-2027';
