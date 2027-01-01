@@ -85,7 +85,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'legal',
       title: 'We give no view on this, and here is why',
-      text: 'The rules do not read the same. CBSE’s admission rules speak of a TC on payment of all dues.[^2] The RTE Act, for elementary classes, says the head shall issue it immediately, and that delay can bring disciplinary action.[^1] State rules and court orders add more. We have put the question to a lawyer and the answer is pending. Until you have advice of your own, the person who decides is your principal, with the district education office. Do not leave it to the clerk at the counter.',
+      text: 'The rules do not read the same. CBSE’s admission rules speak of a TC on payment of all dues.[^2] The RTE Act, for elementary classes, says the head shall issue it immediately, and that delay can bring disciplinary action.[^1] State rules and court orders add more. We are not lawyers and give no view here. Until you have advice of your own, the person who decides is your principal, with the district education office. Do not leave it to the clerk at the counter.',
     },
     {
       type: 'paragraph',

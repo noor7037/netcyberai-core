@@ -5,7 +5,7 @@ export const post: GuidePost = {
   slug: 'automate-school-fee-reminders-whatsapp-upi-india',
   title: 'How to Set Up Automatic School Fee Reminders With UPI',
   description:
-    'Set up automatic school fee reminders with UPI: the three dates, who must be left out, when a fee is truly paid, the new UPI charge and the call that follows.',
+    'Set up automatic school fee reminders with UPI: the three dates, who must be left out, when a fee is truly paid, what UPI costs today and the call that follows.',
   line: 'Three dates, one list of families to leave out, and a call at the end.',
   keyword: 'automatic school fee reminder with UPI link',
   topic: 'fees',
@@ -21,8 +21,7 @@ export const post: GuidePost = {
     { label: 'Dates to set', value: 'Three days before, the due date, seven days after' },
     { label: 'After the third reminder', value: 'A call from the office, never a fourth message' },
     { label: 'When a fee is paid', value: 'When someone sees the money in the school’s bank account' },
-    { label: 'UPI charge to the school since 15 October 2026', value: 'None up to ₹2,000. Above that, ₹5 a payment in the education category[^1]' },
-    { label: 'Can it be added to the parent’s bill?', value: 'No, says NPCI[^2]' },
+    { label: 'UPI charge to the school today', value: 'None. A planned charge above ₹2,000 was put off in December 2026, with no new date[^2]' },
     { label: 'Words for each message', value: 'In our guide to fee reminder messages, in Hindi and English' },
   ],
   body: [
@@ -79,34 +78,13 @@ export const post: GuidePost = {
     { type: 'heading', text: 'What does a UPI payment cost the school now?' },
     {
       type: 'paragraph',
-      text: 'This is new this session. Since 15 October 2026 a merchant’s bank may charge for UPI payments above ₹2,000. Canara Bank’s rate sheet, based on NPCI’s circular, puts schools in an education category at a flat ₹5 a payment. The general category is up to 0.40%, with a cap of ₹300.[^1] So the category on your account matters.',
-    },
-    {
-      type: 'example',
-      title: 'Example: 300 families pay a quarterly fee of ₹9,000 by UPI',
-      given: [
-        { label: 'Payments', value: '300, one from each family' },
-        { label: 'Amount of each', value: '₹9,000' },
-        { label: 'Education category', value: '₹5 a payment' },
-        { label: 'General category', value: '0.40%, which is ₹36 on ₹9,000' },
-      ],
-      lines: [
-        { text: 'If the bank has you as education', sum: '300 × ₹5 = ₹1,500' },
-        { text: 'If the bank has you as general', sum: '300 × ₹36 = ₹10,800' },
-        { text: 'Difference for one quarter', sum: '₹10,800 − ₹1,500 = ₹9,300' },
-      ],
-      result: 'One phone call to your branch can be worth ₹9,300 a quarter.',
-      note: 'The families and the fee are an example. The rates are from Canara Bank’s sheet.[^1] Ask your own bank for its rate and for the category code on your UPI ID.',
+      text: 'Nothing today. A charge on merchants for UPI payments above ₹2,000 was planned for 15 October 2026 and then put off; on 24 December 2026 the government had no new date.[^2] One bank’s published list for the planned start puts schools in an education category at a flat ₹5 a payment, and other merchants at up to 0.40%.[^1] So ask your branch now which category your account is in. [Collecting fees by UPI](/blog/collect-school-fees-upi-bank-matching) has the sum for a whole school.',
     },
     {
       type: 'message',
       title: 'Question to your bank',
       when: 'Send it to the branch, and keep the reply with your bank papers.',
-      en: 'Dear Sir or Madam,\nOur school collects fees by UPI in account number ending [last 4 digits].\n\n1. Which merchant category code is set on our UPI ID? We are a school.\n2. Since 15 October 2026, what do you charge us on each UPI payment, and above what amount?\n3. If the category is not education, what do you need from us to change it?\n\nPlease reply in writing.\n[Name, designation, school]',
-    },
-    {
-      type: 'paragraph',
-      text: 'NPCI says that the charge is the merchant’s and cannot be passed to the person who pays.[^2] So do not print “UPI charges extra” on the fee card.',
+      en: 'Dear Sir or Madam,\nOur school collects fees by UPI in account number ending [last 4 digits].\n\n1. Which merchant category code is set on our UPI ID? We are a school.\n2. If a charge on UPI payments begins, what would you charge us, and how much notice will we get?\n3. If the category is not education, what do you need from us to change it?\n\nPlease reply in writing.\n[Name, designation, school]',
     },
     { type: 'heading', text: 'Should you do it by hand, or with software?' },
     {
@@ -169,7 +147,7 @@ export const post: GuidePost = {
     'रिमाइंडर तीन ही रखिए: आखिरी तारीख से तीन दिन पहले, उसी दिन, और सात दिन बाद। उसके बाद ऑफ़िस से फ़ोन जाए।',
     'जिसने फीस दे दी, जिसने तारीख बताई या जो परिवार मुश्किल में है, उसे अपने-आप रिमाइंडर नहीं जाना चाहिए।',
     'लिंक खुलने या स्क्रीनशॉट आने से फीस जमा नहीं मानी जाती। पैसा बैंक में दिखे, तभी रसीद दीजिए।',
-    '15 अक्टूबर 2026 से ₹2,000 से ऊपर के UPI भुगतान पर स्कूल से शुल्क लिया जा सकता है। बैंक से पूछिए कि आपका खाता शिक्षा श्रेणी में है या नहीं।',
+    '₹2,000 से ऊपर के UPI भुगतान पर स्कूल से शुल्क लेने की योजना फ़िलहाल टाल दी गई है, नई तारीख तय नहीं है। फिर भी बैंक से पूछ लीजिए कि आपका खाता शिक्षा श्रेणी में है या नहीं।',
     'यह शुल्क अभिभावक से नहीं लिया जा सकता।',
   ],
   faqs: [
@@ -188,7 +166,7 @@ export const post: GuidePost = {
   ],
   sources: [
     { label: 'MDR on UPI merchant transactions, rates by category (PDF)', publisher: 'Canara Bank, 2026', url: 'https://www.canarabank.bank.in/documents/d/guest/upi-mdr-v1-0', checkedOn: '2027-01-01' },
-    { label: 'UPI charges from 15 October: who pays, and can merchants charge customers? NPCI answers', publisher: 'Oneindia, 2026', url: 'https://www.oneindia.com/business/upi-charges-from-15-october-who-pays-0-4-percent-mdr-can-merchants-charge-customers-npci-answers-8206189.html', checkedOn: '2027-01-01' },
+    { label: 'Centre defers the proposed MDR framework for UPI transactions', publisher: 'AIR News, 24 December 2026', url: 'https://newsonair.gov.in/centre-defers-implementation-of-proposed-mdr-framework-for-upi-transactions/', checkedOn: '2027-01-01' },
     { label: 'Pricing on the WhatsApp Business Platform', publisher: 'Meta', url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing', checkedOn: '2027-01-01' },
     { label: 'Text message reminders and saving in Bolivia (study summary)', publisher: 'Abdul Latif Jameel Poverty Action Lab', url: 'https://www.povertyactionlab.org/print/pdf/node/1542?lang=en', checkedOn: '2027-01-01' },
   ],
