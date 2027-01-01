@@ -3,10 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/open_chapters.mjs",
-    "dev": "next dev",
-    "prebuild": "node scripts/open_chapters.mjs",
-    "build": "node scripts/pack_content.mjs && next build",
+    "dev": "node scripts/open_chapters.mjs && next dev",
+    "build": "node scripts/pack_content.mjs && node scripts/open_chapters.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude test/frameworks/global-search.test.ts && vitest run test/frameworks/global-search.test.ts",
