@@ -6,3 +6,4 @@ export { post as cbseClass911RegistrationWhatToCheck } from '../cbse-class-9-11-
 export { post as cbseMandatoryPublicDisclosure } from '../cbse-mandatory-public-disclosure-school-website';
 export { post as udisePlusNameDateOfBirthCorrection } from '../udise-plus-name-date-of-birth-correction';
 export { post as apaarIdNotGeneratedWhatToFix } from '../apaar-id-not-generated-what-to-fix';
+export { post as udisePlusStudentProgressionSteps } from '../udise-plus-student-progression-steps';
