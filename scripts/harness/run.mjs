@@ -7040,6 +7040,19 @@ const openNew = async (page) => {
   await page.getByRole('button', { name: /^\+?\s*(New|नया)$/ }).click();
   await page.getByRole('menuitem').first().waitFor({ timeout: 5000 });
 };
+// C694: made-up invitations for "Who can join", taken away again after the picture.
+const joinScreenDone = () => db.pg.query(`delete from control.family_invitations where email like '%@example.org'`);
+const joinScreen = async (page) => {
+  await joinScreenDone();
+  await db.pg.query(`insert into control.family_invitations (email, invited_by, created_at) values
+    ('meena.parent@example.org', '${PEOPLE.founder.sub}', now() - interval '3 days'),
+    ('a.very.long.family.address.for.testing@example.org', '${PEOPLE.founder.sub}', now() - interval '1 day'),
+    ('ravi.parent@example.org', '${PEOPLE.founder.sub}', now())`);
+  // The table's trigger fills joined_at from the accounts on insert, so one is marked joined after it.
+  await db.pg.query(`update control.family_invitations set joined_at = now() - interval '2 days' where email = 'meena.parent@example.org'`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-invitations]').waitFor();
+};
 const speak = (language) => async (page) => {
   const drawer = page.locator('[data-shell-drawer]');
   const openIt = isPhone(page) && (await page.locator('[data-shell-menu-button]').count()) > 0 && !(await drawer.isVisible());
@@ -8560,6 +8573,9 @@ const SCREENS = [
   // Control → Family: counts only.
   ['founder', 'control-apps', '/control/apps'],
   ['founder', 'control-family', '/control/family'],
+  // Control → Family → Who can join (C694): the switch and a few made-up invitations, one of them joined.
+  ['founder', 'control-family-join', '/control/family?tab=join', joinScreen, joinScreenDone],
+  ['founder', 'control-family-join-hindi', '/control/family?tab=join', async (page) => { await joinScreen(page); await speak('हिन्दी')(page); }, async (page) => { await joinScreenDone(); await backToEnglish(page); }],
   // Control → Family → People (C230-V): the families, for the founder with the authenticator.
   ['founder', 'control-family-people', '/control/family/people'],
   // m1-7 end

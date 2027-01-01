@@ -31,7 +31,7 @@ function saveEmail(email: string | null) {
 // `next`: the one page a sign-in may return to (connecting an assistant, docs/51); anything else goes home.
 export function FamilySignIn({ w, lang, next }: { w: Words; lang: Lang; next?: string }) {
   const router = useRouter();
-  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [step, setStep] = useState<'email' | 'code' | 'not_invited'>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -63,6 +63,8 @@ export function FamilySignIn({ w, lang, next }: { w: Words; lang: Lang; next?: s
     const r = await familyApi('/api/family/auth/verify', 'POST', { code, keepSignedIn: keep });
     if (!r.ok) {
       setBusy(false);
+      // Not a mistake of the parent's (C694): a calm panel in place of the code, never a red error.
+      if (r.error === 'not_invited') return setStep('not_invited');
       if (r.error === 'start_again') setStep('email');
       return setError(errorWords(w, r.error));
     }
@@ -75,11 +77,32 @@ export function FamilySignIn({ w, lang, next }: { w: Words; lang: Lang; next?: s
       <div className="flex justify-end">
         <LanguageSwitch lang={lang} w={w} />
       </div>
-      <div>
-        <h1 className="text-3xl font-extrabold text-slate">{w['fam.signIn.title']}</h1>
-        <p className="mt-2 text-base text-slate/80">{step === 'email' ? w['fam.signIn.lead'] : fill(w['fam.signIn.codeSent'], { email })}</p>
-      </div>
-      {step === 'email' ? (
+      {step !== 'not_invited' && (
+        <div>
+          <h1 className="text-3xl font-extrabold text-slate">{w['fam.signIn.title']}</h1>
+          <p className="mt-2 text-base text-slate/80">{step === 'email' ? w['fam.signIn.lead'] : fill(w['fam.signIn.codeSent'], { email })}</p>
+        </div>
+      )}
+      {step === 'not_invited' ? (
+        <section role="status" data-not-invited className="flex flex-col gap-4 rounded-2xl border border-slate/15 bg-white p-5">
+          <h1 className="text-2xl font-extrabold text-slate">{w['fam.signIn.invite.title']}</h1>
+          <p className="text-base text-slate/80">{w['fam.signIn.invite.line']}</p>
+          <a href="/contact" className="inline-flex min-h-[44px] items-center self-start font-semibold text-ink underline underline-offset-4">
+            {w['fam.signIn.invite.contact']}
+          </a>
+          <Button
+            type="button"
+            className="w-full"
+            onClick={() => {
+              setEmail('');
+              saveEmail(null);
+              setStep('email');
+            }}
+          >
+            {w['fam.signIn.otherEmail']}
+          </Button>
+        </section>
+      ) : step === 'email' ? (
         <form
           className="flex flex-col gap-4"
           onSubmit={(e) => {
