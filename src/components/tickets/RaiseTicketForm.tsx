@@ -7,7 +7,7 @@ import { InfoTip } from '@/components/app-ui/InfoTip';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
-import { MODULE_REGISTRY } from '@/lib/contracts/modules';
+import { MODULE_REGISTRY, type ModuleId } from '@/lib/contracts/modules';
 import { isTicketCategory, TICKET_CATEGORIES, TICKET_CATEGORY_LABEL, TICKET_LIMITS, TICKET_SCREENSHOTS_PER_TICKET, type TicketSummary } from '@/lib/contracts/tickets';
 import { ALERT, NOTE, PRIMARY, SECONDARY, screenshotProblem, size } from './ticket-ui';
 import type { TicketRoutes, TicketsApi } from './tickets-api';
@@ -18,7 +18,7 @@ const BUILT_MODULES = MODULE_REGISTRY.filter((m) => m.status === 'live' || m.sta
 // Raise a ticket (C126): what it is about, a subject, what happened, and
 // up to five screenshots. The ticket is raised first; screenshots are added
 // to it after, so a screenshot that fails never loses the ticket.
-export function RaiseTicketForm({ api, routes, initialRaised, steps = ['', '', '', ''] }: { api: TicketsApi; routes: TicketRoutes; steps?: readonly [string, string, string, string]; initialRaised?: { ticket: TicketSummary; notAdded: string[] } }) {
+export function RaiseTicketForm({ api, routes, initialRaised, steps = ['', '', '', ''], hidden = [] }: { hidden?: readonly ModuleId[]; api: TicketsApi; routes: TicketRoutes; steps?: readonly [string, string, string, string]; initialRaised?: { ticket: TicketSummary; notAdded: string[] } }) {
   const [category, setCategory] = useState('');
   const [moduleId, setModuleId] = useState('');
   const [subject, setSubject] = useState('');
@@ -113,7 +113,7 @@ export function RaiseTicketForm({ api, routes, initialRaised, steps = ['', '', '
         <Step n={2} title={steps[1]}>
           <Select id="ticket-module" label="Which part of the app? (optional)" value={moduleId} onChange={(e) => setModuleId(e.target.value)}>
             <option value="">Not sure / general</option>
-            {BUILT_MODULES.map((m) => (
+            {BUILT_MODULES.filter((m) => !hidden.includes(m.id)).map((m) => (
               <option key={m.id} value={m.id}>
                 {m.label}
               </option>
