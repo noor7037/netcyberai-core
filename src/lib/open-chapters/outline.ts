@@ -25,7 +25,7 @@ export interface ChapterOutline {
 }
 
 // Chemical equations stand between double braces for the reader to typeset; a page of text prints them as they are.
-const plain = (s: Said) => s.en.replace(/\{\{eq:([^}]+)\}\}/g, '$1').trim();
+const plain = (s: Said) => s.en.replace(/\{\{eq:([^}]+)\}\}/g, (_all, eq: string) => eq).trim();
 
 export function chapterOutline(file: string): ChapterOutline {
   const c = JSON.parse(readFileSync(path.join(process.cwd(), 'reader/content', `${file}.json`), 'utf8')) as ChapterFile;

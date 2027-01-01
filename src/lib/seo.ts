@@ -69,7 +69,7 @@ export const pageMeta = {
   },
   openChapters: {
     path: '/topperroot/chapters',
-    title: 'Free Interactive Chapters, Class 1 to 10 and Class 12',
+    title: 'One Free Chapter for Each Class, No Sign-in',
     description:
       'Open one full chapter for your child’s class without signing in: lessons, labs, diagrams and questions in English and Hindi, following the NCERT book.',
   },

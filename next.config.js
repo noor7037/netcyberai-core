@@ -253,6 +253,7 @@ const nextConfig = {
       '/hi',
       '/hi/:path*',
       '/topperroot',
+      '/topperroot/:path*',
       '/school-app',
       '/teacher-app',
       '/register-school',
