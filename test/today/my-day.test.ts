@@ -43,6 +43,8 @@ beforeAll(async () => {
   db = await createTestDb();
   // The setup checklist counts class-subjects with a syllabus map (W14-I); this small database has not the real table.
   await db.pg.exec(`create table syllabus_units (school_id uuid not null, class_id uuid not null, subject_id uuid not null); grant select on syllabus_units to app_user, nca_super;`);
+  // C686: today's line of the classwork log, and the order classes are listed in, for the "Today's class" card.
+  await db.pg.exec(`create table syllabus_progress (school_id uuid not null, class_id uuid not null, subject_id uuid not null, topic text not null, status text not null, date date not null, unit_id uuid, note text); grant select on syllabus_progress to app_user, nca_super;`);
   // C570: Automation's cards (the real table is made by its migration, and counted in test/today/automation-card.test.ts).
   await db.pg.exec(`create table automation_cards (card_id uuid primary key default gen_random_uuid(), school_id uuid not null, student_id uuid not null, class_id uuid not null, for_user_id uuid, state text not null default 'open', evidence jsonb not null default '{}'); grant select on automation_cards to app_user, nca_super;`);
   // C578: the small test database has stubs of some tables; the columns and tables the new cards read, as the migrations make them.
@@ -122,8 +124,8 @@ describe('the contract', () => {
   });
 
   it('a module switched off takes its cards away (docs/19 rule 7); tickets are always on', () => {
-    expect(providersFor('teacher', ents({ attendance: { enabled: false } })).map((p) => p.type).sort()).toEqual(['automation-absent-streak', 'complaints-overdue', 'covers-released', 'covers-today', 'flags-own-classes', 'followups-open', 'homework-to-check', 'marks-to-enter', 'replies-waiting', 'tickets-waiting', 'timetable-today', 'tomorrow-events', 'tomorrow-exams', 'tomorrow-holiday', 'tomorrow-ptm'].sort());
-    expect(providersFor('teacher', ents({ attendance: { enabled: false }, timetable: { enabled: false }, pulse: { enabled: false }, homework: { enabled: false }, communication: { enabled: false }, proxy: { enabled: false }, 'early-warning': { enabled: false }, complaints: { enabled: false }, exams: { enabled: false }, automation: { enabled: false }, ptm: { enabled: false }, events: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
+    expect(providersFor('teacher', ents({ attendance: { enabled: false } })).map((p) => p.type).sort()).toEqual(['automation-absent-streak', 'complaints-overdue', 'covers-released', 'covers-today', 'flags-own-classes', 'followups-open', 'homework-to-check', 'lessons-today', 'marks-to-enter', 'replies-waiting', 'tickets-waiting', 'timetable-today', 'tomorrow-events', 'tomorrow-exams', 'tomorrow-holiday', 'tomorrow-ptm'].sort());
+    expect(providersFor('teacher', ents({ academics: { enabled: false }, attendance: { enabled: false }, timetable: { enabled: false }, pulse: { enabled: false }, homework: { enabled: false }, communication: { enabled: false }, proxy: { enabled: false }, 'early-warning': { enabled: false }, complaints: { enabled: false }, exams: { enabled: false }, automation: { enabled: false }, ptm: { enabled: false }, events: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
     expect(providersFor('accountant', ents({ fees: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
     expect(providersFor('principal', ents({ fees: { enabled: false }, communication: { enabled: false } })).map((p) => p.type)).toEqual(['attendance-school', 'attendance-requests', 'followups-open', 'consent-waiting', 'complaints-overdue', 'tickets-waiting', 'leave-waiting', 'periods-uncovered', 'covers-not-needed', 'flags-no-action', 'checkup-attention', 'checkup-not-run', 'grading-scheme', 'results-ready', 'admissions-follow-up', 'data-check-answers', 'qualifications-ending', 'timetable-draft', 'setup-checklist', 'certificates-waiting', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday', 'done-today']);
     expect(providersFor('principal', ents({}, 'suspended')).map((p) => p.type)).toEqual(['tickets-waiting']);
@@ -139,6 +141,16 @@ describe('each role’s day, counted from the school’s own rows', () => {
     expect(mine[0]).toMatchObject({ state: 'todo', count: 3, total: 3, subject: '5-A', href: `/app/attendance?class=${classOwn}` });
     expect(card(d.cards, 'tickets-waiting')).toMatchObject({ count: 1 });
     expect(d.cards.some((c) => ['consent-waiting', 'fees-overdue', 'fees-due-today', 'attendance-school', 'messages-held'].includes(c.type))).toBe(false);
+  });
+
+  it('teacher: one card for today’s classes, opening the first not written, done when all are; none on a Sunday (C686)', async () => {
+    const own = (await db.platform((q) => q.query(`select ts.subject_id from teacher_subjects ts where ts.class_id = $1`, [classOwn]))).rows[0].subject_id as string;
+    await db.platform((q) => q.query(`insert into subjects (subject_id, school_id, name) values ($1, $2, 'Maths')`, [own, A]));
+    expect(card((await day('teacher', teacher)).cards, 'lessons-today')).toMatchObject({ state: 'todo', count: 1, total: 1, subject: '5-A Maths', href: `/app/today-class?class=${classOwn}&subject=${own}` });
+    expect(card((await day('teacher', teacher, ents(), A, true)).cards, 'lessons-today')).toBeUndefined();
+    await db.platform((q) => q.query(`insert into syllabus_progress (school_id, class_id, subject_id, topic, status, date) values ($1, $2, $3, 'Halves', 'taught', (now() at time zone 'Asia/Kolkata')::date)`, [A, classOwn, own]));
+    expect(card((await day('teacher', teacher)).cards, 'lessons-today')).toMatchObject({ state: 'done', count: 1, href: '/app/today-class' });
+    await db.platform((q) => q.query(`delete from syllabus_progress`));
   });
 
   it('a teacher who teaches a class through a subject gets that class, not the other teacher’s', async () => {

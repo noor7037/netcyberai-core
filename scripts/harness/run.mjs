@@ -38,6 +38,7 @@ import { clearMarking, MK, routeScriptPictures, seedMarking } from './marking-se
 import { markingScreens } from './marking-screens.mjs';
 import { bubbleScreens } from './bubble-screens.mjs';
 import { checkScreens } from './check-screens.mjs';
+import { todayClassScreens } from './today-class-screens.mjs';
 import { onlineScreens } from './online-screens.mjs';
 import { paperScreens } from './paper-screens.mjs';
 import { clearOutputs, seedOutputs } from './outputs-seed.mjs';
@@ -8335,6 +8336,8 @@ const SCREENS = [
   ...markingScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, base: () => base, secret: () => secret, cookieFor, speak, backToEnglish }),
   // AQ-3 (C364): bubble sheets: the panel, printing, a printed sheet read back from a file and from the camera, the review.
   ...checkScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, speak, backToEnglish }),
+  // C686: "Today's class", the teacher's one card after a lesson.
+  ...todayClassScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, CLASS_5A, speak, backToEnglish }),
   ...bubbleScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, base: () => base, secret: () => secret, cookieFor, speak, backToEnglish }),
   // am-3 end
   // aq-2 begin

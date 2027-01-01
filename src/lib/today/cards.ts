@@ -741,6 +741,25 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     },
   },
   // c578 school a end
+  // c686 begin
+  {
+    // "Today's class" (C686): the teacher's lessons of today with nothing recorded yet. The card opens the first of
+    // them, where what was taught, the homework and the message to parents are written in one place.
+    type: 'lessons-today',
+    moduleId: 'academics',
+    roles: ['teacher'],
+    async load(db, ctx) {
+      if (ctx.sunday) return [];
+      const { lessonsToWrite } = await import('@/lib/academics/today-class');
+      const { indiaDate } = await import('@/lib/time/india');
+      const { total, left } = await lessonsToWrite(db as never, ctx, indiaDate());
+      if (total === 0) return [];
+      if (left.length === 0) return [{ id: 'lessons-today', type: 'lessons-today', moduleId: 'academics', state: 'done', count: total, total, href: '/app/today-class' }];
+      const next = left[0];
+      return [{ id: 'lessons-today', type: 'lessons-today', moduleId: 'academics', state: 'todo', count: left.length, total, subject: next.name, href: `/app/today-class?class=${next.classId}&subject=${next.subjectId}` }];
+    },
+  },
+  // c686 end
 ];
 
 // Which providers are this person's: their role, and a module the school has on.

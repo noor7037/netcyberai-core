@@ -49,6 +49,7 @@ export const CLOSED_TO_ASSISTANTS: ReadonlySet<string> = new Set([
   // Search by typed text only (D1): see FREE_TEXT.
   'students/search',
   'search',
+  'today-class', // C686: a teacher's own screen; the syllabus, homework and Pulse routes already answer the same
 ]);
 export const CLOSED_NET = /(export|download|bank|file|upload|photo|qr|pdf|csv|sheet|payslip|password|consent|whatsapp|payroll|presence|verification|certificate)/i;
 
