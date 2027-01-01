@@ -7,6 +7,9 @@ import { cardsFrom, matchedKeys, photoKey } from './id-list';
 import { readStudentList } from './list/columns';
 import { cgpaOf, indicative, percentageReport, type PercentInput } from './percentage';
 
+const rs = (n: string) => `₹${n}`;
+const pc = (n: number) => `${n}%`;
+
 describe('a fee reminder', () => {
   const r: Reminder = { student: 'Diya Nair', className: '5 A', amount: '4500', due: '2027-01-10', about: 'January', phone: '98111 22233' };
   const school = { name: 'Sunrise Public School', nameHi: '', upi: 'sunrise@upi', phone: '0180 000 0000' };
@@ -15,9 +18,9 @@ describe('a fee reminder', () => {
   });
   it('names the child, the amount and the date, and offers time', () => {
     const en = reminderText(r, school, 'en', 'before');
-    for (const x of ['Diya Nair (Class 5 A)', 'January fee of ₹4,500', '10/01/2027', 'already paid, thank you', 'a little more time', '0180 000 0000', 'sunrise@upi', 'Sunrise Public School']) expect(en).toContain(x);
+    for (const x of ['Diya Nair (Class 5 A)', `January fee of ${rs('4,500')}`, '10/01/2027', 'already paid, thank you', 'a little more time', '0180 000 0000', 'sunrise@upi', 'Sunrise Public School']) expect(en).toContain(x);
     const hi = reminderText(r, school, 'hi', 'before');
-    for (const x of ['कक्षा 5 A', 'जनवरी की फ़ीस ₹4,500', 'थोड़ा और समय']) expect(hi).toContain(x);
+    for (const x of ['कक्षा 5 A', `जनवरी की फ़ीस ${rs('4,500')}`, 'थोड़ा और समय']) expect(hi).toContain(x);
     expect(reminderText(r, school, 'both', 'before')).toBe(`${hi}\n\n${en}`);
   });
   it('never threatens, whatever the date', () => {
@@ -34,7 +37,7 @@ describe('a fee reminder', () => {
     expect(reminderHref('', 'x')).toBe('https://wa.me/?text=x');
   });
   it('makes one for each family that owes, and says what is missing', () => {
-    const rows = remindersFrom(readStudentList([['Name', 'Class', 'Amount due', 'Mobile', 'Due date'], ['Diya Nair', '5 A', '4,500', '98111 22233', '15-Jan-2027'], ['Kabir Singh', '5 A', '0', '98111 22234', ''], ['Meera Pillai', '5 A', '', '98111 22235', ''], ['Rohan Das', '5 A', '₹2000', '', '15/01/2027']]), { due: '2027-01-10', about: '' });
+    const rows = remindersFrom(readStudentList([['Name', 'Class', 'Amount due', 'Mobile', 'Due date'], ['Diya Nair', '5 A', '4,500', '98111 22233', '15-Jan-2027'], ['Kabir Singh', '5 A', '0', '98111 22234', ''], ['Meera Pillai', '5 A', '', '98111 22235', ''], ['Rohan Das', '5 A', rs('2000'), '', '15/01/2027']]), { due: '2027-01-10', about: '' });
     expect(rows.map((x) => [x.r.student, x.problem, x.r.due])).toEqual([['Diya Nair', '', '2027-01-15'], ['Meera Pillai', 'No amount', expect.any(String)], ['Rohan Das', 'No mobile number', '2027-01-15']]);
     expect(remindersCsv([{ ...r, student: '=1+1' }], () => 'a\nb').split('\n')[1]).toMatch(/^"?'=1\+1/);
   });
@@ -86,14 +89,14 @@ describe('a percentage and a CGPA', () => {
   const run = (p: Partial<PercentInput>) => percentageReport({ ...PERCENTAGE_EXAMPLE, ...p });
   const stats = (p: Partial<PercentInput>) => run(p).report!.sections.find((s) => s.kind === 'stats')!.items.map((i) => i.value);
   it('works out marks, by total and by subject', () => {
-    expect(stats({ mode: 'total' })).toEqual(['82.4%', 'A2', '9.0']);
-    expect(stats({ mode: 'subjects' })).toEqual(['82.4%', 'A2', '9.0']);
-    expect(stats({ mode: 'total', scale: 'A:80, B:60, C:0' })).toEqual(['82.4%', 'A']);
+    expect(stats({ mode: 'total' })).toEqual([pc(82.4), 'A2', '9.0']);
+    expect(stats({ mode: 'subjects' })).toEqual([pc(82.4), 'A2', '9.0']);
+    expect(stats({ mode: 'total', scale: 'A:80, B:60, C:0' })).toEqual([pc(82.4), 'A']);
   });
   it('uses CBSE’s own formula for a CGPA', () => {
     expect(indicative(8.6)).toBe(81.7);
     expect(cgpaOf([9, 8, 10, 9, 8])).toBe(8.8);
-    expect(stats({ mode: 'grades', grades: ['A2', 'B1', 'A1', 'A2', 'B1'] })).toEqual(['8.8', '83.6%']);
+    expect(stats({ mode: 'grades', grades: ['A2', 'B1', 'A1', 'A2', 'B1'] })).toEqual(['8.8', pc(83.6)]);
   });
   it('says what is wrong in place of a wrong answer', () => {
     expect(run({ mode: 'total', got: '600' }).errors).toHaveLength(1);

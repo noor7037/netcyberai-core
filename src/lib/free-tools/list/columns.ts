@@ -75,7 +75,7 @@ const RULES: [ListKey | null, RegExp][] = [
 const spaced = (s: string) =>
   s
     .normalize('NFC')
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([a-z])([A-Z])/g, (_, a: string, b: string) => `${a} ${b}`)
     .toLowerCase()
     .replace(/[’']s?\b/g, '')
     .replace(/[^\p{L}\p{M}\p{N}#]+/gu, ' ')

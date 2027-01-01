@@ -319,7 +319,7 @@ export interface CorrectionLetter {
 }
 
 export const LETTER_TITLE = 'Request to confirm your child’s details';
-export const LETTER_CHOICES = ['School record is correct', 'Aadhaar is correct', 'Neither — the correct details are:'];
+export const LETTER_CHOICES = ['School record is correct', 'Aadhaar is correct', 'Neither. The correct details are:'];
 
 export function correctionLetter(c: CheckedStudent): CorrectionLetter {
   const s = c.student;

@@ -116,7 +116,7 @@ describe('student data check: results and letters', () => {
     const a3 = correctionLetter(checked[2]);
     expect(a3.salutation).toBe('Dear Meena Sen,');
     expect(a3.fields).toEqual([{ label: 'Date of birth', school: '05-04-2015', aadhaar: '04-05-2015', finding: 'Day and month swapped' }]);
-    expect(a3.choices).toEqual(['School record is correct', 'Aadhaar is correct', 'Neither — the correct details are:']);
+    expect(a3.choices).toEqual(['School record is correct', 'Aadhaar is correct', 'Neither. The correct details are:']);
     expect(correctionLetter(checked[3]).salutation).toBe('Dear parent or guardian,');
     expect(lettersFor(checked, '5A').map((l) => l.admissionNo)).toEqual(['ADM-2']);
     expect(mismatchClasses(checked)).toEqual(['4A', '5A', '5B']);

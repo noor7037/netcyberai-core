@@ -1,22 +1,22 @@
-import type { ReportStat, ReportTone, ToolReport } from '@/lib/free-tools/report';
+import type { ReportSchool, ReportStat, ReportTone, ToolReport } from '@/lib/free-tools/report';
 import { DEFAULT_ACCENT, INK, Pen, SOFT, hasGlyphs, safeAccent, textWidth, tint, type FontId, type Run, type Sheet } from '@/lib/certificates/sheet/ops';
 
 // A calculator's report as A4 pages drawn with the same pen as the school documents: real text that can be searched
 // and copied, sharp at any size, and a small file. Everything is measured here, so a table breaks between rows and a
 // heading never stands alone at the foot of a page.
 
-const W = 210;
-const H = 297;
-const L = 16;
-const R = W - 16;
+export const W = 210;
+export const H = 297;
+export const L = 16;
+export const R = W - 16;
 const TOP = 15;
 const BOTTOM = H - 17;
-const WIDTH = R - L;
+export const WIDTH = R - L;
 
 const TONE: Record<ReportTone, string> = { good: '#04694B', warn: '#8A3E0C', bad: '#991B1B', neutral: INK };
-const mm = (size: number) => size * 0.3528;
+export const mm = (size: number) => size * 0.3528;
 // Two marks the print fonts do not hold.
-const plain = (s: string) => s.replace(/→/g, '–').replace(/≥/g, 'at least ').replace(/≤/g, 'at most ');
+export const plain = (s: string) => s.replace(/→/g, '–').replace(/≥/g, 'at least ').replace(/≤/g, 'at most ');
 
 export interface ReportMeta {
   generatedOn: string;
@@ -37,7 +37,7 @@ const reportTexts = (r: ToolReport): string[] => [
 // with the device's own fonts instead (report-canvas.ts), so no name is ever printed as empty boxes.
 export const canDraw = (r: ToolReport): boolean => reportTexts(r).every((t) => hasGlyphs(plain(t), 'sans') && hasGlyphs(plain(t), 'sansB'));
 
-class Pages {
+export class Pages {
   done: Pen[] = [];
   p = new Pen();
   y = TOP;
@@ -163,10 +163,9 @@ function table(g: Pages, columns: string[], rows: string[][], numeric: boolean[]
   g.y += 3;
 }
 
-// The logo is drawn only when the school has one: a report is not a certificate, so it carries no crest.
-export function reportSheets(report: ToolReport, meta: ReportMeta): Sheet[] {
-  const g = new Pages(safeAccent(meta.accent || DEFAULT_ACCENT), plain(report.title));
-  const s = report.school;
+// The school's name and lines above a rule. The logo is drawn only when the school has one: a report is not a
+// certificate, so it carries no crest.
+export function schoolHead(g: Pages, s: ReportSchool | undefined) {
   if (s) {
     const side = s.logo ? 15 : 0;
     g.p.image(L, g.y, 15, 15, s.logo);
@@ -179,6 +178,11 @@ export function reportSheets(report: ToolReport, meta: ReportMeta): Sheet[] {
   }
   g.p.line(L, g.y, R, g.y, g.accent, 0.45);
   g.y += 9;
+}
+
+export function reportSheets(report: ToolReport, meta: ReportMeta): Sheet[] {
+  const g = new Pages(safeAccent(meta.accent || DEFAULT_ACCENT), plain(report.title));
+  schoolHead(g, report.school);
   for (const l of g.p.wrap([{ t: plain(report.title), font: 'serifB' }], 20, WIDTH)) {
     g.p.runs(L, g.y, l, { size: 20, fill: g.accent });
     g.y += 8;

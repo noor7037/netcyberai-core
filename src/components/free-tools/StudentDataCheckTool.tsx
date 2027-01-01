@@ -8,6 +8,8 @@ import { withSchool } from '@/lib/free-tools/report';
 import { hasProfile } from '@/lib/free-tools/school-profile';
 import { lettersFor, mismatchClasses, mismatchesCsv, studentsWithMismatch, type CorrectionLetter } from '@/lib/free-tools/student-data-check';
 import { checkList, fixListCsv, importReadyCsv, listReport } from '@/lib/free-tools/student-list';
+import { sheetsToPdf } from '@/lib/certificates/sheet/browser';
+import { canDrawLetters, letterSheets } from '@/lib/pdf/school-papers';
 import { downloadBlob, safeFilename } from '@/lib/pdf/browser';
 import { indiaDate } from '@/lib/time/india';
 import { ListInput } from './ListInput';
@@ -72,8 +74,9 @@ export function StudentDataCheckTool() {
     setBusy(true);
     setLetterMsg('');
     try {
-      const { lettersPdf: make } = await import('@/lib/pdf/letter-canvas');
-      const blob = await make(letters, { school, dateLine, signOff });
+      const meta = { school, dateLine, signOff };
+      // Real text on vector pages; a name in a script the print fonts lack is drawn by this device instead.
+      const blob = canDrawLetters(letters, meta) ? await sheetsToPdf(letterSheets(letters, meta), 'Correction letters') : await (await import('@/lib/pdf/letter-canvas')).lettersPdf(letters, meta);
       downloadBlob(blob, safeFilename(`Correction letters ${letterClass}`, 'pdf'));
     } catch (e) {
       setLetterMsg((e as Error).message || 'The PDF could not be made in this browser. Print the letters instead.');

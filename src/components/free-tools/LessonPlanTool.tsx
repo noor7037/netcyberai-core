@@ -30,6 +30,8 @@ import {
   type Worksheet,
 } from '@/lib/free-tools/lesson-plan';
 import { withSchool, type ReportSchool } from '@/lib/free-tools/report';
+import { canDrawWorksheet, worksheetSheets } from '@/lib/pdf/school-papers';
+import { sheetsToPdf } from '@/lib/certificates/sheet/browser';
 import { downloadBlob, safeFilename, shareFile } from '@/lib/pdf/browser';
 import { usePrint } from './PrintPortal';
 import { btn, btnQuiet, btnSolid } from './ReportActions';
@@ -324,8 +326,9 @@ export function LessonPlanTool() {
     setWsBusy(true);
     setWsMsg('');
     try {
-      const { worksheetPdf } = await import('@/lib/pdf/worksheet-canvas');
-      const blob = await worksheetPdf(own ? ws : { ...ws, title: `Example: ${ws.title}` }, school);
+      const sheet = own ? ws : { ...ws, title: `Example: ${ws.title}` };
+      // Real text on vector pages; words in a script the print fonts lack are drawn by this device instead.
+      const blob = canDrawWorksheet(sheet, school) ? await sheetsToPdf(worksheetSheets(sheet, school), sheet.title) : await (await import('@/lib/pdf/worksheet-canvas')).worksheetPdf(sheet, school);
       const name = safeFilename(own ? `Worksheet ${lesson.topic}` : 'Worksheet example', 'pdf');
       const shared = window.matchMedia('(pointer: coarse)').matches && (await shareFile(blob, name, ws.title));
       if (!shared) downloadBlob(blob, name);
