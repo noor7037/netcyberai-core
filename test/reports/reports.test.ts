@@ -66,7 +66,7 @@ const picked = (fact: FactResult | undefined, pick: ReportAgrees['pick']): numbe
   !fact ? undefined : pick === 'value' ? fact.value : pick === 'total' ? fact.total : pick === 'count' ? fact.count : fact.parts?.find((p) => p.key === pick.part)?.value;
 
 const NO_METHOD = { cash: 0, upi: 0, cheque: 0, card: 0, netbanking: 0, online: 0 };
-const NO_STATE = { queued: 0, uncertain: 0, sent: 0, delivered: 0, read: 0, failed: 0, held: 0 };
+const NO_STATE = { queued: 0, uncertain: 0, sent: 0, delivered: 0, read: 0, failed: 0, held: 0, withdrawn: 0 };
 
 beforeAll(async () => {
   db = await startSchool();
@@ -180,7 +180,7 @@ describe('each report says the school’s own rows, counted here by hand (30 day
       { day: day(1), ...NO_STATE, read: 1, all: 1 },
       { day: day(0), ...NO_STATE, queued: 1, delivered: 1, held: 1, all: 3 },
     ]);
-    expect(r.total).toEqual({ day: null, queued: 1, uncertain: 0, sent: 1, delivered: 2, read: 1, failed: 1, held: 2, all: 8 });
+    expect(r.total).toEqual({ day: null, queued: 1, uncertain: 0, sent: 1, delivered: 2, read: 1, failed: 1, held: 2, withdrawn: 0, all: 8 });
     // No name and no number: nothing of a parent or a child is in the answer. The email is not a WhatsApp message.
     expect(JSON.stringify(r)).not.toMatch(/9000000001|9000000006|Anita|Fatima|Asha|Farah/);
     for (const row of [...r.rows, r.total!]) expect(Object.keys(NO_STATE).reduce((a, s) => a + Number(row[s]), 0), String(row.day)).toBe(row.all);
@@ -287,8 +287,8 @@ describe('each report’s total equals the dashboard’s number for the same day
 
   it('for the principal: today, 7 days, 30 days and two dates of their own', async () => {
     const perSpan = REPORTS.reduce((n, d) => n + d.agrees.length, 0);
-    // Collection 3, dues 2, attendance by class 6, absentees 1, homework 5, Daily Pulse 5, messages 10.
-    expect(perSpan).toBe(32);
+    // Collection 3, dues 2, attendance by class 6, absentees 1, homework 5, Daily Pulse 5, messages 11.
+    expect(perSpan).toBe(33);
     for (const [name, range] of [['today', days('today')], ['7 days', days('7d')], ['30 days', days('30d')], ['two dates', { from: day(44), to: day(2) }], ['long ago', { from: day(300), to: day(200) }]] as [string, FactRange][]) {
       expect(await compare(principal, range, name), name).toBe(perSpan);
     }

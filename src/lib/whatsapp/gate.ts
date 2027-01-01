@@ -1,4 +1,5 @@
 import { randomUUID } from 'crypto';
+import { ABSENT_TEMPLATE, MAY_HAVE_REACHED, afterAbsenceMessage, markMessageStop } from '@/lib/attendance/absence-messages';
 import { openSealedParams } from './sealed-params';
 import type { PoolClient } from 'pg';
 import { SEND_MAX_ATTEMPTS, classifySendFailure, gaveUpReason, sendRetryDelaySeconds } from '@/lib/jobs/policy';
@@ -39,7 +40,10 @@ export type CommStatus =
   | 'blocked_consent'
   | 'blocked_budget'
   | 'blocked_quiet_hours'
-  | 'blocked_no_template';
+  | 'blocked_no_template'
+  // What the message says stopped being true before it went (C713: an attendance mark put right). Nobody missed a
+  // message, so no count of held or failed messages has it.
+  | 'withdrawn';
 
 export interface SendWhatsAppMessageParams {
   schoolId: string;
@@ -57,6 +61,8 @@ export interface SendWhatsAppMessageParams {
   parentId?: string | null;
   // The language to send in (C184). English when not given, or when the template has no approved version in it.
   language?: TemplateLanguage;
+  // The outbox keeps the message until this moment at the earliest (C713). Not for a message sent at once.
+  notBefore?: Date;
   // Set by the outbox only (C185): the queued row this send is for. Its outcome is written onto that row.
   queuedLogId?: string;
 }
@@ -479,14 +485,14 @@ export async function queueWhatsAppMessage(client: PoolClient, queue: QueueLike,
   const now = at();
   const r = await prepare(client, params, {}, { createdAt: now, now, queueing: true });
   if ('logId' in r) return { ...r, jobKey: null };
-  const notBefore = 'wait' in r ? r.until : now;
+  const notBefore = new Date(Math.max(now.getTime(), params.notBefore?.getTime() ?? 0, 'wait' in r ? r.until.getTime() : 0));
   const logId = randomUUID();
   await client.query(
     `insert into communication_log (log_id, school_id, to_phone, channel, template_name, billing_category, billable, est_cost_paise, gst_paise, cost_basis, status, dedupe_key, student_id, parent_id, purpose, language, template_params, not_before, created_at, staff_user_id)
      values ($13, $1, $2, 'whatsapp', $3, $4, false, 0, 0, 'not_billable', 'queued', $5, $6, $7, $8, $9, $10, $11, $12, $14)`,
     [params.schoolId, params.toPhone, params.templateName, await templateCategory(client, params.schoolId, params.templateName), params.dedupeKey, params.studentId, params.parentId ?? null, params.purpose, params.language ?? 'en', JSON.stringify(params.templateParams), notBefore.toISOString(), now.toISOString(), logId, params.staffUserId ?? null]
   );
-  await queue.enqueue(client, { type: WHATSAPP_SEND_JOB, idempotencyKey: jobKey(logId, 0), schoolId: params.schoolId, maxAttempts: 3, payload: { logId }, ...('wait' in r ? { runAt: r.until } : {}) });
+  await queue.enqueue(client, { type: WHATSAPP_SEND_JOB, idempotencyKey: jobKey(logId, 0), schoolId: params.schoolId, maxAttempts: 3, payload: { logId }, ...(notBefore.getTime() > now.getTime() ? { runAt: notBefore } : {}) });
   return { logId, status: 'queued', reason: null, idempotent: false, providerUsed: null, jobKey: jobKey(logId, 0) };
 }
 
@@ -576,6 +582,15 @@ export async function deliverQueued(deps: DeliverDeps, logId: string): Promise<D
     await db.query(`update communication_log set not_before = $2, sending_at = null where log_id = $1 and status = 'queued'`, [logId, at.toISOString()]);
     await deps.queue.enqueue(db, { type: WHATSAPP_SEND_JOB, idempotencyKey: jobKey(logId, at.getTime()), schoolId, maxAttempts: 3, payload: { logId, attempt: attempts }, runAt: at });
   };
+  // An absence message that went, or may have, while the mark was being put right: the parent is told so (C713). In a
+  // step of its own, after the outcome is kept: an error here must not undo what is known of the message. The job is
+  // then tried again, finds the message gone, and comes back to this step alone.
+  const putRight = () =>
+    deps.platform(async (db) => {
+      const row = (await db.query(`select school_id, template_name, dedupe_key from communication_log where log_id = $1`, [logId])).rows[0];
+      if (!row) return;
+      for (const m of await afterAbsenceMessage(db, { schoolId: row.school_id, templateName: row.template_name, dedupeKey: row.dedupe_key })) await queueWhatsAppMessage(db, deps.queue, m, () => now);
+    });
   // 1. Decide, and mark it as being sent. Committed before the provider is asked.
   const first = await deps.platform(async (db): Promise<{ done: DeliverOutcome } | { params: SendWhatsAppMessageParams; ready: Ready; attempts: number; schoolId: string; text?: string; doc?: DocumentTake | null }> => {
     const row = (await db.query(`select school_id, student_id, staff_user_id, parent_id, purpose, to_phone, template_name, language, template_params, dedupe_key, status::text as status, created_at, attempts, sending_at, not_before, thread_id, body from communication_log where log_id = $1 for update`, [logId])).rows[0];
@@ -605,6 +620,12 @@ export async function deliverQueued(deps: DeliverDeps, logId: string): Promise<D
       await db.query(`update communication_log set sending_at = $2, attempts = attempts + 1, provider = $3 where log_id = $1`, [logId, now.toISOString(), provider.name]);
       const ready = { ready: true, testSchool: t.is_test_fixture as boolean, provider, providerUsed: 'platform_default', fallbackReason: null, category: 'service', rate: null, said: { template: null as never, filled: {} } } satisfies Ready;
       return { params, ready, attempts: row.attempts + 1, schoolId: row.school_id as string, text: row.body as string };
+    }
+    // A message about an attendance mark goes only while the mark still says so (C713).
+    const untrue = await markMessageStop(db, params);
+    if (untrue) {
+      await logAttempt(db, params, 'withdrawn', untrue);
+      return { done: { status: 'withdrawn' as const, reason: untrue } };
     }
     const r = await prepare(db, params, { platformDefaultProvider: deps.provider }, { createdAt: new Date(row.created_at), now });
     if ('passed' in r) throw new Error('unreachable');
@@ -641,7 +662,10 @@ export async function deliverQueued(deps: DeliverDeps, logId: string): Promise<D
     await db.query(`update communication_log set sending_at = $2, attempts = attempts + 1, provider = $3 where log_id = $1`, [logId, now.toISOString(), r.provider.name]);
     return { params, ready: r, attempts: row.attempts + 1, schoolId: row.school_id as string, doc };
   });
-  if ('done' in first) return first.done;
+  if ('done' in first) {
+    if (MAY_HAVE_REACHED.includes(first.done.status)) await putRight();
+    return first.done;
+  }
 
   // 2. Ask the provider. No transaction is open. A message with a document gives its file first (C366).
   let result: { success: boolean; providerMessageId: string | null; errorMessage: string | null };
@@ -691,6 +715,7 @@ export async function deliverQueued(deps: DeliverDeps, logId: string): Promise<D
     const deleted = await deps.storage.remove(key).then(() => true, () => false);
     if (deleted) await deps.platform((db) => documentsGone(db, [doc.pdfId])).catch(() => undefined);
   }
+  if (outcome.status === comm_status_sent && first.params.templateName === ABSENT_TEMPLATE) await putRight();
   return outcome;
 }
 
