@@ -3,3 +3,4 @@ export { weeklyConfidenceBriefDinnerTableQuestions } from '../weekly-confidence-
 export { whyParentsDontCheckSchoolApps } from '../why-parents-dont-check-school-apps';
 export { howToMeasureWhatParentsActuallyOpen } from '../how-to-measure-what-parents-actually-open';
 export { schoolNoticesPaperDiaryToWhatsapp } from '../school-notices-paper-diary-to-whatsapp';
+export { post as ptmInvitationMessageToParents } from '../ptm-invitation-message-to-parents';

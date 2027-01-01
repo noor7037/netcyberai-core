@@ -1,0 +1,181 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'ptm-invitation-message-to-parents',
+  title: 'PTM Invitation Messages for Parents, in Hindi and English',
+  description:
+    'PTM invitation messages to copy in Hindi and English, a time slot for each family, a diary notice, a reminder, and kind words for parents who did not come.',
+  line: 'An invitation with a time on it, a reminder, and words for those who could not come.',
+  keyword: 'PTM invitation message to parents',
+  topic: 'parents',
+  audience: 'class teachers and the school office',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '8 min', label: 'for each family, with a time' },
+  answerFirst:
+    'A PTM invitation works best when it gives one family one time, such as 10:24 am, and says what will be discussed. Send it a week before, remind them the evening before, and always write one good thing about the child. Offer a second time to parents who work that day, and message those who miss it.',
+  atAGlance: [
+    { label: 'First invitation', value: 'Seven days before, with a time slot' },
+    { label: 'Reminder', value: 'The evening before. Two lines are enough' },
+    { label: 'Time for each family', value: 'About 8 minutes, so a class of 40 needs more than five hours for one teacher' },
+    { label: 'What CBSE asks', value: 'Regular meetings, face to face, and not only about marks[^1]' },
+    { label: 'After the meeting', value: 'A message the same day with the one thing you agreed' },
+  ],
+  body: [
+    { type: 'heading', text: 'What should the invitation say?' },
+    {
+      type: 'paragraph',
+      text: '“All parents are requested to attend the PTM on Saturday, 9 to 1” brings a queue at 11 and empty chairs at 9. A parent who has a time can ask for two hours off work, and not a whole day.',
+    },
+    {
+      type: 'message',
+      title: 'Invitation with a time',
+      when: 'Seven days before. One message to one family.',
+      en: 'Dear [parent’s name],\nI would like to meet you about [child’s name], Class [class], on [day and date] at [time], in Room [number]. It will take about 8 minutes.\n\nWe will talk about: how [child’s name] is doing in class, one thing going well, and one thing to work on at home.\n\nIf this time does not suit you, reply with “morning”, “afternoon” or “phone call”.\n[Teacher’s name], class teacher',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम], कक्षा [कक्षा], के बारे में आपसे मिलना है: [दिन और तारीख] को [समय] पर, कमरा नंबर [नंबर] में। करीब 8 मिनट लगेंगे।\n\nहम बात करेंगे कि [बच्चे का नाम] क्लास में कैसा कर रहा/रही है, क्या अच्छा चल रहा है और घर पर किस एक बात पर ध्यान देना है।\n\nयह समय ठीक न हो तो “सुबह”, “दोपहर” या “फ़ोन” लिखकर भेज दें।\n[टीचर का नाम], क्लास टीचर',
+    },
+    {
+      type: 'message',
+      title: 'Reminder',
+      when: 'The evening before, around 7.',
+      en: 'Dear [parent’s name], see you tomorrow at [time], Room [number], about [child’s name]. Please bring the diary. If you cannot come, tell me and we will speak on the phone.\n[Teacher’s name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी, कल [समय] पर कमरा [नंबर] में मिलते हैं, [बच्चे का नाम] के बारे में। डायरी साथ लाइएगा। न आ पाएँ तो बता दें, फ़ोन पर बात कर लेंगे।\n[टीचर का नाम]',
+    },
+    { type: 'heading', text: 'How do you fit 40 families into one Saturday?' },
+    {
+      type: 'example',
+      title: 'Example: one class of 40',
+      given: [
+        { label: 'Families', value: '40' },
+        { label: 'Time for each', value: '8 minutes' },
+        { label: 'School open', value: '9:00 am to 1:00 pm' },
+      ],
+      lines: [
+        { text: 'Time needed', sum: '40 × 8 = 320 minutes, or 5 hours 20 minutes' },
+        { text: 'Time you have, less a 16-minute break', sum: '240 − 16 = 224 minutes' },
+        { text: 'Families you can meet', sum: '224 ÷ 8 = 28' },
+        { text: 'Still to meet', sum: '40 − 28 = 12' },
+      ],
+      result: 'Call 28 on Saturday, and give the other 12 a time after school on three weekdays, four a day.',
+      note: 'An example. Choose the 12 with care: the parents who asked for a weekday, and the children you need more time for.',
+    },
+    {
+      type: 'table',
+      caption: 'The start of a slot sheet',
+      columns: ['Time', 'Child', 'One good thing to say', 'One thing to ask'],
+      rows: [
+        ['9:00', '[Name]', 'Helps others clear up after art', 'Does reading aloud happen at home?'],
+        ['9:08', '[Name]', 'Maths went from 11 to 15 out of 20', 'Who helps with Hindi writing?'],
+        ['9:16', '[Name]', 'Has not missed a day since November', 'Is the journey to school tiring?'],
+        ['9:24', '[Name]', 'Asks the best questions in science', 'What does the child say about sitting at the back?'],
+      ],
+      note: 'The remarks are examples. Fill the third column before the day. If you cannot fill it for a child, watch that child for a week.',
+    },
+    { type: 'heading', text: 'What goes in the diary for parents without WhatsApp?' },
+    {
+      type: 'paragraph',
+      text: 'Some families share one phone, and some phones are out of balance. Delhi’s education council asked its schools to do three things at once for a PTM in 2023: a written invitation, a note in the diary, and a WhatsApp message at least two days before.[^2] It is still good advice.',
+    },
+    {
+      type: 'notice',
+      title: 'Diary slip, bilingual',
+      to: 'To the parents of [child’s name], Class [class]',
+      subject: 'Parent-teacher meeting / अभिभावक-शिक्षक बैठक',
+      body: [
+        'Please meet the class teacher on [day, date] at [time] in Room [number]. Either parent, or a grandparent who looks after the child, is welcome.',
+        'कृपया [दिन, तारीख] को [समय] पर कमरा [नंबर] में क्लास टीचर से मिलें। माता-पिता में से कोई भी, या बच्चे को सँभालने वाले दादा-दादी या नाना-नानी आ सकते हैं।',
+        'Tick one and send it back tomorrow / एक पर निशान लगाकर कल वापस भेजें:   ☐ I will come / आऊँगा   ☐ Another day / किसी और दिन   ☐ Phone call / फ़ोन पर',
+      ],
+      signoff: ['[Teacher’s name]', 'Class teacher', 'Parent’s signature: ____________'],
+    },
+    { type: 'heading', text: 'How do you invite a parent you need to speak to seriously?' },
+    {
+      type: 'paragraph',
+      text: 'Do not write the problem in a message. The child may read it first, and so may a neighbour. Say that it needs more time, and that it can be solved together.',
+    },
+    {
+      type: 'message',
+      title: 'Longer meeting, in private',
+      when: 'For falling marks, many absences or behaviour. Never in a group.',
+      en: 'Dear [parent’s name],\nI would like 20 quiet minutes with you about [child’s name], apart from the PTM. There is nothing to be alarmed about. I have noticed a change and would like to hear what you see at home.\n\nWould [day] at [time] or [day] at [time] suit you? Please come without [child’s name] for the first part.\n[Teacher’s name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\n[बच्चे का नाम] के बारे में PTM से अलग, आराम से 20 मिनट बात करनी है। घबराने की कोई बात नहीं है। मैंने कुछ बदलाव देखा है और जानना है कि घर पर आपको क्या लगता है।\n\n[दिन] को [समय] ठीक रहेगा या [दिन] को [समय]? पहले कुछ मिनट [बच्चे का नाम] के बिना बात करेंगे।\n[टीचर का नाम]',
+    },
+    { type: 'heading', text: 'What do you send to those who could not come?' },
+    {
+      type: 'paragraph',
+      text: 'Some parents miss a PTM because coming costs them a day’s wage. Write to them as if you missed them, and not as if they failed.',
+    },
+    {
+      type: 'message',
+      title: 'We missed you',
+      when: 'The same evening.',
+      en: 'Dear [parent’s name],\nWe missed you today. [Child’s name] is doing well in [one thing]. At home, please help with [one small thing] for ten minutes a day.\n\nCan I call you this week? Tell me a time, evening is fine.\n[Teacher’s name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआज आपसे मुलाक़ात नहीं हो पाई। [बच्चे का नाम] [एक बात] में अच्छा कर रहा/रही है। घर पर रोज़ दस मिनट [एक छोटा काम] करवा दीजिए।\n\nइस हफ़्ते आपको फ़ोन कर लूँ? समय बता दीजिए, शाम भी ठीक है।\n[टीचर का नाम]',
+    },
+    {
+      type: 'message',
+      title: 'Thank you, and what we agreed',
+      when: 'The same evening, to those who came.',
+      en: 'Dear [parent’s name],\nThank you for coming today. We agreed on one thing: [what the parent will do] at home and [what I will do] in class. I will tell you how it is going on [date].\n[Teacher’s name]',
+      hi: 'आदरणीय [अभिभावक का नाम] जी,\nआज आने के लिए धन्यवाद। हमने एक बात तय की: घर पर [अभिभावक क्या करेंगे] और क्लास में [टीचर क्या करेंगे]। कैसा चल रहा है, यह [तारीख] को बताऊँगी/बताऊँगा।\n[टीचर का नाम]',
+    },
+    { type: 'heading', text: 'What should you talk about in those 8 minutes?' },
+    {
+      type: 'list',
+      items: [
+        '**Minute 1:** the good thing you wrote down.',
+        '**Minutes 2 to 4:** ask, and listen. “What does [child’s name] say about school?”',
+        '**Minutes 5 and 6:** one thing to work on, with the notebook open.',
+        '**Minute 7:** agree who will do what.',
+        '**Minute 8:** write it down, and stand up with a smile. The next family is waiting.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'CBSE’s Parenting Calendar for 2026-27 says much the same. It asks schools to set their PTM dates at the start of the year, to prefer meeting in person, and to cover behaviour and well-being along with studies. It also asks teachers to return to what was raised last time.[^1]',
+    },
+    {
+      type: 'callout',
+      kind: 'tip',
+      title: 'If you send through WhatsApp’s paid platform',
+      text: 'Meta files event invitations under marketing, and messages about something a person has already booked under utility.[^3] So keep the invitation plain, with no praise for the school in it, and check which type your message was approved as before you send it to everyone.',
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot the office sets the meeting slots for each teacher and marks who came. Invitations, booking by reply and the reminder are built, and start once Meta approves the school’s own WhatsApp number.',
+      href: '/products/parent-engagement',
+      label: 'See how schools reach parents',
+    },
+  ],
+  hindiSummary: [
+    'हर परिवार को एक पक्का समय दीजिए। “9 से 1 के बीच आइए” लिखने से भीड़ लगती है।',
+    'न्योता सात दिन पहले भेजिए और याद एक शाम पहले दिलाइए।',
+    'हर बच्चे की एक अच्छी बात पहले से लिखकर रखिए और बात उसी से शुरू कीजिए।',
+    'जो न आ पाएँ, उन्हें उसी शाम प्यार से मैसेज कीजिए और फ़ोन का समय पूछिए।',
+    'गंभीर बात मैसेज में मत लिखिए। अकेले में मिलने का समय माँगिए।',
+  ],
+  faqs: [
+    {
+      question: 'Should the child come to the PTM?',
+      answer: 'For Class 6 and above it usually helps, because the child hears the same words as the parent and can speak. Keep the child out only for the part that needs privacy.',
+    },
+    {
+      question: 'How many PTMs should a school hold in a year?',
+      answer: 'CBSE’s calendar does not fix a number. It says meetings can be held at regular intervals through the year. A few with real time slots will serve families better than one every month with a queue.',
+    },
+  ],
+  sources: [
+    { label: 'CBSE Parenting Calendar 2026-27 (PDF)', publisher: 'CBSE, April 2026', url: 'https://www.cbse.gov.in/cbsenew/documents/CBSE_Parenting_Calendar-2026-2027_29042026.pdf', checkedOn: '2027-01-01' },
+    { label: 'Circular on PTM, July 2023 (PDF)', publisher: 'SCERT Delhi', url: 'https://scert.delhi.gov.in/sites/default/files/SCERT/circulars-orders/circular_on_ptm.pdf', checkedOn: '2027-01-01' },
+    { label: 'Template categorization', publisher: 'Meta', url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Write the one good thing for each child',
+    text: 'The remarks builder helps you word it, and you edit every line before you use it.',
+    href: '/free-tools/report-card-remarks-builder',
+    label: 'Open the remarks builder',
+  },
+};
