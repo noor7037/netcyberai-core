@@ -55,8 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = blogPosts.map((post) => entry(`/blog/${post.slug}`));
 
   const catalog = [
-    ...products.map((p) => `/products/${p.slug}`),
-    ...solutions.map((s) => `/solutions/${s.slug}`),
+    // These two addresses lead to /topperroot now.
+    ...products.filter((p) => p.slug !== 'family-app').map((p) => `/products/${p.slug}`),
+    ...solutions.filter((s) => s.slug !== 'families').map((s) => `/solutions/${s.slug}`),
     ...resourceSections.filter((r) => r.status !== 'coming').map((r) => `/resources/${r.slug}`),
     ...freeTools.map((t) => `/free-tools/${t.slug}`),
     ...featureDetails.map((f) => `/features/${f.slug}`),
