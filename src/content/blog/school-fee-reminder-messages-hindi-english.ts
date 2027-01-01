@@ -150,10 +150,14 @@ export const post: GuidePost = {
         'If the UPI ID ever changes, announce it on paper with the school’s seal as well. A message alone can be copied by a cheat.',
       ],
     },
+    {
+      type: 'paragraph',
+      text: 'How to ask the bank for a school QR, and how to match each payment with a child, is in [collecting fees by UPI](/blog/collect-school-fees-upi-bank-matching).',
+    },
     { type: 'heading', text: 'What does it cost to send these on WhatsApp?' },
     {
       type: 'paragraph',
-      text: 'From the free app on the office phone, only your time. Remember that a broadcast reaches only those who have saved your number.[^6] Through Meta’s paid platform, each delivered message is charged by type: 400 reminders at ₹0.115 come to ₹46, and the same 400 as marketing come to ₹345, before tax.[^1]',
+      text: 'From the free app on the office phone, only your time. Remember that a broadcast reaches only those who have saved your number.[^6] Through Meta’s paid platform, each delivered message is charged by type: 400 reminders at ₹0.115 come to ₹46, and the same 400 as marketing come to ₹345, before tax.[^1] A full school month is added up in [what WhatsApp costs a school](/blog/whatsapp-message-cost-school-india).',
     },
     {
       type: 'tool',

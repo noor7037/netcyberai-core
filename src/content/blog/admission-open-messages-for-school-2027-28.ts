@@ -114,7 +114,7 @@ export const post: GuidePost = {
       items: [
         '**No entrance test or interview** for admission to the classes the RTE Act covers. The Act bars screening of children and parents, and capitation fees.[^4]',
         '**No “last two seats”** unless it is true. Write the real number.',
-        '**The right age.** In Haryana a child must be six for Class 1, and the old six-month relaxation has ended.[^3] In Delhi, private schools take children of five to six in Class 1 for 2027-28, counted on 31 March 2027.[^8] So check your own department’s notice.',
+        '**The right age.** In Haryana a child must be six for Class 1, and the old six-month relaxation has ended.[^3] In Delhi the papers do not agree: the education directorate’s circular of June 2025 says six completed years from 2026-27,[^9] while a news report on 2027-28 admissions prints five to six for Class 1.[^8] So read your own department’s latest notice before you print an age.',
         '**No toppers’ photos** without the family’s written yes.',
         '**The full one-time cost.** A parent who finds a new charge at the counter tells ten others.',
       ],
@@ -172,6 +172,7 @@ export const post: GuidePost = {
     { label: 'Pricing on the WhatsApp Business Platform', publisher: 'Meta', url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing', checkedOn: '2027-01-01' },
     { label: 'How to use broadcast lists', publisher: 'WhatsApp Help Center', url: 'https://faq.whatsapp.com/861663048350950/?cms_platform=android', checkedOn: '2027-01-01' },
     { label: 'Delhi nursery admissions 2027-28: dates, ages and complaints', publisher: 'Careers360', url: 'https://news.careers360.com/delhi-nursery-admissions-2027-28-parents-flag-fee-uncertainty-question-schools-over-admission-criteria/amp', checkedOn: '2027-01-01' },
+    { label: 'Uniform age for admission to Class 1, circular of 20 June 2025 (PDF)', publisher: 'Directorate of Education, Delhi', url: 'https://edudel.nic.in/upload/upload_2025_26/556_dt_20062025.PDF', checkedOn: '2027-01-01' },
   ],
   nextStep: {
     title: 'Know your seats before you announce them',

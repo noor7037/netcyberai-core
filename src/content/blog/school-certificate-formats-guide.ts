@@ -134,6 +134,8 @@ export const post: GuidePost = {
         '**TC, for the office:** [how a request moves from application to signature](/blog/digital-tc-character-certificate-workflow).',
         '**Changing school in CBSE:** [the papers the next school will ask for](/blog/cbse-school-change-documents-required).',
         '**Bonafide, in Hindi:** [what it is, and two applications](/blog/bonafide-certificate-hindi-aavedan).',
+        '**Character, in Hindi:** [what to write, and what never to](/blog/charitra-praman-patra-school).',
+        '**Fee receipt, in Hindi:** [what every receipt must say](/blog/school-fees-rasid-mein-kya-likhen).',
         '**Date of birth:** [the wording, and the offices that accept it](/blog/school-date-of-birth-certificate-format).',
         '**Class 9 report card:** [which grading scale to print](/blog/cbse-grading-scale-class-9-report-card).',
         '**Admission form:** [what to ask, and what to drop](/blog/school-admission-form-format).',

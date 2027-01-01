@@ -105,7 +105,7 @@ export const post: GuidePost = {
       items: [
         '**Send to families, not to children.** Two children in the school, one holiday notice.',
         '**Put three small notices in one.** You pay for each message, not for its length.',
-        '**Keep offers out of fee messages.** One discount line changes the type of the whole message.',
+        '**Keep offers out of fee messages.** One discount line changes the type of the whole message. Clean wording to copy is in our [fee reminder messages](/blog/school-fee-reminder-messages-hindi-english).',
         '**Clean the number list each April.** You pay only for delivered messages,[^2] but an old number that now belongs to a stranger is delivered, and charged, every time.',
         '**Ask whether a daily message is read.** It is the largest bar above. Weekly may do the same job.',
       ],

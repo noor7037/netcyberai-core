@@ -101,7 +101,7 @@ export const post: GuidePost = {
         'जो विषय चाहिए, क्या वे इसी स्कूल में **एक साथ** मिलते हैं?',
         'हर विषय का टीचर अभी है, या “आ जाएगा”?',
         'पिछले साल 11वीं में कितने बच्चे थे और 12वीं में कितने पहुँचे?',
-        'विषय बदलना हो तो स्कूल किस तारीख तक मानता है? CBSE में 10वीं और 12वीं के विषय बदलने की अर्ज़ी 15 जुलाई से पहले देनी होती है,[^10] इसलिए 11वीं में शुरू के हफ़्तों में ही तय कर लें।',
+        'विषय बदलना हो तो स्कूल किस तारीख तक मानता है? CBSE में 10वीं और 12वीं के विषय बदलने की अर्ज़ी नियम के हिसाब से 15 जुलाई से पहले देनी होती है,[^10] और 2025 में बोर्ड ने 31 अगस्त तक का समय दिया था।[^11] इसलिए 11वीं में शुरू के हफ़्तों में ही तय कर लें।',
         'दो साल का पूरा खर्च लिखकर मिलेगा?',
       ],
     },
@@ -149,6 +149,7 @@ export const post: GuidePost = {
     { label: 'Applied Mathematics, Classes XI and XII, 2026-27 (PDF)', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Applied_Mathematics_SecP2_2026-27.pdf', checkedOn: '2027-01-01' },
     { label: 'B.Tech lateral entry Prospectus 2026 (PDF)', publisher: 'हरियाणा राज्य तकनीकी शिक्षा सोसायटी', url: 'https://hstes.org.in/Documents/2026/Prospectus/BTechLE-Prospectus-2026.pdf', checkedOn: '2027-01-01' },
     { label: 'Change of subject', publisher: 'CBSE', url: 'https://www.cbse.gov.in/cbsenew/exam_change_sub.html', checkedOn: '2027-01-01' },
+    { label: 'Strict adherence to the last date for direct admission and change of subjects, Classes X and XII', publisher: 'StaffNews, on CBSE’s order of 28 August 2025', url: 'https://www.staffnews.in/?p=162656', checkedOn: '2027-01-01' },
   ],
   nextStep: {
     title: 'बोर्ड परीक्षा अभी बाकी है?',

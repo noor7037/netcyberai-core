@@ -21,6 +21,7 @@ export const post: GuidePost = {
     { label: 'The sum', value: '(Yearly fee − discount − first payment) ÷ instalments' },
     { label: 'Rounding', value: 'Whole rupees, and the last instalment takes the difference' },
     { label: 'Delhi, private unaided schools', value: 'One month at a time, unless parents choose to pay more[^1][^2]' },
+    { label: 'Haryana', value: 'Monthly, every two months or quarterly. No compulsory half-yearly or yearly fee[^4]' },
     { label: 'Haryana, when a child leaves', value: 'Keep fees only up to the month of the certificate request, by a 2017 order[^3]' },
     { label: 'Forecast with', value: 'Last year’s register: paid on time, paid late, never paid' },
   ],
@@ -46,7 +47,7 @@ export const post: GuidePost = {
           name: 'Term, twice a year',
           bestFor: 'Hostels, and schools whose parents prefer it',
           good: ['Least office work', 'Money in hand early'],
-          watch: ['The hardest for families', 'One late payer can mean half a year’s fee'],
+          watch: ['The hardest for families', 'One late payer can mean half a year’s fee', 'Haryana does not let a school insist on it[^4]'],
         },
       ],
     },
@@ -61,7 +62,7 @@ export const post: GuidePost = {
     },
     {
       type: 'paragraph',
-      text: 'For Haryana we found no order that fixes the instalment. But an order reported in May 2017 covers the child who leaves in the middle of a quarter: the school keeps fees only up to the month in which the leaving certificate was asked for, and returns the rest.[^3] So a quarterly plan needs a refund line. In every state, ask the education office before you print.',
+      text: 'In Haryana the rules of December 2021 let a school take fees monthly, every two months or quarterly. It cannot make parents pay for half a year or a full year at once.[^4] An order reported in May 2017 covers the child who leaves in the middle of a quarter: the school keeps fees only up to the month in which the leaving certificate was asked for, and returns the rest.[^3] So a quarterly plan needs a refund line. In every state, ask the education office before you print.',
     },
     { type: 'heading', text: 'How do you split one child’s fee?' },
     {
@@ -170,7 +171,7 @@ export const post: GuidePost = {
   hindiSummary: [
     'किस्त निकालने का तरीका: साल की फीस में से छूट और पहला भुगतान घटाएँ, बाकी को किस्तों की संख्या से भाग दें।',
     'कई निजी स्कूलों के लिए तिमाही किस्त ठीक रहती है। जिस परिवार को मुश्किल हो, उसे महीने की किस्त दें।',
-    'दिल्ली में निजी स्कूल एक बार में एक महीने से ज़्यादा की फीस के लिए मजबूर नहीं कर सकते।',
+    'दिल्ली में निजी स्कूल एक बार में एक महीने से ज़्यादा की फीस के लिए मजबूर नहीं कर सकते। हरियाणा में छमाही या पूरे साल की फीस एक साथ माँगना मना है।',
     'पिछले साल के रजिस्टर से तीन बातें गिनें: समय पर, देर से, और कभी नहीं आई फीस। इसी से असली वसूली का अंदाज़ा लगेगा।',
     'जून में पैसा ज़्यादा दिखता है और अक्टूबर से कम पड़ता है। जून का बचा पैसा अलग रखें।',
   ],
@@ -205,6 +206,12 @@ export const post: GuidePost = {
       label: 'Haryana: fees only up to the month a child seeks the leaving certificate',
       publisher: 'Hindustan Times, 25 May 2017',
       url: 'https://www.pressreader.com/india/hindustan-times-chandigarh/20170525/281663959954918',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'Haryana links school fee rise to the consumer price index: the rules of December 2021 (in Hindi)',
+      publisher: 'Drishti IAS',
+      url: 'https://www.drishtiias.com/hindi/state-pcs-current-affairs/school-fee-hike-in-haryana-linked-to-consumer-price-index',
       checkedOn: '2027-01-01',
     },
   ],

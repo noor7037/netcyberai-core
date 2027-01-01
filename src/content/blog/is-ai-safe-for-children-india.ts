@@ -79,7 +79,7 @@ export const post: GuidePost = {
         '**It sounds sure when it is wrong.** OpenAI’s own terms tell users not to treat an answer as the only source of truth.[^1] For a child, the NCERT book and the teacher come first.',
         '**It can become the friend.** Common Sense Media, which reviews apps for families, asks parents to watch for a child who pulls away from friends or is upset when asked to stop. It does not recommend the teen version of the same app at present.[^9]',
         '**It remembers what it is told.** A name, a school, a phone number or a family problem typed into a chat has left your home.',
-        '**It can do the thinking.** In a large school study, children did better in practice with a plain chatbot and worse in the exam without it.[^13] More in [AI tutor or chatbot](/blog/ai-tutor-vs-chatbot-for-students).',
+        '**It can do the thinking.** In a large school study, children did better in practice with a plain chatbot and worse in the exam without it.[^13] More in [AI tutor or chatbot](/blog/ai-tutor-vs-chatbot-for-students). In Hindi: [six questions that make AI teach](/blog/ai-tutor-se-hindi-mein-padhai).',
       ],
     },
     { type: 'heading', text: 'What does Indian law say?' },

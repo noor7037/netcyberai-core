@@ -126,6 +126,10 @@ export const post: GuidePost = {
       ],
       signoff: ['भवदीय / भवदीया,', '[नाम और हस्ताक्षर]', '[फ़ोन नंबर और तारीख]'],
     },
+    {
+      type: 'paragraph',
+      text: 'टीसी चाहिए तो [टीसी का आवेदन](/blog/tc-ke-liye-aavedan-patra), और अभी पढ़ने का सबूत चाहिए तो [बोनाफाइड का आवेदन](/blog/bonafide-certificate-hindi-aavedan) देखें। सब कागज़ों के प्रारूप [एक जगह यहाँ](/blog/school-certificate-formats-guide) हैं।',
+    },
     { type: 'heading', text: 'ऑफ़िस देने से पहले क्या जाँचे?' },
     {
       type: 'steps',

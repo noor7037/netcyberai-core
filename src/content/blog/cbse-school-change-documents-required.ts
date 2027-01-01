@@ -18,7 +18,7 @@ export const post: GuidePost = {
     'Every CBSE school asks for 3 papers: the transfer certificate, the last report card or mark sheet, and the birth certificate. Up to Class 8 that is usually enough. For Class 9 and 11 you also prove why you are moving. Direct admission to Class 10 or 12 is allowed only in special cases, so ask before you withdraw.',
   atAGlance: [
     { label: 'Always', value: 'TC, proof of the last class passed, birth certificate[^1]' },
-    { label: 'From another board', value: 'TC signed by that board’s education authority too[^1][^2]' },
+    { label: 'From another board', value: 'Ask if the TC must be signed by that board’s education authority too[^1][^2]' },
     { label: 'Class 9 and 11', value: 'Papers that prove the reason, and CBSE’s approval through the school[^2]' },
     { label: 'Class 10 and 12', value: 'No direct admission, apart from the cases CBSE allows[^1]' },
     { label: 'Date to remember', value: '31 August for Class 9 and above[^1]' },
@@ -82,7 +82,7 @@ export const post: GuidePost = {
     {
       type: 'list',
       items: [
-        'Your TC needs one more signature, from the education authority of that board.[^2] Ask the old school where to get it, and do it before you leave the city.',
+        'CBSE’s rules ask for one more signature on your TC, from the education authority of that board.[^1][^2] In November 2025 CBSE also told schools that no TC needs a counter signature, though the report does not mention other boards.[^6] So ask the new school in writing whether it wants one, and get it before you leave the city.',
         'For Class 10 or 12, CBSE accepts a child from another board only when the family moves, and the school must get its approval within one month.[^1]',
         'Compare the third language before you decide. Class 9 students now need a school-assessed third language to get through Class 10.[^4]',
       ],
@@ -132,7 +132,7 @@ export const post: GuidePost = {
     'हर CBSE स्कूल तीन कागज़ माँगता है: टीसी, आखिरी रिपोर्ट कार्ड और जन्म प्रमाण पत्र।',
     'कक्षा 9 और 11 में स्कूल बदलने के कारण का सबूत भी चाहिए, जैसे ट्रांसफर आदेश या रजिस्टर्ड किराया समझौता।',
     'कक्षा 10 और 12 में सीधा दाखिला सिर्फ़ खास मामलों में मिलता है। पहले नए स्कूल से पक्का करें।',
-    'दूसरे बोर्ड से आ रहे हैं तो टीसी पर उस बोर्ड के शिक्षा अधिकारी के हस्ताक्षर भी चाहिए।',
+    'दूसरे बोर्ड से आ रहे हैं तो नए स्कूल से पूछ लें कि टीसी पर उस बोर्ड के शिक्षा अधिकारी के हस्ताक्षर चाहिए या नहीं।',
     'नई सीट लिखित में मिलने के बाद ही पुराने स्कूल से टीसी माँगें।',
   ],
   faqs: [
@@ -178,6 +178,12 @@ export const post: GuidePost = {
       label: 'UDISE+ 2026-27: answers to the questions parents, teachers and school heads are asking',
       publisher: 'Education for All in India, 2026',
       url: 'https://educationforallinindia.com/udise-2026-27-answers-to-the-questions-parents-teachers-and-school-heads-are-actually-asking/',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'No need for countersignature of transfer certificates, CBSE tells schools',
+      publisher: 'ThePrint, November 2025',
+      url: 'https://theprint.in/india/no-need-for-countersignature-of-transfer-certificates-cbse-tells-schools/2776927',
       checkedOn: '2027-01-01',
     },
   ],

@@ -132,7 +132,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'legal',
       title: 'Numbers and photos are personal data',
-      text: 'India’s data protection law asks for a parent’s verifiable consent before a child’s personal data is processed, and a general line in the admission form may not be enough.[^7] Ask for photo consent separately, in writing, and let a parent say no. [The consent guide](/blog/onboarding-500-students-without-dpdp-problem) has more. This is not legal advice: for your own forms, ask a lawyer.',
+      text: 'India’s data protection law asks for a parent’s verifiable consent before a child’s personal data is processed, and a general line in the admission form may not be enough.[^7] Most of its duties begin in May 2027, with limited exemptions for schools. Ask for photo consent separately, in writing, and let a parent say no. [The consent guide](/blog/onboarding-500-students-without-dpdp-problem) has more. This is not legal advice: for your own forms, ask a lawyer.',
     },
     {
       type: 'product',

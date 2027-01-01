@@ -21,7 +21,7 @@ export const post: GuidePost = {
     { label: 'List one', value: 'Subjects with many below the pass mark. Talk to the teacher' },
     { label: 'List two', value: 'Children below the pass mark, or just above it' },
     { label: 'List three', value: 'Children ten or more points below their own last exam' },
-    { label: 'CBSE pass mark, Classes 9 and 10', value: '33% in each subject[^1][^2]' },
+    { label: 'CBSE pass mark, Classes 9 and 10', value: '33% in each subject, exam and internal marks together[^2][^3]' },
     { label: 'Time', value: 'One free period for a class of 40, once the marks are typed' },
   ],
   body: [
@@ -99,7 +99,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'Which pass mark and grades should you use in CBSE?' },
     {
       type: 'paragraph',
-      text: 'For Classes 9 and 10 most subjects have 80 marks for the annual or board exam and 20 for internal assessment, and the pass mark is 33% of the two together.[^1] For the new Class 9 of 2026-27, CBSE asks for 33% in each of the five subjects the Board assesses: two languages, Maths, Science and Social Science. Below 33 is grade E, and A1 begins at 91.[^2]',
+      text: 'For Classes 9 and 10 most subjects have 80 marks for the annual or board exam and 20 for internal assessment.[^1] The pass mark is 33% of the two together. CBSE confirmed this for Class 10 in late September 2026, after its curriculum had spoken of separate minimums.[^3] Its October circular says the same for the board exam that this year’s Class 9 will write in 2027-28: 33% in each of five subjects, which are two languages, Maths, Science and Social Science.[^2] In Class 9, A1 begins at 91 and the last band is D, 33 to 40.[^1]',
     },
     {
       type: 'paragraph',
@@ -190,6 +190,12 @@ export const post: GuidePost = {
       label: 'Circular Acad-70/2026: scheme of studies for Class 9, 2026-27 (PDF)',
       publisher: 'CBSE, October 2026',
       url: 'https://cbseacademic.nic.in/web_material/Circulars/2026/70_Circular_2026.pdf',
+      checkedOn: '2027-01-01',
+    },
+    {
+      label: 'CBSE confirms no change in Class 10 passing criteria for 2026-27',
+      publisher: 'The CSR Journal, 3 October 2026',
+      url: 'https://thecsrjournal.in/cbse-confirms-no-change-in-class-10-passing-criteria-for-2026-27',
       checkedOn: '2027-01-01',
     },
   ],

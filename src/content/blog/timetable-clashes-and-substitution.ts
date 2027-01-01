@@ -93,6 +93,10 @@ export const post: GuidePost = {
       slug: 'timetable-clash-checker',
       text: 'Paste the grid as it is, with no formulas. It lists every clash, shows who is free in each period, and names a substitute for each period of the teachers who are absent today.',
     },
+    {
+      type: 'paragraph',
+      text: 'If the same clash comes back every week, the timetable itself is the trouble. Our guide to [making a timetable from teachers’ periods](/blog/how-to-make-school-timetable-from-teachers-periods) starts from the count, before anything is placed.',
+    },
     { type: 'heading', text: 'Do two teachers with 30 periods do the same work?' },
     {
       type: 'paragraph',

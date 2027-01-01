@@ -101,6 +101,10 @@ export const post: GuidePost = {
       slug: 'fee-reminder-message',
       text: 'The second way, free. Paste your dues list and it writes each family’s message in Hindi or English, by the date. You press send from your own phone.',
     },
+    {
+      type: 'paragraph',
+      text: 'What the messages add up to in a month is worked out in [what WhatsApp costs a school](/blog/whatsapp-message-cost-school-india).',
+    },
     { type: 'heading', text: 'What do you say on the call?' },
     {
       type: 'paragraph',
