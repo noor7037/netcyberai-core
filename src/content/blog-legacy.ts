@@ -7,7 +7,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'connect-ai-assistant-to-school-data-safely': { figure: '7', label: 'questions to ask first', line: 'Who signs in, what leaves the school and who approves.' },
   'exam-result-analysis-for-teachers': { figure: 'A to E', label: 'and who needs help first', line: 'Turn a marks sheet into three useful lists.' },
   'fair-teacher-workload-and-substitution': { figure: 'Hours', label: 'not only periods', line: 'Count the real week, then share cover by a written rule.' },
-  'how-to-measure-what-parents-actually-open': { figure: 'Read', label: 'rates, not guesses', line: 'What to count, and how to read it fairly.' },
   'onboarding-500-students-without-dpdp-problem': { figure: '500', label: 'students, each with consent', line: 'Why a fast import still needs a parent’s yes.' },
   'personal-best-vs-top-3-recognition': { figure: 'Best', label: 'against yourself', line: 'Recognition most of a class can earn.' },
   'school-attendance-alerts-without-spamming-parents': { figure: '1', label: 'calm message, one child', line: 'What to tell the principal, the teacher and the parent.' },
@@ -22,5 +21,4 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'timetable-clashes-and-substitution': { figure: '1', label: 'teacher, two rooms', line: 'Find double bookings and choose a fair substitute.' },
   'udise-plus-data-export-made-simple': { figure: 'UDISE+', label: 'from one record', line: 'Why the yearly entry hurts, and how to make it lighter.' },
   'weekly-confidence-brief-dinner-table-questions': { figure: '3', label: 'questions at dinner', line: 'What to ask instead of “how was school?”' },
-  'why-parents-dont-check-school-apps': { figure: 'Day 8', label: 'the app goes quiet', line: 'Why one more app is ignored, and what is read instead.' },
 };
