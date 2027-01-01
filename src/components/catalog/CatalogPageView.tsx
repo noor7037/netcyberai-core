@@ -43,8 +43,8 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
               <Button href={family ? '/family/install' : '/book-demo'} variant="secondary">
                 {family ? 'Get TopperRoot' : 'Book a demo'}
               </Button>
-              <Button href={family ? '/contact' : '/get-started'} variant="outlineLight">
-                {family ? 'Talk to us' : 'Get started'}
+              <Button href={family ? '/contact' : '/pricing'} variant="outlineLight">
+                {family ? 'Talk to us' : 'See pricing'}
               </Button>
             </div>
           </div>

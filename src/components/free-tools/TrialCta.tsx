@@ -3,7 +3,7 @@ import { Icon } from '@/components/visual/Icons';
 import { TRIAL_CTA } from '@/content/free-tools';
 
 // The founder's call to action on every free tool page, word for word,
-// linked to the trial sign-up (Start a Pilot) page.
+// linked to the one enquiry page (/book-demo).
 export function TrialCta({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex flex-col gap-4 rounded-3xl bg-sapphire text-white sm:flex-row sm:items-center sm:justify-between ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>

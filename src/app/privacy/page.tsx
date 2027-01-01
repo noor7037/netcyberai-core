@@ -36,10 +36,10 @@ export default function PrivacyPage() {
         <p className="text-base leading-relaxed text-slate">
           This website does not use third-party analytics or advertising cookies, and browsing it
           does not require an account. We count page visits without cookies and without identifying
-          anyone, and never inside the school or family apps. When you submit an enquiry form (Get Started, Book a Demo,
-          Start a Pilot, Contact or Request a Callback), we store what you type: your name, phone
-          number, school or organisation, and any optional details such as email, city, school
-          size or message. We use it only to reply to your enquiry and to spot repeat requests
+          anyone, and never inside the school or family apps. When you submit an enquiry form (Book a
+          demo, Contact, a callback or a price request), we store what you type: your name, phone
+          number, whether you are a school, a parent or someone else, your school and its city if we
+          asked for it, and any optional details such as email, school size or message. We use it only to reply to your enquiry and to spot repeat requests
           from the same number. It is stored in our own database in India and is not sold. To have
           an enquiry deleted, email us at the address above. If you message us on WhatsApp using a
           link on this site, WhatsApp processes that conversation under its own privacy terms, and

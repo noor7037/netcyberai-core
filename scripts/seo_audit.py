@@ -474,7 +474,7 @@ def find_banned_schema_strings(html: str) -> list[str]:
     continue"). An earlier version searched `banned.strip('"')`, which
     defeats that on-purpose quoting for every entry. Caught live: it
     flagged LeadForm.tsx's "Review and continue" button label on
-    /get-started and /book-demo as a fabricated-review-schema compliance
+    the enquiry pages as a fabricated-review-schema compliance
     violation, which it plainly isn't -- fixed by searching `banned`
     itself, unstripped.
     """

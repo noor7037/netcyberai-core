@@ -132,12 +132,6 @@ export const pageMeta = {
     description:
       'Guides on WhatsApp fee automation, Haryana Form 6 compliance, certificate workflows, and non-demotivating student recognition, for Indian school principals.',
   },
-  getStarted: {
-    path: '/get-started',
-    title: 'Get Started',
-    description:
-      'Tell us about your school and we will reach out to take you live on SchoolingRoot — no invented pricing, a real request reaching our team, not a dead-end form.',
-  },
   registerSchool: {
     path: '/register-school',
     title: 'Register Your School',
@@ -146,9 +140,9 @@ export const pageMeta = {
   },
   bookDemo: {
     path: '/book-demo',
-    title: 'Book a Demo',
+    title: 'Book a Free Demo',
     description:
-      'Pick a date and time, tell us what to cover, and our team will call you to confirm a real product walkthrough of SchoolingRoot with your own school in mind.',
+      'Book a free SchoolingRoot demo: your name, WhatsApp number and school are all we need. A person calls you back, and you can start with just a few classes.',
   },
   products: {
     path: '/products',
@@ -195,12 +189,6 @@ export const pageMeta = {
     title: 'Product Tour',
     description:
       'Explore SchoolingRoot hands-on: every principal dashboard module, the teacher staff app and the parent WhatsApp menu, and see which modules are live today.',
-  },
-  startPilot: {
-    path: '/start-pilot',
-    title: 'Start a Pilot',
-    description:
-      'Start a SchoolingRoot pilot at your school: outbound WhatsApp stays off until you are ready, records are imported and checked, and a real person guides setup.',
   },
   brochure: {
     path: '/brochure',

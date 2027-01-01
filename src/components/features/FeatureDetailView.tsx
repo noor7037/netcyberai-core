@@ -47,8 +47,8 @@ export function FeatureDetailView({ feature, related }: { feature: FeatureDetail
                 <Button href="/book-demo" variant="secondary">
                   Book a demo
                 </Button>
-                <Button href="/get-started" variant="outlineLight">
-                  Get started
+                <Button href="/pricing" variant="outlineLight">
+                  See pricing
                 </Button>
               </>
             )}

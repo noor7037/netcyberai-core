@@ -52,9 +52,9 @@ describe('free tools are wired to working screens', () => {
       expect(TOOL_EXAMPLES[t.slug], t.slug).toBeDefined();
     }
   });
-  it('keeps the founder’s call to action word for word, linked to the trial page', () => {
+  it('keeps the founder’s call to action word for word, linked to the one enquiry page', () => {
     expect(TRIAL_CTA.text).toBe('SchoolingRoot can automate all these types of requests. Book your free 1-month trial session instantly to streamline your workflows.');
-    expect(TRIAL_CTA.href).toBe('/start-pilot');
+    expect(TRIAL_CTA.href).toBe('/book-demo');
   });
   it('redirects every removed tool address and never lists it', () => {
     const config = readFileSync('next.config.js', 'utf8');

@@ -216,14 +216,12 @@ const nextConfig = {
       '/brochure',
       '/product-tour',
       '/book-demo',
-      '/start-pilot',
       '/compare',
       '/compare/:path*',
       '/hi',
       '/hi/:path*',
       '/school-app',
       '/teacher-app',
-      '/get-started',
       '/register-school',
       '/contact',
       '/enquire',
@@ -244,6 +242,11 @@ const nextConfig = {
       { source: '/security', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/data-ownership', permanent: true },
       { source: '/security/:path*', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/:path*', permanent: true },
       ...schoolingRootMarketingRedirects,
+      // One page for a school that wants to talk to us: Get started and Start a pilot are part of Book a demo now.
+      ...['/get-started', '/start-pilot'].flatMap((source) => [
+        { source, has: netcyberaiHost, destination: 'https://www.schoolingroot.com/book-demo', permanent: true },
+        { source, destination: '/book-demo', permanent: true },
+      ]),
       { source: '/demo', destination: '/product-tour', permanent: true },
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },

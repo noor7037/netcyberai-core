@@ -19,6 +19,9 @@ export const COUNTRY_CODES = [
 export const DEFAULT_COUNTRY_CODE = '+91';
 // The select's value for "Other": a small text field takes the code.
 export const OTHER_COUNTRY = 'other';
+// What the website's phone field holds (PhoneWithCountry), and the country code it sends.
+export type PhoneValue = { country: string; otherCode: string; phone: string };
+export const countryCodeOf = (v: PhoneValue) => (v.country === OTHER_COUNTRY ? v.otherCode.trim() : v.country);
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

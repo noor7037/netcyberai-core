@@ -113,13 +113,67 @@ describe('the international number', () => {
 });
 
 describe('the website form route', () => {
-  it('refuses a missing or a wrong email, and stores nothing', async () => {
+  it('refuses an email that is not one, and stores nothing', async () => {
     const before = (await q(`select count(*)::int as n from leads`))[0].n;
-    const missing = await post(lead({ contactEmail: undefined }));
-    expect(missing.status).toBe(400);
-    expect((await missing.json()).error).toMatch(/email/i);
-    expect((await post(lead({ contactEmail: 'not-an-address' }))).status).toBe(400);
+    const wrong = await post(lead({ contactEmail: 'not-an-address' }));
+    expect(wrong.status).toBe(400);
+    expect((await wrong.json()).error).toMatch(/email/i);
+    for (const contactEmail of [42, { $ne: null }, ['a@b.test'], `${'x'.repeat(200)}@long.test`]) expect((await post(lead({ contactEmail }))).status).toBe(400);
     expect((await q(`select count(*)::int as n from leads`))[0].n).toBe(before);
+  });
+
+  it('a school sends three fields and no email: the lead is stored, and nothing is emailed or queued', async () => {
+    const kicked = h.kicked.length;
+    for (const [i, contactEmail] of [undefined, null, '', '   '].entries()) {
+      const res = await post({ source: 'book_demo', schoolName: 'Made-up Valley School, Palwal', contactName: 'Asha Example', contactPhone: `90000 1000${i}`, contactEmail });
+      expect(res.status).toBe(201);
+      const { leadId, isDuplicate } = await res.json();
+      // Two leads with no email are never repeats of each other.
+      expect(isDuplicate).toBe(false);
+      const [row] = await q(`select source, school_name, city, contact_email, org_type, phone_e164, status from leads where lead_id = $1`, [leadId]);
+      expect(row).toEqual({ source: 'book_demo', school_name: 'Made-up Valley School, Palwal', city: null, contact_email: null, org_type: null, phone_e164: `+91900001000${i}`, status: 'new' });
+      expect(await q(`select 1 from jobs where idempotency_key like $1`, [`%${leadId}`])).toHaveLength(0);
+    }
+    expect(h.kicked).toHaveLength(kicked);
+  });
+
+  it('a repeat by the same number is still marked when neither request has an email', async () => {
+    const first = await (await post(lead({ contactPhone: '90000 20001', contactEmail: '' }))).json();
+    const again = await (await post(lead({ contactPhone: '+91 9000020001', contactEmail: '' }))).json();
+    expect(again.isDuplicate).toBe(true);
+    const [row] = await q(`select duplicate_of_lead_id from leads where lead_id = $1`, [again.leadId]);
+    expect(row.duplicate_of_lead_id).toBe(first.leadId);
+  });
+
+  it('still asks for a name, a phone and a school, and still refuses a filled honeypot', async () => {
+    for (const over of [{ contactName: ' ' }, { contactPhone: '' }, { schoolName: '' }, { source: 'elsewhere' }, { website: 'http://spam.test' }]) expect((await post(lead({ contactPhone: '9000030001', ...over }))).status).toBe(400);
+    // Naming yourself a parent skips the school on the contact form alone.
+    expect((await post(lead({ contactPhone: '9000030001', schoolName: '', orgType: 'Parent' }))).status).toBe(400);
+    expect((await post(lead({ source: 'contact', contactPhone: '9000030001', schoolName: '', orgType: 'School' }))).status).toBe(400);
+    expect((await post(lead({ source: 'contact', contactPhone: '9000030001', schoolName: '', orgType: 'toString' }))).status).toBe(400);
+  });
+
+  it('the contact form: a parent or someone else gives no school, and the words that stand there are ours', async () => {
+    const parent = await post({ source: 'contact', orgType: 'Parent', contactName: 'Meena Example', contactPhone: '9000040001', contactEmail: 'meena@home.test', requirements: 'How do I install TopperRoot?', schoolName: 'Words the visitor tried to put here' });
+    expect(parent.status).toBe(201);
+    const { leadId } = await parent.json();
+    const [row] = await q(`select org_type, school_name, requirements from leads where lead_id = $1`, [leadId]);
+    expect(row).toEqual({ org_type: 'Parent', school_name: 'Parent enquiry', requirements: 'How do I install TopperRoot?' });
+    // The receipt goes; the first reply, which speaks to a school, does not.
+    expect(await q(`select idempotency_key from jobs where idempotency_key like $1`, [`%${leadId}`])).toEqual([{ idempotency_key: `email.send:lead_received:${leadId}` }]);
+
+    const other = await (await post({ source: 'contact', orgType: 'Other', contactName: 'Ravi Example', contactPhone: '9000040002', requirements: 'Hello' })).json();
+    expect((await q(`select org_type, school_name from leads where lead_id = $1`, [other.leadId]))[0]).toEqual({ org_type: 'Other', school_name: 'General enquiry' });
+
+    const school = await (await post({ source: 'contact', orgType: 'School', schoolName: 'Made-up Hill School, Rewari', contactName: 'Tara Example', contactPhone: '9000040003', requirements: 'Hello' })).json();
+    expect((await q(`select org_type, school_name from leads where lead_id = $1`, [school.leadId]))[0]).toEqual({ org_type: 'School', school_name: 'Made-up Hill School, Rewari' });
+  });
+
+  it('refuses the fourth request from one number in ten minutes, however the number is typed', async () => {
+    const typed = ['9000050001', '90000 50001', '+91 90000-50001', '09000050001'];
+    const codes = [];
+    for (const contactPhone of typed) codes.push((await post(lead({ contactPhone, contactEmail: '' }))).status);
+    expect(codes).toEqual([201, 201, 201, 429]);
   });
 
   it('stores the country code, the number as typed and in international form, and the email lower-cased; queues one confirmation email', async () => {
@@ -160,6 +214,9 @@ describe('the website form route', () => {
     expect(mail.subject).toBe('We received your request');
     expect(mail.html).toContain('A &lt;b&gt; School');
     expect(mail.text).toContain('within one working day');
+    const parent = renderEmail('lead_received', { schoolName: 'Parent enquiry', contactName: 'Meena' });
+    expect(parent.text).toContain('We received your message.');
+    expect(parent.text + parent.html).not.toContain('Parent enquiry');
   });
 });
 

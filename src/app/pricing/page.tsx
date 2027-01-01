@@ -5,7 +5,7 @@ import { FaqBlock } from '@/components/content/FaqBlock';
 import { EyebrowOnDark, SectionHeading } from '@/components/visual/Primitives';
 import { SpotlightCard } from '@/components/visual/SpotlightCard';
 import { Icon } from '@/components/visual/Icons';
-import { QuoteForm } from '@/components/marketing/QuoteForm';
+import { EnquiryForm } from '@/components/marketing/EnquiryForm';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { PRICING_SETUP_FAQ } from '@/content/faqs';
 import { AVAILABILITY_LABEL, moduleRows, plans, publishedClaims, type ModuleAvailability } from '@/content/pricing';
@@ -190,7 +190,7 @@ export default function PricingPage() {
               eyebrow="Larger schools and groups"
               tone="action"
               title="Talk to us about your price"
-              lead="Tell us your size and the modules you want. A real person replies with a price for your school and contacts you the way you choose."
+              lead="Tell us who you are and how many students you have. A real person prepares a price for your school and sends it to you on WhatsApp."
             />
             <ul className="flex flex-col gap-2 text-sm text-slate">
               {['Priced for your number of students', 'Complimentary modules and discounts can be agreed', 'WhatsApp costs shown at Meta’s current rate'].map((t) => (
@@ -201,7 +201,7 @@ export default function PricingPage() {
             </ul>
           </div>
           <div className="lg:col-span-3">
-            <QuoteForm />
+            <EnquiryForm kind="quote" />
           </div>
         </Container>
       </section>

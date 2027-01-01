@@ -3,7 +3,9 @@ import { PageHero } from '@/components/marketing/PageHero';
 import { RegisterSchoolForm } from '@/components/onboarding/RegisterSchoolForm';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
-export const metadata = buildMetadata(pageMeta.registerSchool);
+// Kept out of search and out of the sitemap, and no public page links here: our team sends the address to a school after
+// its demo.
+export const metadata = { ...buildMetadata(pageMeta.registerSchool), robots: { index: false, follow: true } };
 
 // Public school registration (C98). The application waits for the
 // founder's approval; approval creates the school and invites the
