@@ -1,72 +1,44 @@
 import { Hero } from '@/components/home/Hero';
-import { AppsSection } from '@/components/showcase/Sections';
-import { WhyChoose } from '@/components/home/WhyChoose';
-import { BeyondErp } from '@/components/home/BeyondErp';
+import { ThreeTools } from '@/components/home/ThreeTools';
+import { ThreeJobs } from '@/components/home/ThreeJobs';
+import { SchoolLink } from '@/components/home/SchoolLink';
+import { TopperRootBand } from '@/components/home/TopperRootBand';
+import { PriceLine } from '@/components/home/PriceLine';
 import { TrustSecurity } from '@/components/home/TrustSecurity';
+import { HowItWorks } from '@/components/home/HowItWorks';
 import { CTASection } from '@/components/home/CTASection';
 import { Container } from '@/components/ui/Container';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { SectionHeading } from '@/components/visual/Primitives';
-import { FamilySection } from '@/components/home/FamilySection';
-import { HowItWorks } from '@/components/home/HowItWorks';
-import { HOME_GO_LIVE_FAQ } from '@/content/faqs';
+import { HOME_FAQS } from '@/content/faqs';
 import { buildMetadata, pageMeta, serializeJsonLd, softwareApplicationJsonLd } from '@/lib/seo';
-import { productName } from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.home);
 
-const faqs = [
-  {
-    question: `What is ${productName}?`,
-    answer: `${productName} is one connected ecosystem for schools, teachers, students and parents. The School app serves principals, office staff and teachers on one validated school record, with honest daily updates for parents on WhatsApp. The ${productName} TopperRoot gives children an AI tutor, interactive study, spoken English, drawing and a look at their future, with a parent area. School Link joins the two when a family’s school uses ${productName}.`,
-  },
-  {
-    question: 'Do parents need to install an app?',
-    answer:
-      'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home use TopperRoot.',
-  },
-  {
-    question: 'What is TopperRoot?',
-    answer:
-      'TopperRoot is for a child and their parent: an AI tutor that explains in the child’s own language, interactive study chapters, a spoken-English course, a drawing studio, careers, entrance exams and scholarships, and a parent area for progress, consent switches and the child’s data. It runs on the web and as an Android app, and works for any family. If the child’s school uses SchoolingRoot, School Link connects them with a one-time code from the school, so the family also sees that child’s attendance, homework, notices, marks and timetable. Ask us about Family plans.',
-  },
-  {
-    question: 'Which modules are live today?',
-    answer:
-      'The status of every module is kept in one place and shown on the products and pricing pages, so it never drifts from the real product. WhatsApp messages to parents start once a school’s own WhatsApp number is switched on. The screens on this site show example data, and nothing is sold to a school as live until it is.',
-  },
-  {
-    question: `What does ${productName} cost?`,
-    answer:
-      'Free tools any school can use today, and Starter, Growth and Compass for the full platform, priced per enrolled student, monthly or yearly with two months free. Your first month is free, and larger schools and groups can agree their own price. See the pricing page for the numbers.',
-  },
-  HOME_GO_LIVE_FAQ,
-];
-
+// The home page (Noor, 1 Jan 2027, website audit): two doors, tools a school can use today, three jobs, how school and
+// home join, TopperRoot, the price, trust, how to start, five questions.
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <WhyChoose />
-      <BeyondErp />
-      <FamilySection />
-      <AppsSection withParent={false} />
+      <ThreeTools />
+      <ThreeJobs />
+      <SchoolLink />
+      <TopperRootBand />
+      <PriceLine />
       <TrustSecurity />
       <HowItWorks />
 
       <section aria-labelledby="faq-title" className="bg-off-white">
-        <Container reading className="flex flex-col gap-6 py-12">
-          <SectionHeading id="faq-title" eyebrow="Questions" tone="product" title="Frequently asked questions" />
-          <FaqBlock items={faqs} />
+        <Container reading className="flex flex-col gap-8 py-16 lg:py-24">
+          <SectionHeading id="faq-title" eyebrow="Questions" tone="product" title="Questions schools ask first" />
+          <FaqBlock items={HOME_FAQS} />
         </Container>
       </section>
 
       <CTASection />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(softwareApplicationJsonLd()) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(softwareApplicationJsonLd()) }} />
     </>
   );
 }

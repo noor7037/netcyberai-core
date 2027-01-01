@@ -257,96 +257,26 @@ dialog.modal-dialog::backdrop {
   }
 }
 
-/* Homepage hero: soft sky, watercolour clouds, gradient headline. */
-.nca-hero-sky {
-  background: linear-gradient(180deg, #e8f4ff 0%, #f5f9ff 45%, #fff6ec 100%);
+/* Home page picture (RecordPicture.tsx): each line brightens in turn, slowly, only where motion is welcome. */
+.nca-record-glow {
+  opacity: 0;
 }
-.nca-hero-clouds {
-  background:
-    radial-gradient(38rem 16rem at 70% 8%, rgb(255 255 255 / 0.9), transparent 70%),
-    radial-gradient(30rem 14rem at 15% 20%, rgb(255 255 255 / 0.8), transparent 70%),
-    radial-gradient(34rem 18rem at 92% 40%, rgb(255 197 144 / 0.28), transparent 70%),
-    radial-gradient(28rem 16rem at 40% 55%, rgb(139 61 255 / 0.07), transparent 70%);
-  transform: translate3d(calc(var(--nca-dx, 0) * -28px), calc(var(--nca-dy, 0) * -18px), 0);
+@media (prefers-reduced-motion: no-preference) {
+  .nca-record-glow {
+    animation: nca-record-glow 6s ease-in-out infinite;
+  }
+}
+@keyframes nca-record-glow {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
 }
 
-/* Homepage hero backdrop (C543, HeroBackdrop.tsx): soft glows in logo
-   colours. With a mouse, the main glow eases toward the pointer and the
-   clouds and the second glow drift the other way (a light parallax);
-   the script only writes --nca-ax/--nca-ay (px) and --nca-dx/--nca-dy
-   (-0.5 to 0.5), so every move is a transform. Light tints at low
-   alpha, under the text, so contrast holds; static under reduced
-   motion and on touch screens. */
-.nca-hero-grid {
-  background-image: radial-gradient(rgb(29 78 216 / 0.09) 1px, transparent 1.5px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 55% 35%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 55% 35%, #000 20%, transparent 75%);
-}
-.nca-hero-glow {
-  position: absolute;
-  width: 52rem;
-  height: 52rem;
-  border-radius: 9999px;
-  will-change: transform;
-}
-.nca-hero-glow > span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  animation: nca-breathe 16s ease-in-out infinite;
-}
-.nca-hero-glow-a {
-  left: 64%;
-  top: 22%;
-  transform: translate(-50%, -50%) translate3d(var(--nca-ax, 0px), var(--nca-ay, 0px), 0);
-}
-.nca-hero-glow-a > span {
-  background: radial-gradient(closest-side, rgb(2 207 249 / 0.2), rgb(29 78 216 / 0.08) 55%, transparent);
-}
-.nca-hero-glow-b {
-  left: 14%;
-  top: 70%;
-  transform: translate(-50%, -50%) translate3d(calc(var(--nca-dx, 0) * -120px), calc(var(--nca-dy, 0) * -70px), 0);
-}
-.nca-hero-glow-b > span {
-  background: radial-gradient(closest-side, rgb(139 61 255 / 0.12), rgb(139 61 255 / 0.04) 55%, transparent);
-  animation-delay: -8s;
-}
-.nca-hero-glow-c {
-  left: 94%;
-  top: 78%;
-  width: 40rem;
-  height: 40rem;
-  transform: translate(-50%, -50%) translate3d(calc(var(--nca-dx, 0) * 60px), calc(var(--nca-dy, 0) * 40px), 0);
-}
-.nca-hero-glow-c > span {
-  background: radial-gradient(closest-side, rgb(255 122 26 / 0.14), rgb(255 197 144 / 0.08) 55%, transparent);
-  animation-delay: -4s;
-}
-@keyframes nca-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nca-hero-clouds {
-    transform: none;
-  }
-  .nca-hero-glow {
-    transform: translate(-50%, -50%);
-  }
-  .nca-hero-glow > span {
-    animation: none;
-  }
-}
 /* Phones (C609): a card on the home page runs to the screen's edges, so its content uses the whole width instead of
    sitting inside two layers of side padding. From 640px it is a rounded card again. */
 @media (max-width: 639px) {
@@ -359,100 +289,10 @@ dialog.modal-dialog::backdrop {
   }
 }
 
-.nca-brighter {
-  background: linear-gradient(90deg, #1d4ed8 0%, #6d28d9 50%, #c2410c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: #1d4ed8;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Homepage ecosystem (src/components/home/Ecosystem.tsx). */
-.nca-eco-card {
-  transition:
-    transform 300ms ease,
-    box-shadow 300ms ease;
-}
-.nca-eco-card.is-active {
-  box-shadow:
-    0 0 0 3px var(--eco),
-    0 22px 44px -20px var(--eco);
-  transform: translateY(-3px);
-}
-.nca-eco-head {
-  background-image: linear-gradient(120deg, var(--eco-a), var(--eco-b));
-}
-.nca-eco-dot {
-  background-color: var(--eco);
-}
-.nca-eco-spin {
-  transform-origin: 200px 200px;
-  animation: nca-spin 40s linear infinite;
-}
-@keyframes nca-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.nca-eco-pulse {
-  transform-origin: 200px 200px;
-  animation: nca-eco-pulse 2.6s ease-out infinite;
-}
-@keyframes nca-eco-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.3);
-    opacity: 0;
-  }
-}
-.nca-eco-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: nca-eco-twinkle 2.1s ease-in-out infinite;
-}
-@keyframes nca-eco-twinkle {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.7);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-.nca-eco-ringtext {
-  letter-spacing: 0.02em;
-}
-.nca-eco-platform {
-  background:
-    radial-gradient(60% 120% at 50% 0%, rgb(139 61 255 / 0.16), transparent 70%),
-    linear-gradient(180deg, #ffffff, #f4f0ff);
-  box-shadow:
-    0 0 0 2px rgb(139 61 255 / 0.35),
-    0 0 0 6px rgb(2 207 249 / 0.12),
-    0 24px 50px -24px rgb(139 61 255 / 0.7);
-}
-.nca-eco-tile {
-  background-image: linear-gradient(145deg, rgb(255 255 255 / 0.3), transparent 55%);
-  transition:
-    transform 250ms ease,
-    box-shadow 250ms ease;
-}
-.nca-eco-tile.is-on {
-  transform: translateY(-4px) scale(1.08);
-  box-shadow: 0 12px 24px -8px rgb(29 78 216 / 0.7);
-}
-
 /* Phones: blocks shown as Chrome's "desktop site" mode shows them, laid
    out at a fixed desktop width and scaled to the screen
    (src/components/home/ScaledStage.tsx sets the scale and the scaled
-   height): the hero above the WhatsApp phone and the principal
-   dashboard. In the hero, role features get a light tint of their role
-   colour and heavier type so they stay readable small. */
+   height): the principal dashboard. */
 @media (max-width: 767.98px) {
   .nca-stage {
     width: 100%;
@@ -463,45 +303,6 @@ dialog.modal-dialog::backdrop {
     width: var(--nca-stage-w);
     transform-origin: 0 0;
     transform: scale(var(--nca-stage-s, 1));
-  }
-  .nca-hero-stage .nca-eco-card li {
-    border-radius: 6px;
-    padding: 1px 4px;
-    font-weight: 600;
-    background-color: color-mix(in srgb, var(--eco) 9%, transparent);
-  }
-}
-
-/* Homepage teacher and parent apps in sync (LinkedApps.tsx): a dot runs
-   along a feature's line from the phone that acted to the other one. */
-.nca-link-ltr {
-  animation: nca-link-ltr 1s ease-in-out both;
-}
-.nca-link-rtl {
-  animation: nca-link-rtl 1s ease-in-out both;
-}
-@keyframes nca-link-ltr {
-  from {
-    left: 0;
-  }
-  to {
-    left: calc(100% - 0.875rem);
-  }
-}
-@keyframes nca-link-rtl {
-  from {
-    left: calc(100% - 0.875rem);
-  }
-  to {
-    left: 0;
-  }
-}
-.nca-link-live {
-  animation: nca-link-blink 1.6s ease-in-out infinite;
-}
-@keyframes nca-link-blink {
-  50% {
-    opacity: 0.35;
   }
 }
 
@@ -622,12 +423,6 @@ dialog.modal-dialog::backdrop {
    instead of underneath it. 5rem = 64px header + spectrum bar + breathing room. */
 html {
   scroll-padding-top: 5rem;
-}
-
-/* "3 easy steps": a soft brand line joining the step cards (md and up). */
-.nca-steps-line {
-  background-image: linear-gradient(90deg, #02cff9, #1d4ed8, #22c55e);
-  opacity: 0.35;
 }
 
 /* The part of a screen a first-visit tour step is about (C138). */

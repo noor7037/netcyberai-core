@@ -94,5 +94,30 @@ export const PRODUCT_TOUR_FAQS: FaqItem[] = [
   goLive,
 ];
 
-export const HOME_GO_LIVE_FAQ = goLive;
+// The home page's five.
+export const HOME_FAQS: FaqItem[] = [
+  {
+    question: 'What is SchoolingRoot?',
+    answer:
+      'An AI-powered schooling ecosystem for Indian schools and families. The school app keeps one record for the principal, the office and the teachers. TopperRoot gives a child an AI tutor and study chapters at home. School Link joins the two when the school and the family want it.',
+  },
+  {
+    question: 'Do parents need to install an app?',
+    answer:
+      'No. School updates are written for WhatsApp, and they start once the school’s own WhatsApp number is switched on. Parents who want to see attendance, homework and marks at any time, or want help with study at home, use TopperRoot.',
+  },
+  {
+    question: 'What can we use from the first day?',
+    answer:
+      'Student records, attendance, homework, fees with receipts, exams, report cards and certificates. Messages to parents wait for your school’s WhatsApp number. The pricing page marks each part as available now or still being built.',
+  },
+  {
+    question: 'How do we move from our registers or old software?',
+    answer: goLive.answer,
+  },
+  {
+    question: 'What if we want to stop?',
+    answer: 'You can leave at any time, with no lock-in and no questions asked. The records belong to your school, and the main ones download as CSV files.',
+  },
+];
 export const PRICING_SETUP_FAQ = noExcel;

@@ -8,9 +8,8 @@ import { PrincipalDashboard } from './PrincipalDashboard';
 import { ScaledStage } from '@/components/home/ScaledStage';
 import { TeacherApp } from './TeacherApp';
 import { WhatsAppPhone } from './WhatsAppPhone';
-import { LinkedApps } from './LinkedApps';
 
-// The one demo system on /product-tour (the homepage shows the two phones only):
+// The one demo system on /product-tour :
 // the principal's desktop dashboard, the teacher's staff app and the
 // parent's WhatsApp. Each section says plainly that it is a demo.
 
@@ -52,40 +51,17 @@ export function PrincipalSection({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
   );
 }
 
-export function AppsSection({ withParent = true }: { withParent?: boolean }) {
+export function AppsSection() {
   return (
     <section aria-labelledby="apps-title" className="bg-off-white">
       <div className="nca-shell flex flex-col gap-8 py-10 lg:py-12">
         <div className="flex max-w-3xl flex-col gap-2">
           <h2 id="apps-title" className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
-            {withParent ? (
-              'Teachers get a staff app. Parents just use WhatsApp.'
-            ) : (
-              <>
-                Teachers get a staff app built for one-minute days.<span className="hidden lg:inline"> Parents see it the same minute.</span>
-              </>
-            )}
+            Teachers get a staff app. Parents just use WhatsApp.
           </h2>
-          <p className={`text-slate/70 ${withParent ? '' : 'lg:hidden'}`}>
-            {withParent
-              ? 'Both work in the phones below. Tap the tabs, mark attendance, open the chat menu, book a PTM slot.'
-              : 'Tap the tabs: mark attendance, post homework, enter marks, record what was taught and accept a cover request. The parent’s side is the WhatsApp at the top of this page.'}
-          </p>
-          {!withParent && (
-            <p className="hidden text-slate/70 lg:block">
-              What the teacher does reaches the parent at once, and the parent’s replies come straight back. Watch a school day play out, or
-              tap either phone to drive both yourself.
-            </p>
-          )}
+          <p className="text-slate/70">Both work in the phones below. Tap the tabs, mark attendance, open the chat menu, book a PTM slot.</p>
         </div>
-        {/* Homepage from 1024px: the teacher and parent apps side by side,
-            in sync (C84). Below 1024px: the teacher app alone, unchanged. */}
-        {!withParent && (
-          <div className="hidden lg:block">
-            <LinkedApps />
-          </div>
-        )}
-        <div className={`mx-auto grid w-full max-w-4xl grid-cols-1 gap-10 ${withParent ? 'md:grid-cols-2' : 'md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:hidden'}`}>
+        <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-10 md:grid-cols-2">
           {[
             {
               key: 'teacher',
@@ -101,9 +77,7 @@ export function AppsSection({ withParent = true }: { withParent?: boolean }) {
               points: ['Daily Learning Pulse with one-tap replies', 'Menu: attendance, homework, marks, fees and receipts, PTM', 'Notices, message a teacher, concerns, documents and consent'],
               phone: <WhatsAppPhone />,
             },
-          ]
-            .filter((a) => withParent || a.key === 'teacher')
-            .map((a) => (
+          ].map((a) => (
             <div key={a.key} className="flex flex-col gap-4">
               {a.phone}
               <div className="mx-auto flex w-full max-w-[20rem] flex-col gap-2">
