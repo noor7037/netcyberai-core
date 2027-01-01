@@ -13,7 +13,7 @@ interface Words {
   hi: Run[];
 }
 
-const HINDI_RELATION: Record<string, string> = { son: 'पुत्र', daughter: 'पुत्री', ward: 'पाल्य' };
+const HINDI_RELATION: Record<string, string> = { son: 'पुत्र', daughter: 'पुत्री' };
 
 function words(c: Ctx): Words {
   const { v, doc } = c;
@@ -31,7 +31,13 @@ function words(c: Ctx): Words {
   const child = [T('This is to certify that '), name, ...(parent ? [T(`, ${type === 'character' ? 'ward' : rel} of `), B(parent)] : []), ...(adm && type === 'character' ? [T(' (admission number '), B(adm), T(')')] : [])];
   const purpose = purposeSentence(v('purpose'));
   const dob = v('dob');
-  const hiChild = [H('प्रमाणित किया जाता है कि '), { ...name, font: 'serifB' as const }, ...(parent ? [H(`, ${HINDI_RELATION[type === 'character' ? 'ward' : rel]} `), HB(parent)] : []), ...(adm && type === 'character' ? [H(' (प्रवेश संख्या '), HB(adm), H(')')] : [])];
+  // "पुत्री [name]" is how a school writes it; a ward comes after the guardian's name: "[name] के पाल्य".
+  const hiParent = (r: string, names = [parent]): Run[] => {
+    const who = names.filter(Boolean).flatMap((n, k) => [...(k ? [H(' एवं ')] : []), HB(n)]);
+    if (!who.length) return [];
+    return HINDI_RELATION[r] ? [H(`, ${HINDI_RELATION[r]} `), ...who] : [H(', '), ...who, H(' के पाल्य')];
+  };
+  const hiChild = [H('प्रमाणित किया जाता है कि '), { ...name, font: 'serifB' as const }, ...hiParent(type === 'character' ? 'ward' : rel), ...(adm && type === 'character' ? [H(' (प्रवेश संख्या '), HB(adm), H(')')] : [])];
   const plainClass = cls.replace(/^Class\s+/i, '');
 
   if (type === 'birth') {
@@ -45,12 +51,13 @@ function words(c: Ctx): Words {
         [T('This is to certify that '), name, ...(parents.length ? [T(`, ${rel} of `), ...parents] : []), T(past ? ', was a student of this school' : ', is a student of this school'), ...(cls ? [T(past ? ', last in ' : ', studying in '), B(cls)] : []), T('. In the school’s admission register the date of birth is '), B(formatDate(dob) || '____________'), T('.')],
         [...(v('proof') ? [T('Paper seen at admission: '), B(v('proof').replace(/\.$/, '')), T('. ')] : []), ...(purpose ? [T(purpose.replace(/^It is/, 'This certificate is'))] : [])],
       ].filter((x) => x.length),
-      hi: [H('प्रमाणित किया जाता है कि '), { ...name, font: 'serifB' as const }, ...(parent ? [H(`, ${HINDI_RELATION[rel]} `), HB(parent)] : []), ...(mother ? [H(parent ? ' एवं ' : ', '), HB(mother)] : []), H(', इस विद्यालय के विद्यार्थी '), H(past ? 'थे' : 'हैं'), H('। विद्यालय के प्रवेश रजिस्टर में इनकी जन्म तिथि '), HB(formatDate(dob) || '________'), H(' दर्ज है।')],
+      hi: [H('प्रमाणित किया जाता है कि '), { ...name, font: 'serifB' as const }, ...hiParent(rel, [parent, mother]), H(', इस विद्यालय के विद्यार्थी '), H(past ? 'थे' : 'हैं'), H('। विद्यालय के प्रवेश रजिस्टर में इनकी जन्म तिथि '), HB(formatDate(dob) || '________'), H(' दर्ज है।')],
     };
   }
 
   if (type === 'character') {
     const conduct = v('conduct').toLowerCase();
+    const span = v('period').match(/^(\S.*?)\s+(?:to|till|से)\s+(\S.*?)(?:\s+तक)?$/i); // "2014-15 to 2025-26" reads "से ... तक" in Hindi
     return {
       titleEn: 'Character Certificate',
       titleHi: 'चरित्र प्रमाण पत्र',
@@ -59,7 +66,7 @@ function words(c: Ctx): Words {
         [T('In this time the student’s character and conduct were '), B(conduct || '____________'), T('.'), ...(v('participation') ? [T(` The student took part in ${v('participation').replace(/\.$/, '')}.`)] : []), ...(v('discipline') ? [T(` ${v('discipline').replace(/\.?$/, '.')}`)] : [])],
         [T('We wish the student every success.'), ...(purpose ? [T(` ${purpose.replace(/^It is/, 'This certificate is')}`)] : [])],
       ],
-      hi: [...hiChild, H(', सत्र '), HB(v('period') || '________'), H(' के दौरान इस विद्यालय के विद्यार्थी रहे।'), ...(conduct ? [H(' इस अवधि में विद्यार्थी का चरित्र एवं आचरण '), H(({ excellent: 'उत्कृष्ट', 'very good': 'बहुत अच्छा', good: 'अच्छा', satisfactory: 'संतोषजनक' } as Record<string, string>)[conduct] ?? ''), H(' रहा।')] : [])],
+      hi: [...hiChild, H(', सत्र '), ...(span ? [HB(span[1]), H(' से '), HB(span[2]), H(' तक ')] : [HB(v('period') || '________'), H(' में ')]), H('इस विद्यालय के विद्यार्थी रहे।'), ...(conduct ? [H(' इस अवधि में विद्यार्थी का चरित्र एवं आचरण '), H(({ excellent: 'उत्कृष्ट', 'very good': 'बहुत अच्छा', good: 'अच्छा', satisfactory: 'संतोषजनक' } as Record<string, string>)[conduct] ?? ''), H(' रहा।')] : [])],
     };
   }
   const past = v('status').startsWith('was') || v('status') === 'studied';
@@ -67,7 +74,7 @@ function words(c: Ctx): Words {
   const admitted = formatDate(v('admissionDate'));
   return {
     titleEn: study ? 'Study Certificate' : 'Bonafide Certificate',
-    titleHi: study ? 'अध्ययन प्रमाण पत्र' : 'वास्तविक विद्यार्थी प्रमाण पत्र',
+    titleHi: study ? 'अध्ययन प्रमाण पत्र' : 'बोनाफाइड प्रमाण पत्र',
     en: [
       [
         ...child,

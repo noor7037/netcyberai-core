@@ -48,7 +48,7 @@ export const FORM_FIELDS: FormField[] = [
   { id: 'lastClass', group: 'before', en: 'Class passed', hi: 'उत्तीर्ण कक्षा', w: 4, on: true, why: 'Decides the class with the transfer certificate.' },
   { id: 'pen', group: 'before', en: 'PEN, the UDISE+ student number on the last report card or TC', hi: 'पेन, यूडाइस+ विद्यार्थी संख्या', w: 12, on: true, why: 'Moves the child’s UDISE+ record to you instead of making a second one.' },
   { id: 'health', group: 'care', en: 'Illness, allergy, medicine or extra help the teacher should know about', hi: 'बीमारी, एलर्जी, दवा या विशेष सहायता, जो शिक्षक को पता होनी चाहिए', w: 12, on: true, why: 'The class teacher needs it on the first day.' },
-  { id: 'emergency', group: 'care', en: 'Another person to call in an emergency', hi: 'आपात स्थिति में किसे फ़ोन करें', w: 7, on: true, why: 'When neither parent can be reached.' },
+  { id: 'emergency', group: 'care', en: 'Another person to call in an emergency', hi: 'आपात स्थिति में और किसे फ़ोन करें', w: 7, on: true, why: 'When neither parent can be reached.' },
   { id: 'emergencyPhone', group: 'care', en: 'Mobile', hi: 'मोबाइल', w: 5, on: true, why: 'Goes with the name beside it.' },
   { id: 'sibling', group: 'care', en: 'Brother or sister in this school, with class', hi: 'इसी विद्यालय में भाई या बहन, कक्षा सहित', w: 12, why: 'Needed if you give a sibling discount.' },
   { id: 'bus', group: 'care', en: 'School bus needed', hi: 'स्कूल बस चाहिए', w: 12, kind: 'tick', options: [['Yes', 'हाँ'], ['No', 'नहीं']], why: 'Ask only if you run a bus.' },
@@ -56,7 +56,7 @@ export const FORM_FIELDS: FormField[] = [
 
 export const FORM_PAPERS: { id: string; en: string; hi: string; on?: boolean }[] = [
   { id: 'birth', en: 'Birth certificate, or another proof of age', hi: 'जन्म प्रमाण पत्र या आयु का अन्य प्रमाण', on: true },
-  { id: 'photos', en: 'Passport size photos of the child', hi: 'बच्चे के पासपोर्ट आकार के फोटो', on: true },
+  { id: 'photos', en: 'Passport size photos of the child', hi: 'बच्चे के पासपोर्ट साइज़ फ़ोटो', on: true },
   { id: 'tc', en: 'Transfer certificate from the last school', hi: 'पिछले विद्यालय का स्थानांतरण प्रमाण पत्र', on: true },
   { id: 'card', en: 'Last report card', hi: 'पिछला प्रगति पत्र', on: true },
   { id: 'home', en: 'Proof of address', hi: 'पते का प्रमाण' },

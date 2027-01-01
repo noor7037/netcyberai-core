@@ -143,7 +143,7 @@ export const post: GuidePost = {
       title: 'Message to all teachers, in the first week of February',
       when: 'One message, one date. Requests after the date go to the principal.',
       en: 'Dear all,\nWork on the 2027-28 timetable has begun. Please send me by [date]:\n1. Subjects and classes you would like, and one you would rather not take\n2. Any day or hour you cannot be in school, with the reason\n3. Any period that needs a lab, two periods together, or the ground\nI will share the number of periods for each of you before I make the timetable, so that we can correct it on paper first.\n[Name], Timetable in-charge',
-      hi: 'आदरणीय साथियों,\n2027-28 के टाइमटेबल का काम शुरू हो गया है। कृपया [तारीख] तक मुझे भेजें:\n1. आप कौन से विषय और कक्षाएँ लेना चाहेंगे, और कौन सी नहीं\n2. किस दिन या समय आप स्कूल में नहीं रह सकते, कारण के साथ\n3. किस पीरियड में लैब, दो पीरियड साथ, या मैदान चाहिए\nटाइमटेबल बनाने से पहले हर एक के पीरियड की गिनती साझा करूँगा/करूँगी, ताकि सुधार काग़ज़ पर ही हो जाए।\n[नाम], टाइमटेबल प्रभारी',
+      hi: 'आदरणीय साथियो,\n2027-28 के टाइमटेबल का काम शुरू हो गया है। कृपया [तारीख] तक मुझे भेजें:\n1. आप कौन से विषय और कक्षाएँ लेना चाहेंगे, और कौन सी नहीं\n2. किस दिन या समय आप स्कूल में नहीं रह सकते, कारण के साथ\n3. किस पीरियड में लैब, दो पीरियड साथ, या मैदान चाहिए\nटाइमटेबल बनाने से पहले हर एक के पीरियड की गिनती साझा करूँगा/करूँगी, ताकि सुधार कागज़ पर ही हो जाए।\n[नाम], टाइमटेबल प्रभारी',
     },
     { type: 'heading', text: 'What should you check before you print it?' },
     {
@@ -179,7 +179,7 @@ export const post: GuidePost = {
   hindiSummary: [
     'सोमवार के पहले पीरियड से शुरू मत कीजिए। पहले गिनिए कि हर सेक्शन में हर विषय के कितने पीरियड चाहिए।',
     'उदाहरण में 6 सेक्शन के 288 पीरियड हैं। एक टीचर की सीमा 30 हो तो कम से कम 10 टीचर चाहिए।',
-    'पहले वे पीरियड रखिए जिनमें कोई विकल्प नहीं: पार्ट टाइम टीचर और लैब। फिर रोज़ वाले विषय, आखिर में लाइब्रेरी, आर्ट्स और खेल।',
+    'पहले वे पीरियड रखिए जिनमें कोई विकल्प नहीं: पार्ट टाइम टीचर और लैब। फिर रोज़ वाले विषय, आखिर में लाइब्रेरी, आर्ट और खेल।',
     'जिस विषय के हफ़्ते में 6 पीरियड हैं, उसे रोज़ एक ही समय दीजिए। ग्रिड का बड़ा हिस्सा यहीं सुलझ जाता है।',
     'छापने से पहले पीरियड की गिनती हर टीचर को दिखाइए और साइन कराइए।',
   ],

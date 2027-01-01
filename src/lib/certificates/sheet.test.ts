@@ -56,6 +56,16 @@ describe('transfer certificate', () => {
 });
 
 describe('sentences', () => {
+  it('writes the parents and the period the way a Hindi certificate does', () => {
+    const hi = (type: CertType, layout: string, extra: Record<string, string>) => {
+      const d = docOf(type, { layout, lang: 'both' });
+      return words(drawSheet({ ...d, values: { ...d.values, studentName: 'A', ...extra } })).join(' ').replace(/\s+/g, ' ');
+    };
+    expect(hi('birth', 'full', { relation: 'ward', parentName: 'B', motherName: 'C' })).toContain('A, B एवं C के पाल्य, इस विद्यालय');
+    expect(hi('birth', 'full', { relation: 'daughter', parentName: '', motherName: 'C' })).toContain('A, पुत्री C, इस विद्यालय');
+    expect(hi('character', 'full', { period: '2014-15 to 2025-26' })).toContain('सत्र 2014-15 से 2025-26 तक इस विद्यालय');
+    expect(hi('character', 'full', { period: '2025-26' })).toContain('सत्र 2025-26 में इस विद्यालय');
+  });
   it('writes the purpose in correct English whatever was typed', () => {
     expect(purposeSentence('to open a bank account.')).toBe('It is issued at the request of the parent, to open a bank account.');
     expect(purposeSentence('opening a bank account')).toBe('It is issued at the request of the parent for the purpose of opening a bank account.');

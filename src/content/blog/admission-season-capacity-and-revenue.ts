@@ -124,7 +124,7 @@ export const post: GuidePost = {
       title: 'To a family that joined elsewhere',
       when: 'A week after they say no. Once only.',
       en: 'Namaste [name] ji. Thank you for considering [school name] for [child’s name]. We wish [child’s name] a happy year in the new school. Will you help us with one answer? What was the main reason: 1. distance or bus, 2. fees, 3. something you saw in the school, 4. we replied late, 5. another reason. A single number is enough. [Name], [school name]',
-      hi: 'नमस्ते [नाम] जी। [बच्चे का नाम] के लिए [स्कूल का नाम] के बारे में सोचने का धन्यवाद। नए स्कूल के लिए [बच्चे का नाम] को शुभकामनाएँ। एक बात बता दें तो हमें मदद मिलेगी। मुख्य कारण क्या था: 1. दूरी या बस, 2. फीस, 3. स्कूल में देखी कोई बात, 4. हमारा जवाब देर से मिला, 5. कुछ और। सिर्फ़ नंबर लिख देना काफ़ी है। [नाम], [स्कूल का नाम]',
+      hi: 'नमस्ते [नाम] जी। [बच्चे का नाम] के लिए [स्कूल का नाम] के बारे में सोचने के लिए धन्यवाद। नए स्कूल के लिए [बच्चे का नाम] को शुभकामनाएँ। एक बात बता दें तो हमें मदद मिलेगी। मुख्य कारण क्या था: 1. दूरी या बस, 2. फीस, 3. स्कूल में देखी कोई बात, 4. हमारा जवाब देर से मिला, 5. कुछ और। सिर्फ़ नंबर लिख देना काफ़ी है। [नाम], [स्कूल का नाम]',
     },
     {
       type: 'table',

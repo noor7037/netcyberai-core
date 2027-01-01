@@ -20,7 +20,7 @@ describe('a fee reminder', () => {
     const en = reminderText(r, school, 'en', 'before');
     for (const x of ['Diya Nair (Class 5 A)', `January fee of ${rs('4,500')}`, '10/01/2027', 'already paid, thank you', 'a little more time', '0180 000 0000', 'sunrise@upi', 'Sunrise Public School']) expect(en).toContain(x);
     const hi = reminderText(r, school, 'hi', 'before');
-    for (const x of ['कक्षा 5 A', `जनवरी की फ़ीस ${rs('4,500')}`, 'थोड़ा और समय']) expect(hi).toContain(x);
+    for (const x of ['कक्षा 5 A', `जनवरी की फीस ${rs('4,500')}`, 'थोड़ा और समय']) expect(hi).toContain(x);
     expect(reminderText(r, school, 'both', 'before')).toBe(`${hi}\n\n${en}`);
   });
   it('never threatens, whatever the date', () => {
@@ -30,7 +30,7 @@ describe('a fee reminder', () => {
   it('reads well with almost nothing filled in', () => {
     const bare = { ...r, student: '', className: '', amount: '', due: '', about: '', phone: '' };
     expect(reminderText(bare, { name: '', upi: '', phone: '' }, 'en', 'before')).toContain('the school fee for your child is due soon.');
-    expect(reminderText(bare, { name: '', upi: '', phone: '' }, 'hi', 'before')).toContain('आपके बच्चे की स्कूल की फ़ीस');
+    expect(reminderText(bare, { name: '', upi: '', phone: '' }, 'hi', 'before')).toContain('आपके बच्चे की स्कूल की फीस');
   });
   it('opens WhatsApp for that family only', () => {
     expect(reminderHref(r.phone, 'नमस्ते')).toBe(`https://wa.me/919811122233?text=${encodeURIComponent('नमस्ते')}`);

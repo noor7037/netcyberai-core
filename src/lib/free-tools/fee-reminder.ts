@@ -33,7 +33,7 @@ export const rupeesOf = (s: string): string => {
 };
 
 // A month a clerk types in English is a Hindi word in the Hindi message.
-const MONTHS_HI = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 const monthsHi = (s: string) => MONTH_NAMES.reduce((t, m, i) => t.replace(new RegExp(`\\b${m}\\b`, 'gi'), MONTHS_HI[i]), s);
 
 function english(r: Reminder, s: ReminderSchool, when: Moment): string {
@@ -60,19 +60,19 @@ function english(r: Reminder, s: ReminderSchool, when: Moment): string {
 function hindi(r: Reminder, s: ReminderSchool, when: Moment): string {
   const cls = r.className.trim();
   const who = `${r.student.trim() || 'आपके बच्चे'}${cls ? ` (${/^\d|^[IVX]+\b/.test(cls) ? `कक्षा ${cls}` : cls})` : ''}`;
-  const what = `${monthsHi(r.about.trim().replace(/\s*fees?$/i, '')) || 'स्कूल'} की फ़ीस${rupeesOf(r.amount) ? ` ${rupeesOf(r.amount)}` : ''}`;
+  const what = `${monthsHi(r.about.trim().replace(/\s*fees?$/i, '')) || 'स्कूल'} की फीस${rupeesOf(r.amount) ? ` ${rupeesOf(r.amount)}` : ''}`;
   const date = parseIsoDate(r.due) ? formatDate(r.due) : '';
   const line = {
-    before: `एक छोटा सा स्मरण: ${who} की ${what} जमा करने की तारीख ${date ? `${date} है` : 'पास आ रही है'}।`,
-    today: `एक छोटा सा स्मरण: ${who} की ${what} जमा करने की तारीख आज${date ? `, ${date},` : ''} है।`,
-    after: `${who} की ${what} हमें अभी नहीं मिली है।${date ? ` जमा करने की तारीख ${date} थी।` : ''} हो सकता है यह बस ध्यान से निकल गया हो।`,
+    before: `याद दिलाने के लिए: ${who} की ${what} जमा करने की तारीख ${date ? `${date} है` : 'पास आ रही है'}।`,
+    today: `याद दिलाने के लिए: ${who} की ${what} जमा करने की तारीख आज${date ? `, ${date},` : ''} है।`,
+    after: `${who} की ${what} हमें अभी नहीं मिली है।${date ? ` जमा करने की तारीख ${date} थी।` : ''} हो सकता है कि काम की व्यस्तता में ध्यान न रहा हो।`,
   }[when];
   return [
     'नमस्ते,',
     line,
     s.upi.trim() ? `आप UPI से ${s.upi.trim()} पर भुगतान कर सकते हैं।` : '',
-    'अगर आपने फ़ीस जमा कर दी है, तो धन्यवाद। कृपया इस संदेश को अनदेखा करें।',
-    `अगर आपको थोड़ा और समय चाहिए, तो हमें ${s.phone.trim() ? `${s.phone.trim()} पर ` : ''}बताइए। हमें मदद करके ख़ुशी होगी।`,
+    'अगर आपने फीस जमा कर दी है, तो धन्यवाद। कृपया इस संदेश पर ध्यान न दें।',
+    `अगर आपको थोड़ा और समय चाहिए, तो हमें ${s.phone.trim() ? `${s.phone.trim()} पर ` : ''}बताइए। हमें मदद करके खुशी होगी।`,
     '',
     `सादर,\n${s.name.trim() || 'स्कूल कार्यालय'}`,
   ].filter((x, i) => x || i === 5).join('\n');

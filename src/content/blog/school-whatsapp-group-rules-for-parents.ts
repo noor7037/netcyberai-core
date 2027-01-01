@@ -63,7 +63,7 @@ export const post: GuidePost = {
       title: 'Eight rules, to pin and to put in the group description',
       when: 'Post on the first day, and again in January. Change the names and times.',
       en: 'Welcome to [Class and section], [School name].\n\n1. This group is for school notices. Only the school posts here.\n2. About your own child, message [Class teacher] on this number, or call the office: [number], [hours].\n3. We reply on working days between [8 am] and [5 pm].\n4. No notice is sent after 9 pm, except in an emergency.\n5. We never post marks, fees, illness or a complaint about any child here. Please do not ask for them here.\n6. Please do not copy numbers from this group or add them to other groups.\n7. Photos of children are shared only when their parents have agreed in writing.\n8. Each family may keep two numbers here. Tell us if a number changes.',
-      hi: '[कक्षा और सेक्शन], [स्कूल का नाम] में आपका स्वागत है।\n\n1. यह ग्रुप स्कूल की सूचना के लिए है। इसमें सिर्फ़ स्कूल लिखेगा।\n2. अपने बच्चे के बारे में बात करनी हो तो [कक्षा अध्यापक] को इस नंबर पर मैसेज करें, या ऑफ़िस में फ़ोन करें: [नंबर], [समय]।\n3. हम स्कूल वाले दिन [सुबह 8] से [शाम 5] बजे के बीच जवाब देते हैं।\n4. रात 9 बजे के बाद कोई सूचना नहीं आएगी, सिवाय इमरजेंसी के।\n5. किसी बच्चे के नंबर, फीस, बीमारी या शिकायत यहाँ कभी नहीं लिखी जाएगी। कृपया यहाँ पूछें भी नहीं।\n6. इस ग्रुप से किसी का नंबर लेकर दूसरे ग्रुप में न जोड़ें।\n7. बच्चों की फ़ोटो तभी साझा होगी जब उनके माता-पिता लिखित में हाँ कह चुके हों।\n8. हर परिवार के दो नंबर रह सकते हैं। नंबर बदले तो बताएँ।',
+      hi: '[कक्षा और सेक्शन], [स्कूल का नाम] में आपका स्वागत है।\n\n1. यह ग्रुप स्कूल की सूचना के लिए है। इसमें सिर्फ़ स्कूल लिखेगा।\n2. अपने बच्चे के बारे में बात करनी हो तो [कक्षा अध्यापक] को इस नंबर पर मैसेज करें, या ऑफ़िस में फ़ोन करें: [नंबर], [समय]।\n3. हम स्कूल वाले दिन [सुबह 8] से [शाम 5] बजे के बीच जवाब देते हैं।\n4. इमरजेंसी को छोड़कर, रात 9 बजे के बाद कोई सूचना नहीं आएगी।\n5. किसी बच्चे के नंबर, फीस, बीमारी या शिकायत की बात यहाँ कभी नहीं लिखी जाएगी। कृपया यहाँ पूछें भी नहीं।\n6. इस ग्रुप से किसी का नंबर लेकर दूसरे ग्रुप में न जोड़ें।\n7. बच्चों की फ़ोटो तभी साझा होगी जब उनके माता-पिता लिखित में हाँ कह चुके हों।\n8. हर परिवार के दो नंबर रह सकते हैं। नंबर बदले तो बताएँ।',
     },
     {
       type: 'callout',
@@ -121,7 +121,7 @@ export const post: GuidePost = {
       title: 'A rumour or a forward',
       when: 'Say what is true in the first line. Do not repeat the rumour.',
       en: 'School is open tomorrow at the usual time. Any change will come from this number only. Please do not forward other messages about the school until you have checked with the office: [number].',
-      hi: 'स्कूल कल अपने समय पर खुला है। कोई बदलाव होगा तो सिर्फ़ इसी नंबर से बताया जाएगा। स्कूल के बारे में कोई और मैसेज आगे भेजने से पहले ऑफ़िस से पूछ लें: [नंबर]।',
+      hi: 'स्कूल कल अपने समय पर खुलेगा। कोई बदलाव होगा तो सिर्फ़ इसी नंबर से बताया जाएगा। स्कूल के बारे में कोई और मैसेज आगे भेजने से पहले ऑफ़िस से पूछ लें: [नंबर]।',
     },
     { type: 'heading', text: 'What about the group parents have made on their own?' },
     {

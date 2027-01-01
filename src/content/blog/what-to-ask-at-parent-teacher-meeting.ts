@@ -35,7 +35,7 @@ export const post: GuidePost = {
       columns: ['Ask', 'In Hindi', 'What you are really finding out'],
       rows: [
         ['What does my child do well in your class?', 'आपकी क्लास में मेरा बच्चा क्या अच्छा करता है?', 'Whether the teacher knows your child, and what to praise tonight'],
-        ['Can you show me where the mistakes begin?', 'क्या आप दिखा सकते हैं कि ग़लती कहाँ से शुरू होती है?', 'The exact topic, on a page'],
+        ['Can you show me where the mistakes begin?', 'क्या आप दिखा सकते हैं कि गलती कहाँ से शुरू होती है?', 'The exact topic, on a page'],
         ['Who does my child sit and play with?', 'मेरा बच्चा किसके साथ बैठता और खेलता है?', 'Friends, loneliness, teasing'],
         ['What one thing should we do at home this month?', 'इस महीने घर पर हम एक काम क्या करें?', 'A plan instead of advice'],
       ],
@@ -126,7 +126,7 @@ export const post: GuidePost = {
       title: 'A note to the teacher two weeks later',
       when: 'It takes a minute, and a teacher remembers a parent who follows up.',
       en: 'Good evening Ma’am/Sir,\nAfter the PTM we have been doing [what you agreed] on [days]. [Child’s name] now finds [topic] [easier / still hard].\nIs there any change that you can see in class? Should we go on, or move to the next topic?\nThank you,\n[Parent’s name], parent of [child’s name], Class [class]',
-      hi: 'नमस्ते मैम/सर,\nPTM के बाद हम [जो तय हुआ था] हफ़्ते में [दिन] कर रहे हैं। [बच्चे का नाम] को अब [टॉपिक] [आसान / अभी भी मुश्किल] लगता है।\nक्या क्लास में कुछ फ़र्क दिखा? यही जारी रखें या अगला टॉपिक लें?\nधन्यवाद,\n[अभिभावक का नाम], [बच्चे का नाम], कक्षा [कक्षा]',
+      hi: 'नमस्ते मैम/सर,\nPTM के बाद हम [जो तय हुआ था] हफ़्ते में [दिन] कर रहे हैं। [बच्चे का नाम] को अब [टॉपिक] [आसान / अभी भी मुश्किल] लगता है।\nक्या क्लास में कुछ फ़र्क दिखा? यही जारी रखें या अगला टॉपिक लें?\nधन्यवाद,\n[अभिभावक का नाम]\n[बच्चे का नाम], कक्षा [कक्षा], के अभिभावक',
     },
     { type: 'heading', text: 'What if you cannot go?' },
     {
@@ -143,7 +143,7 @@ export const post: GuidePost = {
   ],
   hindiSummary: [
     'चार सवाल काफ़ी हैं: क्या अच्छा करता है, कहाँ अटकता है, किसके साथ रहता है, और इस महीने घर पर क्या करें।',
-    'नंबर से पहले कॉपी दिखाने को कहिए। ग़लती कहाँ से शुरू होती है, वही पूछिए।',
+    'नंबर से पहले कॉपी दिखाने को कहिए। गलती कहाँ से शुरू होती है, वही पूछिए।',
     '“मेहनत कम है” सुनें तो पूछिए: “रोज़ 30 मिनट हों तो उनमें क्या करे?”',
     'बच्चे को टीचर के सामने मत डाँटिए, और दूसरे बच्चों के नंबर मत पूछिए।',
     'उठने से पहले लिखिए: घर पर क्या करेंगे, टीचर क्या करेंगे, और किस तारीख को देखेंगे।',

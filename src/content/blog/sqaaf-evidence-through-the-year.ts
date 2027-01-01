@@ -122,7 +122,7 @@ export const post: GuidePost = {
       title: 'Message to your team, first day of the month',
       when: 'To the five people who keep the folders, not to the whole staff group.',
       en: 'Dear all,\nThis month’s SQAAF standards: [list of 8 or 9].\n\nPlease put one real paper for each of your two in the folder by [date], and add a line to the log. Use what we already have. Do not make anything new for the file.\n\nIf you find nothing for a standard, write “nothing yet”. That is useful too. We will look at the log together for 20 minutes on [day].\n[Name]',
-      hi: 'सभी साथी,\nइस महीने के SQAAF मानक: [8 या 9 की सूची]।\n\nअपने दोनों मानकों का एक-एक असली कागज़ [तारीख] तक फ़ोल्डर में रख दें और सूची में एक लाइन लिख दें। जो पहले से है वही लगाएँ। फ़ाइल के लिए कुछ नया न बनाएँ।\n\nकिसी मानक का कागज़ न मिले तो “अभी कुछ नहीं” लिख दें। यह जानना भी काम का है। [दिन] को 20 मिनट साथ बैठकर सूची देखेंगे।\n[नाम]',
+      hi: 'प्रिय साथियो,\nइस महीने के SQAAF मानक: [8 या 9 की सूची]।\n\nअपने दोनों मानकों का एक-एक असली कागज़ [तारीख] तक फ़ोल्डर में रख दें और सूची में एक लाइन लिख दें। जो पहले से है वही लगाएँ। फ़ाइल के लिए कुछ नया न बनाएँ।\n\nकिसी मानक का कागज़ न मिले तो “अभी कुछ नहीं” लिख दें। यह जानना भी काम का है। [दिन] को 20 मिनट साथ बैठकर सूची देखेंगे।\n[नाम]',
     },
     { type: 'heading', text: 'Will SQAA Plus replace all this?' },
     {

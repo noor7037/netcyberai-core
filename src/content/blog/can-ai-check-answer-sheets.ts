@@ -93,7 +93,7 @@ export const post: GuidePost = {
       title: 'Before the first test',
       when: 'Once, before you begin. Better from you than as a rumour.',
       en: 'Dear parents,\nFor the class test on [date] the school will use a computer program to help read the answer sheets and suggest marks. The subject teacher will open and check every sheet, and only the teacher’s marks count. Answer pages carry a roll number, not a name.\n\nYou may ask to see your child’s sheet and the marks for each answer until [date]. If you would like your child’s sheet checked only by hand, tell us by [date].\n[School name]',
-      hi: 'प्रिय अभिभावक,\n[तारीख] के टेस्ट में उत्तर पुस्तिका पढ़ने और अंक सुझाने के लिए स्कूल एक कंप्यूटर प्रोग्राम की मदद लेगा। विषय के टीचर हर कॉपी खुद खोलकर जाँचेंगे, और अंक वही माने जाएँगे जो टीचर देंगे। कॉपी पर नाम नहीं, सिर्फ़ रोल नंबर होगा।\n\n[तारीख] तक आप अपने बच्चे की कॉपी और हर उत्तर के अंक देख सकते हैं। आप चाहें कि कॉपी सिर्फ़ हाथ से जाँची जाए, तो [तारीख] तक बता दें।\n[स्कूल का नाम]',
+      hi: 'प्रिय अभिभावक,\n[तारीख] के टेस्ट में उत्तर पुस्तिका पढ़ने और अंक सुझाने के लिए स्कूल एक कंप्यूटर प्रोग्राम की मदद लेगा। विषय के टीचर हर कॉपी खुद खोलकर जाँचेंगे, और अंक वही माने जाएँगे जो टीचर देंगे। कॉपी पर नाम नहीं, सिर्फ़ रोल नंबर होगा।\n\n[तारीख] तक आप अपने बच्चे की कॉपी और हर उत्तर के अंक देख सकते हैं। अगर आप चाहें कि कॉपी सिर्फ़ हाथ से जाँची जाए, तो [तारीख] तक बता दें।\n[स्कूल का नाम]',
     },
     { type: 'heading', text: 'What should you ask anyone who sells it?' },
     {

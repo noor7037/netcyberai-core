@@ -119,7 +119,7 @@ export const post: GuidePost = {
       title: 'Message from the school in May',
       when: 'Send to Classes 7 to 11, before the summer holidays.',
       en: 'Dear parent,\nGovernment scholarship forms usually open from June. Please keep these ready in the holidays: income certificate, caste certificate if you have one, [child’s name]’s Aadhaar and bank passbook, and the last mark sheet.\n[Teacher’s name] will help you fill the form on [day], [time], in [room]. There is no fee for this help.\n[School name]',
-      hi: 'प्रिय अभिभावक,\nसरकारी छात्रवृत्ति के फ़ॉर्म आम तौर पर जून से खुलते हैं। छुट्टियों में ये काग़ज़ तैयार रखें: आय प्रमाण पत्र, जाति प्रमाण पत्र (अगर हो), [बच्चे का नाम] का आधार और बैंक पासबुक, और पिछली मार्कशीट।\n[शिक्षक का नाम] [दिन] को [समय] पर [कमरे] में फ़ॉर्म भरने में मदद करेंगे। इस मदद की कोई फीस नहीं है।\n[स्कूल का नाम]',
+      hi: 'प्रिय अभिभावक,\nसरकारी छात्रवृत्ति के फ़ॉर्म आम तौर पर जून से खुलते हैं। छुट्टियों में ये कागज़ तैयार रखें: आय प्रमाण पत्र, जाति प्रमाण पत्र (अगर हो), [बच्चे का नाम] का आधार और बैंक पासबुक, और पिछली मार्कशीट।\n[शिक्षक का नाम] [दिन] को [समय] पर [कमरे] में फ़ॉर्म भरने में मदद करेंगे। इस मदद की कोई फीस नहीं है।\n[स्कूल का नाम]',
     },
     {
       type: 'tool',

@@ -119,7 +119,7 @@ export const post: GuidePost = {
       title: 'For the class parents’ group',
       when: 'If several children in the class are using AI apps.',
       en: 'Dear parents, many of our children now use AI apps for homework. Please check two things tonight: that the year of birth on the account is true, and that the app allows their age. Most apps need 13 or more, and some 18. Let us agree that AI is used in the drawing room and not at night.',
-      hi: 'प्रिय अभिभावकगण, हमारे कई बच्चे अब होमवर्क के लिए AI ऐप चला रहे हैं। आज रात दो बातें देख लें: अकाउंट में जन्म का साल सही है, और ऐप उस उम्र के लिए है। ज़्यादातर ऐप 13 साल से और कुछ 18 साल से हैं। आइए तय करें कि AI सबके सामने चले, रात को अकेले नहीं।',
+      hi: 'प्रिय अभिभावकगण, हमारे कई बच्चे अब होमवर्क के लिए AI ऐप चला रहे हैं। आज रात दो बातें देख लें: अकाउंट में जन्म का साल सही हो, और ऐप उस उम्र के लिए हो। ज़्यादातर ऐप 13 साल या उससे ऊपर के लिए हैं, और कुछ 18 साल या उससे ऊपर के लिए। आइए तय करें कि AI सबके सामने चले, रात को अकेले नहीं।',
     },
     { type: 'heading', text: 'And what about our own app?' },
     {
@@ -135,7 +135,7 @@ export const post: GuidePost = {
     },
   ],
   hindiSummary: [
-    `${GPT} के लिए उम्र कम से कम 13 साल है, और 18 से पहले माता-पिता की अनुमति ज़रूरी है। ${CLAUDE} सिर्फ़ 18 साल से ऊपर के लिए है।`,
+    `${GPT} के लिए उम्र कम से कम 13 साल है, और 18 से पहले माता-पिता की अनुमति ज़रूरी है। ${CLAUDE} सिर्फ़ 18 साल या उससे ऊपर के लिए है।`,
     'Gemini 13 साल से छोटे बच्चे के लिए तभी चलता है जब माता-पिता Family Link में चालू करें।',
     'NCPCR का मसौदा कहता है कि 13 से 15 साल के बच्चों के लिए चैटबॉट बंद हों। यह अभी नियम नहीं है।',
     'अकाउंट में जन्म का साल सही रखें। साल गलत हो तो बच्चों वाली सुरक्षा शायद चालू ही न हो।',
