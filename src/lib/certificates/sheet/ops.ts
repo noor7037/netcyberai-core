@@ -58,6 +58,9 @@ for (const [f, runs] of Object.entries(WIDTHS as unknown as Record<FontId, [numb
   table.set(f as FontId, m);
 }
 
+// Whether the font (and the Hindi face beside it) has every letter of a text.
+export const hasGlyphs = (t: string, font: FontId): boolean => splitScripts(t, font).every((r) => Array.from(r.t).every((ch) => ch <= ' ' || (table.get(r.font) as Map<number, number>).has(ch.codePointAt(0) as number)));
+
 // Width in millimetres from the fonts' own advance tables, so a line breaks in the same place on the server, in the
 // preview and in the PDF. Kerning is left out: the real line is never wider than this.
 export function textWidth(t: string, font: FontId, sizePt: number, track = 0): number {

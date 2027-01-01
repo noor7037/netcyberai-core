@@ -1,7 +1,7 @@
 import type { ReportTone, ToolReport } from '@/lib/free-tools/report';
 
 // On-screen and print rendering of a ToolReport. The PDF is drawn from the
-// same object (src/lib/pdf/report-canvas.ts), so what is shown here is
+// same object (src/lib/pdf/report-sheet.ts), so what is shown here is
 // what gets printed, downloaded and exported.
 
 const TONE_TEXT: Record<ReportTone, string> = {
