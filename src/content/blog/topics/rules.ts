@@ -11,3 +11,4 @@ export { post as rteReimbursementPrivateSchoolHowMuch } from '../rte-reimburseme
 export { post as haryanaRteSeatDeclarationPrivateSchools } from '../haryana-rte-seat-declaration-private-schools';
 export { post as sqaafEvidenceThroughTheYear } from '../sqaaf-evidence-through-the-year';
 export { post as apaarConsentFormVoluntary } from '../apaar-consent-form-voluntary';
+export { post as dpdpRulesSchoolsMay2027 } from '../dpdp-rules-schools-may-2027';
