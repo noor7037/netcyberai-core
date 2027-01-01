@@ -7,7 +7,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => '/app/attendance', useRou
 import { AppShell } from '@/components/app-shell/AppShell';
 import { comingState, moduleForSegment } from '@/components/app-shell/coming';
 import { activeHref, schoolShellMenu, toShellGroups, toShellItem } from '@/components/app-shell/shell-nav';
-import { MODULE_REGISTRY } from '@/lib/contracts/modules';
+import { MODULE_REGISTRY, CHILD_HELP_MODULES, OFF_MENU_MODULES, PARKED_MODULES } from '@/lib/contracts/modules';
 import { bottomNavItems, buildNavigation } from '@/lib/contracts/navigation';
 import type { SchoolEntitlements } from '@/lib/contracts/entitlements';
 import { shellWords } from '@/components/app-shell/shell-words';
@@ -20,7 +20,8 @@ describe('shell navigation', () => {
     const groups = toShellGroups(buildNavigation('principal', ent));
     expect(groups.map((g) => g.label)).toEqual(['Home', 'School & People', 'Teaching & Learning', 'Parent Engagement', 'Finance', 'Records & Compliance', 'AI Intelligence', 'Help']);
     const items = groups.flatMap((g) => g.items);
-    expect(items).toHaveLength(MODULE_REGISTRY.length);
+    // C690: no link for the parked modules or the records check-up, and one link for the four pages about children.
+    expect(items).toHaveLength(MODULE_REGISTRY.length - PARKED_MODULES.length - OFF_MENU_MODULES.length - (CHILD_HELP_MODULES.length - 1));
     // Admissions is built (C221); a module still to come is marked with its phase.
     expect(items.find((i) => i.href === '/app/admissions')!.comingIn).toBeUndefined();
     expect(toShellItem({ ...buildNavigation('principal', ent).groups.flatMap((g) => g.items).find((i) => i.href === '/app/admissions')!, status: 'planned' })).toMatchObject({ comingIn: 'P7' });

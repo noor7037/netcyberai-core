@@ -36,7 +36,6 @@ import AccountPage from '@/app/(school)/app/account/page';
 import StaffPage from '@/app/(school)/app/staff/page';
 import { MyLeavePanel } from '@/components/account/MyLeavePanel';
 import { StaffAccounts } from '@/components/account/StaffAccounts';
-import { StaffCreateLogin } from '@/components/account/StaffCreateLogin';
 import { StaffInvitations } from '@/components/account/StaffInvitations';
 import { TeacherSubjects } from '@/components/staff/TeacherSubjects';
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
@@ -216,13 +215,14 @@ describe('the day and the words', () => {
       // It says why (nobody decides their own), that it waits, and what changes it: a school admin, invited on Staff.
       expect(t('en', key), key).toMatch(/Nobody decides their own/);
       expect(t('en', key), key).toMatch(/waits/);
-      expect(t('en', key), key).toMatch(/school admin with “Invite staff”/);
+      expect(t('en', key), key).toMatch(/school admin with “Add staff”/);
       expect(t('en', key), key).not.toMatch(/other person in the office/);
       expect(t('hi', key), key).toMatch(/[ऀ-ॿ]/);
-      expect(t('hi', key), key).toContain('“Invite staff”');
+      expect(t('hi', key), key).toContain('“Add staff”');
     }
     // The label the words point at is on the Staff screen, word for word.
-    expect(readFileSync(path.join(__dirname, '../../src/components/account/StaffInvitations.tsx'), 'utf8')).toContain('>Invite staff<');
+    expect(t('en', 'c691.staff.title')).toBe('Add staff');
+    expect(readFileSync(path.join(__dirname, '../../src/components/account/StaffInvitations.tsx'), 'utf8')).toContain("t('c691.staff.title')");
   });
 
   it('every kind and every refusal the screens can show has its words in both languages', () => {
@@ -915,7 +915,7 @@ describe('on the real schema', () => {
     const step = (who: Who, id: string, body: unknown) => call(who, () => stepLeave(req('POST', `/api/app/staff/leave/${id}`, body), { params: { leaveId: id } }));
     const staffModule = (enabled: boolean, school = A) => db.pg.query(`insert into school_module_entitlements (school_id, module_id, enabled, source) values ($1, 'staff', $2, 'plan') on conflict (school_id, module_id) do update set enabled = excluded.enabled`, [school, enabled]);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    // A layout wrapper (C564: Invite staff and Create a login side by side) counts as the panels inside it.
+    // A layout wrapper (C564, C691: the accounts parts) counts as the panels inside it.
     const parts = (page: any): unknown[] =>
       Children.toArray(pageContent(page)).flatMap((k: any) => (k.type === 'div' ? Children.toArray(k.props.children).map((c: any) => c.type) : [k.type]));
     // Every component anywhere under a page's content (C578: the Staff page is tabs, and a tab's parts sit in sections).
@@ -1018,7 +1018,7 @@ describe('on the real schema', () => {
         expect(parts(await staffTab('leave'))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
         expect(parts(await staffTab('today'))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
         expect(parts(await staffTab('teaching'))).toEqual([StaffSummary, StaffTabs, TeacherSubjects]);
-        expect(deep(await staffTab('logins'))).toEqual(expect.arrayContaining([StaffInvitations, StaffCreateLogin, StaffAccounts]));
+        expect(deep(await staffTab('logins'))).toEqual(expect.arrayContaining([StaffInvitations, StaffAccounts]));
         expect(deep(await staffTab('logins'))).not.toContain(StaffLeaveOffice);
       } finally {
         await staffModule(true);
@@ -1030,7 +1030,7 @@ describe('on the real schema', () => {
       state.claims = claims(principal);
       expect(parts(await StaffPage({}))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
       expect(parts(await staffTab('leave'))).toEqual([StaffSummary, StaffTabs, StaffLeaveOffice]);
-      expect(deep(await staffTab('logins'))).toEqual(expect.arrayContaining([StaffInvitations, StaffCreateLogin, StaffAccounts]));
+      expect(deep(await staffTab('logins'))).toEqual(expect.arrayContaining([StaffInvitations, StaffAccounts]));
       expect(parts(await staffTab('teaching'))).toEqual([StaffSummary, StaffTabs, TeacherSubjects]);
       state.claims = claims(admin);
       expect(parts(await staffTab('leave'))[2]).toBe(StaffLeaveOffice);

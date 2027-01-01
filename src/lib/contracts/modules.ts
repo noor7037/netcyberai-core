@@ -189,6 +189,14 @@ export const MODULE_REGISTRY: readonly ModuleDefinition[] = ROWS.map((r) => ({
   href: r.href ?? `/app/${r.id}`,
 }));
 
+// THE SHORTER MENU (C690). Parked modules were never used by a school: they leave its menu and lists, and come back
+// for one school when the founder switches that module on for it in Control. Nothing is removed: addresses keep working.
+export const PARKED_MODULES: readonly ModuleId[] = ['payroll', 'career', 'twin', 'automation', 'ai-tutors'];
+// Never a menu link: the check-up of the school's records is reached from the Setup page.
+export const OFF_MENU_MODULES: readonly ModuleId[] = ['school-auditor'];
+// One menu item, "Children who need help", stands for these four; their pages carry them as tabs, in this order.
+export const CHILD_HELP_MODULES: readonly ModuleId[] = ['early-warning', 'learning-genome', 'curriculum-gap', 'parent-ai'];
+
 // FREQUENT WORK (C235-B): the links each role opens most, at the top of its menu under "Frequent work", in this order,
 // 4 to 6 a role. Each is a module of ROWS the role already has, or a task inside one with its own address and name,
 // so the list never gives a role a module the menu below does not; a module the school does not have is left out
@@ -206,7 +214,7 @@ export const FREQUENT_WORK: Readonly<Record<SchoolRole, readonly FrequentWork[]>
   school_admin: [{ module: 'students' }, { module: 'admissions' }, { module: 'attendance' }, { module: 'fees' }, { module: 'communication' }, { task: 'leave-approval' }],
   teacher: [{ module: 'attendance' }, { module: 'homework' }, { module: 'pulse' }, { module: 'timetable' }, { module: 'exams' }],
   accountant: [{ module: 'fees' }, { task: 'fees-overdue' }, { task: 'rte-claims' }, { module: 'reports' }],
-  academic_coordinator: [{ module: 'academics' }, { module: 'exams' }, { module: 'timetable' }, { module: 'curriculum-gap' }, { module: 'early-warning' }, { module: 'reports' }],
+  academic_coordinator: [{ module: 'academics' }, { module: 'exams' }, { module: 'timetable' }, { module: 'early-warning' }, { module: 'reports' }],
 };
 
 export function moduleById(id: ModuleId): ModuleDefinition {

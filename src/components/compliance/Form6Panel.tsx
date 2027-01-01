@@ -43,11 +43,18 @@ const ERRORS: Record<string, MessageKey> = {
   unchanged: 'cdk.err.unchanged',
 };
 
-export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { initial?: Form6Advisory; canEnter?: boolean; place?: 'desk' | 'fees' }) {
+// A figure's own form as it stands: what was entered before, or empty.
+const formOf = (data: Form6Advisory, figure: Figure): Form =>
+  figure === 'cpi'
+    ? { value: data.cpiPercent === null ? '' : pct(data.cpiPercent), source: data.cpiSource ?? '', readOn: data.cpiReadOn ?? '' }
+    : { value: data.filingDeadline ?? '', source: data.filingDeadlineSource ?? '', readOn: data.filingDeadlineReadOn ?? '' };
+
+// `only`: one figure's own form, opened from the desk's list (C691); saved or cancelled, `onDone` goes back to it.
+export function Form6Panel({ initial, canEnter = false, place = 'desk', only, onDone, onSaved }: { initial?: Form6Advisory; canEnter?: boolean; place?: 'desk' | 'fees'; only?: Figure; onDone?: (saved: string) => void; onSaved?: () => void }) {
   const { t, lang } = useT();
   const [data, setData] = useState<Form6Advisory | null>(initial ?? null);
   const [failed, setFailed] = useState(false);
-  const [editing, setEditing] = useState<{ figure: Figure; form: Form } | null>(null);
+  const [editing, setEditing] = useState<{ figure: Figure; form: Form } | null>(() => (only && initial ? { figure: only, form: formOf(initial, only) } : null));
   const [clearing, setClearing] = useState<Figure | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -71,11 +78,7 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
     setNote(null);
     setClearing(null);
     if (!data) return;
-    setEditing(
-      figure === 'cpi'
-        ? { figure, form: { value: data.cpiPercent === null ? '' : pct(data.cpiPercent), source: data.cpiSource ?? '', readOn: data.cpiReadOn ?? '' } }
-        : { figure, form: { value: data.filingDeadline ?? '', source: data.filingDeadlineSource ?? '', readOn: data.filingDeadlineReadOn ?? '' } }
-    );
+    setEditing({ figure, form: formOf(data, figure) });
   };
   const save = async (payload: Record<string, unknown>, done: MessageKey) => {
     setBusy(true);
@@ -86,6 +89,8 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
     setClearing(null);
     setNote({ ok: true, text: t(done) });
     await load();
+    onSaved?.();
+    onDone?.(t(done));
   };
   const submit = () => {
     if (!editing) return;
@@ -133,7 +138,7 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" data-cdk-f6-save={figure} disabled={busy} className={PRIMARY} onClick={submit}>{t('cdk.f6.save')}</button>
-            <button type="button" className={TAP} onClick={() => setEditing(null)}>{t('cdk.cancel')}</button>
+            <button type="button" className={TAP} onClick={() => (onDone ? onDone('') : setEditing(null))}>{t('cdk.cancel')}</button>
           </div>
         </div>
       );
@@ -172,6 +177,7 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
         <p data-cdk-form6-state="not-haryana" className="rounded-md bg-off-white px-3 py-2">{t('cdk.f6.notHaryana')}</p>
       ) : (
         <div data-cdk-form6-state="haryana" className="flex flex-col gap-3">
+          {!only && (
           <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <div className="rounded-md bg-off-white px-3 py-2">
               <dt className="text-slate/70">{t('cdk.f6.thisYear')}</dt>
@@ -186,6 +192,8 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
               <dd data-cdk-f6="increase" className="text-base font-bold">{data.proposedIncreasePercent === null ? t('cdk.f6.none') : `${data.proposedIncreasePercent.toFixed(1)}%`}</dd>
             </div>
           </dl>
+          )}
+          {only !== 'deadline' && (
           <div data-cdk-f6-figure="cpi" className="flex flex-col gap-2">
             {data.cpiState === 'unknown' ? (
               <Badge variant="warning" className="self-start">{t('cdk.f6.noCpi')}</Badge>
@@ -201,6 +209,8 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
             )}
             {entry('cpi', data.cpiPercent !== null)}
           </div>
+          )}
+          {only !== 'cpi' && (
           <div data-cdk-f6-figure="deadline" className="flex flex-col gap-2">
             {data.deadlineState === 'unknown' || !data.filingDeadline ? (
               <Badge variant="warning" className="self-start">{t('cdk.f6.noDeadline')}</Badge>
@@ -212,6 +222,7 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk' }: { init
             )}
             {entry('deadline', data.filingDeadline !== null)}
           </div>
+          )}
           <p className="text-slate/70">{t('cdk.f6.advisory')}</p>
         </div>
       )}

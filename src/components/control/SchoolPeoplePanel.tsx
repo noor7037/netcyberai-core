@@ -245,7 +245,8 @@ export function SchoolPeoplePanel({ schoolId }: { schoolId: string }) {
         )}
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Select id="login-role" label={t('login.field.role')} value={form.role} disabled={Boolean(form.userId)} onChange={(e) => setForm({ ...form, role: e.target.value, parentId: '', userId: e.target.value === 'parent' ? '' : form.userId })}>
-            {LOGIN_ROLES.map((r) => (
+            {/* A parent uses TopperRoot, by the school's link (C689): no new logins for the old parent page; one that exists can still be changed. */}
+            {LOGIN_ROLES.filter((r) => r !== 'parent' || form.role === 'parent').map((r) => (
               <option key={r} value={r}>
                 {t(`role.${r}` as MessageKey)}
               </option>

@@ -118,7 +118,7 @@ function readClassList(raw: unknown[], problems: ProvisionProblem[]): string[] {
   return [...names.values()].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
 }
 
-// The request, checked. Every problem is listed at once, so the screen can show them all. `scope` 'school' (a school's
+// The city may be empty (C692; the master sheet asks for its own). The request, checked. Every problem is listed at once, so the screen can show them all. `scope` 'school' (a school's
 // own master sheet, C568) needs no board, state, city, principal or class (the school has them);
 // `knownClasses` are the school's own classes, which its teachers and students may name.
 export function parseProvisionInput(
@@ -135,7 +135,6 @@ export function parseProvisionInput(
   const stateCode = isIndianState(b.stateCode) ? (b.stateCode as string) : '';
   if (!forSchool && !stateCode) problems.push({ field: 'state', code: 'required' });
   const city = text(b.city, 100);
-  if (!forSchool && !city) problems.push({ field: 'city', code: 'required' });
   const listed = Array.isArray(b.classes) ? readClassList(b.classes, problems) : null;
   const asked = Array.isArray(b.grades) ? b.grades : [];
   const grades = listed ? PROVISION_GRADES.filter((g) => listed.some((c) => c.slice(0, c.lastIndexOf('-')) === g)) : PROVISION_GRADES.filter((g) => asked.includes(g));
@@ -489,7 +488,7 @@ export async function provisionSchool(
     const stateName = INDIAN_STATES.find((s) => s.code === input.stateCode)?.name ?? '';
     const { rows } = await db.query(
       `insert into schools (name, address, board, tenant_type, jurisdiction) values ($1, $2, $3::board_type, 'school', $4) returning school_id`,
-      [input.schoolName, `${input.city}, ${stateName}`, BOARD_TYPE[input.boardId] ?? 'OTHER', input.stateCode]
+      [input.schoolName, [input.city, stateName].filter(Boolean).join(', '), BOARD_TYPE[input.boardId] ?? 'OTHER', input.stateCode]
     );
     schoolId = rows[0].school_id as string;
     await writeAuditLog(db, { schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'school.create', targetType: 'schools', targetId: schoolId, afterState: { provisioned: true } });

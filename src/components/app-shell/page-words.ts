@@ -16,7 +16,7 @@ export const PAGE_WORDS = {
   '/control/analytics': ['control.m6.an.', 'control.m6.wa.col.', 'control.m6.retry', 'control.m6.noSchools'],
   '/control/audit-logs': ['control.audit.', 'control.m6.audit.'],
   '/control/compliance': ['control.m6.cmp.', 'control.m6.col.', 'control.m6.loadError', 'control.m6.retry', 'control.m6.never', 'control.m6.notSaved', 'control.m6.cancel'],
-  '/control/integrations': ['control.m6.int.', 'control.m6.loadError', 'control.m6.retry', 'control.m6.never'],
+  '/control/integrations': ['control.m6.int.', 'control.m6.loadError', 'control.m6.retry', 'control.m6.never', 'c692.int.'],
   '/control/billing-plans': ['billing.', 'module.'],
   '/control/boards': ['boards.', 'fboards.', 'gs.'],
   '/control/content': ['control.content.', 'control.english.', 'control.import.', 'control.queue.', 'control.video.', 'fam.english.track.'],
@@ -38,7 +38,7 @@ export const PAGE_WORDS = {
   '/control/messaging-cost': ['cost.'],
   '/control/monitoring': ['monitoring.jobs.'],
   '/control/onboarding/applications/[applicationId]': ['onb.apps.'],
-  '/control/onboarding/provision': ['control.provision.', 'control.invite.', 'msheet.'],
+  '/control/onboarding/provision': ['control.provision.', 'control.invite.', 'msheet.', 'c692.'],
   '/control/leads': ['control.leads.'],
   '/control/schools/[schoolId]': [
     'billing.form.', 'billing.source.', 'boards.err.', 'boards.school.', 'branding.', 'fee.', 'gs.bands.', 'gs.board.', 'gs.comp.', 'gs.types.',
@@ -48,7 +48,7 @@ export const PAGE_WORDS = {
     'login.', 'moduleOff.', 'modules.', 'onb.consent.', 'onb.flags.', 'onb.invite.', 'onb.pilot.', 'onb.stage.', 'rails.', 'set.', 'viewAs.', 'control.invite.', 'control.school.fees.', 'pay.method.',
     'school.aiPages.', 'control.school.books.',
   ],
-  '/control/system-settings': ['control.sys.', 'control.m6.sys.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel'],
+  '/control/system-settings': ['control.sys.', 'control.m6.sys.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel', 'c692.sys.'],
   '/control/templates': ['tpl.', 'control.m6.tpl.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel', 'control.m6.loadError', 'control.m6.retry'],
   '/control/users': ['sprof.', 'staff.reset.', 'staff.logins.'],
   '/control/whatsapp': ['wa.', 'control.m6.wa.', 'control.m6.col.', 'control.m6.testSchool', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.cancel', 'control.m6.loadError', 'control.m6.retry', 'control.m6.noSchools'],
@@ -56,11 +56,11 @@ export const PAGE_WORDS = {
   '/app/career': ['career.'],
   '/app/exams/*': ['gs.'],
   '/app/learning-genome': ['gs.'],
-  '/app/settings': ['branding.', 'fee.failed', 'rails.', 'set.off', 'set.on'],
+  '/app/settings': ['branding.', 'c690.', 'fee.failed', 'rails.', 'set.off', 'set.on'],
   // The master sheet (C568), the same component as Control's.
   '/app/setup/master-sheet': ['msheet.'],
   // C564: the school's own "Create a login" reads the Control dialog's words (login.*) and its own (staff.logins.).
-  '/app/staff': ['sprof.open', 'staff.reset.', 'staff.logins.', 'login.create', 'login.field.', 'login.newPassword', 'login.shared.', 'login.copy', 'login.copied', 'login.share.', 'login.bad'],
+  '/app/staff': ['sprof.open', 'staff.reset.', 'staff.logins.', 'login.create', 'login.field.', 'login.newPassword', 'login.shared.', 'login.copy', 'login.copied', 'login.share.', 'login.bad', 'c691.staff.'],
   '/design-system/shell/control': ['billing.form.', 'billing.source.', 'moduleOff.', 'modules.', 'school.aiPages.'],
 } as const satisfies Record<string, readonly string[]>;
 
