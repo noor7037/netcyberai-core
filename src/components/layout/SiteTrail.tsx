@@ -15,6 +15,8 @@ import { siteTrail } from '@/lib/nav/breadcrumbs';
 // column. The home page has none, and neither has anything the site header is not drawn on (the app, Control, the
 // Family app) or a free tool's page, which draws its own. The site speaks English, as its header does.
 const LABELS = { nav: 'Where you are', back: 'Back', backTo: 'Back to {name}' };
+// A top page's parent is the home page, which the trail does not name: the button says Back, not “Back to” nothing.
+const TOP_LABELS = { ...LABELS, backTo: 'Back' };
 
 // The Hindi landing pages (C663), named in Hindi in the trail.
 const HINDI_PAGES: Readonly<Record<string, string>> = {
@@ -52,9 +54,10 @@ export function SiteTrail() {
   if (pathname.startsWith('/free-tools/')) return null;
   const trail = siteTrail(pathname, (p) => nameOf(p) ?? (p === pathname && heading?.path === pathname ? heading.text : undefined));
   if (!trail) return null;
+  const named = trail.items.some((c) => c.href === trail.parent && c.label);
   return (
     <Container className="py-2">
-      <TrailView trail={trail} labels={LABELS} />
+      <TrailView trail={trail} labels={named ? LABELS : TOP_LABELS} />
     </Container>
   );
 }
