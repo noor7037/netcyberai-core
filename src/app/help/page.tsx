@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { PageTop, QuietLink } from '@/components/catalog/parts';
-import { PublicHelpIndex } from '@/components/help/PublicHelpIndex';
+import { PublicHelpIndex } from '@/components/marketing/PublicHelpIndex';
 import { publicHelpGroups } from '@/content/help/public';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 

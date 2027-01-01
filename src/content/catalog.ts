@@ -67,7 +67,7 @@ export const products: CatalogPage[] = [
       'School management software where a child’s details are typed once: student records, families, ID cards, certificates, fees and attendance on a single record.',
     heroTitle: 'Type a child’s details once. Every page has them.',
     heroLead:
-      'Attendance, fees, report cards, ID cards and the transfer certificate all read the same student record, so your office never copies a name from one register to another.',
+      'In SchoolingRoot, attendance, fees, report cards, ID cards and the transfer certificate all read the same student record, so your office never copies a name from one register to another.',
     picture: 'record',
     today: [
       'Student and guardian records, with brothers and sisters linked as one family',

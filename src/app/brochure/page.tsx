@@ -8,6 +8,7 @@ import { ProductPicture } from '@/components/catalog/pictures';
 import { SchoolHomeExample } from '@/components/catalog/SchoolHomeExample';
 import { heroChips, plans } from '@/content/pricing';
 import { STUDY_CLASSES_TEXT } from '@/content/study-coverage';
+import { pulsePicture } from '@/demo-fixture/product-pictures';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 import {
   brandTagline,
@@ -124,7 +125,7 @@ const OUTCOMES = [
 const STAKEHOLDERS = [
   { who: 'Chairman and principal', q: 'Which classes are falling behind, and why, before the results?', a: 'The children who need a look, with the reason, and the chapters not yet taught or tested.' },
   { who: 'Teacher', q: 'Who understood today’s lesson, and who did not?', a: 'One list of the children whose parents replied “needs help”, with the lesson.' },
-  { who: 'Parent', q: 'What was taught today, and how do I help tonight?', a: 'One message on the lesson and the homework, in English or Hindi.' },
+  { who: 'Parent', q: 'What was taught today, and how do I help tonight?', a: 'One message on the lesson and the homework, from the school’s own number.' },
   { who: 'Student', q: 'Who helps me at 9 PM when I am stuck?', a: 'A tutor that explains in Hindi, English or Hinglish, step by step.' },
 ];
 
@@ -367,9 +368,9 @@ export default function BrochurePage() {
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">One example, 8:45 in the morning</p>
               <ol className="flex flex-col gap-3">
                 <Row k="1" title="The teacher marks the register">
-                  Everyone starts present in {teacherAppName}. She taps Aarav: absent.
+                  Everyone starts present in {teacherAppName}. One tap marks Aarav absent.
                 </Row>
-                <Row k="2" title="His parent is told">
+                <Row k="2" title="The parent is told">
                   In {studentAppName} if the family is linked, and on WhatsApp once the school’s number is approved.
                 </Row>
                 <Row k="3" title="The principal’s view updates">
@@ -491,28 +492,35 @@ export default function BrochurePage() {
         {/* 8 · Home */}
         <Page n={8}>
           <Running n={8} label="Home: parents and screens" />
-          <Headline lead="A parent receives what was taught and the homework, in English or Hindi, from the school’s own WhatsApp number once Meta approves it. One digit in reply tells the teacher if the child needs help.">
+          <Headline lead="A parent receives what was taught and the homework from the school’s own WhatsApp number once Meta approves it. One digit in reply tells the teacher if the child needs help.">
             The school day continues at home.
           </Headline>
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[340px_1fr]">
-            <ProductPicture k="pulse" />
-            <div className="flex flex-col gap-4">
-              <blockquote className="flex flex-col gap-1">
-                <p lang="hi" className="text-2xl font-extrabold leading-snug text-slate">
-                  “आज ये पढ़ाया। आप उससे बात करें।”
+          <figure className="flex flex-col gap-2">
+            <div className="overflow-hidden rounded-[22px] border border-slate/10 bg-off-white">
+              <p className="bg-emerald px-5 py-2.5 text-[13px] font-bold text-white">{pulsePicture.school} on WhatsApp</p>
+              <div className="flex flex-col gap-2.5 p-4 text-[13px] leading-snug text-slate">
+                <p className="max-w-[80%] rounded-2xl rounded-tl-none bg-white px-4 py-3">
+                  {pulsePicture.message.join(' ')} {pulsePicture.ask}
                 </p>
-                <p className="text-[13px] italic text-slate/80">“This is what was taught today. Talk to your child about it.”</p>
-              </blockquote>
-              <ol className="flex flex-col gap-3">
-                <Row k="01" title="Personal, not broadcast">
-                  Each message goes to one parent, about that child’s class. There is no group.
-                </Row>
-                <Row k="02" title="The answer reaches the teacher">
-                  1 for understood, 2 for needs help. A “2” puts the child on the teacher’s list to follow up.
-                </Row>
-              </ol>
+                <p className="self-end rounded-2xl rounded-tr-none bg-turquoise/15 px-5 py-2 font-bold">{pulsePicture.reply}</p>
+              </div>
             </div>
-          </div>
+            <figcaption className="text-[11px] text-slate/70">Example, with an invented school.</figcaption>
+          </figure>
+          <blockquote className="flex flex-col gap-1">
+            <p lang="hi" className="text-2xl font-extrabold leading-snug text-slate">
+              “आज ये पढ़ाया। आप उससे बात करें।”
+            </p>
+            <p className="text-[13px] italic text-slate/80">“This is what was taught today. Talk to your child about it.”</p>
+          </blockquote>
+          <ol className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+            <Row k="01" title="Personal, not broadcast">
+              Each message goes to one parent, about that child’s class. There is no group.
+            </Row>
+            <Row k="02" title="The answer reaches the teacher">
+              1 for understood, 2 for needs help. A “2” puts the child on the teacher’s list to follow up.
+            </Row>
+          </ol>
           <div className="flex flex-col gap-4 rounded-[22px] bg-midnight p-6 text-off-white">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-xl font-extrabold">{focusAppName}: Learn first. Unlock next.</p>
@@ -543,45 +551,47 @@ export default function BrochurePage() {
           <Headline lead="The first page opens with what is waiting for a decision, then the numbers. Each one opens the names behind it and says how it was counted.">
             Leadership with evidence, not reports.
           </Headline>
-          <figure className="flex flex-col gap-1.5">
-            <SchoolHomeExample />
-            <figcaption className="text-[11px] text-slate/70">The principal’s dashboard, with an invented school and numbers.</figcaption>
-          </figure>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">The office, run from the same record</p>
-              <ul className="flex flex-col gap-1.5 text-[13px] leading-snug text-slate/80">
-                <li>
-                  <b className="text-slate">Staff sign in and out</b> from their phones; late arrivals and leave counted.
-                </li>
-                <li>
-                  <b className="text-slate">Salaries</b> drafted from attendance, checked by one person and approved by the principal.
-                </li>
-                <li>
-                  <b className="text-slate">Fees</b> straight to the school’s account, with numbered receipts and follow-up.
-                </li>
-                <li>
-                  <b className="text-slate">Admissions and certificates</b> on the same record, without the queue.
-                </li>
-              </ul>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">Children’s data, protected by the product</p>
-              <ul className="flex flex-col gap-1.5 text-[13px] leading-snug text-slate/80">
-                <li>
-                  <b className="text-slate">Each school isolated</b> inside the database, which is in Mumbai.
-                </li>
-                <li>
-                  <b className="text-slate">Consent on the record</b> per child, guardian and purpose; every message type is off
-                  until a parent opts in.
-                </li>
-                <li>
-                  <b className="text-slate">A list of every change</b> that staff cannot edit or delete.
-                </li>
-                <li>
-                  <b className="text-slate">No advertising or tracking scripts</b> on any signed-in page.
-                </li>
-              </ul>
+          <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-[1.1fr_1fr]">
+            <figure className="flex flex-col gap-1.5">
+              <SchoolHomeExample compact />
+              <figcaption className="text-[11px] text-slate/70">The principal’s dashboard, with an invented school and numbers.</figcaption>
+            </figure>
+            <div className="flex flex-col gap-7">
+              <div className="flex flex-col gap-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">The office, run from the same record</p>
+                <ul className="flex flex-col gap-2.5 text-[14px] leading-snug text-slate/80">
+                  <li>
+                    <b className="text-slate">Staff sign in and out</b> from their phones; late arrivals and leave counted.
+                  </li>
+                  <li>
+                    <b className="text-slate">Salaries</b> drafted from attendance, checked by one person and approved by the principal.
+                  </li>
+                  <li>
+                    <b className="text-slate">Fees</b> straight to the school’s account, with numbered receipts and follow-up.
+                  </li>
+                  <li>
+                    <b className="text-slate">Admissions and certificates</b> on the same record, without the queue.
+                  </li>
+                </ul>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">Children’s data, protected by the product</p>
+                <ul className="flex flex-col gap-2.5 text-[14px] leading-snug text-slate/80">
+                  <li>
+                    <b className="text-slate">Each school isolated</b> inside the database, which is in Mumbai.
+                  </li>
+                  <li>
+                    <b className="text-slate">Consent on the record</b> per child, guardian and purpose; every message type is off
+                    until a parent opts in.
+                  </li>
+                  <li>
+                    <b className="text-slate">A list of every change</b> that staff cannot edit or delete.
+                  </li>
+                  <li>
+                    <b className="text-slate">No advertising or tracking scripts</b> on any signed-in page.
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </Page>

@@ -25,7 +25,7 @@ export const feesPicture = {
     { family: 'Singh family', detail: '₹4,500 · promised for today', state: 'Promise', tone: 'promise' as const },
     { family: 'Das family', detail: '₹3,000 · concession asked', state: 'Hardship', tone: 'quiet' as const },
   ],
-  receipt: { number: 'SPS/FR/2026/3318', line: '₹13,800 · Sana and Zoya Qureshi, one receipt' },
+  receipt: { number: 'SPS/FR/2026/3318', line: '₹13,800 · Nikhil and Meera Pillai, one receipt' },
 };
 
 export const attendancePicture = {
@@ -97,7 +97,7 @@ export const flagsPicture = {
   title: 'Early Warning · open flags',
   rows: [
     { child: 'Diya Nair, 7-B', why: ['Absent 4 of the last 8 days', '3 homeworks not done'], next: 'Call home' },
-    { child: 'Rohan Das, 8-A', why: ['Maths fell 14 marks against his own last exam'], next: 'Extra practice given' },
+    { child: 'Rohan Das, 8-A', why: ['Maths fell 14 marks since the last exam'], next: 'Extra practice given' },
   ],
   note: 'In the order of class and name. Nothing is sent to parents from here.',
 };

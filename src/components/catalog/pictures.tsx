@@ -266,7 +266,7 @@ function CompliancePicture() {
 
 function ReportsPicture() {
   const r = reportsPicture;
-  const cell = (i: number) => `py-3 ${i === 0 ? 'pl-5 pr-2 text-left' : 'px-2 text-right last:pr-5'} ${i === 1 || i === 3 ? 'hidden sm:table-cell' : ''}`;
+  const cell = (i: number) => `py-3 ${i === 0 ? 'pl-5 pr-2 text-left' : 'px-2 text-right last:pr-5'} ${i === 1 ? 'hidden sm:table-cell lg:hidden xl:table-cell' : i === 3 ? 'hidden sm:table-cell' : ''}`;
   return (
     <Card title={r.title} aside={r.dates}>
       <table className="w-full text-sm tabular-nums text-slate">
@@ -390,7 +390,7 @@ function AdmissionsPicture() {
               <span className={`shrink-0 text-xs font-bold ${r.when === 'Today' ? 'text-slate' : 'text-coral-deep'}`}>{r.when}</span>
             </div>
             <p className="mt-1 text-slate/70">{r.detail}</p>
-            <p className="mt-2"><Pill tone="promise">{r.stage}</Pill></p>
+            <p className="mt-2 flex"><Pill tone="promise">{r.stage}</Pill></p>
           </li>
         ))}
       </ul>

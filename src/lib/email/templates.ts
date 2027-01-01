@@ -19,9 +19,9 @@ export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'l
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
-// What NetCyberAI does for a school, in one sentence, word for word from the catalogue's School Record module
+// What NetCyberAI does for a school, in one sentence, word for word from the catalogue's School records page
 // (src/content/catalog.ts; test/control/lead-reply.test.ts checks it is still there). No numbers, no claims.
-export const WHAT_WE_DO = 'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record.';
+export const WHAT_WE_DO = 'In SchoolingRoot, attendance, fees, report cards, ID cards and the transfer certificate all read the same student record, so your office never copies a name from one register to another.';
 // Devanagari anywhere in the text: the lead wrote in Hindi (or Marathi, Nepali), so the reply offers Hindi.
 export const hasDevanagari = (text: string) => /[\u0900-\u097F]/.test(text);
 

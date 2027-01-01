@@ -107,7 +107,7 @@ export function Facts({ title, items }: { title: string; items: readonly { title
   );
 }
 
-// "Starter, ₹15 a student a month": the plan's own name and price, never typed on a page.
+// The lowest price line: the plan's own name and price, never typed on a page.
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 const firstMonthFree = commercialClaims.some((c) => c.id === 'first-month-free' && c.status === 'confirmed');
 

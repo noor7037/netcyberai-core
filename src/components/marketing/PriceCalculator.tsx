@@ -43,10 +43,10 @@ export function PriceCalculator({ plans, start = 500 }: { plans: readonly Plan[]
         {plans
           .filter((p) => p.price)
           .map((p) => (
-            <div key={p.id} className="grid grid-cols-2 items-baseline gap-x-4 gap-y-1 py-4 sm:grid-cols-3">
+            <div key={p.id} className="grid grid-cols-2 items-baseline gap-x-4 gap-y-1 py-4 max-sm:grid-cols-[auto_1fr] sm:grid-cols-3">
               <dt className="font-bold text-slate">{p.name}</dt>
               <dd className="text-right text-2xl font-extrabold tabular-nums text-slate sm:text-left">
-                {inr(p.price!.monthly * students)} <span className="text-sm font-semibold text-slate/70">a month</span>
+                {inr(p.price!.monthly * students)} <span className="whitespace-nowrap text-sm font-semibold text-slate/70">a month</span>
               </dd>
               <dd className="col-span-2 text-sm text-slate/70 sm:col-span-1 sm:text-right">or {inr(p.price!.yearly * students)} for the whole year</dd>
             </div>

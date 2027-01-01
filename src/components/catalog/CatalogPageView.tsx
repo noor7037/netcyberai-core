@@ -31,7 +31,7 @@ export function CatalogPageView({ page }: { page: CatalogPage }) {
         note={from ? <>From {from} a student a month.</> : null}
       />
       <TodayAndLater today={page.today} whatsapp={page.whatsapp} notYet={page.notYet} />
-      <Facts title={family ? 'Good to know before you set it up' : 'How it behaves in a real school'} items={page.facts} />
+      <Facts title={family ? 'Good to know before you set it up' : 'How it behaves day to day'} items={page.facts} />
       {page.price.length > 0 ? <PriceLine price={page.price} /> : <div className="bg-white pt-16" />}
       <GoesWith links={page.related.map(pageLink)} />
       <section aria-labelledby="faq-title" className="bg-off-white">

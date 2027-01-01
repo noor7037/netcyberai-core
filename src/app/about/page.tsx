@@ -104,13 +104,10 @@ export default function AboutPage() {
             , a small technology company that works from Palwal and Gurugram in Haryana. We build it, we set it up with each school, and we answer the phone.
           </p>
           <p className="mt-4 text-slate">We are at the start. The app runs on test schools today, and we are looking for the first schools to begin with.</p>
-          <p className="mt-6 text-slate">
+          <p className="mt-6 flex flex-wrap gap-x-6 text-slate">
             <a href={telLink()} className="inline-flex min-h-[44px] items-center font-semibold text-royal underline">
               {displayPhone()}
             </a>
-            <span aria-hidden="true" className="mx-3 text-slate/50">
-              ·
-            </span>
             <a href={`mailto:${contactEmail}`} className="inline-flex min-h-[44px] items-center font-semibold text-royal underline">
               {contactEmail}
             </a>
