@@ -21,7 +21,7 @@ export const feeLeakageSpec: ToolSpec = {
     {
       title: bi('Your school', 'Aapka school'),
       fields: [
-        { kind: 'number', id: 'students', label: F.students, suffix: 'students', min: 1 },
+        { kind: 'number', id: 'students', label: F.students, min: 1 },
         { kind: 'number', id: 'fee', label: F.fee, suffix: 'money', min: 1 },
       ],
     },
