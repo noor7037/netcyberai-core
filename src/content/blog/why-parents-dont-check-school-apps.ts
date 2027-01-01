@@ -160,9 +160,9 @@ export const post: GuidePost = {
     { label: 'Automated text messages to parents in West Virginia (study summary)', publisher: 'Abdul Latif Jameel Poverty Action Lab', url: 'https://www.povertyactionlab.org/print/pdf/node/2353?lang=en', checkedOn: '2027-01-01' },
   ],
   nextStep: {
-    title: 'Write messages parents finish reading',
-    text: 'Once the message reaches them, the words decide the rest. Begin with the PTM invitation, in Hindi and English.',
-    href: '/blog/ptm-invitation-message-to-parents',
-    label: 'See messages to copy',
+    title: 'Write notices parents finish reading',
+    text: 'Once the message reaches them, the words decide the rest. Six notices to copy, with a shorter version for WhatsApp.',
+    href: '/blog/school-notice-to-parents-format',
+    label: 'See the six notices',
   },
 };

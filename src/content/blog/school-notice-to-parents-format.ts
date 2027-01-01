@@ -1,0 +1,213 @@
+import type { GuidePost } from '../contract';
+
+export const post: GuidePost = {
+  standard: 2,
+  slug: 'school-notice-to-parents-format',
+  title: 'School Notice to Parents: 6 Formats They Will Read',
+  description:
+    'Six school notice formats to copy for parents: holiday, exam dates, timing change, fee revision, closing today and an event, with a shorter WhatsApp version.',
+  line: 'Holiday, exam, timing, fee, closing today and an event, ready to copy.',
+  keyword: 'school notice to parents format',
+  topic: 'parents',
+  audience: 'school offices and principals',
+  language: 'en',
+  publishedOn: '2027-01-01',
+  factsCheckedOn: '2027-01-01',
+  cover: { figure: '6', label: 'notices, ready to copy' },
+  answerFirst:
+    'A school notice parents read says four things in the first two lines: what is happening, for which classes, on which date, and what the parent must do. Keep the reasons for the end, or leave them out. Below are 6 formats to copy, with a shorter message for WhatsApp, in English and Hindi.',
+  atAGlance: [
+    { label: 'The order', value: 'What, who, when, what to do. Then the reason' },
+    { label: 'Length of the message', value: 'Under 50 words. In one test the short version got 4.8% replies and the long one 2.7%[^1]' },
+    { label: 'One notice, one subject', value: 'A holiday and a fee date in one notice means that one of them is missed' },
+    { label: 'Always on it', value: 'Notice number, date, name of the signatory and one phone number' },
+    { label: 'For matters of one family', value: 'Never a notice. Call or write to them alone' },
+  ],
+  body: [
+    { type: 'heading', text: 'Why do parents stop reading halfway?' },
+    {
+      type: 'paragraph',
+      text: 'Because we write notices the way we were taught to write them for the English paper. First a greeting, then a reason, then a sentence in the passive voice, and somewhere in the fifth line the date. Here is one of that kind, and what it was trying to say.',
+    },
+    {
+      type: 'table',
+      caption: 'The same notice, before and after',
+      columns: ['As it is usually written', 'As a parent needs it'],
+      rows: [
+        ['“This is to bring to the kind notice of all the respected parents that owing to the prevailing cold wave conditions and keeping in view the health of the students, it has been decided by the competent authority that the timings of the school shall stand revised with immediate effect from the 5th of this month till further orders.”', '“From Tuesday, 5 January, school starts at 9:30 am for Classes 1 to 8. It ends at 2:30 pm as before. Buses will come one hour later. Reason: the cold.”'],
+      ],
+      note: 'An example. The second one is shorter by half and answers what the first one forgets: which classes, what time, and what about the bus.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Two researchers tested this on busy people who run schools. They sent 7,002 members of American school boards one of two emails asking for the same thing. One had 127 words and the other 49. The short one got nearly twice the replies, 4.8% against 2.7%.[^1] Those are emails to board members, not notices to parents, but a parent at 7 am is busier still.',
+    },
+    { type: 'heading', text: 'How do you write a holiday notice?' },
+    {
+      type: 'notice',
+      title: '1. Holiday',
+      to: 'To all parents',
+      subject: 'Notice no. [number], [date]. Holiday on [day, date]',
+      body: [
+        'The school will be closed on [day, date] for [festival or reason]. This is for all classes, and the office is closed too.',
+        'School opens again on [day, date] at the usual time.',
+        'Homework for these days: [one line, or “none. Please enjoy the festival”].',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and phone]'],
+    },
+    {
+      type: 'message',
+      title: 'The same, for WhatsApp',
+      en: 'School is closed on [day, date] for [festival]. All classes.\nWe open again on [day, date], usual time.\nHappy [festival] to your family.\n[School name]',
+      hi: '[तारीख], [दिन] को [त्योहार] की छुट्टी है। सभी कक्षाएँ बंद रहेंगी।\nस्कूल [तारीख], [दिन] को रोज़ के समय पर खुलेगा।\nआपके परिवार को [त्योहार] की शुभकामनाएँ।\n[स्कूल का नाम]',
+    },
+    { type: 'heading', text: 'What goes in an exam notice?' },
+    {
+      type: 'notice',
+      title: '2. Exam dates',
+      to: 'To the parents of Classes [6 to 8]',
+      subject: 'Notice no. [number], [date]. [Half-yearly] exams from [date] to [date]',
+      body: [
+        'The exams begin on [day, date] and end on [day, date]. The date sheet and the syllabus are on the back of this notice.',
+        'On exam days school is from [time] to [time]. Buses leave the school at [time]. There is no lunch break, so please send a snack.',
+        'If your child falls ill, please call the class teacher before [time] on the same day, and keep the doctor’s paper.',
+      ],
+      signoff: ['[Name]', 'Examination in-charge', '[Phone, and the hours to call]'],
+    },
+    {
+      type: 'paragraph',
+      text: 'Do not write “Fees must be cleared before the exam” at the bottom. It is another subject, it frightens the child who carries the paper home, and it may not be allowed where you are. A [fee message](/blog/school-fee-reminder-messages-hindi-english) goes to the parent alone.',
+    },
+    { type: 'heading', text: 'How do you announce new timings, or close early today?' },
+    {
+      type: 'notice',
+      title: '3. Change of timing',
+      to: 'To the parents of Classes [classes]',
+      subject: 'Notice no. [number], [date]. New school timing from [day, date]',
+      body: [
+        'From [day, date], school is from [time] to [time] for Classes [classes]. For the other classes nothing changes.',
+        'Buses will come [minutes] minutes [later or earlier] than now. The gate opens at [time], and a teacher will be there from then.',
+        'This is until [date]. If it changes again, we will send a new notice by [time] the day before.',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and phone]'],
+    },
+    {
+      type: 'message',
+      title: '4. Closing early today',
+      when: 'There is no time for paper. Send the message, and call the parents of the smallest children.',
+      en: 'URGENT, today [date]\nSchool closes at [time] today because of [rain / an official order]. All children are safe in school.\n\nBus children: buses leave at [time].\nOthers: please collect your child from [gate] by [time], with the school’s card.\n\nIf you cannot come, call [number]. Your child will stay with a teacher until you do.\n[Name], [school name]',
+      hi: 'ज़रूरी, आज [तारीख]\n[बारिश / सरकारी आदेश] के कारण आज स्कूल [समय] पर बंद होगा। सभी बच्चे स्कूल में सुरक्षित हैं।\n\nबस वाले बच्चे: बसें [समय] पर निकलेंगी।\nबाकी बच्चे: [गेट] से [समय] तक ले जाएँ, स्कूल का कार्ड साथ लाएँ।\n\nन आ पाएँ तो [नंबर] पर फ़ोन करें। आपके आने तक बच्चा शिक्षक के साथ रहेगा।\n[नाम], [स्कूल का नाम]',
+    },
+    { type: 'heading', text: 'How do you tell parents that the fee is going up?' },
+    {
+      type: 'notice',
+      title: '5. Fee revision',
+      to: 'To all parents',
+      subject: 'Notice no. [number], [date]. Fees for the session [2027-28]',
+      body: [
+        'From April [2027] the monthly fee for Class [class] will be ₹[new amount]. It is ₹[old amount] now, so the change is ₹[difference] a month. The card for all classes is attached.',
+        'What is new that this pays for: [one or two true things, such as “two more teachers for Classes 6 to 8”].',
+        'What does not change: [for example, “the transport fee and the exam fee stay the same”].',
+        'If this is hard for your family, please speak to [name] before [date]. What you say will stay private.',
+      ],
+      signoff: ['[Name]', 'Principal', '[School name and phone]'],
+    },
+    {
+      type: 'callout',
+      kind: 'legal',
+      title: 'Check your State’s fee rule before you print it',
+      text: 'Some States limit how a private school may raise its fees. Haryana is one, and its limit changed in December 2026. Read [the Form 6 guide](/blog/haryana-form-6-fee-hike-compliance-guide) or ask your district education office first, and send the notice after that.',
+    },
+    { type: 'heading', text: 'What about an event where parents must do something?' },
+    {
+      type: 'notice',
+      title: '6. Event with a reply',
+      to: 'To the parents of Classes [classes]',
+      subject: 'Notice no. [number], [date]. [Sports day] on [day, date]. Please reply by [date]',
+      body: [
+        '[Sports day] is on [day, date], from [time] to [time], at [place]. Your child takes part in [item]. You are invited.',
+        'Please send: [white shoes, a cap, a water bottle]. There is nothing to buy and no money to pay.',
+        'Reply slip, by [date]: My child [name], Class [class], will / will not take part. Number of family members who will come: [number].',
+      ],
+      signoff: ['[Name]', 'Event in-charge', 'Parent’s signature: [signature]'],
+    },
+    {
+      type: 'paragraph',
+      text: 'For a parent-teacher meeting use the [PTM invitations](/blog/ptm-invitation-message-to-parents). They give each family its own time, which a notice cannot do.',
+    },
+    { type: 'heading', text: 'Diary, gate or WhatsApp: where should it go?' },
+    {
+      type: 'paragraph',
+      text: 'The school diary fails for one reason. It needs two people to remember, first a child and then a tired parent, and the child may have a good reason to forget. Keep it for homework and for a teacher’s line home. For a notice, use two roads, so that one can fail.',
+    },
+    {
+      type: 'table',
+      caption: 'Which road for which notice',
+      columns: ['Notice', 'First road', 'Second road', 'How you know it arrived'],
+      rows: [
+        ['Closing early today', 'Message and call', 'Gate board', 'Every small child has been collected'],
+        ['Holiday', 'Message', 'Diary or printed slip', 'Hardly anyone calls to ask'],
+        ['Exam dates', 'Printed notice with the date sheet', 'Message with a photo of it', 'Parent’s signature in the diary'],
+        ['Fee revision', 'Printed notice to each family', 'Message that says it has been sent', 'Signed copy kept by the office'],
+        ['Event', 'Printed slip', 'Message two days before the last date', 'Count the slips, class by class'],
+      ],
+    },
+    {
+      type: 'callout',
+      kind: 'tip',
+      title: 'A broadcast reaches only those who saved your number',
+      text: 'WhatsApp delivers a broadcast only to people who have your number in their contacts, and one list holds up to 256 of them.[^2] Ask parents to save the school’s number on the day of admission. Otherwise you will see “sent” and they will see nothing.',
+    },
+    {
+      type: 'checklist',
+      title: 'Read it once as a parent before you press send',
+      items: [
+        'The first two lines give the day, the date and the classes.',
+        'The day and the date agree. 5 January 2027 is a Tuesday.',
+        'It says what happens to the bus, the lunch and the small brother in another class.',
+        'The time has am or pm.',
+        'No word that you would not say aloud: “kind notice”, “competent authority”, “shall stand revised”.',
+        'Someone who did not write it has read it.',
+        'There is one number to call, and a person will pick it up today.',
+      ],
+    },
+    {
+      type: 'product',
+      status: 'works today',
+      text: 'In SchoolingRoot a teacher or the office writes a class notice and it goes out only after the principal approves it. Parents receive it, one family at a time, once the school’s WhatsApp number is approved by Meta. Until then the school sees it in the app.',
+      href: '/products/parent-engagement',
+      label: 'See notices and messages',
+    },
+  ],
+  hindiSummary: [
+    'नोटिस की पहली दो लाइनों में लिखिए: क्या है, किन कक्षाओं के लिए, किस दिन, और अभिभावक को क्या करना है।',
+    'एक नोटिस में एक ही बात रखिए। छुट्टी और फीस एक साथ मत लिखिए।',
+    'मैसेज 50 शब्दों से छोटा रखिए। कारण आखिर में लिखिए।',
+    'सिर्फ़ डायरी पर भरोसा मत कीजिए। ज़रूरी नोटिस दो रास्तों से भेजिए।',
+    'ब्रॉडकास्ट सिर्फ़ उन्हें मिलता है जिन्होंने स्कूल का नंबर सेव किया है।',
+  ],
+  faqs: [
+    {
+      question: 'Should a notice be in Hindi or in English?',
+      answer: 'In the language most of your families speak at home, with the other one below it or on the back. If you have room for only one, choose the one the grandmother can read.',
+    },
+    {
+      question: 'How long should we keep old notices?',
+      answer: 'Keep one signed copy of each, by number, for at least the full session. Keep those about fees and dates longer, because the questions about them come a year later.',
+    },
+    {
+      question: 'Can a class teacher send a notice alone?',
+      answer: 'Homework and class matters, yes. Anything with a date, money or a change in timing should carry the principal’s approval, so that two teachers do not send two different dates.',
+    },
+  ],
+  sources: [
+    { label: 'When writing for busy readers, less is more', publisher: 'Behavioral Scientist, Todd Rogers and Jessica Lasky-Fink', url: 'https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/', checkedOn: '2027-01-01' },
+    { label: 'How to use broadcast lists', publisher: 'WhatsApp Help Center', url: 'https://faq.whatsapp.com/861663048350950/?cms_platform=android', checkedOn: '2027-01-01' },
+  ],
+  nextStep: {
+    title: 'Do parents open what you send?',
+    text: 'A four-week test with two classes shows which way reaches your families. The method and a worked count are in this guide.',
+    href: '/blog/why-parents-dont-check-school-apps',
+    label: 'Try the four-week test',
+  },
+};

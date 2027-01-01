@@ -11,7 +11,6 @@ export const legacyCards: Readonly<Record<string, { figure: string; label: strin
   'school-certificate-formats-guide': { figure: 'TC', label: 'and six more formats', line: 'What each certificate must carry, field by field.' },
   'school-cost-per-student-and-break-even-fee': { figure: '₹', label: 'cost per student', line: 'Find the fee at which the year breaks even.' },
   'school-fee-instalment-plan-and-collection-forecast': { figure: 'April', label: 'not February', line: 'Set instalments and see the shortfall early.' },
-  'school-notices-paper-diary-to-whatsapp': { figure: 'Seen', label: 'not only sent', line: 'Where a paper diary loses a notice, and what to do.' },
   'school-payroll-budget-planning': { figure: 'Roles', label: 'before names', line: 'Build the staff budget and test an increment.' },
   'timetable-clashes-and-substitution': { figure: '1', label: 'teacher, two rooms', line: 'Find double bookings and choose a fair substitute.' },
 };
