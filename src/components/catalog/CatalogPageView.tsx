@@ -26,6 +26,11 @@ export function CatalogPageView({ page }: { page: CatalogPage }) {
               {family ? `See ${studentAppName}` : 'Book a demo'}
             </Button>
             {page.next ? <QuietLink href={page.next.href}>{page.next.label}</QuietLink> : null}
+            {page.hindiPage ? (
+              <span lang="hi">
+                <QuietLink href={page.hindiPage}>यह पेज हिन्दी में पढ़ें</QuietLink>
+              </span>
+            ) : null}
           </>
         }
         note={from ? <>From {from} a student a month.</> : null}

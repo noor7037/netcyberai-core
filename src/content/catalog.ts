@@ -24,6 +24,8 @@ export type PaidPlan = 'starter' | 'growth' | 'compass';
 
 export interface CatalogPage {
   slug: string;
+  // The same page in Hindi, under /hi (C659): linked from the top of the page, in Hindi.
+  hindiPage?: string;
   name: string;
   tone: Tone;
   icon: IconName;
@@ -56,6 +58,7 @@ export interface CatalogPage {
 export const products: CatalogPage[] = [
   {
     slug: 'school-management',
+    hindiPage: '/hi/school-management-software',
     name: 'School records',
     tone: 'trust',
     icon: 'school',
@@ -98,6 +101,7 @@ export const products: CatalogPage[] = [
   },
   {
     slug: 'fees-billing',
+    hindiPage: '/hi/school-fee-software',
     name: 'Fees',
     tone: 'action',
     icon: 'fees',
