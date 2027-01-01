@@ -12,3 +12,4 @@ export { post as dasviKeBaadKyaKarenStream } from '../10vi-ke-baad-kya-karen-str
 export { post as spokenEnglishAtHomeWhenParentsDontSpeakIt } from '../spoken-english-at-home-when-parents-dont-speak-it';
 export { post as schoolWhatsappGroupRulesForParents } from '../school-whatsapp-group-rules-for-parents';
 export { post as whatToAskAtParentTeacherMeeting } from '../what-to-ask-at-parent-teacher-meeting';
+export { post as aiTutorSeHindiMeinPadhai } from '../ai-tutor-se-hindi-mein-padhai';

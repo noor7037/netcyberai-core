@@ -90,16 +90,15 @@ export const post: GuidePost = {
       caption: 'Where each kind of message belongs',
       columns: ['Message', 'Class group', 'Send it here instead'],
       rows: [
-        ['School closed tomorrow', 'Yes', ''],
+        ['School closed tomorrow', 'Yes', 'And a paper on the school gate'],
         ['Syllabus and dates of a test', 'Yes', 'And in the diary'],
         ['“Fees of these children are pending”', 'Never', 'One family, one message'],
         ['Marks, or a list of toppers', 'Never', 'Report card, or a private message'],
-        ['“Aarav hit my son”', 'Never', 'A call from the class teacher, the same day'],
+        ['“[Child’s name] hit my son”', 'Never', 'A call from the class teacher, the same day'],
         ['A child is ill, or has an infection', 'Never with a name', '“A case of chickenpox in the class. Please watch for spots.”'],
         ['Photos from Sports Day', 'Only children whose parents agreed in writing', 'An album for those families'],
         ['Daily homework', 'As a copy only', 'The diary first'],
       ],
-      note: 'The names are examples.',
     },
     {
       type: 'list',

@@ -33,13 +33,13 @@ export const post: GuidePost = {
           name: 'OLabs',
           bestFor: 'Preparing the experiments in your practical file',
           good: ['Follows NCERT, CBSE and State Board syllabi[^1]', 'Physics, Chemistry and Biology for Classes 9 to 12[^1]', 'Free after you register[^6]'],
-          watch: ['The pages look old', 'Its home page opened for us on 1 January 2027, but the experiment pages did not load. Try the day before your class'],
+          watch: ['The experiment pages did not load when we tried them on 1 January 2027. Try yours the day before your class', 'Schools are asked to register, so ask your teacher first'],
         },
         {
           name: 'DIKSHA virtual labs',
           bestFor: 'A teacher who already uses DIKSHA',
           good: ['Science and Maths simulations, with lab videos[^7]', 'Hindi and English medium sections[^7]', 'Has an app[^7]'],
-          watch: ['It takes a few taps to find one experiment', 'Class labels are not always clear'],
+          watch: ['Its front page is sorted by subject and medium, not by class, so keep ten minutes to find your experiment'],
         },
         {
           name: 'PhET',
@@ -65,7 +65,7 @@ export const post: GuidePost = {
       caption: 'The Class 10 experiments and where to try them on a screen',
       columns: ['Experiment in the syllabus', 'What to look for', 'In a TopperRoot chapter'],
       rows: [
-        ['1. pH of samples; acids and bases with litmus, zinc and carbonate', 'OLabs, Class 10 Chemistry', 'The pH scale; Acid and metal; Acid and carbonate'],
+        ['1. pH of common liquids; acids and bases with litmus, zinc and carbonate', 'OLabs, Class 10 Chemistry', 'The pH scale; Acid and metal; Acid and carbonate'],
         ['2. Four types of reaction', 'OLabs: displacement and other reactions. PhET: Balancing Chemical Equations[^8]', 'Quicklime and water; Ferrous sulphate heated; White precipitate'],
         ['3. Reactivity of zinc, iron, copper and aluminium', 'OLabs, Class 10 Chemistry', 'Building the reactivity series'],
         ['4. Ohm’s law and the V–I graph', 'PhET: Circuit Construction Kit, DC[^9]', 'Ohm’s law: V = IR'],
@@ -80,7 +80,7 @@ export const post: GuidePost = {
         ['13. Ray through a prism', 'OLabs, Class 10 Physics', 'Refraction through a prism'],
         ['14. Parts of a dicot seed', 'Better with a real soaked gram seed', 'What does a seed need to sprout?'],
       ],
-      note: 'The list of experiments is CBSE’s, shortened.[^5] Where the middle column names only the OLabs class page, look for the experiment in its list. We could not open those pages on the day we checked.',
+      note: 'The list of experiments is CBSE’s, shortened.[^5] Where the middle column names only the OLabs class page, look for the experiment in its list. Those pages did not load on the day we checked.',
     },
     {
       type: 'callout',
@@ -146,7 +146,7 @@ export const post: GuidePost = {
     },
     {
       question: 'Do they work on a phone?',
-      answer: 'Most do in the phone’s browser, and DIKSHA has an app. Turn the phone sideways. Experiments with small dials, such as a vernier or an ammeter, are easier on a computer.',
+      answer: 'OLabs says its simulations work on tablets and Android devices, and DIKSHA has an app. Turn the phone sideways. Experiments with small dials, such as an ammeter, are easier on a computer.',
     },
     {
       question: 'Our school has no science lab. What should we do first?',

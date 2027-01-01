@@ -15,7 +15,7 @@ export const post: GuidePost = {
   factsCheckedOn: '2027-01-01',
   cover: { figure: '17 Feb', label: 'Maths, the first big paper' },
   answerFirst:
-    'Four weeks are enough to steady a Class 10 student. Spend the first two on weak chapters in Maths and Science, the third on full sample papers with a clock, and the last on light revision and sleep. Maths is on 17 February 2027, and every big paper after it has free days before it.',
+    'Four weeks are enough to steady a Class 10 student. Spend the first two on weak chapters in Maths and Science, the third on full practice papers with a clock, and the last on light revision and sleep. Maths is on 17 February 2027, and every big paper after it has free days before it.',
   atAGlance: [
     { label: 'First day of the exam', value: '16 February 2027, papers start at 10:30 am[^1]' },
     { label: 'Maths', value: 'Wednesday 17 February[^3]' },
@@ -28,7 +28,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'When is each paper, and how many free days come before it?' },
     {
       type: 'paragraph',
-      text: 'Look at the right-hand column first. It changes the whole plan. Maths has nothing before it to hide behind, so it needs January. Social Science has four clear days of its own in March, so it does not need to eat your February.',
+      text: 'Look at the clear days first. They change the whole plan. Maths has nothing before it to hide behind, so it needs January. Social Science has four clear days of its own in March, so it does not need to eat your February.',
     },
     {
       type: 'table',
@@ -67,7 +67,7 @@ export const post: GuidePost = {
     {
       type: 'list',
       items: [
-        '**Science** is printed as three parts in CBSE’s own sample paper: Biology 30 marks, Chemistry 25, Physics 25.[^6] A child who fears Physics numericals still has 55 marks elsewhere.',
+        '**Science** is printed as three parts in CBSE’s own practice paper: Biology 30 marks, Chemistry 25, Physics 25.[^6] A child who fears Physics numericals still has 55 marks elsewhere.',
         '**Social Science** gives 20 marks each to History, Geography, Political Science and Economics. Five of the 80 are for maps, and maps can be learnt in ten minutes a day.[^7]',
         '**Twenty more marks in Maths, and twenty in Social Science,** come from the school’s own assessment.[^5][^7] Ask this week whether any file, project or lab record is still pending. Those marks need no exam hall.',
       ],
@@ -77,7 +77,7 @@ export const post: GuidePost = {
       type: 'steps',
       title: 'From 18 January to 16 February',
       items: [
-        { title: 'Week 1, from 18 January: find the holes', text: 'Solve one CBSE sample paper in Maths and one in Science without help. Mark them with CBSE’s marking scheme.[^4] Write down only the chapters where marks were lost. That list is the syllabus now.' },
+        { title: 'Week 1, from 18 January: find the holes', text: 'Solve one CBSE practice paper (the SQP, on its academic site) in Maths and one in Science without help. Mark them with CBSE’s marking scheme.[^4] Write down only the chapters where marks were lost. That list is the syllabus now.' },
         { title: 'Week 2, from 25 January: close them', text: 'Two weak chapters a day, one Maths and one Science: read for 20 minutes, close the book, solve ten questions, check. Twenty minutes of English writing or Hindi grammar in the evening.' },
         { title: 'Week 3, from 1 February: use a clock', text: 'One full paper every second day, from 10:30 am to 1:30 pm, at a table, phone in another room. On the day between, redo only what went wrong. Do Social Science and both languages once each this week.' },
         { title: 'Week 4, from 8 February: go lighter', text: 'Formula sheet, NCERT examples, old mistakes. No new book, no new guide, no new teacher. Move bedtime and waking to exam-day timing. On the evening of the 16th, pack and stop by 8 pm.' },
@@ -87,7 +87,7 @@ export const post: GuidePost = {
       type: 'callout',
       kind: 'tip',
       title: 'Reading a chapter again feels like study. Testing yourself is study',
-      text: 'A review of ten study methods put self-testing and spreading work over days at the top. Rereading and highlighting came out low.[^10] So after every page, close the book and say or write what it said.',
+      text: 'A well-known review of study methods put self-testing and spreading work over days at the top. Rereading and highlighting came out low.[^10] So after every page, close the book and say or write what it said.',
     },
     { type: 'heading', text: 'How much study in a day is sensible?' },
     {
@@ -114,7 +114,7 @@ export const post: GuidePost = {
       caption: 'The same worry, said two ways',
       columns: ['What slips out', 'What helps more'],
       rows: [
-        ['“Sharma ji’s son has finished the syllabus twice.”', '“Which chapter is troubling you? Shall we ask your teacher tomorrow?”'],
+        ['“The neighbour’s son has finished the syllabus twice.”', '“Which chapter is troubling you? Shall we ask your teacher tomorrow?”'],
         ['“How many marks will you get?”', '“What did you fix today?”'],
         ['“You have wasted the whole year.”', '“Four weeks are left. What do we do first?”'],
         ['“Put that phone away!” from behind your own phone', 'All phones, yours too, in one drawer during sittings'],
@@ -128,8 +128,8 @@ export const post: GuidePost = {
     {
       type: 'message',
       title: 'Message to the subject teacher',
-      when: 'After the first sample paper, when you know which two or three topics are weak.',
-      en: 'Good evening Sir/Ma’am,\nI am the parent of [child’s name], Class 10 [section]. We checked the CBSE sample paper at home. [He/She/They] lost marks in [topic 1] and [topic 2].\nCould [child’s name] meet you for ten minutes on any day this week? We will bring the solved paper so that no time is lost.\nThank you,\n[Parent’s name]',
+      when: 'After the first practice paper, when you know which two or three topics are weak.',
+      en: 'Good evening Sir/Ma’am,\nI am the parent of [child’s name], Class 10 [section]. We checked CBSE’s practice paper (SQP) at home. [He/She/They] lost marks in [topic 1] and [topic 2].\nCould [child’s name] meet you for ten minutes on any day this week? We will bring the solved paper so that no time is lost.\nThank you,\n[Parent’s name]',
       hi: 'नमस्ते सर/मैम,\nमैं [बच्चे का नाम], कक्षा 10 [सेक्शन] का अभिभावक हूँ। हमने घर पर CBSE का सैंपल पेपर जाँचा। [विषय 1] और [विषय 2] में नंबर कटे हैं।\nक्या इस हफ़्ते किसी दिन दस मिनट मिल सकते हैं? हल किया हुआ पेपर साथ भेजेंगे ताकि समय बचे।\nधन्यवाद,\n[अभिभावक का नाम]',
     },
     { type: 'heading', text: 'What if one paper goes badly?' },
@@ -186,7 +186,7 @@ export const post: GuidePost = {
       answer: 'Only if your child has one or two clear gaps that a teacher can close in a few classes. Three new notebooks and two hours of travel a day take away the time for solving papers. Ask the school teacher first.',
     },
     {
-      question: 'How many sample papers should be solved?',
+      question: 'How many practice papers should be solved?',
       answer: 'Two or three in each main subject, checked properly, teach more than ten that were never marked. Use CBSE’s own first, because it comes with the marking scheme.',
     },
   ],
@@ -194,9 +194,9 @@ export const post: GuidePost = {
     { label: 'CBSE releases 2027 board exam date sheet, exams begin 16th February', publisher: 'AIR News, 7 November 2026', url: 'https://newsonair.gov.in/cbse-releases-2027-board-exam-date-sheet-exams-begin-16th-february/', checkedOn: '2027-01-01' },
     { label: 'Examination circulars, with the Date Sheet for Class X and XII, 2027', publisher: 'CBSE', url: 'https://www.cbse.gov.in/cbsenew/examination_circular.html', checkedOn: '2027-01-01' },
     { label: 'CBSE Class 10 board exam 2027 date sheet out', publisher: 'Careers360', url: 'https://news.careers360.com/cbse-class-10-board-exam-2027-date-sheet-out-exam-from-students-phase-1-schedule-school-shifts-two-exam-system-timings-cbse-gov-in', checkedOn: '2027-01-01' },
-    { label: 'Class X sample question papers and marking schemes, 2026-27', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/sqp_classx_2026-27.html', checkedOn: '2027-01-01' },
+    { label: 'Class X question papers for practice (SQP) and marking schemes, 2026-27', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/sqp_classx_2026-27.html', checkedOn: '2027-01-01' },
     { label: 'Mathematics, Class X syllabus 2026-27 (PDF)', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf', checkedOn: '2027-01-01' },
-    { label: 'Science sample question paper, Class X, 2026-27 (PDF)', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-SQP.pdf', checkedOn: '2027-01-01' },
+    { label: 'Science practice paper (SQP), Class X, 2026-27 (PDF)', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-SQP.pdf', checkedOn: '2027-01-01' },
     { label: 'Social Science, Class X syllabus 2026-27 (PDF)', publisher: 'CBSE Academic', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf', checkedOn: '2027-01-01' },
     { label: 'Two board examinations in Class X (notification, February 2026, PDF)', publisher: 'CBSE', url: 'https://www.cbse.gov.in/cbsenew/documents/Notification_Two_Board_Examinations_Class_X_14022026.pdf', checkedOn: '2027-01-01' },
     { label: 'Sleep: how much children and teenagers need', publisher: 'Centers for Disease Control and Prevention, USA', url: 'https://www.cdc.gov/healthy-schools/sleep/', checkedOn: '2027-01-01' },

@@ -47,7 +47,7 @@ export const post: GuidePost = {
         ['Waking up', 'It is time to brush.', 'Two more minutes, please.', 'ब्रश का समय है। दो मिनट और।'],
         ['Kitchen', 'What would you like to eat?', 'I would like a paratha with curd.', 'क्या खाओगे? दही के साथ पराठा।'],
         ['Kitchen', 'Is it too hot?', 'It is a little spicy.', 'ज़्यादा गरम है? थोड़ा तीखा है।'],
-        ['After school', 'Who did you sit with today?', 'I sat with Aman.', 'आज किसके साथ बैठे?'],
+        ['After school', 'Who did you sit with today?', 'I sat with my best friend.', 'आज किसके साथ बैठे? अपने दोस्त के साथ।'],
         ['After school', 'What made you laugh?', 'Our teacher told a joke.', 'किस बात पर हँसी आई?'],
         ['Market', 'How many tomatoes do we need?', 'We need half a kilo.', 'कितने टमाटर चाहिए? आधा किलो।'],
         ['Market', 'Which one is cheaper?', 'This one is cheaper.', 'कौन सा सस्ता है? यह वाला।'],
