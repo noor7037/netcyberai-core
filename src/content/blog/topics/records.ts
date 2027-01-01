@@ -10,3 +10,4 @@ export { post as bonafideCertificateHindiAavedan } from '../bonafide-certificate
 export { post as cbseSchoolChangeDocumentsRequired } from '../cbse-school-change-documents-required';
 export { post as schoolDateOfBirthCertificateFormat } from '../school-date-of-birth-certificate-format';
 export { post as charitraPramanPatraSchool } from '../charitra-praman-patra-school';
+export { post as canSchoolHoldBackTcForFees } from '../can-school-hold-back-tc-for-fees';
