@@ -86,7 +86,7 @@ export const feePlannerSpec: ToolSpec = {
       title: bi('Fee structure', 'Fee structure'),
       fields: [
         { kind: 'number', id: 'annualFee', label: F.annualFee, suffix: 'money', min: 0, step: 100 },
-        { kind: 'number', id: 'students', label: F.students, suffix: 'students', min: 1 },
+        { kind: 'number', id: 'students', label: F.students, min: 1 },
         {
           kind: 'select',
           id: 'plan',
