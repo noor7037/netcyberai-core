@@ -271,6 +271,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'A past date shows “Locked (past date)” and cannot be changed here.', hi: 'पिछली तारीख़ पर “Locked (past date)” दिखता है और उसे यहाँ बदला नहीं जा सकता।' },
     ],
     tips: [
+      { en: 'When a parent has told the school about leave in TopperRoot, “On leave” is already chosen for that day and “Leave told by the parent” stands under the name. You still check it and submit.', hi: 'जब अभिभावक ने TopperRoot में छुट्टी बताई हो, तो उस दिन “On leave” पहले से चुना होता है और नाम के नीचे “Leave told by the parent” दिखता है। जाँचकर submit आप ही करते हैं।' },
       { en: 'A teacher sees only their own classes. The office sees every class.', hi: 'शिक्षक को केवल अपनी कक्षाएँ दिखती हैं। कार्यालय को सभी कक्षाएँ दिखती हैं।' },
       { en: '“No students in this class” means the class has no students yet. A student whose consent is pending is listed, with a “Consent pending” tag.', hi: '“No students in this class” का मतलब है कि कक्षा में अभी विद्यार्थी नहीं हैं। जिस विद्यार्थी की सहमति बाकी है, वह “Consent pending” के निशान के साथ दिखता है।' },
       { en: 'If someone else marked the class first, their marks stay. You see “Already marked differently” and can press “Save mine as a correction”.', hi: 'अगर किसी और ने कक्षा की हाज़िरी पहले लगा दी, तो उनकी हाज़िरी रहती है। आपको “Already marked differently” दिखता है और आप “Save mine as a correction” दबा सकते हैं।' },
@@ -747,6 +748,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     tips: [
       { en: 'A change in consent applies from the very next message.', hi: 'सहमति में बदलाव अगले ही संदेश से लागू होता है।' },
       { en: 'A teacher sees only the guardians of children in their own classes, and the last four digits of the number.', hi: 'शिक्षक को सिर्फ़ अपनी कक्षाओं के बच्चों के अभिभावक दिखते हैं, और नंबर के आख़िरी चार अंक।' },
+      { en: 'To connect a guardian to TopperRoot, open “TopperRoot”, press “Make a TopperRoot code”, then “Share on WhatsApp”. The guardian only taps the link.', hi: 'अभिभावक को TopperRoot से जोड़ने के लिए “TopperRoot” खोलें, “Make a TopperRoot code” दबाएँ, फिर “Share on WhatsApp”। अभिभावक को बस लिंक दबाना है।' },
       { en: 'Under “Language of messages” the office can choose English or Hindi for one guardian.', hi: '“Language of messages” में कार्यालय एक अभिभावक के लिए अंग्रेज़ी या हिन्दी चुन सकता है।' },
     ],
     start: { href: '/app/parents', label: { en: 'Parents', hi: 'Parents' } },
@@ -838,6 +840,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'Parents reply YES or NO. The event shows how many were invited, how many are coming and how many are not.', hi: 'अभिभावक YES या NO लिखते हैं। कार्यक्रम पर दिखता है कि कितने बुलाए गए, कितने आ रहे हैं और कितने नहीं।' },
     ],
     tips: [
+      { en: 'A parent using TopperRoot can answer there with one tap. It counts the same as YES or NO on WhatsApp, and the newest answer is kept.', hi: 'TopperRoot इस्तेमाल करने वाले अभिभावक वहीं एक बार दबाकर जवाब दे सकते हैं। वह WhatsApp के YES या NO जैसा ही गिना जाता है, और सबसे नया जवाब रखा जाता है।' },
       { en: 'Everyone invited who has not said NO is reminded the day before.', hi: 'जिन बुलाए गए अभिभावकों ने NO नहीं कहा, उन्हें एक दिन पहले याद दिलाया जाता है।' },
       { en: '“Cancel the event” tells every parent who was invited.', hi: '“Cancel the event” हर बुलाए गए अभिभावक को बता देता है।' },
       { en: 'A parent who has not agreed to school messages, or who wrote STOP, is not sent the invitation.', hi: 'जिस अभिभावक ने स्कूल के संदेशों की सहमति नहीं दी, या STOP लिखा, उसे बुलावा नहीं भेजा जाता।' },
@@ -862,6 +865,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'When it is settled, write what was done and press “Close, and tell the parent this”.', hi: 'सुलझ जाने पर लिखें कि क्या किया गया और “Close, and tell the parent this” दबाएँ।' },
     ],
     tips: [
+      { en: 'A parent can also send a complaint from TopperRoot. It goes to the principal and shows on My Day, and the words you close it with show in the parent’s app.', hi: 'अभिभावक TopperRoot से भी शिकायत भेज सकते हैं। वह प्रिंसिपल के पास जाती है और My Day पर दिखती है, और बंद करते समय लिखे आपके शब्द अभिभावक के ऐप में दिखते हैं।' },
       { en: 'A complaint cannot be closed without your words: the parent reads them.', hi: 'आपके शब्दों के बिना शिकायत बंद नहीं हो सकती: अभिभावक उन्हें पढ़ते हैं।' },
       { en: 'A complaint not settled by its due time is passed to the principal and shows on the principal’s My Day.', hi: 'जो शिकायत अपने समय तक नहीं सुलझती वह प्रिंसिपल को सौंप दी जाती है और उनके My Day पर दिखती है।' },
       { en: 'A complaint about a member of staff is not shown to that person until the principal has seen it.', hi: 'स्टाफ़ के किसी सदस्य के बारे में शिकायत उस व्यक्ति को तब तक नहीं दिखती जब तक प्रिंसिपल उसे देख न लें।' },

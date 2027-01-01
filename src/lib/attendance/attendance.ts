@@ -46,6 +46,8 @@ export interface AttendanceRosterRow {
   created_at: string | null;
   editable_without_note: boolean;
   locked: boolean;
+  // The reason a guardian gave for leave on this day in TopperRoot (C689); null when none was told.
+  leave_told: 'sick' | 'family' | 'other' | null;
 }
 
 // Roster + today's (or any date's) marks in one query -- the teacher
@@ -61,7 +63,9 @@ export async function getAttendanceRoster(
        (s.status = 'pending_consent') as consent_pending,
        a.attendance_id, a.status, a.leave_code, a.marked_by, a.created_at,
        (a.created_at is not null and now() - a.created_at <= interval '${FREE_EDIT_WINDOW_MINUTES} minutes') as editable_without_note,
-       ($2::date < $4::date) as locked
+       ($2::date < $4::date) as locked,
+       (select n.reason from student_leave_notes n where n.school_id = s.school_id and n.student_id = s.student_id and n.withdrawn_at is null
+           and $2::date between n.from_day and n.to_day limit 1) as leave_told
      from students s
      left join attendance a
        on a.school_id = s.school_id and a.student_id = s.student_id and a.date = $2
