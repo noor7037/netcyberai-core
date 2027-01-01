@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { moduleStatus } from '@/content/module-status';
 import * as fixtures from '@/demo-fixture/contracts';
 import { schoolShellMenu } from '@/components/app-shell/shell-nav';
+import { CHILD_HELP_MODULES, OFF_MENU_MODULES, PARKED_MODULES } from './modules';
 import { bottomNavItems, buildNavigation, chartAsTable, FREQUENT_TASKS, FREQUENT_WORK, isModuleEnabled, MODULE_GROUPS, MODULE_IDS, MODULE_REGISTRY, moduleById, PHASES, SCHOOL_ROLES, type ModuleGroupId, type ModuleId, type SchoolEntitlements, type SchoolRole } from './index';
 
 // The registry against docs/17_MODULE_CATALOG.md (C110).
@@ -148,11 +149,15 @@ describe('the menu: Home, Frequent work, then All modules (C235-B)', () => {
     expect(buildNavigation('accountant', { ...full, accessMode: 'suspended' }).frequent).toEqual([]);
   });
 
+  // C690: parked modules and the check-up of the records have no link; four pages share the early-warning one.
+  const linkless = [...PARKED_MODULES, ...OFF_MENU_MODULES];
+  const shared = CHILD_HELP_MODULES.slice(1);
+
   it('no module was lost: each module is under its own group, for exactly the roles the registry gives it', () => {
     for (const role of SCHOOL_ROLES) {
       const nav = buildNavigation(role, full);
       const inGroups = nav.groups.flatMap((g) => g.items.map((i) => i.moduleId));
-      expect([...inGroups].sort(), role).toEqual(MODULE_REGISTRY.filter((m) => m.roles.includes(role)).map((m) => m.id).sort());
+      expect([...inGroups].sort(), role).toEqual(MODULE_REGISTRY.filter((m) => m.roles.includes(role) && !linkless.includes(m.id) && !shared.includes(m.id)).map((m) => m.id).sort());
       for (const g of nav.groups) for (const i of g.items) expect(moduleById(i.moduleId).group, i.moduleId).toBe(g.id);
       for (const f of nav.frequent) expect(inGroups, `${role} ${f.moduleId}`).toContain(f.moduleId);
     }
@@ -161,11 +166,11 @@ describe('the menu: Home, Frequent work, then All modules (C235-B)', () => {
   it('the shell’s menu reaches every module for exactly the roles that reached it before; the Dashboard has no item, its numbers are on My Day (C688)', () => {
     const reach = (role: SchoolRole) => {
       const menu = schoolShellMenu(buildNavigation(role, full), role);
-      return new Set([...menu.home, ...menu.frequent, ...menu.groups.flatMap((g) => g.items)].map((i) => i.href));
+      return new Set([...menu.home, ...menu.frequent, ...menu.groups.flatMap((g) => g.items)].flatMap((i) => [i.href, ...(i.also ?? [])]));
     };
     const reached = Object.fromEntries(SCHOOL_ROLES.map((role) => [role, reach(role)])) as Record<SchoolRole, Set<string>>;
     for (const m of MODULE_REGISTRY) {
-      const before = m.id === 'dashboard' ? [] : m.roles;
+      const before = m.id === 'dashboard' || linkless.includes(m.id) ? [] : m.roles;
       expect(SCHOOL_ROLES.filter((role) => reached[role].has(m.href)), m.id).toEqual(SCHOOL_ROLES.filter((role) => before.includes(role)));
     }
     // Nothing else is offered but My Day, the office's Settings and the tasks of Frequent work.

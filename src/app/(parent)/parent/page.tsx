@@ -2,6 +2,7 @@ import { getServerSession } from '@/lib/auth/server-session';
 import { canAccessFamily } from '@/lib/auth/guards';
 import { withTenantContext } from '@/lib/auth/db';
 import { loadFamilyHome, rupeesFromMinor, type DayMark, type FamilyChild } from '@/lib/parent-home/home';
+import { MoveToApp } from '@/components/parent-home/MoveToApp';
 import { ParentSignOut } from '@/components/parent-home/ParentSignOut';
 import { SchoolLogo } from '@/components/app-shell/SchoolLogo';
 import { t, tCount, type Lang, type MessageKey } from '@/lib/i18n';
@@ -15,7 +16,7 @@ import { indiaDate } from '@/lib/time/india';
 // At the top, the school's logo and name, as on every staff screen (C235-B).
 // M3-9 (C340; C230-AD answer 2): once a Family app account has linked this guardian with the school's code, this old
 // login says so at its next sign-in and stops (public.retire_moved_parent_login, audited); the guardian record stays.
-// Until then, one line tells the parent the school's office can give them a Family app code.
+// Until then, one button at the top moves the parent there by itself, with no code to ask the office for (C689).
 
 const MARK_STYLE: Record<DayMark, string> = {
   present: 'bg-emerald-text',
@@ -125,6 +126,7 @@ export default async function FamilyHomePage() {
         <ParentSignOut label={t(lang, 'family.signOut')} />
       </header>
       <main className="-mt-3 flex flex-col gap-3 px-4 pb-8">
+        <MoveToApp words={{ title: t(lang, 'c689.move.title'), lead: t(lang, 'c689.move.lead'), go: t(lang, 'c689.move.go'), failed: t(lang, 'c689.move.failed') }} />
         {home.awaitingConsent > 0 && (
           <p role="status" data-family-consent className="rounded-xl border border-tangerine/40 bg-white px-3 py-2 text-sm text-slate">
             {tCount(lang, 'family.consent', home.awaitingConsent)}
@@ -140,7 +142,6 @@ export default async function FamilyHomePage() {
           </ul>
         )}
         <p className="px-1 text-sm text-slate/70">{t(lang, 'family.whatsapp')}</p>
-        <p data-family-move-hint className="px-1 text-sm text-slate/70">{t(lang, 'family.moveHint')}</p>
       </main>
     </div>
   );

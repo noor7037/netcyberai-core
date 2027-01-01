@@ -41,6 +41,27 @@ export type ProvisionRequest = {
 // The sections a class gets: A, then A and B, and so on.
 export const sectionLetters = (count: number): string[] => 'ABCDEFGH'.slice(0, Math.max(1, Math.min(MAX_SECTIONS, Math.floor(count) || 1))).split('');
 
+// What Control's form starts with (C692), so that four boxes make a school: CBSE where Control keeps it, every class
+// with one section, this year's session, and nobody else yet. The state has no answer on purpose: it decides the school's
+// jurisdiction, so nobody gets one by default. The city may stay empty (the address is then the state alone).
+export function provisionDefaults(boards: readonly { boardId: string }[], session: ProvisionSession) {
+  return {
+    schoolName: '',
+    boardId: boards.some((b) => b.boardId === 'cbse') ? 'cbse' : '',
+    stateCode: '',
+    city: '',
+    grades: [...PROVISION_GRADES],
+    sections: 1,
+    session,
+    principal: { name: '', email: '' },
+    teachers: [{ name: '', email: '', className: '' }] as ProvisionTeacher[],
+    studentsCsv: '',
+  };
+}
+
+// Whether a problem's box is in the form's closed part (which then opens), or one of the four always shown.
+export const inClosedPart = (field: string): boolean => !['school_name', 'state', 'principal_name', 'principal_email'].includes(field);
+
 // The class names made for the chosen grades and sections, in class order: "Nursery-A", "LKG-A", "5-B".
 export const provisionClassNames = (grades: readonly string[], sections: number): string[] =>
   PROVISION_GRADES.filter((g) => grades.includes(g)).flatMap((g) => sectionLetters(sections).map((s) => `${g}-${s}`));

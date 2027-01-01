@@ -1,3 +1,4 @@
+import { schoolNameKey } from '@/components/children-help/school-name';
 import { getServerSession } from '@/lib/auth/server-session';
 import { canAccessApp } from '@/lib/auth/guards';
 import { withTenantContext } from '@/lib/auth/db';
@@ -25,7 +26,7 @@ import type { SearchItem } from '@/components/settings/SettingsSearch';
 import { availableSections, isSectionId, sectionHref, sectionName, sectionStatuses, type HomeInput, type SectionId } from '@/components/settings/sections';
 import { listMethods } from '@/lib/payments/methods';
 import { t as tr, type MessageKey } from '@/lib/i18n';
-import type { ModuleId } from '@/lib/contracts/modules';
+import { type ModuleId } from '@/lib/contracts/modules';
 
 // The school's settings: what is switched on for the school, with one plain
 // sentence on what each module being off changes (docs/19 rule 7, C139),
@@ -34,7 +35,7 @@ import type { ModuleId } from '@/lib/contracts/modules';
 // cannot be loaded the rest of the page still works. First, for the
 // principal and the school admin only: the school's official name and logo
 // (C235-B), shown at the top of every screen.
-export default async function SettingsPage({ searchParams }: { searchParams?: { tab?: string; module?: string } }) {
+export default async function SettingsPage({ searchParams }: { searchParams?: { tab?: string; module?: string; setting?: string } }) {
   // Not a teacher's page (W14-A): the office's, with the accountant's payment rails and the coordinator's settings.
   // Only the role is asked here: the page stays open while Setup is off or the account is paused, as before.
   if ((await moduleOffReason('setup', { roles: ['principal', 'school_admin', 'accountant', 'academic_coordinator'] })) === 'role_not_allowed') {
@@ -93,14 +94,14 @@ export default async function SettingsPage({ searchParams }: { searchParams?: { 
   const available = availableSections(input);
   const tab: SectionId | null = requested && available.includes(requested) ? requested : null;
 
-  const name = (id: ModuleId) => tr(lang, `module.${id}` as MessageKey);
+  const name = (id: ModuleId) => tr(lang, schoolNameKey(id) as MessageKey);
   const pickedModule = settings.find((m) => m.moduleId === searchParams?.module) ?? settings[0];
 
   let body: React.ReactNode;
   if (!tab) {
     const items: SearchItem[] = [
       ...available.map((id) => ({ label: tr(lang, sectionName(id)), where: tr(lang, 'sethome.search.section'), href: sectionHref(id) })),
-      ...settings.flatMap((m) => m.fields.map(({ def }) => ({ label: tr(lang, `set.${m.moduleId}.${def.key}.label` as MessageKey), where: `${tr(lang, sectionName('rules'))} · ${name(m.moduleId)}`, href: sectionHref('rules', m.moduleId) }))),
+      ...settings.flatMap((m) => m.fields.map(({ def }) => ({ label: tr(lang, `set.${m.moduleId}.${def.key}.label` as MessageKey), where: `${tr(lang, sectionName('rules'))} · ${name(m.moduleId)}`, href: `${sectionHref('rules', m.moduleId)}&setting=${def.key}` }))),
     ];
     body = <SettingsHome lang={lang} statuses={sectionStatuses(input)} items={items} />;
   } else {
@@ -129,7 +130,7 @@ export default async function SettingsPage({ searchParams }: { searchParams?: { 
       ) : (
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
           <SettingsLinks label={tr(lang, 'sethome.rules.pick')} items={settings.map((m) => ({ href: sectionHref('rules', m.moduleId), label: name(m.moduleId), current: m.moduleId === pickedModule.moduleId }))} />
-          <SchoolSettingsPanel modules={[pickedModule]} />
+          <SchoolSettingsPanel modules={[pickedModule]} focus={searchParams?.setting} />
         </div>
       );
     body = (

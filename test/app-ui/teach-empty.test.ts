@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { EMPTY_IDS, TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { ModuleSwitchList } from '@/components/settings/ModuleSwitchList';
 import { ALWAYS_ON_MODULES, type SchoolEntitlements } from '@/lib/contracts/entitlements';
-import { MODULE_REGISTRY, type SchoolRole } from '@/lib/contracts/modules';
+import { MODULE_REGISTRY, type SchoolRole, PARKED_MODULES } from '@/lib/contracts/modules';
 import { buildNavigation } from '@/lib/contracts/navigation';
 import { schoolShellMenu } from '@/components/app-shell/shell-nav';
 import { isMessageKey, t } from '@/lib/i18n';
@@ -162,7 +162,8 @@ describe('the school’s Settings list', () => {
 
   it('shows every module with its state and its sentence', () => {
     const html = list('en', ents('full', ['students', 'attendance']));
-    for (const m of MODULE_REGISTRY) expect(html, m.id).toContain(`data-module="${m.id}"`);
+    // C690: a parked module has no row unless the founder switched it on for this school.
+    for (const m of MODULE_REGISTRY) expect(html.includes(`data-module="${m.id}"`), m.id).toBe(!PARKED_MODULES.includes(m.id));
     expect(state(html, 'students')).toBe('true');
     expect(state(html, 'fees')).toBe('false');
     expect(state(html, 'raise-ticket')).toBe('true');
@@ -184,7 +185,8 @@ describe('the school’s Settings list', () => {
   });
 
   it('modules with a working part are in the main list; only the truly unbuilt are folded away', () => {
-    const html = list('en', ents('full', ['students']));
+    const own = ents('full', ['students']);
+    const html = list('en', { ...own, modules: { ...own.modules, career: { enabled: true, source: 'founder_override' } } });
     const folded = html.slice(html.indexOf('<details'));
     for (const id of ['staff', 'admissions', 'fees', 'students']) expect(folded.includes(`data-module="${id}"`), id).toBe(false);
     expect(folded).toContain('data-module="career"');

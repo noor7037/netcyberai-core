@@ -29,6 +29,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'parent_language',
+        everyday: true,
         label: 'Language for messages to parents',
         help: 'The language the school writes to parents in when a guardian has not chosen one. A message goes in Hindi only once its Hindi wording has been reviewed; until then it goes in English.',
         section: 'Messages',
@@ -44,6 +45,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'working_days',
+        everyday: true,
         label: 'Working days',
         help: 'Days the school is open. Attendance and the timetable use these days.',
         section: 'Calendar',
@@ -122,6 +124,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
     fields: [
       {
         key: 'start_time',
+        everyday: true,
         label: 'Staff start time',
         help: 'When the school day starts for staff, in the school’s own time. A check-in after this time and the grace below is late.',
         section: 'Staff presence',
@@ -133,6 +136,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'late_after_min',
+        everyday: true,
         label: 'Minutes of grace before late',
         help: 'A check-in up to this many minutes after the start time is still on time, from 0 to 120.',
         section: 'Staff presence',
@@ -199,6 +203,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
     fields: [
       {
         key: 'due_day',
+        everyday: true,
         label: 'Day of the month fees are due',
         help: 'The date offered when dues are raised for a month, from 1 to 28. The office can choose another date each time.',
         section: 'Dues',
@@ -238,6 +243,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       // Fee reminders by email to guardians (docs/23 6g, C179): off unless the school switches them on.
       {
         key: 'reminders_enabled',
+        everyday: true,
         label: 'Email fee reminders to guardians',
         help: 'When on, a guardian with an email address is reminded 3 days before a fee is due, on the day, and 7 days after, with the payment link. One email a family a day. No reminder goes while a promise to pay or hardship is open. Where WhatsApp is connected for your school the reminder goes there, and by email otherwise: never both on one day. Off until you switch it on.',
         section: 'Reminders',
@@ -319,6 +325,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       // Late fee (C158, C163, C166): off unless the school switches it on and gives an amount.
       {
         key: 'late_fee_enabled',
+        everyday: true,
         label: 'Charge a late fee',
         help: 'Off: no late fee is ever added. On: each fee still unpaid after its due date and the days of grace gets one late-fee line, added at night as a new due. Only fees falling due from the day you switch this on are fined.',
         section: 'Late fee',
@@ -330,6 +337,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'late_fee_rupees',
+        everyday: true,
         label: 'Late fee, in rupees',
         help: 'The amount added once to each overdue fee, in whole rupees. It is used only while “Charge a late fee” is on.',
         section: 'Late fee',
@@ -643,6 +651,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
     fields: [
       {
         key: 'ai_marking_on',
+        everyday: true,
         label: 'AI marks answer sheets',
         help: 'On: teachers may upload a class’s answer sheets for the AI to mark, and then check and approve every mark themselves. Off: nobody uploads answer sheets, and marks are typed as before.',
         section: 'AI marking',
@@ -678,6 +687,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'children_see_results',
+        everyday: true,
         label: `Children see their own published results in ${studentAppName}`,
         help: 'On: a linked child’s own view shows their published results, checked answer sheets (when families see them) and what to practise. Off: only the parent sees them.',
         section: 'Families',
