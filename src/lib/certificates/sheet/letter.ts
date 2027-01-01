@@ -86,10 +86,11 @@ export function shiftPath(d: string, dy: number): string {
   });
 }
 
+// Left of the middle, where the second copy's own top line never meets it.
 export function cutLine(p: Pen, y: number, w = 210) {
   p.line(6, y, w - 6, y, tint(INK, 0.45), 0.18, [1.6, 1.4]);
-  p.rect(w / 2 - 8, y - 2, 16, 4, { fill: '#FFFFFF' });
-  p.text(w / 2, y + 0.9, 'Cut here', { size: 6.5, fill: SOFT, anchor: 'middle' });
+  p.rect(18, y - 2, 16, 4, { fill: '#FFFFFF' });
+  p.text(26, y + 0.9, 'Cut here', { size: 6.5, fill: SOFT, anchor: 'middle' });
 }
 
 // The facts a desk looks for first, above the sentence.
