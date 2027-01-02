@@ -362,7 +362,7 @@ describe('the last day of grace is the same day on every screen', () => {
 describe('the Control dashboard’s fees tile counts parents’ fees, a different money from this page', () => {
   it('it does not open Billing & Plans', () => {
     const html = renderToStaticMarkup(h(ControlDashboardView, { data: controlDashboardFixture, schoolsTable: null, now: new Date('2026-10-14T06:00:00Z') }));
-    expect(html).toContain('Fees marked paid');
+    expect(html).toContain('Fees received');
     expect(html).not.toContain('href="/control/billing-plans"');
   });
 });

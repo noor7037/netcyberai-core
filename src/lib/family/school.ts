@@ -37,6 +37,7 @@ import {
   type GuardianPtm,
   type GuardianPtmBooked,
   PictureUnavailableError,
+  childrenSeeResults,
   readChildSchoolResults,
   readLinkedSchool,
   readSchoolNews,
@@ -172,8 +173,9 @@ export async function schoolWithoutPin(claims: Claims, links: readonly FamilySch
     const own = school?.children.find((c) => c.studentId === studentId);
     if (!school || !own) continue;
     const { results, ...child } = own;
-    const today = results && results.length > 0 ? await schoolTodayFor(claims, [l], childId, { withResults: true }) : null;
-    out.push({ linkId: l.linkId, schoolName: school.schoolName, child, results: !results || results.length === 0 ? null : today?.myResults ? 'open' : 'pin' });
+    // The school's own setting decides, for a child who has left too (C712), as on the child's results page.
+    const open = !!results && results.length > 0 && (await childrenSeeResults(l.schoolId));
+    out.push({ linkId: l.linkId, schoolName: school.schoolName, child, results: !results || results.length === 0 ? null : open ? 'open' : 'pin' });
   }
   return out;
 }
@@ -184,6 +186,7 @@ export async function schoolWithoutPin(claims: Claims, links: readonly FamilySch
 export type SchoolOverviewRow = {
   studentId: string;
   name: string;
+  left: boolean;
   attendance: { present: number; marked: number } | null;
   dueMinor: number;
   results: number | null;
@@ -195,9 +198,11 @@ export function schoolOverview(links: readonly { linkId: string; school: LinkedS
   return links.map(({ linkId, school }) => ({
     linkId,
     schoolName: school.schoolName,
-    children: school.children.map((c) => ({
+    // A child who has left is here only while something is owed (C712).
+    children: school.children.filter((c) => !c.left || c.dueMinor > 0).map((c) => ({
       studentId: c.studentId,
       name: c.name,
+      left: c.left !== null,
       attendance: c.markedDays > 0 ? { present: c.presentDays, marked: c.markedDays } : null,
       dueMinor: c.dueMinor,
       results: c.results ? c.results.length : null,

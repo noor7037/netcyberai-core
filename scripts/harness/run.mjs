@@ -64,7 +64,7 @@ const FAMILY_ONLY = process.argv.includes('--family');
 const KEEP_LIMIT_BYTES = 1.5 * 1024 * 1024;
 // Screens whose set-up ends on another page by design (C242): the receipt screen opens the receipt it just made, at
 // its own address. The landing is checked against this instead of the route.
-const EXPECTED_LANDING = { 'app-fees-receipt': /^\/app\/fees\/receipts\/[0-9a-f-]{36}$/ };
+const EXPECTED_LANDING = { 'app-fees-receipt': /^\/app\/fees\/receipts\/[0-9a-f-]{36}$/, 'app-fees-advance-receipt': /^\/app\/fees\/receipts\/[0-9a-f-]{36}$/ };
 const landedWhereExpected = (name, route, landedOn) => (EXPECTED_LANDING[name] ? EXPECTED_LANDING[name].test(landedOn) : landedOn === route.split('?')[0]);
 if (KEEP && !KEEP_SCREENS.length && !process.argv.includes('--family')) {
   console.error('harness: --keep needs --screens name1,name2 (only the screens the PR changes).');
@@ -511,6 +511,7 @@ const clearPayments = async () => {
   // The status trigger runs on the delete and puts each due's status back.
   await dropEvidence(`issued_by = '${PEOPLE.principal.sub}'`);
   await db.pg.query(`delete from payments where receipt_id in (select receipt_id from receipts where school_id = $1 and issued_by = $2)`, [SCHOOL, PEOPLE.principal.sub]);
+  await db.pg.query(`delete from fee_advance_returns where school_id = $1 and recorded_by = $2`, [SCHOOL, PEOPLE.principal.sub]);
   await db.pg.query(`delete from receipts where school_id = $1 and issued_by = $2`, [SCHOOL, PEOPLE.principal.sub]);
 };
 const feesPay = async (page) => {
@@ -528,6 +529,45 @@ const feesPay = async (page) => {
   await page.locator('[data-last-receipt] a').waitFor({ timeout: 15000 });
   await page.locator('[data-last-receipt] a').click();
   await page.locator('[data-receipt]').waitFor({ timeout: 20000 });
+};
+// C697: a family pays ahead. The office types more than is owed and ticks to keep the rest; the child's card then shows
+// the advance and what was given back of it, and the receipt adds up.
+const feeAhead = async (page) => {
+  await clearPayments();
+  await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
+  await page.selectOption('#pay-class', { label: '5-A' });
+  await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
+  await page.selectOption('#pay-student', { index: 1 });
+  await page.locator('[data-open-due]').first().waitFor({ timeout: 15000 });
+  const owed = Number(await page.locator('#pay-amount').inputValue());
+  await page.locator('#pay-amount').fill(String(owed + 2000));
+  await page.locator('[data-keep]').check();
+};
+const feeAheadCard = async (page) => {
+  await feeAhead(page);
+  await page.locator('[data-take]').dblclick();
+  await page.locator('[data-advance-total="200000"]').waitFor({ timeout: 15000 });
+  await page.locator('[data-give-back]').click();
+  await page.locator('#adv-amount').fill('500');
+  await page.locator('#adv-how').fill('Cash');
+  await page.locator('[data-give-back-save]').click();
+  // The first press builds the route on the development server, which can take a minute.
+  await page.locator('[data-given-back]').waitFor({ timeout: 90000 });
+  await page.locator('[data-advance-total="150000"]').waitFor({ timeout: 15000 });
+  // The dues, the clearance and the totals are read again: let them finish before the harness reads the same database.
+  await page.waitForTimeout(2500);
+};
+const feeAheadReceipt = async (page) => {
+  await feeAheadCard(page);
+  await page.locator('[data-last-receipt] a').click();
+  await page.locator('[data-receipt-given-back]').waitFor({ timeout: 20000 });
+};
+const feeAheadDone = (taken) => async () => {
+  const { rows } = await db.pg.query(`select count(*)::int as receipts, coalesce(sum(receipt_money_left(school_id, receipt_id)), 0)::int as kept from receipts where school_id = $1 and issued_by = $2`, [SCHOOL, PEOPLE.principal.sub]);
+  await clearPayments();
+  await clearDues();
+  if (rows[0].receipts !== (taken ? 1 : 0) || rows[0].kept !== (taken ? 150000 : 0)) throw new Error(`paying ahead: ${JSON.stringify(rows[0])}`);
 };
 // C688: the child by name. Two children are chosen one after the other, and the first child's answer is made to come
 // late, with an amount no child owes: it must never stand under the second child's name. The picture shows the list.
@@ -858,6 +898,13 @@ const messageStates = async (page) => {
        values ($1, $2, 'whatsapp', 'attendance_absence_notification', 'utility', false, 0, 0, 'not_billable', $3, $4, $5, 'platform_default', $6, $7, 'operational_communication', $8, $9)`,
       [SCHOOL, who.phone, n === 4 ? 'blocked_consent' : 'sent', n === 4 ? null : `standin-harness-${n}`, `${MSG_KEY}${n}`, who.student_id, who.parent_id, n === 4 ? null : 'stand-in', n === 4 ? 'consent for purpose "operational_communication" is not currently granted' : null]
     );
+  // C713: a wrong "absent" put right in time (not needed), and one put right after it went (a second message).
+  for (const [n, status, template] of [[5, 'withdrawn', 'attendance_absence_notification'], [6, 'delivered', 'attendance_absence_corrected']])
+    await db.pg.query(
+      `insert into communication_log (school_id, to_phone, channel, template_name, billing_category, billable, est_cost_paise, gst_paise, cost_basis, status, dedupe_key, provider_used, student_id, parent_id, purpose, provider, reason, delivered_at)
+       values ($1, $2, 'whatsapp', $3, 'utility', false, 0, 0, 'not_billable', $4::comm_status, $5, 'platform_default', $6, $7, 'operational_communication', 'stand-in', $8, case when $4 = 'delivered' then now() end)`,
+      [SCHOOL, who.phone, template, status, `${MSG_KEY}${n}`, who.student_id, who.parent_id, status === 'withdrawn' ? 'the attendance mark was changed before this message went, so it was not sent' : null]
+    );
   const signingSecret = childEnv.WHATSAPP_STANDIN_SECRET;
   const post = async (notices, key = signingSecret) => {
     const rawBody = JSON.stringify({ provider: 'stand-in', notices });
@@ -886,9 +933,9 @@ const messageStatesDone = async () => {
   const rows = (await db.pg.query(`select status::text as s from communication_log where dedupe_key like '${MSG_KEY}%' order by dedupe_key`)).rows.map((r) => r.s).join();
   const kept = (await db.pg.query(`select signature_ok, outcome from webhook_events where provider = 'whatsapp' order by created_at, event_id`)).rows.map((r) => `${r.signature_ok}:${r.outcome}`);
   await clearMessages();
-  const want = { forged: 401, first: 200, again: 200, backwards: 200, noSuchProvider: 404, states: 'delivered,failed,held,read', standInNote: 1, onlyFailed: 'failed' };
+  const want = { forged: 401, first: 200, again: 200, backwards: 200, noSuchProvider: 404, states: 'delivered,failed,held,read,withdrawn', standInNote: 1, onlyFailed: 'failed' };
   if (JSON.stringify(messagesSeen) !== JSON.stringify(want)) throw new Error(`message states on the screen: ${JSON.stringify(messagesSeen)}`);
-  if (rows !== 'delivered,read,failed,blocked_consent') throw new Error(`message states in the log: ${rows}`);
+  if (rows !== 'delivered,read,failed,blocked_consent,withdrawn,delivered') throw new Error(`message states in the log: ${rows}`);
   if (kept.join(' | ') !== 'false:refused: bad_signature | true:applied 3, stale 0, unknown 0, replies 0 | true:applied 0, stale 1, unknown 0, replies 0') throw new Error(`the notices kept: ${kept.join(' | ')}`);
 };
 // Control → message templates (C184): the founder brings in the versions written in the code, reads one and
@@ -5419,6 +5466,37 @@ const form6AsAccountantDone = async (page) => {
   await page.context().addCookies(c241Cookies.map((c) => ({ name: c.name, value: c.value, domain: c.domain, path: c.path, httpOnly: c.httpOnly, sameSite: c.sameSite })));
   await clearC241();
 };
+// C715: Haryana's fee check, class by class. Two years of fees for six classes and a CPI; one class is above the limit,
+// and the principal's switch for a new pay commission year raises it. Each run puts back what it added.
+const clearF6 = async () => {
+  await db.pg.query(`delete from fee_structure_items where structure_id in (select structure_id from fee_structures where school_id = $1 and academic_year in ('Year 2026-27', 'Year 2027-28'))`, [SCHOOL]);
+  await db.pg.query(`delete from fee_structures where school_id = $1 and academic_year in ('Year 2026-27', 'Year 2027-28')`, [SCHOOL]);
+  await db.pg.query(`delete from fee_heads where school_id = $1 and name = 'Tuition (Form 6 harness)'`, [SCHOOL]);
+  await db.pg.query(`delete from compliance_config where school_id = $1`, [SCHOOL]);
+};
+const form6Classes = async (page) => {
+  await clearF6();
+  const head = (await db.pg.query(`insert into fee_heads (school_id, name, is_mandatory) values ($1, 'Tuition (Form 6 harness)', true) returning head_id`, [SCHOOL])).rows[0].head_id;
+  const { rows: classes } = await db.pg.query(`select class_id from classes where school_id = $1 order by name limit 6`, [SCHOOL]);
+  const rises = [1120, 1080, 1060, 1050, 1000, null];
+  for (const [i, c] of classes.entries()) {
+    for (const [year, rupees] of [['Year 2026-27', rises[i] === null ? null : 1000], ['Year 2027-28', rises[i] ?? 1500]]) {
+      if (rupees === null) continue;
+      const made = (await db.pg.query(`insert into fee_structures (school_id, class_id, academic_year, effective_from, created_by) values ($1, $2, $3, $4::date, $5) returning structure_id`, [SCHOOL, c.class_id, year, year === 'Year 2026-27' ? '2026-04-01' : '2027-04-01', PEOPLE.principal.sub])).rows[0];
+      await db.pg.query(`insert into fee_structure_items (school_id, structure_id, head_id, amount_minor, frequency) values ($1, $2, $3, $4, 'monthly')`, [SCHOOL, made.structure_id, head, rupees * 100]);
+    }
+  }
+  const saved = await page.evaluate(async () => (await fetch('/api/app/compliance/form6/figures', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ figure: 'cpi', percent: '4', source: 'https://statistics.example.invalid/cpi', readOn: '2026-12-28' }) })).status);
+  if (saved !== 200) throw new Error(`the CPI was not saved: ${saved}`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-cdk-open="form6"]').click();
+  await page.locator('[data-cdk-f6-class="above"]').waitFor({ timeout: 20000 });
+};
+const form6PayCommission = async (page) => {
+  await form6Classes(page);
+  await page.locator('#cdk-f6-pay').click();
+  await page.locator('[data-cdk-f6-class="above"]').waitFor({ state: 'detached', timeout: 20000 });
+};
 const formerStaffErase = async (page) => {
   await clearC241();
   // A teacher who has left (the account is switched off), whose qualification row is still kept.
@@ -5615,6 +5693,58 @@ const certificatesScreen = async (page) => {
   };
   await page.evaluate(() => window.scrollTo(0, 0));
 };
+// C700: a child leaves or comes back. The dialog with what is still owed, the page of a child who left, bring back, the
+// offer after a transfer certificate, and the list of those who left. Each puts the seed back as it was.
+let c700Fees = [];
+const c700Reset = async () => {
+  await clearCertificates();
+  await db.pg.query(`delete from student_departures where school_id = $1`, [SCHOOL]);
+  await db.pg.exec(`alter table students disable trigger user`);
+  await db.pg.query(`update students set status = 'active', left_on = null where school_id = $1 and student_id = any($2::uuid[])`, [SCHOOL, [CERT_AARAV, CERT_MEERA]]);
+  await db.pg.exec(`alter table students enable trigger user`);
+  for (const f of c700Fees) await db.pg.query(`update fees_ledger set status = $3::fee_status where school_id = $1 and fee_id = $2`, [SCHOOL, f.fee_id, f.status]);
+  c700Fees = [];
+};
+const c700MarkLeft = async (page) => {
+  const res = await page.evaluate(async (ids) => (await fetch('/api/app/students/left', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentIds: ids, leftOn: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()), reason: 'another_school' }) })).status, [CERT_AARAV]);
+  if (res !== 200) throw new Error(`mark left answered ${res}`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-student-left]').waitFor({ timeout: 20000 });
+};
+const childLeftDialog = async (page) => {
+  c700Fees = (await db.pg.query(`select fee_id, status::text as status from fees_ledger where school_id = $1 and student_id = $2`, [SCHOOL, CERT_AARAV])).rows;
+  await db.pg.query(`update fees_ledger set status = 'pending' where school_id = $1 and student_id = $2`, [SCHOOL, CERT_AARAV]);
+  await page.locator('[data-mark-left]').click();
+  await page.selectOption('#leaveReason', 'another_school');
+  await page.locator('[data-mark-left-owes]').waitFor({ timeout: 20000 });
+};
+const childLeftPage = c700MarkLeft;
+const childLeftBack = async (page) => {
+  await c700MarkLeft(page);
+  await page.locator('[data-bring-back]').click();
+  await page.locator('#backClass option').first().waitFor({ state: 'attached', timeout: 20000 });
+};
+const childLeftCertificate = async (page) => {
+  await page.locator('[data-certificates-issue]').waitFor({ timeout: 20000 });
+  await page.selectOption('#crt-class', { label: '5-A' });
+  await page.locator('[data-certificates-roster]').waitFor({ timeout: 20000 });
+  await page.locator('#crt-reason').fill(CERT_REASON);
+  await page.locator(`#crt-child-${CERT_AARAV}`).check();
+  await page.locator('[data-certificates-issue-button]').click();
+  await page.locator('[data-leave-offer]').waitFor({ timeout: 30000 });
+  await page.locator('[data-leave-offer]').scrollIntoViewIfNeeded();
+};
+const childLeftList = async (page) => {
+  await c700MarkLeftFromList(page);
+  await page.locator('[data-strip-item="left"], button:has-text("Left")').first().click();
+  await page.locator('text=Went to another school >> visible=true').first().waitFor({ timeout: 20000 });
+};
+const c700MarkLeftFromList = async (page) => {
+  const res = await page.evaluate(async (ids) => (await fetch('/api/app/students/left', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentIds: ids, leftOn: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()), reason: 'another_school' }) })).status, [CERT_AARAV, CERT_MEERA]);
+  if (res !== 200) throw new Error(`mark left answered ${res}`);
+  await page.reload({ waitUntil: 'networkidle' });
+};
+
 // W21-M7: the office's requests for certificates: a TC the family asked for in the Family app, held for fees, and a
 // bonafide the office asked for, waiting to be issued.
 const certificateRequestsScreen = async (page) => {
@@ -6776,7 +6906,7 @@ const labRunOpen = async (page) => {
 };
 const labDone = async () => {
   await clearLab(db);
-  if (labSeen?.cells !== 4 || labSeen.models !== 2) throw new Error(`the Quality Lab on the screen: ${JSON.stringify(labSeen)}`);
+  if (labSeen?.cells !== 6 || labSeen.models !== 2) throw new Error(`the Quality Lab on the screen: ${JSON.stringify(labSeen)}`);
 };
 // g4 end
 // s3 begin
@@ -7122,6 +7252,19 @@ const typeInSearch = (text) => async (page) => {
 const openNew = async (page) => {
   await page.getByRole('button', { name: /^\+?\s*(New|नया)$/ }).click();
   await page.getByRole('menuitem').first().waitFor({ timeout: 5000 });
+};
+// C694: made-up invitations for "Who can join", taken away again after the picture.
+const joinScreenDone = () => db.pg.query(`delete from control.family_invitations where email like '%@example.org'`);
+const joinScreen = async (page) => {
+  await joinScreenDone();
+  await db.pg.query(`insert into control.family_invitations (email, invited_by, created_at) values
+    ('meena.parent@example.org', '${PEOPLE.founder.sub}', now() - interval '3 days'),
+    ('a.very.long.family.address.for.testing@example.org', '${PEOPLE.founder.sub}', now() - interval '1 day'),
+    ('ravi.parent@example.org', '${PEOPLE.founder.sub}', now())`);
+  // The table's trigger fills joined_at from the accounts on insert, so one is marked joined after it.
+  await db.pg.query(`update control.family_invitations set joined_at = now() - interval '2 days' where email = 'meena.parent@example.org'`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-invitations]').waitFor();
 };
 const speak = (language) => async (page) => {
   const drawer = page.locator('[data-shell-drawer]');
@@ -8170,7 +8313,61 @@ const c690Menu = async (page) => {
 const c690Open = async (page) => {
   await page.locator('[data-settings-more] summary').click();
 };
+// A fee is charged only to the children who owe it (C696): transport chosen for two children of 5-A, a raise with a
+// hostel nobody is on, the add-child choice and a child's joining date. Each puts things back.
+const c696Names = ['Harness transport', 'Harness hostel', 'Harness tuition'];
+const c696Clear = async () => {
+  await clearDues();
+  await db.pg.query(`delete from fee_head_students where school_id = $1 and head_id in (select head_id from fee_heads where school_id = $1 and name = any($2::text[]))`, [SCHOOL, c696Names]);
+  await db.pg.query(`delete from fee_heads where school_id = $1 and name = any($2::text[])`, [SCHOOL, c696Names]);
+};
+const c696Seed = async (page) => {
+  await c696Clear();
+  await db.pg.query(`insert into academic_sessions (school_id, label, start_date, end_date, is_current) select $1, 'Harness session', ${TODAY_SQL} - 30, ${TODAY_SQL} + 300, not exists (select 1 from academic_sessions where school_id = $1 and is_current) where not exists (select 1 from academic_sessions where school_id = $1 and label = 'Harness session')`, [SCHOOL]);
+  const session = (await db.pg.query(`select session_id, start_date::text as start_date from academic_sessions where school_id = $1 and label = 'Harness session'`, [SCHOOL])).rows[0];
+  await page.evaluate(async ({ session, classId }) => {
+    const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+    const items = [];
+    for (const [name, isMandatory, amountMinor] of [['Harness tuition', true, 150000], ['Harness transport', false, 80000], ['Harness hostel', false, 500000]]) {
+      const made = await post('/api/app/fees/heads', { name, isMandatory });
+      items.push({ headId: made.head.head_id, amountMinor, frequency: 'monthly' });
+    }
+    await post('/api/app/fees/structures', { classId, sessionId: session.session_id, effectiveFrom: session.start_date, items });
+    const { students } = await fetch(`/api/app/fees/heads/${items[1].headId}/students?classId=${classId}`).then((r) => r.json());
+    const month = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).slice(0, 7);
+    await post(`/api/app/fees/heads/${items[1].headId}/students`, { classId, studentIds: students.slice(0, 2).map((s) => s.student_id), fromMonth: month });
+  }, { session, classId: CLASS_5A });
+  await page.reload({ waitUntil: 'networkidle' });
+};
+const c696WhoUses = async (page) => {
+  await c696Seed(page);
+  await page.locator('li', { hasText: 'Harness transport' }).locator('[data-choose-children]').click();
+  await page.selectOption('#use-class', { label: '5-A' });
+  await page.locator('[data-use-row]').first().waitFor({ timeout: 15000 });
+};
+const c696Raise = async (page) => {
+  await c696Seed(page);
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
+  await page.selectOption('#due-class', { label: '5-A' });
+  await page.selectOption('#due-session', { label: 'Harness session' });
+  await page.waitForFunction(() => document.querySelector('#due-date')?.value !== '', null, { timeout: 15000 });
+  await page.locator('[data-raise]').click();
+  await page.locator('[data-nobody]').waitFor({ timeout: 15000 });
+  await page.waitForTimeout(4000);
+};
+const c696AddChild = async (page) => {
+  await page.goto(new URL('/app/students?new=1', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('#student-joined').waitFor({ timeout: 15000 });
+};
+const c696Joined = async (page) => {
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.locator('[data-student-joined]').waitFor({ timeout: 15000 });
+};
 const SCREENS = [
+  ['principal', 'c696-who-uses', '/app/fees?tab=plans', c696WhoUses, c696Clear],
+  ['principal', 'c696-raise', '/app/fees?tab=dues', c696Raise, c696Clear],
+  ['principal', 'c696-add-child', '/app/students', c696AddChild],
+  ['principal', 'c696-joined', `/app/students/${STUDENT}`, c696Joined],
   ['principal', 'c690-menu', '/app/my-day', c690Menu],
   ['principal', 'c690-who', '/app/early-warning'],
   ['principal', 'c690-one', '/app/learning-genome'],
@@ -8217,6 +8414,9 @@ const SCREENS = [
   ['principal', 'app-fees', '/app/fees?tab=plans', feesSetup, feesSetupDone],
   ['principal', 'app-fees-dues', '/app/fees?tab=dues', feesDues, feesDuesDone],
   ['principal', 'app-fees-receipt', '/app/fees?tab=collect', feesPay, feesPayDone],
+  ['principal', 'app-fees-advance-keep', '/app/fees?tab=collect', feeAhead, feeAheadDone(false)],
+  ['principal', 'app-fees-advance-card', '/app/fees?tab=collect', feeAheadCard, feeAheadDone(true)],
+  ['principal', 'app-fees-advance-receipt', '/app/fees?tab=collect', feeAheadReceipt, feeAheadDone(true)],
   ['principal', 'c695-check-again', '/app/fees?tab=dues', feeCheckAgain, clearCorrections],
   ['principal', 'c695-correct-one', '/app/fees?tab=dues', feeCorrectOne, clearCorrections],
   ['principal', 'c695-waiting-principal', '/app/fees?tab=dues', feeWaiting(false), feeWaitingDone(false)],
@@ -8507,6 +8707,8 @@ const SCREENS = [
   ['principal', 'app-compliance-desk', '/app/compliance/desk', complianceDesk, complianceDeskDone],
   // C232's three, photographed in the C236 wave (C241).
   ['principal', 'app-fees-form6-accountant', '/app/fees', form6AsAccountant, form6AsAccountantDone],
+  ['principal', 'app-c715-classes', '/app/compliance/desk', form6Classes, clearF6],
+  ['principal', 'app-c715-pay-commission', '/app/compliance/desk', form6PayCommission, clearF6],
   ['principal', 'app-compliance-former-staff', '/app/compliance/desk', formerStaffErase, formerStaffEraseDone],
   ['principal', 'app-settings-documents', '/app/settings', settingsDocuments],
   ['principal', 'app-compliance-disclosure', '/app/compliance/desk/disclosure', disclosurePrint, disclosurePrintDone],
@@ -8516,6 +8718,13 @@ const SCREENS = [
   ['principal', 'app-certificates', '/app/documents-id-cards', certificatesScreen, certificatesScreenDone],
   ['principal', 'verify-certificate', `/verify/${VERIFY_TOKEN}`, verifyScreen, verifyScreenDone],
   // p7-10e end
+  // c700 begin
+  ['principal', 'app-c700-mark-left', `/app/students/${CERT_AARAV}`, childLeftDialog, c700Reset],
+  ['principal', 'app-c700-child-left', `/app/students/${CERT_AARAV}`, childLeftPage, c700Reset],
+  ['principal', 'app-c700-bring-back', `/app/students/${CERT_AARAV}`, childLeftBack, c700Reset],
+  ['principal', 'app-c700-certificate-offer', '/app/documents-id-cards?tab=issue', childLeftCertificate, c700Reset],
+  ['principal', 'app-c700-left-list', '/app/students', childLeftList, c700Reset],
+  // c700 end
   // p7-10f begin
   ['principal', 'app-timetable-generator', '/app/timetable/generator', ttgReview, ttgReviewDone],
   ['principal', 'app-timetable-generator-publish', '/app/timetable/generator', ttgPublish, ttgPublishDone],
@@ -8648,6 +8857,9 @@ const SCREENS = [
   // Control → Family: counts only.
   ['founder', 'control-apps', '/control/apps'],
   ['founder', 'control-family', '/control/family'],
+  // Control → Family → Who can join (C694): the switch and a few made-up invitations, one of them joined.
+  ['founder', 'control-family-join', '/control/family?tab=join', joinScreen, joinScreenDone],
+  ['founder', 'control-family-join-hindi', '/control/family?tab=join', async (page) => { await joinScreen(page); await speak('हिन्दी')(page); }, async (page) => { await joinScreenDone(); await backToEnglish(page); }],
   // Control → Family → People (C230-V): the families, for the founder with the authenticator.
   ['founder', 'control-family-people', '/control/family/people'],
   // m1-7 end

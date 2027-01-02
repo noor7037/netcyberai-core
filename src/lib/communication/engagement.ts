@@ -77,7 +77,7 @@ async function noRead(db: InsightsSql, schoolId: string): Promise<ClassShare[]> 
        join students st on st.school_id = m.school_id and st.student_id = m.student_id and st.status = 'active'
        join classes c on c.school_id = st.school_id and c.class_id = st.class_id
       where m.school_id = $1
-        and exists (select 1 from communication_log l where l.school_id = m.school_id and l.parent_id = m.parent_id and l.created_at > now() - interval '30 days' and l.status::text not in ('queued', 'failed') and l.status::text not like 'blocked_%')
+        and exists (select 1 from communication_log l where l.school_id = m.school_id and l.parent_id = m.parent_id and l.created_at > now() - interval '30 days' and l.status::text not in ('queued', 'failed', 'withdrawn') and l.status::text not like 'blocked_%')
       group by c.class_id, c.name, c.section
       order by ${classOrderSql('c')}, c.class_id`,
     [schoolId]

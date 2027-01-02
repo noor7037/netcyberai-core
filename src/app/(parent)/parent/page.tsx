@@ -95,7 +95,7 @@ export default async function FamilyHomePage() {
   const { lang } = getLang(session.sub);
   const { home, brand, moved } = await withTenantContext(session, async (db) => ({
     moved: (await db.query(`select public.retire_moved_parent_login() as moved`)).rows[0]?.moved === true,
-    home: await loadFamilyHome(db, { parentId: session.sub, schoolId: session.schoolId }, indiaDate()),
+    home: await loadFamilyHome(db, { parentId: session.sub, schoolId: session.schoolId }, indiaDate()).then((h) => ({ ...h, children: h.children.filter((c) => !c.left) })),
     brand: await loadSchoolBrand(db, session.schoolId),
   }));
   const schoolName = brand?.name ?? home.schoolName;

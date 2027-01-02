@@ -29,6 +29,10 @@ const rupees = (minor: number) => new Intl.NumberFormat('en-IN', { style: 'curre
 // A due day (yyyy-mm-dd) as "24 Oct" / "24 अक्टू॰", read as a calendar day (no time zone moves it).
 const day = (iso: string, lang: 'en' | 'hi') => sameInkOnBothSides(new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)));
 
+// C712: in place of today's mark, for a child who has left the school. What was theirs (results, fees, receipts) stays below.
+export const leftWords = (w: Words, lang: 'en' | 'hi', left: { on: string | null }) =>
+  left.on ? fill(w['c712.left.on'], { date: sameInkOnBothSides(new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${left.on}T00:00:00Z`))) }) : w['c712.left.noDate'];
+
 // The homework the school set for a matched child's class and section (C329), read only.
 export function HomeworkList({ w, lang, items }: { w: Words; lang: 'en' | 'hi'; items: SchoolHomework[] }) {
   return (
@@ -370,8 +374,8 @@ function LinkCard({ w, lang, link, children, heading = true }: { w: Words; lang:
                 <SchoolText text={c.name} />
                 {c.className ? ` · ${c.className}` : ''}
               </p>
-              <p className="text-sm text-slate">
-                {fill(w['fam.school.today'], { mark: w[`fam.school.mark.${c.today ?? 'none'}`] })}
+              <p className="text-sm text-slate" data-school-left={c.left ? '' : undefined}>
+                {c.left ? leftWords(w, lang, c.left) : fill(w['fam.school.today'], { mark: w[`fam.school.mark.${c.today ?? 'none'}`] })}
                 {c.markedDays > 0 ? ` · ${fill(w['fam.school.present'], { present: c.presentDays, marked: c.markedDays })}` : ''}
                 {c.dueMinor > 0 ? ` · ${fill(w['fam.school.due'], { amount: rupees(c.dueMinor) })}` : ''}
               </p>
@@ -379,8 +383,8 @@ function LinkCard({ w, lang, link, children, heading = true }: { w: Words; lang:
               {c.homework && <HomeworkList w={w} lang={lang} items={c.homework} />}
               {c.notices && <NoticeList w={w} lang={lang} items={c.notices} />}
               {c.events && <EventList w={w} lang={lang} items={c.events} />}
-              <SchoolPtm w={w} lang={lang} linkId={link.linkId} studentId={c.studentId} />
-              <SchoolCertificates w={w} lang={lang} linkId={link.linkId} studentId={c.studentId} />
+              {!c.left && <SchoolPtm w={w} lang={lang} linkId={link.linkId} studentId={c.studentId} />}
+              <SchoolCertificates w={w} lang={lang} linkId={link.linkId} studentId={c.studentId} left={c.left !== null} />
               {c.timetable && <Timetable w={w} lang={lang} periods={c.timetable} />}
               {c.examSchedule && <ExamTimetable w={w} lang={lang} papers={c.examSchedule} />}
               {c.results && <Results w={w} lang={lang} items={c.results} childId={link.pairs.find((p) => p.studentId === c.studentId)?.childId ?? null} />}

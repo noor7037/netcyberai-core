@@ -26,7 +26,7 @@ import { checkedPaperIds, childrenSeeResults, examSchedule, reportCardExamIds } 
 
 type Sql = Pick<PoolClient, 'query'>;
 export { SchoolLinkGoneError };
-export { readSchoolPaper, readSchoolPagePicture, readSchoolReportCard, readSchoolHpc, PictureUnavailableError, ReportCardUnavailableError, type ReadAs } from './marking';
+export { childrenSeeResults, readSchoolPaper, readSchoolPagePicture, readSchoolReportCard, readSchoolHpc, PictureUnavailableError, ReportCardUnavailableError, type ReadAs } from './marking';
 import type { ReadAs } from './marking';
 // C689: leave, complaints and event answers, told as the guardian.
 export { answerEvent, raiseComplaint, readTold, takeBackLeave, tellLeave, type ComplaintResult, type LeaveResult } from './tell';
@@ -123,10 +123,11 @@ export async function readLinkedSchool(claims: Claims, linkId: string, opts: { m
     const home = await loadFamilyHome(db, link, today);
     const sent = new Map<
       string,
-      { homework: SchoolHomework[]; notices: SchoolNotice[]; events: SchoolEvent[]; timetable: SchoolPeriod[]; results: SchoolResult[]; pulse: { items: SchoolPulse[]; canAnswer: boolean }; examSchedule: SchoolExamPaper[] }
+      { homework?: SchoolHomework[]; notices?: SchoolNotice[]; events?: SchoolEvent[]; timetable?: SchoolPeriod[]; results: SchoolResult[]; pulse?: { items: SchoolPulse[]; canAnswer: boolean }; examSchedule?: SchoolExamPaper[] }
     >();
     for (const c of home.children)
-      if (opts.matched?.includes(c.studentId))
+      if (opts.matched?.includes(c.studentId) && c.left) sent.set(c.studentId, { results: await publishedResults(db, c.studentId) });
+      else if (opts.matched?.includes(c.studentId))
         sent.set(c.studentId, {
           homework: await classHomework(db, c.studentId, today),
           notices: await classNotices(db, c.studentId, today),
@@ -143,6 +144,7 @@ export async function readLinkedSchool(claims: Claims, linkId: string, opts: { m
         studentId: c.studentId,
         name: c.name,
         className: c.className ?? '',
+        left: c.left,
         today: c.today,
         presentDays: c.presentDays,
         markedDays: c.markedDays,
@@ -253,20 +255,20 @@ export async function readSchoolNews(claims: Claims, linkId: string, studentIds:
     return {
       homework: await one(
         `select count(distinct t.target_id) as n from students s join homework_targets t on t.school_id = s.school_id and t.class_id = s.class_id
-          where s.student_id = any($1::uuid[]) and t.assigned_at > $2::timestamptz`,
+          where s.student_id = any($1::uuid[]) and s.status = 'active' and t.assigned_at > $2::timestamptz`,
         since.homework
       ),
       notices: await one(
         `select count(distinct n.notice_id) as n from students s join class_notices n on n.school_id = s.school_id and (n.class_id is null or n.class_id = s.class_id) and (n.student_id is null or n.student_id = s.student_id)
-          where s.student_id = any($1::uuid[]) and n.status = 'sent' and n.decided_at > $2::timestamptz`,
+          where s.student_id = any($1::uuid[]) and s.status = 'active' and n.status = 'sent' and n.decided_at > $2::timestamptz`,
         since.notices
       ),
       // A result is new when it was published, or when the office made its report cards and progress reports and told the
       // families (exam_outputs, AJ-5): whichever came last.
       results: await one(
-        `select count(distinct (g.exam_id, g.class_id)) as n from public.guardian_publications() g join students s on s.class_id = g.class_id
+        `select count(distinct (g.exam_id, g.class_id)) as n from public.guardian_child_publications() g
           left join public.guardian_exam_outputs() o on o.exam_id = g.exam_id and o.class_id = g.class_id and o.version = g.version
-          where s.student_id = any($1::uuid[]) and greatest(g.published_at, coalesce(o.made_at, g.published_at)) > $2::timestamptz`,
+          where g.student_id = any($1::uuid[]) and greatest(g.published_at, coalesce(o.made_at, g.published_at)) > $2::timestamptz`,
         since.results
       ),
     };
@@ -286,7 +288,7 @@ export async function readSchoolNoticeFeed(claims: Claims, linkId: string, stude
          from students s
          join class_notices n on n.school_id = s.school_id and (n.class_id is null or n.class_id = s.class_id) and (n.student_id is null or n.student_id = s.student_id)
          join schools sc on sc.school_id = n.school_id
-        where s.student_id = any($1::uuid[]) and n.status = 'sent' and n.decided_at > now() - ($2::int * interval '1 day')
+        where s.student_id = any($1::uuid[]) and s.status = 'active' and n.status = 'sent' and n.decided_at > now() - ($2::int * interval '1 day')
         order by n.decided_at desc, n.notice_id
         limit $3`,
       [[...studentIds], days, limit]
@@ -365,18 +367,18 @@ async function classTimetable(db: Sql, studentId: string): Promise<SchoolPeriod[
   return rows as SchoolPeriod[];
 }
 
-// One student's results as the school published them for their class (C333): the publications in force come from
-// guardian_publications(), which answers only for the session's guardian's own children's classes and never shows a
-// publication's kept attendance or recognition; the papers, marks, remark and co-scholastic grades are read under the
+// One student's results as the school published them (C333): the publications in force come from
+// guardian_child_publications(), which answers only for the session's guardian's own children, whatever class each is in
+// today (C698), and never shows a publication's kept attendance or recognition; the papers, marks, remark and co-scholastic grades are read under the
 // school's rules (school_link_marks.sql), which open only published ones. Graded by the scheme kept with the
 // publication through childResult (src/lib/exams/results.ts), as the report card is. The five newest.
 async function publishedResults(db: Sql, studentId: string): Promise<SchoolResult[]> {
   const pubs = (
     await db.query(
       `select g.exam_id, g.class_id, g.scheme, (g.published_at at time zone 'Asia/Kolkata')::date::text as published_on, e.name, e.term
-         from public.guardian_publications() g
+         from public.guardian_child_publications() g
          join exams e on e.exam_id = g.exam_id
-         join students s on s.student_id = $1 and s.class_id = g.class_id and s.school_id = e.school_id
+        where g.student_id = $1
         order by g.published_at desc
         limit 5`,
       [studentId]
@@ -548,11 +550,11 @@ export async function readSchoolWeek(claims: Claims, linkId: string, studentId: 
 }
 // w16-b3 end
 
-// Whether the child's own view has results or coming papers to show (C351): a result is published for the child's
-// class, or a paper is coming. Two small reads, as the guardian.
+// Whether the child's own view has results or coming papers to show (C351): a result of the child's is published, or
+// a paper is coming. Two small reads, as the guardian.
 async function hasOwnResults(db: Sql, studentId: string): Promise<boolean> {
   const published = (
-    await db.query(`select 1 from public.guardian_publications() g join students s on s.student_id = $1 and s.class_id = g.class_id limit 1`, [studentId])
+    await db.query(`select 1 from public.guardian_child_publications() where student_id = $1 limit 1`, [studentId])
   ).rows[0];
   if (published) return true;
   return Boolean((await db.query(`select 1 from public.guardian_exam_schedule() where student_id = $1 limit 1`, [studentId])).rows[0]);

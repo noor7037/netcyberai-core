@@ -72,9 +72,9 @@ export function buildChecklist(i: ChecklistInput): ChecklistRow[] {
       id: 'form6',
       area: 'fees',
       title: 'c578h.cl.form6',
-      state: f.deadlineState === 'past_deadline' || f.cpiState === 'above_advisory' ? 'attn' : unset ? 'unknown' : 'ok',
+      state: f.deadlineState === 'past_deadline' || f.cpiState === 'above_advisory' ? 'attn' : unset || f.cpiState === 'no_comparison' ? 'unknown' : 'ok',
       detail:
-        f.cpiState === 'above_advisory' ? { key: 'c578h.cl.form6.above' } : f.deadlineState === 'past_deadline' ? { key: 'c578h.cl.form6.past' } : unset ? { key: 'c578h.cl.form6.unset' } : { key: 'c578h.cl.form6.within' },
+        f.cpiState === 'above_advisory' ? { key: 'c578h.cl.form6.above' } : f.deadlineState === 'past_deadline' ? { key: 'c578h.cl.form6.past' } : unset ? { key: 'c578h.cl.form6.unset' } : f.cpiState === 'no_comparison' ? { key: 'c578h.cl.form6.noCompare' } : { key: 'c578h.cl.form6.within' },
       due: f.filingDeadline,
       href: DESK,
       action: 'c578h.cl.act.form6',

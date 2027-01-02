@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
         `select c.class_id, c.name, c.grade, c.section, c.session_id, c.class_teacher_id,
                 u.display_name as class_teacher_name,
                 coalesce(u.role = 'teacher' and u.is_active, false) as class_teacher_active,
-                (select count(*) from students s where s.school_id = c.school_id and s.class_id = c.class_id) as student_count
+                (select count(*) from students s where s.school_id = c.school_id and s.class_id = c.class_id and s.status in ('active', 'pending_consent')) as student_count
          from classes c
          left join users u on u.school_id = c.school_id and u.user_id = c.class_teacher_id
          where c.school_id = $1

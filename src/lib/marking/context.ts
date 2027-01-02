@@ -1,7 +1,7 @@
 import { aiMarkingPagesOf, type MarkingPaper, type RosterChild } from '@/lib/contracts/marking';
 import type { SchoolRole } from '@/lib/contracts/modules';
 import { EXAM_READERS } from '@/lib/exams/exams';
-import { ON_ROLL, ROLL_ORDER, type PaperComponent } from '@/lib/exams/papers';
+import { ROLL_ORDER, type PaperComponent } from '@/lib/exams/papers';
 import { classLabel } from '@/lib/frameworks/class-label';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import { loadEntitlements } from '@/lib/frameworks/entitlements';
@@ -54,16 +54,15 @@ export async function markingPaper(db: Sql, actor: Actor, paperId: string): Prom
   };
 }
 
-// The paper's candidates (C348): its class's roll, less the children withdrawn from its exam, in roll order, with
+// The paper's candidates (C348): the exam's children of its class (C698), less the children withdrawn from its exam, in roll order, with
 // their exam numbers when the exam uses them.
 export async function paperRoster(db: Sql, schoolId: string, paper: Pick<MarkingPaper, 'examId' | 'classId'>): Promise<RosterChild[]> {
   const { rows } = await db.query(
     `select s.student_id, s.name, s.roll_no, case when e.numbering = 'seat' then x.seat_no end as seat_no
-       from students s
-       join exams e on e.school_id = s.school_id and e.exam_id = $2
-       left join exam_seat_numbers x on x.school_id = s.school_id and x.exam_id = e.exam_id and x.student_id = s.student_id
-      where s.school_id = $1 and s.class_id = $3 and ${ON_ROLL}
-        and not exists (select 1 from exam_withdrawals w where w.school_id = s.school_id and w.exam_id = e.exam_id and w.student_id = s.student_id)
+       from public.exam_class_roll($2, $3) s
+       join exams e on e.school_id = $1 and e.exam_id = $2
+       left join exam_seat_numbers x on x.school_id = e.school_id and x.exam_id = e.exam_id and x.student_id = s.student_id
+      where not exists (select 1 from exam_withdrawals w where w.school_id = e.school_id and w.exam_id = e.exam_id and w.student_id = s.student_id)
       order by ${ROLL_ORDER}`,
     [schoolId, paper.examId, paper.classId]
   );

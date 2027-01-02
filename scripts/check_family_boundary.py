@@ -173,6 +173,9 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     # question's language the same way as the v17 set (pure functions: no data, no SQL).
     "src/lib/ai/teaching/intent.ts": {"@/lib/family/maths-solve"},
     "src/lib/ai/lab/tutor-v22.ts": {"@/lib/family/question-language"},
+    # The star-marking set (C699) grades a reply with the live marking's own reader and star count, so the Quality Lab and a
+    # child's answer can never be marked by two different rules. Pure functions; no family table is read.
+    "src/lib/ai/lab/answer-marking.ts": {"@/lib/family/answer-check"},
     "src/app/(admin)/control/content/studio/page.tsx": {
         "@/components/family/reader/ChapterReader",
         "@/lib/family/chapter-test-shape",

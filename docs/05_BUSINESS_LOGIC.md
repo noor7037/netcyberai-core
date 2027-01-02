@@ -182,8 +182,12 @@ migration lands.
 
 ### Verified regulatory basis
 Haryana caps annual fee increases for recognised private schools at
-**CPI + 5%** of the previous year's fee, with an alternative formula
-tied to the per-capita increase in teaching staff monthly salary.
+**CPI + 5%** of the previous year's fee, and at **CPI + 10%** in the
+year a school applies a new pay commission (rule 158(9) as replaced on
+24 December 2026; the older salary-linked formula is gone. Sources: the
+public guide, `src/content/blog/haryana-form-6-fee-hike-compliance-guide.ts`).
+The product compares class by class, on what every child pays, and says
+"cannot tell yet" when there is no year to compare with (C715).
 Form 6 is the mandatory annual filing (student and staff strength,
 staff salaries, prior-year and current fee structure, proposed hike,
 facilities), filed online to the Director of Education, and must be

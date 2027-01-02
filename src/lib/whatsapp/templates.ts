@@ -65,6 +65,20 @@ export const TEMPLATE_REGISTRY: readonly TemplateDefinition[] = [
     },
   },
   {
+    // Sent only when "absent" may already have reached the parent and the mark was then put right (C713). It reads
+    // right on its own too: the earlier message may never have arrived.
+    name: 'attendance_absence_corrected',
+    version: 1,
+    category: 'utility',
+    purpose: 'operational_communication',
+    staleAfterMinutes: 600,
+    variables: ['school', 'child', 'date'],
+    body: {
+      en: 'From {{school}}: {{child}} was at school on {{date}}. If you received a message saying absent, it was sent by mistake. We are sorry for the worry.',
+      hi: 'स्कूल {{school}} की ओर से: {{date}} को {{child}} की स्कूल में उपस्थिति दर्ज है। अगर आपको अनुपस्थित होने का संदेश मिला था, तो वह ग़लती से गया था। आपको हुई चिंता के लिए हमें खेद है।',
+    },
+  },
+  {
     name: 'fee_reminder',
     version: 2,
     category: 'utility',

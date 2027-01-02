@@ -4,6 +4,7 @@ import type { StaffRole } from '@/lib/auth/types';
 import { prepareDraft } from '@/lib/pulse/drafts';
 import type { SyllabusInput } from './syllabus';
 import { classOrderSql } from '@/lib/classes/class-order';
+import { inCurrentSession } from './coverage';
 
 // One tap "taught today" (D5, docs/20 5d, C147). The tap writes the
 // classwork log (one row per class, subject and day in syllabus_progress),
@@ -79,12 +80,13 @@ export async function recordTaught(db: PoolClient, actor: Actor, input: TaughtIn
 // ---- The syllabus map -------------------------------------------------
 
 // The units of the given class and subject pairs, in order, each with
-// whether it has been taught (a log row for it with status "taught").
+// whether it has been taught (a log row for it with status "taught" in the
+// current session).
 export async function unitsFor(db: PoolClient, schoolId: string, pairs: readonly { class_id: string; subject_id: string }[]): Promise<Unit[]> {
   if (pairs.length === 0) return [];
   const { rows } = await db.query(
     `select u.unit_id, u.class_id, u.subject_id, u.position, u.chapter, u.topic,
-            exists (select 1 from syllabus_progress p where p.school_id = u.school_id and p.unit_id = u.unit_id and p.status = 'taught') as taught
+            exists (select 1 from syllabus_progress p where p.school_id = u.school_id and p.unit_id = u.unit_id and p.status = 'taught' and ${inCurrentSession('p')}) as taught
        from syllabus_units u
        join unnest($2::uuid[], $3::uuid[]) as want(class_id, subject_id) on want.class_id = u.class_id and want.subject_id = u.subject_id
       where u.school_id = $1

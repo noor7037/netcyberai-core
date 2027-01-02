@@ -116,7 +116,7 @@ export type MessageRange = { from: string; to: string };
 // `inState`: how many messages the chosen state holds over the same days (every state when none is chosen). It
 // is never cut short. When it is more than `messages` has rows, the list was cut at its limit and the screen says so.
 export type MessageList = { messages: MessageRow[]; counts: Record<string, number>; days: number; range?: MessageRange; inState: number };
-export const MESSAGE_STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed', 'held'] as const;
+export const MESSAGE_STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed', 'held', 'withdrawn'] as const;
 export type MessageState = (typeof MESSAGE_STATES)[number];
 export const isMessageState = (v: unknown): v is MessageState => typeof v === 'string' && (MESSAGE_STATES as readonly string[]).includes(v);
 const HELD = `status::text like 'blocked_%'`;
