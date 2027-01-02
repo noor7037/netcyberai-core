@@ -256,6 +256,8 @@ const AARAV_BACK = aaravStatus('active', 'null');
 const aaravFees = (from, to) => `update fees_ledger set status = '${to}' where student_id = '00000000-0000-4000-8000-000000500001' and status = '${from}';`;
 const FAMILY_SCREENS = [
   [null, 'family-sign-in', '/family/sign-in', {}],
+  // C694: the panel a family that was not invited sees after the right code (the two calls are answered here: the harness sends no email).
+  [null, 'family-sign-in-not-invited', '/family/sign-in', { notInvited: true, steps: [{ fill: { field: '#fam-email', value: 'new.parent@example.org' } }, { tap: 'form [type="submit"]' }, { wait: '#fam-code' }, { fill: { field: '#fam-code', value: '123456' } }, { tap: 'form [type="submit"]' }, { wait: '[data-not-invited]' }] }],
   // W15-C: the sign-out page asks first; the visit itself ends nothing.
   ['full', 'family-sign-out', '/family/sign-out', {}],
   [null, 'family-offline', '/family/offline', {}],
@@ -858,6 +860,10 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
             });
           }
           if (opts.answer) await context.route('**/api/family/understand', (r) => r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: typeof opts.answer === 'function' ? opts.answer(lang) : opts.answer }));
+          if (opts.notInvited) {
+            await context.route('**/api/family/auth/code', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'sent' }) }));
+            await context.route('**/api/family/auth/verify', (r) => r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'not_invited' }) }));
+          }
           // `filesChoose`: the file door answers 409 choose_child, as it does on a phone shared by two children with none chosen.
           if (opts.filesChoose) await context.route('**/api/family/tutor/files', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'choose_child' }) }) : r.continue()));
           // `photoStore` (C519): the file door's three steps, scripted (the harness has no file store), so a photo can be
@@ -996,7 +1002,7 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           }
           page.on('pageerror', (e) => errors.push(e.message.slice(0, 160)));
           page.on('response', (r) => {
-            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && (r.url().endsWith('/api/family/voice/speak') || r.url().endsWith('/api/family/voice/call/token'))) && !(opts.chooseChild && r.status() === 409)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
+            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && (r.url().endsWith('/api/family/voice/speak') || r.url().endsWith('/api/family/voice/call/token'))) && !(opts.chooseChild && r.status() === 409) && !(opts.notInvited && r.status() === 403)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
           });
           // The report link's language is in its address (the WhatsApp message carries the guardian's).
           const address = (opts.langQuery && lang === 'hi' ? `${route}?lang=hi` : route).replace('__BASE__', encodeURIComponent(base));

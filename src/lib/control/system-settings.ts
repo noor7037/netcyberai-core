@@ -24,6 +24,7 @@ export const SETTING_SCREENS: Readonly<Record<string, string>> = {
   'family.open_subjects': '/control/family',
   'family.reviewed_only_subjects': '/control/family',
   'family.plus_open': '/control/family',
+  'family.invite_only': '/control/family',
   'family.tutor.text_turns_per_day': '/control/family',
   'family.tutor.voice_minutes_per_day': '/control/family',
   'family.tutor.photo_doubts_per_day': '/control/family',
@@ -37,7 +38,8 @@ const screenOf = (key: string) => SETTING_SCREENS[key] ?? (key.startsWith('email
 // What can be edited here: each key's kind and range, exactly as the code that reads it accepts a value (a value the
 // reader would not take is refused here, so a save never silently does nothing).
 export type EditableSetting =
-  | { key: string; kind: 'switch'; on: unknown; off: unknown }
+  // `unset`: what applies while nothing is stored, for a switch that starts on.
+  | { key: string; kind: 'switch'; on: unknown; off: unknown; unset?: boolean }
   | { key: string; kind: 'number'; min: number; max: number; whole: boolean };
 export const EDITABLE_SETTINGS: readonly EditableSetting[] = [
   { key: 'ai.testing_mode', kind: 'switch', on: 'on', off: 'off' }, // src/lib/ai/daily-cap.ts
@@ -48,6 +50,7 @@ export const EDITABLE_SETTINGS: readonly EditableSetting[] = [
   { key: 'family.answer_check.daily_requests', kind: 'number', min: 0, max: 5000, whole: true }, // src/lib/family/answer-check.ts
   { key: 'family.draw.daily_creations', kind: 'number', min: 0, max: DRAW_DAILY_MAX, whole: true }, // src/lib/family/draw-daily.ts (C513)
   { key: 'family.plus_open', kind: 'switch', on: true, off: false },
+  { key: 'family.invite_only', kind: 'switch', on: true, off: false, unset: true }, // family.sign_in (C694): on until stored as off
   { key: 'family.tutor.text_turns_per_day', kind: 'number', min: 0, max: CAP_MAX, whole: true },
   { key: 'family.tutor.voice_minutes_per_day', kind: 'number', min: 0, max: CAP_MAX, whole: true },
   { key: 'family.tutor.photo_doubts_per_day', kind: 'number', min: 0, max: CAP_MAX, whole: true },
@@ -80,7 +83,7 @@ export type SettingRow = {
 
 function editOf(spec: EditableSetting | undefined, stored: unknown, present: boolean): SettingRow['edit'] {
   if (!spec) return null;
-  if (spec.kind === 'switch') return { kind: 'switch', current: !present ? null : stored === spec.on ? true : stored === spec.off ? false : null };
+  if (spec.kind === 'switch') return { kind: 'switch', current: present && stored === spec.on ? true : present && stored === spec.off ? false : (spec.unset ?? null) };
   // Some readers take a number written as a string ("7"), so the form reads it the same way.
   const n = typeof stored === 'number' ? stored : typeof stored === 'string' && /^\d+(\.\d+)?$/.test(stored) ? Number(stored) : NaN;
   return { kind: 'number', min: spec.min, max: spec.max, whole: spec.whole, current: present && Number.isFinite(n) ? n : null };
