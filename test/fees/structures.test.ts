@@ -107,9 +107,15 @@ describe('heads and structures, on the real schema', () => {
     expect((await db.pg.query(`select actor_user_id, after_state->>'effectiveFrom' as from_date from audit_log where school_id = $1 and event_action = 'fees.structure_version_added' order by audit_id`, [A])).rows).toEqual([{ actor_user_id: ACCOUNTANT, from_date: '2026-04-01' }, { actor_user_id: PRINCIPAL, from_date: '2026-10-01' }]);
   });
 
-  it('a version is refused when it would overwrite one, lies outside the session, has no amount, or names a head that is retired or another school’s', async () => {
+  it('a version saved again from the same date replaces it: the one saved last is in force, and both stay (C695)', async () => {
+    expect(await version(accountant, '2026-10-01', [{ headId: tuition, amountMinor: 160000, frequency: 'monthly' }, { headId: transport, amountMinor: 80000, frequency: 'monthly' }])).toMatchObject({ ok: true, monthsRaised: false });
+    const tuitionNow = (await as(accountant, (c) => structureInForce(c, A, C5, SESSION, '2026-10-01')))!.items.find((i) => i.head_name === 'Tuition fee')!.amount_minor;
+    expect(tuitionNow).toBe(160000);
+    expect((await as(principal, (c) => listStructures(c, A))).map((s) => [s.effective_from, s.items.find((i) => i.head_name === 'Tuition fee')!.amount_minor])).toEqual([['2026-10-01', 160000], ['2026-10-01', 165000], ['2026-04-01', 150000]]);
+  });
+
+  it('a version is refused when it lies outside the session, has no amount, or names a head that is retired or another school’s', async () => {
     const item = [{ headId: tuition, amountMinor: 170000, frequency: 'monthly' as const }];
-    expect(await version(accountant, '2026-10-01', item)).toEqual({ ok: false, reason: 'version_exists' });
     expect(await version(accountant, '2026-03-31', item)).toEqual({ ok: false, reason: 'outside_session' });
     expect(await version(accountant, '2027-04-01', item)).toEqual({ ok: false, reason: 'outside_session' });
     expect(await version(accountant, '2026-11-01', [{ headId: tuition, amountMinor: 0, frequency: 'monthly' }])).toEqual({ ok: false, reason: 'no_items' });
@@ -123,7 +129,7 @@ describe('heads and structures, on the real schema', () => {
     expect(await version(accountant, '2026-11-01', [{ headId: transport, amountMinor: 80000, frequency: 'monthly' }])).toEqual({ ok: false, reason: 'unknown_head' });
     // The retired head is still on the versions already made.
     expect((await as(principal, (c) => listStructures(c, A)))[0].items.map((i) => i.head_name)).toEqual(['Transport', 'Tuition fee']);
-    expect((await as(principal, (c) => listStructures(c, A)))).toHaveLength(2);
+    expect((await as(principal, (c) => listStructures(c, A)))).toHaveLength(3);
   });
 
   it('a fee rule is never overwritten: the app’s database role cannot change or delete a structure or its items, or delete a head', async () => {

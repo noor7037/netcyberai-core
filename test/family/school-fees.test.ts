@@ -226,6 +226,8 @@ describe('5. the parent writes nothing', () => {
 describe('6. the reminder reaches the feed', () => {
   it('the office’s nightly reminder (email) shows in the Family app’s feed with what is still owed of it', async () => {
     await db.pg.query(`insert into school_settings (school_id, module_id, setting_values, schema_version, updated_by) values ($1, 'fees', $2, 6, $3) on conflict (school_id, module_id) do update set setting_values = excluded.setting_values`, [A, JSON.stringify({ reminders_enabled: true }), PRINCIPAL]);
+    // The school has looked for the payment the family reported above and not found it: while it waits, no reminder goes (C695).
+    await db.pg.query(`update payment_reports set status = 'not_found', decided_by = $1, decided_at = now() where status = 'reported'`, [PRINCIPAL]);
     const { runFeeReminders } = await import('@/lib/fees/reminders');
     const { createPgJobQueue } = await import('@/lib/jobs/pg-queue');
     const today = indiaDay(0);

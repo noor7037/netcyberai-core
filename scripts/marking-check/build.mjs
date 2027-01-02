@@ -2,7 +2,7 @@
 // would give, fixed before any AI read them. No real child wrote any of them.
 // want: one entry a point, y yes, p partly, n no; two letters mean either is fair. wrong: 1 a false statement the child
 // should be told about, 0 none, null either is fair. off: the answer is not about the question (no stars).
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 const S = 'u.c10.science.jesc1.ch01', M = 'u.c06.science.fecu1.ch05', E = 'u.c03.evs.ceev1.ch01';
 const rows = [
   // Class 10 Science
@@ -116,5 +116,9 @@ rows.push(
   [L, 'test-q9', 'en', 'off topic', 'mirror is made of glass and we see our face every day in it', 'n n', null, 1],
 );
 const cases = rows.map(([chapterKey, at, lang, kind, answer, want, wrong, off], i) => ({ n: i + 1, chapterKey, ...(/^t\d\d$/.test(at) ? { topicId: at } : { itemId: at }), lang, kind, answer, want: want.split(' '), wrong, off: Boolean(off) }));
-writeFileSync(new URL('./answers.json', import.meta.url), `${JSON.stringify(cases, null, 1)}\n`);
+// The answers and the questions live together for Control's Quality Lab (C699). After a new answer, take its question from
+// the chapter file: MARKING_QUESTIONS=write npx vitest run test/ai/answer-marking.test.ts
+const SET = new URL('../../data/ai-lab/answer-marking.json', import.meta.url);
+const { questions } = JSON.parse(readFileSync(SET, 'utf8'));
+writeFileSync(SET, `${JSON.stringify({ questions, answers: cases }, null, 1)}\n`);
 console.log(cases.length, Object.fromEntries([S, M, E, G, F, R, A, L].map((k) => [k, cases.filter((c) => c.chapterKey === k).length])), 'hi', cases.filter((c) => c.lang === 'hi').length);

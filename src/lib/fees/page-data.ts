@@ -6,6 +6,8 @@ import { listMethods } from '@/lib/payments/methods';
 import { readUpiSettings, recentNotFound, waitingReports } from '@/lib/payments/upi';
 import { indiaDate } from '@/lib/time/india';
 import { listConcessions } from './concessions';
+import { correctionsList } from './corrections';
+import { headUseCounts } from './head-students';
 import { lastNightlyRun } from './nightly';
 import { loadFeesSummary } from './overdue';
 import { recentReceipts, reconcile } from './payments';
@@ -34,10 +36,13 @@ export const FEES_PARTS = {
   async setup(db: PoolClient, who: Who) {
     const classes = (await db.query(`select class_id, name from classes where school_id = $1 order by ${classOrderSql('')}, class_id`, [who.schoolId])).rows;
     const sessions = (await db.query(`select session_id, label, start_date::text as start_date, end_date::text as end_date, is_current from academic_sessions where school_id = $1 order by start_date desc`, [who.schoolId])).rows;
-    return { today: indiaDate(), heads: await listHeads(db, who.schoolId), structures: await listStructures(db, who.schoolId), classes, sessions };
+    return { today: indiaDate(), heads: await listHeads(db, who.schoolId), headUse: await headUseCounts(db, who.schoolId), structures: await listStructures(db, who.schoolId), classes, sessions };
   },
   async concessions(db: PoolClient, who: Who) {
     return { concessions: await listConcessions(db, who.schoolId), mayApprove: office(who.role) };
+  },
+  async corrections(db: PoolClient, who: Who) {
+    return { ...(await correctionsList(db, who.schoolId)), mayApprove: office(who.role) };
   },
   async bank(db: PoolClient, who: Who) {
     return { accounts: await listAccounts(db, who.schoolId), imports: await listImports(db, who.schoolId), lists: await bankLists(db, who.schoolId, who.role), mayAddAccount: office(who.role) };

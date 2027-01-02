@@ -173,14 +173,31 @@ async function countingOf(db: Db, schoolId: string): Promise<{ choice: RteClaimH
   return { choice, counted, names: heads.filter((h) => h.is_active && counted.has(h.head_id) && recurring.has(h.head_id)).map((h) => h.name) };
 }
 
-// The year's fee for each class with a fee structure in that year, in the heads that count.
-async function feesOf(db: Db, schoolId: string, session: Session, counted: ReadonlySet<string>): Promise<Map<string, number | null>> {
+// The year's fee of a child in a class with a fee structure in that year, in the heads that count. An optional head
+// counts only for the months the child is on it (C696).
+type YearFee = (classId: string, studentId: string) => number | null;
+async function feesOf(db: Db, schoolId: string, session: Session, counted: ReadonlySet<string>): Promise<YearFee> {
   const byClass = new Map<string, FeeVersion[]>();
   for (const s of await listStructures(db as PoolClient, schoolId)) {
     if (s.session_id !== session.session_id) continue;
     byClass.set(s.class_id, [...(byClass.get(s.class_id) ?? []), { effective_from: s.effective_from, items: s.items }]);
   }
-  return new Map([...byClass].map(([classId, versions]) => [classId, yearFeeMinor(versions, counted, session)]));
+  const optional = new Set(((await db.query(`select head_id from fee_heads where school_id = $1 and not is_mandatory`, [schoolId])).rows as { head_id: string }[]).map((r) => r.head_id));
+  const uses = (await db.query(`select head_id, student_id, to_char(from_month, 'YYYY-MM') as from_month, to_char(to_month, 'YYYY-MM') as to_month from fee_head_students where school_id = $1`, [schoolId])).rows as { head_id: string; student_id: string; from_month: string; to_month: string | null }[];
+  // Nothing is charged for the months before a child joined, and the running period is charged in the month they join.
+  const joined = new Map(((await db.query(`select student_id, to_char(joined_on, 'YYYY-MM') as month from fee_student_joined()`)).rows as { student_id: string; month: string }[]).map((r) => [r.student_id, r.month]));
+  return (classId, studentId) => {
+    const joinedMonth = joined.get(studentId);
+    const versions = byClass.get(classId);
+    if (!versions) return null;
+    return yearFeeMinor(versions, counted, session, (headId, month) => {
+      if (joinedMonth && joinedMonth > month) return 'no';
+      const starts = joinedMonth === month;
+      if (!optional.has(headId)) return starts ? 'starts' : 'yes';
+      const row = uses.find((u) => u.head_id === headId && u.student_id === studentId && u.from_month <= month && (u.to_month === null || u.to_month >= month));
+      return !row ? 'no' : starts || row.from_month === month ? 'starts' : 'yes';
+    });
+  };
 }
 
 // The class each child was charged in during a year, from the dues raised that year (the class of the fee structure
@@ -282,7 +299,7 @@ function withAge(c: ClaimRow, today: string, receipts: Receipt[]): Claim {
 // The year's sheet: who is on it, and for each child the claim raised, or the claim the rule gives and why it
 // cannot be raised yet. One function for the screen, the CSV and raising, so they cannot disagree.
 type SheetRow = Omit<DeskChild, 'evidence' | 'documents' | 'claim'> & { class_id: string | null; claim: ClaimRow | null };
-type Sheet = { session: Session; rate: Rate | null; earlierRates: Rate[]; counting: Awaited<ReturnType<typeof countingOf>>; fees: Map<string, number | null>; classes: { class_id: string; name: string }[]; rows: SheetRow[]; claims: ClaimRow[] };
+type Sheet = { session: Session; rate: Rate | null; earlierRates: Rate[]; counting: Awaited<ReturnType<typeof countingOf>>; fees: YearFee; classes: { class_id: string; name: string }[]; rows: SheetRow[]; claims: ClaimRow[] };
 
 async function sheetOf(db: Db, schoolId: string, session: Session, today: string): Promise<Sheet> {
   const counting = await countingOf(db, schoolId);
@@ -309,7 +326,7 @@ async function sheetOf(db: Db, schoolId: string, session: Session, today: string
     const offSheet: OffSheet | null = claim ? null : admittedLater ? 'admitted_later' : left ? 'left' : null;
     const yearClass = claim ? null : yearOver ? (duesClass.get(c.student_id) ?? null) : c.class_id;
     const classSource: ClassSource | null = claim ? claim.class_source : yearOver ? (yearClass ? 'dues' : null) : 'current';
-    const fee = yearClass ? (fees.get(yearClass) ?? null) : null;
+    const fee = yearClass ? fees(yearClass, c.student_id) : null;
     const blocked: Blocked | null = claim || offSheet ? null : !rate ? 'no_rate' : !yearClass ? (yearOver ? 'choose_class' : 'no_class') : fee === null || fee <= 0 ? 'no_fee' : null;
     let proposed: DeskChild['proposed'] = null;
     if (!claim && !offSheet && !blocked && rate && fee) {
@@ -503,7 +520,7 @@ export async function raiseClaims(db: Db, actor: Actor, input: { sessionId: stri
         // Only where there is no record of the year's class.
         if (row.blocked !== 'choose_class') reason = row.blocked === 'no_rate' ? 'no_fee' : 'not_on_sheet';
         else {
-          const fee = sheet.fees.get(chosen) ?? null;
+          const fee = sheet.fees(chosen, studentId);
           if (fee === null || fee <= 0) reason = 'no_fee';
           else {
             const rule = claimFor(sheet.rate.rate_minor, fee);

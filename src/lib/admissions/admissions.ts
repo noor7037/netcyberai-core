@@ -221,7 +221,7 @@ export async function waitingForConsent(db: Sql, schoolId: string): Promise<{ to
 
 // ---- Checking what a person typed ------------------------------------------------------------------------------
 
-export type Problem = 'not_allowed' | 'not_found' | 'child_name' | 'guardian_name' | 'phone' | 'class' | 'source' | 'owner' | 'stage' | 'follow_up' | 'next_step' | 'reason' | 'note' | 'nothing' | 'aadhaar' | 'closed' | 'admitted' | 'admission_no' | 'admission_no_taken' | 'dob' | 'gender' | 'changed';
+export type Problem = 'not_allowed' | 'not_found' | 'child_name' | 'guardian_name' | 'phone' | 'class' | 'source' | 'owner' | 'stage' | 'follow_up' | 'next_step' | 'reason' | 'note' | 'nothing' | 'aadhaar' | 'closed' | 'admitted' | 'admission_no' | 'admission_no_taken' | 'dob' | 'gender' | 'joined_on' | 'changed';
 type Checked<T> = { ok: true; value: T } | { ok: false; reason: Problem };
 
 const oneLine = (v: string) => v.replace(/\s+/g, ' ').trim();
@@ -375,8 +375,10 @@ export async function correctDetails(db: Sql, actor: Actor, enquiryId: string, d
 
 // ---- Admit -------------------------------------------------------------------------------------------------------
 
-export type AdmitInput = { admissionNo: unknown; dob: unknown; gender?: unknown };
-export type FeePlan = { structure_id: string; academic_year: string; effective_from: string; heads: number } | null;
+// `joinedOn`: the child's first day at school (C696), today when the office leaves it. Fees start from its month.
+export type AdmitInput = { admissionNo: unknown; dob: unknown; gender?: unknown; joinedOn?: unknown };
+// `optional`: how many of the structure's heads a child pays only when put on them.
+export type FeePlan = { structure_id: string; academic_year: string; effective_from: string; heads: number; optional: number } | null;
 export type AdmitResult =
   | { ok: true; enquiryId: string; studentId: string; className: string; fees: FeePlan; monthRaised: boolean }
   | { ok: false; reason: Problem };
@@ -391,6 +393,9 @@ export async function admit(db: Sql, actor: Actor, enquiryId: string, input: Adm
   // office records it, as on the student form (src/lib/students/gender.ts); not given is the record's own default.
   const gender = readGender(input.gender, actor.role);
   if (!gender.ok) return { ok: false, reason: gender.reason === 'not_allowed' ? 'not_allowed' : 'gender' };
+  // A year either way of today: a child admitted for next session starts then.
+  const joinedOn = input.joinedOn === null || input.joinedOn === undefined || input.joinedOn === '' ? today : input.joinedOn;
+  if (typeof joinedOn !== 'string' || !isIsoDate(joinedOn) || Math.abs(Date.parse(joinedOn) - Date.parse(today)) > 366 * 86_400_000) return { ok: false, reason: 'joined_on' };
   // Every check before the first write: a refusal leaves nothing behind. The row lock makes a second press wait,
   // and then find the enquiry admitted.
   const e = await lockEnquiry(db, actor.schoolId, enquiryId);
@@ -404,10 +409,10 @@ export async function admit(db: Sql, actor: Actor, enquiryId: string, input: Adm
 
   // The child's record, exactly as a new pupil enters today (POST /api/app/students): waiting for consent.
   const student = (await db.query(
-    `insert into students (school_id, admission_no, name, class_id, roll_no, dob, gender, status)
-     values ($1, $2, $3, $4, $5, $6, $7, 'pending_consent')
+    `insert into students (school_id, admission_no, name, class_id, roll_no, dob, gender, joined_on, status)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, 'pending_consent')
      returning student_id, class_id, status`,
-    [actor.schoolId, no, e.child_name, e.class_id, roll, dob, gender.value ?? 'not_given']
+    [actor.schoolId, no, e.child_name, e.class_id, roll, dob, gender.value ?? 'not_given', joinedOn]
   )).rows[0];
   // The record made, never the child's name or date of birth (C224): its class and state, and which details it has.
   await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'student.create', targetType: 'students', targetId: student.student_id, afterState: { classId: student.class_id, status: student.status, withAdmissionNo: no !== null, withDob: dob !== null, withGender: gender.value !== null, fromEnquiry: enquiryId } });
@@ -418,13 +423,14 @@ export async function admit(db: Sql, actor: Actor, enquiryId: string, input: Adm
     [actor.schoolId, today]
   )).rows[0] as { session_id: string } | undefined;
   const structure = session ? await structureInForce(db as PoolClient, actor.schoolId, e.class_id, session.session_id, today) : null;
-  const fees: FeePlan = structure ? { structure_id: structure.structure_id, academic_year: structure.academic_year, effective_from: structure.effective_from, heads: structure.items.length } : null;
-  // Whether this month's dues are already raised for the class: the child's lines then come when the month is
+  const optional = structure ? ((await db.query(`select count(*)::int as n from fee_heads where school_id = $1 and not is_mandatory and head_id = any($2::uuid[])`, [actor.schoolId, structure.items.map((i) => i.head_id)])).rows[0] as { n: number }).n : 0;
+  const fees: FeePlan = structure ? { structure_id: structure.structure_id, academic_year: structure.academic_year, effective_from: structure.effective_from, heads: structure.items.length, optional } : null;
+  // Whether the joining month's dues are already raised for the class: the child's lines then come when the month is
   // raised again (raising a month twice adds only the lines that are missing).
   const monthRaised = Boolean((await db.query(
     `select 1 from fees_ledger l join students s on s.school_id = l.school_id and s.student_id = l.student_id
       where l.school_id = $1 and s.class_id = $2 and l.period_key = $3 limit 1`,
-    [actor.schoolId, e.class_id, today.slice(0, 7)]
+    [actor.schoolId, e.class_id, joinedOn.slice(0, 7)]
   )).rows[0]);
 
   await db.query(

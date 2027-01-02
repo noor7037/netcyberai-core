@@ -315,6 +315,8 @@ ALLOWED_PERMISSIVE = (
         ("whatsapp_opt_outs", "whatsapp_opt_outs_tenant_isolation"),
         ("fee_followups", "fee_followups_tenant_isolation"),  # C178: narrowed to the finance roles below
         ("fee_refunds", "fee_refunds_tenant_isolation"),
+        ("fee_head_students", "fee_head_students_tenant_isolation"),  # C696: narrowed by the RESTRICTIVE policies below
+        ("fee_corrections", "fee_corrections_tenant_isolation"),  # C695: narrowed by the RESTRICTIVE policies below
         ("fee_reminders", "fee_reminders_tenant_isolation"),  # C179
         ("fee_clearance_overrides", "fee_clearance_overrides_tenant_isolation"),
         ("school_holidays", "school_holidays_tenant_isolation"),
@@ -869,6 +871,12 @@ REQUIRED_RESTRICTIVE = {
     ("fee_followups", "fee_followups_as_self"),
     ("fee_refunds", "fee_refunds_finance"),
     ("fee_refunds", "fee_refunds_as_self"),
+    ("fee_head_students", "fee_head_students_finance"),
+    ("fee_head_students", "fee_head_students_as_self"),
+    ("fee_head_students", "fee_head_students_no_parent"),
+    ("fee_corrections", "fee_corrections_finance"),
+    ("fee_corrections", "fee_corrections_propose_as_self"),
+    ("fee_corrections", "fee_corrections_no_parent"),
     ("fee_reminders", "fee_reminders_finance"),
     ("fee_clearance_overrides", "fee_clearance_overrides_office"),
     ("fee_clearance_overrides", "fee_clearance_overrides_finance"),

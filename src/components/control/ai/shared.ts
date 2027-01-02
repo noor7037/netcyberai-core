@@ -40,6 +40,7 @@ export const TERMS_NOTE: Record<TermsNote, MessageKey> = {
   adults_only: "control.ai.provider.termsNote.adults_only",
   no_bar_found: "control.ai.provider.termsNote.no_bar_found",
   paid_plan_for_commercial_use: "control.ai.provider.termsNote.paid_plan_for_commercial_use",
+  trial_only: "control.ai.provider.termsNote.trial_only",
 };
 
 // What an adapter declares it can do (G1, C369), in the founder's words.

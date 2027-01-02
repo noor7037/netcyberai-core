@@ -10,7 +10,7 @@ import { useShownRefresh } from '@/components/dashboards/useShownRefresh';
 // `shownAbove` (C210): the page was opened from a dashboard number, and the fee rows behind it are drawn above the
 // parts. A part that has made a change calls useFeesChanged()'s function after it, and those rows are read again.
 
-type Part = 'reports' | 'payments' | 'setup' | 'concessions' | 'bank' | 'recovery';
+type Part = 'reports' | 'payments' | 'setup' | 'concessions' | 'corrections' | 'bank' | 'recovery';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the same shape fetch() answers with
 type Answer = { ok: boolean; status: number; json: () => Promise<any> };
 const Ctx = createContext<{ first: () => Promise<Record<string, unknown> | null>; changed: () => void } | null>(null);

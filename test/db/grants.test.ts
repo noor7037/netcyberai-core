@@ -47,6 +47,8 @@ const APP_USER: Record<string, string> = {
   exams: 'DELETE,INSERT,SELECT,UPDATE',
   families: 'INSERT,SELECT,UPDATE',
   fee_concessions: 'INSERT,SELECT,UPDATE',
+  fee_corrections: 'INSERT,SELECT,UPDATE', // what it says is fixed; decided once, applied once (trigger, C695)
+  fee_head_students: 'INSERT,SELECT,UPDATE', // ended once, never changed or deleted (trigger, C696)
   fee_heads: 'INSERT,SELECT,UPDATE',
   fee_structure_items: 'INSERT,SELECT',
   fee_structures: 'INSERT,SELECT',
@@ -370,6 +372,8 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   payment_gateway_access: 'INSERT,SELECT,UPDATE',
   fee_followups: 'SELECT', // the nightly reminders hold while a promise or hardship is open
   fee_refunds: '',
+  fee_head_students: '', // who uses an optional head: the finance office's alone (C696)
+  fee_corrections: 'SELECT', // read by the platform role, never written (C695)
   fee_reminders: 'INSERT,SELECT', // the nightly reminders (C179)
   lead_replies: 'INSERT,SELECT', // W12-F: a sent reply is recorded once, never changed
   fee_clearance_overrides: '',
@@ -761,3 +765,20 @@ describe('rights on the word help cache (W23-B)', () => {
   });
 });
 // w23-b end
+
+// c694 begin
+// The families invited in Control (C694): emails, so the platform role only; the family's own role never reads the list,
+// it only hears "not invited" from family.sign_in after the right code.
+describe('rights on the family invitations (C694)', () => {
+  it('control.family_invitations: nca_super select, insert and delete, nobody else', async () => {
+    const held = await rows(
+      `select pg_get_userbyid(a.grantee) as role, string_agg(a.privilege_type, ',' order by a.privilege_type) as rights
+         from pg_class c, aclexplode(c.relacl) a
+        where c.oid = 'control.family_invitations'::regclass and a.grantee <> c.relowner group by 1 order by 1`
+    );
+    expect(held).toEqual([{ role: 'nca_super', rights: 'DELETE,INSERT,SELECT' }]);
+    const forced = await rows(`select relrowsecurity, relforcerowsecurity from pg_class where oid = 'control.family_invitations'::regclass`);
+    expect(forced).toEqual([{ relrowsecurity: true, relforcerowsecurity: true }]);
+  });
+});
+// c694 end
