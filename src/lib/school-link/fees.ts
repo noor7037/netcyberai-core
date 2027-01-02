@@ -12,7 +12,8 @@ import { indiaDate } from '@/lib/time/india';
 
 // Fees in the Family app (W20-A, H1; docs/23 §2, §5; docs/family-app/03 §4).
 //   Read: as the guardian the connect code was made for (withGuardianContext), so the school's own parent rules decide
-//   every row: own active children with consent only, read only (w20_a_family_fees.sql). The dues are each due's
+//   every row: own children with consent only, a child who has left too (C712), read only (w20_a_family_fees.sql,
+//   c712_parents_of_leavers.sql). The dues are each due's
 //   gross, concession and net as the office raised it, less what was paid; the receipts are the child's part of each.
 //   Pay: direct UPI to the school's own account, the school's path for a parent with no account (C174), reused as it
 //   is: the family's one payment link (C168; made by the reminder's own function when there is none), the school's
@@ -28,7 +29,7 @@ const platform = withPlatformService as <T>(fn: (db: Sql) => Promise<T>) => Prom
 // The child as the school shows them to this guardian, and who pays for them (the family, or the child alone).
 async function payerOf(db: PoolClient, schoolId: string, studentId: string): Promise<Payer | null> {
   const r = (
-    await db.query(`select s.name, coalesce(s.family_id, s.student_id) as payer_id from students s where s.student_id = $1 and s.student_id = any ((select public.guardian_student_ids())::uuid[])`, [studentId])
+    await db.query(`select s.name, coalesce(s.family_id, s.student_id) as payer_id from students s where s.student_id = $1 and s.student_id = any ((select public.guardian_record_student_ids())::uuid[])`, [studentId])
   ).rows[0] as { name: string; payer_id: string } | undefined;
   return r ? { schoolId, payerId: r.payer_id, studentName: r.name } : null;
 }

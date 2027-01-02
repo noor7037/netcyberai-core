@@ -9416,6 +9416,8 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.school.connected': '{school} से जुड़ा है',
   'fam.school.noChildren': 'स्कूल अभी आपके लिए कोई बच्चा नहीं दिखाता।',
   'fam.school.today': 'आज: {mark}',
+  'c712.left.on': '{date} को स्कूल छोड़ा',
+  'c712.left.noDate': 'स्कूल छोड़ चुके हैं',
   'fam.school.mark.present': 'उपस्थित',
   'fam.school.mark.absent': 'अनुपस्थित',
   'fam.school.mark.late': 'देर से',

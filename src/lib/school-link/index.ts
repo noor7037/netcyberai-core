@@ -26,7 +26,7 @@ import { checkedPaperIds, childrenSeeResults, examSchedule, reportCardExamIds } 
 
 type Sql = Pick<PoolClient, 'query'>;
 export { SchoolLinkGoneError };
-export { readSchoolPaper, readSchoolPagePicture, readSchoolReportCard, readSchoolHpc, PictureUnavailableError, ReportCardUnavailableError, type ReadAs } from './marking';
+export { childrenSeeResults, readSchoolPaper, readSchoolPagePicture, readSchoolReportCard, readSchoolHpc, PictureUnavailableError, ReportCardUnavailableError, type ReadAs } from './marking';
 import type { ReadAs } from './marking';
 // C689: leave, complaints and event answers, told as the guardian.
 export { answerEvent, raiseComplaint, readTold, takeBackLeave, tellLeave, type ComplaintResult, type LeaveResult } from './tell';
@@ -123,10 +123,11 @@ export async function readLinkedSchool(claims: Claims, linkId: string, opts: { m
     const home = await loadFamilyHome(db, link, today);
     const sent = new Map<
       string,
-      { homework: SchoolHomework[]; notices: SchoolNotice[]; events: SchoolEvent[]; timetable: SchoolPeriod[]; results: SchoolResult[]; pulse: { items: SchoolPulse[]; canAnswer: boolean }; examSchedule: SchoolExamPaper[] }
+      { homework?: SchoolHomework[]; notices?: SchoolNotice[]; events?: SchoolEvent[]; timetable?: SchoolPeriod[]; results: SchoolResult[]; pulse?: { items: SchoolPulse[]; canAnswer: boolean }; examSchedule?: SchoolExamPaper[] }
     >();
     for (const c of home.children)
-      if (opts.matched?.includes(c.studentId))
+      if (opts.matched?.includes(c.studentId) && c.left) sent.set(c.studentId, { results: await publishedResults(db, c.studentId) });
+      else if (opts.matched?.includes(c.studentId))
         sent.set(c.studentId, {
           homework: await classHomework(db, c.studentId, today),
           notices: await classNotices(db, c.studentId, today),
@@ -143,6 +144,7 @@ export async function readLinkedSchool(claims: Claims, linkId: string, opts: { m
         studentId: c.studentId,
         name: c.name,
         className: c.className ?? '',
+        left: c.left,
         today: c.today,
         presentDays: c.presentDays,
         markedDays: c.markedDays,
@@ -253,12 +255,12 @@ export async function readSchoolNews(claims: Claims, linkId: string, studentIds:
     return {
       homework: await one(
         `select count(distinct t.target_id) as n from students s join homework_targets t on t.school_id = s.school_id and t.class_id = s.class_id
-          where s.student_id = any($1::uuid[]) and t.assigned_at > $2::timestamptz`,
+          where s.student_id = any($1::uuid[]) and s.status = 'active' and t.assigned_at > $2::timestamptz`,
         since.homework
       ),
       notices: await one(
         `select count(distinct n.notice_id) as n from students s join class_notices n on n.school_id = s.school_id and (n.class_id is null or n.class_id = s.class_id) and (n.student_id is null or n.student_id = s.student_id)
-          where s.student_id = any($1::uuid[]) and n.status = 'sent' and n.decided_at > $2::timestamptz`,
+          where s.student_id = any($1::uuid[]) and s.status = 'active' and n.status = 'sent' and n.decided_at > $2::timestamptz`,
         since.notices
       ),
       // A result is new when it was published, or when the office made its report cards and progress reports and told the
@@ -286,7 +288,7 @@ export async function readSchoolNoticeFeed(claims: Claims, linkId: string, stude
          from students s
          join class_notices n on n.school_id = s.school_id and (n.class_id is null or n.class_id = s.class_id) and (n.student_id is null or n.student_id = s.student_id)
          join schools sc on sc.school_id = n.school_id
-        where s.student_id = any($1::uuid[]) and n.status = 'sent' and n.decided_at > now() - ($2::int * interval '1 day')
+        where s.student_id = any($1::uuid[]) and s.status = 'active' and n.status = 'sent' and n.decided_at > now() - ($2::int * interval '1 day')
         order by n.decided_at desc, n.notice_id
         limit $3`,
       [[...studentIds], days, limit]

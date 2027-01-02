@@ -204,6 +204,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     tips: [
       { en: 'Marks, past attendance and fees stay on record. Money still owed stays in Fees.', hi: 'अंक, पुरानी हाज़िरी और फ़ीस का रिकॉर्ड बना रहता है। बाकी पैसा Fees में रहता है।' },
+      { en: 'Parents who use the Family app still see the child’s results, fees, receipts and certificates. Homework, notices and the rest of the school day stop.', hi: 'Family app वाले अभिभावक बच्चे के परिणाम, फ़ीस, रसीदें और सर्टिफ़िकेट देखते रहते हैं। होमवर्क, सूचनाएँ और स्कूल के रोज़ के काम दिखना बंद हो जाते हैं।' },
     ],
     start: { href: '/app/students', label: { en: 'Students', hi: 'Students' } },
     related: ['add-a-student', 'import-students-csv'],
