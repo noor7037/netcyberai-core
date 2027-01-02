@@ -765,3 +765,20 @@ describe('rights on the word help cache (W23-B)', () => {
   });
 });
 // w23-b end
+
+// c694 begin
+// The families invited in Control (C694): emails, so the platform role only; the family's own role never reads the list,
+// it only hears "not invited" from family.sign_in after the right code.
+describe('rights on the family invitations (C694)', () => {
+  it('control.family_invitations: nca_super select, insert and delete, nobody else', async () => {
+    const held = await rows(
+      `select pg_get_userbyid(a.grantee) as role, string_agg(a.privilege_type, ',' order by a.privilege_type) as rights
+         from pg_class c, aclexplode(c.relacl) a
+        where c.oid = 'control.family_invitations'::regclass and a.grantee <> c.relowner group by 1 order by 1`
+    );
+    expect(held).toEqual([{ role: 'nca_super', rights: 'DELETE,INSERT,SELECT' }]);
+    const forced = await rows(`select relrowsecurity, relforcerowsecurity from pg_class where oid = 'control.family_invitations'::regclass`);
+    expect(forced).toEqual([{ relrowsecurity: true, relforcerowsecurity: true }]);
+  });
+});
+// c694 end
