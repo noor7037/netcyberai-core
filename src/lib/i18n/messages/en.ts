@@ -9425,6 +9425,8 @@ export const en = {
   'fam.school.connected': 'Connected to {school}',
   'fam.school.noChildren': 'The school shows no children for you yet.',
   'fam.school.today': 'Today: {mark}',
+  'c712.left.on': 'Left the school on {date}',
+  'c712.left.noDate': 'Has left the school',
   'fam.school.mark.present': 'present',
   'fam.school.mark.absent': 'absent',
   'fam.school.mark.late': 'late',

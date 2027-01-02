@@ -280,3 +280,78 @@ describe('7. paid ahead (C697)', () => {
     expect(used.filter((k) => !(SCHOOL_FEES_KEYS as readonly string[]).includes(k))).toEqual([]);
   });
 });
+
+describe('8. a child who has left (C712)', () => {
+  const office = { schoolId: A, userId: PRINCIPAL, role: 'principal' as never };
+  // The next month: Aarav 1,200 with 300 paid and 500, Kiran 400. The 1,200 paid ahead above is still kept.
+  beforeAll(async () => {
+    const [D1, D2, D3] = [1, 2, 3].map((n) => `d3000000-0000-4000-8000-000000000f1${n}`);
+    await db.pg.exec(`
+      insert into fees_ledger (fee_id, school_id, student_id, head_id, period_key, gross_minor, concession_minor, amount_minor, due_date) values
+        ('${D1}', '${A}', '${S1}', '${HEAD}', '2026-12', 120000, 0, 120000, '${indiaDay(5)}'),
+        ('${D2}', '${A}', '${S1}', null, null, null, 0, 50000, '${indiaDay(6)}'),
+        ('${D3}', '${A}', '${S3}', '${HEAD}', '2026-12', 40000, 0, 40000, '${indiaDay(5)}');
+      insert into payments (school_id, fee_id, amount_minor, method) values ('${A}', '${D1}', 30000, 'cash');
+    `);
+  });
+  const overview = async () => {
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    const { activeLinks, linkedSchool, schoolOverview } = await import('@/lib/family/school');
+    const links = await withFamilyContext(claims, (c) => activeLinks(c, ACCOUNT));
+    const school = (await linkedSchool(claims, links[0].linkId, [S1]))!;
+    return { school, rows: schoolOverview([{ linkId: links[0].linkId, school }], indiaDay(0))[0].children };
+  };
+
+  it('what is owed says what is left to pay, not what was raised', async () => {
+    // Aarav: 1,200 less the 300 paid, and 500.
+    expect((await overview()).rows.map((c) => [c.name, c.left, c.dueMinor])).toEqual([['Aarav Kumar', false, 140000], ['Kiran Kumar', false, 40000]]);
+  });
+
+  it('the dues, the receipts and paying stay open; the link counts the child’s dues with the family’s', async () => {
+    const before = (await fees()).body.fees;
+    await q(`update payment_links set status = 'cancelled', closed_at = now() where status = 'open'`);
+    const { markLeft } = await import('@/lib/students/departures');
+    await asStaff('principal', PRINCIPAL)((c) => markLeft(c, office, { studentIds: [S1], leftOn: indiaDay(0), reason: 'moved_away' }));
+    const after = await fees();
+    expect(after.status).toBe(200);
+    expect(after.body.fees.dues).toEqual(before.dues);
+    expect(after.body.fees.totalMinor).toBe(140000);
+    expect(after.body.fees.receipts).toEqual(before.receipts);
+    expect(after.body.fees.receipts.length).toBeGreaterThan(0);
+    expect(after.body.fees.advanceMinor).toBe(120000);
+    expect((await call('POST', 'fees', { childId: CHILD })).body.pay.amountMinor).toBe(180000);
+    const { school, rows } = await overview();
+    // The child at the school first, then the one who has left.
+    expect(school.children.map((c) => [c.name, c.left])).toEqual([['Kiran Kumar', null], ['Aarav Kumar', { on: indiaDay(0) }]]);
+    expect(rows.map((c) => [c.name, c.left, c.dueMinor])).toEqual([['Kiran Kumar', false, 40000], ['Aarav Kumar', true, 140000]]);
+  });
+
+  it('saving the children again keeps the match of the child who has left', async () => {
+    const link = (await q(`select link_id from family.school_links where account_id = $1 and revoked_at is null`, [ACCOUNT]))[0].link_id;
+    expect(await call('POST', 'children', { linkId: link, pairs: [{ studentId: S3, childId: null }, { studentId: S1, childId: CHILD }] })).toEqual({ status: 200, body: { ok: true } });
+    expect((await fees()).status).toBe(200);
+  });
+
+  it('a certificate asked for before still opens; a new one cannot be asked for here', async () => {
+    const { withGuardianContext } = await import('@/lib/auth/db');
+    const { requestAsGuardian } = await import('@/lib/documents/certificate-requests');
+    const link = (await q(`select link_id from family.school_links where account_id = $1 and revoked_at is null`, [ACCOUNT]))[0].link_id;
+    // Kiran asks for a transfer certificate, then is marked as left.
+    const asked = await withGuardianContext(claims, link, (c) => requestAsGuardian(c, A, { studentId: S3, kind: 'transfer', reason: 'Moving to another city' }));
+    expect(asked.ok).toBe(true);
+    const { markLeft } = await import('@/lib/students/departures');
+    await asStaff('principal', PRINCIPAL)((c) => markLeft(c, office, { studentIds: [S3], leftOn: indiaDay(0), reason: 'another_school' }));
+    const list = await call('GET', 'certificates', null, cookie, `?linkId=${link}&studentId=${S3}`);
+    expect(list.status).toBe(200);
+    expect(list.body.requests.map((r: { kind: string; stage: string }) => [r.kind, r.stage])).toEqual([['transfer', 'requested']]);
+    const again = await call('POST', 'certificates/request', { linkId: link, studentId: S3, kind: 'character', reason: 'For the new school' });
+    expect(again.status).toBeGreaterThanOrEqual(400);
+    expect(await q(`select count(*)::int as n from certificate_requests`)).toEqual([{ n: 1 }]);
+  });
+
+  it('another family reads none of it, and nothing without the school’s consent', async () => {
+    expect((await fees(CHILD, otherCookie)).status).toBe(404);
+    await q(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version) values ($1, $2, 'core_records', false, 'school_attested', 'v1')`, [A, S1]);
+    expect((await fees()).status).toBe(404);
+  });
+});

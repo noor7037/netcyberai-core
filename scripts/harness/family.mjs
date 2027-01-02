@@ -249,7 +249,12 @@ const PRACTICE_ON = (yes) => `${PRACTICE_OFF}
     select c.account_id, c.child_id, 'mathematics', 'u.harness.c669', 'i' || n, 'practice', 'a', true, (now() at time zone 'Asia/Kolkata')::date - n from family.children c join family.accounts a using (account_id), generate_series(1, 3) n where a.email = 'linked.family@example.org';` : ''}`;
 const FAMILY_MCP_QUERY = new URLSearchParams({ response_type: 'code', client_id: FAMILY_MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read', resource: '__BASE__/api/family/mcp' }).toString(); // __BASE__: the harness's own address, put in when the page opens
 
-export const FAMILY_SCREENS = [
+export const aaravStatus = (status, leftOn) => `alter table students disable trigger user; update students set status = '${status}', left_on = ${leftOn} where student_id = '00000000-0000-4000-8000-000000500001'; alter table students enable trigger user;`;
+const AARAV_LEFT = aaravStatus('transferred', "(now() at time zone 'Asia/Kolkata')::date - 2");
+const AARAV_BACK = aaravStatus('active', 'null');
+// The seed stores his fee as paid: unpaid for the overview, which shows a child who has left only while something is owed.
+const aaravFees = (from, to) => `update fees_ledger set status = '${to}' where student_id = '00000000-0000-4000-8000-000000500001' and status = '${from}';`;
+const FAMILY_SCREENS = [
   [null, 'family-sign-in', '/family/sign-in', {}],
   // C694: the panel a family that was not invited sees after the right code (the two calls are answered here: the harness sends no email).
   [null, 'family-sign-in-not-invited', '/family/sign-in', { notInvited: true, steps: [{ fill: { field: '#fam-email', value: 'new.parent@example.org' } }, { tap: 'form [type="submit"]' }, { wait: '#fam-code' }, { fill: { field: '#fam-code', value: '123456' } }, { tap: 'form [type="submit"]' }, { wait: '[data-not-invited]' }] }],
@@ -573,6 +578,10 @@ export const FAMILY_SCREENS = [
   // C685: the school's part without the PIN: its row on the child's home, its page, and the way there from the PIN screen.
   ['linked', 'family-home-school', '/family', { child: LINKED_CHILD, settle: '[data-open-school]' }],
   ['linked', 'family-school-open', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-open]' }],
+  // C712: Aarav has left the school: his last day, and his results, fees and receipts as before.
+  ['linked', 'family-parent-school-left', '/family/parent#school', { parent: true, child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-left]', prep: AARAV_LEFT, reset: AARAV_BACK }],
+  ['linked', 'family-school-left', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-left]', prep: AARAV_LEFT, reset: AARAV_BACK }],
+  ['linked', 'family-parent-overview-left', '/family/parent', { parent: true, child: LINKED_CHILD, settle: '[data-overview-school]', prep: `${AARAV_LEFT} ${aaravFees('paid', 'pending')}`, reset: `${AARAV_BACK} ${aaravFees('pending', 'paid')}` }],
   // C689: what a parent tells the school (leave, a complaint, coming or not), and the school's link.
   ['linked', 'c689-leave-form', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', steps: [{ tap: '[data-leave-open]', wait: '[data-leave-form]' }] }],
   ['linked', 'c689-leave-told', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', reset: TOLD_BACK, steps: [{ tap: '[data-leave-open]', wait: '[data-leave-form]' }, { tap: '[data-leave-send]', wait: '[data-leave-note]' }] }],

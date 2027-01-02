@@ -8,6 +8,9 @@ export type LinkedSchoolChild = {
   studentId: string;
   name: string;
   className: string;
+  // Null for a child at the school. A child who has left (C712): their last day, when it is known. Then only what was
+  // theirs comes: the results, what is still owed, the receipts and the certificates; everything of the day is null.
+  left: { on: string | null } | null;
   // Today's mark, or null when none is recorded yet.
   today: SchoolDayMark | null;
   presentDays: number;
