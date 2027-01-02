@@ -413,6 +413,9 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   ['syllabus/library', 'academics'],
   // W20-D: coverage by class and subject, read on the Syllabus screen.
   ['syllabus/coverage', 'academics'],
+  // C722: the school's own syllabus, and the blank spreadsheet for it.
+  ['syllabus/upload', 'academics'],
+  ['syllabus/upload/sheet', 'academics'],
   // C686: a teacher's own lessons of today; the homework and message in them only when those modules are on.
   ['today-class', 'academics'],
   ['compliance/**', 'compliance'],

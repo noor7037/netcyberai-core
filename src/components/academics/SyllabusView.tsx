@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { useT } from '@/components/app-shell/LangContext';
@@ -325,6 +326,9 @@ export function SyllabusView({ isTeacher }: { isTeacher: boolean }) {
                       </li>
                     ))}
                   </ol>
+                  <Link href="/app/syllabus?tab=coverage#own-syllabus" className="inline-flex min-h-[44px] items-center self-start text-sm font-semibold text-sapphire underline">
+                    {t('c722.map')}
+                  </Link>
                   <Textarea id={`lines-${k}`} label={t('taught.map.add')} rows={4} value={newLines[k] ?? ''} onChange={(e) => setNewLines((n) => ({ ...n, [k]: e.target.value }))} placeholder={t('taught.map.example')} />
                   <button type="button" disabled={busy === k || !(newLines[k] ?? '').trim()} onClick={() => void addTopics(p)} className={`${TAP} self-start border-sapphire text-sapphire disabled:opacity-60`}>
                     {t('taught.map.addGo')}
