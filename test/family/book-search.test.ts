@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { bookPassages, bookSubjects, childBooks, searchBooks, skeleton, sourceTitle, stem, type SearchIndex } from '@/lib/family/book-search';
@@ -12,7 +12,7 @@ const science = (question: string, lang: 'en' | 'hi' = 'en') => searchBooks(ALL,
 const any10 = (question: string, lang: 'en' | 'hi' = 'en') => searchBooks(ALL, { question, classLevel: 10, board: 'CBSE', subject: null, lang });
 
 describe('the generated search index (C505)', () => {
-  it('has every topic of the published chapters and none of a draft, the same every time it is built', async () => {
+  it('has every topic of every chapter a child can open, drafts too (C719), the same every time it is built', async () => {
     // @ts-expect-error -- a plain .mjs script, no types
     const lib = await import('../../reader/scripts/books-lib.mjs');
     const content = path.join(ROOT, 'reader/content');
@@ -23,9 +23,9 @@ describe('the generated search index (C505)', () => {
       const ix = JSON.parse(a[`${rel}/search.json`]) as SearchIndex;
       const index = JSON.parse(readFileSync(path.join(content, rel, 'index.json'), 'utf8')) as { chapters: { key: string; file: string | null }[] };
       for (const c of index.chapters.filter((x) => x.file)) {
-        const ch = JSON.parse(readFileSync(path.join(content, c.file!), 'utf8')) as { status?: string; topics: { id: string }[] };
+        const ch = JSON.parse(readFileSync(path.join(content, c.file!), 'utf8')) as { topics: { id: string }[] };
         const got = ix.topics.filter((t) => t.chapter_key === c.key).map((t) => t.topic);
-        expect(got, c.key).toEqual(ch.status === 'draft' ? [] : ch.topics.map((t) => t.id));
+        expect(got, c.key).toEqual(ch.topics.map((t) => t.id));
       }
       for (const t of ix.topics) {
         expect(t.text.en.length).toBeLessThanOrEqual(lib.SEARCH_TEXT_MAX);
@@ -33,8 +33,39 @@ describe('the generated search index (C505)', () => {
         expect(`${t.text.en}${t.text.hi}`).not.toMatch(/<[a-z/]|\{\{/);
       }
     }
-    // Class 10 Mathematics has draft chapters, and they are not in it.
-    expect(JSON.parse(a['c10/mathematics/search.json']).topics.length).toBeGreaterThan(0);
+    // Class 10 Mathematics: all 14 chapters, 13 of them drafts that children read.
+    expect(new Set((JSON.parse(a['c10/mathematics/search.json']) as SearchIndex).topics.map((t) => t.chapter_key)).size).toBe(14);
+  });
+});
+
+describe('a question asked with the subject open (C719)', () => {
+  const maths = ALL.find((ix) => ix.class === 10 && ix.subject_id === 'mathematics')!;
+  const ask = (question: string, ix = maths) => searchBooks([ix], { question, classLevel: 10, board: 'CBSE', subject: 'mathematics', lang: 'en' }).map((h) => h.topic.chapter);
+
+  it.each([
+    ['How do I solve the quadratic equation x^2 - 5x + 6 = 0 by factorisation?', 4],
+    ['quadratic equation', 4],
+    ['what is the nature of roots', 4],
+    ['how to find hcf of 96 and 404', 1],
+    ['find the sum of first 20 terms of 3, 7, 11', 5],
+  ])('Class 10 Mathematics: %s', (question, chapter) => {
+    expect(ask(question)[0]).toBe(chapter);
+  });
+
+  it('a book with one chapter here still answers about its own subject', () => {
+    const one = { ...maths, topics: maths.topics.filter((t) => t.chapter === 4) };
+    expect(ask('quadratic equation', one)).toContain(4);
+    expect(ask('Who won the cricket match yesterday?', one)).toEqual([]);
+  });
+
+  it('finds something for nearly every lesson of every book, asked by its own title', () => {
+    const content = path.join(ROOT, 'reader/content');
+    const rels = readdirSync(content).filter((c) => /^c\d+$/.test(c)).flatMap((c) => readdirSync(path.join(content, c)).map((s) => `${c}/${s}`)).filter((rel) => existsSync(path.join(content, rel, 'search.json')));
+    const books = rels.map(load).filter((ix) => ix.boards.length > 0);
+    const missed = books.flatMap((ix) => ix.topics.filter((t) => searchBooks([ix], { question: t.title.en, classLevel: ix.class, board: ix.boards[0], subject: ix.subject_id, lang: 'en' }).length === 0).map((t) => `${ix.id}: ${t.title.en}`));
+    const all = books.reduce((n, ix) => n + ix.topics.length, 0);
+    expect(all).toBeGreaterThan(5000);
+    expect(missed.length / all, missed.join('\n')).toBeLessThan(0.01);
   });
 });
 
