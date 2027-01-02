@@ -12,12 +12,14 @@ export const post: GuidePost = {
   audience: 'owners, principals and teachers of private schools',
   language: 'en',
   publishedOn: '2027-01-01',
-  factsCheckedOn: '2027-01-01',
+  updatedOn: '2027-01-02',
+  factsCheckedOn: '2027-01-02',
   cover: { figure: '31 Aug', label: 'last day to qualify, in 2028' },
   answerFirst:
-    'Teachers of Classes 1 to 8 need TET, and the Supreme Court’s ruling speaks of all schools the RTE Act defines, which includes recognised unaided private schools. Teachers already in service with more than five years left must qualify by 31 August 2028. Minority schools are outside it for now, until a larger bench decides.',
+    'Teachers of Classes 1 to 8 need TET in private schools without government aid too. The Supreme Court’s ruling covers every school the RTE Act defines, these included. Teachers appointed before that Act, with more than five years left, must qualify by 31 August 2028. Minority schools are outside it for now, until a larger bench decides.',
   atAGlance: [
     { label: 'Which classes', value: '1 to 8, the classes the RTE Act covers' },
+    { label: 'Private school without aid', value: 'Covered, unless it is a minority school[^3][^4]' },
     { label: 'Already working, more than 5 years left', value: 'Qualify by 31 August 2028[^1]' },
     { label: 'Fewer than 5 years left', value: 'May work till retirement without TET, but no promotion without it[^2]' },
     { label: 'Minority schools', value: 'Not covered until the larger bench decides[^3]' },
@@ -27,7 +29,20 @@ export const post: GuidePost = {
     { type: 'heading', text: 'Does the ruling really reach a private school?' },
     {
       type: 'paragraph',
-      text: 'On its words, yes. The judgment of 1 September 2025 says that the provisions of the RTE Act “have to be complied with by all schools as defined in Section 2(n)”, except minority schools till the reference is decided.[^3] Section 2(n) lists four kinds of recognised school, and the fourth is an unaided school that receives no grant from the government.[^4] We did not find a paragraph that names unaided private schools, so a lawyer may still argue the point. Ask yours. But a school that plans as if it is covered loses nothing.',
+      text: 'Yes. We read it at the source, and four things point the same way.',
+    },
+    {
+      type: 'list',
+      items: [
+        '**The ruling:** the RTE Act has “to be complied with by all schools as defined in Section 2(n)”, except minority schools till the reference is decided.[^3]',
+        '**The Act:** section 2(n) lists four kinds of recognised school. The fourth is an unaided school that gets no grant from the government.[^4]',
+        '**The teachers’ council:** the same judgment notes that the NCTE’s law was amended to include schools without aid, and that its TET notification of 23 August 2010 is for section 2(n) schools (paragraphs 58 and 62). It also recalls that the 2014 ruling dismissed the petitions of private unaided schools that are not minority schools (paragraph 56).[^10]',
+        '**CBSE:** its schools must ask for CTET or TET from teachers appointed for Classes 1 to 8 from 6 March 2012.[^9]',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Some people say that private schools without aid are free of TET. They may be thinking of one line in the CTET bulletin, that such schools “may exercise the option of considering the CTET”.[^9] That option is about which test to accept. Telangana’s bulletin for January 2027 puts it plainly: an unaided school may choose between the central test and the state’s own.[^11] It is not a choice to go without one. We found no judgment that orders one named unaided school to comply, and some lawyers read it differently. If yours does, ask for the paragraph or the order.',
     },
     {
       type: 'table',
@@ -35,7 +50,7 @@ export const post: GuidePost = {
       columns: ['Teacher', 'TET needed?', 'By when'],
       rows: [
         ['Newly appointed for Classes 1 to 8', 'Yes', 'Before you appoint. TET is a condition of eligibility[^1]'],
-        ['In service, more than 5 years to retirement', 'Yes', '31 August 2028[^1]'],
+        ['Appointed before the RTE Act, more than 5 years to retirement', 'Yes', '31 August 2028.[^1] After that the teacher must leave, or may be compulsorily retired with the dues the service rules give[^2]'],
         ['In service, fewer than 5 years to retirement', 'Not to continue. Yes for promotion[^2]', 'Before the promotion'],
         ['Joined after TET became a rule, without TET', 'Yes, and the extra time may not cover them', 'Ask a lawyer now'],
         ['Minority school, aided or unaided', 'Not for now[^3]', 'Watch the larger bench'],
@@ -44,7 +59,7 @@ export const post: GuidePost = {
         ['Teaches both Class 8 and Class 9', 'Treat as yes', '31 August 2028'],
         ['Nursery, LKG or UKG only', 'Not decided in what we read', 'Ask your state and your board'],
       ],
-      note: 'Counting of the five years begins from the judgment, 1 September 2025, as we read the reports. The last three rows are our reading. Confirm each name with your lawyer or education office before you act on it.',
+      note: 'The Court counted the five years as on the date of its judgment, 1 September 2025.[^2] The last three rows are our reading. Confirm each name with your lawyer or education office before you act on it.',
     },
     { type: 'heading', text: 'How do you count the five years?' },
     {
@@ -52,7 +67,7 @@ export const post: GuidePost = {
       title: 'Example: three teachers, retiring at the school’s own age limit',
       given: [
         { label: 'Teacher A retires', value: '31 March 2030' },
-        { label: 'Teacher B retires', value: '30 June 2032' },
+        { label: 'Teacher B, joined in 2006, retires', value: '30 June 2032' },
         { label: 'Teacher C', value: 'Joined in July 2024 for Class 6, no TET' },
       ],
       lines: [
@@ -61,7 +76,7 @@ export const post: GuidePost = {
         { text: 'C: many years left', sum: 'Over 5, and appointed after TET began' },
       ],
       result: 'A may continue but not be promoted. B must qualify by 31 August 2028. Ask a lawyer about C now.',
-      note: 'Teacher C is the hard case. The relief was framed for teachers appointed before the RTE Act,[^2] and someone appointed later without TET may have no protection at all. A private school’s retirement age comes from its service rules or contract, so check that paper first.',
+      note: 'Teacher C is the hard case. A CBSE school should have asked for TET before appointing them.[^9] The relief was framed for teachers appointed before the RTE Act,[^2] and someone appointed later without TET may have no protection at all. A private school’s retirement age comes from its service rules or contract, so check that paper first.',
     },
     { type: 'heading', text: 'What happened, in order?' },
     {
@@ -97,7 +112,7 @@ export const post: GuidePost = {
     { type: 'heading', text: 'How can you help teachers pass?' },
     {
       type: 'paragraph',
-      text: 'There is time, but fewer chances than it seems. The last CTET of 2026 was set for 12 December,[^7] and the dates for 2027 were not announced when we looked. If there are two exams a year, a teacher has about three or four tries before August 2028. Someone who has taught for 18 years and not sat an exam since college needs the first one only to lose the fear.',
+      text: 'There is time, but fewer chances than it seems. The last CTET of 2026 was held on 12 and 13 December,[^8] and we found no dates for 2027 when we looked on 2 January.[^7] If there are two exams a year, a teacher has about three or four tries before August 2028. Someone who has taught for 18 years and not sat an exam since college needs the first one only to lose the fear.',
     },
     {
       type: 'list',
@@ -128,8 +143,8 @@ export const post: GuidePost = {
     },
   ],
   hindiSummary: [
-    'कक्षा 1 से 8 पढ़ाने वाले शिक्षकों को TET चाहिए। सुप्रीम कोर्ट का फ़ैसला शिक्षा अधिकार कानून में बताए सभी स्कूलों की बात करता है।',
-    'जिनकी नौकरी के पाँच साल से ज़्यादा बाकी हैं, उन्हें 31 अगस्त 2028 तक पास करना है।',
+    'कक्षा 1 से 8 पढ़ाने वाले शिक्षकों को TET चाहिए। सुप्रीम कोर्ट का फ़ैसला शिक्षा अधिकार कानून में बताए सभी स्कूलों पर है। बिना सरकारी सहायता वाले निजी स्कूल भी उसमें आते हैं।',
+    'जिनकी नौकरी के पाँच साल से ज़्यादा बाकी हैं, और जो शिक्षा अधिकार कानून से पहले लगे थे, उन्हें 31 अगस्त 2028 तक पास करना है। बाद में बिना TET लगे शिक्षक वकील से पूछें।',
     'पाँच साल से कम बाकी हों तो बिना TET काम कर सकते हैं, पर प्रमोशन नहीं मिलेगा।',
     'अल्पसंख्यक स्कूल अभी इससे बाहर हैं, जब तक बड़ी पीठ फ़ैसला न दे।',
     'किसी शिक्षक को हटाने से पहले वकील और ज़िला शिक्षा कार्यालय से पूछें।',
@@ -137,7 +152,7 @@ export const post: GuidePost = {
   faqs: [
     {
       question: 'Is CTET enough for a private school in any state?',
-      answer: 'States decide which tests they accept, and many private CBSE schools accept CTET. Ask your state’s education department or your board in writing, and keep the reply in the register.',
+      answer: 'A private school without aid may accept either the CTET or its state’s TET. An aided school follows its state’s rule. Ask your state’s education department or your board in writing, and keep the reply in the register.',
     },
     {
       question: 'Does an old TET certificate expire?',
@@ -149,43 +164,67 @@ export const post: GuidePost = {
       label: 'State of U.P. v. Anjuman Ishaat-e-Taleem Trust, 2026 LiveLaw (SC) 568 (judgment, PDF)',
       publisher: 'Supreme Court of India, 29 May 2026, copy at LiveLaw',
       url: 'https://www.livelaw.in/pdf_upload/2026/06/27/2026-livelaw-sc-568-state-of-up-v-anjuman-ishaat-e-taleem-trust-29-may-2026-682664.pdf',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
     },
     {
       label: 'Supreme Court mandates TET for teachers; those appointed before the RTE Act to clear it',
       publisher: 'LiveLaw, 1 September 2025',
       url: 'https://www.livelaw.in/amp/top-stories/supreme-court-mandates-tet-qualification-for-teachers-allows-in-service-teachers-appointed-before-rte-act-to-clear-test-in-2-yrs-302597',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
     },
     {
       label: 'Khan Mohammad Kaif Masud v. State of Maharashtra, W.P. 3339 of 2026: quotes the Supreme Court on section 2(n)',
       publisher: 'Bombay High Court, 8 April 2026, copy at Indian Kanoon',
       url: 'https://future.indiankanoon.org/doc/92544503/',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
     },
     {
       label: 'Right of Children to Free and Compulsory Education Act, 2009, sections 2(n) and 23',
       publisher: 'Casemine, text of the Act',
       url: 'https://www.casemine.com/act/in/5a979df44a93263ca60b76e4',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
     },
     {
       label: 'Supreme Court: special educators recognised by RCI need not clear the general TET',
       publisher: 'News On AIR, 16 December 2026',
       url: 'https://newsonair.gov.in/supreme-court-rules-rci-recognised-special-educators-need-not-clear-general-tet-for-appointment/',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
     },
     {
       label: 'Anjuman Ishaat-e-Taleem Trust v. State of Maharashtra, Civil Appeal 1385/2025 (order, PDF)',
       publisher: 'Supreme Court of India, 30 September 2026',
       url: 'https://api.sci.gov.in/supremecourt/2018/36466/36466_2018_2_123_74925_Order_30-Sep-2026.pdf',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
     },
     {
       label: 'CTET 2027: dates and status',
-      publisher: 'Careers360, read on 1 January 2027',
+      publisher: 'Careers360, updated October 2026',
       url: 'https://competition.careers360.com/articles/ctet-2027',
-      checkedOn: '2027-01-01',
+      checkedOn: '2027-01-02',
+    },
+    {
+      label: 'CTET December 2026: exam on 12 and 13 December, result awaited',
+      publisher: 'Utkarsh, read on 2 January 2027',
+      url: 'https://utkarsh.com/exams/ctet/ctet-result/ctet-december-2026-result',
+      checkedOn: '2027-01-02',
+    },
+    {
+      label: 'CTET information bulletin: papers, validity and use by unaided private schools (PDF)',
+      publisher: 'CBSE, copy read in January 2027',
+      url: 'https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf',
+      checkedOn: '2027-01-02',
+    },
+    {
+      label: 'Anjuman Ishaat-e-Taleem Trust v. State of Maharashtra, 2025 INSC 1063 (judgment, PDF)',
+      publisher: 'Supreme Court of India, 1 September 2025, copy at Supreme Court Observer',
+      url: 'https://www.scobserver.in/wp-content/uploads/2025/09/SCOLR_Judgement_Anjuman-Ishaat-E-Taleem-Trust-v-The-State-of-Maharashtra.pdf',
+      checkedOn: '2027-01-02',
+    },
+    {
+      label: 'TGTET January 2027 information bulletin, section 12 (PDF)',
+      publisher: 'Department of School Education, Telangana',
+      url: 'https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Information%20Bulletin.pdf',
+      checkedOn: '2027-01-02',
     },
   ],
   nextStep: {
