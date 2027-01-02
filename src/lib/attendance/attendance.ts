@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { mayBeMarkedOn, onRollOn } from '@/lib/students/on-roll';
 import type { StaffRole } from '@/lib/auth/types';
 import { writeAttendanceAudit, writeAuditLog } from '@/lib/audit/log';
 import { assertRowsAffected } from '@/lib/db/rows';
@@ -69,7 +70,7 @@ export async function getAttendanceRoster(
      from students s
      left join attendance a
        on a.school_id = s.school_id and a.student_id = s.student_id and a.date = $2
-     where s.school_id = $1 and s.class_id = $3 and s.status in ('active', 'pending_consent')
+     where s.school_id = $1 and s.class_id = $3 and ${onRollOn('s', '$2::date')}
      order by s.name asc`,
     [params.schoolId, params.date, params.classId, params.today]
   );
@@ -156,8 +157,8 @@ export async function markAttendance(
   // Only this class's own students are marked under this class: the
   // attendance policy trusts the row's class, so the row must tell the truth.
   const { rows: members } = await client.query(
-    `select student_id from students where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent') and student_id = any($3::uuid[])`,
-    [params.schoolId, params.classId, params.entries.map((e) => e.studentId)]
+    `select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and s.student_id = any($3::uuid[]) and ${mayBeMarkedOn('s', '$4::date')}`,
+    [params.schoolId, params.classId, params.entries.map((e) => e.studentId), params.date]
   );
   const inClass = new Set(members.map((r) => r.student_id as string));
   const entries = params.entries.filter((e) => inClass.has(e.studentId));
@@ -397,7 +398,7 @@ export async function officeCorrectAttendance(
   const reason = params.reason.trim();
   if (!reason) return { ok: false, reason: 'reason_required' };
   if (!withinCorrectionWindow(params.date, params.today, await correctionWindowDays(client, actor.schoolId))) return { ok: false, reason: 'outside_window' };
-  const student = (await client.query(`select class_id from students where school_id = $1 and student_id = $2 and status in ('active', 'pending_consent') and class_id is not null`, [actor.schoolId, params.studentId])).rows[0];
+  const student = (await client.query(`select s.class_id from students s where s.school_id = $1 and s.student_id = $2 and s.class_id is not null and ${mayBeMarkedOn('s', '$3::date')}`, [actor.schoolId, params.studentId, params.date])).rows[0];
   if (!student) return { ok: false, reason: 'unknown_student' };
 
   const before = (await client.query(`select attendance_id, status, leave_code from attendance where school_id = $1 and student_id = $2 and date = $3`, [actor.schoolId, params.studentId, params.date])).rows[0] ?? null;
@@ -473,7 +474,7 @@ export async function decideCorrectionRequest(
       `insert into attendance (school_id, class_id, date, student_id, status, leave_code, marked_by)
        select $1, $2, $3, s.student_id, n.status, case when n.status = 'leave' then n.leave_code end, $4
          from unnest($5::uuid[], $6::text[], $7::text[]) as n(student_id, status, leave_code)
-         join students s on s.school_id = $1 and s.student_id = n.student_id and s.class_id = $2 and s.status in ('active', 'pending_consent')
+         join students s on s.school_id = $1 and s.student_id = n.student_id and s.class_id = $2 and ${mayBeMarkedOn('s', '$3::date')}
        on conflict (school_id, student_id, date) do nothing
        returning student_id`,
       [actor.schoolId, request.class_id, request.for_date, request.requested_by, entries.map((e) => e.studentId), entries.map((e) => e.status), entries.map((e) => (typeof e.leaveCode === 'string' ? e.leaveCode : null))]

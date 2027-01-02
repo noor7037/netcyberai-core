@@ -1,3 +1,4 @@
+import { onRollOn } from '@/lib/students/on-roll';
 import type { SchoolEntitlements } from '@/lib/contracts/entitlements';
 import { placeOf, type TodayCard, type TodaySql } from '@/lib/contracts/today-cards';
 import type { SchoolRole } from '@/lib/contracts/modules';
@@ -82,7 +83,7 @@ export async function buildEveningSummary(db: TodaySql, schoolId: string, date: 
               count(a.student_id) filter (where a.status in ('present', 'late')) as present,
               count(a.student_id) filter (where a.status = 'absent') as absent
          from classes c
-         join students s on s.school_id = c.school_id and s.class_id = c.class_id and s.status in ('active', 'pending_consent')
+         join students s on s.school_id = c.school_id and s.class_id = c.class_id and ${onRollOn('s', '$2::date')}
          left join attendance a on a.school_id = s.school_id and a.student_id = s.student_id and a.date = $2::date
         where c.school_id = $1
         group by c.class_id, c.name, c.section

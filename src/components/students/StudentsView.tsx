@@ -21,6 +21,7 @@ import type { SiblingSuggestion } from '@/lib/contracts/families';
 import { ModulePage, PRIMARY_ACTION, QUIET_ACTION } from '@/components/app-ui/ModulePage';
 import { explainError } from '@/lib/errors/catalogue';
 import { sortClasses } from '@/lib/classes/class-order';
+import { leftDate } from './LeaveSchool';
 import type { MessageKey } from '@/lib/i18n';
 
 type Student = {
@@ -32,6 +33,8 @@ type Student = {
   roll_no: string | null;
   dob: string | null;
   status: 'pending_consent' | 'active' | 'inactive' | 'transferred';
+  left_on?: string | null;
+  left_reason?: string | null;
 };
 
 // A class as GET /api/app/classes gives it, in the class order (Nursery, LKG, UKG, 1 … 12, then section; C235-A).
@@ -390,6 +393,13 @@ export function StudentsView({ title, description, statusFilter, openNew = false
       header: 'Status',
       render: (s) => <Badge variant={STATUS_VARIANT[s.status]}>{s.status.replace('_', ' ')}</Badge>,
     },
+    // The list of those who left says when, and why (C700).
+    ...(view === 'left'
+      ? [
+          { key: 'left_on', header: t('childLeft.col.day'), render: (s: Student) => (s.left_on ? leftDate(lang, s.left_on) : '—') },
+          { key: 'left_reason', header: t('childLeft.col.reason'), render: (s: Student) => (s.left_reason ? t(`childLeft.reason.${s.left_reason}` as MessageKey) : '—') },
+        ]
+      : []),
   ];
 
   // The strip over the roster (C578): the same counts the list's query makes, so they cannot differ from the rows. "Without a

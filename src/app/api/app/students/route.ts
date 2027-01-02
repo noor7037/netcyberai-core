@@ -67,9 +67,10 @@ export async function GET(req: NextRequest) {
       params.push(limit, offset);
       const { rows } = await client.query(
         `select s.student_id, s.admission_no, s.name, s.class_id, c.name as class_name,
-                s.roll_no, s.dob::text as dob, s.status, s.created_at
+                s.roll_no, s.dob::text as dob, s.status, s.created_at, case when s.status in ('inactive', 'transferred') then s.left_on::text end as left_on, d.reason as left_reason
          from students s
          left join classes c on c.school_id = s.school_id and c.class_id = s.class_id
+         left join student_departures d on d.school_id = s.school_id and d.student_id = s.student_id and d.back_at is null
          where ${where}
          order by s.name asc
          limit $${params.length - 1} offset $${params.length}`,

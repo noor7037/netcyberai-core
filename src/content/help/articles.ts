@@ -191,6 +191,25 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['new admission', 'new student', 'add class', 'guardian', 'parent', 'naya student', 'नया विद्यार्थी', 'दाखिला', 'अभिभावक', 'कक्षा'],
   },
   {
+    slug: 'child-leaves-or-comes-back',
+    category: 'students',
+    audience: 'office',
+    title: { en: 'A child leaves or comes back', hi: 'बच्चा स्कूल छोड़े या वापस आए' },
+    summary: { en: 'Take a child off the class lists when they leave, and put them back if they return.', hi: 'बच्चा स्कूल छोड़े तो कक्षा की सूचियों से हटाएँ, और लौटे तो वापस जोड़ें।' },
+    steps: [
+      { en: 'Open “Students”, then open the child.', hi: '“Students” खोलें, फिर बच्चे को खोलें।' },
+      { en: 'Press “Mark as left”. Choose the “Last day” and “Why they left”, then press “Mark as left”.', hi: '“Mark as left” दबाएँ। “Last day” और “Why they left” चुनें, फिर “Mark as left” दबाएँ।' },
+      { en: 'Need a transfer certificate? Press “Make transfer certificate”.', hi: 'ट्रांसफ़र सर्टिफ़िकेट चाहिए? “Make transfer certificate” दबाएँ।' },
+      { en: 'If the child returns, open them and press “Bring back”. Choose the class and roll number.', hi: 'बच्चा लौटे तो उसे खोलें और “Bring back” दबाएँ। कक्षा और रोल नंबर चुनें।' },
+    ],
+    tips: [
+      { en: 'Marks, past attendance and fees stay on record. Money still owed stays in Fees.', hi: 'अंक, पुरानी हाज़िरी और फ़ीस का रिकॉर्ड बना रहता है। बाकी पैसा Fees में रहता है।' },
+    ],
+    start: { href: '/app/students', label: { en: 'Students', hi: 'Students' } },
+    related: ['add-a-student', 'import-students-csv'],
+    keywords: ['left school', 'transfer', 'TC', 'withdraw', 'school chhod diya', 'स्कूल छोड़ा', 'वापस'],
+  },
+  {
     slug: 'import-students-csv',
     category: 'students',
     audience: 'office',
