@@ -54,6 +54,7 @@ const ALLOWED: Record<string, Record<string, string>> = {
     'opaque:money(good)': 'a count of dues, their totals in paise and how many of each kind (C695)',
   },
   'src/lib/payments/upi.ts': { 'key:outcome': 'a code: credited or seen_not_credited' },
+  'src/lib/students/departures.ts': { 'key:reason': 'one of six codes for why a child left (C700), never words anyone typed' },
   // W20-B (C474): the chronic-absence tell: the rule's own words ("absent 4 of the last 10 school days") and whether an
   // email went; never a name, a phone or free text anyone typed.
   'src/lib/students/register-read.ts': { 'key:outcome': '“read” or the fixed reason code the reader gave, never a row’s words (W21-M5)' },

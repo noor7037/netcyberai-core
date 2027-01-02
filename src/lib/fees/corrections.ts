@@ -113,7 +113,7 @@ async function compare(db: PoolClient, actor: Actor, input: MonthInput): Promise
   // Only once the month has been raised: before that, everything is "missing" and raising is the answer.
   let missing = 0;
   if (rows.length > 0 && should.size > 0) {
-    const there = new Set(((await db.query(`select student_id, head_id, period_key from fees_ledger where school_id = $1 and student_id = any($2::uuid[]) and period_key = any($3::text[])`, [schoolId, [...roll], [...keys, ...lateKeys]])).rows as { student_id: string; head_id: string; period_key: string }[]).map((r) => `${r.student_id}|${r.head_id}|${r.period_key}`));
+    const there = new Set(((await db.query(`select student_id, head_id, period_key from fees_ledger where school_id = $1 and student_id = any($2::uuid[]) and period_key = any($3::text[])`, [schoolId, [...new Set([...should.keys()].map((k) => k.split('|')[0]))], [...keys, ...lateKeys]])).rows as { student_id: string; head_id: string; period_key: string }[]).map((r) => `${r.student_id}|${r.head_id}|${r.period_key}`));
     missing = [...should.keys()].filter((k) => !there.has(k)).length;
   }
   return { ok: true, differences, leftAlone, missing };

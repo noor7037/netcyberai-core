@@ -129,7 +129,7 @@ export const DATASETS: readonly DatasetDef[] = [
       { key: 'grade', label: 'xport.col.grade', sql: 'c.grade' },
       { key: 'section', label: 'xport.col.section', sql: 'c.section' },
       { key: 'class_teacher', label: 'xport.col.classTeacher', sql: 'u.display_name' },
-      { key: 'students', label: 'xport.col.students', sql: `(select count(*)::int from students s where s.school_id = c.school_id and s.class_id = c.class_id)::text` },
+      { key: 'students', label: 'xport.col.students', sql: `(select count(*)::int from students s where s.school_id = c.school_id and s.class_id = c.class_id and s.status in ('active', 'pending_consent'))::text` },
     ],
     filters: [],
     orderBy: 'c.name, c.class_id',

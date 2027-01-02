@@ -26,6 +26,7 @@ import type { StudentOverview } from '@/lib/students/overview';
 import { ChangeTimeline } from '@/components/agent/ChangeTimeline';
 import { STUDENT_TABS, type StudentTab } from '@/lib/students/tabs';
 import { explainError } from '@/lib/errors/catalogue';
+import { LeftPanel, MarkLeftButton } from './LeaveSchool';
 
 type Student = {
   student_id: string;
@@ -39,6 +40,9 @@ type Student = {
   gender?: string;
   // The day the child joined (C696); empty means they were here before the school started using this.
   joined_on?: string | null;
+  // The last day and the reason of a child who left (C700); the reason is the office's, and empty after a promotion.
+  left_on?: string | null;
+  left_reason?: string | null;
   status: 'pending_consent' | 'active' | 'inactive' | 'transferred';
 };
 const GENDERS = ['not_given', 'female', 'male', 'transgender'] as const;
@@ -238,6 +242,7 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
     toast.show('Guardian unlinked', 'success');
   }
 
+  const hasLeft = student.status === 'inactive' || student.status === 'transferred';
   const attended = overview.attendance && overview.attendance.days > 0 ? Math.round(((overview.attendance.present + overview.attendance.late) / overview.attendance.days) * 100) : null;
   const stripItems: StripItem[] = [
     { id: 'status', label: t('c578g.sd.strip.status'), value: null, display: t(`c578g.sd.status.${student.status}` as MessageKey), attention: student.status === 'pending_consent', onClick: student.status === 'pending_consent' ? () => pick('family') : undefined },
@@ -261,8 +266,14 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
           ID card
         </Link>
       }
-      more={<Badge variant={STATUS_VARIANT[student.status]}>{student.status.replace('_', ' ')}</Badge>}
+      more={
+        <>
+          <Badge variant={STATUS_VARIANT[student.status]}>{student.status.replace('_', ' ')}</Badge>
+          {canEdit && !hasLeft && <MarkLeftButton studentId={student.student_id} onDone={(gone) => setStudent((s) => ({ ...s, ...gone }))} />}
+        </>
+      }
     >
+      {hasLeft && <LeftPanel student={student} canEdit={canEdit} onBack={(back) => setStudent((s) => ({ ...s, ...back, left_on: null, left_reason: null }))} />}
       <SummaryStrip label={t('c578g.sd.strip')} items={stripItems} />
       <TabRow label={t('c578g.sd.tabs')} items={tabs.map((id) => ({ id, label: t(`c578g.sd.tab.${id}` as MessageKey), href: tabHref(id) }))} current={tab} onSelect={pick} />
 
