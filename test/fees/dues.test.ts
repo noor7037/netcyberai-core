@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { decideConcession, listConcessions, proposeConcession, setRteTag } from '@/lib/fees/concessions';
 import { duesFor, duesThatDoNotAddUp, lineAmounts, percentOfMinor, periodKeyFor, periodKeysIn, raiseDues } from '@/lib/fees/dues';
+import { setHeadStudents } from '@/lib/fees/head-students';
 import { getReceipt, openDues, takePayment } from '@/lib/fees/payments';
 import { addHead, addStructureVersion, listHeads, setHeadRteCovered } from '@/lib/fees/structures';
 
@@ -102,8 +103,8 @@ describe('on the real schema', () => {
         ('${TEACHER}', '${A}', 't@a.invalid', 'teacher', 'Teacher A'), ('${PRINCIPAL_B}', '${B}', 'p@b.invalid', 'principal', 'Principal B');
       insert into academic_sessions (session_id, school_id, label, start_date, end_date, is_current) values ('${SESSION}', '${A}', '2026-27', '2026-04-01', '2027-03-31', true);
       insert into classes (class_id, school_id, name, class_teacher_id) values ('${C5}', '${A}', '5-A', '${TEACHER}');
-      insert into students (student_id, school_id, admission_no, name, class_id) values
-        ('${S.asha}', '${A}', 'A-1', 'Asha', '${C5}'), ('${S.bilal}', '${A}', 'A-2', 'Bilal', '${C5}'), ('${S.chitra}', '${A}', 'A-3', 'Chitra', '${C5}');
+      insert into students (student_id, school_id, admission_no, name, class_id, joined_on) values
+        ('${S.asha}', '${A}', 'A-1', 'Asha', '${C5}', '2026-04-01'), ('${S.bilal}', '${A}', 'A-2', 'Bilal', '${C5}', '2026-04-01'), ('${S.chitra}', '${A}', 'A-3', 'Chitra', '${C5}', '2026-04-01');
       insert into students (student_id, school_id, admission_no, name, class_id, status) values ('${S.left}', '${A}', 'A-4', 'Left', '${C5}', 'transferred');
       insert into students (student_id, school_id, admission_no, name, class_id, status) values ('${sid(5)}', '${A}', 'A-5', 'Inactive', '${C5}', 'inactive');
       insert into classes (class_id, school_id, name) values ('${C6}', '${A}', '6-A');
@@ -120,6 +121,8 @@ describe('on the real schema', () => {
     tuition = await head('Tuition', true);
     transport = await head('Transport', false);
     admission = await head('Admission', true);
+    // All three are new this April and use the bus (C696).
+    await as(accountant, (c) => setHeadStudents(c, actor(accountant), { headId: transport, classId: C5, studentIds: [S.asha, S.bilal, S.chitra], fromMonth: '2026-04' }));
     // April: tuition 1,500.50 a month, transport 800 a month, admission 5,000 once. From July tuition is 1,650.
     await as(accountant, (c) => addStructureVersion(c, actor(accountant), { classId: C5, sessionId: SESSION, effectiveFrom: '2026-04-01', items: [{ headId: tuition, amountMinor: 150050, frequency: 'monthly' }, { headId: transport, amountMinor: 80000, frequency: 'monthly' }, { headId: admission, amountMinor: 500000, frequency: 'one_time' }] }));
     await as(accountant, (c) => addStructureVersion(c, actor(accountant), { classId: C5, sessionId: SESSION, effectiveFrom: '2026-07-01', items: [{ headId: tuition, amountMinor: 165000, frequency: 'monthly' }, { headId: transport, amountMinor: 80000, frequency: 'monthly' }, { headId: admission, amountMinor: 500000, frequency: 'one_time' }] }));
@@ -131,7 +134,7 @@ describe('on the real schema', () => {
   it('raising a month makes one line per student and head due, from the structure in force; raising it twice makes no second line', async () => {
     const first = await raise(accountant, '2026-04');
     // 3 students × (tuition + transport + admission) = 9 lines; gross 3 × (1,500.50 + 800 + 5,000) = 21,901.50
-    expect(first).toEqual({ ok: true, raised: 9, alreadyThere: 0, students: 3, grossMinor: 2190150, concessionMinor: 0, netMinor: 2190150 });
+    expect(first).toEqual({ ok: true, raised: 9, alreadyThere: 0, students: 3, grossMinor: 2190150, concessionMinor: 0, netMinor: 2190150, advanceUsedMinor: 0, optionalHeadsWithNobody: [] });
     expect(await raise(principal, '2026-04')).toMatchObject({ ok: true, raised: 0, alreadyThere: 9 });
     expect((await lines('2026-04')).map((l: { name: string; head: string; period_key: string; net: number; status: string }) => [l.name, l.head, l.period_key, l.net, l.status]).slice(0, 3)).toEqual([['Asha', 'Admission', 'once', 500000, 'pending'], ['Asha', 'Transport', '2026-04', 80000, 'pending'], ['Asha', 'Tuition', '2026-04', 150050, 'pending']]);
     // May: the one-time head is not due again. A student who has left has no line.
@@ -158,7 +161,7 @@ describe('on the real schema', () => {
     // July, from the new structure (tuition 1,650): Bilal 10% off every head; Chitra ₹200 off tuition only.
     const july = await raise(accountant, '2026-07');
     // By hand: gross 3 × (1,650 + 800) = 7,350. Bilal: 165 + 80 = 245 off. Chitra: 200 off. Concession 445; net 6,905.
-    expect(july).toEqual({ ok: true, raised: 6, alreadyThere: 0, students: 3, grossMinor: 735000, concessionMinor: 44500, netMinor: 690500 });
+    expect(july).toEqual({ ok: true, raised: 6, alreadyThere: 0, students: 3, grossMinor: 735000, concessionMinor: 44500, netMinor: 690500, advanceUsedMinor: 0, optionalHeadsWithNobody: [] });
     expect((await lines('2026-07')).map((l: { name: string; head: string; gross: number; concession: number; net: number }) => [l.name, l.head, l.gross, l.concession, l.net])).toEqual([
       ['Asha', 'Transport', 80000, 0, 80000], ['Asha', 'Tuition', 165000, 0, 165000],
       ['Bilal', 'Transport', 80000, 8000, 72000], ['Bilal', 'Tuition', 165000, 16500, 148500],
@@ -220,7 +223,7 @@ describe('on the real schema', () => {
     await as(accountant, (c) => addStructureVersion(c, actor(accountant), { classId: C6, sessionId: SESSION, effectiveFrom: '2026-04-01', items: [{ headId: tuition, amountMinor: 200000, frequency: 'monthly' }] }));
     const raiseC6 = (who: Who) => as(who, (c) => raiseDues(c, actor(who), { classId: C6, sessionId: SESSION, month: '2026-06', dueDate: '2026-06-10' }));
     // Raised by the accountant, who cannot see the waiting child's record: both children get a line.
-    expect(await raiseC6(accountant)).toEqual({ ok: true, raised: 2, alreadyThere: 0, students: 2, grossMinor: 400000, concessionMinor: 0, netMinor: 400000 });
+    expect(await raiseC6(accountant)).toEqual({ ok: true, raised: 2, alreadyThere: 0, students: 2, grossMinor: 400000, concessionMinor: 0, netMinor: 400000, advanceUsedMinor: 0, optionalHeadsWithNobody: [] });
     expect(await raiseC6(principal)).toMatchObject({ raised: 0, alreadyThere: 2, students: 2 });
     expect((await as(accountant, (c) => duesFor(c, A, C6, ['2026-06']))).map((l) => [l.student_name, l.net_minor])).toEqual([['Gita', 200000], ['Waiting', 200000]]);
     // The counter can take the waiting child's money and propose a concession for them.

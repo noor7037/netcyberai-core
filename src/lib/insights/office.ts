@@ -169,7 +169,7 @@ async function parentReach(db: InsightsSql, schoolId: string, range: FactRange):
     `select st.class_id, count(*)::int as messages,
             count(*) filter (where l.status::text in ('delivered', 'read'))::int as delivered, count(*) filter (where l.status::text = 'read')::int as "read"
        from communication_log l join students st on st.school_id = l.school_id and st.student_id = l.student_id
-      where l.school_id = $1 and st.class_id is not null and l.status::text not in ('queued', 'uncertain', 'failed') and l.status::text not like 'blocked_%'
+      where l.school_id = $1 and st.class_id is not null and l.status::text not in ('queued', 'uncertain', 'failed', 'withdrawn') and l.status::text not like 'blocked_%'
         and (l.created_at at time zone 'Asia/Kolkata')::date between $2::date and $3::date
       group by st.class_id`,
     [schoolId, range.from, range.to]

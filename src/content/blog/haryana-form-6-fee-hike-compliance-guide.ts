@@ -140,7 +140,7 @@ export const post: GuidePost = {
     {
       type: 'product',
       status: 'works today',
-      text: 'In SchoolingRoot you enter the CPI figure and the last date with their source, and the compliance desk shows whether your proposed rise is within CPI plus 5. It does not file Form 6, and it does not work out the pay commission year yet.',
+      text: 'In SchoolingRoot you enter the CPI figure and the last date with their source, and the compliance desk compares each class with the year before and shows whether the rise is within CPI plus 5, or plus 10 in a pay commission year. It does not file Form 6.',
       href: '/products/compliance-security',
       label: 'See compliance and security',
     },

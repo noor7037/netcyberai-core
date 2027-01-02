@@ -1,6 +1,7 @@
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
+import { classOrderSql } from '@/lib/classes/class-order';
 import { hasAadhaarNumber } from '@/lib/privacy/aadhaar';
 import { indiaDate } from '@/lib/time/india';
 
@@ -9,7 +10,8 @@ import { indiaDate } from '@/lib/time/india';
 // source -- never a hardcoded constant (the deadline in particular has
 // moved in practice across past years; a literal date in code or copy
 // is a live correctness bug waiting to happen, not just stale content).
-export type CpiState = 'unknown' | 'within_advisory' | 'above_advisory';
+// no_comparison: the CPI is known, but no class has a fee for two years, so there is no rise to judge.
+export type CpiState = 'unknown' | 'no_comparison' | 'within_advisory' | 'above_advisory';
 export type DeadlineState = 'unknown' | 'before_deadline' | 'past_deadline';
 
 export interface Form6Advisory {
@@ -18,6 +20,11 @@ export interface Form6Advisory {
   cpiPercent: number | null;
   cpiSource: string | null;
   permissibleIncreasePercent: number | null;
+  year: string | null; // the newest year with a fee structure
+  payCommission: boolean; // the school applies a new pay commission in that year
+  classes: ClassRise[]; // in the classes' own order
+  // Of the class with the largest rise.
+  worstClass: string | null;
   proposedIncreasePercent: number | null;
   lastYearTotalMinor: number | null;
   thisYearTotalMinor: number | null;
@@ -47,17 +54,12 @@ interface ComplianceConfigRow {
   filing_deadline_recorded_by: string | null;
   filing_deadline_recorded_at: Date | string | null;
   advisory_muted: boolean;
+  pay_commission_year: string | null;
 }
 const iso = (at: Date | string | null | undefined) => (at ? new Date(at).toISOString() : null);
 
-// Normalizes every fee_structure_items row to an annual minor-unit
-// figure (amount_minor -- Pre-F Architecture Hardening's provider-
-// neutral currency rename, migration 20260921085859) so items billed
-// at different frequencies (monthly/quarterly/half_yearly/annual/
-// one_time) can be summed meaningfully. one_time items (e.g. an
-// admission fee) are excluded from a recurring year-over-year hike
-// comparison -- including them would make a school's non-recurring
-// one-off charge look like part of its annual fee increase.
+// Every charge as an annual figure (amount_minor), so that monthly, quarterly and yearly charges can be added up. A
+// one-time charge, such as an admission fee, is not part of a yearly rise and is left out.
 const ANNUAL_MULTIPLIER: Record<string, number> = {
   monthly: 12,
   quarterly: 4,
@@ -65,17 +67,54 @@ const ANNUAL_MULTIPLIER: Record<string, number> = {
   annual: 1,
 };
 
-async function annualTotalForYear(client: PoolClient, schoolId: string, academicYear: string): Promise<number | null> {
+// The limit on a yearly rise over the CPI, in percentage points (Haryana's rule 158(9), as changed on 24 December 2026:
+// src/content/blog/haryana-form-6-fee-hike-compliance-guide.ts has the sources).
+export const OVER_CPI = 5;
+export const OVER_CPI_PAY_COMMISSION = 10;
+
+// A class's fee for a year, this year and the year before (C715): what every child of the class pays, so an optional
+// charge such as transport is not counted; and the version in force last, so a fee that was revised counts once.
+export type ClassRise = { classId: string; className: string; lastYearMinor: number | null; thisYearMinor: number; risePercent: number | null };
+
+// The school's fee years that can be compared, newest first: those with a recurring fee every child pays. The pay
+// commission switch is saved for the first of them, the one the screen shows.
+const FEE_YEARS = `select f.academic_year from fee_structures f
+       join fee_structure_items i on i.school_id = f.school_id and i.structure_id = f.structure_id and i.frequency <> 'one_time'
+       join fee_heads h on h.school_id = f.school_id and h.head_id = i.head_id and h.is_mandatory
+      where f.school_id = $1 group by f.academic_year order by f.academic_year desc`;
+
+async function classRises(client: PoolClient, schoolId: string): Promise<{ year: string | null; classes: ClassRise[] }> {
   const { rows } = await client.query(
-    `select fsi.frequency, sum(fsi.amount_minor)::bigint as total
-     from fee_structures fs
-     join fee_structure_items fsi on fsi.structure_id = fs.structure_id
-     where fs.school_id = $1 and fs.academic_year = $2 and fsi.frequency <> 'one_time'
-     group by fsi.frequency`,
-    [schoolId, academicYear]
+    `with years as (${FEE_YEARS} limit 2),
+          latest as (select distinct on (f.class_id, f.academic_year) f.structure_id, f.class_id, f.academic_year
+                       from fee_structures f where f.school_id = $1 and f.academic_year in (select academic_year from years)
+                      order by f.class_id, f.academic_year, f.effective_from desc, f.created_at desc)
+     select l.academic_year, c.class_id, c.name, i.frequency, sum(i.amount_minor)::bigint as total
+       from latest l join classes c on c.school_id = $1 and c.class_id = l.class_id
+       join fee_structure_items i on i.school_id = $1 and i.structure_id = l.structure_id
+       join fee_heads h on h.school_id = $1 and h.head_id = i.head_id
+      where h.is_mandatory and i.frequency <> 'one_time'
+      group by l.academic_year, c.class_id, c.name, i.frequency
+      order by ${classOrderSql('c')}, c.class_id`,
+    [schoolId]
   );
-  if (rows.length === 0) return null;
-  return rows.reduce((sum, r) => sum + Number(r.total) * (ANNUAL_MULTIPLIER[r.frequency] ?? 1), 0);
+  const years = [...new Set(rows.map((r) => String(r.academic_year)))].sort().reverse();
+  const totals = (year: string | undefined) => {
+    const by = new Map<string, { classId: string; className: string; minor: number }>();
+    for (const r of rows.filter((x) => x.academic_year === year)) {
+      const was = by.get(r.class_id) ?? { classId: r.class_id, className: r.name, minor: 0 };
+      by.set(r.class_id, { ...was, minor: was.minor + Number(r.total) * (ANNUAL_MULTIPLIER[r.frequency] ?? 1) });
+    }
+    return by;
+  };
+  const before = totals(years[1]);
+  // A class made anew for the year is another row with the same name.
+  const named = new Map([...before.values()].map((c) => [c.className.trim().toLowerCase(), c]));
+  const classes = [...totals(years[0]).values()].map((c): ClassRise => {
+    const last = (before.get(c.classId) ?? named.get(c.className.trim().toLowerCase()))?.minor ?? null;
+    return { classId: c.classId, className: c.className, lastYearMinor: last, thisYearMinor: c.minor, risePercent: last ? Math.round(((c.minor - last) / last) * 1e8) / 1e6 : null };
+  });
+  return { year: years[0] ?? null, classes };
 }
 
 // jurisdiction is read from the caller (schools.jurisdiction, Pre-F
@@ -89,7 +128,7 @@ export async function computeForm6Advisory(client: PoolClient, schoolId: string,
   const { rows } = await client.query<ComplianceConfigRow>(
     `select c.cpi_percent, c.cpi_source, c.cpi_read_on::text as cpi_read_on, cu.display_name as cpi_recorded_by, c.cpi_recorded_at,
             c.filing_deadline::text as filing_deadline, c.filing_deadline_source, c.filing_deadline_read_on::text as filing_deadline_read_on,
-            du.display_name as filing_deadline_recorded_by, c.filing_deadline_recorded_at, c.advisory_muted
+            du.display_name as filing_deadline_recorded_by, c.filing_deadline_recorded_at, c.advisory_muted, c.pay_commission_year
        from compliance_config c
        left join users cu on cu.school_id = c.school_id and cu.user_id = c.cpi_recorded_by
        left join users du on du.school_id = c.school_id and du.user_id = c.filing_deadline_recorded_by
@@ -100,31 +139,20 @@ export async function computeForm6Advisory(client: PoolClient, schoolId: string,
   const cpiPercent = config?.cpi_percent != null ? Number(config.cpi_percent) : null;
   const advisoryMuted = config?.advisory_muted ?? false;
 
-  let lastYearTotalMinor: number | null = null;
-  let thisYearTotalMinor: number | null = null;
-  let proposedIncreasePercent: number | null = null;
-  if (jurisdictionApplies) {
-    const { rows: yearRows } = await client.query(
-      `select distinct academic_year from fee_structures where school_id = $1 order by academic_year desc limit 2`,
-      [schoolId]
-    );
-    if (yearRows.length === 2) {
-      thisYearTotalMinor = await annualTotalForYear(client, schoolId, yearRows[0].academic_year);
-      lastYearTotalMinor = await annualTotalForYear(client, schoolId, yearRows[1].academic_year);
-      if (thisYearTotalMinor != null && lastYearTotalMinor != null && lastYearTotalMinor > 0) {
-        proposedIncreasePercent = ((thisYearTotalMinor - lastYearTotalMinor) / lastYearTotalMinor) * 100;
-      }
-    }
-  }
+  // Class by class: a large rise in one class is not hidden behind the others.
+  const { year, classes } = jurisdictionApplies ? await classRises(client, schoolId) : { year: null, classes: [] };
+  const worst = classes.reduce<ClassRise | null>((top, c) => (c.risePercent !== null && (top === null || c.risePercent > top.risePercent!) ? c : top), null);
+  const proposedIncreasePercent = worst?.risePercent ?? null;
 
-  const permissibleIncreasePercent = cpiPercent != null ? cpiPercent + 5 : null;
+  const payCommission = year !== null && config?.pay_commission_year === year;
+  const permissibleIncreasePercent = cpiPercent != null ? Math.round((cpiPercent + (payCommission ? OVER_CPI_PAY_COMMISSION : OVER_CPI)) * 100) / 100 : null;
   let cpiState: CpiState;
-  if (cpiPercent == null) {
+  if (permissibleIncreasePercent === null) {
     cpiState = 'unknown'; // never guess a number
-  } else if (proposedIncreasePercent == null || proposedIncreasePercent <= permissibleIncreasePercent!) {
-    cpiState = 'within_advisory';
+  } else if (proposedIncreasePercent === null) {
+    cpiState = 'no_comparison'; // nothing was compared, so nothing is "within" (C715)
   } else {
-    cpiState = 'above_advisory';
+    cpiState = proposedIncreasePercent <= permissibleIncreasePercent ? 'within_advisory' : 'above_advisory';
   }
 
   let deadlineState: DeadlineState;
@@ -143,9 +171,13 @@ export async function computeForm6Advisory(client: PoolClient, schoolId: string,
     cpiPercent,
     cpiSource: config?.cpi_source ?? null,
     permissibleIncreasePercent,
+    year,
+    payCommission,
+    classes,
+    worstClass: worst?.className ?? null,
     proposedIncreasePercent,
-    lastYearTotalMinor,
-    thisYearTotalMinor,
+    lastYearTotalMinor: worst?.lastYearMinor ?? null,
+    thisYearTotalMinor: worst?.thisYearMinor ?? null,
     deadlineState,
     filingDeadline: config?.filing_deadline ?? null,
     filingDeadlineSource: config?.filing_deadline_source ?? null,
@@ -258,13 +290,14 @@ export function readFigure(input: Readonly<Record<string, unknown>>, today: stri
   return { ok: true, value: figure === 'cpi' ? { figure, clear: false, percent, source: source.source, readOn } : { figure, clear: false, deadline, source: source.source, readOn } };
 }
 
-export type FigureResult = { ok: true; figure: Figure; cleared: boolean } | { ok: false; reason: 'not_allowed' | 'not_haryana' | 'unchanged' | FigureProblem };
+export type FigureResult = { ok: true; figure: Figure | 'pay_commission'; cleared: boolean } | { ok: false; reason: 'not_allowed' | 'not_haryana' | 'unchanged' | 'no_year' | FigureProblem };
 type FigureActor = { schoolId: string; userId: string; role: StaffRole };
 
 export async function saveForm6Figure(client: Pick<PoolClient, 'query'>, actor: FigureActor, jurisdiction: string, input: Readonly<Record<string, unknown>>): Promise<FigureResult> {
   if (!FIGURE_ROLES.includes(actor.role)) return { ok: false, reason: 'not_allowed' };
   // Form 6 is Haryana's: a school elsewhere has no figure to enter.
   if (jurisdiction !== 'IN-HR') return { ok: false, reason: 'not_haryana' };
+  if (input.figure === 'pay_commission') return savePayCommission(client, actor, jurisdiction, input.on);
   const read = readFigure(input, indiaDate());
   if (!read.ok) return read;
   const v = read.value;
@@ -297,4 +330,29 @@ export async function saveForm6Figure(client: Pick<PoolClient, 'query'>, actor: 
     },
   });
   return { ok: true, figure: v.figure, cleared: v.clear };
+}
+
+// Whether the school applies a new pay commission in the newest year with fees to compare (C715): on or off. The year
+// is the database's own, never the browser's, and the next year starts off again.
+async function savePayCommission(client: Pick<PoolClient, 'query'>, actor: FigureActor, jurisdiction: string, on: unknown): Promise<FigureResult> {
+  if (typeof on !== 'boolean') return { ok: false, reason: 'figure' };
+  const year = (await client.query(`${FEE_YEARS} limit 1`, [actor.schoolId])).rows[0]?.academic_year as string | undefined;
+  if (!year) return { ok: false, reason: 'no_year' };
+  const before = (await client.query(`select pay_commission_year as year from compliance_config where school_id = $1 for update`, [actor.schoolId])).rows[0];
+  if ((before?.year === year) === on) return { ok: false, reason: 'unchanged' };
+  await client.query(
+    `insert into compliance_config (school_id, state, pay_commission_year) values ($1, $2, $3)
+     on conflict (school_id) do update set pay_commission_year = excluded.pay_commission_year, updated_at = now()`,
+    [actor.schoolId, stateFromJurisdiction(jurisdiction), on ? year : null]
+  );
+  await writeAuditLog(client, {
+    schoolId: actor.schoolId,
+    actorUserId: actor.userId,
+    actorRole: actor.role,
+    eventAction: 'compliance_desk.form6_figure_saved',
+    targetType: 'compliance_config',
+    targetId: actor.schoolId,
+    afterState: { figure: 'pay_commission', on, year },
+  });
+  return { ok: true, figure: 'pay_commission', cleared: !on };
 }

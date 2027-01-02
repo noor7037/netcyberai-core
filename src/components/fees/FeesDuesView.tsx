@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { useT } from '@/components/app-shell/LangContext';
 import { useFeesChanged, useFeesPart } from './FeesFirstLoad';
+import { CorrectLine, FeeCorrections } from './FeeCorrections';
+import { HeadStudents } from './HeadStudents';
 import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
@@ -44,9 +46,13 @@ export function FeesDuesView() {
   const [students, setStudents] = useState<Student[]>([]);
   const [concessions, setConcessions] = useState<Concession[]>([]);
   const [mayApprove, setMayApprove] = useState(false);
-  const [form, setForm] = useState({ studentId: '', kind: 'sibling' as (typeof KINDS)[number], headId: '', measure: 'percent' as 'percent' | 'amount', value: '', reason: '' });
+  const [form, setForm] = useState({ studentId: '', kind: 'sibling' as (typeof KINDS)[number], headId: '', measure: 'percent' as 'percent' | 'amount', value: '', reason: '', month: '' });
   const [rte, setRte] = useState({ studentId: '', entryClass: '', admittedOn: '' });
   const [busy, setBusy] = useState(false);
+  const [version, setVersion] = useState(0); // a due was raised or corrected: the corrections part reads again
+  // Optional heads of the class just raised that no child is chosen for (C696), and the one being chosen now.
+  const [nobody, setNobody] = useState<{ classId: string; heads: string[] } | null>(null);
+  const [choosing, setChoosing] = useState<{ head_id: string; name: string } | null>(null);
 
   const loadConcessions = useCallback(async () => {
     const res = await getConcessions().catch(() => null);
@@ -65,6 +71,7 @@ export function FeesDuesView() {
         setSetup(body);
         setSessionId(body.sessions.find((s) => s.is_current)?.session_id ?? body.sessions[0]?.session_id ?? '');
         setMonth(body.today.slice(0, 7));
+        setForm((f) => ({ ...f, month: body.today.slice(0, 7) }));
       })
       .catch(() => setFailed(true));
     void loadConcessions();
@@ -103,24 +110,32 @@ export function FeesDuesView() {
       toast.show(t((['no_structure', 'nothing_due', 'due_date', 'month_outside_session'].includes(code) ? `due.refused.${code}` : 'fee.failed') as MessageKey), 'danger');
       return;
     }
-    toast.show(t('due.raised', { raised: Number(r.body.raised), already: Number(r.body.alreadyThere), net: minorToRupees(Number(r.body.netMinor)) }), 'success');
+    setNobody({ classId, heads: (r.body.optionalHeadsWithNobody as string[] | undefined) ?? [] });
+    const used = Number(r.body.advanceUsedMinor ?? 0);
+    toast.show(`${t('due.raised', { raised: Number(r.body.raised), already: Number(r.body.alreadyThere), net: minorToRupees(Number(r.body.netMinor)) })}${used > 0 ? ` ${t('adv.used', { amount: minorToRupees(used) })}` : ''}`, 'success');
     void loadLines();
     feesChanged();
+    setVersion((v) => v + 1);
   }
+
+  const corrected = () => {
+    void loadLines();
+    setVersion((v) => v + 1);
+  };
 
   async function propose() {
     const percent = form.measure === 'percent' ? Number(form.value) : null;
     const amount = form.measure === 'amount' ? rupeesToMinor(form.value) : null;
-    if (!form.studentId || !form.reason.trim() || (form.measure === 'percent' ? !(percent! > 0 && percent! <= 100) : amount === null || amount === 0)) {
+    if (!form.studentId || !form.month || !form.reason.trim() || (form.measure === 'percent' ? !(percent! > 0 && percent! <= 100) : amount === null || amount === 0)) {
       toast.show(t('con.missing'), 'danger');
       return;
     }
-    const r = await send('/api/app/fees/concessions', { studentId: form.studentId, kind: form.kind, headId: form.headId || null, percentOff: percent, amountOffMinor: amount, reason: form.reason, validFrom: setup?.today });
+    const r = await send('/api/app/fees/concessions', { studentId: form.studentId, kind: form.kind, headId: form.headId || null, percentOff: percent, amountOffMinor: amount, reason: form.reason, validFrom: `${form.month}-01` });
     if (!r.ok) {
       toast.show(t(r.body.code === 'measure' ? 'con.missing' : 'fee.failed'), 'danger');
       return;
     }
-    toast.show(t('con.proposed'), 'success');
+    toast.show(r.body.monthRaised ? `${t('con.proposed')} ${t('con.monthRaised')}` : t('con.proposed'), 'success');
     setForm({ ...form, value: '', reason: '' });
     void loadConcessions();
   }
@@ -187,6 +202,15 @@ export function FeesDuesView() {
         <button type="button" data-raise disabled={busy || !classId || !month || !dueDate} className={`${PRIMARY} self-start`} onClick={() => void raise()}>
           {t('due.raise')}
         </button>
+        {nobody?.classId === classId &&
+          setup.heads.filter((h) => nobody.heads.includes(h.name)).map((h) => (
+            <p key={h.head_id} data-nobody className="flex flex-wrap items-center gap-x-3 rounded-md bg-off-white px-3 py-1 text-sm text-slate">
+              <span>{t('due.nobody', { head: h.name })}</span>
+              <button type="button" className="min-h-[44px] font-semibold text-sapphire underline" onClick={() => setChoosing(h)}>
+                {t('fee.use.choose')}
+              </button>
+            </p>
+          ))}
 
         {classId && lines !== null && lines.length === 0 && <TeachEmpty id="fee-dues" compact />}
         {lines !== null && lines.length > 0 && (
@@ -209,11 +233,13 @@ export function FeesDuesView() {
                     <span className="font-semibold">{t('due.net', { net: minorToRupees(l.net_minor) })}</span>
                     {l.concession_minor > 0 && <span className="block text-xs text-slate/70">{t('due.breakdown', { gross: minorToRupees(l.gross_minor), concession: minorToRupees(l.concession_minor) })}</span>}
                   </span>
+                  <CorrectLine feeId={l.fee_id} mayApprove={mayApprove} onChanged={() => (feesChanged(), corrected())} />
                 </li>
               ))}
             </ul>
           </>
         )}
+        <FeeCorrections classId={classId} sessionId={sessionId} month={month} raised={!!classId && !!lines?.length} mayApprove={mayApprove} version={version} onChanged={corrected} />
       </div>
 
       {classId && students.length > 0 && (
@@ -222,7 +248,7 @@ export function FeesDuesView() {
             <h2 className="text-base font-bold text-slate">{t('con.title')}</h2>
             <InfoTip>{t('con.how')}</InfoTip>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <Select id="con-student" label={t('con.student')} value={form.studentId} onChange={(e) => setForm({ ...form, studentId: e.target.value })}>
               <option value="">{t('con.student.choose')}</option>
               {students.map((s) => (
@@ -246,7 +272,9 @@ export function FeesDuesView() {
                 </option>
               ))}
             </Select>
+            <Input id="con-month" type="month" label={t('con.month')} value={form.month} onChange={(e) => setForm({ ...form, month: e.target.value })} />
             <SegmentedControl
+              className="sm:col-span-2"
               id="con-measure"
               label={t('con.measure')}
               value={form.measure}
@@ -339,6 +367,8 @@ export function FeesDuesView() {
           ))}
         </div>
       )}
+      {/* Saved: the warning goes, and raising the month again charges the chosen children. */}
+      {choosing && <HeadStudents head={choosing} classes={setup.classes} classId={classId} thisMonth={month} onClose={() => setChoosing(null)} onSaved={() => setNobody((n) => n && { ...n, heads: n.heads.filter((x) => x !== choosing.name) })} />}
     </section>
   );
 }

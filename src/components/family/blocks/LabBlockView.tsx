@@ -10,6 +10,8 @@ import type { Words } from '@/lib/family/fill';
 // page its height (so the frame fits it) and when it is finished; only a message from this frame, from this origin, is
 // read. The lab itself, its steps and its starting values are the founder's own definition: the engine takes nothing
 // from the address but the id, `embed` and `lang` (labs/CONTRACT.md), so the tutor cannot change a lab's starting state.
+// C716: the frame is sandboxed. A lab runs its own scripts, reads its own answer forms and measures itself against this
+// page: it opens no window, starts no download and cannot move the app to another page.
 const MIN = 560;
 const MAX = 1800;
 
@@ -45,7 +47,7 @@ export function LabBlockView({ b, w, tone }: { b: LabBlock; w: Words; tone: stri
       <p className="text-base text-ink">{b.why}</p>
       {open ? (
         <>
-          <iframe ref={frame} title={w['fam.lab.frame']} src={src} loading="lazy" style={{ height }} className="w-full rounded-2xl border-0 bg-white" allow="fullscreen" />
+          <iframe ref={frame} title={w['fam.lab.frame']} src={src} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" style={{ height }} className="w-full rounded-2xl border-0 bg-white" allow="fullscreen" />
           {done && (
             <p data-lab-done className="text-sm font-bold text-emerald">
               {w['fam.lab.done']}

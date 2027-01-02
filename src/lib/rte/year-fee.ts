@@ -1,4 +1,4 @@
-import { periodKeyFor, type SessionDates } from '@/lib/fees/dues';
+import { periodKeyFor, runningPeriodKey, type SessionDates } from '@/lib/fees/dues';
 import type { Frequency } from '@/lib/fees/money';
 
 // The school's fee for a class for a school year, as the RTE claim counts it (docs/28 slice 10c, C223; C225): read
@@ -30,7 +30,11 @@ export function monthsOf(session: Pick<SessionDates, 'start_date' | 'end_date'>)
 // the class's fee structure in force on the first of the month (on the session's first day for a month it starts
 // in), each head in the months it falls due (periodKeyFor). A one-time head (an admission fee) is charged once in a
 // child's time at the school, not each year, so it never counts. Null when no version is in force in any month.
-export function yearFeeMinor(versions: readonly FeeVersion[], counted: ReadonlySet<string>, session: SessionDates): number | null {
+//
+// `use` says whether this child owes a head in a month (C696): 'starts' in the month they begin an optional head, which
+// also owes the running period. Left out, every head counts.
+export function yearFeeMinor(versions: readonly FeeVersion[], counted: ReadonlySet<string>, session: SessionDates, use?: (headId: string, month: string) => 'yes' | 'starts' | 'no'): number | null {
+  const charged = new Set<string>();
   const newestFirst = [...versions].sort((a, b) => b.effective_from.localeCompare(a.effective_from));
   let total = 0;
   let any = false;
@@ -41,7 +45,12 @@ export function yearFeeMinor(versions: readonly FeeVersion[], counted: ReadonlyS
     any = true;
     for (const item of version.items) {
       if (item.frequency === 'one_time' || !counted.has(item.head_id) || item.amount_minor <= 0) continue;
-      if (periodKeyFor(item.frequency, month, session) !== null) total += item.amount_minor;
+      const uses = use ? use(item.head_id, month) : 'yes';
+      if (uses === 'no') continue;
+      const key = periodKeyFor(item.frequency, month, session) ?? (uses === 'starts' ? runningPeriodKey(item.frequency, month, session) : null);
+      if (key === null || charged.has(`${item.head_id}:${key}`)) continue;
+      charged.add(`${item.head_id}:${key}`);
+      total += item.amount_minor;
     }
   }
   return any ? total : null;

@@ -9,6 +9,7 @@ import { findRollClash, isRollClashViolation, ROLL_RACE_TEXT } from '@/lib/stude
 import { checkDate, validationError } from '@/lib/errors/catalogue';
 import { ruleError } from '@/lib/frameworks/route';
 import { readGender } from '@/lib/students/gender';
+import { indiaDate, isIsoDate } from '@/lib/time/india';
 
 export async function GET(req: NextRequest, { params }: { params: { studentId: string } }) {
   const guard = await requireAppSession(req);
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest, { params }: { params: { studentId: s
     const student = await withTenantContext(guard.claims, async (client) => {
       const { rows } = await client.query(
         `select s.student_id, s.admission_no, s.name, s.class_id, c.name as class_name,
-                s.roll_no, s.dob::text as dob, s.gender, s.status, s.created_at, s.updated_at
+                s.roll_no, s.dob::text as dob, s.gender, s.joined_on::text as joined_on, s.status, s.created_at, s.updated_at
          from students s
          left join classes c on c.school_id = s.school_id and c.class_id = s.class_id
          where s.school_id = $1 and s.student_id = $2`,
@@ -36,7 +37,8 @@ export async function GET(req: NextRequest, { params }: { params: { studentId: s
 }
 
 // Gender: the office only (C222, C224), Aadhaar's set or "not given" (src/lib/students/gender.ts).
-const EDITABLE_FIELDS = ['name', 'admissionNo', 'classId', 'rollNo', 'dob', 'gender'] as const;
+// The joining date (C696): the principal and the school admin, who are the only writers here; empty is "already here".
+const EDITABLE_FIELDS = ['name', 'admissionNo', 'classId', 'rollNo', 'dob', 'gender', 'joinedOn'] as const;
 const COLUMN_FOR: Record<(typeof EDITABLE_FIELDS)[number], string> = {
   name: 'name',
   admissionNo: 'admission_no',
@@ -44,6 +46,7 @@ const COLUMN_FOR: Record<(typeof EDITABLE_FIELDS)[number], string> = {
   rollNo: 'roll_no',
   dob: 'dob',
   gender: 'gender',
+  joinedOn: 'joined_on',
 };
 
 // Status is deliberately not accepted here -- same reason as POST /students:
@@ -71,6 +74,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { studentId:
         const problem = checkDate(body.dob, 'dob', { notAfter: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()) });
         if (problem) return NextResponse.json(problem, { status: 400 });
       }
+      // At most a year ahead: a child admitted for next session.
+      if (field === 'joinedOn' && body.joinedOn && !(typeof body.joinedOn === 'string' && isIsoDate(body.joinedOn) && Date.parse(body.joinedOn) - Date.parse(indiaDate()) <= 366 * 86_400_000)) return ruleError(400, 'not_sent_properly');
       if (field === 'gender') {
         const g = readGender(body.gender, guard.claims.role);
         if (!g.ok) return g.reason === 'not_allowed' ? ruleError(403, 'not_allowed') : ruleError(400, 'not_sent_properly');
@@ -107,7 +112,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { studentId:
       const result = await client.query(
         `update students set ${setClauses.join(', ')}
          where school_id = $${values.length - 1} and student_id = $${values.length}
-         returning student_id, admission_no, name, class_id, roll_no, dob::text as dob, gender, status, updated_at`,
+         returning student_id, admission_no, name, class_id, roll_no, dob::text as dob, gender, joined_on::text as joined_on, status, updated_at`,
         values
       );
       assertRowsAffected(result, `student ${params.studentId} update matched 0 rows`);

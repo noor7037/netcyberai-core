@@ -1,3 +1,4 @@
+import { entriesWithPaidSql, feeIsOverdueSql } from '@/lib/fees/overdue';
 import type { Sql } from '@/lib/jobs/types';
 import { LOW_ATTENDANCE, type SchoolInsight } from '@/lib/control/insights';
 
@@ -223,8 +224,9 @@ export async function loadLearningPatterns(db: Sql): Promise<LearningPatterns> {
        from (select lower(sub.name) as k, min(sub.name) as name from subjects sub ${SUBJECT_JOIN} group by 1) k`
     ),
     db.query(
-      `select case when d <= 30 then 0 when d <= 60 then 1 when d <= 90 then 2 else 3 end as b, sum(amount_minor) as amount, count(distinct student_id) as children
-       from (select amount_minor, student_id, greatest(${TODAY} - due_date, 0) as d from fees_ledger where ${LIVE} and status = 'overdue') x group by 1`
+      `select case when d <= 30 then 0 when d <= 60 then 1 when d <= 90 then 2 else 3 end as b, sum(owed) as amount, count(distinct student_id) as children
+       from (select x.amount_minor - x.paid as owed, x.student_id, greatest(${TODAY} - x.due_date, 0) as d
+               from (${entriesWithPaidSql(`where l.${LIVE}`)}) x where ${feeIsOverdueSql('x.')} and x.amount_minor > x.paid) o group by 1`
     ),
     db.query(
       `select to_char(created_at at time zone 'Asia/Kolkata', 'YYYY-MM') as m, count(*) as n from students

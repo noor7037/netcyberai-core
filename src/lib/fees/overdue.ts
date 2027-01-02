@@ -15,6 +15,10 @@ export const INDIA_TODAY_SQL = `(now() at time zone 'Asia/Kolkata')::date`;
 export const feeIsOverdueSql = (alias = ''): string => `(${alias}status::text = 'overdue' or (${alias}status::text in ('pending', 'partial') and ${alias}due_date < ${INDIA_TODAY_SQL}))`;
 // Something still owed and not yet past its date.
 export const feeIsPendingSql = (alias = ''): string => `(${alias}status::text in ('pending', 'partial') and ${alias}due_date >= ${INDIA_TODAY_SQL})`;
+// A UPI payment the family has reported and the school has not decided yet covers this due (C695): no late fee, no
+// reminder and no correction until the school has looked in its bank.
+export const beingCheckedSql = (alias: string): string =>
+  `exists (select 1 from payment_link_lines bn join payment_reports br on br.school_id = bn.school_id and br.link_id = bn.link_id where bn.school_id = ${alias}.school_id and bn.fee_id = ${alias}.fee_id and br.status in ('reported', 'awaiting_principal'))`;
 
 export type FeesSummary = {
   collectedMinor: number; // money received, on fully and partly paid entries alike
@@ -36,11 +40,15 @@ type Sql = { query: (text: string, params?: unknown[]) => Promise<{ rows: Record
 // school: the entries are asked for by school, as every other number is, so
 // the answer is one school's whoever asks (a nightly job or a check running
 // as the platform role is not narrowed by row level security).
-export const ENTRIES_WITH_PAID = `select l.fee_id, l.status, l.due_date, l.amount_minor,
+// Control counts every live school at once (C714): it names them with its own `where` on `l`.
+export const entriesWithPaidSql = (where: string): string => `select l.fee_id, l.school_id, l.student_id, l.status, l.due_date, l.amount_minor,
               case when l.status::text = 'paid' then l.amount_minor
                    when l.status::text = 'waived' then 0
-                   else least(l.amount_minor, greatest(0, coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0))) end as paid
-         from fees_ledger l where l.school_id = $1`;
+                   else least(l.amount_minor, greatest(0, coalesce((select sum(p.amount_minor) from payments p where p.school_id = l.school_id and p.fee_id = l.fee_id), 0))) end as paid
+         from fees_ledger l ${where}`;
+export const ENTRIES_WITH_PAID = entriesWithPaidSql(`where l.school_id = $1`);
+// What share of the money asked for has come in, per cent; a waived fee is no longer asked for. Null when nothing is.
+export const COLLECTED_SHARE_SQL = `round(100.0 * sum(x.paid) / nullif(sum(x.amount_minor) filter (where x.status::text <> 'waived'), 0))`;
 
 // The school's fee entries by status. In a school session row level security
 // also decides which roles see any of them (the finance roles).

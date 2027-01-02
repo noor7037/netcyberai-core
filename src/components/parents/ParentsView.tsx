@@ -27,7 +27,7 @@ type Detail = {
   requests: { request_id: string; child: string; type: string; status: string; created_at: string }[] | null;
   mayEdit: boolean;
 };
-const STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed'];
+const STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed', 'withdrawn'];
 // The tabs of one guardian (C578): the children and their consent first; the Family app and the data requests when the person may see them.
 type GuardianTab = 'children' | 'familyApp' | 'requests';
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';

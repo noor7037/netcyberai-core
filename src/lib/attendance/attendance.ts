@@ -1,9 +1,11 @@
 import type { PoolClient } from 'pg';
+import { mayBeMarkedOn, onRollOn } from '@/lib/students/on-roll';
 import type { StaffRole } from '@/lib/auth/types';
 import { writeAttendanceAudit, writeAuditLog } from '@/lib/audit/log';
 import { assertRowsAffected } from '@/lib/db/rows';
 import { jobQueue } from '@/lib/jobs/pg-queue';
 import { queueWhatsAppMessage } from '@/lib/whatsapp/gate';
+import { FREE_EDIT_WINDOW_MINUTES, messagesForMark } from '@/lib/attendance/absence-messages';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 
@@ -26,7 +28,7 @@ export const LEAVE_CODES = ['sick', 'family', 'school_activity', 'other'] as con
 export type LeaveCode = (typeof LEAVE_CODES)[number];
 export type AttendanceStatus = (typeof ATTENDANCE_STATUSES)[number];
 
-export const FREE_EDIT_WINDOW_MINUTES = 10;
+export { FREE_EDIT_WINDOW_MINUTES };
 
 export class PeriodLockedError extends Error {}
 export class CorrectionNoteRequiredError extends Error {}
@@ -69,7 +71,7 @@ export async function getAttendanceRoster(
      from students s
      left join attendance a
        on a.school_id = s.school_id and a.student_id = s.student_id and a.date = $2
-     where s.school_id = $1 and s.class_id = $3 and s.status in ('active', 'pending_consent')
+     where s.school_id = $1 and s.class_id = $3 and ${onRollOn('s', '$2::date')}
      order by s.name asc`,
     [params.schoolId, params.date, params.classId, params.today]
   );
@@ -88,48 +90,18 @@ export interface MarkAttendanceResult {
 }
 
 // 04_SYSTEM_DESIGN_PRD.md Sec3.2's own flow: capture -> ... -> consent +
-// eligibility gate -> 1-on-1 WhatsApp dispatch. Task 2's own
-// consolidated text confirms operational_communication (not
-// daily_pulse) is the purpose that applies here -- checked live
-// against ConsentPanel.tsx's own purpose list, Prompt G:
-// "operational_communication: Fee notices, receipts, absence alerts,
-// notices." The dedupe key is scoped to the attendance row itself, not
-// the specific status-change event, so a student corrected away from
-// and back to absent on the same day still only ever notifies once.
-// One send per linked guardian -- consent eligibility in this schema
-// is a per-student, not per-guardian, property (Prompt G's
-// isPurposeGranted checks (school, student, purpose) only), so once a
-// student is eligible every linked guardian with a phone number on
-// file is notified.
-async function notifyGuardiansOfAbsence(
+// eligibility gate -> 1-on-1 WhatsApp dispatch. operational_communication
+// (not daily_pulse) is the purpose that applies: "Fee notices, receipts,
+// absence alerts, notices." Which messages a mark calls for, and why a wrong
+// tap does not reach a parent, is in absence-messages.ts (C713).
+async function tellGuardians(
   client: PoolClient,
-  params: { schoolId: string; attendanceId: string; studentId: string }
+  mark: { schoolId: string; attendanceId: string; studentId: string },
+  status: AttendanceStatus,
+  isNew: boolean
 ): Promise<void> {
-  const { rows: guardians } = await client.query(
-    `select p.parent_id, p.phone from parent_student_map psm
-     join parents p on p.school_id = psm.school_id and p.parent_id = psm.parent_id
-     where psm.school_id = $1 and psm.student_id = $2`,
-    [params.schoolId, params.studentId]
-  );
-  if (guardians.length === 0) return;
-  // What the message says (C184): the child's first name and the day, nothing more.
-  const { rows: about } = await client.query(
-    `select split_part(btrim(s.name), ' ', 1) as child, to_char(a.date, 'DD-MM-YYYY') as day from attendance a join students s on s.school_id = a.school_id and s.student_id = a.student_id where a.school_id = $1 and a.attendance_id = $2`,
-    [params.schoolId, params.attendanceId]
-  );
-  for (const guardian of guardians) {
-    // Queued, not sent here (C185): the job runner sends it within the minute, and quiet hours hold it, not drop it.
-    await queueWhatsAppMessage(client, jobQueue, {
-      schoolId: params.schoolId,
-      studentId: params.studentId,
-      purpose: 'operational_communication',
-      toPhone: guardian.phone,
-      templateName: 'attendance_absence_notification',
-      templateParams: { child: about[0]?.child ?? '', date: about[0]?.day ?? '' },
-      dedupeKey: `attendance_absence:${params.attendanceId}:${guardian.parent_id}`,
-      parentId: guardian.parent_id,
-    });
-  }
+  // Queued, not sent here (C185): the job runner sends it when its time comes, and quiet hours hold it, not drop it.
+  for (const m of await messagesForMark(client, mark, status, isNew)) await queueWhatsAppMessage(client, jobQueue, m);
 }
 
 // Daily marking only ever INSERTs -- a student already marked for this
@@ -156,8 +128,8 @@ export async function markAttendance(
   // Only this class's own students are marked under this class: the
   // attendance policy trusts the row's class, so the row must tell the truth.
   const { rows: members } = await client.query(
-    `select student_id from students where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent') and student_id = any($3::uuid[])`,
-    [params.schoolId, params.classId, params.entries.map((e) => e.studentId)]
+    `select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and s.student_id = any($3::uuid[]) and ${mayBeMarkedOn('s', '$4::date')}`,
+    [params.schoolId, params.classId, params.entries.map((e) => e.studentId), params.date]
   );
   const inClass = new Set(members.map((r) => r.student_id as string));
   const entries = params.entries.filter((e) => inClass.has(e.studentId));
@@ -204,7 +176,7 @@ export async function markAttendance(
     inserted = insertedRows.map((r) => r.student_id as string);
     for (const row of insertedRows) {
       if (row.status === 'absent') {
-        await notifyGuardiansOfAbsence(client, { schoolId: params.schoolId, attendanceId: row.attendance_id, studentId: row.student_id });
+        await tellGuardians(client, { schoolId: params.schoolId, attendanceId: row.attendance_id, studentId: row.student_id }, 'absent', true);
       }
     }
   }
@@ -337,8 +309,8 @@ export async function correctAttendance(
   );
   assertRowsAffected(result, 'attendance correction affected 0 rows -- RLS likely denied it silently');
 
-  if (params.newStatus === 'absent') {
-    await notifyGuardiansOfAbsence(client, { schoolId: params.schoolId, attendanceId: params.attendanceId, studentId: before.student_id });
+  if (params.newStatus !== before.status) {
+    await tellGuardians(client, { schoolId: params.schoolId, attendanceId: params.attendanceId, studentId: before.student_id }, params.newStatus, false);
   }
 
   // The note's words go beside the audit row (attendance_change_reasons), never into it (C224).
@@ -397,7 +369,7 @@ export async function officeCorrectAttendance(
   const reason = params.reason.trim();
   if (!reason) return { ok: false, reason: 'reason_required' };
   if (!withinCorrectionWindow(params.date, params.today, await correctionWindowDays(client, actor.schoolId))) return { ok: false, reason: 'outside_window' };
-  const student = (await client.query(`select class_id from students where school_id = $1 and student_id = $2 and status in ('active', 'pending_consent') and class_id is not null`, [actor.schoolId, params.studentId])).rows[0];
+  const student = (await client.query(`select s.class_id from students s where s.school_id = $1 and s.student_id = $2 and s.class_id is not null and ${mayBeMarkedOn('s', '$3::date')}`, [actor.schoolId, params.studentId, params.date])).rows[0];
   if (!student) return { ok: false, reason: 'unknown_student' };
 
   const before = (await client.query(`select attendance_id, status, leave_code from attendance where school_id = $1 and student_id = $2 and date = $3`, [actor.schoolId, params.studentId, params.date])).rows[0] ?? null;
@@ -473,7 +445,7 @@ export async function decideCorrectionRequest(
       `insert into attendance (school_id, class_id, date, student_id, status, leave_code, marked_by)
        select $1, $2, $3, s.student_id, n.status, case when n.status = 'leave' then n.leave_code end, $4
          from unnest($5::uuid[], $6::text[], $7::text[]) as n(student_id, status, leave_code)
-         join students s on s.school_id = $1 and s.student_id = n.student_id and s.class_id = $2 and s.status in ('active', 'pending_consent')
+         join students s on s.school_id = $1 and s.student_id = n.student_id and s.class_id = $2 and ${mayBeMarkedOn('s', '$3::date')}
        on conflict (school_id, student_id, date) do nothing
        returning student_id`,
       [actor.schoolId, request.class_id, request.for_date, request.requested_by, entries.map((e) => e.studentId), entries.map((e) => e.status), entries.map((e) => (typeof e.leaveCode === 'string' ? e.leaveCode : null))]

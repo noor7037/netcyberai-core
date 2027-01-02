@@ -180,9 +180,24 @@ describe('the late fee', () => {
   });
 });
 
+describe('a UPI payment the family reported and the school has not decided (C695)', () => {
+  it('no late fee while it waits; once the school does not find it, the next night raises it', async () => {
+    const fee = (await db.pg.query(`insert into fees_ledger (school_id, student_id, amount_minor, due_date) values ($1, $2, 30000, '2099-07-20') returning fee_id`, [A, S.asha])).rows[0].fee_id;
+    const link = (await db.pg.query(`insert into payment_links (school_id, student_id, token, amount_minor, created_by, expires_at) values ($1, $2, $3, 30000, $4, now() + interval '7 days') returning link_id`, [A, S.asha, 'n'.repeat(40), ACCOUNTANT])).rows[0].link_id;
+    await db.pg.query(`insert into payment_link_lines (school_id, link_id, fee_id, amount_minor) values ($1, $2, $3, 30000)`, [A, link, fee]);
+    await db.pg.query(`insert into payment_reports (school_id, link_id, utr, amount_minor) values ($1, $2, '123456789012', 30000)`, [A, link]);
+    const late = async () => (await db.pg.query(`select 1 from fees_ledger where late_fee_for = $1`, [fee])).rows.length;
+    await nightAt('2099-07-28T19:00:00Z'); // 29 July: past the days of grace
+    expect(await late()).toBe(0);
+    await db.pg.query(`update payment_reports set status = 'not_found', decided_by = $1, decided_at = now()`, [PRINCIPAL]);
+    await nightAt('2099-07-29T19:00:00Z');
+    expect(await late()).toBe(1);
+  });
+});
+
 describe('who may do what', () => {
   it('the fee desk reads its own school’s nightly results and writes none; a teacher and another school read none', async () => {
-    expect((await as(accountant, (c) => c.query(`select 1 from fee_status_runs`))).rows.length).toBe(5);
+    expect((await as(accountant, (c) => c.query(`select 1 from fee_status_runs`))).rows.length).toBe(7);
     expect((await as(teacher, (c) => c.query(`select 1 from fee_status_runs`))).rows).toEqual([]);
     expect((await as(principalB, (c) => c.query(`select distinct school_id from fee_status_runs`))).rows).toEqual([{ school_id: B }]);
     await expect(as(principal, (c) => c.query(`insert into fee_status_runs (school_id, run_date, marked_overdue, late_fees_raised, late_fee_minor, problems, balance_minor) values ($1, '2099-08-01', 0, 0, 0, 0, 0)`, [A]))).rejects.toThrow(/permission denied/);

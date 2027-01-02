@@ -6,7 +6,7 @@ import { coAreasOf, coScholasticOf, CO_SCHOLASTIC_OFFICE } from './co-scholastic
 import { EXAM_READERS, EXAM_RUNNERS, papersOf, type Actor, type PaperSummary } from './exams';
 import { roundPercent } from './grading';
 import { ownRecognition, paperPercent, type EarlierExam, type OwnRecognition } from './own-progress';
-import { ON_ROLL, ROLL_ORDER, type Mark, type MarkKind, type PaperComponent } from './papers';
+import { examRoll, type Mark, type MarkKind, type PaperComponent } from './papers';
 import { queueReportCards, type EnqueueLike } from './report-card-queue';
 import type { CoScholastic, GradingScheme } from './scheme';
 import { schemeInForce } from './schemes';
@@ -108,10 +108,7 @@ export async function reportCardsScreen(db: Sql, actor: Actor, examId: string, c
   if (!exam) return null;
   const papers = (await papersOf(db, actor.schoolId, [examId])).filter((p) => p.classId === classId);
   if (!papers.length) return null;
-  const roll = (await db.query(
-    `select s.student_id, s.name, s.roll_no from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL} order by ${ROLL_ORDER}`,
-    [actor.schoolId, classId]
-  )).rows;
+  const roll = await examRoll(db, examId, classId);
   const remarks = new Map(
     (await db.query(`select student_id, remark from report_remarks where school_id = $1 and exam_id = $2 and class_id = $3`, [actor.schoolId, examId, classId])).rows.map((r) => [r.student_id as string, r.remark as string])
   );
@@ -325,7 +322,7 @@ export async function saveRemarks(db: Sql, actor: Actor, examId: string, classId
   if (!(await isClassTeacher(db, classId))) return { ok: false, reason: 'not_allowed' };
   if (await publicationInForce(db, actor.schoolId, examId, classId)) return { ok: false, reason: 'published' };
   if (!Array.isArray(raw) || raw.length < 1 || raw.length > 200) return { ok: false, reason: 'remarks' };
-  const roll = new Set((await db.query(`select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL}`, [actor.schoolId, classId])).rows.map((r) => r.student_id as string));
+  const roll = new Set((await examRoll(db, examId, classId)).map((c) => c.student_id));
   const writes: { studentId: string; remark: string }[] = [];
   const clears: string[] = [];
   const seen = new Set<string>();

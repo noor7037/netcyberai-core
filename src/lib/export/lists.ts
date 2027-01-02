@@ -95,7 +95,7 @@ async function readList(db: PoolClient, schoolId: string, list: ExportList, lang
   }
   const { rows } = await db.query(
     `select c.name, c.grade, c.section, u.display_name as class_teacher,
-            (select count(*)::int from students s where s.school_id = c.school_id and s.class_id = c.class_id) as students
+            (select count(*)::int from students s where s.school_id = c.school_id and s.class_id = c.class_id and s.status in ('active', 'pending_consent')) as students
        from classes c
        left join users u on u.school_id = c.school_id and u.user_id = c.class_teacher_id
       where c.school_id = $1

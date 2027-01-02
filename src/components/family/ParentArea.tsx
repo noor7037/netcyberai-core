@@ -475,14 +475,16 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                             <SchoolText text={c.name} />
                           </p>
                           <div className="grid grid-cols-2 gap-2">
-                            <ParentTile
-                              data-tile="attendance"
-                              tint="mint"
-                              icon="calendar"
-                              label={w['fam.parent.ov.attendance']}
-                              value={c.attendance ? `${c.attendance.present}/${c.attendance.marked}` : '–'}
-                              lines={[c.attendance ? fill(w['fam.school.present'], { present: c.attendance.present, marked: c.attendance.marked }) : w['fam.parent.ov.attendanceNone'], from]}
-                            />
+                            {!c.left && (
+                              <ParentTile
+                                data-tile="attendance"
+                                tint="mint"
+                                icon="calendar"
+                                label={w['fam.parent.ov.attendance']}
+                                value={c.attendance ? `${c.attendance.present}/${c.attendance.marked}` : '–'}
+                                lines={[c.attendance ? fill(w['fam.school.present'], { present: c.attendance.present, marked: c.attendance.marked }) : w['fam.parent.ov.attendanceNone'], from]}
+                              />
+                            )}
                             <ParentTile
                               data-tile="fees"
                               tint="butter"
