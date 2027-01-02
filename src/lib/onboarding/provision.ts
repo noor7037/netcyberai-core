@@ -488,7 +488,7 @@ export async function provisionSchool(
     const stateName = INDIAN_STATES.find((s) => s.code === input.stateCode)?.name ?? '';
     const { rows } = await db.query(
       `insert into schools (name, address, board, tenant_type, jurisdiction) values ($1, $2, $3::board_type, 'school', $4) returning school_id`,
-      [input.schoolName, [input.city, stateName].filter(Boolean).join(', '), BOARD_TYPE[input.boardId] ?? 'OTHER', input.stateCode]
+      [input.schoolName, [input.city, stateName].filter(Boolean).join(', '), BOARD_TYPE[input.boardId] ?? (input.boardId.startsWith('st-') ? 'STATE' : 'OTHER'), input.stateCode]
     );
     schoolId = rows[0].school_id as string;
     await writeAuditLog(db, { schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'school.create', targetType: 'schools', targetId: schoolId, afterState: { provisioned: true } });

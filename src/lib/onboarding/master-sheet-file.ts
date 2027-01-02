@@ -205,7 +205,7 @@ const README: Record<SheetScope, string[]> = {
 };
 
 const listValues = (boards: readonly SheetBoard[]): Record<SheetList, string[]> => ({
-  boards: boards.map((b) => b.boardId),
+  boards: boards.map((b) => b.name),
   states: INDIAN_STATES.map((s) => s.name),
   grades: [...PROVISION_GRADES],
   sections: SHEET_SECTIONS.slice(0, 8),

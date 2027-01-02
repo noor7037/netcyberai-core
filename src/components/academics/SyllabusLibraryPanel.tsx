@@ -9,9 +9,10 @@ import { tCount } from '@/lib/i18n';
 // "Use the NetCyberAI syllabus" (W14-I): above the Taught today list, the school's class and subject pairs that have no
 // syllabus map yet, with one button for all of them and one for each. The server decides what is copied (the library
 // for the school's recorded board, class and subject); this only shows what it says. When something is copied it tells
-// the list below (the 'syllabus-changed' event) to read again.
+// the list below (the 'syllabus-changed' event) to read again. Where the school's own board has no chapters here, the
+// NCERT book's are offered under their own name and their own button (C721).
 
-type Pair = { classId: string; className: string; subjectId: string; subjectName: string; status: 'available' | 'has_units' | 'no_match'; units: number };
+type Pair = { classId: string; className: string; subjectId: string; subjectName: string; status: 'available' | 'ncert' | 'has_units' | 'no_match'; units: number };
 type Named = { classId: string; className: string; subjectId: string; subjectName: string };
 type Run = { copied: (Named & { units: number })[]; leftAlone: (Named & { units: number })[]; noMatch: Named[]; unitsCopied: number };
 
@@ -21,7 +22,7 @@ const TAP = 'min-h-[48px] rounded-md px-4 text-sm font-semibold focus-visible:ou
 export function SyllabusLibraryPanel() {
   const { t, lang } = useT();
   const toast = useToast();
-  const [plan, setPlan] = useState<{ board: string | null; pairs: Pair[] } | null>(null);
+  const [plan, setPlan] = useState<{ board: string | null; boardName: string | null; pairs: Pair[] } | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -35,9 +36,9 @@ export function SyllabusLibraryPanel() {
     void load();
   }, [load]);
 
-  async function copy(only?: Pair) {
+  async function copy(only?: Pair, from: 'board' | 'ncert' = only?.status === 'ncert' ? 'ncert' : 'board') {
     setBusy(true);
-    const res = await fetch('/api/app/syllabus/library', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(only ? { classId: only.classId, subjectId: only.subjectId } : {}) }).catch(() => null);
+    const res = await fetch('/api/app/syllabus/library', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from, ...(only ? { classId: only.classId, subjectId: only.subjectId } : {}) }) }).catch(() => null);
     const body = (await res?.json().catch(() => null)) ?? {};
     setBusy(false);
     if (!res?.ok) {
@@ -51,9 +52,10 @@ export function SyllabusLibraryPanel() {
 
   if (!plan || plan.pairs.length === 0) return null;
   const waiting = plan.pairs.filter((p) => p.status === 'available');
+  const ncert = plan.pairs.filter((p) => p.status === 'ncert');
   const name = (p: Named) => ({ class: p.className, subject: p.subjectName });
   // Nothing to offer and nothing to report: every class and subject already has its syllabus.
-  if (waiting.length === 0 && !run && plan.pairs.every((p) => p.status === 'has_units')) return null;
+  if (waiting.length === 0 && ncert.length === 0 && !run && plan.pairs.every((p) => p.status === 'has_units')) return null;
 
   return (
     <section lang={lang} data-syllabus-library aria-labelledby="syllabus-library-title" className="mb-4 flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
@@ -62,7 +64,7 @@ export function SyllabusLibraryPanel() {
           {t('syllab.lib.title')}
         </h2>
         <p className="text-sm text-slate/70">{t('syllab.lib.purpose')}</p>
-        {plan.board && <p className="text-sm font-semibold text-slate">{t('syllab.lib.board', { board: plan.board.toUpperCase() })}</p>}
+        {plan.board && <p className="text-sm font-semibold text-slate">{t('syllab.lib.board', { board: plan.boardName ?? plan.board.toUpperCase() })}</p>}
       </div>
 
       {!plan.board ? (
@@ -71,19 +73,29 @@ export function SyllabusLibraryPanel() {
         </p>
       ) : (
         <>
-          <button type="button" data-library-all disabled={busy || waiting.length === 0} onClick={() => void copy()} className={`${TAP} self-start bg-sapphire text-white`}>
-            {t('syllab.lib.all')}
-          </button>
+          {(waiting.length > 0 || ncert.length === 0) && (
+            <button type="button" data-library-all disabled={busy || waiting.length === 0} onClick={() => void copy()} className={`${TAP} self-start bg-sapphire text-white`}>
+              {t('syllab.lib.all')}
+            </button>
+          )}
+          {ncert.length > 0 && (
+            <div data-library-ncert className="flex flex-col items-start gap-2 rounded-md bg-off-white p-3">
+              <p className="max-w-prose text-sm text-slate">{t('c721.ncert.how')}</p>
+              <button type="button" data-library-ncert-all disabled={busy} onClick={() => void copy(undefined, 'ncert')} className={`${TAP} ${waiting.length > 0 ? 'border border-sapphire bg-white text-sapphire' : 'bg-sapphire text-white'}`}>
+                {tCount(lang, 'c721.ncert.all', ncert.length)}
+              </button>
+            </div>
+          )}
           <ul className="flex flex-col gap-2">
             {plan.pairs.map((p) => (
               <li key={`${p.classId}:${p.subjectId}`} data-library-pair={p.status} className="flex flex-wrap items-center gap-2 text-sm text-slate">
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                   <span className="font-semibold">{`${p.className} · ${p.subjectName}`}</span>
-                  <span className="ml-2 text-slate/70">{p.status === 'available' ? t('syllab.lib.state.available') : p.status === 'has_units' ? tCount(lang, 'syllab.lib.state.has', p.units) : t('syllab.lib.state.none')}</span>
+                  <span className="ml-2 text-slate/70">{p.status === 'available' ? t('syllab.lib.state.available') : p.status === 'ncert' ? t('c721.ncert.state') : p.status === 'has_units' ? tCount(lang, 'syllab.lib.state.has', p.units) : t('syllab.lib.state.none')}</span>
                 </span>
-                {p.status === 'available' && (
-                  <button type="button" disabled={busy} aria-label={t('syllab.lib.oneFor', name(p))} onClick={() => void copy(p)} className={`${TAP} border border-sapphire text-sapphire`}>
-                    {t('syllab.lib.one')}
+                {(p.status === 'available' || p.status === 'ncert') && (
+                  <button type="button" disabled={busy} aria-label={t(p.status === 'ncert' ? 'c721.ncert.oneFor' : 'syllab.lib.oneFor', name(p))} onClick={() => void copy(p)} className={`${TAP} border border-sapphire text-sapphire`}>
+                    {t(p.status === 'ncert' ? 'c721.ncert.one' : 'syllab.lib.one')}
                   </button>
                 )}
               </li>

@@ -250,7 +250,6 @@ describe('Understand, end to end', () => {
     const kid = 'f5000000-0000-4000-8000-0000000000a4';
     const v = 'f5000000-0000-4000-8000-0000000000c9';
     await db.pg.exec(`
-      insert into content.boards (board_id, name_en) values ('ST-MH', 'Maharashtra board (test)');
       insert into content.syllabus_versions (version_id, board_id, class_level, subject, academic_year, version_no, status, audience, import_source, import_ref, approved_by, approved_at)
         values ('${v}', 'ST-MH', 9, 'mathematics', '2026-27', 1, 'published', 'everyone', 'repository', 'test', 'f5000000-0000-4000-8000-0000000000f1', now());
       insert into content.chapters (chapter_id, version_id, chapter_key, position, title_en, source_url, source_page, checked_on)

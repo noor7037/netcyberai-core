@@ -3467,7 +3467,7 @@ const classesStandardDone = async () => {
 // p6-9a begin
 // Boards and the grading scheme builder (C213). The seeded school records no board and has no scheme; Exams is
 // switched on for it here (the seed predates the module), and every row made is taken away afterwards.
-const CBSE_DOC = 'https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Curriculum_Sec_2025-26.pdf';
+const CBSE_DOC = 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf';
 let examsEntitlementBefore = null;
 const examsOn = async () => {
   examsEntitlementBefore = (await db.pg.query(`select enabled, source from school_module_entitlements where school_id = $1 and module_id = 'exams'`, [SCHOOL])).rows[0] ?? null;
@@ -3828,7 +3828,7 @@ const clearGrading = async () => {
 };
 // NetCyberAI has recorded CBSE in Control (C219: the board is changed in Control only); the principal sees it, read
 // only, with the words that say who records it; starts from its preset and sees its source and the gap the document
-// prints (41 to 44, as printed); moves C2 down to 41, which closes it; tries 42 (now C2) and saves version 1.
+// leaves (below 33, as printed); starts A2 at 80; tries 80 (now A2) and saves version 1.
 let gradingSeen = null;
 const gradingScheme = async (page) => {
   await clearGrading();
@@ -3841,15 +3841,15 @@ const gradingScheme = async (page) => {
   const boardPickers = await page.locator('#scheme-board, [data-scheme-board-save]').count();
   await page.locator('[data-scheme-start-preset="Classes IX-X"]').click();
   await page.locator('[data-scheme-editor]').waitFor({ timeout: 20000 });
-  const printed = await page.locator('[data-gap="41-44"][data-as-printed="yes"]').count();
+  const printed = await page.locator('[data-gap="0-32"][data-as-printed="yes"]').count();
   const documentSays = await page.locator('[data-scheme-editor] [data-scheme-document-says]').count();
   const source = await page.locator('[data-scheme-editor] [data-scheme-source] a').getAttribute('href');
-  await page.locator('#scheme-band-5-from').fill('41');
-  await page.locator('[data-gap="41-44"]').waitFor({ state: 'detached', timeout: 10000 });
+  await page.locator('#scheme-band-2-to').fill('79');
+  await page.locator('#scheme-band-1-from').fill('80');
   const gapsAfter = await page.locator('[data-scheme-editor] [data-gap]').evaluateAll((els) => els.map((e) => e.getAttribute('data-gap')).join());
   await page.locator('[data-scheme-save]').click();
   await page.locator('[data-scheme-current="1"]').waitFor({ timeout: 20000 });
-  await page.locator('#scheme-try').fill('42');
+  await page.locator('#scheme-try').fill('80');
   const tried = await page.locator('[data-scheme-try-line="grade"]').textContent();
   const passLine = await page.locator('[data-scheme-try-line="pass"]').textContent();
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -3857,19 +3857,19 @@ const gradingScheme = async (page) => {
 };
 const gradingSchemeDone = async () => {
   const { rows } = await db.pg.query(
-    `select g.version, g.made_by, g.from_preset_id = (select preset_id from board_presets where board_id = 'cbse' and level = 'Classes IX-X') as from_cbse,
-            (select b ->> 'from' from jsonb_array_elements(g.scheme -> 'bands') b where b ->> 'grade' = 'C2') as c2_from, s.board_id, s.board_set_by,
+    `select g.version, g.made_by, g.from_preset_id = (select preset_id from board_presets where board_id = 'cbse' and replaces_preset_id is not null) as from_cbse,
+            (select b ->> 'from' from jsonb_array_elements(g.scheme -> 'bands') b where b ->> 'grade' = 'A2') as a2_from, s.board_id, s.board_set_by,
             (select count(*)::int from audit_log a where a.school_id = g.school_id and a.event_action in ('grading_scheme.saved', 'school.board_set')) as audits
        from grading_schemes g join schools s on s.school_id = g.school_id where g.school_id = $1`,
     [SCHOOL]
   );
   await clearGrading();
   // The board is the one Control recorded (no school person's name on it); the principal saved the scheme only.
-  const want = [{ version: 1, made_by: PEOPLE.principal.sub, from_cbse: true, c2_from: '41', board_id: 'cbse', board_set_by: null, audits: 1 }];
+  const want = [{ version: 1, made_by: PEOPLE.principal.sub, from_cbse: true, a2_from: '80', board_id: 'cbse', board_set_by: null, audits: 1 }];
   if (JSON.stringify(rows) !== JSON.stringify(want)) throw new Error(`the grading scheme in the database: ${JSON.stringify(rows)}`);
   const seen = gradingSeen ?? {};
-  if (seen.printed !== 1 || seen.documentSays < 1 || seen.source !== CBSE_DOC || seen.gapsAfter !== '0-32' || !/is rounded to 42: grade C2\./.test(seen.tried ?? '') || !/pass mark of 33: passed/.test(seen.passLine ?? '')) throw new Error(`the grading scheme on the screen: ${JSON.stringify(seen)}`);
-  if (!/CBSE/.test(seen.boardName ?? '') || !/NetCyberAI records your school’s board, in Control/.test(seen.boardControl ?? '') || seen.boardPickers !== 0) throw new Error(`the board on the screen: ${JSON.stringify(seen)}`);
+  if (seen.printed !== 1 || seen.documentSays < 1 || seen.source !== CBSE_DOC || seen.gapsAfter !== '0-32' || !/is rounded to 80: grade A2\./.test(seen.tried ?? '') || !/pass mark of 33: passed/.test(seen.passLine ?? '')) throw new Error(`the grading scheme on the screen: ${JSON.stringify(seen)}`);
+  if (!/CBSE/.test(seen.boardName ?? '') || !/SchoolingRoot records your school’s board, in Control/.test(seen.boardControl ?? '') || seen.boardPickers !== 0) throw new Error(`the board on the screen: ${JSON.stringify(seen)}`);
 };
 // A CISCE school starts from the ICSE preset: the grades and pass mark of the Regulations, and it is asked for the
 // mark ranges they do not give. Nothing is saved.
@@ -3895,6 +3895,35 @@ const gradingCisceDone = async () => {
   await clearGrading();
   const seen = cisceSeen ?? {};
   if (saved !== 0 || !/1, 2, 3, 4, 5, 6, 7, 8, 9/.test(seen.unranged ?? '') || seen.passMark !== '33' || !/no mark ranges yet/.test(seen.tried ?? '') || seen.co !== 'SUPW and Community Service') throw new Error(`the CISCE start: saved ${saved}, ${JSON.stringify(seen)}`);
+};
+// C721: see the screens of this name.
+const NCERT_REF = 'harness-c721';
+const ncertPutBack = async () => {
+  await db.pg.exec(`set session_replication_role = replica;
+    delete from syllabus_units where school_id = '${SCHOOL}' and source = 'library' and chapter like 'NCERT chapter %';
+    delete from audit_log where school_id = '${SCHOOL}' and event_action = 'syllabus.copied_from_library';
+    delete from content.chapters where version_id in (select version_id from content.syllabus_versions where import_ref = '${NCERT_REF}');
+    delete from content.syllabus_versions where import_ref = '${NCERT_REF}';
+    update schools set board_id = null, board_set_by = null, board_set_at = null where school_id = '${SCHOOL}';
+    set session_replication_role = origin;`);
+};
+const ncertStart = (press) => async (page) => {
+  await ncertPutBack();
+  await db.pg.exec(`
+    update schools set board_id = 'st-mh' where school_id = '${SCHOOL}';
+    insert into content.syllabus_versions (version_id, board_id, class_level, subject, academic_year, version_no, status, audience, import_source, import_ref, approved_by, approved_at)
+      select gen_random_uuid(), 'CBSE', l, s, '2099-00', 1, 'published', 'everyone', 'repository', '${NCERT_REF}', '${PEOPLE.founder.sub}', now()
+        from generate_series(1, 12) l, unnest(array['mathematics', 'science', 'english', 'hindi', 'social_science']) s;
+    insert into content.chapters (version_id, chapter_key, position, title_en, source_url, source_page, checked_on)
+      select version_id, 'cbse.c' || class_level || '.' || subject || '.h' || n, n, 'NCERT chapter ' || n, 'https://ncert.nic.in/', '1', '2026-10-21'
+        from content.syllabus_versions, generate_series(1, 3) n where import_ref = '${NCERT_REF}';`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-library-ncert]').waitFor({ timeout: 20000 });
+  if (press) {
+    await page.locator('[data-library-ncert-all]').click();
+    await page.locator('[data-library-summary]').waitFor({ timeout: 20000 });
+  }
+  await page.locator('[data-syllabus-library]').scrollIntoViewIfNeeded();
 };
 // Control: the founder adds a state board and its preset, copied from a (made-up) circular with its address.
 let boardsSeen = null;
@@ -3936,7 +3965,7 @@ const controlBoardsDone = async () => {
   await clearGrading();
   const want = [{ board_by: PEOPLE.founder.sub, preset_by: PEOPLE.founder.sub, source_url: HARNESS_CIRCULAR, pass_mark: '33.00', bands: 2, notes: 1, audits: 2 }];
   if (JSON.stringify(rows) !== JSON.stringify(want)) throw new Error(`the state board in the database: ${JSON.stringify(rows)}`);
-  if (boardsSeen?.link !== HARNESS_CIRCULAR || boardsSeen?.presets !== 4) throw new Error(`the state board on the screen: ${JSON.stringify(boardsSeen)}`);
+  if (boardsSeen?.link !== HARNESS_CIRCULAR || boardsSeen?.presets !== 7) throw new Error(`the state board on the screen: ${JSON.stringify(boardsSeen)}`);
 };
 // Control → a school → Exams: the founder records the school's board.
 // W13: the four read-only school tabs; each waits for its panel's table, tiles or empty state before the picture.
@@ -8450,6 +8479,11 @@ const SCREENS = [
   ['principal', 'app-parent-ai', '/app/parent-ai', parentAiScreen, parentAiScreenDone],
   ['teacher', 'app-parents-teacher', '/app/parents', parentsTeacher, parentsTeacherDone],
   ['principal', 'app-taught-today', '/app/syllabus'],
+  // C721: a school on the Maharashtra board, which has no chapters here: what the NCERT books can start, in both
+  // languages, and after the press. The board, the made-up library and the copied chapters are put back.
+  ['principal', 'c721-ncert-start', '/app/syllabus', ncertStart(false), ncertPutBack],
+  ['principal', 'c721-ncert-start-hindi', '/app/syllabus', async (page) => { await ncertStart(false)(page); await speak('हिन्दी')(page); }, async (page) => { await ncertPutBack(); await backToEnglish(page); }],
+  ['principal', 'c721-ncert-copied', '/app/syllabus', ncertStart(true), ncertPutBack],
   ['principal', 'app-settings', '/app/settings', settingsLateFee, settingsLateFeeDone],
   // C347: Exams has settings of its own (AI marking and what families see); shown while the module is on.
   ['principal', 'app-settings-exams', '/app/settings', settingsExams, examsPutBackOnly],
@@ -8903,10 +8937,17 @@ const SCREENS = [
   ...onlineScreens({ db: { get pg() { return db.pg; } }, SCHOOL, PEOPLE, speak, backToEnglish }),
   // aq-4 end
   // w6-e begin
-  // Control → Onboarding → Provision a school (C399, C692): the four boxes as they first show; the closed part opened
+  // Control → Onboarding → Provision a school (C399, C692, C721): the five boxes as they first show; the closed part opened
   // and filled with a teacher and two children; a press with nothing typed, each problem beside its box; and a school of
   // a name already taken, which saves nothing. None of these keeps a school.
   ['founder', 'control-provision', '/control/onboarding/provision'],
+  // C721: a state is chosen, and its board stands beside CBSE and CISCE at the top of the list.
+  ['founder', 'c721-provision-board', '/control/onboarding/provision', async (page) => {
+    await page.locator('#provision-state').selectOption('IN-MH');
+    const near = await page.locator('#provision-board optgroup').first().locator('option').evaluateAll((els) => els.map((e) => e.value).join());
+    if (near !== 'cbse,st-mh,cisce') throw new Error(`the boards near the top: ${near}`);
+    await page.locator('#provision-board').selectOption('st-mh');
+  }],
   [
     'founder',
     'control-provision-open',

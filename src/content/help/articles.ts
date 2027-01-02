@@ -1374,7 +1374,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     tips: [
       { en: 'Nothing saved is ever changed. To change the scheme, press “Change the scheme” and save again: earlier versions stay on record.', hi: 'सहेजा गया कुछ भी कभी नहीं बदलता। योजना बदलनी हो तो “Change the scheme” दबाएँ और फिर से सहेजें: पुराने संस्करण रिकॉर्ड में रहते हैं।' },
-      { en: 'Presets exist for CBSE and CISCE, each copied from the board’s official document. For a state board, SchoolingRoot adds the preset from the board’s circular when your school joins.', hi: 'CBSE और CISCE के प्रीसेट हैं, हर एक बोर्ड के आधिकारिक दस्तावेज़ से लिया गया। राज्य बोर्ड के लिए, आपका स्कूल जुड़ने पर SchoolingRoot बोर्ड के परिपत्र से प्रीसेट जोड़ता है।' },
+      { en: 'Presets exist for CBSE, CISCE, Gujarat and Tripura, each copied from the board’s official document. On another board, press “Start empty” and enter your board’s table, or raise a ticket with the board’s circular and SchoolingRoot adds the preset.', hi: 'CBSE, CISCE, गुजरात और त्रिपुरा के प्रीसेट हैं, हर एक बोर्ड के आधिकारिक दस्तावेज़ से लिया गया। किसी और बोर्ड के लिए “Start empty” दबाकर अपने बोर्ड की तालिका भरें, या बोर्ड के परिपत्र के साथ टिकट बनाएँ और SchoolingRoot प्रीसेट जोड़ देता है।' },
       { en: 'A percent in no band gets no grade, never the nearest one. The academic coordinator can read the scheme; only the principal and the school admin change it.', hi: 'जो प्रतिशत किसी बैंड में नहीं, उसे कोई ग्रेड नहीं मिलता, सबसे पास वाला भी नहीं। एकेडमिक कोऑर्डिनेटर योजना पढ़ सकते हैं; बदलते सिर्फ़ प्रिंसिपल और स्कूल एडमिन हैं।' },
     ],
     start: { href: '/app/exams/scheme', label: { en: 'Grading scheme', hi: 'ग्रेडिंग योजना (Grading scheme)' } },

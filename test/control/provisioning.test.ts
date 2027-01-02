@@ -222,6 +222,16 @@ describe('one provision', () => {
 });
 
 describe('again', () => {
+  it('a school on its state’s board is saved as one, in both of its board fields (C721)', async () => {
+    const made = async (schoolName: string, boardId: string) => {
+      const res = await post(request({ schoolName, boardId, principal: { name: 'Asha Rao', email: `${boardId}@boards.example` }, teachers: [], studentsCsv: '' }));
+      const { result } = await res.json();
+      return (await rows(`select board::text, board_id from schools where school_id = $1`, [result.schoolId]))[0];
+    };
+    expect(await made('Hill View School', 'st-ka')).toEqual({ board: 'STATE', board_id: 'st-ka' });
+    expect(await made('Lake View School', 'nios')).toEqual({ board: 'OTHER', board_id: 'nios' });
+  });
+
   it('the same name is not made twice: the school is named for "add to the existing school"', async () => {
     const res = await post(request({ schoolName: '  sunrise   PUBLIC school ' }));
     expect(res.status).toBe(409);

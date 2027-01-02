@@ -5,16 +5,10 @@ import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
+import { BOARD_LABELS, INDIAN_STATES } from '@/lib/onboarding/states';
 
 const BOARDS = ['CBSE', 'ICSE', 'STATE', 'IB', 'OTHER'] as const;
 const TENANT_TYPES = ['school', 'coaching', 'college'] as const;
-// ISO-style country-subdivision codes. Not a hardcoded assumption that
-// every school is Haryana (that was the bug) -- an explicit, required
-// choice at onboarding. Extend this list as real schools in new
-// jurisdictions actually sign up; a plugin registry for one entry each
-// would be architecture for its own sake (Pre-F Architecture Hardening,
-// REJECTED list).
-const JURISDICTIONS = ['IN-HR', 'IN-DL', 'IN-UP', 'IN-MH', 'IN-KA'] as const;
 
 // "Tenant Created" -- the first step this prompt can act on (Lead and
 // Approved are pre-tenant, PRD §7.2). Every new row lands at
@@ -25,7 +19,7 @@ export function CreateSchoolForm() {
   const [name, setName] = useState('');
   const [board, setBoard] = useState<(typeof BOARDS)[number]>('STATE');
   const [tenantType, setTenantType] = useState<(typeof TENANT_TYPES)[number]>('school');
-  const [jurisdiction, setJurisdiction] = useState<(typeof JURISDICTIONS)[number]>('IN-HR');
+  const [jurisdiction, setJurisdiction] = useState('');
   const [status, setStatus] = useState<{ kind: 'idle' | 'saving' | 'error' | 'ok'; message?: string }>({
     kind: 'idle',
   });
@@ -55,7 +49,7 @@ export function CreateSchoolForm() {
       <Select id="school-board" label="Board" required value={board} onChange={(e) => setBoard(e.target.value as typeof board)}>
         {BOARDS.map((b) => (
           <option key={b} value={b}>
-            {b}
+            {BOARD_LABELS[b]}
           </option>
         ))}
       </Select>
@@ -74,14 +68,15 @@ export function CreateSchoolForm() {
       </Select>
       <Select
         id="school-jurisdiction"
-        label="Jurisdiction"
+        label="State"
         required
         value={jurisdiction}
-        onChange={(e) => setJurisdiction(e.target.value as typeof jurisdiction)}
+        onChange={(e) => setJurisdiction(e.target.value)}
       >
-        {JURISDICTIONS.map((j) => (
-          <option key={j} value={j}>
-            {j}
+        <option value="" />
+        {INDIAN_STATES.map((s) => (
+          <option key={s.code} value={s.code}>
+            {s.name}
           </option>
         ))}
       </Select>

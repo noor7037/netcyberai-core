@@ -18,7 +18,7 @@ export const PAGE_WORDS = {
   '/control/compliance': ['control.m6.cmp.', 'control.m6.col.', 'control.m6.loadError', 'control.m6.retry', 'control.m6.never', 'control.m6.notSaved', 'control.m6.cancel'],
   '/control/integrations': ['control.m6.int.', 'control.m6.loadError', 'control.m6.retry', 'control.m6.never', 'c692.int.'],
   '/control/billing-plans': ['billing.', 'module.'],
-  '/control/boards': ['boards.', 'fboards.', 'gs.'],
+  '/control/boards': ['boards.', 'fboards.', 'gs.', 'c721.boards.'],
   '/control/content': ['control.content.', 'control.english.', 'control.import.', 'control.queue.', 'control.video.', 'fam.english.track.'],
   '/control/content/coverage': ['control.coverage.', 'fam.subject.'],
   '/control/content/future': ['control.future.', 'fam.class.'],
@@ -38,7 +38,7 @@ export const PAGE_WORDS = {
   '/control/messaging-cost': ['cost.'],
   '/control/monitoring': ['monitoring.jobs.'],
   '/control/onboarding/applications/[applicationId]': ['onb.apps.'],
-  '/control/onboarding/provision': ['control.provision.', 'control.invite.', 'msheet.', 'c692.'],
+  '/control/onboarding/provision': ['control.provision.', 'control.invite.', 'msheet.', 'c692.', 'c721.board.'],
   '/control/leads': ['control.leads.'],
   '/control/schools/[schoolId]': [
     'billing.form.', 'billing.source.', 'boards.err.', 'boards.school.', 'branding.', 'fee.', 'gs.bands.', 'gs.board.', 'gs.comp.', 'gs.types.',

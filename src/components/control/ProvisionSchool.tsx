@@ -11,6 +11,7 @@ import type { MessageKey } from '@/lib/i18n';
 import {
   MAX_SECTIONS,
   PROVISION_GRADES,
+  boardsForState,
   inClosedPart,
   parseTeacherList,
   provisionClassNames,
@@ -20,8 +21,8 @@ import {
   type ProvisionTeacher,
 } from '@/lib/onboarding/provision-input';
 
-// Control → Onboarding → Provision a school (W6-E, C230-AU; Decision Log C399, C692). Four boxes and one button: the
-// school's name, its state, the principal's name and email. The rest already has an answer and waits in one closed part.
+// Control → Onboarding → Provision a school (W6-E, C230-AU; Decision Log C399, C692, C721). Five boxes and one button: the
+// school's name, its state, its board, the principal's name and email. The rest already has an answer and waits in one closed part.
 // The button first runs the whole provisioning and undoes it (the check); only when nothing is wrong is the same
 // request saved. Problems are shown next to their box. A name that matches a school offers to add to that school.
 
@@ -94,6 +95,12 @@ export function ProvisionSchool({ boards, states, initialSession }: { boards: Bo
   const { grades, sections, session, principal, teachers } = form;
   const classCount = provisionClassNames(grades, sections).length;
   const boardName = boards.find((b) => b.boardId === form.boardId)?.name ?? t('control.provision.school.boardChoose');
+  const nearBoards = boardsForState(boards, form.stateCode);
+  const boardOption = (b: Board) => (
+    <option key={b.boardId} value={b.boardId}>
+      {b.name}
+    </option>
+  );
   const studentRows = form.studentsCsv.split(/\r?\n/).filter((l) => l.trim()).length - 1;
   const busy = answer.kind === 'busy';
 
@@ -203,6 +210,11 @@ export function ProvisionSchool({ boards, states, initialSession }: { boards: Bo
             </option>
           ))}
         </Select>
+        <Select id="provision-board" label={t('control.provision.school.board')} required requiredText={required} value={form.boardId} onChange={(e) => change({ boardId: e.target.value })} error={wrong('board')}>
+          <option value="">{t('control.provision.school.boardChoose')}</option>
+          <optgroup label={t('c721.board.near')}>{nearBoards.first.map(boardOption)}</optgroup>
+          <optgroup label={t('c721.board.rest')}>{nearBoards.rest.map(boardOption)}</optgroup>
+        </Select>
         <Input id="provision-principal-name" label={t('control.provision.people.principalName')} required requiredText={required} value={principal.name} onChange={(e) => change({ principal: { ...principal, name: e.target.value } })} error={wrong('principal_name')} />
         <Input id="provision-principal-email" type="email" label={t('control.provision.people.principalEmail')} required requiredText={required} value={principal.email} onChange={(e) => change({ principal: { ...principal, email: e.target.value } })} error={wrong('principal_email')} />
       </div>
@@ -214,14 +226,6 @@ export function ProvisionSchool({ boards, states, initialSession }: { boards: Bo
         <summary className="flex min-h-[44px] cursor-pointer items-center px-4 py-2 text-sm font-semibold text-sapphire">{t('c692.more')}</summary>
         <div className="flex flex-col gap-5 border-t border-slate/10 p-4">
           <div className="grid gap-4 md:grid-cols-2">
-            <Select id="provision-board" label={t('control.provision.school.board')} value={form.boardId} onChange={(e) => change({ boardId: e.target.value })} error={wrong('board')}>
-              <option value="">{t('control.provision.school.boardChoose')}</option>
-              {boards.map((b) => (
-                <option key={b.boardId} value={b.boardId}>
-                  {b.name}
-                </option>
-              ))}
-            </Select>
             <Input id="provision-city" label={t('control.provision.school.city')} value={form.city} onChange={(e) => change({ city: e.target.value })} autoComplete="address-level2" />
           </div>
 

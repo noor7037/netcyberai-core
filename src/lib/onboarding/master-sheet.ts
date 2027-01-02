@@ -53,7 +53,7 @@ export const SHEET_SECTIONS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 export const SHEET_COLUMNS: Record<SheetTab, SheetColumn[]> = {
   school: [
     { key: 'school_name', header: 'School name', required: true, example: 'e.g. Sunrise Public School' },
-    { key: 'board', header: 'Board', required: true, list: 'boards', example: 'cbse' },
+    { key: 'board', header: 'Board', required: true, list: 'boards', example: 'Central Board of Secondary Education (CBSE)' },
     { key: 'state', header: 'State', required: true, list: 'states', example: 'Karnataka' },
     { key: 'city', header: 'City', required: true, example: 'Mysuru' },
     { key: 'session', header: 'Session', example: '2026-27' },
@@ -255,7 +255,7 @@ export function parseMasterSheet(
   if (scope === 'control' && s) {
     const board = need('board').toLowerCase();
     const found = (opts.boards ?? []).find((b) => b.boardId.toLowerCase() === board || b.name.toLowerCase() === board);
-    if (board && !found) problems.push({ tab: 'school', row: sRow, column: header('school', 'board'), code: 'board', options: (opts.boards ?? []).map((b) => b.boardId) });
+    if (board && !found) problems.push({ tab: 'school', row: sRow, column: header('school', 'board'), code: 'board', options: (opts.boards ?? []).map((b) => b.name) });
     boardId = found?.boardId ?? '';
     const state = need('state').toLowerCase();
     const st = INDIAN_STATES.find((x) => x.code.toLowerCase() === state || x.name.toLowerCase() === state);

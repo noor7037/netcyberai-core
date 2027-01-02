@@ -127,7 +127,7 @@ describe('use the NetCyberAI syllabus', () => {
     // One audit row for each run, with counts only.
     const audit = await rows(`select after_state from audit_log where school_id = $1 and event_action = 'syllabus.copied_from_library' order by audit_id`, [A]);
     expect(audit).toHaveLength(2);
-    expect(audit[1].after_state).toEqual({ board_id: 'cbse', scope: 'all', class_subjects_copied: 2, units_copied: 4, left_alone: 0, no_match: 2 });
+    expect(audit[1].after_state).toEqual({ board_id: 'cbse', from: 'board', scope: 'all', class_subjects_copied: 2, units_copied: 4, left_alone: 0, no_match: 2 });
   });
 
   it('a second run copies nothing and says the class-subjects were left alone', async () => {

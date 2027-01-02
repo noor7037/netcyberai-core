@@ -42,6 +42,7 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
   const { t, tCount, lang } = useWords();
   const [boards, setBoards] = useState<ControlBoard[]>(initial);
   const [newBoard, setNewBoard] = useState({ boardId: '', name: '' });
+  const [added, setAdded] = useState('');
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -95,6 +96,57 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
 
   const bandsLine = (p: ControlPreset) => p.bands.map((b) => (typeof b.from === 'number' && typeof b.to === 'number' ? t('gs.bands.line', { grade: b.grade, from: num(b.from), to: num(b.to) }) : t('gs.bands.lineNoRange', { grade: b.grade })) + (b.meaning ? ` (${b.meaning})` : '')).join(', ');
 
+  // A board with a grade table or a school, or just added here, is always shown; the others wait, folded, for their first school (C721).
+  const inUse = (b: ControlBoard) => b.presets.length > 0 || b.schools > 0 || b.boardId === added;
+  const open = boards.filter(inUse);
+  const waiting = boards.filter((b) => !inUse(b));
+  const boardItem = (b: ControlBoard) => (
+    <li key={b.boardId} data-board={b.boardId} className="flex flex-col gap-3 rounded-md border border-slate/10 p-3">
+      <div>
+        <p className="text-base font-bold">{b.name}</p>
+        <p className="text-slate/70">
+          {b.boardId} · {tCount('boards.schools', b.schools)}
+        </p>
+      </div>
+      {b.presets.length === 0 && <p className="text-slate/70">{t('boards.noPresets')}</p>}
+      {b.presets.map((p) => (
+        <div key={p.presetId} data-preset={p.level} data-replaced={p.replacedBy ? 'yes' : 'no'} className="flex flex-col gap-1 border-t border-slate/10 pt-3">
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="font-bold">{p.level}</span>
+            <Badge variant={p.replacedBy ? 'neutral' : 'success'}>{t(p.replacedBy ? 'boards.preset.replacedBadge' : 'boards.preset.inUse')}</Badge>
+          </p>
+          <p>{t('boards.preset.source', { title: p.sourceTitle, date: day(p.sourceReadOn) })}</p>
+          <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center self-start break-all font-semibold text-sapphire underline">
+            {p.sourceUrl}
+          </a>
+          <p>{t('boards.preset.bands', { bands: bandsLine(p) })}</p>
+          <p>{p.passMark === null ? t('gs.pass.none') : t('gs.pass.show', { passMark: num(p.passMark) })}</p>
+          {p.components.map((c) => (
+            <p key={c.key}>
+              {t('gs.comp.line', { name: c.name, kind: t(`gs.comp.kind.${c.kind}` as MessageKey), share: num(c.share) })}
+              {c.parts.length > 0 && ` · ${t('gs.comp.lineParts', { parts: c.parts.map((x) => `${x.name} ${num(x.share)}`).join(', ') })}`}
+            </p>
+          ))}
+          {p.coScholastic && <p>{t('gs.co.line', { areas: p.coScholastic.areas.join(', '), grades: p.coScholastic.grades.map((g) => g.grade).join(', '), pass: p.coScholastic.grades.filter((g) => g.pass).map((g) => g.grade).join(', ') })}</p>}
+          {p.notes.length > 0 && (
+            <ul className="flex list-disc flex-col gap-1 pl-5 text-slate/70">
+              {p.notes.map((n, i) => (
+                <li key={i}>{n.text}</li>
+              ))}
+            </ul>
+          )}
+          <p className="text-slate/70">{p.addedBy ? t('boards.preset.added', { name: p.addedBy, date: when(p.addedAt) }) : t('boards.preset.addedOn', { date: when(p.addedAt) })}</p>
+          {p.replacedAt && <p className="text-slate/70">{t('boards.preset.replaced', { date: when(p.replacedAt) })}</p>}
+          {!p.replacedBy && (
+            <button type="button" data-preset-replace className={`${TAP} self-start`} onClick={() => replace(b, p)}>
+              {t('boards.preset.replace')}
+            </button>
+          )}
+        </div>
+      ))}
+    </li>
+  );
+
   return (
     <div lang={lang} data-boards className="flex flex-col gap-4 text-sm text-slate">
       {note && (
@@ -107,53 +159,14 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
       <section className={SECTION} data-boards-list>
         <h2 className="text-base font-bold">{t('boards.list.title')}</h2>
         <ul className="flex flex-col gap-4">
-          {boards.map((b) => (
-            <li key={b.boardId} data-board={b.boardId} className="flex flex-col gap-3 rounded-md border border-slate/10 p-3">
-              <div>
-                <p className="text-base font-bold">{b.name}</p>
-                <p className="text-slate/70">
-                  {b.boardId} · {tCount('boards.schools', b.schools)}
-                </p>
-              </div>
-              {b.presets.length === 0 && <p className="text-slate/70">{t('boards.noPresets')}</p>}
-              {b.presets.map((p) => (
-                <div key={p.presetId} data-preset={p.level} data-replaced={p.replacedBy ? 'yes' : 'no'} className="flex flex-col gap-1 border-t border-slate/10 pt-3">
-                  <p className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold">{p.level}</span>
-                    <Badge variant={p.replacedBy ? 'neutral' : 'success'}>{t(p.replacedBy ? 'boards.preset.replacedBadge' : 'boards.preset.inUse')}</Badge>
-                  </p>
-                  <p>{t('boards.preset.source', { title: p.sourceTitle, date: day(p.sourceReadOn) })}</p>
-                  <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center self-start break-all font-semibold text-sapphire underline">
-                    {p.sourceUrl}
-                  </a>
-                  <p>{t('boards.preset.bands', { bands: bandsLine(p) })}</p>
-                  <p>{p.passMark === null ? t('gs.pass.none') : t('gs.pass.show', { passMark: num(p.passMark) })}</p>
-                  {p.components.map((c) => (
-                    <p key={c.key}>
-                      {t('gs.comp.line', { name: c.name, kind: t(`gs.comp.kind.${c.kind}` as MessageKey), share: num(c.share) })}
-                      {c.parts.length > 0 && ` · ${t('gs.comp.lineParts', { parts: c.parts.map((x) => `${x.name} ${num(x.share)}`).join(', ') })}`}
-                    </p>
-                  ))}
-                  {p.coScholastic && <p>{t('gs.co.line', { areas: p.coScholastic.areas.join(', '), grades: p.coScholastic.grades.map((g) => g.grade).join(', '), pass: p.coScholastic.grades.filter((g) => g.pass).map((g) => g.grade).join(', ') })}</p>}
-                  {p.notes.length > 0 && (
-                    <ul className="flex list-disc flex-col gap-1 pl-5 text-slate/70">
-                      {p.notes.map((n, i) => (
-                        <li key={i}>{n.text}</li>
-                      ))}
-                    </ul>
-                  )}
-                  <p className="text-slate/70">{p.addedBy ? t('boards.preset.added', { name: p.addedBy, date: when(p.addedAt) }) : t('boards.preset.addedOn', { date: when(p.addedAt) })}</p>
-                  {p.replacedAt && <p className="text-slate/70">{t('boards.preset.replaced', { date: when(p.replacedAt) })}</p>}
-                  {!p.replacedBy && (
-                    <button type="button" data-preset-replace className={`${TAP} self-start`} onClick={() => replace(b, p)}>
-                      {t('boards.preset.replace')}
-                    </button>
-                  )}
-                </div>
-              ))}
-            </li>
-          ))}
+          {open.map(boardItem)}
         </ul>
+        {waiting.length > 0 && (
+          <details data-boards-waiting className="rounded-md border border-slate/10">
+            <summary className="flex min-h-[44px] cursor-pointer items-center px-3 py-2 font-semibold text-sapphire">{tCount('c721.boards.waiting', waiting.length)}</summary>
+            <ul className="flex flex-col gap-3 border-t border-slate/10 p-3">{waiting.map(boardItem)}</ul>
+          </details>
+        )}
       </section>
 
       <div className="flex min-w-0 flex-col gap-4">
@@ -166,7 +179,11 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
           <Input id="board-id" label={t('boards.addBoard.id')} maxLength={40} value={newBoard.boardId} onChange={(e) => setNewBoard({ ...newBoard, boardId: e.target.value.trim().toLowerCase() })} />
           <Input id="board-name" label={t('boards.addBoard.name')} maxLength={80} value={newBoard.name} onChange={(e) => setNewBoard({ ...newBoard, name: e.target.value })} />
         </div>
-        <button type="button" data-board-add className={`${PRIMARY} self-start`} disabled={busy || !newBoard.boardId || !newBoard.name.trim()} onClick={() => void send({ action: 'board', ...newBoard }, 'boards.addBoard.done').then((ok) => ok && setNewBoard({ boardId: '', name: '' }))}>
+        <button type="button" data-board-add className={`${PRIMARY} self-start`} disabled={busy || !newBoard.boardId || !newBoard.name.trim()} onClick={() => void send({ action: 'board', ...newBoard }, 'boards.addBoard.done').then((ok) => {
+            if (!ok) return;
+            setAdded(newBoard.boardId);
+            setNewBoard({ boardId: '', name: '' });
+          })}>
           {t('boards.addBoard.save')}
         </button>
       </section>

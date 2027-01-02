@@ -73,7 +73,7 @@ type Result = { rows: any[]; rowCount: number };
 const run = (who: Who, sql: string, params: unknown[] = []) => as<Result>(who, (c) => c.query(sql, params));
 const founder = { userId: FOUNDER };
 
-const CBSE_URL = 'https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Curriculum_Sec_2025-26.pdf';
+const CBSE_URL = 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf';
 const ICSE_URL = 'https://cisce.org/wp-content/uploads/2026/01/1.-Regulations.pdf';
 const ISC_URL = 'https://cisce.org/wp-content/uploads/2026/01/1.-Regulations-1.pdf';
 const CIRCULAR_URL = 'https://example.invalid/state-board/circular-grading.pdf';
@@ -96,23 +96,26 @@ beforeAll(async () => {
 afterAll(async () => db?.stop());
 
 describe('the presets are rows, copied from each board’s document, with its URL', () => {
-  it('CBSE, Classes IX-X: the bands as printed (the gap included), the pass mark, the components and the notes', async () => {
+  it('CBSE, Classes IX-X: the bands as the 2026-27 document prints them, the pass mark, the components and the notes; it replaces the 2025-26 table', async () => {
     const boards = await as(teacher, (c) => listBoards(c)); // every school role reads them
-    expect(boards.map((b) => b.boardId)).toEqual(['cbse', 'cisce']);
+    expect(boards.map((b) => b.boardId)).toEqual(expect.arrayContaining(['cbse', 'cisce', 'st-mh', 'nios', 'ib', 'caie']));
     const cbse = presetOf(boards, 'cbse', 'Classes IX-X');
-    expect(cbse).toMatchObject({ sourceTitle: 'Secondary School Curriculum 2025–26, Classes IX–X', sourceUrl: CBSE_URL, sourceReadOn: '2026-10-14', passMark: 33, coScholastic: null, addedBy: null });
-    expect(ranges(cbse.bands)).toEqual([['A1', 91, 100], ['A2', 81, 90], ['B1', 71, 80], ['B2', 61, 70], ['C1', 51, 60], ['C2', 45, 50], ['D', 33, 40]]);
+    expect(cbse).toMatchObject({ sourceTitle: 'Secondary School Curriculum 2026–27, Part 1, Classes IX–X', sourceUrl: CBSE_URL, sourceReadOn: '2027-01-02', passMark: 33, coScholastic: null, addedBy: null });
+    expect(ranges(cbse.bands)).toEqual([['A1', 91, 100], ['A2', 81, 90], ['B1', 71, 80], ['B2', 61, 70], ['C1', 51, 60], ['C2', 41, 50], ['D', 33, 40]]);
     expect(cbse.components.map((c) => [c.kind, c.name, c.share, c.passMark, c.parts.map((p) => [p.name, p.share])])).toEqual([
       ['theory', 'Annual examination', 80, null, []],
       ['internal', 'Internal assessment', 20, null, [['Periodic assessment', 5], ['Multiple assessment', 5], ['Portfolio', 5], ['Subject enrichment', 5]]],
     ]);
     expect(cbse.notes.map((n) => n.about)).toEqual(['general', 'pass_mark', 'bands', 'grades']);
-    expect(cbse.notes.find((n) => n.about === 'pass_mark')!.text).toContain('“33 percent in total in each of these components”');
-    expect(cbse.notes.find((n) => n.about === 'pass_mark')!.text).toContain('2018 notification');
-    expect(cbse.notes.find((n) => n.about === 'bands')!.text).toContain('41 to 44, and below 33, fall in no band');
+    expect(cbse.notes.find((n) => n.about === 'pass_mark')!.text).toContain('“33% marks separately in external and internal assessments”');
+    expect(cbse.notes.find((n) => n.about === 'bands')!.text).toContain('no grade for marks below 33');
     expect(cbse.notes.find((n) => n.about === 'grades')!.text).toMatch(/Class X grades are positional.*does not offer them/);
-    // The builder shows the gap the document prints, on the scale of whole percents.
-    expect(bandProblems(schemeFromPreset(cbse)).gaps).toEqual([{ from: 0, to: 32 }, { from: 41, to: 44 }]);
+    // The builder shows the gap the document leaves, on the scale of whole percents: below the pass mark only.
+    expect(bandProblems(schemeFromPreset(cbse)).gaps).toEqual([{ from: 0, to: 32 }]);
+    // Only the newest table is offered; the older one stays on record for the schemes that started from it.
+    expect(boards.find((b) => b.boardId === 'cbse')!.presets).toHaveLength(1);
+    const kept = (await db.pg.query(`select p.source_title, n.preset_id as replaced_by from board_presets p join board_presets n on n.replaces_preset_id = p.preset_id where p.board_id = 'cbse'`)).rows;
+    expect(kept).toEqual([{ source_title: 'Secondary School Curriculum 2025–26, Classes IX–X', replaced_by: cbse.presetId }]);
   });
 
   it('CISCE: ICSE and ISC, grades 1 to 9 with their meanings and no mark ranges, pass marks 33 and 35, SUPW graded A to E', async () => {
@@ -131,18 +134,30 @@ describe('the presets are rows, copied from each board’s document, with its UR
     for (const p of [icse, isc]) expect(p.notes.find((n) => n.about === 'bands')!.text).toContain('give no mark range for the grades');
   });
 
-  it('no other board, and every preset has its document’s URL', async () => {
+  it('grade tables only for CBSE, CISCE, Gujarat and Tripura, and every one has its document’s URL', async () => {
     const all = await platform((c) => controlBoards(c));
-    expect(all.map((b) => [b.boardId, b.presets.map((p) => p.level)])).toEqual([['cbse', ['Classes IX-X']], ['cisce', ['ICSE (Class X)', 'ISC (Class XII)']]]);
-    expect(all.flatMap((b) => b.presets.map((p) => p.sourceUrl))).toEqual([CBSE_URL, ICSE_URL, ISC_URL]);
+    const inUse = all.map((b) => ({ id: b.boardId, presets: b.presets.filter((p) => p.replacedBy === null && p.replacedAt === null) })).filter((b) => b.presets.length > 0);
+    expect(Object.fromEntries(inUse.map((b) => [b.id, b.presets.map((p) => p.level)]))).toEqual({ cbse: ['Classes IX-X'], cisce: ['ICSE (Class X)', 'ISC (Class XII)'], 'st-gj': ['SSC (Class 10)'], 'st-tr': ['Madhyamik and Higher Secondary'] });
+    for (const p of inUse.flatMap((b) => b.presets)) expect(p.sourceUrl).toMatch(/^https:\/\//);
+    expect(inUse.flatMap((b) => b.presets.map((p) => p.sourceUrl))).toEqual(expect.arrayContaining([CBSE_URL, ICSE_URL, ISC_URL]));
+  });
+
+  it('Gujarat and Tripura: every mark from 0 to 100 has one grade, and D starts at the pass mark of 33', async () => {
+    const boards = await as(teacher, (c) => listBoards(c));
+    for (const id of ['st-gj', 'st-tr']) {
+      const p = boards.find((b) => b.boardId === id)!.presets[0];
+      const scheme = schemeFromPreset(p);
+      expect(bandProblems(scheme), id).toEqual({ gaps: [], overlaps: [], unranged: [] });
+      expect([p.passMark, grade(33, scheme), grade(32, scheme)], id).toMatchObject([33, { grade: 'D' }, { grade: id === 'st-gj' ? 'E1' : 'E' }]);
+    }
   });
 });
 
 describe('a school records its board', () => {
-  it('a school whose form said CBSE or ICSE starts on that board; one that said a state board has none', async () => {
+  it('a school whose form said CBSE or ICSE starts on that board; one that said a state board starts on its state’s', async () => {
     expect((await as(principal, (c) => schemeScreen(c, actor(principal))))!.board).toMatchObject({ boardId: 'cbse', setBy: null });
     expect((await as(cPrincipal, (c) => schemeScreen(c, actor(cPrincipal))))!.board).toMatchObject({ boardId: 'cisce' });
-    expect((await as(sPrincipal, (c) => schemeScreen(c, actor(sPrincipal))))!.board).toEqual({ boardId: null, name: null, setBy: null, setAt: null });
+    expect((await as(sPrincipal, (c) => schemeScreen(c, actor(sPrincipal))))!.board).toMatchObject({ boardId: 'st-hr', name: 'Board of School Education Haryana', setBy: null });
   });
 
   it('NetCyberAI records it in Control, in its own name; no school role can, in the app or the database (C219)', async () => {
@@ -165,14 +180,15 @@ describe('a school records its board', () => {
 });
 
 describe('a CBSE school starts from the CBSE preset and sees its source; it changes a band and the grade follows', () => {
-  it('starts from the preset, sees where it came from and the gap the document prints, and saves version 1', async () => {
+  it('starts from the preset, sees where it came from and the gap the document leaves, and saves version 1', async () => {
     const screen = (await as(principal, (c) => schemeScreen(c, actor(principal))))!;
     expect(screen).toMatchObject({ current: null, versions: [], mayEdit: true });
     const preset = presetOf(screen.boards, screen.board.boardId!, 'Classes IX-X');
     const draft = schemeFromPreset(preset);
     // The gaps the document prints are shown as copied from it, beside the board's own words.
-    expect(gapsAsInPreset(draft, preset.bands)).toEqual([{ from: 0, to: 32, asInPreset: true }, { from: 41, to: 44, asInPreset: true }]);
-    expect(grade(42, draft)).toMatchObject({ kind: 'no_grade', reason: 'no_band', rounded: 42 });
+    expect(gapsAsInPreset(draft, preset.bands)).toEqual([{ from: 0, to: 32, asInPreset: true }]);
+    expect(grade(42, draft)).toMatchObject({ kind: 'grade', grade: 'C2' });
+    expect(grade(20, draft)).toMatchObject({ kind: 'no_grade', reason: 'no_band', rounded: 20 });
     expect(await save(principal, draft, preset.presetId, 0)).toEqual({ ok: true, version: 1 });
     const after = (await as(coordinator, (c) => schemeScreen(c, actor(coordinator))))!;
     expect(after.mayEdit).toBe(false);
@@ -186,7 +202,7 @@ describe('a CBSE school starts from the CBSE preset and sees its source; it chan
   it('changes a band and closes the gap: a new version, the grade follows, and version 1 is kept as it was', async () => {
     const v1 = (await as(admin, (c) => schemeInForce(c, A)))!;
     const next = structuredClone(v1.scheme);
-    next.bands = next.bands.map((b) => (b.grade === 'A2' ? { ...b, from: 80 } : b.grade === 'B1' ? { ...b, to: 79 } : b.grade === 'C2' ? { ...b, from: 41 } : b));
+    next.bands = next.bands.map((b) => (b.grade === 'A2' ? { ...b, from: 80 } : b.grade === 'B1' ? { ...b, to: 79 } : b));
     next.bands.push({ from: 0, to: 32, grade: 'E', meaning: 'Needs improvement' });
     expect(await save(admin, next, v1.fromPresetId, 1)).toEqual({ ok: true, version: 2 });
     const inForce = (await as(teacher, (c) => schemeInForce(c, A)))!; // teachers read it (from 9b, the class result's grades)
@@ -442,7 +458,7 @@ describe('the routes', () => {
     expect((await call(claims(principal), () => postSchoolBoard(req('POST', `/api/control/boards/schools/${A}`, { boardId: null }), { params: { schoolId: A } }))).status).toBe(403);
     const list = await call(staff, () => getBoards(req('GET', '/api/control/boards')));
     expect(list.status).toBe(200);
-    expect(list.body.boards.map((b: { boardId: string }) => b.boardId)).toEqual(['cbse', 'cisce', 'example-state']);
+    expect(list.body.boards.map((b: { boardId: string }) => b.boardId)).toEqual(expect.arrayContaining(['cbse', 'cisce', 'example-state', 'st-hr']));
     expect(await call(staff, () => postBoards(req('POST', '/api/control/boards', { action: 'board', boardId: 'Bad Id', name: 'X' })))).toMatchObject({ status: 400, body: { code: 'board_id' } });
     expect(await call(staff, () => postBoards(req('POST', '/api/control/boards', { action: 'preset', boardId: 'example-state', level: 'Class XII', sourceTitle: 'T', sourceUrl: 'ftp://x', sourceReadOn: '2026-10-14', bands: [{ from: 0, to: 100, grade: 'P', meaning: null }] })))).toMatchObject({ status: 400, body: { code: 'source_url' } });
     expect(await call(staff, () => getSchoolBoard(req('GET', `/api/control/boards/schools/${C}`), { params: { schoolId: C } }))).toMatchObject({ status: 200, body: { board: { boardId: 'cisce' } } });
