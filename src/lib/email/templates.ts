@@ -299,7 +299,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const due = str(data, 'dueDate').split('-').reverse().join('-');
       const payUrl = typeof data.payUrl === 'string' ? data.payUrl : '';
       const lead = data.kind === 'after_7' ? `School fees of ₹${amount} were due on ${due} at ${school} and are still unpaid.` : data.kind === 'due_day' ? `School fees of ₹${amount} are due today (${due}) at ${school}.` : `School fees of ₹${amount} are due on ${due} at ${school}.`;
-      const total = typeof data.total === 'string' && data.total ? ` With other fees due soon, ₹${data.total} in all.` : '';
+      const total = typeof data.total === 'string' && data.total ? ` With the family's other fees, ₹${data.total} in all.` : '';
       const how = payUrl ? 'You can pay with any UPI app from the link below. Your receipt is issued once the school has seen the payment in its bank account.' : 'Please pay at the school office.';
       const after = 'If you have already paid, or need more time, please tell the school office. This is an automatic reminder sent by SchoolingRoot for the school.';
       return {
