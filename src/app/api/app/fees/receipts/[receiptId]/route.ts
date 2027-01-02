@@ -23,6 +23,6 @@ export async function POST(req: NextRequest, { params }: { params: { receiptId: 
     const result = await reverseReceipt(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, params.receiptId, body.reason);
     if (result.ok) return NextResponse.json(result);
     if (result.reason === 'not_allowed') return ruleError(403, 'not_allowed');
-    return jsonError(result.reason === 'not_found' ? 404 : result.reason === 'already_reversed' ? 409 : 400, 'the receipt was not reversed', { code: result.reason });
+    return jsonError(result.reason === 'not_found' ? 404 : result.reason === 'already_reversed' || result.reason === 'given_back' ? 409 : 400, 'the receipt was not reversed', { code: result.reason });
   });
 }

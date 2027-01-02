@@ -10,11 +10,11 @@ import type { MessageKey } from '@/lib/i18n';
 // or held back with the reason. Counted from the log; nothing here is estimated.
 
 type Row = { log_id: string; created_at: string; not_before?: string | null; child: string | null; guardian: string | null; phone_last4: string | null; template_name: string | null; status: string; reason: string | null; provider: string | null; delivered_at: string | null; read_at: string | null; failed_at: string | null; tries?: number; retried?: boolean; can_retry?: boolean };
-const STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed', 'held'] as const;
+const STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed', 'held', 'withdrawn'] as const;
 type State = (typeof STATES)[number];
 const stateOf = (status: string): State => (status.startsWith('blocked_') ? 'held' : (STATES as readonly string[]).includes(status) ? (status as State) : 'sent');
-const VARIANT = { queued: 'neutral', uncertain: 'warning', sent: 'neutral', delivered: 'success', read: 'success', failed: 'danger', held: 'warning' } as const;
-const TEMPLATES = ['attendance_absence_notification', 'daily_pulse', 'class_notice', 'ptm_invitation', 'ptm_booked', 'ptm_time_not_free', 'ptm_reminder', 'ptm_cancelled', 'cover_assigned', 'event_invitation', 'event_reminder', 'event_cancelled', 'complaint_received', 'complaint_escalated', 'complaint_escalated_office', 'complaint_closed', 'home_help', 'homework_follow_up'];
+const VARIANT = { queued: 'neutral', uncertain: 'warning', sent: 'neutral', delivered: 'success', read: 'success', failed: 'danger', held: 'warning', withdrawn: 'neutral' } as const;
+const TEMPLATES = ['attendance_absence_notification', 'attendance_absence_corrected', 'daily_pulse', 'class_notice', 'ptm_invitation', 'ptm_booked', 'ptm_time_not_free', 'ptm_reminder', 'ptm_cancelled', 'cover_assigned', 'event_invitation', 'event_reminder', 'event_cancelled', 'complaint_received', 'complaint_escalated', 'complaint_escalated_office', 'complaint_closed', 'home_help', 'homework_follow_up'];
 const HELD_REASONS = ['blocked_pilot', 'blocked_consent', 'blocked_budget', 'blocked_quiet_hours', 'blocked_no_template'];
 
 // `inState`: how many messages the chosen state holds over the same days (the number on its button), never cut.
@@ -94,7 +94,7 @@ export function MessagesView({ mayRead, initialState, range, initial }: { mayRea
         <button type="button" data-state-all aria-pressed={state === ''} className={`min-h-[44px] shrink-0 rounded-md border px-4 text-sm font-semibold ${state === '' ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setState('')}>
           {t('msg.state.all', { count: total })}
         </button>
-        {STATES.map((s) => (
+        {STATES.filter((s) => s !== 'withdrawn' || state === s || (data.counts[s] ?? 0) > 0).map((s) => (
           <button key={s} type="button" data-state={s} aria-pressed={state === s} className={`min-h-[44px] shrink-0 rounded-md border px-4 text-sm font-semibold ${state === s ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setState(s)}>
             {t(`msg.state.${s}` as MessageKey)} · {data.counts[s] ?? 0}
           </button>
@@ -133,7 +133,8 @@ export function MessagesView({ mayRead, initialState, range, initial }: { mayRea
                   {m.child ? t('msg.about', { child: m.child }) : ''} {m.guardian ? t('msg.to', { guardian: m.guardian, last4: m.phone_last4 ?? '' }) : m.phone_last4 ? t('msg.toNumber', { last4: m.phone_last4 }) : ''}
                 </p>
                 {s === 'uncertain' && <p className="font-semibold">{t('msg.uncertainWhy')}</p>}
-                {s === 'queued' && <p className="text-slate/70">{t('msg.queuedWhy')}</p>}
+                {s === 'queued' && <p className="text-slate/70">{t(m.template_name === 'attendance_absence_notification' ? 'msg.queuedWhy.absence' : 'msg.queuedWhy')}</p>}
+                {s === 'withdrawn' && <p className="text-slate/70">{t('msg.withdrawnWhy')}</p>}
                 {s === 'held' && <p className="font-semibold">{HELD_REASONS.includes(m.status) ? t(`msg.why.${m.status}` as MessageKey) : (m.reason ?? '')}</p>}
                 {s === 'failed' && <p className="font-semibold text-red-800">{t('msg.failedWhy')}</p>}
                 {s === 'failed' && m.reason && <p data-message-reason className="text-slate/80">{m.reason}</p>}

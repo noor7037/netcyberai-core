@@ -3,7 +3,7 @@ import { planHasFeature } from '@/lib/frameworks/plans';
 import type { Sql } from '@/lib/jobs/types';
 import { coAreasOf, coScholasticOf } from './co-scholastic';
 import { papersOf, type Actor } from './exams';
-import { ON_ROLL, ROLL_ORDER, type Mark, type MarkKind, type PaperComponent } from './papers';
+import { examRoll, type Mark, type MarkKind, type PaperComponent } from './papers';
 import { publicationInForce, REPORT_CARD_OFFICE } from './publish';
 import { childResult, weightedForClass, type ResultPaper, type Shown, type WeightedChild, type WeightedMeta } from './results';
 import type { Layout } from './scheme';
@@ -82,11 +82,7 @@ export async function reportCards(db: Sql, actor: Actor, examId: string, classId
   const kept = await publicationInForce(db, actor.schoolId, examId, classId);
   if (!kept) return { ok: false, reason: 'not_published' };
 
-  const roll = (await db.query(
-    `select s.student_id, s.name, s.roll_no, s.admission_no from students s
-      where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL} and ($3::uuid is null or s.student_id = $3::uuid) order by ${ROLL_ORDER}`,
-    [actor.schoolId, classId, studentId]
-  )).rows;
+  const roll = await examRoll(db, examId, classId, studentId);
   if (studentId !== null && !roll.length) return { ok: false, reason: 'not_found' };
   const ids = roll.map((s) => s.student_id as string);
   const markRows = (await db.query(

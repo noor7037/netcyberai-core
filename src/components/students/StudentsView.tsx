@@ -11,6 +11,7 @@ import { ChangeTimeline } from '@/components/agent/ChangeTimeline';
 import { useT } from '@/components/app-shell/LangContext';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useToast } from '@/components/ui/Toast';
 import { SiblingSuggestions } from './SiblingSuggestions';
 import { SummaryStrip, type StripItem } from './SummaryStrip';
@@ -20,6 +21,7 @@ import type { SiblingSuggestion } from '@/lib/contracts/families';
 import { ModulePage, PRIMARY_ACTION, QUIET_ACTION } from '@/components/app-ui/ModulePage';
 import { explainError } from '@/lib/errors/catalogue';
 import { sortClasses } from '@/lib/classes/class-order';
+import { leftDate } from './LeaveSchool';
 import type { MessageKey } from '@/lib/i18n';
 
 type Student = {
@@ -31,6 +33,8 @@ type Student = {
   roll_no: string | null;
   dob: string | null;
   status: 'pending_consent' | 'active' | 'inactive' | 'transferred';
+  left_on?: string | null;
+  left_reason?: string | null;
 };
 
 // A class as GET /api/app/classes gives it, in the class order (Nursery, LKG, UKG, 1 … 12, then section; C235-A).
@@ -97,6 +101,8 @@ export function StudentsView({ title, description, statusFilter, openNew = false
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [modalOpen, setModalOpen] = useState(openNew);
+  // A new admission, or a child already studying here (C696): fees read the joining date.
+  const [joined, setJoined] = useState<'new' | 'here'>('new');
   // The numbers a new student would be given (C554), shown in the form; left blank, the system gives them.
   const [next, setNext] = useState<{ admissionNo: string | null; rollNo: string | null }>({ admissionNo: null, rollNo: null });
   const loadNext = (classId: string) =>
@@ -202,6 +208,7 @@ export function StudentsView({ title, description, statusFilter, openNew = false
       classId: String(form.get('classId') ?? '') || null,
       rollNo: String(form.get('rollNo') ?? ''),
       dob: String(form.get('dob') ?? '') || null,
+      joined,
       ...(office ? { gender: String(form.get('gender') ?? '') || null } : {}),
     };
     const res = await fetch('/api/app/students', {
@@ -215,6 +222,7 @@ export function StudentsView({ title, description, statusFilter, openNew = false
       return;
     }
     closeModal();
+    setJoined('new');
     toast.show('Student added — status: pending consent', 'success');
     load();
   }
@@ -385,6 +393,13 @@ export function StudentsView({ title, description, statusFilter, openNew = false
       header: 'Status',
       render: (s) => <Badge variant={STATUS_VARIANT[s.status]}>{s.status.replace('_', ' ')}</Badge>,
     },
+    // The list of those who left says when, and why (C700).
+    ...(view === 'left'
+      ? [
+          { key: 'left_on', header: t('childLeft.col.day'), render: (s: Student) => (s.left_on ? leftDate(lang, s.left_on) : '—') },
+          { key: 'left_reason', header: t('childLeft.col.reason'), render: (s: Student) => (s.left_reason ? t(`childLeft.reason.${s.left_reason}` as MessageKey) : '—') },
+        ]
+      : []),
   ];
 
   // The strip over the roster (C578): the same counts the list's query makes, so they cannot differ from the rows. "Without a
@@ -516,6 +531,16 @@ export function StudentsView({ title, description, statusFilter, openNew = false
           </Select>
           <Input id="rollNo" name="rollNo" label="Roll number" placeholder={next.rollNo ?? undefined} helperText={next.rollNo ? t('students.next.roll', { no: next.rollNo }) : t('students.next.rollBlank')} data-next-roll />
           <Input id="dob" name="dob" label="Date of birth" type="date" />
+          <SegmentedControl
+            id="student-joined"
+            label={t('students.joined.label')}
+            value={joined}
+            onChange={setJoined}
+            options={[
+              { value: 'new', label: t('students.joined.new') },
+              { value: 'here', label: t('students.joined.here') },
+            ]}
+          />
           {office && (
             <Select id="gender" name="gender" label={t('students.gender.label')} defaultValue="not_given" data-student-gender>
               {GENDERS.map((g) => (

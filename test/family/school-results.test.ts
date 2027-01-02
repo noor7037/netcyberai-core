@@ -228,3 +228,73 @@ describe('a linked family reads its matched child’s published results (C333)',
     expect(teacher).toEqual({ papers: 4, remarks: 2 });
   });
 });
+
+describe('a child who has left keeps what was theirs (C712)', () => {
+  const day = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
+  const office = { schoolId: A, userId: PRINCIPAL, role: 'principal' as never };
+
+  it('the results, the remark and the grades stay; homework, notices, meetings and every other child stay closed', async () => {
+    const { markLeft } = await import('@/lib/students/departures');
+    const { linkedSchool, schoolNewsFor, schoolOverview, activeLinks } = await import('@/lib/family/school');
+    const before = (await linkedSchool(claims, link, [S1]))!.children[0];
+    expect(before.left).toBeNull();
+    // Something of the day for the class and for the whole school.
+    await q(`insert into class_notices (school_id, class_id, body, status, written_by, decided_by, decided_at) values ($1, null, 'Sports day on Friday.', 'sent', $2, $2, now()), ($1, $3, 'Bring a map.', 'sent', $2, $2, now())`, [A, PRINCIPAL, C6A]);
+    expect((await linkedSchool(claims, link, [S1]))!.children[0].notices).toHaveLength(2);
+
+    await asStaff('principal', PRINCIPAL)((c) => markLeft(c, office, { studentIds: [S1], leftOn: day(), reason: 'another_school' }));
+    const after = (await linkedSchool(claims, link, [S1]))!;
+    expect(after.children).toHaveLength(1);
+    expect(after.children[0].left).toEqual({ on: day() });
+    expect(after.children[0].results).toEqual(before.results);
+    expect(after.children[0].results).toHaveLength(1);
+    expect(after.children[0]).toMatchObject({ today: null, markedDays: 0, homework: null, notices: null, events: null, timetable: null, pulse: null, examSchedule: null });
+    expect(after.awaitingConsent).toBe(0);
+
+    const seen = await asGuardian(async (c) => ({
+      records: (await c.query(`select public.guardian_record_student_ids() as ids`)).rows[0].ids,
+      today: (await c.query(`select public.guardian_student_ids() as ids`)).rows[0].ids,
+      classes: (await c.query(`select public.guardian_class_ids() as ids`)).rows[0].ids,
+      marks: (await c.query(`select paper_id from marks order by paper_id`)).rows.map((r: { paper_id: string }) => r.paper_id),
+      remarks: (await c.query(`select student_id from report_remarks`)).rows.map((r: { student_id: string }) => r.student_id),
+      grades: (await c.query(`select student_id from co_scholastic_grades`)).rows.map((r: { student_id: string }) => r.student_id),
+      notices: (await c.query(`select count(*)::int as n from class_notices`)).rows[0].n,
+    }));
+    expect(seen).toEqual({ records: [S1], today: [], classes: [], marks: [PP(1), PP(2)], remarks: [S1], grades: [S1], notices: 0 });
+
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    const links = await withFamilyContext(claims, (c) => activeLinks(c, ACCOUNT));
+    const news = await schoolNewsFor(claims, links.map((l) => ({ ...l, linkedAt: '2020-01-01T00:00:00Z' })), [], []);
+    expect(news).toMatchObject({ homework: 0, notices: 0, results: 1 });
+    // The page without the PIN opens the results while the school lets children see them, and the PIN opens them when not.
+    const { childResultsFor, schoolWithoutPin } = await import('@/lib/family/school');
+    const opens = async () => (await schoolWithoutPin(claims, links, CHILD)).map((o) => [o.child.left, o.results]);
+    expect(await opens()).toEqual([[{ on: day() }, 'open']]);
+    expect((await childResultsFor(claims, links, CHILD))?.results).toEqual(before.results);
+    await q(`insert into school_settings (school_id, module_id, schema_version, setting_values, revision) values ($1, 'exams', 1, '{"children_see_results": false}', 1)`, [A]);
+    expect(await opens()).toEqual([[{ on: day() }, 'pin']]);
+    await q(`delete from school_settings where school_id = $1 and module_id = 'exams'`, [A]);
+    // Nothing is owed, so the overview has no row for the child.
+    expect(schoolOverview([{ linkId: link, school: after }], day())[0].children).toEqual([]);
+  });
+
+  it('without the school’s consent nothing of a child who has left is read', async () => {
+    const { linkedSchool } = await import('@/lib/family/school');
+    const consent = (granted: boolean) => q(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version) values ($1, $2, 'core_records', $3, 'school_attested', 'v1')`, [A, S1, granted]);
+    await consent(false);
+    expect((await linkedSchool(claims, link, [S1]))!.children).toEqual([]);
+    expect(await asGuardian(async (c) => (await c.query(`select count(*)::int as n from marks`)).rows[0].n)).toBe(0);
+    await consent(true);
+  });
+
+  it('a child who comes back has the whole day again', async () => {
+    const { bringBack } = await import('@/lib/students/departures');
+    const { linkedSchool } = await import('@/lib/family/school');
+    // The child is active again once the school holds both consents it needs.
+    await q(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version) values ($1, $2, 'operational_communication', true, 'school_attested', 'v1')`, [A, S1]);
+    expect(await asStaff('principal', PRINCIPAL)((c) => bringBack(c, office, { studentId: S1, classId: C6A, rollNo: null }))).toEqual({ ok: true, status: 'active' });
+    const back = (await linkedSchool(claims, link, [S1]))!.children[0];
+    expect(back.left).toBeNull();
+    expect(back.notices).toHaveLength(2);
+  });
+});

@@ -32,6 +32,13 @@ export const FAMILY = {
 // class's published AI-marked Mathematics paper (marking-seed.mjs), a coming exam paper, and a private report link
 // whose made-up key is fixed here (the harness's throwaway database only; it opens nothing anywhere else).
 const LINKED_CHILD = 'f0000000-0000-4000-8000-0000000fc006';
+const AHEAD_RECEIPT = '00000000-0000-4000-8000-00000000c697';
+const AHEAD_OWED = `from fees_ledger l where l.student_id = '00000000-0000-4000-8000-000000500001' and l.amount_minor > coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0)`;
+const AHEAD_ON = `insert into receipts (receipt_id, school_id, receipt_no, student_id, total_minor, method, issued_by, holds_advance)
+  select '${AHEAD_RECEIPT}', s.school_id, 'RCP-2027-90001', s.student_id, 200000 + coalesce((select sum(l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0)) ${AHEAD_OWED}), 0), 'cash', '00000000-0000-4000-8000-00000000a001', true
+    from students s where s.student_id = '00000000-0000-4000-8000-000000500001';
+  insert into payments (school_id, fee_id, amount_minor, method, receipt_id) select l.school_id, l.fee_id, l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0), 'cash', '${AHEAD_RECEIPT}' ${AHEAD_OWED};`;
+const AHEAD_OFF = `delete from payments where receipt_id = '${AHEAD_RECEIPT}'; delete from receipts where receipt_id = '${AHEAD_RECEIPT}';`;
 export const REPORT_KEY = 'HarnessReportLinkKeyMadeUp00000000000000000';
 
 // E1 (C382): Meena's talk at the market, three turns (illustrative words only), and its removal after the picture.
@@ -242,8 +249,15 @@ const PRACTICE_ON = (yes) => `${PRACTICE_OFF}
     select c.account_id, c.child_id, 'mathematics', 'u.harness.c669', 'i' || n, 'practice', 'a', true, (now() at time zone 'Asia/Kolkata')::date - n from family.children c join family.accounts a using (account_id), generate_series(1, 3) n where a.email = 'linked.family@example.org';` : ''}`;
 const FAMILY_MCP_QUERY = new URLSearchParams({ response_type: 'code', client_id: FAMILY_MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read', resource: '__BASE__/api/family/mcp' }).toString(); // __BASE__: the harness's own address, put in when the page opens
 
-export const FAMILY_SCREENS = [
+export const aaravStatus = (status, leftOn) => `alter table students disable trigger user; update students set status = '${status}', left_on = ${leftOn} where student_id = '00000000-0000-4000-8000-000000500001'; alter table students enable trigger user;`;
+const AARAV_LEFT = aaravStatus('transferred', "(now() at time zone 'Asia/Kolkata')::date - 2");
+const AARAV_BACK = aaravStatus('active', 'null');
+// The seed stores his fee as paid: unpaid for the overview, which shows a child who has left only while something is owed.
+const aaravFees = (from, to) => `update fees_ledger set status = '${to}' where student_id = '00000000-0000-4000-8000-000000500001' and status = '${from}';`;
+const FAMILY_SCREENS = [
   [null, 'family-sign-in', '/family/sign-in', {}],
+  // C694: the panel a family that was not invited sees after the right code (the two calls are answered here: the harness sends no email).
+  [null, 'family-sign-in-not-invited', '/family/sign-in', { notInvited: true, steps: [{ fill: { field: '#fam-email', value: 'new.parent@example.org' } }, { tap: 'form [type="submit"]' }, { wait: '#fam-code' }, { fill: { field: '#fam-code', value: '123456' } }, { tap: 'form [type="submit"]' }, { wait: '[data-not-invited]' }] }],
   // W15-C: the sign-out page asks first; the visit itself ends nothing.
   ['full', 'family-sign-out', '/family/sign-out', {}],
   [null, 'family-offline', '/family/offline', {}],
@@ -559,9 +573,15 @@ export const FAMILY_SCREENS = [
   ['linked', 'family-parent-school-certificates', '/family/parent#school', { parent: true, child: LINKED_CHILD, settle: '[data-school-certificates] [data-cert-download]' }],
   // W20-A: the matched child's school fees and "Pay by UPI" (the school's UPI ID, the family link's amount and the QR).
   ['linked', 'family-parent-school-fees', '/family/parent#school', { parent: true, child: LINKED_CHILD, settle: '[data-fees-pay]' }],
+  // C697: Aarav's family paid more than was owed: the dues are paid from it and ₹2,000 stays for the next fees.
+  ['linked', 'family-parent-school-fees-ahead', '/family/parent#school', { parent: true, child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-fees-ahead]', steps: [{ scroll: '[data-fees-ahead]' }], prep: AHEAD_ON, reset: AHEAD_OFF }],
   // C685: the school's part without the PIN: its row on the child's home, its page, and the way there from the PIN screen.
   ['linked', 'family-home-school', '/family', { child: LINKED_CHILD, settle: '[data-open-school]' }],
   ['linked', 'family-school-open', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-open]' }],
+  // C712: Aarav has left the school: his last day, and his results, fees and receipts as before.
+  ['linked', 'family-parent-school-left', '/family/parent#school', { parent: true, child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-left]', prep: AARAV_LEFT, reset: AARAV_BACK }],
+  ['linked', 'family-school-left', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-left]', prep: AARAV_LEFT, reset: AARAV_BACK }],
+  ['linked', 'family-parent-overview-left', '/family/parent', { parent: true, child: LINKED_CHILD, settle: '[data-overview-school]', prep: `${AARAV_LEFT} ${aaravFees('paid', 'pending')}`, reset: `${AARAV_BACK} ${aaravFees('pending', 'paid')}` }],
   // C689: what a parent tells the school (leave, a complaint, coming or not), and the school's link.
   ['linked', 'c689-leave-form', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', steps: [{ tap: '[data-leave-open]', wait: '[data-leave-form]' }] }],
   ['linked', 'c689-leave-told', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-tell-school]', reset: TOLD_BACK, steps: [{ tap: '[data-leave-open]', wait: '[data-leave-form]' }, { tap: '[data-leave-send]', wait: '[data-leave-note]' }] }],
@@ -840,6 +860,10 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
             });
           }
           if (opts.answer) await context.route('**/api/family/understand', (r) => r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: typeof opts.answer === 'function' ? opts.answer(lang) : opts.answer }));
+          if (opts.notInvited) {
+            await context.route('**/api/family/auth/code', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'sent' }) }));
+            await context.route('**/api/family/auth/verify', (r) => r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'not_invited' }) }));
+          }
           // `filesChoose`: the file door answers 409 choose_child, as it does on a phone shared by two children with none chosen.
           if (opts.filesChoose) await context.route('**/api/family/tutor/files', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'choose_child' }) }) : r.continue()));
           // `photoStore` (C519): the file door's three steps, scripted (the harness has no file store), so a photo can be
@@ -978,7 +1002,7 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           }
           page.on('pageerror', (e) => errors.push(e.message.slice(0, 160)));
           page.on('response', (r) => {
-            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && (r.url().endsWith('/api/family/voice/speak') || r.url().endsWith('/api/family/voice/call/token'))) && !(opts.chooseChild && r.status() === 409)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
+            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && (r.url().endsWith('/api/family/voice/speak') || r.url().endsWith('/api/family/voice/call/token'))) && !(opts.chooseChild && r.status() === 409) && !(opts.notInvited && r.status() === 403)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
           });
           // The report link's language is in its address (the WhatsApp message carries the guardian's).
           const address = (opts.langQuery && lang === 'hi' ? `${route}?lang=hi` : route).replace('__BASE__', encodeURIComponent(base));

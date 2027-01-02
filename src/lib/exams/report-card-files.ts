@@ -11,7 +11,7 @@ import { needsUnicode, unicodePdf } from '@/lib/pdf/unicode-pdf';
 import type { FileStorage } from '@/lib/storage/file-storage';
 import type { Actor } from './exams';
 import { roundPercent } from './grading';
-import { ON_ROLL, ROLL_ORDER } from './papers';
+import { examRoll, ROLL_ORDER } from './papers';
 import { publicationInForce, REPORT_CARD_OFFICE } from './publish';
 import { reportCards, totalOf } from './report-card';
 import { queueReportCards, REPORT_CARD_JOB, type EnqueueLike } from './report-card-queue';
@@ -67,7 +67,7 @@ async function inForce(db: Sql, actor: Actor, examId: string, classId: string): 
 export type MadeFile = 'made' | 'kept' | 'superseded';
 
 // One child's card of one publication, made once. Superseded (nothing made, the job succeeds): the class was reopened
-// or published again since, or the child is no longer on its roll.
+// or published again since, or the child is not one of the exam's children.
 export async function makeReportCardFile(db: Sql, storage: Pick<FileStorage, 'put' | 'remove'>, schoolId: string, p: { examId: string; classId: string; studentId: string; publicationId: string }): Promise<MadeFile> {
   const pub = await publicationInForce(db, schoolId, p.examId, p.classId);
   if (!pub || pub.publicationId !== p.publicationId) return 'superseded';
@@ -124,7 +124,7 @@ export type ReportCardFiles = { version: number; total: number; ready: number; w
 export async function reportCardFiles(db: Sql, actor: Actor, examId: string, classId: string): Promise<ReportCardFiles | FilesProblem> {
   const pub = await inForce(db, actor, examId, classId);
   if (typeof pub === 'string') return pub;
-  const roll = (await db.query(`select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL}`, [actor.schoolId, classId])).rows.map((r) => r.student_id as string);
+  const roll = (await examRoll(db, examId, classId)).map((c) => c.student_id);
   const ready = new Set(
     (await db.query(`select student_id from result_pdfs where school_id = $1 and publication_id = $2 and kind = 'report_card' and deleted_at is null`, [actor.schoolId, pub.publicationId])).rows.map((r) => r.student_id as string)
   );
@@ -161,10 +161,10 @@ export async function reportCardBundle(db: Sql, actor: Actor, examId: string, cl
   if (typeof pub === 'string') return pub;
   const rows = (
     await db.query(
-      `select p.storage_key, p.file_name from result_pdfs p join students s on s.school_id = p.school_id and s.student_id = p.student_id
-        where p.school_id = $1 and p.publication_id = $2 and p.kind = 'report_card' and p.deleted_at is null and s.class_id = $3 and ${ON_ROLL}
+      `select p.storage_key, p.file_name from result_pdfs p join public.exam_class_roll($3, $4) s on s.student_id = p.student_id
+        where p.school_id = $1 and p.publication_id = $2 and p.kind = 'report_card' and p.deleted_at is null
         order by ${ROLL_ORDER}`,
-      [actor.schoolId, pub.publicationId, classId]
+      [actor.schoolId, pub.publicationId, examId, classId]
     )
   ).rows as { storage_key: string; file_name: string }[];
   const used = new Map<string, number>();

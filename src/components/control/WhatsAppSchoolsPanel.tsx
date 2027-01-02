@@ -14,7 +14,7 @@ import { WhatsAppTabs } from './WhatsAppAccountPanel';
 // delivery log, and the held queue with "Release" where the gate allows. No parent's number, name or words.
 
 type School = { schoolId: string; schoolName: string; isFixture: boolean; pilotNoOutbound: boolean; number: string | null; status: string; sentToday: number; failedToday: number; stoppedToday: number; queued: number };
-type Held = { logId: string; schoolId: string; schoolName: string; template: string; purpose: string | null; createdAt: string; notBefore: string | null; attempts: number; releasable: boolean; heldBy: 'quiet_hours' | 'pilot' | 'sending' | null };
+type Held = { logId: string; schoolId: string; schoolName: string; template: string; purpose: string | null; createdAt: string; notBefore: string | null; attempts: number; releasable: boolean; heldBy: 'quiet_hours' | 'mark_check' | 'pilot' | 'sending' | null };
 const TAP = 'inline-flex min-h-[44px] items-center rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 

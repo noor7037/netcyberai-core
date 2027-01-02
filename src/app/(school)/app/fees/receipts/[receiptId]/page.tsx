@@ -69,6 +69,18 @@ export default async function ReceiptPage({ params }: { params: { receiptId: str
                 <td className="py-2 text-right">{`₹${minorToRupees(l.amount_minor)}`}</td>
               </tr>
             ))}
+            {r.advance_left_minor > 0 && (
+              <tr data-receipt-advance className="border-b border-slate/10">
+                <td className="py-2">{t(lang, 'rcp.advance')}</td>
+                <td className="py-2 text-right">{`₹${minorToRupees(r.advance_left_minor)}`}</td>
+              </tr>
+            )}
+            {r.given_back_minor > 0 && (
+              <tr data-receipt-given-back className="border-b border-slate/10">
+                <td className="py-2">{t(lang, 'rcp.givenBack')}</td>
+                <td className="py-2 text-right">{`₹${minorToRupees(r.given_back_minor)}`}</td>
+              </tr>
+            )}
           </tbody>
           <tfoot>
             <tr>

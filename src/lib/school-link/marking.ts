@@ -61,10 +61,10 @@ export async function checkedPaperOf(db: Sql, schoolId: string, studentId: strin
       `select p.paper_id, p.components, e.name as exam, e.term, sub.name as subject, (g.published_at at time zone 'Asia/Kolkata')::date::text as published_on
          from exam_papers p
          join exams e on e.school_id = p.school_id and e.exam_id = p.exam_id
-         join public.guardian_publications() g on g.exam_id = p.exam_id and g.class_id = p.class_id
+         join public.guardian_child_publications() g on g.exam_id = p.exam_id and g.class_id = p.class_id and g.student_id = $3
          left join subjects sub on sub.school_id = p.school_id and sub.subject_id = p.subject_id
         where p.paper_id = $1 and p.school_id = $2`,
-      [paperId, schoolId]
+      [paperId, schoolId, studentId]
     )
   ).rows[0] as { components: PaperComponent[]; exam: string; term: string | null; subject: string | null; published_on: string } | undefined;
   if (!paper) return null;

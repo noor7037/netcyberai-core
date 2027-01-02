@@ -17,7 +17,8 @@ const KINDS = ['bonafide', 'transfer', 'character', 'study'] as const;
 const FIELD = 'min-h-[44px] w-full min-w-0 rounded-xl border border-slate/20 bg-white px-3 text-base text-slate focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30';
 const dayOf = (iso: string, lang: 'en' | 'hi') => ptmDay(iso.slice(0, 10), lang);
 
-export function SchoolCertificates({ w, lang, linkId, studentId }: { w: Words; lang: 'en' | 'hi'; linkId: string; studentId: string }) {
+// `left`: a child who has left (C712). What was asked for before still opens; a new request is the office's to make.
+export function SchoolCertificates({ w, lang, linkId, studentId, left = false }: { w: Words; lang: 'en' | 'hi'; linkId: string; studentId: string; left?: boolean }) {
   const [requests, setRequests] = useState<GuardianRequest[]>([]);
   const [kind, setKind] = useState<(typeof KINDS)[number]>('bonafide');
   const [reason, setReason] = useState('');
@@ -53,27 +54,32 @@ export function SchoolCertificates({ w, lang, linkId, studentId }: { w: Words; l
     window.location.assign(r.data.url);
   };
   const stageText = (r: GuardianRequest) => (r.stage === 'requested' ? (r.held ? w['fam.w21m7.cert.stage.held'] : r.waived ? w['fam.w21m7.cert.stage.waived'] : w['fam.w21m7.cert.stage.requested']) : w[`fam.w21m7.cert.stage.${r.stage}`]);
+  if (left && requests.length === 0) return null;
   return (
     <section data-school-certificates className="flex flex-col gap-2 rounded-lg bg-slate/5 px-3 py-2 text-sm text-slate" aria-label={w['fam.w21m7.cert.title']}>
       <p className="text-sm font-semibold">{w['fam.w21m7.cert.title']}</p>
-      <p>{w['fam.w21m7.cert.lead']}</p>
-      <label className="flex flex-col gap-1 font-semibold">
-        {w['fam.w21m7.cert.which']}
-        <select value={kind} onChange={(e) => setKind(e.target.value as (typeof KINDS)[number])} disabled={busy} className={FIELD} data-cert-kind>
-          {KINDS.map((k) => (
-            <option key={k} value={k}>
-              {w[`fam.w21m7.cert.kind.${k}`]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex flex-col gap-1 font-semibold">
-        {w['fam.w21m7.cert.reason']}
-        <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={90} disabled={busy} className={FIELD} data-cert-reason />
-      </label>
-      <Button type="button" disabled={busy || reason.trim() === ''} onClick={() => void send()}>
-        {w['fam.w21m7.cert.ask']}
-      </Button>
+      {!left && (
+        <>
+          <p>{w['fam.w21m7.cert.lead']}</p>
+          <label className="flex flex-col gap-1 font-semibold">
+            {w['fam.w21m7.cert.which']}
+            <select value={kind} onChange={(e) => setKind(e.target.value as (typeof KINDS)[number])} disabled={busy} className={FIELD} data-cert-kind>
+              {KINDS.map((k) => (
+                <option key={k} value={k}>
+                  {w[`fam.w21m7.cert.kind.${k}`]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 font-semibold">
+            {w['fam.w21m7.cert.reason']}
+            <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={90} disabled={busy} className={FIELD} data-cert-reason />
+          </label>
+          <Button type="button" disabled={busy || reason.trim() === ''} onClick={() => void send()}>
+            {w['fam.w21m7.cert.ask']}
+          </Button>
+        </>
+      )}
       {note && (
         <p role={note.ok ? 'status' : 'alert'} data-cert-note className={`font-semibold ${note.ok ? 'text-emerald-text' : 'text-red-800'}`}>
           {note.text}
