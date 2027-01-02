@@ -732,7 +732,7 @@
       case 'lab': {
         const st = P().labs[s.lab];
         const open = S.openLab === s.lab;
-        return w('lab', `${tag(U.lab)}<p>${rt(s.before)}</p>${open ? `<iframe class="labframe" title="${esc(t(U.lab))}" src="../labs/index.html?embed=1&lang=${S.lang}#${encodeURIComponent(s.lab)}" data-lab="${esc(s.lab)}"></iframe><div class="row"><button type="button" class="btn" data-closelab>${esc(t(U.closeLab))}</button></div>` : `<div class="row"><button type="button" class="btn-go" data-openlab="${esc(s.lab)}">${esc(t(U.openLab))}</button><span class="mini noread">${esc(t(U.labData))}</span></div>`}
+        return w('lab', `${tag(U.lab)}<p>${rt(s.before)}</p>${open ? `<iframe class="labframe" title="${esc(t(U.lab))}" src="../labs/index.html?embed=1&lang=${S.lang}#${encodeURIComponent(s.lab)}" data-lab="${esc(s.lab)}" sandbox="allow-scripts allow-same-origin allow-forms"></iframe><div class="row"><button type="button" class="btn" data-closelab>${esc(t(U.closeLab))}</button></div>` : `<div class="row"><button type="button" class="btn-go" data-openlab="${esc(s.lab)}">${esc(t(U.openLab))}</button><span class="mini noread">${esc(t(U.labData))}</span></div>`}
           ${st ? `<p class="labdone">✓ ${esc(t(U.labDone))}</p>` : ''}${st || open ? `<div class="notice"><b>${esc(t(U.labAfter))}</b><p>${rt(s.after)}</p></div>` : ''}`);
       }
       case 'guided': {

@@ -25,6 +25,11 @@ import { tellFeeReminder } from './whatsapp';
 // A reminder that is held is recorded with why. Either way the line's
 // reminder is done: it is not tried again another night.
 //
+// A night the job did not run is made up on the next one, for two days
+// (C716): a reminder whose day was missed still goes, once, if the due was
+// already raised on that day. One for a date now past says it was due then,
+// not "today".
+//
 // The email carries the family's payment link when the school takes UPI to
 // its own account: the open link if there is one, or a new one for all that
 // is owed. It names the school, the amount and the date: no child.
@@ -32,6 +37,7 @@ import { tellFeeReminder } from './whatsapp';
 export type ReminderRun = { sent: number; held: number; linksMade: number; byWhatsApp: number };
 export const REMINDER_KINDS = [['before_3', 3], ['due_day', 0], ['after_7', -7]] as const;
 const LINK_DAYS = 7;
+const MISSED_DAYS = 2;
 const rupees = (minor: number) => (minor / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export async function remindersOn(db: Sql, schoolId: string): Promise<boolean> {
@@ -83,7 +89,9 @@ export async function runFeeReminders(db: Sql, queue: JobQueue, schoolId: string
             (l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0))::bigint as balance
        from fees_ledger l
        join students st on st.school_id = l.school_id and st.student_id = l.student_id and st.status::text in ('active', 'pending_consent')
-       join (values ('before_3', 3), ('due_day', 0), ('after_7', -7)) as k(which, ahead) on l.due_date = $2::date + k.ahead
+       join (values ('before_3', 3), ('due_day', 0), ('after_7', -7)) as k(which, ahead)
+         on l.due_date between $2::date + k.ahead - ${MISSED_DAYS} and $2::date + k.ahead
+        and (l.due_date = $2::date + k.ahead or (l.created_at at time zone 'Asia/Kolkata')::date <= l.due_date - k.ahead)
       where l.school_id = $1 and l.late_fee_for is null
         and not exists (select 1 from fee_reminders r where r.school_id = l.school_id and r.fee_id = l.fee_id and r.which = k.which)
       order by l.due_date, l.fee_id`,
@@ -138,14 +146,17 @@ export async function runFeeReminders(db: Sql, queue: JobQueue, schoolId: string
     // exactly those lines' amount and their earliest date. Anything else reminded today is stated as the total.
     const total = lines.reduce((t, l) => t + l.balance, 0);
     const kind = (['after_7', 'due_day', 'before_3'] as const).find((k) => lines.some((l) => l.which === k)) as string;
-    const head = lines.filter((l) => l.which === kind);
+    const first = lines.find((l) => l.which === kind)!.due_date; // the lines come by due date
+    const head = lines.filter((l) => l.which === kind && l.due_date === first);
+    // A "due today" sent a day or two late (C716) is worded as overdue: its date has passed.
+    const says = kind === 'due_day' && first < today ? 'after_7' : kind;
     const headMinor = head.reduce((t, l) => t + l.balance, 0);
     const payUrl = link ? `${appUrl}/pay/${link.token}` : '';
     // ONE channel a day (C188). WhatsApp first, where it is live and the gate lets a message to this family
     // through (consent, STOP, approved words, a link to give); if none is queued, email, as before.
     if (whatsapp) {
       const anchor = (await db.query(`select student_id, family_id from students where school_id = $1 and coalesce(family_id, student_id) = $2 order by name, student_id limit 1`, [schoolId, payerId])).rows[0];
-      const told = anchor ? await tellFeeReminder(db, queue, schoolId, { familyId: anchor.family_id, studentId: anchor.student_id, payerId }, { kind, amountMinor: headMinor, dueDate: head[0].due_date, payUrl, today }) : null;
+      const told = anchor ? await tellFeeReminder(db, queue, schoolId, { familyId: anchor.family_id, studentId: anchor.student_id, payerId }, { kind: says, amountMinor: headMinor, dueDate: first, payUrl, today }) : null;
       if (told && told.queued > 0) {
         await note('sent', null, link?.linkId ?? null, 'whatsapp');
         run.sent += lines.length;
@@ -163,7 +174,7 @@ export async function runFeeReminders(db: Sql, queue: JobQueue, schoolId: string
       idempotencyKey: `fee-reminder:${schoolId}:${payerId}:${today}`,
       schoolId,
       maxAttempts: 4,
-      payload: { to, template: 'fee_reminder', data: { schoolName: school, amount: rupees(headMinor), dueDate: head[0].due_date, kind, total: total > headMinor ? rupees(total) : '', payUrl } },
+      payload: { to, template: 'fee_reminder', data: { schoolName: school, amount: rupees(headMinor), dueDate: first, kind: says, total: total > headMinor ? rupees(total) : '', payUrl } },
     });
     await note('sent', null, link?.linkId ?? null, 'email');
     run.sent += lines.length;

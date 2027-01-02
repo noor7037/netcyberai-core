@@ -25,7 +25,7 @@ describe('the reminder email', () => {
     expect(after.subject).toMatch(/^Fees overdue: /);
     expect(after.text).toContain('Please pay at the school office.');
     expect(after.html).not.toContain('/pay/'); // no pay link without a payUrl (the footer's site links are expected)
-    expect(renderEmail('fee_reminder', { ...data, kind: 'due_day', total: '3,000.00' }).text).toContain('₹3,000.00 in all');
+    expect(renderEmail('fee_reminder', { ...data, kind: 'due_day', total: '3,000.00' }).text).toContain("With the family's other fees, ₹3,000.00 in all.");
     expect(before.text).not.toContain('in all');
   });
 });
@@ -87,7 +87,7 @@ describe('on the real schema', () => {
         ('${pid(4)}', '${A}', 'Guardian Four', '+910000000004', 'guardian.four@example.invalid'), ('${pid(5)}', '${A}', 'Guardian Five', '+910000000005', 'guardian.five@example.invalid'), ('${pid(9)}', '${T}', 'Test Guardian', '+910000000009', 'test.guardian@example.invalid');
       insert into parent_student_map (school_id, parent_id, student_id) values ('${A}', '${pid(1)}', '${sid(1)}'), ('${A}', '${pid(1)}', '${sid(2)}'), ('${A}', '${pid(3)}', '${sid(3)}'), ('${A}', '${pid(4)}', '${sid(4)}'), ('${A}', '${pid(5)}', '${sid(5)}'), ('${T}', '${pid(9)}', '${sid(9)}');
       insert into fees_ledger (school_id, student_id, amount_minor, due_date) values
-        ('${A}', '${sid(1)}', 100000, '${day(3)}'), ('${A}', '${sid(2)}', 50000, '${today}'), ('${A}', '${sid(3)}', 70000, '${day(-7)}'), ('${A}', '${sid(4)}', 90000, '${today}'), ('${A}', '${sid(5)}', 60000, '${day(5)}'), ('${T}', '${sid(9)}', 10000, '${today}');
+        ('${A}', '${sid(1)}', 100000, '${day(3)}'), ('${A}', '${sid(2)}', 50000, '${today}'), ('${A}', '${sid(3)}', 70000, '${day(-7)}'), ('${A}', '${sid(4)}', 90000, '${today}'), ('${A}', '${sid(5)}', 60000, '${day(9)}'), ('${T}', '${sid(9)}', 10000, '${today}');
       insert into payment_methods (school_id, method, enabled, settings, updated_by) values ('${A}', 'direct_upi', true, '{}', '${PRINCIPAL}');
     `);
     const consent = (student: string, granted: boolean, at: string) => db.pg.query(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version, created_at) select $1, $2, 'operational_communication', $3, (enum_range(null::consent_method))[1], 'v1', $4`, [A, student, granted, at]);
@@ -179,6 +179,50 @@ describe('on the real schema', () => {
     await db.pg.query(`update payment_reports set status = 'not_found', decided_by = $1, decided_at = now()`, [PRINCIPAL]);
     expect(await night(A, day(3))).toMatchObject({ sent: 1 });
     expect((await reminders()).find((r: { name: string; which: string }) => r.name === 'Asha' && r.which === 'due_day')).toMatchObject({ outcome: 'sent' });
+  });
+
+  it('a night the job did not run is made up, for two days, once; a late “due today” says it was due; a due raised since is left alone (C716)', async () => {
+    await reset();
+    const fee = async (due: string, raised: string) => (await db.pg.query(`insert into fees_ledger (school_id, student_id, amount_minor, due_date, created_at) values ($1, $2, 60000, $3, $4::timestamptz) returning fee_id`, [A, sid(5), due, `${raised}T06:00:00+05:30`])).rows[0].fee_id as string;
+    const esha = async () => (await reminders()).filter((r: { name: string }) => r.name === 'Esha').map((r: { which: string; outcome: string }) => [r.which, r.outcome]);
+    const said = async () => (await emails()).filter((e: { to: string[] }) => e.to[0] === 'guardian.five@example.invalid').map((e: { data: { kind: string; dueDate: string } }) => [e.data.kind, e.data.dueDate]);
+    // Due two nights ago, and the job ran on neither night since.
+    const missed = await fee(day(-2), day(-20));
+    await night();
+    expect(await esha()).toEqual([['due_day', 'sent']]);
+    expect(await said()).toEqual([['after_7', day(-2)]]);
+    // Once: neither tonight again nor tomorrow.
+    await night();
+    await night(A, day(1));
+    expect(await said()).toHaveLength(1);
+    const clear = async (id: string) => {
+      await reset();
+      await db.pg.exec(`set session_replication_role = replica; delete from fees_ledger where fee_id = '${id}'; set session_replication_role = origin;`);
+    };
+    await clear(missed);
+    // Three days late is too late.
+    const old = await fee(day(-3), day(-20));
+    await night();
+    expect(await said()).toEqual([]);
+    await clear(old);
+    // Raised today with yesterday's date: no reminder was missed.
+    const fresh = await fee(day(-1), today);
+    await night();
+    expect(await said()).toEqual([]);
+    await clear(fresh);
+    // The reminder three days before, a day late, still says when it is due.
+    const soon = await fee(day(2), day(-20));
+    await night();
+    expect(await said()).toEqual([['before_3', day(2)]]);
+    await clear(soon);
+    // Two made up in one night: one message, which names the earliest with its own amount and date, and the total.
+    const first = await fee(day(-2), day(-20));
+    const second = await fee(day(-1), day(-20));
+    await night();
+    expect((await emails()).filter((e: { to: string[] }) => e.to[0] === 'guardian.five@example.invalid').map((e: { data: unknown }) => e.data)).toEqual([expect.objectContaining({ kind: 'after_7', dueDate: day(-2), amount: '600.00', total: '1,200.00' })]);
+    await clear(first);
+    await clear(second);
+    await night();
   });
 
   it('a school role cannot write a reminder row, and a teacher reads none', async () => {
