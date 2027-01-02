@@ -64,7 +64,7 @@ const FAMILY_ONLY = process.argv.includes('--family');
 const KEEP_LIMIT_BYTES = 1.5 * 1024 * 1024;
 // Screens whose set-up ends on another page by design (C242): the receipt screen opens the receipt it just made, at
 // its own address. The landing is checked against this instead of the route.
-const EXPECTED_LANDING = { 'app-fees-receipt': /^\/app\/fees\/receipts\/[0-9a-f-]{36}$/ };
+const EXPECTED_LANDING = { 'app-fees-receipt': /^\/app\/fees\/receipts\/[0-9a-f-]{36}$/, 'app-fees-advance-receipt': /^\/app\/fees\/receipts\/[0-9a-f-]{36}$/ };
 const landedWhereExpected = (name, route, landedOn) => (EXPECTED_LANDING[name] ? EXPECTED_LANDING[name].test(landedOn) : landedOn === route.split('?')[0]);
 if (KEEP && !KEEP_SCREENS.length && !process.argv.includes('--family')) {
   console.error('harness: --keep needs --screens name1,name2 (only the screens the PR changes).');
@@ -511,6 +511,7 @@ const clearPayments = async () => {
   // The status trigger runs on the delete and puts each due's status back.
   await dropEvidence(`issued_by = '${PEOPLE.principal.sub}'`);
   await db.pg.query(`delete from payments where receipt_id in (select receipt_id from receipts where school_id = $1 and issued_by = $2)`, [SCHOOL, PEOPLE.principal.sub]);
+  await db.pg.query(`delete from fee_advance_returns where school_id = $1 and recorded_by = $2`, [SCHOOL, PEOPLE.principal.sub]);
   await db.pg.query(`delete from receipts where school_id = $1 and issued_by = $2`, [SCHOOL, PEOPLE.principal.sub]);
 };
 const feesPay = async (page) => {
@@ -528,6 +529,45 @@ const feesPay = async (page) => {
   await page.locator('[data-last-receipt] a').waitFor({ timeout: 15000 });
   await page.locator('[data-last-receipt] a').click();
   await page.locator('[data-receipt]').waitFor({ timeout: 20000 });
+};
+// C697: a family pays ahead. The office types more than is owed and ticks to keep the rest; the child's card then shows
+// the advance and what was given back of it, and the receipt adds up.
+const feeAhead = async (page) => {
+  await clearPayments();
+  await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
+  await page.selectOption('#pay-class', { label: '5-A' });
+  await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
+  await page.selectOption('#pay-student', { index: 1 });
+  await page.locator('[data-open-due]').first().waitFor({ timeout: 15000 });
+  const owed = Number(await page.locator('#pay-amount').inputValue());
+  await page.locator('#pay-amount').fill(String(owed + 2000));
+  await page.locator('[data-keep]').check();
+};
+const feeAheadCard = async (page) => {
+  await feeAhead(page);
+  await page.locator('[data-take]').dblclick();
+  await page.locator('[data-advance-total="200000"]').waitFor({ timeout: 15000 });
+  await page.locator('[data-give-back]').click();
+  await page.locator('#adv-amount').fill('500');
+  await page.locator('#adv-how').fill('Cash');
+  await page.locator('[data-give-back-save]').click();
+  // The first press builds the route on the development server, which can take a minute.
+  await page.locator('[data-given-back]').waitFor({ timeout: 90000 });
+  await page.locator('[data-advance-total="150000"]').waitFor({ timeout: 15000 });
+  // The dues, the clearance and the totals are read again: let them finish before the harness reads the same database.
+  await page.waitForTimeout(2500);
+};
+const feeAheadReceipt = async (page) => {
+  await feeAheadCard(page);
+  await page.locator('[data-last-receipt] a').click();
+  await page.locator('[data-receipt-given-back]').waitFor({ timeout: 20000 });
+};
+const feeAheadDone = (taken) => async () => {
+  const { rows } = await db.pg.query(`select count(*)::int as receipts, coalesce(sum(receipt_money_left(school_id, receipt_id)), 0)::int as kept from receipts where school_id = $1 and issued_by = $2`, [SCHOOL, PEOPLE.principal.sub]);
+  await clearPayments();
+  await clearDues();
+  if (rows[0].receipts !== (taken ? 1 : 0) || rows[0].kept !== (taken ? 150000 : 0)) throw new Error(`paying ahead: ${JSON.stringify(rows[0])}`);
 };
 // C688: the child by name. Two children are chosen one after the other, and the first child's answer is made to come
 // late, with an amount no child owes: it must never stand under the second child's name. The picture shows the list.
@@ -8271,6 +8311,9 @@ const SCREENS = [
   ['principal', 'app-fees', '/app/fees?tab=plans', feesSetup, feesSetupDone],
   ['principal', 'app-fees-dues', '/app/fees?tab=dues', feesDues, feesDuesDone],
   ['principal', 'app-fees-receipt', '/app/fees?tab=collect', feesPay, feesPayDone],
+  ['principal', 'app-fees-advance-keep', '/app/fees?tab=collect', feeAhead, feeAheadDone(false)],
+  ['principal', 'app-fees-advance-card', '/app/fees?tab=collect', feeAheadCard, feeAheadDone(true)],
+  ['principal', 'app-fees-advance-receipt', '/app/fees?tab=collect', feeAheadReceipt, feeAheadDone(true)],
   ['principal', 'c695-check-again', '/app/fees?tab=dues', feeCheckAgain, clearCorrections],
   ['principal', 'c695-correct-one', '/app/fees?tab=dues', feeCorrectOne, clearCorrections],
   ['principal', 'c695-waiting-principal', '/app/fees?tab=dues', feeWaiting(false), feeWaitingDone(false)],

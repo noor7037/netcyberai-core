@@ -134,6 +134,11 @@ export function SchoolFees({ w, lang, childId }: { w: Words; lang: 'en' | 'hi'; 
           ))}
         </ul>
       )}
+      {fees.advanceMinor > 0 && (
+        <p data-fees-ahead={fees.advanceMinor} className="text-sm font-semibold text-slate">
+          {fill(w['fam.w20.fees.ahead'], { amount: rupees(fees.advanceMinor) })}
+        </p>
+      )}
       {fees.totalMinor > 0 &&
         (!fees.upi ? (
           <p className="text-sm text-slate">{w['fam.w20.fees.notOffered']}</p>

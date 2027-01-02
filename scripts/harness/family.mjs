@@ -32,6 +32,13 @@ export const FAMILY = {
 // class's published AI-marked Mathematics paper (marking-seed.mjs), a coming exam paper, and a private report link
 // whose made-up key is fixed here (the harness's throwaway database only; it opens nothing anywhere else).
 const LINKED_CHILD = 'f0000000-0000-4000-8000-0000000fc006';
+const AHEAD_RECEIPT = '00000000-0000-4000-8000-00000000c697';
+const AHEAD_OWED = `from fees_ledger l where l.student_id = '00000000-0000-4000-8000-000000500001' and l.amount_minor > coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0)`;
+const AHEAD_ON = `insert into receipts (receipt_id, school_id, receipt_no, student_id, total_minor, method, issued_by, holds_advance)
+  select '${AHEAD_RECEIPT}', s.school_id, 'RCP-2027-90001', s.student_id, 200000 + coalesce((select sum(l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0)) ${AHEAD_OWED}), 0), 'cash', '00000000-0000-4000-8000-00000000a001', true
+    from students s where s.student_id = '00000000-0000-4000-8000-000000500001';
+  insert into payments (school_id, fee_id, amount_minor, method, receipt_id) select l.school_id, l.fee_id, l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0), 'cash', '${AHEAD_RECEIPT}' ${AHEAD_OWED};`;
+const AHEAD_OFF = `delete from payments where receipt_id = '${AHEAD_RECEIPT}'; delete from receipts where receipt_id = '${AHEAD_RECEIPT}';`;
 export const REPORT_KEY = 'HarnessReportLinkKeyMadeUp00000000000000000';
 
 // E1 (C382): Meena's talk at the market, three turns (illustrative words only), and its removal after the picture.
@@ -559,6 +566,8 @@ export const FAMILY_SCREENS = [
   ['linked', 'family-parent-school-certificates', '/family/parent#school', { parent: true, child: LINKED_CHILD, settle: '[data-school-certificates] [data-cert-download]' }],
   // W20-A: the matched child's school fees and "Pay by UPI" (the school's UPI ID, the family link's amount and the QR).
   ['linked', 'family-parent-school-fees', '/family/parent#school', { parent: true, child: LINKED_CHILD, settle: '[data-fees-pay]' }],
+  // C697: Aarav's family paid more than was owed: the dues are paid from it and ₹2,000 stays for the next fees.
+  ['linked', 'family-parent-school-fees-ahead', '/family/parent#school', { parent: true, child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-fees-ahead]', steps: [{ scroll: '[data-fees-ahead]' }], prep: AHEAD_ON, reset: AHEAD_OFF }],
   // C685: the school's part without the PIN: its row on the child's home, its page, and the way there from the PIN screen.
   ['linked', 'family-home-school', '/family', { child: LINKED_CHILD, settle: '[data-open-school]' }],
   ['linked', 'family-school-open', '/family/school', { child: LINKED_CHILD, langs: ['en', 'hi'], settle: '[data-school-open]' }],

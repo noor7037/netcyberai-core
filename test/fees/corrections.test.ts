@@ -66,6 +66,8 @@ const lines = async (month: string): Promise<L[]> =>
   )).rows;
 const line = async (month: string, name: string, head: string | null) => (await lines(month)).find((l) => l.name === name && l.head === head)!;
 const pay = (studentId: string, feeId: string, amountMinor: number) => as(accountant, (c) => takePayment(c, actor(accountant), { studentId, scope: 'student', amountMinor, method: 'cash', reference: null, allocations: [{ feeId, amountMinor }] }));
+// A payment with no receipt cannot be kept as an advance, so it still stops a correction below it (C697, advances.test).
+const paidWithoutReceipt = (feeId: string, amountMinor: number) => db.pg.query(`insert into payments (school_id, fee_id, amount_minor, method) values ($1, $2, $3, 'cash')`, [A, feeId, amountMinor]);
 const lateFee = async (feeId: string, studentId: string) => (await db.pg.query(`insert into fees_ledger (school_id, student_id, gross_minor, concession_minor, amount_minor, due_date, late_fee_for) values ($1, $2, 5000, 0, 5000, '2026-05-01', $3) returning fee_id`, [A, studentId, feeId])).rows[0].fee_id as string;
 
 beforeAll(async () => {
@@ -122,7 +124,7 @@ describe('a wrong fee is put right (C695)', () => {
     const list = await as(accountant, (c) => correctionsList(c, A));
     expect(list.waiting).toMatchObject([{ proposedBy: 'Accountant A', reason: 'The fee was set wrong', className: '5-A', lines: 3, changeMinor: -150000, status: 'proposed', groups: [{ headName: 'Tuition', lines: 3, beforeMinor: 200000, afterMinor: 150000 }] }]);
 
-    expect(await decide(principal, proposed.batchId)).toEqual({ ok: true, applied: 3, notApplied: [] });
+    expect(await decide(principal, proposed.batchId)).toEqual({ ok: true, applied: 3, keptMinor: 0, notApplied: [] });
     expect((await lines('2026-04')).filter((l) => l.head === 'Tuition').map((l) => [l.gross, l.net, l.status])).toEqual(Array(3).fill([150000, 150000, 'overdue']));
     expect(await decide(admin, proposed.batchId)).toEqual({ ok: false, reason: 'already_decided' });
     const done = await as(principal, (c) => correctionsList(c, A));
@@ -155,7 +157,7 @@ describe('a wrong fee is put right (C695)', () => {
 
   it('the office types what should be paid; less than what is paid is refused; a due changed by hand is left alone', async () => {
     const bilal = await line('2026-05', 'Bilal', 'Tuition');
-    expect(await pay(S.bilal, bilal.fee_id, 140000)).toMatchObject({ ok: true });
+    await paidWithoutReceipt(bilal.fee_id, 140000);
     const chitra = await line('2026-05', 'Chitra', 'Tuition');
     const r = await propose(principal, [{ feeId: bilal.fee_id, kind: 'amount', netMinor: 100000 }, { feeId: chitra.fee_id, kind: 'amount', netMinor: 110000 }]);
     expect(r).toMatchObject({ ok: true, lines: 1, refused: [{ studentName: 'Bilal', headName: 'Tuition', reason: 'paid_more' }] });
@@ -176,7 +178,7 @@ describe('a wrong fee is put right (C695)', () => {
     const b = await line('2026-06', 'Bilal', 'Transport');
     const r = await propose(accountant, [{ feeId: a.fee_id, kind: 'cancel' }, { feeId: b.fee_id, kind: 'cancel' }]);
     if (!r.ok) throw new Error('unreachable');
-    await pay(S.asha, a.fee_id, 5000);
+    await paidWithoutReceipt(a.fee_id, 5000);
     expect(await decide(admin, r.batchId)).toMatchObject({ ok: true, applied: 1, notApplied: [{ studentName: 'Asha', reason: 'paid_more' }] });
     expect([(await line('2026-06', 'Asha', 'Transport')).net, (await line('2026-06', 'Bilal', 'Transport')).net]).toEqual([120000, 0]);
     expect((await as(principal, (c) => correctionsList(c, A))).decided[0]).toMatchObject({ status: 'approved', notApplied: 1 });
@@ -206,7 +208,7 @@ describe('a wrong fee is put right (C695)', () => {
     await lateFee(chitra.fee_id, S.chitra);
     await expect(
       as(principal, async (c) => {
-        expect(await decideCorrections(c, actor(principal), { batchId: proposed.batchId, approve: true })).toEqual({ ok: true, applied: 2, notApplied: [] });
+        expect(await decideCorrections(c, actor(principal), { batchId: proposed.batchId, approve: true })).toEqual({ ok: true, applied: 2, keptMinor: 0, notApplied: [] });
         expect((await c.query(`select amount_minor::int as net from fees_ledger where fee_id = $1 or late_fee_for = $1`, [chitra.fee_id])).rows).toEqual([{ net: 0 }, { net: 0 }]);
         throw new Error('undone');
       })
@@ -219,7 +221,7 @@ describe('a wrong fee is put right (C695)', () => {
     const c = await line('2026-06', 'Chitra', 'Transport');
     const r = await propose(accountant, [{ feeId: c.fee_id, kind: 'cancel' }]);
     if (!r.ok) throw new Error('unreachable');
-    expect(await decide(principal, r.batchId, false)).toEqual({ ok: true, applied: 0, notApplied: [] });
+    expect(await decide(principal, r.batchId, false)).toEqual({ ok: true, applied: 0, keptMinor: 0, notApplied: [] });
     expect((await line('2026-06', 'Chitra', 'Transport')).net).toBe(120000);
     expect(await propose(accountant, [{ feeId: c.fee_id, kind: 'cancel' }], undefined, '   ')).toMatchObject({ ok: false, reason: 'reason' });
     expect(await propose(teacher, [{ feeId: c.fee_id, kind: 'cancel' }])).toMatchObject({ ok: false, reason: 'not_allowed' });

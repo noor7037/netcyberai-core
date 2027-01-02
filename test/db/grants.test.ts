@@ -48,6 +48,7 @@ const APP_USER: Record<string, string> = {
   families: 'INSERT,SELECT,UPDATE',
   fee_concessions: 'INSERT,SELECT,UPDATE',
   fee_corrections: 'INSERT,SELECT,UPDATE', // what it says is fixed; decided once, applied once (trigger, C695)
+  fee_advance_returns: 'INSERT,SELECT,UPDATE', // written once; a wrong entry is undone once (trigger, C697)
   fee_head_students: 'INSERT,SELECT,UPDATE', // ended once, never changed or deleted (trigger, C696)
   fee_heads: 'INSERT,SELECT,UPDATE',
   fee_structure_items: 'INSERT,SELECT',
@@ -372,6 +373,7 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   payment_gateway_access: 'INSERT,SELECT,UPDATE',
   fee_followups: 'SELECT', // the nightly reminders hold while a promise or hardship is open
   fee_refunds: '',
+  fee_advance_returns: 'SELECT', // what is left of a receipt, when an online payment is credited (C697)
   fee_head_students: '', // who uses an optional head: the finance office's alone (C696)
   fee_corrections: 'SELECT', // read by the platform role, never written (C695)
   fee_reminders: 'INSERT,SELECT', // the nightly reminders (C179)
