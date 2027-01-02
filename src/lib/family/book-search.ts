@@ -47,6 +47,9 @@ export const MIN_SCORE = 4;
 export const MIN_COVERAGE = 0.5;
 // Extra hits only when they are near the best one.
 const NEAR_BEST = 0.5;
+// How rare a word is, is judged against a shelf of at least this many topics (C719). In a book with one chapter here,
+// its own subject is in every topic: "quadratic" in seven topics on quadratics weighed nothing and found nothing.
+const SHELF_MIN = 80;
 const PASSAGE_MAX = 700;
 const QUESTION_MAX = 500;
 
@@ -247,12 +250,13 @@ function searchChosen(books: readonly SearchIndex[], a: BookSearchAsk): BookHit[
     }
   );
   if (groups.length === 0) return [];
+  const shelf = Math.max(N, SHELF_MIN);
   const idf = new Map<string, number>();
   const idfOf = (tok: string) => {
     let v = idf.get(tok);
     if (v === undefined) {
       const df = dfOf(tok);
-      v = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+      v = Math.log(1 + (shelf - df + 0.5) / (df + 0.5));
       idf.set(tok, v);
     }
     return v;

@@ -3,7 +3,8 @@
 //
 //   node scripts/pilot/school_day.mjs            run the day, print PASS / FAIL / SKIP per step, exit 1 on any FAIL
 //   node scripts/pilot/school_day.mjs --port N   the app server's port (default 3400; the database takes N + 1)
-//   node scripts/pilot/school_day.mjs --fees     leave the fees module on (the default plan's); step 5 then says so
+//   node scripts/pilot/school_day.mjs --no-fees  switch the fees module off (the default plan has it on); the fee steps
+//                                                are then skipped
 //   node scripts/pilot/school_day.mjs --release-ai   AI testing mode off, as the release ships (default: on, as the
 //                                                    TEST database and the screenshot harness have it)
 //   node scripts/pilot/school_day.mjs --help
@@ -12,8 +13,10 @@
 // switches on the pilot modules; the office imports a Class 10 section with guardians; the principal adds a teacher and
 // sets the timetable; the teacher marks attendance, sets homework, posts a class notice and enters marks; the office
 // makes a School Link code; a Family account redeems it, matches the child and reads the school's part (attendance,
-// homework, the notice, the marks, the timetable); the child asks the tutor a Class 10 maths question and a follow-up;
-// the parent area and Control's AI ledger show it. Each step calls the real HTTP routes (src/app/api/**) and reports
+// homework, the notice, the marks, the timetable, the fees); the child asks the tutor a Class 10 maths question and a
+// follow-up; the parent area and Control's AI ledger show it. The fees in between (C719): the fee heads and the class's
+// fee, the bus for one child only, a month raised, a receipt, a wrong amount put right, money paid ahead that pays the
+// next month. Last, a child leaves and comes back: the parent keeps the results and receipts, and no fee is raised. Each step calls the real HTTP routes (src/app/api/**) and reports
 // PASS, FAIL or SKIP with one reason and the routes it called. It MEASURES: a failing step is a finding, nothing in
 // src/ is changed or patched from here.
 //
@@ -60,7 +63,7 @@ const FOUNDER = { sub: '00000000-0000-4000-8000-00000000f001', role: 'super_admi
 const FAMILY_ACCOUNT = 'f0000000-0000-4000-8000-0000000f0003';
 const PILOT_MODULES = ['students', 'parents', 'attendance', 'homework', 'timetable', 'communication', 'exams', 'academics'];
 const CLASS_NAME = '10-A';
-const KEEP_FEES = argv.includes('--fees');
+const KEEP_FEES = !argv.includes('--no-fees');
 const TESTING_MODE = argv.includes('--release-ai') ? 'off' : 'on';
 
 // ---- the harness: database, app, sessions ------------------------------------------------------------------------
@@ -169,8 +172,12 @@ async function familyCookie(accountId, { parent = false, child = null } = {}) {
 
 // One HTTP call as a person. Every route a step calls is recorded for its line in the report.
 let calledRoutes = [];
+const SLOW_MS = 5000;
+let slow = [];
 async function call(cookie, method, route, body, { form = null, accept = 'application/json' } = {}) {
-  calledRoutes.push(`${method} ${route.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, ':id').split('?')[0]}`);
+  const named = `${method} ${route.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, ':id').split('?')[0]}`;
+  calledRoutes.push(named);
+  const began = Date.now();
   const headers = { cookie, accept, origin: base };
   let payload;
   if (form) payload = form;
@@ -180,6 +187,7 @@ async function call(cookie, method, route, body, { form = null, accept = 'applic
   }
   const res = await fetch(`${base}${route}`, { method, headers, body: payload, redirect: 'manual' });
   const text = await res.text();
+  if (Date.now() - began > SLOW_MS) slow.push(`${named} ${((Date.now() - began) / 1000).toFixed(1)} s`);
   let json = null;
   try {
     json = JSON.parse(text);
@@ -208,6 +216,7 @@ const ctx = {};
 class Skip extends Error {}
 async function step(n, title, fn) {
   calledRoutes = [];
+  slow = [];
   const t0 = Date.now();
   let status = 'PASS';
   let reason = '';
@@ -221,7 +230,7 @@ async function step(n, title, fn) {
   }
   const routes = [...new Set(calledRoutes)];
   results.push({ n, title, status, reason, routes });
-  console.log(`\n[${status}] ${n}. ${title}  (${((Date.now() - t0) / 1000).toFixed(1)} s)\n  reason: ${reason}\n  routes: ${routes.join(', ') || '(none)'}`);
+  console.log(`\n[${status}] ${n}. ${title}  (${((Date.now() - t0) / 1000).toFixed(1)} s)\n  reason: ${reason}\n  routes: ${routes.join(', ') || '(none)'}${slow.length ? `\n  slow: ${slow.join(', ')} (here the first call of a route also compiles it, and the database takes one connection at a time: approving a notice asks for a second and waits 60 s; the live site has ten)` : ''}`);
 }
 const need = (cond, msg) => {
   if (!cond) throw new Error(msg);
@@ -250,6 +259,10 @@ const TOKEN = STAMP.slice(-4);
 const HOMEWORK_TITLE = `Quadratic equations: exercise 4.2, questions 1 to 6 (${TOKEN})`;
 const NOTICE_BODY = `Class 10-A: bring your geometry box tomorrow for the constructions practical (${TOKEN}).`;
 const EXAM_NAME = `Unit Test 1 ${TOKEN}`;
+// Paise: the tuition, the bus as typed first, the bus put right.
+const TUITION = 250000;
+const BUS = 90000;
+const BUS_RIGHT = 80000;
 const TUTOR_QUESTION = 'How do I solve the quadratic equation x^2 - 5x + 6 = 0 by factorisation?';
 const FOLLOW_UP = 'samajh nahi aaya';
 
@@ -274,7 +287,7 @@ try {
     const on = (id) => mods[id]?.enabled === true;
     const notOn = PILOT_MODULES.filter((m) => !on(m));
     need(!notOn.length, `entitlements read back with these off: ${notOn.join(', ')}`);
-    // The default plan for a new school switches fees on; the pilot runs with fees off unless --fees.
+    // The default plan for a new school switches fees on; --no-fees switches them off.
     const feesByPlan = on('fees');
     if (feesByPlan && !KEEP_FEES) {
       const r = await call(founder, 'PUT', `/api/control/schools/${ctx.schoolId}/entitlements`, { moduleId: 'fees', enabled: false, reason: 'school day rehearsal: fees off for the pilot' });
@@ -286,7 +299,7 @@ try {
     ctx.principal = await harnessPerson(ctx.schoolId, 'principal', 'Kavita Rao', `principal.${STAMP}@example.org`);
     ctx.office = await harnessPerson(ctx.schoolId, 'school_admin', 'Rahul Office', `office.${STAMP}@example.org`);
     const how = login.status === 201 ? 'logins route made the principal' : `logins route answered ${login.status} ${login.json?.code ?? ''} (no Supabase Auth in the harness), so the principal and office rows were written as that route writes them`;
-    return `school ${ctx.schoolId.slice(0, 8)} made; ${PILOT_MODULES.length} pilot modules on (fees ${ctx.feesOn ? 'on' : `off${feesByPlan ? ', switched off: the default plan had it on' : ''}`}); ${how}`;
+    return `school ${ctx.schoolId.slice(0, 8)} made; ${PILOT_MODULES.length} pilot modules on (fees ${ctx.feesOn ? 'on' : `off${feesByPlan ? ', switched off: --no-fees' : ''}`}); ${how}`;
   });
 
   await step(2, 'Office: import 40 Class 10 students with guardians from a CSV', async () => {
@@ -440,10 +453,83 @@ try {
     return `${done.join(', ')}; database: ${check.att} attendance marks today, ${check.hw} homework target(s)`;
   });
 
-  await step(5, 'Office: raise a fee and a receipt (only if fees is on)', async () => {
-    needCtx('schoolId');
-    if (!ctx.feesOn) throw new Skip('the fees module is off for this school (the pilot default)');
-    throw new Skip('fees is on for this school, but this rehearsal covers the fees-off pilot only (raise and receipt not rehearsed)');
+  await step(5, 'Office: set the fees, raise a month, take money, put a wrong amount right, money paid ahead', async () => {
+    needCtx('schoolId', 'office', 'classId', 'child');
+    if (!ctx.feesOn) throw new Skip('the fees module is off for this school (--no-fees)');
+    const office = await staffCookie(ctx.office);
+    // The school year, as Setup makes it: April to March, then made the current one.
+    const day = ctx.today ?? new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+    const from = Number(day.slice(0, 4)) - (day.slice(5, 7) < '04' ? 1 : 0);
+    const added = await call(office, 'POST', '/api/app/setup/sessions', { label: `${from}-${String(from + 1).slice(2)}`, startDate: `${from}-04-01`, endDate: `${from + 1}-03-31` });
+    need(added.status === 201 || added.status === 200, `add the school year: ${short(added)}`);
+    const now = await call(office, 'POST', `/api/app/setup/sessions/${added.json.session.sessionId}/current`);
+    need(now.status === 200, `make it the current year: ${short(now)}`);
+    const setup = await call(office, 'GET', '/api/app/fees/setup');
+    need(setup.status === 200, `read the fee setup: ${short(setup)}`);
+    const session = (setup.json.sessions ?? []).find((x) => x.is_current);
+    need(session, 'the school year was made current, but the fees screen has none');
+    const today = setup.json.today;
+    const month = today.slice(0, 7);
+    ctx.feeSession = session.session_id;
+    ctx.feeMonth = month;
+    // The next month of the same session, or null in its last month: money paid ahead is then not rehearsed.
+    const [y, m] = month.split('-').map(Number);
+    const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+    ctx.feeNext = next <= session.end_date.slice(0, 7) ? next : null;
+    const head = async (name, isMandatory) => {
+      const r = await call(office, 'POST', '/api/app/fees/heads', { name, isMandatory });
+      need(r.status === 201, `add the fee head ${name}: ${short(r)}`);
+      return r.json.head.head_id;
+    };
+    const tuition = await head(`Monthly tuition ${TOKEN}`, true);
+    const bus = await head(`School bus ${TOKEN}`, false);
+    const st = await call(office, 'POST', '/api/app/fees/structures', {
+      classId: ctx.classId, sessionId: session.session_id, effectiveFrom: `${month}-01` < session.start_date ? session.start_date : `${month}-01`,
+      items: [{ headId: tuition, amountMinor: TUITION, frequency: 'monthly' }, { headId: bus, amountMinor: BUS, frequency: 'monthly' }],
+    });
+    need(st.status === 201, `save the class's fee: ${short(st)}`);
+    const rider = await call(office, 'POST', `/api/app/fees/heads/${bus}/students`, { classId: ctx.classId, studentIds: [ctx.child.student_id], fromMonth: month });
+    need(rider.status === 200 && rider.json.added === 1, `put one child on the bus: ${short(rider)}`);
+    const due = { classId: ctx.classId, sessionId: session.session_id, month, dueDate: today };
+    const raised = await call(office, 'POST', '/api/app/fees/dues', due);
+    need(raised.status === 201, `raise ${month}: ${short(raised)}`);
+    need(raised.json.raised === PUPILS.length + 1 && raised.json.netMinor === PUPILS.length * TUITION + BUS, `tuition for ${PUPILS.length} and the bus for one should be ${PUPILS.length + 1} dues of ${PUPILS.length * TUITION + BUS} paise, got ${raised.json.raised} of ${raised.json.netMinor}`);
+    const again = await call(office, 'POST', '/api/app/fees/dues', due);
+    need(again.status === 200 && again.json.raised === 0, `raising ${month} twice should add nothing: ${short(again)}`);
+    const owed = async (studentId) => {
+      const r = await call(office, 'GET', `/api/app/fees/payments?studentId=${studentId}&scope=student`);
+      need(r.status === 200, `read what a child owes: ${short(r)}`);
+      return r.json;
+    };
+    const open = (await owed(ctx.child.student_id)).dues;
+    const busDue = open.find((d) => d.head_name === `School bus ${TOKEN}`);
+    const tuitionDue = open.find((d) => d.head_name === `Monthly tuition ${TOKEN}`);
+    need(open.length === 2 && busDue && tuitionDue, `the child should owe tuition and the bus, got ${open.map((d) => d.head_name).join(', ') || 'nothing'}`);
+    // One press sent twice (a slow network) makes one receipt.
+    const pay = { studentId: ctx.child.student_id, scope: 'student', amountMinor: TUITION, method: 'cash', allocations: [{ feeId: tuitionDue.fee_id, amountMinor: TUITION }], clientRef: randomUUID() };
+    const paid = await call(office, 'POST', '/api/app/fees/payments', pay);
+    need(paid.status === 201 && paid.json.receiptNo, `take the tuition in cash: ${short(paid)}`);
+    const twice = await call(office, 'POST', '/api/app/fees/payments', pay);
+    need(twice.status === 200 && twice.json.receiptNo === paid.json.receiptNo, `the same press sent twice should give the same receipt: ${short(twice)}`);
+    ctx.receiptNo = paid.json.receiptNo;
+    // The bus was typed wrong: put right with a reason.
+    const fix = await call(office, 'POST', '/api/app/fees/corrections', { reason: 'The bus fee was typed wrong', items: [{ feeId: busDue.fee_id, kind: 'amount', netMinor: BUS_RIGHT }] });
+    need(fix.status === 201 && fix.json.applied === true && fix.json.lines === 1, `put the bus fee right: ${short(fix)}`);
+    const left = (await owed(ctx.child.student_id)).dues.reduce((t, d) => t + Number(d.balance_minor), 0);
+    need(left === BUS_RIGHT, `after the receipt and the correction the child should owe ${BUS_RIGHT} paise, owes ${left}`);
+    ctx.owedMinor = left;
+    let ahead = 'money paid ahead not rehearsed: this is the last month of the session';
+    if (ctx.feeNext) {
+      const other = (await q(`select student_id from students where school_id = $1 and student_id <> $2 order by admission_no limit 1`, [ctx.schoolId, ctx.child.student_id]))[0].student_id;
+      const two = await call(office, 'POST', '/api/app/fees/payments', { studentId: other, scope: 'student', amountMinor: 2 * TUITION, method: 'cash', keepAdvance: true, clientRef: randomUUID() });
+      need(two.status === 201 && two.json.keptMinor === TUITION, `two months paid at once should keep one month: ${short(two)}`);
+      const nextRaised = await call(office, 'POST', '/api/app/fees/dues', { ...due, month: ctx.feeNext, dueDate: `${ctx.feeNext}-10` });
+      need(nextRaised.status === 201 && nextRaised.json.advanceUsedMinor === TUITION, `raising ${ctx.feeNext} should use the month paid ahead: ${short(nextRaised)}`);
+      const rest = (await owed(other)).dues;
+      need(rest.length === 0, `the child who paid ahead should owe nothing, owes ${rest.map((d) => `${d.head_name} ${d.period_key}`).join(', ')}`);
+      ahead = `a month paid ahead paid ${ctx.feeNext} by itself`;
+    }
+    return `${raised.json.raised} dues raised for ${month} (the bus for one child only), none twice; receipt ${ctx.receiptNo} for one press sent twice; the bus fee put right; ${ahead}`;
   });
 
   await step(6, "Principal: make a School Link code for the first child's guardian", async () => {
@@ -487,7 +573,16 @@ try {
     const found = Object.entries(checks).filter(([, at]) => at.length).map(([k, at]) => `${k} on ${at.join(',')}`);
     const statuses = Object.entries(pages).filter(([, h]) => h.startsWith('(')).map(([p, h]) => `${p} ${h}`);
     need(!missing.length, `linked and matched, but the feed lacks: ${missing.join(', ')}${found.length ? `; found ${found.join('; ')}` : ''}${statuses.length ? `; pages not 200: ${statuses.join(', ')}` : ''}${all.length < 2000 ? '; pages nearly empty' : ''}`);
-    return `linked to "${con.json.schoolName}", child matched; ${found.join('; ')}`;
+    let fees = 'fees not read (off)';
+    if (ctx.receiptNo) {
+      const f = await call(both, 'GET', `/api/family/school/fees?childId=${ctx.familyChildId}`);
+      need(f.status === 200, `the parent reads the fees: ${short(f)}`);
+      need(f.json.fees.receipts.some((r) => r.receiptNo === ctx.receiptNo), `the parent does not see receipt ${ctx.receiptNo}`);
+      const now = f.json.fees.dues.filter((d) => d.dueDate.startsWith(ctx.feeMonth)).reduce((t, d) => t + d.balanceMinor, 0);
+      need(now === ctx.owedMinor, `the parent sees ${now} paise owed for ${ctx.feeMonth}, the office ${ctx.owedMinor}`);
+      fees = `receipt ${ctx.receiptNo} and the same amount owed as the office sees`;
+    }
+    return `linked to "${con.json.schoolName}", child matched; ${found.join('; ')}; ${fees}`;
   });
 
   await step(8, 'Family child: ask the tutor a Class 10 maths question, then "samajh nahi aaya"', async () => {
@@ -511,6 +606,12 @@ try {
       const set = await call(founder, 'POST', '/api/control/ai', { action: 'profile', profileId: 'family.resolver', providerId: 'stand-in', model: 'stand-in', promptVersion: resolver.promptVersion, enabled: true, fallback: [] });
       flagNote += set.status === 200 ? '; family.resolver routed to the stand-in' : `; routing family.resolver to the stand-in answered ${short(set)}`;
     } else flagNote += `; family.resolver ${resolver ? `on ${resolver.providerId}` : 'not listed'}, stand-in ${standIn ? 'offered' : 'not offered'}`;
+    // Nothing is answered for a child unless the safety check can run, so that is routed to its stand-in as well.
+    const safety = (ai.json?.profiles ?? []).find((p) => p.profileId === 'family.moderation');
+    if (safety && standIn && safety.providerId !== 'stand-in') {
+      const set = await call(founder, 'POST', '/api/control/ai', { action: 'profile', profileId: 'family.moderation', providerId: 'stand-in', model: 'stand-in', promptVersion: safety.promptVersion, enabled: true, fallback: [] });
+      flagNote += set.status === 200 ? '; the safety check routed to the stand-in' : `; routing the safety check to the stand-in answered ${short(set)}`;
+    }
     ctx.ledgerBefore = Number((await q(`select count(*)::int as n from control.ai_usage_ledger`))[0].n);
     const child = await familyCookie(FAMILY_ACCOUNT, { child: ctx.familyChildId });
     const ask = async (text) => {
@@ -559,6 +660,26 @@ try {
     }
     need(shown.length > 0, `the database holds ${after - ctx.ledgerBefore} new attempts, but Control → AI's ledger shows none since the run began`);
     return `${after - ctx.ledgerBefore} new attempt(s) in the ledger; Control → AI shows ${shown.length} (outcomes: ${[...new Set(shown.map((e) => e.outcome))].join(', ')})`;
+  });
+
+  await step(11, 'Office: the child leaves, the parent keeps the records, the child comes back', async () => {
+    needCtx('office', 'child', 'familyChildId');
+    const office = await staffCookie(ctx.office);
+    const both = await familyCookie(FAMILY_ACCOUNT, { parent: true, child: ctx.familyChildId });
+    const id = ctx.child.student_id;
+    const today = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+    const before = (await q(`select roll_no from students where student_id = $1`, [id]))[0];
+    const gone = await call(office, 'POST', '/api/app/students/left', { studentIds: [id], leftOn: today, reason: 'moved_away' });
+    need(gone.status === 200 && gone.json.left === 1, `mark the child as left: ${short(gone)}`);
+    const results = await call(both, 'GET', '/family/results', undefined, { accept: 'text/html' });
+    need(results.status === 200 && results.text.includes(EXAM_NAME), `after leaving, the parent no longer sees the marks of ${EXAM_NAME} (${results.status})`);
+    if (ctx.receiptNo) {
+      const f = await call(both, 'GET', `/api/family/school/fees?childId=${ctx.familyChildId}`);
+      need(f.status === 200 && f.json.fees.receipts.some((r) => r.receiptNo === ctx.receiptNo), `after leaving, the parent no longer sees receipt ${ctx.receiptNo}: ${short(f)}`);
+    }
+    const back = await call(office, 'POST', '/api/app/students/back', { studentId: id, classId: ctx.classId, rollNo: before.roll_no });
+    need(back.status === 200 && back.json.status === 'active', `bring the child back: ${short(back)}`);
+    return `left today, the marks${ctx.receiptNo ? ' and the receipt' : ''} stay with the parent; back in ${CLASS_NAME} with roll number ${before.roll_no}`;
   });
 } catch (e) {
   console.error(`school_day: the harness failed: ${e.message}`);

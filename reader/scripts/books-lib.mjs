@@ -116,8 +116,9 @@ export function buildBook(folder, { labsRoot = path.join(ROOT, 'labs/defs') } = 
 export const serialize = (x) => JSON.stringify(x, null, 1) + '\n';
 
 // ---- search index (C505) ---------------------------------------------------------------------------------------------
-// search.json, GENERATED next to index.json: one entry per topic of every published chapter (a chapter with
-// "status": "draft" is left out), for the tutor to find the topic of the child's own book that a typed question is about
+// search.json, GENERATED next to index.json: one entry per topic of every chapter children can open, for the tutor to
+// find the topic of the child's own book that a typed question is about. A chapter with "status": "draft" is in it too
+// (C719): it passes every correctness rule (check.mjs) and the child reads it; only its layout is still being improved
 // (src/lib/family/book-search.ts). Each entry has the chapter and topic names, the topic's terms (en, hi) and the plain
 // text of its teaching steps in each language, capped at SEARCH_TEXT_MAX characters. No SVG, no quiz items.
 export const SEARCH_TEXT_MAX = 2500;
@@ -166,13 +167,12 @@ export function searchTopic(ch, t) {
     text: { en: join('en'), hi: join('hi') },
   };
 }
-// One book's search index from its folder: published chapters in chapter order, topics in book order.
+// One book's search index from its folder: its chapters in chapter order, topics in book order.
 export function buildSearch(folder, book) {
   const topics = [];
   for (const c of book.chapters) {
     if (!c.file) continue;
     const ch = readJson(path.join(folder.dir, path.basename(c.file)));
-    if (ch.status === 'draft') continue;
     for (const t of ch.topics || []) topics.push(searchTopic(ch, t));
   }
   return { id: book.id, class: book.class, subject_id: book.subject_id, boards: book.boards, topics };
