@@ -247,3 +247,36 @@ describe('6. the reminder reaches the feed', () => {
     expect(await schoolFeeRemindersFor({ accountId: OTHER_ACCOUNT, tokenVersion: 0 }, links, [])).toEqual([]);
   });
 });
+
+describe('7. paid ahead (C697)', () => {
+  const actorOf = (userId: string, role: string) => ({ schoolId: A, userId, role: role as never });
+  it('the parent sees what is kept and the receipt made ahead; a payment a correction undid is not counted', async () => {
+    const { takePayment } = await import('@/lib/fees/payments');
+    const { proposeCorrections } = await import('@/lib/fees/corrections');
+    const take = (amountMinor: number) => asStaff('accountant', ACCOUNTANT)((c) => takePayment(c, actorOf(ACCOUNTANT, 'accountant'), { studentId: S1, scope: 'family', amountMinor, method: 'cash', reference: null, allocations: null, keepAdvance: true }));
+    const owed = Number((await q(`select sum(l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0))::int as m from fees_ledger l where l.student_id in ($1, $2)`, [S1, S3]))[0].m);
+    const all = await take(owed);
+    const ahead = await take(70000);
+    if (!all.ok || !ahead.ok) throw new Error('not taken');
+    const before = (await fees()).body.fees;
+    expect(before).toMatchObject({ totalMinor: 0, advanceMinor: 70000 });
+    expect(before.receipts).toContainEqual(expect.objectContaining({ receiptNo: ahead.receiptNo, amountMinor: 70000, reversed: false }));
+    const was = before.receipts.find((r: { receiptNo: string }) => r.receiptNo === all.receiptNo).amountMinor;
+
+    // L2 (500) turns out not to be owed: it comes off the receipt that paid it and is kept with the rest.
+    expect(await asStaff('principal', PRINCIPAL)((c) => proposeCorrections(c, actorOf(PRINCIPAL, 'principal'), { reason: 'Not owed', items: [{ feeId: L2, kind: 'cancel' }] }))).toMatchObject({ ok: true, applied: true, keptMinor: 50000 });
+    const after = (await fees()).body.fees;
+    expect(after.advanceMinor).toBe(120000);
+    expect(after.receipts.find((r: { receiptNo: string }) => r.receiptNo === all.receiptNo).amountMinor).toBe(was - 50000);
+    expect((await fees(OTHER_CHILD, otherCookie)).status).toBe(404);
+  });
+
+  // The phone gets only the picked words: a key left out of the list shows as an empty line.
+  it('every word the fees block uses is sent to the phone', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { SCHOOL_FEES_KEYS } = await import('@/lib/family/school-fees-words');
+    const used = [...readFileSync('src/components/family/SchoolFees.tsx', 'utf8').matchAll(/w\['(fam\.[^']+)'\]/g)].map((m) => m[1]);
+    expect(used).toContain('fam.w20.fees.ahead');
+    expect(used.filter((k) => !(SCHOOL_FEES_KEYS as readonly string[]).includes(k))).toEqual([]);
+  });
+});

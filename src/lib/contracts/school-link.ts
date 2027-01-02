@@ -178,8 +178,9 @@ export type SchoolFeeReceipt = { receiptNo: string; issuedAt: string; method: st
 // Paying by UPI to the school's own account, as the school set it up: its UPI ID and name, the family's payment link's
 // amount and reference, the upi://pay link and its QR (an SVG drawn on the server). `claim`: the parent's last "I have paid".
 export type SchoolFeePay = { payeeName: string; upiId: string; amountMinor: number; reference: string; uri: string; qrSvg: string; claim: 'none' | 'being_verified' | 'not_found' };
+// `advanceMinor`: paid ahead and not yet used (C697).
 // `upi`: whether the school takes UPI to its own account; `pay`: the family's open payment link, when there is one.
-export type SchoolFees = { studentName: string; dues: SchoolFeeDue[]; totalMinor: number; receipts: SchoolFeeReceipt[]; upi: boolean; pay: SchoolFeePay | null };
+export type SchoolFees = { studentName: string; dues: SchoolFeeDue[]; totalMinor: number; receipts: SchoolFeeReceipt[]; advanceMinor: number; upi: boolean; pay: SchoolFeePay | null };
 // A fee reminder the office's nightly run sent this family, for the Family app's feed: what is still owed of it, by when.
 export type SchoolFeeReminder = { id: string; schoolName: string; amountMinor: number; dueDate: string; sentOn: string };
 // The parent's "I have paid" with the UPI reference (the 12-digit UTR): recorded as a claim the school checks in its bank.

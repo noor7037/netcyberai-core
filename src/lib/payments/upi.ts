@@ -3,6 +3,7 @@ import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
 import type { Sql } from '@/lib/jobs/types';
+import { useAdvances } from '@/lib/fees/advances';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 import { indiaDate } from '@/lib/time/india';
@@ -143,6 +144,9 @@ export async function verifyReport(db: PoolClient, actor: Actor, reportId: strin
   if (input.action === 'not_found') {
     await db.query(`update payment_reports set status = 'not_found', decided_by = $3, decided_at = now() where school_id = $1 and report_id = $2`, [actor.schoolId, reportId, actor.userId]);
     await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'fees.upi_not_found', targetType: 'payment_reports', targetId: reportId, beforeState: { status: report.status }, afterState: { status: 'not_found' } });
+    // While the payment was being checked, an advance left these dues alone: now it pays them (C697).
+    const owing = (await db.query(`select distinct l.student_id from payment_link_lines n join fees_ledger l on l.school_id = n.school_id and l.fee_id = n.fee_id where n.school_id = $1 and n.link_id = $2`, [actor.schoolId, report.link_id])).rows as { student_id: string }[];
+    await useAdvances(db, actor, owing.map((o) => o.student_id));
     return { ok: true, state: 'not_found' };
   }
 
