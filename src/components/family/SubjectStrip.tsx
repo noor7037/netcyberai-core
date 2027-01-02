@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { QuizBadge } from './QuizBadge';
+import { ShowChosen } from './ShowChosen';
 import { SubjectGlyph } from './ui/SubjectGlyph';
 import { fill } from '@/lib/family/fill';
 import type { Subject } from '@/lib/family/modules';
@@ -53,6 +54,7 @@ export function SubjectStrip({ lang, label, subjects, current, hrefOf, locked, w
           </div>
         );
       })}
+      <ShowChosen chosen={current} />
     </nav>
   );
 }

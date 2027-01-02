@@ -1,5 +1,6 @@
 import { indiaDate } from '@/lib/time/india';
-import { subjectsOfClass, type Stream, type Subject } from './subjects';
+import { syllabusBoardOf } from './children';
+import { SUBJECT_IDS, subjectsOfClass, type Stream, type Subject } from './subjects';
 import { bookSubjects } from '@/lib/contracts/reader-books';
 
 // The family's read of NetCyberAI's syllabus catalog (M1-4, docs/family-app/10 §4.3): for a standalone family, the
@@ -85,4 +86,14 @@ export async function classSubjects(db: FamilyDb, q: { board: string; classLevel
   if (q.classLevel <= 0) return [];
   // A subject the reader has a book for counts too, so its chapters can be opened (Sanskrit had no tab, 22 Dec 2026).
   return subjectsOfClass(q.classLevel, [...(await publishedSubjects(db, q)), ...bookSubjects(q.board, q.classLevel)], q.board, q.stream);
+}
+
+// The subjects of one child (C720): their class's, then every subject the parent saved the child's own chapters for, so a
+// subject the board's list does not have (another language, Agriculture) gets its tab, its quizzes and its tutor too.
+export async function childSubjects(db: FamilyDb, child: { childId: string; board: string; stateCode: string; classLevel: number; stream?: Stream | null }, today?: string): Promise<Subject[]> {
+  const ofClass = await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream, today });
+  if (child.classLevel <= 0) return ofClass;
+  const { rows } = await db.query(`select distinct subject from family.child_syllabi where child_id = $1 and status = 'confirmed'`, [child.childId]);
+  const own = (rows as { subject: string }[]).map((r) => r.subject);
+  return [...ofClass, ...SUBJECT_IDS.filter((s) => own.includes(s) && !ofClass.includes(s))];
 }

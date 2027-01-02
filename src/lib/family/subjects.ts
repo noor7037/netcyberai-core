@@ -30,7 +30,26 @@ const SENIOR_SUBJECTS: readonly Subject[] = [
 // ISC (CISCE) lists only the subjects its catalog file holds; its other subjects appear when the catalog has them.
 const ISC_SUBJECTS: readonly Subject[] = ['mathematics', 'physics', 'chemistry', 'biology', 'accountancy', 'business_studies', 'economics', 'history', 'geography', 'political_science', 'english', 'hindi'];
 
+// C720: a state's own board (`ST-<state>`, children.ts syllabusBoardOf) teaches the state's languages as school subjects,
+// after English. Only the languages most of its schools teach; a family adds any other subject with its chapters
+// (Parent, "Your child's own syllabus"). Tamil Nadu's board teaches Tamil and English, so Hindi has no tab there.
+const STATE_LANGUAGES: Record<string, readonly Subject[]> = {
+  AP: ['telugu'], AS: ['assamese'], CH: ['punjabi'], GA: ['konkani', 'marathi'], GJ: ['gujarati'], JK: ['urdu'], KA: ['kannada'], KL: ['malayalam'], LD: ['malayalam'],
+  MH: ['marathi'], ML: ['khasi', 'garo'], MN: ['manipuri'], MZ: ['mizo'], OR: ['odia'], PB: ['punjabi'], PY: ['tamil'], SK: ['nepali'], TG: ['telugu'], TN: ['tamil'], TR: ['bengali'], WB: ['bengali'],
+};
+const NO_HINDI = new Set(['TN', 'PY']);
+const stateOf = (board?: string): string | null => (board?.startsWith('ST-') ? board.slice(3) : null);
+const notTaught = (board?: string): readonly Subject[] => (NO_HINDI.has(stateOf(board) ?? '') ? ['hindi', 'hindi_b'] : []);
+
 export function stageSubjects(classLevel: number, board?: string, stream?: Stream | null): Subject[] {
+  const list = stageList(classLevel, board, stream);
+  const own = STATE_LANGUAGES[stateOf(board) ?? ''];
+  if (!own || list.length === 0) return list;
+  const at = list.indexOf('english') + 1;
+  return [...list.slice(0, at), ...own, ...list.slice(at)].filter((x) => !notTaught(board).includes(x));
+}
+
+function stageList(classLevel: number, board?: string, stream?: Stream | null): Subject[] {
   if (classLevel <= 0) return [];
   if (classLevel <= 2) return ['mathematics', 'english', 'hindi'];
   if (classLevel <= 5) return ['mathematics', 'evs', 'english', 'hindi'];
@@ -45,7 +64,7 @@ export function subjectsOfClass(classLevel: number, catalogSubjects: readonly st
   if (classLevel <= 0) return [];
   // Another stream's subjects are not added back from the catalog; any other subject it holds is.
   const whole = stageSubjects(classLevel, board);
-  const extra = SUBJECT_IDS.filter((s) => catalogSubjects.includes(s) && !stage.includes(s) && !whole.includes(s));
+  const extra = SUBJECT_IDS.filter((s) => catalogSubjects.includes(s) && !stage.includes(s) && !whole.includes(s) && !notTaught(board).includes(s));
   return [...stage, ...extra];
 }
 
@@ -54,7 +73,7 @@ export function subjectsOfClass(classLevel: number, catalogSubjects: readonly st
 // Geography, Civics, Economics). The tab the child is in wins inside a family, and is the answer when the class has
 // none of the family (Classes 1 and 2 have no EVS: a curious question is taught in the open subject). null: nothing near.
 const FAMILIES: readonly (readonly Subject[])[] = [
-  ['science', 'evs', 'physics', 'chemistry', 'biology', 'biotechnology'],
+  ['science', 'evs', 'physics', 'chemistry', 'biology', 'biotechnology', 'physical_science'],
   ['social_science', 'evs', 'history', 'geography', 'political_science', 'economics', 'psychology', 'sociology'],
 ];
 export function nearSubject(named: Subject, ofClass: readonly Subject[], tab?: string | null): Subject | null {

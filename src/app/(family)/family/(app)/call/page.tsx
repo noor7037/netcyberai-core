@@ -7,8 +7,8 @@ import { callPlaceOf, callScope, callSubject } from '@/lib/family/call-context';
 import { callTutorName, CALL_KEYS } from '@/lib/family/call-words';
 import { familyClaims } from '@/lib/family/db';
 import { findTutor, isTutorKey, loadHall } from '@/lib/family/tutors';
-import { classSubjects } from '@/lib/family/catalog';
-import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
+import { childSubjects } from '@/lib/family/catalog';
+import { isPrePrimary } from '@/lib/family/children';
 import { offMessage, readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { requestSchoolBooks } from '@/lib/family/school';
@@ -49,7 +49,7 @@ export default async function FamilyCallPage({ searchParams }: { searchParams: {
   );
   if (isPrePrimary(child.classLevel)) return refuse('fam.voice.err.not_for_class');
   const [switches, subjects] = await familyPageRead(page, async (db) =>
-    Promise.all([readFamilySwitches(db, page.session.accountId), classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream })])
+    Promise.all([readFamilySwitches(db, page.session.accountId), childSubjects(db, child)])
   );
   // W16-B5: the call has its own switch in Control → Apps (tutor_call): off, the route says so in Control's words if it set
   // some, else in ours, and nothing is recorded.

@@ -198,6 +198,15 @@ const ICSE_10 = `
   insert into content.chapters (chapter_id, version_id, chapter_key, position, title_en, title_hi, source_url, source_page, checked_on) values
     ('f0000000-0000-4000-8000-00000000c719', 'f0000000-0000-4000-8000-00000000c718', 'cisce.c10.mathematics.u1.ch01', 1, 'Banking', 'बैंकिंग', 'https://cisce.org/', '4', '2026-10-21'),
     ('f0000000-0000-4000-8000-00000000c720', 'f0000000-0000-4000-8000-00000000c718', 'cisce.c10.mathematics.u1.ch02', 2, 'Shares and dividends', 'शेयर और लाभांश', 'https://cisce.org/', '4', '2026-10-21') on conflict do nothing`;
+// C720: a Maharashtra state-board child: Marathi is one of their tabs, and the parent typed two chapters of their Marathi book.
+const STATE_MH = `
+  update family.children set board_id = 'STATE', state_code = 'IN-MH' where child_id = 'f0000000-0000-4000-8000-0000000fc001';
+  insert into family.child_syllabi (syllabus_id, account_id, child_id, subject, source, status, confirmed_at)
+    values ('f0000000-0000-4000-8000-00000000c721', ${ASHA}, 'marathi', 'typed', 'confirmed', now()) on conflict do nothing;
+  insert into family.child_syllabus_items (syllabus_id, account_id, kind, position, title) values
+    ('f0000000-0000-4000-8000-00000000c721', 'f0000000-0000-4000-8000-0000000f0004', 'chapter', 1, 'पाठ १: माझी शाळा'),
+    ('f0000000-0000-4000-8000-00000000c721', 'f0000000-0000-4000-8000-0000000f0004', 'chapter', 2, 'पाठ २: नदी') on conflict do nothing`;
+const STATE_PUT_BACK = `delete from family.child_syllabi where syllabus_id = 'f0000000-0000-4000-8000-00000000c721'; update family.children set board_id = 'CBSE', state_code = 'IN-UP' where child_id = 'f0000000-0000-4000-8000-0000000fc001'`;
 const ICSE_PUT_BACK = `update family.children set board_id = 'CBSE', class_level = 7 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`;
 
 // `ai`: for this picture, a made-up Workers AI key sealed with this run's own key, the provider cleared for children
@@ -380,6 +389,9 @@ const FAMILY_SCREENS = [
   ['full', 'family-ncert-only', '/family/study?subject=science', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: ICSE_7, reset: ICSE_PUT_BACK, viewportShot: true, settle: '#fam-ncert' }],
   ['full', 'family-ncert-beside', '/family/study?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: ICSE_10, reset: ICSE_PUT_BACK, viewportShot: true, settle: '#fam-ncert' }],
   ['full', 'family-ncert-tests', '/family/study/quizzes?subject=science', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: ICSE_7, reset: ICSE_PUT_BACK, viewportShot: true, settle: '[data-chapter-tests]' }],
+  // C720: a state-board child's own language as a tab with the book's chapters; the parent picking a subject the class does not list.
+  ['full', 'family-state-language', '/family/study?subject=marathi', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: STATE_MH, reset: STATE_PUT_BACK, viewportShot: true, settle: '[data-family-subjects], main h1' }],
+  ['full', 'family-another-subject', '/family/parent#me', { parent: true, viewportShot: true, prep: STATE_MH, reset: STATE_PUT_BACK, settle: '[data-parent-panel="me"]:not([hidden])', steps: [{ tap: '#fam-parent-row-syllabus' }, { select: { field: '[data-another-subject]', value: 'agriculture' } }, { scroll: '[data-another-subject]', center: true }] }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
   // Two children on one phone and none chosen: search, the chapter test and Attach answer 409 choose_child and each says who

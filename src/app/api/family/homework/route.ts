@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { photoGate } from '@/lib/family/photo-gate';
 import { accountSummary } from '@/lib/family/account';
-import { classSubjects } from '@/lib/family/catalog';
+import { childSubjects } from '@/lib/family/catalog';
 import { activeChild, listChildren, syllabusBoardOf } from '@/lib/family/children';
 import { FamilySessionRevokedError, withFamilyContext, familyClaims } from '@/lib/family/db';
 import { newLadder, parseRead, PHOTO_MAX_BYTES, screenPhoto, sealLadder, viewOf } from '@/lib/family/homework';
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
         [session.accountId, child.childId, day, limit]
       );
       if (taken.rows.length === 0) return NextResponse.json({ error: 'photo_cap', limit }, { status: 429 });
-      const subjects = await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, today: day });
+      const subjects = await childSubjects(db, { ...child, stream: null }, day);
       const prompt = homeworkPrompt(await activePromptVersion(db, 'family.homework'));
       const account = await accountSummary(db, session.accountId);
       const aiCtx = { accountId: session.accountId, childFirstNames: children.map((c) => c.firstName), parentEmail: account?.email ?? '', day };
