@@ -11,25 +11,32 @@
 --        where cat = '<category>' order by key;
 --      for any category whose summary hash differs.
 --
--- Scope: public-schema tables/views/sequences (RLS enabled + forced),
+-- Scope, in the app's four schemas (public, content, control, family; until
+-- C723 only public was read): tables/views/sequences (RLS enabled + forced),
 -- columns (type, not-null, default, identity, generated -- not position),
 -- enum/domain/composite types, constraints, indexes, policies (command,
 -- permissive/restrictive, roles, USING, WITH CHECK), functions (md5 of
 -- pg_get_functiondef, SECURITY DEFINER, proconfig, owner), triggers,
 -- grants on relations, columns, functions, schemas and default ACLs, the
 -- app's own roles and their memberships, extensions, event triggers, the
--- app's grants on extension functions, and storage buckets.
+-- app's grants on extension functions, storage buckets and scheduled jobs.
 --
 -- Not visible to a non-superuser, so not compared: role passwords.
 -- Read-only: every statement is a SELECT against the system catalogs.
 
 with
 app_roles as (
-  select oid, rolname from pg_roles where rolname in ('app_backend', 'app_user', 'nca_super', 'audit_writer')
+  select oid, rolname from pg_roles where rolname in ('app_backend', 'app_user', 'nca_super', 'audit_writer', 'family_app')
+),
+app_schemas as (
+  select oid, nspname from pg_namespace where nspname in ('public', 'content', 'control', 'family')
 ),
 rel as (
-  select c.* from pg_class c
-  where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p', 'v', 'm', 'f', 'S')
+  -- A table outside public is named with its schema.
+  select c.oid, c.relkind, c.relrowsecurity, c.relforcerowsecurity, c.relowner, c.relacl,
+         case when s.nspname = 'public' then '' else s.nspname || '.' end || c.relname as relname
+  from pg_class c join app_schemas s on s.oid = c.relnamespace
+  where c.relkind in ('r', 'p', 'v', 'm', 'f', 'S')
 ),
 snap(cat, key, detail) as (
   -- ::text, not name: a union takes its column type from this first branch,
@@ -51,12 +58,12 @@ snap(cat, key, detail) as (
   where r.relkind <> 'S'
 
   union all
-  select 'type', t.typname,
+  select 'type', t.typnamespace::regnamespace || '.' || t.typname,
          concat_ws('|', t.typtype,
                    (select string_agg(e.enumlabel, ',' order by e.enumsortorder) from pg_enum e where e.enumtypid = t.oid),
                    case when t.typtype = 'd' then format_type(t.typbasetype, t.typtypmod) end)
   from pg_type t
-  where t.typnamespace = 'public'::regnamespace
+  where t.typnamespace in (select oid from app_schemas)
     and (t.typtype in ('e', 'd') or (t.typtype = 'c' and (select relkind from pg_class where oid = t.typrelid) = 'c'))
 
   union all
@@ -68,22 +75,23 @@ snap(cat, key, detail) as (
   from pg_index i join rel r on r.oid = i.indrelid
 
   union all
-  select 'policy', p.tablename || '.' || p.policyname,
+  select 'policy', p.schemaname || '.' || p.tablename || '.' || p.policyname,
          concat_ws('|', p.cmd, p.permissive, p.roles::text, 'using=' || coalesce(p.qual, ''), 'check=' || coalesce(p.with_check, ''))
-  from pg_policies p where p.schemaname = 'public'
+  from pg_policies p where p.schemaname in (select nspname from app_schemas) or p.schemaname = 'storage'
 
   union all
   select 'function', p.oid::regprocedure::text,
-         concat_ws('|', md5(pg_get_functiondef(p.oid)), 'secdef=' || p.prosecdef,
+         -- Lines that are only a comment are left out: four functions were applied to test without theirs (C723).
+         concat_ws('|', md5(regexp_replace(pg_get_functiondef(p.oid), '\n\s*--[^\n]*', '', 'g')), 'secdef=' || p.prosecdef,
                    'config=' || coalesce(p.proconfig::text, ''), 'owner=' || pg_get_userbyid(p.proowner))
-  from pg_proc p where p.pronamespace = 'public'::regnamespace
+  from pg_proc p where p.pronamespace in (select oid from app_schemas)
 
   union all
   select 'function_grant',
          p.oid::regprocedure::text || ' -> ' || case when a.grantee = 0 then 'PUBLIC' else pg_get_userbyid(a.grantee) end,
          a.privilege_type || '|grantable=' || a.is_grantable
   from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
-  where p.pronamespace = 'public'::regnamespace
+  where p.pronamespace in (select oid from app_schemas)
 
   union all
   select 'trigger', r.relname || '.' || t.tgname, concat_ws('|', t.tgenabled, pg_get_triggerdef(t.oid))
@@ -106,7 +114,7 @@ snap(cat, key, detail) as (
          n.nspname || ' -> ' || case when a.grantee = 0 then 'PUBLIC' else pg_get_userbyid(a.grantee) end || ' ' || a.privilege_type,
          'grantable=' || a.is_grantable
   from pg_namespace n, aclexplode(n.nspacl) a
-  where n.nspname in ('public', 'extensions', 'vault', 'storage')
+  where n.nspname in ('public', 'content', 'control', 'family', 'extensions', 'vault', 'storage')
 
   union all
   select 'default_acl',
@@ -150,8 +158,11 @@ snap(cat, key, detail) as (
   select 'storage_bucket', b.id,
          concat_ws('|', b.name, 'public=' || b.public, 'limit=' || coalesce(b.file_size_limit::text, ''), coalesce(b.allowed_mime_types::text, ''))
   from storage.buckets b
+
+  union all
+  select 'scheduled_job', j.jobname, concat_ws('|', j.schedule, j.command, 'active=' || j.active, j.username) from cron.job j
 )
-select cat, count(*) as n, md5(string_agg(key || '=' || detail, E'\n' order by key)) as h
+select cat, count(*) as n, md5(string_agg(key || '=' || detail, E'\n' order by key collate "C")) as h
 from snap
 group by cat
 order by cat;
