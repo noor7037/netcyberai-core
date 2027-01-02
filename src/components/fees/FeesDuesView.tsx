@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { useT } from '@/components/app-shell/LangContext';
 import { useFeesChanged, useFeesPart } from './FeesFirstLoad';
+import { CorrectLine, FeeCorrections } from './FeeCorrections';
 import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
@@ -47,6 +48,7 @@ export function FeesDuesView() {
   const [form, setForm] = useState({ studentId: '', kind: 'sibling' as (typeof KINDS)[number], headId: '', measure: 'percent' as 'percent' | 'amount', value: '', reason: '' });
   const [rte, setRte] = useState({ studentId: '', entryClass: '', admittedOn: '' });
   const [busy, setBusy] = useState(false);
+  const [version, setVersion] = useState(0); // a due was raised or corrected: the corrections part reads again
 
   const loadConcessions = useCallback(async () => {
     const res = await getConcessions().catch(() => null);
@@ -106,7 +108,13 @@ export function FeesDuesView() {
     toast.show(t('due.raised', { raised: Number(r.body.raised), already: Number(r.body.alreadyThere), net: minorToRupees(Number(r.body.netMinor)) }), 'success');
     void loadLines();
     feesChanged();
+    setVersion((v) => v + 1);
   }
+
+  const corrected = () => {
+    void loadLines();
+    setVersion((v) => v + 1);
+  };
 
   async function propose() {
     const percent = form.measure === 'percent' ? Number(form.value) : null;
@@ -209,11 +217,13 @@ export function FeesDuesView() {
                     <span className="font-semibold">{t('due.net', { net: minorToRupees(l.net_minor) })}</span>
                     {l.concession_minor > 0 && <span className="block text-xs text-slate/70">{t('due.breakdown', { gross: minorToRupees(l.gross_minor), concession: minorToRupees(l.concession_minor) })}</span>}
                   </span>
+                  <CorrectLine feeId={l.fee_id} mayApprove={mayApprove} onChanged={() => (feesChanged(), corrected())} />
                 </li>
               ))}
             </ul>
           </>
         )}
+        <FeeCorrections classId={classId} sessionId={sessionId} month={month} raised={!!classId && !!lines?.length} mayApprove={mayApprove} version={version} onChanged={corrected} />
       </div>
 
       {classId && students.length > 0 && (
