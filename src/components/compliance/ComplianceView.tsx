@@ -2,22 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { InfoTip } from '@/components/app-ui/InfoTip';
+import type { Form6Advisory as Advisory } from '@/lib/compliance/form6';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
-
-interface Advisory {
-  jurisdictionApplies: boolean;
-  cpiState: 'unknown' | 'within_advisory' | 'above_advisory';
-  cpiPercent: number | null;
-  cpiSource: string | null;
-  permissibleIncreasePercent: number | null;
-  proposedIncreasePercent: number | null;
-  deadlineState: 'unknown' | 'before_deadline' | 'past_deadline';
-  filingDeadline: string | null;
-  filingDeadlineSource: string | null;
-  advisoryMuted: boolean;
-}
+import { useT } from '@/components/app-shell/LangContext';
 
 interface RetentionPolicyRow {
   policy_id: string;
@@ -41,6 +30,7 @@ export function ComplianceView({ canManage }: { canManage: boolean }) {
   const [advisory, setAdvisory] = useState<Advisory | null>(null);
   const [policies, setPolicies] = useState<RetentionPolicyRow[] | null>(null);
   const toast = useToast();
+  const { t } = useT();
 
   useEffect(() => {
     fetch('/api/app/compliance/form6')
@@ -114,10 +104,11 @@ export function ComplianceView({ canManage }: { canManage: boolean }) {
               )}
               {advisory.proposedIncreasePercent != null && (
                 <Badge variant={advisory.cpiState === 'above_advisory' ? 'danger' : 'success'}>
-                  Proposed increase: {advisory.proposedIncreasePercent.toFixed(1)}% —{' '}
+                  Largest rise, {advisory.worstClass}: {advisory.proposedIncreasePercent.toFixed(1)}% —{' '}
                   {advisory.cpiState === 'above_advisory' ? 'above advisory' : 'within advisory'}
                 </Badge>
               )}
+              {advisory.cpiState === 'no_comparison' && <Badge variant="warning">{t('cdk.f6.cannotTell')}</Badge>}
             </div>
             <div>
               <p className="text-slate/70">Filing deadline</p>
@@ -133,8 +124,8 @@ export function ComplianceView({ canManage }: { canManage: boolean }) {
               )}
             </div>
             <p className="text-xs text-slate/70">
-              Advisory only — never blocking. A salary-linked alternative formula also exists; this school may be compliant under it
-              even if the CPI+5% comparison above shows otherwise. Not legal advice.
+              A guide, not legal advice, and it never stops you. Each class is compared with the year before. The compliance desk
+              shows every class, and is where a new pay commission year is switched on.
             </p>
             {canManage && (
               <button type="button" onClick={toggleMute} className="min-h-[44px] self-start text-sm font-semibold text-slate/70">
