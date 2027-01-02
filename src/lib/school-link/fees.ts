@@ -54,12 +54,16 @@ async function duesOf(db: PoolClient, studentId: string): Promise<SchoolFeeDue[]
 }
 
 // Each receipt with a payment for this child, newest first: the child's part of it (a family receipt may cover siblings).
+// A payment undone by a correction is not counted (C697); one undone by the receipt's own reversal stays, marked
+// reversed. A receipt taken only ahead, with this child's name on it, is listed with its total.
 async function receiptsOf(db: PoolClient, studentId: string): Promise<SchoolFeeReceipt[]> {
   const { rows } = await db.query(
-    `select r.receipt_no, r.issued_at, r.method, r.reversed_at is not null as reversed, x.amount
+    `select r.receipt_no, r.issued_at, r.method, r.reversed_at is not null as reversed, coalesce(x.amount, r.total_minor) as amount
        from receipts r
-       join lateral (select sum(p.amount_minor) as amount from payments p join fees_ledger l on l.school_id = p.school_id and l.fee_id = p.fee_id
-                      where p.school_id = r.school_id and p.receipt_id = r.receipt_id and p.reverses_payment_id is null and l.student_id = $1) x on x.amount > 0
+       left join lateral (select sum(p.amount_minor) as amount from payments p join fees_ledger l on l.school_id = p.school_id and l.fee_id = p.fee_id
+                      where p.school_id = r.school_id and p.receipt_id = r.receipt_id and p.reverses_payment_id is null and l.student_id = $1
+                        and not exists (select 1 from payments u where u.school_id = p.school_id and u.reverses_payment_id = p.payment_id and u.received_at is distinct from r.reversed_at)) x on true
+      where x.amount > 0 or (x.amount is null and r.holds_advance and r.student_id = $1)
       order by r.issued_at desc limit 20`,
     [studentId]
   );
@@ -87,11 +91,13 @@ export async function readFamilyFees(claims: Claims, linkId: string, studentId: 
     const payer = await payerOf(db, link.schoolId, studentId);
     if (!payer) return null;
     const dues = await duesOf(db, studentId);
-    return { payer, dues, receipts: await receiptsOf(db, studentId) };
+    // One total from the database: a parent cannot see a brother's payments, so cannot work it out (C697).
+    const advanceMinor = Number((await db.query(`select family_fee_advance($1) as minor`, [studentId])).rows[0].minor);
+    return { payer, dues, receipts: await receiptsOf(db, studentId), advanceMinor };
   });
   if (!read) return null;
   const { upi, pay } = await platform(async (db) => ({ upi: (await schoolUpi(db, read.payer.schoolId)).enabled, pay: await payView(db, await openToken(db, read.payer)) }));
-  return { studentName: read.payer.studentName, dues: read.dues, totalMinor: read.dues.reduce((t, d) => t + d.balanceMinor, 0), receipts: read.receipts, upi, pay };
+  return { studentName: read.payer.studentName, dues: read.dues, totalMinor: read.dues.reduce((t, d) => t + d.balanceMinor, 0), receipts: read.receipts, advanceMinor: read.advanceMinor, upi, pay };
 }
 
 const guardianPayer = (claims: Claims, linkId: string, studentId: string) => withGuardianContext(claims, linkId, (db, link) => payerOf(db, link.schoolId, studentId));

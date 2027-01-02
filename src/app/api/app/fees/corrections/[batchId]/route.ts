@@ -9,7 +9,7 @@ export async function POST(req: NextRequest, { params }: { params: { batchId: st
     const body = await readJson(req);
     if (!isUuid(params.batchId) || typeof body?.approve !== 'boolean') return ruleError(400, 'not_sent_properly');
     const result = await decideCorrections(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, { batchId: params.batchId, approve: body.approve });
-    if (result.ok) return NextResponse.json({ applied: result.applied, notApplied: result.notApplied });
+    if (result.ok) return NextResponse.json({ applied: result.applied, keptMinor: result.keptMinor, notApplied: result.notApplied });
     if (result.reason === 'not_allowed') return ruleError(403, 'not_allowed');
     return jsonError(result.reason === 'not_found' ? 404 : 409, 'the correction was not decided', { code: result.reason });
   });
