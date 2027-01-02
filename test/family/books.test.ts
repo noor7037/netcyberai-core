@@ -1,7 +1,7 @@
 import fs, { existsSync, readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
-import { BOOKS, bookChapter, bookFor, bookHref, booksFromRegistry, readerSrc, type ReaderIndex } from '@/lib/family/books';
+import { BOOKS, bookChapter, bookFor, bookHref, booksFromRegistry, isBorrowed, readerSrc, type ReaderIndex } from '@/lib/family/books';
 import { allowedLearnFile } from '@/lib/family/learn-files';
 import { readCatalogCsv } from '@/lib/content/catalog-csv';
 
@@ -18,10 +18,9 @@ describe('the child’s book in Study (founder, 9 Nov 2026)', () => {
     }
   });
 
-  it('no other board, class or subject gets it', () => {
-    expect(bookFor({ board: 'CISCE', classLevel: 10, subject: 'science' })).toBeNull();
+  it('no other class or subject gets it', () => {
     expect(bookFor({ board: 'CBSE', classLevel: 11, subject: 'science' })).toBeNull();
-    expect(bookFor({ board: 'CISCE', classLevel: 10, subject: 'mathematics' })).toBeNull();
+    expect(bookFor({ board: 'CBSE', classLevel: 10, subject: 'mathematics' })?.id).not.toBe('ncert.jesc1');
   });
 
   it('a CBSE Class 10 child gets NCERT Mathematics with the chapters that are written, each on its CBSE catalog chapter', () => {
@@ -110,7 +109,7 @@ describe('how a book reaches the app: the generated registry (W22-S4)', () => {
     expect(hit!.chapters[0].catalogKey).toBe('cbse.c7.mathematics.u1.ch01');
     expect(hit!.chapters[0].topicTitles).toHaveLength(2);
     expect(bookFor({ board: 'CBSE', classLevel: 10, subject: 'science' }, books)?.id).toBe('ncert.jesc1');
-    expect(bookFor({ board: 'ICSE', classLevel: 7, subject: 'mathematics' }, books)).toBeNull();
+    expect(bookFor({ board: 'CISCE', classLevel: 99, subject: 'mathematics' }, books)).toBeNull();
   });
 
   it('no book for a class without one', () => {
@@ -168,11 +167,11 @@ describe('a subject the reader has a book for gets its tab (22 Dec 2026)', () =>
     expect(bookFor({ board: 'CBSE', classLevel: 10, subject: 'hindi_b' })?.id).toBe('ncert.jhsp1');
   });
 
-  it('only a board book counts, and only for its own board and class', async () => {
+  it('only a board book counts, and only for its own class', async () => {
     const { bookSubjects } = await import('@/lib/contracts/reader-books');
-    expect(bookSubjects('CISCE', 7)).toEqual([]);
+    expect(bookSubjects('CBSE', 7)).toContain('sanskrit');
+    expect(bookSubjects('CBSE', 99)).toEqual([]);
     expect(bookSubjects('CBSE', 11)).toEqual(['physics']);
-    expect(bookSubjects('CISCE', 12)).toEqual([]);
     const school = booksFromRegistry({ books: [{ id: 'x.school', class: 7, subject_id: 'sanskrit', boards: ['CBSE'], audience: 'school', chapters: [{ key: 'k', number: 1, title: { en: 'A', hi: 'अ' }, file: 'f', topics: 1, minutes: 1 }] }] });
     expect(bookSubjects('CBSE', 7, school)).toEqual([]);
   });
@@ -197,8 +196,35 @@ describe('a state board’s child reads the NCERT books until the app has their 
     expect(bookFor({ board: 'ST-MH', classLevel: 8, subject: 'science' }, books)?.id).toBe('ncert.x');
   });
 
-  it('a board that is not a state board never falls back to NCERT', () => {
-    for (const board of ['CISCE', 'NIOS', 'IB', 'CAIE']) expect(bookFor({ board, classLevel: 8, subject: 'science' }), board).toBeNull();
+  it('so does a child of every other board (C718), and the book says it is borrowed', async () => {
+    const { bookSubjects } = await import('@/lib/contracts/reader-books');
+    const ncert = bookFor({ board: 'CBSE', classLevel: 8, subject: 'science' })!;
+    for (const board of ['CISCE', 'NIOS', 'IB', 'CAIE', 'ST-HR']) {
+      expect(bookFor({ board, classLevel: 8, subject: 'science' }), board).toBe(ncert);
+      expect(isBorrowed(ncert, board), board).toBe(true);
+      expect(bookSubjects(board, 8).sort(), board).toEqual(['english', 'hindi', 'mathematics', 'sanskrit', 'science', 'social_science']);
+    }
+    expect(isBorrowed(ncert, 'CBSE')).toBe(false);
+  });
+
+  it('CBSE’s own courses are not lent to a board that does not teach them, and a book of the board’s own wins', async () => {
+    const { bookSubjects } = await import('@/lib/contracts/reader-books');
+    for (const own of ['hindi_b', 'artificial_intelligence', 'information_technology', 'computer_applications']) {
+      expect(bookSubjects('CBSE', 10), own).toContain(own);
+      expect(bookSubjects('CISCE', 10), own).not.toContain(own);
+      expect(bookFor({ board: 'CAIE', classLevel: 10, subject: own }), own).toBeNull();
+    }
+    const one = (id: string, boards: string[]): ReaderIndex => ({ id, class: 8, subject_id: 'science', boards, chapters: [{ key: id, number: 1, title: { en: 'A', hi: 'अ' }, file: 'f', topics: 1, minutes: 1 }] });
+    const books = booksFromRegistry({ books: [one('ncert.x', ['CBSE']), one('icse.x', ['CISCE'])] });
+    const icse = bookFor({ board: 'CISCE', classLevel: 8, subject: 'science' }, books)!;
+    expect(icse.id).toBe('icse.x');
+    expect(isBorrowed(icse, 'CISCE')).toBe(false);
+    expect(bookFor({ board: 'IB', classLevel: 8, subject: 'science' }, books)?.id).toBe('ncert.x');
+  });
+
+  it('a book the school adopted is never called borrowed', () => {
+    const school = BOOKS.find((b) => b.audience === 'school')!;
+    expect(isBorrowed(school, 'CISCE')).toBe(false);
   });
 });
 

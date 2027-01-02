@@ -208,6 +208,34 @@ describe("the plan from the child's books", () => {
     expect((await plan('2026-10-25', nine)).items.map((i) => i.topicKey)).toContain(T1);
   });
 
+  // C718: a board with no syllabus here is set the NCERT lessons; one with its own (ICSE, Classes 9 to 12) keeps to it.
+  it('a child of another board gets the NCERT lessons, unless their board has a syllabus of its own here', async () => {
+    const KID = 'f7000000-0000-4000-8000-0000000000a9';
+    await db.pg.query(
+      `insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values ($1, $2, 'Zara', 8, 'CISCE', 'en', 'en', 'IN-KA')`,
+      [KID, ACCOUNT]
+    );
+    await db.pg.query(`insert into control.settings (key, value) values ('family.open_subjects', '["science","social_science","mathematics","physics"]'::jsonb) on conflict (key) do update set value = excluded.value`);
+    const zara = { ...child, childId: KID, firstName: 'Zara', board: 'CISCE', classLevel: 8, freeSubject: null } as FamilyChild;
+    const eight = (await plan('2026-10-26', zara)).items.map((i) => i.topicKey);
+    expect(eight.length).toBeGreaterThan(0);
+    for (const k of eight) expect(k).toMatch(/^u\.c08\./);
+
+    const V = 'f7000000-0000-4000-8000-0000000000c9';
+    const C = 'f7000000-0000-4000-8000-0000000000d9';
+    await db.pg.exec(`
+      insert into content.syllabus_versions (version_id, board_id, class_level, subject, academic_year, version_no, status, audience, import_source, import_ref, approved_by, approved_at)
+        values ('${V}', 'CISCE', 10, 'mathematics', '2026-27', 1, 'published', 'everyone', 'repository', 'test', 'f7000000-0000-4000-8000-0000000000f1', now());
+      insert into content.chapters (chapter_id, version_id, chapter_key, position, title_en, source_url, source_page, checked_on)
+        values ('${C}', '${V}', 'cisce.c10.mathematics.u1.ch01', 1, 'Banking', 'https://cisce.org/', '4', '2026-10-21');
+      insert into content.topics (version_id, chapter_id, topic_key, position, title_en, source_url, source_page, checked_on)
+        values ('${V}', '${C}', 'cisce.c10.mathematics.u1.ch01.t01', 1, 'Recurring deposit', 'https://cisce.org/', '4', '2026-10-21');
+    `);
+    const ten = (await plan('2026-10-27', { ...zara, classLevel: 10 })).items.map((i) => i.topicKey);
+    expect(ten).toEqual(['cisce.c10.mathematics.u1.ch01.t01']);
+    await db.pg.query(`delete from control.settings where key = 'family.open_subjects'`);
+  });
+
   it('progress shows a lesson by its title', async () => {
     const { childProgress } = await import('@/lib/family/learning');
     const rows = await asFamily((tx) => childProgress(tx, ACCOUNT, CHILD10, 'en'));

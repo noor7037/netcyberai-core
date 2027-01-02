@@ -1,4 +1,4 @@
-import { BOOKS, bookChapter, bookFor, type Book, type BookChapter } from './books';
+import { BOOKS, bookChapter, bookFor, isBorrowed, type Book, type BookChapter } from './books';
 import { boardNameOf, isPrePrimary, listChildren, syllabusBoardOf, type FamilyChild } from './children';
 import { consentState } from './consent';
 import { safeLine } from './daily-brain';
@@ -102,7 +102,7 @@ export async function assistantSyllabus(ctx: AssistantReader, q: { subject?: str
     books: shown.map((b) => ({
       subject: b.subject,
       title: b.title,
-      chosenBy: b.audience === 'school' ? 'the child’s school' : 'the board',
+      chosenBy: b.audience === 'school' ? 'the child’s school' : isBorrowed(b, syllabusBoardOf(m.child)) ? 'TopperRoot: the NCERT book CBSE schools read, because it has no book of this child’s own board yet. Say so; the school’s book may be different.' : 'the board',
       chapters: [...b.chapters]
         .sort((x, y) => x.number - y.number)
         .map((c) => ({ chapterKey: c.key, number: c.number, title: say(c.title, lang), topics: c.topics, minutes: c.minutes })),

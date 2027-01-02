@@ -16,10 +16,12 @@ describe('the book a child reads', () => {
   it("is the school's book when their school adopted it for their class", () => {
     expect(bookFor({ board: 'CBSE', classLevel: 3, subject: 'english', schoolBooks: ['pub.tst3'] }, BOOKS)?.id).toBe('pub.tst3');
     // A board with no book of its own still gets the school's.
-    expect(bookFor({ board: 'ICSE', classLevel: 3, subject: 'english', schoolBooks: ['pub.tst3'] }, BOOKS)?.id).toBe('pub.tst3');
+    expect(bookFor({ board: 'CISCE', classLevel: 3, subject: 'english', schoolBooks: ['pub.tst3'] }, BOOKS)?.id).toBe('pub.tst3');
   });
   it("never gives a school book by board alone, nor for another class", () => {
-    expect(bookFor({ board: 'ICSE', classLevel: 3, subject: 'english' }, BOOKS)).toBeNull();
+    // Another board with no book here reads the NCERT book (C718), never a school's.
+    expect(bookFor({ board: 'CISCE', classLevel: 3, subject: 'english' }, BOOKS)?.id).toBe('ncert.brd3');
+    expect(bookFor({ board: 'CISCE', classLevel: 3, subject: 'english' }, [SCHOOL])).toBeNull();
     expect(bookFor({ board: 'CBSE', classLevel: 4, subject: 'english', schoolBooks: ['pub.tst3'] }, BOOKS)).toBeNull();
   });
   it("the tutor's book list follows the same choice", () => {

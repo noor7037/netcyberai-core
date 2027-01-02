@@ -103,6 +103,7 @@ export function MakeGroup({ classes, today, onBack, onMade }: { classes: ClassCh
           <fieldset className={CARD}>
             <legend className="float-left text-base font-bold">{t('imp.form.chapters')}</legend>
             <p>{t('imp.form.chaptersHow', { max: MAX_CHAPTERS })}</p>
+            {book.ncert && <p data-imp-ncert>{t('imp.form.ncert')}</p>}
             <ul data-imp-chapters>
               {book.chapters.map((c) => tick(c.key, chapters.includes(c.key), `${c.number}. ${c.title[lang]}`, null, () => setChapters(flip(chapters, c.key)), !chapters.includes(c.key) && chapters.length >= MAX_CHAPTERS))}
             </ul>

@@ -188,6 +188,17 @@ const PHOTO_ANSWER = scripted('Question 1: 3/4 or 2/3', 'On your page, question 
 const MIXED_ANSWER = scripted('Kaun sa bada hai: 3/4 ya 2/3?', 'Dono fractions ko same denominator par laao, phir compare karo.', ['3/4 ko 12 ke denominator par likho to 9/12 banta hai, aur 2/3 ka 8/12 banta hai.', '9/12, 8/12 se bada hai, isliye 3/4 bada fraction hai.'], 'Do same size ki roti lo: 4 mein se 3 tukde, 3 mein se 2 tukdon se zyada hote hain.', ['Denominator 12 chuno.', 'Dono fractions ko twelfths mein badlo.', 'Numerator compare karo: 9 bada hai 8 se.']);
 const CLASS_PUT_BACK = `update family.children set class_level = 7 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`;
 const CLASS_10 = `update family.children set class_level = 10 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`;
+// C718: the same child on ICSE, whose board has no book here: Class 7 has the NCERT lessons only, Class 10 Mathematics has
+// its board's own chapters (two made-up lines) and the NCERT lessons under them.
+const ICSE_7 = `update family.children set board_id = 'CISCE' where child_id = 'f0000000-0000-4000-8000-0000000fc001'`;
+const ICSE_10 = `
+  update family.children set board_id = 'CISCE', class_level = 10 where child_id = 'f0000000-0000-4000-8000-0000000fc001';
+  insert into content.syllabus_versions (version_id, board_id, class_level, subject, academic_year, version_no, status, audience, import_source, import_ref, approved_by, approved_at)
+    values ('f0000000-0000-4000-8000-00000000c718', 'CISCE', 10, 'mathematics', '2026-27', 1, 'published', 'everyone', 'repository', 'harness', '00000000-0000-4000-8000-00000000f001', now()) on conflict do nothing;
+  insert into content.chapters (chapter_id, version_id, chapter_key, position, title_en, title_hi, source_url, source_page, checked_on) values
+    ('f0000000-0000-4000-8000-00000000c719', 'f0000000-0000-4000-8000-00000000c718', 'cisce.c10.mathematics.u1.ch01', 1, 'Banking', 'बैंकिंग', 'https://cisce.org/', '4', '2026-10-21'),
+    ('f0000000-0000-4000-8000-00000000c720', 'f0000000-0000-4000-8000-00000000c718', 'cisce.c10.mathematics.u1.ch02', 2, 'Shares and dividends', 'शेयर और लाभांश', 'https://cisce.org/', '4', '2026-10-21') on conflict do nothing`;
+const ICSE_PUT_BACK = `update family.children set board_id = 'CBSE', class_level = 7 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`;
 
 // `ai`: for this picture, a made-up Workers AI key sealed with this run's own key, the provider cleared for children
 // and the live tutor's three workloads on it, so the screen reads "set up" without any call. All put back after.
@@ -365,6 +376,10 @@ const FAMILY_SCREENS = [
   // C673: a topic told in the child's own words: the microphone listening, then the words checked, with stars.
   ['full', 'family-own-words-mic', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, answerCheck: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-mode="read"]', wait: '.own [data-mic]' }, { frame: true, scroll: '.own [data-mic]', center: true }, { frame: true, tap: '.own [data-mic]', wait: '.own .live' }, { pause: 1500 }] }],
   ['full', 'family-own-words-stars', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, answerCheck: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-mode="read"]', wait: '.own [data-mic]' }, { frame: true, scroll: '.own [data-mic]', center: true }, { frame: true, tap: '.own [data-mic]', wait: '.own .live' }, { pause: 1500 }, { frame: true, tap: '.own [data-mic]', wait: '.own [data-clear]' }, { frame: true, tap: '.own [data-check-answer]', wait: '.own .stars' }, { frame: true, scroll: '.own .stars', center: true }, { pause: 800 }] }],
+  // C718: another board's child reads the NCERT lessons under their own heading, which says so.
+  ['full', 'family-ncert-only', '/family/study?subject=science', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: ICSE_7, reset: ICSE_PUT_BACK, viewportShot: true, settle: '#fam-ncert' }],
+  ['full', 'family-ncert-beside', '/family/study?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: ICSE_10, reset: ICSE_PUT_BACK, viewportShot: true, settle: '#fam-ncert' }],
+  ['full', 'family-ncert-tests', '/family/study/quizzes?subject=science', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: ICSE_7, reset: ICSE_PUT_BACK, viewportShot: true, settle: '[data-chapter-tests]' }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
   // Two children on one phone and none chosen: search, the chapter test and Attach answer 409 choose_child and each says who

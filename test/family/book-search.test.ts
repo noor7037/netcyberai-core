@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
-import { bookPassages, childBooks, searchBooks, skeleton, sourceTitle, stem, type SearchIndex } from '@/lib/family/book-search';
+import { bookPassages, bookSubjects, childBooks, searchBooks, skeleton, sourceTitle, stem, type SearchIndex } from '@/lib/family/book-search';
 import { BOOKS } from '@/lib/family/books';
 
 // C505: a typed question is answered from the child's own published book (reader/content/<cNN>/<subject>/search.json).
@@ -129,7 +129,10 @@ describe('the books a child may be taught from (C505)', () => {
   it('only the book bookFor offers, and only subjects of the class', () => {
     expect(childBooks({ classLevel: 10, board: 'CBSE', subject: null, subjects: ['science', 'mathematics'] }).map((b) => b.id).sort()).toEqual(['ncert.jemh1', 'ncert.jesc1']);
     expect(childBooks({ classLevel: 10, board: 'CBSE', subject: null, subjects: ['mathematics'] }).map((b) => b.id)).toEqual(['ncert.jemh1']);
-    expect(childBooks({ classLevel: 10, board: 'CISCE', subject: null, subjects: ['science'] })).toEqual([]);
+    // C718: another board's child is taught from the NCERT book, but never told an answer is "not in your book".
+    expect(childBooks({ classLevel: 10, board: 'CISCE', subject: null, subjects: ['science'] }).map((b) => b.id)).toEqual(['ncert.jesc1']);
+    expect(bookSubjects({ classLevel: 10, board: 'CISCE', subjects: ['science'] })).toEqual([]);
+    expect(bookSubjects({ classLevel: 10, board: 'CBSE', subjects: ['science'] })).toEqual(['science']);
     expect(childBooks({ classLevel: 10, board: 'CBSE', subject: 'science', subjects: ['science'] }, BOOKS).map((b) => b.id)).toEqual(['ncert.jesc1']);
   });
 
@@ -137,6 +140,16 @@ describe('the books a child may be taught from (C505)', () => {
     const files = { read: async (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8') };
     const got = await bookPassages({ question: 'Why is the sky blue?', classLevel: 10, board: 'CBSE', subject: null, lang: 'en', subjects: ['science'] }, files);
     expect(got[0]).toMatchObject({ chapterKey: 'u.c10.science.jesc1.ch10', title: expect.stringMatching(/^Chapter 10, /) });
+    // C718: for a child of another board the same lesson is named as the NCERT book's.
+    const lent = await bookPassages({ question: 'Why is the sky blue?', classLevel: 10, board: 'CISCE', subject: null, lang: 'en', subjects: ['science'] }, files);
+    expect(lent[0]).toMatchObject({ chapterKey: got[0].chapterKey, text: got[0].text, title: expect.stringMatching(/^NCERT, Chapter 10, /) });
+    const state = await bookPassages({ question: 'Why is the sky blue?', classLevel: 10, board: 'ST-HR', subject: 'science', lang: 'en', subjects: ['science'] }, files);
+    expect(state[0]?.chapterKey).toBe(got[0].chapterKey);
+    // The book a school set for its own children is searched too; it names no board.
+    const own = BOOKS.find((b) => b.audience === 'school')!;
+    const story = { question: 'Aladin and the lamp story', classLevel: own.classLevel, board: 'CBSE', subject: own.subject, lang: 'en' as const, subjects: [own.subject] };
+    expect((await bookPassages({ ...story, schoolBooks: [own.id] }, files))[0]?.chapterKey).toBe('u.c03.english.eau3.ch02');
+    expect((await bookPassages(story, files)).some((p) => p.chapterKey.includes('eau3'))).toBe(false);
     expect(await bookPassages({ question: 'Why is the sky blue?', classLevel: 10, board: 'CBSE', subject: null, lang: 'en', subjects: [] }, files)).toEqual([]);
     expect(await bookPassages({ question: 'Why is the sky blue?', classLevel: 10, board: 'CBSE', subject: null, lang: 'en', subjects: ['science'] }, { read: async () => null })).toEqual([]);
   });

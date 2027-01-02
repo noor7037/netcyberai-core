@@ -31,7 +31,7 @@ import { childOnlineTests } from '@/lib/family/online-tests';
 import { activeLinks, schoolBooksFor, schoolStudyFor } from '@/lib/family/school';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
-import { bookFor, bookHref } from '@/lib/family/books';
+import { bookFor, bookHref, isBorrowed } from '@/lib/family/books';
 import { readerAssets } from '@/lib/family/reader-assets';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
@@ -149,9 +149,13 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   // the chapter with its written lessons (C648): the syllabus's own lines for that chapter, which asked the tutor, are not
   // listed beside them.
   const book = access.open && sourceShown(mode, 'catalog') ? bookFor({ board, classLevel: child.classLevel, subject, schoolBooks }) : null;
+  // C718: the NCERT book read because the child's own board has none here stands under its own heading, which says so,
+  // after the board's own chapters.
+  const borrowed = !!book && isBorrowed(book, board);
   const inBook = new Set(book?.chapters.flatMap((c) => c.catalogKey ?? []) ?? []);
+  const bookRows = (book?.chapters ?? []).map((bc): SyllabusListChapter => ({ key: bc.key, title: bc.title[lang === 'hi' ? 'hi' : 'en'], reader: { href: bookHref(bc.key), label: readerLabel }, status: publishedBadge, topics: [] }));
   const rows: SyllabusListChapter[] = [
-    ...(book?.chapters ?? []).map((bc): SyllabusListChapter => ({ key: bc.key, title: bc.title[lang === 'hi' ? 'hi' : 'en'], reader: { href: bookHref(bc.key), label: readerLabel }, status: publishedBadge, topics: [] })),
+    ...(borrowed ? [] : bookRows),
     // A school's own book is the whole syllabus of its subject (C561): the board's catalog chapters are not added under it.
     ...(book?.audience === 'school' ? [] : (catalog?.chapters ?? []).filter((c) => !inBook.has(c.key)).map(catalogRow)),
     // S1 (C374), S3 (C376): a published chapter to read and hear that is not in the catalog (the parent's own, the showcase).
@@ -196,6 +200,7 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
           <>
             {school.tonight.length > 0 && <TonightPractice w={w} topics={school.tonight} tone={tone} />}
             {rows.length > 0 && <SyllabusList id="fam-chapters" title={t(lang, 'fam.study.chapters')} tone={subject} chapters={rows} openKey={searchParams.chapter} />}
+            {borrowed && <SyllabusList id="fam-ncert" title={t(lang, 'fam.study.ncert')} note={t(lang, 'fam.study.ncertNote')} tone={subject} chapters={bookRows} />}
             {schoolChapters && <SchoolSyllabus w={w} chapters={schoolChapters} tone={tone} />}
             {own && (
               <SyllabusList

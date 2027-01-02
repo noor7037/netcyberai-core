@@ -58,18 +58,27 @@ export function bookFor(q: BookAsk, books: readonly Book[] = BOOKS): Book | null
   return school ?? boardBook(books, fits, q.board) ?? null;
 }
 
-// A state board's child (ST-<state>) reads the NCERT book of their class and subject until the app has a book for
-// that state's own board (founder, 23 Dec 2026). Every other board reads only a book of its own.
+// Every other board's child reads the NCERT book of their class and subject until the app has a book of that board's own
+// (state boards: founder, 23 Dec 2026; ICSE/ISC, NIOS, IB and Cambridge: C718), and the screen says whose book it is
+// (isBorrowed). CBSE's own courses stay with CBSE and the state boards: another board does not teach them.
 const NCERT_BOARD = 'CBSE';
+const CBSE_COURSES: readonly string[] = ['hindi_b', 'artificial_intelligence', 'information_technology', 'computer_applications'];
 const isStateBoard = (board: string) => board.startsWith('ST-');
 function boardBook(books: readonly Book[], fits: (b: Book) => boolean, board: string): Book | undefined {
   const own = (on: string) => books.find((b) => fits(b) && b.audience === 'board' && b.boards.includes(on));
-  return own(board) ?? (isStateBoard(board) ? own(NCERT_BOARD) : undefined);
+  const mine = own(board);
+  if (mine) return mine;
+  const ncert = own(NCERT_BOARD);
+  return ncert && (isStateBoard(board) || !CBSE_COURSES.includes(ncert.subject)) ? ncert : undefined;
 }
+
+// Whether a child of this board reads this book only because their own board has none in the app. A school's own book is
+// never borrowed.
+export const isBorrowed = (book: Pick<Book, 'audience' | 'boards'>, board: string): boolean => book.audience === 'board' && !book.boards.includes(board);
 
 // The subjects this board and class have a board book for (not a school's own book): a subject a book teaches gets its
 // tab in Study even when the catalog and the stage's school subjects do not list it (Sanskrit, Classes 6 to 9), and a
-// state board's child gets the subjects of the NCERT books they read.
+// child of another board gets the subjects of the NCERT books they read.
 export function bookSubjects(board: string, classLevel: number, books: readonly Book[] = BOOKS): string[] {
   const out: string[] = [];
   for (const b of books) {
