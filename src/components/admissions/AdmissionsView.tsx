@@ -35,7 +35,7 @@ type StageCode = 'enquiry' | 'visit_booked' | 'visited' | 'form_taken' | 'form_s
 type Row = { enquiry_id: string; child_name: string | null; guardian_name: string | null; phone: string | null; class_id: string; class_name: string; source: SourceCode; stage: StageCode; owner_id: string; owner: string; next_follow_up: string | null; next_step: string | null; closed_reason: string | null; student_id: string | null; created_on: string; last_contact_on: string; erased_on: string | null };
 type Data = { today: string; quietDays: number; enquiries: Row[]; lists: { due: { enquiryId: string; overdueDays: number }[]; quiet: { enquiryId: string; quietDays: number }[] }; classes: { class_id: string; name: string }[]; owners: { user_id: string; name: string }[]; me: string; conversion: ConversionData; formUrl: string };
 type Step = { kind: string; note: string | null; stage_from: StageCode | null; stage_to: StageCode | null; follow_up: string | null; next_step: string | null; owner: string | null; student_id: string | null; changed: string[] | null; by: string | null; at: string };
-type Admitted = { studentId: string; className: string; fees: { academic_year: string; effective_from: string } | null; monthRaised: boolean };
+type Admitted = { studentId: string; className: string; fees: { academic_year: string; effective_from: string; optional: number } | null; monthRaised: boolean };
 type Family = { phone: string; enquiries: { enquiry_id: string; child_name: string; class_name: string; stage: StageCode; created_on: string }[]; admitted: number };
 type Send = (url: string, payload: unknown, done: (got: Record<string, unknown>) => string, after?: () => void, method?: 'POST' | 'DELETE') => Promise<boolean>;
 type Words = ReturnType<typeof useT>;
@@ -47,7 +47,7 @@ const sourcesFor = (current: SourceCode): SourceCode[] => (current === 'online' 
 const STAGES: StageCode[] = ['enquiry', 'visit_booked', 'visited', 'form_taken', 'form_submitted', 'admitted', 'not_joining'];
 const MOVABLE = STAGES.filter((s) => s !== 'admitted');
 const isOpen = (s: StageCode) => s !== 'admitted' && s !== 'not_joining';
-const ERRORS = ['child_name', 'guardian_name', 'phone', 'class', 'source', 'owner', 'stage', 'follow_up', 'next_step', 'reason', 'note', 'nothing', 'aadhaar', 'closed', 'admitted', 'admission_no', 'admission_no_taken', 'dob', 'gender', 'changed'];
+const ERRORS = ['child_name', 'guardian_name', 'phone', 'class', 'source', 'owner', 'stage', 'follow_up', 'next_step', 'reason', 'note', 'nothing', 'aadhaar', 'closed', 'admitted', 'admission_no', 'admission_no_taken', 'dob', 'gender', 'joined_on', 'changed'];
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 bg-white px-4 text-sm font-semibold text-slate disabled:opacity-60';
 const DANGER = 'min-h-[44px] rounded-md border border-red-800/30 bg-white px-4 text-sm font-semibold text-red-800 disabled:opacity-60';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
@@ -365,7 +365,7 @@ function EnquiryCard({ r, data, busy, send, tell, words }: { r: Row; data: Data;
   const { t, tCount, lang } = words;
   const fresh = { note: '', stage: r.stage === 'admitted' ? ('enquiry' as StageCode) : r.stage, nextStep: r.next_step ?? '', followUp: r.next_follow_up ?? '', reason: r.closed_reason ?? '' };
   const [o, setO] = useState(fresh);
-  const [admitting, setAdmitting] = useState<{ admissionNo: string; dob: string; gender: string } | null>(null);
+  const [admitting, setAdmitting] = useState<{ admissionNo: string; dob: string; gender: string; joinedOn: string } | null>(null);
   // C566: what Admit keeps beside the record: the passport photo, and a scanned document the office chose to keep.
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [doc, setDoc] = useState<{ blob: Blob; keepable: boolean; type: KeepType; keep: boolean } | null>(null);
@@ -395,6 +395,7 @@ function EnquiryCard({ r, data, busy, send, tell, words }: { r: Row; data: Data;
       t('adm.admitted', { child: r.child_name ?? '', class: a.className }),
       a.fees ? t('adm.fees.on', { class: a.className, year: a.fees.academic_year, from: dayIn(lang, a.fees.effective_from) }) : t('adm.fees.none', { class: a.className }),
       a.fees ? t(a.monthRaised ? 'adm.fees.raiseAgain' : 'adm.fees.next', { class: a.className }) : '',
+      a.fees && a.fees.optional > 0 ? t('adm.fees.optional') : '',
     ].filter(Boolean).join(' ');
   const onAdmitScan = (answer: ScanAnswer, blob: Blob) => {
     if (!admitting) return '';
@@ -415,7 +416,7 @@ function EnquiryCard({ r, data, busy, send, tell, words }: { r: Row; data: Data;
     if (!admitting) return;
     let made: Admitted | null = null;
     let said = '';
-    const ok = await send(`/api/app/admissions/${r.enquiry_id}`, { action: 'admit', admissionNo: admitting.admissionNo || null, dob: admitting.dob || null, gender: admitting.gender || null }, (got) => {
+    const ok = await send(`/api/app/admissions/${r.enquiry_id}`, { action: 'admit', admissionNo: admitting.admissionNo || null, dob: admitting.dob || null, gender: admitting.gender || null, joinedOn: admitting.joinedOn || null }, (got) => {
       made = got as unknown as Admitted;
       said = admitted(made);
       return said;
@@ -485,7 +486,7 @@ function EnquiryCard({ r, data, busy, send, tell, words }: { r: Row; data: Data;
       {isOpen(r.stage) && (
         <div className="flex flex-col gap-2">
           {!admitting ? (
-            <button type="button" data-adm-admit disabled={busy || saving} className={`${TAP} self-start`} onClick={() => setAdmitting({ admissionNo: '', dob: '', gender: '' })}>
+            <button type="button" data-adm-admit disabled={busy || saving} className={`${TAP} self-start`} onClick={() => setAdmitting({ admissionNo: '', dob: '', gender: '', joinedOn: data.today })}>
               {t('adm.admit.open')}
             </button>
           ) : (
@@ -494,6 +495,7 @@ function EnquiryCard({ r, data, busy, send, tell, words }: { r: Row; data: Data;
               <DocumentScan id={`adm-scan-${r.enquiry_id}`} busy={busy} onRead={onAdmitScan} />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input id={`adm-no-${r.enquiry_id}`} label={t('adm.admit.no')} maxLength={40} value={admitting.admissionNo} onChange={(e) => setAdmitting({ ...admitting, admissionNo: e.target.value })} />
+                <Input id={`adm-joined-${r.enquiry_id}`} type="date" data-adm-joined label={t('adm.admit.joined')} value={admitting.joinedOn} onChange={(e) => setAdmitting({ ...admitting, joinedOn: e.target.value })} />
                 <Filled on={scanned.includes('dob')}>
                   <Input id={`adm-dob-${r.enquiry_id}`} type="date" label={t('adm.admit.dob')} max={data.today} value={admitting.dob} onChange={(e) => setAdmitting({ ...admitting, dob: e.target.value })} />
                 </Filled>

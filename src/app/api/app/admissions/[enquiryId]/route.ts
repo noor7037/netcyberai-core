@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: { enquiryId: 
     const actor = { schoolId: claims.schoolId, userId: claims.sub, role: claims.role };
     const id = params.enquiryId;
     if (b.action === 'admit') {
-      const done = await admit(db, actor, id, { admissionNo: b.admissionNo, dob: b.dob, gender: b.gender });
+      const done = await admit(db, actor, id, { admissionNo: b.admissionNo, dob: b.dob, gender: b.gender, joinedOn: b.joinedOn });
       if (done.ok) return NextResponse.json({ studentId: done.studentId, className: done.className, fees: done.fees, monthRaised: done.monthRaised });
       return refused(done.reason);
     }

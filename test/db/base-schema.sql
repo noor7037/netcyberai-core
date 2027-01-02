@@ -660,6 +660,8 @@ grant select, insert on admission_events to app_user;
 -- the Students routes now write.
 alter table admission_enquiries add column erased_at timestamptz;
 alter table students add column gender text not null default 'not_given';
+-- C696: the day a child joined, which the office's own student routes read and write.
+alter table students add column joined_on date;
 -- The student data check (C222), as My Day counts the requests a guardian has answered and the office has not yet
 -- corrected or closed.
 create table data_check_requests (

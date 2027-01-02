@@ -42,6 +42,19 @@ export async function setHeadMandatory(db: PoolClient, actor: Actor, headId: str
   const before = (await db.query(`select is_mandatory from fee_heads where school_id = $1 and head_id = $2 for update`, [actor.schoolId, headId])).rows[0];
   if (!before) return { ok: false, reason: 'not_found' };
   const changed = await db.query(`update fee_heads set is_mandatory = $3 where school_id = $1 and head_id = $2 returning head_id, name, is_mandatory, rte_covered, is_active`, [actor.schoolId, headId, isMandatory]);
+  // Made optional: the children already charged for it stay on it (C696), so no bill changes until the office unticks them.
+  if (before.is_mandatory && !isMandatory) {
+    await db.query(
+      `insert into fee_head_students (school_id, head_id, student_id, from_month, added_by)
+       select l.school_id, l.head_id, l.student_id,
+              min(case when l.period_key ~ '^\\d{4}-(0[1-9]|1[0-2])$' then to_date(l.period_key || '-01', 'YYYY-MM-DD') else (date_trunc('month', l.due_date) - interval '2 months')::date end), $3
+         from fees_ledger l join fee_billing_students() s on s.school_id = l.school_id and s.student_id = l.student_id and s.status in ('active', 'pending_consent')
+        where l.school_id = $1 and l.head_id = $2 and l.gross_minor > 0
+          and not exists (select 1 from fee_head_students u where u.school_id = l.school_id and u.head_id = l.head_id and u.student_id = l.student_id and u.to_month is null)
+        group by l.school_id, l.head_id, l.student_id`,
+      [actor.schoolId, headId, actor.userId]
+    );
+  }
   if (before.is_mandatory !== isMandatory) await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'fees.head_mandatory_changed', targetType: 'fee_heads', targetId: headId, beforeState: { isMandatory: before.is_mandatory }, afterState: { isMandatory } });
   return { ok: true, head: changed.rows[0] };
 }
