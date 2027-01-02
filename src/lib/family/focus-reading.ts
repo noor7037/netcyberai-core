@@ -7,6 +7,13 @@ export const HIDE_AFTER_MS = 2500;
 export const SCROLL_STEP = 10;
 // Near the top of the page the bars always stay: there is nothing to read past yet.
 export const TOP_ZONE = 120;
+// C725: the same at the end of the page, where the next question is asked: a hidden box there leaves no place to ask.
+export const END_ZONE = 160;
+// A scroll this soon after a wheel turn, a finger's drag or a scroll key is the child's own; any other is the page moving
+// itself (the slide to the newest question), which is never a reason to hide the box.
+export const HAND_MS = 1200;
+
+export const nearEnd = (y: number, viewport: number, full: number): boolean => y + viewport >= full - END_ZONE;
 
 export type ScrollIntent = 'down' | 'up' | 'none';
 
@@ -16,18 +23,19 @@ export function scrollIntent(prev: number, now: number): ScrollIntent {
 }
 
 // What a scroll does to the bars: `null` = leave them as they are.
-export function chromeOnScroll(intent: ScrollIntent, y: number, held: boolean): 'hide' | 'show' | null {
-  if (y <= TOP_ZONE) return 'show';
+// `byHand`: the child is scrolling; `atEnd`: the page's end is on screen and nothing is being read aloud.
+export function chromeOnScroll(intent: ScrollIntent, y: number, held: boolean, o: { byHand: boolean; atEnd: boolean }): 'hide' | 'show' | null {
+  if (y <= TOP_ZONE || o.atEnd) return 'show';
   if (intent === 'up') return 'show';
-  if (intent === 'down' && !held) return 'hide';
+  if (intent === 'down' && !held && o.byHand) return 'hide';
   return null;
 }
 
-// Whether the quiet timer may hide the bars: never while a hand or the keyboard is on them, near the top of the page,
-// or for someone who asked for less motion (they use the Focus button instead).
-export function mayAutoHide(o: { held: boolean; y: number; reading: boolean; reduced: boolean }): boolean {
+// Whether the quiet timer may hide the bars: never while a hand or the keyboard is on them, near the top or the end of the
+// page, or for someone who asked for less motion (they use the Focus button instead).
+export function mayAutoHide(o: { held: boolean; y: number; reading: boolean; reduced: boolean; atEnd: boolean }): boolean {
   if (o.reduced || o.held) return false;
-  return o.reading || o.y > TOP_ZONE;
+  return o.reading || (o.y > TOP_ZONE && !o.atEnd);
 }
 
 const INTERACTIVE = 'a,button,input,textarea,select,summary,label,iframe,video,audio,[role="button"],[role="tab"],[role="slider"],[contenteditable="true"],[data-fam-dock],[data-tutor-composer]';

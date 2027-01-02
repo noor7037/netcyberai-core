@@ -105,6 +105,8 @@ const chatOf = (r: Record<string, unknown>): TutorChat => ({
 });
 const CHAT_COLUMNS = 'conversation_id, title, turn_count, status, last_at';
 const NEWEST = 'order by last_at desc, created_at desc';
+// C725: a chat left this long is picked up again for a follow-up, and not for a new question (maths-moves.ts ownQuestion).
+const RESTED_MS = 12 * 60 * 60 * 1000;
 
 // A new chat in a subject; the chats listed beyond CHATS_KEPT (the least recently used) are archived.
 export async function newChat(db: Db, accountId: string, childId: string, subject: string, tutorKey: string | null = null): Promise<string> {
@@ -231,7 +233,7 @@ export async function resolveChat(
   requested: unknown,
   tutorKey: string | null = null,
   scope: string | null = null
-): Promise<{ chatId: string; full: boolean; memory: ResolverMemory | null; pinned: boolean; subject: string; tutorKey: string | null } | null> {
+): Promise<{ chatId: string; full: boolean; memory: ResolverMemory | null; rested: boolean; pinned: boolean; subject: string; tutorKey: string | null } | null> {
   if (!isSubject(subject)) return null;
   const pinned = await pinnedChat(db, accountId, childId, requested);
   let chat: TutorChat | null = pinned;
@@ -250,7 +252,7 @@ export async function resolveChat(
   if (!chat) return null;
   const memory = await memoryFor(db, chat.chatId);
   // W16-A3: a chat the window named keeps the tutor it was started with; otherwise the tutor asked for.
-  return { chatId: chat.chatId, full: chat.status === 'full', memory: memory.summary || memory.turns.length ? memory : null, pinned: pinned !== null, subject: pinned?.subject ?? subject, tutorKey: pinned ? pinned.tutorKey : tutorKey };
+  return { chatId: chat.chatId, full: chat.status === 'full', memory: memory.summary || memory.turns.length ? memory : null, rested: Date.now() - Date.parse(chat.lastAt) > RESTED_MS, pinned: pinned !== null, subject: pinned?.subject ?? subject, tutorKey: pinned ? pinned.tutorKey : tutorKey };
 }
 
 // A chat's turns, oldest first, with each child turn's ready files. With no chat named: the subject's most recently

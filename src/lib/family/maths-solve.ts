@@ -10,7 +10,7 @@ const DIGITS = /[0-9०-९]+(?:[.,][0-9०-९]+)?/g;
 // What a word problem asks for (English and Hindi), or a sum written out.
 const FIND_CUE =
   /\b(how\s+(many|much|long|far|fast|old)|after\s+how|find|calculate|work\s+out|solve|evaluate|simplify|what\s+is\s+the\s+(total|sum|difference|product|value|speed|distance|time|area|perimeter|cost|price|profit|loss|average)|total\s+(distance|cost|time)|when\s+(will|do|does|would)|where\s+(will|do|does|would)|at\s+what\s+(time|speed|distance)|catch(es)?\s+(up|the)|overtake|meet)\b|कितन|ज्ञात|हल\s*कर|निकाल|गणना|कब\s|कहाँ|पकड़|मिलेंग|मिलेगा/i;
-const EXPRESSION = /[0-9०-९]\s*[-+×x*/÷^=]\s*[0-9०-९]/;
+export const EXPRESSION = /[0-9०-९]\s*[-+×x*/÷^=]\s*[0-9०-९]/;
 
 // A sum: a mathematics question with a number and something to find (or a sum written out), or, in any subject, a word
 // problem with two quantities and something to find.
@@ -31,11 +31,11 @@ export const MATHS_SOLVE_LINE =
   'THIS QUESTION IS A MATHS SUM: SOLVE IT FIRST. Before any other block (after the subject line), write ONE JSON line, the solution, of this shape: ' +
   '{"type":"worked_example","problem":"the sum in one or two short lines","given":["each fact given, with its unit"],"find":["each quantity asked for"],' +
   '"steps":[{"text":"what this step does","why":"why we do it","expression":"plain arithmetic, for example 100 + 110 + 120","result":"its value"}],' +
-  '"table":{"columns":["Minute","Thief (m)","Policeman (m)"],"rows":[["1","100","0"]]},' +
+  '"table":{"columns":["what changes","first amount","second amount"],"rows":[["1","its value","its value"]]},' +
   '"answer":"the final answer to EVERY part asked, with units","check":{"text":"a quick check that the answer is right","expression":"plain arithmetic","result":"its value"}}. ' +
   'Every expression is numbers with + - × ÷ ( ) only, and its result is exactly right: one wrong step drops the whole solution. ' +
   'Give 2 to 8 steps a child of this class can follow. Use "table" (optional, at most 12 rows) when a quantity changes step by step, such as a speed that grows each minute. ' +
-  'When two things are asked, the answer gives both. The check shows the answer works (for example, both distances are equal at the catch). ' +
+  'When two things are asked, the answer gives both. The check shows the answer works (for example, the answer put back into the sum gives the numbers it started with). ' +
   'Only after the solution line, write the rest of the answer; its numbers agree with the solution, and a story or picture never replaces the working.';
 
 // 19 Nov 2026 (founder): "You replaced the explanation with a bare solution. WRONG." A sum under the Elaboration Framework
@@ -44,16 +44,17 @@ export const MATHS_SOLVE_LINE =
 // solution ask "Samajh aaya? Ya dobara alag tareeke se samjhaun?".
 export const MATHS_TEACH_THEN_SOLVE_LINE =
   'THIS QUESTION IS A SUM: TEACH THE CONCEPT, THEN SOLVE IT. After the subject line write TWO JSON lines, in this order. ' +
-  'FIRST the elaboration line described above, teaching the CONCEPT this sum uses (for a time and speed sum: speed, distance, time and catching up; ' +
-  'for a sum about area: area), with its examples, pictures, 3D terms and checks about THIS sum\'s topic only. It does not solve this sum. ' +
+  'FIRST the elaboration line described above, teaching the CONCEPT this sum uses (for a sum about area: area; ' +
+  'for a sum about percentages: percentages), with its examples, pictures, 3D terms and checks about THIS sum\'s topic only. It does not solve this sum. ' +
   'THEN the solution line, Mathwise style, of this shape: ' +
   '{"type":"worked_example","problem":"the sum in one or two short lines","given":["each fact given, with its unit"],"find":["each quantity asked for"],' +
   '"steps":[{"text":"what this step does","why":"why we do it","expression":"plain arithmetic, for example 100 + 110 + 120","result":"its value"}],' +
-  '"table":{"columns":["Minute","Thief (m)","Policeman (m)"],"rows":[["1","100","0"]]},' +
+  '"table":{"columns":["what changes","first amount","second amount"],"rows":[["1","its value","its value"]]},' +
   '"answer":"the final answer to EVERY part asked, with units, stated clearly","check":{"text":"a quick check that the answer is right","expression":"plain arithmetic","result":"its value"}}. ' +
   'Each step is ONE small operation a child of this class can follow (numbered micro-steps, 3 to 10 of them); every expression is numbers with + - × ÷ ( ) only and its result is exactly right: one wrong step drops the whole solution. ' +
   'Use "table" (at most 12 rows) as the labelled figure of the working whenever a quantity changes step by step or two things are compared side by side. ' +
-  'When two things are asked, the answer gives both. The two lines agree on every number.';
+  'When two things are asked, the answer gives both. The two lines agree on every number. ' +
+  'The solution line solves the sum in the student\'s message and no other, never one from earlier in the chat.';
 
 export function withMathsSolve(system: string, solve: boolean, elaborate = false): string {
   if (!solve) return system;
@@ -86,6 +87,36 @@ const same = (a: string, b: string): boolean => a === b || (a.length >= 5 && b.l
 export function fitsSum(title: string, question: string): boolean {
   const asked = contentWords(question);
   return contentWords(title).some((t) => asked.some((q) => same(t, q)));
+}
+
+// The numbers a text states, in our digits: "१०" and "10.0" are both 10. `joined`: "1,50,000" is one number, not three.
+export function numbersIn(text: string, joined = true): Set<number> {
+  const plain = text.replace(/[०-९]/g, (d) => String('०१२३४५६७८९'.indexOf(d)));
+  return new Set(((joined ? plain.replace(/(\d),(?=\d{2,3}(?!\d))/g, (_, digit: string) => digit) : plain).match(/\d+(?:\.\d+)?/g) ?? []).map(Number));
+}
+// Both readings of a comma: "(1,20)" is two numbers, "1,200" is one.
+const anyNumberOf = (a: string, b: string): boolean => {
+  const theirs = new Set([...numbersIn(b), ...numbersIn(b, false)]);
+  return [...numbersIn(a), ...numbersIn(a, false)].some((n) => theirs.has(n));
+};
+
+// Two texts that each state two numbers or more and have none in common are two different sums, whatever words they share.
+export const otherNumbers = (a: string, b: string): boolean => numbersIn(a).size >= 2 && numbersIn(b).size >= 2 && !anyNumberOf(a, b);
+
+// A request for a new sum like the one before ("Give me a similar one"): its numbers are meant to be different.
+export const asksAnother = (text: string): boolean =>
+  /\b(similar|another|one\s+more|more\s+(sums?|questions?|examples?|practice)|like\s+(this|that|it)|aisa\s+hi|aise\s+hi|ek\s+aur)\b|ऐसा\s*ही|ऐसे\s*ही|इसके\s*जैस|एक\s*और/i.test(text);
+
+// C725: whether a solution solves the sum the child asked. On 2 January a question about f(x) = 2x + 3 was given the working
+// of a sum from the same chat weeks earlier. A solution restates its problem, so it shares a real word with the question,
+// or, when it is written in another language, more than half the numbers of the one that states fewer.
+export function solvesAsked(b: { problem: string; given?: readonly string[] }, asked: string): boolean {
+  const stated = [b.problem, ...(b.given ?? [])].join(' ');
+  if (otherNumbers(stated, asked)) return false;
+  if (fitsSum(stated, asked)) return true;
+  const mine = numbersIn(stated);
+  const theirs = numbersIn(asked);
+  return [...mine].filter((n) => theirs.has(n)).length * 2 > Math.min(mine.size, theirs.size);
 }
 
 // A video made for another class: a grade, class or year far from the child's, or an exam course above the child's class.

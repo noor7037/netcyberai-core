@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
-import { HIDE_AFTER_MS, TOP_ZONE, chromeOnScroll, isPageTap, mayAutoHide, scrollIntent } from '@/lib/family/focus-reading';
+import { END_ZONE, HIDE_AFTER_MS, TOP_ZONE, chromeOnScroll, isPageTap, mayAutoHide, nearEnd, scrollIntent } from '@/lib/family/focus-reading';
 
 const SRC = (p: string) => readFileSync(p, 'utf8');
 const win = SRC('src/components/family/tutor/TutorWindow.tsx');
@@ -26,19 +26,29 @@ describe('§2 Focus Reading rules', () => {
     expect(scrollIntent(0, 40)).toBe('down');
     expect(scrollIntent(100, 80)).toBe('up');
     expect(scrollIntent(100, 104)).toBe('none');
-    expect(chromeOnScroll('down', TOP_ZONE + 200, false)).toBe('hide');
-    expect(chromeOnScroll('down', TOP_ZONE + 200, true)).toBeNull();
-    expect(chromeOnScroll('up', TOP_ZONE + 200, false)).toBe('show');
-    expect(chromeOnScroll('down', 30, false)).toBe('show');
+    const child = { byHand: true, atEnd: false };
+    expect(chromeOnScroll('down', TOP_ZONE + 200, false, child)).toBe('hide');
+    expect(chromeOnScroll('down', TOP_ZONE + 200, true, child)).toBeNull();
+    expect(chromeOnScroll('up', TOP_ZONE + 200, false, child)).toBe('show');
+    expect(chromeOnScroll('down', 30, false, child)).toBe('show');
     expect(HIDE_AFTER_MS).toBeGreaterThanOrEqual(2000);
     expect(HIDE_AFTER_MS).toBeLessThanOrEqual(3000);
   });
+  // C725: the page slid itself to the newest question, and the place to ask was gone as it opened.
+  it('the page moving itself never hides the box, and the end of the page always has it', () => {
+    expect(chromeOnScroll('down', 900, false, { byHand: false, atEnd: false })).toBeNull();
+    expect(chromeOnScroll('down', 900, false, { byHand: true, atEnd: true })).toBe('show');
+    expect(nearEnd(1000, 800, 1800 + END_ZONE)).toBe(true);
+    expect(nearEnd(1000, 800, 1801 + END_ZONE)).toBe(false);
+    expect(mayAutoHide({ held: false, y: 900, reading: false, reduced: false, atEnd: true })).toBe(false);
+    expect(mayAutoHide({ held: false, y: 900, reading: true, reduced: false, atEnd: true })).toBe(true);
+  });
   it('the quiet timer waits for a hand, the keyboard, the top of the page, and reduced motion', () => {
-    expect(mayAutoHide({ held: false, y: 500, reading: false, reduced: false })).toBe(true);
-    expect(mayAutoHide({ held: true, y: 500, reading: true, reduced: false })).toBe(false);
-    expect(mayAutoHide({ held: false, y: 10, reading: false, reduced: false })).toBe(false);
-    expect(mayAutoHide({ held: false, y: 10, reading: true, reduced: false })).toBe(true);
-    expect(mayAutoHide({ held: false, y: 900, reading: true, reduced: true })).toBe(false);
+    expect(mayAutoHide({ held: false, y: 500, reading: false, reduced: false, atEnd: false })).toBe(true);
+    expect(mayAutoHide({ held: true, y: 500, reading: true, reduced: false, atEnd: false })).toBe(false);
+    expect(mayAutoHide({ held: false, y: 10, reading: false, reduced: false, atEnd: false })).toBe(false);
+    expect(mayAutoHide({ held: false, y: 10, reading: true, reduced: false, atEnd: false })).toBe(true);
+    expect(mayAutoHide({ held: false, y: 900, reading: true, reduced: true, atEnd: false })).toBe(false);
   });
   it('a tap on a control is not a page tap', () => {
     const el = (html: string) => ({ closest: (sel: string) => (html === 'button' && sel.includes('button') ? {} : null) }) as unknown as Element;

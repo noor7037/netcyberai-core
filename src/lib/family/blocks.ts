@@ -1403,6 +1403,29 @@ export function jsonObjectScanner(): JsonObjectScan {
   return Object.assign(scan, { dropped: (): ScanDropped => ({ unclosed: depth > 0, droppedForSize }) });
 }
 
+// C725: the first step of the five-step answer, the moment the AI has written it (the whole block is one long line that
+// closes at its very end). Given once: null before it is there, after it was given, and when it is not where it should be.
+const OPENING = /"type"\s*:\s*"elaboration"[\s\S]*?"definition"\s*:\s*\{\s*"text"\s*:\s*("(?:[^"\\]|\\.)*")/;
+const OPENING_WITHIN = 6000;
+export function openingScanner(): (text: string) => string | null {
+  let buf: string | null = '';
+  return (text) => {
+    if (buf === null) return null;
+    buf += text;
+    const found = OPENING.exec(buf);
+    if (!found) {
+      if (buf.length > OPENING_WITHIN) buf = null;
+      return null;
+    }
+    buf = null;
+    try {
+      return plain(JSON.parse(found[1]), 1200);
+    } catch {
+      return null;
+    }
+  };
+}
+
 export function parseBlockLine(line: string): Block | null {
   return parsed(line, false);
 }
