@@ -18,6 +18,7 @@ import { FOLLOW_UPS, generate, syllabusLine, keep, isNoLesson, settleNoLesson, t
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
 import { isTutorKey, resolvePersona } from '@/lib/family/tutors';
 import type { Persona } from '@/lib/family/persona';
+import { ownQuestion } from '@/lib/family/maths-moves';
 import { isUuid, readerContext, refreshChatSummary, resolveChat, saveTurn, saveUnanswered, sendableFiles, tutorStorage, unansweredQuestion } from '@/lib/family/tutor';
 import { buildScope, parseWhere, scopeKeyOf } from '@/lib/family/tutor-context';
 import { syllabusBoardOf } from '@/lib/family/children';
@@ -208,7 +209,8 @@ export async function POST(req: NextRequest) {
     chatId = chat?.chatId ?? null;
     pinned = chat?.pinned ?? false;
     if (chat?.memory) {
-      input = { ...input, memory: chat.memory };
+      // C725: a whole new question in a chat that has rested since its last turn is not told of the old one.
+      if (!(chat.rested && ownQuestion(input.text, chat.memory, true))) input = { ...input, memory: chat.memory };
       chatSubject = chat.subject;
     }
   }

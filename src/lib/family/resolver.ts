@@ -13,11 +13,11 @@ import { PASSAGES_MAX, retrievePassages, type Passage } from '@/lib/ai/teaching/
 import { bookPassages, bookSubjects, childBooks } from './book-search';
 import { inScope, showcaseFor } from './visuals/showcase';
 import { withPics } from './elaboration-pics';
-import { isMathsSum, withMathsSolve } from './maths-solve';
+import { asksAnother, isMathsSum, solvesAsked, withMathsSolve } from './maths-solve';
 import { classifyIntent, isShaped, planOf } from '@/lib/ai/teaching/intent';
-import { followUpFrame, movesSolve, teachingMove, withTeachingMove, type TeachingMove } from './maths-moves';
+import { followUpFrame, movesSolve, pointsBack, teachingMove, withTeachingMove, type TeachingMove } from './maths-moves';
 import { chapterDiagrams, diskFiles, labsFor, type ChapterDiagram, type LabOffer } from './tutor-context';
-import { BLOCK_SCHEMA_VERSION, completeResponse, coreBlocks, isInteractive, isSimScene, jsonObjectScanner, parseBlockLine, parseStoredBlockLine, type Block, type BlockType } from './blocks';
+import { BLOCK_SCHEMA_VERSION, completeResponse, coreBlocks, isInteractive, isSimScene, jsonObjectScanner, openingScanner, parseBlockLine, parseStoredBlockLine, type Block, type BlockType } from './blocks';
 import { boardNameOf, isPrePrimary, syllabusBoardOf, type FamilyChild } from './children';
 import { sealItem, type PublicItem } from './items';
 import { childSubjects, classSubjects } from './catalog';
@@ -95,6 +95,9 @@ export type ResolverEvent =
   // book" chip is shown; absent on older stored answers (read as true).
   | { t: 'meta'; label: 'ai_made' | 'checked'; cached: boolean; title: string | null; subject: string; topicKey: string | null; hasBook?: boolean }
   | { t: 'block'; block: PublicBlock }
+  // C725: the first step of the five, as soon as the AI has written it, while the rest is still on its way: the five come as one
+  // block, and a child saw nothing until all of it was done. Passed by the same safety check; the block then replaces it.
+  | { t: 'opening'; text: string }
   // W10 (C411): `missing`, the core blocks the plan asked for that never came (coreBlocks); `cut`, the answer ended
   // early (the call failed or timed out after some blocks, or the model stopped inside a block). `complete`: neither.
   // `chat`: the tutor chat the answer was kept in, and that chat's subject (the tutor window lists it there).
@@ -318,6 +321,9 @@ export type Pending = {
   // §8 maths: the question is a sum (maths-solve.ts isMathsSum). Its solution, a worked example, is asked for in code;
   // 19 Nov 2026: it comes after the elaboration (the concept), not instead of it.
   solve?: boolean;
+  // C725: the sum the solution must be about, when the question is a whole one of its own (maths-solve.ts solvesAsked); absent
+  // for a reply about the sum already in the chat.
+  sum?: string;
   // A teacher's move on the problem already in the chat (maths-moves.ts): no new videos or simulation are searched for it.
   move?: TeachingMove;
   // W9-B: the plan the prompt is written from (v8 on; null under an earlier prompt), and for a live answer the planning
@@ -659,7 +665,7 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   const diagrams = elaborate && chapterKey && inScope(chapterKey, scope) ? await chapterDiagrams(chapterKey, child.language === 'hi' ? 'hi' : 'en').catch(() => []) : [];
   const question = input.kind === 'question' ? withAttached(input.text, input.attached) : null;
   const asked = question ?? `Explain "${line?.topicEn ?? line?.chapterEn ?? ''}" to a Class ${child.classLevel} student.`;
-  return { ctx, line, ...(bookOnly ? { fromBook: true as const } : {}), known, open, classSubjects: ofClass, tab, ...(ask.bookSubjects ? { bookSubjects: ask.bookSubjects } : {}), cacheable, promptVersion: prompt.version, elaborate, diagrams, ...(solve ? { solve: true } : {}), ...(move ? { move } : {}), text: prepared.text, moderation, asked, question, labs: input.kind === 'question' && input.scope ? input.scope.labs.map((l) => l.id) : freeLabs.map((l) => l.id), showcase, plan, teach: teach ? { ...teach, build } : null, ...(isCheck ? { check: true as const, reading: input.kind === 'question' ? (input.attached ?? '') : '' } : {}) };
+  return { ctx, line, ...(bookOnly ? { fromBook: true as const } : {}), known, open, classSubjects: ofClass, tab, ...(ask.bookSubjects ? { bookSubjects: ask.bookSubjects } : {}), cacheable, promptVersion: prompt.version, elaborate, diagrams, ...(solve ? { solve: true } : {}), ...(solve && !move && !frame && !followUp && question && !asksAnother(question) ? { sum: question } : {}), ...(move ? { move } : {}), text: prepared.text, moderation, asked, question, labs: input.kind === 'question' && input.scope ? input.scope.labs.map((l) => l.id) : freeLabs.map((l) => l.id), showcase, plan, teach: teach ? { ...teach, build } : null, ...(isCheck ? { check: true as const, reading: input.kind === 'question' ? (input.attached ?? '') : '' } : {}) };
 }
 
 // C644: explaining a chapter or topic from the child's own book in a reviewed-only subject. On unless Control sets
@@ -694,25 +700,6 @@ async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, l
   const call = (passages.length > 0 || (input.kind === 'question' && input.scope?.grounded === true)) && input.kind === 'question' && !input.check && misconception === null && !shapeKnown ? await preparePlan(db as never, ai, { ...planCtx, board: boardNameOf(child), chapter: input.about ?? (input.kind === 'question' ? input.scope?.about : undefined) ?? null, passageTitles: passages.map((p) => p.title) }, withAttached(input.text, input.attached).slice(0, PLAN_QUESTION_MAX)) : null;
   return { ctx: planCtx, call, passages };
 }
-
-// A follow-up has no words of its own to search: every word is a pointer, a question word or an ask to explain again
-// (English, Hinglish, Hindi). "Can you show it with an example?" and "aur kyun?" are replies; "Who won this match?"
-// ("won", "match") and "Is it raining today?" are new questions.
-const REPLY_WORDS = new Set(
-  (
-    "a an the and but so then also or of to in on at for with by from about as is are was were be been am do does did can could would should will shall may might must " +
-    "i me my you your we us it its this that these those them they he she his her what which who why how when where if please tell show explain give example examples " +
-    "again more once another way simpler simple same ok okay yes no not dont didnt understand get got mean means meaning really just too very there here " +
-    "aur par to toh phir fir ye yeh ise isko iska iski woh wo use usko uska uski kya kyun kyon kaise kaisa matlab samjhao samajhao batao dikhao dobara ek bhi nahi nhi " +
-    "hai hain tha mujhe ko ka ki ke se mein udaharan " +
-    "और पर तो फिर ये यह इसे इसको इसका इसकी वो वह उसे उसको उसका उसकी क्या क्यों कैसे मतलब समझाओ बताओ दिखाओ दोबारा एक भी नहीं है हैं था मुझे को का की के से में उदाहरण"
-  ).split(' ')
-);
-const pointsBack = (text: string): boolean => {
-  // Apostrophes go first, so "don\u2019t" is read as "dont".
-  const words = text.toLowerCase().replace(/[\u0027\u2019]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
-  return words.length > 0 && words.every((w) => REPLY_WORDS.has(w));
-};
 
 const hintOf = (input: ResolveInput, known: Subject | null): Subject | null => known ?? (input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null);
 
@@ -895,6 +882,11 @@ export async function generate(p: Pending, emit: (e: ResolverEvent) => void, cla
     // The Elaboration Framework: the answer is the one elaboration block; any other block the model adds is not shown.
     // §8: a sum's solution (a worked example) is the one other block it keeps.
     if (p.elaborate && parsedBlock.type !== 'elaboration' && !(p.solve && parsedBlock.type === 'worked_example')) return;
+    // C725: the working of some other sum (one from earlier in the chat) is never shown under this question.
+    if (p.sum !== undefined && parsedBlock.type === 'worked_example' && !solvesAsked(parsedBlock, p.sum)) {
+      rejected.push('worked_example');
+      return;
+    }
     // A multiple-choice check is never an answer by itself and never comes before the explanation: held back until the lesson it checks has been shown (founder, 16 Nov 2026).
     if (!p.check && parsedBlock.type === 'check' && !seen.has('explanation') && !seen.has('elaboration')) return;
     // A marked working (Check my work): a verdict that restates a plain sum is settled by our own arithmetic (2 Nov).
@@ -969,11 +961,11 @@ export async function generate(p: Pending, emit: (e: ResolverEvent) => void, cla
   };
   // Lines are checked one after another, in order; the model's stream never waits for them.
   let queue = Promise.resolve();
-  const enqueue = (text: string) => {
+  const enqueue = (step: () => Promise<void>) => {
     queue = queue.then(async () => {
       if (error !== null) return;
       try {
-        await take(text);
+        await step();
       } catch (err) {
         error = err;
       }
@@ -996,11 +988,21 @@ export async function generate(p: Pending, emit: (e: ResolverEvent) => void, cla
     plan = planned.plan;
     if (planned.fromModel) late = p.teach.build(planned.plan);
   }
+  // C725: the opening sentence, in the same queue, so the subject is named first. Left out, never an error, when the check
+  // cannot be made, a subject is still to be claimed or a block is already on screen: the block itself follows with its own.
+  const open = async (text: string) => {
+    if (stopped || refusedByModel || !subject || mustClaim || kept.length > 0) return;
+    const verdict = p.moderation ? await p.moderation.check({ user: p.asked, assistant: text }) : { safe: true };
+    if (verdict?.safe) emit({ t: 'opening', text: markName(ctx.child.firstName)(text) });
+  };
+  const opening = p.elaborate ? openingScanner() : null;
   // Each JSON object is checked as soon as it closes, however the model laid it out (C316).
   const scan = jsonObjectScanner();
   const answered = await p.text.send(
     (delta) => {
-      for (const o of scan(delta)) enqueue(o);
+      for (const o of scan(delta)) enqueue(() => take(o));
+      const first = opening?.(delta);
+      if (first) enqueue(() => open(first));
     },
     late,
     { answered: (text) => saysSomething(text, p) }

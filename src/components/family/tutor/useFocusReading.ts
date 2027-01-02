@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { HIDE_AFTER_MS, chromeOnScroll, isPageTap, mayAutoHide, scrollIntent } from '@/lib/family/focus-reading';
+import { HAND_MS, HIDE_AFTER_MS, chromeOnScroll, isPageTap, mayAutoHide, nearEnd, scrollIntent } from '@/lib/family/focus-reading';
 import { isTyping } from './useKeyboardInset';
 
 // Focus Reading: hides the Ask pill and the tab dock (CSS keyed on <html data-fam-chrome="hidden">, family.css) while
@@ -9,6 +9,8 @@ import { isTyping } from './useKeyboardInset';
 // Focus button (`toggle`) does it, on purpose. The bars stay while a hand or the keyboard is on them, and while a
 // control inside them has the focus. Nothing here moves focus.
 const CHROME = '[data-fam-dock],[data-tutor-composer]';
+const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ']);
+const atEnd = () => nearEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight);
 const inChrome = (el: EventTarget | null) => el instanceof Element && !!el.closest(CHROME);
 
 export function useFocusReading({ enabled, reading }: { enabled: boolean; reading: boolean }) {
@@ -19,6 +21,8 @@ export function useFocusReading({ enabled, reading }: { enabled: boolean; readin
   const held = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const last = useRef(0);
+  // When the child last moved the page themselves (a wheel, a drag, a scroll key).
+  const handAt = useRef(-Infinity);
   const readingRef = useRef(reading);
   readingRef.current = reading;
   const reducedRef = useRef(false);
@@ -35,7 +39,7 @@ export function useFocusReading({ enabled, reading }: { enabled: boolean; readin
     disarm();
     if (reducedRef.current) return;
     timer.current = setTimeout(() => {
-      if (mayAutoHide({ held: held.current, y: window.scrollY, reading: readingRef.current, reduced: reducedRef.current })) apply(true);
+      if (mayAutoHide({ held: held.current, y: window.scrollY, reading: readingRef.current, reduced: reducedRef.current, atEnd: atEnd() })) apply(true);
     }, HIDE_AFTER_MS);
   }, [apply]);
 
@@ -59,14 +63,27 @@ export function useFocusReading({ enabled, reading }: { enabled: boolean; readin
       const intent = scrollIntent(last.current, y);
       if (intent !== 'none') last.current = y;
       if (reducedRef.current) return;
-      const act = chromeOnScroll(intent, y, held.current || isTyping(document.activeElement) || inChrome(document.activeElement));
+      const byHand = performance.now() - handAt.current < HAND_MS;
+      const act = chromeOnScroll(intent, y, held.current || isTyping(document.activeElement) || inChrome(document.activeElement), {
+        byHand,
+        atEnd: !readingRef.current && atEnd(),
+      });
       if (act === 'hide') apply(true);
       else if (act === 'show') {
         if (hiddenRef.current) apply(false);
-        arm();
+        // The quiet timer starts after the child's own scroll; the page's slide starts at the top, and would start it too.
+        if (byHand) arm();
       }
     };
+    const onHand = () => {
+      handAt.current = performance.now();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (SCROLL_KEYS.has(e.key) && !isTyping(e.target as Element)) onHand();
+    };
     const onDown = (e: PointerEvent) => {
+      // The page's own scrollbar.
+      if (e.target === document.documentElement) onHand();
       if (inChrome(e.target)) {
         held.current = true;
         disarm();
@@ -95,6 +112,9 @@ export function useFocusReading({ enabled, reading }: { enabled: boolean; readin
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onHand, { passive: true });
+    window.addEventListener('touchmove', onHand, { passive: true });
+    window.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onDown, true);
     document.addEventListener('pointerup', onUp, true);
     document.addEventListener('pointercancel', onUp, true);
@@ -102,6 +122,9 @@ export function useFocusReading({ enabled, reading }: { enabled: boolean; readin
     document.addEventListener('focusout', onFocusOut);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onHand);
+      window.removeEventListener('touchmove', onHand);
+      window.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onDown, true);
       document.removeEventListener('pointerup', onUp, true);
       document.removeEventListener('pointercancel', onUp, true);
