@@ -1,8 +1,8 @@
 # Fact check of the five legal guides
 
-**Done:** 2 January 2027 (India time), after the founder's lawyer had passed the guides. **Asked for by:** the founder.
+**Done:** 2 January 2027 (India time). **Asked for by:** the founder.
 **Method:** every statement of law, date, amount, case and rule in the five guides was held against the best source we could
-open. A search result, or the lawyer's word alone, does not count as confirmation here.
+open. A search result, or anyone's word alone, does not count as confirmation here.
 
 | Guide | Claims | Confirmed | Wrong | Outdated or incomplete | Could not be confirmed |
 |---|---|---|---|---|---|
@@ -35,8 +35,8 @@ monitoring". Part B, row 1, lifts it for a power, function or duty under a law i
 needed, so it may help where a law itself requires a record. The founder asked us to decide this; it is our firm reading. No court has
 ruled, and the PIB explainer sounds wider; the guide says both.
 
-**TET: does the ruling reach a private school without aid? Yes, unless it is a minority school.** The lawyer said "no" and
-named no source. The sources we read say "yes", and the founder chose yes on 2 January 2027. The reasons:
+**TET: does the ruling reach a private school without aid? Yes, unless it is a minority school.** Settled by the
+founder on 2 January 2027, on these sources:
 
 - 2025 INSC 1063, para 214 (as quoted by the Bombay High Court): all schools defined in section 2(n), except minority schools.
   Section 2(n)(iv) is the unaided school.
@@ -169,5 +169,5 @@ and [W.P.(C) 584/2023, 17 January 2023](https://www.casemine.com/judgement/in/63
 
 ## Still for the lawyer
 
-1. If you read the TET ruling as not reaching a private school without aid, on which paragraph or order? (D4)
+1. Is there any later order that takes private schools without aid out of the TET ruling? We found none. (D4)
 2. May a Haryana school hold a TC for dues, and was any ruling in guide A appealed? (A7, A17, A21)

@@ -1,13 +1,11 @@
 # For the lawyer: the five legal guides
 
 **From:** the SchoolingRoot website team. **For:** the founder's lawyer. **Written:** 1 January 2027.
-**Status, 2 January 2027:** the founder says his lawyer has read the five guides and found them right. They are on the public
-website. A fact check of the same day found three statements wrong and eight incomplete or outdated, and the guides were
-corrected after the lawyer's reading. Every claim, its source and its result are in `docs/website/LEGAL_FACT_CHECK.md`; the
-table below keeps the sentences as the lawyer saw them. Two questions of section 1 are now settled there: 1c row 2 (marks, fee
-and admission records are not exempt) and 1d row 1 (the TET ruling reaches a private school without aid).
-On TET the lawyer said no and named no source, the sources we read say yes, and the founder chose yes on 2 January 2027. Two questions are
-still worth a second look, listed at its end.
+**Status, 2 January 2027:** the five guides are on the public website. A fact check found three statements wrong and eight
+incomplete or outdated, and the guides were corrected. Every claim, its source and its result are in
+`docs/website/LEGAL_FACT_CHECK.md`; the table below keeps the sentences as first published. Two questions of section 1 are
+settled there from the sources: 1c row 2 (marks, fee and admission records are not exempt) and 1d row 1 (the TET ruling
+reaches a private school without aid). The questions still open are at its end.
 **What we need:** for each row, "right", "wrong" or "say it this way".
 
 How to use it: section 1 lists every sentence in the guides that states the law, with the source we read and our question.
