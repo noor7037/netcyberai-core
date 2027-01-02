@@ -286,8 +286,10 @@ export async function undoPromotion(db: Sql, actor: PromotionActor): Promise<Und
   }
   const left = events.filter((e) => e.outcome === 'left');
   if (left.length > 0) {
+    // Not a child the office has itself marked as left since (C700): that is the office's word, not the promotion's.
     await db.query(
-      `update students s set status = m.status::student_status, left_on = null, updated_at = now() from unnest($2::uuid[], $3::text[]) as m(student_id, status) where s.school_id = $1 and s.student_id = m.student_id`,
+      `update students s set status = m.status::student_status, left_on = null, updated_at = now() from unnest($2::uuid[], $3::text[]) as m(student_id, status) where s.school_id = $1 and s.student_id = m.student_id
+          and not exists (select 1 from student_departures d where d.school_id = s.school_id and d.student_id = s.student_id and d.back_at is null)`,
       [actor.schoolId, left.map((e) => e.student_id), left.map((e) => e.from_status ?? 'active')]
     );
   }

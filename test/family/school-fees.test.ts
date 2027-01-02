@@ -247,3 +247,111 @@ describe('6. the reminder reaches the feed', () => {
     expect(await schoolFeeRemindersFor({ accountId: OTHER_ACCOUNT, tokenVersion: 0 }, links, [])).toEqual([]);
   });
 });
+
+describe('7. paid ahead (C697)', () => {
+  const actorOf = (userId: string, role: string) => ({ schoolId: A, userId, role: role as never });
+  it('the parent sees what is kept and the receipt made ahead; a payment a correction undid is not counted', async () => {
+    const { takePayment } = await import('@/lib/fees/payments');
+    const { proposeCorrections } = await import('@/lib/fees/corrections');
+    const take = (amountMinor: number) => asStaff('accountant', ACCOUNTANT)((c) => takePayment(c, actorOf(ACCOUNTANT, 'accountant'), { studentId: S1, scope: 'family', amountMinor, method: 'cash', reference: null, allocations: null, keepAdvance: true }));
+    const owed = Number((await q(`select sum(l.amount_minor - coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0))::int as m from fees_ledger l where l.student_id in ($1, $2)`, [S1, S3]))[0].m);
+    const all = await take(owed);
+    const ahead = await take(70000);
+    if (!all.ok || !ahead.ok) throw new Error('not taken');
+    const before = (await fees()).body.fees;
+    expect(before).toMatchObject({ totalMinor: 0, advanceMinor: 70000 });
+    expect(before.receipts).toContainEqual(expect.objectContaining({ receiptNo: ahead.receiptNo, amountMinor: 70000, reversed: false }));
+    const was = before.receipts.find((r: { receiptNo: string }) => r.receiptNo === all.receiptNo).amountMinor;
+
+    // L2 (500) turns out not to be owed: it comes off the receipt that paid it and is kept with the rest.
+    expect(await asStaff('principal', PRINCIPAL)((c) => proposeCorrections(c, actorOf(PRINCIPAL, 'principal'), { reason: 'Not owed', items: [{ feeId: L2, kind: 'cancel' }] }))).toMatchObject({ ok: true, applied: true, keptMinor: 50000 });
+    const after = (await fees()).body.fees;
+    expect(after.advanceMinor).toBe(120000);
+    expect(after.receipts.find((r: { receiptNo: string }) => r.receiptNo === all.receiptNo).amountMinor).toBe(was - 50000);
+    expect((await fees(OTHER_CHILD, otherCookie)).status).toBe(404);
+  });
+
+  // The phone gets only the picked words: a key left out of the list shows as an empty line.
+  it('every word the fees block uses is sent to the phone', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { SCHOOL_FEES_KEYS } = await import('@/lib/family/school-fees-words');
+    const used = [...readFileSync('src/components/family/SchoolFees.tsx', 'utf8').matchAll(/w\['(fam\.[^']+)'\]/g)].map((m) => m[1]);
+    expect(used).toContain('fam.w20.fees.ahead');
+    expect(used.filter((k) => !(SCHOOL_FEES_KEYS as readonly string[]).includes(k))).toEqual([]);
+  });
+});
+
+describe('8. a child who has left (C712)', () => {
+  const office = { schoolId: A, userId: PRINCIPAL, role: 'principal' as never };
+  // The next month: Aarav 1,200 with 300 paid and 500, Kiran 400. The 1,200 paid ahead above is still kept.
+  beforeAll(async () => {
+    const [D1, D2, D3] = [1, 2, 3].map((n) => `d3000000-0000-4000-8000-000000000f1${n}`);
+    await db.pg.exec(`
+      insert into fees_ledger (fee_id, school_id, student_id, head_id, period_key, gross_minor, concession_minor, amount_minor, due_date) values
+        ('${D1}', '${A}', '${S1}', '${HEAD}', '2026-12', 120000, 0, 120000, '${indiaDay(5)}'),
+        ('${D2}', '${A}', '${S1}', null, null, null, 0, 50000, '${indiaDay(6)}'),
+        ('${D3}', '${A}', '${S3}', '${HEAD}', '2026-12', 40000, 0, 40000, '${indiaDay(5)}');
+      insert into payments (school_id, fee_id, amount_minor, method) values ('${A}', '${D1}', 30000, 'cash');
+    `);
+  });
+  const overview = async () => {
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    const { activeLinks, linkedSchool, schoolOverview } = await import('@/lib/family/school');
+    const links = await withFamilyContext(claims, (c) => activeLinks(c, ACCOUNT));
+    const school = (await linkedSchool(claims, links[0].linkId, [S1]))!;
+    return { school, rows: schoolOverview([{ linkId: links[0].linkId, school }], indiaDay(0))[0].children };
+  };
+
+  it('what is owed says what is left to pay, not what was raised', async () => {
+    // Aarav: 1,200 less the 300 paid, and 500.
+    expect((await overview()).rows.map((c) => [c.name, c.left, c.dueMinor])).toEqual([['Aarav Kumar', false, 140000], ['Kiran Kumar', false, 40000]]);
+  });
+
+  it('the dues, the receipts and paying stay open; the link counts the child’s dues with the family’s', async () => {
+    const before = (await fees()).body.fees;
+    await q(`update payment_links set status = 'cancelled', closed_at = now() where status = 'open'`);
+    const { markLeft } = await import('@/lib/students/departures');
+    await asStaff('principal', PRINCIPAL)((c) => markLeft(c, office, { studentIds: [S1], leftOn: indiaDay(0), reason: 'moved_away' }));
+    const after = await fees();
+    expect(after.status).toBe(200);
+    expect(after.body.fees.dues).toEqual(before.dues);
+    expect(after.body.fees.totalMinor).toBe(140000);
+    expect(after.body.fees.receipts).toEqual(before.receipts);
+    expect(after.body.fees.receipts.length).toBeGreaterThan(0);
+    expect(after.body.fees.advanceMinor).toBe(120000);
+    expect((await call('POST', 'fees', { childId: CHILD })).body.pay.amountMinor).toBe(180000);
+    const { school, rows } = await overview();
+    // The child at the school first, then the one who has left.
+    expect(school.children.map((c) => [c.name, c.left])).toEqual([['Kiran Kumar', null], ['Aarav Kumar', { on: indiaDay(0) }]]);
+    expect(rows.map((c) => [c.name, c.left, c.dueMinor])).toEqual([['Kiran Kumar', false, 40000], ['Aarav Kumar', true, 140000]]);
+  });
+
+  it('saving the children again keeps the match of the child who has left', async () => {
+    const link = (await q(`select link_id from family.school_links where account_id = $1 and revoked_at is null`, [ACCOUNT]))[0].link_id;
+    expect(await call('POST', 'children', { linkId: link, pairs: [{ studentId: S3, childId: null }, { studentId: S1, childId: CHILD }] })).toEqual({ status: 200, body: { ok: true } });
+    expect((await fees()).status).toBe(200);
+  });
+
+  it('a certificate asked for before still opens; a new one cannot be asked for here', async () => {
+    const { withGuardianContext } = await import('@/lib/auth/db');
+    const { requestAsGuardian } = await import('@/lib/documents/certificate-requests');
+    const link = (await q(`select link_id from family.school_links where account_id = $1 and revoked_at is null`, [ACCOUNT]))[0].link_id;
+    // Kiran asks for a transfer certificate, then is marked as left.
+    const asked = await withGuardianContext(claims, link, (c) => requestAsGuardian(c, A, { studentId: S3, kind: 'transfer', reason: 'Moving to another city' }));
+    expect(asked.ok).toBe(true);
+    const { markLeft } = await import('@/lib/students/departures');
+    await asStaff('principal', PRINCIPAL)((c) => markLeft(c, office, { studentIds: [S3], leftOn: indiaDay(0), reason: 'another_school' }));
+    const list = await call('GET', 'certificates', null, cookie, `?linkId=${link}&studentId=${S3}`);
+    expect(list.status).toBe(200);
+    expect(list.body.requests.map((r: { kind: string; stage: string }) => [r.kind, r.stage])).toEqual([['transfer', 'requested']]);
+    const again = await call('POST', 'certificates/request', { linkId: link, studentId: S3, kind: 'character', reason: 'For the new school' });
+    expect(again.status).toBeGreaterThanOrEqual(400);
+    expect(await q(`select count(*)::int as n from certificate_requests`)).toEqual([{ n: 1 }]);
+  });
+
+  it('another family reads none of it, and nothing without the school’s consent', async () => {
+    expect((await fees(CHILD, otherCookie)).status).toBe(404);
+    await q(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version) values ($1, $2, 'core_records', false, 'school_attested', 'v1')`, [A, S1]);
+    expect((await fees()).status).toBe(404);
+  });
+});

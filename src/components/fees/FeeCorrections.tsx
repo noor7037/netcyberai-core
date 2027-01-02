@@ -15,10 +15,10 @@ import { minorToRupees, rupeesToMinor } from '@/lib/fees/money';
 // principal or the school admin it is done in that one step, from the
 // accountant it waits for their approval. No amount is edited by hand.
 
-type Difference = { feeId: string; studentName: string; headName: string; nowMinor: number; shouldMinor: number; blocked: 'paid_more' | 'being_checked' | null };
+type Difference = { feeId: string; studentName: string; headName: string; nowMinor: number; shouldMinor: number; keptMinor: number; blocked: 'paid_more' | 'being_checked' | null };
 type Check = { differences: Difference[]; leftAlone: number; missing: number };
 type Group = { headName: string | null; lines: number; beforeMinor: number; afterMinor: number; studentName: string | null };
-type Batch = { batchId: string; reason: string; proposedBy: string | null; decidedBy: string | null; className: string | null; lines: number; status: 'proposed' | 'approved' | 'rejected'; notApplied: number; groups: Group[] };
+type Batch = { batchId: string; reason: string; proposedBy: string | null; decidedBy: string | null; className: string | null; lines: number; status: 'proposed' | 'approved' | 'rejected'; notApplied: number; keptMinor: number; groups: Group[] };
 type NotDone = { studentName: string; headName: string | null; reason: string };
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
@@ -40,6 +40,7 @@ function useCorrect() {
         if (typeof answer.lines === 'number') toast.show(t(answer.applied ? 'fcr.done' : 'fcr.sent', { count: answer.lines }), 'success');
         // An approval answers with how many were corrected; a rejection with none.
         else if (typeof answer.applied === 'number') toast.show(answer.applied > 0 ? t('fcr.done', { count: answer.applied }) : t('fcr.status.rejected'), 'success');
+        if (answer.keptMinor > 0) toast.show(t('adv.kept', { amount: minorToRupees(answer.keptMinor) }), 'success');
         if (refused.length) toast.show(t('fcr.notChanged', { list: notDone(refused) }), 'danger');
       }
       return !!res?.ok;
@@ -166,6 +167,7 @@ export function FeeCorrections({ classId, sessionId, month, raised, mayApprove, 
     grouped.set(key, [...(grouped.get(key) ?? []), d]);
   }
   const blocked = check?.differences.filter((d) => d.blocked) ?? [];
+  const kept = [...grouped.values()].flat().reduce((sum, d) => sum + d.keptMinor, 0);
   const batch = (b: Batch) => (
     <>
       <span className="font-semibold">
@@ -177,6 +179,11 @@ export function FeeCorrections({ classId, sessionId, month, raised, mayApprove, 
           {text(g.headName, g.lines, g.studentName, g.beforeMinor, g.afterMinor)}
         </span>
       ))}
+      {b.keptMinor > 0 && (
+        <span data-kept className="block font-semibold">
+          {t('adv.kept', { amount: minorToRupees(b.keptMinor) })}
+        </span>
+      )}
       {b.proposedBy && <span className="block text-slate/70">{t('fcr.by', { name: b.proposedBy })}</span>}
     </>
   );
@@ -196,6 +203,7 @@ export function FeeCorrections({ classId, sessionId, month, raised, mayApprove, 
                   {text(d[0].headName, d.length, d[0].studentName, d[0].nowMinor, d[0].shouldMinor)}
                 </p>
               ))}
+              {kept > 0 && <p data-kept>{t('adv.kept', { amount: minorToRupees(kept) })}</p>}
               {blocked.map((d) => (
                 <p key={d.feeId} data-blocked>
                   {d.studentName}, {d.headName}: {t(`fcr.why.${d.blocked}` as MessageKey)}

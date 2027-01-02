@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       items.push(kind === 'amount' ? { feeId: i.feeId as string, kind, netMinor: i.netMinor as number } : { feeId: i.feeId as string, kind });
     }
     const result = await proposeCorrections(db, { schoolId: claims.schoolId, userId: claims.sub, role: claims.role }, { reason: body.reason, items, check: check as { classId: string; sessionId: string; month: string } | undefined });
-    if (result.ok) return NextResponse.json({ batchId: result.batchId, lines: result.lines, applied: result.applied, refused: result.refused }, { status: 201 });
+    if (result.ok) return NextResponse.json({ batchId: result.batchId, lines: result.lines, applied: result.applied, keptMinor: result.keptMinor, refused: result.refused }, { status: 201 });
     if (result.reason === 'not_allowed') return ruleError(403, 'not_allowed');
     return jsonError(400, 'the correction was not made', { code: result.reason, refused: result.refused ?? [] });
   });

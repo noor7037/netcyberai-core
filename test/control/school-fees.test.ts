@@ -97,6 +97,16 @@ describe('the Fees tab of a school, in Control', () => {
     expect(JSON.stringify(body)).not.toMatch(/Priya|Asha|Bela|Esha|razorpay|account_no|ifsc/i);
   });
 
+  it('a receipt counts once, on its own day: using an advance later adds nothing (C697)', async () => {
+    const receipt = (await db.pg.query(`insert into receipts (school_id, receipt_no, student_id, total_minor, method, issued_by, holds_advance, issued_at) values ($1, 'C-1', $2, 500000, 'cheque', $3, true, now() - interval '2 days') returning receipt_id`, [A, S2, PRINCIPAL])).rows[0].receipt_id as string;
+    const due = (await db.pg.query(`select fee_id from fees_ledger where student_id = $1`, [S2])).rows[0].fee_id as string;
+    await db.pg.query(`insert into payments (school_id, fee_id, amount_minor, method, receipt_id, gateway) values ($1, $2, 150050, 'cheque', $3, 'advance')`, [A, due, receipt]);
+    signIn('super_admin', FOUNDER, null);
+    const body = await (await get(A)).json();
+    expect(body.byMethod).toContainEqual({ method: 'cheque', amountMinor: 500000, count: 1 });
+    expect(body.perDay.reduce((t: number, d: { amountMinor: number }) => t + d.amountMinor, 0)).toBe(900000);
+  });
+
   it('the other school has its own answer, and a school with nothing set up says so', async () => {
     signIn('super_admin', FOUNDER, null);
     const b = await (await get(B)).json();

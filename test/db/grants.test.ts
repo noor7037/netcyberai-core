@@ -48,6 +48,7 @@ const APP_USER: Record<string, string> = {
   families: 'INSERT,SELECT,UPDATE',
   fee_concessions: 'INSERT,SELECT,UPDATE',
   fee_corrections: 'INSERT,SELECT,UPDATE', // what it says is fixed; decided once, applied once (trigger, C695)
+  fee_advance_returns: 'INSERT,SELECT,UPDATE', // written once; a wrong entry is undone once (trigger, C697)
   fee_head_students: 'INSERT,SELECT,UPDATE', // ended once, never changed or deleted (trigger, C696)
   fee_heads: 'INSERT,SELECT,UPDATE',
   fee_structure_items: 'INSERT,SELECT',
@@ -95,6 +96,7 @@ const APP_USER: Record<string, string> = {
   complaint_events: 'INSERT,SELECT', // append-only
   parent_ai_answers: 'INSERT,SELECT,UPDATE', // a sent or discarded answer is never changed (trigger); never deleted
   event_replies: 'SELECT', // written by the platform role from the parent's reply
+  student_departures: 'INSERT,SELECT,UPDATE', // closed once, when the child comes back (trigger, C700)
   student_leave_notes: 'SELECT', // written only by the guardian's own functions (C689)
   ptm_slots: 'INSERT,SELECT',
   ptm_bookings: 'DELETE,INSERT,SELECT,UPDATE', // staff move, never delete; a guardian cancels their own app booking (W20-E, C477)
@@ -358,6 +360,7 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   agent_messages: 'DELETE,INSERT,SELECT', // the 90-day clean-up of the school agent's conversation (C546)
   hpc_cards: '', // a school's cards and words are the school's alone (W21-M4)
   hpc_entries: '',
+  student_departures: 'SELECT', // why a child left, for support (C700)
   student_leave_notes: '', // what a parent told their school is the school's alone (C689)
   timetable_changes: '', // the school's own history (W21-M3)
   promotion_runs: 'SELECT', // the platform reads a promotion for support, never runs one (W21-M2)
@@ -372,6 +375,7 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   payment_gateway_access: 'INSERT,SELECT,UPDATE',
   fee_followups: 'SELECT', // the nightly reminders hold while a promise or hardship is open
   fee_refunds: '',
+  fee_advance_returns: 'SELECT', // what is left of a receipt, when an online payment is credited (C697)
   fee_head_students: '', // who uses an optional head: the finance office's alone (C696)
   fee_corrections: 'SELECT', // read by the platform role, never written (C695)
   fee_reminders: 'INSERT,SELECT', // the nightly reminders (C179)
@@ -765,3 +769,20 @@ describe('rights on the word help cache (W23-B)', () => {
   });
 });
 // w23-b end
+
+// c694 begin
+// The families invited in Control (C694): emails, so the platform role only; the family's own role never reads the list,
+// it only hears "not invited" from family.sign_in after the right code.
+describe('rights on the family invitations (C694)', () => {
+  it('control.family_invitations: nca_super select, insert and delete, nobody else', async () => {
+    const held = await rows(
+      `select pg_get_userbyid(a.grantee) as role, string_agg(a.privilege_type, ',' order by a.privilege_type) as rights
+         from pg_class c, aclexplode(c.relacl) a
+        where c.oid = 'control.family_invitations'::regclass and a.grantee <> c.relowner group by 1 order by 1`
+    );
+    expect(held).toEqual([{ role: 'nca_super', rights: 'DELETE,INSERT,SELECT' }]);
+    const forced = await rows(`select relrowsecurity, relforcerowsecurity from pg_class where oid = 'control.family_invitations'::regclass`);
+    expect(forced).toEqual([{ relrowsecurity: true, relforcerowsecurity: true }]);
+  });
+});
+// c694 end

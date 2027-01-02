@@ -111,7 +111,8 @@ export function FeesDuesView() {
       return;
     }
     setNobody({ classId, heads: (r.body.optionalHeadsWithNobody as string[] | undefined) ?? [] });
-    toast.show(t('due.raised', { raised: Number(r.body.raised), already: Number(r.body.alreadyThere), net: minorToRupees(Number(r.body.netMinor)) }), 'success');
+    const used = Number(r.body.advanceUsedMinor ?? 0);
+    toast.show(`${t('due.raised', { raised: Number(r.body.raised), already: Number(r.body.alreadyThere), net: minorToRupees(Number(r.body.netMinor)) })}${used > 0 ? ` ${t('adv.used', { amount: minorToRupees(used) })}` : ''}`, 'success');
     void loadLines();
     feesChanged();
     setVersion((v) => v + 1);

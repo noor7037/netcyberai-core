@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { useFeesChanged, useFeesPart } from './FeesFirstLoad';
 import { FeeClearance } from './FeeClearance';
+import { FeeAdvance } from './FeeAdvance';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -12,6 +13,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useToast } from '@/components/ui/Toast';
 import type { MessageKey } from '@/lib/i18n';
+import type { Advance } from '@/lib/fees/advances';
 import { minorToRupees, rupeesToMinor } from '@/lib/fees/money';
 
 // Taking a payment at the counter (docs/23 6c, C160). The office finds the
@@ -19,7 +21,8 @@ import { minorToRupees, rupeesToMinor } from '@/lib/fees/money';
 // how it was paid. By default the money goes to the oldest due first; the
 // office may instead pick the dues. One press makes one numbered receipt,
 // however many times the press arrives. A wrong receipt is reversed with a
-// reason by the principal or the school admin; nothing is edited.
+// reason by the principal or the school admin; nothing is edited. More than is
+// owed is taken only with the tick that keeps the rest as an advance (C697).
 
 type Due = { fee_id: string; student_id: string; student_name: string; head_name: string | null; period_key: string | null; is_late_fee: boolean; overdue: boolean; due_date: string; balance_minor: number };
 type Receipt = { receipt_id: string; receipt_no: string; issued_at: string; total_minor: number; method: string; student_name: string; reversed_at: string | null };
@@ -55,6 +58,10 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [clientRef, setClientRef] = useState('');
   const [busy, setBusy] = useState(false);
+  const [keep, setKeep] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [advance, setAdvance] = useState<Advance | null>(null);
+  const [mayGiveBack, setMayGiveBack] = useState(false);
   const [last, setLast] = useState<{ receiptId: string; receiptNo: string } | null>(null);
   const [link, setLink] = useState<PayLink | null>(null);
   const [online, setOnline] = useState(false);
@@ -146,12 +153,20 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
     const body = (await res?.json().catch(() => null)) ?? {};
     if (asked.current !== mine) return;
     if (!res?.ok) {
-      setDues([]);
+      // A list that could not be read is not "nothing owed": no form is offered for it.
+      setDues(null);
+      setLoadFailed(true);
       return;
     }
+    setLoadFailed(false);
     setDues(body.dues);
+    // With nothing owed there are no dues to choose from.
+    if (!(body.dues as Due[]).length) setChoose(false);
+    setAdvance(body.advance ?? null);
+    setMayGiveBack(body.mayGiveBack === true);
+    setKeep(false);
     setInFamily(body.student?.in_family === true);
-    setAmount(minorToRupees((body.dues as Due[]).reduce((s, d) => s + d.balance_minor, 0)).replace(/,/g, ''));
+    setAmount((body.dues as Due[]).length ? minorToRupees((body.dues as Due[]).reduce((s, d) => s + d.balance_minor, 0)).replace(/,/g, '') : '');
     setPicked({});
     // One id per form: pressing twice, or a retry, is the same payment.
     setClientRef(crypto.randomUUID());
@@ -166,8 +181,11 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
     // Another child or the family: what stood here was not theirs.
     setLast(null);
     setDues(null);
+    setAdvance(null);
     setAmount('');
     setPicked({});
+    setChoose(false);
+    setLoadFailed(false);
     setFamilyOwed(null);
     setLink(null);
     void loadDues();
@@ -178,6 +196,8 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
   const pickedBad = pickedParts.some((p) => p.amountMinor === null);
   const pickedTotal = pickedParts.reduce((s, p) => s + (p.amountMinor ?? 0), 0);
   const amountMinor = choose ? pickedTotal : rupeesToMinor(amount);
+  // What is more than is owed, and so can only be kept ahead. With chosen dues the amount is their sum.
+  const extra = !choose && amountMinor !== null && amountMinor > owed ? amountMinor - owed : 0;
 
   // One link per family, for everything it owes now. Its lines are fixed when it is made.
   async function makeLink() {
@@ -201,7 +221,7 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
       toast.show(t('fee.amount.bad'), 'danger');
       return;
     }
-    if (amountMinor > owed) {
+    if (amountMinor > owed && !(keep && !choose)) {
       toast.show(t('pay.refused.more_than_owed'), 'danger');
       return;
     }
@@ -209,13 +229,15 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
     const res = await fetch('/api/app/fees/payments', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ studentId, scope, amountMinor, method, reference, clientRef, allocations: choose ? pickedParts.filter((p) => (p.amountMinor ?? 0) > 0) : null }),
+      body: JSON.stringify({ studentId, scope, amountMinor, method, reference, clientRef, keepAdvance: extra > 0 && keep, allocations: choose ? pickedParts.filter((p) => (p.amountMinor ?? 0) > 0) : null }),
     }).catch(() => null);
     const body = (await res?.json().catch(() => null)) ?? {};
     setBusy(false);
     if (!res?.ok) {
       const code = String(body.code ?? '');
       toast.show(t((['more_than_owed', 'nothing_owed', 'bad_allocation'].includes(code) ? `pay.refused.${code}` : res ? 'fee.failed' : 'pay.refused.network') as MessageKey), 'danger');
+      // An advance may have paid some of what stood here: read the dues again. With no answer, the form keeps its id.
+      if (res) void loadDues();
       return;
     }
     setLast({ receiptId: body.receiptId, receiptNo: body.receiptNo });
@@ -233,7 +255,8 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
     const res = await fetch(`/api/app/fees/receipts/${reversing.id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason: reversing.reason }) }).catch(() => null);
     setBusy(false);
     if (!res?.ok) {
-      toast.show(t('fee.failed'), 'danger');
+      const body = (await res?.json().catch(() => null)) ?? {};
+      toast.show(t(body.code === 'given_back' ? 'adv.refused.given_back' : 'fee.failed'), 'danger');
       return;
     }
     toast.show(t('pay.reversed'), 'success');
@@ -290,6 +313,8 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
         )}
 
         {studentId && <FeeClearance studentId={studentId} refreshKey={dues} />}
+        {loadFailed && <p role="alert" className="text-sm font-semibold text-slate">{t('fee.failed')}</p>}
+        {studentId && advance && <FeeAdvance key={`${studentId}|${scope}`} advance={advance} mayGiveBack={mayGiveBack} onChanged={() => void loadDues()} />}
 
         {dues !== null && dues.length === 0 && (
           <div role="status" data-nothing-owed className="flex flex-wrap items-center gap-x-1 rounded-md bg-off-white px-3 py-1 text-sm text-slate">
@@ -361,6 +386,10 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
               )}
             </div>
             <Checkbox id="pay-choose" data-choose label={t('pay.pick')} checked={choose} onChange={(e) => setChoose(e.target.checked)} />
+          </>
+        )}
+        {dues !== null && (
+          <>
             <div className="grid gap-3 sm:grid-cols-3">
               {choose ? (
                 <p className="self-end text-sm font-semibold text-slate">{t('pay.pick.total', { amount: minorToRupees(pickedTotal) })}</p>
@@ -376,6 +405,7 @@ export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'rece
               </Select>
               <Input id="pay-reference" label={t('pay.reference')} maxLength={80} value={reference} onChange={(e) => setReference(e.target.value)} />
             </div>
+            {extra > 0 && <Checkbox id="pay-keep" data-keep label={t('adv.keep', { amount: minorToRupees(extra) })} checked={keep} onChange={(e) => setKeep(e.target.checked)} />}
             <button type="button" data-take disabled={busy} className={`${PRIMARY} self-start`} onClick={() => void take()}>
               {t('pay.take')}
             </button>

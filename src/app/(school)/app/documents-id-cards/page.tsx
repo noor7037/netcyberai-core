@@ -14,7 +14,7 @@ import { getLang } from '@/lib/i18n/server';
 // Students. The principal and the school admin; the database says the same.
 const TABS = ['requests', 'issue', 'register', 'setup', 'idcards'] as const;
 
-export default async function DocumentsIdCardsPage({ searchParams }: { searchParams?: { tab?: string } }) {
+export default async function DocumentsIdCardsPage({ searchParams }: { searchParams?: { tab?: string; classId?: string } }) {
   const off = await moduleOffReason('documents');
   if (off) return <ModuleOffPage moduleId="documents" reason={off} />;
   const session = await getServerSession();
@@ -26,7 +26,7 @@ export default async function DocumentsIdCardsPage({ searchParams }: { searchPar
       <div className="flex flex-col gap-4">
         <PageTabs label={t(lang, 'c578h.doc.tabs')} tabs={tabs} current={tab} />
         {tab === 'requests' && <CertificateRequests />}
-        {tab === 'issue' && <CertificatesView part="issue" />}
+        {tab === 'issue' && <CertificatesView part="issue" initialClassId={/^[0-9a-f-]{36}$/i.test(searchParams?.classId ?? '') ? searchParams!.classId : ''} />}
         {tab === 'register' && <CertificatesView part="register" />}
         {tab === 'setup' && <CertificatesView part="setup" />}
         {tab === 'idcards' && (

@@ -480,8 +480,8 @@ describe('“No rank, position or comparison with another child appears anywhere
     expect(orderings.length).toBeGreaterThan(5);
     expect(orderings.filter((o) => /score|percent|mark|total|grade|delta|best|recognition/i.test(o))).toEqual([]);
     // Every list of children is in roll order.
-    const children = SOURCE.flatMap((p) => [...code(p).matchAll(/from students s[^`]*order by ([^`]*)`/g)].map((m) => m[1].trim()));
-    expect(children.length).toBeGreaterThan(2);
+    const children = SOURCE.flatMap((p) => [...code(p).matchAll(/from (?:students|public\.exam_class_roll\([^)]*\)) s[^`]*order by ([^`]*)`/g)].map((m) => m[1].trim()));
+    expect(children.length).toBeGreaterThan(1); // the exam's own children (papers.ts, used by every exam read) and the progress card's
     expect(children.every((o) => o.startsWith('${ROLL_ORDER}'))).toBe(true);
   });
 

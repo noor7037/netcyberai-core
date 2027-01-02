@@ -4,6 +4,7 @@ import type { StaffRole } from '@/lib/auth/types';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 import { indiaDate } from '@/lib/time/india';
+import { useAdvances } from './advances';
 import type { Frequency } from './money';
 import { applySiblingRule } from './sibling';
 import { FINANCE, structureInForce } from './structures';
@@ -96,7 +97,7 @@ export async function defaultDueDay(db: PoolClient, schoolId: string): Promise<n
 }
 
 export type RaiseResult =
-  | { ok: true; raised: number; alreadyThere: number; students: number; grossMinor: number; concessionMinor: number; netMinor: number; optionalHeadsWithNobody: string[] }
+  | { ok: true; raised: number; alreadyThere: number; students: number; grossMinor: number; concessionMinor: number; netMinor: number; advanceUsedMinor: number; optionalHeadsWithNobody: string[] }
   | { ok: false; reason: 'not_allowed' | 'unknown_class' | 'unknown_session' | 'month_outside_session' | 'due_date' | 'no_structure' | 'nothing_due' };
 
 export type WantedLine = { studentId: string; headId: string; periodKey: string; a: LineAmounts };
@@ -119,7 +120,16 @@ export async function dueLinesFor(db: PoolClient, schoolId: string, input: { cla
   // Active students and those still waiting for consent (C162): a child owes fees before the parent's consent
   // is recorded; consent governs messages. Read through the billing function, so the list is the same whoever
   // presses the button (the consent gate hides a waiting student's record from the accountant).
-  const students = (await db.query(`select student_id, rte_admission from fee_billing_students() where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent') order by name`, [schoolId, input.classId])).rows as { student_id: string; rte_admission: boolean }[];
+  // A child the office has marked as left owes the months up to their last day; one who came back does not owe a month
+  // they were away for from start to end (C700).
+  const students = (await db.query(
+    `select s.student_id, s.rte_admission from fee_billing_students() s
+      where s.school_id = $1 and s.class_id = $2
+        and (s.status in ('active', 'pending_consent') or exists (select 1 from fee_student_departures() d where d.student_id = s.student_id and d.back_on is null and d.left_on >= $3::date))
+        and not exists (select 1 from fee_student_departures() d where d.student_id = s.student_id and d.left_on < $3::date and d.back_on >= $3::date + interval '1 month')
+      order by s.name`,
+    [schoolId, input.classId, monthStart]
+  )).rows as { student_id: string; rte_admission: boolean }[];
   const ids = students.map((s) => s.student_id);
   // No row means the child was already here.
   const joined = new Map(((await db.query(`select student_id, joined_on::text as joined_on from fee_student_joined() where student_id = any($1::uuid[])`, [ids])).rows as { student_id: string; joined_on: string }[]).map((r) => [r.student_id, r.joined_on]));
@@ -186,7 +196,7 @@ export async function raiseDues(db: PoolClient, actor: Actor, input: { classId: 
   const wanted = await dueLinesFor(db, actor.schoolId, { classId: input.classId, sessionId: input.sessionId, session, month: input.month });
   if (!wanted.ok) return wanted;
   const { structureId, students, lines, optionalHeadsWithNobody } = wanted;
-  if (lines.length === 0) return { ok: true, raised: 0, alreadyThere: 0, students, grossMinor: 0, concessionMinor: 0, netMinor: 0, optionalHeadsWithNobody };
+  if (lines.length === 0) return { ok: true, raised: 0, alreadyThere: 0, students, grossMinor: 0, concessionMinor: 0, netMinor: 0, advanceUsedMinor: 0, optionalHeadsWithNobody };
   const inserted = await db.query(
     `insert into fees_ledger (school_id, student_id, head_id, period_key, structure_id, gross_minor, concession_minor, amount_minor, concession_detail, due_date)
      select $1, n.student_id, n.head_id, n.period_key, $2, n.gross, n.concession, n.net, n.detail, $3
@@ -196,8 +206,10 @@ export async function raiseDues(db: PoolClient, actor: Actor, input: { classId: 
     [actor.schoolId, structureId, input.dueDate, lines.map((l) => l.studentId), lines.map((l) => l.headId), lines.map((l) => l.periodKey), lines.map((l) => l.a.grossMinor), lines.map((l) => l.a.concessionMinor), lines.map((l) => l.a.netMinor), lines.map((l) => JSON.stringify(l.a.detail))]
   );
   const sum = (k: string) => inserted.rows.reduce((t, r) => t + Number(r[k]), 0);
-  const result = { ok: true as const, raised: inserted.rows.length, alreadyThere: lines.length - inserted.rows.length, students, grossMinor: sum('gross_minor'), concessionMinor: sum('concession_minor'), netMinor: sum('amount_minor'), optionalHeadsWithNobody };
+  const result = { ok: true as const, raised: inserted.rows.length, alreadyThere: lines.length - inserted.rows.length, students, grossMinor: sum('gross_minor'), concessionMinor: sum('concession_minor'), netMinor: sum('amount_minor'), advanceUsedMinor: 0, optionalHeadsWithNobody };
   if (result.raised > 0) await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'fees.dues_raised', targetType: 'fee_structures', targetId: structureId, beforeState: undefined, afterState: { classId: input.classId, month: input.month, dueDate: input.dueDate, lines: result.raised, grossMinor: result.grossMinor, concessionMinor: result.concessionMinor, netMinor: result.netMinor } });
+  // What these children paid ahead pays the new dues at once (C697).
+  result.advanceUsedMinor = (await useAdvances(db, actor, [...new Set(lines.map((l) => l.studentId))])).usedMinor;
   return result;
 }
 

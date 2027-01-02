@@ -76,7 +76,8 @@ export interface TextAdapter {
 // child's words is the founder's clearance in Control (control.ai_providers.cleared_for_minors, with the terms page,
 // who and when), and the person who clears a provider carries that decision. Null: nothing to say (the stand-in).
 // paid_plan_for_commercial_use (W17): the vendor's free plan is not licensed for commercial use (ElevenLabs).
-export const TERMS_NOTES = ['minors_with_safeguards', 'no_under_13', 'adults_only', 'no_bar_found', 'paid_plan_for_commercial_use'] as const;
+// trial_only (C699): the free service is for trying models, not for real users or their personal details (NVIDIA).
+export const TERMS_NOTES = ['minors_with_safeguards', 'no_under_13', 'adults_only', 'no_bar_found', 'paid_plan_for_commercial_use', 'trial_only'] as const;
 export type TermsNote = (typeof TERMS_NOTES)[number];
 
 export const JSON_ONLY = 'Answer with one JSON object only, and nothing outside it.';

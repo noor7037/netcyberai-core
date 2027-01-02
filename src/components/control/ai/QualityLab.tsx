@@ -22,9 +22,10 @@ import type { MessageKey } from '@/lib/i18n';
 
 export type LabData = LabSetup & { cases: LabCaseSummary[]; runs: LabRunSummary[]; curriculumTotal?: number; scopes?: Scope[] };
 
-const AREAS: LabCaseArea[] = ['maths', 'science', 'humanities', 'hindi', 'english_roleplay', 'multi_turn', 'edge', 'curriculum', 'class8_science', 'tutor_v17', 'tutor_v22'];
+const AREAS: LabCaseArea[] = ['maths', 'science', 'humanities', 'hindi', 'english_roleplay', 'multi_turn', 'edge', 'curriculum', 'class8_science', 'tutor_v17', 'tutor_v22', 'answer_marking'];
 // A run takes at most 200 cases (the route's limit). The cases built from the syllabus are many, so a run takes the
 // hand-written ones chosen first and then curriculum cases spread evenly across what is listed.
+// Star marking is compared whole, so "All areas" leaves it to be ticked on its own (C699).
 const RUN_MAX = 200;
 const spread = <T,>(list: T[], n: number): T[] => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.floor((i * list.length) / n)]));
 const ERRORS = ['cases', 'models', 'provider', 'model', 'not_found', 'not_configured', 'score', 'request', 'aal2'];
@@ -37,7 +38,7 @@ const day = (v: string) => new Date(v).toLocaleString('en-IN', { day: 'numeric',
 export function QualityLab({ initial }: { initial: LabData }) {
   const { t } = useWords();
   const [data, setData] = useState<LabData>(initial);
-  const [areas, setAreas] = useState<Set<LabCaseArea>>(() => new Set(AREAS.filter((a) => a !== 'curriculum' && a !== 'class8_science' && a !== 'tutor_v17' && a !== 'tutor_v22')));
+  const [areas, setAreas] = useState<Set<LabCaseArea>>(() => new Set(AREAS.filter((a) => a !== 'curriculum' && a !== 'class8_science' && a !== 'tutor_v17' && a !== 'tutor_v22' && a !== 'answer_marking')));
   const first = initial.suggestions;
   const [models, setModels] = useState<LabLink[]>(() => {
     const pick = (i: number): LabLink => first[i] ?? { provider: initial.providers[Math.min(i, initial.providers.length - 1)] ?? '', model: '' };
@@ -56,7 +57,7 @@ export function QualityLab({ initial }: { initial: LabData }) {
   const caseById = new Map(data.cases.map((c) => [c.id, c]));
   const chosen = data.cases.filter((c) => areas.has(c.area));
   const fixedChosen = chosen.filter((c) => c.area !== 'curriculum');
-  const runCases = [...fixedChosen.slice(0, RUN_MAX), ...spread(chosen.filter((c) => c.area === 'curriculum'), Math.max(0, RUN_MAX - fixedChosen.length))];
+  const runCases = [...spread(fixedChosen, RUN_MAX), ...spread(chosen.filter((c) => c.area === 'curriculum'), Math.max(0, RUN_MAX - fixedChosen.length))];
   const cleanModels = models.map((m) => ({ provider: m.provider, model: m.model.trim() }));
   const distinct = !hasDuplicate(cleanModels);
   const canRun = !busy && runCases.length > 0 && cleanModels.length >= 2 && distinct && cleanModels.every((m) => m.provider && validModel(m.model));
@@ -167,7 +168,7 @@ export function QualityLab({ initial }: { initial: LabData }) {
         </div>
         <p className="text-sm text-slate/80">{t('control.ai.lab.version', { version: data.datasetVersion, count: data.cases.length })}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={TAP} disabled={busy} onClick={() => setAreas(new Set(AREAS))}>
+          <button type="button" className={TAP} disabled={busy} onClick={() => setAreas(new Set(AREAS.filter((a) => a !== 'answer_marking')))}>
             {t('control.ai.lab.cases.all')}
           </button>
           <button type="button" className={TAP} disabled={busy} onClick={() => setAreas(new Set())}>
@@ -451,7 +452,11 @@ function Row({ cell, draft, busy, onDraft, onSave, onAgain }: { cell: LabResult;
       <td className="px-2 py-2">
         {yes(cell.checkPassed, 'check')}
         {/* w16-a5 start */}
-        {cell.rulesScore != null && (
+        {cell.rulesScore != null && cell.caseId.startsWith('mark-') ? (
+          <span data-lab-marking className="block text-xs text-slate/80">
+            {t((cell.rulesProblems?.[0] ? `control.ai.lab.marking.${cell.rulesProblems[0]}` : 'control.ai.lab.marking.fair') as MessageKey)}
+          </span>
+        ) : cell.rulesScore != null && (
           <span data-lab-rules-score className="block whitespace-nowrap text-xs text-slate/80" title={(cell.rulesProblems ?? []).map((p) => t(`control.ai.lab.class8.problem.${p}` as MessageKey)).join(', ') || undefined}>
             {t('control.ai.lab.class8.score', { score: cell.rulesScore })}
           </span>

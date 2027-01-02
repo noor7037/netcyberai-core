@@ -1,7 +1,7 @@
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { ConsentPurpose } from '@/lib/consent/gate';
-import { ON_ROLL, ROLL_ORDER } from '@/lib/exams/papers';
+import { examRoll, ON_ROLL } from '@/lib/exams/papers';
 import { publicationInForce } from '@/lib/exams/publish';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import type { Sql } from '@/lib/jobs/types';
@@ -67,8 +67,11 @@ type Plan = { examName: string; version: number; pdf: PdfSchoolState; children: 
 // The first word of the child's name, as the PDF message names the child.
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
-async function classRoll(db: Sql, schoolId: string, classId: string): Promise<Child[]> {
-  return (await db.query(`select s.student_id, s.name, s.roll_no from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL} order by ${ROLL_ORDER}`, [schoolId, classId])).rows as Child[];
+// The exam's own children who are still at the school: one who has left is sent nothing.
+async function classRoll(db: Sql, schoolId: string, examId: string, classId: string): Promise<Child[]> {
+  const roll = await examRoll(db, examId, classId);
+  const here = new Set((await db.query(`select s.student_id from students s where s.school_id = $1 and s.student_id = any ($2::uuid[]) and ${ON_ROLL}`, [schoolId, roll.map((c) => c.student_id)])).rows.map((r) => r.student_id as string));
+  return roll.filter((c) => here.has(c.student_id));
 }
 async function guardiansOf(db: Sql, schoolId: string, studentId: string): Promise<Guardian[]> {
   return (
@@ -114,7 +117,7 @@ async function plan(db: PoolClient, actor: Actor, examId: string, classId: strin
   const withPages = pdf.on ? await childrenWithPages(db, actor.schoolId, examId, classId) : new Set<string>();
   const kept = pdf.on && p.publicationId ? await keptPdfs(db, actor.schoolId, p.publicationId) : new Map<string, string>();
   const children: Plan['children'] = [];
-  for (const c of await classRoll(db, actor.schoolId, classId)) {
+  for (const c of await classRoll(db, actor.schoolId, examId, classId)) {
     const consented = await recordsConsented(db, actor.schoolId, c.student_id);
     const l = links.get(c.student_id) ?? { live: null, made: 0 };
     // The messages of the live link, or of the link Send would make next.

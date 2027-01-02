@@ -1,5 +1,6 @@
 import { classLabel } from '@/lib/frameworks/class-label';
 import { classOrderSql } from '@/lib/classes/class-order';
+import { onRollOn } from '@/lib/students/on-roll';
 
 // One day's attendance across the school (docs/26 slice 8d, C203): which
 // classes have been marked, and which students hold which mark. The
@@ -9,7 +10,8 @@ import { classOrderSql } from '@/lib/classes/class-order';
 // differ.
 //
 // A student counts where the class roster counts them (getAttendanceRoster):
-// on the roll now (active, or waiting for consent) in a class. A class is
+// on the roll on that day (src/lib/students/on-roll.ts, C700), in the class on
+// their record. A class is
 // "marked" once any of its students has a mark that day, the rule My Day's
 // card uses. A student on leave IS marked. Row level security decides whose
 // classes come back: a teacher's own, the office's all.
@@ -28,9 +30,8 @@ export const STUDENT_ROWS_MAX = 3000;
 export type ClassDay = { class_id: string; class_name: string; students: number; marked: number; present: number; absent: number; late: number; leave: number };
 
 const n = (v: unknown) => Number(v ?? 0);
-const ON_ROLL = `s.status in ('active', 'pending_consent')`;
 
-// Every class with a student on its roll, in the order of its name. Never sorted by a rate. Answered only to the roles
+// Every class with a student on its roll that day, in the order of its name. Never sorted by a rate. Answered only to the roles
 // that read a whole class's day of attendance, by the database's own rule (reads_attendance_days(), C219): an
 // accountant reads the classes and the roll for fees, and no mark, so every class would look "not marked"; they get
 // no class here instead.
@@ -40,7 +41,7 @@ export async function classesOnDay(db: Sql, schoolId: string, date: string): Pro
             (count(*) filter (where a.status = 'present'))::int as present, (count(*) filter (where a.status = 'absent'))::int as absent,
             (count(*) filter (where a.status = 'late'))::int as late, (count(*) filter (where a.status = 'leave'))::int as leave
        from classes c
-       join students s on s.school_id = c.school_id and s.class_id = c.class_id and ${ON_ROLL}
+       join students s on s.school_id = c.school_id and s.class_id = c.class_id and ${onRollOn('s', '$2::date')}
        left join attendance a on a.school_id = s.school_id and a.student_id = s.student_id and a.date = $2::date
       where c.school_id = $1 and public.reads_attendance_days()
       group by c.class_id, c.name, c.section
@@ -52,7 +53,7 @@ export async function classesOnDay(db: Sql, schoolId: string, date: string): Pro
 
 export type StudentDay = { student_id: string; name: string; roll_no: string | null; class_id: string; class_name: string; mark: DayMark | null; leave_code: string | null };
 
-// The students on the roll with that mark on that day ('with-mark': any of the four; 'not-marked': none yet),
+// The students on the roll that day with that mark on that day ('with-mark': any of the four; 'not-marked': none yet),
 // by class and then name.
 export type StudentShow = DayMark | 'with-mark' | 'not-marked';
 export async function studentsOnDay(db: Sql, schoolId: string, date: string, which: StudentShow, limit: number = STUDENT_ROWS_MAX): Promise<StudentDay[]> {
@@ -61,7 +62,7 @@ export async function studentsOnDay(db: Sql, schoolId: string, date: string, whi
        from students s
        join classes c on c.school_id = s.school_id and c.class_id = s.class_id
        left join attendance a on a.school_id = s.school_id and a.student_id = s.student_id and a.date = $2::date
-      where s.school_id = $1 and ${ON_ROLL}
+      where s.school_id = $1 and ${onRollOn('s', '$2::date')}
         and (($3 = 'not-marked' and a.attendance_id is null) or ($3 = 'with-mark' and a.attendance_id is not null) or a.status = $3)
       order by ${classOrderSql('c')}, c.class_id, s.name, s.student_id
       limit $4`,

@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
+import { freePaidAbove, useAdvances } from './advances';
 import { dueLinesFor, lateKeysIn, periodKeyFor, periodKeysIn, startedInSql, type LineAmounts, type SessionDates } from './dues';
 import { cancelPaymentLink } from './family';
 import { MAX_MINOR } from './money';
@@ -13,6 +14,7 @@ import { FINANCE } from './structures';
 // school admin approves it. The database lets a due's amount change only by
 // an approved correction, and keeps what it was before. When the principal or
 // the school admin proposes, it is approved and applied in the same step.
+// Money already paid above the new amount is kept as an advance (C697).
 
 const APPROVERS: readonly string[] = ['principal', 'school_admin'];
 const MAX_LINES = 2000;
@@ -20,7 +22,7 @@ type Actor = { schoolId: string; userId: string; role: StaffRole };
 export type MonthInput = { classId: string; sessionId: string; month: string };
 export type Blocked = 'paid_more' | 'being_checked';
 
-export type Difference = { feeId: string; studentId: string; studentName: string; headId: string; headName: string; periodKey: string; kind: 'recalculate' | 'cancel'; nowMinor: number; shouldMinor: number; blocked: Blocked | null };
+export type Difference = { feeId: string; studentId: string; studentName: string; headId: string; headName: string; periodKey: string; kind: 'recalculate' | 'cancel'; nowMinor: number; shouldMinor: number; keptMinor: number; blocked: Blocked | null };
 // leftAlone: dues the check does not touch (changed by hand before, a child who left the class, a concession that held
 // then and has ended since). missing: dues the rules give that were never raised; raising the month again adds them.
 export type MonthCheck =
@@ -30,11 +32,12 @@ export type MonthCheck =
 type After = LineAmounts & { structureId: string | null };
 type Line = {
   feeId: string; studentId: string; studentName: string; headName: string | null; lateFeeFor: string | null;
-  gross: number; concession: number; net: number; detail: LineAmounts['detail']; paid: number; open: boolean; byHand: boolean; checking: boolean;
+  gross: number; concession: number; net: number; detail: LineAmounts['detail']; paid: number; loose: number; open: boolean; byHand: boolean; checking: boolean;
 };
 
 const LINE = `select l.fee_id, l.student_id, st.name as student_name, h.name as head_name, h.is_mandatory, l.head_id, l.period_key, l.late_fee_for, l.gross_minor, l.concession_minor, l.amount_minor, l.concession_detail,
        coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0) as paid,
+       coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id and p.receipt_id is null), 0) as loose,
        exists (select 1 from fee_corrections c where c.school_id = l.school_id and c.fee_id = l.fee_id and (c.status = 'proposed' or (c.status = 'approved' and c.applied_at is null))) as open,
        exists (select 1 from fee_corrections c where c.school_id = l.school_id and c.fee_id = l.fee_id and c.applied_at is not null and c.kind in ('cancel', 'amount')) as by_hand,
        ${beingCheckedSql('l')} as checking
@@ -43,9 +46,11 @@ const LINE = `select l.fee_id, l.student_id, st.name as student_name, h.name as 
   left join fee_heads h on h.school_id = l.school_id and h.head_id = l.head_id`;
 const asLine = (r: Record<string, unknown>): Line => ({
   feeId: r.fee_id as string, studentId: r.student_id as string, studentName: r.student_name as string, headName: (r.head_name as string | null) ?? null, lateFeeFor: (r.late_fee_for as string | null) ?? null,
-  gross: Number(r.gross_minor), concession: Number(r.concession_minor), net: Number(r.amount_minor), detail: r.concession_detail as LineAmounts['detail'], paid: Number(r.paid), open: r.open === true, byHand: r.by_hand === true, checking: r.checking === true,
+  gross: Number(r.gross_minor), concession: Number(r.concession_minor), net: Number(r.amount_minor), detail: r.concession_detail as LineAmounts['detail'], paid: Number(r.paid), loose: Number(r.loose), open: r.open === true, byHand: r.by_hand === true, checking: r.checking === true,
 });
-const blockedBy = (l: Line, netAfter: number): Blocked | null => (l.paid > netAfter ? 'paid_more' : l.checking ? 'being_checked' : null);
+// Money that came on a receipt can be freed as an advance; a payment with no receipt cannot, so it still blocks.
+const blockedBy = (l: Line, netAfter: number): Blocked | null => (l.loose > netAfter ? 'paid_more' : l.checking ? 'being_checked' : null);
+const keptOf = (l: Line, netAfter: number) => Math.max(0, l.paid - netAfter);
 const NOTHING: LineAmounts = { grossMinor: 0, concessionMinor: 0, netMinor: 0, detail: [] };
 
 const nextMonth = (m: string) => (m.endsWith('-12') ? `${Number(m.slice(0, 4)) + 1}-01` : `${m.slice(0, 5)}${String(Number(m.slice(5)) + 1).padStart(2, '0')}`);
@@ -108,12 +113,12 @@ async function compare(db: PoolClient, actor: Actor, input: MonthInput): Promise
       leftAlone += 1;
       continue;
     }
-    differences.push({ feeId: l.feeId, studentId: l.studentId, studentName: l.studentName, headId: r.head_id as string, headName: l.headName ?? '', periodKey: r.period_key as string, kind: after.grossMinor === 0 ? 'cancel' : 'recalculate', nowMinor: l.net, shouldMinor: after.netMinor, blocked: blockedBy(l, after.netMinor), after });
+    differences.push({ feeId: l.feeId, studentId: l.studentId, studentName: l.studentName, headId: r.head_id as string, headName: l.headName ?? '', periodKey: r.period_key as string, kind: after.grossMinor === 0 ? 'cancel' : 'recalculate', nowMinor: l.net, shouldMinor: after.netMinor, keptMinor: keptOf(l, after.netMinor), blocked: blockedBy(l, after.netMinor), after });
   }
   // Only once the month has been raised: before that, everything is "missing" and raising is the answer.
   let missing = 0;
   if (rows.length > 0 && should.size > 0) {
-    const there = new Set(((await db.query(`select student_id, head_id, period_key from fees_ledger where school_id = $1 and student_id = any($2::uuid[]) and period_key = any($3::text[])`, [schoolId, [...roll], [...keys, ...lateKeys]])).rows as { student_id: string; head_id: string; period_key: string }[]).map((r) => `${r.student_id}|${r.head_id}|${r.period_key}`));
+    const there = new Set(((await db.query(`select student_id, head_id, period_key from fees_ledger where school_id = $1 and student_id = any($2::uuid[]) and period_key = any($3::text[])`, [schoolId, [...new Set([...should.keys()].map((k) => k.split('|')[0]))], [...keys, ...lateKeys]])).rows as { student_id: string; head_id: string; period_key: string }[]).map((r) => `${r.student_id}|${r.head_id}|${r.period_key}`));
     missing = [...should.keys()].filter((k) => !there.has(k)).length;
   }
   return { ok: true, differences, leftAlone, missing };
@@ -127,7 +132,7 @@ export async function checkMonthAgain(db: PoolClient, actor: Actor, input: Month
 export type CorrectionItem = { feeId: string; kind: 'cancel' } | { feeId: string; kind: 'amount'; netMinor: number } | { feeId: string; kind: 'recalculate' };
 export type NotDone = { feeId: string; studentName: string; headName: string | null; reason: Blocked | 'already_open' | 'no_change' | 'unknown' | 'amount' | 'changed' };
 export type ProposeResult =
-  | { ok: true; batchId: string; lines: number; applied: boolean; refused: NotDone[] }
+  | { ok: true; batchId: string; lines: number; applied: boolean; keptMinor: number; refused: NotDone[] }
   | { ok: false; reason: 'not_allowed' | 'reason' | 'no_items' | 'nothing_to_correct'; refused: NotDone[] }
   | Extract<MonthCheck, { ok: false }> & { refused?: NotDone[] };
 
@@ -209,14 +214,14 @@ export async function proposeCorrections(db: PoolClient, actor: Actor, input: { 
   const counted = { ...totals(rows.map((r) => ({ netBefore: r.before.net, netAfter: r.after.netMinor }))), kinds: countKinds(rows.map((r) => r.kind)) };
   if (!APPROVERS.includes(actor.role)) {
     await audit(db, actor, 'fees.corrections_proposed', batchId, counted);
-    return { ok: true, batchId, lines: rows.length, applied: false, refused };
+    return { ok: true, batchId, lines: rows.length, applied: false, keptMinor: rows.reduce((t, r) => t + keptOf(r.before, r.after.netMinor), 0), refused };
   }
   const done = await decideCorrections(db, actor, { batchId, approve: true });
   if (!done.ok) throw new Error(`a correction could not be applied: ${done.reason}`);
-  return { ok: true, batchId, lines: done.applied, applied: true, refused: [...refused, ...done.notApplied] };
+  return { ok: true, batchId, lines: done.applied, applied: true, keptMinor: done.keptMinor, refused: [...refused, ...done.notApplied] };
 }
 
-export type DecideResult = { ok: true; applied: number; notApplied: NotDone[] } | { ok: false; reason: 'not_allowed' | 'not_found' | 'already_decided' };
+export type DecideResult = { ok: true; applied: number; keptMinor: number; notApplied: NotDone[] } | { ok: false; reason: 'not_allowed' | 'not_found' | 'already_decided' };
 
 // Approve or reject a whole batch. A line that can no longer be applied (paid meanwhile, being checked, changed by
 // something else) is rejected and named; the rest are applied.
@@ -231,7 +236,7 @@ export async function decideCorrections(db: PoolClient, actor: Actor, input: { b
   if (!input.approve) {
     await decide(waiting.map((c) => c.correction_id), 'rejected');
     await audit(db, actor, 'fees.corrections_rejected', input.batchId, money(waiting));
-    return { ok: true, applied: 0, notApplied: [] };
+    return { ok: true, applied: 0, keptMinor: 0, notApplied: [] };
   }
   const dueIds = waiting.map((c) => c.fee_id as string);
   // An online payment locks its link first and the family second (applyPayment): the same order here, so that neither
@@ -282,7 +287,10 @@ export async function decideCorrections(db: PoolClient, actor: Actor, input: { b
   }
   if (failed.size > 0) await decide(waiting.filter((c) => failed.has(c.fee_id as string)).map((c) => c.correction_id), 'rejected');
   if (good.length > 0) await decide(good.map((c) => c.correction_id), 'approved');
+  let keptMinor = 0;
   for (const c of good) {
+    // What was paid above the new amount is freed first: the database will not apply an amount smaller than what is paid.
+    keptMinor += await freePaidAbove(db, actor, c.fee_id as string, Number(c.net_after));
     // The database applies only what was approved, and stamps the correction applied.
     await db.query(
       `update fees_ledger l set gross_minor = c.gross_after, concession_minor = c.concession_after, amount_minor = c.net_after, concession_detail = c.detail_after, structure_id = coalesce(c.structure_after, l.structure_id)
@@ -294,12 +302,21 @@ export async function decideCorrections(db: PoolClient, actor: Actor, input: { b
   // An open link still asks for the old amount: it is closed, as the office would close it.
   const links = (await db.query(`select distinct k.link_id from payment_link_lines n join payment_links k on k.school_id = n.school_id and k.link_id = n.link_id where n.school_id = $1 and n.fee_id = any($2::uuid[]) and k.status = 'open'`, [actor.schoolId, good.map((c) => c.fee_id)])).rows as { link_id: string }[];
   for (const k of links) await cancelPaymentLink(db, actor, k.link_id);
-  await audit(db, actor, 'fees.corrections_applied', input.batchId, { ...money(good), notApplied: notApplied.length, linksClosed: links.length });
-  return { ok: true, applied: good.length, notApplied };
+  await audit(db, actor, 'fees.corrections_applied', input.batchId, { ...money(good), notApplied: notApplied.length, linksClosed: links.length, keptMinor });
+  // What was freed, or was already kept, pays what these children (and their brothers and sisters) still owe.
+  const children = ((await db.query(
+    `with mine as (select student_id from fees_ledger where school_id = $1 and fee_id = any($2::uuid[]))
+     select st.student_id from fee_billing_students() st
+      where st.school_id = $1 and (st.student_id in (select student_id from mine)
+         or st.family_id in (select s.family_id from fee_billing_students() s where s.school_id = $1 and s.student_id in (select student_id from mine)))`,
+    [actor.schoolId, good.map((c) => c.fee_id)]
+  )).rows as { student_id: string }[]).map((r) => r.student_id);
+  await useAdvances(db, actor, children);
+  return { ok: true, applied: good.length, keptMinor, notApplied };
 }
 
 export type CorrectionGroup = { headName: string | null; lines: number; beforeMinor: number; afterMinor: number; studentName: string | null };
-export type CorrectionBatch = { batchId: string; reason: string; proposedBy: string | null; decidedBy: string | null; className: string | null; createdAt: string; lines: number; changeMinor: number; status: 'proposed' | 'approved' | 'rejected'; notApplied: number; groups: CorrectionGroup[] };
+export type CorrectionBatch = { batchId: string; reason: string; proposedBy: string | null; decidedBy: string | null; className: string | null; createdAt: string; lines: number; changeMinor: number; status: 'proposed' | 'approved' | 'rejected'; notApplied: number; keptMinor: number; groups: CorrectionGroup[] };
 
 // Batches waiting for a decision (all of them) and the last 50 decided.
 export async function correctionsList(db: PoolClient, schoolId: string): Promise<{ waiting: CorrectionBatch[]; decided: CorrectionBatch[] }> {
@@ -309,6 +326,7 @@ export async function correctionsList(db: PoolClient, schoolId: string): Promise
        union
        (select batch_id from fee_corrections where school_id = $1 and status <> 'proposed' group by batch_id order by max(decided_at) desc limit 50))
      select c.batch_id, c.reason, c.status, c.net_before, c.net_after, c.created_at, c.decided_at, h.name as head_name, st.name as student_name,
+            coalesce((select sum(p.amount_minor) from payments p where p.fee_id = l.fee_id), 0) as paid,
             pu.display_name as proposed_by, du.display_name as decided_by, coalesce(fc.name, sc.name) as class_name
        from fee_corrections c
        join fees_ledger l on l.school_id = c.school_id and l.fee_id = c.fee_id
@@ -341,7 +359,9 @@ export async function correctionsList(db: PoolClient, schoolId: string): Promise
     return {
       batchId, reason: first.reason as string, proposedBy: (first.proposed_by as string | null) ?? null, decidedBy: (first.decided_by as string | null) ?? null, className: classes.join(', ') || null,
       createdAt: new Date(first.created_at as string).toISOString(), lines: mine.length, changeMinor: mine.reduce((t, r) => t + Number(r.net_after) - Number(r.net_before), 0),
-      status, notApplied: status === 'approved' ? mine.filter((r) => r.status === 'rejected').length : 0, groups: [...groups.values()],
+      status, notApplied: status === 'approved' ? mine.filter((r) => r.status === 'rejected').length : 0,
+      // Only for a batch still waiting: what approving it would keep as an advance.
+      keptMinor: status === 'proposed' ? mine.reduce((t, r) => t + Math.max(0, Number(r.paid) - Number(r.net_after)), 0) : 0, groups: [...groups.values()],
     };
   });
   return { waiting: out.filter((b) => b.status === 'proposed'), decided: out.filter((b) => b.status !== 'proposed') };
