@@ -97,7 +97,8 @@ export function dashboardModel(facts: readonly FactResult[]): DashboardModel {
   // together would be a number with no rule of its own and no screen that lists it.
   if (owed && overdue) charts.push({ id: 'fees-owed', kind: 'bars', tone: 'tangerine', unit: 'inr_paise', fact: owed, others: [overdue], value: null, href: null, rows: [{ key: 'owed', value: owed.value, href: owed.href ?? undefined, fact: owed }, { key: 'overdue', value: overdue.value, href: overdue.href ?? undefined, fact: overdue }] });
   const messages = ok('messages.total');
-  if (messages) charts.push({ id: 'messages-by-state', kind: 'bars', tone: 'cyan', unit: 'count', fact: messages, value: messages.value, href: messages.href, rows: (messages.parts ?? []).map((p) => ({ key: p.key, value: p.value, href: p.href })) });
+  // "Not needed" (C713) stands here only when there is one: most schools never have any.
+  if (messages) charts.push({ id: 'messages-by-state', kind: 'bars', tone: 'cyan', unit: 'count', fact: messages, value: messages.value, href: messages.href, rows: (messages.parts ?? []).filter((p) => p.key !== 'withdrawn' || (p.value ?? 0) > 0).map((p) => ({ key: p.key, value: p.value, href: p.href })) });
   const checked = ok('homework.checked');
   if (checked) charts.push({ id: 'homework-checked', kind: 'ring', tone: 'azure', unit: 'count', fact: checked, value: checked.value, total: checked.total, href: checked.href, rows: partsOf(checked) });
   const students = ok('students.by_class');

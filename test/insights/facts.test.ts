@@ -345,7 +345,7 @@ describe('school facts on the whole schema', () => {
     expect(f['homework.not_done'].value).toBe(1);
     // Messages written today: delivered, held back, waiting to go.
     expect(f['messages.total'].value).toBe(3);
-    expect(Object.fromEntries(f['messages.total'].parts!.map((p) => [p.key, p.value]))).toEqual({ queued: 1, uncertain: 0, sent: 0, delivered: 1, read: 0, failed: 0, held: 1 });
+    expect(Object.fromEntries(f['messages.total'].parts!.map((p) => [p.key, p.value]))).toEqual({ queued: 1, uncertain: 0, sent: 0, delivered: 1, read: 0, failed: 0, held: 1, withdrawn: 0 });
     expect(f['messages.failed']).toMatchObject({ value: 0, attention: false });
     expect(f['messages.held']).toMatchObject({ value: 1, attention: true });
     expect(f['whatsapp.spend']).toMatchObject({ state: 'ok', total: 50000, unit: 'inr_paise', period: 'month' });

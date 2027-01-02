@@ -5,6 +5,7 @@ import { writeAttendanceAudit, writeAuditLog } from '@/lib/audit/log';
 import { assertRowsAffected } from '@/lib/db/rows';
 import { jobQueue } from '@/lib/jobs/pg-queue';
 import { queueWhatsAppMessage } from '@/lib/whatsapp/gate';
+import { FREE_EDIT_WINDOW_MINUTES, messagesForMark } from '@/lib/attendance/absence-messages';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 
@@ -27,7 +28,7 @@ export const LEAVE_CODES = ['sick', 'family', 'school_activity', 'other'] as con
 export type LeaveCode = (typeof LEAVE_CODES)[number];
 export type AttendanceStatus = (typeof ATTENDANCE_STATUSES)[number];
 
-export const FREE_EDIT_WINDOW_MINUTES = 10;
+export { FREE_EDIT_WINDOW_MINUTES };
 
 export class PeriodLockedError extends Error {}
 export class CorrectionNoteRequiredError extends Error {}
@@ -89,48 +90,18 @@ export interface MarkAttendanceResult {
 }
 
 // 04_SYSTEM_DESIGN_PRD.md Sec3.2's own flow: capture -> ... -> consent +
-// eligibility gate -> 1-on-1 WhatsApp dispatch. Task 2's own
-// consolidated text confirms operational_communication (not
-// daily_pulse) is the purpose that applies here -- checked live
-// against ConsentPanel.tsx's own purpose list, Prompt G:
-// "operational_communication: Fee notices, receipts, absence alerts,
-// notices." The dedupe key is scoped to the attendance row itself, not
-// the specific status-change event, so a student corrected away from
-// and back to absent on the same day still only ever notifies once.
-// One send per linked guardian -- consent eligibility in this schema
-// is a per-student, not per-guardian, property (Prompt G's
-// isPurposeGranted checks (school, student, purpose) only), so once a
-// student is eligible every linked guardian with a phone number on
-// file is notified.
-async function notifyGuardiansOfAbsence(
+// eligibility gate -> 1-on-1 WhatsApp dispatch. operational_communication
+// (not daily_pulse) is the purpose that applies: "Fee notices, receipts,
+// absence alerts, notices." Which messages a mark calls for, and why a wrong
+// tap does not reach a parent, is in absence-messages.ts (C713).
+async function tellGuardians(
   client: PoolClient,
-  params: { schoolId: string; attendanceId: string; studentId: string }
+  mark: { schoolId: string; attendanceId: string; studentId: string },
+  status: AttendanceStatus,
+  isNew: boolean
 ): Promise<void> {
-  const { rows: guardians } = await client.query(
-    `select p.parent_id, p.phone from parent_student_map psm
-     join parents p on p.school_id = psm.school_id and p.parent_id = psm.parent_id
-     where psm.school_id = $1 and psm.student_id = $2`,
-    [params.schoolId, params.studentId]
-  );
-  if (guardians.length === 0) return;
-  // What the message says (C184): the child's first name and the day, nothing more.
-  const { rows: about } = await client.query(
-    `select split_part(btrim(s.name), ' ', 1) as child, to_char(a.date, 'DD-MM-YYYY') as day from attendance a join students s on s.school_id = a.school_id and s.student_id = a.student_id where a.school_id = $1 and a.attendance_id = $2`,
-    [params.schoolId, params.attendanceId]
-  );
-  for (const guardian of guardians) {
-    // Queued, not sent here (C185): the job runner sends it within the minute, and quiet hours hold it, not drop it.
-    await queueWhatsAppMessage(client, jobQueue, {
-      schoolId: params.schoolId,
-      studentId: params.studentId,
-      purpose: 'operational_communication',
-      toPhone: guardian.phone,
-      templateName: 'attendance_absence_notification',
-      templateParams: { child: about[0]?.child ?? '', date: about[0]?.day ?? '' },
-      dedupeKey: `attendance_absence:${params.attendanceId}:${guardian.parent_id}`,
-      parentId: guardian.parent_id,
-    });
-  }
+  // Queued, not sent here (C185): the job runner sends it when its time comes, and quiet hours hold it, not drop it.
+  for (const m of await messagesForMark(client, mark, status, isNew)) await queueWhatsAppMessage(client, jobQueue, m);
 }
 
 // Daily marking only ever INSERTs -- a student already marked for this
@@ -205,7 +176,7 @@ export async function markAttendance(
     inserted = insertedRows.map((r) => r.student_id as string);
     for (const row of insertedRows) {
       if (row.status === 'absent') {
-        await notifyGuardiansOfAbsence(client, { schoolId: params.schoolId, attendanceId: row.attendance_id, studentId: row.student_id });
+        await tellGuardians(client, { schoolId: params.schoolId, attendanceId: row.attendance_id, studentId: row.student_id }, 'absent', true);
       }
     }
   }
@@ -338,8 +309,8 @@ export async function correctAttendance(
   );
   assertRowsAffected(result, 'attendance correction affected 0 rows -- RLS likely denied it silently');
 
-  if (params.newStatus === 'absent') {
-    await notifyGuardiansOfAbsence(client, { schoolId: params.schoolId, attendanceId: params.attendanceId, studentId: before.student_id });
+  if (params.newStatus !== before.status) {
+    await tellGuardians(client, { schoolId: params.schoolId, attendanceId: params.attendanceId, studentId: before.student_id }, params.newStatus, false);
   }
 
   // The note's words go beside the audit row (attendance_change_reasons), never into it (C224).

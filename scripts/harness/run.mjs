@@ -898,6 +898,13 @@ const messageStates = async (page) => {
        values ($1, $2, 'whatsapp', 'attendance_absence_notification', 'utility', false, 0, 0, 'not_billable', $3, $4, $5, 'platform_default', $6, $7, 'operational_communication', $8, $9)`,
       [SCHOOL, who.phone, n === 4 ? 'blocked_consent' : 'sent', n === 4 ? null : `standin-harness-${n}`, `${MSG_KEY}${n}`, who.student_id, who.parent_id, n === 4 ? null : 'stand-in', n === 4 ? 'consent for purpose "operational_communication" is not currently granted' : null]
     );
+  // C713: a wrong "absent" put right in time (not needed), and one put right after it went (a second message).
+  for (const [n, status, template] of [[5, 'withdrawn', 'attendance_absence_notification'], [6, 'delivered', 'attendance_absence_corrected']])
+    await db.pg.query(
+      `insert into communication_log (school_id, to_phone, channel, template_name, billing_category, billable, est_cost_paise, gst_paise, cost_basis, status, dedupe_key, provider_used, student_id, parent_id, purpose, provider, reason, delivered_at)
+       values ($1, $2, 'whatsapp', $3, 'utility', false, 0, 0, 'not_billable', $4::comm_status, $5, 'platform_default', $6, $7, 'operational_communication', 'stand-in', $8, case when $4 = 'delivered' then now() end)`,
+      [SCHOOL, who.phone, template, status, `${MSG_KEY}${n}`, who.student_id, who.parent_id, status === 'withdrawn' ? 'the attendance mark was changed before this message went, so it was not sent' : null]
+    );
   const signingSecret = childEnv.WHATSAPP_STANDIN_SECRET;
   const post = async (notices, key = signingSecret) => {
     const rawBody = JSON.stringify({ provider: 'stand-in', notices });
@@ -926,9 +933,9 @@ const messageStatesDone = async () => {
   const rows = (await db.pg.query(`select status::text as s from communication_log where dedupe_key like '${MSG_KEY}%' order by dedupe_key`)).rows.map((r) => r.s).join();
   const kept = (await db.pg.query(`select signature_ok, outcome from webhook_events where provider = 'whatsapp' order by created_at, event_id`)).rows.map((r) => `${r.signature_ok}:${r.outcome}`);
   await clearMessages();
-  const want = { forged: 401, first: 200, again: 200, backwards: 200, noSuchProvider: 404, states: 'delivered,failed,held,read', standInNote: 1, onlyFailed: 'failed' };
+  const want = { forged: 401, first: 200, again: 200, backwards: 200, noSuchProvider: 404, states: 'delivered,failed,held,read,withdrawn', standInNote: 1, onlyFailed: 'failed' };
   if (JSON.stringify(messagesSeen) !== JSON.stringify(want)) throw new Error(`message states on the screen: ${JSON.stringify(messagesSeen)}`);
-  if (rows !== 'delivered,read,failed,blocked_consent') throw new Error(`message states in the log: ${rows}`);
+  if (rows !== 'delivered,read,failed,blocked_consent,withdrawn,delivered') throw new Error(`message states in the log: ${rows}`);
   if (kept.join(' | ') !== 'false:refused: bad_signature | true:applied 3, stale 0, unknown 0, replies 0 | true:applied 0, stale 1, unknown 0, replies 0') throw new Error(`the notices kept: ${kept.join(' | ')}`);
 };
 // Control → message templates (C184): the founder brings in the versions written in the code, reads one and
