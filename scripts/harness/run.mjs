@@ -6693,7 +6693,7 @@ const labRunOpen = async (page) => {
 };
 const labDone = async () => {
   await clearLab(db);
-  if (labSeen?.cells !== 4 || labSeen.models !== 2) throw new Error(`the Quality Lab on the screen: ${JSON.stringify(labSeen)}`);
+  if (labSeen?.cells !== 6 || labSeen.models !== 2) throw new Error(`the Quality Lab on the screen: ${JSON.stringify(labSeen)}`);
 };
 // g4 end
 // s3 begin
