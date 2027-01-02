@@ -3,7 +3,7 @@ import { classOrderSql } from '@/lib/classes/class-order';
 
 // Syllabus coverage by class and subject (W20-D, H4). Everything is counted from the school's own tables:
 //   planned   the units of the syllabus map (syllabus_units) for the class and subject
-//   taught    the units a lesson was logged for with status "taught" (syllabus_progress)
+//   taught    the units a lesson was logged for with status "taught" in the current session (syllabus_progress)
 //   noted     the taught units whose lesson has a note (the teacher wrote what was achieved)
 // "Objectives met" is noted over taught. The trend sets coverage against the share of the current academic session
 // that has passed (its start and end dates, set by the office in Setup): ahead, on track or behind. With no current
@@ -50,6 +50,11 @@ export function trendOf(percent: number | null, elapsed: number | null): Trend |
 
 const pct = (part: number, whole: number) => (whole === 0 ? null : Math.round((part / whole) * 100));
 
+// A lesson counts toward "taught" only when its date is inside the current session, so a new year starts with its
+// chapters unticked (C698). A school with no current session counts every lesson.
+export const inCurrentSession = (progress: string) =>
+  `not exists (select 1 from academic_sessions cur where cur.school_id = ${progress}.school_id and cur.is_current and ${progress}.date not between cur.start_date and cur.end_date)`;
+
 export async function currentSessionSpan(db: PoolClient, schoolId: string): Promise<SessionSpan | null> {
   const r = (await db.query(`select start_date::text as start, end_date::text as "end" from academic_sessions where school_id = $1 and is_current limit 1`, [schoolId])).rows[0] as SessionSpan | undefined;
   return r ?? null;
@@ -65,8 +70,8 @@ export async function coverageTable(db: PoolClient, schoolId: string, role: stri
        from syllabus_units u
        join classes c on c.school_id = u.school_id and c.class_id = u.class_id
        join subjects s on s.school_id = u.school_id and s.subject_id = u.subject_id
-       left join (select distinct unit_id from syllabus_progress where school_id = $1 and status = 'taught' and unit_id is not null) t on t.unit_id = u.unit_id
-       left join (select distinct unit_id from syllabus_progress where school_id = $1 and status = 'taught' and unit_id is not null and btrim(coalesce(note, '')) <> '') n on n.unit_id = u.unit_id
+       left join (select distinct p.unit_id from syllabus_progress p where p.school_id = $1 and p.status = 'taught' and p.unit_id is not null and ${inCurrentSession('p')}) t on t.unit_id = u.unit_id
+       left join (select distinct p.unit_id from syllabus_progress p where p.school_id = $1 and p.status = 'taught' and p.unit_id is not null and btrim(coalesce(p.note, '')) <> '' and ${inCurrentSession('p')}) n on n.unit_id = u.unit_id
       where u.school_id = $1 and ($2::text <> 'teacher' or u.class_id = any (public.teacher_own_class_ids()))
       group by u.class_id, c.name, c.grade, c.section, u.subject_id, s.name
       order by ${classOrderSql('c')}, s.name, u.subject_id`,

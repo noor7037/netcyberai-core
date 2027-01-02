@@ -1,3 +1,4 @@
+import type { Sql } from '@/lib/jobs/types';
 import { placesOk, type GradingScheme } from './scheme';
 import type { MarkPart } from './grading';
 
@@ -60,6 +61,17 @@ export function markParts(components: readonly PaperComponent[], marks: Readonly
 export const ROLL_ORDER = `case when s.roll_no ~ '^[0-9]{1,9}$' then s.roll_no::int end nulls last, s.roll_no nulls last, s.name, s.student_id`;
 // The children on a class's roll.
 export const ON_ROLL = `s.status in ('active', 'pending_consent')`;
+
+// The children an exam of a class was for, in roll order. Every exam read uses this and never the class's children of
+// today: after a promotion those are next year's (C698). The database's exam_class_roll() decides who they are and who
+// may read them, with the roll number each child had then.
+export type ExamChild = { student_id: string; name: string; roll_no: string | null; admission_no: string | null };
+export async function examRoll(db: Sql, examId: string, classId: string, studentId: string | null = null): Promise<ExamChild[]> {
+  return (await db.query(
+    `select s.student_id, s.name, s.roll_no, s.admission_no from public.exam_class_roll($1, $2) s where ($3::uuid is null or s.student_id = $3::uuid) order by ${ROLL_ORDER}`,
+    [examId, classId, studentId]
+  )).rows as ExamChild[];
+}
 
 // The papers that wait for marks from the person asking, in one place for My Day's "marks to enter" card and the
 // exams screen: a paper of an open exam, dated today in India or before (or not dated), whose marks this person may
