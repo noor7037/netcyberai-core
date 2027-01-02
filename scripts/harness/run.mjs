@@ -5419,6 +5419,37 @@ const form6AsAccountantDone = async (page) => {
   await page.context().addCookies(c241Cookies.map((c) => ({ name: c.name, value: c.value, domain: c.domain, path: c.path, httpOnly: c.httpOnly, sameSite: c.sameSite })));
   await clearC241();
 };
+// C715: Haryana's fee check, class by class. Two years of fees for six classes and a CPI; one class is above the limit,
+// and the principal's switch for a new pay commission year raises it. Each run puts back what it added.
+const clearF6 = async () => {
+  await db.pg.query(`delete from fee_structure_items where structure_id in (select structure_id from fee_structures where school_id = $1 and academic_year in ('Year 2026-27', 'Year 2027-28'))`, [SCHOOL]);
+  await db.pg.query(`delete from fee_structures where school_id = $1 and academic_year in ('Year 2026-27', 'Year 2027-28')`, [SCHOOL]);
+  await db.pg.query(`delete from fee_heads where school_id = $1 and name = 'Tuition (Form 6 harness)'`, [SCHOOL]);
+  await db.pg.query(`delete from compliance_config where school_id = $1`, [SCHOOL]);
+};
+const form6Classes = async (page) => {
+  await clearF6();
+  const head = (await db.pg.query(`insert into fee_heads (school_id, name, is_mandatory) values ($1, 'Tuition (Form 6 harness)', true) returning head_id`, [SCHOOL])).rows[0].head_id;
+  const { rows: classes } = await db.pg.query(`select class_id from classes where school_id = $1 order by name limit 6`, [SCHOOL]);
+  const rises = [1120, 1080, 1060, 1050, 1000, null];
+  for (const [i, c] of classes.entries()) {
+    for (const [year, rupees] of [['Year 2026-27', rises[i] === null ? null : 1000], ['Year 2027-28', rises[i] ?? 1500]]) {
+      if (rupees === null) continue;
+      const made = (await db.pg.query(`insert into fee_structures (school_id, class_id, academic_year, effective_from, created_by) values ($1, $2, $3, $4::date, $5) returning structure_id`, [SCHOOL, c.class_id, year, year === 'Year 2026-27' ? '2026-04-01' : '2027-04-01', PEOPLE.principal.sub])).rows[0];
+      await db.pg.query(`insert into fee_structure_items (school_id, structure_id, head_id, amount_minor, frequency) values ($1, $2, $3, $4, 'monthly')`, [SCHOOL, made.structure_id, head, rupees * 100]);
+    }
+  }
+  const saved = await page.evaluate(async () => (await fetch('/api/app/compliance/form6/figures', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ figure: 'cpi', percent: '4', source: 'https://statistics.example.invalid/cpi', readOn: '2026-12-28' }) })).status);
+  if (saved !== 200) throw new Error(`the CPI was not saved: ${saved}`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-cdk-open="form6"]').click();
+  await page.locator('[data-cdk-f6-class="above"]').waitFor({ timeout: 20000 });
+};
+const form6PayCommission = async (page) => {
+  await form6Classes(page);
+  await page.locator('#cdk-f6-pay').click();
+  await page.locator('[data-cdk-f6-class="above"]').waitFor({ state: 'detached', timeout: 20000 });
+};
 const formerStaffErase = async (page) => {
   await clearC241();
   // A teacher who has left (the account is switched off), whose qualification row is still kept.
@@ -8561,6 +8592,8 @@ const SCREENS = [
   ['principal', 'app-compliance-desk', '/app/compliance/desk', complianceDesk, complianceDeskDone],
   // C232's three, photographed in the C236 wave (C241).
   ['principal', 'app-fees-form6-accountant', '/app/fees', form6AsAccountant, form6AsAccountantDone],
+  ['principal', 'app-c715-classes', '/app/compliance/desk', form6Classes, clearF6],
+  ['principal', 'app-c715-pay-commission', '/app/compliance/desk', form6PayCommission, clearF6],
   ['principal', 'app-compliance-former-staff', '/app/compliance/desk', formerStaffErase, formerStaffEraseDone],
   ['principal', 'app-settings-documents', '/app/settings', settingsDocuments],
   ['principal', 'app-compliance-disclosure', '/app/compliance/desk/disclosure', disclosurePrint, disclosurePrintDone],
