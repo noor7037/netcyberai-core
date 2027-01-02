@@ -330,7 +330,9 @@ function Timeline({ b, L }: { b: Of<'timeline'>; L: BlogLabels }) {
             <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:gap-6">
               <p className="shrink-0 text-base font-bold text-sapphire sm:w-44">{p.date}</p>
               <div className="min-w-0 flex-1">
-                <p className={`text-base leading-relaxed text-slate ${p.highlight ? 'font-semibold' : ''}`}>{p.label}</p>
+                <p className={`text-base leading-relaxed text-slate ${p.highlight ? 'font-semibold' : ''}`}>
+                  <Inline text={p.label} sourceWord={L.source} />
+                </p>
                 {p.detail && (
                   <p className="text-base leading-relaxed text-slate/80">
                     <Inline text={p.detail} sourceWord={L.source} />

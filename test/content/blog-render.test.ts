@@ -19,6 +19,8 @@ describe('every post is drawn by the one template', () => {
     const html = renderToStaticMarkup(h(BlogPostPage, { params: { slug: post.slug } }));
     const text = words(html);
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    // A source mark is a link to its source; a reader never sees the raw mark.
+    expect(text).not.toContain('[^');
     for (const t of [post.title, post.answerFirst, ...post.faqs.flatMap((f) => [f.question, f.answer]), ...post.sources.map((s) => s.label), ...post.body.flatMap((b) => blockTexts(b))]) expect(text).toContain(plain(t));
     for (const href of post.body.flatMap((b) => blockTexts(b)).flatMap(parseInline).flatMap((p) => (p.kind === 'link' ? [p.href] : []))) expect(decode(html)).toContain(`href="${href}"`);
     for (const s of post.sources) expect(decode(html)).toContain(`href="${s.url}"`);

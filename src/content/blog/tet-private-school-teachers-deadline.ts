@@ -204,13 +204,13 @@ export const post: GuidePost = {
     },
     {
       label: 'CTET December 2026: exam on 12 and 13 December, result awaited',
-      publisher: 'Utkarsh, read on 2 January 2027',
+      publisher: 'Utkarsh',
       url: 'https://utkarsh.com/exams/ctet/ctet-result/ctet-december-2026-result',
       checkedOn: '2027-01-02',
     },
     {
       label: 'CTET information bulletin: papers, validity and use by unaided private schools (PDF)',
-      publisher: 'CBSE, copy read in January 2027',
+      publisher: 'CBSE',
       url: 'https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf',
       checkedOn: '2027-01-02',
     },
