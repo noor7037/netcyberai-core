@@ -43,7 +43,8 @@ describe('where a topic opens', () => {
     const lesson = bookLessons(bookFor({ board: 'CBSE', classLevel: 10, subject: 'science' })!)[0].topicKey;
     expect(opensFor(child, lesson)).toBe(true);
     expect(opensFor({ ...child, classLevel: 9 }, lesson)).toBe(false);
-    expect(opensFor({ ...child, board: 'CISCE' }, lesson)).toBe(false);
+    expect(opensFor({ ...child, board: 'CISCE' }, lesson)).toBe(true); // lent to every board (C718)
+    expect(opensFor({ ...child, board: 'CISCE', classLevel: 9 }, lesson)).toBe(false);
     expect(opensFor({ ...child, classLevel: 9 }, 'cbse.c9.science.u1.ch01.t01')).toBe(true);
   });
 });

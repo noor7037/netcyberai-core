@@ -93,9 +93,9 @@ describe('what this child may open', () => {
     expect(topic?.grounded).toBe(false);
   });
 
-  it('another class, another board, another subject, an unknown chapter or topic or lab: refused', async () => {
+  it('another class, another subject, an unknown chapter or topic or lab: refused', async () => {
     expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, classLevel: 9 })).toBeNull();
-    expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, board: 'CISCE', boardId: 'CISCE' })).toBeNull();
+    expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, board: 'CISCE', boardId: 'CISCE', classLevel: 9 })).toBeNull();
     expect(await ask({ kind: 'book_chapter', key: CH }, 'mathematics')).toBeNull();
     expect(await ask({ kind: 'book_chapter', key: 'u.c10.science.jesc1.ch99' })).toBeNull();
     expect(await ask({ kind: 'book_topic', key: CH, topicId: 't99' })).toBeNull();
@@ -108,7 +108,8 @@ describe('what this child may open', () => {
   it('the chapters of a child\'s own book only', () => {
     expect(ownsBookChapter({ board: 'CBSE', stateCode: 'IN-HR', classLevel: 10 }, CH)).toBe(true);
     expect(ownsBookChapter({ board: 'CBSE', stateCode: 'IN-HR', classLevel: 9 }, CH)).toBe(false);
-    expect(ownsBookChapter({ board: 'CISCE', stateCode: 'IN-HR', classLevel: 10 }, CH)).toBe(false);
+    expect(ownsBookChapter({ board: 'CISCE', stateCode: 'IN-HR', classLevel: 10 }, CH)).toBe(true); // lent to every board (C718)
+    expect(ownsBookChapter({ board: 'CISCE', stateCode: 'IN-HR', classLevel: 9 }, CH)).toBe(false);
     expect(ownsBookChapter({ board: 'CBSE', stateCode: 'IN-HR', classLevel: 10 }, 'nope')).toBe(false);
   });
 });

@@ -1,4 +1,4 @@
-import { BOOKS, bookFor, type Book } from './books';
+import { BOOKS, bookFor, isBorrowed, type Book } from './books';
 import { diskFiles, type Files } from './tutor-context';
 import type { Passage } from '@/lib/ai/teaching/retrieve';
 
@@ -225,7 +225,12 @@ const B = 0.75;
 // The topics of the given books that answer the question, best first; [] when none is good enough. Pure. Only the books
 // of the asked class and board (and subject, when one is given) are searched, whatever else is passed.
 export function searchBooks(indexes: readonly SearchIndex[], a: BookSearchAsk): BookHit[] {
-  const books = indexes.filter((ix) => ix.class === a.classLevel && ix.boards.includes(a.board) && (a.subject === null || ix.subject_id === a.subject));
+  return searchChosen(indexes.filter((ix) => ix.class === a.classLevel && ix.boards.includes(a.board) && (a.subject === null || ix.subject_id === a.subject)), a);
+}
+
+// The same over books childBooks already chose for this child: the NCERT book lent to another board and a school's own
+// book carry neither this child's board, so a board check here would leave them out (until C718 it did).
+function searchChosen(books: readonly SearchIndex[], a: BookSearchAsk): BookHit[] {
   if (books.length === 0 || a.question.trim().length < 2) return [];
   const preps = books.map((ix) => ({ ix, p: prepare(ix) }));
   const docs = preps.flatMap(({ ix, p }) => p.docs.map((d) => ({ ix, d })));
@@ -323,7 +328,13 @@ export function sourceTitle(t: SearchTopic, lang: 'en' | 'hi'): string {
 }
 
 // A hit in the shape the tutor's prompt takes (retrieve.ts Passage).
-export const hitPassage = (h: BookHit, lang: 'en' | 'hi'): Passage => ({ chapterKey: h.topic.chapter_key, title: sourceTitle(h.topic, lang), text: h.text, score: h.score });
+// A lesson of a borrowed book (C718) is named as the NCERT book's, so "From your chapter" is not read as the child's own.
+export const hitPassage = (h: BookHit, lang: 'en' | 'hi', borrowed = false): Passage => ({
+  chapterKey: h.topic.chapter_key,
+  title: (borrowed ? `NCERT, ${sourceTitle(h.topic, lang)}` : sourceTitle(h.topic, lang)).slice(0, 120),
+  text: h.text,
+  score: h.score,
+});
 
 // ---- the books a child reads, from disk ------------------------------------------------------------------------------
 
@@ -336,8 +347,9 @@ export function childBooks(q: { classLevel: number; board: string; subject: stri
 
 // C509: the subjects of the class that have a published book for this child's board: an answer in one of them that no
 // passage matched is honestly "not from your book"; in any other subject there is no book to name, so nothing is said.
+// A borrowed NCERT book (C718) is not named either: what is in the child's own book is not known here.
 export function bookSubjects(q: { classLevel: number; board: string; subjects: readonly string[]; schoolBooks?: readonly string[] }, books: readonly Book[] = BOOKS): string[] {
-  return childBooks({ ...q, subject: null }, books).map((b) => b.subject);
+  return childBooks({ ...q, subject: null }, books).filter((b) => !isBorrowed(b, q.board)).map((b) => b.subject);
 }
 
 // Each file is read once per source of files (the disk, or a test's).
@@ -381,5 +393,6 @@ export async function bookPassages(a: BookSearchAsk & { subjects: readonly strin
   const mine = childBooks({ classLevel: a.classLevel, board: a.board, subject: a.subject, subjects: a.subjects, schoolBooks: a.schoolBooks }, books);
   if (mine.length === 0) return [];
   const indexes = (await Promise.all(mine.map((b) => loadIndex(files, b)))).filter((x): x is SearchIndex => !!x);
-  return searchBooks(indexes, a).map((h) => hitPassage(h, a.lang));
+  const borrowed = new Set(mine.filter((b) => isBorrowed(b, a.board)).flatMap((b) => b.chapters.map((c) => c.key)));
+  return searchChosen(indexes, a).map((h) => hitPassage(h, a.lang, borrowed.has(h.topic.chapter_key)));
 }

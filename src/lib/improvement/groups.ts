@@ -3,7 +3,7 @@ import { classLevelOf } from '@/lib/academics/syllabus-library';
 import { readAdoptions } from '@/lib/academics/school-books';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { SchoolRole } from '@/lib/contracts/modules';
-import { bookFor, BOOKS, type Book } from '@/lib/contracts/reader-books';
+import { bookFor, BOOKS, isBorrowed, type Book } from '@/lib/contracts/reader-books';
 import { readerChapter, type ReaderChapter } from '@/lib/family/reader-library';
 import { writtenOf, type WrittenQuestion } from './practice';
 import { countRight, groupResult, makeTests, type GroupResult, type TestQuestion, type Words } from './tests';
@@ -36,26 +36,28 @@ export const closesOn = (endsOn: string) => addDays(endsOn, CLOSES_AFTER);
 
 export type ClassChoice = { classId: string; name: string };
 export type ChapterChoice = { key: string; number: number; title: Words };
-export type SubjectChoice = { subject: string; bookTitle: string | null; chapters: ChapterChoice[] };
+// ncert: the chapters are the NCERT book's because the school's own board has no book here (C718); the form says so.
+export type SubjectChoice = { subject: string; bookTitle: string | null; ncert: boolean; chapters: ChapterChoice[] };
 export type ChildChoice = { studentId: string; name: string; percent: number | null; exam: string | null };
 export type Options = { subjects: SubjectChoice[]; children: ChildChoice[] };
 
 const BOARDS: Record<string, string> = { cbse: 'CBSE', cisce: 'CISCE' };
 
-// The books this class reads: the one the school set, else its board's (a state-board school reads the NCERT book, as
-// its children do in the app).
-async function booksOfClass(db: Sql, schoolId: string, classId: string, books: readonly Book[]): Promise<Book[] | null> {
+// The books this class reads: the one the school set, else its board's (a school of a board with no book here reads the
+// NCERT book, as its children do in the app).
+async function booksOfClass(db: Sql, schoolId: string, classId: string, books: readonly Book[]): Promise<{ board: string; books: Book[] } | null> {
   const row = (
     await db.query(`select c.name, c.grade, s.board_id, s.jurisdiction from classes c join schools s on s.school_id = c.school_id where c.school_id = $1 and c.class_id = $2`, [schoolId, classId])
   ).rows[0] as { name: string; grade: string | null; board_id: string | null; jurisdiction: string | null } | undefined;
   if (!row) return null;
   const classLevel = classLevelOf(row.grade, row.name);
-  if (classLevel === null || classLevel < 1) return [];
+  if (classLevel === null || classLevel < 1) return { board: '', books: [] };
   const board = BOARDS[row.board_id ?? ''] ?? `ST-${(row.jurisdiction ?? '').slice(3)}`;
   const schoolBooks = (await readAdoptions(db as PoolClient, schoolId)).map((a) => a.bookId);
-  return [...new Set(books.filter((b) => b.classLevel === classLevel).map((b) => b.subject))]
+  const read = [...new Set(books.filter((b) => b.classLevel === classLevel).map((b) => b.subject))]
     .map((subject) => bookFor({ board, classLevel, subject, schoolBooks }, books))
     .filter((b): b is Book => !!b && b.chapters.length > 0);
+  return { board, books: read };
 }
 
 export async function classChoices(db: Sql, actor: Actor): Promise<ClassChoice[]> {
@@ -87,9 +89,10 @@ export async function groupOptions(db: Sql, actor: Actor, classId: string, books
     [actor.schoolId, classId]
   );
   return {
-    subjects: mine.map((b) => ({
+    subjects: mine.books.map((b) => ({
       subject: b.subject,
       bookTitle: b.title,
+      ncert: isBorrowed(b, mine.board),
       chapters: [...b.chapters].sort((x, y) => x.number - y.number).map((c) => ({ key: c.key, number: c.number, title: c.title })),
     })),
     children: rows.map((r) => ({ studentId: r.student_id, name: r.name, percent: r.percent === null ? null : Number(r.percent), exam: r.exam ?? null })),
@@ -106,7 +109,7 @@ export async function makeGroup(db: PoolClient, actor: Actor, input: MakeInput, 
   if (!IMPROVEMENT_MAKERS.includes(actor.role)) return { ok: false, reason: 'not_allowed' };
   if (!Number.isInteger(input.targetPoints) || input.targetPoints < 1 || input.targetPoints > 60) return { ok: false, reason: 'target' };
   if (input.startsOn < today || input.startsOn > addDays(today, DAYS)) return { ok: false, reason: 'date' };
-  const book = (await booksOfClass(db, actor.schoolId, input.classId, books))?.find((b) => b.subject === input.subject);
+  const book = (await booksOfClass(db, actor.schoolId, input.classId, books))?.books.find((b) => b.subject === input.subject);
   if (!book) return { ok: false, reason: 'not_found' };
   const keys = [...new Set(input.chapterKeys)];
   const chapters = book.chapters.filter((c) => keys.includes(c.key));

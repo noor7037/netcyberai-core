@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { QuizCards } from '@/components/family/QuizCards';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
-import { bookFor, bookHref } from '@/lib/family/books';
+import { bookFor, bookHref, isBorrowed } from '@/lib/family/books';
 import { familyClaims } from '@/lib/family/db';
 import { requestSchoolBooks } from '@/lib/family/school';
 import { classSubjects } from '@/lib/family/catalog';
@@ -48,7 +48,7 @@ export default async function FamilyQuizzesPage({ searchParams }: { searchParams
             <h2 id="fam-chapter-tests" className="text-lg font-extrabold text-ink">
               {t(lang, 'fam.quiz.tests')}
             </h2>
-            <p className="text-sm text-slate">{t(lang, 'fam.quiz.testsNote')}</p>
+            <p className="text-sm text-slate">{t(lang, isBorrowed(book, syllabusBoardOf(child)) ? 'fam.quiz.testsNoteNcert' : 'fam.quiz.testsNote')}</p>
             <ul className="flex flex-col gap-1">
               {book.chapters.map((c) => (
                 <li key={c.key}>

@@ -34,7 +34,7 @@ export type SyllabusListChapter = {
 
 const titleLang = (title: string) => (/[ऀ-ॿ]/.test(title) ? 'hi' : 'en');
 
-export function SyllabusList({ title, chapters, tone, id = 'fam-syllabus', start = 0, openKey }: { title?: string; chapters: SyllabusListChapter[]; tone?: string; id?: string; start?: number; openKey?: string }) {
+export function SyllabusList({ title, note, chapters, tone, id = 'fam-syllabus', start = 0, openKey }: { title?: string; note?: string; chapters: SyllabusListChapter[]; tone?: string; id?: string; start?: number; openKey?: string }) {
   const theme = subjectTheme(tone ?? 'mathematics');
   let n = start;
   return (
@@ -43,6 +43,11 @@ export function SyllabusList({ title, chapters, tone, id = 'fam-syllabus', start
         <h2 id={id} className="px-1 text-lg font-extrabold text-slate">
           {title}
         </h2>
+      )}
+      {note && (
+        <p data-syllabus-note className="px-1 text-base text-slate">
+          {note}
+        </p>
       )}
       <ol className="flex flex-col gap-2 lg:grid lg:grid-cols-2 lg:items-start">
         {chapters.map((c, i) => {

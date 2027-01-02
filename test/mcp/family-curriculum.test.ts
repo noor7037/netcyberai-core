@@ -215,7 +215,8 @@ describe('parent MCP: the walls around the books', () => {
   it('a link the school or family ended takes the school’s book away at the next call', async () => {
     await q(`update family.school_links set revoked_at = now(), revoked_by = 'family' where link_id = $1`, [LINK]);
     expect((await tool(CHILD, 'chapter', { chapterKey: CH1 })).body).toMatchObject({ reason: 'not_this_childs_chapter' });
-    expect((await tool(CHILD, 'syllabus', { subject: 'english' })).body.books[0].chosenBy).toBe('the board');
+    // A state board's child is back on the NCERT book, and the assistant is told whose book it is (C718).
+    expect((await tool(CHILD, 'syllabus', { subject: 'english' })).body.books[0].chosenBy).toMatch(/NCERT book.*no book of this child’s own board/);
   });
 
   it('reads nothing without the parent’s study consent', async () => {

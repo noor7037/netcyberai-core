@@ -282,7 +282,8 @@ describe('the Focus Lock’s server (M2b-1, C305)', () => {
     await q(`insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values ($1, $2, 'Isha', 7, 'CISCE', 'en', 'en', 'IN-KA'), ($3, $2, 'Kabir', 0, 'CBSE', 'en', 'en', 'IN-KA')`, [C7, A, UKG]);
     // A pre-primary child has no study plan, so the lock would have nothing to unlock with.
     expect((await register(parentA, PHONE_X, [UKG])).code).toBe(400);
-    // A Class 7 child whose board has no book and no released catalog has nothing to study today: done, with nothing pending, never held.
+    // A child with nothing in today's plan: done, with nothing pending, never held.
+    await q(`insert into family.plan_days (account_id, child_id, day, items, minutes) values ($1, $2, $3, '[]'::jsonb, 0)`, [A, C7, today]);
     const dev = (await register(parentA, PHONE_X, [C7])).body.deviceId as string;
     expect((await status(childA, PHONE_X)).body.children).toEqual([{ childId: C7, firstName: 'Isha', done: true, pending: [] }]);
     await q(`delete from family.focus_devices where device_id = $1`, [dev]);

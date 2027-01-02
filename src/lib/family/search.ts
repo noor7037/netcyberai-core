@@ -1,8 +1,9 @@
 import { t, type Lang, type MessageKey } from '@/lib/i18n';
 import { indiaDate } from '@/lib/time/india';
-import { BOOKS, bookFor, bookHref } from './books';
+import { BOOKS, bookFor, bookHref, isBorrowed } from './books';
 import { academicYearOf, classSubjects } from './catalog';
 import { syllabusBoardOf, type FamilyChild } from './children';
+import { fill } from './fill';
 import { openSubjects } from './learning';
 import { lessonHref } from './lesson-link';
 import { bookLessons } from './lessons';
@@ -100,6 +101,8 @@ export async function searchEntries(db: Db, child: FamilyChild, today = indiaDat
   const entries: SearchEntry[] = [];
   const nameOf = (s: string, l: 'en' | 'hi') => t(l, `fam.subject.${s}` as MessageKey);
   const subjectName = (s: string) => ({ en: nameOf(s, 'en'), hi: nameOf(s, 'hi') });
+  // C718: a chapter of the NCERT book, read because the child's own board has none here, says so beside its subject.
+  const ncertName = (s: string) => ({ en: fill(t('en', 'fam.study.ncertOf'), { subject: nameOf(s, 'en') }), hi: fill(t('hi', 'fam.study.ncertOf'), { subject: nameOf(s, 'hi') }) });
   for (const s of mine) {
     entries.push({ kind: 'subject', subject: s, titles: [nameOf(s, 'en'), nameOf(s, 'hi'), ...(SUBJECT_ALIASES[s] ?? [])], title: subjectName(s), context: null, href: `/family/study?subject=${encodeURIComponent(s)}` });
   }
@@ -108,9 +111,10 @@ export async function searchEntries(db: Db, child: FamilyChild, today = indiaDat
   for (const book of BOOKS) {
     if (book.classLevel !== child.classLevel || !mine.some((s) => s === book.subject)) continue;
     if (bookFor({ board, classLevel: child.classLevel, subject: book.subject, schoolBooks: child.schoolBooks })?.id !== book.id) continue;
+    const borrowed = isBorrowed(book, board);
     for (const c of book.chapters) {
       if (c.catalogKey) inBook.add(c.catalogKey);
-      entries.push({ kind: 'book_chapter', subject: book.subject, titles: [c.title.en, c.title.hi], title: c.title, context: subjectName(book.subject), href: bookHref(c.key) });
+      entries.push({ kind: 'book_chapter', subject: book.subject, titles: [c.title.en, c.title.hi], title: c.title, context: borrowed ? ncertName(book.subject) : subjectName(book.subject), href: bookHref(c.key) });
       // The book's topic titles come from its index (reader/scripts/index.mjs, C491).
     }
     // Each opens its own lesson (C648).

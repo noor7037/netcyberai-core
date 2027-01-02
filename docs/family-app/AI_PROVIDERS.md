@@ -41,6 +41,8 @@ The existing AI platform (`src/lib/ai/platform.ts`) stays as it is. Each feature
 
 **Gemini** is registered (C230-AO, C368). The founder's direction: during testing it may be cleared for children's words only on a **paid-tier key** and only with **synthetic personas**; before a real child's words go to it, Google's written confirmation or another provider. Control's note beside its switch says so. **Pre-production gate (C618):** TEST has it cleared while only test children use it; it is revisited before the first real school.
 
+**Standing decision (C717, 2 January 2027).** Free services only, in the order Control holds today, until the first real school. This is settled: do not ask the founder again. Just before the first real child, the children's features move to Workers AI first by the steps below.
+
 **Moving a child's feature to another AI (C699).** The table above is the plan of October 2026; Control holds the routes in use. Before a route changes:
 1. Control → AI → Quality Lab → tick only "Star marking" (98 answers marked by hand first), choose the AI used today and the ones to compare, and run. "Checks passed" counts the fair stars. The live marking gave 92 of 98 on 30 December 2026; a new AI should do about as well.
 2. For the tutor, run "Tutor v21 and v22 side by side" on the same AIs and read the answers.

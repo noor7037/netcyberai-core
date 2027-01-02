@@ -1,4 +1,5 @@
-import { classSubjects, readFamilyCatalog, type CatalogLang } from './catalog';
+import { isBorrowed } from './books';
+import { classSubjects, publishedSubjects, readFamilyCatalog, type CatalogLang } from './catalog';
 import { isPrePrimary, syllabusBoardOf, type FamilyChild } from './children';
 import { openSubjects, reviewedOnlySubjects, setting } from './learning';
 import { bookLessons, childBook, lessonOf, opensFor } from './lessons';
@@ -137,6 +138,9 @@ async function nextTopics(db: Db, accountId: string, child: PlanChild, day: stri
   const ofClass = await classSubjects(db, { board, classLevel: child.classLevel, stream: child.stream, today: day });
   const openToAll = await openSubjects(db);
   const checkedOnly = await reviewedOnlySubjects(db);
+  // C718: a child whose board has a syllabus of its own here (ICSE, Classes 9 to 12) is set that syllabus; the NCERT
+  // lessons beside it are there to read, not to be set.
+  const ofBoard = new Set(await publishedSubjects(db, { board, classLevel: child.classLevel, today: day }));
   // Every subject of the class the child may open, the one the family chose first.
   const mine = ofClass.filter((s) => s !== child.freeSubject && subjectAccess(child, s, openToAll).open);
   const subjects: string[] = child.freeSubject ? [child.freeSubject, ...mine] : mine;
@@ -148,7 +152,10 @@ async function nextTopics(db: Db, accountId: string, child: PlanChild, day: stri
   const lists: Candidate[][] = [];
   for (const { s: subject } of order) {
     if (lists.length >= NEXT_MAX) break;
-    const book = childBook(child, subject);
+    const lent = childBook(child, subject);
+    const borrowed = !!lent && isBorrowed(lent, board);
+    if (borrowed && ofBoard.size > 0 && !ofBoard.has(subject)) continue;
+    const book = borrowed && ofBoard.has(subject) ? null : lent;
     let keys = book ? bookLessons(book).map((l) => l.topicKey) : [];
     if (!book) {
       const catalog = await readFamilyCatalog(db, { board, classLevel: child.classLevel, subject, lang, today: day });
