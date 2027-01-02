@@ -5,6 +5,7 @@
 // words ask for and writes the one line each move adds to the system prompt. Deterministic: no model, no network. The
 // founder's copy for Control is docs/family-app/prompts/MATHS_SOLVE_ADDENDUM.md.
 
+import { asksAnother, EXPRESSION, fitsSum, numbersIn, otherNumbers } from './maths-solve';
 import { WORKED_MARK } from './tutor-shape';
 
 export type TeachingMove = 'dontknow' | 'full' | 'restart' | 'whatif';
@@ -111,12 +112,56 @@ const isShortReply = (text: string): boolean => {
   return t.length <= 12 || (t.length <= 160 && (RESTART.test(t) || FULL.test(t) || DONTKNOW.test(t)));
 };
 
+// A follow-up has no words of its own to search: every word is a pointer, a question word or an ask to explain again
+// (English, Hinglish, Hindi). "Can you show it with an example?" and "aur kyun?" are replies; "Who won this match?"
+// ("won", "match") and "Is it raining today?" are new questions.
+const REPLY_WORDS = new Set(
+  (
+    "a an the and but so then also or of to in on at for with by from about as is are was were be been am do does did can could would should will shall may might must " +
+    "i me my you your we us it its this that these those them they he she his her what which who why how when where if please tell show explain give example examples " +
+    "again more once another way simpler simple same ok okay yes no not dont didnt understand get got mean means meaning really just too very there here " +
+    "aur par to toh phir fir ye yeh ise isko iska iski woh wo use usko uska uski kya kyun kyon kaise kaisa matlab samjhao samajhao batao dikhao dobara ek bhi nahi nhi " +
+    "hai hain tha mujhe ko ka ki ke se mein udaharan " +
+    "और पर तो फिर ये यह इसे इसको इसका इसकी वो वह उसे उसको उसका उसकी क्या क्यों कैसे मतलब समझाओ बताओ दिखाओ दोबारा एक भी नहीं है हैं था मुझे को का की के से में उदाहरण"
+  ).split(' ')
+);
+export const pointsBack = (text: string): boolean => {
+  // Apostrophes go first, so "don\u2019t" is read as "dont".
+  const words = text.toLowerCase().replace(/[\u0027\u2019]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  return words.length > 0 && words.every((w) => REPLY_WORDS.has(w));
+};
+
+// C725: a message that opens as a continuation, points at the sum before it, or has a "he" with no one named.
+const CONTINUES = /^\s*(and|aur|but|so|then|also|phir|fir|ok|okay|what\s+if|what\s+about|how\s+about)\b|^\s*(और|तो|फिर|लेकिन|पर)\s/i;
+const POINTS =
+  /\b(same|above|previous|earlier|last)\b|\b(this|that|is|us|yeh?|woh?)\s+(sum|problem|question|sawal|sawaal|answer|jawab|step|method|example)\b|(इस|उस|यह|वह|पिछल\S*|ऊपर)\s*(वाले\s*)?(सवाल|प्रश्न|उत्तर|जवाब|चरण|हल)/i;
+// A part of a solution, with no sum of its own beside it ("explain the second step").
+const PART = /\b(steps?|answer|solution|method|formula|working|jawab|tareeka|tarika)\b|चरण|उत्तर|जवाब|हल|तरीक/i;
+const SOMEONE = /\b(he|she|they|him|her|them|his|their|it|uska|uski|uske|usko|usne|unka|unki|isme|isko|iska|iski|iske|usme)\b|उसक|उसने|उन्ह|इसक|इसमें|उसमें/i;
+
+// Whether the words are a whole question of their own, not about the sum the chat was on. On 2 January "If f: R to R is given
+// by f(x) = 2x + 3 … find its inverse" was sent under a thief-and-policeman sum of six weeks before, as its continuation.
+// `old`: the chat has rested since (tutor.ts resolveChat), so a shorter question is enough to start afresh.
+export function ownQuestion(text: string, memory: Memory, old = false): boolean {
+  const t = text.trim();
+  const p = chatProblem(memory);
+  if (!p || teachingMove(t, memory) !== null || pointsBack(t) || CONTINUES.test(t) || POINTS.test(t) || asksAnother(t)) return false;
+  const facts = numbersIn(t).size;
+  if (facts < 2 && PART.test(t)) return false;
+  // A sum written out ("Solve 2x + 3 = 7") is whole however short it is, when it has no number and no word of the old one.
+  if (facts >= 2 && EXPRESSION.test(t) && !fitsSum(t, p.problem) && ![...numbersIn(t)].some((n) => numbersIn(`${p.problem} ${p.taught ?? ''}`).has(n))) return true;
+  const words = t.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  if (words.length < (old ? 3 : 6)) return false;
+  if (otherNumbers(t, p.problem)) return true;
+  return !fitsSum(t, p.problem) && (!SOMEONE.test(t) || facts >= 2);
+}
+
 // The lines put above the student's message, or '' when the chat has no problem or the message is a new question.
 export function followUpFrame(text: string, memory: Memory, move: TeachingMove | null): string {
   const t = text.trim();
   if (!t || t.length > 160) return '';
   const p = chatProblem(memory);
-  if (!p) return '';
+  if (!p || (!move && ownQuestion(t, memory))) return '';
   const head = move
     ? 'THIS MESSAGE IS A REPLY ABOUT THE PROBLEM ALREADY IN THIS CHAT. Answer about THAT problem only, with its own numbers and answers; never switch to another topic.'
     : 'THIS MESSAGE MAY CONTINUE THE PROBLEM ALREADY IN THIS CHAT. Unless it plainly asks about something new, answer about THAT problem, with its own numbers and answers.';

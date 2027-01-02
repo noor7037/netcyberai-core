@@ -205,6 +205,8 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
   const [blocks, setBlocks] = useState<PublicBlock[]>(() => (initial ?? []).flatMap((e) => (e.t === 'block' ? [e.block] : [])));
   const [state, setState] = useState<'loading' | 'streaming' | 'done' | 'incomplete' | 'refused'>(initial ? 'done' : 'loading');
   const [refusal, setRefusal] = useState('');
+  // C725: the answer's first sentence, shown while the rest is still being written; the answer itself replaces it.
+  const [opening, setOpening] = useState('');
   // W4-1 (C385): what became of the files sent with a tutor question.
   const [filesNote, setFilesNote] = useState('');
   const [goTo, setGoTo] = useState<GoTo | null>(null);
@@ -248,6 +250,7 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
     current.current = mine;
     setState('loading');
     setBlocks([]);
+    setOpening('');
     setFilesNote('');
     setGap({ missing: [], cut: false });
     setRefusal('');
@@ -291,6 +294,7 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
           setMeta(e);
           setState('streaming');
         } else if (e.t === 'block') setBlocks((b) => placeBlock(b, e.block));
+        else if (e.t === 'opening') setOpening(e.text);
         else if (e.t === 'files') setFilesNote(e.message);
         else if (e.t === 'done') {
           // W10 (C411): the notice only when a block the plan asked for never came or the answer was cut, naming it.
@@ -468,6 +472,11 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
         <p data-saver-note className="rounded-2xl bg-white px-4 py-3 text-sm text-slate ring-1 ring-slate/10">
           {fill(w['fam.dataSaver.skipped'], { n: droppedCount(shown, true) })}
         </p>
+      )}
+      {opening && shown.length === 0 && (state === 'loading' || state === 'streaming') && (
+        <section role="status" data-opening className="fam-card bg-white p-5">
+          <p className="text-lg font-semibold leading-relaxed text-ink">{fillName(childName)(opening)}</p>
+        </section>
       )}
       {citation && <CitationChip w={w} c={citation} />}
       {lead && <DirectAnswerCard w={w} b={lead} />}

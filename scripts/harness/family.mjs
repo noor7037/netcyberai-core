@@ -479,6 +479,13 @@ const FAMILY_SCREENS = [
   // it in Science, the feed says "Moved to Science" above the answer and the subject tab follows to Science.
   // Then the parent area right after a child's class is saved: the "Saved" line (Asha is put back in Class 7 after).
   ['full', 'family-tutor-followup', '/family/ask?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', prep: FOLLOW_UP_CHAT, reset: FOLLOW_UP_CHAT_GONE, answer: FOLLOW_UP_ANSWER, settle: '[data-tutor-rail]', steps: [{ fill: { field: '[data-tutor-window] textarea', value: 'Can you show it with an example?' }, tap: '[data-tutor-send]', wait: '[data-tutor-window][data-listed="science"] [data-feed-moved="science"]' }] }],
+  // C725: the place to ask is there when the page opens on the newest question (the page's own slide never hides it), rests
+  // when the child scrolls on through the page, and is always there at the end of it.
+  ['full', 'family-ask-box', '/family/ask?subject=mathematics', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc002', viewportShot: true, settle: '[data-tutor-turns] [data-feed-answer]', steps: [
+    { pause: 3200 }, { askBox: 'shown', slid: true }, { top: true }, { pause: 1500 }, { wheel: 320 }, { pause: 900 }, { askBox: 'resting' }, { wheel: 9000 }, { pause: 3200 }, { askBox: 'shown', slid: true },
+  ] }],
+  // C725: the answer's first sentence, on screen while the rest is still being written (a stream held open after it).
+  ...['en', 'hi'].map((l) => ['full', `family-ask-opening-${l}`, '/family/ask?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_3, reset: CLASS_PUT_BACK, viewportShot: true, langs: [l], holdAnswer: () => ELAB[l].body.split('\n').filter((x) => x.includes('"elaboration"')).slice(0, 1).map((x) => JSON.stringify({ t: 'opening', text: JSON.parse(x).block.definition.text })), settle: '[data-tutor-rail]', steps: [{ fill: { field: '[data-tutor-window] textarea', value: ELAB[l].question }, tap: '[data-tutor-send]', wait: '[data-opening]' }, { pause: 900 }] }]),
   // The five-step answer, English and Hindi: from the top (the question and the first step), from the middle, and the whole page.
   ...['en', 'hi'].flatMap((l) => [
     ['full', `family-tutor-elab-${l}`, '/family/ask?subject=mathematics', { langs: [l], prep: CLASS_3, reset: CLASS_PUT_BACK, answer: () => ELAB[l].body, viewportShot: true, settle: '[data-tutor-rail]', steps: [...ELAB_STEPS(l), { scroll: '[data-tutor-ask]' }, { pause: 500 }] }],
@@ -887,6 +894,15 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
             });
           }
           if (opts.answer) await context.route('**/api/family/understand', (r) => r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: typeof opts.answer === 'function' ? opts.answer(lang) : opts.answer }));
+          // `holdAnswer` (C725): these lines of the answer, and then nothing more: the screen as it is while the AI writes.
+          if (opts.holdAnswer)
+            await context.addInitScript((lines) => {
+              const real = window.fetch.bind(window);
+              window.fetch = (input, init) =>
+                String(input?.url ?? input).includes('/api/family/understand')
+                  ? Promise.resolve(new Response(new ReadableStream({ start: (c) => c.enqueue(new TextEncoder().encode(lines.map((l) => `${l}\n`).join(''))) }), { status: 200 }))
+                  : real(input, init);
+            }, opts.holdAnswer(lang));
           if (opts.notInvited) {
             await context.route('**/api/family/auth/code', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'sent' }) }));
             await context.route('**/api/family/auth/verify', (r) => r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: 'not_invited' }) }));
@@ -1152,6 +1168,23 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
             if (step.style) await page.addStyleTag({ content: step.style });
             if (step.end) await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
             // `center` (C649): to the middle of the view, past a fixed bar that would cover it.
+            if (step.wheel) {
+              await page.mouse.move(180, 300);
+              await page.mouse.wheel(0, step.wheel);
+            }
+            // C725: whether the ask box is on the screen or resting. `slid`: the page must have moved past its top, or it proves nothing.
+            if (step.askBox) {
+              const is = await page.evaluate(() => {
+                const box = document.querySelector('[data-tutor-composer]')?.getBoundingClientRect();
+                const on = !!box && box.height > 0 && box.top < window.innerHeight - 20 && document.documentElement.getAttribute('data-fam-chrome') !== 'hidden';
+                return { box: on ? 'shown' : 'resting', y: Math.round(window.scrollY), page: document.documentElement.scrollHeight, screen: window.innerHeight };
+              });
+              console.log(`    ask box: ${JSON.stringify(is)}`);
+              // With less motion asked for, nothing hides by itself: the Focus button does it.
+              const want = motion === 'reduce' ? 'shown' : step.askBox;
+              if (is.box !== want) errors.push(`the ask box is ${is.box}, not ${want}`);
+              if (step.slid && is.y <= 120) errors.push(`the page is only ${is.y} px down`);
+            }
             if (step.scroll && step.center) await (step.frame ? page.frameLocator('[data-book-chapter] iframe') : page).locator(step.scroll).first().evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => errors.push(`${step.scroll} could not be scrolled to`));
             else if (step.scroll) await (step.frame ? page.frameLocator('[data-book-chapter] iframe') : page).locator(step.scroll).first().scrollIntoViewIfNeeded().catch(() => errors.push(`${step.scroll} could not be scrolled to`));
             if (step.select) await page.locator(step.select.field).first().selectOption(step.select.value).catch(() => errors.push(`${step.select.field} could not be chosen`));
