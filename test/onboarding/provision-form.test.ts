@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { parseProvisionInput } from '@/lib/onboarding/provision';
-import { defaultSession, inClosedPart, provisionDefaults } from '@/lib/onboarding/provision-input';
+import { boardsForState, defaultSession, inClosedPart, provisionDefaults } from '@/lib/onboarding/provision-input';
 
-// Control's new-school form in four boxes (C692): what it starts with, and that four boxes are enough for the route.
+// Control's new-school form in five boxes (C692, C721: the board): what it starts with, and that four boxes are enough for the route.
 
 const session = defaultSession('2027-01-01');
 const start = () => provisionDefaults([{ boardId: 'cisce' }, { boardId: 'cbse' }], session);
@@ -27,6 +27,25 @@ describe('the new-school form’s starting answers', () => {
     const fields = read.ok ? [] : read.problems.map((p) => p.field);
     expect(fields.sort()).toEqual(['principal_email', 'principal_name', 'school_name', 'state']);
     expect(fields.some(inClosedPart)).toBe(false);
-    expect(['board', 'grades', 'sections', 'session', 'teacher', 'students'].every(inClosedPart)).toBe(true);
+    expect(inClosedPart('board')).toBe(false);
+    expect(['grades', 'sections', 'session', 'teacher', 'students'].every(inClosedPart)).toBe(true);
+  });
+});
+
+describe('the boards of the new-school form (C721)', () => {
+  const boards = ['caie', 'cbse', 'cisce', 'st-mh', 'st-or', 'st-up'].map((boardId) => ({ boardId, name: boardId }));
+  const first = (state: string) => boardsForState(boards, state).first.map((b) => b.boardId);
+
+  it('puts CBSE, the board of the chosen state and CISCE first, and every other board after them', () => {
+    expect(first('IN-MH')).toEqual(['cbse', 'st-mh', 'cisce']);
+    expect(first('IN-OR')).toEqual(['cbse', 'st-or', 'cisce']);
+    expect(boardsForState(boards, 'IN-MH').rest.map((b) => b.boardId)).toEqual(['caie', 'st-or', 'st-up']);
+  });
+
+  it('a state with no board of its own, and no state yet, still list every board once', () => {
+    for (const state of ['IN-DL', '']) {
+      expect(first(state)).toEqual(['cbse', 'cisce']);
+      expect(boardsForState(boards, state).rest).toHaveLength(4);
+    }
   });
 });

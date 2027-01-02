@@ -62,7 +62,7 @@ export function bookFor(q: BookAsk, books: readonly Book[] = BOOKS): Book | null
 // (state boards: founder, 23 Dec 2026; ICSE/ISC, NIOS, IB and Cambridge: C718), and the screen says whose book it is
 // (isBorrowed). CBSE's own courses stay with CBSE and the state boards: another board does not teach them.
 const NCERT_BOARD = 'CBSE';
-const CBSE_COURSES: readonly string[] = ['hindi_b', 'artificial_intelligence', 'information_technology', 'computer_applications'];
+export const CBSE_COURSES: readonly string[] = ['hindi_b', 'artificial_intelligence', 'information_technology', 'computer_applications'];
 const isStateBoard = (board: string) => board.startsWith('ST-');
 function boardBook(books: readonly Book[], fits: (b: Book) => boolean, board: string): Book | undefined {
   const own = (on: string) => books.find((b) => fits(b) && b.audience === 'board' && b.boards.includes(on));

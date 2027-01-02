@@ -59,8 +59,16 @@ export function provisionDefaults(boards: readonly { boardId: string }[], sessio
   };
 }
 
-// Whether a problem's box is in the form's closed part (which then opens), or one of the four always shown.
-export const inClosedPart = (field: string): boolean => !['school_name', 'state', 'principal_name', 'principal_email'].includes(field);
+// Whether a problem's box is in the form's closed part (which then opens), or one of the five always shown.
+export const inClosedPart = (field: string): boolean => !['school_name', 'state', 'board', 'principal_name', 'principal_email'].includes(field);
+
+// The boards in the order a new school needs them (C721): CBSE, CISCE and the board of the chosen state first, then the
+// rest by name. Nothing is chosen for the person: a school in a state may be on any of them.
+export function boardsForState<B extends { boardId: string; name: string }>(boards: readonly B[], stateCode: string): { first: B[]; rest: B[] } {
+  const near = ['cbse', `st-${stateCode.slice(3).toLowerCase()}`, 'cisce'];
+  const first = near.flatMap((id) => boards.filter((b) => b.boardId === id));
+  return { first, rest: boards.filter((b) => !first.includes(b)) };
+}
 
 // The class names made for the chosen grades and sections, in class order: "Nursery-A", "LKG-A", "5-B".
 export const provisionClassNames = (grades: readonly string[], sections: number): string[] =>

@@ -150,7 +150,7 @@ describe('each tab’s problems, at their tab, row and column', () => {
     const p = parse(tabsWith({ school: [['Sunrise', 'ICSE board', 'Atlantis', 'Mysuru', '26-27', '', '', 'Meera', '']] })).problems;
     expect(p).toEqual(
       expect.arrayContaining([
-        { tab: 'school', row: 2, column: 'Board', code: 'board', options: ['cbse', 'cisce'] },
+        { tab: 'school', row: 2, column: 'Board', code: 'board', options: ['CBSE', 'CISCE'] },
         { tab: 'school', row: 2, column: 'State', code: 'state' },
         { tab: 'school', row: 2, column: 'Principal email', code: 'required' },
         { tab: 'school', row: 2, column: 'Session', code: 'session' },

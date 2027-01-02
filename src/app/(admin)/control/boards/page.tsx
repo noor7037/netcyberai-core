@@ -29,8 +29,10 @@ export default async function BoardsPage({ searchParams }: { searchParams?: Reco
   const tab = pickTab(searchParams?.tab, BOARD_TABS);
   const presets = data ? data.exam.flatMap((b) => b.presets) : [];
   const inUse = presets.filter((p) => !p.replacedBy).length;
-  const noPreset = data ? data.exam.filter((b) => b.presets.filter((p) => !p.replacedBy).length === 0) : [];
-  const noHindi = data ? data.family.filter((b) => !b.nameHi).length : 0;
+  // What needs a look: a board some school is on with no grade table, and a board a parent picks with no Hindi name. The
+  // other states' boards wait for their first school (C721), and a parent never sees a state board's own row.
+  const noPreset = data ? data.exam.filter((b) => b.schools > 0 && b.presets.filter((p) => !p.replacedBy).length === 0) : [];
+  const noHindi = data ? data.family.filter((b) => !b.nameHi && !b.boardId.startsWith('ST-')).length : 0;
   // The numbers on top are what the page already reads: the school exam boards with their presets, and the family boards.
   const stats: Stat[] = data
     ? [

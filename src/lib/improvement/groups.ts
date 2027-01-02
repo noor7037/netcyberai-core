@@ -41,7 +41,6 @@ export type SubjectChoice = { subject: string; bookTitle: string | null; ncert: 
 export type ChildChoice = { studentId: string; name: string; percent: number | null; exam: string | null };
 export type Options = { subjects: SubjectChoice[]; children: ChildChoice[] };
 
-const BOARDS: Record<string, string> = { cbse: 'CBSE', cisce: 'CISCE' };
 
 // The books this class reads: the one the school set, else its board's (a school of a board with no book here reads the
 // NCERT book, as its children do in the app).
@@ -52,7 +51,8 @@ async function booksOfClass(db: Sql, schoolId: string, classId: string, books: r
   if (!row) return null;
   const classLevel = classLevelOf(row.grade, row.name);
   if (classLevel === null || classLevel < 1) return { board: '', books: [] };
-  const board = BOARDS[row.board_id ?? ''] ?? `ST-${(row.jurisdiction ?? '').slice(3)}`;
+  // The board the school records; with none recorded, its state's.
+  const board = row.board_id ? row.board_id.toUpperCase() : `ST-${(row.jurisdiction ?? '').slice(3)}`;
   const schoolBooks = (await readAdoptions(db as PoolClient, schoolId)).map((a) => a.bookId);
   const read = [...new Set(books.filter((b) => b.classLevel === classLevel).map((b) => b.subject))]
     .map((subject) => bookFor({ board, classLevel, subject, schoolBooks }, books))
