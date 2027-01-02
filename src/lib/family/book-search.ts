@@ -45,6 +45,11 @@ export const BOOK_HITS_MAX = 3;
 // MIN_COVERAGE of the question's weight (rare words weigh more). Set from the tests' real questions.
 export const MIN_SCORE = 4;
 export const MIN_COVERAGE = 0.5;
+// C726: the same when the question names the topic itself, by a word of its terms that few topics share.
+// Above a third, a word the book never says ("Myopia kaise theek karte hain") no longer hides the lesson that is asked for.
+// Only inside a known subject: across every book of the class, some lesson has nearly any word among its terms.
+export const MIN_COVERAGE_NAMED = 0.3;
+const NAMED_MAX = 0.2;
 // Extra hits only when they are near the best one.
 const NEAR_BEST = 0.5;
 // How rare a word is, is judged against a shelf of at least this many topics (C719). In a book with one chapter here,
@@ -59,13 +64,44 @@ const STOP_EN = new Set(
   'a an the is are was were be been am of to in on at by for from with and or not no it its this that these those what which who whom whose why how when where do does did can could will would should shall may might must i me my we our you your he she they them his her their there here than then so if as about into over under also just very more most some any all each please tell explain define describe meaning mean means give example examples answer question short long note notes write state name list happens happen'.split(' ')
 );
 const STOP_HI = new Set(
-  'क्या है हैं का की के को से में और यह वह ये वे एक तो भी पर कैसे क्यों होता होती होते हो था थी थे ने लिए कि बताओ बताइए बताएं समझाओ समझाइए मतलब किसे कहते कहाँ कहां कौन जब तक इस उस या नहीं जाता जाती जाते करता करते करती अर्थ उदाहरण'.split(' ')
+  'क्या है हैं का की के को से में और यह वह ये वे एक तो भी पर कैसे क्यों होता होती होते हो था थी थे ने लिए कि बताओ बताइए बताएं समझाओ समझाइए मतलब किसे कहते कहाँ कहां कौन जब तक इस उस या नहीं जाता जाती जाते करता करते करती अर्थ उदाहरण किस किसने किसको किसका किसकी किसके किससे कब कितना कितने कितनी हुआ हुई हुए अपना अपने अपनी चाहिए सकता सकते सकती कहलाता कहलाते कहलाती लिखो लिखिए'.split(' ')
 );
 const STOP_ROMAN = new Set(
-  'kya hai hain ka ki ke ko se me mein main aur ye yeh wo woh vo ek to bhi par kaise kese kyu kyun kyon kyo hota hoti hote ho tha thi the ne liye batao bataiye bataye samjhao samjhaiye samjha matlab kise kahte kehte kahan kaha kaun jab tak is us nahi nahin jata jati jate karta karte karti hindi mujhe hum tum aap arth udaharan'.split(' ')
+  'kya hai hain ka ki ke ko se me mein main aur ye yeh wo woh vo ek to bhi par kaise kese kyu kyun kyon kyo hota hoti hote ho tha thi the ne liye batao bataiye bataye samjhao samjhaiye samjha matlab kise kahte kehte kahan kaha kaun jab tak is us nahi nahin jata jati jate karta karte karti hindi mujhe hum tum aap arth udaharan kis kisne kisko kiska kiski kiske kisse kab kitna kitne kitni hua hui hue apna apne apni chahiye sakta sakte sakti kehlata kehlate kehlati likho likhiye kaam karna karne kare karo'.split(' ')
 );
 
 const isDeva = (w: string) => /[ऀ-ॿ]/.test(w);
+
+// C726: the everyday word a child uses for what the book names in another: the book's words for it, as they are indexed.
+// A word with two meanings lists both ("bhag" is a part and a division): the rest of the question decides.
+const EVERYDAY: readonly (readonly [string, string])[] = [
+  ['paani pani पानी', 'water जल'],
+  ['khoon khun खून', 'blood रक्त'],
+  ['bijli bijlee बिजली', 'electric electricity विद्युत'],
+  ['hawa hava हवा', 'air वायु'],
+  ['aankh ankh aankhen आँख आंख आँखें', 'eye नेत्र'],
+  ['dil दिल', 'heart हृदय'],
+  ['haddi haddiyan हड्डी हड्डियाँ', 'bone अस्थि'],
+  ['suraj sooraj सूरज', 'sun सूर्य'],
+  ['chand chaand चाँद चांद', 'moon चंद्रमा'],
+  ['dharti धरती', 'earth पृथ्वी'],
+  ['roshni रोशनी', 'light प्रकाश'],
+  ['aasman aasmaan asman आसमान', 'sky आकाश'],
+  ['awaaz awaz aawaz आवाज़', 'sound ध्वनि'],
+  ['garmi गर्मी', 'heat ऊष्मा'],
+  ['khana khane खाना खाने', 'food भोजन'],
+  ['ped pedh paudha paudhe पेड़ पौधा', 'plant पादप'],
+  ['loha lohe लोहा लोहे', 'iron'],
+  ['chumbak चुंबक चुम्बक', 'magnet'],
+  ['paripath परिपथ', 'circuit सर्किट'],
+  ['bhinn bhinno भिन्न भिन्नों', 'fraction'],
+  ['jod jodna jodte जोड़ जोड़ना जोड़ते', 'add addition योग'],
+  ['ghatana ghatate घटाना घटाते', 'subtract subtraction'],
+  ['guna गुणा', 'multiply multiplication'],
+  ['bhag bhaag भाग', 'divide division part'],
+];
+const plainWord = (w: string) => w.normalize('NFC').replace(/\u093c/g, '');
+const BOOK_WORDS = new Map(EVERYDAY.flatMap(([said, book]) => said.split(' ').map((w) => [plainWord(w), plainWord(book).split(' ').map((x) => (isDeva(x) ? x : stem(x)))] as const)));
 
 // A small English stemmer: plurals, -ing, -ed, -ion, -ly and a final e, then a doubled last letter as one.
 export function stem(w: string): string {
@@ -98,7 +134,8 @@ const VOWEL: Record<string, string> = {
 // A Devanagari word in Roman letters, roughly: each consonant with its own "a" unless a vowel sign or the virama follows.
 function romanOf(word: string): string {
   let out = '';
-  for (const c of word) {
+  // The dot over a letter is an m before p, ph, b, bh and m ("चुंबक" is typed "chumbak"), and an n elsewhere.
+  for (const c of word.replace(/ं(?=[पफबभम])/g, 'म्')) {
     if (c === '\u094d') {
       if (out.endsWith('a')) out = out.slice(0, -1);
     } else if (CONSONANT[c]) out += `${CONSONANT[c]}a`;
@@ -153,7 +190,9 @@ function docTokens(text: string): string[] {
 const FIELD_WEIGHT = { title: 3, terms: 2, text: 1 } as const;
 type Prepared = {
   // `head`: the tokens of the topic's title, which say what the topic is about.
-  docs: { topic: SearchTopic; tf: Map<string, number>; len: number; head: Set<string> }[];
+  // `names`: the words of its terms. Not the title's: "home" in a title does not make a question on pizza about it.
+  // Nor a shortened word ("won't"), whose halves are other words.
+  docs: { topic: SearchTopic; tf: Map<string, number>; len: number; head: Set<string>; names: Set<string> }[];
   df: Map<string, number>;
   // A Hindi term's skeleton → the English stems of the same term (the topic's own en↔hi pairs).
   termPairs: Map<string, Set<string>>;
@@ -187,7 +226,7 @@ function prepare(ix: SearchIndex): Prepared {
     }
     add(`${t.text.en} ${t.text.hi}`, FIELD_WEIGHT.text);
     for (const tok of tf.keys()) df.set(tok, (df.get(tok) ?? 0) + 1);
-    return { topic: t, tf, len, head: new Set(docTokens(`${t.title.en} ${t.title.hi}`)) };
+    return { topic: t, tf, len, head: new Set(docTokens(`${t.title.en} ${t.title.hi}`)), names: new Set(t.terms.flatMap((x) => docTokens(`${x.en} ${x.hi}`.replace(/[a-z]+['’][a-z]+/gi, ' ')))) };
   });
   const p = { docs, df, termPairs };
   prepared.set(ix, p);
@@ -198,16 +237,18 @@ function prepare(ix: SearchIndex): Prepared {
 function questionGroups(question: string, enVocab: (s: string) => boolean, termPairs: (s: string) => Set<string> | undefined): string[][] {
   const seen = new Set<string>();
   const groups: string[][] = [];
-  for (const w of words(question.slice(0, QUESTION_MAX))) {
+  // "semi-conservative" is the book's "semiconservative" when the book has it in one word (C726).
+  const asked = question.slice(0, QUESTION_MAX).replace(/([a-z]{2,})-([a-z]{2,})/gi, (both, a: string, b: string) => (enVocab(stem((a + b).toLowerCase())) ? a + b : both));
+  for (const w of words(asked)) {
     if (seen.has(w)) continue;
     seen.add(w);
     if (isDeva(w)) {
-      if (!STOP_HI.has(w)) groups.push([w]);
+      if (!STOP_HI.has(w)) groups.push([w, ...(BOOK_WORDS.get(w) ?? [])]);
       continue;
     }
     if (STOP_EN.has(w) || STOP_ROMAN.has(w)) continue;
     const st = stem(w);
-    const alts = [st];
+    const alts = [st, ...(BOOK_WORDS.get(w) ?? [])];
     // A Roman word the books' English does not have may be Hindi in Roman letters.
     if (!enVocab(st) && !/\d/.test(w)) {
       const s = skeleton(w);
@@ -262,6 +303,7 @@ function searchChosen(books: readonly SearchIndex[], a: BookSearchAsk): BookHit[
     return v;
   };
   // A word no book has weighs the most: a question about something the book never says is not covered by it.
+  // An everyday word ("paani") keeps that weight too: weighed as the book's "water" it found fewer right lessons (C726).
   const groupWeight = groups.map((g) => Math.max(...g.map(idfOf)));
   const totalWeight = groupWeight.reduce((x, y) => x + y, 0);
   const avgLen = docs.reduce((n, { d }) => n + d.len, 0) / N;
@@ -270,6 +312,7 @@ function searchChosen(books: readonly SearchIndex[], a: BookSearchAsk): BookHit[
   for (const { ix, d } of docs) {
     let score = 0;
     let covered = 0;
+    let named = false;
     groups.forEach((g, gi) => {
       let best = 0;
       for (const tok of g) {
@@ -282,9 +325,10 @@ function searchChosen(books: readonly SearchIndex[], a: BookSearchAsk): BookHit[
         // A word of the topic's own title counts once more: "प्रकाश का अपवर्तन" is that topic.
         score += best + (g.some((tok) => d.head.has(tok)) ? TITLE_BONUS * groupWeight[gi] : 0);
         covered += groupWeight[gi];
+        named ||= g.some((tok) => d.names.has(tok) && dfOf(tok) <= N * NAMED_MAX);
       }
     });
-    if (score >= MIN_SCORE && covered / totalWeight >= MIN_COVERAGE) scored.push({ ix, topic: d.topic, score });
+    if (score >= MIN_SCORE && covered / totalWeight >= (named && a.subject !== null ? MIN_COVERAGE_NAMED : MIN_COVERAGE)) scored.push({ ix, topic: d.topic, score });
   }
   scored.sort((x, y) => y.score - x.score || x.topic.chapter_key.localeCompare(y.topic.chapter_key) || x.topic.topic.localeCompare(y.topic.topic));
   const preferred = a.preferChapters?.length ? scored.filter((s) => a.preferChapters!.includes(s.topic.chapter_key)) : [];
