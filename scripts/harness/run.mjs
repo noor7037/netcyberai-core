@@ -8142,6 +8142,31 @@ const aj2Hindi = (prepare, done) => [
   },
 ];
 // aj-2 end
+// How long records are kept (C724): the harness school is made like any other, so its eight rules are there. The
+// principal passes through a box without saving, changes one, and types a wrong one; the database holds one change.
+const retentionRules = async (page) => {
+  await page.locator('[data-retention-rules] li').nth(7).waitFor({ timeout: 20000 });
+  const before = Number((await db.pg.query(`select count(*)::int as n from audit_log where event_action = 'retention_policy.updated'`)).rows[0].n);
+  await page.locator('#retention-academic_record').focus();
+  await page.locator('#retention-academic_record').blur();
+  await page.locator('#retention-attendance').fill('6');
+  await page.locator('#retention-attendance').blur();
+  await page.locator('[data-retention-rules] li', { hasText: '6 years' }).waitFor({ timeout: 20000 });
+  await page.locator('#retention-capture_document').fill('0');
+  await page.locator('#retention-capture_document').blur();
+  await page.locator('#retention-capture_document-message').waitFor({ timeout: 5000 });
+  // The message stays while its box is still wrong, whatever box is left next.
+  await page.locator('#retention-pulse_message').focus();
+  await page.locator('#retention-pulse_message').blur();
+  if ((await page.locator('#retention-capture_document-message').count()) !== 1) throw new Error('how long records are kept: the message about a wrong entry went away');
+  const { rows } = await db.pg.query(
+    `select (select retention_years::int from retention_policy where school_id = $1 and category = 'attendance') as attendance,
+            (select retention_years::int from retention_policy where school_id = $1 and category = 'capture_document') as documents,
+            (select count(*)::int from audit_log where event_action = 'retention_policy.updated') as n`, [SCHOOL]);
+  if (rows[0].attendance !== 6 || rows[0].documents !== 5 || Number(rows[0].n) !== before + 1) throw new Error(`how long records are kept: ${JSON.stringify(rows[0])}, ${before} before`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+};
+const retentionRulesBack = () => db.pg.query(`update retention_policy set retention_years = 3, updated_by = null where school_id = $1 and category = 'attendance'`, [SCHOOL]);
 // g3 begin
 // Control → AI (G3, C371): so the screen is not only empty states, one feature (content.prepare, used by no other
 // harness screen) gets a route of two revisions (Anthropic Primary, OpenAI Backup 1), two saved keys (locked text of
@@ -8268,6 +8293,7 @@ const thSeed = async (page) => {
 const thDone = async () => {
   await db.pg.exec(`
     delete from control.ai_paid_customers where customer_id = '${TH.school}';
+    delete from retention_policy where school_id = '${TH.school}';
     delete from schools where school_id = '${TH.school}';
     delete from control.settings where key = 'ai.paid_limit_usd_per_month';
     delete from content.topic_asks where topic_key in ('cbse.c7.sci.ch97.t01') or (topic_key = '*' and subject = 'maths');
@@ -8665,6 +8691,8 @@ const SCREENS = [
   ['principal', 'c691-staff-email', '/app/staff?tab=logins'],
   ['principal', 'c691-staff-no-email', '/app/staff?tab=logins', c691NoEmail],
   ['principal', 'c691-desk-list', '/app/compliance/desk', c691Desk, c691DeskDone],
+  ['principal', 'c724-retention', '/app/compliance?tab=rules', retentionRules, retentionRulesBack],
+  ['principal', 'c724-retention-hindi', '/app/compliance?tab=rules', async (page) => { await speak('हिन्दी')(page); await page.locator('[data-retention-rules] li').nth(7).waitFor({ timeout: 20000 }); }, backToEnglish],
   ['principal', 'c691-desk-item', '/app/compliance/desk', c691DeskItem, c691DeskDone],
   ['principal', 'c691-desk-list-hindi', '/app/compliance/desk', ...aj2Hindi(c691Desk, c691DeskDone)],
   // c691 end
