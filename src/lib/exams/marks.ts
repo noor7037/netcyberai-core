@@ -2,9 +2,9 @@ import { writeAuditLog } from '@/lib/audit/log';
 import type { Sql } from '@/lib/jobs/types';
 import { aiMarksForEntry, type EntryAiMarks } from '@/lib/marking/approved';
 import { EXAM_READERS, papersOf, type Actor, type PaperSummary } from './exams';
-import { ON_ROLL, ROLL_ORDER, scoreOk, type Mark, type MarkKind } from './papers';
+import { examRoll, scoreOk, type Mark, type MarkKind } from './papers';
 
-// Entering the marks of one paper (docs/27 row 9b, C214), on a phone: the class's roll in roll order, each
+// Entering the marks of one paper (docs/27 row 9b, C214), on a phone: the exam's children of the class in roll order, each
 // component's score, or absent, or exempt. Saving keeps what was typed; the paper is "entered" when every child on
 // the roll has a mark, absent or exempt for every component, and who finished it and when are recorded. Who may
 // enter is the database's one rule (may_enter_marks): the office, the academic coordinator, the subject's teacher in
@@ -35,10 +35,7 @@ export async function paperEntry(db: Sql, actor: Actor, paperId: string): Promis
   if (!head) return null;
   const [paper] = (await papersOf(db, actor.schoolId, [head.exam_id])).filter((p) => p.paperId === paperId);
   if (!paper) return null;
-  const roll = (await db.query(
-    `select s.student_id, s.name, s.roll_no from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL} order by ${ROLL_ORDER}`,
-    [actor.schoolId, paper.classId]
-  )).rows;
+  const roll = await examRoll(db, paper.examId, paper.classId);
   const marks = (await db.query(`select student_id, component, kind, score from marks where school_id = $1 and paper_id = $2`, [actor.schoolId, paperId])).rows;
   const children: EntryChild[] = roll.map((s) => ({ studentId: s.student_id, name: s.name, rollNo: s.roll_no ?? null, marks: {} }));
   const byChild = new Map(children.map((c) => [c.studentId, c]));
@@ -108,7 +105,7 @@ export async function saveMarks(db: Sql, actor: Actor, paperId: string, raw: unk
   if (paper.may_enter !== true) return { ok: false, reason: 'not_allowed' };
   if (paper.status !== 'open' || paper.published === true) return { ok: false, reason: 'closed' };
   const components = paper.components as { key: string; max: number }[];
-  const roll = new Set((await db.query(`select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL}`, [actor.schoolId, paper.class_id])).rows.map((r) => r.student_id as string));
+  const roll = new Set((await examRoll(db, paper.exam_id, paper.class_id)).map((c) => c.student_id));
   const checked = checkEntries(raw, components, roll);
   if (!checked.ok) return checked;
   const writes = checked.entries.filter((e) => e.kind !== 'clear');

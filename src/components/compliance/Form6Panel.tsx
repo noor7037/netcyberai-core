@@ -5,15 +5,16 @@ import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
-import type { Figure, Form6Advisory } from '@/lib/compliance/form6';
+import { Switch } from '@/components/ui/Switch';
+import type { ClassRise, Figure, Form6Advisory } from '@/lib/compliance/form6';
 import { minorToRupees } from '@/lib/fees/money';
 import type { MessageKey } from '@/lib/i18n';
 import { CARD, dayFormat, PRIMARY, refusal, send, TAP } from './desk-client';
 
 // Form 6 fee data (C227): exactly what src/lib/compliance/form6.ts's computeForm6Advisory works out from the school's
 // fee structures, read from its own route (/api/app/compliance/form6), or handed in by the page (`initial`). Nothing
-// is worked out again here: the year's recurring fees of this year and the year before, the increase, and the CPI and
-// filing deadline with where they come from.
+// is worked out again here: each class's recurring fee this year and the year before, its rise, and the CPI and filing
+// deadline with where they come from.
 //
 // On the compliance desk the office ENTERS the CPI and the filing deadline (C230-A, C232 part B): each with the https
 // address of its source and the day it was read, never a default number; who entered it and when are the database's.
@@ -41,6 +42,7 @@ const ERRORS: Record<string, MessageKey> = {
   not_haryana: 'cdk.f6.notHaryana',
   aadhaar: 'cdk.err.aadhaar',
   unchanged: 'cdk.err.unchanged',
+  no_year: 'cdk.f6.none',
 };
 
 // A figure's own form as it stands: what was entered before, or empty.
@@ -48,6 +50,48 @@ const formOf = (data: Form6Advisory, figure: Figure): Form =>
   figure === 'cpi'
     ? { value: data.cpiPercent === null ? '' : pct(data.cpiPercent), source: data.cpiSource ?? '', readOn: data.cpiReadOn ?? '' }
     : { value: data.filingDeadline ?? '', source: data.filingDeadlineSource ?? '', readOn: data.filingDeadlineReadOn ?? '' };
+
+const VERDICT: Record<Form6Advisory['cpiState'], { tone: 'warning' | 'danger' | 'success'; words: MessageKey }> = {
+  unknown: { tone: 'warning', words: 'cdk.f6.noCpi' },
+  no_comparison: { tone: 'warning', words: 'cdk.f6.cannotTell' },
+  within_advisory: { tone: 'success', words: 'cdk.f6.within' },
+  above_advisory: { tone: 'danger', words: 'cdk.f6.above' },
+};
+
+// Each class's yearly fee, the year before's, and the rise (C715): the largest rise first, the first few in sight. A
+// class with no fee for the year before has nothing to be compared with, and says so.
+const ROWS_IN_SIGHT = 5;
+function Rises({ data }: { data: Form6Advisory }) {
+  const { t } = useT();
+  if (data.classes.length === 0) return <p data-cdk-f6="none" className="rounded-md bg-off-white px-3 py-2">{t('cdk.f6.none')}</p>;
+  const rows = [...data.classes].sort((a, b) => (b.risePercent ?? -Infinity) - (a.risePercent ?? -Infinity));
+  const limit = data.permissibleIncreasePercent;
+  const line = (c: ClassRise) => {
+    const above = limit !== null && c.risePercent !== null && c.risePercent > limit;
+    return (
+      <li key={c.classId} data-cdk-f6-class={above ? 'above' : c.risePercent === null ? 'none' : 'ok'} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3 py-2">
+        <span className="font-semibold">{c.className}</span>
+        <span className="flex flex-wrap items-baseline gap-x-3 tabular-nums">
+          <span className="text-slate/70">{c.lastYearMinor === null ? t('cdk.f6.newFee', { now: `₹${minorToRupees(c.thisYearMinor)}` }) : t('cdk.f6.fromTo', { before: `₹${minorToRupees(c.lastYearMinor)}`, now: `₹${minorToRupees(c.thisYearMinor)}` })}</span>
+          {c.risePercent !== null && <span className={`font-bold ${above ? 'text-red-800' : ''}`}>{c.risePercent > 0 ? '+' : ''}{pct(Math.round(c.risePercent * 10) / 10)}%{above && <> · {t('cdk.f6.overLimit')}</>}</span>}
+        </span>
+      </li>
+    );
+  };
+  const list = 'divide-y divide-slate/10 rounded-md bg-off-white';
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-slate/70">{t('cdk.f6.perClass', { year: data.year ?? '' })}</p>
+      <ul className={list}>{rows.slice(0, ROWS_IN_SIGHT).map(line)}</ul>
+      {rows.length > ROWS_IN_SIGHT && (
+        <details>
+          <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-semibold text-sapphire">{t('cdk.f6.moreClasses', { n: rows.length - ROWS_IN_SIGHT })}</summary>
+          <ul className={list}>{rows.slice(ROWS_IN_SIGHT).map(line)}</ul>
+        </details>
+      )}
+    </div>
+  );
+}
 
 // `only`: one figure's own form, opened from the desk's list (C691); saved or cancelled, `onDone` goes back to it.
 export function Form6Panel({ initial, canEnter = false, place = 'desk', only, onDone, onSaved }: { initial?: Form6Advisory; canEnter?: boolean; place?: 'desk' | 'fees'; only?: Figure; onDone?: (saved: string) => void; onSaved?: () => void }) {
@@ -69,7 +113,6 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk', only, on
     if (!initial) void load();
   }, [initial, load]);
   const date = dayFormat(lang);
-  const money = (minor: number | null) => (minor === null ? t('cdk.f6.none') : `₹${minorToRupees(minor)}`);
 
   if (place === 'fees' && (!data || !data.jurisdictionApplies)) return null;
 
@@ -178,20 +221,7 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk', only, on
       ) : (
         <div data-cdk-form6-state="haryana" className="flex flex-col gap-3">
           {!only && (
-          <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <div className="rounded-md bg-off-white px-3 py-2">
-              <dt className="text-slate/70">{t('cdk.f6.thisYear')}</dt>
-              <dd data-cdk-f6="this" className="text-base font-bold">{money(data.thisYearTotalMinor)}</dd>
-            </div>
-            <div className="rounded-md bg-off-white px-3 py-2">
-              <dt className="text-slate/70">{t('cdk.f6.lastYear')}</dt>
-              <dd data-cdk-f6="last" className="text-base font-bold">{money(data.lastYearTotalMinor)}</dd>
-            </div>
-            <div className="rounded-md bg-off-white px-3 py-2">
-              <dt className="text-slate/70">{t('cdk.f6.increase')}</dt>
-              <dd data-cdk-f6="increase" className="text-base font-bold">{data.proposedIncreasePercent === null ? t('cdk.f6.none') : `${data.proposedIncreasePercent.toFixed(1)}%`}</dd>
-            </div>
-          </dl>
+          <Rises data={data} />
           )}
           {only !== 'deadline' && (
           <div data-cdk-f6-figure="cpi" className="flex flex-col gap-2">
@@ -202,13 +232,22 @@ export function Form6Panel({ initial, canEnter = false, place = 'desk', only, on
                 <p className="break-words">{t('cdk.f6.cpi', { cpi: pct(data.cpiPercent), limit: pct(data.permissibleIncreasePercent) })}</p>
                 {sourceLine(data.cpiSource, data.cpiReadOn, data.cpiRecordedBy, data.cpiRecordedAt, 'cpi')}
                 {/* A verdict only when there is an increase to judge (review of C227): one year of fees is no comparison. */}
-                {data.proposedIncreasePercent !== null && (
-                  <Badge variant={data.cpiState === 'above_advisory' ? 'danger' : 'success'} className="self-start">{t(data.cpiState === 'above_advisory' ? 'cdk.f6.above' : 'cdk.f6.within')}</Badge>
-                )}
+                <Badge variant={VERDICT[data.cpiState].tone} className="self-start">{t(VERDICT[data.cpiState].words)}</Badge>
               </div>
             )}
             {entry('cpi', data.cpiPercent !== null)}
           </div>
+          )}
+          {/* One tap, saved at once; the year is the newest one with fees, and the next year starts off again (C715). */}
+          {!only && data.year && (canEnter || data.payCommission) && (
+            <div data-cdk-f6-figure="pay-commission" className="flex flex-col">
+              {canEnter ? (
+                <Switch id="cdk-f6-pay" label={t('cdk.f6.pay', { year: data.year })} stateText={t(data.payCommission ? 'cdk.f6.payOn' : 'cdk.f6.payOff')} checked={data.payCommission} disabled={busy} onChange={(e) => void save({ figure: 'pay_commission', on: e.target.checked }, 'cdk.f6.savedPay')} />
+              ) : (
+                <p>{t('cdk.f6.pay', { year: data.year })}: {t('cdk.f6.payOn')}</p>
+              )}
+              <p className="text-slate/70">{t('cdk.f6.payHelp')}</p>
+            </div>
           )}
           {only !== 'cpi' && (
           <div data-cdk-f6-figure="deadline" className="flex flex-col gap-2">

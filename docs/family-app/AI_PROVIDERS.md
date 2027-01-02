@@ -23,6 +23,7 @@ Written by the supervisor on 2026-10-22 for Noor and the build lead. This page r
 | **Mistral** | Minimum age 13; the free Experiment plan may train on requests ([help](https://help.mistral.ai/en/articles/455206-how-can-i-try-the-api-for-free-with-the-experiment-plan)) | Yes, with training | Trained on (free plan) | Yes | Not chosen |
 | **Groq** | Its privacy policy says the services are "not directed to children" ([record](https://conductatlas.com/platform/groq/groq-privacy-policy/services-not-directed-to-children-under-18/), third-party) | Yes (about 1,000 requests a day per model) | Unclear | Some | Not chosen |
 | **Cloudflare Workers AI** (open-weight models) | **No clause found that bars a customer's product for children.** Cloudflare's agreement says its own services are aimed at adults; that describes its customers (us), not our users ([agreement](https://www.cloudflare.com/en-ca/terms/)). The models' licences (Llama, Gemma) restrict harmful content, not users' age ([Gemma policy](https://ai.google.dev/gemma/prohibited_use_policy)). | **10,000 "neurons" a day on the free plan.** Going over gives an error, never a bill ([pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)). | **Not used to train models or improve services** ([data usage](https://developers.cloudflare.com/workers-ai/platform/privacy/)) | Yes: Llama 4 Scout, Llama 3.2 11B Vision, Gemma 3 | **Chosen for the children's paths now** |
+| **NVIDIA** hosted models (free API) | **No.** The free service is for trying models: no production use, and no personal information of people who can be identified. Real use needs a separate paid agreement ([trial terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf), read 2027-01-02) | Trial only | See the terms | Some | **Testing with made-up children only.** Every child's feature moves to another provider before the first real family (C699) |
 | **YouTube Data API** | Allowed. A child-directed client must follow COPPA-style rules and tell Google ([developer policies](https://developers.google.com/youtube/terms/developer-policies)) | 10,000 units a day | — | — | In use (C230-R) |
 | **Google Custom Search API** | Closed to new customers; ends 2027-01-01 ([summary](https://brave.com/learn/google-api-shutdown/)) | — | — | — | Not available |
 
@@ -39,6 +40,12 @@ The existing AI platform (`src/lib/ai/platform.ts`) stays as it is. Each feature
 | `parent_ai.home_help` | Parents, inside a school app | Workers AI | Same |
 
 **Gemini** is registered (C230-AO, C368). The founder's direction: during testing it may be cleared for children's words only on a **paid-tier key** and only with **synthetic personas**; before a real child's words go to it, Google's written confirmation or another provider. Control's note beside its switch says so. **Pre-production gate (C618):** TEST has it cleared while only test children use it; it is revisited before the first real school.
+
+**Moving a child's feature to another AI (C699).** The table above is the plan of October 2026; Control holds the routes in use. Before a route changes:
+1. Control → AI → Quality Lab → tick only "Star marking" (98 answers marked by hand first), choose the AI used today and the ones to compare, and run. "Checks passed" counts the fair stars. The live marking gave 92 of 98 on 30 December 2026; a new AI should do about as well.
+2. For the tutor, run "Tutor v21 and v22 side by side" on the same AIs and read the answers.
+3. Change the route in Control, main service and backups. An AI that is not cleared for children's words anywhere in the route stops the feature, so the backups matter too.
+4. When no child's feature names NVIDIA any more, withdraw its clearance for children's words. Control refuses while one still does.
 
 **Changed in code (C230-U):**
 - New adapters `workers-ai` (text, photos, speech) and `gemini` (text), on one shared Chat Completions core (`src/lib/ai/adapters/chat-completions.ts`).

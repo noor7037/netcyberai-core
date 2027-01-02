@@ -1,5 +1,5 @@
 import type { Sql } from '@/lib/jobs/types';
-import { ON_ROLL, ROLL_ORDER } from './papers';
+import { examRoll } from './papers';
 
 // Report cards made on publish (W14-F): one job a child of the class ('exam.report_card'), queued in the publishing
 // transaction, so a result that is published has its cards made with nothing more to press. The key is the exam, the
@@ -14,7 +14,7 @@ export type EnqueueLike = { enqueue: (db: Sql, spec: { type: string; payload: Re
 
 export const reportCardJobKey = (examId: string, classId: string, studentId: string, version: number) => `${REPORT_CARD_JOB}:${examId}:${classId}:${studentId}:v${version}`;
 
-// Queues one job for each child on the class's roll, in roll order; the keys, for running them at once after commit.
+// Queues one job for each of the exam's children of the class, in roll order; the keys, for running them at once after commit.
 export async function queueReportCards(
   db: Sql,
   queue: EnqueueLike,
@@ -23,7 +23,7 @@ export async function queueReportCards(
   classId: string,
   pub: { publicationId: string; version: number }
 ): Promise<string[]> {
-  const roll = (await db.query(`select s.student_id from students s where s.school_id = $1 and s.class_id = $2 and ${ON_ROLL} order by ${ROLL_ORDER}`, [schoolId, classId])).rows as { student_id: string }[];
+  const roll = await examRoll(db, examId, classId);
   const keys: string[] = [];
   for (const r of roll) {
     const idempotencyKey = reportCardJobKey(examId, classId, r.student_id, pub.version);

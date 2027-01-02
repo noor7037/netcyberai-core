@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { ConsoleTabs, StatStrip, pickTab, type ConsoleTab, type Stat } from '@/components/control/console/Console';
 import { FamilyCountsView } from '@/components/control/apps/FamilyCountsView';
+import { InviteFamiliesCard } from '@/components/control/apps/InviteFamiliesCard';
+import { listInvitations, readInviteOnly } from '@/lib/control/family-invitations';
+import { siteUrl } from '@/lib/site-config';
 import { PlusOpenForm } from '@/components/control/apps/PlusOpenForm';
 import { VoiceAllowanceForm } from '@/components/control/apps/VoiceAllowanceForm';
 import { DrawDailyForm } from '@/components/control/apps/DrawDailyForm';
@@ -23,12 +26,13 @@ import { controlHeader } from '@/lib/nav/control-sections';
 // family.control_counts(), the only door Control has to family data; no name, child, answer or email is read. Below
 // them, the two lists of subjects Control holds: open to every child (C298), and checked explanations only (C300);
 // whether Family Plus is open to every family for a pilot (C337); the daily voice allowance per family (C388); and the
-// Draw tab's new drawings per child per day (C513). A
+// Draw tab's new drawings per child per day (C513).
+// "Who can join" (C694): the switch and the invited emails; the emails are read only after the authenticator (aal2). A
 // link leads to the people who use the app (C230-V, /control/family/people).
 
 export const dynamic = 'force-dynamic';
 
-const FAMILY_TABS = ['overview', 'tutors', 'subjects', 'limits'] as const;
+const FAMILY_TABS = ['overview', 'join', 'tutors', 'subjects', 'limits'] as const;
 const count = (n: number) => n.toLocaleString('en-IN');
 
 export default async function ControlFamilyPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
@@ -42,6 +46,11 @@ export default async function ControlFamilyPage({ searchParams }: { searchParams
   const lists = data?.lists ?? null;
   const tutors = data?.tutors ?? null;
   const tab = pickTab(searchParams?.tab, FAMILY_TABS);
+  const strong = session?.aal === 'aal2';
+  const join = session && strong && tab === 'join' ? await withTenantContext(session, async (db) => ({ inviteOnly: await readInviteOnly(db), list: await listInvitations(db) })) : null;
+  // The ready message carries both languages, whatever the screen's own: the founder sends it to any parent.
+  const address = `${siteUrl}/family`;
+  const message = `${t('en', 'control.family.join.message', { url: address })}\n\n${t('hi', 'control.family.join.message', { url: address })}`;
   const href = (id: (typeof FAMILY_TABS)[number]) => (id === 'overview' ? '/control/family' : `/control/family?tab=${id}`);
   // The numbers on top are the counts the page already reads (family.control_counts): numbers only, no name.
   const stats: Stat[] = counts
@@ -57,6 +66,7 @@ export default async function ControlFamilyPage({ searchParams }: { searchParams
   const tutorsOff = tutors ? tutors.filter((x) => !x.enabled).length : 0;
   const tabs: ConsoleTab[] = [
     { id: 'overview', label: t(lang, 'control.family.tab.overview') },
+    { id: 'join', label: t(lang, 'control.family.tab.join') },
     { id: 'tutors', label: t(lang, 'control.family.tab.tutors'), count: tutorsOff, tone: 'watch' },
     { id: 'subjects', label: t(lang, 'control.family.tab.subjects') },
     { id: 'limits', label: t(lang, 'control.family.tab.limits') },
@@ -81,6 +91,14 @@ export default async function ControlFamilyPage({ searchParams }: { searchParams
         {lists && (
           // The forms' words, picked here (C401): the page never carries the whole message table.
           <WordsProvider words={pageWords(lang, '/control/family')}>
+            {tab === 'join' &&
+              (join ? (
+                <InviteFamiliesCard inviteOnly={join.inviteOnly} initial={join.list} message={message} />
+              ) : (
+                <p data-join-need-aal2 className="rounded-md border border-slate/20 bg-off-white px-3 py-2 text-sm font-semibold text-slate">
+                  {t(lang, 'control.family.join.needAal2')}
+                </p>
+              ))}
             {tab === 'tutors' && tutors && <TutorsPanel initial={tutors} lang={lang} />}
             {tab === 'subjects' && (
               <div className="grid gap-4 lg:grid-cols-2 lg:items-start">

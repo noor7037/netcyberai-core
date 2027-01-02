@@ -37,7 +37,8 @@ const SAFETY: string[] = [
   'Voice recordings and homework photos are read once and not kept. Tutor chats are deleted after 90 days, or sooner if you clear them.',
 ];
 
-const START: string[] = ['Sign in with the code we send to your email.', 'Read what is kept, and agree.', 'Set your parent PIN.', 'Add your child: first name, class, board and language.'];
+// Only invited families open a new account while the switch in Control is on (C694).
+const START: string[] = ['Ask us for an invitation: TopperRoot is open to invited families for now.', 'Sign in with the code we send to your email.', 'Read what is kept, and agree.', 'Set your parent PIN.', 'Add your child: first name, class, board and language.'];
 
 const FAQS: FaqItem[] = [
   { question: 'Does my child’s school have to use SchoolingRoot?', answer: 'No. TopperRoot works on its own for any family. If the school uses SchoolingRoot, a one-time code from the office adds the school’s day to the app.' },
@@ -79,7 +80,7 @@ export default function TopperRootPage() {
                 Put it on your phone
               </Button>
             </div>
-            <p className="text-ink">Sign in with your email. No password to remember and no card asked.</p>
+            <p className="text-ink">Open to invited families for now. Sign in with your email: no password to remember and no card asked.</p>
           </div>
           <FamilyApp />
         </Container>

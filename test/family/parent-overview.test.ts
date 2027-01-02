@@ -109,7 +109,7 @@ describe('the parent area overview and the school', () => {
     const [school, ...rest] = await overviewOf(CONNECTED);
     expect(rest).toEqual([]);
     expect(school.schoolName).toBe('DAV Public School');
-    expect(school.children).toEqual([{ studentId: S1, name: 'Aarav Kumar', attendance: { present: 1, marked: 2 }, dueMinor: 250000, results: 0, homeworkDue: 1 }]);
+    expect(school.children).toEqual([{ studentId: S1, name: 'Aarav Kumar', left: false, attendance: { present: 1, marked: 2 }, dueMinor: 250000, results: 0, homeworkDue: 1 }]);
   });
 
   it('a standalone family’s overview carries no school numbers', async () => {

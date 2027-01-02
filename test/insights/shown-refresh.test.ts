@@ -100,9 +100,11 @@ describe('a list drawn above a screen is read again after a change made in the s
     for (const [file, calls] of [
       ['src/components/fees/FeesVerifyView.tsx', 2],
       ['src/components/fees/FeesCollectView.tsx', 2],
+      ['src/components/fees/FeeAdvance.tsx', 1], // money given back, or a give-back undone (C697)
       ['src/components/fees/FeesBankView.tsx', 2],
       ['src/components/fees/FeesRecoveryView.tsx', 1],
-      ['src/components/fees/FeesDuesView.tsx', 2],
+      ['src/components/fees/FeesDuesView.tsx', 3], // dues raised, RTE tagged, one due corrected (C695)
+      ['src/components/fees/FeeCorrections.tsx', 1],
     ] as const) {
       const text = read(file);
       expect(text, file).toContain('const feesChanged = useFeesChanged();');

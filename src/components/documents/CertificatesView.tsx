@@ -17,6 +17,7 @@ import { certificatesPdf } from '@/lib/documents/pdf';
 import { minorToRupees } from '@/lib/fees/money';
 import type { MessageKey } from '@/lib/i18n';
 import { downloadBlob } from '@/lib/pdf/browser';
+import { LeaveOffer } from '@/components/students/LeaveSchool';
 
 // Documents and certificates (docs/28 row 10e, C228). Issue a certificate from the record for one child or a class,
 // behind the fee clearance (for the types the school's Documents settings ask it for, C232 part A) or the principal's
@@ -35,12 +36,12 @@ const HELD = ['blocked_pilot', 'blocked_consent', 'blocked_budget', 'blocked_qui
 type Note = { ok: boolean; text: string };
 type Printable = { list: IssuedForPrint[]; marks: Marks & { unavailable: string[] } };
 
-export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'register' | 'setup' }) {
+export function CertificatesView({ part = 'issue', initialClassId = '' }: { part?: 'issue' | 'register' | 'setup'; initialClassId?: string }) {
   const { t, tCount, lang } = useT();
   const [home, setHome] = useState<CertificateHome | null>(null);
   const [failed, setFailed] = useState<'failed' | 'notYours' | null>(null);
   const [type, setType] = useState<CertificateType>('transfer');
-  const [classId, setClassId] = useState('');
+  const [classId, setClassId] = useState(initialClassId);
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [roster, setRoster] = useState<RosterChild[] | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
@@ -54,6 +55,8 @@ export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'registe
   const [numbering, setNumbering] = useState<{ prefix: string; startAt: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<Note | null>(null);
+  // Children given a transfer certificate while still on the roll: marking them as left is offered, never done by itself (C700).
+  const [stillHere, setStillHere] = useState<{ ids: string[]; leftOn: string } | null>(null);
 
   const get = async <T,>(query: string): Promise<T | null> => {
     const res = await fetch(`/api/app/documents/certificates${query}`, { cache: 'no-store' }).catch(() => null);
@@ -82,6 +85,7 @@ export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'registe
   useEffect(() => {
     void loadHome();
     void loadRegister('', '');
+    if (initialClassId) void loadRoster(type, initialClassId);
   }, [loadHome, loadRegister]);
 
   const refused = (status: number | undefined, body: Record<string, unknown>): string => {
@@ -151,6 +155,8 @@ export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'registe
       if (!body) return;
       const got = body as unknown as IssueOutcome;
       setOutcome(got);
+      const onRoll = got.issued.map((x) => x.studentId).filter((id) => ['active', 'pending_consent'].includes(roster?.find((c) => c.student_id === id)?.status ?? ''));
+      setStillHere(type === 'transfer' && onRoll.length ? { ids: onRoll, leftOn: typed.lastAttendance || home!.today } : null);
       setNote({ ok: true, text: [tCount('crt.issue.done', got.issued.length), got.held.length ? tCount('crt.issue.held', got.held.length) : '', got.duplicates.length ? tCount('crt.issue.dup', got.duplicates.length) : ''].filter(Boolean).join(' ') });
       await loadRoster(type, classId);
       await loadRegister(regType, regClass);
@@ -258,12 +264,12 @@ export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'registe
           <InfoTip>{t('crt.issue.how')}</InfoTip>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Select id="crt-type" label={t('crt.type.label')} value={type} onChange={(e) => { const ty = e.target.value as CertificateType; setType(ty); setTyped({}); setOutcome(null); void loadRoster(ty, classId); }}>
+          <Select id="crt-type" label={t('crt.type.label')} value={type} onChange={(e) => { const ty = e.target.value as CertificateType; setType(ty); setTyped({}); setOutcome(null); setStillHere(null); void loadRoster(ty, classId); }}>
             {CERT_TYPES.map((ty) => (
               <option key={ty} value={ty}>{typeName(ty)}</option>
             ))}
           </Select>
-          <Select id="crt-class" label={t('crt.class.label')} value={classId} onChange={(e) => { setClassId(e.target.value); setOutcome(null); void loadRoster(type, e.target.value); }}>
+          <Select id="crt-class" label={t('crt.class.label')} value={classId} onChange={(e) => { setClassId(e.target.value); setOutcome(null); setStillHere(null); void loadRoster(type, e.target.value); }}>
             <option value="">{t('crt.class.choose')}</option>
             {home.classes.map((c) => (
               <option key={c.class_id} value={c.class_id}>{c.name}</option>
@@ -359,6 +365,7 @@ export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'registe
           </>
         ) : null}
 
+        {outcome && stillHere && <LeaveOffer key={stillHere.ids.join()} ids={stillHere.ids} leftOn={stillHere.leftOn} onDone={() => void loadRoster(type, classId)} />}
         {outcome && (
           <div data-certificates-outcome className="flex flex-col gap-2 rounded-md bg-off-white px-3 py-2">
             {outcome.aadhaar.map((id) => (

@@ -156,7 +156,7 @@ async function bookedParents(db: Sql, schoolId: string, ptmId: string, onlyUnrem
   const rows = (await db.query(
     `select b.booking_id, b.parent_id, p.phone, u.display_name as teacher, sl.starts_at,
             (select s.student_id from parent_student_map m join students s on s.school_id = m.school_id and s.student_id = m.student_id join classes c on c.school_id = s.school_id and c.class_id = s.class_id
-              where m.school_id = b.school_id and m.parent_id = b.parent_id and c.class_id = any(e.class_ids)
+              where m.school_id = b.school_id and m.parent_id = b.parent_id and s.status in ('active', 'pending_consent') and c.class_id = any(e.class_ids)
                 and (c.class_teacher_id = b.teacher_id or exists (select 1 from timetable_entries t where t.school_id = c.school_id and t.class_id = c.class_id and t.teacher_user_id = b.teacher_id))
               order by s.name, s.student_id limit 1) as student_id
        from ptm_bookings b join ptm_events e on e.ptm_id = b.ptm_id join ptm_slots sl on sl.slot_id = b.slot_id join parents p on p.parent_id = b.parent_id join users u on u.user_id = b.teacher_id

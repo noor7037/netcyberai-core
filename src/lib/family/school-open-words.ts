@@ -6,7 +6,7 @@ import { SCHOOL_PTM_KEYS } from './school-ptm-keys';
 // The words of the school's page without the parent PIN (C685, src/app/(family)/family/(app)/school), read on the server.
 export const OPEN_SCHOOL_KEYS: MessageKey[] = [
   'fam.tab.home', 'fam.home.whoIsLearning', 'fam.school.title', 'fam.school.openNone', 'fam.school.openNotMatched', 'fam.school.openWaiting', 'fam.school.openRest', 'fam.school.openConnect',
-  'fam.school.today', 'fam.school.present', 'fam.school.mark.present', 'fam.school.mark.absent', 'fam.school.mark.late', 'fam.school.mark.leave', 'fam.school.mark.none',
+  'c712.left.on', 'c712.left.noDate', 'fam.school.today', 'fam.school.present', 'fam.school.mark.present', 'fam.school.mark.absent', 'fam.school.mark.late', 'fam.school.mark.leave', 'fam.school.mark.none',
   'fam.school.pulse', 'fam.school.pulseNone', 'fam.school.pulseFor', 'fam.school.pulseUnderstood', 'fam.school.pulseNeedsHelp', 'fam.school.pulseAnswered',
   'fam.school.pulseHelpNote', 'fam.school.pulseReadOnly', 'fam.school.pulseClosed', 'fam.school.saveError',
   'fam.school.homework', 'fam.school.homeworkNone', 'fam.school.homeworkDue', 'fam.school.homeworkDone',

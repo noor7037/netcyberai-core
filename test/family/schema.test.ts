@@ -184,6 +184,7 @@ describe('sign-in codes', () => {
     expect(await code('redeem_code', 'sign_in', hex('2'), hex('a'))).toBe('locked');
 
     expect(await code('issue_code', 'sign_in', hex('3'), hex('c'), hex('9'))).toBe('ok');
+    await db.pg.query(`insert into control.family_invitations (email, invited_by) values ('new.parent@example.org', gen_random_uuid())`); // C694: a new account needs an invitation
     const first = await asFamily(null, async (tx) => (await tx.query(`select * from family.sign_in('new.parent@example.org', $1, $2)`, [hex('3'), hex('c')])).rows[0]);
     expect(first.outcome).toBe('ok');
     expect(first.is_new).toBe(true);

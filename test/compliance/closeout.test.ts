@@ -263,7 +263,7 @@ describe('B3: the CPI and the filing deadline, entered with their source and the
     expect(await as(principal, (c) => saveForm6Figure(c, actor(principal), 'IN-HR', { figure: 'cpi', percent: '4.85', source: SOURCE, readOn: YESTERDAY }))).toEqual({ ok: false, reason: 'unchanged' });
     expect(await as(admin, (c) => saveForm6Figure(c, actor(admin), 'IN-HR', { figure: 'deadline', deadline: '2027-02-01', source: 'https://education.example.invalid/notice/form-6', readOn: TODAY }))).toEqual({ ok: true, figure: 'deadline', cleared: false });
     const a = await advisory(accountant);
-    expect(a).toMatchObject({ cpiState: 'within_advisory', cpiPercent: 4.85, permissibleIncreasePercent: 9.85, cpiSource: SOURCE, cpiReadOn: YESTERDAY, cpiRecordedBy: 'Priya Principal', filingDeadline: '2027-02-01', filingDeadlineReadOn: TODAY, filingDeadlineRecordedBy: 'Asif Admin', deadlineState: 'before_deadline' });
+    expect(a).toMatchObject({ cpiState: 'no_comparison', cpiPercent: 4.85, permissibleIncreasePercent: 9.85, cpiSource: SOURCE, cpiReadOn: YESTERDAY, cpiRecordedBy: 'Priya Principal', filingDeadline: '2027-02-01', filingDeadlineReadOn: TODAY, filingDeadlineRecordedBy: 'Asif Admin', deadlineState: 'before_deadline' });
     expect(a.cpiRecordedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     // The desk's panel shows the source's site as the link, the day read and who entered it.
     const html = renderToStaticMarkup(createElement(Form6Panel, { initial: a, canEnter: true }));

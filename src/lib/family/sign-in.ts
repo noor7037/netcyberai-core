@@ -99,15 +99,17 @@ export async function requestCode(
 
 export type SignInResult =
   | { status: 'ok'; accountId: string; tokenVersion: number; isNew: boolean }
-  | { status: 'wrong' | 'locked' | 'expired' | 'none' };
+  | { status: 'wrong' | 'locked' | 'expired' | 'none' | 'not_invited' };
 
-// Check a sign-in code; only a right one opens (or makes) the account for this same email.
+// Check a sign-in code; only a right one opens (or makes) the account for this same email. A new account is made only
+// for an invited email (C694, the database decides); the store's review address is the one the server vouches for.
 export async function signInWithCode(email: string, code: string, run: <T>(fn: (db: Db) => Promise<T>) => Promise<T> = withFamilyGate as never): Promise<SignInResult> {
   return run(async (db) => {
-    const { rows } = await db.query(`select outcome, account_id, token_version, is_new from family.sign_in($1, $2, $3)`, [email, emailKey(email), codeKey(email, 'sign_in', code)]);
+    const known = reviewCodeFor(email, 'sign_in') !== null;
+    const { rows } = await db.query(`select outcome, account_id, token_version, is_new from family.sign_in($1, $2, $3, $4)`, [email, emailKey(email), codeKey(email, 'sign_in', code), known]);
     const r = rows[0] ?? {};
     if (r.outcome === 'ok') return { status: 'ok', accountId: String(r.account_id), tokenVersion: Number(r.token_version), isNew: r.is_new === true };
-    const status = ['wrong', 'locked', 'expired', 'none'].includes(String(r.outcome)) ? (String(r.outcome) as 'wrong') : 'none';
+    const status = ['wrong', 'locked', 'expired', 'none', 'not_invited'].includes(String(r.outcome)) ? (String(r.outcome) as 'wrong') : 'none';
     return { status };
   });
 }

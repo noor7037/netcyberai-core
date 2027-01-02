@@ -3,7 +3,7 @@ import { appSessionSecret } from '@/lib/auth/env';
 import { writeAuditLog } from '@/lib/audit/log';
 import type { SchoolCheckedPaper } from '@/lib/contracts/school-link';
 import { EXAM_RUNNERS } from '@/lib/exams/exams';
-import type { Mark, MarkKind, PaperComponent } from '@/lib/exams/papers';
+import { ON_ROLL, type Mark, type MarkKind, type PaperComponent } from '@/lib/exams/papers';
 import { publicationInForce } from '@/lib/exams/publish';
 import { childResult, type ResultPaper, type Shown } from '@/lib/exams/results';
 import type { GradingScheme } from '@/lib/exams/scheme';
@@ -69,13 +69,13 @@ export async function recordsConsented(db: Sql, schoolId: string, studentId: str
 
 // The office makes a child's link for the publication in force of the exam for the class. The key is returned once;
 // a second live link for the same child and publication is refused (`exists`), so a family never holds two that open;
-// after MAX_LINKS (ended ones counted) no more is made (`limit`). A child on the class's roll only, whose records the
+// after MAX_LINKS (ended ones counted) no more is made (`limit`). One of the exam's children of the class still at the school only, whose records the
 // school holds consent for. The database numbers the link.
 export async function makeReportLink(db: Sql, actor: Actor, examId: string, classId: string, studentId: string, newRef: () => string = () => randomBytes(32).toString('base64url')): Promise<MakeLinkResult> {
   if (!EXAM_RUNNERS.includes(actor.role)) return { ok: false, reason: 'not_allowed' };
   if (![examId, classId, studentId].every(isUuid)) return { ok: false, reason: 'not_found' };
   const child = (
-    await db.query(`select 1 from students where school_id = $1 and student_id = $2 and class_id = $3 and status in ('active', 'pending_consent')`, [actor.schoolId, studentId, classId])
+    await db.query(`select 1 from students s where s.school_id = $1 and s.student_id = $2 and ${ON_ROLL} and public.exam_has_child($1, $3, $4, $2)`, [actor.schoolId, studentId, examId, classId])
   ).rows[0];
   if (!child) return { ok: false, reason: 'not_found' };
   if (!(await recordsConsented(db, actor.schoolId, studentId))) return { ok: false, reason: 'no_consent' };
