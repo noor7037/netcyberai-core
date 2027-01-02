@@ -41,7 +41,7 @@ export function ControlDashboardView({ data, schoolsTable, now = new Date(), lan
         <KpiTile tone="turquoise" icon="student" tile={{ kind: 'kpi', id: 'students', label: 'Students', value: total(data.totalStudents), unit: 'count', drillHref: '/control/schools' }} />
         <KpiTile tone="grape" icon="staff" tile={{ kind: 'kpi', id: 'staff', label: 'Teaching staff', value: total(data.totalStaff), unit: 'count', drillHref: '/control/users' }} />
         {/* Parents' fees across live schools. No link: Control has no screen that lists them, and Billing & Plans is NetCyberAI's own subscription money, a different thing (C204). */}
-        <KpiTile tone="tangerine" icon="fees" tile={{ kind: 'kpi', id: 'fees', label: 'Fees marked paid', value: total(data.feesCollectedMinor), unit: 'inr_paise' }} />
+        <KpiTile tone="tangerine" icon="fees" tile={{ kind: 'kpi', id: 'fees', label: 'Fees received', value: total(data.feesCollectedMinor), unit: 'inr_paise' }} />
       </section>
 
       <AttentionList items={attention} allClear={fromTest > 0 ? 'No ticket from a live school is open or in progress.' : 'No support ticket is open or in progress.'} />
@@ -67,7 +67,7 @@ export function ControlDashboardView({ data, schoolsTable, now = new Date(), lan
             <p className="px-1 text-sm text-slate">
               {data.totalComms.toLocaleString('en-IN')} messages logged in the last 30 days
               {data.deliveryRate !== null && `; ${data.deliveryRate}% delivered or read`}
-              {data.blocked > 0 && `; ${data.blocked.toLocaleString('en-IN')} held back by the consent, pilot or budget safeguards`}. Fees still pending or overdue: ₹{(data.feesDueMinor / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}.
+              {data.blocked > 0 && `; ${data.blocked.toLocaleString('en-IN')} held back by the consent, pilot or budget safeguards`}. Fees still to come in: ₹{(data.feesDueMinor / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}.
             </p>
           )}
         </div>

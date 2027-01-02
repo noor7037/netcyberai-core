@@ -15202,7 +15202,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.ins.kpi.homework.note': '{checked} में से {done} जाँचे गए',
   'control.ins.kpi.fees': 'फ़ीस जमा',
   'control.ins.kpi.fees.overdue': '{amount} बकाया',
-  'control.ins.kpi.fees.note': '{paid} जमा दर्ज',
+  'control.ins.kpi.fees.note': '{paid} मिले',
   'control.ins.kpi.schools': 'लाइव स्कूल',
   'control.ins.kpi.schools.note': '{n} जुड़ रहे हैं, {students} छात्र',
   'control.ins.tabs.aria': 'डैशबोर्ड के हिस्से',

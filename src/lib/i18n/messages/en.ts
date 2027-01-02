@@ -15216,7 +15216,7 @@ export const en = {
   'control.ins.kpi.homework.note': '{done} of {checked} checked',
   'control.ins.kpi.fees': 'Fees collected',
   'control.ins.kpi.fees.overdue': '{amount} overdue',
-  'control.ins.kpi.fees.note': '{paid} marked paid',
+  'control.ins.kpi.fees.note': '{paid} received',
   'control.ins.kpi.schools': 'Live schools',
   'control.ins.kpi.schools.note': '{n} onboarding, {students} students',
   'control.ins.tabs.aria': 'Dashboard views',

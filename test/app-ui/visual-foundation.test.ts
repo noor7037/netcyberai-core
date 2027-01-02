@@ -304,7 +304,7 @@ describe('the live dashboards', () => {
     expect(html).toContain('Live schools');
     expect(html).toContain('The totals count live schools only. 1 test school is listed below and not counted.');
     expect(html).toContain('560 of 590 students are active with consent recorded');
-    expect(html).toContain('Fees marked paid');
+    expect(html).toContain('Fees received');
   });
 
   it('control, no live school yet: every total says "No data yet"; no number is borrowed from a test school', () => {
