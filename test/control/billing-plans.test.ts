@@ -555,6 +555,7 @@ describe('recording a payment', () => {
     const bare = s(58);
     await db.pg.query(`insert into schools (school_id, name, jurisdiction) values ($1, 'On no plan', 'IN-HR')`, [bare]);
     expect(await pay({}, bare)).toEqual({ ok: false, reason: 'no_plan' });
+    await db.pg.query(`delete from retention_policy where school_id = $1`, [bare]);
     await db.pg.query(`delete from schools where school_id = $1`, [bare]);
   });
 

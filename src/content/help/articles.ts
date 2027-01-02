@@ -643,7 +643,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     steps: [
       { en: 'Open Compliance from the menu.', hi: 'मेनू से Compliance खोलें।' },
       { en: '“Haryana Form 6 fee advisory” says whether that rule applies to your school, and shows the “Filing deadline” when it does.', hi: '“Haryana Form 6 fee advisory” बताता है कि वह नियम आपके स्कूल पर लागू है या नहीं, और लागू होने पर “Filing deadline” दिखाता है।' },
-      { en: '“Data retention” lists each kind of record and how long it is kept before it is removed.', hi: '“Data retention” में हर तरह का रिकॉर्ड और उसे हटाने से पहले रखने की अवधि दी है।' },
+      { en: '“How long records are kept” is your school’s own rule for each kind of record. Change the years, or leave a box empty to keep that kind for good. No record is deleted because of a rule.', hi: '“How long records are kept” में हर तरह के रिकॉर्ड के लिए आपके स्कूल का अपना नियम है। साल बदलें, या हमेशा रखने के लिए खाली छोड़ दें। नियम की वजह से कोई रिकॉर्ड डिलीट नहीं होता।' },
       { en: '“Support access to this school” lists each time SchoolingRoot staff viewed your data, with the time and the reason given first.', hi: '“Support access to this school” में हर वह बार दर्ज है जब SchoolingRoot के स्टाफ़ ने आपका डेटा देखा, समय और पहले दिए गए कारण के साथ।' },
     ],
     tips: [

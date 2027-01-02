@@ -1,34 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { InfoTip } from '@/components/app-ui/InfoTip';
 import type { Form6Advisory as Advisory } from '@/lib/compliance/form6';
 import { Badge } from '@/components/ui/Badge';
-import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
 import { useT } from '@/components/app-shell/LangContext';
-
-interface RetentionPolicyRow {
-  policy_id: string;
-  category: string;
-  retention_years: number | null;
-  notes: string | null;
-}
-
-const CATEGORY_LABELS: Record<string, string> = {
-  financial: 'Financial records',
-  academic_record: 'Academic records',
-  attendance: 'Attendance',
-  communication_log: 'Communication logs',
-  audit_trail: 'Audit trail',
-  capture_document: 'Uploaded documents',
-  pulse_message: 'Pulse message logs',
-  consent_record: 'Consent records',
-};
+import { RetentionRules } from './RetentionRules';
 
 export function ComplianceView({ canManage }: { canManage: boolean }) {
   const [advisory, setAdvisory] = useState<Advisory | null>(null);
-  const [policies, setPolicies] = useState<RetentionPolicyRow[] | null>(null);
   const toast = useToast();
   const { t } = useT();
 
@@ -37,10 +17,6 @@ export function ComplianceView({ canManage }: { canManage: boolean }) {
       .then((r) => r.json())
       .then(setAdvisory)
       .catch(() => setAdvisory(null));
-    fetch('/api/app/compliance/retention')
-      .then((r) => r.json())
-      .then((b) => setPolicies(b.policies))
-      .catch(() => setPolicies([]));
   }, []);
 
   async function toggleMute() {
@@ -56,21 +32,6 @@ export function ComplianceView({ canManage }: { canManage: boolean }) {
     }
     setAdvisory((prev) => (prev ? { ...prev, advisoryMuted: !prev.advisoryMuted } : prev));
     toast.show('Setting recorded', 'success');
-  }
-
-  async function updateRetention(category: string, retentionYears: number | null) {
-    const res = await fetch('/api/app/compliance/retention', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ category, retentionYears }),
-    });
-    if (!res.ok) {
-      toast.show('Could not update', 'danger');
-      return;
-    }
-    const updated = await res.json();
-    setPolicies((prev) => (prev ? prev.map((p) => (p.category === category ? updated : p)) : prev));
-    toast.show('Retention updated', 'success');
   }
 
   return (
@@ -136,41 +97,7 @@ export function ComplianceView({ canManage }: { canManage: boolean }) {
         )}
       </section>
 
-      <section className="rounded-lg border border-slate/10 p-4">
-        <h2 className="mb-2 text-base font-semibold text-slate">Data retention</h2>
-        {policies === null ? (
-          <p className="text-sm text-slate/70">Loading…</p>
-        ) : (
-          <ul className="flex flex-col gap-2 text-sm">
-            {policies.map((p) => (
-              <li key={p.policy_id} className="flex flex-wrap items-center gap-x-1 gap-y-2 rounded-md border border-slate/10 p-3">
-                {canManage ? (
-                  <div className="w-full max-w-xs">
-                    <Input
-                      id={`retention-${p.category}`}
-                      type="number"
-                      min={1}
-                      label={CATEGORY_LABELS[p.category] ?? p.category}
-                      defaultValue={p.retention_years ?? ''}
-                      placeholder="Indefinite"
-                      onBlur={(e) => {
-                        const val = e.currentTarget.value.trim();
-                        updateRetention(p.category, val === '' ? null : Number(val));
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <>
-                    <p className="font-medium text-slate">{CATEGORY_LABELS[p.category] ?? p.category}</p>
-                    <span className="ml-auto text-slate">{p.retention_years == null ? 'Indefinite' : `${p.retention_years}y`}</span>
-                  </>
-                )}
-                {p.notes && <InfoTip label={CATEGORY_LABELS[p.category] ?? p.category}>{p.notes}</InfoTip>}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <RetentionRules canManage={canManage} />
     </div>
   );
 }
