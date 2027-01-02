@@ -5655,6 +5655,58 @@ const certificatesScreen = async (page) => {
   };
   await page.evaluate(() => window.scrollTo(0, 0));
 };
+// C700: a child leaves or comes back. The dialog with what is still owed, the page of a child who left, bring back, the
+// offer after a transfer certificate, and the list of those who left. Each puts the seed back as it was.
+let c700Fees = [];
+const c700Reset = async () => {
+  await clearCertificates();
+  await db.pg.query(`delete from student_departures where school_id = $1`, [SCHOOL]);
+  await db.pg.exec(`alter table students disable trigger user`);
+  await db.pg.query(`update students set status = 'active', left_on = null where school_id = $1 and student_id = any($2::uuid[])`, [SCHOOL, [CERT_AARAV, CERT_MEERA]]);
+  await db.pg.exec(`alter table students enable trigger user`);
+  for (const f of c700Fees) await db.pg.query(`update fees_ledger set status = $3::fee_status where school_id = $1 and fee_id = $2`, [SCHOOL, f.fee_id, f.status]);
+  c700Fees = [];
+};
+const c700MarkLeft = async (page) => {
+  const res = await page.evaluate(async (ids) => (await fetch('/api/app/students/left', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentIds: ids, leftOn: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()), reason: 'another_school' }) })).status, [CERT_AARAV]);
+  if (res !== 200) throw new Error(`mark left answered ${res}`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-student-left]').waitFor({ timeout: 20000 });
+};
+const childLeftDialog = async (page) => {
+  c700Fees = (await db.pg.query(`select fee_id, status::text as status from fees_ledger where school_id = $1 and student_id = $2`, [SCHOOL, CERT_AARAV])).rows;
+  await db.pg.query(`update fees_ledger set status = 'pending' where school_id = $1 and student_id = $2`, [SCHOOL, CERT_AARAV]);
+  await page.locator('[data-mark-left]').click();
+  await page.selectOption('#leaveReason', 'another_school');
+  await page.locator('[data-mark-left-owes]').waitFor({ timeout: 20000 });
+};
+const childLeftPage = c700MarkLeft;
+const childLeftBack = async (page) => {
+  await c700MarkLeft(page);
+  await page.locator('[data-bring-back]').click();
+  await page.locator('#backClass option').first().waitFor({ state: 'attached', timeout: 20000 });
+};
+const childLeftCertificate = async (page) => {
+  await page.locator('[data-certificates-issue]').waitFor({ timeout: 20000 });
+  await page.selectOption('#crt-class', { label: '5-A' });
+  await page.locator('[data-certificates-roster]').waitFor({ timeout: 20000 });
+  await page.locator('#crt-reason').fill(CERT_REASON);
+  await page.locator(`#crt-child-${CERT_AARAV}`).check();
+  await page.locator('[data-certificates-issue-button]').click();
+  await page.locator('[data-leave-offer]').waitFor({ timeout: 30000 });
+  await page.locator('[data-leave-offer]').scrollIntoViewIfNeeded();
+};
+const childLeftList = async (page) => {
+  await c700MarkLeftFromList(page);
+  await page.locator('[data-strip-item="left"], button:has-text("Left")').first().click();
+  await page.locator('text=Went to another school >> visible=true').first().waitFor({ timeout: 20000 });
+};
+const c700MarkLeftFromList = async (page) => {
+  const res = await page.evaluate(async (ids) => (await fetch('/api/app/students/left', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentIds: ids, leftOn: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()), reason: 'another_school' }) })).status, [CERT_AARAV, CERT_MEERA]);
+  if (res !== 200) throw new Error(`mark left answered ${res}`);
+  await page.reload({ waitUntil: 'networkidle' });
+};
+
 // W21-M7: the office's requests for certificates: a TC the family asked for in the Family app, held for fees, and a
 // bonafide the office asked for, waiting to be issued.
 const certificateRequestsScreen = async (page) => {
@@ -6816,7 +6868,7 @@ const labRunOpen = async (page) => {
 };
 const labDone = async () => {
   await clearLab(db);
-  if (labSeen?.cells !== 4 || labSeen.models !== 2) throw new Error(`the Quality Lab on the screen: ${JSON.stringify(labSeen)}`);
+  if (labSeen?.cells !== 6 || labSeen.models !== 2) throw new Error(`the Quality Lab on the screen: ${JSON.stringify(labSeen)}`);
 };
 // g4 end
 // s3 begin
@@ -7162,6 +7214,19 @@ const typeInSearch = (text) => async (page) => {
 const openNew = async (page) => {
   await page.getByRole('button', { name: /^\+?\s*(New|नया)$/ }).click();
   await page.getByRole('menuitem').first().waitFor({ timeout: 5000 });
+};
+// C694: made-up invitations for "Who can join", taken away again after the picture.
+const joinScreenDone = () => db.pg.query(`delete from control.family_invitations where email like '%@example.org'`);
+const joinScreen = async (page) => {
+  await joinScreenDone();
+  await db.pg.query(`insert into control.family_invitations (email, invited_by, created_at) values
+    ('meena.parent@example.org', '${PEOPLE.founder.sub}', now() - interval '3 days'),
+    ('a.very.long.family.address.for.testing@example.org', '${PEOPLE.founder.sub}', now() - interval '1 day'),
+    ('ravi.parent@example.org', '${PEOPLE.founder.sub}', now())`);
+  // The table's trigger fills joined_at from the accounts on insert, so one is marked joined after it.
+  await db.pg.query(`update control.family_invitations set joined_at = now() - interval '2 days' where email = 'meena.parent@example.org'`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-invitations]').waitFor();
 };
 const speak = (language) => async (page) => {
   const drawer = page.locator('[data-shell-drawer]');
@@ -8613,6 +8678,13 @@ const SCREENS = [
   ['principal', 'app-certificates', '/app/documents-id-cards', certificatesScreen, certificatesScreenDone],
   ['principal', 'verify-certificate', `/verify/${VERIFY_TOKEN}`, verifyScreen, verifyScreenDone],
   // p7-10e end
+  // c700 begin
+  ['principal', 'app-c700-mark-left', `/app/students/${CERT_AARAV}`, childLeftDialog, c700Reset],
+  ['principal', 'app-c700-child-left', `/app/students/${CERT_AARAV}`, childLeftPage, c700Reset],
+  ['principal', 'app-c700-bring-back', `/app/students/${CERT_AARAV}`, childLeftBack, c700Reset],
+  ['principal', 'app-c700-certificate-offer', '/app/documents-id-cards?tab=issue', childLeftCertificate, c700Reset],
+  ['principal', 'app-c700-left-list', '/app/students', childLeftList, c700Reset],
+  // c700 end
   // p7-10f begin
   ['principal', 'app-timetable-generator', '/app/timetable/generator', ttgReview, ttgReviewDone],
   ['principal', 'app-timetable-generator-publish', '/app/timetable/generator', ttgPublish, ttgPublishDone],
@@ -8745,6 +8817,9 @@ const SCREENS = [
   // Control → Family: counts only.
   ['founder', 'control-apps', '/control/apps'],
   ['founder', 'control-family', '/control/family'],
+  // Control → Family → Who can join (C694): the switch and a few made-up invitations, one of them joined.
+  ['founder', 'control-family-join', '/control/family?tab=join', joinScreen, joinScreenDone],
+  ['founder', 'control-family-join-hindi', '/control/family?tab=join', async (page) => { await joinScreen(page); await speak('हिन्दी')(page); }, async (page) => { await joinScreenDone(); await backToEnglish(page); }],
   // Control → Family → People (C230-V): the families, for the founder with the authenticator.
   ['founder', 'control-family-people', '/control/family/people'],
   // m1-7 end

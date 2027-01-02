@@ -16,7 +16,7 @@ export interface ConsentSummary {
 // consent_collection) and the onboarding UI's completion meter -- one
 // definition of "complete", not two that could drift apart.
 export async function computeConsentSummary(client: PoolClient, schoolId: string): Promise<ConsentSummary> {
-  const { rows: totalRows } = await client.query(`select count(*)::int as total from students where school_id = $1`, [
+  const { rows: totalRows } = await client.query(`select count(*)::int as total from students where school_id = $1 and status in ('active', 'pending_consent')`, [
     schoolId,
   ]);
   const totalStudents: number = totalRows[0]?.total ?? 0;
@@ -25,7 +25,7 @@ export async function computeConsentSummary(client: PoolClient, schoolId: string
     `select distinct on (cl.student_id, cl.purpose) cl.purpose, cl.granted
      from consent_ledger cl
      join students s on s.student_id = cl.student_id
-     where s.school_id = $1
+     where s.school_id = $1 and s.status in ('active', 'pending_consent')
      order by cl.student_id, cl.purpose, cl.created_at desc`,
     [schoolId]
   );

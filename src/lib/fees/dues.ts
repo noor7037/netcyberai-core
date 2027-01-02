@@ -120,7 +120,16 @@ export async function dueLinesFor(db: PoolClient, schoolId: string, input: { cla
   // Active students and those still waiting for consent (C162): a child owes fees before the parent's consent
   // is recorded; consent governs messages. Read through the billing function, so the list is the same whoever
   // presses the button (the consent gate hides a waiting student's record from the accountant).
-  const students = (await db.query(`select student_id, rte_admission from fee_billing_students() where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent') order by name`, [schoolId, input.classId])).rows as { student_id: string; rte_admission: boolean }[];
+  // A child the office has marked as left owes the months up to their last day; one who came back does not owe a month
+  // they were away for from start to end (C700).
+  const students = (await db.query(
+    `select s.student_id, s.rte_admission from fee_billing_students() s
+      where s.school_id = $1 and s.class_id = $2
+        and (s.status in ('active', 'pending_consent') or exists (select 1 from fee_student_departures() d where d.student_id = s.student_id and d.back_on is null and d.left_on >= $3::date))
+        and not exists (select 1 from fee_student_departures() d where d.student_id = s.student_id and d.left_on < $3::date and d.back_on >= $3::date + interval '1 month')
+      order by s.name`,
+    [schoolId, input.classId, monthStart]
+  )).rows as { student_id: string; rte_admission: boolean }[];
   const ids = students.map((s) => s.student_id);
   // No row means the child was already here.
   const joined = new Map(((await db.query(`select student_id, joined_on::text as joined_on from fee_student_joined() where student_id = any($1::uuid[])`, [ids])).rows as { student_id: string; joined_on: string }[]).map((r) => [r.student_id, r.joined_on]));

@@ -662,6 +662,22 @@ alter table admission_enquiries add column erased_at timestamptz;
 alter table students add column gender text not null default 'not_given';
 -- C696: the day a child joined, which the office's own student routes read and write.
 alter table students add column joined_on date;
+-- C700: the last day of a child who left, and why, which the office's student list reads.
+alter table students add column left_on date;
+create table student_departures (
+  departure_id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references schools(school_id),
+  student_id uuid not null,
+  left_on date not null,
+  reason text not null,
+  back_at timestamptz
+);
+alter table student_departures enable row level security;
+alter table student_departures force row level security;
+create policy student_departures_tenant_isolation on student_departures using (school_id = (current_setting('app.current_tenant_id', true))::uuid);
+create policy student_departures_office on student_departures as restrictive for all using (current_setting('app.current_role', true) = any (array['principal', 'school_admin', 'super_admin']));
+grant select on student_departures to app_user;
+create function public.student_away_on(p_student uuid, p_day date) returns boolean language sql stable security definer set search_path = '' as $$ select exists (select 1 from public.student_departures d where d.student_id = p_student and d.back_at is not null and d.left_on < p_day and (d.back_at at time zone 'Asia/Kolkata')::date > p_day) $$;
 -- The student data check (C222), as My Day counts the requests a guardian has answered and the office has not yet
 -- corrected or closed.
 create table data_check_requests (

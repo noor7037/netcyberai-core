@@ -315,6 +315,7 @@ ALLOWED_PERMISSIVE = (
         ("whatsapp_opt_outs", "whatsapp_opt_outs_tenant_isolation"),
         ("fee_followups", "fee_followups_tenant_isolation"),  # C178: narrowed to the finance roles below
         ("fee_refunds", "fee_refunds_tenant_isolation"),
+        ("student_departures", "student_departures_tenant_isolation"),  # C700: narrowed by the RESTRICTIVE policies below
         ("fee_advance_returns", "fee_advance_returns_tenant_isolation"),  # C697: narrowed by the RESTRICTIVE policies below
         ("fee_head_students", "fee_head_students_tenant_isolation"),  # C696: narrowed by the RESTRICTIVE policies below
         ("fee_corrections", "fee_corrections_tenant_isolation"),  # C695: narrowed by the RESTRICTIVE policies below
@@ -872,6 +873,9 @@ REQUIRED_RESTRICTIVE = {
     ("fee_followups", "fee_followups_as_self"),
     ("fee_refunds", "fee_refunds_finance"),
     ("fee_refunds", "fee_refunds_as_self"),
+    ("student_departures", "student_departures_office"),
+    ("student_departures", "student_departures_as_self"),
+    ("student_departures", "student_departures_no_parent"),
     ("fee_advance_returns", "fee_advance_returns_finance"),
     ("fee_advance_returns", "fee_advance_returns_as_self"),
     ("fee_advance_returns", "fee_advance_returns_office_undoes"),

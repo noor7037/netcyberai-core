@@ -28,6 +28,8 @@ beforeAll(async () => {
   process.env.DATABASE_URL = db.url;
   process.env.DB_POOL_MAX = '1';
   process.env.APP_SESSION_SECRET = 'test-only-secret-for-family-identity-tests-0123456789';
+  // These tests open accounts for many made-up emails: sign-up is left open here; who may join is invite-only.test.ts (C694).
+  await db.pg.query(`insert into control.settings (key, value) values ('family.invite_only', 'false'::jsonb)`);
   R = {
     code: await import('@/app/api/family/auth/code/route'),
     verify: await import('@/app/api/family/auth/verify/route'),

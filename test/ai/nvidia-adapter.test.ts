@@ -35,7 +35,7 @@ describe('NVIDIA NIM: the provider', () => {
     expect(textAdapters().map((a) => a.providerId)).toContain('nvidia');
     expect(nvidiaAdapter.needsKey).toBe(true);
     expect(nvidiaAdapter.needsBaseUrl).toBe(false);
-    expect(nvidiaAdapter.termsNote).toBeNull();
+    expect(nvidiaAdapter.termsNote).toBe('trial_only'); // C699: its free service is for trying models only
     expect(nvidiaAdapter.capabilities).toMatchObject({ text: true, vision: true, stream: true, json: false });
   });
 
