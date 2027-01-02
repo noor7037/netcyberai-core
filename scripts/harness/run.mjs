@@ -38,6 +38,7 @@ import { clearMarking, MK, routeScriptPictures, seedMarking } from './marking-se
 import { markingScreens } from './marking-screens.mjs';
 import { bubbleScreens } from './bubble-screens.mjs';
 import { checkScreens } from './check-screens.mjs';
+import { syllabusUploadScreens } from './syllabus-upload-screens.mjs';
 import { todayClassScreens } from './today-class-screens.mjs';
 import { classConsentScreens } from './class-consent-screens.mjs';
 import { onlineScreens } from './online-screens.mjs';
@@ -8484,6 +8485,7 @@ const SCREENS = [
   ['principal', 'c721-ncert-start', '/app/syllabus', ncertStart(false), ncertPutBack],
   ['principal', 'c721-ncert-start-hindi', '/app/syllabus', async (page) => { await ncertStart(false)(page); await speak('हिन्दी')(page); }, async (page) => { await ncertPutBack(); await backToEnglish(page); }],
   ['principal', 'c721-ncert-copied', '/app/syllabus', ncertStart(true), ncertPutBack],
+  ...syllabusUploadScreens({ db: { get pg() { return db.pg; } }, SCHOOL, CLASS_5A, speak, backToEnglish }),
   ['principal', 'app-settings', '/app/settings', settingsLateFee, settingsLateFeeDone],
   // C347: Exams has settings of its own (AI marking and what families see); shown while the module is on.
   ['principal', 'app-settings-exams', '/app/settings', settingsExams, examsPutBackOnly],

@@ -74,6 +74,7 @@ export type ProfileId =
   | 'students.register_ocr'
   | 'admissions.document_read'
   | 'exams.read_question_paper'
+  | 'academics.syllabus_read'
   | 'school_agent.plan';
 export type Capability = 'text' | 'speech_to_text' | 'moderation' | 'text_to_speech' | 'realtime';
 // `audience`: a family profile counts against the family's daily cap; a school profile's limit is the school's own
@@ -185,6 +186,10 @@ export const PROFILES: readonly AiProfile[] = [
   // photo can show a child's name or hand, so only a provider cleared for children may serve it. It runs on the marking
   // page reader's vision chain until Control gives it its own. Nothing it returns is saved until the teacher saves.
   { id: 'exams.read_question_paper', carriesChildWords: true, capability: 'text', audience: 'school', callMs: 90_000, chainFrom: 'exams.read_pages', needs: ['vision'] },
+  // C722: one page that lists chapters (a book's contents page or a syllabus), read into a draft of the school's own
+  // syllabus that the person checks (src/lib/academics/syllabus-upload.ts). A printed page's titles, never a child's
+  // words; the school's side of family.syllabus_extract, whose providers it starts on. The person waits, a page at a time.
+  { id: 'academics.syllabus_read', carriesChildWords: false, capability: 'text', audience: 'school', callMs: 90_000, needs: ['vision'] },
   // C546: the school agent's planner (src/lib/agent/loop.ts). It reads the school's own data through the school app's
   // routes, as the person asking, and writes a JSON plan of those routes; students reach it as tokens, never by name.
   // It describes children's school records, so only a provider cleared for minors may serve it. It follows

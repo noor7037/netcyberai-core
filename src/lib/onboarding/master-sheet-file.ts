@@ -89,7 +89,7 @@ export function cellText(v: CellValue): string {
   return '';
 }
 
-function gridOf(ws: Worksheet, cap: number): string[][] {
+export function gridOf(ws: Worksheet, cap: number): string[][] {
   const rows: string[][] = [];
   const last = Math.min(ws.actualRowCount > 0 ? ws.rowCount : 0, cap + 40);
   for (let r = 1; r <= last; r++) {
@@ -101,9 +101,29 @@ function gridOf(ws: Worksheet, cap: number): string[][] {
   return rows;
 }
 
-async function exceljs(): Promise<typeof import('exceljs')> {
+export async function exceljs(): Promise<typeof import('exceljs')> {
   const mod = (await import('exceljs')) as unknown as { default?: typeof import('exceljs') };
   return mod.default ?? (mod as unknown as typeof import('exceljs'));
+}
+
+// An .xlsx opened, or why not (the checks above, before exceljs reads a byte). The school's syllabus sheet uses it too (C722).
+export async function openWorkbook(f: SheetUpload): Promise<Workbook | 'macros' | 'file_type' | 'file_too_big' | 'unreadable'> {
+  const lower = f.name.toLowerCase();
+  const isZip = f.bytes.length > 4 && f.bytes.readUInt32LE(0) === 0x04034b50;
+  if (lower.endsWith('.xlsm')) return 'macros';
+  if (!isZip || !lower.endsWith('.xlsx')) return 'file_type';
+  const parts = zipParts(f.bytes);
+  if (!parts) return 'unreadable';
+  if (parts.length > MAX_PARTS || parts.reduce((n, p) => n + p.size, 0) > MAX_UNPACKED) return 'file_too_big';
+  if (parts.some((p) => /vbaProject|\.bin$/i.test(p.name) && !/printerSettings/i.test(p.name))) return 'macros';
+  const ExcelJS = await exceljs();
+  const wb: Workbook = new ExcelJS.Workbook();
+  try {
+    await wb.xlsx.load(f.bytes as unknown as ArrayBuffer, { ignoreNodes: ['dataValidations', 'conditionalFormatting', 'hyperlinks', 'drawing', 'picture'] } as never);
+  } catch {
+    return 'unreadable';
+  }
+  return wb;
 }
 
 // An upload read into tabs. Every file is read; a problem names the file it is in.
@@ -126,29 +146,9 @@ export async function readSheetUpload(files: SheetUpload[]): Promise<ReadSheet> 
       else tabs[tab] = parsed.rows.slice(0, SHEET_ROW_CAP[tab] + 40).map((r) => r.slice(0, MAX_COLS));
       continue;
     }
-    if (lower.endsWith('.xlsm')) {
-      problems.push({ tab: null, code: 'macros', file: f.name });
-      continue;
-    }
-    if (!isZip || !lower.endsWith('.xlsx')) {
-      problems.push({ tab: null, code: 'file_type', file: f.name });
-      continue;
-    }
-    const parts = zipParts(f.bytes);
-    if (!parts || parts.length > MAX_PARTS || parts.reduce((n, p) => n + p.size, 0) > MAX_UNPACKED) {
-      problems.push({ tab: null, code: parts ? 'file_too_big' : 'unreadable', file: f.name });
-      continue;
-    }
-    if (parts.some((p) => /vbaProject|\.bin$/i.test(p.name) && !/printerSettings/i.test(p.name))) {
-      problems.push({ tab: null, code: 'macros', file: f.name });
-      continue;
-    }
-    const ExcelJS = await exceljs();
-    const wb: Workbook = new ExcelJS.Workbook();
-    try {
-      await wb.xlsx.load(f.bytes as unknown as ArrayBuffer, { ignoreNodes: ['dataValidations', 'conditionalFormatting', 'hyperlinks', 'drawing', 'picture'] } as never);
-    } catch {
-      problems.push({ tab: null, code: 'unreadable', file: f.name });
+    const wb = await openWorkbook(f);
+    if (typeof wb === 'string') {
+      problems.push({ tab: null, code: wb, file: f.name });
       continue;
     }
     let any = false;

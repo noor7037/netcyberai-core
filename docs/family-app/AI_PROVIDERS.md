@@ -36,6 +36,7 @@ The existing AI platform (`src/lib/ai/platform.ts`) stays as it is. Each feature
 | `family.homework`: textbook photo | Children | Workers AI (a vision model) | Anthropic first, Workers AI as fallback |
 | `family.voice_input` | Children | Workers AI (Whisper large v3 turbo) | Same |
 | `content.prepare`: the library staff prepare in Control | NetCyberAI staff | Workers AI | Anthropic, or Gemini if Google confirms |
+| `academics.syllabus_read`: a page of a school's own syllabus (C722); carries no child's words | School staff | The services `family.syllabus_extract` uses | Same |
 | `copilot.draft`, `content.syllabus_extract` | Teachers, staff | Workers AI | Anthropic, or Gemini if Google confirms |
 | `parent_ai.home_help` | Parents, inside a school app | Workers AI | Same |
 

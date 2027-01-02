@@ -19,7 +19,7 @@ export function CoverageTable() {
 
   useEffect(() => {
     let live = true;
-    (async () => {
+    const load = async () => {
       const res = await fetch('/api/app/syllabus/coverage').catch(() => null);
       const body = (await res?.json().catch(() => null)) ?? null;
       if (!live) return;
@@ -28,9 +28,13 @@ export function CoverageTable() {
         setTable(body);
         setState('ready');
       }
-    })();
+    };
+    void load();
+    // A syllabus was copied or uploaded on this page (C722): the counts again.
+    window.addEventListener('syllabus-changed', load);
     return () => {
       live = false;
+      window.removeEventListener('syllabus-changed', load);
     };
   }, []);
 

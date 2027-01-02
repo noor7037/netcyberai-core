@@ -10,18 +10,18 @@
 import { isPrePrimary, listChildren, type FamilyChild } from './children';
 import { consentState } from './consent';
 import { isSubject, type Subject } from './subjects';
+import { cleanTitle, MAX_CHAPTERS, MAX_TOPICS, type SyllabusChapter } from '@/lib/contracts/syllabus-draft';
+
+// The reading of a page into titles is shared with the school's own upload (C722).
+export { cleanTitle, draftFromReply, MAX_CHAPTERS, MAX_TOPICS, SYLLABUS_TITLE_MAX } from '@/lib/contracts/syllabus-draft';
+export type { SyllabusChapter } from '@/lib/contracts/syllabus-draft';
 
 type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[]; rowCount?: number | null }> };
 
-export const SYLLABUS_TITLE_MAX = 200;
-export const MAX_CHAPTERS = 60;
-export const MAX_TOPICS = 40; // in one chapter
 export const MAX_PHOTOS = 5; // read into one draft, one request each (the hosting refuses a body over 4.5 MB)
 
 export type SyllabusSource = 'pdf' | 'photos' | 'typed';
 export type SyllabusStatus = 'draft' | 'confirmed';
-// A list as the parent edits it, and as the model's answer becomes a draft: titles only.
-export type SyllabusChapter = { title: string; topics: { title: string }[] };
 // A stored syllabus, each line with its id (the Study page links a topic to Understand by it).
 export type StoredSyllabus = {
   syllabusId: string;
@@ -36,15 +36,6 @@ export type ListProblem = 'empty' | 'too_many' | 'title_bad' | 'bad_request';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: unknown): v is string => typeof v === 'string' && UUID.test(v);
-
-// One line of text, its spaces tidied, no control characters; null when empty or longer than the limit.
-// eslint-disable-next-line no-control-regex
-const CONTROL = /[\u0000-\u001f\u007f-\u009f]/g;
-export function cleanTitle(v: unknown, max = SYLLABUS_TITLE_MAX): string | null {
-  if (typeof v !== 'string') return null;
-  const t = v.replace(CONTROL, ' ').replace(/\s+/g, ' ').trim();
-  return t.length >= 1 && t.length <= max ? t : null;
-}
 
 // The parent's edited list, as the save route receives it: every title must be a real one (a line the parent emptied is
 // refused rather than dropped, so nothing they typed disappears silently), within the limits.
@@ -69,37 +60,6 @@ export function checkChapters(raw: unknown): { ok: true; chapters: SyllabusChapt
     chapters.push({ title, topics });
   }
   return { ok: true, chapters };
-}
-
-// The model's answer for one photo, as a draft: {"chapters": [{"title", "topics": [{"title"}]}]}, chapters inside
-// "units" taken in order. A line without a usable title is dropped with the topics under it; nothing is made up or
-// corrected here (the parent checks every line). null when the answer is not that JSON at all.
-export function draftFromReply(modelText: string): SyllabusChapter[] | null {
-  let parsed: unknown;
-  try {
-    const start = modelText.indexOf('{');
-    const end = modelText.lastIndexOf('}');
-    parsed = start >= 0 && end > start ? JSON.parse(modelText.slice(start, end + 1)) : null;
-  } catch {
-    return null;
-  }
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
-  const root = parsed as { units?: unknown; chapters?: unknown };
-  const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-  const raw = [...list(root.units).flatMap((u) => list((u as { chapters?: unknown } | null)?.chapters)), ...list(root.chapters)];
-  const chapters: SyllabusChapter[] = [];
-  for (const c of raw) {
-    if (chapters.length >= MAX_CHAPTERS) break;
-    const title = cleanTitle((c as { title?: unknown } | null)?.title);
-    if (!title) continue;
-    const topics = list((c as { topics?: unknown } | null)?.topics)
-      .map((t) => cleanTitle((t as { title?: unknown } | null)?.title))
-      .filter((t): t is string => t !== null)
-      .slice(0, MAX_TOPICS)
-      .map((t) => ({ title: t }));
-    chapters.push({ title, topics });
-  }
-  return chapters;
 }
 
 // A PDF's draft, from the lines src/lib/content/pdf-import.ts extractedCatalog() kept (each one's title found on its

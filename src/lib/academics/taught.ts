@@ -133,9 +133,12 @@ export async function addUnits(db: PoolClient, actor: Actor, at: { classId: stri
   return clean.length;
 }
 
-// A unit already used by a lesson stays: the log refers to it.
+// A unit already used by a lesson, a saved note or a test stays: they refer to it (syllabus_units_used, C722).
 export async function removeUnit(db: PoolClient, actor: Actor, unitId: string): Promise<'removed' | 'in_use' | 'not_found'> {
-  const used = await db.query(`select 1 from syllabus_progress where school_id = $1 and unit_id = $2 limit 1`, [actor.schoolId, unitId]);
+  const used = await db.query(
+    `select 1 from syllabus_units u where u.school_id = $1 and u.unit_id = $2 and u.unit_id in (select public.syllabus_units_used(array[u.class_id], array[u.subject_id]))`,
+    [actor.schoolId, unitId]
+  );
   if (used.rows[0]) return 'in_use';
   const gone = await db.query(`delete from syllabus_units where school_id = $1 and unit_id = $2 returning class_id, subject_id, chapter, topic`, [actor.schoolId, unitId]);
   if (!gone.rows[0]) return 'not_found';

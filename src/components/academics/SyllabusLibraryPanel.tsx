@@ -33,7 +33,10 @@ export function SyllabusLibraryPanel() {
   }, []);
 
   useEffect(() => {
-    void load();
+    const again = () => void load();
+    again();
+    window.addEventListener(SYLLABUS_CHANGED, again);
+    return () => window.removeEventListener(SYLLABUS_CHANGED, again);
   }, [load]);
 
   async function copy(only?: Pair, from: 'board' | 'ncert' = only?.status === 'ncert' ? 'ncert' : 'board') {
@@ -47,7 +50,6 @@ export function SyllabusLibraryPanel() {
     }
     setRun(body as Run);
     window.dispatchEvent(new Event(SYLLABUS_CHANGED));
-    void load();
   }
 
   if (!plan || plan.pairs.length === 0) return null;

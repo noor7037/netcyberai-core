@@ -369,6 +369,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'A row that shows “Not recorded” has nothing saved for today yet.', hi: 'जिस पंक्ति में “Not recorded” लिखा है, उसमें आज के लिए अभी कुछ सेव नहीं है।' },
       { en: 'Made a mistake? Tap the right one; the newest choice replaces the earlier one for today.', hi: 'ग़लती हो गई? सही विकल्प पर टैप करें; आज के लिए नया चुनाव पुराने की जगह ले लेता है।' },
       { en: 'To plan the year, open “Syllabus map” in the row, write one topic per line as Chapter | Topic, and press “Add topics”.', hi: 'साल की योजना के लिए पंक्ति में “Syllabus map” खोलें, हर पंक्ति में एक विषय-बिंदु Chapter | Topic के रूप में लिखें, और “Add topics” दबाएँ।' },
+      { en: 'To add a whole syllabus at once, open the “Coverage” tab. Under “Your school’s own syllabus”, photograph the contents page of the book, choose a PDF, fill one spreadsheet for every class, or type it. Check the chapters, then press “Save the syllabus”.', hi: 'पूरा पाठ्यक्रम एक साथ जोड़ने के लिए “Coverage” टैब खोलें। “Your school’s own syllabus” में किताब की विषय-सूची की फ़ोटो लें, PDF चुनें, सभी कक्षाओं की एक स्प्रेडशीट भरें, या टाइप करें। अध्याय जाँचें, फिर “Save the syllabus” दबाएँ।' },
     ],
     tips: [
       { en: 'One tap also fills the classwork log and prepares the day’s message to parents. Nothing is sent to parents yet.', hi: 'एक टैप से कक्षा-कार्य का रजिस्टर भी भरता है और अभिभावकों का दिन का संदेश तैयार होता है। अभी अभिभावकों को कुछ भेजा नहीं जाता।' },
@@ -377,7 +378,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     start: { href: '/app/syllabus', label: { en: 'Taught today', hi: 'Taught today' } },
     related: ['mark-attendance', 'use-my-day', 'raise-a-ticket'],
-    keywords: ['syllabus', 'lesson', 'topic', 'taught', 'academics', 'class log', 'पाठ', 'पढ़ाया', 'सिलेबस', 'aaj kya padhaya'],
+    keywords: ['syllabus', 'state board', 'upload', 'lesson', 'topic', 'taught', 'academics', 'class log', 'पाठ', 'पढ़ाया', 'सिलेबस', 'aaj kya padhaya'],
   },
   {
     slug: 'timetable',

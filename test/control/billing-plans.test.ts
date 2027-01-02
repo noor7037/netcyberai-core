@@ -162,10 +162,11 @@ describe('plans are rows, not code', () => {
     expect(sources).toContain(path.join(ROOT, 'src/demo-fixture/control-entitlements.ts'));
     // Lines that are not about a plan are left out of the search, each by its own words: an option of the "Audit
     // Logging" field in the website showcase's illustrative form is the same everyday word as the first plan's name, and CBSE's
-    // "Mathematics Standard" is a level of a subject (C720).
+    // "Mathematics Standard" is a level of a subject (C720), and "Standard" heads the class column of a school's sheet (C722).
     const NOT_A_PLAN: Record<string, RegExp> = {
       'src/demo-fixture/principal-dashboard.ts': /^.*s\('Audit Logging', \[.*$/gm,
       'src/lib/contracts/subject-names.ts': /^const LEVEL = new Set\(\[.*$/gm,
+      'src/lib/academics/syllabus-upload.ts': /^  class: \['class', 'classname'.*$/gm,
     };
     for (const [file, re] of Object.entries(NOT_A_PLAN)) expect(readFileSync(path.join(ROOT, file), 'utf8').match(re) ?? [], file).toHaveLength(1);
     // The files this slice is made of are in the search, by name.
