@@ -11,8 +11,8 @@ import { DRAW_TEMPLATE_KEYS } from '@/lib/family/draw-template-words';
 import { SKETCH_KEYS } from '@/lib/family/sketch-words';
 import { TUTOR_KEYS } from '@/lib/family/tutor-words';
 import { TUTOR_READS_FILES } from '@/lib/family/tutor-shape';
-import { classSubjects } from '@/lib/family/catalog';
-import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
+import { childSubjects } from '@/lib/family/catalog';
+import { isPrePrimary } from '@/lib/family/children';
 import { openSubjects } from '@/lib/family/learning';
 import { subjectAccess } from '@/lib/family/modules';
 import { photoGate } from '@/lib/family/photo-gate';
@@ -37,10 +37,10 @@ export default async function FamilyDrawPage() {
   const switches = await familyPageRead(page, (db) => readFamilySwitches(db, page.session.accountId));
   if (!switches || !switchOn(switches, 'draw')) redirect('/family');
   const limit = await familyPageRead(page, (db) => readDrawDaily(db));
-  const subjects = await familyPageRead(page, (db) => classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }));
+  const subjects = await familyPageRead(page, (db) => childSubjects(db, child));
   let tutor: { subject: string; tone: string; homework: boolean } | null = null;
   if (!isPrePrimary(child.classLevel) && page.consents.study_core && TUTOR_READS_FILES) {
-    const [subjects, openToAll] = await familyPageRead(page, (db) => Promise.all([classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }), openSubjects(db)]));
+    const [subjects, openToAll] = await familyPageRead(page, (db) => Promise.all([childSubjects(db, child), openSubjects(db)]));
     const subject = child.freeSubject && subjects.includes(child.freeSubject) ? child.freeSubject : subjects[0];
     const photos = subject && subjectAccess(child, subject, openToAll).open ? (await familyPageRead(page, (db) => photoGate(db, page.session.accountId, child))) === null : false;
     if (subject && photos) tutor = { subject, tone: subject, homework: switchOn(switches, 'homework') };

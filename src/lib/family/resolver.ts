@@ -9,7 +9,7 @@ import { defaultPlan, isInteractiveBlock, type Plan, type PlanContext } from '@/
 import { verdictsFromReading, verifyVerdicts } from './arithmetic-check';
 import { sceneSimFits, simFits } from './interactive';
 import { modelFits } from './models/fit';
-import { retrievePassages, type Passage } from '@/lib/ai/teaching/retrieve';
+import { PASSAGES_MAX, retrievePassages, type Passage } from '@/lib/ai/teaching/retrieve';
 import { bookPassages, bookSubjects, childBooks } from './book-search';
 import { inScope, showcaseFor } from './visuals/showcase';
 import { withPics } from './elaboration-pics';
@@ -20,7 +20,7 @@ import { chapterDiagrams, diskFiles, labsFor, type ChapterDiagram, type LabOffer
 import { BLOCK_SCHEMA_VERSION, completeResponse, coreBlocks, isInteractive, isSimScene, jsonObjectScanner, parseBlockLine, parseStoredBlockLine, type Block, type BlockType } from './blocks';
 import { boardNameOf, isPrePrimary, syllabusBoardOf, type FamilyChild } from './children';
 import { sealItem, type PublicItem } from './items';
-import { classSubjects } from './catalog';
+import { childSubjects, classSubjects } from './catalog';
 import { openSubjects, reviewedOnlySubjects } from './learning';
 import { subjectAccess } from './modules';
 import { isSubject, nearSubject, type Subject } from './subjects';
@@ -509,7 +509,11 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
     return null;
   }
   // A typed question is answered only in a subject this child may use: the free one, or either before one is claimed.
-  const ofClass = await classSubjects(db as never, { board: syllabusBoardOf(child), classLevel: child.classLevel });
+  // C720: with the subjects the parent added chapters for, and the one the window is open in (a subject only the school's own
+  // syllabus has).
+  const listed = ctx.preparing ? await classSubjects(db as never, { board: syllabusBoardOf(child), classLevel: child.classLevel }) : await childSubjects(db as never, { ...child, stream: null });
+  const window = input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null;
+  const ofClass = window && !listed.includes(window) ? [...listed, window] : listed;
   const openToAll = await openSubjects(db as never);
   const open: Subject[] = known ? [known] : ofClass.filter((s) => !ctx.claimSubject || subjectAccess(child, s, openToAll).open);
   const profileId = ctx.preparing ? 'content.prepare' : 'family.resolver';
@@ -565,7 +569,7 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   // The NetCyberAI Elaboration Framework (prompt v19): a typed or spoken question is answered as one five-step elaboration.
   // 18 Nov 2026: a sum is SOLVED, and a "mujhe nhi pata" / "pura samjhao" / "what if" in a chat that is working one is a teacher's move
   // on the same sum; neither is answered as the five-step elaboration (a story card and a hint where the working should be).
-  const tab = input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null;
+  const tab = window;
   const plainQuestion = input.kind === 'question' && !input.check && !input.sketch;
   const move = plainQuestion ? teachingMove(input.text, input.memory) : null;
   // Prompt v22: the answer's shape follows the question. Only a plain typed question with no teacher's move is classified; a
@@ -712,6 +716,15 @@ const pointsBack = (text: string): boolean => {
 
 const hintOf = (input: ResolveInput, known: Subject | null): Subject | null => known ?? (input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null);
 
+// C720: the words read from a file the child sent (tutor-read.ts), as a passage, when they are a page to teach from and not
+// one short question: PAGE_LETTERS letters or vowel signs, in any script. Quoted to the model as data, like every passage, and
+// safety-checked with the question before anything is asked.
+export const PAGE_LETTERS = 160;
+export function ownPage(attached: string, title: string): Passage | null {
+  const text = attached.replace(/^\[File \d+, (?:PDF|photo)\]$/gm, '').replace(/\s+/g, ' ').trim();
+  return (text.match(/[\p{L}\p{M}]/gu)?.length ?? 0) < PAGE_LETTERS ? null : { chapterKey: '', title, text, score: 1 };
+}
+
 // The published lesson text a live answer may teach from (Slice 0: the evidence gate reads this under every prompt
 // version, so an answer is never asked for without it). Read only: no model call, no daily place.
 async function findPassages(db: Db, ctx: ResolverContext, input: ResolveInput, line: Line | null, known: Subject | null, ofClass: readonly Subject[]): Promise<Passage[]> {
@@ -768,10 +781,14 @@ async function findPassages(db: Db, ctx: ResolverContext, input: ResolveInput, l
       }
   }
   // "What is this?" with a photo or a PDF: the typed words say little, so the words read from the file are searched
-  // (their content words, any of them, as Check my work searches a reading).
-  if (!passages.length && input.kind === 'question' && !input.check && input.attached) {
-    const words = checkSearchQuery(input.attached.slice(0, 2000));
-    if (words) passages = await retrievePassages(db, { question: words, subject: hint, classLevel: child.classLevel, boardId: syllabusBoardOf(child), lang: child.language, chapterKey: input.chapterKey ?? null, syllabusTitles: titles, childId: child.childId });
+  // (their content words, any of them, as Check my work searches a reading). C720: a whole page of the child's own book is
+  // itself the lesson to teach from, whatever the app has of that book: it leads, and our matching passages stand beside it.
+  const sent = input.kind === 'question' && !input.check && input.attached ? { text: input.attached, drawing: input.sketch === true, chapterKey: input.chapterKey ?? null } : null;
+  const page = sent && !sent.drawing ? ownPage(sent.text, ctx.refusalWords('fam.tutor.ownPage')) : null;
+  if (sent && (page || !passages.length)) {
+    const words = passages.length ? '' : checkSearchQuery(sent.text.slice(0, 2000));
+    if (words) passages = await retrievePassages(db, { question: words, subject: hint, classLevel: child.classLevel, boardId: syllabusBoardOf(child), lang: child.language, chapterKey: sent.chapterKey, syllabusTitles: titles, childId: child.childId });
+    if (page) return [page, ...passages.slice(0, PASSAGES_MAX - 1)];
   }
   // The open tab is only a guess at the subject ("What is photosynthesis?" typed on the Mathematics tab): when it finds
   // nothing, the published library of the child's class and board is searched in every subject (every word of the

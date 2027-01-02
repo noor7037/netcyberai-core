@@ -5,7 +5,7 @@ import { PackButton } from '@/components/family/offline/PackButton';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { SyllabusList, type SyllabusListChapter } from '@/components/family/SyllabusList';
 import { StatusBadge } from '@/components/family/StatusBadge';
-import { classSubjects, readFamilyCatalog } from '@/lib/family/catalog';
+import { childSubjects, readFamilyCatalog } from '@/lib/family/catalog';
 import { chapterFitsClass, readableChapters } from '@/lib/family/chapter-store';
 import { listRequests, readSourceModes, requestStudyStatus, sourceShown } from '@/lib/family/chapter-requests';
 import { readOwnSyllabus } from '@/lib/family/child-syllabus';
@@ -28,7 +28,7 @@ import { servedQuizCards } from '@/lib/family/quiz-served';
 import { TonightPractice } from '@/components/family/TonightPractice';
 import { TEST_LIST_KEYS, TestList } from '@/components/family/school-test/TestList';
 import { childOnlineTests } from '@/lib/family/online-tests';
-import { activeLinks, schoolBooksFor, schoolStudyFor } from '@/lib/family/school';
+import { activeLinks, childSchoolSyllabus, schoolBooksFor, schoolStudyOf, schoolSyllabusSubjects } from '@/lib/family/school';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
 import { bookFor, bookHref, isBorrowed } from '@/lib/family/books';
@@ -80,7 +80,11 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   }
   const board = syllabusBoardOf(child);
   // C298: subjects Control opens to every child (the pilot's EVS) stay open whatever the free subject is.
-  const [subjects, openToAll] = await familyPageRead(page, (db) => Promise.all([classSubjects(db, { board, classLevel: child.classLevel, stream: child.stream }), openSubjects(db)]));
+  const [ofChild, openToAll, links] = await familyPageRead(page, async (db) => [await childSubjects(db, child), await openSubjects(db), await activeLinks(db, page.session.accountId)] as const);
+  // The school's own syllabus (C230-AA), for a child matched to a connected school's student: every subject the school
+  // wrote chapters for has its tab (C720), whatever the child's board lists.
+  const atSchool = links.length ? await childSchoolSyllabus(familyClaims(page.session), links, child.childId) : null;
+  const subjects = [...new Set([...ofChild, ...schoolSyllabusSubjects(atSchool)])];
   const requested = subjects.find((s) => s === searchParams.subject);
   const subject = requested ?? (child.freeSubject && subjects.includes(child.freeSubject) ? child.freeSubject : subjects[0]);
   const access = subjectAccess(child, subject, openToAll);
@@ -99,14 +103,11 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   // Each line opens Understand as a typed question about it.
   const own = access.open && sourceShown(mode, 'parent') ? await familyPageRead(page, (db) => readOwnSyllabus(db, page.session.accountId, child.childId, subject)) : null;
   const ownHref = (itemId: string) => `/family/understand?kind=own&key=${encodeURIComponent(itemId)}`;
-  // The school's own syllabus for this subject (C230-AA), for a child matched to a connected school's student.
-  const links = access.open ? await familyPageRead(page, (db) => activeLinks(db, page.session.accountId)) : [];
-  const school = links.length && sourceShown(mode, 'school') ? await schoolStudyFor(familyClaims(page.session), links, child.childId, subject) : { chapters: null, tonight: [] };
+  const school = access.open && sourceShown(mode, 'school') ? schoolStudyOf(atSchool, subject) : { chapters: null, tonight: [] };
   // C561: the book the child's school reads for this class, in place of the board's book.
-  const schoolBooks = links.length ? await schoolBooksFor(familyClaims(page.session), links, child.childId) : [];
+  const schoolBooks = access.open && links.length ? await schoolBooksFor(familyClaims(page.session), links, child.childId) : [];
   // AQ-4 (C365): the school's online tests for the child's class, coming up or open now, whatever the subject chosen.
-  const testLinks = access.open ? links : await familyPageRead(page, (db) => activeLinks(db, page.session.accountId));
-  const tests = testLinks.length ? await childOnlineTests(familyClaims(page.session), testLinks, child.childId) : [];
+  const tests = links.length ? await childOnlineTests(familyClaims(page.session), links, child.childId) : [];
   const schoolChapters = school.chapters;
   // M2-9 (C283): a pack downloads only for the child's free subject, with the parent's consent (the pack route checks
   // both too).
@@ -210,7 +211,7 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
                 chapters={own.chapters.map((c) => ({ title: c.title, href: ownHref(c.itemId), hrefLabel: t(lang, 'fam.study.understandChapter'), topics: c.topics.map((tp) => ({ title: tp.title, href: ownHref(tp.itemId) })) }))}
               />
             )}
-            {!catalog && !own && !book && (
+            {!catalog && !own && !book && !schoolChapters && (
               <p data-family-no-catalog className="fam-surface bg-white p-5 text-base text-slate">
                 {t(lang, 'fam.study.noCatalog')}
               </p>

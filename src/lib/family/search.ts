@@ -1,7 +1,7 @@
 import { t, type Lang, type MessageKey } from '@/lib/i18n';
 import { indiaDate } from '@/lib/time/india';
 import { BOOKS, bookFor, bookHref, isBorrowed } from './books';
-import { academicYearOf, classSubjects } from './catalog';
+import { academicYearOf, childSubjects } from './catalog';
 import { syllabusBoardOf, type FamilyChild } from './children';
 import { fill } from './fill';
 import { openSubjects } from './learning';
@@ -96,7 +96,7 @@ const SUBJECT_ALIASES: Record<string, readonly string[]> = { science: ['physics'
 // Everything the child can search: built from the database's catalog and the books, never from what they typed.
 export async function searchEntries(db: Db, child: FamilyChild, today = indiaDate()): Promise<SearchEntry[]> {
   const board = syllabusBoardOf(child);
-  const [subjects, open] = await Promise.all([classSubjects(db, { board, classLevel: child.classLevel, stream: child.stream, today }), openSubjects(db)]);
+  const [subjects, open] = await Promise.all([childSubjects(db, child, today), openSubjects(db)]);
   const mine = subjects.filter((s) => subjectAccess(child, s, open).open);
   const entries: SearchEntry[] = [];
   const nameOf = (s: string, l: 'en' | 'hi') => t(l, `fam.subject.${s}` as MessageKey);

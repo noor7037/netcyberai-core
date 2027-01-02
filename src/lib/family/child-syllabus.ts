@@ -7,8 +7,7 @@
 // level security (family.child_syllabi, family.child_syllabus_items): a syllabus is only ever read or written with its
 // own child's account. Titles only: the photo is dropped after it is read, and nothing here keeps or logs it.
 
-import { classSubjects } from './catalog';
-import { isPrePrimary, listChildren, syllabusBoardOf, type FamilyChild } from './children';
+import { isPrePrimary, listChildren, type FamilyChild } from './children';
 import { consentState } from './consent';
 import { isSubject, type Subject } from './subjects';
 
@@ -306,7 +305,8 @@ export async function confirmSyllabus(
 }
 
 // What every syllabus request checks first, in the account's own transaction: the parent's study_core consent, the
-// child is this account's and of Class 1 or above, the subject is one of the child's class subjects, and (for a photo
+// child is this account's and of Class 1 or above, the subject is one the app knows (C720: a parent may add one the
+// class's list does not have, such as another language), and (for a photo
 // read into a named draft) the draft can take another photo. `children` names every child, so the AI platform's
 // pre-processor can remove their names from what is sent.
 export type RequestProblem = 'consent_required' | 'not_found' | 'not_for_class' | 'subject_bad' | 'too_many_photos';
@@ -331,8 +331,7 @@ export async function checkSyllabusRequest(
   const child = children.find((c) => c.childId === q.childId);
   if (!child) return { ok: false, reason: 'not_found' };
   if (isPrePrimary(child.classLevel)) return { ok: false, reason: 'not_for_class' };
-  const subjects: readonly string[] = await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel });
-  if (!subjects.includes(q.subject)) return { ok: false, reason: 'subject_bad' };
+  if (!isSubject(q.subject)) return { ok: false, reason: 'subject_bad' };
   if (q.draftId !== undefined) {
     const draft = await draftFor(db, accountId, { childId: q.childId, subject: q.subject, syllabusId: q.draftId });
     if (draft === 'not_found' || draft === 'too_many_photos') return { ok: false, reason: draft };

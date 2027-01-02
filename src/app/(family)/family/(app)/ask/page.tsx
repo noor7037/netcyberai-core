@@ -3,8 +3,9 @@ import { redirect } from 'next/navigation';
 import { SubjectStrip } from '@/components/family/SubjectStrip';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { TutorWindowLazy as TutorWindow } from '@/components/family/tutor/TutorWindowLazy';
-import { classSubjects } from '@/lib/family/catalog';
-import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
+import { childSubjects } from '@/lib/family/catalog';
+import { isSubject } from '@/lib/family/subjects';
+import { isPrePrimary } from '@/lib/family/children';
 import { familyClaims } from '@/lib/family/db';
 import { classText, fill } from '@/lib/family/fill';
 import { offMessage, readFamilySwitches, switchOn } from '@/lib/family/flags';
@@ -40,11 +41,13 @@ export default async function FamilyAskPage({ searchParams }: { searchParams: { 
   const child = page.child!;
   const lang = page.childLang;
   if (isPrePrimary(child.classLevel)) redirect('/family/study');
-  const { subjects, openToAll, switches } = await familyPageRead(page, async (db) => ({
-    subjects: await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }),
+  const { listed, openToAll, switches } = await familyPageRead(page, async (db) => ({
+    listed: await childSubjects(db, child),
     openToAll: await openSubjects(db),
     switches: await readFamilySwitches(db, page.session.accountId),
   }));
+  // C720: a subject only the child's school has (a tab in Study) is asked about here too.
+  const subjects = isSubject(searchParams.subject) && !listed.includes(searchParams.subject) ? [...listed, searchParams.subject] : listed;
   const on = switchOn(switches, 'understand');
   const parts = tutorParts(switches);
   // W16-A3: the tutor chosen in the Tutor Hall (?tutor=), while its module is on; a subject tutor opens its own subject.

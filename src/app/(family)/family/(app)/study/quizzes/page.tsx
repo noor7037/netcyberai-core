@@ -5,7 +5,7 @@ import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { bookFor, bookHref, isBorrowed } from '@/lib/family/books';
 import { familyClaims } from '@/lib/family/db';
 import { requestSchoolBooks } from '@/lib/family/school';
-import { classSubjects } from '@/lib/family/catalog';
+import { isSubject } from '@/lib/family/subjects';
 import { syllabusBoardOf } from '@/lib/family/children';
 import { classText, fill } from '@/lib/family/fill';
 import { servedQuizCards } from '@/lib/family/quiz-served';
@@ -24,8 +24,8 @@ export default async function FamilyQuizzesPage({ searchParams }: { searchParams
   if (next) redirect(next);
   const child = page.child!;
   const lang = page.childLang;
-  const subjects = await familyPageRead(page, (db) => classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }));
-  const subject = subjects.find((s) => s === searchParams.subject);
+  // C720: any subject the app knows, as Study's tabs also hold the subjects only the child's school has.
+  const subject = isSubject(searchParams.subject) ? searchParams.subject : null;
   if (!subject) redirect('/family/study');
   const cards = await familyPageRead(page, (db) => servedQuizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { subject, all: true }));
   const name = t(lang, `fam.subject.${subject}` as MessageKey);

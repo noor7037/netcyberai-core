@@ -3,9 +3,9 @@ import { redirect } from 'next/navigation';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { AverageBar, StatTiles } from '@/components/family/progress/ProgressParts';
 import { WeekChart } from '@/components/family/progress/WeekChart';
-import { classSubjects } from '@/lib/family/catalog';
+import { childSubjects } from '@/lib/family/catalog';
 import { loadChildSettings } from '@/lib/family/child-settings';
-import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
+import { isPrePrimary } from '@/lib/family/children';
 import { sameInkOnBothSides } from '@/lib/family/day-text';
 import { childProgress, openSubjects } from '@/lib/family/learning';
 import { topicHref } from '@/lib/family/lesson-link';
@@ -29,7 +29,7 @@ export default async function FamilyProgressPage() {
   const today = indiaDate();
   const { progress, subjects, openToAll, week, settings } = await familyPageRead(page, async (db) => ({
     progress: await childProgress(db, page.session.accountId, child.childId, lang),
-    subjects: isPrePrimary(child.classLevel) ? [] : await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }),
+    subjects: isPrePrimary(child.classLevel) ? [] : await childSubjects(db, child),
     openToAll: await openSubjects(db),
     week: await weekAnswers(db, page.session.accountId, child.childId, today),
     settings: await loadChildSettings(db, page.session.accountId, child.childId),

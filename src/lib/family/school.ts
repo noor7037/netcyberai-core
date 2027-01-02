@@ -2,7 +2,8 @@ import { withFamilyContext, type FamilyClaims } from './db';
 import { activeChild, listChildren } from './children';
 import { consentState } from './consent';
 import type { PoolClient } from 'pg';
-import { SUBJECT_IDS, type Subject } from '@/lib/contracts/subjects';
+import { subjectUnder } from '@/lib/contracts/subject-names';
+import type { Subject } from '@/lib/contracts/subjects';
 import type { SchoolProgress } from '@/lib/contracts/progress-report';
 import type { SchoolFeeClaimResult, SchoolFeePay, SchoolFeeReminder, SchoolFees, SchoolTutors } from '@/lib/contracts/school-link';
 import type { EventAnswer, LeaveReason, LinkedSchool, PulseAnswer, SchoolCheckedPaper, SchoolDayMark, SchoolExamPaper, SchoolResult, SchoolStudyBrain, SchoolSyllabus, SchoolTaught, TellSchool } from '@/lib/contracts/school-link';
@@ -351,20 +352,13 @@ export async function requestStudyBrain(claims: Claims, chosen: string | undefin
   return got ? studyBrainFor(claims, got.links, got.childId) : null;
 }
 
-// A school names its subjects in its own words ("Maths", "SST"); the app's subject ids are fixed. They match when the
-// letters agree, or by the common short names below; anything else is not guessed.
-const SUBJECT_ALIASES: Record<string, string> = { maths: 'mathematics', math: 'mathematics', sst: 'social_science', socialstudies: 'social_science', socialscience: 'social_science', environmentalstudies: 'evs', computer: 'computer_science', computers: 'computer_science' };
-const letters = (v: string) => v.toLowerCase().replace(/[^a-z]/g, '');
-export function schoolSubjectIs(schoolName: string, subjectId: string): boolean {
-  const n = letters(schoolName);
-  return n === letters(subjectId) || SUBJECT_ALIASES[n] === subjectId;
-}
+// A school names its subjects in its own words ("Maths", "SST", "गणित", "English II"); the app's subject ids are fixed.
+// They match by the platform's one table of names (src/lib/contracts/subject-names.ts); anything else is not guessed.
+export const schoolSubjectIs = (schoolName: string, subjectId: string): boolean => subjectUnder(schoolName) === subjectId;
 
 // The app's own subject for a school subject's name, when they match (for its colour and its name in the family's
 // language); null otherwise, never guessed.
-export function appSubjectFor(schoolName: string): Subject | null {
-  return SUBJECT_IDS.find((id) => schoolSubjectIs(schoolName, id)) ?? null;
-}
+export const appSubjectFor = (schoolName: string): Subject | null => subjectUnder(schoolName);
 
 // The school syllabus a child matched to a school student reads in Study, for one of the app's subjects; null when the
 // child is not matched, the link is gone, or the school has no units for that subject. `links` come from activeLinks()
@@ -373,22 +367,28 @@ export async function schoolChaptersFor(claims: Claims, links: readonly FamilySc
   return (await schoolStudyFor(claims, links, childId, subjectId)).chapters;
 }
 
-// For Study, one read: the school's syllabus for one of the app's subjects (null when none), and what the class covered
-// today in that subject for tonight's practice (C335, L10; empty when nothing).
-export async function schoolStudyFor(
-  claims: Claims,
-  links: readonly FamilySchoolLink[],
-  childId: string,
-  subjectId: string
-): Promise<{ chapters: { title: string; topics: string[] }[] | null; tonight: SchoolTaught[] }> {
+// For Study, one read: the syllabus of the school a child is matched in (null when not matched, or the link is gone).
+export async function childSchoolSyllabus(claims: Claims, links: readonly FamilySchoolLink[], childId: string): Promise<SchoolSyllabus | null> {
   const m = links.flatMap((l) => l.children.filter((c) => c.childId === childId).map((c) => ({ linkId: l.linkId, studentId: c.studentId })))[0];
-  if (!m) return { chapters: null, tonight: [] };
-  const syllabus = await schoolSyllabusFor(claims, m.linkId, m.studentId);
-  const subject = syllabus?.subjects.find((x) => schoolSubjectIs(x.name, subjectId));
-  return {
-    chapters: subject && subject.chapters.length > 0 ? subject.chapters : null,
-    tonight: (syllabus?.tonight ?? []).filter((t) => schoolSubjectIs(t.subject, subjectId)),
-  };
+  return m ? schoolSyllabusFor(claims, m.linkId, m.studentId) : null;
+}
+
+// The app's subjects the school wrote chapters for or taught today (C720): each gets its tab, whatever the child's board lists.
+export const schoolSyllabusSubjects = (syllabus: SchoolSyllabus | null): Subject[] => [
+  ...new Set([...(syllabus?.subjects ?? []).filter((x) => x.chapters.length > 0).map((x) => x.name), ...(syllabus?.tonight ?? []).map((t) => t.subject)].flatMap((name) => subjectUnder(name) ?? [])),
+];
+
+// One subject of it: the school's chapters (null when none), and what the class covered today in it for tonight's practice
+// (C335, L10; empty when nothing). A subject the school teaches in parts (Algebra, Geometry) shows every part's chapters,
+// each under the school's own name for the part.
+export function schoolStudyOf(syllabus: SchoolSyllabus | null, subjectId: string): { chapters: { title: string; topics: string[] }[] | null; tonight: SchoolTaught[] } {
+  const parts = (syllabus?.subjects ?? []).filter((x) => x.chapters.length > 0 && schoolSubjectIs(x.name, subjectId));
+  const chapters = parts.flatMap((x) => (parts.length > 1 ? x.chapters.map((c) => ({ ...c, title: `${x.name}: ${c.title}` })) : x.chapters));
+  return { chapters: chapters.length > 0 ? chapters : null, tonight: (syllabus?.tonight ?? []).filter((t) => schoolSubjectIs(t.subject, subjectId)) };
+}
+
+export async function schoolStudyFor(claims: Claims, links: readonly FamilySchoolLink[], childId: string, subjectId: string) {
+  return schoolStudyOf(await childSchoolSyllabus(claims, links, childId), subjectId);
 }
 
 // ---- what is new from the school, and what the parent hears of (M3-8a, C338) ------------------------------------------

@@ -14,9 +14,9 @@ import { HomeAsk } from '@/components/family/ui/HomeAsk';
 import { JoinWaiting } from '@/components/family/school/JoinWaiting';
 import { LinkRow } from '@/components/family/ui/LinkRow';
 import { SubjectGrid } from '@/components/family/ui/SubjectGrid';
-import { classSubjects } from '@/lib/family/catalog';
+import { childSubjects } from '@/lib/family/catalog';
 import { loadChildSettings } from '@/lib/family/child-settings';
-import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
+import { isPrePrimary } from '@/lib/family/children';
 import { familyModuleOn } from '@/lib/family/flags';
 import { readPlatformTutors } from '@/lib/family/tutors';
 import { childHabit } from '@/lib/family/habit';
@@ -28,7 +28,7 @@ import { dayPlan } from '@/lib/family/plan';
 import { servedQuizCards } from '@/lib/family/quiz-served';
 import { fill } from '@/lib/family/fill';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
-import { activeLinks, notifyOff, readSeen, requestSchoolBooks, schoolNewsFor, schoolSubjectIs, schoolTodayFor } from '@/lib/family/school';
+import { activeLinks, appSubjectFor, notifyOff, readSeen, requestSchoolBooks, schoolNewsFor, schoolTodayFor } from '@/lib/family/school';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
 import { indiaDate } from '@/lib/time/india';
@@ -65,7 +65,7 @@ export default async function FamilyHomePage() {
   const child = { ...page.child!, schoolBooks: await requestSchoolBooks(familyClaims(page.session), page.child!.childId).catch(() => [] as string[]) };
   const { progress, subjects, plan, habit, openToAll, links, schoolOn, meeting, seen, off, tutors, quizzes, settings, offlineOn, canAsk } = await familyPageRead(page, async (db) => ({
     progress: await childProgress(db, page.session.accountId, child.childId, lang),
-    subjects: isPrePrimary(child.classLevel) ? [] : await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }),
+    subjects: isPrePrimary(child.classLevel) ? [] : await childSubjects(db, child),
     plan: (await familyModuleOn(db, 'plan', page.session.accountId)) ? await dayPlan(db, page.session.accountId, child, indiaDate(), lang) : null,
     habit: (await familyModuleOn(db, 'habit', page.session.accountId)) ? await childHabit(db, page.session.accountId, child, indiaDate(), lang) : null,
     openToAll: await openSubjects(db),
@@ -87,7 +87,7 @@ export default async function FamilyHomePage() {
   // At school today (C230-AA): for a child matched to a connected school's student, today's mark as the school has it.
   const atSchool = !schoolOn ? null : await schoolTodayFor(familyClaims(page.session), links, child.childId, { withResults: true });
   // Tonight's practice (C335, L10): the app's subjects in which the class covered something today, each opening Study.
-  const tonight = atSchool ? subjects.filter((s) => atSchool.tonight.some((t) => schoolSubjectIs(t.subject, s))) : [];
+  const tonight = atSchool ? [...new Set(atSchool.tonight.flatMap((t) => appSubjectFor(t.subject) ?? []))] : [];
   // What is new from the connected schools since the parent last looked (M3-8a, C338), without the kinds turned off:
   // this child's own school news only, so on a shared phone one child never sees a brother's or sister's.
   const mine = links.map((l) => ({ ...l, children: l.children.filter((c) => c.childId === child.childId) })).filter((l) => l.children.length > 0);

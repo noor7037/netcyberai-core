@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
-import { SUBJECT_IDS } from '@/lib/contracts/subjects';
+import { subjectNamed } from '@/lib/contracts/subject-names';
 import type { Actor } from './taught';
 import { BOOKS } from '@/lib/contracts/reader-books';
 import { bookLines } from './book-lines';
@@ -30,24 +30,8 @@ export type LibraryRun = {
 };
 export type LibraryResult = { ok: true; run: LibraryRun } | { ok: false; reason: 'not_allowed' | 'no_board' };
 
-// Spellings schools use for the library's subject ids; every id also matches its own name ("social science").
-const ALIASES: Record<string, string[]> = {
-  mathematics: ['maths', 'math'],
-  evs: ['environmental studies', 'environmental science', 'environment studies'],
-  social_science: ['sst', 'social studies', 'social sciences'],
-  computer_science: ['computers', 'computer'],
-  informatics_practices: ['ip'],
-  fine_arts: ['fine art', 'painting'],
-  physical_education: ['pe', 'health and physical education'],
-  biotechnology: ['biotech'],
-};
-const squash = (s: string) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const BY_NAME = new Map<string, string>();
-for (const id of SUBJECT_IDS) {
-  BY_NAME.set(squash(id.replace(/_/g, ' ')), id);
-  for (const a of ALIASES[id] ?? []) BY_NAME.set(squash(a), id);
-}
-export const librarySubjectOf = (schoolSubjectName: string): string | null => BY_NAME.get(squash(schoolSubjectName)) ?? null;
+// The library's subject for a school's own name of it: the whole subject only, never a part of one (C720).
+export const librarySubjectOf = (schoolSubjectName: string): string | null => subjectNamed(schoolSubjectName);
 
 const GRADE: Record<string, number> = { nursery: -2, lkg: -1, ukg: 0 };
 // The library's class level of a class: its grade ("6", "LKG"), else the leading number of its name ("6-A").

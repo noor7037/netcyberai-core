@@ -204,7 +204,7 @@ describe('the routes', () => {
     expect(await rows(`select 1 from family.child_syllabi where account_id = $1`, [C])).toHaveLength(0);
   });
 
-  it("refuse a subject outside the child's class and a photo with an Aadhaar card, before any AI call", async () => {
+  it("refuse a subject the app does not know and a photo with an Aadhaar card, before any AI call", async () => {
     expect((await call('/api/family/syllabus/read', 'POST', { childId: CHILD, subject: 'astrology', photo: JPEG })).body.error).toBe('subject_bad');
     screen.result = { ok: false, reason: 'upload_aadhaar_card' };
     expect(await call('/api/family/syllabus/read', 'POST', { childId: CHILD, subject: 'mathematics', photo: JPEG })).toEqual({ status: 422, body: { error: 'personal_info' } });
@@ -235,6 +235,17 @@ describe('the routes', () => {
 
     // A draft is never Study's.
     expect(await asFamily(A, (tx) => readOwnSyllabus(tx, A, CHILD, 'mathematics'))).toBeNull();
+  });
+
+  it('take a subject the class’s list does not have, which then has its own tab (C720)', async () => {
+    const { childSubjects } = await import('@/lib/family/catalog');
+    const subjects = () => asFamily(A, async (tx) => childSubjects(tx, (await (await import('@/lib/family/children')).listChildren(tx, A)).find((c) => c.childId === CHILD)!));
+    expect(await subjects()).not.toContain('tamil');
+    const r = await call('/api/family/syllabus', 'POST', { childId: CHILD, subject: 'tamil', chapters: [{ title: 'திருக்குறள்' }] });
+    expect(r.status).toBe(200);
+    expect((await subjects()).at(-1)).toBe('tamil');
+    expect((await call('/api/family/syllabus', 'DELETE', { syllabusId: r.body.syllabus.syllabusId })).status).toBe(200);
+    expect(await subjects()).not.toContain('tamil');
   });
 
   it('say so when a photo has no chapters, pass on the AI platform\'s refusal, and stop at five photos', async () => {

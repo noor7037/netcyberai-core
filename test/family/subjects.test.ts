@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_IDS, isSubject, stageSubjects, subjectsOfClass } from '@/lib/family/subjects';
+import { INDIAN_STATES } from '@/lib/contracts/indian-states';
 import { en } from '@/lib/i18n/messages/en';
 import { hi } from '@/lib/i18n/messages/hi';
 
@@ -26,6 +27,18 @@ describe('the subjects of a class', () => {
     expect(stageSubjects(11, 'CISCE')).toHaveLength(12);
     expect(stageSubjects(11, 'CISCE').every((s) => stageSubjects(11).includes(s))).toBe(true);
     expect(subjectsOfClass(10, ['physics', 'sanskrit'], 'CISCE')).toEqual([...icse, 'sanskrit']);
+  });
+
+  it('a state board’s class has the state’s own language, after English (C720)', () => {
+    expect(stageSubjects(8, 'ST-MH')).toEqual(['mathematics', 'science', 'social_science', 'english', 'marathi', 'hindi']);
+    expect(stageSubjects(1, 'ST-KA')).toEqual(['mathematics', 'english', 'kannada', 'hindi']);
+    expect(stageSubjects(12, 'ST-WB', 'commerce')).toContain('bengali');
+    // Tamil Nadu's board teaches Tamil and English: no Hindi, and the NCERT Hindi book does not bring it back.
+    expect(subjectsOfClass(9, ['hindi', 'sanskrit'], 'ST-TN')).toEqual(['mathematics', 'science', 'social_science', 'english', 'tamil', 'sanskrit']);
+    // Every state's languages are known subjects, and CBSE or a class before Class 1 is as it was.
+    for (const st of INDIAN_STATES) expect(stageSubjects(9, `ST-${st.code.slice(3)}`).every(isSubject), st.name).toBe(true);
+    expect(stageSubjects(9, 'CBSE')).toEqual(stageSubjects(9));
+    expect(stageSubjects(0, 'ST-MH')).toEqual([]);
   });
 
   it('adds the catalog’s other known subjects after the stage’s, and ignores anything unknown', () => {

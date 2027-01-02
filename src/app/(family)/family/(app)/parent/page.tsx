@@ -31,7 +31,7 @@ import { LinkRow } from '@/components/family/ui/LinkRow';
 import { TutorToday, type TutorTodayRow } from '@/components/family/TutorToday';
 import { tutorDay } from '@/lib/family/tutor-meter';
 import { UNCAPPED_LEFT } from '@/lib/ai/daily-cap';
-import { classSubjects, readFamilyCatalog } from '@/lib/family/catalog';
+import { childSubjects, readFamilyCatalog } from '@/lib/family/catalog';
 import { listChildPhones } from '@/lib/family/child-phone';
 import { homePlan, plusOpen } from '@/lib/family/home-plan';
 import { subjectAccess } from '@/lib/family/modules';
@@ -120,7 +120,7 @@ const FOCUS_KEYS: MessageKey[] = [
 
 // C230-AB: a parent's own syllabus for a child (src/components/family/ChildSyllabusEditor.tsx).
 const SYLLABUS_KEYS: MessageKey[] = [
-  'fam.syllabus.title', 'fam.syllabus.lead', 'fam.syllabus.child', 'fam.syllabus.subject', 'fam.syllabus.none', 'fam.syllabus.add', 'fam.syllabus.replace',
+  'fam.syllabus.title', 'fam.syllabus.lead', 'fam.syllabus.child', 'fam.syllabus.subject', 'fam.syllabus.another', 'fam.syllabus.anotherPick', 'fam.syllabus.none', 'fam.syllabus.add', 'fam.syllabus.replace',
   'fam.syllabus.fromPhotos', 'fam.syllabus.fromPdf', 'fam.syllabus.err.not_a_pdf', 'fam.syllabus.err.no_text', 'fam.syllabus.err.encrypted', 'fam.syllabus.err.too_long', 'fam.syllabus.typeIt', 'fam.syllabus.privacy', 'fam.syllabus.reading', 'fam.syllabus.saving', 'fam.syllabus.draftWaiting',
   'fam.syllabus.check', 'fam.syllabus.discard', 'fam.syllabus.draftNote', 'fam.syllabus.chapter', 'fam.syllabus.topic', 'fam.syllabus.topicOf',
   'fam.syllabus.addChapter', 'fam.syllabus.addTopic', 'fam.syllabus.moveUp', 'fam.syllabus.moveDown', 'fam.syllabus.removeItem', 'fam.syllabus.morePhotos',
@@ -187,7 +187,7 @@ export default async function FamilyParentPage() {
   // already, so it is not offered.
   const subjects = await familyPageRead(page, async (db) => {
     const openToAll = await openSubjects(db);
-    return (await Promise.all(page.children.map((c) => classSubjects(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, stream: c.stream })))).map((list) => list.filter((s) => !openToAll.includes(s)));
+    return (await Promise.all(page.children.map((c) => childSubjects(db, c)))).map((list) => list.filter((s) => !openToAll.includes(s)));
   });
   // The English course (C274): its consent and reports show when Control has the course switched on.
   const switches = await familyPageRead(page, (db) => readFamilySwitches(db, page.session.accountId));
@@ -227,7 +227,7 @@ export default async function FamilyParentPage() {
           const plan = await homePlan(db, page.session.accountId, c, indiaDate(), lang);
           const subjects: PlanSubject[] = [];
           if (!plan) {
-            for (const s of await classSubjects(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, stream: c.stream })) {
+            for (const s of await childSubjects(db, c)) {
               if (!subjectAccess(c, s as Subject, openToAll).open) continue;
               const cat = await readFamilyCatalog(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, subject: s, lang });
               if (cat) subjects.push({ subject: s, name: familyWords(lang, [`fam.subject.${s}` as MessageKey])[`fam.subject.${s}`], chapters: cat.chapters.map((ch) => ({ title: ch.title, topics: ch.topics })) });
@@ -241,7 +241,7 @@ export default async function FamilyParentPage() {
   // waiting to be checked. Nursery, LKG and UKG have no subjects yet, so they are not offered.
   const own = await familyPageRead(page, async (db) => ({
     childList: await Promise.all(
-      page.children.filter((c) => !isPrePrimary(c.classLevel)).map(async (c) => ({ childId: c.childId, firstName: c.firstName, subjects: await classSubjects(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, stream: c.stream }) }))
+      page.children.filter((c) => !isPrePrimary(c.classLevel)).map(async (c) => ({ childId: c.childId, firstName: c.firstName, subjects: await childSubjects(db, c) }))
     ),
     syllabi: await listSyllabi(db, page.session.accountId),
     // S3 (C376): the chapters the parent asked for, and the source each child's subject reads.
@@ -288,7 +288,7 @@ export default async function FamilyParentPage() {
     const own = await familyPageRead(page, async (db) => {
       const out: { c: (typeof page.children)[number]; subjects: Subject[]; priorities: Awaited<ReturnType<typeof listPriorities>> }[] = [];
       for (const c of page.children.filter((k) => !isPrePrimary(k.classLevel))) {
-        out.push({ c, subjects: (await classSubjects(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, stream: c.stream })) as Subject[], priorities: await listPriorities(db, page.session.accountId, c.childId) });
+        out.push({ c, subjects: (await childSubjects(db, c)) as Subject[], priorities: await listPriorities(db, page.session.accountId, c.childId) });
       }
       return out;
     });
@@ -441,7 +441,7 @@ export default async function FamilyParentPage() {
               ? [{ id: 'requests', title: t(lang, 'fam.request.title'), icon: 'book' as const, body: <ChapterRequestPanel w={familyWords(lang, [...REQUEST_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey)])} childList={own.childList} requests={own.requests} modes={own.modes} /> }]
               : []),
             ...(own.childList.length > 0
-              ? [{ id: 'syllabus', title: t(lang, 'fam.syllabus.title'), icon: 'check' as const, body: <ChildSyllabusEditor w={familyWords(lang, [...SYLLABUS_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.common.cancel'])} childList={own.childList} syllabi={own.syllabi} studyCore={page.consents.study_core} /> }]
+              ? [{ id: 'syllabus', title: t(lang, 'fam.syllabus.title'), icon: 'check' as const, body: <ChildSyllabusEditor w={familyWords(lang, [...SYLLABUS_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.common.cancel'])} childList={own.childList} syllabi={own.syllabi} studyCore={page.consents.study_core} allSubjects={SUBJECT_IDS} /> }]
               : []),
           ],
         }}

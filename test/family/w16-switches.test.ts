@@ -35,7 +35,7 @@ vi.mock('@/lib/family/server', async (orig) => {
   return { ...real, requireFamilyPage: async () => state.page, firstStepsNext: () => null, familyPageRead: async (_page: unknown, fn: (db: unknown) => unknown) => fn({}) };
 });
 vi.mock('@/lib/family/flags', async (orig) => ({ ...(await orig<typeof import('@/lib/family/flags')>()), readFamilySwitches: async () => state.switches }));
-vi.mock('@/lib/family/catalog', async (orig) => ({ ...(await orig<typeof import('@/lib/family/catalog')>()), classSubjects: async () => ['mathematics', 'science'] }));
+vi.mock('@/lib/family/catalog', async (orig) => ({ ...(await orig<typeof import('@/lib/family/catalog')>()), childSubjects: async () => ['mathematics', 'science'] }));
 vi.mock('@/lib/family/voice', async (orig) => ({ ...(await orig<typeof import('@/lib/family/voice')>()), voiceDay: async () => ({ left: 300, limit: 600 }) }));
 vi.mock('@/lib/family/voice-out', async (orig) => ({ ...(await orig<typeof import('@/lib/family/voice-out')>()), realtimeReady: async () => false }));
 vi.mock('@/lib/family/tutors', async (orig) => ({

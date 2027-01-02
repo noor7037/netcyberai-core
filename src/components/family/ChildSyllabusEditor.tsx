@@ -53,7 +53,7 @@ const swap = <T,>(list: T[], i: number, by: -1 | 1): T[] => {
   return copy;
 };
 
-export function ChildSyllabusEditor({ w, childList, syllabi: initial, studyCore }: { w: Words; childList: EditorChild[]; syllabi: StoredSyllabus[]; studyCore: boolean }) {
+export function ChildSyllabusEditor({ w, childList, syllabi: initial, studyCore, allSubjects }: { w: Words; childList: EditorChild[]; syllabi: StoredSyllabus[]; studyCore: boolean; allSubjects: readonly string[] }) {
   const router = useRouter();
   const [childId, setChildId] = useState(childList[0]?.childId ?? '');
   const child = childList.find((c) => c.childId === childId) ?? childList[0];
@@ -214,6 +214,26 @@ export function ChildSyllabusEditor({ w, childList, syllabi: initial, studyCore 
             {w[`fam.subject.${s}`] ?? s}
           </button>
         ))}
+        {/* C720: a subject the class's list does not have (the state's language, Agriculture): saving its chapters gives it a tab. */}
+        <label className="flex items-center gap-2">
+          <span>{w['fam.syllabus.another']}</span>
+          <select
+            data-another-subject
+            value={child.subjects.includes(subject) ? '' : subject}
+            disabled={!!editing || !!busy}
+            onChange={(e) => choose(child.childId, e.target.value || (child.subjects[0] ?? ''))}
+            className={`min-h-[44px] rounded-full px-4 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${child.subjects.includes(subject) ? 'bg-white text-slate ring-1 ring-slate/15' : 'bg-ink text-white'}`}
+          >
+            <option value="">{w['fam.syllabus.anotherPick']}</option>
+            {allSubjects
+              .filter((s) => !child.subjects.includes(s))
+              .map((s) => (
+                <option key={s} value={s}>
+                  {w[`fam.subject.${s}`] ?? s}
+                </option>
+              ))}
+          </select>
+        </label>
       </div>
 
       {!studyCore && <p className="rounded-2xl bg-off-white px-3 py-2 text-sm text-slate">{w['fam.syllabus.consent']}</p>}
